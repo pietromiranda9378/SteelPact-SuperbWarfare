@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraftforge.client.extensions.common.IClientItemExtensions
 import software.bernie.geckolib.animatable.GeoItem
-import software.bernie.geckolib.core.animatable.AnimatableInstanceCache
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache
 import software.bernie.geckolib.core.animation.AnimatableManager.ControllerRegistrar
 import software.bernie.geckolib.util.GeckoLibUtil
 import java.util.function.Consumer

@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec
 import net.minecraft.SharedConstants
 import net.minecraft.core.BlockPos
 import net.minecraft.nbt.CompoundTag
-import net.minecraft.nbt.NbtOps
+import net.minecraft.nbt.NbtOps.INSTANCE
 import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ChunkMap
 import net.minecraft.server.level.ServerLevel
@@ -153,7 +153,7 @@ internal object VehicleLaserSavedTerrain {
         for (index in 0 until list.size) {
             val section = list.getCompound(index)
             if (section.contains("block_states", 10)) {
-                val palette = blockCodec.parse(NbtOps, section.getCompound("block_states"))
+                val palette = blockCodec.parse(NbtOps.INSTANCE, section.getCompound("block_states"))
                     .result()
                     .orElse(null) ?: return null
                 sections[section.getByte("Y").toInt()] = palette

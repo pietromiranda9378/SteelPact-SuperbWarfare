@@ -3,7 +3,7 @@ package com.atsuishio.superbwarfare.client.animation.entity
 import com.atsuishio.superbwarfare.client.animation.AnimationPlayType
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader.getAnimations
 import com.github.mcmodderanchor.simplebedrockmodel.v1.common.animation.BedrockAnimation
-import com.maydaymemory.mae.basic.DummyPose
+import com.maydaymemory.mae.basic.DummyPose.INSTANCE
 import com.maydaymemory.mae.basic.Keyframe
 import com.maydaymemory.mae.basic.Pose
 import com.maydaymemory.mae.control.runner.AnimationContext
@@ -61,6 +61,6 @@ open class BasicEntityContext<T : Entity>(val entity: T, location: ResourceLocat
     }
 
     fun getPose(): Pose {
-        return animationRunner?.evaluate() ?: DummyPose
+        return animationRunner?.evaluate() ?: DummyPose.INSTANCE
     }
 }

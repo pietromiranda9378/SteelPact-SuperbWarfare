@@ -2,12 +2,12 @@ package com.atsuishio.superbwarfare.init
 
 import com.atsuishio.superbwarfare.client.input.DroneKeyConflictContext
 import com.atsuishio.superbwarfare.client.input.FixedWingLandingGearKeyConflictContext
-import com.atsuishio.superbwarfare.client.input.FixedWingPilotKeyConflictContext
+import com.atsuishio.superbwarfare.client.input.FixedWingPilotKeyConflictContext.INSTANCE
 import com.atsuishio.superbwarfare.client.input.FixedWingWingSweepKeyConflictContext
 import com.atsuishio.superbwarfare.client.input.HelicopterPilotKeyConflictContext
-import com.atsuishio.superbwarfare.client.input.LandVehicleKeyConflictContext
-import com.atsuishio.superbwarfare.client.input.NonVehicleKeyConflictContext
-import com.atsuishio.superbwarfare.client.input.PlanePilotKeyConflictContext
+import com.atsuishio.superbwarfare.client.input.LandVehicleKeyConflictContext.INSTANCE
+import com.atsuishio.superbwarfare.client.input.NonVehicleKeyConflictContext.INSTANCE
+import com.atsuishio.superbwarfare.client.input.PlanePilotKeyConflictContext.INSTANCE
 import com.atsuishio.superbwarfare.client.input.VehicleControlBindings
 import com.atsuishio.superbwarfare.client.input.VehicleKeyConflictContext
 import com.atsuishio.superbwarfare.client.input.VehicleKeyMapping
@@ -33,7 +33,7 @@ object ModKeyMappings {
     val MOVE_FORWARD = registerVehicleKey(
         "move_forward",
         GLFW.GLFW_KEY_W,
-        context = LandVehicleKeyConflictContext,
+        context = LandVehicleKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.LAND_CATEGORY
     )
 
@@ -41,7 +41,7 @@ object ModKeyMappings {
     val MOVE_BACKWARD = registerVehicleKey(
         "move_backward",
         GLFW.GLFW_KEY_S,
-        context = LandVehicleKeyConflictContext,
+        context = LandVehicleKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.LAND_CATEGORY
     )
 
@@ -49,7 +49,7 @@ object ModKeyMappings {
     val MOVE_LEFT = registerVehicleKey(
         "move_left",
         GLFW.GLFW_KEY_A,
-        context = LandVehicleKeyConflictContext,
+        context = LandVehicleKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.LAND_CATEGORY
     )
 
@@ -57,7 +57,7 @@ object ModKeyMappings {
     val MOVE_RIGHT = registerVehicleKey(
         "move_right",
         GLFW.GLFW_KEY_D,
-        context = LandVehicleKeyConflictContext,
+        context = LandVehicleKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.LAND_CATEGORY
     )
 
@@ -68,7 +68,7 @@ object ModKeyMappings {
     val FLIGHT_RECENTER = registerVehicleKey(
         "flight_recenter",
         GLFW.GLFW_KEY_HOME,
-        context = FixedWingPilotKeyConflictContext,
+        context = FixedWingPilotKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.PLANE_CATEGORY
     )
 
@@ -76,7 +76,7 @@ object ModKeyMappings {
     val FLIGHT_THROTTLE_UP = registerVehicleKey(
         "flight_throttle_up",
         GLFW.GLFW_KEY_LEFT_SHIFT,
-        context = PlanePilotKeyConflictContext,
+        context = PlanePilotKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.PLANE_CATEGORY
     )
 
@@ -84,7 +84,7 @@ object ModKeyMappings {
     val FLIGHT_THROTTLE_DOWN = registerVehicleKey(
         "flight_throttle_down",
         GLFW.GLFW_KEY_LEFT_CONTROL,
-        context = PlanePilotKeyConflictContext,
+        context = PlanePilotKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.PLANE_CATEGORY
     )
 
@@ -113,7 +113,7 @@ object ModKeyMappings {
     val FIXED_WING_PITCH_DOWN = registerVehicleKey(
         "fixed_wing_pitch_down",
         GLFW.GLFW_KEY_W,
-        context = FixedWingPilotKeyConflictContext,
+        context = FixedWingPilotKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.PLANE_CATEGORY
     )
 
@@ -121,7 +121,7 @@ object ModKeyMappings {
     val FIXED_WING_PITCH_UP = registerVehicleKey(
         "fixed_wing_pitch_up",
         GLFW.GLFW_KEY_S,
-        context = FixedWingPilotKeyConflictContext,
+        context = FixedWingPilotKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.PLANE_CATEGORY
     )
 
@@ -129,7 +129,7 @@ object ModKeyMappings {
     val FIXED_WING_ROLL_LEFT = registerVehicleKey(
         "fixed_wing_roll_left",
         GLFW.GLFW_KEY_A,
-        context = FixedWingPilotKeyConflictContext,
+        context = FixedWingPilotKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.PLANE_CATEGORY
     )
 
@@ -137,7 +137,7 @@ object ModKeyMappings {
     val FIXED_WING_ROLL_RIGHT = registerVehicleKey(
         "fixed_wing_roll_right",
         GLFW.GLFW_KEY_D,
-        context = FixedWingPilotKeyConflictContext,
+        context = FixedWingPilotKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.PLANE_CATEGORY
     )
 
@@ -168,7 +168,7 @@ object ModKeyMappings {
     val FIXED_WING_AOA_LIMIT_OVERRIDE = registerVehicleKey(
         "fixed_wing_aoa_limit_override",
         GLFW.GLFW_KEY_Y,
-        context = FixedWingPilotKeyConflictContext,
+        context = FixedWingPilotKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.PLANE_CATEGORY
     )
 
@@ -316,7 +316,7 @@ object ModKeyMappings {
     val MOVE_SHIFT = registerVehicleKey(
         "move_shift",
         GLFW.GLFW_KEY_LEFT_SHIFT,
-        context = LandVehicleKeyConflictContext,
+        context = LandVehicleKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.LAND_CATEGORY
     )
 
@@ -324,18 +324,18 @@ object ModKeyMappings {
     val MOVE_CTRL = registerVehicleKey(
         "move_ctrl",
         GLFW.GLFW_KEY_LEFT_CONTROL,
-        context = LandVehicleKeyConflictContext,
+        context = LandVehicleKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.LAND_CATEGORY
     )
 
     @JvmField
-    val RELOAD = registerKey("reload", GLFW.GLFW_KEY_R, conflictContext = NonVehicleKeyConflictContext)
+    val RELOAD = registerKey("reload", GLFW.GLFW_KEY_R, conflictContext = NonVehicleKeyConflictContext.INSTANCE)
 
     @JvmField
     val VEHICLE_RELOAD = registerVehicleKey("vehicle_reload", GLFW.GLFW_KEY_R)
 
     @JvmField
-    val FIRE_MODE = registerKey("fire_mode", GLFW.GLFW_KEY_N, conflictContext = NonVehicleKeyConflictContext)
+    val FIRE_MODE = registerKey("fire_mode", GLFW.GLFW_KEY_N, conflictContext = NonVehicleKeyConflictContext.INSTANCE)
 
     @JvmField
     val VEHICLE_CYCLE_AMMO = registerVehicleKey("vehicle_cycle_ammo", GLFW.GLFW_KEY_N)
@@ -373,7 +373,7 @@ object ModKeyMappings {
     val CHANGE_AMMO_FORWARD = registerKey(
         "change_ammo_forward",
         GLFW.GLFW_KEY_LEFT,
-        conflictContext = NonVehicleKeyConflictContext
+        conflictContext = NonVehicleKeyConflictContext.INSTANCE
     )
 
     @JvmField
@@ -383,7 +383,7 @@ object ModKeyMappings {
     val CHANGE_AMMO_BACKWARD = registerKey(
         "change_ammo_backward",
         GLFW.GLFW_KEY_RIGHT,
-        conflictContext = NonVehicleKeyConflictContext
+        conflictContext = NonVehicleKeyConflictContext.INSTANCE
     )
 
     @JvmField
@@ -393,14 +393,14 @@ object ModKeyMappings {
     val CHANGE_FIRE_MODE_FORWARD = registerKey(
         "change_fire_mode_forward",
         GLFW.GLFW_KEY_UP,
-        conflictContext = NonVehicleKeyConflictContext
+        conflictContext = NonVehicleKeyConflictContext.INSTANCE
     )
 
     @JvmField
     val CHANGE_FIRE_MODE_BACKWARD = registerKey(
         "change_fire_mode_backward",
         GLFW.GLFW_KEY_DOWN,
-        conflictContext = NonVehicleKeyConflictContext
+        conflictContext = NonVehicleKeyConflictContext.INSTANCE
     )
 
     @JvmField
@@ -410,7 +410,7 @@ object ModKeyMappings {
     val FIRE = registerKey(
         "fire",
         GLFW.GLFW_MOUSE_BUTTON_LEFT,
-        conflictContext = NonVehicleKeyConflictContext,
+        conflictContext = NonVehicleKeyConflictContext.INSTANCE,
         type = InputConstants.Type.MOUSE
     )
 
@@ -425,7 +425,7 @@ object ModKeyMappings {
     val HOLD_ZOOM = registerKey(
         "hold_zoom",
         GLFW.GLFW_MOUSE_BUTTON_RIGHT,
-        conflictContext = NonVehicleKeyConflictContext,
+        conflictContext = NonVehicleKeyConflictContext.INSTANCE,
         type = InputConstants.Type.MOUSE
     )
 
@@ -440,7 +440,7 @@ object ModKeyMappings {
     val SWITCH_ZOOM = registerKey(
         "switch_zoom",
         GLFW.GLFW_KEY_UNKNOWN,
-        conflictContext = NonVehicleKeyConflictContext
+        conflictContext = NonVehicleKeyConflictContext.INSTANCE
     )
 
     @JvmField
@@ -483,7 +483,7 @@ object ModKeyMappings {
     val ACTIVE_THERMAL_IMAGING = registerKey(
         "active_thermal_imaging",
         GLFW.GLFW_KEY_K,
-        conflictContext = NonVehicleKeyConflictContext
+        conflictContext = NonVehicleKeyConflictContext.INSTANCE
     )
 
     @JvmField

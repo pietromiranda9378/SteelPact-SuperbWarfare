@@ -1,4 +1,3 @@
-@file:JvmName("MinecraftUtil")
 
 package com.atsuishio.superbwarfare.tools
 
@@ -31,127 +30,129 @@ import net.minecraftforge.registries.RegistryObject
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.contract
 
-@get:OnlyIn(Dist.CLIENT)
-val mc: Minecraft get() = Minecraft.getInstance()
+object MinecraftUtil {
+    @get:OnlyIn(Dist.CLIENT)
+    @JvmStatic val mc: Minecraft get() = Minecraft.getInstance()
 
-@get:OnlyIn(Dist.CLIENT)
-val localPlayer get() = mc.player
+    @get:OnlyIn(Dist.CLIENT)
+    @JvmStatic val localPlayer get() = mc.player
 
-@get:OnlyIn(Dist.CLIENT)
-val clientLevel get() = mc.level
+    @get:OnlyIn(Dist.CLIENT)
+    @JvmStatic val clientLevel get() = mc.level
 
-@get:OnlyIn(Dist.CLIENT)
-val font: Font get() = mc.font
+    @get:OnlyIn(Dist.CLIENT)
+    @JvmStatic val font: Font get() = mc.font
 
-@get:OnlyIn(Dist.CLIENT)
-val options: Options get() = mc.options
+    @get:OnlyIn(Dist.CLIENT)
+    @JvmStatic val options: Options get() = mc.options
 
-@get:OnlyIn(Dist.CLIENT)
-val notInGame: Boolean
-    get() {
-        if (mc.player == null) return true
-        if (mc.overlay != null) return true
-        if (mc.screen != null) return true
-        if (!mc.mouseHandler.isMouseGrabbed) return true
-        return !mc.isWindowActive
+    @get:OnlyIn(Dist.CLIENT)
+    @JvmStatic val notInGame: Boolean
+        get() {
+            if (mc.player == null) return true
+            if (mc.overlay != null) return true
+            if (mc.screen != null) return true
+            if (!mc.mouseHandler.isMouseGrabbed) return true
+            return !mc.isWindowActive
+        }
+
+    operator fun BlockPos.component1() = this.x
+    operator fun BlockPos.component2() = this.y
+    operator fun BlockPos.component3() = this.z
+
+    operator fun MutableComponent.plus(other: Component): MutableComponent = this.append(other)
+    operator fun MutableComponent.plus(other: String): MutableComponent = this.append(Component.literal(other))
+
+    @OptIn(ExperimentalContracts::class)
+    @JvmStatic fun Player?.isNullOrSpector(): Boolean {
+        contract {
+            returns(false) implies (this@isNullOrSpector != null)
+        }
+
+        return this == null || this.isSpectator
     }
 
-operator fun BlockPos.component1() = this.x
-operator fun BlockPos.component2() = this.y
-operator fun BlockPos.component3() = this.z
-
-operator fun MutableComponent.plus(other: Component): MutableComponent = this.append(other)
-operator fun MutableComponent.plus(other: String): MutableComponent = this.append(Component.literal(other))
-
-@OptIn(ExperimentalContracts::class)
-fun Player?.isNullOrSpector(): Boolean {
-    contract {
-        returns(false) implies (this@isNullOrSpector != null)
+    @JvmStatic fun Vec3?.toFormattedString(): String {
+        if (this == null) return "[ ---, ---, --- ]"
+        return "[ " + format0D(x) + ", " + format0D(y) + ", " + format0D(z) + " ]"
     }
 
-    return this == null || this.isSpectator
-}
+    @JvmStatic fun isSameItemStack(a: ItemStack, b: ItemStack) = a sameWith b
 
-fun Vec3?.toFormattedString(): String {
-    if (this == null) return "[ ---, ---, --- ]"
-    return "[ " + format0D(x) + ", " + format0D(y) + ", " + format0D(z) + " ]"
-}
+    // 为空tag添加特判后的比较，专治乱用getOrCreateTag（恼）
+    infix fun ItemStack.sameWith(that: ItemStack?): Boolean {
+        if (that == null) return false
+        if (this.tag == null && that.hasEmptyTag() || that.tag == null && this.hasEmptyTag()) {
+            val a = this.copy().apply { tag = null }
+            val b = that.copy().apply { tag = null }
 
-fun isSameItemStack(a: ItemStack, b: ItemStack) = a sameWith b
+            return ItemStack.isSameItemSameTags(a, b)
+        }
 
-// 为空tag添加特判后的比较，专治乱用getOrCreateTag（恼）
-infix fun ItemStack.sameWith(that: ItemStack?): Boolean {
-    if (that == null) return false
-    if (this.tag == null && that.hasEmptyTag() || that.tag == null && this.hasEmptyTag()) {
-        val a = this.copy().apply { tag = null }
-        val b = that.copy().apply { tag = null }
-
-        return ItemStack.isSameItemSameTags(a, b)
+        return ItemStack.isSameItemSameTags(this, that)
     }
 
-    return ItemStack.isSameItemSameTags(this, that)
-}
+    // 判断是否tag不为null且内容为空
+    private fun ItemStack.hasEmptyTag() = this.tag?.isEmpty ?: false
 
-// 判断是否tag不为null且内容为空
-private fun ItemStack.hasEmptyTag() = this.tag?.isEmpty ?: false
+    // Network
+    @JvmStatic fun Player.sendPacket(packet: Any) = sendPacketTo(this, packet)
 
-// Network
-fun Player.sendPacket(packet: Any) = sendPacketTo(this, packet)
-
-fun sendPacketTo(player: Player, packet: Any) {
-    if (player !is ServerPlayer) return
-    if (packet is Packet<*>) {
-        player.connection.send(packet)
-    } else {
-        NetworkTelemetry.recordSystemWork("dispatch.direct", recipients = 1)
-        NetworkRegistry.PACKET_HANDLER.send(PacketDistributor.PLAYER.with { player }, packet)
+    @JvmStatic fun sendPacketTo(player: Player, packet: Any) {
+        if (player !is ServerPlayer) return
+        if (packet is Packet<*>) {
+            player.connection.send(packet)
+        } else {
+            NetworkTelemetry.recordSystemWork("dispatch.direct", recipients = 1)
+            NetworkRegistry.PACKET_HANDLER.send(PacketDistributor.PLAYER.with { player }, packet)
+        }
     }
-}
 
-fun sendPacketTo(target: PacketDistributor.PacketTarget, packet: Any) {
-    NetworkTelemetry.recordSystemWork("dispatch.target")
-    NetworkRegistry.PACKET_HANDLER.send(target, packet)
-}
-
-fun sendPacketToAll(packet: Any) {
-    NetworkTelemetry.recordSystemWork("dispatch.all")
-    NetworkRegistry.PACKET_HANDLER.send(PacketDistributor.ALL.noArg(), packet)
-}
-
-fun sendPacketToServer(packet: Any) {
-    if (!ClientPacketBudget.admit(packet)) return
-    NetworkTelemetry.recordSystemWork("dispatch.to_server")
-    NetworkRegistry.PACKET_HANDLER.sendToServer(packet)
-}
-
-fun sendPacketToTrackingEntity(entity: Entity, packet: Any) {
-    NetworkTelemetry.recordSystemWork("dispatch.tracking")
-    if (RoundManager.sendToTracking(entity, packet)) return
-    if (NativeProjectileEvents.sendToTracking(entity, packet)) return
-    NetworkRegistry.PACKET_HANDLER.send(
-        PacketDistributor.TRACKING_ENTITY.with { entity },
-        packet
-    )
-}
-
-fun Entity.sendPacketToTrackingThis(packet: Any) {
-    sendPacketToTrackingEntity(this, packet)
-}
-
-fun <T : Event> postEvent(event: T) = MinecraftForge.EVENT_BUS.post(event)
-
-inline fun queueClientWorkIfDelayed(delay: Int, crossinline block: () -> Unit) {
-    if (delay > 0) {
-        queueClientWork(delay) { block() }
-    } else {
-        block()
+    @JvmStatic fun sendPacketTo(target: PacketDistributor.PacketTarget, packet: Any) {
+        NetworkTelemetry.recordSystemWork("dispatch.target")
+        NetworkRegistry.PACKET_HANDLER.send(target, packet)
     }
-}
 
-fun ItemStack.`is`(vararg itemsRegistry: RegistryObject<Item>): Boolean {
-    return itemsRegistry.any { `is`(it.get()) }
-}
+    @JvmStatic fun sendPacketToAll(packet: Any) {
+        NetworkTelemetry.recordSystemWork("dispatch.all")
+        NetworkRegistry.PACKET_HANDLER.send(PacketDistributor.ALL.noArg(), packet)
+    }
 
-fun ItemStack.`is`(vararg items: Item): Boolean {
-    return items.any { `is`(it) }
+    @JvmStatic fun sendPacketToServer(packet: Any) {
+        if (!ClientPacketBudget.admit(packet)) return
+        NetworkTelemetry.recordSystemWork("dispatch.to_server")
+        NetworkRegistry.PACKET_HANDLER.sendToServer(packet)
+    }
+
+    @JvmStatic fun sendPacketToTrackingEntity(entity: Entity, packet: Any) {
+        NetworkTelemetry.recordSystemWork("dispatch.tracking")
+        if (RoundManager.sendToTracking(entity, packet)) return
+        if (NativeProjectileEvents.sendToTracking(entity, packet)) return
+        NetworkRegistry.PACKET_HANDLER.send(
+            PacketDistributor.TRACKING_ENTITY.with { entity },
+            packet
+        )
+    }
+
+    @JvmStatic fun Entity.sendPacketToTrackingThis(packet: Any) {
+        sendPacketToTrackingEntity(this, packet)
+    }
+
+    @JvmStatic fun <T : Event> postEvent(event: T) = MinecraftForge.EVENT_BUS.post(event)
+
+    inline fun queueClientWorkIfDelayed(delay: Int, crossinline block: () -> Unit) {
+        if (delay > 0) {
+            queueClientWork(delay) { block() }
+        } else {
+            block()
+        }
+    }
+
+    @JvmStatic fun ItemStack.`is`(vararg itemsRegistry: RegistryObject<Item>): Boolean {
+        return itemsRegistry.any { `is`(it.get()) }
+    }
+
+    @JvmStatic fun ItemStack.`is`(vararg items: Item): Boolean {
+        return items.any { `is`(it) }
+    }
 }
