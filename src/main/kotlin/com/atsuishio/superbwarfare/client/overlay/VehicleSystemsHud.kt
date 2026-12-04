@@ -27,12 +27,12 @@ public object VehicleSystemsHud {
          if (s.getInfiniteAmmo()) {
             var7 = " / ∞"
          } else {
-            label32: {
+            run label32@{
                val var10001: Int = s.getReserveAmmo()
                if (var10001 != null) {
-                  var7 = " / ${var10001.intValue()}"
+                  var7 = " / ${var10001.toInt()}"
                   if (var7 != null) {
-                     break label32
+                     return@label32
                   }
                }
 
@@ -99,7 +99,7 @@ public object VehicleSystemsHud {
                }
 
                val var27: java.lang.Float = snapshot.getSecondaryHoldProgress()
-               label109:
+               label109@
                if (VehicleWeaponSelectionGesture.Companion.feedbackProgress(var27) != null && var27 != null) {
                   if (!system.getSecondary()) {
                      val label: java.lang.Iterable = snapshot.getSystems()
@@ -123,7 +123,7 @@ public object VehicleSystemsHud {
                      }
 
                      if (!var38 || !system.getPrimary()) {
-                        break label109
+                        break@label109
                      }
                   }
 
@@ -198,7 +198,7 @@ public object VehicleSystemsHud {
       var var10002: Int
       var var10003: Int
       var var10004: java.lang.String
-      label128: {
+      run label128@{
          font = Minecraft.getInstance().font
          width = Math.min(260, (int)(w.toDouble() * 0.45))
          x = w - width - 10
@@ -209,7 +209,7 @@ public object VehicleSystemsHud {
          var10003 = width
          var10004 = "THR"
          if (throttle != null) {
-            val it: Double = throttle.doubleValue()
+            val it: Double = throttle.toDouble()
             val var33: Boolean = !java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)
             var10000 = g
             var10001 = font
@@ -218,7 +218,7 @@ public object VehicleSystemsHud {
             var10004 = "THR"
             val var10005: java.lang.Double = if (var33) throttle else null
             if ((if (var33) throttle else null) != null) {
-               val var49: java.lang.String = "${(int)(var10005.doubleValue() * 100)} %"
+               val var49: java.lang.String = "${(int)(var10005.toDouble() * 100)} %"
                var10000 = g
                var10001 = font
                var10002 = x
@@ -226,7 +226,7 @@ public object VehicleSystemsHud {
                var10004 = "THR"
                var65 = var49
                if (var49 != null) {
-                  break label128
+                  return@label128
                }
             }
          }
@@ -234,7 +234,7 @@ public object VehicleSystemsHud {
          var65 = "—"
       }
 
-      label116: {
+      run label116@{
          aircraft$line$default(var10000, var10001, var10002, var10003, var10004, var65, "", top, 0, 256, null)
          var10000 = g
          var10001 = font
@@ -242,7 +242,7 @@ public object VehicleSystemsHud {
          var10003 = width
          var10004 = "SPD"
          if (speed != null) {
-            val var34: Double = speed.doubleValue()
+            val var34: Double = speed.toDouble()
             val var50: Boolean = !java.lang.Double.isInfinite(var34) && !java.lang.Double.isNaN(var34)
             var10000 = g
             var10001 = font
@@ -251,7 +251,7 @@ public object VehicleSystemsHud {
             var10004 = "SPD"
             val var66: java.lang.Double = if (var50) speed else null
             if ((if (var50) speed else null) != null) {
-               val var51: java.lang.String = FormatTool.format0D$default(var66.doubleValue(), null, 2, null)
+               val var51: java.lang.String = FormatTool.format0D$default(var66.toDouble(), null, 2, null)
                var10000 = g
                var10001 = font
                var10002 = x
@@ -259,7 +259,7 @@ public object VehicleSystemsHud {
                var10004 = "SPD"
                var65 = var51
                if (var51 != null) {
-                  break label116
+                  return@label116
                }
             }
          }
@@ -267,10 +267,10 @@ public object VehicleSystemsHud {
          var65 = "—"
       }
 
-      label98: {
+      run label98@{
          aircraft$line$default(var10000, var10001, var10002, var10003, var10004, var65, "km/h", top + 12, 0, 256, null)
          val var36: java.lang.Double = v.getResolvedChassisWorldY(Minecraft.getInstance().getFrameTime())
-         val var38: Double = var36.doubleValue()
+         val var38: Double = var36.toDouble()
          val var52: Boolean = !java.lang.Double.isInfinite(var38) && !java.lang.Double.isNaN(var38)
          var10000 = g
          var10001 = font
@@ -279,7 +279,7 @@ public object VehicleSystemsHud {
          var10004 = "ALT"
          val var68: java.lang.Double = if (var52) var36 else null
          if ((if (var52) var36 else null) != null) {
-            val var53: java.lang.String = FormatTool.format0D$default(var68.doubleValue(), null, 2, null)
+            val var53: java.lang.String = FormatTool.format0D$default(var68.toDouble(), null, 2, null)
             var10000 = g
             var10001 = font
             var10002 = x
@@ -287,7 +287,7 @@ public object VehicleSystemsHud {
             var10004 = "ALT"
             var65 = var53
             if (var53 != null) {
-               break label98
+               return@label98
             }
          }
 
@@ -298,7 +298,7 @@ public object VehicleSystemsHud {
       val var56: FixedWingSweepProfile = v.fixedWingSweepProfile()
       if (var56 != null) {
          val var43: java.lang.Double = v.wingSweep.toDouble()(Minecraft.getInstance().getFrameTime())
-         val var45: Double = var43.doubleValue()
+         val var45: Double = var43.toDouble()
          val swept: java.lang.Double = if (!java.lang.Double.isInfinite(var45) && !java.lang.Double.isNaN(var45)) var43 else null
          val sweep: Double = if (swept != null) RangesKt.coerceIn(swept, 0.0, 1.0) else 0.0
          val var46: Boolean = v.isWingSweepSwept()

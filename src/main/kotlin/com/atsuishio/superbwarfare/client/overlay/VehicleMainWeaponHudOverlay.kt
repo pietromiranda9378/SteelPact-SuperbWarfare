@@ -268,7 +268,7 @@ public object VehicleMainWeaponHudOverlay : CommonOverlay("vehicle_main_weapon_h
                               && !seekInfo.getOnlyLockBlock()) {
                               var var41: Vec3
                               var var42: Boolean
-                              label164: {
+                              run label164@{
                                  var41 = VectorToolKt.worldToScreen(var39)
                                  var42 = ClientEventHandler.lockOnVehicle && var35 != null && var38.getId() == var35.getId()
                                  val var48: Int = var38.getId()
@@ -279,7 +279,7 @@ public object VehicleMainWeaponHudOverlay : CommonOverlay("vehicle_main_weapon_h
                                  if (var10001 != null) {
                                     if (var48 == var10001) {
                                        var49 = true
-                                       break label164
+                                       return@label164
                                     }
                                  }
 

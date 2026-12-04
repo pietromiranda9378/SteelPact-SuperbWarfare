@@ -32,7 +32,7 @@ import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.phys.Vec3
 
-public open class BasicProjectileRenderer<T extends Entity & BasicGeoProjectileEntity>(manager: Context) : EntityRenderer(manager) {
+public open class BasicProjectileRenderer<T>(manager: Context) : EntityRenderer<T>(manager) where T : Entity, T : BasicGeoProjectileEntity {
    private final val visualHost: ProjectileVisualRenderHost
    private final val diagnosticSamples: WeakHashMap<Entity, Double>
    private final val textures: IdentityHashMap<EntityType<*>, ResourceLocation>

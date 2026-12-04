@@ -138,7 +138,7 @@ public object ClientRamWarning {
    }
 
    private fun helperClasspath(root: Path): Path {
-      label83: {
+      run label83@{
          val path: Path = root.resolve("helper-classes")
          val type: java.lang.Iterable = CollectionsKt.listOf(new Class[]{RamRestartHelper.class, RamRestartPlan.class, JavaRestartArguments.class})
          val `destination$iv$iv`: java.util.Collection = ArrayList()

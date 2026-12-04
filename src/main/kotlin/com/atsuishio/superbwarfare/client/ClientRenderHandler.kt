@@ -251,7 +251,7 @@ public object ClientRenderHandler {
                      return var43
                   }
 
-                  label56: {
+                  run label56@{
                      val world: Entity = projectile.level().getEntity(entry.getAircraftEntityId())
                      val aircraft: VehicleEntity = world as? VehicleEntity
                      if ((world as? VehicleEntity) != null) {
@@ -263,7 +263,7 @@ public object ClientRenderHandler {
                            if (var15 != null) {
                               val var18: Vec3 = Vec3(var15.x, var15.y, var15.z)
                               var39 = if (it.isFinite(var18)) var18 else null
-                              break label56
+                              return@label56
                            }
                         }
                      }

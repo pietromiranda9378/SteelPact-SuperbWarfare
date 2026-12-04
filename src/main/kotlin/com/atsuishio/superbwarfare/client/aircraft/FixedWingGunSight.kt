@@ -59,7 +59,7 @@ public object FixedWingGunSight {
       val world: Vec3 = (if (Result.isFailure-impl(it)) null else it) as Vec3
       var var25: Vec3
       if (world != null) {
-         label69: {
+         run label69@{
             var var21: Double = world.x
             if (!java.lang.Double.isInfinite(world.x) && !java.lang.Double.isNaN(var21)) {
                var21 = world.y
@@ -67,7 +67,7 @@ public object FixedWingGunSight {
                   var21 = world.z
                   if (!java.lang.Double.isInfinite(world.z) && !java.lang.Double.isNaN(var21)) {
                      var24 = true
-                     break label69
+                     return@label69
                   }
                }
             }
@@ -108,7 +108,7 @@ public object FixedWingGunSight {
 
       var snapshot: NominalShotSnapshot
       var var39: Vec3
-      label154: {
+      run label154@{
          val traceDirection: NominalShotSnapshot = (if (Result.isFailure-impl(it)) null else it) as NominalShotSnapshot
          snapshot = if (traceDirection != null) INSTANCE.centerSymmetricWingPod(vehicle, partialTick, traceDirection) else null
          if (snapshot != null) {
@@ -116,7 +116,7 @@ public object FixedWingGunSight {
             if (var21 != null) {
                it = var21.getDirection()
                if (it != null) {
-                  label144: {
+                  run label144@{
                      var var15: Double = it.x
                      if (!java.lang.Double.isInfinite(it.x) && !java.lang.Double.isNaN(var15)) {
                         var15 = it.y
@@ -124,7 +124,7 @@ public object FixedWingGunSight {
                            var15 = it.z
                            if (!java.lang.Double.isInfinite(it.z) && !java.lang.Double.isNaN(var15) && it.lengthSqr() > 1.0E-12) {
                               var38 = true
-                              break label144
+                              return@label144
                            }
                         }
                      }
@@ -137,7 +137,7 @@ public object FixedWingGunSight {
                      val world: Vec3 = var26.normalize()
                      if (world != null) {
                         var39 = world
-                        break label154
+                        return@label154
                      }
                   }
                }
@@ -163,7 +163,7 @@ public object FixedWingGunSight {
 
       val var28: Vec3 = (if (Result.isFailure-impl(var30)) null else var30) as Vec3
       if (var28 != null) {
-         label115: {
+         run label115@{
             var itxx: Double = var28.x
             if (!java.lang.Double.isInfinite(var28.x) && !java.lang.Double.isNaN(itxx)) {
                itxx = var28.y
@@ -171,7 +171,7 @@ public object FixedWingGunSight {
                   itxx = var28.z
                   if (!java.lang.Double.isInfinite(var28.z) && !java.lang.Double.isNaN(itxx)) {
                      var41 = true
-                     break label115
+                     return@label115
                   }
                }
             }
@@ -206,7 +206,7 @@ public object FixedWingGunSight {
          if (!(transformName == "Vehicle") && !(transformName == "Default")) {
             return snapshot
          } else {
-            label130: {
+            run label130@{
                val positions: ArrayList = shootPos.getPositions()
                if (positions.size() >= 2) {
                   var hull: java.util.Iterator = positions.iterator()
@@ -234,7 +234,7 @@ public object FixedWingGunSight {
 
                      if (localDir > 0.05) {
                         var43 = true
-                        break label130
+                        return@label130
                      }
                   }
                }

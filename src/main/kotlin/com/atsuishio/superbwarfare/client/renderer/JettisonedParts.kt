@@ -145,7 +145,7 @@ public object JettisonedParts {
       if (event.getStage() == Stage.AFTER_ENTITIES && !parts.isEmpty()) {
          val mc: Minecraft = Minecraft.getInstance()
          if (mc.level != null) {
-            label56: {
+            run label56@{
                val level: ClientLevel = mc.level
                val camera: Vec3 = event.getCamera().getPosition()
                val buffers: BufferSource = mc.renderBuffers().bufferSource()

@@ -82,12 +82,12 @@ internal class FixedWingGroundContactService(vehicle: VehicleEntity) {
             && this.previousPosition != null
             && this.previousPosition.distanceToSqr(this.vehicle.position()) < 1.0E-10
          if (this.vehicle.onGround()) {
-            label74: {
+            run label74@{
                if (var31) {
                   val var22: Double = this.previousGearMinimum
                   if (!java.lang.Double.isInfinite(this.previousGearMinimum) && !java.lang.Double.isNaN(var22)) {
                      var32 = this.previousGearMinimum - var15
-                     break label74
+                     return@label74
                   }
                }
 
@@ -161,7 +161,7 @@ internal class FixedWingGroundContactService(vehicle: VehicleEntity) {
             }
 
             var clearance: FixedWingWorldContactProbe.Result
-            label127: {
+            run label127@{
                val candidate: Vec3 = Vec3(nativeResolved.x, Math.max(nativeResolved.y, var19), nativeResolved.z)
                if (candidate.y > 1.0E-7 && candidate.y > nativeResolved.y + 1.0E-7) {
                   val admitted: Vec3 = Vec3(0.0, candidate.y, 0.0)
@@ -169,16 +169,16 @@ internal class FixedWingGroundContactService(vehicle: VehicleEntity) {
                   val var10002: Vec3 = Vec3.ZERO
                   clearance = FixedWingWorldContactProbe.sample$default(var20, admitted, var10002, null, null, null, 28, null)
                   if (!clearance.getComplete()) {
-                     break label127
+                     return@label127
                   }
 
-                  label93: {
+                  run label93@{
                      val var21: FixedWingContactSweep.Contact = clearance.getContact()
                      if (var21 != null) {
                         val var22: Vec3 = var21.getNormal()
                         if (var22 != null) {
                            var23 = var22.dot(admitted) < -1.0E-8
-                           break label93
+                           return@label93
                         }
                      }
 
@@ -186,7 +186,7 @@ internal class FixedWingGroundContactService(vehicle: VehicleEntity) {
                   }
 
                   if (var23) {
-                     break label127
+                     return@label127
                   }
                }
 
@@ -349,12 +349,12 @@ internal class FixedWingGroundContactService(vehicle: VehicleEntity) {
             val var70: Double = if (var57 != null) Math.max(0.0, -incomingVelocity.dot(var57.getNormal())) * 20.0 else 0.0
             val var71: Double = RangesKt.coerceAtMost(Math.max(var69, var70 * var70), var66)
             if (!java.lang.Double.isInfinite(var66) && !java.lang.Double.isNaN(var66) && !java.lang.Double.isInfinite(var71) && !java.lang.Double.isNaN(var71)) {
-               label269: {
+               run label269@{
                   if ((!this.vehicle.hasFixedWingLandingGear() || this.vehicle.getSynchedGearRot() <= 0.15F) && Math.abs(this.vehicle.getRoll()) <= 10.0F) {
                      val var72: Float = this.vehicle.getXRot()
                      if (-20.0F <= var72 && var72 <= 10.0F) {
                         var87 = true
-                        break label269
+                        return@label269
                      }
                   }
 

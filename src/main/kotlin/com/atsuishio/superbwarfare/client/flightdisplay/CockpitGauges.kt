@@ -70,7 +70,7 @@ public object CockpitGauges {
    }
 
    public fun resetResources() {
-      label17: {
+      run label17@{
          dials.clear()
          val old: RenderTarget = atlas
          atlas = null
@@ -226,12 +226,12 @@ public object CockpitGauges {
                staticRequested = true
             } else {
                var var24: Boolean
-               label76: {
+               run label76@{
                   if (liveVehicleId == vehicle.getId()) {
                      val var23: LocalPlayer = Minecraft.getInstance().player
                      if ((if (var23 != null) var23.getVehicle() else null) === vehicle) {
                         var24 = true
-                        break label76
+                        return@label76
                      }
                   }
 
@@ -396,7 +396,7 @@ public object CockpitGauges {
    }
 
    private fun paint(target: RenderTarget, clear: Boolean, body: (GuiGraphics) -> Unit) {
-      label31: {
+      run label31@{
          val mc: Minecraft = Minecraft.getInstance()
          RenderSystem.assertOnRenderThread()
          RenderSystem.backupProjectionMatrix()
@@ -470,7 +470,7 @@ public object CockpitGauges {
          }
       }
 
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
@@ -492,7 +492,7 @@ public object CockpitGauges {
          RenderSystem.disableScissor()
       }
 
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
@@ -595,7 +595,7 @@ public object CockpitGauges {
          private fun vec(a: DoubleArray?): Vector3f? {
             if (a != null) {
                var var18: Boolean
-               label47: {
+               run label47@{
                   if (a.length == 3) {
                      val `$this$all$iv`: DoubleArray = a
                      var var8: Int = 0
@@ -617,7 +617,7 @@ public object CockpitGauges {
 
                      if (var18) {
                         var18 = true
-                        break label47
+                        return@label47
                      }
                   }
 

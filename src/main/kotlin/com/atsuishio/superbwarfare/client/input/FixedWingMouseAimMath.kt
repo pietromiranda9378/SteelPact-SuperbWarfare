@@ -196,7 +196,7 @@ public object FixedWingMouseAimMath {
    }
 
    public fun project(x: Double, y: Double, z: Double, modelView: Matrix4fc, projection: Matrix4fc, width: Int, height: Int): com.atsuishio.superbwarfare.client.input.FixedWingMouseAimMath.Marker? {
-      label13:
+      label13@
       if (width >= 32 && height >= 32) {
          val var10000: FixedWingMouseAimMath.Projection = this.projectDirection(x, y, z, modelView, projection)
          return if (var10000 == null)
@@ -249,7 +249,7 @@ public object FixedWingMouseAimMath {
             return null
          } else {
             val var15: java.lang.Double = aim - var10000
-            val it: Double = var15.doubleValue()
+            val it: Double = var15.toDouble()
             var10000 = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) var15 else null
             return if (var10000 != null) RangesKt.coerceIn(var10000, -1.0, 1.0).toFloat() else null
          }

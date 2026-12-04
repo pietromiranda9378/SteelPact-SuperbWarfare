@@ -70,11 +70,11 @@ internal object AircraftEntityCollisionService {
                if (aircraft is java.util.Collection && (aircraft as java.util.Collection).isEmpty()) {
                   var52 = false
                } else {
-                  label116: {
+                  run label116@{
                      for (Object element$iv : $this$any$iv) {
                         if ((var46 as Pair).getFirst() === otherx) {
                            var52 = true
-                           break label116
+                           return@label116
                         }
                      }
 

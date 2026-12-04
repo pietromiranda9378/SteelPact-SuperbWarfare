@@ -16,7 +16,7 @@ internal object GroundDrivePhases {
       consumePower.invoke()
       val steering: Any = prepareSteering.invoke()
       commitSteering.invoke(steering)
-      commitDrive.invoke(finishDrive.invoke(steering, (sampleLongitudinal.invoke() as java.lang.Number).doubleValue()))
+      commitDrive.invoke(finishDrive.invoke(steering, (sampleLongitudinal.invoke() as java.lang.Number).toDouble()))
       applyThrust.invoke()
    }
 }

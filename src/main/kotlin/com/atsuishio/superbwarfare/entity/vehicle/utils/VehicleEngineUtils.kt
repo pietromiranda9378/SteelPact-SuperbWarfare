@@ -656,7 +656,7 @@ public object VehicleEngineUtils {
                   3
                if (`$this$aircraftEngine`.forwardInputDown()) {
                   `$this$aircraftEngine`.setPower(
-                     Mth.clamp.toFloat()((double)(`$this$aircraftEngine`.getPower() + 0.006F * powerAdd), -0.1, (var28 as java.lang.Number).doubleValue())
+                     Mth.clamp.toFloat()((double)(`$this$aircraftEngine`.getPower() + 0.006F * powerAdd), -0.1, (var28 as java.lang.Number).toDouble())
                   )
                }
 

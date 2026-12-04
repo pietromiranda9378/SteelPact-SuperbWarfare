@@ -68,7 +68,7 @@ import org.joml.Vector4d
 public open class TurretWreckEntity(type: EntityType<TurretWreckEntity>, level: Level) : Entity(type, level) {
    public open var quaternionX: Float
       public open get() {
-         return EntityUtilKt.<java.lang.Number>getValue(QUATERNION_X, this, $$delegatedProperties[0]).floatValue()
+         return EntityUtilKt.<java.lang.Number>getValue(QUATERNION_X, this, $$delegatedProperties[0]).toFloat()
       }
 
       public open set(<set-?>) {
@@ -78,7 +78,7 @@ public open class TurretWreckEntity(type: EntityType<TurretWreckEntity>, level: 
 
    public open var quaternionY: Float
       public open get() {
-         return EntityUtilKt.<java.lang.Number>getValue(QUATERNION_Y, this, $$delegatedProperties[1]).floatValue()
+         return EntityUtilKt.<java.lang.Number>getValue(QUATERNION_Y, this, $$delegatedProperties[1]).toFloat()
       }
 
       public open set(<set-?>) {
@@ -88,7 +88,7 @@ public open class TurretWreckEntity(type: EntityType<TurretWreckEntity>, level: 
 
    public open var quaternionZ: Float
       public open get() {
-         return EntityUtilKt.<java.lang.Number>getValue(QUATERNION_Z, this, $$delegatedProperties[2]).floatValue()
+         return EntityUtilKt.<java.lang.Number>getValue(QUATERNION_Z, this, $$delegatedProperties[2]).toFloat()
       }
 
       public open set(<set-?>) {
@@ -98,7 +98,7 @@ public open class TurretWreckEntity(type: EntityType<TurretWreckEntity>, level: 
 
    public open var quaternionW: Float
       public open get() {
-         return EntityUtilKt.<java.lang.Number>getValue(QUATERNION_W, this, $$delegatedProperties[3]).floatValue()
+         return EntityUtilKt.<java.lang.Number>getValue(QUATERNION_W, this, $$delegatedProperties[3]).toFloat()
       }
 
       public open set(<set-?>) {
@@ -118,7 +118,7 @@ public open class TurretWreckEntity(type: EntityType<TurretWreckEntity>, level: 
 
    public open var health: Float
       public open get() {
-         return EntityUtilKt.<java.lang.Number>getValue(HEALTH, this, $$delegatedProperties[5]).floatValue()
+         return EntityUtilKt.<java.lang.Number>getValue(HEALTH, this, $$delegatedProperties[5]).toFloat()
       }
 
       public open set(<set-?>) {
@@ -238,7 +238,7 @@ public open class TurretWreckEntity(type: EntityType<TurretWreckEntity>, level: 
 
    public open fun hurt(source: DamageSource, amount: Float): Boolean {
       val amountx: Float = DAMAGE_MODIFIER.compute(source, amount)
-      this.entityData.set(HEALTH, (this.entityData.get(HEALTH) as java.lang.Number).floatValue() - amountx)
+      this.entityData.set(HEALTH, (this.entityData.get(HEALTH) as java.lang.Number).toFloat() - amountx)
       if (this.level() is ServerLevel) {
          val var10000: Level = this.level()
          val serverLevel: ServerLevel = var10000 as ServerLevel
@@ -281,16 +281,16 @@ public open class TurretWreckEntity(type: EntityType<TurretWreckEntity>, level: 
 
    protected open fun addAdditionalSaveData(compound: CompoundTag) {
       var var10002: Any = this.entityData.get(QUATERNION_X)
-      compound.putFloat("Qx", (var10002 as java.lang.Number).floatValue())
+      compound.putFloat("Qx", (var10002 as java.lang.Number).toFloat())
       var10002 = this.entityData.get(QUATERNION_Y)
-      compound.putFloat("Qy", (var10002 as java.lang.Number).floatValue())
+      compound.putFloat("Qy", (var10002 as java.lang.Number).toFloat())
       var10002 = this.entityData.get(QUATERNION_Z)
-      compound.putFloat("Qz", (var10002 as java.lang.Number).floatValue())
+      compound.putFloat("Qz", (var10002 as java.lang.Number).toFloat())
       var10002 = this.entityData.get(QUATERNION_W)
-      compound.putFloat("Qw", (var10002 as java.lang.Number).floatValue())
+      compound.putFloat("Qw", (var10002 as java.lang.Number).toFloat())
       compound.putString("VehicleName", this.entityData.get(VEHICLE_NAME) as java.lang.String)
       var10002 = this.entityData.get(HEALTH)
-      compound.putFloat("Health", (var10002 as java.lang.Number).floatValue())
+      compound.putFloat("Health", (var10002 as java.lang.Number).toFloat())
       compound.putString("WreckVisualId", this.entityData.get(WRECK_VISUAL_ID) as java.lang.String)
       compound.putString("CrushPolicyId", this.entityData.get(CRUSH_POLICY_ID) as java.lang.String)
    }
@@ -404,7 +404,7 @@ public open class TurretWreckEntity(type: EntityType<TurretWreckEntity>, level: 
                         if (type === WreckageLootData.Pool.Type.DEFAULT) {
                            val var35: Double = entry.getChance()
                            val var10001: Any = VehicleConfig.TURRET_WRECKAGE_LOOT_RATE.get()
-                           var36 = var35 * (var10001 as java.lang.Number).doubleValue()
+                           var36 = var35 * (var10001 as java.lang.Number).toDouble()
                         } else {
                            var36 = entry.getChance()
                         }
@@ -574,7 +574,7 @@ public open class TurretWreckEntity(type: EntityType<TurretWreckEntity>, level: 
          for (Object element$iv$iv : var19) {
             var var29: Boolean
             val entity: Entity = f as Entity
-            label80:
+            label80@
             if ((f as Entity).isAlive()) {
                val var10000: ResourceLocation = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType())
                if (entity !is VehicleEntity
@@ -585,7 +585,7 @@ public open class TurretWreckEntity(type: EntityType<TurretWreckEntity>, level: 
                   val var28: Any = VehicleConfig.COLLISION_ENTITY_WHITELIST.get()
                   if (!CollectionsKt.contains(var28 as java.lang.Iterable, var10000.toString())) {
                      var29 = false
-                     break label80
+                     break@label80
                   }
                }
 

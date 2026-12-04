@@ -128,65 +128,65 @@ public object PlaneNoseHud {
          var var4: java.util.Collection
          var var37: java.lang.String
          var var10000: java.lang.String
-         label89: {
+         run label89@{
             lines = ArrayList(7)
             var4 = lines
             var10000 = "THR"
             val var10001: java.lang.Double = state.getThrottle()
             if (var10001 != null) {
-               var37 = HelicopterWtHud.INSTANCE.readout$superbwarfare(vehicle, "throttle", var10001.doubleValue() * 100.0, " %")
+               var37 = HelicopterWtHud.INSTANCE.readout$superbwarfare(vehicle, "throttle", var10001.toDouble() * 100.0, " %")
                var10000 = "THR"
                if (var37 != null) {
-                  break label89
+                  return@label89
                }
             }
 
             var37 = this.missing(vehicle, "throttle")
          }
 
-         label84: {
+         run label84@{
             var4.add(TuplesKt.to(var10000, var37))
             lines.add(TuplesKt.to("SPD", HelicopterWtHud.INSTANCE.readout$superbwarfare(vehicle, "speed", state.getSpeedKmh(), " km/h")))
             var4 = lines
             var10000 = "M"
             val var38: java.lang.Double = state.getMach()
             if (var38 != null) {
-               var37 = INSTANCE.mach(vehicle, var38.doubleValue())
+               var37 = INSTANCE.mach(vehicle, var38.toDouble())
                var10000 = "M"
                if (var37 != null) {
-                  break label84
+                  return@label84
                }
             }
 
             var37 = this.missing(vehicle, "Mach")
          }
 
-         label79: {
+         run label79@{
             var4.add(TuplesKt.to(var10000, var37))
             var4 = lines
             var10000 = "G"
             val var40: java.lang.Double = state.getLiftG()
             if (var40 != null) {
-               var37 = INSTANCE.decimal(vehicle, "G", var40.doubleValue())
+               var37 = INSTANCE.decimal(vehicle, "G", var40.toDouble())
                var10000 = "G"
                if (var37 != null) {
-                  break label79
+                  return@label79
                }
             }
 
             var37 = this.missing(vehicle, "G")
          }
 
-         label74: {
+         run label74@{
             var4.add(TuplesKt.to(var10000, var37))
             var4 = lines
             var10000 = "AOA"
             val var42: java.lang.Double = state.getAngleOfAttack()
             if (var42 != null) {
-               var37 = "${INSTANCE.decimal(vehicle, "angle of attack", var42.doubleValue())} deg"
+               var37 = "${INSTANCE.decimal(vehicle, "angle of attack", var42.toDouble())} deg"
                var10000 = "AOA"
                if (var37 != null) {
-                  break label74
+                  return@label74
                }
             }
 
@@ -196,21 +196,21 @@ public object PlaneNoseHud {
          var4.add(TuplesKt.to(var10000, var37))
          val var33: java.lang.Double = state.getGear()
          if (var33 != null) {
-            val sweep: Double = var33.doubleValue()
+            val sweep: Double = var33.toDouble()
             lines.add(TuplesKt.to("GEAR", if (sweep > 0.99) "DOWN" else (if (sweep < 0.01) "UP" else "MOVING")))
          }
 
          val var34: java.lang.Double = state.getWingSweep()
          if (var34 != null) {
             var status: java.lang.String
-            label58: {
-               val var17: Double = var34.doubleValue()
+            run label58@{
+               val var17: Double = var34.toDouble()
                status = if (var17 >= 0.99 && state.getWingSweepSwept()) "SWEPT" else (if (var17 <= 0.01 && !state.getWingSweepSwept()) "EXT" else "MOVING")
                val var35: java.lang.Double = state.getWingSweepDegrees()
                if (var35 != null) {
-                  var10000 = "${Math.rint.toInt()(var35.doubleValue())}°"
+                  var10000 = "${Math.rint.toInt()(var35.toDouble())}°"
                   if (var10000 != null) {
-                     break label58
+                     return@label58
                   }
                }
 

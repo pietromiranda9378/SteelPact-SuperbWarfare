@@ -24,7 +24,7 @@ internal object AircraftStorePerformanceText {
       val var21: AircraftStorePerformanceText.Line
       if (var10002 != null) {
          val var9: AircraftStorePerformanceText.Line = AircraftStorePerformanceText.Line(
-            "Top speed", "Mach ${INSTANCE.number(var10002.doubleValue())}", true, "tips.superbwarfare.aircraft_store.top_speed_mach"
+            "Top speed", "Mach ${INSTANCE.number(var10002.toDouble())}", true, "tips.superbwarfare.aircraft_store.top_speed_mach"
          )
          var10000 = var2
          var10001 = 3
@@ -42,7 +42,7 @@ internal object AircraftStorePerformanceText {
       val var24: AircraftStorePerformanceText.Line
       if (var10003 != null) {
          val var10: AircraftStorePerformanceText.Line = AircraftStorePerformanceText.Line(
-            "Max load", "${INSTANCE.number(var10003.doubleValue())} G", true, "tips.superbwarfare.aircraft_store.max_load"
+            "Max load", "${INSTANCE.number(var10003.toDouble())} G", true, "tips.superbwarfare.aircraft_store.max_load"
          )
          var19 = var2
          var22 = 0
@@ -58,7 +58,7 @@ internal object AircraftStorePerformanceText {
       val var26: AircraftStorePerformanceText.Line
       if (var10003 != null) {
          val var17: AircraftStorePerformanceText.Line = AircraftStorePerformanceText.Line(
-            "Motor burn", "${INSTANCE.number(var10003.doubleValue())} s", true, "tips.superbwarfare.aircraft_store.motor_burn"
+            "Motor burn", "${INSTANCE.number(var10003.toDouble())} s", true, "tips.superbwarfare.aircraft_store.motor_burn"
          )
          var20 = var2
          var23 = 1
@@ -75,7 +75,7 @@ internal object AircraftStorePerformanceText {
       val var10000: java.lang.Double = figure.getValue()
       val var7: AircraftStorePerformanceText.Line
       if (var10000 != null) {
-         var7 = AircraftStorePerformanceText.Line(label, format.invoke(var10000.doubleValue()) as java.lang.String, true, null, 8, null)
+         var7 = AircraftStorePerformanceText.Line(label, format.invoke(var10000.toDouble()) as java.lang.String, true, null, 8, null)
       } else {
          var7 = new AircraftStorePerformanceText.Line
          var var10003: java.lang.String = figure.getReason()

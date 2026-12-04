@@ -20,18 +20,18 @@ internal object RocketLaunchCloud {
             val var10002: Boolean = var6 >= 15
             val var10003: Vec3 = previousStep.getPosition()
                .add(
-                  (gaussian.invoke() as java.lang.Number).doubleValue() * 0.8,
-                  (gaussian.invoke() as java.lang.Number).doubleValue() * 0.8,
-                  (gaussian.invoke() as java.lang.Number).doubleValue() * 0.8
+                  (gaussian.invoke() as java.lang.Number).toDouble() * 0.8,
+                  (gaussian.invoke() as java.lang.Number).toDouble() * 0.8,
+                  (gaussian.invoke() as java.lang.Number).toDouble() * 0.8
                )
             var5.add(
                RocketLaunchCloud.Particle(
                   var10002,
                   var10003,
                   Vec3(
-                     (gaussian.invoke() as java.lang.Number).doubleValue() * 0.01,
-                     (gaussian.invoke() as java.lang.Number).doubleValue() * 0.01,
-                     (gaussian.invoke() as java.lang.Number).doubleValue() * 0.01
+                     (gaussian.invoke() as java.lang.Number).toDouble() * 0.01,
+                     (gaussian.invoke() as java.lang.Number).toDouble() * 0.01,
+                     (gaussian.invoke() as java.lang.Number).toDouble() * 0.01
                   )
                )
             )

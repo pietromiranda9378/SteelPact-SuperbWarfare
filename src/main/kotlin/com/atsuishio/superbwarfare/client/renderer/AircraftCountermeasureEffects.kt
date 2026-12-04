@@ -163,7 +163,7 @@ public object AircraftCountermeasureEffects {
                if (var16 != null) {
                   var curChaffSeq: Int
                   var chaffStrength: Float
-                  label54: {
+                  run label54@{
                      curChaffSeq = var16
                      val var17: Int = StringsKt.toIntOrNull(cur.get(4) as java.lang.String)
                      chaffStrength = RangesKt.coerceIn((var17 ?: 4).toInt(), 1, 12) / 12.0F
@@ -171,19 +171,19 @@ public object AircraftCountermeasureEffects {
                         val var18: java.lang.String = CollectionsKt.getOrNull(var14, 0) as java.lang.String
                         if (var18 != null) {
                            var19 = StringsKt.toIntOrNull(var18)
-                           break label54
+                           return@label54
                         }
                      }
 
                      var19 = null
                   }
 
-                  label49: {
+                  run label49@{
                      if (var14 != null) {
                         val var20: java.lang.String = CollectionsKt.getOrNull(var14, 1) as java.lang.String
                         if (var20 != null) {
                            var21 = StringsKt.toIntOrNull(var20)
-                           break label49
+                           return@label49
                         }
                      }
 

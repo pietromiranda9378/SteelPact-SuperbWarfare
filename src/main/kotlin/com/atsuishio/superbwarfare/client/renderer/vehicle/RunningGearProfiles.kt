@@ -96,7 +96,7 @@ public object RunningGearProfiles {
             throw IllegalArgumentException("TRACKED profiles require TrackRender and WHEELED profiles must omit it".toString())
          }
 
-         label82: {
+         run label82@{
             val var33: RunningGearResource.SteeringRig = raw.getSteering()
             if (var33 != null) {
                if (var16 != RunningGearKind.WHEELED) {
@@ -105,7 +105,7 @@ public object RunningGearProfiles {
 
                var34 = INSTANCE.validateSteering(var33, var18, var21)
                if (var34 != null) {
-                  break label82
+                  return@label82
                }
             }
 
@@ -129,12 +129,12 @@ public object RunningGearProfiles {
 
    private fun validateSteering(raw: SteeringRig, leftWheels: List<String>, rightWheels: List<String>): List<WheelSteeringProfile> {
       var var51: Boolean
-      label138: {
+      run label138@{
          val var10000: Int = raw.getSchema()
          if (var10000 != null) {
             if (var10000 == 1) {
                var51 = true
-               break label138
+               return@label138
             }
          }
 
@@ -183,7 +183,7 @@ public object RunningGearProfiles {
                      throw IllegalArgumentException("MaxAngleDegrees is required".toString())
                   }
 
-                  val maximum: Float = var53.floatValue()
+                  val maximum: Float = var53.toFloat()
                   if (java.lang.Float.isInfinite(maximum) || java.lang.Float.isNaN(maximum) || !(maximum > 0.0F) || !(maximum <= 90.0F)) {
                      throw IllegalArgumentException("MaxAngleDegrees must be finite and in (0,90]".toString())
                   }
@@ -193,7 +193,7 @@ public object RunningGearProfiles {
                      throw IllegalArgumentException("Sign is required".toString())
                   }
 
-                  val sign: Int = var54.intValue()
+                  val sign: Int = var54.toInt()
                   if (sign != -1 && sign != 1) {
                      throw IllegalArgumentException("Sign must be -1 or 1".toString())
                   }
@@ -810,7 +810,7 @@ public object RunningGearProfiles {
                for (Entry var4 : var10000.entrySet()) {
                   var name: java.lang.String
                   var it: java.lang.Float
-                  label84: {
+                  run label84@{
                      name = var4.getKey() as java.lang.String
                      it = var4.getValue() as java.lang.Float
                      this.requireName(name, "TrackRender.Auto.Radii bone")
@@ -818,7 +818,7 @@ public object RunningGearProfiles {
                         val var7: Float = it
                         if (!java.lang.Float.isInfinite(var7) && !java.lang.Float.isNaN(var7) && it > 0.0F && it <= 256.0F) {
                            var40 = true
-                           break label84
+                           return@label84
                         }
                      }
 
@@ -837,7 +837,7 @@ public object RunningGearProfiles {
                var var10002: Float
                var var10003: java.util.Map
                var var10004: java.util.List
-               label70: {
+               run label70@{
                   var25 = raw.getOrder()
                   var41 = raw.isEnabled()
                   var10001 = raw.getOffsetX()
@@ -849,7 +849,7 @@ public object RunningGearProfiles {
                      val var13: java.util.List = var42.validateNames(var44, "TrackRender.Auto.Order.Left")
                      var10004 = var13
                      if (var13 != null) {
-                        break label70
+                        return@label70
                      }
                   }
 
@@ -857,14 +857,14 @@ public object RunningGearProfiles {
                }
 
                var var10005: java.util.List
-               label65: {
+               run label65@{
                   if (var25 != null) {
                      val var43: RunningGearProfiles = INSTANCE
                      val var45: Array<java.lang.String> = var25.getRight()
                      val var14: java.util.List = var43.validateNames(var45, "TrackRender.Auto.Order.Right")
                      var10005 = var14
                      if (var14 != null) {
-                        break label65
+                        return@label65
                      }
                   }
 
@@ -888,14 +888,14 @@ public object RunningGearProfiles {
       }
 
       if (var46 != null) {
-         label141: {
-            label140: {
+         run label141@{
+            run label140@{
                switch (var46.hashCode()) {
                   case 76:
                      if (!var46.equals("L")) {
                         throw IllegalArgumentException("invalid TrackRender side $sideName")
                      }
-                     break label140
+                     return@label140
                   case 82:
                      if (!var46.equals("R")) {
                         throw IllegalArgumentException("invalid TrackRender side $sideName")
@@ -905,7 +905,7 @@ public object RunningGearProfiles {
                      if (!var46.equals("LEFT")) {
                         throw IllegalArgumentException("invalid TrackRender side $sideName")
                      }
-                     break label140
+                     return@label140
                   case 77974012:
                      if (!var46.equals("RIGHT")) {
                         throw IllegalArgumentException("invalid TrackRender side $sideName")
@@ -916,7 +916,7 @@ public object RunningGearProfiles {
                }
 
                var47 = RunningGearSide.RIGHT
-               break label141
+               return@label141
             }
 
             var47 = RunningGearSide.LEFT
@@ -925,7 +925,7 @@ public object RunningGearProfiles {
          if (raw.getDirection() != -1 && raw.getDirection() != 1) {
             throw IllegalArgumentException(("TrackRender side ${raw.getSide()} Direction must be -1 or 1").toString())
          } else {
-            label116: {
+            run label116@{
                this.validateBounds(raw, "TrackRender side ${raw.getSide()}")
                var var32: Float = raw.getXCenter()
                if (!java.lang.Float.isInfinite(var32) && !java.lang.Float.isNaN(var32)) {
@@ -934,7 +934,7 @@ public object RunningGearProfiles {
                      var32 = raw.getYTop()
                      if (!java.lang.Float.isInfinite(var32) && !java.lang.Float.isNaN(var32)) {
                         var48 = true
-                        break label116
+                        return@label116
                      }
                   }
                }
@@ -1010,14 +1010,14 @@ public object RunningGearProfiles {
          throw IllegalArgumentException(("$name YCenter must be finite").toString())
       } else {
          var var10000: Boolean
-         label38: {
+         run label38@{
             this.requireFinitePositive(raw.getRadius(), "$name Radius")
             var3 = raw.getZRear()
             if (!java.lang.Float.isInfinite(var3) && !java.lang.Float.isNaN(var3)) {
                var3 = raw.getZFront()
                if (!java.lang.Float.isInfinite(var3) && !java.lang.Float.isNaN(var3) && raw.getZFront() > raw.getZRear()) {
                   var10000 = true
-                  break label38
+                  return@label38
                }
             }
 
@@ -1034,13 +1034,13 @@ public object RunningGearProfiles {
 
    private fun validatePath(raw: TrackPath, namePrefix: String = "TrackRender.Path"): TrackPathProfile {
       var var10000: Boolean
-      label64: {
+      run label64@{
          var var3: Float = raw.getSourceYMin()
          if (!java.lang.Float.isInfinite(var3) && !java.lang.Float.isNaN(var3)) {
             var3 = raw.getSourceYMax()
             if (!java.lang.Float.isInfinite(var3) && !java.lang.Float.isNaN(var3) && raw.getSourceYMax() > raw.getSourceYMin()) {
                var10000 = true
-               break label64
+               return@label64
             }
          }
 
@@ -1050,13 +1050,13 @@ public object RunningGearProfiles {
       if (!var10000) {
          throw IllegalArgumentException(("$namePrefix source Y range is invalid").toString())
       } else {
-         label47: {
+         run label47@{
             var var6: Float = raw.getSourceZMin()
             if (!java.lang.Float.isInfinite(var6) && !java.lang.Float.isNaN(var6)) {
                var6 = raw.getSourceZMax()
                if (!java.lang.Float.isInfinite(var6) && !java.lang.Float.isNaN(var6) && raw.getSourceZMax() > raw.getSourceZMin()) {
                   var10000 = true
-                  break label47
+                  return@label47
                }
             }
 

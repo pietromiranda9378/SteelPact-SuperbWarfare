@@ -58,12 +58,12 @@ public object GroundVehicleStatusHud {
       val labels: ArrayList = ArrayList()
       if (hull != null) {
          var var76: java.util.List
-         label204: {
+         run label204@{
             val var10000: VehicleModuleHudLayoutProvider = v as? VehicleModuleHudLayoutProvider
             if ((v as? VehicleModuleHudLayoutProvider) != null) {
                var76 = var10000.vehicleModuleHudLayout(partial)
                if (var76 != null) {
-                  break label204
+                  return@label204
                }
             }
 
@@ -94,8 +94,8 @@ public object GroundVehicleStatusHud {
             val placed: VehicleModuleHudDamage = VehicleModuleHudDamage.Companion.from(var51.getHealth())
             VehicleModuleFootprints.INSTANCE.draw(g, var51, hull, placed.getFill(), placed.getOutline(), placed.getDestroyed())
             val var58: Pair = VehicleModuleFootprints.INSTANCE.centre(var51, hull)
-            val var61: Double = (var58.component1() as java.lang.Number).doubleValue()
-            val var68: Double = (var58.component2() as java.lang.Number).doubleValue()
+            val var61: Double = (var58.component1() as java.lang.Number).toDouble()
+            val var68: Double = (var58.component2() as java.lang.Number).toDouble()
             labels.add(Triple(VehicleModuleFootprints.INSTANCE.label(var51), var61, var68))
             if (capture) {
                EliteDiagnostics.record(
@@ -205,8 +205,8 @@ public object GroundVehicleStatusHud {
             var80 = (java.util.Iterator)var60.next()
             val var63: Triple = var80 as Triple
             val var67: java.lang.String = (var80 as Triple).component1() as java.lang.String
-            val xx: Double = ((var80 as Triple).component2() as java.lang.Number).doubleValue()
-            val yxx: Double = (var63.component3() as java.lang.Number).doubleValue()
+            val xx: Double = ((var80 as Triple).component2() as java.lang.Number).toDouble()
+            val yxx: Double = (var63.component3() as java.lang.Number).toDouble()
             val rx: Float = (xx * c - yxx * var46).toFloat()
             val ry: Float = (xx * var46 + yxx * c).toFloat()
             val w: Float = font.width(var67) * var53

@@ -110,7 +110,7 @@ internal object AirlinerFailures {
       val var12: java.util.Iterator = picks.iterator()
 
       while (var12.hasNext()) {
-         switch (((java.lang.Number)var12.next()).intValue()) {
+         switch (((java.lang.Number)var12.next()).toInt()) {
             case 0:
                this.hydraulics(side, now)
                break

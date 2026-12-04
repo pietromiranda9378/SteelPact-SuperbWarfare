@@ -164,12 +164,12 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
          var24.mainSupportPitch = null
          return snapshot.terrainInfos$superbwarfare()
       } else {
-         label58: {
+         run label58@{
             this.wheels = AircraftWheelGeometry.INSTANCE.sample(this.definition, this.vehicle.getVehicleTransform(1.0F))
             val `$this$map$iv`: Int = this.vehicle.tickCount - 1
             if (this.previousTick != null) {
                if (this.previousTick == `$this$map$iv`) {
-                  break label58
+                  return@label58
                }
             }
 
@@ -243,11 +243,11 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
          if (plan is java.util.Collection && (plan as java.util.Collection).isEmpty()) {
             var10000 = false
          } else {
-            label294: {
+            run label294@{
                for (Object element$iv : $this$any$iv) {
                   if (!((speeds as AircraftTerrainBox).getBone() == "hull")) {
                      var10000 = true
-                     break label294
+                     return@label294
                   }
                }
 
@@ -350,7 +350,7 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
             `destination$iv$ivxx`.put(var97.getFirst(), var97.getSecond())
          }
 
-         label179: {
+         run label179@{
             this.previousPoints = `destination$iv$ivxx`
             this.previousTick = this.vehicle.tickCount
             this.supported = motion.getComplete() && var50.getComplete() && !var50.getRows().isEmpty()
@@ -360,11 +360,11 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
                if (var61 is java.util.Collection && (var61 as java.util.Collection).isEmpty()) {
                   var10000 = false
                } else {
-                  label298: {
+                  run label298@{
                      for (Object element$ivx : var61) {
                         if ((`element$ivx` as AircraftWheelSupportKernel.Contact).getWheel().getGroup() === AircraftWheelContactGroup.MAIN) {
                            var10000 = true
-                           break label298
+                           return@label298
                         }
                      }
 
@@ -375,7 +375,7 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
                var107 = this
                if (var10000) {
                   var113 = this.vehicle.getXRot()
-                  break label179
+                  return@label179
                }
             }
 

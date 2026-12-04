@@ -109,12 +109,12 @@ internal class DisplayPalette(id: String,
       @JvmOverloads
       public fun of(style: String?, airlinerDefaultColorCrt: Boolean = false): DisplayPalette {
          var var4: java.lang.String
-         label43: {
+         run label43@{
             if (style != null) {
                var4 = StringsKt.trim(style).toString()
                if (var4 != null) {
                   var4 = var4.toUpperCase(Locale.ROOT)
-                  break label43
+                  return@label43
                }
             }
 

@@ -173,62 +173,62 @@ internal object StoresDisplayPainter {
          if (!var52.getLoaded()) {
             iv.outline(var54 - 7.0F, yy - 7.0F, var54 + 7.0F, yy + 7.0F, 2.0F, color)
          } else {
-            label136: {
-               label135: {
-                  label134: {
+            run label136@{
+               run label135@{
+                  run label134@{
                      val t: java.lang.String = var52.getCategory()
                      if (t != null) {
                         switch (t.hashCode()) {
                            case -1150626692:
                               if (t.equals("COMMAND_GUIDED")) {
-                                 break label135
+                                 return@label135
                               }
                               break
                            case -912900581:
                               if (t.equals("AIR_TO_AIR")) {
-                                 break label135
+                                 return@label135
                               }
                               break
                            case -682735377:
                               if (t.equals("GUN_TURRET")) {
-                                 break label134
+                                 return@label134
                               }
                               break
                            case -308208906:
                               if (t.equals("AIR_TO_GROUND")) {
-                                 break label135
+                                 return@label135
                               }
                               break
                            case 327883716:
                               if (t.equals("ANTI_RADIATION")) {
-                                 break label135
+                                 return@label135
                               }
                               break
                            case 626485945:
                               if (t.equals("MISSILE_LAUNCHER")) {
-                                 break label135
+                                 return@label135
                               }
                               break
                            case 714151482:
                               if (t.equals("ROCKET_POD")) {
-                                 break label134
+                                 return@label134
                               }
                               break
                            case 1096673926:
                               if (t.equals("GUN_POD")) {
-                                 break label134
+                                 return@label134
                               }
                               break
                            case 1407399287:
                               if (t.equals("TARGETING_POD")) {
                                  iv.rect(var54 - 4.0F, yy - 6.0F, var54 + 4.0F, yy + 13.0F, color)
                                  iv.disc(var54, yy - 9.0F, 6.0F, 0.0F, color, 16)
-                                 break label136
+                                 return@label136
                               }
                               break
                            case 1996486869:
                               if (t.equals("CRUISE")) {
-                                 break label135
+                                 return@label135
                               }
                            default:
                         }
@@ -236,11 +236,11 @@ internal object StoresDisplayPainter {
 
                      iv.disc(var54, yy - 1.0F, 7.5F, 0.0F, color, 20)
                      iv.poly(new float[]{var54 - 3.0F, yy + 5.0F, var54 + 3.0F, yy + 5.0F, var54 + 6.0F, yy + 13.0F, var54 - 6.0F, yy + 13.0F}, color)
-                     break label136
+                     return@label136
                   }
 
                   iv.rect(var54 - 6.0F, yy - 12.0F, var54 + 6.0F, yy + 12.0F, color)
-                  break label136
+                  return@label136
                }
 
                iv.rect(var54 - 3.0F, yy - 12.0F, var54 + 3.0F, yy + 13.0F, color)
@@ -357,26 +357,26 @@ internal object StoresDisplayPainter {
       }
 
       if (s.getFlares() != null || s.getChaff() != null) {
-         label85: {
+         run label85@{
             val var33: Int = s.getFlares()
             if (var33 != null) {
-               val var28: Int = var33.intValue()
+               val var28: Int = var33.toInt()
                var34 = if (var28 >= 255) "∞" else java.lang.String.valueOf(var28)
                if (var34 != null) {
-                  break label85
+                  return@label85
                }
             }
 
             var34 = "--"
          }
 
-         label79: {
+         run label79@{
             val var35: Int = s.getChaff()
             if (var35 != null) {
-               val var30: Int = var35.intValue()
+               val var30: Int = var35.toInt()
                var36 = if (var30 >= 255) "∞" else java.lang.String.valueOf(var30)
                if (var36 != null) {
-                  break label79
+                  return@label79
                }
             }
 

@@ -14,7 +14,7 @@ internal object AircraftDesignationHud {
 
    public fun geometry(guiScale: Double): com.atsuishio.superbwarfare.client.aircraft.AircraftDesignationHud.Geometry {
       val var6: java.lang.Double = guiScale
-      val it: Double = var6.doubleValue()
+      val it: Double = var6.toDouble()
       val var10000: java.lang.Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it) && it >= 1.0) var6 else null
       val scale: Double = var10000 ?: 1.0
       val frame: Int = RangesKt.coerceAtLeast((scale / 2.0).toInt(), 1)

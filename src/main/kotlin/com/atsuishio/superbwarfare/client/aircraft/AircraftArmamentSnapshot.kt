@@ -380,7 +380,7 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
 
             val placement: AircraftStoreAttachment.Placement = `item$iv$iv` as AircraftStoreAttachment.Placement
             val var18: Int = (`item$iv$iv` as AircraftStoreAttachment.Placement).getPosition()
-            val it: Int = var18.intValue()
+            val it: Int = var18.toInt()
             val var23: Boolean = 0 <= it && it < offsets.size()
             `destination$iv$iv`.add(
                placement.translated(offsets.get(if ((if (var23) var18 else null) != null) if (var23) var18 else null else var14 % offsets.size()) as Vec3)
@@ -410,7 +410,7 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
 
             val placement: AircraftStoreAttachment.Placement = `item$iv$iv` as AircraftStoreAttachment.Placement
             val var18: Int = (`item$iv$iv` as AircraftStoreAttachment.Placement).getPosition()
-            val it: Int = var18.intValue()
+            val it: Int = var18.toInt()
             val var23: Boolean = 0 <= it && it < offsets.size()
             `destination$iv$iv`.add(
                placement.translated(offsets.get(if ((if (var23) var18 else null) != null) if (var23) var18 else null else var14 % offsets.size()) as Vec3)
@@ -435,12 +435,12 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
 
    public fun rackAdapters(mount: AircraftMountView, speed: Double): List<AdapterPlacement> {
       var var16: java.util.List
-      label24: {
+      run label24@{
          val var10000: AircraftStoreAttachment.Layout = this.getRackLayout().get(mount.getId())
          if (var10000 != null) {
             var16 = var10000.getAdapters()
             if (var16 != null) {
-               break label24
+               return@label24
             }
          }
 
@@ -468,12 +468,12 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
 
    public fun rackAdaptersAtSweep(mount: AircraftMountView, fraction: Double): List<AdapterPlacement> {
       var var16: java.util.List
-      label24: {
+      run label24@{
          val var10000: AircraftStoreAttachment.Layout = this.getRackLayout().get(mount.getId())
          if (var10000 != null) {
             var16 = var10000.getAdapters()
             if (var16 != null) {
-               break label24
+               return@label24
             }
          }
 
@@ -955,7 +955,7 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
                         throw IllegalArgumentException("Failed requirement.".toString())
                      } else {
                         var var649: AircraftHelmetSight.Sight
-                        label801: {
+                        run label801@{
                            AircraftHelmetSight.INSTANCE.validateSight(it)
                            val var183: JsonElement = it.get("HelmetSight")
                            if (var183 != null) {
@@ -965,7 +965,7 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
                                  if (pairs != null) {
                                     val var10002: java.lang.String = pairs.get("Name").getAsString()
                                     var649 = AircraftHelmetSight.Sight(var10002, pairs.get("MaxOffBoresightDegrees").getAsDouble())
-                                    break label801
+                                    return@label801
                                  }
                               }
                            }
@@ -1207,7 +1207,7 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
                                  != var190.size() + var191.size()) {
                                  throw IllegalArgumentException("Failed requirement.".toString())
                               } else {
-                                 label890: {
+                                 run label890@{
                                     val var202: JsonElement = var181.get("Pod")
                                     if (var202 != null) {
                                        val var208: JsonElement = if (!var202.isJsonNull()) var202 else null
@@ -1236,7 +1236,7 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
                                                 mountx,
                                                 if (mountx == null) 0 else AircraftArmamentSnapshot.Companion.integer(var217, "MountPosition", 0, 1)
                                              )
-                                             break label890
+                                             return@label890
                                           }
                                        }
                                     }
@@ -1265,13 +1265,13 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
                                           break
                                        }
 
-                                       label944: {
+                                       run label944@{
                                           val var661: AircraftPairView = var649 as AircraftPairView
                                           if (var649 as AircraftPairView != null) {
                                              val var662: java.util.List = var661.getPositions()
                                              if (var662 != null) {
                                                 var666 = var662.size()
-                                                break label944
+                                                return@label944
                                              }
                                           }
 
@@ -1382,7 +1382,7 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
                                        var var404: java.lang.String
                                        var394 = AircraftArmamentSnapshot.Companion.optionalResource(var379, "AmmoItem")
                                        var404 = AircraftLoadoutCost.ammoId(var379)
-                                       label758:
+                                       label758@
                                        if (var393 == "AIR_TO_AIR") {
                                           val var417: JsonObject = var379.getAsJsonObject("Guidance")
                                           if (var417 != null) {
@@ -1391,7 +1391,7 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
                                                 val var475: JsonElement = if (!var439.isJsonNull()) var439 else null
                                                 if (var475 != null) {
                                                    var670 = var475.getAsDouble()
-                                                   break label758
+                                                   break@label758
                                                 }
                                              }
                                           }
@@ -1425,7 +1425,7 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
                                        var var736: Boolean
                                        var var745: Int
                                        var var750: Vec3
-                                       label742: {
+                                       run label742@{
                                           var736 = SetsKt.setOf(new java.lang.String[]{"AIR_TO_AIR", "AIR_TO_GROUND", "ANTI_RADIATION"}).contains(var393)
                                              && var379.has("Guidance")
                                           var741 = AircraftArmamentSnapshot.Companion.number(var379, "MassKg", 0.0, 0.0, 50000.0)
@@ -1435,7 +1435,7 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
                                              val `$i$f$associateTo`: Vec3 = AircraftArmamentSnapshot.Companion.vector(var749, 8.0)
                                              var750 = `$i$f$associateTo`
                                              if (`$i$f$associateTo` != null) {
-                                                break label742
+                                                return@label742
                                              }
                                           }
 
@@ -1459,7 +1459,7 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
 
                                        var var763: java.lang.String
                                        var var10017: Double
-                                       label735: {
+                                       run label735@{
                                           var10017 = AircraftArmamentSnapshot.Companion.number(var379, "RackMassKg", 0.0, 0.0, 2000.0)
                                           val var10018: JsonElement = var379.get("ModelForward")
                                           if (var10018 != null) {
@@ -1471,7 +1471,7 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
 
                                                 var763 = var763
                                                 if (var763 != null) {
-                                                   break label735
+                                                   return@label735
                                                 }
                                              }
                                           }
@@ -1480,13 +1480,13 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
                                        }
 
                                        var var765: Vec3
-                                       label727: {
+                                       run label727@{
                                           val var10019: JsonElement = var379.get("MountAnchor")
                                           if (var10019 != null) {
                                              val var68: Vec3 = AircraftArmamentSnapshot.Companion.vector(var10019, 8.0)
                                              var765 = var68
                                              if (var68 != null) {
-                                                break label727
+                                                return@label727
                                              }
                                           }
 
@@ -1597,12 +1597,12 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
                                        for (java.lang.String idx : mountx.getAllowed()) {
                                           val var280: AircraftStoreView = var222.get(idx) as AircraftStoreView
                                           if (var280 != null && var280.getNativePayloadModel()) {
-                                             label707: {
+                                             run label707@{
                                                 if (mountx.getPositions().size() == 1) {
                                                    val var281: java.util.List = mountx.getNativeWeaponIds().get(idx)
                                                    if (var281 != null && var281.size() == 1 && !mountx.getGroups().containsKey(idx)) {
                                                       var673 = true
-                                                      break label707
+                                                      return@label707
                                                    }
                                                 }
 
@@ -1762,12 +1762,12 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
                                                 `destination$iv$ivxxxxxx`.put(var414.getFirst(), var414.getSecond())
                                              }
 
-                                             label651: {
+                                             run label651@{
                                                 if (json.get("Message") != null) {
                                                    val var349: java.lang.String = AircraftArmamentSnapshot.Companion.string(json, "Message", 512, true)
                                                    var682 = var349
                                                    if (var349 != null) {
-                                                      break label651
+                                                      return@label651
                                                    }
                                                 }
 
@@ -1779,7 +1779,7 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
                                                 throw IllegalArgumentException("MessageError is required when Message is non-blank".toString())
                                              } else {
                                                 var var360: Boolean
-                                                label637: {
+                                                run label637@{
                                                    var350 = var339 && this.boolean(json, "MessageError", false)
                                                    var360 = this.boolean(json, "AmmoExempt", false)
                                                    val var376: JsonElement = json.get("Paid")
@@ -1836,7 +1836,7 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
                                                          val var400: java.util.Map = Collections.unmodifiableMap(`destination$iv$ivxxxxxxx`)
                                                          var685 = var400
                                                          if (var400 != null) {
-                                                            break label637
+                                                            return@label637
                                                          }
                                                       }
                                                    }
@@ -1844,7 +1844,7 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
                                                    var685 = MapsKt.emptyMap()
                                                 }
 
-                                                label614: {
+                                                run label614@{
                                                    val var383: JsonElement = json.get("PresetCosts")
                                                    if (var383 != null) {
                                                       val var401: JsonElement = if (!var383.isJsonNull()) var383 else null
@@ -1896,7 +1896,7 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
                                                          val var408: java.util.Map = Collections.unmodifiableMap(`destination$iv$ivxxxxxxx`)
                                                          var688 = var408
                                                          if (var408 != null) {
-                                                            break label614
+                                                            return@label614
                                                          }
                                                       }
                                                    }
@@ -1907,7 +1907,7 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
                                                 var var706: Long
                                                 var var710: AircraftDefinitionView
                                                 var var721: java.util.Map
-                                                label595: {
+                                                run label595@{
                                                    var689 = var177
                                                    var699 = e
                                                    var706 = raw
@@ -1938,7 +1938,7 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
                                                          var721 = var231
                                                          var725 = var384
                                                          var729 = var632
-                                                         break label595
+                                                         return@label595
                                                       }
                                                    }
 
@@ -1948,7 +1948,7 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
                                                 var var734: Boolean
                                                 var var738: java.lang.String
                                                 var var747: java.lang.String
-                                                label584: {
+                                                run label584@{
                                                    var734 = this.boolean(json, "PodActive", false) && var657 != null
                                                    var738 = var682
                                                    val var387: java.util.Map = Collections.unmodifiableMap(`destination$iv$ivxxxxx`)
@@ -1959,7 +1959,7 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
                                                       var743 = var387
                                                       var747 = var91
                                                       if (var91 != null) {
-                                                         break label584
+                                                         return@label584
                                                       }
                                                    }
 
@@ -2012,13 +2012,13 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
             }
          } catch (var176: RuntimeException) {
             var var10000: java.lang.String
-            label579: {
+            run label579@{
                val revision: java.lang.String = var176.getMessage()
                if (revision != null) {
                   val var6: java.lang.String = if (!StringsKt.isBlank(revision)) revision else null
                   var10000 = var6
                   if (var6 != null) {
-                     break label579
+                     return@label579
                   }
                }
 
@@ -2062,7 +2062,7 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
                if (!SetsKt.setOf(new java.lang.String[]{"NO_TARGET", "ACQUIRING", "READY", "UNAVAILABLE"}).contains(target)) {
                   throw IllegalArgumentException("Failed requirement.".toString())
                } else {
-                  label163: {
+                  run label163@{
                      var10000 = json.get("TargetUUID")
                      var41 = if (var10000 != null && (if (!var10000.isJsonNull()) var10000 else null) != null)
                         UUID.fromString(string$default(AircraftArmamentSnapshot.Companion, json, "TargetUUID", 36, false, 8, null))
@@ -2073,7 +2073,7 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
                         var10000 = if (!var10000.isJsonNull()) var10000 else null
                         if (var10000 != null) {
                            var44 = AircraftArmamentSnapshot.Companion.vector(var10000, 3.0E7)
-                           break label163
+                           return@label163
                         }
                      }
 
@@ -2170,12 +2170,12 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
          val result: LinkedHashMap = LinkedHashMap()
          var var10000: JsonElement = mount.get("WeaponId")
          if (var10000 != null) {
-            label134: {
+            run label134@{
                if (var10000.isJsonPrimitive() && var10000.getAsJsonPrimitive().isString()) {
                   val fallback: Int = var10000.getAsString().length()
                   if (1 <= fallback && fallback < 129) {
                      var46 = true
-                     break label134
+                     return@label134
                   }
                }
 
@@ -2226,7 +2226,7 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
 
                for (Object item$iv$iv : $this$map$iv) {
                   var it: JsonElement
-                  label107: {
+                  run label107@{
                      it = `item$iv$iv` as JsonElement
                      if ((`item$iv$iv` as JsonElement).isJsonPrimitive() && (`item$iv$iv` as JsonElement).getAsJsonPrimitive().isString()) {
                         val `$this$none$iv`: Int = it.getAsString().length()
@@ -2251,7 +2251,7 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
 
                            if (var51) {
                               var52 = true
-                              break label107
+                              return@label107
                            }
                         }
                      }
@@ -2456,21 +2456,21 @@ public data class AircraftArmamentSnapshot(vehicle: UUID,
             throw IllegalArgumentException("Failed requirement.".toString())
          } else {
             var var6: java.lang.String
-            label36: {
-               label35: {
+            run label36@{
+               run label35@{
                   var6 = var10000.getAsString()
                   if (var6.length() <= cap) {
                      if (empty) {
-                        break label35
+                        return@label35
                      }
 
                      if (!StringsKt.isBlank(var6)) {
-                        break label35
+                        return@label35
                      }
                   }
 
                   var11 = false
-                  break label36
+                  return@label36
                }
 
                var11 = true

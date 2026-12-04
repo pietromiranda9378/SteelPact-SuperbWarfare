@@ -266,7 +266,7 @@ public object DistantVehicleAudio {
             val nearFade: Double = RangesKt.coerceIn((distance - 64.toDouble()) / 96.toDouble(), 0.0, 1.0)
             val rangeFade: Double = RangesKt.coerceIn(1.toDouble() - distance / (double)(if (this.jet) 1600 else 512), 0.0, 1.0)
             this.volume = if (this.authoredRange != null)
-               (float)(SpatialAudioPlayer.gainAt(distance, this.authoredRange.floatValue().toDouble()) * 0.85)
+               (float)(SpatialAudioPlayer.gainAt(distance, this.authoredRange.toFloat().toDouble()) * 0.85)
                else
                (float)(
                   (if (this.jet) 0.24 else 0.16) * nearFade * rangeFade * rangeFade

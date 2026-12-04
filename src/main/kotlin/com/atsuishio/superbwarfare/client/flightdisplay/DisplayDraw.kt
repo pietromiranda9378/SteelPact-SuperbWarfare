@@ -81,7 +81,7 @@ internal object DisplayDraw {
       val dx: Float = x1 - x0
       val dy: Float = y1 - y0
       val ny: java.lang.Float = Math.sqrt.toFloat()((double)(dx * dx + (y1 - y0) * (y1 - y0)))
-      val it: Float = ny.floatValue()
+      val it: Float = ny.toFloat()
       val var10000: java.lang.Float = if (it > 1.0E-4F) ny else null
       if ((if (it > 1.0E-4F) ny else null) != null) {
          val len: Float = var10000
@@ -266,7 +266,7 @@ internal object DisplayDraw {
          val dx: Float = x1 - x0
          val dy: Float = y1 - y0
          val ny: java.lang.Float = Math.sqrt.toFloat()((double)(dx * dx + (y1 - y0) * (y1 - y0)))
-         val it: Float = ny.floatValue()
+         val it: Float = ny.toFloat()
          val var10000: java.lang.Float = if (it > 1.0E-4F) ny else null
          if ((if (it > 1.0E-4F) ny else null) != null) {
             val len: Float = var10000

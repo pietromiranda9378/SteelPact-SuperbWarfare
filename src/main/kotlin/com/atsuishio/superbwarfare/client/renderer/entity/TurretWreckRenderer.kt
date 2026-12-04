@@ -151,7 +151,7 @@ public class TurretWreckRenderer(renderManager: Context) : EntityRenderer(render
    @JvmStatic
    fun `renderWreck$lambda$0`(`$wreckEntity`: TurretWreckEntity, it: GeoBone): Unit {
       it.setRotX(-`$wreckEntity`.xRotO * (Math.PI / 180.0).toFloat())
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
@@ -162,7 +162,7 @@ public class TurretWreckRenderer(renderManager: Context) : EntityRenderer(render
    @JvmStatic
    fun `renderWreck$lambda$2`(it: GeoBone): Unit {
       it.setRotX(0.0F)
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
@@ -173,7 +173,7 @@ public class TurretWreckRenderer(renderManager: Context) : EntityRenderer(render
    @JvmStatic
    fun `renderWreck$lambda$4`(it: GeoBone): Unit {
       it.setRotY(0.0F)
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic

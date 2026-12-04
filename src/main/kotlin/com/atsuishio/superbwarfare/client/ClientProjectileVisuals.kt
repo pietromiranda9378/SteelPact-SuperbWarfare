@@ -309,6 +309,6 @@ public object ClientProjectileVisuals {
    @JvmStatic
    fun `tick$lambda$2`(`$level`: ClientLevel, id: UUID, from: Vec3, to: Vec3, ticks: Int, fast: Boolean): Unit {
       ClientProjectileTerrainImpacts.INSTANCE.visualStep$superbwarfare(`$level`, id, from, to, ticks, fast)
-      return Unit.INSTANCE
+      return Unit
    }
 }

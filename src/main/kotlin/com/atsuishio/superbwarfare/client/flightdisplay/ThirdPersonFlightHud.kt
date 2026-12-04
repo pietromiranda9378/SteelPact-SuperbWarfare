@@ -65,7 +65,7 @@ public object ThirdPersonFlightHud {
                         vehicle.getAircraftThreatLevel() > 0, (vehicle.getIncomingMissileWarning() and 1) != 0
                      )
                      val frame: java.lang.Double = mc.getWindow().getGuiScale()
-                     val clipTop: Double = frame.doubleValue()
+                     val clipTop: Double = frame.toDouble()
                      val var41: java.lang.Double = if (!java.lang.Double.isInfinite(clipTop) && !java.lang.Double.isNaN(clipTop) && clipTop > 0.0)
                         frame
                         else
@@ -88,7 +88,7 @@ public object ThirdPersonFlightHud {
                      if (clipBottom <= var36) {
                         return false
                      } else {
-                        label187: {
+                        run label187@{
                            g.flush()
                            g.enableScissor(
                               RangesKt.coerceAtLeast((int)(Math.floor.toFloat()(var40.getLeft().toDouble())), 0),

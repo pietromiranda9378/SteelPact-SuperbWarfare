@@ -301,13 +301,13 @@ public class VehicleSettingsScreen(parent: Screen) : Screen(Component.literal("V
    @JvmStatic
    fun `init$lambda$4`(`$category`: VehicleSettingsCategory, it: Float): Unit {
       VehicleSettings.INSTANCE.setEngineVolume(`$category`, it)
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `init$lambda$5`(`$category`: VehicleSettingsCategory, it: Float): Unit {
       VehicleSettings.INSTANCE.setFiringVolume(`$category`, it)
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic

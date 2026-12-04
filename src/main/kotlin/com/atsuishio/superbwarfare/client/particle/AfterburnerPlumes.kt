@@ -108,7 +108,7 @@ public object AfterburnerPlumes {
             var10000 = a
          } else {
             val var15: java.lang.Double = cavityDepth
-            val it: Double = var15.doubleValue()
+            val it: Double = var15.toDouble()
             val var24: java.lang.Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it) && it > 0.0) var15 else null
             var10000 = Math.max(0.08, Math.min(var24 ?: r * 0.55, r * 0.85))
          }
@@ -379,8 +379,8 @@ public object AfterburnerPlumes {
          val step: Double = if (java.lang.Double.isNaN(var10000.getClock())) 0.0 else RangesKt.coerceIn(time - var10000.getClock(), 0.0, 4.0)
          var10000.setClock(time)
          val var50: Pair = advanceStaging$superbwarfare(active, step, var10000.getChamberGlow(), var10000.getIntensity())
-         val nextPlume: Double = (var50.component2() as java.lang.Number).doubleValue()
-         var10000.setChamberGlow((var50.component1() as java.lang.Number).doubleValue())
+         val nextPlume: Double = (var50.component2() as java.lang.Number).toDouble()
+         var10000.setChamberGlow((var50.component1() as java.lang.Number).toDouble())
          var10000.setIntensity(nextPlume)
          var10000.setTier(if (0 <= eraTier && eraTier < 5) eraTier else -1)
          var10000.palette(palette, var10000.getTier())
@@ -841,8 +841,8 @@ public object AfterburnerPlumes {
                val kHalo: Double = (0.36 + 0.17 * crisp) * var188 * decay * shimmer * var197
                val kHot: Double = (0.4 + 0.2 * crisp) * var188 * decay * shimmer * var197
                val var154: Pair = diamondDimensions$superbwarfare(r, sheathRadiusAt$superbwarfare(r, var216, var193), var215, crisp, var212)
-               val waist: Double = (var154.component1() as java.lang.Number).doubleValue()
-               val totalLen: Double = (var154.component2() as java.lang.Number).doubleValue()
+               val waist: Double = (var154.component1() as java.lang.Number).toDouble()
+               val totalLen: Double = (var154.component2() as java.lang.Number).toDouble()
                val sStart: Double = a + var214 - totalLen * 0.38
                var cLen: Int = 0
 
@@ -1593,7 +1593,7 @@ public object AfterburnerPlumes {
                var var76: RenderTarget
                var var77: Int
                var var78: Int
-               label93: {
+               run label93@{
                   var76 = mc.getMainRenderTarget()
                   var77 = var76.width
                   var78 = var76.height
@@ -1601,7 +1601,7 @@ public object AfterburnerPlumes {
                      val var80: TextureTarget = copy
                      var98 = if (copy.width == var76.width && copy.height == var76.height) copy else null
                      if ((if (copy.width == var76.width && copy.height == var76.height) copy else null) != null) {
-                        break label93
+                        return@label93
                      }
                   }
 

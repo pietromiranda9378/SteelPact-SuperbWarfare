@@ -38,7 +38,7 @@ public object VehicleReticleEdge {
          return Math.atan2(up, right)
       } else {
          if (previous != null) {
-            val it: Double = previous.doubleValue()
+            val it: Double = previous.toDouble()
             val var10000: java.lang.Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) previous else null
             if (var10000 != null) {
                return var10000
@@ -61,7 +61,7 @@ public object VehicleReticleEdge {
          if (Math.abs(dx) > 1.0E-9) halfX / Math.abs(dx) else java.lang.Double.POSITIVE_INFINITY,
          if (Math.abs(dy) > 1.0E-9) halfY / Math.abs(dy) else java.lang.Double.POSITIVE_INFINITY
       )
-      val it: Double = var26.doubleValue()
+      val it: Double = var26.toDouble()
       val var10000: java.lang.Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) var26 else null
       val t: Double = var10000 ?: 0.0
       return TuplesKt.to(cx + dx * t, cy + dy * t)

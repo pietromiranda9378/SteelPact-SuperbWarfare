@@ -208,7 +208,7 @@ public object ClientProjectileTerrainImpacts {
       } else {
          var level: ClientLevel
          var var45: BlockHitResult
-         label130: {
+         run label130@{
             level = world
             if (context.getVisualOnly()) {
                val result: ProjectileClearTerrain = ProjectileClearTerrain.INSTANCE
@@ -222,7 +222,7 @@ public object ClientProjectileTerrainImpacts {
                   val `z1$iv$iv`: Int = Mth.floor(Math.max(var10000.z, var42.z) + 2.0) shr 4
                   val `y0$iv$iv`: Int = Mth.floor(Math.min(var10000.y, var42.y) - 2.0) shr 4
                   val `y1$iv$iv`: Int = Mth.floor(Math.max(var10000.y, var42.y) + 2.0) shr 4
-                  label121:
+                  label121@
                   if (((long)`x1$iv$iv` - `x0$iv$iv` + 1L) * ((long)`z1$iv$iv` - `z0$iv$iv` + 1L) <= 256L
                      && ((long)`x1$iv$iv` - `x0$iv$iv` + 1L) * ((long)`z1$iv$iv` - `z0$iv$iv` + 1L) * ((long)`y1$iv$iv` - `y0$iv$iv` + 1L) <= 512L) {
                      var `coverage$iv$iv`: ProjectileClearTerrain.Coverage = ProjectileClearTerrain.Coverage.NO_RESIDENT_COLUMN
@@ -244,7 +244,7 @@ public object ClientProjectileTerrainImpacts {
                                        while (true) {
                                           if (!`chunk$iv`.getSection(var41 - (level as Level).getMinSection()).hasOnlyAir()) {
                                              var43 = ProjectileClearTerrain.Coverage.UNKNOWN
-                                             break label121
+                                             break@label121
                                           }
 
                                           if (var41 == `top$iv`) {
@@ -261,7 +261,7 @@ public object ClientProjectileTerrainImpacts {
                                  switch (ProjectileClearTerrain.WhenMappings.$EnumSwitchMapping$0[var44.ordinal()]) {
                                     case 1:
                                        var43 = ProjectileClearTerrain.Coverage.UNKNOWN
-                                       break label121
+                                       break@label121
                                     case 2:
                                        `coverage$iv$iv` = ProjectileClearTerrain.Coverage.ONLY_AIR
                                     case 3:
@@ -297,7 +297,7 @@ public object ClientProjectileTerrainImpacts {
                if (var43 === ProjectileClearTerrain.Coverage.UNKNOWN) {
                   val var34: BlockHitResult = level.clip(context)
                   var45 = if (var34.getType() != Type.MISS) var34 else null
-                  break label130
+                  return@label130
                }
             }
 
@@ -479,7 +479,7 @@ public object ClientProjectileTerrainImpacts {
          val level: ClientLevel = world
          val var10000: Int = tracking.get(id)
          if (var10000 != null) {
-            val var7: Entity = level.getEntity(var10000.intValue())
+            val var7: Entity = level.getEntity(var10000.toInt())
             if (var7 != null) {
                if (!var7.isRemoved() && var7.getUUID() == id) {
                   if ((var7 as? FarProjectileAccess) != null && (var7 as? FarProjectileAccess).farProjectileUsesBulletTtl()) {

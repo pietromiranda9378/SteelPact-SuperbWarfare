@@ -86,20 +86,20 @@ internal class AircraftTerrainCollisionService(vehicle: VehicleEntity) {
          }
 
          var var46: IntRef
-         label371: {
+         run label371@{
             sources = this.wheelSupport.prepare(var10000, requested)
             var46 = IntRef()
             if (var127) {
                val var48: Int = this.vehicle.tickCount - 1
                if (this.lastGearSupportTick != null) {
                   if (this.lastGearSupportTick == var48) {
-                     label366: {
+                     run label366@{
                         val var128: OBBInfo = CollectionsKt.lastOrNull(sources) as OBBInfo
                         if (var128 != null) {
                            val var129: OBB = var128.getOBB()
                            if (var129 != null) {
                               var130 = AircraftTerrainMotionSolver.INSTANCE.acceptsGearContact(Vec3(0.0, 1.0, 0.0), var129)
-                              break label366
+                              return@label366
                            }
                         }
 
@@ -108,7 +108,7 @@ internal class AircraftTerrainCollisionService(vehicle: VehicleEntity) {
 
                      if (var130) {
                         var131 = true
-                        break label371
+                        return@label371
                      }
                   }
                }
@@ -182,13 +182,13 @@ internal class AircraftTerrainCollisionService(vehicle: VehicleEntity) {
                      }
 
                      val it: Any = var28.next()
-                     val var30: Int = (it as java.lang.Number).intValue()
+                     val var30: Int = (it as java.lang.Number).toInt()
                      val box: AircraftTerrainBox = var89.getSections().get(var30)
                      var var136: Boolean
                      if (AircraftDamageSections.gone(this.vehicle, AircraftDamageSections.moduleId(var89.getId(), var30))) {
                         var136 = false
                      } else {
-                        label399: {
+                        run label399@{
                            val centre: Vec3 = box.getMinimum().add(box.getMaximum()).scale(0.5)
                            val world: Vector3d = destructive.transformPosition(Vector3d(centre.x, centre.y, centre.z))
                            val contact: OBBInfo = OBBInfo()
@@ -206,7 +206,7 @@ internal class AircraftTerrainCollisionService(vehicle: VehicleEntity) {
                               val var139: FixedWingImpactModel = FixedWingImpactModel.INSTANCE
                               if (var139.shearsWing(incoming, normal)) {
                                  var136 = true
-                                 break label399
+                                 return@label399
                               }
                            }
 

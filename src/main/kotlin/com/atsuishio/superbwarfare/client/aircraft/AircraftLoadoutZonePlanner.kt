@@ -283,7 +283,7 @@ internal object AircraftLoadoutZonePlanner {
          } else {
             val counts: java.util.Map = MapsKt.plus(state.getCounts(), TuplesKt.to(mount.getId(), targetCount))
             var var8: java.lang.String = CollectionsKt.firstOrNull(state.loadoutErrors(state.getSelections(), counts)) as java.lang.String
-            label18:
+            label18@
             if (var8 != null) {
                return var8
             } else {
@@ -302,7 +302,7 @@ internal object AircraftLoadoutZonePlanner {
       store: AircraftStoreView?,
       shiftDown: Boolean,
       planChange: (Map<String, String>, String, String?) -> Map<String, String> = (
-            Function3<java.util.Map<java.lang.String, ? extends java.lang.String>, java.lang.String, java.lang.String, java.util.Map<java.lang.String, ? extends java.lang.String>>(
+            Function3<java.util.Map<java.lang.String, out java.lang.String>, java.lang.String, java.lang.String, java.util.Map<java.lang.String, out java.lang.String>>(
                state.getDefinition().getLoadoutRules()
             ) {
                {
@@ -487,7 +487,7 @@ internal object AircraftLoadoutZonePlanner {
       state: AircraftArmamentSnapshot,
       zone: com.atsuishio.superbwarfare.client.aircraft.AircraftLoadoutZonePlanner.LoadoutZone,
       planChange: (Map<String, String>, String, String?) -> Map<String, String> = (
-            Function3<java.util.Map<java.lang.String, ? extends java.lang.String>, java.lang.String, java.lang.String, java.util.Map<java.lang.String, ? extends java.lang.String>>(
+            Function3<java.util.Map<java.lang.String, out java.lang.String>, java.lang.String, java.lang.String, java.util.Map<java.lang.String, out java.lang.String>>(
                state.getDefinition().getLoadoutRules()
             ) {
                {
@@ -530,7 +530,7 @@ internal object AircraftLoadoutZonePlanner {
       zoneMounts: List<AircraftMountView>,
       store: AircraftStoreView,
       planChange: (Map<String, String>, String, String?) -> Map<String, String> = (
-            Function3<java.util.Map<java.lang.String, ? extends java.lang.String>, java.lang.String, java.lang.String, java.util.Map<java.lang.String, ? extends java.lang.String>>(
+            Function3<java.util.Map<java.lang.String, out java.lang.String>, java.lang.String, java.lang.String, java.util.Map<java.lang.String, out java.lang.String>>(
                state.getDefinition().getLoadoutRules()
             ) {
                {
@@ -734,7 +734,7 @@ internal object AircraftLoadoutZonePlanner {
             while (true) {
                if (var146.hasNext()) {
                   val applied: AircraftLoadoutZonePlanner.PlanOutcome = this.applyUnitStep(
-                     state, var130, var135, var110.getMounts(), store, (var146.next() as java.lang.Number).intValue(), var64, isTurret, planChange
+                     state, var130, var135, var110.getMounts(), store, (var146.next() as java.lang.Number).toInt(), var64, isTurret, planChange
                   )
                   if (applied is AircraftLoadoutZonePlanner.PlanOutcome.Planned) {
                      var130 = (applied as AircraftLoadoutZonePlanner.PlanOutcome.Planned).getChoices()
@@ -857,7 +857,7 @@ internal object AircraftLoadoutZonePlanner {
       state: AircraftArmamentSnapshot,
       zone: com.atsuishio.superbwarfare.client.aircraft.AircraftLoadoutZonePlanner.LoadoutZone,
       planChange: (Map<String, String>, String, String?) -> Map<String, String> = (
-            Function3<java.util.Map<java.lang.String, ? extends java.lang.String>, java.lang.String, java.lang.String, java.util.Map<java.lang.String, ? extends java.lang.String>>(
+            Function3<java.util.Map<java.lang.String, out java.lang.String>, java.lang.String, java.lang.String, java.util.Map<java.lang.String, out java.lang.String>>(
                state.getDefinition().getLoadoutRules()
             ) {
                {
@@ -1005,24 +1005,24 @@ internal object AircraftLoadoutZonePlanner {
             }
          }
 
-         label55: {
+         run label55@{
             var22 = var22
             if (var22 != null) {
                var22 = var22.getName()
                if (var22 != null) {
-                  break label55
+                  return@label55
                }
             }
 
             var22 = mountId
          }
 
-         label50: {
+         run label50@{
             val var25: java.lang.String = var16.getMessage()
             if (var25 != null) {
                var26 = if (!StringsKt.isBlank(var25)) var25 else null
                if (var26 != null) {
-                  break label50
+                  return@label50
                }
             }
 
@@ -1194,7 +1194,7 @@ internal object AircraftLoadoutZonePlanner {
       protected: Map<String, String>,
       planChange: (Map<String, String>, String, String?) -> Map<String, String>
    ): com.atsuishio.superbwarfare.client.aircraft.AircraftLoadoutZonePlanner.PlanOutcome {
-      label42: {
+      run label42@{
          var choices: java.util.Map = state.getSelections()
 
          for (java.lang.String id : mountIds) {
@@ -1408,24 +1408,24 @@ internal object AircraftLoadoutZonePlanner {
                break
             }
 
-            label29: {
+            run label29@{
                var10000 = var10000
                if (var10000 != null) {
                   var10000 = var10000.getName()
                   if (var10000 != null) {
-                     break label29
+                     return@label29
                   }
                }
 
                var10000 = id
             }
 
-            label24: {
+            run label24@{
                val var18: AircraftStoreView = state.getStores().get(expectedStoreId)
                if (var18 != null) {
                   var19 = var18.getName()
                   if (var19 != null) {
-                     break label24
+                     return@label24
                   }
                }
 
@@ -1965,11 +1965,11 @@ internal object AircraftLoadoutZonePlanner {
       public fun describe(): String {
          var var1: java.lang.String
          if (this.newStore == null) {
-            label14: {
+            run label14@{
                if (this.oldStore != null) {
                   var1 = this.oldStore.getName()
                   if (var1 != null) {
-                     break label14
+                     return@label14
                   }
                }
 

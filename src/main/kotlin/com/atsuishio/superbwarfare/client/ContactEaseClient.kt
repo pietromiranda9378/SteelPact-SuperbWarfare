@@ -84,7 +84,7 @@ internal object ContactEaseClient {
 
    private fun otherPlayerPingTicks(level: Level, sync: SmoothedBallisticProjectile): Int? {
       val var10000: Int = sync.clientShooterId()
-      val var9: Entity = if (var10000 != null) level.getEntity(var10000.intValue()) else null
+      val var9: Entity = if (var10000 != null) level.getEntity(var10000.toInt()) else null
       val var10: Player = var9 as? Player
       if ((var9 as? Player) == null) {
          return null

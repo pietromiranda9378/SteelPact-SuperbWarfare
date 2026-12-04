@@ -85,11 +85,11 @@ public object VehicleHullRaster {
                   }
 
                   if (var193 == null) {
-                     label338: {
+                     run label338@{
                         for (Object element$iv : var58) {
                            if (!(var72 as JsonObject).has("parent")) {
                               var10000 = (JsonArray)var72
-                              break label338
+                              return@label338
                            }
                         }
 
@@ -222,11 +222,11 @@ public object VehicleHullRaster {
                      if (var69 is java.util.Collection && (var69 as java.util.Collection).isEmpty()) {
                         var200 = false
                      } else {
-                        label408: {
+                        run label408@{
                            for (Object element$ivx : $this$filter$iv) {
                               if (!(`element$ivx` as Vector3d).isFinite()) {
                                  var200 = true
-                                 break label408
+                                 return@label408
                               }
                            }
 
@@ -310,14 +310,14 @@ public object VehicleHullRaster {
                               val var184: Pair = var177.get(var180) as Pair
                               val var185: Pair = var177.get(var180 + 1) as Pair
                               val var186: Double = create$edge(
-                                 a, var184, (var185.getFirst() as java.lang.Number).doubleValue(), (var185.getSecond() as java.lang.Number).doubleValue()
+                                 a, var184, (var185.getFirst() as java.lang.Number).toDouble(), (var185.getSecond() as java.lang.Number).toDouble()
                               )
                               if (!(Math.abs(var186) < 1.0E-8)) {
                                  val var187: Int = RangesKt.coerceIn(
                                     Math.floor.toInt()(
                                        Math.min(
-                                          (a.getFirst() as java.lang.Number).doubleValue(),
-                                          Math.min((var184.getFirst() as java.lang.Number).doubleValue(), (var185.getFirst() as java.lang.Number).doubleValue())
+                                          (a.getFirst() as java.lang.Number).toDouble(),
+                                          Math.min((var184.getFirst() as java.lang.Number).toDouble(), (var185.getFirst() as java.lang.Number).toDouble())
                                        )
                                     ),
                                     0,
@@ -326,8 +326,8 @@ public object VehicleHullRaster {
                                  val var188: Int = RangesKt.coerceIn(
                                     Math.ceil.toInt()(
                                        Math.max(
-                                          (a.getFirst() as java.lang.Number).doubleValue(),
-                                          Math.max((var184.getFirst() as java.lang.Number).doubleValue(), (var185.getFirst() as java.lang.Number).doubleValue())
+                                          (a.getFirst() as java.lang.Number).toDouble(),
+                                          Math.max((var184.getFirst() as java.lang.Number).toDouble(), (var185.getFirst() as java.lang.Number).toDouble())
                                        )
                                     ),
                                     0,
@@ -336,9 +336,9 @@ public object VehicleHullRaster {
                                  val top: Int = RangesKt.coerceIn(
                                     Math.floor.toInt()(
                                        Math.min(
-                                          (a.getSecond() as java.lang.Number).doubleValue(),
+                                          (a.getSecond() as java.lang.Number).toDouble(),
                                           Math.min(
-                                             (var184.getSecond() as java.lang.Number).doubleValue(), (var185.getSecond() as java.lang.Number).doubleValue()
+                                             (var184.getSecond() as java.lang.Number).toDouble(), (var185.getSecond() as java.lang.Number).toDouble()
                                           )
                                        )
                                     ),
@@ -348,9 +348,9 @@ public object VehicleHullRaster {
                                  val bottom: Int = RangesKt.coerceIn(
                                     Math.ceil.toInt()(
                                        Math.max(
-                                          (a.getSecond() as java.lang.Number).doubleValue(),
+                                          (a.getSecond() as java.lang.Number).toDouble(),
                                           Math.max(
-                                             (var184.getSecond() as java.lang.Number).doubleValue(), (var185.getSecond() as java.lang.Number).doubleValue()
+                                             (var184.getSecond() as java.lang.Number).toDouble(), (var185.getSecond() as java.lang.Number).toDouble()
                                           )
                                        )
                                     ),
@@ -460,13 +460,13 @@ public object VehicleHullRaster {
          throw IllegalArgumentException("Cyclic hull bone hierarchy".toString())
       } else {
          var var15: JsonObject
-         label22: {
+         run label22@{
             val var10000: JsonElement = bone.get("parent")
             if (var10000 != null) {
                val var14: java.lang.String = var10000.getAsString()
                if (var14 != null) {
                   var15 = byName.get(var14) as JsonObject
-                  break label22
+                  return@label22
                }
             }
 
@@ -491,10 +491,10 @@ public object VehicleHullRaster {
 
    @JvmStatic
    fun `create$edge`(a: Pair<java.lang.Double, java.lang.Double>, b: Pair<java.lang.Double, java.lang.Double>, x: Double, y: Double): Double {
-      return ((b.getFirst() as java.lang.Number).doubleValue() - (a.getFirst() as java.lang.Number).doubleValue())
-            * (y - (a.getSecond() as java.lang.Number).doubleValue())
-         - ((b.getSecond() as java.lang.Number).doubleValue() - (a.getSecond() as java.lang.Number).doubleValue())
-            * (x - (a.getFirst() as java.lang.Number).doubleValue())
+      return ((b.getFirst() as java.lang.Number).toDouble() - (a.getFirst() as java.lang.Number).toDouble())
+            * (y - (a.getSecond() as java.lang.Number).toDouble())
+         - ((b.getSecond() as java.lang.Number).toDouble() - (a.getSecond() as java.lang.Number).toDouble())
+            * (x - (a.getFirst() as java.lang.Number).toDouble())
    }
 
    public data class Image(size: Int, alpha: ByteArray, polygonCount: Int, centerX: Double, centerZ: Double, span: Double) {

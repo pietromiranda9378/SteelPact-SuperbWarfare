@@ -216,24 +216,24 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                                  && !java.lang.Double.isNaN(y)
                                  && !java.lang.Double.isInfinite(z)
                                  && !java.lang.Double.isNaN(z)) {
-                                 label111: {
+                                 run label111@{
                                     val var33: JsonElement = obj.get("Kind")
                                     if (var33 != null) {
                                        var34 = var33.getAsString()
                                        if (var34 != null) {
-                                          break label111
+                                          return@label111
                                        }
                                     }
 
                                     var34 = ""
                                  }
 
-                                 label106: {
+                                 run label106@{
                                     val var35: JsonElement = obj.get("Mode")
                                     if (var35 != null) {
                                        var36 = var35.getAsString()
                                        if (var36 != null) {
-                                          break label106
+                                          return@label106
                                        }
                                     }
 
@@ -242,7 +242,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
 
                                  var pitbull: Boolean
                                  var entityId: Int
-                                 label100: {
+                                 run label100@{
                                     val var37: JsonElement = obj.get("ActivePitbull")
                                     pitbull = var37 != null && var37.getAsBoolean()
                                     val var38: JsonElement = obj.get("EntityId")
@@ -250,14 +250,14 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                                     val var39: JsonElement = obj.get("Range")
                                     if (var39 != null) {
                                        val var21: java.lang.Double = var39.getAsDouble()
-                                       val it: Double = var21.doubleValue()
+                                       val it: Double = var21.toDouble()
                                        val var40: java.lang.Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it) && it > 0.0)
                                           var21
                                           else
                                           null
                                        if (var40 != null) {
                                           var41 = var40
-                                          break label100
+                                          return@label100
                                        }
                                     }
 
@@ -290,7 +290,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
          } else {
             var flags: Int
             var self: Vec3
-            label457: {
+            run label457@{
                flags = vehicle.getIncomingMissileWarning()
                var31 = vehicle.getAircraftThreatLevel()
                self = vehicle.getPosition(partialTick)
@@ -299,7 +299,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                   val var101: LocalPlayer = if (var100.getVehicle() === vehicle) var100 else null
                   if (var101 != null) {
                      var102 = var101 as Entity
-                     break label457
+                     return@label457
                   }
                }
 
@@ -315,12 +315,12 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
             val var103: RwrDisplayState.Companion.ServerFeed = RwrDisplayState.access$getServerFeed$cp()
             val var105: RwrDisplayState.Companion.ServerFeed
             if (var103 != null) {
-               label449: {
+               run label449@{
                   if (RwrDisplayState.access$getServerFeedLevel$cp() === var10000 && var103.getVehicleId() == vehicle.getId()) {
                      val ecmOn: Long = var10000.getGameTime() - var103.getReceivedAt()
                      if (0L <= ecmOn && ecmOn < 41L) {
                         var104 = true
-                        break label449
+                        return@label449
                      }
                   }
 
@@ -380,7 +380,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                      }
 
                      val var72: RwrDisplayState.Type = var106.component1() as RwrDisplayState.Type
-                     val var81: Double = (var106.component2() as java.lang.Number).doubleValue()
+                     val var81: Double = (var106.component2() as java.lang.Number).toDouble()
                      val var24: Boolean = var106.component3() as java.lang.Boolean
                      val local: Vec3 = vehicle.worldDirectionToVehicleLocal(var48, partialTick)
                      candidates.add(
@@ -413,13 +413,13 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                      val var49: Vec3 = var40.getPosition(partialTick).subtract(self)
                      val var57: Double = var49.length()
                      if (!(var57 < 2.0)) {
-                        label498: {
-                           label394:
+                        run label498@{
+                           label394@
                            if (var40 !is MissileProjectile) {
                               if (var40 is Projectile) {
                                  val var107: java.lang.String = var40.getClass().getSimpleName()
                                  if (StringsKt.contains(var107, "missile", true)) {
-                                    break label394
+                                    break@label394
                                  }
                               }
 
@@ -441,7 +441,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                                  }
 
                                  var109 = TuplesKt.to(RwrDisplayState.Type.AIR, var57 / 3000.0)
-                                 break label498
+                                 return@label498
                               }
 
                               if (var40 !is VehicleEntity || (var40 as VehicleEntity).isWreck() || !(var40 as VehicleEntity).isRadarEmitting()) {
@@ -457,7 +457,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                               }
 
                               var109 = TuplesKt.to(RwrDisplayState.Type.GROUND, var57 / 1500.0)
-                              break label498
+                              return@label498
                            }
 
                            if (var57 > 2000.0) {
@@ -478,7 +478,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                            RwrDisplayState.Companion.Candidate(
                               RwrDisplayState.Threat(
                                  Math.toDegrees(Math.atan2(-var74.x, var74.z)),
-                                 RangesKt.coerceIn(1.0 - (var109.getSecond() as java.lang.Number).doubleValue(), 0.0, 1.0),
+                                 RangesKt.coerceIn(1.0 - (var109.getSecond() as java.lang.Number).toDouble(), 0.0, 1.0),
                                  var109.getFirst() as RwrDisplayState.Type,
                                  var109.getFirst() === RwrDisplayState.Type.MISSILE
                               ),
@@ -526,7 +526,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                            RwrDisplayState.Companion.Candidate(
                               RwrDisplayState.Threat(
                                  Math.toDegrees(Math.atan2(-var90.x, var90.z)),
-                                 RangesKt.coerceIn(1.0 - (var110.getSecond() as java.lang.Number).doubleValue(), 0.0, 1.0),
+                                 RangesKt.coerceIn(1.0 - (var110.getSecond() as java.lang.Number).toDouble(), 0.0, 1.0),
                                  var110.getFirst() as RwrDisplayState.Type,
                                  false
                               ),
@@ -698,12 +698,12 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
             return true
          } else {
             var var10000: Double
-            label33: {
+            run label33@{
                if (snap.getParts().getAimPresentationValid()) {
                   val rad: Float = snap.getParts().getTurretWorldYawDegrees()
                   if (!java.lang.Float.isInfinite(rad) && !java.lang.Float.isNaN(rad)) {
                      var10000 = snap.getParts().getTurretWorldYawDegrees()
-                     break label33
+                     return@label33
                   }
                }
 

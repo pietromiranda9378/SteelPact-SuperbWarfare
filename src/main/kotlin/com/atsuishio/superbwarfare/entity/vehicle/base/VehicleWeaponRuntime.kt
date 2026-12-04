@@ -275,7 +275,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
                var var10000: VehicleEntity
                var var10002: java.lang.String
                var var10003: VehicleWeaponShotDiagnostics.Boundary
-               label50: {
+               run label50@{
                   var10000 = this.vehicle
                   var10002 = muzzle.getWeaponName()
                   var10003 = VehicleWeaponShotDiagnostics.Boundary.BELT
@@ -283,7 +283,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
                   if (var10004 != null) {
                      var18 = var10004.name()
                      if (var18 != null) {
-                        break label50
+                        return@label50
                      }
                   }
 
@@ -309,7 +309,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
          if (!pods.contains(name) || fittedPods.contains(name)) {
             data.vehicleWeaponIdentity = name
             if (data.get(GunProp.BELT_FED)) {
-               val capacity: Int = data.get(GunProp.MAGAZINE).intValue()
+               val capacity: Int = data.get(GunProp.MAGAZINE).toInt()
                if (capacity > 0) {
                   val var10: Int = data.ammo.get()
                   if (0 > var10 || var10 > capacity) {
@@ -376,13 +376,13 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
          return false
       } else {
          var var8: java.lang.String
-         label50: {
+         run label50@{
             val var10000: GunData = this.vehicle.getGunData(weaponName)
             if (var10000 != null) {
                val var7: DefaultGunData = var10000.getDefault()
                if (var7 != null) {
                   var8 = var7.getMountGroup()
-                  break label50
+                  return@label50
                }
             }
 
@@ -397,13 +397,13 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
                return false
             } else {
                if (!(var8 == weaponName)) {
-                  label34: {
+                  run label34@{
                      val var10: GunData = this.vehicle.getGunData(var8)
                      if (var10 != null) {
                         val var11: DefaultGunData = var10.getDefault()
                         if (var11 != null) {
                            var8 = var11.getMountGroup()
-                           break label34
+                           return@label34
                         }
                      }
 
@@ -427,7 +427,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
          val time: Long = level.getGameTime()
          val var10000: Pair = this.clientSelection[seatIndex]
          if (this.clientSelection[seatIndex] != null) {
-            val at: Long = (var10000.component1() as java.lang.Number).longValue()
+            val at: Long = (var10000.component1() as java.lang.Number).toLong()
             val indices: java.util.List = var10000.component2() as java.util.List
             if (at == time) {
                return indices
@@ -475,7 +475,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
          val var26: java.util.Collection = ArrayList()
 
          for (Object element$iv$iv : $this$filter$iv) {
-            val name: java.lang.String = CollectionsKt.getOrNull(weapons, (var28 as java.lang.Number).intValue()) as java.lang.String
+            val name: java.lang.String = CollectionsKt.getOrNull(weapons, (var28 as java.lang.Number).toInt()) as java.lang.String
             if (name != null
                && !StringsKt.isBlank(name)
                && !twins.contains(name)
@@ -501,13 +501,13 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
       } else {
          val persisted: Int = CollectionsKt.getOrNull(this.vehicle.getSelectedWeapon(), seatIndex) as Int
          if (persisted != null) {
-            val var10000: Int = if (ordered.contains(persisted.intValue())) persisted else null
+            val var10000: Int = if (ordered.contains(persisted.toInt())) persisted else null
             if (var10000 != null) {
                return var10000
             }
          }
 
-         return (CollectionsKt.first(ordered) as java.lang.Number).intValue()
+         return (CollectionsKt.first(ordered) as java.lang.Number).toInt()
       }
    }
 
@@ -515,7 +515,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
       if (ordered.size() >= 2 && ordered.contains(primaryIndex)) {
          val persisted: Int = CollectionsKt.getOrNull(this.vehicle.getSecondaryWeapon(), seatIndex) as Int
          if (persisted != null) {
-            val `$i$f$firstOrNull`: Int = persisted.intValue()
+            val `$i$f$firstOrNull`: Int = persisted.toInt()
             val var10000: Int = if (ordered.contains(`$i$f$firstOrNull`) && `$i$f$firstOrNull` != primaryIndex) persisted else null
             if (var10000 != null) {
                return var10000
@@ -524,7 +524,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
 
          val `$this$firstOrNull$iv`: java.lang.Iterable
          for (Object element$iv : $this$firstOrNull$iv) {
-            if ((`element$iv` as java.lang.Number).intValue() != primaryIndex) {
+            if ((`element$iv` as java.lang.Number).toInt() != primaryIndex) {
                return `element$iv` as Int
             }
          }
@@ -589,17 +589,17 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
             switch (VehicleWeaponRuntime.WhenMappings.$EnumSwitchMapping$0[slot.ordinal()]) {
                case 1:
                   var var10000: Int
-                  label57: {
+                  run label57@{
                      var12 = targetWeaponIndex
                      if (oldSecondary != null) {
                         if (targetWeaponIndex == oldSecondary) {
                            val var9: Int = oldPrimary
-                           var10000 = if (var9.intValue() >= 0) var9 else null
-                           break label57
+                           var10000 = if (var9.toInt() >= 0) var9 else null
+                           return@label57
                         }
                      }
 
-                     var10000 = if (oldSecondary != null) (if (oldSecondary.intValue() != targetWeaponIndex) oldSecondary else null) else null
+                     var10000 = if (oldSecondary != null) (if (oldSecondary.toInt() != targetWeaponIndex) oldSecondary else null) else null
                   }
 
                   var13 = var10000
@@ -639,7 +639,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
       if (ordered.isEmpty()) {
          return false
       } else {
-         label58: {
+         run label58@{
             val primary: Int = this.resolvedPrimaryIndex(seatIndex, ordered)
             val secondary: Int = this.resolvedSecondaryIndex(seatIndex, ordered, primary)
             val blocked: Int = if (slot === VehicleWeaponSlot.PRIMARY) secondary else primary
@@ -648,12 +648,12 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
 
             for (Object element$iv$iv : $this$filter$iv) {
                var var10000: Boolean
-               label47: {
-                  val it: Int = (`element$iv$iv` as java.lang.Number).intValue()
+               run label47@{
+                  val it: Int = (`element$iv$iv` as java.lang.Number).toInt()
                   if (blocked != null) {
                      if (it == blocked) {
                         var10000 = false
-                        break label47
+                        return@label47
                      }
                   }
 
@@ -688,7 +688,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
                val var19: Int = candidates.indexOf(var20)
                return var19 >= 0
                   && this.setWeaponSlotIndex(
-                     seatIndex, slot, (candidates.get(Math.floorMod.toInt()(var19.toLong() + delta.toLong(), candidates.size().toLong())) as java.lang.Number).intValue()
+                     seatIndex, slot, (candidates.get(Math.floorMod.toInt()(var19.toLong() + delta.toLong(), candidates.size().toLong())) as java.lang.Number).toInt()
                   )
             }
          }
@@ -710,9 +710,9 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
       } else if (var10000 == var19) {
          return false
       } else {
-         val var21: Int = var19.getPrimary().get(seatIndex).intValue()
+         val var21: Int = var19.getPrimary().get(seatIndex).toInt()
          var `$this$forEach$iv`: LinkedHashSet = var19.getSecondary().get(seatIndex)
-         val oldSecondary: Int = (if ((`$this$forEach$iv` as java.lang.Number).intValue() >= 0) `$this$forEach$iv` else null) as Int
+         val oldSecondary: Int = (if ((`$this$forEach$iv` as java.lang.Number).toInt() >= 0) `$this$forEach$iv` else null) as Int
          this.vehicle.setSelectedWeapon(var10000.getPrimary())
          this.vehicle.setSecondaryWeapon(var10000.getSecondary())
          `$this$forEach$iv` = LinkedHashSet()
@@ -728,13 +728,13 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
          val `element$iv`: java.util.Collection = ArrayList()
 
          for (Object element$iv$iv : var23) {
-            if ((`element$iv$iv` as java.lang.Number).intValue() >= 0) {
+            if ((`element$iv$iv` as java.lang.Number).toInt() >= 0) {
                `element$iv`.add(`element$iv$iv`)
             }
          }
 
          for (Object element$ivx : $this$forEach$iv) {
-            this.vehicle.withdrawWeaponOnSelectionChange$superbwarfare(seatIndex, (`element$ivx` as java.lang.Number).intValue())
+            this.vehicle.withdrawWeaponOnSelectionChange$superbwarfare(seatIndex, (`element$ivx` as java.lang.Number).toInt())
          }
 
          if (var21 != primaryIndex) {
@@ -772,8 +772,8 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
             for (int var15 = next.getPrimary().size(); seat < var15; seat++) {
                val var10000: Int = CollectionsKt.getOrNull(oldPrimary, var14) as Int
                val previous: Int = (var10000 ?: -1).toInt()
-               if (previous != var13.getPrimary().get(var14).intValue()) {
-                  this.vehicle.notifyWeaponContextChanged$superbwarfare(var14, previous, var13.getPrimary().get(var14).intValue())
+               if (previous != var13.getPrimary().get(var14).toInt()) {
+                  this.vehicle.notifyWeaponContextChanged$superbwarfare(var14, previous, var13.getPrimary().get(var14).toInt())
                }
             }
 
@@ -822,12 +822,12 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
 
       for (Entry kv : $config.weapons().entrySet()) {
          var var10000: ItemStack
-         label18: {
+         run label18@{
             val oldData: GunData = `$rawMap`.get(kv.getKey()) as GunData
             if (oldData != null && oldData.stack != null) {
                var10000 = oldData.stack.copy()
                if (var10000 != null) {
-                  break label18
+                  return@label18
                }
             }
 

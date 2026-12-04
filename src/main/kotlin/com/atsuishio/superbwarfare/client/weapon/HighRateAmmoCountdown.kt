@@ -30,7 +30,7 @@ internal class HighRateAmmoCountdown {
          && 0L <= elapsed
          && elapsed < 500000001L) {
          if (raw < this.balance) {
-            val due: Long = (rateOnDebit.invoke() as java.lang.Number).longValue()
+            val due: Long = (rateOnDebit.invoke() as java.lang.Number).toLong()
             if (due <= 1800L) {
                return this.snap(raw, now)
             }

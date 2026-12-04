@@ -227,7 +227,7 @@ public open class AutoAimableEntity(type: EntityType<*>, world: Level) : GeoVehi
                   if (this.hasOperationalPower(var26.getSeekEnergyCost())) {
                      val var27: java.lang.String = StringsKt.trim(var10000.get(GunProp.PROJECTILE).getItemId()).toString().toLowerCase(Locale.ROOT)
                      val rpm: Int = Math.ceil.toInt()(20.0F / (this.vehicleWeaponRpm("Main").toFloat() / 60.toFloat()))
-                     if (var27 == "ray" && this.getChargeProgress() < 1.0F && this.getEnergy() > var10000.get(GunProp.AMMO_COST_PER_SHOOT).intValue()) {
+                     if (var27 == "ray" && this.getChargeProgress() < 1.0F && this.getEnergy() > var10000.get(GunProp.AMMO_COST_PER_SHOOT).toInt()) {
                         this.setChargeProgress(Mth.clamp(this.getChargeProgress() + 1.0F / rpm.toFloat(), 0.0F, 1.0F))
                      }
 
@@ -242,12 +242,12 @@ public open class AutoAimableEntity(type: EntityType<*>, world: Level) : GeoVehi
                         }
                      }
 
-                     label160: {
+                     run label160@{
                         val var28: Level = this.level()
                         val var24: Entity = EntityFindUtil.findEntity(var28, this.getTargetUUID())
                         if (var24 != null && SeekTool.NOT_IN_SMOKE.test(var24)) {
                            if (SeekTool.IS_INVULNERABLE.test(var24) || VehicleVecUtils.getSubmergedHeight(var24) >= var24.getBbHeight()) {
-                              break label160
+                              return@label160
                            }
 
                            val targetVehicle: Double = var24.distanceTo(this)
@@ -258,7 +258,7 @@ public open class AutoAimableEntity(type: EntityType<*>, world: Level) : GeoVehi
                               || var24 === this
                               || var24 is TargetEntity
                               || var24 is Projectile && ((var24 as Projectile).onGround() || (var24 as Projectile).getDeltaMovement().lengthSqr() < 1.0E-4)) {
-                              break label160
+                              return@label160
                            }
 
                            val var25: Entity = var24.getVehicle()
@@ -364,7 +364,7 @@ public open class AutoAimableEntity(type: EntityType<*>, world: Level) : GeoVehi
          }
 
          var var21: Any
-         label54: {
+         run label54@{
             var21 = var20.next()
             val var22: Entity = var21 as Entity
             if ((var21 as Entity).distanceToSqr(this) > minRange * minRange && (var21 as Entity).distanceToSqr(this) <= seekRange * seekRange) {
@@ -381,7 +381,7 @@ public open class AutoAimableEntity(type: EntityType<*>, world: Level) : GeoVehi
                   && SeekTool.NOT_IN_SMOKE.test(var22)
                   && !SeekTool.IN_BLACKLIST.test(var22)) {
                   var24 = true
-                  break label54
+                  return@label54
                }
             }
 
@@ -421,9 +421,9 @@ public open class AutoAimableEntity(type: EntityType<*>, world: Level) : GeoVehi
       val pos: Vec3 = target.getBoundingBox().getCenter()
       this.setLaserLength(this.getShootPos("Main", 1.0F).distanceTo(pos).toFloat())
       val var7: RegistryAccess = this.level().registryAccess()
-      DamageHandlerKt.forceHurt(target, ModDamageTypes.causeLaserStaticDamage(var7, this, living as Entity), gunData.get(GunProp.DAMAGE).doubleValue().toFloat())
+      DamageHandlerKt.forceHurt(target, ModDamageTypes.causeLaserStaticDamage(var7, this, living as Entity), gunData.get(GunProp.DAMAGE).toDouble().toFloat())
       target.invulnerableTime = 0
-      if (gunData.get(GunProp.EXPLOSION_RADIUS).doubleValue() > 0.0) {
+      if (gunData.get(GunProp.EXPLOSION_RADIUS).toDouble() > 0.0) {
          this.findNearEntity(pos, gunData, living as Entity)
       }
 
@@ -440,10 +440,10 @@ public open class AutoAimableEntity(type: EntityType<*>, world: Level) : GeoVehi
          this.setTargetUUID("")
       }
 
-      this.setLaserScale(gunData.get(GunProp.SHOOT_ANIMATION_TIME).intValue().toFloat())
+      this.setLaserScale(gunData.get(GunProp.SHOOT_ANIMATION_TIME).toInt().toFloat())
       this.setChargeProgress(0.0F)
       this.playShootSound3p(living, "Main")
-      this.consumeEnergy(gunData.get(GunProp.AMMO_COST_PER_SHOOT).intValue())
+      this.consumeEnergy(gunData.get(GunProp.AMMO_COST_PER_SHOOT).toInt())
    }
 
    public fun findNearEntity(vec: Vec3, gunData: GunData, shooter: Entity?) {
@@ -451,8 +451,8 @@ public open class AutoAimableEntity(type: EntityType<*>, world: Level) : GeoVehi
       val var10000: ServerLevel = var6 as? ServerLevel
       if ((var6 as? ServerLevel) != null) {
          val serverLevel: ServerLevel = var10000
-         val aoeDamage: Double = gunData.get(GunProp.EXPLOSION_DAMAGE).doubleValue()
-         val range: Double = gunData.get(GunProp.EXPLOSION_RADIUS).doubleValue()
+         val aoeDamage: Double = gunData.get(GunProp.EXPLOSION_DAMAGE).toDouble()
+         val range: Double = gunData.get(GunProp.EXPLOSION_RADIUS).toDouble()
 
          for (Entity e : SeekTool.Builder(this)
             .withinRange(vec, range)
@@ -501,18 +501,18 @@ public open class AutoAimableEntity(type: EntityType<*>, world: Level) : GeoVehi
    }
 
    private fun causeLaserExplode(vec3: Vec3, gunData: GunData, living: Entity?) {
-      val radius: Float = gunData.get(GunProp.EXPLOSION_RADIUS).doubleValue().toFloat()
+      val radius: Float = gunData.get(GunProp.EXPLOSION_RADIUS).toDouble().toFloat()
       val particleType: ParticleTool.ParticleType = if (radius <= 4.0F)
          ParticleTool.ParticleType.SMALL
          else
          (if (radius < 10.0F) ParticleTool.ParticleType.MEDIUM else (if (radius < 20.0) ParticleTool.ParticleType.HUGE else ParticleTool.ParticleType.GIANT))
       this.createCustomExplosion()
-         .damage(gunData.get(GunProp.EXPLOSION_DAMAGE).doubleValue().toFloat())
+         .damage(gunData.get(GunProp.EXPLOSION_DAMAGE).toDouble().toFloat())
          .radius(radius)
          .attacker(living)
          .position(vec3)
          .withParticleType(particleType)
-         .tntEquivalent(gunData.get(GunProp.TNT_EQUIVALENT_KG).doubleValue())
+         .tntEquivalent(gunData.get(GunProp.TNT_EQUIVALENT_KG).toDouble())
          .explode()
    }
 

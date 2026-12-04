@@ -86,7 +86,7 @@ public object VehicleVecUtils {
    }
 
    public fun getDamageSourceAngle(vehicle: VehicleEntity, source: DamageSource, multiplier: Float): Float {
-      label13: {
+      run label13@{
          var attacker: Entity = source.getDirectEntity()
          if (attacker == null) {
             attacker = source.getEntity()

@@ -37,7 +37,7 @@ public data class AircraftDesignationMark(position: Vec3, entityId: Int? = null,
                return this.position
             } else if (!var10000.isRemoved() && var10000.isAlive() && !java.lang.Float.isInfinite(partial) && !java.lang.Float.isNaN(partial)) {
                var var8: Vec3
-               label72: {
+               run label72@{
                   val w: Vector3d = var10000.getVehicleTransform(partial).transformPosition(Vector3d(local.x, local.y, local.z))
                   var8 = Vec3(w.x, w.y, w.z)
                   var var11: Double = var8.x
@@ -47,7 +47,7 @@ public data class AircraftDesignationMark(position: Vec3, entityId: Int? = null,
                         var11 = var8.z
                         if (!java.lang.Double.isInfinite(var8.z) && !java.lang.Double.isNaN(var11)) {
                            var15 = true
-                           break label72
+                           return@label72
                         }
                      }
                   }
@@ -129,7 +129,7 @@ public data class AircraftDesignationMark(position: Vec3, entityId: Int? = null,
             while (true) {
                if (var5.hasNext()) {
                   val `element$iv`: Any = var5.next()
-                  val it: Int = (`element$iv` as java.lang.Number).intValue()
+                  val it: Int = (`element$iv` as java.lang.Number).toInt()
                   if ((before.get(it) as AircraftDesignationMark).getPosition() == (after.get(it) as AircraftDesignationMark).getPosition()) {
                      continue
                   }
@@ -167,7 +167,7 @@ public data class AircraftDesignationMark(position: Vec3, entityId: Int? = null,
 
                   var position: Vec3
                   var mark: JsonObject
-                  label87: {
+                  run label87@{
                      mark = element.getAsJsonObject()
                      position = AircraftArmamentSnapshot.Companion.vector(mark.get("P"), 3.0E7)
                      var10000 = mark.get("E")
@@ -179,20 +179,20 @@ public data class AircraftDesignationMark(position: Vec3, entityId: Int? = null,
                            }
 
                            var35 = var10000.getAsInt()
-                           break label87
+                           return@label87
                         }
                      }
 
                      var35 = null
                   }
 
-                  label76: {
+                  run label76@{
                      var10000 = mark.get("O")
                      if (var10000 != null) {
                         var10000 = if (!var10000.isJsonNull()) var10000 else null
                         if (var10000 != null) {
                            var38 = AircraftArmamentSnapshot.Companion.vector(var10000, 4096.0)
-                           break label76
+                           return@label76
                         }
                      }
 

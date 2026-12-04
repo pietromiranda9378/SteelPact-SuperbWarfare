@@ -91,7 +91,7 @@ public object AircraftWreckFire {
                   )) {
                   var var35: Float
                   var var66: AircraftTerrainBox
-                  label212: {
+                  run label212@{
                      var35 = WreckDebrisPhysics.INSTANCE
                         .flameStrength(
                            RangesKt.coerceAtLeast(vehicle.level().getGameTime() - vehicle.getAircraftWreckStart(), 0L), uuid.getLeastSignificantBits()
@@ -101,7 +101,7 @@ public object AircraftWreckFire {
                         val var65: java.util.List = var64.getWreckSections()
                         if (var65 != null) {
                            var66 = CollectionsKt.getOrNull(var65, 1) as AircraftTerrainBox
-                           break label212
+                           return@label212
                         }
                      }
 
@@ -186,7 +186,7 @@ public object AircraftWreckFire {
                      val var70: AircraftCombatParticles = AircraftCombatParticles.INSTANCE
                      val var10002: Vec3 = value.getScrape()
                      val var10003: Vec3 = var59.getFirst() as Vec3
-                     budget -= var70.scrape(var10002, var10003, motion, (var59.getSecond() as java.lang.Number).doubleValue(), Math.min(8, budget), tick)
+                     budget -= var70.scrape(var10002, var10003, motion, (var59.getSecond() as java.lang.Number).toDouble(), Math.min(8, budget), tick)
                   }
 
                   value.setScrape(if (var59 != null) var59.getFirst() as Vec3 else null)
@@ -201,14 +201,14 @@ public object AircraftWreckFire {
                   while (phase.hasNext()) {
                      var pointx: Vec3
                      var var61: Vec3
-                     label197: {
+                     run label197@{
                         val indexx: Int = local++
                         pointx = phase.next() as Vec3
                         var61 = CollectionsKt.getOrNull(value.getPrevious(), indexx) as Vec3
                         if (var61 != null) {
                            var61 = if (var61.distanceToSqr(pointx) < 256.0) var61 else null
                            if (var61 != null) {
-                              break label197
+                              return@label197
                            }
                         }
 
@@ -366,13 +366,13 @@ public object AircraftWreckFire {
 
       var locals: java.util.List = var47
       if (var47.isEmpty()) {
-         label69: {
+         run label69@{
             val var48: DefaultVehicleResource.EngineExhaustResource = resource.getEngineExhaust()
             if (var48 != null) {
                val var49: DefaultVehicleResource.EngineExhaustResource = if (var48.getParent() == "HULL") var48 else null
                if (var49 != null) {
                   var50 = var49.getOrigins()
-                  break label69
+                  return@label69
                }
             }
 
@@ -416,7 +416,7 @@ public object AircraftWreckFire {
    private fun vector(values: DoubleArray?, flipZ: Boolean): Vec3? {
       if (values != null) {
          var var19: Boolean
-         label61: {
+         run label61@{
             if (values.length == 3) {
                val `$this$all$iv`: DoubleArray = values
                var var9: Int = 0
@@ -441,7 +441,7 @@ public object AircraftWreckFire {
 
                if (var19) {
                   var19 = true
-                  break label61
+                  return@label61
                }
             }
 

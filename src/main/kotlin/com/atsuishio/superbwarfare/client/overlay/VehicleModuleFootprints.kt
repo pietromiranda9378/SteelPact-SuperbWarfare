@@ -25,7 +25,7 @@ internal object VehicleModuleFootprints {
                break
             }
 
-            label47: {
+            run label47@{
                val it: DoubleArray = var4.next() as DoubleArray
                if (it.length >= 6) {
                   val `$this$all$iv`: DoubleArray = it
@@ -48,7 +48,7 @@ internal object VehicleModuleFootprints {
 
                   if (var20) {
                      var20 = true
-                     break label47
+                     return@label47
                   }
                }
 

@@ -38,22 +38,22 @@ public object VehicleHudScaleController {
       } else {
          var level: Level
          var var11: Boolean
-         label82: {
-            label81: {
+         run label82@{
+            run label81@{
                level = player.level()
                if (sessionPlayer != null) {
                   if (!(sessionPlayer == player.getUUID())) {
-                     break label81
+                     return@label81
                   }
 
                   val var10000: UUID = sessionVehicle
                   if (!(var10000 == vehicle.getUUID()) || sessionLevel != level) {
-                     break label81
+                     return@label81
                   }
                }
 
                var11 = false
-               break label82
+               return@label82
             }
 
             var11 = true
@@ -69,7 +69,7 @@ public object VehicleHudScaleController {
          }
 
          if (sessionPlayer == null) {
-            label68: {
+            run label68@{
                sessionPlayer = player.getUUID()
                sessionVehicle = vehicle.getUUID()
                sessionLevel = level
@@ -77,7 +77,7 @@ public object VehicleHudScaleController {
                if (var12 != null) {
                   if (var12 == 1) {
                      var11 = true
-                     break label68
+                     return@label68
                   }
                }
 

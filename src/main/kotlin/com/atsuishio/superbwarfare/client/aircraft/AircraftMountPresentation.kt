@@ -37,7 +37,7 @@ public object AircraftMountPresentation {
          }
 
          val var13: java.lang.Double = var10000
-         val it: Double = var13.doubleValue()
+         val it: Double = var13.toDouble()
          val var14: java.lang.Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) var13 else null
          return var14 ?: 0.0
       }

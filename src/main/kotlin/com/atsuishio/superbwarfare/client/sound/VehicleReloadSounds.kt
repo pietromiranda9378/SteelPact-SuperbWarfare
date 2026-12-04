@@ -122,7 +122,7 @@ public object VehicleReloadSounds {
    @JvmStatic
    fun `instances$lambda$0`(it: VehicleReloadSounds.ReloadSound): Unit {
       it.cancelPlayback()
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
@@ -140,7 +140,7 @@ public object VehicleReloadSounds {
    @JvmStatic
    fun `tick$lambda$4`(it: VehicleReloadSounds.ReloadSound): Unit {
       it.reconcile(true)
-      return Unit.INSTANCE
+      return Unit
    }
 
    public class ReloadSound(origin: VehicleReloadSoundMessage, vehicle: VehicleEntity) : AbstractTickableSoundInstance(

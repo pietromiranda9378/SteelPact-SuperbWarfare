@@ -82,15 +82,15 @@ internal data class VehicleWeaponSlots(primary: List<Int>, secondary: List<Int>)
             var seat: Int
             var ordered: java.util.List
             var var27: Int
-            label48: {
+            run label48@{
                seat = var7++
                ordered = var6.next() as java.util.List
                var var10000: Int = CollectionsKt.getOrNull(primary, seat) as Int
                if (var10000 != null) {
-                  var10000 = if (ordered.contains(var10000.intValue())) var10000 else null
+                  var10000 = if (ordered.contains(var10000.toInt())) var10000 else null
                   if (var10000 != null) {
                      var27 = var10000
-                     break label48
+                     return@label48
                   }
                }
 
@@ -99,19 +99,19 @@ internal data class VehicleWeaponSlots(primary: List<Int>, secondary: List<Int>)
             }
 
             var var32: Int
-            label74: {
+            run label74@{
                val selected: Int = var27
                p.add(var27)
                var28 = s
                var var10001: Int = CollectionsKt.getOrNull(secondary, seat) as Int
                if (var10001 != null) {
-                  val var21: Int = var10001.intValue()
+                  val var21: Int = var10001.toInt()
                   val var19: Boolean = ordered.contains(var21) && var21 != var27
                   var28 = s
                   var10001 = if (var19) var10001 else null
                   if ((if (var19) var10001 else null) != null) {
                      var32 = var10001
-                     break label74
+                     return@label74
                   }
                }
 
@@ -120,7 +120,7 @@ internal data class VehicleWeaponSlots(primary: List<Int>, secondary: List<Int>)
                while (true) {
                   if (var14.hasNext()) {
                      val `element$iv`: Any = var14.next()
-                     if ((`element$iv` as java.lang.Number).intValue() == selected) {
+                     if ((`element$iv` as java.lang.Number).toInt() == selected) {
                         continue
                      }
 

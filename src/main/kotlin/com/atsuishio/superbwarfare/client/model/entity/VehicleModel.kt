@@ -36,7 +36,7 @@ import software.bernie.geckolib.core.animatable.model.CoreGeoBone
 import software.bernie.geckolib.core.animation.AnimationState
 import software.bernie.geckolib.model.GeoModel
 
-public open class VehicleModel<T extends VehicleEntity & GeoAnimatable> : GeoModel<T> {
+public open class VehicleModel<T> : GeoModel<T>() where T : VehicleEntity, T : GeoAnimatable {
    protected final var leftWheelRot: Float
       internal set
 
@@ -170,7 +170,7 @@ public open class VehicleModel<T extends VehicleEntity & GeoAnimatable> : GeoMod
             var i: Int = 0
 
             for (int var8 = defaultData.lodDistance.list.size(); i < var8; i++) {
-               if (distance <= defaultData.lodDistance.list.get(i).doubleValue()) {
+               if (distance <= defaultData.lodDistance.list.get(i).toDouble()) {
                   return i
                }
             }
@@ -248,16 +248,16 @@ public open class VehicleModel<T extends VehicleEntity & GeoAnimatable> : GeoMod
       var var73: Pair
       if (first != null) {
          var73 = this.transformsByFirstBone.get(first)
-         var73 = if (var73 != null) (if ((var73.getFirst() as java.lang.Number).intValue() == registered.size()) var73 else null) else null
+         var73 = if (var73 != null) (if ((var73.getFirst() as java.lang.Number).toInt() == registered.size()) var73 else null) else null
       } else {
          var73 = null
       }
 
-      label191: {
+      run label191@{
          if (var73 != null) {
             var74 = var73.getSecond() as java.util.List
             if (var74 != null) {
-               break label191
+               return@label191
             }
          }
 
@@ -308,7 +308,7 @@ public open class VehicleModel<T extends VehicleEntity & GeoAnimatable> : GeoMod
       var var41: LocalPlayer
       var var43: Int
       var var47: VehicleAimReticleProfileProvider
-      label150: {
+      run label150@{
          val var34: Float = animationState.getPartialTick()
          val var35: VehicleRenderPartSnapshot = VehicleRenderPartSnapshot.Companion.capture(vehicle, var34)
          val var38: RunningGearRenderState = RunningGearRenderState.Companion.capture(vehicle, var34)
@@ -330,14 +330,14 @@ public open class VehicleModel<T extends VehicleEntity & GeoAnimatable> : GeoMod
          var41 = var40.player
          var43 = vehicle.getTurretControllerIndex()
          val var49: Int = var43
-         val var52: Int = var49.intValue()
-         val var78: Int = if ((if (var52 >= 0) var49 else null) != null) vehicle.getSelectedWeapon((if (var52 >= 0) var49 else null).intValue()) else -1
+         val var52: Int = var49.toInt()
+         val var78: Int = if ((if (var52 >= 0) var49 else null) != null) vehicle.getSelectedWeapon((if (var52 >= 0) var49 else null).toInt()) else -1
          var47 = vehicle as? VehicleAimReticleProfileProvider
          if ((vehicle as? VehicleAimReticleProfileProvider) != null) {
             val var53: VehicleAimReticleRole = var47.getVehicleAimReticleRole(var43, var78)
             if (var53 != null) {
                var79 = var53.getOpticalCameraPolicy()
-               break label150
+               return@label150
             }
          }
 
@@ -346,17 +346,17 @@ public open class VehicleModel<T extends VehicleEntity & GeoAnimatable> : GeoMod
 
       var var54: Boolean
       var var58: Int
-      label144: {
+      run label144@{
          var54 = if (var47 != null) var79 === VehicleAimOpticalCameraPolicy.WEAPON_ATTACHMENT else this.hideForTurretControllerWhileZooming()
          var58 = vehicle.getPassengerWeaponStationControllerIndex()
          val var62: Int = var58
-         val var65: Int = var62.intValue()
-         val var81: Int = if ((if (var65 >= 0) var62 else null) != null) vehicle.getSelectedWeapon((if (var65 >= 0) var62 else null).intValue()) else -1
+         val var65: Int = var62.toInt()
+         val var81: Int = if ((if (var65 >= 0) var62 else null) != null) vehicle.getSelectedWeapon((if (var65 >= 0) var62 else null).toInt()) else -1
          if (var47 != null) {
             val var63: VehicleAimReticleRole = var47.getVehicleAimReticleRole(var58, var81)
             if (var63 != null) {
                var82 = var63.getOpticalCameraPolicy()
-               break label144
+               return@label144
             }
          }
 
@@ -600,8 +600,7 @@ public open class VehicleModel<T extends VehicleEntity & GeoAnimatable> : GeoMod
       }
    }
 
-   public fun interface TransformContext<T extends VehicleEntity & GeoAnimatable> {
-      public abstract fun transform(bone: CoreGeoBone, vehicle: Any, animationState: AnimationState<Any>) {
-      }
+   fun interface TransformContext<T> where T : VehicleEntity, T : GeoAnimatable {
+      fun transform(bone: CoreGeoBone, vehicle: T, state: AnimationState<T>)
    }
 }

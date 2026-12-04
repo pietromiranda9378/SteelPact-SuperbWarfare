@@ -52,7 +52,7 @@ internal object HighRateAmmoHud {
       var vehicle: VehicleEntity
       var index: Int
       var var8: Int
-      label55: {
+      run label55@{
          player = Minecraft.getInstance().player
          riding = if (player != null) player.getVehicle() else null
          vehicle = riding as? VehicleEntity
@@ -61,7 +61,7 @@ internal object HighRateAmmoHud {
             val var10000: Inventory = player.getInventory()
             if (var10000 != null) {
                var8 = var10000.selected
-               break label55
+               return@label55
             }
          }
 
@@ -127,7 +127,7 @@ internal object HighRateAmmoHud {
    }
 
    public fun handRate(data: GunData): Long {
-      return data.get(GunProp.RPM).intValue().toLong() + ClientEventHandler.customRpm
+      return data.get(GunProp.RPM).toInt().toLong() + ClientEventHandler.customRpm
    }
 
    public fun selected(vehicle: VehicleEntity, player: Player?): Int {
@@ -162,7 +162,7 @@ internal object HighRateAmmoHud {
 
    @JvmStatic
    fun `hand$lambda$0`(`$data`: GunData): Long {
-      return HighRateAmmoCountdown.Companion.debitRate(INSTANCE.handRate(`$data`), `$data`.get(GunProp.AMMO_COST_PER_SHOOT).intValue())
+      return HighRateAmmoCountdown.Companion.debitRate(INSTANCE.handRate(`$data`), `$data`.get(GunProp.AMMO_COST_PER_SHOOT).toInt())
    }
 
    @JvmStatic
@@ -182,7 +182,7 @@ internal object HighRateAmmoHud {
          var7 = var6.getEventRpm()
       } else {
          val var8: GunData = `$vehicle`.getGunData(member)
-         var7 = if (var8 != null) var8.get(GunProp.RPM).intValue() else 0L
+         var7 = if (var8 != null) var8.get(GunProp.RPM).toInt() else 0L
       }
 
       return var7
@@ -194,7 +194,7 @@ internal object HighRateAmmoHud {
       val var10000: Long
       if (`$members` == null) {
          var10000 = HighRateAmmoCountdown.Companion
-            .debitRate(vehicle$lambda$1$rate(names, `$vehicle`, `$player`, `$name`), `$gun`.get(GunProp.AMMO_COST_PER_SHOOT).intValue())
+            .debitRate(vehicle$lambda$1$rate(names, `$vehicle`, `$player`, `$name`), `$gun`.get(GunProp.AMMO_COST_PER_SHOOT).toInt())
       } else {
          var total: Long = 0L
          var highRate: Boolean = false
@@ -206,7 +206,7 @@ internal object HighRateAmmoHud {
             }
 
             val var14: GunData = `$vehicle`.getGunData(member)
-            total += HighRateAmmoCountdown.Companion.unitsPerMinute(rpm, if (var14 != null) var14.get(GunProp.AMMO_COST_PER_SHOOT).intValue() else 0)
+            total += HighRateAmmoCountdown.Companion.unitsPerMinute(rpm, if (var14 != null) var14.get(GunProp.AMMO_COST_PER_SHOOT).toInt() else 0)
          }
 
          var10000 = if (highRate) total else 0L

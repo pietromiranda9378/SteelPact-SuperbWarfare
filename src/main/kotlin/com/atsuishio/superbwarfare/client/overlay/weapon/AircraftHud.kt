@@ -97,12 +97,12 @@ public object AircraftHud {
       partialTick: Float
    ) {
       var var38: Boolean
-      label84: {
+      run label84@{
          if (flight != null) {
             val var10000: FixedWingControlSurfaceSnapshot = flight.getControlSurfaces()
             if (var10000 != null) {
                var38 = var10000.getWheelBrakeActive()
-               break label84
+               return@label84
             }
          }
 
@@ -116,12 +116,12 @@ public object AircraftHud {
          )
       }
 
-      label78: {
+      run label78@{
          if (flight != null) {
             val var39: FixedWingControlSurfaceSnapshot = flight.getControlSurfaces()
             if (var39 != null) {
                var40 = var39.getAirbrake()
-               break label78
+               return@label78
             }
          }
 
@@ -192,13 +192,13 @@ public object AircraftHud {
                         }
                      }
 
-                     label54: {
+                     run label54@{
                         graphics.flush()
                         if (flight != null) {
                            val var45: FixedWingControlSurfaceSnapshot = flight.getControlSurfaces()
                            if (var45 != null) {
                               var38 = var45.getAfterburnerActive()
-                              break label54
+                              return@label54
                            }
                         }
 

@@ -82,12 +82,12 @@ public object CanopyGlass {
    internal fun tintOf(resource: CanopyGlassResource): IntArray {
       if (resource.tint != null && resource.tint.length == 3) {
          var var10000: Boolean
-         label33: {
+         run label33@{
             val t: IntArray
             for (int element$iv : t) {
                if (0 > `element$iv` || `element$iv` >= 256) {
                   var10000 = false
-                  break label33
+                  return@label33
                }
             }
 
@@ -179,11 +179,11 @@ public object CanopyGlass {
             val spokes: Array<DoubleArray> = r.spokes
             val n: Int = r.rings
             if (r.rings >= 1 && (r.spokes as Array<Any>).length >= 3) {
-               label59: {
+               run label59@{
                   for (Object element$iv : out) {
                      if ((k as DoubleArray).length != n * 3) {
                         var20 = true
-                        break label59
+                        return@label59
                      }
                   }
 
@@ -476,7 +476,7 @@ public object CanopyGlass {
       var result: Int = 0
 
       for (int axis = 0; axis < 3; axis++) {
-         result = Intrinsics.compare((a.get(axis) as java.lang.Number).intValue(), (b.get(axis) as java.lang.Number).intValue())
+         result = Intrinsics.compare((a.get(axis) as java.lang.Number).toInt(), (b.get(axis) as java.lang.Number).toInt())
          if (result != 0) {
             break
          }

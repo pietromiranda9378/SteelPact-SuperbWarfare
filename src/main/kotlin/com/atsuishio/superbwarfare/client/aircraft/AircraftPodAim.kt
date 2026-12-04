@@ -62,7 +62,7 @@ internal class AircraftPodAim {
 
       public fun legacyAxes(mask: Int, sensitivity: Double): Vec2 {
          val pitch: java.lang.Double = sensitivity
-         val it: Double = pitch.doubleValue()
+         val it: Double = pitch.toDouble()
          val var10000: java.lang.Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) pitch else null
          val scale: Double = if (var10000 != null) RangesKt.coerceIn(var10000, 0.0, 2.0) else 0.0
          return Vec2(

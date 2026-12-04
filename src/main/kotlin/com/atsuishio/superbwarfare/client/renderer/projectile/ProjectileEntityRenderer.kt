@@ -52,7 +52,7 @@ public class ProjectileEntityRenderer(manager: Context) : EntityRenderer(manager
             if (!ProjectileTrailProviders.suppressesNativeLaunchFx(entity as Entity)) {
                val var10000: BedrockModel = BedrockModelLoader.getModel(BedrockModelLoader.INSTANCE.getPROJECTILE_MODEL())
                if (var10000 != null) {
-                  label116: {
+                  run label116@{
                      val model: BedrockModel = var10000
                      val var24: LocalPlayer = MinecraftUtil.getLocalPlayer()
                      if (var24 != null) {
@@ -80,11 +80,11 @@ public class ProjectileEntityRenderer(manager: Context) : EntityRenderer(manager
                               val var10002: VertexConsumer = buffer.getBuffer(ProjectileEntityRenderer.Companion.access$getRENDER_TYPE(Companion))
                               val var10004: Int = OverlayTexture.NO_OVERLAY
                               val var10005: Any = entity.getEntityData().get(ProjectileEntity.COLOR_R)
-                              val var27: Float = (var10005 as java.lang.Number).floatValue()
+                              val var27: Float = (var10005 as java.lang.Number).toFloat()
                               val var10006: Any = entity.getEntityData().get(ProjectileEntity.COLOR_G)
-                              val var28: Float = (var10006 as java.lang.Number).floatValue()
+                              val var28: Float = (var10006 as java.lang.Number).toFloat()
                               val var10007: Any = entity.getEntityData().get(ProjectileEntity.COLOR_B)
-                              model.renderToBuffer(poseStack, var10002, packedLight, var10004, var27, var28, (var10007 as java.lang.Number).floatValue(), 1.0F)
+                              model.renderToBuffer(poseStack, var10002, packedLight, var10004, var27, var28, (var10007 as java.lang.Number).toFloat(), 1.0F)
                            } catch (var22: java.lang.Throwable) {
                               poseStack.popPose()
                            }

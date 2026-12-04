@@ -153,12 +153,12 @@ public object VehicleAudioMix {
          return 1.0F
       } else {
          var var2: VehicleAudioMix.Category
-         label23: {
+         run label23@{
             val var10000: VehicleAudioMix.Tagged = instance as? VehicleAudioMix.Tagged
             if ((instance as? VehicleAudioMix.Tagged) != null) {
                var2 = var10000.vehicleMixCategory()
                if (var2 != null) {
-                  break label23
+                  return@label23
                }
             }
 

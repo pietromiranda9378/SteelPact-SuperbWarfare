@@ -23,7 +23,7 @@ public object FixedWingDynamicCamera {
    @JvmStatic
    public fun getStrength(): Double {
       val var10000: Any = PlaneControlConfig.DYNAMIC_CAMERA_STRENGTH.get()
-      return RangesKt.coerceIn((var10000 as java.lang.Number).doubleValue(), 0.0, 1.0)
+      return RangesKt.coerceIn((var10000 as java.lang.Number).toDouble(), 0.0, 1.0)
    }
 
    @JvmStatic
@@ -99,7 +99,7 @@ public object FixedWingDynamicCamera {
          && !returnState.isBodyCentered()
          && FixedWingDynamicCameraKt.isCameraObservationAvailable(observedTick, candidate.level().getGameTime())) {
          val var4: Pair = motion.sample()
-         return Vec2((float)(var4.component1() as java.lang.Number).doubleValue(), (float)(var4.component2() as java.lang.Number).doubleValue())
+         return Vec2((float)(var4.component1() as java.lang.Number).toDouble(), (float)(var4.component2() as java.lang.Number).toDouble())
       } else {
          val var10000: Vec2 = Vec2.ZERO
          return var10000

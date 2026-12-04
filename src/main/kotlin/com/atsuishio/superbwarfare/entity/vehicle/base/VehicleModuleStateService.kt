@@ -116,7 +116,7 @@ internal class VehicleModuleStateService(access: VehicleModuleStateAccess) {
          return null
       } else {
          val var7: java.lang.Float = var10000.getMaxHealth()
-         val it: Float = var7.floatValue()
+         val it: Float = var7.toFloat()
          val var14: Boolean = !java.lang.Float.isInfinite(it) && !java.lang.Float.isNaN(it) && it >= 0.0F
          val boundedHealth: Float = this.boundedHealth(health, if ((if (var14) var7 else null) != null) if (var14) var7 else null else 1.0F)
          return this.access
@@ -170,7 +170,7 @@ internal class VehicleModuleStateService(access: VehicleModuleStateAccess) {
             if (var10000 != null) {
                val tag: CompoundTag = savedStates.getCompound(rawId)
                val healthValue: java.lang.Float = tag.getFloat("MaxHealth")
-               val var11: Float = healthValue.floatValue()
+               val var11: Float = healthValue.toFloat()
                val var21: java.lang.Float = if (!java.lang.Float.isInfinite(var11) && !java.lang.Float.isNaN(var11) && var11 > 0.0F) healthValue else null
                val var22: Float
                if (var21 != null) {
@@ -183,20 +183,20 @@ internal class VehicleModuleStateService(access: VehicleModuleStateAccess) {
 
                var maxHealth: Float
                var storedHealth: Float
-               label104: {
+               run label104@{
                   val current: java.lang.Float = var22
-                  val itx: Float = current.floatValue()
+                  val itx: Float = current.toFloat()
                   val var25: java.lang.Float = if (!java.lang.Float.isInfinite(itx) && !java.lang.Float.isNaN(itx) && itx > 0.0F) current else null
                   maxHealth = var25 ?: 1.0F
                   storedHealth = this.boundedHealth(tag.getFloat("Health").toDouble(), maxHealth)
                   val var26: VehicleModuleDefinition = this.access.definition(var10000)
                   if (var26 != null) {
                      val var13: java.lang.Float = var26.getMaxHealth()
-                     val itxx: Float = var13.floatValue()
+                     val itxx: Float = var13.toFloat()
                      val var27: java.lang.Float = if (!java.lang.Float.isInfinite(itxx) && !java.lang.Float.isNaN(itxx) && itxx > 0.0F) var13 else null
                      if (var27 != null) {
                         var28 = var27
-                        break label104
+                        return@label104
                      }
                   }
 
@@ -262,13 +262,13 @@ internal class VehicleModuleStateService(access: VehicleModuleStateAccess) {
                      if (var19 != null) {
                         val var20: java.lang.Float = StringsKt.toFloatOrNull(fields.get(1) as java.lang.String)
                         if (var20 != null) {
-                           val it: Float = var20.floatValue()
+                           val it: Float = var20.toFloat()
                            val var21: java.lang.Float = if (!java.lang.Float.isInfinite(it) && !java.lang.Float.isNaN(it) && it > 0.0F) var20 else null
                            if (var21 != null) {
                               val maxHealth: Float = var21
                               val var8: java.lang.Float = StringsKt.toFloatOrNull(fields.get(2) as java.lang.String)
                               if (var8 != null) {
-                                 val itx: Float = var8.floatValue()
+                                 val itx: Float = var8.toFloat()
                                  val var16: java.lang.Float = if (!java.lang.Float.isInfinite(itx) && !java.lang.Float.isNaN(itx)) var8 else null
                                  if (var16 != null) {
                                     val healthValue: Float = RangesKt.coerceIn(var16, 0.0F, maxHealth)

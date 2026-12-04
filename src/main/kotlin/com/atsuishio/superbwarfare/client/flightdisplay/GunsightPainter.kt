@@ -64,8 +64,8 @@ internal object GunsightPainter {
       val wThin: Float = stroke.width(2.3F)
       val wBold: Float = stroke.width(4.8F)
       val pipR: Float = Math.max(stroke.width(8.5F), stroke.guiSize(3.6F, 8.5F)) / 2.0F
-      val dotOut: Float = (pointRing.component1() as java.lang.Number).floatValue()
-      val dotIn: Float = (pointRing.component2() as java.lang.Number).floatValue()
+      val dotOut: Float = (pointRing.component1() as java.lang.Number).toFloat()
+      val dotIn: Float = (pointRing.component2() as java.lang.Number).toFloat()
       var px: Float = bx
       var py: Float = by
       if (style.getGyro()) {
@@ -76,7 +76,7 @@ internal object GunsightPainter {
 
          val clampR: Float = paintCanvas$mil(k, 52.0)
          px = this.keepOn(
-            if (!live && overrideLeadDeg == null) bx else (float)(bx.toDouble() + (var10000.getFirst() as java.lang.Number).doubleValue() * k.toDouble()),
+            if (!live && overrideLeadDeg == null) bx else (float)(bx.toDouble() + (var10000.getFirst() as java.lang.Number).toDouble() * k.toDouble()),
             f.getLeft() + clampR + 4.0F,
             f.getRight() - clampR - 4.0F
          )
@@ -84,7 +84,7 @@ internal object GunsightPainter {
             if (!live && overrideLeadDeg == null)
                (float)(by.toDouble() + 0.6 * k.toDouble())
                else
-               (float)(by.toDouble() - (var10000.getSecond() as java.lang.Number).doubleValue() * k.toDouble()),
+               (float)(by.toDouble() - (var10000.getSecond() as java.lang.Number).toDouble() * k.toDouble()),
             f.getTop() + clampR + 4.0F,
             f.getBottom() - clampR - 4.0F
          )

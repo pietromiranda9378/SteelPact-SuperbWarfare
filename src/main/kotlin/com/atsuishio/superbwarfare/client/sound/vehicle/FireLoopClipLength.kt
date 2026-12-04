@@ -35,7 +35,7 @@ public object FireLoopClipLength {
             var12 = var5
          }
 
-         val var9: Double = (var12 as java.lang.Number).doubleValue()
+         val var9: Double = (var12 as java.lang.Number).toDouble()
          return (if (!java.lang.Double.isInfinite(var9) && !java.lang.Double.isNaN(var9)) var12 else null) as java.lang.Double
       }
    }
@@ -45,7 +45,7 @@ public object FireLoopClipLength {
    }
 
    private fun measure(id: ResourceLocation): Double {
-      label58: {
+      run label58@{
          val mc: Minecraft = Minecraft.getInstance()
          val var3: FireLoopClipLength = this
 
@@ -108,7 +108,7 @@ public object FireLoopClipLength {
             var40 = java.lang.Double.NaN
          }
 
-         return (var40 as java.lang.Number).doubleValue()
+         return (var40 as java.lang.Number).toDouble()
       }
    }
 }

@@ -261,13 +261,13 @@ internal object AircraftTerrainMotionSolver {
       var var10000: AircraftTerrainMotionSolver.Result
       var var10003: Vec3
       var var10011: FixedWingImpactModel.Damage
-      label20: {
+      run label20@{
          var10000 = new AircraftTerrainMotionSolver.Result
          var10003 = Vec3(incoming.x, if (climb) Math.max(0.0, incoming.y) else 0.0, incoming.z)
          if (impact != null) {
             var10011 = impact.getDamage()
             if (var10011 != null) {
-               break label20
+               return@label20
             }
          }
 
@@ -440,7 +440,7 @@ internal object AircraftTerrainMotionSolver {
          return null
       } else if (sample.getComplete() && sample.getGear() && !(var10000.getNormal().y <= 0.5) && !(var10000.getPenetrationDepth() > 1.0E-6)) {
          val var6: java.lang.Double = `$rise`.y + down.y * var10000.getFraction()
-         val it: Double = var6.doubleValue()
+         val it: Double = var6.toDouble()
          return if (it > 1.0E-6 && it <= 1.000001) var6 else null
       } else {
          return null

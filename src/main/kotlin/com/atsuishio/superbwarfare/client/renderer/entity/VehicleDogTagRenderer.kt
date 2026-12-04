@@ -28,7 +28,7 @@ internal object VehicleDogTagRenderer {
       packedLight: Int,
       vehicleTexture: ResourceLocation
    ) {
-      label67: {
+      run label67@{
          val icon: java.util.List = vehicle.getDogTagIcon()
          if (DisplayConfig.DOG_TAG_ICON_VISIBLE.get() as java.lang.Boolean) {
             val cube: java.lang.Iterable = icon
@@ -48,11 +48,11 @@ internal object VehicleDogTagRenderer {
                   if (`$this$all$ivx` is java.util.Collection && (`$this$all$ivx` as java.util.Collection).isEmpty()) {
                      var27 = true
                   } else {
-                     label113: {
+                     run label113@{
                         for (Object element$iv : $this$all$ivx) {
                            if ((`element$iv` as java.lang.Number).shortValue() != -1) {
                               var27 = false
-                              break label113
+                              return@label113
                            }
                         }
 

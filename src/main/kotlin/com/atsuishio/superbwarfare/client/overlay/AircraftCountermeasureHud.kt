@@ -66,14 +66,14 @@ internal object AircraftCountermeasureHud {
    ): AircraftCountermeasureHud.Row {
       var var10001: java.lang.String = if (`$unlimited`) "∞" else java.lang.String.valueOf(RangesKt.coerceAtLeast(count, 0))
       val var8: Int = ticks
-      val var17: Boolean = var8.intValue() > 0
+      val var17: Boolean = var8.toInt() > 0
       var var10000: java.lang.String = label
       var10001 = var10001
       var var10002: java.lang.String = key
       val var10003: Int = if (var17) var8 else null
       val var29: java.lang.String
       if ((if (var17) var8 else null) != null) {
-         val var24: Int = var10003.intValue()
+         val var24: Int = var10003.toInt()
          val var11: Locale = Locale.ROOT
          val var13: Array<Any> = new Object[]{var24.toDouble() / 20.0}
          var10000 = java.lang.String.format(var11, "%.1fs", Arrays.copyOf(var13, var13.length))

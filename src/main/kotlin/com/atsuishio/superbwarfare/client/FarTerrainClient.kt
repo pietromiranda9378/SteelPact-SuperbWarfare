@@ -125,7 +125,7 @@ public object FarTerrainClient : BlockAndTintGetter {
          val level: ClientLevel = mc.level
          var nextView: Int = ticks++
          var var10000: SimpleChannel = (SimpleChannel)mc.options.renderDistance().get()
-         nextView = RangesKt.coerceIn((var10000 as java.lang.Number).intValue(), 2, 32)
+         nextView = RangesKt.coerceIn((var10000 as java.lang.Number).toInt(), 2, 32)
          val nextEnabled: java.lang.Boolean = FarVehicleRenderConfig.ENABLED.get() as java.lang.Boolean
          if (view != nextView || !(enabled == nextEnabled) || ticks % 5L == 1L) {
             if (view != nextView || !(enabled == nextEnabled)) {
@@ -157,7 +157,7 @@ public object FarTerrainClient : BlockAndTintGetter {
             val `$this$count$iv`: java.util.Collection = (LongOpenHashSet()) as java.util.Collection
 
             for (Object element$iv : var23) {
-               val `element$ivx`: Long = (var29 as java.lang.Number).longValue()
+               val `element$ivx`: Long = (var29 as java.lang.Number).toLong()
                if (desired.contains(`element$ivx`) && !pendingUpdates.contains(`element$ivx`)) {
                   `$this$count$iv`.add(var29)
                }
@@ -273,13 +273,13 @@ public object FarTerrainClient : BlockAndTintGetter {
                val `element$iv`: java.util.Collection = ArrayList()
 
                for (Object element$iv$iv : $this$filter$iv) {
-                  if (!desired.contains((var11 as java.lang.Number).longValue())) {
+                  if (!desired.contains((var11 as java.lang.Number).toLong())) {
                      `element$iv`.add(var11)
                   }
                }
 
                for (Object element$ivx : $this$filter$iv) {
-                  val var20: Long = (`element$ivx` as java.lang.Number).longValue()
+                  val var20: Long = (`element$ivx` as java.lang.Number).toLong()
                   terrain.remove(var20)
                   FarTerrainMeshes.invalidate(var20)
                }
@@ -615,7 +615,7 @@ public object FarTerrainClient : BlockAndTintGetter {
                val `element$iv`: Entry = var5.next() as Entry
                if (!Arrays.equals(
                   (`element$iv`.getValue() as DataLayer).getData(),
-                  (MapsKt.getValue(b, (`element$iv`.getKey() as java.lang.Number).intValue()) as DataLayer).getData()
+                  (MapsKt.getValue(b, (`element$iv`.getKey() as java.lang.Number).toInt()) as DataLayer).getData()
                )) {
                   var10000 = false
                   break
@@ -632,7 +632,7 @@ public object FarTerrainClient : BlockAndTintGetter {
    }
 
    private fun sameSection(a: LevelChunkSection, b: LevelChunkSection): Boolean {
-      label15: {
+      run label15@{
          val first: FriendlyByteBuf = FriendlyByteBuf(Unpooled.buffer())
          val second: FriendlyByteBuf = FriendlyByteBuf(Unpooled.buffer())
 
@@ -754,7 +754,7 @@ public object FarTerrainClient : BlockAndTintGetter {
                      break
                   }
 
-                  val it: Long = (var7.next() as java.lang.Number).longValue()
+                  val it: Long = (var7.next() as java.lang.Number).toLong()
                   if (!desired.contains(it) || !terrain.containsKey(it)) {
                      var10000 = false
                      break

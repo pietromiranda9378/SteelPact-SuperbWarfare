@@ -18,7 +18,7 @@ internal class VehicleCollisionEnvironmentService(vehicle: VehicleEntity) {
    }
 
    public fun collide(requestedMovement: Vec3, allowAirborneStep: Boolean = false): Vec3 {
-      label21:
+      label21@
       if (requestedMovement.lengthSqr() == 0.0) {
          return requestedMovement
       } else {
@@ -37,21 +37,21 @@ internal class VehicleCollisionEnvironmentService(vehicle: VehicleEntity) {
    }
 
    public fun move(movementType: MoverType, requestedMovement: Vec3, allowAirborneStep: Boolean = false, constrainResolved: ((Vec3) -> Vec3)? = null) {
-      label111: {
+      run label111@{
          val profiler: ProfilerFiller = this.vehicle.level().getProfiler()
          profiler.push("move")
 
-         label108: {
+         run label108@{
             try {
                var backedOffMovement: Vec3
                var var10000: Vec3
-               label99: {
+               run label99@{
                   backedOffMovement = this.vehicle.backOffFromEdgeForCollision$superbwarfare(requestedMovement, movementType)
                   val nativeResolved: Vec3 = this.collide(backedOffMovement, allowAirborneStep)
                   if (constrainResolved != null) {
                      var10000 = constrainResolved.invoke(nativeResolved) as Vec3
                      if (var10000 != null) {
-                        break label99
+                        return@label99
                      }
                   }
 
@@ -74,7 +74,7 @@ internal class VehicleCollisionEnvironmentService(vehicle: VehicleEntity) {
                val onPosition: BlockPos = this.vehicle.getOnPositionForCollision$superbwarfare(0.2F)
                val blockState: BlockState = this.vehicle.level().getBlockState(onPosition)
                if (this.vehicle.isRemoved()) {
-                  break label108
+                  return@label108
                }
 
                if (this.vehicle.horizontalCollision) {

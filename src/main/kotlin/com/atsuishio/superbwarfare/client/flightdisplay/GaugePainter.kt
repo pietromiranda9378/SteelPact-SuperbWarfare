@@ -711,7 +711,7 @@ internal object GaugePainter {
       DisplayDraw.INSTANCE.text(g, this.words("FEET", "М"), 128.0F, 102.0F, 1.3F, this.getLABEL(), DisplayDraw.Align.CENTER)
       var var10000: java.lang.Double = s.getRadarAltitude()
       if (var10000 != null) {
-         val var29: Double = var10000.doubleValue()
+         val var29: Double = var10000.toDouble()
          var10000 = if (INSTANCE.getRu()) var29 else var29 * 3.28084 / 5.toDouble()
       } else {
          var10000 = null
@@ -719,7 +719,7 @@ internal object GaugePainter {
 
       if (var10000 != null && !(var10000 > 1000.0)) {
          val var27: Locale = Locale.ROOT
-         val var32: Array<Any> = new Object[]{if (this.getRu()) var10000.doubleValue().toInt() else (int)(var10000 * 5.toDouble())}
+         val var32: Array<Any> = new Object[]{if (this.getRu()) var10000.toDouble().toInt() else (int)(var10000 * 5.toDouble())}
          val var10002: java.lang.String = java.lang.String.format(var27, "%4d", Arrays.copyOf(var32, var32.length))
          this.drum(g, var10002)
          needle$default(this, g, this.raltAngle(var10000), 102.0F, 7.0F, 0, 0.0F, 48, null)
@@ -795,12 +795,12 @@ internal object GaugePainter {
       }
 
       var var10006: Int
-      label30: {
+      run label30@{
          var17 = DisplayDraw.INSTANCE
          if (rounds != null) {
             if (rounds == 0) {
                var10006 = -2083798
-               break label30
+               return@label30
             }
          }
 

@@ -88,7 +88,7 @@ public object FarVehicleRenderer {
 
    public fun endVehicleFog(state: com.atsuishio.superbwarfare.client.renderer.FarVehicleRenderer.VehicleFog?) {
       if (state != null) {
-         label29: {
+         run label29@{
             activeVanillaFogStart = java.lang.Float.NaN
 
             try {
@@ -164,7 +164,7 @@ public object FarVehicleRenderer {
 
                      FarVehicleDiagnostics.renderPass$default(FarVehicleDiagnostics.INSTANCE, level.getGameTime(), 0, 0, 0, range, "EMPTY_FRAME", 0, 64, null)
                   } else {
-                     label669: {
+                     run label669@{
                         val oldProjection: java.lang.Iterable = var10000
                         val projection: java.util.Collection = ArrayList()
 
@@ -173,13 +173,13 @@ public object FarVehicleRenderer {
 
                            var vehicle: Triple
                            try {
-                              label190: {
+                              run label190@{
                                  val var97: VehicleEntity = FarVehicleClient.INSTANCE.resolve(visible, event.getPartialTick())
                                  if (var97 != null) {
                                     val var98: VehicleEntity = if (!drawn.contains(var97)) var97 else null
                                     if (var98 != null) {
                                        var99 = Triple(visible, var98, FarVehicleClient.INSTANCE.renderBounds(var98, event.getPartialTick()))
-                                       break label190
+                                       return@label190
                                     }
                                  }
 
@@ -262,7 +262,7 @@ public object FarVehicleRenderer {
                            val var10002: Any = FarVehicleRenderConfig.MAX_VEHICLES.get()
 
                            for (Triple var86 : this.drawOrder$superbwarfare(
-                              var10001, ((java.lang.Number)var10002).intValue(), FarVehicleRenderer::render$lambda$6
+                              var10001, ((java.lang.Number)var10002).toInt(), FarVehicleRenderer::render$lambda$6
                            )) {
                               val var89: FarVehicleStore.Entry = var86.component1() as FarVehicleStore.Entry
                               val var91: VehicleEntity = var86.component2() as VehicleEntity

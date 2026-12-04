@@ -91,14 +91,14 @@ public data class VehicleSelectedRoundSnapshot(ammoIndex: Int, roundId: Resource
             return null
          } else {
             var name: java.lang.String
-            label35: {
+            run label35@{
                name = VehicleSelectedRoundMetadata.INSTANCE.designationKey(var10000.getOverride(), data.getDefault().getName())
                val combat: NominalBallisticsDescriptor = data.get(GunProp.NOMINAL_BALLISTICS)
                if (combat != null) {
                   val var8: java.lang.String = combat.getProjectileProfile()
                   if (var8 != null) {
                      var22 = ResourceLocation.tryParse(var8)
-                     break label35
+                     return@label35
                   }
                }
 

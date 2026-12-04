@@ -86,7 +86,7 @@ public open class ArtilleryEntity(type: EntityType<*>, world: Level) : GeoVehicl
 
    public open var radius: Int
       public open get() {
-         return EntityUtilKt.<java.lang.Number>getValue(RADIUS, this, $$delegatedProperties[4]).intValue()
+         return EntityUtilKt.<java.lang.Number>getValue(RADIUS, this, $$delegatedProperties[4]).toInt()
       }
 
       public open set(<set-?>) {
@@ -110,7 +110,7 @@ public open class ArtilleryEntity(type: EntityType<*>, world: Level) : GeoVehicl
    public open val maxBarrel: Int
       public open get() {
          val var10000: GunData = this.getGunData("Main")
-         return if (var10000 != null) var10000.get(GunProp.MAGAZINE).intValue() else 1
+         return if (var10000 != null) var10000.get(GunProp.MAGAZINE).toInt() else 1
       }
 
 
@@ -348,8 +348,8 @@ public open class ArtilleryEntity(type: EntityType<*>, world: Level) : GeoVehicl
 
          for (int controller = this.getMaxBarrel(); i < controller; i++) {
             val ammoCount: java.util.List = CollectionsKt.toMutableList(this.getBarrelAnim())
-            if (gunData < ammoCount.size() && (ammoCount.get(gunData) as java.lang.Number).intValue() > 0) {
-               ammoCount.set(gunData, (ammoCount.get(gunData) as java.lang.Number).intValue() - 1)
+            if (gunData < ammoCount.size() && (ammoCount.get(gunData) as java.lang.Number).toInt() > 0) {
+               ammoCount.set(gunData, (ammoCount.get(gunData) as java.lang.Number).toInt() - 1)
                this.setBarrelAnim(CollectionsKt.toList(ammoCount))
             }
          }
@@ -408,7 +408,7 @@ public open class ArtilleryEntity(type: EntityType<*>, world: Level) : GeoVehicl
    private fun captureShotEffects(living: LivingEntity?): com.atsuishio.superbwarfare.entity.vehicle.base.ArtilleryEntity.ArtilleryShotEffects {
       val data: GunData = this.getGunData("Main")
       val barrelIndex: Int = if (data != null && data.ammo.get() > 0) data.ammo.get() - 1 else -1
-      val animationTime: Int = if (data != null) data.get(GunProp.SHOOT_ANIMATION_TIME).intValue() else 0
+      val animationTime: Int = if (data != null) data.get(GunProp.SHOOT_ANIMATION_TIME).toInt() else 0
       val direction: Level = if (living != null) living.level() else null
       return ArtilleryEntity.ArtilleryShotEffects(
          barrelIndex,

@@ -60,12 +60,12 @@ public object HeadUpDisplay {
       IdentityFitCache(HeadUpDisplay::combiners$lambda$0)
 
    private final val stills: HudStillSlots<HeadUpDisplayResource, Pair<RenderTarget, ResourceLocation>> =
-      HudStillSlots(16, HeadUpDisplay::stills$lambda$1, (Function1<Pair<? extends RenderTarget, ? extends ResourceLocation>, Unit>(INSTANCE) {
+      HudStillSlots(16, HeadUpDisplay::stills$lambda$1, (Function1<Pair<out RenderTarget, out ResourceLocation>, Unit>(INSTANCE) {
          {
             super(1, receiver, HeadUpDisplay::class.java, "disposeTarget", "disposeTarget(Lkotlin/Pair;)V", 0)
          }
 
-         public final void invoke(Pair<? extends RenderTarget, ? extends ResourceLocation> p0) {
+         public final void invoke(Pair<out RenderTarget, out ResourceLocation> p0) {
             HeadUpDisplay.access$disposeTarget(this.receiver as HeadUpDisplay, p0)
          }
       }) as Function1)
@@ -84,7 +84,7 @@ public object HeadUpDisplay {
    private final var measuredFor: Int = -1
 
    private fun disposeTarget(entry: Pair<RenderTarget, ResourceLocation>) {
-      label15: {
+      run label15@{
          RenderSystem.assertOnRenderThread()
 
          try {
@@ -543,7 +543,7 @@ public object HeadUpDisplay {
          }
       }
 
-      label88: {
+      run label88@{
          val var20: HeadUpDisplay.Combiner = var10000
          val var28: ResourceLocation
          if (var19) {
@@ -551,12 +551,12 @@ public object HeadUpDisplay {
          } else {
             val var29: Pair = stills.lease(r)
             if (var29 == null) {
-               break label88
+               return@label88
             }
 
             var28 = var29.getSecond() as ResourceLocation
             if (var28 == null) {
-               break label88
+               return@label88
             }
          }
 
@@ -566,8 +566,8 @@ public object HeadUpDisplay {
          if (!lean) {
             val var25: Array<Pair>
             for (Pair var16 : var25) {
-               val dx: Float = (var16.component1() as java.lang.Number).floatValue()
-               val dy: Float = (var16.component2() as java.lang.Number).floatValue()
+               val dx: Float = (var16.component1() as java.lang.Number).toFloat()
+               val dy: Float = (var16.component2() as java.lang.Number).toFloat()
                this.emit(glow, var22, var20, 40, dx, dy, if (var19) liveCrop else null)
             }
          }
@@ -599,8 +599,8 @@ public object HeadUpDisplay {
             for (int var32 = ((Object[])var29).length; var30 < var32; var30++) {
                for (int k : var25[var30]) {
                   val var18: Pair = TuplesKt.to(corners[k][0], corners[k][1])
-                  val a: Int = (var18.component1() as java.lang.Number).intValue()
-                  val var33: Int = (var18.component2() as java.lang.Number).intValue()
+                  val a: Int = (var18.component1() as java.lang.Number).toInt()
+                  val var33: Int = (var18.component2() as java.lang.Number).toInt()
                   val var34: Vector3f = c.getPoints()[a][var33]
                   val uv: FloatArray = c.getUvs()[a][var33]
                   consumer.vertex(matrix, var34.x, var34.y, var34.z)
@@ -793,13 +793,13 @@ public object HeadUpDisplay {
                                  var81[var79] = var83
                               }
 
-                              label120: {
+                              run label120@{
                                  if (r.style != null) {
                                     val var91: java.lang.String = StringsKt.trim(r.style).toString()
                                     if (var91 != null) {
                                        var92 = var91.toUpperCase(Locale.ROOT)
                                        if (var92 != null) {
-                                          break label120
+                                          return@label120
                                        }
                                     }
                                  }
@@ -873,7 +873,7 @@ public object HeadUpDisplay {
    private fun vec(a: DoubleArray?): Vector3d? {
       if (a != null) {
          var var17: Boolean
-         label47: {
+         run label47@{
             if (a.length == 3) {
                val `$this$all$iv`: DoubleArray = a
                var var7: Int = 0
@@ -895,7 +895,7 @@ public object HeadUpDisplay {
 
                if (var17) {
                   var17 = true
-                  break label47
+                  return@label47
                }
             }
 
@@ -936,7 +936,7 @@ public object HeadUpDisplay {
       crop: FloatArray? = null,
       targetCue: TargetCue? = null
    ) {
-      label100: {
+      run label100@{
          val mc: Minecraft = Minecraft.getInstance()
          RenderSystem.assertOnRenderThread()
          val size: Float = 512.0F
@@ -950,7 +950,7 @@ public object HeadUpDisplay {
             var graphics: GuiGraphics
             var f: HudPainter.Frame
             var var30: Float
-            label94: {
+            run label94@{
                target.clear(Minecraft.ON_OSX)
                target.bindWrite(true)
                val left: Float = if (crop != null) crop[0] else 0.0F
@@ -971,11 +971,11 @@ public object HeadUpDisplay {
                f = c.getFrame()
                if (raster != null) {
                   val gunsight: java.lang.Float = (float)(mc.getWindow().getGuiScale() / raster.getScreenPixelsPerTexel().toDouble())
-                  val var28: Float = gunsight.floatValue()
+                  val var28: Float = gunsight.toFloat()
                   val var10000: java.lang.Float = if (!java.lang.Float.isInfinite(var28) && !java.lang.Float.isNaN(var28) && var28 > 0.0F) gunsight else null
                   if (var10000 != null) {
                      var30 = var10000
-                     break label94
+                     return@label94
                   }
                }
 

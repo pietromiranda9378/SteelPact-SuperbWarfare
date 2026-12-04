@@ -10,7 +10,7 @@ public object VehicleZoomSensitivity {
 
    @JvmStatic
    public fun turnRateFactor(baseFovDegrees: Double, magnification: Double): Double {
-      label30:
+      label30@
       if (!java.lang.Double.isInfinite(magnification) && !java.lang.Double.isNaN(magnification) && !(magnification <= 1.0)) {
          return if (!java.lang.Double.isInfinite(baseFovDegrees)
                && !java.lang.Double.isNaN(baseFovDegrees)

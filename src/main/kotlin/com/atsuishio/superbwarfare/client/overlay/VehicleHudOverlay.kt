@@ -219,7 +219,7 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
                      return
                   }
 
-                  val it: Double = var19.doubleValue()
+                  val it: Double = var19.toDouble()
                   val var20: java.lang.Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it) && it >= 0.0) var19 else null
                   if (var20 == null) {
                      return
@@ -479,12 +479,12 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
 
    private fun displayWeaponName(data: GunData): String {
       var var7: java.lang.String
-      label44: {
+      run label44@{
          var7 = data.getDefault().getName()
          if (var7 != null) {
             var7 = if (!StringsKt.isBlank(var7)) var7 else null
             if (var7 != null) {
-               break label44
+               return@label44
             }
          }
 
@@ -510,14 +510,14 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
       if (data.reloading()) {
          return "$count · RELOADING"
       } else {
-         val cost: Int = data.get(GunProp.AMMO_COST_PER_SHOOT).intValue()
+         val cost: Int = data.get(GunProp.AMMO_COST_PER_SHOOT).toInt()
          return if (available < cost && data.backupAmmoCount.get() < cost) "$count · AMMO NEEDED" else count
       }
    }
 
    private fun displayKpvtBeltLabel(belt: ProjectileBeltProfile): String {
       var var10000: java.lang.String
-      label38: {
+      run label38@{
          var var4: java.lang.String = belt.getName()
          val var3: java.lang.String = if (!StringsKt.isBlank(var4)) var4 else null
          if (var3 != null) {
@@ -526,7 +526,7 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
                val it: java.lang.String = if (!StringsKt.isBlank(var4)) var4 else null
                if (it != null) {
                   var10000 = it
-                  break label38
+                  return@label38
                }
             }
          }
@@ -703,7 +703,7 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
          `$name`.element = s.stack().getHoverName().getString()
       }
 
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
@@ -714,7 +714,7 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
    @JvmStatic
    fun `renderPassengerInfo$lambda$5`(`$name`: ObjectRef, c: ICuriosItemHandler): Unit {
       c.findFirstCurio(ModItems.DOG_TAG.get() as Item).ifPresent(VehicleHudOverlay::renderPassengerInfo$lambda$5$lambda$4)
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic

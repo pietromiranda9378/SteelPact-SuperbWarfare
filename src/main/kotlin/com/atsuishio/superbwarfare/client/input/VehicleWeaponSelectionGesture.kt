@@ -5,7 +5,7 @@ import kotlin.enums.EnumEntries
 public class VehicleWeaponSelectionGesture {
    private final var startedAt: Long?
    private final var completed: Boolean
-   private final var binding: Any = Unit.INSTANCE
+   private final var binding: Any = Unit
 
    public fun bind(identity: Any) {
       if (!(this.binding == identity)) {
@@ -58,7 +58,7 @@ public class VehicleWeaponSelectionGesture {
    }
 
    public fun progress(nowNanos: Long): Float? {
-      return if (this.startedAt != null) RangesKt.coerceIn.toFloat()((double)(nowNanos - this.startedAt.longValue()) / 400000000L.toDouble(), 0.0, 1.0) else null
+      return if (this.startedAt != null) RangesKt.coerceIn.toFloat()((double)(nowNanos - this.startedAt.toLong()) / 400000000L.toDouble(), 0.0, 1.0) else null
    }
 
    public fun cancel() {
@@ -85,7 +85,7 @@ public class VehicleWeaponSelectionGesture {
 
       public fun feedbackProgress(fullHoldProgress: Float?): Float? {
          if (fullHoldProgress != null) {
-            val it: Float = fullHoldProgress.floatValue()
+            val it: Float = fullHoldProgress.toFloat()
             val var10000: java.lang.Float = if (!java.lang.Float.isInfinite(it) && !java.lang.Float.isNaN(it) && it >= 0.25F) fullHoldProgress else null
             if (var10000 != null) {
                return RangesKt.coerceIn((var10000 - 0.25F) / 0.75F, 0.0F, 1.0F)

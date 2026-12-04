@@ -97,7 +97,7 @@ public object RetainedProjectileModels {
          val mc: Minecraft = Minecraft.getInstance()
          val level: ClientLevel = mc.level
          this.sync(mc.level)
-         label148:
+         label148@
          if (level != null && !entries.isEmpty()) {
             val camera: Vec3 = event.getCamera().getPosition()
             val buffers: BufferSource = mc.renderBuffers().bufferSource()
@@ -113,7 +113,7 @@ public object RetainedProjectileModels {
                   var10000 = entry.getRemovedAt()
                   val var28: Boolean
                   if (var10000 != null) {
-                     val particles: Long = level.getGameTime() - (var10000 as java.lang.Number).longValue()
+                     val particles: Long = level.getGameTime() - (var10000 as java.lang.Number).toLong()
                      var28 = 0L > particles || particles >= 401L
                   } else {
                      var28 = false

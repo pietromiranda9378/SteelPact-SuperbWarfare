@@ -50,7 +50,7 @@ public object AircraftSeekerHud {
       } else if (search != null && target == null) {
          presentation.reset()
       } else {
-         label338: {
+         run label338@{
             val mc: Minecraft = Minecraft.getInstance()
             val centre: Vec3 = mc.gameRenderer.getMainCamera().getPosition().add(render$axis(vehicle.getVehicleTransform(partial), 0.0, 0.0, 1.0).scale(200.0))
             var var10000: Vec3
@@ -68,8 +68,8 @@ public object AircraftSeekerHud {
                   if (!java.lang.Double.isInfinite(var10000.y) && !java.lang.Double.isNaN(fovYDeg)) {
                      var fittedRadius: Double
                      var innerTrackerRadius: Double
-                     label184: {
-                        fovYDeg = RangesKt.coerceIn((double)(mc.options.fov().get() as java.lang.Number).intValue(), 30.0, 110.0)
+                     run label184@{
+                        fovYDeg = RangesKt.coerceIn((double)(mc.options.fov().get() as java.lang.Number).toInt(), 30.0, 110.0)
                         fittedRadius = if (search != null)
                            search.getRadius()
                            else
@@ -84,14 +84,14 @@ public object AircraftSeekerHud {
                         if (target != null) {
                            var10000 = VectorToolKt.worldToScreen(target)
                            if (var10000 != null) {
-                              label179: {
+                              run label179@{
                                  if (var10000.z > 0.01) {
                                     var i: Double = var10000.x
                                     if (!java.lang.Double.isInfinite(var10000.x) && !java.lang.Double.isNaN(i)) {
                                        i = var10000.y
                                        if (!java.lang.Double.isInfinite(var10000.y) && !java.lang.Double.isNaN(i)) {
                                           var72 = true
-                                          break label179
+                                          return@label179
                                        }
                                     }
                                  }
@@ -100,7 +100,7 @@ public object AircraftSeekerHud {
                               }
 
                               var10000 = if (var72) var10000 else null
-                              break label184
+                              return@label184
                            }
                         }
 
@@ -159,7 +159,7 @@ public object AircraftSeekerHud {
                               for (int i = 0; i < 97; i++) {
                                  val coords: Pair = angle.point(i.toDouble() * Math.PI * 2.toDouble() / 96.toDouble())
                                  val pt: Vec3 = Vec3(
-                                    (coords.getFirst() as java.lang.Number).doubleValue(), (coords.getSecond() as java.lang.Number).doubleValue(), 1.0
+                                    (coords.getFirst() as java.lang.Number).toDouble(), (coords.getSecond() as java.lang.Number).toDouble(), 1.0
                                  )
                                  if (var57 != null) {
                                     this.line$superbwarfare(graphics, var57, pt, width, height, outerColor)
@@ -172,7 +172,7 @@ public object AircraftSeekerHud {
                            for (int i = 0; i < 97; i++) {
                               val var66: Pair = circle.point(var58.toDouble() * Math.PI * 2.toDouble() / 96.toDouble())
                               val point: Vec3 = Vec3(
-                                 (var66.getFirst() as java.lang.Number).doubleValue(), (var66.getSecond() as java.lang.Number).doubleValue(), 1.0
+                                 (var66.getFirst() as java.lang.Number).toDouble(), (var66.getSecond() as java.lang.Number).toDouble(), 1.0
                               )
                               if (var54 != null) {
                                  this.line$superbwarfare(graphics, var54, point, width, height, var52)

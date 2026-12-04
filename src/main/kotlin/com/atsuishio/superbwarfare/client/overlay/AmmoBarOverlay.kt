@@ -56,10 +56,10 @@ public object AmmoBarOverlay : CommonOverlay("ammo_bar") {
       if (item is GunItem && (vehicle !is VehicleEntity || !(vehicle as VehicleEntity).banHand(`$this$render`.getPlayer() as LivingEntity))) {
          var var10000: Int = `$this$render`.getScreenWidth()
          var var10001: Any = DisplayConfig.WEAPON_HUD_X_OFFSET.get()
-         val x: Int = var10000 + (var10001 as java.lang.Number).intValue()
+         val x: Int = var10000 + (var10001 as java.lang.Number).toInt()
          var10000 = `$this$render`.getScreenHeight()
          var10001 = DisplayConfig.WEAPON_HUD_Y_OFFSET.get()
-         val y: Int = var10000 + (var10001 as java.lang.Number).intValue()
+         val y: Int = var10000 + (var10001 as java.lang.Number).toInt()
          val poseStack: PoseStack = `$this$render`.getGuiGraphics().pose()
          val var34: GunData.Companion = GunData.Companion
          val data: GunData = GunData.Companion.from$default(var34, stack, null, 2, null)
@@ -230,7 +230,7 @@ public object AmmoBarOverlay : CommonOverlay("ammo_bar") {
    }
 
    private fun getGunAmmoString(data: GunData, player: Player?, unifiedReserve: Boolean): String {
-      label19:
+      label19@
       if (GunData.selectedAmmoConsumer$default(data, null, 1, null).getType() === AmmoConsumer.AmmoConsumeType.ENERGY) {
          return "${FormatTool.format1DZZ$default(
             data.stack.getCapability(ForgeCapabilities.ENERGY).map(AmmoBarOverlay::getGunAmmoString$lambda$1).orElse(0.0) * 100.toDouble(), null, 2, null

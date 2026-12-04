@@ -37,7 +37,7 @@ public object AircraftLandingGearWarningClient {
             val var6: Entity = mc.player.getVehicle()
             var10000 = var6 as? VehicleEntity
             if ((var6 as? VehicleEntity) != null) {
-               label96: {
+               run label96@{
                   val retracted: VehicleEntity = var10000
                   if (player.isAlive()
                      && !player.isSpectator()
@@ -53,12 +53,12 @@ public object AircraftLandingGearWarningClient {
                      if (`$this$any$iv` is java.util.Collection && (`$this$any$iv` as java.util.Collection).isEmpty()) {
                         var19 = false
                      } else {
-                        label111: {
+                        run label111@{
                            for (Object element$iv : $this$any$iv) {
                               val var18: GunData = retracted.getGunData(`element$iv` as java.lang.String)
                               if (var18 != null && var18.get(GunProp.REQUIRES_RETRACTED_LANDING_GEAR)) {
                                  var19 = true
-                                 break label111
+                                 return@label111
                               }
                            }
 
@@ -68,7 +68,7 @@ public object AircraftLandingGearWarningClient {
 
                      if (var19) {
                         var20 = true
-                        break label96
+                        return@label96
                      }
                   }
 

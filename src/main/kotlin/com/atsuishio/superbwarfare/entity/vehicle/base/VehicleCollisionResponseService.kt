@@ -173,8 +173,8 @@ internal class VehicleCollisionResponseService(vehicle: VehicleEntity) {
       if (var15.getDamages()) {
          val var16: Pair = this.lastHit.get(other.getId())
          if (var16 == null
-            || gameTime - (var16.getFirst() as java.lang.Number).longValue() >= 10L
-            || !(var15.getClosingSpeed() < (var16.getSecond() as java.lang.Number).doubleValue() * 1.5)) {
+            || gameTime - (var16.getFirst() as java.lang.Number).toLong() >= 10L
+            || !(var15.getClosingSpeed() < (var16.getSecond() as java.lang.Number).toDouble() * 1.5)) {
             this.lastHit.put(other.getId(), TuplesKt.to(gameTime, var15.getClosingSpeed()))
             other.getCollisionResponse$superbwarfare().lastHit.put(this.vehicle.getId(), TuplesKt.to(gameTime, var15.getClosingSpeed()))
             this.vehicle.level().playSound(null, this.vehicle, ModSounds.VEHICLE_STRIKE.get() as SoundEvent, this.vehicle.getSoundSource(), 1.0F, 1.0F)
@@ -335,7 +335,7 @@ internal class VehicleCollisionResponseService(vehicle: VehicleEntity) {
 
    @JvmStatic
    fun `prune$lambda$5`(`$gameTime`: Long, it: Pair): Boolean {
-      return `$gameTime` - (it.getFirst() as java.lang.Number).longValue() > 10L
+      return `$gameTime` - (it.getFirst() as java.lang.Number).toLong() > 10L
    }
 
    @JvmStatic

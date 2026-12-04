@@ -87,7 +87,7 @@ public object VehicleWeaponHudMetadata {
       val `destination$iv$iv`: java.util.Collection = ArrayList()
 
       for (Object element$iv$iv : $this$filter$iv) {
-         val it: Int = (`element$iv$iv` as java.lang.Number).intValue()
+         val it: Int = (`element$iv$iv` as java.lang.Number).toInt()
          if (!StringsKt.isBlank(names.get(it) as java.lang.CharSequence) && available.invoke(names.get(it)) as java.lang.Boolean) {
             `destination$iv$iv`.add(`element$iv$iv`)
          }
@@ -115,7 +115,7 @@ public object VehicleWeaponHudMetadata {
             }
 
             val `destination$iv$iv`: Pair = `$i$f$filter`.next() as Pair
-            if ((`destination$iv$iv`.component1() as java.lang.Number).intValue() > 0 && (`destination$iv$iv`.component2() as java.lang.Number).intValue() <= 0
+            if ((`destination$iv$iv`.component1() as java.lang.Number).toInt() > 0 && (`destination$iv$iv`.component2() as java.lang.Number).toInt() <= 0
                )
              {
                var10000 = true
@@ -131,14 +131,14 @@ public object VehicleWeaponHudMetadata {
          var var17: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(feeds, 10))
 
          for (Object item$iv$iv : $this$map$iv) {
-            var17.add(((var23 as Pair).getSecond() as java.lang.Number).intValue())
+            var17.add(((var23 as Pair).getSecond() as java.lang.Number).toInt())
          }
 
          var13 = var17 as java.util.List
          var17 = ArrayList()
 
          for (Object element$iv$iv : $this$map$iv) {
-            if ((var24 as java.lang.Number).intValue() > 0) {
+            if ((var24 as java.lang.Number).toInt() > 0) {
                var17.add(var24)
             }
          }

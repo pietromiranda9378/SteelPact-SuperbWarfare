@@ -41,7 +41,7 @@ public object AircraftBombHud {
       val var10002: Int = current.getSecondaryWeaponIndex(0)
       val var19: java.lang.String
       if (var10002 != null) {
-         val var12: java.lang.String = current.getGunName(0, var10002.intValue())
+         val var12: java.lang.String = current.getGunName(0, var10002.toInt())
          var10000 = `$this$firstOrNull$iv`
          var10001 = 1
          var19 = var12
@@ -99,16 +99,16 @@ public object AircraftBombHud {
             latencyMs = motion.z
             if (!java.lang.Double.isInfinite(motion.z) && !java.lang.Double.isNaN(latencyMs) && !(base.distanceToSqr(current.position()) > 4096.0)) {
                var var17: Int
-               label46: {
+               run label46@{
                   if (mc.player != null) {
-                     label43: {
+                     run label43@{
                         val it: LocalPlayer = mc.player
                         val var10000: ClientPacketListener = mc.getConnection()
                         if (var10000 != null) {
                            val var15: PlayerInfo = var10000.getPlayerInfo(it.getUUID())
                            if (var15 != null) {
                               var16 = var15.getLatency()
-                              break label43
+                              return@label43
                            }
                         }
 
@@ -117,7 +117,7 @@ public object AircraftBombHud {
 
                      if (var16 != null) {
                         var17 = var16
-                        break label46
+                        return@label46
                      }
                   }
 

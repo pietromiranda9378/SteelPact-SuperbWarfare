@@ -51,7 +51,7 @@ public class TowEntity(type: EntityType<TowEntity>, world: Level) : GeoVehicleEn
 
    public final var reloadCooldown: Int
       public final get() {
-         return EntityUtilKt.<java.lang.Number>getValue(RELOAD_COOLDOWN, this, $$delegatedProperties[1]).intValue()
+         return EntityUtilKt.<java.lang.Number>getValue(RELOAD_COOLDOWN, this, $$delegatedProperties[1]).toInt()
       }
 
       public final set(<set-?>) {

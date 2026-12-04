@@ -345,7 +345,7 @@ public object GroundVehicleHullHud {
 
    @JvmStatic
    fun `draw$lambda$6$lambda$5`(`$resources`: ResourceManager, `$source`: ResourceLocation): VehicleHullRaster.Image {
-      label38: {
+      run label38@{
          var var2: Closeable
          try {
             var2 = (`$resources`.getResource(`$source`).orElseThrow() as Resource).open()

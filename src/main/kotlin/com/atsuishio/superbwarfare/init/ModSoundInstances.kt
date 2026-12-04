@@ -70,7 +70,7 @@ object ModSoundInstances {
 //            if (NetMusicCompatHolder.canPlayMusic(vehicle)) {
 //                NetMusicCompatHolder.playMusic(vehicle);
 //            } else {
-//                mc.soundManager.play(new InCarMusicInstance.InCarMusicSound(vehicle));
+//                mc.soundManager.play(InCarMusicInstance.InCarMusicSound(vehicle));
 //            }
 //        };
         VehicleEntity.playFireSound =

@@ -165,7 +165,7 @@ public object VehicleFireLoopAudio {
                      val vehicle: VehicleEntity = var10000
                      if (!var10000.isRemoved()) {
                         for (Entry var10 : this.loopChannelsOf(var10000).entrySet()) {
-                           label93: {
+                           run label93@{
                               val id: FireLoopChannel = var10.getKey() as FireLoopChannel
                               val channel: VehicleFireLoopAudio.LoopChannel = var10.getValue() as VehicleFireLoopAudio.LoopChannel
                               val key: Pair = TuplesKt.to(vehicle.getUUID(), id)
@@ -173,7 +173,7 @@ public object VehicleFireLoopAudio {
                               if (var26 != null) {
                                  var27 = if (var26.getVehicle() === vehicle) var26 else null
                                  if (var27 != null) {
-                                    break label93
+                                    return@label93
                                  }
                               }
 
@@ -249,7 +249,7 @@ public object VehicleFireLoopAudio {
          val var10001: Int = info.getStartTicks()
          var var10002: java.lang.Double = FireLoopClipLength.INSTANCE.millis(var31)
          if (var10002 != null) {
-            val it: Double = var10002.doubleValue()
+            val it: Double = var10002.toDouble()
             val var38: Double
             if (crew) {
                var38 = 1.0
@@ -356,7 +356,7 @@ public object VehicleFireLoopAudio {
    private fun dopplerFactor(listener: Vec3, vehicle: VehicleEntity): Double {
       val toListener: Vec3 = listener.subtract(vehicle.position())
       val distance: Double = toListener.length()
-      label11:
+      label11@
       if (distance < 0.001) {
          return 1.0
       } else {

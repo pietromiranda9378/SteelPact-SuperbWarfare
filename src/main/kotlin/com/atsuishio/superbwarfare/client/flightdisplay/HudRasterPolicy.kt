@@ -7,15 +7,15 @@ internal object HudRasterPolicy {
 
    public fun plan(heightPixels: Int, cameraFov: Double, baseFov: Double, texelsPerDegree: Float, hardwareLimit: Int = 4096, widthPixels: Int = heightPixels): com.atsuishio.superbwarfare.client.flightdisplay.HudRasterPolicy.Plan {
       val var12: java.lang.Double = cameraFov
-      val ppd: Double = var12.doubleValue()
+      val ppd: Double = var12.toDouble()
       var var10000: java.lang.Double = if (!java.lang.Double.isInfinite(ppd) && !java.lang.Double.isNaN(ppd) && ppd > 0.0) var12 else null
       val fov: Double = if (var10000 != null) RangesKt.coerceIn(var10000, 0.01, 175.0) else 70.0
       val focal: java.lang.Double = baseFov
-      val itx: Double = focal.doubleValue()
+      val itx: Double = focal.toDouble()
       val var42: Boolean = !java.lang.Double.isInfinite(itx) && !java.lang.Double.isNaN(itx) && 1.0 <= itx && itx <= 175.0
       val base: Double = if ((if (var42) focal else null) != null) if (var42) focal else null else 70.0
       val var37: java.lang.Float = texelsPerDegree
-      val itxx: Float = var37.floatValue()
+      val itxx: Float = var37.toFloat()
       val var43: java.lang.Float = if (!java.lang.Float.isInfinite(itxx) && !java.lang.Float.isNaN(itxx) && itxx > 0.0F) var37 else null
       val var38: Double = RangesKt.coerceAtLeast(
          RangesKt.coerceAtLeast(heightPixels, 1).toDouble()
@@ -37,7 +37,7 @@ internal object HudRasterPolicy {
       while (true) {
          if (var30.hasNext()) {
             val `element$iv`: Any = var30.next()
-            if ((`element$iv` as java.lang.Number).intValue() < wanted) {
+            if ((`element$iv` as java.lang.Number).toInt() < wanted) {
                continue
             }
 

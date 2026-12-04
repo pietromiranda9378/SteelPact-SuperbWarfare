@@ -42,14 +42,14 @@ public open class Tom6Entity(type: EntityType<Tom6Entity>, world: Level) : GeoVe
    public final val melonExplosionDamage: Float
       public final get() {
          val var10000: GunData = this.getWeaponData()
-         return if (var10000 != null) var10000.get(GunProp.EXPLOSION_DAMAGE).doubleValue().toFloat() else 0.0F
+         return if (var10000 != null) var10000.get(GunProp.EXPLOSION_DAMAGE).toDouble().toFloat() else 0.0F
       }
 
 
    public final val melonExplosionRadius: Float
       public final get() {
          val var10000: GunData = this.getWeaponData()
-         return if (var10000 != null) var10000.get(GunProp.EXPLOSION_RADIUS).doubleValue().toFloat() else 0.0F
+         return if (var10000 != null) var10000.get(GunProp.EXPLOSION_RADIUS).toDouble().toFloat() else 0.0F
       }
 
 

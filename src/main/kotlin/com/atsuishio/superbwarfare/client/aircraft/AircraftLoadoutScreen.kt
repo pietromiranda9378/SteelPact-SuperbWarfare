@@ -315,11 +315,11 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          if (!this.hoveredSliderMounts.isEmpty()) {
             var10000 = this.hoveredSliderMounts
          } else {
-            label68: {
+            run label68@{
                if (selMount != null) {
                   var10000 = SetsKt.setOf(selMount.getId())
                   if (var10000 != null) {
-                     break label68
+                     return@label68
                   }
                }
 
@@ -389,7 +389,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
 
    private fun cameraFit(vehicle: VehicleEntity, partial: Float): Fit? {
       if (vehicle.getUUID() == this.state.getVehicle() && !java.lang.Float.isInfinite(partial) && !java.lang.Float.isNaN(partial)) {
-         val fov: Double = (Minecraft.getInstance().options.fov().get() as java.lang.Number).intValue()
+         val fov: Double = (Minecraft.getInstance().options.fov().get() as java.lang.Number).toInt()
          val sweep: Double = AircraftMountPresentation.sweepFraction(vehicle, partial)
          val bombBayView: Boolean = this.isBombBayModeActive()
          val leftInset: Int = this.activeLeftInset()
@@ -402,7 +402,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          speed[5] = this.state.getRevision()
          var var10002: Any = this.orbit
          if (this.orbit == null) {
-            var10002 = Unit.INSTANCE
+            var10002 = Unit
          }
 
          speed[6] = var10002
@@ -467,7 +467,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                )
             }
 
-            label119: {
+            run label119@{
                localBoxes = `destination$iv$ivx` as java.util.List
                val var42: AircraftTerrainContact = vehicle.computed().getAircraftTerrainContact()
                if (var42 != null) {
@@ -476,7 +476,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                      val var49: Vec3 = var45.getMinimum().add(var45.getMaximum()).scale(0.5)
                      if (var49 != null) {
                         var80 = var49
-                        break label119
+                        return@label119
                      }
                   }
                }
@@ -626,7 +626,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             }
 
             for (Entry element$iv : result$iv.entrySet()) {
-               `$this$submit_u24lambda_u2422_u24lambda_u2421`.addProperty(var35.getKey() as java.lang.String, (var35.getValue() as java.lang.Number).intValue())
+               `$this$submit_u24lambda_u2422_u24lambda_u2421`.addProperty(var35.getKey() as java.lang.String, (var35.getValue() as java.lang.Number).toInt())
             }
 
             sent.add("Counts", var11 as JsonElement)
@@ -745,7 +745,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       val `value$iv`: Any = this.frameOwned.get(ammo)
       var var22: Any
       if (`value$iv` == null) {
-         label33: {
+         run label33@{
             var22 = Minecraft.getInstance().player
             if (var22 != null) {
                val var17: Inventory = var22.getInventory()
@@ -753,7 +753,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                   val var19: Item = this.ammoItem(ammo)
                   if (var19 == null) {
                      var18 = 0
-                     break label33
+                     return@label33
                   }
 
                   val item: Item = var19
@@ -768,7 +768,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                   }
 
                   var18 = var9
-                  break label33
+                  return@label33
                }
             }
 
@@ -782,7 +782,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          var22 = (LocalPlayer)`value$iv`
       }
 
-      return (var22 as java.lang.Number).intValue()
+      return (var22 as java.lang.Number).toInt()
    }
 
    private fun ammoExempt(): Boolean {
@@ -1067,12 +1067,12 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             if (var9 is java.util.Collection && (var9 as java.util.Collection).isEmpty()) {
                var17 = false
             } else {
-               label78: {
+               run label78@{
                   for (Object element$iv : $this$any$iv) {
                      val var10000: AircraftStoreView = this.state.getStores().get(it as java.lang.String)
                      if ((if (var10000 != null) var10000.getCategory() else null) == "GUN_TURRET") {
                         var17 = true
-                        break label78
+                        return@label78
                      }
                   }
 
@@ -1199,8 +1199,8 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       if (this.nameInput == null) {
          val `$this$first$iv`: Sequence
          for (Object element$iv : $this$first$iv) {
-            if (!this.state.getPresets().containsKey(java.lang.String.valueOf((`element$iv` as java.lang.Number).intValue()))) {
-               val next: Int = (`element$iv` as java.lang.Number).intValue()
+            if (!this.state.getPresets().containsKey(java.lang.String.valueOf((`element$iv` as java.lang.Number).toInt()))) {
+               val next: Int = (`element$iv` as java.lang.Number).toInt()
                val var9: GuiEventListener = this.addRenderableWidget(
                   (EditBox(this.font, this.width / 2 - 80, 64, 160, 20, Component.literal("Preset name") as Component)) as GuiEventListener
                )
@@ -1494,10 +1494,10 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                var10001 = 1
             }
 
-            label35: {
+            run label35@{
                if (var10001 is Int) {
-                  if (var10000 == var10001.intValue()) {
-                     break label35
+                  if (var10000 == var10001.toInt()) {
+                     return@label35
                   }
                }
 
@@ -1829,7 +1829,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       this.inventoryPanel(g, bar.getX(), bar.getY(), bar.getWidth(), bar.getHeight())
       var var10000: Int = bar.getDividerX()
       if (var10000 != null) {
-         val slot: Int = var10000.intValue()
+         val slot: Int = var10000.toInt()
          g.fill(slot, bar.getY() + 4, slot + 1, bar.getY() + bar.getHeight() - 4, -11184811)
          g.fill(slot + 1, bar.getY() + 4, slot + 2, bar.getY() + bar.getHeight() - 4, -1)
       }
@@ -1840,7 +1840,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             this,
             g,
             "<",
-            var10000.intValue(),
+            var10000.toInt(),
             bar.getY() + 2,
             14,
             mx,
@@ -1861,7 +1861,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             this,
             g,
             ">",
-            var10000.intValue(),
+            var10000.toInt(),
             bar.getY() + 2,
             14,
             mx,
@@ -3034,7 +3034,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                var sliderY: AircraftLoadoutZonePlanner.StationProposal
                var less: java.lang.String
                var var293: AircraftStoreView
-               label962: {
+               run label962@{
                   var293 = var289 as AircraftStoreView
                   displayCopies = var177 + 7 + var291 % var246 * 18
                   countY = var265 + var291 / var246 * 18
@@ -3053,18 +3053,18 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                   if (sliderY != null) {
                      var332 = sliderY.getChoices()
                      if (var332 != null) {
-                        break label962
+                        return@label962
                      }
                   }
 
                   var332 = MapsKt.plus(this.state.getSelections(), TuplesKt.to(var155.getId(), var293.getId()))
                }
 
-               label967: {
+               run label967@{
                   if (sliderY != null) {
                      var332 = sliderY.getCounts()
                      if (var332 != null) {
-                        break label967
+                        return@label967
                      }
                   }
 
@@ -3134,7 +3134,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
 
                   var var360: java.util.Collection
                   var var10002: java.util.List
-                  label1251: {
+                  run label1251@{
                      fillW[3] = Component.literal("${var370.toInt()} kg${if (cap > 1) " · $cap munitions" else ""}").withStyle(ChatFormatting.GREEN)
                      var360 = CollectionsKt.listOf(fillW)
                      if (sliderY != null) {
@@ -3142,7 +3142,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                         var332 = this
                         var10002 = var105
                         if (var105 != null) {
-                           break label1251
+                           return@label1251
                         }
                      }
 
@@ -3212,7 +3212,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
 
             var var285: java.lang.String
             var var363: java.util.Map
-            label949: {
+            run label949@{
                var270 = var265 + 18 * var69 + 6
                val var275: AircraftLoadoutZonePlanner.StationProposalResult = AircraftLoadoutZonePlanner.planStationEdit$default(
                   AircraftLoadoutZonePlanner.INSTANCE, this.state, var155, null, Screen.hasShiftDown(), null, 16, null
@@ -3228,7 +3228,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                if (var281 != null) {
                   var363 = var281.getChoices()
                   if (var363 != null) {
-                     break label949
+                     return@label949
                   }
                }
 
@@ -3236,11 +3236,11 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             }
 
             var var369: java.util.Map
-            label944: {
+            run label944@{
                if (var281 != null) {
                   var369 = var281.getCounts()
                   if (var369 != null) {
-                     break label944
+                     return@label944
                   }
                }
 
@@ -3253,12 +3253,12 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             if (var294 is java.util.Collection && (var294 as java.util.Collection).isEmpty()) {
                var346 = false
             } else {
-               label1358: {
+               run label1358@{
                   for (Object element$iv : $this$any$iv) {
                      val var345: AircraftStoreView = this.state.getStores().get(var300 as java.lang.String)
                      if ((if (var345 != null) var345.getCategory() else null) == "GUN_TURRET") {
                         var346 = true
-                        break label1358
+                        return@label1358
                      }
                   }
 
@@ -3332,7 +3332,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             if (var243) {
                var var297: Int
                var var299: Int
-               label912: {
+               run label912@{
                   var296 = this.state.getStores().get(this.state.getSelections().get(var155.getId()))
                   val var347: Int = this.state.getCounts().get(var155.getId())
                   var297 = (var347 ?: 1).toInt()
@@ -3342,7 +3342,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                      val var348: AircraftLoadoutScreen.ActiveBayDrag = if (this.activeBayDrag.getMount().getId() == var155.getId()) var306 else null
                      if (var348 != null) {
                         var349 = var348.getCopies()
-                        break label912
+                        return@label912
                      }
                   }
 
@@ -3350,13 +3350,13 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                }
 
                var var303: Int
-               label906: {
+               run label906@{
                   var303 = var270 + 14 + 4
                   if (var296 != null) {
                      val var350: Int = var296.getCapacity()
                      if (var350 != null) {
                         var351 = var350
-                        break label906
+                        return@label906
                      }
                   }
 
@@ -3462,7 +3462,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          val var146: Boolean = barLayout != null
             && this.nameInput == null
             && !this.presetsOpen
-            && (pickerBottom == null || (pickerBottom as java.lang.Number).intValue() <= barLayout.getY() - 2)
+            && (pickerBottom == null || (pickerBottom as java.lang.Number).toInt() <= barLayout.getY() - 2)
          if (var146) {
             val var149: java.util.Collection = this.uiPanelBounds
             val var156: IntArray = new int[4]
@@ -3613,7 +3613,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
    @JvmStatic
    fun `zonePillButton$lambda$75`(`this$0`: AircraftLoadoutScreen, `$zone`: AircraftLoadoutZonePlanner.LoadoutZone): Unit {
       `this$0`.openZone(`$zone`)
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
@@ -3621,25 +3621,25 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       val var10001: java.lang.String = `this$0`.state.getDefinition().getName()
       val var10002: java.lang.String = `$zone`.getLabel().toLowerCase(Locale.ROOT)
       `this$0`.notify("$var10001 has no $var10002 stations.", true)
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `renderHotbar$lambda$79$lambda$78`(`this$0`: AircraftLoadoutScreen, `$bar`: AircraftLoadoutHotbar.BarLayout): Unit {
       `this$0`.hotbarPage = RangesKt.coerceAtLeast(`$bar`.getPage() - 1, 0)
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `renderHotbar$lambda$81$lambda$80`(`this$0`: AircraftLoadoutScreen, `$bar`: AircraftLoadoutHotbar.BarLayout): Unit {
       `this$0`.hotbarPage = RangesKt.coerceAtMost(`$bar`.getPage() + 1, `$bar`.getPageCount() - 1)
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `renderHotbar$lambda$82`(`this$0`: AircraftLoadoutScreen, `$slot`: AircraftLoadoutHotbar.Slot): Unit {
       `this$0`.selectStation(`$slot`.getMount().getId())
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
@@ -3656,7 +3656,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          } else if (`$clearRes` is AircraftLoadoutZonePlanner.ClearZoneResult.Refused) {
             var10000 = (`$clearRes` as AircraftLoadoutZonePlanner.ClearZoneResult.Refused).getReason()
          } else {
-            label37: {
+            run label37@{
                if (`$clearRes` !is AircraftLoadoutZonePlanner.ClearZoneResult.Planned) {
                   throw NoWhenBranchMatchedException()
                }
@@ -3666,7 +3666,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                   if (var11 != null) {
                      var10000 = `this$0`.quoteStatus(var11)
                      if (var10000 != null) {
-                        break label37
+                        return@label37
                      }
                   }
                }
@@ -3677,7 +3677,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       }
 
       `this$0`.notify(var10000, true)
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
@@ -3698,13 +3698,13 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          )
       }
 
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `renderZoneDrawer$lambda$92`(`this$0`: AircraftLoadoutScreen): Unit {
       `this$0`.openZone(null)
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
@@ -3712,14 +3712,14 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       `this$0`.zoneTab = `$t`
       `this$0`.zoneSubTab = null
       `this$0`.zoneScroll = 0
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `renderZoneDrawer$lambda$98`(`this$0`: AircraftLoadoutScreen, `$st`: AircraftTargetingSubTab): Unit {
       `this$0`.zoneSubTab = `$st`
       `this$0`.zoneScroll = 0
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
@@ -3730,7 +3730,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       }
 
       `this$0`.notify(var10001, true)
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
@@ -3746,13 +3746,13 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          `this$0`.applySliderStep(`$prevStep`)
       }
 
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `renderSliderRow$lambda$107`(`this$0`: AircraftLoadoutScreen, `$prevStep`: AircraftLoadoutZonePlanner.SliderStep): Unit {
       `this$0`.applySliderStep(`$prevStep`)
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
@@ -3773,31 +3773,31 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          `this$0`.applySliderStep(`$nextStep`)
       }
 
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `renderSliderRow$lambda$110`(`this$0`: AircraftLoadoutScreen, `$nextStep`: AircraftLoadoutZonePlanner.SliderStep): Unit {
       `this$0`.applySliderStep(`$nextStep`)
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `render$lambda$114`(`this$0`: AircraftLoadoutScreen): Unit {
       `this$0`.notify("Still fitting the last change", true)
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `render$lambda$115`(`this$0`: AircraftLoadoutScreen): Unit {
       `this$0`.savePrompt()
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `render$lambda$116`(`this$0`: AircraftLoadoutScreen): Unit {
       `this$0`.notify("Still fitting the last change", true)
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
@@ -3806,37 +3806,37 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       `this$0`.selectedMount = null
       `this$0`.activeZone = null
       `this$0`.publishHologramState()
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `render$lambda$118`(`this$0`: AircraftLoadoutScreen): Unit {
       `this$0`.resetOrbit()
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `render$lambda$119`(`this$0`: AircraftLoadoutScreen): Unit {
       `this$0`.onClose()
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `render$lambda$122`(`this$0`: AircraftLoadoutScreen, `$anchor`: AircraftLoadoutLayout.Anchor): Unit {
       `this$0`.selectStation(`$anchor`.getId())
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `render$lambda$127$lambda$125`(`this$0`: AircraftLoadoutScreen, `$quote`: AircraftLoadoutScreen.Quote, `$name`: java.lang.String): Unit {
       var var10000: java.lang.String = `this$0`.notEditableReason()
       if (var10000 == null) {
-         label26: {
+         run label26@{
             if (`$quote` != null) {
                val var8: AircraftLoadoutScreen.Quote = if (!`$quote`.getAffordable()) `$quote` else null
                if (var8 != null) {
                   var10000 = `this$0`.quoteStatus(var8)
-                  break label26
+                  return@label26
                }
             }
 
@@ -3849,7 +3849,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       }
 
       `this$0`.notify(var10000, true)
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
@@ -3858,19 +3858,19 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          `this$0`.presetsOpen = false
       }
 
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `render$lambda$128`(`this$0`: AircraftLoadoutScreen): Unit {
       `this$0`.page += -1
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `render$lambda$129`(`this$0`: AircraftLoadoutScreen): Unit {
       val var1: Int = `this$0`.page++
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
@@ -3878,7 +3878,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       `this$0`.tab = `$place`.getTab()
       `this$0`.subTab = null
       `this$0`.page = 0
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
@@ -3890,37 +3890,37 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
    fun `render$lambda$154$lambda$137`(`this$0`: AircraftLoadoutScreen, `$sp`: SubPlace): Unit {
       `this$0`.subTab = `$sp`.getSt()
       `this$0`.page = 0
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `render$lambda$154$lambda$142$lambda$141`(`this$0`: AircraftLoadoutScreen, `$mount`: AircraftMountView, `$store`: AircraftStoreView): Unit {
       `this$0`.choose(`$mount`, `$store`)
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `render$lambda$154$lambda$144`(`this$0`: AircraftLoadoutScreen, `$mount`: AircraftMountView): Unit {
       `this$0`.choose(`$mount`, null)
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `render$lambda$154$lambda$145`(`this$0`: AircraftLoadoutScreen, `$mount`: AircraftMountView): Unit {
       `this$0`.choose(`$mount`, null)
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `render$lambda$154$lambda$146`(`this$0`: AircraftLoadoutScreen): Unit {
       `this$0`.page += -1
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `render$lambda$154$lambda$147`(`this$0`: AircraftLoadoutScreen): Unit {
       val var1: Int = `this$0`.page++
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
@@ -3929,43 +3929,43 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       `this$0`.activeBayDrag = null
       `this$0`.cachedFitKey = null
       `this$0`.publishHologramState()
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `render$lambda$154$lambda$150`(`this$0`: AircraftLoadoutScreen, `$mount`: AircraftMountView): Unit {
       `this$0`.changeBayCount(`$mount`, -1)
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `render$lambda$154$lambda$151`(`this$0`: AircraftLoadoutScreen, `$mount`: AircraftMountView): Unit {
       `this$0`.changeBayCount(`$mount`, -1)
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `render$lambda$154$lambda$152`(`this$0`: AircraftLoadoutScreen, `$mount`: AircraftMountView): Unit {
       `this$0`.changeBayCount(`$mount`, 1)
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `render$lambda$154$lambda$153`(`this$0`: AircraftLoadoutScreen, `$mount`: AircraftMountView): Unit {
       `this$0`.changeBayCount(`$mount`, 1)
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `render$lambda$157$lambda$155`(`this$0`: AircraftLoadoutScreen): Unit {
       `this$0`.saveNamed()
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
    fun `render$lambda$157$lambda$156`(`this$0`: AircraftLoadoutScreen): Unit {
       `this$0`.saveNamed()
-      return Unit.INSTANCE
+      return Unit
    }
 
    private data class ActiveBayDrag(mount: AircraftMountView, store: AircraftStoreView, maxCopies: Int, trackX: Int, trackW: Int, copies: Int) {

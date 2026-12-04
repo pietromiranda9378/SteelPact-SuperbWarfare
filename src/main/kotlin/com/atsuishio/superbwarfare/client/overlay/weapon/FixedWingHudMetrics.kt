@@ -13,7 +13,7 @@ internal object FixedWingHudMetrics {
          val var9: Vec3 = var10000.getMotion()
          if (var9 != null) {
             val var3: java.lang.Double = var9.length() * 72.0
-            val it: Double = var3.doubleValue()
+            val it: Double = var3.toDouble()
             return if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) var3 else null
          }
       }
@@ -29,7 +29,7 @@ internal object FixedWingHudMetrics {
          && !java.lang.Float.isInfinite(partialTick)
          && !java.lang.Float.isNaN(partialTick)) {
          val var4: java.lang.Float = Mth.rotLerp(RangesKt.coerceIn(partialTick, 0.0F, 1.0F), previous, current)
-         val it: Float = var4.floatValue()
+         val it: Float = var4.toFloat()
          return if (!java.lang.Float.isInfinite(it) && !java.lang.Float.isNaN(it)) var4 else null
       } else {
          return null
@@ -98,7 +98,7 @@ internal object FixedWingHudMetrics {
                      && !java.lang.Double.isNaN((presentedVehicleY - seaLevel) / simulationLengthScale)) {
                      val var18: java.lang.Double = speedMetresPerSecond
                         / (Math.sqrt(401.874018 * FixedWingAtmosphere.temperatureKelvin(referenceAltitudeMetres)) * 1.3060602613200636)
-                     val it: Double = var18.doubleValue()
+                     val it: Double = var18.toDouble()
                      return if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it) && it >= 0.0) var18 else null
                   }
 
@@ -118,7 +118,7 @@ internal object FixedWingHudMetrics {
       if (var10000 != null) {
          val var8: java.lang.Double = var10000.getFixedWingSignedLiftG()
          if (var8 != null) {
-            val it: Double = var8.doubleValue()
+            val it: Double = var8.toDouble()
             return if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) var8 else null
          }
       }

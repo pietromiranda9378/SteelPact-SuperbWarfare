@@ -343,15 +343,15 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
          } else {
             val var42: Int = vehicle.getTurretControllerIndex()
             val stationWeapon: Int = var42
-            val localStation: Int = stationWeapon.intValue()
+            val localStation: Int = stationWeapon.toInt()
             var var93: Int = if ((if (localStation >= 0) stationWeapon else null) != null)
-               vehicle.getSelectedWeapon((if (localStation >= 0) stationWeapon else null).intValue())
+               vehicle.getSelectedWeapon((if (localStation >= 0) stationWeapon else null).toInt())
                else
                -1
             val stationSeat: Int = vehicle.getPassengerWeaponStationControllerIndex()
             val var47: Int = stationSeat
-            val itx: Int = var47.intValue()
-            var93 = if ((if (itx >= 0) var47 else null) != null) vehicle.getSelectedWeapon((if (itx >= 0) var47 else null).intValue()) else -1
+            val itx: Int = var47.toInt()
+            var93 = if ((if (itx >= 0) var47 else null) != null) vehicle.getSelectedWeapon((if (itx >= 0) var47 else null).toInt()) else -1
             val var45: Boolean = vehicle.isPassengerStationLocalAim(stationSeat, var93)
             val var96: VehicleAimSnapshot
             if (var45 && !vehicle.level().isClientSide && !vehicle.isWreck()) {
@@ -431,12 +431,12 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
             val var101: VehicleRenderPartSnapshot.Companion.HeldTurretPose = VehicleRenderPartSnapshot.access$getHELD_TURRET_POSES$cp().get(vehicle) as VehicleRenderPartSnapshot.Companion.HeldTurretPose
             val var103: VehicleRenderPartSnapshot.Companion.HeldTurretPose
             if (var101 != null) {
-               label537: {
+               run label537@{
                   if (var101.getEpoch() == presentationEpoch && var101.getSeat() == var42 && var101.getWeapon() == var93) {
                      val synchronizedStationPitch: Long = var58 - var101.getCapturedGameTime()
                      if (0L <= synchronizedStationPitch && synchronizedStationPitch < 4L) {
                         var102 = true
-                        break label537
+                        return@label537
                      }
                   }
 
@@ -451,12 +451,12 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
             val var104: VehicleRenderPartSnapshot.Companion.HeldStationPose = VehicleRenderPartSnapshot.access$getHELD_STATION_POSES$cp().get(vehicle) as VehicleRenderPartSnapshot.Companion.HeldStationPose
             val var106: VehicleRenderPartSnapshot.Companion.HeldStationPose
             if (var104 != null) {
-               label527: {
+               run label527@{
                   if (var104.getEpoch() == presentationEpoch && var104.getSeat() == stationSeat && var104.getWeapon() == var93) {
                      val aimPresentationValid: Long = var58 - var104.getCapturedGameTime()
                      if (0L <= aimPresentationValid && aimPresentationValid < 4L) {
                         var105 = true
-                        break label527
+                        return@label527
                      }
                   }
 
@@ -477,18 +477,18 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
             var61 = VehicleRenderPartAngles.INSTANCE.yaw(vehicle.getGunYRotO(), vehicle.getGunYRot(), partialTick)
             var63 = VehicleRenderPartAngles.INSTANCE.pitch(vehicle.getGunXRotO(), vehicle.getGunXRot(), partialTick)
             stationPresentationValid = !var45 || var98 != null || var96 != null
-            label513:
+            label513@
             if (var55) {
                if (var99 != null) {
                   val stationWorldYaw: java.lang.Float = var99.getPresentedTurretYaw()
-                  val stationPitch: Float = stationWorldYaw.floatValue()
+                  val stationPitch: Float = stationWorldYaw.toFloat()
                   val var107: java.lang.Float = if (!java.lang.Float.isInfinite(stationPitch) && !java.lang.Float.isNaN(stationPitch))
                      stationWorldYaw
                      else
                      null
                   if (var107 != null) {
                      var109 = var107
-                     break label513
+                     break@label513
                   }
                }
 
@@ -497,7 +497,7 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
                   var108 = null
                } else {
                   val var68: java.lang.Float = var103.getYaw()
-                  val ags30PitchDegrees: Float = var68.floatValue()
+                  val ags30PitchDegrees: Float = var68.toFloat()
                   var108 = if (!java.lang.Float.isInfinite(ags30PitchDegrees) && !java.lang.Float.isNaN(ags30PitchDegrees)) var68 else null
                }
 
@@ -506,15 +506,15 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
                var109 = var59
             }
 
-            label492:
+            label492@
             if (var55) {
                if (var99 != null) {
                   val var66: java.lang.Float = var99.getPresentedTurretPitch()
-                  val var69: Float = var66.floatValue()
+                  val var69: Float = var66.toFloat()
                   val var110: java.lang.Float = if (!java.lang.Float.isInfinite(var69) && !java.lang.Float.isNaN(var69)) var66 else null
                   if (var110 != null) {
                      var112 = var110
-                     break label492
+                     break@label492
                   }
                }
 
@@ -523,7 +523,7 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
                   var111 = null
                } else {
                   val var72: java.lang.Float = var103.getPitch()
-                  val var76: Float = var72.floatValue()
+                  val var76: Float = var72.toFloat()
                   var111 = if (!java.lang.Float.isInfinite(var76) && !java.lang.Float.isNaN(var76)) var72 else null
                }
 
@@ -534,28 +534,28 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
 
             var turretYawFromRenderedHull: Float
             turretYawFromRenderedHull = if (var55) var109 else Mth.wrapDegrees(renderedHullYawDegrees - vehicle.getBarrelYRot(partialTick))
-            label470:
+            label470@
             if (var45) {
                if (var98 != null) {
                   val var113: java.lang.Float = var98.getPresentedStationYaw()
                   if (var113 != null) {
                      var114 = var113
-                     break label470
+                     break@label470
                   }
                }
 
                var114 = if (var96 != null) var96.getActualYaw() else 0.0F
             } else {
-               label465:
+               label465@
                if (var54) {
                   if (var98 != null) {
                      val var115: java.lang.Float = var98.getPresentedStationYaw()
                      if (var115 != null) {
-                        val var77: Float = var115.floatValue()
+                        val var77: Float = var115.toFloat()
                         val var116: java.lang.Float = if (!java.lang.Float.isInfinite(var77) && !java.lang.Float.isNaN(var77)) var115 else null
                         if (var116 != null) {
                            var114 = var116
-                           break label465
+                           break@label465
                         }
                      }
                   }
@@ -565,7 +565,7 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
                      var117 = null
                   } else {
                      val var82: java.lang.Float = var106.getYaw()
-                     val var38: Float = var82.floatValue()
+                     val var38: Float = var82.toFloat()
                      var117 = if (!java.lang.Float.isInfinite(var38) && !java.lang.Float.isNaN(var38)) var82 else null
                   }
 
@@ -577,12 +577,12 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
 
             val var120: Float
             if (var45) {
-               label441: {
+               run label441@{
                   if (var98 != null) {
                      val var118: java.lang.Float = var98.getPresentedStationPitch()
                      if (var118 != null) {
                         var119 = var118
-                        break label441
+                        return@label441
                      }
                   }
 
@@ -591,15 +591,15 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
 
                var120 = -var119
             } else if (var54) {
-               label620: {
+               run label620@{
                   if (var98 != null) {
                      val var121: java.lang.Float = var98.getPresentedStationPitch()
                      if (var121 != null) {
-                        val var83: Float = var121.floatValue()
+                        val var83: Float = var121.toFloat()
                         val var122: java.lang.Float = if (!java.lang.Float.isInfinite(var83) && !java.lang.Float.isNaN(var83)) var121 else null
                         if (var122 != null) {
                            var124 = var122
-                           break label620
+                           return@label620
                         }
                      }
                   }
@@ -607,7 +607,7 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
                   val var123: java.lang.Float
                   if (var106 != null) {
                      val var86: java.lang.Float = var106.getPitch()
-                     val var88: Float = var86.floatValue()
+                     val var88: Float = var86.toFloat()
                      var123 = if (!java.lang.Float.isInfinite(var88) && !java.lang.Float.isNaN(var88)) var86 else null
                   } else {
                      var123 = null
@@ -622,23 +622,23 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
             }
 
             var var70: Float
-            label415: {
+            run label415@{
                var70 = if (var45) var114 else (if (var54) Mth.wrapDegrees(var114 - var109) else Mth.wrapDegrees(var114 - var109))
                if (var53 && vehicle.getGunName(var42, var93) == "GrenadeLauncher") {
                   val var126: VehicleAimProfile = vehicle.resolveVehicleAimProfile(var42, var93)
                   if ((if (var126 != null) var126.getChannel() else null) === VehicleAimChannel.TURRET) {
                      val var80: java.lang.Float = if (var99 != null) var99.getPresentedTurretPitch() else (if (var103 != null) var103.getPitch() else null)
                      if (var80 != null) {
-                        val var89: Float = var80.floatValue()
+                        val var89: Float = var80.toFloat()
                         val var84: java.lang.Float = if (!java.lang.Float.isInfinite(var89) && !java.lang.Float.isNaN(var89)) var80 else null
                         if (var84 != null) {
-                           var127 = Mth.clamp(-var84.floatValue(), vehicle.getTurretMinPitch(), vehicle.getTurretMaxPitch())
-                           break label415
+                           var127 = Mth.clamp(-var84.toFloat(), vehicle.getTurretMinPitch(), vehicle.getTurretMaxPitch())
+                           return@label415
                         }
                      }
 
                      var127 = null
-                     break label415
+                     return@label415
                   }
                }
 
@@ -647,11 +647,11 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
 
             if (var53 || var54) {
                var var10002: VehicleAimChannel
-               label392: {
+               run label392@{
                   if (var99 != null) {
                      var10002 = var99.getChannel()
                      if (var10002 != null) {
-                        break label392
+                        return@label392
                      }
                   }
 
@@ -721,7 +721,7 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
             var var10007: Int
             var var10008: Int
             var var10009: Int
-            label198: {
+            run label198@{
                aim = if (frame != null) frame.getAim() else null
                continuity = frame != null && frame.getContinuityReprojected()
                reason = if (frame != null && continuity)
@@ -745,13 +745,13 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
                var10009 = if (aim != null) aim.getUpperSequence() else -1
                if (aim != null) {
                   val var13: java.lang.Double = aim.getSourceServerTick()
-                  val it: Double = var13.doubleValue()
+                  val it: Double = var13.toDouble()
                   val var29: Boolean = !java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)
                   var10001 = "RENDERED"
                   val var10010: java.lang.Double = if (var29) var13 else null
                   if ((if (var29) var13 else null) != null) {
-                     var71 = var10010.doubleValue().toLong()
-                     break label198
+                     var71 = var10010.toDouble().toLong()
+                     return@label198
                   }
                }
 
@@ -759,15 +759,15 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
             }
 
             var var72: Double
-            label187: {
+            run label187@{
                if (aim != null) {
                   val var57: java.lang.Double = aim.getSourceServerTick()
-                  val var58: Double = var57.doubleValue()
+                  val var58: Double = var57.toDouble()
                   val var31: Boolean = !java.lang.Double.isInfinite(var58) && !java.lang.Double.isNaN(var58)
                   val var10011: java.lang.Double = if (var31) var57 else null
                   if ((if (var31) var57 else null) != null) {
                      var72 = var10011
-                     break label187
+                     return@label187
                   }
                }
 

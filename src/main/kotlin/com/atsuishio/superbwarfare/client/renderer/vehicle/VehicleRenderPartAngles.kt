@@ -22,14 +22,14 @@ internal object VehicleRenderPartAngles {
          return if (angular) Mth.rotLerp(alpha, previous, current) else Mth.lerp(alpha, previous, current)
       } else {
          val var6: java.lang.Float = current
-         val p0: Float = var6.floatValue()
+         val p0: Float = var6.toFloat()
          val var10000: java.lang.Float = if (!java.lang.Float.isInfinite(p0) && !java.lang.Float.isNaN(p0)) var6 else null
          val var13: Float
          if (var10000 != null) {
             var13 = var10000
          } else {
             val var11: java.lang.Float = previous
-            val p0x: Float = var11.floatValue()
+            val p0x: Float = var11.toFloat()
             val var14: java.lang.Float = if (!java.lang.Float.isInfinite(p0x) && !java.lang.Float.isNaN(p0x)) var11 else null
             var13 = var14 ?: 0.0F
          }

@@ -126,7 +126,7 @@ public object IncomingMissileOverlay : CommonOverlay("incoming_missile") {
                var var34: Int = 0
 
                for (Object pulse : var32) {
-                  var34 += ((pulse as Pair).getFirst() as java.lang.Number).intValue()
+                  var34 += ((pulse as Pair).getFirst() as java.lang.Number).toInt()
                }
 
                val var31: Int = var34 + 4 * (var27.size() - 1) + (if (var29.length() == 0) 0 else 4 + font.width(var29))
@@ -139,7 +139,7 @@ public object IncomingMissileOverlay : CommonOverlay("incoming_missile") {
 
                while (var38.hasNext()) {
                   val var44: Any = var38.next()
-                  val width: Int = ((var44 as Pair).component1() as java.lang.Number).intValue()
+                  val width: Int = ((var44 as Pair).component1() as java.lang.Number).toInt()
                   val button: IncomingMissileOverlay.Button = (var44 as Pair).component2() as IncomingMissileOverlay.Button
                   g.fill(var36, var34, var36 + width, var34 + var33, -1944378320)
                   if (button == null) {
@@ -184,7 +184,7 @@ public object IncomingMissileOverlay : CommonOverlay("incoming_missile") {
       if (!flares) {
          var10003 = 0
       } else if (cartridges != null) {
-         var10003 = (cartridges.getFirst() as java.lang.Number).intValue()
+         var10003 = (cartridges.getFirst() as java.lang.Number).toInt()
       } else {
          val var10005: Any = ModItems.FLARE_AMMUNITION.get()
          var10003 = this.stock(vehicle, var10005 as Item)
@@ -194,7 +194,7 @@ public object IncomingMissileOverlay : CommonOverlay("incoming_missile") {
       if (!chaff) {
          var10004 = 0
       } else if (cartridges != null) {
-         var10004 = (cartridges.getSecond() as java.lang.Number).intValue()
+         var10004 = (cartridges.getSecond() as java.lang.Number).toInt()
       } else {
          val var10006: Any = ModItems.CHAFF_AMMUNITION.get()
          var10004 = this.stock(vehicle, var10006 as Item)

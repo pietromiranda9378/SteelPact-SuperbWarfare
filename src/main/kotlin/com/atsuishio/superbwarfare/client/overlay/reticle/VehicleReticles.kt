@@ -171,7 +171,7 @@ public object VehicleReticles {
          }
 
          val station: java.lang.String = "$vehicleId seat $seat weapon $var10002"
-         label15:
+         label15@
          if (weapon == null) {
             return VehicleReticles.Choice.Unassigned(station)
          } else {
@@ -282,13 +282,13 @@ public object VehicleReticles {
          val var10000: DefaultVehicleData = data as? DefaultVehicleData
          if ((data as? DefaultVehicleData) == null) {
             var var31: java.lang.String
-            label26: {
+            run label26@{
                var30 = new IllegalStateException
                if (data != null) {
                   val var10003: Class = data.getClass()
                   if (var10003 != null) {
                      var31 = var10003.getName()
-                     break label26
+                     return@label26
                   }
                }
 
@@ -371,7 +371,7 @@ public object VehicleReticles {
 
    @JvmStatic
    fun `load$lambda$4`(`$resource`: Resource): VehicleReticleFamily {
-      label19: {
+      run label19@{
          val var1: Closeable = `$resource`.openAsReader()
          val var2: VehicleReticleSpec = VehicleReticleSpec.INSTANCE
          var var3: java.lang.Throwable = null
@@ -393,7 +393,7 @@ public object VehicleReticles {
 
    @JvmStatic
    fun `load$lambda$6`(`$resource`: Resource, `$families`: LinkedHashMap): java.util.List {
-      label19: {
+      run label19@{
          val var2: Closeable = `$resource`.openAsReader()
          var var3: java.lang.Throwable = null
 

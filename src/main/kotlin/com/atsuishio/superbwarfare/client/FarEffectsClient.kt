@@ -92,7 +92,7 @@ public object FarEffectsClient {
                   && EliteDiagnostics.isClientEnabled()
                   && mc.screen == null
                   && java.lang.Boolean.getBoolean("bvp.diagnostics.scenarios")) {
-                  val kind: java.lang.String = if ((counts.getSecond() as java.lang.Number).intValue() > 0) "particles" else "projectile"
+                  val kind: java.lang.String = if ((counts.getSecond() as java.lang.Number).toInt() > 0) "particles" else "projectile"
                   if (kind == "particles") {
                      val filename: Int = particleCaptures++
                   } else {
@@ -304,7 +304,7 @@ public object FarEffectsClient {
          }
 
          var var19: java.util.List
-         label48: {
+         run label48@{
             var19 = projectiles as java.util.List
             if (projectiles as java.util.List != null) {
                if (var19.size() > 512) {
@@ -318,7 +318,7 @@ public object FarEffectsClient {
                }
 
                if (var19 != null) {
-                  break label48
+                  return@label48
                }
             }
 

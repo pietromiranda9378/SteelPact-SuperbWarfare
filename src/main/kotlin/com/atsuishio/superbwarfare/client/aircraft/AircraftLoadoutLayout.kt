@@ -44,8 +44,8 @@ internal object AircraftLoadoutLayout {
          val `destination$iv$ivx`: java.util.Collection = ArrayList()
 
          for (Object element$iv$iv : $this$filter$iv) {
-            val y: Int = ((var53 as Pair).component1() as java.lang.Number).intValue()
-            val var63: Int = ((var53 as Pair).component2() as java.lang.Number).intValue()
+            val y: Int = ((var53 as Pair).component1() as java.lang.Number).toInt()
+            val var63: Int = ((var53 as Pair).component2() as java.lang.Number).toInt()
             val var64: java.lang.Iterable = assigned
             var var68: Boolean
             if (assigned is java.util.Collection && (assigned as java.util.Collection).isEmpty()) {
@@ -81,21 +81,21 @@ internal object AircraftLoadoutLayout {
                var10000 = (java.util.Collection)`minElem$iv`
             } else {
                var var48: Double = Math.pow(
-                     (double)(((`minElem$iv` as Pair).component1() as java.lang.Number).intValue() - (var38.getFirst() as java.lang.Number).intValue()),
+                     (double)(((`minElem$iv` as Pair).component1() as java.lang.Number).toInt() - (var38.getFirst() as java.lang.Number).toInt()),
                      2.toDouble()
                   )
                   + Math.pow(
-                     (double)(((`minElem$iv` as Pair).component2() as java.lang.Number).intValue() - (var38.getSecond() as java.lang.Number).intValue()),
+                     (double)(((`minElem$iv` as Pair).component2() as java.lang.Number).toInt() - (var38.getSecond() as java.lang.Number).toInt()),
                      2.toDouble()
                   )
 
                do {
                   val var52: Any = var43.next()
                   val var56: Double = Math.pow(
-                        (double)(((var52 as Pair).component1() as java.lang.Number).intValue() - (var38.getFirst() as java.lang.Number).intValue()), 2.toDouble()
+                        (double)(((var52 as Pair).component1() as java.lang.Number).toInt() - (var38.getFirst() as java.lang.Number).toInt()), 2.toDouble()
                      )
                      + Math.pow(
-                        (double)(((var52 as Pair).component2() as java.lang.Number).intValue() - (var38.getSecond() as java.lang.Number).intValue()), 2.toDouble()
+                        (double)(((var52 as Pair).component2() as java.lang.Number).toInt() - (var38.getSecond() as java.lang.Number).toInt()), 2.toDouble()
                      )
                   if (java.lang.Double.compare(var48, var56) > 0) {
                      `minElem$iv` = var52
@@ -113,7 +113,7 @@ internal object AircraftLoadoutLayout {
          }
 
          assigned.add(
-            AircraftLoadoutLayout.Placement(var37, (var70.getFirst() as java.lang.Number).intValue(), (var70.getSecond() as java.lang.Number).intValue())
+            AircraftLoadoutLayout.Placement(var37, (var70.getFirst() as java.lang.Number).toInt(), (var70.getSecond() as java.lang.Number).toInt())
          )
       }
 

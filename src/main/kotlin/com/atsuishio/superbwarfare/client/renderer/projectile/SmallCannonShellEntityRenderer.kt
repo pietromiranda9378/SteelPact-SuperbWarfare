@@ -60,7 +60,7 @@ public class SmallCannonShellEntityRenderer(manager: Context) : EntityRenderer(m
             if (!ProjectileTrailProviders.suppressesNativeLaunchFx(entity as Entity)) {
                val var10000: BedrockModel = BedrockModelLoader.getModel(BedrockModelLoader.INSTANCE.getSMALL_CANNON_SHELL_MODEL())
                if (var10000 != null) {
-                  label116: {
+                  run label116@{
                      val model: BedrockModel = var10000
                      val var24: LocalPlayer = MinecraftUtil.getLocalPlayer()
                      if (var24 != null) {

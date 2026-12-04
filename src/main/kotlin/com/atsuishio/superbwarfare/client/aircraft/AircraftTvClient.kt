@@ -85,7 +85,7 @@ public object AircraftTvClient {
             previousView = mc.options.getCameraType()
          }
 
-         label43: {
+         run label43@{
             munitionId = id
             owner = vehicle
             level = mc.level
@@ -100,14 +100,14 @@ public object AircraftTvClient {
             if (munition != null) {
                var14 = munition.position()
                if (var14 != null) {
-                  break label43
+                  return@label43
                }
             }
 
             var14 = mc.gameRenderer.getMainCamera().getPosition()
          }
 
-         label38: {
+         run label38@{
             val point: Vec3 = AircraftArmamentRegistry.INSTANCE.vector(json.get("TvPoint"))
             if (point != null) {
                val var15: Vec3 = point.subtract(var14)
@@ -116,7 +116,7 @@ public object AircraftTvClient {
                   if (var16 != null) {
                      var17 = var16.normalize()
                      if (var17 != null) {
-                        break label38
+                        return@label38
                      }
                   }
                }
@@ -407,12 +407,12 @@ public object AircraftTvClient {
          )
          if (munition != null) {
             var var10001: Vec3
-            label32: {
+            run label32@{
                var29 = munition.position()
                if (mc.player != null) {
                   var10001 = mc.player.position()
                   if (var10001 != null) {
-                     break label32
+                     return@label32
                   }
                }
 

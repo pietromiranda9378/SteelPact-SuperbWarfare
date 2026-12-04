@@ -97,10 +97,10 @@ public object VehicleReticleGeometry {
                if (var22 > 0 && var25 <= var26 || var22 < 0 && var26 <= var25) {
                   while (true) {
                      this.line(
-                        frame.x((mark as ReticleMark.Path).getPoints().get(var25).doubleValue()),
-                        frame.y((mark as ReticleMark.Path).getPoints().get(var25 + 1).doubleValue(), (mark as ReticleMark.Path).getAnchor()),
-                        frame.x((mark as ReticleMark.Path).getPoints().get(var25 + 2).doubleValue()),
-                        frame.y((mark as ReticleMark.Path).getPoints().get(var25 + 3).doubleValue(), (mark as ReticleMark.Path).getAnchor()),
+                        frame.x((mark as ReticleMark.Path).getPoints().get(var25).toDouble()),
+                        frame.y((mark as ReticleMark.Path).getPoints().get(var25 + 1).toDouble(), (mark as ReticleMark.Path).getAnchor()),
+                        frame.x((mark as ReticleMark.Path).getPoints().get(var25 + 2).toDouble()),
+                        frame.y((mark as ReticleMark.Path).getPoints().get(var25 + 3).toDouble(), (mark as ReticleMark.Path).getAnchor()),
                         var24,
                         fringe,
                         color,
@@ -133,10 +133,10 @@ public object VehicleReticleGeometry {
 
                for (int i = 0; i < 3; i++) {
                   this.line(
-                     frame.x((p.get(2 * i) as java.lang.Number).doubleValue()),
-                     frame.y((p.get(2 * i + 1) as java.lang.Number).doubleValue(), (mark as ReticleMark.Triangle).getAnchor()),
-                     frame.x((p.get(2 * ((i + 1) % 3)) as java.lang.Number).doubleValue()),
-                     frame.y((p.get(2 * ((i + 1) % 3) + 1) as java.lang.Number).doubleValue(), (mark as ReticleMark.Triangle).getAnchor()),
+                     frame.x((p.get(2 * i) as java.lang.Number).toDouble()),
+                     frame.y((p.get(2 * i + 1) as java.lang.Number).toDouble(), (mark as ReticleMark.Triangle).getAnchor()),
+                     frame.x((p.get(2 * ((i + 1) % 3)) as java.lang.Number).toDouble()),
+                     frame.y((p.get(2 * ((i + 1) % 3) + 1) as java.lang.Number).toDouble(), (mark as ReticleMark.Triangle).getAnchor()),
                      w,
                      fringe,
                      color,
@@ -146,14 +146,14 @@ public object VehicleReticleGeometry {
 
                if (!var23) {
                   this.triangle(
-                     frame.x((p.get(0) as java.lang.Number).doubleValue()),
-                     frame.y((p.get(1) as java.lang.Number).doubleValue(), (mark as ReticleMark.Triangle).getAnchor()),
+                     frame.x((p.get(0) as java.lang.Number).toDouble()),
+                     frame.y((p.get(1) as java.lang.Number).toDouble(), (mark as ReticleMark.Triangle).getAnchor()),
                      color,
-                     frame.x((p.get(2) as java.lang.Number).doubleValue()),
-                     frame.y((p.get(3) as java.lang.Number).doubleValue(), (mark as ReticleMark.Triangle).getAnchor()),
+                     frame.x((p.get(2) as java.lang.Number).toDouble()),
+                     frame.y((p.get(3) as java.lang.Number).toDouble(), (mark as ReticleMark.Triangle).getAnchor()),
                      color,
-                     frame.x((p.get(4) as java.lang.Number).doubleValue()),
-                     frame.y((p.get(5) as java.lang.Number).doubleValue(), (mark as ReticleMark.Triangle).getAnchor()),
+                     frame.x((p.get(4) as java.lang.Number).toDouble()),
+                     frame.y((p.get(5) as java.lang.Number).toDouble(), (mark as ReticleMark.Triangle).getAnchor()),
                      color,
                      sink
                   )
@@ -305,7 +305,7 @@ public object VehicleReticleGeometry {
 
    public fun placeText(anchorX: Double, anchorY: Double, size: Double, align: ReticleTextAlign, pixelsPerUnit: Double, width: (Double) -> Double): com.atsuishio.superbwarfare.client.overlay.reticle.VehicleReticleGeometry.TextPlacement {
       val cap: Double = size * pixelsPerUnit
-      val w: Double = (width.invoke(size * pixelsPerUnit) as java.lang.Number).doubleValue()
+      val w: Double = (width.invoke(size * pixelsPerUnit) as java.lang.Number).toDouble()
       var var10000: Double
       switch (VehicleReticleGeometry.WhenMappings.$EnumSwitchMapping$0[align.ordinal()]) {
          case 1:
@@ -333,7 +333,7 @@ public object VehicleReticleGeometry {
 
       init {
          var var10000: Boolean
-         label86: {
+         run label86@{
             super()
             this.centerX = centerX
             this.centerY = centerY
@@ -345,7 +345,7 @@ public object VehicleReticleGeometry {
                var11 = this.centerY
                if (!java.lang.Double.isInfinite(this.centerY) && !java.lang.Double.isNaN(var11)) {
                   var10000 = true
-                  break label86
+                  return@label86
                }
             }
 

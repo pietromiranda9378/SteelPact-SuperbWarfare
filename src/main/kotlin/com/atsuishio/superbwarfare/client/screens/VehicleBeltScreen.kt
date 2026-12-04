@@ -75,12 +75,12 @@ public class VehicleBeltScreen(vehicle: VehicleEntity, seat: Int) : Screen(Compo
                   `index$ivx`++
                }
 
-               label83: {
+               run label83@{
                   val var31: java.lang.String = y.getDefault().getName()
                   if (var31 != null) {
                      var32 = if (!StringsKt.isBlank(var31)) var31 else null
                      if (var32 != null) {
-                        break label83
+                        return@label83
                      }
                   }
 
@@ -168,11 +168,11 @@ public class VehicleBeltScreen(vehicle: VehicleEntity, seat: Int) : Screen(Compo
             if (this.rows is java.util.Collection && this.rows.isEmpty()) {
                var10000 = false
             } else {
-               label88: {
+               run label88@{
                   for (Object element$iv : $this$any$iv) {
                      if (!this.vehicle.getWeaponIds(this.seat).contains((secondary as VehicleBeltScreen.Row).getWeapon())) {
                         var10000 = true
-                        break label88
+                        return@label88
                      }
                   }
 
@@ -250,7 +250,7 @@ public class VehicleBeltScreen(vehicle: VehicleEntity, seat: Int) : Screen(Compo
          var s: VehicleBeltSelection.Belt
          var var18: java.lang.String
          var var10000: GuiGraphics
-         label37: {
+         run label37@{
             graphics.drawString(this.font, row.getName(), left, y, 16777215)
             val p: VehicleBeltSelection.Belt = row.getBelts().get(row.getPrimary())
             graphics.drawString(this.font, "Primary", left, y + 18, 12632256)
@@ -266,7 +266,7 @@ public class VehicleBeltScreen(vehicle: VehicleEntity, seat: Int) : Screen(Compo
                   var10000 = graphics
                   var18 = var17
                   if (var17 != null) {
-                     break label37
+                     return@label37
                   }
                }
             }

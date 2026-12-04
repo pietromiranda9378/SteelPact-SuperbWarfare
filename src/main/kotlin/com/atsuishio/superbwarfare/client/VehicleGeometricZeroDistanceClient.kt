@@ -115,7 +115,7 @@ public object VehicleGeometricZeroDistanceClient {
             } else {
                if (var8.getStatus() != VehicleGeometricZeroWireStatus.INACTIVE) {
                   val var9: java.lang.Long = var7.getPendingFcsSequence()
-                  if ((var9 == null || var8.getRequestSequence() >= var9.longValue()) && INSTANCE.matches(var8, var10000, var7)) {
+                  if ((var9 == null || var8.getRequestSequence() >= var9.toLong()) && INSTANCE.matches(var8, var10000, var7)) {
                      return var8
                   }
                }

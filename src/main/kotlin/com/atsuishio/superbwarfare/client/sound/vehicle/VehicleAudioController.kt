@@ -142,12 +142,12 @@ public object VehicleAudioController {
                   val var26: VehicleEntity = (var22.next() as Pair).component1() as VehicleEntity
                   val var33: VehicleAudioProfiles.Profile = this.profile(var26)
                   if (var33 != null) {
-                     label126: {
+                     run label126@{
                         val var34: VehicleAudioController.State = states.get(var26.getUUID())
                         if (var34 != null) {
                            var35 = if (var34.getVehicle() === var26 && var34.getProfile() === var33) var34 else null
                            if (var35 != null) {
-                              break label126
+                              return@label126
                            }
                         }
 
@@ -195,7 +195,7 @@ public object VehicleAudioController {
    }
 
    private fun load(vehicle: VehicleEntity): Float {
-      label25:
+      label25@
       if (vehicle.isFixedWingFlightVehicle()) {
          return RangesKt.coerceIn(vehicle.getVehicleFlightInstrumentSnapshot(1.0F).getThrottle().toFloat(), 0.0F, 1.0F)
       } else {
@@ -237,7 +237,7 @@ public object VehicleAudioController {
    @JvmStatic
    public fun propagationLag(samples: Int, distances: (Int) -> Double): Int {
       for (int k = 0; k < samples; k++) {
-         if ((distances.invoke(k) as java.lang.Number).doubleValue() <= (k + 0.5) * 17.165) {
+         if ((distances.invoke(k) as java.lang.Number).toDouble() <= (k + 0.5) * 17.165) {
             return k
          }
       }
@@ -855,13 +855,13 @@ public object VehicleAudioController {
             val var61: ResourceLocation = var10000.getStart()
             if (var61 != null) {
                if (!crew && now >= state.getFlybyQuietUntil()) {
-                  label63: {
+                  run label63@{
                      if (mc.player != null) {
                         val var62: Entity = mc.player.getRootVehicle()
                         if (var62 != null) {
                            var63 = var62.getDeltaMovement()
                            if (var63 != null) {
-                              break label63
+                              return@label63
                            }
                         }
                      }

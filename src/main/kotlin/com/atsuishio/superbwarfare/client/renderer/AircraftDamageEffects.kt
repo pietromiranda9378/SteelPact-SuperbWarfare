@@ -135,7 +135,7 @@ public object AircraftDamageEffects {
                var10000 = `value$ivx`
             }
 
-            if (tick - (var10000 as java.lang.Number).longValue() < 100L) {
+            if (tick - (var10000 as java.lang.Number).toLong() < 100L) {
                val period: Vector3d = frame.transformDirection(Vector3d(var26.getDirection().x, var26.getDirection().y, var26.getDirection().z))
                var10000 = mc.level
                var10000.addParticle(ParticleTypes.FLAME as ParticleOptions, point.x, point.y, point.z, period.x * 0.35, period.y * 0.35, period.z * 0.35)
@@ -150,7 +150,7 @@ public object AircraftDamageEffects {
          val var33: Pair = this.smokeBand$superbwarfare(fraction)
          if (var33 != null) {
             val particle: ParticleOptions = var33.component1() as ParticleOptions
-            if (tick % (var33.component2() as java.lang.Number).intValue() == 0L) {
+            if (tick % (var33.component2() as java.lang.Number).toInt() == 0L) {
                var10000 = mc.level
                var10000.addAlwaysVisibleParticle(particle, true, point.x, point.y, point.z, 0.0, 0.01, 0.0)
                used++
@@ -178,7 +178,7 @@ public object AircraftDamageEffects {
                var var10000: Any
                if (point.hasNext()) {
                   val `element$iv`: Any = point.next()
-                  if (!AircraftDamageSections.gone(vehicle, AircraftDamageSections.moduleId(surface.getId(), (`element$iv` as java.lang.Number).intValue()))) {
+                  if (!AircraftDamageSections.gone(vehicle, AircraftDamageSections.moduleId(surface.getId(), (`element$iv` as java.lang.Number).toInt()))) {
                      continue
                   }
 
@@ -223,7 +223,7 @@ public object AircraftDamageEffects {
       if (!(it.getKey() as VehicleEntity).isRemoved()) {
          val var10000: Long = tick
          val var10001: Any = it.getValue()
-         if (var10000 - (var10001 as java.lang.Number).longValue() <= 20L) {
+         if (var10000 - (var10001 as java.lang.Number).toLong() <= 20L) {
             return false
          }
       }

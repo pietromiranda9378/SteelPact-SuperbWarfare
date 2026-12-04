@@ -137,7 +137,7 @@ public data class VehicleWeaponHudSnapshot(seatIndex: Int, systems: List<Vehicle
                   CollectionsKt.throwIndexOverflow()
                }
 
-               val index: Int = (`item$iv$iv$iv` as java.lang.Number).intValue()
+               val index: Int = (`item$iv$iv$iv` as java.lang.Number).toInt()
                val name: java.lang.String = names.get(index) as java.lang.String
                val var132: GunData = vehicle.getGunData(name)
                val var148: VehicleWeaponHudSystem
@@ -178,7 +178,7 @@ public data class VehicleWeaponHudSnapshot(seatIndex: Int, systems: List<Vehicle
                      var var161: Int
                      var var162: Boolean
                      var var10010: Boolean
-                     label218: {
+                     run label218@{
                         var148 = new VehicleWeaponHudSystem
                         val var155: MutableComponent = Component.literal(store.getName())
                         var156 = var155 as Component
@@ -191,7 +191,7 @@ public data class VehicleWeaponHudSnapshot(seatIndex: Int, systems: List<Vehicle
                         if (var92 != null) {
                            if (index == var92) {
                               var10010 = true
-                              break label218
+                              return@label218
                            }
                         }
 
@@ -220,7 +220,7 @@ public data class VehicleWeaponHudSnapshot(seatIndex: Int, systems: List<Vehicle
                   } else {
                      var nominal: NominalBallisticsDescriptor
                      var var98: DefaultGunData
-                     label260: {
+                     run label260@{
                         var98 = var132.getDefault()
                         nominal = var98.getNominalBallistics()
                         if (nominal != null) {
@@ -228,7 +228,7 @@ public data class VehicleWeaponHudSnapshot(seatIndex: Int, systems: List<Vehicle
                            if (var139 != null) {
                               val var141: DefaultProjectileProfile = CustomData.PROJECTILE_PROFILE.get(var139)
                               var140 = if (var141 != null) var141.getCombat() else null
-                              break label260
+                              return@label260
                            }
                         }
 
@@ -236,12 +236,12 @@ public data class VehicleWeaponHudSnapshot(seatIndex: Int, systems: List<Vehicle
                      }
 
                      var var152: java.lang.String
-                     label255: {
+                     run label255@{
                         if (var140 != null) {
                            val var10003: ResourceLocation = var140.getWeaponId()
                            if (var10003 != null) {
                               var152 = var10003.toString()
-                              break label255
+                              return@label255
                            }
                         }
 
@@ -249,20 +249,20 @@ public data class VehicleWeaponHudSnapshot(seatIndex: Int, systems: List<Vehicle
                      }
 
                      var var100: WeaponSystemKind
-                     label250: {
+                     run label250@{
                         var100 = WeaponSystemMetadata.Companion.resolve(var94, name, var152, VehicleWeaponHudSnapshot.Companion::capture$lambda$15$lambda$7)
                         if (var93 != null) {
                            val var142: PassengerWeaponStationBinding = if (var93.containsWeapon(name)) var93 else null
                            if (var142 != null) {
                               var143 = var142.getWeaponKind()
-                              break label250
+                              return@label250
                            }
                         }
 
                         var143 = null
                      }
 
-                     label244: {
+                     run label244@{
                         if (var134 != null) {
                            val var112: java.lang.Iterable = var134
                            val it: VehicleWeaponHudAmmo.Companion = VehicleWeaponHudAmmo.Companion
@@ -278,7 +278,7 @@ public data class VehicleWeaponHudSnapshot(seatIndex: Int, systems: List<Vehicle
 
                            var146 = it.combined(`destination$iv$ivx` as MutableList<VehicleWeaponHudAmmo>)
                            if (var146 != null) {
-                              break label244
+                              return@label244
                            }
                         }
 
@@ -287,7 +287,7 @@ public data class VehicleWeaponHudSnapshot(seatIndex: Int, systems: List<Vehicle
 
                      var var150: MutableComponent
                      var var10001: java.lang.String
-                     label233: {
+                     run label233@{
                         var147 = index
                         var10001 = name
                         val var10002: java.lang.String = var98.getName()
@@ -302,7 +302,7 @@ public data class VehicleWeaponHudSnapshot(seatIndex: Int, systems: List<Vehicle
                               var10001 = name
                               var150 = var126
                               if (var126 != null) {
-                                 break label233
+                                 return@label233
                               }
                            }
                         }
@@ -321,7 +321,7 @@ public data class VehicleWeaponHudSnapshot(seatIndex: Int, systems: List<Vehicle
                         )
                      var var10004: Int = var146.getLoaded()
                      if (var10004 != null) {
-                        val var106: Int = var10004.intValue()
+                        val var106: Int = var10004.toInt()
                         var10004 = if (var132.useBackpackAmmo())
                            var106
                            else
@@ -332,7 +332,7 @@ public data class VehicleWeaponHudSnapshot(seatIndex: Int, systems: List<Vehicle
 
                      var var10005: Int = var146.getReserve()
                      if (var10005 != null) {
-                        val var107: Int = var10005.intValue()
+                        val var107: Int = var10005.toInt()
                         var10005 = if (var132.useBackpackAmmo())
                            HighRateAmmoHud.INSTANCE.vehicle(vehicle, player, var132, var107, var134, var138 > 0)
                            else
@@ -344,13 +344,13 @@ public data class VehicleWeaponHudSnapshot(seatIndex: Int, systems: List<Vehicle
                      var var10006: Boolean
                      var var10007: Boolean
                      var var10008: Boolean
-                     label225: {
+                     run label225@{
                         var10006 = var146.getInfinite()
                         var10007 = index == var91
                         if (var92 != null) {
                            if (index == var92) {
                               var10008 = true
-                              break label225
+                              return@label225
                            }
                         }
 
@@ -407,7 +407,7 @@ public data class VehicleWeaponHudSnapshot(seatIndex: Int, systems: List<Vehicle
       fun `capture$lambda$15$ammoOf`(feed: GunData): VehicleWeaponHudAmmo {
          return VehicleWeaponHudAmmo.Companion
             .from(
-               feed.get(GunProp.MAGAZINE).intValue(),
+               feed.get(GunProp.MAGAZINE).toInt(),
                feed.ammo.get(),
                feed.backupAmmoCount.get(),
                GunData.selectedAmmoConsumer$default(feed, null, 1, null).getType() === AmmoConsumer.AmmoConsumeType.INFINITE

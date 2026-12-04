@@ -99,14 +99,14 @@ public object FixedWingPilotIntentClient {
          if (var6.player == null) {
             this.observe(null)
          } else if (this.observe(var6.player as Player)) {
-            label33:
+            label33@
             if (var6.screen == null && var6.isWindowActive() && var6.mouseHandler.isMouseGrabbed()) {
                if (player.getVehicle() is VehicleEntity) {
                   val var10000: Player = player as Player
                   val var10001: Entity = player.getVehicle()
                   if (VehicleFreeCameraController.hasPresentation(var10000, var10001 as VehicleEntity)) {
                      stream.releaseManual()
-                     break label33
+                     break@label33
                   }
                }
 

@@ -241,7 +241,7 @@ public object FlightDisplays {
       val mid: java.util.Collection = ArrayList()
 
       for (Object element$iv$iv : $this$filter$iv) {
-         val it: DefaultVehicleResource.FlightDisplaysResource.Display = displays[(`$i$f$filterTo` as java.lang.Number).intValue()]
+         val it: DefaultVehicleResource.FlightDisplaysResource.Display = displays[(`$i$f$filterTo` as java.lang.Number).toInt()]
          if (it.seat == seat && !StringsKt.equals(it.kind, "SENSOR", true)) {
             mid.add(`$i$f$filterTo`)
          }
@@ -258,13 +258,13 @@ public object FlightDisplays {
 
          for (Object element$iv$ivx : $this$filter$ivx) {
             var var34: Double
-            label84: {
-               val var30: Int = (`element$iv$ivx` as java.lang.Number).intValue()
+            run label84@{
+               val var30: Int = (`element$iv$ivx` as java.lang.Number).toInt()
                if (displays[var30].center != null) {
                   val var10000: java.lang.Double = ArraysKt.getOrNull(displays[var30].center, 0)
                   if (var10000 != null) {
                      var34 = var10000
-                     break label84
+                     return@label84
                   }
                }
 
@@ -282,13 +282,13 @@ public object FlightDisplays {
 
          for (Object element$iv$ivx : $this$filter$ivxx) {
             var var36: Double
-            label74: {
-               val var33: Int = (`element$iv$ivx` as java.lang.Number).intValue()
+            run label74@{
+               val var33: Int = (`element$iv$ivx` as java.lang.Number).toInt()
                if (displays[var33].center != null) {
                   val var35: java.lang.Double = ArraysKt.getOrNull(displays[var33].center, 0)
                   if (var35 != null) {
                      var36 = var35
-                     break label74
+                     return@label74
                   }
                }
 
@@ -320,7 +320,7 @@ public object FlightDisplays {
          val var9: java.util.Iterator = indices.iterator()
 
          while (var9.hasNext()) {
-            val idx: Int = (var9.next() as java.lang.Number).intValue()
+            val idx: Int = (var9.next() as java.lang.Number).toInt()
             val d: DefaultVehicleResource.FlightDisplaysResource.Display = displays[idx]
             val pages: java.util.List = this.resolveDisplayPages$superbwarfare(
                displays[idx], DisplayTheme.Companion.resolve(displays[idx].theme, vehicleId, isHelicopter), isAirliner
@@ -331,13 +331,13 @@ public object FlightDisplays {
                if (var10000 != null) {
                   var22 = var10000
                } else {
-                  label29: {
+                  run label29@{
                      if (d.defaultPage != null) {
                         val var23: DisplayPageKind = DisplayPageKind.Companion.parseOrNull(d.defaultPage)
                         val var24: Int = if (var23 != null) RangesKt.coerceAtLeast(pages.indexOf(var23), 0) else null
                         if (var24 != null) {
                            var22 = var24
-                           break label29
+                           return@label29
                         }
                      }
 
@@ -364,13 +364,13 @@ public object FlightDisplays {
       }
 
       var var6: java.lang.String
-      label20: {
+      run label20@{
          lastLivePaint = 0L
          val var10000: java.lang.Double = this.activeRadarRangeOverride$superbwarfare()
          if (var10000 != null) {
-            var6 = "${MathKt.roundToInt(var10000.doubleValue())}m"
+            var6 = "${MathKt.roundToInt(var10000.toDouble())}m"
             if (var6 != null) {
-               break label20
+               return@label20
             }
          }
 
@@ -452,7 +452,7 @@ public object FlightDisplays {
    }
 
    private fun disposeTarget(target: RenderTarget, location: ResourceLocation) {
-      label15: {
+      run label15@{
          RenderSystem.assertOnRenderThread()
 
          try {
@@ -687,11 +687,11 @@ public object FlightDisplays {
                                           if (specs is java.util.Collection && (specs as java.util.Collection).isEmpty()) {
                                              var78 = false
                                           } else {
-                                             label342: {
+                                             run label342@{
                                                 for (Object element$iv : $this$any$iv) {
                                                    if ((modeOvr as FlightDisplays.RenderSpec).getKind().getAirliner() != null) {
                                                       var78 = true
-                                                      break label342
+                                                      return@label342
                                                    }
                                                 }
 
@@ -709,11 +709,11 @@ public object FlightDisplays {
                                        if (specs is java.util.Collection && (specs as java.util.Collection).isEmpty()) {
                                           var79 = false
                                        } else {
-                                          label343: {
+                                          run label343@{
                                              for (Object element$ivx : $this$any$ivx) {
                                                 if ((`element$ivx` as FlightDisplays.RenderSpec).getKind() === DisplayPageKind.RADAR) {
                                                    var79 = true
-                                                   break label343
+                                                   return@label343
                                                 }
                                              }
 
@@ -726,11 +726,11 @@ public object FlightDisplays {
                                        if (specs is java.util.Collection && (specs as java.util.Collection).isEmpty()) {
                                           var80 = false
                                        } else {
-                                          label344: {
+                                          run label344@{
                                              for (Object element$ivxx : $this$any$ivxx) {
                                                 if ((`element$ivxx` as FlightDisplays.RenderSpec).getKind() === DisplayPageKind.RADAR_PPI) {
                                                    var80 = true
-                                                   break label344
+                                                   return@label344
                                                 }
                                              }
 
@@ -883,13 +883,13 @@ public object FlightDisplays {
                                  } else {
                                     var item: FlightDisplays.RenderSpec
                                     item = INSTANCE.specFor(gIdx, tex, var82, vid, isHeli, isAirliner, isLive && tex.seat == liveSeat)
-                                    label270:
+                                    label270@
                                     if (isLive && tex.seat == liveSeat) {
                                        val var85: FlightDisplays.LiveSlot = liveSpecToSlot.get(item)
                                        if (var85 != null) {
                                           var84 = var85.getTexture()
                                           if (var84 != null) {
-                                             break label270
+                                             break@label270
                                           }
                                        }
 
@@ -902,14 +902,14 @@ public object FlightDisplays {
                                           var84 = null
                                        }
                                     } else {
-                                       label351: {
+                                       run label351@{
                                           val var83: FlightDisplays.StillSlot = stillSpecToSlot.get(item)
                                           if (var83 != null) {
                                              stillClock++
                                              var83.setLastUsed(stillClock)
                                              var84 = var83.getTexture()
                                              if (var84 != null) {
-                                                break label351
+                                                return@label351
                                              }
                                           }
 
@@ -1500,7 +1500,7 @@ public object FlightDisplays {
             val `destination$iv$iv`: java.util.Collection = ArrayList()
 
             for (Object element$iv$iv : $this$filter$iv) {
-               label52: {
+               run label52@{
                   val it: DoubleArray = `element$iv$iv` as DoubleArray
                   if ((`element$iv$iv` as DoubleArray).length >= 4) {
                      val `$this$all$iv`: DoubleArray = it
@@ -1523,7 +1523,7 @@ public object FlightDisplays {
 
                      if (var10000) {
                         var25 = true
-                        break label52
+                        return@label52
                      }
                   }
 
@@ -2381,14 +2381,14 @@ public object FlightDisplays {
                            var10000 = var10000.normalize()
                            if (var10000 != null) {
                               if (d.width > 0.01 && d.width < 2.0) {
-                                 label65: {
+                                 run label65@{
                                     if (d.height != null) {
                                        val var9: java.lang.Double = d.height
-                                       val it: Double = d.height.doubleValue()
+                                       val it: Double = d.height.toDouble()
                                        val var24: java.lang.Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) var9 else null
                                        if (var24 != null) {
                                           var25 = var24
-                                          break label65
+                                          return@label65
                                        }
                                     }
 
@@ -2427,7 +2427,7 @@ public object FlightDisplays {
          private fun vec(a: DoubleArray?): Vector3f? {
             if (a != null) {
                var var18: Boolean
-               label47: {
+               run label47@{
                   if (a.length == 3) {
                      val `$this$all$iv`: DoubleArray = a
                      var var8: Int = 0
@@ -2449,7 +2449,7 @@ public object FlightDisplays {
 
                      if (var18) {
                         var18 = true
-                        break label47
+                        return@label47
                      }
                   }
 

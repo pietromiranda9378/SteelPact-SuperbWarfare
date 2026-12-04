@@ -14,7 +14,7 @@ internal object BulletOriginEase {
          return var8
       } else {
          val var10001: Any = AnimationCurves.EASE_OUT_CIRC.apply(Math.min(1.0, Math.max(0.0, age) / 5.0))
-         val var10000: Vec3 = origin.subtract(position).scale(1.0 - (var10001 as java.lang.Number).doubleValue())
+         val var10000: Vec3 = origin.subtract(position).scale(1.0 - (var10001 as java.lang.Number).toDouble())
          return var10000
       }
    }

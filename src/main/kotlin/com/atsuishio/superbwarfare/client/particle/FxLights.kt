@@ -315,7 +315,7 @@ public object FxLights {
    @SubscribeEvent
    public fun onRender(event: RenderLevelStageEvent) {
       if (event.getStage() == Stage.AFTER_TRANSLUCENT_BLOCKS) {
-         label29: {
+         run label29@{
             val started: Long = System.nanoTime()
 
             try {
@@ -430,7 +430,7 @@ public object FxLights {
                      return
                   }
 
-                  l = lights[(builder.next() as java.lang.Number).intValue()]
+                  l = lights[(builder.next() as java.lang.Number).toInt()]
                   val o: Double = l.current(now)
                   if (!(o < 6.0) && !(l.getRadius() < 8.0)) {
                      a = Math.min(l.getRadius(), 24.0)
@@ -792,7 +792,7 @@ public object FxLights {
       val var72: Double = (12 + 0.5) * (12 + 0.5)
       gx = 1
 
-      label88:
+      label88@
       for (int var74 = n - 1; gx < var74; gx++) {
          gyxx = 1
 
@@ -875,7 +875,7 @@ public object FxLights {
                               f[o + 13] = d[1]
                               f[o + 14] = d[2]
                               if (++var71 >= 2500) {
-                                 break label88
+                                 break@label88
                               }
                            }
                         }
@@ -1030,13 +1030,13 @@ public object FxLights {
                      val var16: Double = (entity as FastThrowableProjectile).rocketFlightSeconds(1.0F)
                      if (rocket.burning(var16 - 0.05) && !((entity as FastThrowableProjectile).distanceToSqr(cam) > 262144.0)) {
                         var var24: Vec3
-                        label77: {
+                        run label77@{
                            val key: Vec3 = (entity as FastThrowableProjectile).getDeltaMovement()
                            var24 = if (key.lengthSqr() > 1.0E-8) key else null
                            if (var24 != null) {
                               var24 = var24.normalize()
                               if (var24 != null) {
-                                 break label77
+                                 return@label77
                               }
                            }
 

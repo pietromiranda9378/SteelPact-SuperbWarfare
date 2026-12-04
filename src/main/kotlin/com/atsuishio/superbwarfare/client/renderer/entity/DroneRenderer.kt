@@ -93,18 +93,18 @@ public class DroneRenderer(renderManager: Context) : GeoEntityRenderer(renderMan
          }
 
          val var24: java.util.List = data.get(DroneEntity.DISPLAY_DATA) as java.util.List
-         var23.tickCount = if ((var24.get(11) as java.lang.Number).floatValue() >= 0.0F)
-            (int)(var24.get(11) as java.lang.Number).floatValue()
+         var23.tickCount = if ((var24.get(11) as java.lang.Number).toFloat() >= 0.0F)
+            (int)(var24.get(11) as java.lang.Number).toFloat()
             else
             entity.tickCount - this.attachedTick
          val scale: FloatArray = new float[]{
-            (var24.get(0) as java.lang.Number).floatValue(), (var24.get(1) as java.lang.Number).floatValue(), (var24.get(2) as java.lang.Number).floatValue()
+            (var24.get(0) as java.lang.Number).toFloat(), (var24.get(1) as java.lang.Number).toFloat(), (var24.get(2) as java.lang.Number).toFloat()
          }
          val var25: FloatArray = new float[]{
-            (var24.get(3) as java.lang.Number).floatValue(), (var24.get(4) as java.lang.Number).floatValue(), (var24.get(5) as java.lang.Number).floatValue()
+            (var24.get(3) as java.lang.Number).toFloat(), (var24.get(4) as java.lang.Number).toFloat(), (var24.get(5) as java.lang.Number).toFloat()
          }
          val var26: FloatArray = new float[]{
-            (var24.get(6) as java.lang.Number).floatValue(), (var24.get(7) as java.lang.Number).floatValue(), (var24.get(8) as java.lang.Number).floatValue()
+            (var24.get(6) as java.lang.Number).toFloat(), (var24.get(7) as java.lang.Number).toFloat(), (var24.get(8) as java.lang.Number).toFloat()
          }
          val var27: java.lang.Float = var24.get(9) as java.lang.Float
          val yLength: java.lang.Float = var24.get(10) as java.lang.Float
@@ -113,18 +113,18 @@ public class DroneRenderer(renderManager: Context) : GeoEntityRenderer(renderMan
          for (int var17 = entity.getAmmo(); i < var17; i++) {
             var var28: Float
             var var29: Float
-            label65: {
+            run label65@{
                val var10000: Int = data.get(DroneEntity.MAX_AMMO) as Int
                if (var10000 != null) {
                   if (var10000 == 1) {
                      var28 = 0.0F
                      var29 = 0.0F
-                     break label65
+                     return@label65
                   }
                }
 
                var28 = var27 / 2 * (if (i % 2 == 0) 1 else -1)
-               val var30: Int = (data.get(DroneEntity.MAX_AMMO) as java.lang.Number).intValue() / 2
+               val var30: Int = (data.get(DroneEntity.MAX_AMMO) as java.lang.Number).toInt() / 2
                val row: Int = i / 2
                if (var30 < 2) {
                   var29 = 0.0F

@@ -70,28 +70,28 @@ public object VehicleGunnerSightClient {
    ): com.atsuishio.superbwarfare.client.VehicleGunnerSightClient.DesiredAim? {
       var fcs: VehicleGeometricZeroDistanceClient.ActiveFcsView
       var var25: java.lang.Double
-      label76: {
+      run label76@{
          val lasedRange: VehicleGeometricZeroDistanceClient.ActiveFcsView = VehicleGeometricZeroDistanceClient.activeFcsState(player)
          fcs = if (lasedRange != null) (if (lasedRange.getStatus() === VehicleGeometricZeroWireStatus.SOLUTION) lasedRange else null) else null
          if (fcs != null) {
             var25 = fcs.getMeasuredRangeBlocks()
             if (var25 != null) {
-               val var19: Double = var25.doubleValue()
+               val var19: Double = var25.toDouble()
                var25 = if (!java.lang.Double.isInfinite(var19) && !java.lang.Double.isNaN(var19) && var19 > 0.0) var25 else null
-               break label76
+               return@label76
             }
          }
 
          var25 = null
       }
 
-      label61: {
+      run label61@{
          if (fcs != null) {
             var25 = fcs.getElevationOffsetDegrees()
             if (var25 != null) {
-               val target: Double = var25.doubleValue()
+               val target: Double = var25.toDouble()
                var25 = if (!java.lang.Double.isInfinite(target) && !java.lang.Double.isNaN(target)) var25 else null
-               break label61
+               return@label61
             }
          }
 
@@ -248,13 +248,13 @@ public object VehicleGunnerSightClient {
                                     }
                                  }
 
-                                 label110: {
+                                 run label110@{
                                     val var48: ClientPacketListener = minecraft.getConnection()
                                     if (var48 != null) {
                                        val var49: PlayerInfo = var48.getPlayerInfo(player.getUUID())
                                        if (var49 != null) {
                                           var50 = var49.getLatency()
-                                          break label110
+                                          return@label110
                                        }
                                     }
 
@@ -325,18 +325,18 @@ public object VehicleGunnerSightClient {
       desired: BoreAngles
    ): List<Command> {
       var var10000: VehicleGunnerSightClient.LeadHistory
-      label73: {
+      run label73@{
          if (leadHistory != null) {
             val commands: VehicleGunnerSightClient.LeadHistory = leadHistory
             var10000 = if (leadHistory.getVehicleId() == vehicle.getId()
                   && commands.getSeatIndex() == seatIndex
                   && commands.getWeaponIndex() == weaponIndex
-                  && (commands.getTimes().isEmpty() || (commands.getTimes().last() as java.lang.Number).doubleValue() <= now + 1.0E-6))
+                  && (commands.getTimes().isEmpty() || (commands.getTimes().last() as java.lang.Number).toDouble() <= now + 1.0E-6))
                commands
                else
                null
             if (var10000 != null) {
-               break label73
+               return@label73
             }
          }
 
@@ -346,7 +346,7 @@ public object VehicleGunnerSightClient {
       }
 
       val history: VehicleGunnerSightClient.LeadHistory = var10000
-      if (!(var10000.getTimes() as java.util.Collection).isEmpty() && (var10000.getTimes().last() as java.lang.Number).doubleValue() >= now - 0.05) {
+      if (!(var10000.getTimes() as java.util.Collection).isEmpty() && (var10000.getTimes().last() as java.lang.Number).toDouble() >= now - 0.05) {
          var10000.getTimes().removeLast()
          var10000.getBores().removeLast()
       }
@@ -354,7 +354,7 @@ public object VehicleGunnerSightClient {
       var10000.getTimes().addLast(now)
       var10000.getBores().addLast(base.localDirectionToWorld(desired.localDirection()))
 
-      while (history.getTimes().size() > 256 || history.getTimes().size() > 1 && ((java.lang.Number)history.getTimes().get(1)).doubleValue() <= now - 10.0) {
+      while (history.getTimes().size() > 256 || history.getTimes().size() > 1 && ((java.lang.Number)history.getTimes().get(1)).toDouble() <= now - 10.0) {
          history.getTimes().removeFirst()
          history.getBores().removeFirst()
       }
@@ -364,11 +364,11 @@ public object VehicleGunnerSightClient {
       var i: Int = 1
 
       for (int var22 = history.getTimes().size(); i < var22; i++) {
-         val end: Double = (history.getTimes().get(i) as java.lang.Number).doubleValue()
+         val end: Double = (history.getTimes().get(i) as java.lang.Number).toDouble()
          if (!(end <= windowStart)) {
             val var23: VehicleSightConvergence.BoreAngles = VehicleAimLead.INSTANCE.angles(base.worldDirectionToLocal(history.getBores().get(i) as Vec3))
             if (var23 != null) {
-               var20.add(VehicleAimLead.Command(var23, end - Math.max((history.getTimes().get(i - 1) as java.lang.Number).doubleValue(), windowStart)))
+               var20.add(VehicleAimLead.Command(var23, end - Math.max((history.getTimes().get(i - 1) as java.lang.Number).toDouble(), windowStart)))
             }
          }
       }

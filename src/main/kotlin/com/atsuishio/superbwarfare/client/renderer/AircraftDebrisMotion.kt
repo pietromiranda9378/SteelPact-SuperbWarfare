@@ -103,7 +103,7 @@ public class AircraftDebrisMotion(position: Vec3,
    init {
       var var10000: AircraftDebrisMotion
       var var10001: java.util.List
-      label20: {
+      run label20@{
          super()
          this.spin = spin
          this.phase = phase
@@ -126,7 +126,7 @@ public class AircraftDebrisMotion(position: Vec3,
             var10001 = AircraftDebrisMotion.Companion.access$samples(Companion, this.halfExtents, 2)
             var10000 = this
             if (var10001 != null) {
-               break label20
+               return@label20
             }
          }
 
@@ -134,7 +134,7 @@ public class AircraftDebrisMotion(position: Vec3,
       }
 
       var var10002: java.lang.Iterable
-      label15: {
+      run label15@{
          var10000.supports = var10001
          var10000 = this
          var10001 = CollectionsKt.listOf(Vec3.ZERO)
@@ -143,7 +143,7 @@ public class AircraftDebrisMotion(position: Vec3,
             var10000 = this
             if (var22 != null) {
                var10002 = var22
-               break label15
+               return@label15
             }
          }
 
@@ -766,10 +766,10 @@ public class AircraftDebrisMotion(position: Vec3,
       public fun fractionAlong(from: Vec3, to: Vec3): Double {
          val delta: java.lang.Double = this.fraction
          if (this.fraction != null) {
-            val it: Double = this.fraction.doubleValue()
+            val it: Double = this.fraction.toDouble()
             val var4: java.lang.Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) delta else null
             if (var4 != null) {
-               return RangesKt.coerceIn(var4.doubleValue(), 0.0, 1.0)
+               return RangesKt.coerceIn(var4.toDouble(), 0.0, 1.0)
             }
          }
 

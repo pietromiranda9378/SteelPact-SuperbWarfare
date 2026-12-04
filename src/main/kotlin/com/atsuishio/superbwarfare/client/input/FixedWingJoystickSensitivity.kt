@@ -15,7 +15,7 @@ public object FixedWingJoystickSensitivity {
    @JvmStatic
    public fun get(): Double {
       val var10000: Any = PlaneControlConfig.JOYSTICK_SENSITIVITY.get()
-      return normalize((var10000 as java.lang.Number).doubleValue())
+      return normalize((var10000 as java.lang.Number).toDouble())
    }
 
    @JvmStatic

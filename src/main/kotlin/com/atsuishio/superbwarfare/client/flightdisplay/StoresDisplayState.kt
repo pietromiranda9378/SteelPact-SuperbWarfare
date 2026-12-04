@@ -158,14 +158,14 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
          } else {
             val snap: AircraftArmamentSnapshot = var10000
             val selectedStoreIds: Int = FlightDisplayState.Companion.crewSeat(vehicle)
-            val selectedNativeIds: Int = selectedStoreIds.intValue()
+            val selectedNativeIds: Int = selectedStoreIds.toInt()
             val seat: Int = if ((if (selectedNativeIds >= 0) selectedStoreIds else null) != null) if (selectedNativeIds >= 0) selectedStoreIds else null else 0
             val var36: java.util.Set = SetsKt.createSetBuilder()
             val cm: Int = vehicle.getPrimaryWeaponIndex(seat)
-            val itx: Int = cm.intValue()
+            val itx: Int = cm.toInt()
             val var97: Int = if (itx >= 0) cm else null
             if ((if (itx >= 0) cm else null) != null) {
-               val var98: java.lang.String = vehicle.getGunName(seat, var97.intValue())
+               val var98: java.lang.String = vehicle.getGunName(seat, var97.toInt())
                if (var98 != null) {
                   var36.add(var98)
                }
@@ -173,10 +173,10 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
 
             val var99: Int = vehicle.getSecondaryWeaponIndex(seat)
             if (var99 != null) {
-               val itxx: Int = var99.intValue()
+               val itxx: Int = var99.toInt()
                val var100: Int = if (itxx >= 0) var99 else null
                if ((if (itxx >= 0) var99 else null) != null) {
-                  val var101: java.lang.String = vehicle.getGunName(seat, var100.intValue())
+                  val var101: java.lang.String = vehicle.getGunName(seat, var100.toInt())
                   if (var101 != null) {
                      var36.add(var101)
                   }
@@ -283,11 +283,11 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
                   var119 = CollectionsKt.emptyList()
                }
 
-               label268: {
-                  label383: {
+               run label268@{
+                  run label383@{
                      if (var58 != null) {
                         if (var37.contains(var58.getId())) {
-                           break label383
+                           return@label383
                         }
 
                         val var82: java.lang.Iterable = var119
@@ -311,12 +311,12 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
                         }
 
                         if (var120) {
-                           break label383
+                           return@label383
                         }
                      }
 
                      var121 = false
-                     break label268
+                     return@label268
                   }
 
                   var121 = true
@@ -326,7 +326,7 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
                var var83: Boolean
                var81 = var121
                var83 = var58 != null && this.getCONSUMABLE_CATEGORIES$superbwarfare().contains(var58.getCategory())
-               label289:
+               label289@
                if (var58 != null && SetsKt.setOf(new java.lang.String[]{"ROCKET_POD", "GUN_POD"}).contains(var58.getCategory()) && !var119.isEmpty()) {
                   val var87: java.lang.Iterable = var119
                   val var92: java.util.Collection = ArrayList()
@@ -340,7 +340,7 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
                   }
 
                   var122 = var92 as java.util.List
-                  break label289
+                  break@label289
                } else {
                   var122 = CollectionsKt.emptyList()
                }
@@ -361,7 +361,7 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
                         else
                         (
                            if (var85.size() == var79)
-                              RangesKt.coerceAtLeast((var85.get(var94) as java.lang.Number).intValue(), 0)
+                              RangesKt.coerceAtLeast((var85.get(var94) as java.lang.Number).toInt(), 0)
                               else
                               (
                                  if (!var85.isEmpty())

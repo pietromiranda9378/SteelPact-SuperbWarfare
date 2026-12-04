@@ -80,8 +80,8 @@ public object VehicleReticleSpec {
 
             `destination$iv$iv`.add(
                ReticleReadout(
-                  (var28.get(0) as java.lang.Number).doubleValue(),
-                  (var28.get(1) as java.lang.Number).doubleValue(),
+                  (var28.get(0) as java.lang.Number).toDouble(),
+                  (var28.get(1) as java.lang.Number).toDouble(),
                   INSTANCE.positive(var29, "Size", at),
                   INSTANCE.align(var29, at),
                   format,
@@ -323,7 +323,7 @@ public object VehicleReticleSpec {
 
    private fun finite(v: Double, what: String): Double {
       val var4: java.lang.Double = v
-      val it: Double = var4.doubleValue()
+      val it: Double = var4.toDouble()
       val var10000: java.lang.Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) var4 else null
       if (var10000 != null) {
          return var10000
@@ -423,16 +423,16 @@ public object VehicleReticleSpec {
          if (var10000.has("Line")) {
             INSTANCE.keys(var10000, at, SetsKt.setOf("Line"), SetsKt.setOf(new java.lang.String[]{"Weight", "Ink", "Anchor"}))
             val var28: java.util.List = INSTANCE.numbers(var10000, "Line", at, 4)
-            if ((var28.get(0) as java.lang.Number).doubleValue() == (var28.get(2) as java.lang.Number).doubleValue()
-               && (var28.get(1) as java.lang.Number).doubleValue() == (var28.get(3) as java.lang.Number).doubleValue()) {
+            if ((var28.get(0) as java.lang.Number).toDouble() == (var28.get(2) as java.lang.Number).toDouble()
+               && (var28.get(1) as java.lang.Number).toDouble() == (var28.get(3) as java.lang.Number).toDouble()) {
                throw VehicleReticleFormatException("$at: Line has zero length")
             }
 
             var39 = ReticleMark.Line(
-               (var28.get(0) as java.lang.Number).doubleValue(),
-               (var28.get(1) as java.lang.Number).doubleValue(),
-               (var28.get(2) as java.lang.Number).doubleValue(),
-               (var28.get(3) as java.lang.Number).doubleValue(),
+               (var28.get(0) as java.lang.Number).toDouble(),
+               (var28.get(1) as java.lang.Number).toDouble(),
+               (var28.get(2) as java.lang.Number).toDouble(),
+               (var28.get(3) as java.lang.Number).toDouble(),
                marks$lambda$9$weight(var10000, at),
                ink,
                anchor
@@ -450,8 +450,8 @@ public object VehicleReticleSpec {
             val var24: Int = var21.getStep()
             if (var24 > 0 && i <= var23 || var24 < 0 && var23 <= i) {
                while (true) {
-                  if ((var30.get(i) as java.lang.Number).doubleValue() == (var30.get(i + 2) as java.lang.Number).doubleValue()
-                     && (var30.get(i + 1) as java.lang.Number).doubleValue() == (var30.get(i + 3) as java.lang.Number).doubleValue()) {
+                  if ((var30.get(i) as java.lang.Number).toDouble() == (var30.get(i + 2) as java.lang.Number).toDouble()
+                     && (var30.get(i + 1) as java.lang.Number).toDouble() == (var30.get(i + 3) as java.lang.Number).toDouble()) {
                      throw VehicleReticleFormatException("$at: Path repeats point ${i / 2}")
                   }
 
@@ -467,14 +467,14 @@ public object VehicleReticleSpec {
          } else if (var10000.has("Circle")) {
             INSTANCE.keys(var10000, at, SetsKt.setOf("Circle"), SetsKt.setOf(new java.lang.String[]{"Weight", "Ink", "Anchor"}))
             val vx: java.util.List = INSTANCE.numbers(var10000, "Circle", at, 3)
-            if ((vx.get(2) as java.lang.Number).doubleValue() <= 0.0) {
+            if ((vx.get(2) as java.lang.Number).toDouble() <= 0.0) {
                throw VehicleReticleFormatException("$at: Circle radius must be > 0")
             }
 
             var39 = ReticleMark.Circle(
-               (vx.get(0) as java.lang.Number).doubleValue(),
-               (vx.get(1) as java.lang.Number).doubleValue(),
-               (vx.get(2) as java.lang.Number).doubleValue(),
+               (vx.get(0) as java.lang.Number).toDouble(),
+               (vx.get(1) as java.lang.Number).toDouble(),
+               (vx.get(2) as java.lang.Number).toDouble(),
                marks$lambda$9$weight(var10000, at),
                ink,
                anchor
@@ -482,10 +482,10 @@ public object VehicleReticleSpec {
          } else if (var10000.has("Triangle")) {
             INSTANCE.keys(var10000, at, SetsKt.setOf("Triangle"), SetsKt.setOf(new java.lang.String[]{"Ink", "Anchor"}))
             val vx: java.util.List = INSTANCE.numbers(var10000, "Triangle", at, 6)
-            if (((vx.get(2) as java.lang.Number).doubleValue() - (vx.get(0) as java.lang.Number).doubleValue())
-                     * ((vx.get(5) as java.lang.Number).doubleValue() - (vx.get(1) as java.lang.Number).doubleValue())
-                  - ((vx.get(4) as java.lang.Number).doubleValue() - (vx.get(0) as java.lang.Number).doubleValue())
-                     * ((vx.get(3) as java.lang.Number).doubleValue() - (vx.get(1) as java.lang.Number).doubleValue())
+            if (((vx.get(2) as java.lang.Number).toDouble() - (vx.get(0) as java.lang.Number).toDouble())
+                     * ((vx.get(5) as java.lang.Number).toDouble() - (vx.get(1) as java.lang.Number).toDouble())
+                  - ((vx.get(4) as java.lang.Number).toDouble() - (vx.get(0) as java.lang.Number).toDouble())
+                     * ((vx.get(3) as java.lang.Number).toDouble() - (vx.get(1) as java.lang.Number).toDouble())
                == 0.0) {
                throw VehicleReticleFormatException("$at: Triangle has no area")
             }
@@ -502,8 +502,8 @@ public object VehicleReticleSpec {
             val var37: java.util.List = INSTANCE.numbers(var10000, "At", at, 2)
             var39 = ReticleMark.Text(
                INSTANCE.string(var10000, "Text"),
-               (var37.get(0) as java.lang.Number).doubleValue(),
-               (var37.get(1) as java.lang.Number).doubleValue(),
+               (var37.get(0) as java.lang.Number).toDouble(),
+               (var37.get(1) as java.lang.Number).toDouble(),
                INSTANCE.positive(var10000, "Size", at),
                INSTANCE.align(var10000, at),
                ink,

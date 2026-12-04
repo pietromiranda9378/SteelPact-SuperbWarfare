@@ -61,7 +61,7 @@ public object FriendlyVehicleMarker {
 
    public fun render(vehicle: VehicleEntity, poses: PoseStack, buffers: MultiBufferSource) {
       val mc: Minecraft = Minecraft.getInstance()
-      label42:
+      label42@
       if (!mc.options.hideGui
          && level === mc.level
          && vehicle.level() === level

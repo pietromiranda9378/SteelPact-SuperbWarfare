@@ -146,7 +146,7 @@ public object FixedWingNoseCamera {
    }
 
    internal fun position(request: VehicleCameraRequest): Vec3? {
-      label13:
+      label13@
       if (request.getFirstPerson() && INSTANCE.noseShown(request.getPlayer(), request.getVehicle())) {
          val var10000: PilotNoseView.Point = nosePoint(request.getVehicle())
          return if (var10000 == null)

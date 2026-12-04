@@ -98,7 +98,7 @@ public object AircraftModuleHud {
                var var48: Long = 17L
 
                for (Object element$iv : var35) {
-                  var48 = var48 * 31 + (long)((var55 as java.lang.Number).doubleValue() * 32)
+                  var48 = var48 * 31 + (long)((var55 as java.lang.Number).toDouble() * 32)
                }
 
                if (entry.getTexture() == null) {
@@ -208,8 +208,8 @@ public object AircraftModuleHud {
          this.blend(new int[]{232, 214, 64}, new int[]{196, 206, 214}, (f - 0.5) / 0.5)
          else
          this.blend(new int[]{214, 40, 32}, new int[]{232, 214, 64}, f / 0.5)
-      return -536870912 or (var10000.component1() as java.lang.Number).intValue() shl 16 or (var10000.component2() as java.lang.Number).intValue() shl 8 or (var10000.component3() as java.lang.Number)
-         .intValue()
+      return -536870912 or (var10000.component1() as java.lang.Number).toInt() shl 16 or (var10000.component2() as java.lang.Number).toInt() shl 8 or (var10000.component3() as java.lang.Number)
+         .toInt()
    }
 
    internal fun engineColour(fraction: Double): Int {
@@ -221,8 +221,8 @@ public object AircraftModuleHud {
             this.blend(new int[]{255, 214, 0}, new int[]{40, 200, 60}, (f - 0.5) / 0.5)
             else
             this.blend(new int[]{200, 16, 16}, new int[]{255, 214, 0}, f / 0.5)
-         return -16777216 or (var10000.component1() as java.lang.Number).intValue() shl 16 or (var10000.component2() as java.lang.Number).intValue() shl 8 or (var10000.component3() as java.lang.Number)
-            .intValue()
+         return -16777216 or (var10000.component1() as java.lang.Number).toInt() shl 16 or (var10000.component2() as java.lang.Number).toInt() shl 8 or (var10000.component3() as java.lang.Number)
+            .toInt()
       }
    }
 
@@ -250,7 +250,7 @@ public object AircraftModuleHud {
       var full: IntArray
       for (full = new int[589824]; colours < 589824; colours++) {
          val a: Int = raster.getLabels()[colours]
-         full[colours] = if (a != -1 && !((fractions.get(a) as java.lang.Number).doubleValue() <= 0.0)) a else -1
+         full[colours] = if (a != -1 && !((fractions.get(a) as java.lang.Number).toDouble() <= 0.0)) a else -1
       }
 
       val live: IntArray = full
@@ -259,7 +259,7 @@ public object AircraftModuleHud {
 
       val tx: IntArray
       for (tx = new int[ty]; var34 < ty; var34++) {
-         tx[var34] = INSTANCE.sectionColour$superbwarfare((fractions.get(var34) as java.lang.Number).doubleValue())
+         tx[var34] = INSTANCE.sectionColour$superbwarfare((fractions.get(var34) as java.lang.Number).toDouble())
       }
 
       val var33: IntArray = tx
@@ -297,7 +297,7 @@ public object AircraftModuleHud {
             var10000 = this
          }
 
-         val colour: Int = var10000.engineColour$superbwarfare((var10001 as java.lang.Number).doubleValue())
+         val colour: Int = var10000.engineColour$superbwarfare((var10001 as java.lang.Number).toDouble())
          var y: Int = Math.max(0, t - 3)
 
          for (int it = Math.min(768, b + 3); y < it; y++) {
@@ -338,8 +338,8 @@ public object AircraftModuleHud {
       val var7: Int = NEIGHBOURS.length
 
       while (var6 < var7) {
-         val dx: Int = (var5[var6].component1() as java.lang.Number).intValue()
-         val dy: Int = (var5[var6].component2() as java.lang.Number).intValue()
+         val dx: Int = (var5[var6].component1() as java.lang.Number).toInt()
+         val dy: Int = (var5[var6].component2() as java.lang.Number).toInt()
          val nx: Int = x + dx
          val ny: Int = y + dy
          if (0 <= nx && nx < 768 && 0 <= y + dy && y + dy < 768) {
@@ -362,7 +362,7 @@ public object AircraftModuleHud {
       if (boxes.size() < 2) {
          return null
       } else {
-         label145: {
+         run label145@{
             val var3: java.lang.String = surface.getKind()
             switch (var3.hashCode()) {
                case 2567248:
@@ -381,12 +381,12 @@ public object AircraftModuleHud {
                      if (var20 is java.util.Collection && (var20 as java.util.Collection).isEmpty()) {
                         var34 = false
                      } else {
-                        label125: {
+                        run label125@{
                            for (Object element$iv : $this$any$iv) {
-                              if (((var27 as Pair).component2() as java.lang.Number).doubleValue()
-                                 >= ((var27 as Pair).component1() as java.lang.Number).doubleValue()) {
+                              if (((var27 as Pair).component2() as java.lang.Number).toDouble()
+                                 >= ((var27 as Pair).component1() as java.lang.Number).toDouble()) {
                                  var34 = true
-                                 break label125
+                                 return@label125
                               }
                            }
 
@@ -435,7 +435,7 @@ public object AircraftModuleHud {
                while (true) {
                   if (root.hasNext()) {
                      val a: Pair = root.next() as Pair
-                     if (!((a.component2() as java.lang.Number).doubleValue() <= (a.component1() as java.lang.Number).doubleValue())) {
+                     if (!((a.component2() as java.lang.Number).toDouble() <= (a.component1() as java.lang.Number).toDouble())) {
                         continue
                      }
 
@@ -491,14 +491,14 @@ public object AircraftModuleHud {
          var var68: JsonObject = bonex
 
          while (at != null) {
-            label151: {
+            run label151@{
                var65 = "$var65${var68.get("name").getAsString()} "
                val var126: JsonElement = var68.get("parent")
                if (var126 != null) {
                   val var127: java.lang.String = var126.getAsString()
                   if (var127 != null) {
                      var128 = bones.get(var127) as JsonObject
-                     break label151
+                     return@label151
                   }
                }
 
@@ -531,7 +531,7 @@ public object AircraftModuleHud {
          if (!var129) {
             val var130: JsonObject = bonex.getAsJsonObject("poly_mesh")
             if (var130 != null) {
-               label211: {
+               run label211@{
                   val var75: java.lang.String = bonex.get("name").getAsString()
                   val var131: Regex = SECTION
                   val var82: MatchResult = Regex.find$default(var131, var75, 0, 2, null)
@@ -544,7 +544,7 @@ public object AircraftModuleHud {
                         val var89: ResourceLocation = if (!StringsKt.startsWith$default(var132, "sec_fuselage_", false, 2, null)) var85 else null
                         if (var89 != null) {
                            var133 = var89
-                           break label211
+                           return@label211
                         }
                      }
                   }
@@ -707,7 +707,7 @@ public object AircraftModuleHud {
       layout: AircraftDamageLayout,
       label: (ResourceLocation) -> Int
    ) {
-      val fuselage: Int = (label.invoke(FUSELAGE) as java.lang.Number).intValue()
+      val fuselage: Int = (label.invoke(FUSELAGE) as java.lang.Number).toInt()
 
       for (AircraftDamageSurface surface : layout.getSurfaces()) {
          val var10000: AircraftModuleHud.Cuts = this.cuts$superbwarfare(surface)
@@ -725,7 +725,7 @@ public object AircraftModuleHud {
             at = ArrayList()
 
             for (Object element$iv$iv : $this$map$iv) {
-               if ((var33 as java.lang.Number).intValue() >= 0) {
+               if ((var33 as java.lang.Number).toInt() >= 0) {
                   at.add(var33)
                }
             }
@@ -738,7 +738,7 @@ public object AircraftModuleHud {
 
                while (var34.hasNext()) {
                   `destination$iv$ivx`.add(
-                     (label.invoke(AircraftDamageSections.moduleId(surface.getId(), (var34 as IntIterator).nextInt())) as java.lang.Number).intValue()
+                     (label.invoke(AircraftDamageSections.moduleId(surface.getId(), (var34 as IntIterator).nextInt())) as java.lang.Number).toInt()
                   )
                }
 
@@ -755,7 +755,7 @@ public object AircraftModuleHud {
                         raster.getLabels()[var27] = if (!cuts.inside(var30))
                            fuselage
                            else
-                           (var21.get(RangesKt.coerceAtMost(cuts.section(var30), CollectionsKt.getLastIndex(var21))) as java.lang.Number).intValue()
+                           (var21.get(RangesKt.coerceAtMost(cuts.section(var30), CollectionsKt.getLastIndex(var21))) as java.lang.Number).toInt()
                      }
                   }
                }
@@ -766,7 +766,7 @@ public object AircraftModuleHud {
 
    @JvmStatic
    fun `render$lambda$3$lambda$2`(`$resources`: ResourceManager, `$source`: ResourceLocation, `$layout`: AircraftDamageLayout): AircraftModuleHud.Raster {
-      label27: {
+      run label27@{
          var var3: Closeable
          try {
             var3 = (`$resources`.getResource(`$source`).orElseThrow() as Resource).open()
@@ -812,16 +812,16 @@ public object AircraftModuleHud {
    @JvmStatic
    fun `build$label`(modules: ArrayList<ResourceLocation>, id: ResourceLocation): Int {
       var var2: Int = modules.indexOf(id)
-      var it: Int = var2.intValue()
+      var it: Int = var2.toInt()
       val var10000: Int = if (it >= 0) var2 else null
       val var8: Int
       if ((if (it >= 0) var2 else null) != null) {
          var8 = var10000
       } else {
          var2 = modules.size()
-         it = var2.intValue()
+         it = var2.toInt()
          modules.add(id)
-         var8 = var2.intValue()
+         var8 = var2.toInt()
       }
 
       return var8

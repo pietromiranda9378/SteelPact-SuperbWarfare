@@ -57,7 +57,7 @@ public object AircraftSensorDisplay {
    private final var rememberedPodLocal: Vector3d?
 
    private fun disposeTarget(rt: RenderTarget, location: ResourceLocation) {
-      label15: {
+      run label15@{
          RenderSystem.assertOnRenderThread()
 
          try {
@@ -98,7 +98,7 @@ public object AircraftSensorDisplay {
       val var10000: DefaultVehicleResource.FlightDisplaysResource = VehicleResource.getDefault(vehicle).getFlightDisplays()
       val var13: Boolean
       if (var10000 != null) {
-         label42: {
+         run label42@{
             if (var10000.frame == "VEHICLE_LOCAL_BLOCKS") {
                val var11: Boolean
                if (var10000.displays == null) {
@@ -127,7 +127,7 @@ public object AircraftSensorDisplay {
 
                if (var11) {
                   var12 = true
-                  break label42
+                  return@label42
                }
             }
 
@@ -321,7 +321,7 @@ public object AircraftSensorDisplay {
          var origin: Vec3
          var point: Vec3
          var var16: Vec3
-         label22: {
+         run label22@{
             val current: AircraftSensorDisplay.Telemetry = sample.getCurrent() as AircraftSensorDisplay.Telemetry
             val from: AircraftSensorDisplay.Telemetry = sample.getPrevious() as AircraftSensorDisplay.Telemetry
             val t: Double = sample.getFraction()
@@ -333,7 +333,7 @@ public object AircraftSensorDisplay {
             if (var16 != null) {
                var16 = var16.normalize()
                if (var16 != null) {
-                  break label22
+                  return@label22
                }
             }
 
@@ -556,7 +556,7 @@ public object AircraftSensorDisplay {
       elDeg: Float = 0.0F,
       laserActive: Boolean = false
    ) {
-      label81: {
+      run label81@{
          val mc: Minecraft = Minecraft.getInstance()
          val restore: Runnable = AircraftSensorRenderPass.saveGraphicsState()
          val model: PoseStack = RenderSystem.getModelViewStack()

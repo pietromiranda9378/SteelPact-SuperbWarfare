@@ -283,7 +283,7 @@ public object BlastEffects {
 
    private fun drawQuads(mc: Minecraft, poseStack: PoseStack, camera: Camera) {
       if (shader != null) {
-         label35: {
+         run label35@{
             val program: ShaderInstance = shader
             quads.sortBackToFront()
             val left: Vector3f = camera.getLeftVector()
@@ -340,7 +340,7 @@ public object BlastEffects {
          `$this$farRange_u24lambda_u245` = (BlastEffects)Result.constructor-impl(ResultKt.createFailure(var4))
       }
 
-      return ((if (Result.isFailure-impl(`$this$farRange_u24lambda_u245`)) 0.0F else `$this$farRange_u24lambda_u245`) as java.lang.Number).floatValue()
+      return ((if (Result.isFailure-impl(`$this$farRange_u24lambda_u245`)) 0.0F else `$this$farRange_u24lambda_u245`) as java.lang.Number).toFloat()
    }
 
    private fun renderChunks(mc: Minecraft, level: ClientLevel, poseStack: PoseStack, cx: Double, cy: Double, cz: Double, time: Double, partial: Float) {
@@ -349,11 +349,11 @@ public object BlastEffects {
       if (blasts is java.util.Collection && blasts.isEmpty()) {
          var10000 = true
       } else {
-         label97: {
+         run label97@{
             for (Object element$iv : $this$none$iv) {
                if (!(rotation as BlastEffects.Blast).getChunks().isEmpty()) {
                   var10000 = false
-                  break label97
+                  return@label97
                }
             }
 
@@ -530,7 +530,7 @@ public object BlastEffects {
       init {
          var random: Random
          var var67: Double
-         label165: {
+         run label165@{
             super()
             this.x = x
             this.y = y
@@ -553,7 +553,7 @@ public object BlastEffects {
                   val var66: Vec3 = var10000.getLocation()
                   if (var66 != null) {
                      var67 = var66.y
-                     break label165
+                     return@label165
                   }
                }
             }
@@ -608,13 +608,13 @@ public object BlastEffects {
 
          var68.chunkSprite = var10001
          if (this.groundState != null) {
-            label136: {
+            run label136@{
                if (contact != null) {
                   val var69: BlockHitResult = contact.getHit()
                   if (var69 != null) {
                      var70 = var69.getBlockPos()
                      if (var70 != null) {
-                        break label136
+                        return@label136
                      }
                   }
                }
@@ -648,9 +648,9 @@ public object BlastEffects {
          for (int i = 0; i < nFire; i++) {
             val var46: Int = var42 * 8
             val var50: Triple = this.ballPoint(random, this.groundBurst)
-            val ix: Double = (var50.component1() as java.lang.Number).doubleValue()
-            val o: Double = (var50.component2() as java.lang.Number).doubleValue()
-            val oz: Double = (var50.component3() as java.lang.Number).doubleValue()
+            val ix: Double = (var50.component1() as java.lang.Number).toDouble()
+            val o: Double = (var50.component2() as java.lang.Number).toDouble()
+            val oz: Double = (var50.component3() as java.lang.Number).toDouble()
             val reach: Double = 0.25 + 0.75 * Math.cbrt(random.nextDouble())
             this.fire[var46] = ix * reach
             this.fire[var46 + 1] = o * reach
@@ -668,9 +668,9 @@ public object BlastEffects {
          for (int i = 0; i < nSmoke; i++) {
             val var51: Int = var47 * 8
             val var55: Triple = this.ballPoint(random, this.groundBurst)
-            val var60: Double = (var55.component1() as java.lang.Number).doubleValue()
-            val var65: Double = (var55.component2() as java.lang.Number).doubleValue()
-            val oz: Double = (var55.component3() as java.lang.Number).doubleValue()
+            val var60: Double = (var55.component1() as java.lang.Number).toDouble()
+            val var65: Double = (var55.component2() as java.lang.Number).toDouble()
+            val oz: Double = (var55.component3() as java.lang.Number).toDouble()
             val reach: Double = 0.55 * Math.cbrt(random.nextDouble())
             this.smoke[var51] = var60 * reach
             this.smoke[var51 + 1] = Math.abs(var65) * reach * (if (this.groundBurst) 1.0 else 0.8)

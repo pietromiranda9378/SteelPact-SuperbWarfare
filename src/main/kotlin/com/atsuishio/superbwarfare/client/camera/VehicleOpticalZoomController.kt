@@ -119,7 +119,7 @@ public object VehicleOpticalZoomController {
       if (player == null) {
          return null
       } else {
-         label13:
+         label13@
          if (INSTANCE.activeSession(player) == null) {
             return null
          } else {
@@ -136,7 +136,7 @@ public object VehicleOpticalZoomController {
    private fun selected(profile: VehicleOpticalZoomProfile, bounds: ZoomBounds): Double {
       var var10000: java.lang.Double = magnifications.get(profile)
       val var8: java.lang.Double = var10000 ?: profile.getDefaultMagnification()
-      val it: Double = var8.doubleValue()
+      val it: Double = var8.toDouble()
       var10000 = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) var8 else null
       val clamped: Double = RangesKt.coerceIn(var10000 ?: profile.getDefaultMagnification(), bounds.getMin(), bounds.getMax())
       magnifications.put(profile, clamped)

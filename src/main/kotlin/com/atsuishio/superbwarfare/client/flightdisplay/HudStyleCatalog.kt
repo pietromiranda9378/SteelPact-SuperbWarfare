@@ -36,7 +36,7 @@ public object HudStyleCatalog {
    @JvmStatic
    public fun defaultRgb(style: String?): Int {
       val var10000: HudStyleCatalog.GunsightStyle = HudStyleCatalog.GunsightStyle.Companion.find(style)
-      label11:
+      label11@
       if (var10000 != null) {
          return var10000.getDefaultRgb()
       } else {

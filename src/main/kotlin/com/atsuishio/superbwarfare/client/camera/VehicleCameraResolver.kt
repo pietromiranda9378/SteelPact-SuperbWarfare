@@ -62,7 +62,7 @@ internal object VehicleCameraResolver {
          } else {
             var seatIndex: Int
             var selectedWeaponIndex: Int
-            label202: {
+            run label202@{
                seatIndex = request.getVehicle().getSeatIndex(request.getPlayer() as Entity)
                selectedWeaponIndex = if (seatIndex >= 0) request.getVehicle().getPrimaryWeaponIndex(seatIndex) else -1
                val seatZoom: VehicleEntity = request.getVehicle()
@@ -71,7 +71,7 @@ internal object VehicleCameraResolver {
                   val var23: VehicleAimReticleRole = weaponAttachmentZoom.getVehicleAimReticleRole(seatIndex, selectedWeaponIndex)
                   if (var23 != null) {
                      var29 = var23
-                     break label202
+                     return@label202
                   }
                }
 
@@ -229,7 +229,7 @@ internal object VehicleCameraResolver {
             } else {
                var seatIndex: Int
                var selectedWeaponIndex: Int
-               label164: {
+               run label164@{
                   seatIndex = request.getVehicle().getSeatIndex(request.getPlayer() as Entity)
                   selectedWeaponIndex = if (seatIndex >= 0) request.getVehicle().getPrimaryWeaponIndex(seatIndex) else -1
                   val seatZoom: VehicleEntity = request.getVehicle()
@@ -238,7 +238,7 @@ internal object VehicleCameraResolver {
                      val var25: VehicleAimReticleRole = weaponAttachmentZoom.getVehicleAimReticleRole(seatIndex, selectedWeaponIndex)
                      if (var25 != null) {
                         var40 = var25
-                        break label164
+                        return@label164
                      }
                   }
 

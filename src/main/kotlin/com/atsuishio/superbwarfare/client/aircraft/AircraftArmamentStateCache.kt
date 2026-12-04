@@ -68,12 +68,12 @@ internal class AircraftArmamentStateCache {
 
                      val merged: JsonObject = json.deepCopy()
                      if (!merged.has("Epoch")) {
-                        label211: {
+                        run label211@{
                            if (var23 != null) {
                               val var45: JsonObject = var23.getJson()
                               if (var45 != null) {
                                  var46 = var45.has("Epoch")
-                                 break label211
+                                 return@label211
                               }
                            }
 
@@ -158,12 +158,12 @@ internal class AircraftArmamentStateCache {
                         merged.addProperty("PointRevision", point)
                      }
 
-                     label201: {
+                     run label201@{
                         if (var23 != null) {
                            val var47: AircraftArmamentSnapshot = var23.getSnapshot()
                            if (var47 != null) {
                               var48 = var47.getSeek()
-                              break label201
+                              return@label201
                            }
                         }
 
@@ -210,13 +210,13 @@ internal class AircraftArmamentStateCache {
                      }
 
                      var var25: java.lang.Long
-                     label233: {
+                     run label233@{
                         var25 = this.revision(json, "EntityId")
                         val var28: Long = var23.getSnapshot().getEntityId()
                         if (var25 != null) {
                            if (var25 == var28) {
                               var51 = true
-                              break label233
+                              return@label233
                            }
                         }
 
@@ -376,7 +376,7 @@ internal class AircraftArmamentStateCache {
       } catch (var21: RuntimeException) {
          var var58: java.lang.String
          var var10000: UUID
-         label173: {
+         run label173@{
             var10000 = vehicleId
             var58 = var21.getMessage()
             if (var58 != null) {
@@ -384,7 +384,7 @@ internal class AircraftArmamentStateCache {
                var10000 = vehicleId
                var58 = if (var18) var58 else null
                if ((if (var18) var58 else null) != null) {
-                  break label173
+                  return@label173
                }
             }
 

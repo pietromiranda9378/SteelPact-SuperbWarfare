@@ -81,7 +81,7 @@ public object VehicleTeamOverlay : CommonOverlay("vehicle_team") {
 
             var lookingEntity: Double
             try {
-               lookingEntity = (VehicleConfig.VEHICLE_INFO_DISPLAY_DISTANCE.get() as java.lang.Number).intValue()
+               lookingEntity = (VehicleConfig.VEHICLE_INFO_DISPLAY_DISTANCE.get() as java.lang.Number).toInt()
             } catch (var14: Exception) {
                lookingEntity = 196.0
             }

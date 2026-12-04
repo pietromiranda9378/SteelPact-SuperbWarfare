@@ -73,7 +73,7 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
             val `destination$iv$iv`: java.util.Collection = ArrayList()
 
             for (Object element$iv$iv : $this$filter$iv) {
-               val it: Int = (`element$iv$iv` as java.lang.Number).intValue()
+               val it: Int = (`element$iv$iv` as java.lang.Number).toInt()
                if (!java.lang.Float.isInfinite(z[it])
                   && !java.lang.Float.isNaN(z[it])
                   && !java.lang.Float.isInfinite(y[it])
@@ -100,8 +100,8 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
          var k: Int = 0
 
          for (int var7 = order.size(); k < var7; k++) {
-            val a: Int = (order.get(k) as java.lang.Number).intValue()
-            val b: Int = (order.get((k + 1) % order.size()) as java.lang.Number).intValue()
+            val a: Int = (order.get(k) as java.lang.Number).toInt()
+            val b: Int = (order.get((k + 1) % order.size()) as java.lang.Number).toInt()
             area += (z[b] - z[a]).toDouble() * (y[b] + y[a])
          }
 
@@ -114,7 +114,7 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
          val lower: java.util.Iterator = ids.iterator()
 
          while (lower.hasNext()) {
-            val upper: Int = (lower.next() as java.lang.Number).intValue()
+            val upper: Int = (lower.next() as java.lang.Number).toInt()
 
             for (int k = 0; k < samples; k++) {
                points.add(
@@ -171,12 +171,12 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
          val var31: ArrayList = ArrayList()
 
          for (Triple p : CollectionsKt.asReversed(ccw)) {
-            if (var31.isEmpty() || (CollectionsKt.last(var31) as java.lang.Number).intValue() != (unique.getThird() as java.lang.Number).intValue()) {
+            if (var31.isEmpty() || (CollectionsKt.last(var31) as java.lang.Number).toInt() != (unique.getThird() as java.lang.Number).toInt()) {
                var31.add(unique.getThird())
             }
          }
 
-         while (order.size() > 1 && ((java.lang.Number)CollectionsKt.first(order)).intValue() == ((java.lang.Number)CollectionsKt.last(order)).intValue()) {
+         while (order.size() > 1 && ((java.lang.Number)CollectionsKt.first(order)).toInt() == ((java.lang.Number)CollectionsKt.last(order)).toInt()) {
             var31.remove(var31.size() - 1)
          }
 
@@ -185,7 +185,7 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
          val `$i$f$minByOrNull`: java.util.Collection = ArrayList()
 
          for (Object element$iv$iv : $this$filter$iv) {
-            if (var32.add((`minValue$iv` as java.lang.Number).intValue())) {
+            if (var32.add((`minValue$iv` as java.lang.Number).toInt())) {
                `$i$f$minByOrNull`.add(`minValue$iv`)
             }
          }
@@ -199,11 +199,11 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
             if (!var36.hasNext()) {
                var44 = (java.util.Iterator)var37
             } else {
-               var var39: Float = z[(var33.get((var37 as java.lang.Number).intValue()) as java.lang.Number).intValue()]
+               var var39: Float = z[(var33.get((var37 as java.lang.Number).toInt()) as java.lang.Number).toInt()]
 
                do {
                   val var41: Any = var36.next()
-                  val var43: Float = z[(var33.get((var41 as java.lang.Number).intValue()) as java.lang.Number).intValue()]
+                  val var43: Float = z[(var33.get((var41 as java.lang.Number).toInt()) as java.lang.Number).toInt()]
                   if (java.lang.Float.compare(var39, var43) > 0) {
                      var37 = var41
                      var39 = var43
@@ -226,8 +226,8 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
          val ty1: FloatArray = new float[m]
 
          for (int k = 0; k < m; k++) {
-            val py: Int = (loop.get(pz) as java.lang.Number).intValue()
-            val count: Int = (loop.get((pz + 1) % m) as java.lang.Number).intValue()
+            val py: Int = (loop.get(pz) as java.lang.Number).toInt()
+            val count: Int = (loop.get((pz + 1) % m) as java.lang.Number).toInt()
             val z0: Float = z[count] - z[py]
             val y0: Float = y[count] - y[py]
             val z1: Float = Math.hypot.toFloat()(z0.toDouble(), (y[count] - y[py]).toDouble())
@@ -250,7 +250,7 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
          for (int k = 0; k < m; k++) {
             build$add(var21, var22, tz0[var23], ty0[var23])
             build$add(var21, var22, tz1[var23], ty1[var23])
-            val var25: Int = (loop.get((var23 + 1) % m) as java.lang.Number).intValue()
+            val var25: Int = (loop.get((var23 + 1) % m) as java.lang.Number).toInt()
             val var27: Float = Math.atan2.toFloat()((ty1[var23] - y[var25]).toDouble(), (tz1[var23] - z[var25]).toDouble())
             var var33: Float = Math.atan2.toFloat()((double)(ty0[(var23 + 1) % m] - y[var25]), (double)(tz0[(var23 + 1) % m] - z[var25])) - var27
 
@@ -276,8 +276,8 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
 
          if (var21.size() >= 2
             && Math.hypot.toFloat()(
-                  (double)((CollectionsKt.first(var21) as java.lang.Number).floatValue() - (CollectionsKt.last(var21) as java.lang.Number).floatValue()),
-                  (double)((CollectionsKt.first(var22) as java.lang.Number).floatValue() - (CollectionsKt.last(var22) as java.lang.Number).floatValue())
+                  (double)((CollectionsKt.first(var21) as java.lang.Number).toFloat() - (CollectionsKt.last(var21) as java.lang.Number).toFloat()),
+                  (double)((CollectionsKt.first(var22) as java.lang.Number).toFloat() - (CollectionsKt.last(var22) as java.lang.Number).toFloat())
                )
                < 1.0E-4F) {
             var21.remove(var21.size() - 1)
@@ -298,13 +298,13 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
             for (int i = 0; i < count; i++) {
                val var38: Int = (var37 + 1) % var24
                var var10002: Any = var21.get(var37)
-               var26[var37] = (var10002 as java.lang.Number).floatValue()
+               var26[var37] = (var10002 as java.lang.Number).toFloat()
                var10002 = var22.get(var37)
-               var28[var37] = (var10002 as java.lang.Number).floatValue()
+               var28[var37] = (var10002 as java.lang.Number).toFloat()
                var10002 = var21.get(var38)
-               var30[var37] = (var10002 as java.lang.Number).floatValue()
+               var30[var37] = (var10002 as java.lang.Number).toFloat()
                var10002 = var22.get(var38)
-               var32[var37] = (var10002 as java.lang.Number).floatValue()
+               var32[var37] = (var10002 as java.lang.Number).toFloat()
                var34[var37] = var36
                var36 += Math.hypot.toFloat()((var30[var37] - var26[var37]).toDouble(), (var32[var37] - var28[var37]).toDouble())
             }
@@ -319,10 +319,10 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
          a: Triple<java.lang.Double, java.lang.Double, Integer>,
          b: Triple<java.lang.Double, java.lang.Double, Integer>
       ): Double {
-         return ((a.getFirst() as java.lang.Number).doubleValue() - (o.getFirst() as java.lang.Number).doubleValue())
-               * ((b.getSecond() as java.lang.Number).doubleValue() - (o.getSecond() as java.lang.Number).doubleValue())
-            - ((a.getSecond() as java.lang.Number).doubleValue() - (o.getSecond() as java.lang.Number).doubleValue())
-               * ((b.getFirst() as java.lang.Number).doubleValue() - (o.getFirst() as java.lang.Number).doubleValue())
+         return ((a.getFirst() as java.lang.Number).toDouble() - (o.getFirst() as java.lang.Number).toDouble())
+               * ((b.getSecond() as java.lang.Number).toDouble() - (o.getSecond() as java.lang.Number).toDouble())
+            - ((a.getSecond() as java.lang.Number).toDouble() - (o.getSecond() as java.lang.Number).toDouble())
+               * ((b.getFirst() as java.lang.Number).toDouble() - (o.getFirst() as java.lang.Number).toDouble())
       }
 
       @JvmStatic
@@ -330,8 +330,8 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
          if (pz.isEmpty()
             || !(
                Math.hypot.toFloat()(
-                     (double)(zv - (CollectionsKt.last(pz) as java.lang.Number).floatValue()),
-                     (double)(yv - (CollectionsKt.last(py) as java.lang.Number).floatValue())
+                     (double)(zv - (CollectionsKt.last(pz) as java.lang.Number).toFloat()),
+                     (double)(yv - (CollectionsKt.last(py) as java.lang.Number).toFloat())
                   )
                   < 1.0E-4F
             )) {

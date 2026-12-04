@@ -41,7 +41,7 @@ internal object NativeVehicleModuleHudLayout {
             CollectionsKt.throwIndexOverflow()
          }
 
-         label153: {
+         run label153@{
             val `$i$f$map`: OBBInfo = first as OBBInfo
             var var92: Pair
             switch (NativeVehicleModuleHudLayout.WhenMappings.$EnumSwitchMapping$1[((OBBInfo)item$iv$iv$iv).getPart().ordinal()]) {
@@ -66,7 +66,7 @@ internal object NativeVehicleModuleHudLayout {
                case 4:
                   if (runningGear == null) {
                      var91 = null
-                     break label153
+                     return@label153
                   }
 
                   var92 = TuplesKt.to(
@@ -76,7 +76,7 @@ internal object NativeVehicleModuleHudLayout {
                case 5:
                   if (runningGear == null) {
                      var91 = null
-                     break label153
+                     return@label153
                   }
 
                   var92 = TuplesKt.to(
@@ -85,7 +85,7 @@ internal object NativeVehicleModuleHudLayout {
                   break
                default:
                   var91 = null
-                  break label153
+                  return@label153
             }
 
             val kind: VehicleModuleHudKind = var92.component1() as VehicleModuleHudKind

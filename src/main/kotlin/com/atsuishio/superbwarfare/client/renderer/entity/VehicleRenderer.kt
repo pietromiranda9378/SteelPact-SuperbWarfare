@@ -49,7 +49,7 @@ import software.bernie.geckolib.model.GeoModel
 import software.bernie.geckolib.renderer.GeoEntityRenderer
 import software.bernie.geckolib.util.RenderUtils
 
-public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> : GeoEntityRenderer<T> {
+public abstract class VehicleRenderer<T> : GeoEntityRenderer<T> where T : VehicleEntity, T : GeoAnimatable {
    private final val vehicleRenderBackendHost: VehicleRenderBackendHost
    private final var currentRenderEntity: VehicleEntity?
    private final var currentRenderFrame: com.atsuishio.superbwarfare.client.renderer.entity.VehicleRenderer.RenderFrame?
@@ -71,7 +71,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> :
       val level: Level = vehicle.level()
       val var4: Int = FarTerrainClient.lightOverride(LightLayer.SKY, pos)
       if (var4 != null) {
-         return var4.intValue()
+         return var4.toInt()
       } else {
          val var10000: Int = VehicleLightSampling.INSTANCE
             .skyLightOverride(pos.getY(), level.getMinBuildHeight(), level.getMaxBuildHeight(), level.dimensionType().hasSkyLight())
@@ -93,7 +93,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> :
       } else {
          val var4: Int = FarTerrainClient.lightOverride(LightLayer.BLOCK, pos)
          if (var4 != null) {
-            return var4.intValue()
+            return var4.toInt()
          } else {
             val var10000: Int = VehicleLightSampling.INSTANCE
                .blockLightOverride(pos.getY(), level.getMinBuildHeight(), level.getMaxBuildHeight(), vehicle.isOnFire())
@@ -103,7 +103,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> :
    }
 
    public open fun render(entityIn: Any, entityYaw: Float, partialTicks: Float, poseStack: PoseStack, bufferIn: MultiBufferSource, packedLightIn: Int) {
-      label20: {
+      run label20@{
          FarVehicleRenderer.INSTANCE.markDrawn(entityIn)
          AircraftSurfaceSmoke.INSTANCE.observe(entityIn)
          AircraftWreckFire.INSTANCE.observe(entityIn)
@@ -181,18 +181,18 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> :
          var10000 = null
       }
 
-      label73: {
+      run label73@{
          if (var10000 != null) {
             var32 = var10000.getBackendId()
             if (var32 != null) {
-               break label73
+               return@label73
             }
          }
 
          var32 = if (this.currentRenderEntity === animatable) null else VehicleResource.getDefault(animatable).getModel().getGeometryBackend()
       }
 
-      label48:
+      label48@
       if (var32 == null) {
          val var30: VehicleRenderer.BackendPass = this.currentBackendPass
          this.currentBackendPass = null
@@ -207,34 +207,34 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> :
 
          this.currentBackendPass = var30
       } else {
-         label158: {
-            label67: {
+         run label158@{
+            run label67@{
                if (var10000 != null) {
                   var33 = var10000.getPreVehicleAxisPose()
                   if (var33 != null) {
-                     break label67
+                     return@label67
                   }
                }
 
                var33 = Matrix4f(poseStack.last().pose() as Matrix4fc)
             }
 
-            label62: {
+            run label62@{
                if (var10000 != null) {
                   var34 = var10000.getPreVehicleAxisNormal()
                   if (var34 != null) {
-                     break label62
+                     return@label62
                   }
                }
 
                var34 = Matrix3f(poseStack.last().normal() as Matrix3fc)
             }
 
-            label57: {
+            run label57@{
                if (var10000 != null) {
                   var35 = var10000.getChassisPresentation()
                   if (var35 != null) {
-                     break label57
+                     return@label57
                   }
                }
 
@@ -302,7 +302,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> :
          if (!this.currentBackendPass.getAttempted()) {
             backendPass.setAttempted(true)
             backendPass.setHandled(this.vehicleRenderBackendHost.render(backendPass.getContext()))
-            label32:
+            label32@
             if (backendPass.getHandled()) {
                var var10000: java.util.List = this.getRenderLayers()
                if (var10000.isEmpty()) {
@@ -319,7 +319,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> :
                   }
 
                   if (!var10000 as java.lang.Boolean) {
-                     break label32
+                     break@label32
                   }
                }
 
@@ -368,14 +368,14 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> :
                break
             }
 
-            label24: {
+            run label24@{
                val it: GeoBone = var4.next() as GeoBone
                val var10000: java.lang.String = it.getName()
                if (!StringsKt.endsWith$default(var10000, "_dogTag", false, 2, null)) {
                   val var10001: java.util.List = it.getChildBones()
                   if (!this.hasDogTag(var10001)) {
                      var9 = false
-                     break label24
+                     return@label24
                   }
                }
 
@@ -434,12 +434,12 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> :
       var root: Vec3
       var var10000: VehiclePoseSnapshot
       root = Vec3(0.0, entityIn.getRotateOffsetHeight(), 0.0)
-      label33:
+      label33@
       if (!entityIn.getFlightStrategyOwnsAttitudeThisTick() && entityIn.resolveVehiclePoseProvider() != null) {
          if (this.currentChassisPresentation != null) {
             var10000 = this.currentChassisPresentation.getPose()
             if (var10000 != null) {
-               break label33
+               break@label33
             }
          }
 

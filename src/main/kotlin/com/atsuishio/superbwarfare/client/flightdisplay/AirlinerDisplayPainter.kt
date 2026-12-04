@@ -222,7 +222,7 @@ internal object AirlinerDisplayPainter {
          .text(g, java.lang.String.valueOf(MathKt.roundToInt(this.knots$superbwarfare(s))), 30.0F, 494.0F, 2.2F, p.getWhite(), DisplayDraw.Align.LEFT)
       DisplayDraw.INSTANCE.text(g, "DH200", 488.0F, 418.0F, 1.8F, p.getGreen(), DisplayDraw.Align.RIGHT)
       val var65: java.lang.Double = s.getRadarAltitude()
-      val var66: java.lang.Double = if (var65 != null) var65.doubleValue() * 3.2808 else null
+      val var66: java.lang.Double = if (var65 != null) var65.toDouble() * 3.2808 else null
       if (var66 != null && var66 < 2500.0) {
          DisplayDraw.INSTANCE
             .text(
@@ -244,10 +244,10 @@ internal object AirlinerDisplayPainter {
          var x0: Long
          x0 = System.nanoTime()
          val cy: Double = lastKnots
-         label48:
+         label48@
          if (!java.lang.Double.isInfinite(lastKnots) && !java.lang.Double.isNaN(cy) && 1L <= x0 - lastNanos && x0 - lastNanos < 1000000001L) {
             trend = trend + ((kt - lastKnots) / ((x0 - lastNanos) / 1.0E9) * 10.0 - trend) * 0.15
-            break label48
+            break@label48
          } else {
             trend = 0.0
          }
@@ -561,7 +561,7 @@ internal object AirlinerDisplayPainter {
                14.0F,
                30.0F + xs.toFloat() * 24.0F,
                var32,
-               (dialR.getSecond() as java.lang.Number).intValue(),
+               (dialR.getSecond() as java.lang.Number).toInt(),
                DisplayDraw.Align.LEFT
             )
       }
@@ -740,7 +740,7 @@ internal object AirlinerDisplayPainter {
       var `destination$iv$iv`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var67, 10))
 
       for (Object item$iv$iv : var80) {
-         val var45: Array<Any> = new Object[]{(v as java.lang.Number).doubleValue()}
+         val var45: Array<Any> = new Object[]{(v as java.lang.Number).toDouble()}
          val var104: java.lang.String = java.lang.String.format("%.2f", Arrays.copyOf(var45, var45.length))
          `destination$iv$iv`.add(var104)
       }
@@ -750,7 +750,7 @@ internal object AirlinerDisplayPainter {
       `destination$iv$iv` = ArrayList(CollectionsKt.collectionSizeOrDefault(var70, 10))
 
       for (Object item$iv$iv : var80) {
-         val var97: Array<Any> = new Object[]{(var91 as java.lang.Number).doubleValue()}
+         val var97: Array<Any> = new Object[]{(var91 as java.lang.Number).toDouble()}
          val var105: java.lang.String = java.lang.String.format("%.1f", Arrays.copyOf(var97, var97.length))
          `destination$iv$iv`.add(var105)
       }
@@ -776,7 +776,7 @@ internal object AirlinerDisplayPainter {
                   356.0F + kx.toFloat() * 66.0F,
                   y,
                   1.9F,
-                  if ((if (var82 == 0) (var67.get(kx) as java.lang.Number).doubleValue() < 0.3 else (var70.get(kx) as java.lang.Number).doubleValue() < 1.0))
+                  if ((if (var82 == 0) (var67.get(kx) as java.lang.Number).toDouble() < 0.3 else (var70.get(kx) as java.lang.Number).toDouble() < 1.0))
                      p.getAmber()
                      else
                      p.getWhite(),

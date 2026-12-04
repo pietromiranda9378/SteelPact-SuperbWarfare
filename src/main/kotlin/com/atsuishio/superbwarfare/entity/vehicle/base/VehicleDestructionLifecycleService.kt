@@ -264,13 +264,13 @@ internal class VehicleDestructionLifecycleService(vehicle: VehicleEntity) {
       }
 
       var vehicleId: ResourceLocation
-      label24: {
+      run label24@{
          vehicleId = ForgeRegistries.ENTITY_TYPES.getKey(this.vehicle.getType())
          var10000 = this.vehicle.getTurretPos()
          if (var10000 != null) {
             var10000 = this.vehicle.position().add(var10000)
             if (var10000 != null) {
-               break label24
+               return@label24
             }
          }
 
@@ -306,13 +306,13 @@ internal class VehicleDestructionLifecycleService(vehicle: VehicleEntity) {
          var10001 = vehicleId
       }
 
-      label14: {
+      run label14@{
          turretWreckEntity.setWreckVisualId(java.lang.String.valueOf(var10001))
          var10001 = context.turretCrushPolicyId()
          if (var10001 != null) {
             var8 = var10001.toString()
             if (var8 != null) {
-               break label14
+               return@label14
             }
          }
 

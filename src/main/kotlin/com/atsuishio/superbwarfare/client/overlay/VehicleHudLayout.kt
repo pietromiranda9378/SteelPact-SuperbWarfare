@@ -61,7 +61,7 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
    private final var invalidDiagnosticEmitted: Boolean
 
    protected open fun prepare(resourceManager: ResourceManager, profiler: ProfilerFiller): JsonElement {
-      label44: {
+      run label44@{
          var resource: Any
          try {
             val var27: Optional = resourceManager.getResource(layoutResource)
@@ -147,18 +147,18 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
          && scaledCache.lineHeight == lineHeight) {
          return scaledCache
       } else {
-         label71: {
+         run label71@{
             val var5: VehicleHudLayout = INSTANCE
             synchronized (INSTANCE){} // $VF: monitorenter 
 
-            label40: {
+            run label40@{
                try {
                   if (scaledCache != null
                      && scaledCache.snapshot === snapshot
                      && scaledCache.width == width
                      && scaledCache.height == height
                      && scaledCache.lineHeight == lineHeight) {
-                     break label40
+                     return@label40
                   }
 
                   scaledCache = VehicleHudLayout.ScaledLayout(snapshot, width, height, lineHeight)
@@ -221,31 +221,31 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
                                                 return null
                                              }
 
-                                             val `$i$f$map`: Float = var76.doubleValue().toFloat()
+                                             val `$i$f$map`: Float = var76.toDouble().toFloat()
                                              val var77: java.lang.Double = this.number(var72, "y")
                                              if (var77 == null) {
                                                 return null
                                              }
 
-                                             val `$this$mapTo$iv$iv`: Float = var77.doubleValue().toFloat()
+                                             val `$this$mapTo$iv$iv`: Float = var77.toDouble().toFloat()
                                              val var78: java.lang.Double = this.number(var72, "width")
                                              if (var78 == null) {
                                                 return null
                                              }
 
-                                             val var54: Float = var78.doubleValue().toFloat()
+                                             val var54: Float = var78.toDouble().toFloat()
                                              val var79: java.lang.Double = this.number(var72, "height")
                                              if (var79 == null) {
                                                 return null
                                              }
 
-                                             val `$i$f$mapTo`: Float = var79.doubleValue().toFloat()
+                                             val `$i$f$mapTo`: Float = var79.toDouble().toFloat()
                                              val var80: java.lang.Double = this.number(var72, "safePadding")
                                              if (var80 == null) {
                                                 return null
                                              }
 
-                                             val var60: Float = var80.doubleValue().toFloat()
+                                             val var60: Float = var80.toDouble().toFloat()
                                              val var82: Float
                                              if (var72.has("minTextScale")) {
                                                 val var81: java.lang.Double = this.number(var72, "minTextScale")
@@ -253,7 +253,7 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
                                                    return null
                                                 }
 
-                                                var82 = var81.doubleValue().toFloat()
+                                                var82 = var81.toDouble().toFloat()
                                              } else {
                                                 var82 = 0.72F
                                              }
@@ -447,7 +447,7 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
          return null
       } else if (var10000.isJsonPrimitive() && var10000.getAsJsonPrimitive().isNumber()) {
          val var6: java.lang.Double = var10000.getAsDouble()
-         val it: Double = var6.doubleValue()
+         val it: Double = var6.toDouble()
          return if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) var6 else null
       } else {
          return null

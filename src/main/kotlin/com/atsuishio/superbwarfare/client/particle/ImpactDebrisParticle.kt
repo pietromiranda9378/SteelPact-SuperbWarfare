@@ -22,12 +22,12 @@ public object ImpactDebrisParticle {
    @JvmStatic
    public fun direction(normal: Vec3, random: Vec3): Vec3 {
       var var9: Vec3
-      label33: {
+      run label33@{
          var9 = if (normal.lengthSqr() > 1.0E-8) normal else null
          if (var9 != null) {
             var9 = var9.normalize()
             if (var9 != null) {
-               break label33
+               return@label33
             }
          }
 
@@ -66,7 +66,7 @@ public object ImpactDebrisParticle {
             if (!java.lang.Float.isInfinite(normal) && !java.lang.Float.isNaN(normal)) {
                var px: Vec3
                var var10000: Boolean
-               label65: {
+               run label65@{
                   px = Vec3(options.getNx(), options.getNy(), options.getNz())
                   var var21: Double = px.x
                   if (!java.lang.Double.isInfinite(px.x) && !java.lang.Double.isNaN(var21)) {
@@ -75,7 +75,7 @@ public object ImpactDebrisParticle {
                         var21 = px.z
                         if (!java.lang.Double.isInfinite(px.z) && !java.lang.Double.isNaN(var21) && px.lengthSqr() > 1.0E-8) {
                            var10000 = true
-                           break label65
+                           return@label65
                         }
                      }
                   }
@@ -83,13 +83,13 @@ public object ImpactDebrisParticle {
                   var10000 = false
                }
 
-               label47: {
+               run label47@{
                   val random: Vec3 = if (var10000) px else null
                   if ((if (var10000) px else null) != null) {
                      px = random.normalize()
                      if (px != null) {
                         var37 = px
-                        break label47
+                        return@label47
                      }
                   }
 

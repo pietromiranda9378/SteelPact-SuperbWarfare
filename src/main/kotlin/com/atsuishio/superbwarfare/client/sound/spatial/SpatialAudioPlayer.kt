@@ -298,7 +298,7 @@ public object SpatialAudioPlayer {
    @JvmStatic
    fun `play$lambda$4`(`$now`: Long, it: Entry): Boolean {
       val var10001: Any = it.getValue()
-      return `$now` - (var10001 as java.lang.Number).longValue() > 40L
+      return `$now` - (var10001 as java.lang.Number).toLong() > 40L
    }
 
    @JvmStatic

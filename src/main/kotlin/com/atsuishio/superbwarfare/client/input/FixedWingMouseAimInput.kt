@@ -124,7 +124,7 @@ public object FixedWingMouseAimInput {
       if (candidate.getVehicleType() != VehicleType.HELICOPTER) {
          return aim
       } else {
-         label13:
+         label13@
          if (this.suite(candidate)) {
             return this.boundSuite(aim)
          } else {

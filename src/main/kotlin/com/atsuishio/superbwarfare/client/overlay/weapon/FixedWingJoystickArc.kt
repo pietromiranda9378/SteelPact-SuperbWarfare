@@ -23,29 +23,29 @@ internal object FixedWingJoystickArc {
          for (int i = 0; i < 128; i++) {
             val a: Pair = circle[i]
             val b: Pair = circle[i + 1]
-            val alphaA: Int = (int)(160 * this.opacity(x, y, (a.getFirst() as java.lang.Number).floatValue(), (a.getSecond() as java.lang.Number).floatValue()))
-            val alphaB: Int = (int)(160 * this.opacity(x, y, (b.getFirst() as java.lang.Number).floatValue(), (b.getSecond() as java.lang.Number).floatValue()))
+            val alphaA: Int = (int)(160 * this.opacity(x, y, (a.getFirst() as java.lang.Number).toFloat(), (a.getSecond() as java.lang.Number).toFloat()))
+            val alphaB: Int = (int)(160 * this.opacity(x, y, (b.getFirst() as java.lang.Number).toFloat(), (b.getSecond() as java.lang.Number).toFloat()))
             if (alphaA != 0 || alphaB != 0) {
                buffer.vertex(
                      pose,
-                     (a.getFirst() as java.lang.Number).floatValue() * (radius - 1.0F),
-                     (a.getSecond() as java.lang.Number).floatValue() * (radius - 1.0F),
+                     (a.getFirst() as java.lang.Number).toFloat() * (radius - 1.0F),
+                     (a.getSecond() as java.lang.Number).toFloat() * (radius - 1.0F),
                      0.0F
                   )
                   .color(255, 173, 64, alphaA)
                   .endVertex()
                buffer.vertex(
                      pose,
-                     (b.getFirst() as java.lang.Number).floatValue() * (radius - 1.0F),
-                     (b.getSecond() as java.lang.Number).floatValue() * (radius - 1.0F),
+                     (b.getFirst() as java.lang.Number).toFloat() * (radius - 1.0F),
+                     (b.getSecond() as java.lang.Number).toFloat() * (radius - 1.0F),
                      0.0F
                   )
                   .color(255, 173, 64, alphaB)
                   .endVertex()
-               buffer.vertex(pose, (b.getFirst() as java.lang.Number).floatValue() * radius, (b.getSecond() as java.lang.Number).floatValue() * radius, 0.0F)
+               buffer.vertex(pose, (b.getFirst() as java.lang.Number).toFloat() * radius, (b.getSecond() as java.lang.Number).toFloat() * radius, 0.0F)
                   .color(255, 173, 64, alphaB)
                   .endVertex()
-               buffer.vertex(pose, (a.getFirst() as java.lang.Number).floatValue() * radius, (a.getSecond() as java.lang.Number).floatValue() * radius, 0.0F)
+               buffer.vertex(pose, (a.getFirst() as java.lang.Number).toFloat() * radius, (a.getSecond() as java.lang.Number).toFloat() * radius, 0.0F)
                   .color(255, 173, 64, alphaA)
                   .endVertex()
             }

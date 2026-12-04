@@ -147,18 +147,18 @@ public object VehicleCcipPresentation {
                } else if (!(context == var15)) {
                   return null
                } else {
-                  label80: {
-                     label45:
+                  run label80@{
+                     label45@
                      if (evaluationState != VehicleCcipPresentation.EvaluationState.VALID_SOLUTION) {
                         if (evaluationState === VehicleCcipPresentation.EvaluationState.IN_PROGRESS && currentImpact != null) {
                            var var18: NominalShotStatus
-                           label53: {
+                           run label53@{
                               var16 = VISIBLE_IMPACT_STATUSES
                               if (view != null) {
                                  val var10001: NominalShotResult = view.getResult()
                                  if (var10001 != null) {
                                     var18 = var10001.getStatus()
-                                    break label53
+                                    return@label53
                                  }
                               }
 
@@ -166,12 +166,12 @@ public object VehicleCcipPresentation {
                            }
 
                            if (CollectionsKt.contains(var16, var18)) {
-                              break label45
+                              break@label45
                            }
                         }
 
                         var17 = false
-                        break label80
+                        return@label80
                      }
 
                      var17 = true
@@ -336,7 +336,7 @@ public object VehicleCcipPresentation {
             evaluationState = VehicleCcipPresentation.EvaluationState.TEMPORARY_INVALID_CONTEXT
          } else {
             val snapshot: NominalShotSnapshot = pendingSnapshot
-            label73:
+            label73@
             if (pendingSnapshot.getVehicleUuid() == current.getVehicleUuid()
                && snapshot.getSeatIndex() == current.getSeatIndex()
                && snapshot.getSelectedWeaponIndex() == current.getSelectedWeaponIndex()
@@ -352,7 +352,7 @@ public object VehicleCcipPresentation {
 
                ClientRenderPerformanceDiagnostics.recordCcipSample(performanceStarted, if (null != null) null.getVoxelVisits() else 0)
                if (null != null) {
-                  label66: {
+                  run label66@{
                      switch (VehicleCcipPresentation.WhenMappings.$EnumSwitchMapping$0[null.getStatus().ordinal()]) {
                         case 1:
                            val var21: NominalPredictionCursor = null.getCursor()
@@ -384,12 +384,12 @@ public object VehicleCcipPresentation {
 
                            this.cancelPending()
                            if (token != activeGeneration || latestSnapshot == null) {
-                              break label66
+                              return@label66
                            }
 
                            val var10001: NominalShotSnapshot = latestSnapshot
                            if (VehicleShotPredictionService.isClientNominalSnapshotMateriallyStale(snapshot, var10001)) {
-                              break label66
+                              return@label66
                            }
 
                            this.consumeResult(vehicle, player, current, var10000)
@@ -435,7 +435,7 @@ public object VehicleCcipPresentation {
       evaluationState = this.evaluationState(result)
       var var10000: Vec3 = result.getPoint()
       if (var10000 != null) {
-         label58: {
+         run label58@{
             if (VISIBLE_IMPACT_STATUSES.contains(result.getStatus())) {
                var var9: Double = var10000.x
                if (!java.lang.Double.isInfinite(var10000.x) && !java.lang.Double.isNaN(var9)) {
@@ -444,7 +444,7 @@ public object VehicleCcipPresentation {
                      var9 = var10000.z
                      if (!java.lang.Double.isInfinite(var10000.z) && !java.lang.Double.isNaN(var9)) {
                         var13 = true
-                        break label58
+                        return@label58
                      }
                   }
                }

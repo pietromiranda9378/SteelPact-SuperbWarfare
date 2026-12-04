@@ -42,7 +42,7 @@ public object BlastRadiusDebug {
    private final val blasts: ArrayList<com.atsuishio.superbwarfare.client.debug.BlastRadiusDebug.Blast> = ArrayList()
 
    private fun isAuthorized(mc: Minecraft = Minecraft.getInstance()): Boolean {
-      label13:
+      label13@
       if (mc.hasSingleplayerServer() && mc.isLocalServer()) {
          return true
       } else {
@@ -236,24 +236,24 @@ public object BlastRadiusDebug {
       for (int i = 0; i < 48; i++) {
          val a: Triple = point.invoke((Math.PI * 2) * i.toDouble() / 48.toDouble()) as Triple
          val b: Triple = point.invoke((Math.PI * 2) * (i + 1).toDouble() / 48.toDouble()) as Triple
-         val dx: Float = (b.getFirst() as java.lang.Number).floatValue() - (a.getFirst() as java.lang.Number).floatValue()
-         val dy: Float = (b.getSecond() as java.lang.Number).floatValue() - (a.getSecond() as java.lang.Number).floatValue()
-         val dz: Float = (b.getThird() as java.lang.Number).floatValue() - (a.getThird() as java.lang.Number).floatValue()
+         val dx: Float = (b.getFirst() as java.lang.Number).toFloat() - (a.getFirst() as java.lang.Number).toFloat()
+         val dy: Float = (b.getSecond() as java.lang.Number).toFloat() - (a.getSecond() as java.lang.Number).toFloat()
+         val dz: Float = (b.getThird() as java.lang.Number).toFloat() - (a.getThird() as java.lang.Number).toFloat()
          val len: Float = RangesKt.coerceAtLeast(Math.sqrt.toFloat()((dx * dx + dy * dy + dz * dz).toDouble()), 1.0E-6F)
          `$c`.vertex(
                m,
-               (a.getFirst() as java.lang.Number).floatValue(),
-               (a.getSecond() as java.lang.Number).floatValue(),
-               (a.getThird() as java.lang.Number).floatValue()
+               (a.getFirst() as java.lang.Number).toFloat(),
+               (a.getSecond() as java.lang.Number).toFloat(),
+               (a.getThird() as java.lang.Number).toFloat()
             )
             .color(`$red`, `$green`, `$blue`, `$alpha`)
             .normal(n, dx / len, dy / len, dz / len)
             .endVertex()
          `$c`.vertex(
                m,
-               (b.getFirst() as java.lang.Number).floatValue(),
-               (b.getSecond() as java.lang.Number).floatValue(),
-               (b.getThird() as java.lang.Number).floatValue()
+               (b.getFirst() as java.lang.Number).toFloat(),
+               (b.getSecond() as java.lang.Number).toFloat(),
+               (b.getThird() as java.lang.Number).toFloat()
             )
             .color(`$red`, `$green`, `$blue`, `$alpha`)
             .normal(n, dx / len, dy / len, dz / len)

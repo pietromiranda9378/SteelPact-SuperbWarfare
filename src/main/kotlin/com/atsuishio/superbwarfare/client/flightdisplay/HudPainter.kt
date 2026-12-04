@@ -44,7 +44,7 @@ internal object HudPainter {
       val line: Float = h * 0.055F
       var var10000: java.lang.Double = s.getMach()
       if (var10000 != null) {
-         val it: Double = var10000.doubleValue()
+         val it: Double = var10000.toDouble()
          val var45: HudPainter = INSTANCE
          val var19: Locale = Locale.ROOT
          val var21: Array<Any> = new Object[]{it}
@@ -55,7 +55,7 @@ internal object HudPainter {
 
       var10000 = s.getLiftG()
       if (var10000 != null) {
-         val var24: Double = var10000.doubleValue()
+         val var24: Double = var10000.toDouble()
          val var47: HudPainter = INSTANCE
          val var32: Locale = Locale.ROOT
          val var40: Array<Any> = new Object[]{var24}
@@ -66,7 +66,7 @@ internal object HudPainter {
 
       var10000 = s.getAngleOfAttack()
       if (var10000 != null) {
-         val var25: Double = var10000.doubleValue()
+         val var25: Double = var10000.toDouble()
          val var49: HudPainter = INSTANCE
          val var33: Locale = Locale.ROOT
          val var41: Array<Any> = new Object[]{var25}
@@ -81,7 +81,7 @@ internal object HudPainter {
       this.text(g, var56, rx, tapeY + h * 0.28F, 1.5F, DisplayDraw.Align.RIGHT)
       var10000 = s.getThrottle()
       if (var10000 != null) {
-         val var27: Double = var10000.doubleValue()
+         val var27: Double = var10000.toDouble()
          val var51: HudPainter = INSTANCE
          val var38: Locale = Locale.ROOT
          val var22: Array<Any> = new Object[]{MathKt.roundToInt(var27 * 100.toDouble())}
@@ -91,7 +91,7 @@ internal object HudPainter {
 
       var10000 = s.getWingSweepDegrees()
       if (var10000 != null) {
-         val var28: Double = var10000.doubleValue()
+         val var28: Double = var10000.toDouble()
          val var53: HudPainter = INSTANCE
          val var39: Locale = Locale.ROOT
          val var44: Array<Any> = new Object[]{MathKt.roundToInt(var28)}
@@ -114,8 +114,8 @@ internal object HudPainter {
       val `this_$iv`: DisplayDraw = DisplayDraw.INSTANCE
       val `s$iv`: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       val var10: Pair = INSTANCE.pointRing$superbwarfare(stroke)
-      val radius: Float = (var10.component1() as java.lang.Number).floatValue()
-      val inner: Float = (var10.component2() as java.lang.Number).floatValue()
+      val radius: Float = (var10.component1() as java.lang.Number).toFloat()
+      val inner: Float = (var10.component2() as java.lang.Number).toFloat()
       if (outlined) {
          val rim: Float = stroke.ringSize(1.0F, 2.0F)
          val dark: Int = color and -16777216 or ((color and 16579836) ushr 2) + ((color and 16316664) ushr 3)

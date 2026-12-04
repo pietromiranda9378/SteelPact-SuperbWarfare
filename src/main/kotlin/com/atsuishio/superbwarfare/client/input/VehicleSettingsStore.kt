@@ -32,12 +32,12 @@ public class VehicleSettingsStore private constructor(engine: EnumMap<VehicleSet
 
    public fun engineVolume(category: VehicleSettingsCategory): Float {
       val var10000: Any = MapsKt.getValue(this.engine, category)
-      return (var10000 as java.lang.Number).floatValue()
+      return (var10000 as java.lang.Number).toFloat()
    }
 
    public fun firingVolume(category: VehicleSettingsCategory): Float {
       val var10000: Any = MapsKt.getValue(this.firing, category)
-      return (var10000 as java.lang.Number).floatValue()
+      return (var10000 as java.lang.Number).toFloat()
    }
 
    public fun setEngineVolume(category: VehicleSettingsCategory, value: Float) {
@@ -108,13 +108,13 @@ public class VehicleSettingsStore private constructor(engine: EnumMap<VehicleSet
                return null
             } else {
                var var13: java.lang.String
-               label52: {
+               run label52@{
                   val var10000: JsonElement = root.getAsJsonObject().get("format")
                   if (var10000 != null) {
                      val var12: JsonElement = if (var10000.isJsonPrimitive()) var10000 else null
                      if (var12 != null) {
                         var13 = var12.getAsString()
-                        break label52
+                        return@label52
                      }
                   }
 
@@ -134,39 +134,39 @@ public class VehicleSettingsStore private constructor(engine: EnumMap<VehicleSet
          } else {
             var root: JsonObject
             var var26: java.lang.String
-            label92: {
+            run label92@{
                root = JsonParser.parseString(Files.readString(path)).getAsJsonObject()
                val var10000: JsonElement = root.get("format")
                if (var10000 != null) {
                   val var25: JsonElement = if (var10000.isJsonPrimitive()) var10000 else null
                   if (var25 != null) {
                      var26 = var25.getAsString()
-                     break label92
+                     return@label92
                   }
                }
 
                var26 = null
             }
 
-            label86: {
+            run label86@{
                val var27: JsonElement = root.get("version")
                if (var27 != null) {
                   val var28: JsonElement = if (var27.isJsonPrimitive()) var27 else null
                   if (var28 != null) {
                      var29 = var28.getAsInt()
-                     break label86
+                     return@label86
                   }
                }
 
                var29 = null
             }
 
-            label80: {
+            run label80@{
                if (var26 == "bvp-vehicle-settings") {
                   if (var29 != null) {
                      if (var29 == 2) {
                         var30 = true
-                        break label80
+                        return@label80
                      }
                   }
                }

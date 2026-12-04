@@ -228,7 +228,7 @@ open class CustomExplosion(
         }
 
         // 这个效果更好但是性能损耗巨大
-//        int sampleCount = (int) Mth.clamp(Math.PI * this.radius * this.radius, 64, 4096);
+//        int sampleCount = Mth.clamp(Math.PI * this.radius * this.radius, 64, 4096).toInt();
 //
 //        for (int i = 0; i < sampleCount; ++i) {
 //            double theta = 2 * Math.PI * this.level.random.nextDouble();

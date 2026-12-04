@@ -268,7 +268,7 @@ public object HelicopterWtHud {
       }
 
       var var17: Float
-      label62: {
+      run label62@{
          val var16: Float = l.getLadderX() + l.getStroke() * 2.0F
          var17 = l.getLadderCaret()
          if (vertical != null) {
@@ -284,7 +284,7 @@ public object HelicopterWtHud {
                val var15: Array<Any> = new Object[]{shown}
                val var10002: java.lang.String = java.lang.String.format(var13, "%.1f m/s", Arrays.copyOf(var15, var15.length))
                var10000.text(g, var10002, var16 + var17 * 3.2F, var19, l.getTextScale(), -11731094, DisplayDraw.Align.LEFT)
-               break label62
+               return@label62
             }
          }
 
@@ -409,13 +409,13 @@ public object HelicopterWtHud {
 
       val mark: Array<Pair>
       for (Pair var16 : mark) {
-         val x: Float = (var16.component1() as java.lang.Number).floatValue()
-         val dx: Float = (var16.component2() as java.lang.Number).floatValue()
+         val x: Float = (var16.component1() as java.lang.Number).toFloat()
+         val dx: Float = (var16.component2() as java.lang.Number).toFloat()
 
          val var20: Array<Pair>
          for (Pair var22 : var20) {
-            val y: Float = (var22.component1() as java.lang.Number).floatValue()
-            val dy: Float = (var22.component2() as java.lang.Number).floatValue()
+            val y: Float = (var22.component1() as java.lang.Number).toFloat()
+            val dy: Float = (var22.component2() as java.lang.Number).toFloat()
             DisplayDraw.INSTANCE.line(g, x, y, x + dx * c, y, l.getStroke(), -11731094)
             DisplayDraw.INSTANCE.line(g, x, y, x, y + dy * c, l.getStroke(), -11731094)
          }

@@ -154,14 +154,14 @@ internal class VehicleClientPresentationService(vehicle: VehicleEntity, state: V
          }
 
          if (var32 == null) {
-            label68: {
+            run label68@{
                val var37: Vec3 = this.state.getVehiclePoseCurrent().getAnchor()
                if (var37 != null) {
                   var38 = VehiclePoseSnapshot.copy$default(
                      this.state.getVehiclePoseCurrent(), 0, 0L, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0, 0.0, 0.0, var37, 1023, null
                   )
                   if (var38 != null) {
-                     break label68
+                     return@label68
                   }
                }
 
@@ -215,13 +215,13 @@ internal class VehicleClientPresentationService(vehicle: VehicleEntity, state: V
       } else {
          var weaponIndex: Int
          var var6: VehicleAimChannel
-         label22: {
+         run label22@{
             weaponIndex = this.vehicle.getSelectedWeapon(seatIndex)
             val var10000: VehicleAimProfile = this.vehicle.resolveVehicleAimProfile(seatIndex, weaponIndex)
             if (var10000 != null) {
                var6 = var10000.getChannel()
                if (var6 != null) {
-                  break label22
+                  return@label22
                }
             }
 
@@ -298,7 +298,7 @@ internal class VehicleClientPresentationService(vehicle: VehicleEntity, state: V
                var10000 = direct
             } else {
                var10000 = this.state.getAimPresentationContinuity().get(key)
-               label98:
+               label98@
                if (var10000 == null) {
                   val var31: java.util.Set = this.state.getAimPresentationContinuity().entrySet()
                   val previous: java.util.Iterator = var31.iterator()
@@ -359,7 +359,7 @@ internal class VehicleClientPresentationService(vehicle: VehicleEntity, state: V
                               524111,
                               null
                            )
-                        break label98
+                        break@label98
                      }
                   }
 
@@ -374,12 +374,12 @@ internal class VehicleClientPresentationService(vehicle: VehicleEntity, state: V
 
             this.state.getAimPresentationCache().put(key, var10000)
             if (var10000 != null) {
-               label130: {
+               run label130@{
                   val var37: Int = this.state.getAimPresentationResolvedSequences().get(key)
                   val var26: Int = var10000.getAim().getUpperSequence()
                   if (var37 != null) {
                      if (var37 == var26) {
-                        break label130
+                        return@label130
                      }
                   }
 

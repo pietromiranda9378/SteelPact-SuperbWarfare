@@ -75,7 +75,7 @@ public class ChaffBurstParticle(level: ClientLevel, x: Double, y: Double, z: Dou
 
          for (Pair var26 : CORNERS) {
             val point: Vector3f = Vector3f(
-                  (var26.component1() as java.lang.Number).floatValue() * width, (var26.component2() as java.lang.Number).floatValue() * length, 0.0F
+                  (var26.component1() as java.lang.Number).toFloat() * width, (var26.component2() as java.lang.Number).toFloat() * length, 0.0F
                )
                .rotate(rotation as Quaternionfc)
                .add(offset as Vector3fc)

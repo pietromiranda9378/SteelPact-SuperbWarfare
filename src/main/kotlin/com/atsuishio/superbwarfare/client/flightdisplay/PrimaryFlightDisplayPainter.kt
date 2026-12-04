@@ -141,7 +141,7 @@ internal object PrimaryFlightDisplayPainter {
       `s$ivx`.draw()
       var var10000: java.lang.Double = s.getAngleOfAttack()
       if (var10000 != null) {
-         val var38: Double = var10000.doubleValue()
+         val var38: Double = var10000.toDouble()
          val var49: java.lang.String = if (theme.getCyrillic()) "УА" else "α"
          val var53: Int = if (Math.abs(var38) > 20.0) p.getRed() else (if (Math.abs(var38) > 14.0) p.getAmber() else p.getGreen())
          val var61: DisplayDraw = DisplayDraw.INSTANCE
@@ -153,7 +153,7 @@ internal object PrimaryFlightDisplayPainter {
 
       var10000 = s.getRadarAltitude()
       if (var10000 != null) {
-         val var39: Double = var10000.doubleValue()
+         val var39: Double = var10000.toDouble()
          val var50: Double = theme.formatRadarAlt(var39)
          if (var50 < (if (theme.getMetric()) 1500.0 else 5000.0)) {
             DisplayDraw.INSTANCE
@@ -390,7 +390,7 @@ internal object PrimaryFlightDisplayPainter {
       DisplayDraw.INSTANCE.text(g, "M", 216.0F, 404.0F, 1.4F, p.getGreen(), DisplayDraw.Align.RIGHT)
       val var29: java.lang.Double = s.getThrottle()
       if (var29 != null) {
-         val var17: Double = var29.doubleValue()
+         val var17: Double = var29.toDouble()
          val var12: java.lang.String = if (s.getAfterburner() && theme.getCyrillic())
             "ФОРСАЖ"
             else
@@ -409,7 +409,7 @@ internal object PrimaryFlightDisplayPainter {
 
       val var30: java.lang.Double = s.getLiftG()
       if (var30 != null) {
-         val var18: Double = var30.doubleValue()
+         val var18: Double = var30.toDouble()
          val var23: java.lang.String = if (theme.getCyrillic()) "ny" else "G"
          val var31: DisplayDraw = DisplayDraw.INSTANCE
          val var26: Locale = Locale.ROOT
@@ -434,12 +434,12 @@ internal object PrimaryFlightDisplayPainter {
 
       if (var32 != null) {
          DisplayDraw.INSTANCE
-            .text(g, var32.component1() as java.lang.String, 256.0F, 22.0F, 1.5F, (var32.component2() as java.lang.Number).intValue(), DisplayDraw.Align.CENTER)
+            .text(g, var32.component1() as java.lang.String, 256.0F, 22.0F, 1.5F, (var32.component2() as java.lang.Number).toInt(), DisplayDraw.Align.CENTER)
       }
 
       val var33: java.lang.Double = s.getFuel()
       if (var33 != null) {
-         val var20: Double = var33.doubleValue()
+         val var20: Double = var33.toDouble()
          val var27: java.lang.String = if (theme.getCyrillic()) "ТОПЛ" else "FUEL"
          val var28: Int = RangesKt.coerceIn(MathKt.roundToInt(var20 * 100.0), 0, 100)
          DisplayDraw.INSTANCE.text(g, "$var27 $var28%", 22.0F, 470.0F, 1.3F, if (var28 < 20) p.getAmber() else p.getGreen(), DisplayDraw.Align.LEFT)

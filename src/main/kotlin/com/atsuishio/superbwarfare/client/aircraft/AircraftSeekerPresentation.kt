@@ -16,10 +16,10 @@ public class AircraftSeekerPresentation {
       val progress: Double = this.sample(seek, seconds)
       val desired: AircraftSeekerPresentation.Circle = AircraftSeekerPresentation.Circle(
          searchX
-            + ((if (target != null) (target.getFirst() as java.lang.Number).doubleValue() else searchX) - searchX)
+            + ((if (target != null) (target.getFirst() as java.lang.Number).toDouble() else searchX) - searchX)
                * (if (target == null) 0.0 else progress * progress * (3 - 2 * progress)),
          searchY
-            + ((if (target != null) (target.getSecond() as java.lang.Number).doubleValue() else searchY) - searchY)
+            + ((if (target != null) (target.getSecond() as java.lang.Number).toDouble() else searchY) - searchY)
                * (if (target == null) 0.0 else progress * progress * (3 - 2 * progress)),
          searchRadius + (8.0 - searchRadius) * (if (target == null) 0.0 else progress * progress * (3 - 2 * progress))
       )
@@ -49,12 +49,12 @@ public class AircraftSeekerPresentation {
          var10001 = seek.getPosition()
       }
 
-      label48: {
+      run label48@{
          val next: java.lang.String = "$var10000:$var10001"
          if (this.identity == next && !java.lang.Double.isInfinite(seconds) && !java.lang.Double.isNaN(seconds)) {
             val dt: Double = this.lastTime
             if (!java.lang.Double.isInfinite(this.lastTime) && !java.lang.Double.isNaN(dt)) {
-               break label48
+               return@label48
             }
          }
 

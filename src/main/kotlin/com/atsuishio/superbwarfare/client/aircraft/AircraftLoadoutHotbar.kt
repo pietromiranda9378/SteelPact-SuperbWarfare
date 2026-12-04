@@ -72,7 +72,7 @@ internal object AircraftLoadoutHotbar {
                (var42 as Triple).component1() as AircraftMountView,
                (var42 as Triple).component3() as Vec3,
                var44 + 1,
-               ((var42 as Triple).component2() as java.lang.Number).intValue()
+               ((var42 as Triple).component2() as java.lang.Number).toInt()
             )
          )
       }
@@ -135,7 +135,7 @@ internal object AircraftLoadoutHotbar {
                (var42 as Triple).component1() as AircraftMountView,
                (var42 as Triple).component3() as Vec3,
                var44 + 1,
-               ((var42 as Triple).component2() as java.lang.Number).intValue()
+               ((var42 as Triple).component2() as java.lang.Number).toInt()
             )
          )
       }
@@ -187,7 +187,7 @@ internal object AircraftLoadoutHotbar {
 
    public fun resolveIconItem(store: AircraftStoreView): ResourceLocation {
       var var10000: ResourceLocation = store.getAmmoItem()
-      label11:
+      label11@
       if (var10000 != null) {
          return var10000
       } else {
@@ -466,7 +466,7 @@ internal object AircraftLoadoutHotbar {
          var badgeText: java.lang.String
          var store: AircraftStoreView
          var var29: ResourceLocation
-         label53: {
+         run label53@{
             station = `item$iv$iv` as AircraftLoadoutHotbar.Station
             val chosen: AircraftStoreView = state.getStores()
                .get(state.getSelections().get((`item$iv$iv` as AircraftLoadoutHotbar.Station).getMount().getId()))
@@ -488,7 +488,7 @@ internal object AircraftLoadoutHotbar {
             if (store != null) {
                var30 = INSTANCE.shortType(store)
                if (var30 != null) {
-                  break label53
+                  return@label53
                }
             }
 
@@ -539,7 +539,7 @@ internal object AircraftLoadoutHotbar {
             val var15: java.util.Iterator = mount.storePositions(var10000).iterator()
 
             while (var15.hasNext()) {
-               val x: Double = mount.getPositions().get((var15.next() as java.lang.Number).intValue()).x
+               val x: Double = mount.getPositions().get((var15.next() as java.lang.Number).toInt()).x
                if (x > 0.15) {
                   leftKg += perPosMass
                } else if (x < -0.15) {
@@ -570,11 +570,11 @@ internal object AircraftLoadoutHotbar {
          if (slots is java.util.Collection && (slots as java.util.Collection).isEmpty()) {
             var10000 = false
          } else {
-            label142: {
+            run label142@{
                for (Object element$iv : $this$any$iv) {
                   if (!(perPage as AircraftLoadoutHotbar.Slot).getStation().getInternal()) {
                      var10000 = true
-                     break label142
+                     return@label142
                   }
                }
 
@@ -582,7 +582,7 @@ internal object AircraftLoadoutHotbar {
             }
          }
 
-         label112: {
+         run label112@{
             if (var10000) {
                fullWidth = slots
                if (slots is java.util.Collection && (slots as java.util.Collection).isEmpty()) {
@@ -605,7 +605,7 @@ internal object AircraftLoadoutHotbar {
 
                if (var10000) {
                   var10000 = true
-                  break label112
+                  return@label112
                }
             }
 
@@ -636,11 +636,11 @@ internal object AircraftLoadoutHotbar {
             if (visible is java.util.Collection && (visible as java.util.Collection).isEmpty()) {
                var10000 = false
             } else {
-               label144: {
+               run label144@{
                   for (Object element$ivx : $this$any$ivx) {
                      if (!(`element$ivx` as AircraftLoadoutHotbar.Slot).getStation().getInternal()) {
                         var10000 = true
-                        break label144
+                        return@label144
                      }
                   }
 
@@ -648,7 +648,7 @@ internal object AircraftLoadoutHotbar {
                }
             }
 
-            label82: {
+            run label82@{
                if (var10000) {
                   `$this$any$ivx` = visible
                   if (visible is java.util.Collection && (visible as java.util.Collection).isEmpty()) {
@@ -671,7 +671,7 @@ internal object AircraftLoadoutHotbar {
 
                   if (var10000) {
                      var10000 = true
-                     break label82
+                     return@label82
                   }
                }
 

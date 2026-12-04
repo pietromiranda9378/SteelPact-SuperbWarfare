@@ -23,7 +23,7 @@ import net/minecraftforge/fml/common/Mod.EventBusSubscriber.Bus
 import org.apache.logging.log4j.Logger
 
 @EventBusSubscriber(value = [Dist.CLIENT], modid = "superbwarfare", bus = net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus.MOD)
-public object VehicleAudioProfiles : SimplePreparableReloadListener<java.util.Map<ResourceLocation, ? extends JsonObject>> {
+public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<ResourceLocation, JsonObject>>() {
    private final val LOGGER: Logger
       private final get() {
          return Mod.LOGGER
@@ -44,7 +44,7 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<java.util.Ma
    }
 
    protected open fun prepare(manager: ResourceManager, profiler: ProfilerFiller): Map<ResourceLocation, JsonObject> {
-      label38: {
+      run label38@{
          val out: HashMap = HashMap()
          val var10000: java.util.Map = manager.listResources("sbw/vehicle_audio", VehicleAudioProfiles::prepare$lambda$0)
 
@@ -142,13 +142,13 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<java.util.Ma
       if (var10000 == null) {
          return null
       } else {
-         label57: {
+         run label57@{
             val var20: JsonElement = var10000.get("extends")
             if (var20 != null) {
                val var21: java.lang.String = var20.getAsString()
                if (var21 != null) {
                   var22 = ResourceLocation.tryParse(var21)
-                  break label57
+                  return@label57
                }
             }
 
@@ -257,7 +257,7 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<java.util.Ma
    }
 
    private fun layer(o: JsonObject?, range: Float, from: Float, near: Float): com.atsuishio.superbwarfare.client.sound.vehicle.VehicleAudioProfiles.Layer? {
-      label11:
+      label11@
       if (o == null) {
          return null
       } else {
@@ -280,7 +280,7 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<java.util.Ma
    }
 
    private fun tracks(o: JsonObject?): com.atsuishio.superbwarfare.client.sound.vehicle.VehicleAudioProfiles.Tracks? {
-      label11:
+      label11@
       if (o == null) {
          return null
       } else {
@@ -298,7 +298,7 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<java.util.Ma
    }
 
    private fun turret(o: JsonObject?): com.atsuishio.superbwarfare.client.sound.vehicle.VehicleAudioProfiles.Turret? {
-      label11:
+      label11@
       if (o == null) {
          return null
       } else {

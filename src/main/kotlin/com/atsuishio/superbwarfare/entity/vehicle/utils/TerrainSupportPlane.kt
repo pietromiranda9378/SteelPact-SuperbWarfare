@@ -26,7 +26,7 @@ public object TerrainSupportPlane {
                val var12: Pair = var11.next() as Pair
                val local: Vec3 = var12.component1() as Vec3
                var var18: Double = (
-                     (var12.component2() as java.lang.Number).doubleValue() - transform.transformPosition(Vector3d(local.x, local.y, local.z)).y
+                     (var12.component2() as java.lang.Number).toDouble() - transform.transformPosition(Vector3d(local.x, local.y, local.z)).y
                   )
                   / upY
 
@@ -35,7 +35,7 @@ public object TerrainSupportPlane {
                   val localx: Vec3 = var27.component1() as Vec3
                   var18 = Math.max(
                      var18,
-                     ((var27.component2() as java.lang.Number).doubleValue() - transform.transformPosition(Vector3d(localx.x, localx.y, localx.z)).y) / upY
+                     ((var27.component2() as java.lang.Number).toDouble() - transform.transformPosition(Vector3d(localx.x, localx.y, localx.z)).y) / upY
                   )
                }
 
@@ -60,7 +60,7 @@ public object TerrainSupportPlane {
                   break
                }
 
-               label95: {
+               run label95@{
                   val z: Vec3 = y.next() as Vec3
                   var xx: Double = z.x
                   if (!java.lang.Double.isInfinite(z.x) && !java.lang.Double.isNaN(xx)) {
@@ -69,7 +69,7 @@ public object TerrainSupportPlane {
                         xx = z.z
                         if (!java.lang.Double.isInfinite(z.z) && !java.lang.Double.isNaN(xx)) {
                            var54 = false
-                           break label95
+                           return@label95
                         }
                      }
                   }

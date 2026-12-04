@@ -117,8 +117,8 @@ public object VehicleReticleRenderer {
          g.drawString(
             font,
             value,
-            (float)(var22.component1() as java.lang.Number).intValue() * step,
-            (float)(var22.component2() as java.lang.Number).intValue() * step,
+            (float)(var22.component1() as java.lang.Number).toInt() * step,
+            (float)(var22.component2() as java.lang.Number).toInt() * step,
             halo,
             false
          )
@@ -133,8 +133,8 @@ public object VehicleReticleRenderer {
       val yi: Int = Math.round(y)
 
       for (Pair var12 : CollectionsKt.listOf(new Pair[]{TuplesKt.to(1, -1073741824), TuplesKt.to(0, -53200)})) {
-         val edge: Int = (var12.component1() as java.lang.Number).intValue()
-         val color: Int = (var12.component2() as java.lang.Number).intValue()
+         val edge: Int = (var12.component1() as java.lang.Number).toInt()
+         val color: Int = (var12.component2() as java.lang.Number).toInt()
          g.fill(xi - 12 - edge, yi - 1 - edge, xi - 3 + edge, yi + 1 + edge, color)
          g.fill(xi + 3 - edge, yi - 1 - edge, xi + 12 + edge, yi + 1 + edge, color)
          g.fill(xi - 1 - edge, yi - 12 - edge, xi + 1 + edge, yi - 3 + edge, color)

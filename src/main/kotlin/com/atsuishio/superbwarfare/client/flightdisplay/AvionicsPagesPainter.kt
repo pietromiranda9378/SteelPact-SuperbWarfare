@@ -136,11 +136,11 @@ internal object AvionicsPagesPainter {
       if (`$this$any$ivx` is java.util.Collection && (`$this$any$ivx` as java.util.Collection).isEmpty()) {
          var101 = false
       } else {
-         label364: {
+         run label364@{
             for (Object element$iv : $this$any$ivx) {
                if ((var64 as RwrDisplayState.Threat).getType() === RwrDisplayState.Type.GROUND) {
                   var101 = true
-                  break label364
+                  return@label364
                }
             }
 
@@ -156,11 +156,11 @@ internal object AvionicsPagesPainter {
       if (var65 is java.util.Collection && (var65 as java.util.Collection).isEmpty()) {
          var101 = false
       } else {
-         label367: {
+         run label367@{
             for (Object element$ivx : var65) {
                if ((`element$ivx` as RwrDisplayState.Threat).getType() === RwrDisplayState.Type.AIR) {
                   var101 = true
-                  break label367
+                  return@label367
                }
             }
 
@@ -215,11 +215,11 @@ internal object AvionicsPagesPainter {
       if (var65 is java.util.Collection && (var65 as java.util.Collection).isEmpty()) {
          var101 = false
       } else {
-         label372: {
+         run label372@{
             for (Object element$ivxx : var65) {
                if ((`element$ivxx` as RwrDisplayState.Threat).getType() === RwrDisplayState.Type.MISSILE) {
                   var101 = true
-                  break label372
+                  return@label372
                }
             }
 
@@ -298,27 +298,27 @@ internal object AvionicsPagesPainter {
       }
 
       var var22: java.lang.String
-      label55: {
+      run label55@{
          this.paintSpo15Gauge(g, r, 256.0F, 240.0F, 168.0F)
          val var10000: Int = r.getFlares()
          if (var10000 != null) {
-            val it: Int = var10000.intValue()
+            val it: Int = var10000.toInt()
             var22 = if (it >= 255) "∞" else java.lang.String.valueOf(it)
             if (var22 != null) {
-               break label55
+               return@label55
             }
          }
 
          var22 = "--"
       }
 
-      label49: {
+      run label49@{
          val var23: Int = r.getChaff()
          if (var23 != null) {
-            val var21: Int = var23.intValue()
+            val var21: Int = var23.toInt()
             var22 = if (var21 >= 255) "∞" else java.lang.String.valueOf(var21)
             if (var22 != null) {
-               break label49
+               return@label49
             }
          }
 
@@ -488,26 +488,26 @@ internal object AvionicsPagesPainter {
       }
 
       var var59: java.lang.String
-      label148: {
+      run label148@{
          val var58: Int = r.getFlares()
          if (var58 != null) {
-            val var47: Int = var58.intValue()
+            val var47: Int = var58.toInt()
             var59 = if (var47 >= 255) "∞" else java.lang.String.valueOf(var47)
             if (var59 != null) {
-               break label148
+               return@label148
             }
          }
 
          var59 = "--"
       }
 
-      label142: {
+      run label142@{
          val var60: Int = r.getChaff()
          if (var60 != null) {
-            val var51: Int = var60.intValue()
+            val var51: Int = var60.toInt()
             var59 = if (var51 >= 255) "∞" else java.lang.String.valueOf(var51)
             if (var59 != null) {
-               break label142
+               return@label142
             }
          }
 
@@ -730,7 +730,7 @@ internal object AvionicsPagesPainter {
       DisplayDraw.INSTANCE.text(g, abText, 256.0F, 409.0F, 1.9F, abCol, DisplayDraw.Align.CENTER)
       var var34: java.lang.Double = s.getWingSweepDegrees()
       if (var34 != null) {
-         val `$this$paintEngine_u24lambda_u2422`: Double = var34.doubleValue()
+         val `$this$paintEngine_u24lambda_u2422`: Double = var34.toDouble()
          DisplayDraw.INSTANCE
             .text(
                g,
@@ -749,7 +749,7 @@ internal object AvionicsPagesPainter {
          var34 = s.getGear()
          val var36: java.lang.String
          if (var34 != null) {
-            val dn: Boolean = var34.doubleValue() > 0.85
+            val dn: Boolean = var34.toDouble() > 0.85
             var36 = if (theme.getCyrillic()) (if (dn) "ШАССИ ВЫП" else "ШАССИ УБР") else (if (dn) "GEAR DOWN" else "GEAR UP")
          } else {
             var36 = ""
@@ -956,7 +956,7 @@ internal object AvionicsPagesPainter {
          DisplayDraw.INSTANCE
             .text(
                g,
-               "${if (theme.getCyrillic()) "РВ" else "RALT"} ${MathKt.roundToInt(theme.formatRadarAlt(var10000.doubleValue()))}",
+               "${if (theme.getCyrillic()) "РВ" else "RALT"} ${MathKt.roundToInt(theme.formatRadarAlt(var10000.toDouble()))}",
                490.0F,
                36.0F,
                1.6F,

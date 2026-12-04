@@ -123,11 +123,11 @@ public object VehicleMotionUtils {
 
                      entity.fallDistance = 0.0F
                   } else {
-                     label101: {
+                     run label101@{
                         if (!obb.contains(midPos)) {
                            if (!obb.contains(lowPos)) {
                               if (!obb.contains(eyePos)) {
-                                 break label101
+                                 return@label101
                               }
                            }
                         }
@@ -693,7 +693,7 @@ public object VehicleMotionUtils {
          `$vehicle`.level().destroyBlock(pos, true)
       }
 
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
@@ -711,7 +711,7 @@ public object VehicleMotionUtils {
          `$vehicle`.level().destroyBlock(pos, true)
       }
 
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic

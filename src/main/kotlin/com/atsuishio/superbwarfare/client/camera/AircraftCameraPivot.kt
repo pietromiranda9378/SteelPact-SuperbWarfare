@@ -10,7 +10,7 @@ import org.joml.Vector3d
 public object AircraftCameraPivot {
    public fun center(vehicle: VehicleEntity, partial: Float): Vec3 {
       var var8: Vec3
-      label19: {
+      run label19@{
          val var10000: AircraftTerrainContact = vehicle.computed().getAircraftTerrainContact()
          val body: AircraftTerrainBox = if (var10000 != null) var10000.getFuselage() else null
          if (body != null) {
@@ -20,7 +20,7 @@ public object AircraftCameraPivot {
                if (var8 != null) {
                   var8 = var8.scale(0.5)
                   if (var8 != null) {
-                     break label19
+                     return@label19
                   }
                }
             }

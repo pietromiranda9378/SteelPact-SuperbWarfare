@@ -109,12 +109,12 @@ public object HudSeats {
       if (seat < 0) {
          var10000 = null
       } else {
-         label24: {
+         run label24@{
             val `$this$firstOrNull$iv`: java.lang.Iterable
             for (Object element$iv : $this$firstOrNull$iv) {
                if ((`element$iv` as DefaultVehicleResource.HeadUpDisplayResource).seat == seat) {
                   var8 = `element$iv`
-                  break label24
+                  return@label24
                }
             }
 

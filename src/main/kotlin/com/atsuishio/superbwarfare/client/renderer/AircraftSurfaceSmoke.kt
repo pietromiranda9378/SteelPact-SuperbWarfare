@@ -179,7 +179,7 @@ public object AircraftSurfaceSmoke {
       if (!(it.getKey() as VehicleEntity).isRemoved() && !(it.getKey() as VehicleEntity).isWreck()) {
          val var10000: Long = tick
          val var10001: Any = it.getValue()
-         if (var10000 - (var10001 as java.lang.Number).longValue() <= 20L) {
+         if (var10000 - (var10001 as java.lang.Number).toLong() <= 20L) {
             return false
          }
       }

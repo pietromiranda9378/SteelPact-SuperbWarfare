@@ -89,7 +89,7 @@ public object FarVehicleClient {
             var var19: FarVehicleHandoff.ClockOverlap
             copy = FarVehicleCopies.isCopy(vehicle)
             renderTick = this.time(partialTick)
-            label49:
+            label49@
             if (!copy
                && presentation.getMode() === VehicleChassisPresentation.Mode.LEGACY
                && vehicle.resolveVehicleFlightStrategy() == null
@@ -119,7 +119,7 @@ public object FarVehicleClient {
                         Vec3(var10.getCurrent().getX(), var10.getCurrent().getY(), var10.getCurrent().getZ()),
                         vehicle.getVehiclePositionTarget()
                      )
-                     break label49
+                     break@label49
                   }
                }
 
@@ -188,17 +188,17 @@ public object FarVehicleClient {
 
       while (iterator.hasNext()) {
          val var2: Entry = iterator.next() as Entry
-         val id: Int = (var2.getKey() as java.lang.Number).intValue()
+         val id: Int = (var2.getKey() as java.lang.Number).toInt()
          val copy: FarVehicleClient.Copy = var2.getValue() as FarVehicleClient.Copy
          if (!unsupportedTypes.contains(copy.getIdentity().getType())) {
             var var6: Boolean
-            label23: {
+            run label23@{
                val var10000: FarVehicleStore.Entry = store.get(id)
                if (var10000 != null) {
                   val var5: FarVehicleSnapshot = var10000.getCurrent()
                   if (var5 != null) {
                      var6 = var5.sameIdentity(copy.getIdentity())
-                     break label23
+                     return@label23
                   }
                }
 

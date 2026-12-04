@@ -31,7 +31,7 @@ internal class PhysicalBoundsIndex<T> {
             val var6: java.util.Iterator = cells.iterator()
 
             while (var6.hasNext()) {
-               val cell: Long = (var6.next() as java.lang.Number).longValue()
+               val cell: Long = (var6.next() as java.lang.Number).toLong()
                var var10000: java.util.Set = this.sections.get(cell) as java.util.Set
                if (var10000 == null) {
                   val var11: HashSet = HashSet()
@@ -55,7 +55,7 @@ internal class PhysicalBoundsIndex<T> {
             val var3: java.util.Iterator = var10000.getCells().iterator()
 
             while (var3.hasNext()) {
-               val cell: Long = (var3.next() as java.lang.Number).longValue()
+               val cell: Long = (var3.next() as java.lang.Number).toLong()
                val var10: java.util.Set = this.sections.get(cell) as java.util.Set
                if (var10 != null) {
                   var10.remove(entry)

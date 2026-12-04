@@ -272,13 +272,13 @@ public data class RadarDisplayState @JvmOverloads  public constructor(rangeScale
 
          var radar: JsonObject
          var var137: Boolean
-         label427: {
+         run label427@{
             radar = (if (Result.isFailure-impl(radarOffFlag)) null else radarOffFlag) as JsonObject
             if (radar != null) {
                val var136: JsonElement = radar.get("Enabled")
                if (var136 != null) {
                   var137 = var136.getAsBoolean()
-                  break label427
+                  return@label427
                }
             }
 
@@ -296,17 +296,17 @@ public data class RadarDisplayState @JvmOverloads  public constructor(rangeScale
             range = (RadarDisplayState.Companion)Result.constructor-impl(ResultKt.createFailure(var82))
          }
 
-         label416: {
+         run label416@{
             var89 = this.resolveStatus(var84, vehicle.isRadarEmitting(), (if (Result.isFailure-impl(range)) false else range) as java.lang.Boolean)
             if (radar != null) {
                val var138: JsonElement = radar.get("Range")
                if (var138 != null) {
                   val heading: java.lang.Double = var138.getAsDouble()
-                  val it: Double = heading.doubleValue()
+                  val it: Double = heading.toDouble()
                   val var139: java.lang.Double = if (it > 0.0 && !java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) heading else null
                   if (var139 != null) {
                      var140 = var139
-                     break label416
+                     return@label416
                   }
                }
             }
@@ -336,9 +336,9 @@ public data class RadarDisplayState @JvmOverloads  public constructor(rangeScale
 
          val maxScale: Double = var141 ?: ArraysKt.last(RadarDisplayState.access$getSCALES$cp())
          val var96: java.lang.Float = vehicle.getResolvedChassisYaw(partialTick)
-         val var97: Float = var96.floatValue()
+         val var97: Float = var96.toFloat()
          val var142: java.lang.Float = if (!java.lang.Float.isInfinite(var97) && !java.lang.Float.isNaN(var97)) var96 else null
-         val yaw: Double = if (var142 != null) var142.floatValue() else Mth.rotLerp(partialTick, vehicle.yRotO, vehicle.getYRot())
+         val yaw: Double = if (var142 != null) var142.toFloat() else Mth.rotLerp(partialTick, vehicle.yRotO, vehicle.getYRot())
          val var94: Double = Mth.positiveModulo(yaw + 180.0, 360.0)
          val var98: Double = Util.getMillis() / 50.0
          val ppiSweepDeg: Double = var98 * 9.0 % 360.0
@@ -360,7 +360,7 @@ public data class RadarDisplayState @JvmOverloads  public constructor(rangeScale
             var oy: Double
             var oz: Double
             var lockedEntity: Entity
-            label380: {
+            run label380@{
                ox = Mth.lerp(partialTick.toDouble(), vehicle.xo, vehicle.getX())
                oy = Mth.lerp(partialTick.toDouble(), vehicle.yo, vehicle.getY())
                oz = Mth.lerp(partialTick.toDouble(), vehicle.zo, vehicle.getZ())
@@ -370,7 +370,7 @@ public data class RadarDisplayState @JvmOverloads  public constructor(rangeScale
                   val var144: AircraftSeekView = var143.getSeek()
                   if (var144 != null) {
                      var145 = var144.getTarget()
-                     break label380
+                     return@label380
                   }
                }
 
@@ -387,7 +387,7 @@ public data class RadarDisplayState @JvmOverloads  public constructor(rangeScale
             var out: ArrayList
             var seen: HashSet
             var self: LocalPlayer
-            label374: {
+            run label374@{
                lockedUuid = var146
                out = ArrayList()
                seen = HashSet()
@@ -397,7 +397,7 @@ public data class RadarDisplayState @JvmOverloads  public constructor(rangeScale
                   val var147: LocalPlayer = if (self.getVehicle() === vehicle) self else null
                   if (var147 != null) {
                      var148 = var147 as Entity
-                     break label374
+                     return@label374
                   }
                }
 
@@ -406,14 +406,14 @@ public data class RadarDisplayState @JvmOverloads  public constructor(rangeScale
 
             var selfCrew: Entity
             var azLimit: Double
-            label367: {
+            run label367@{
                selfCrew = var148
                azLimit = if (full360) 180.0 else 60.0
                val var149: ClientLevel = level as? ClientLevel
                if ((level as? ClientLevel) != null) {
                   var150 = var149.entitiesForRendering()
                   if (var150 != null) {
-                     break label367
+                     return@label367
                   }
                }
 
@@ -506,13 +506,13 @@ public data class RadarDisplayState @JvmOverloads  public constructor(rangeScale
             }
 
             var var107: Double
-            label468: {
+            run label468@{
                var107 = if (var98 % 40.0 / 20.0 < 1.0) -60.0 + var98 % 40.0 / 20.0 * 2 * 60.0 else 60.0 - (var98 % 40.0 / 20.0 - 1.0) * 2 * 60.0
                if (rangeOverride != null) {
                   val `$this$filter$iv`: Double = rangeOverride
                   if (!java.lang.Double.isInfinite(`$this$filter$iv`) && !java.lang.Double.isNaN(`$this$filter$iv`) && rangeOverride > 0.0) {
                      var154 = RangesKt.coerceIn(rangeOverride, 250.0, Math.max(maxScale, 4000.0))
-                     break label468
+                     return@label468
                   }
                }
 

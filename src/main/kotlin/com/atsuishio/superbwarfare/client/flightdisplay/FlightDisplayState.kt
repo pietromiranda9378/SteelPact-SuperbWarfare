@@ -691,11 +691,11 @@ public data class FlightDisplayState(pitchUp: Double,
                            var290 = y ?: vehicle.getAbsoluteSpeed() * 72.0
                         } else {
                            val var16: java.lang.Double = vehicle.getAbsoluteSpeed()
-                           val rawVs: Double = var16.doubleValue()
+                           val rawVs: Double = var16.toDouble()
                            val var133: java.lang.Double = if (!java.lang.Double.isInfinite(rawVs) && !java.lang.Double.isNaN(rawVs)) var16 else null
                            val var134: Double = var133 ?: 0.0
                            val var18: java.lang.Double = vehicle.getDeltaMovement().length()
-                           val itx: Double = var18.doubleValue()
+                           val itx: Double = var18.toDouble()
                            val var136: java.lang.Double = if (!java.lang.Double.isInfinite(itx) && !java.lang.Double.isNaN(itx)) var18 else null
                            var290 = Math.max(var134, var136 ?: 0.0) * 72.0
                         }
@@ -705,7 +705,7 @@ public data class FlightDisplayState(pitchUp: Double,
                            else
                            Mth.lerp(partialTick.toDouble(), vehicle.yo, vehicle.getY())
                         val var20: java.lang.Double = vehicle.getDeltaMovement().y * 20.0
-                        var var142: Double = var20.doubleValue()
+                        var var142: Double = var20.toDouble()
                         val var140: java.lang.Double = if (!java.lang.Double.isInfinite(var142) && !java.lang.Double.isNaN(var142)) var20 else null
                         val var138: Double = var140 ?: 0.0
                         val var141: Long = System.nanoTime()
@@ -743,14 +743,14 @@ public data class FlightDisplayState(pitchUp: Double,
                         if (fixedWing) {
                            var292 = if (var129 != null) var129.getThrottle() else null
                         } else {
-                           label784: {
+                           run label784@{
                               if (var291 != null) {
                                  val pathUp: java.lang.Double = var291.getThrottle()
-                                 val itx: Double = pathUp.doubleValue()
+                                 val itx: Double = pathUp.toDouble()
                                  val aoa: java.lang.Double = if (!java.lang.Double.isInfinite(itx) && !java.lang.Double.isNaN(itx)) pathUp else null
                                  if (aoa != null) {
                                     var293 = aoa
-                                    break label784
+                                    return@label784
                                  }
                               }
 
@@ -762,14 +762,14 @@ public data class FlightDisplayState(pitchUp: Double,
 
                         val var294: java.lang.Double
                         if (var292 != null) {
-                           val itx: Double = var292.doubleValue()
+                           val itx: Double = var292.toDouble()
                            var294 = if (!java.lang.Double.isInfinite(itx) && !java.lang.Double.isNaN(itx)) var292 else null
                         } else {
                            var294 = null
                         }
 
                         var var10001: Vec3
-                        label742: {
+                        run label742@{
                            var295 = if (fixedWing)
                               !vehicle.isWreck() && (vehicle.engineRunning() || vehicle.getFirstPassenger() != null || (var294 ?: 0.0) > 0.001 || var290 > 5.0)
                               else
@@ -778,7 +778,7 @@ public data class FlightDisplayState(pitchUp: Double,
                               val var154: Vec3 = var129.getMotion()
                               var10001 = var154
                               if (var154 != null) {
-                                 break label742
+                                 return@label742
                               }
                            }
 
@@ -786,7 +786,7 @@ public data class FlightDisplayState(pitchUp: Double,
                         }
 
                         var var151: Vec3
-                        label737: {
+                        run label737@{
                            var151 = vehicle.worldDirectionToVehicleLocal(var10001, partialTick)
                            if (var151.z > 0.05) {
                               var var155: Double = var151.x
@@ -794,7 +794,7 @@ public data class FlightDisplayState(pitchUp: Double,
                                  var155 = var151.y
                                  if (!java.lang.Double.isInfinite(var151.y) && !java.lang.Double.isNaN(var155)) {
                                     var297 = true
-                                    break label737
+                                    return@label737
                                  }
                               }
                            }
@@ -805,31 +805,31 @@ public data class FlightDisplayState(pitchUp: Double,
                         var var157: java.lang.Double
                         var var159: java.lang.Double
                         var var160: java.lang.Double
-                        label720: {
+                        run label720@{
                            var157 = if (var297) Math.toDegrees(Math.atan2(-var151.y, var151.z)) else null
                            var159 = if (var297) Math.toDegrees(Math.atan2(var151.y, Math.sqrt(var151.x * var151.x + var151.z * var151.z))) else null
                            var160 = if (var297) Math.toDegrees(Math.atan2(-var151.x, var151.z)) else null
                            if (var291 != null) {
                               val ground: java.lang.Double = var291.getRotorLift()
-                              val itx: Double = ground.doubleValue()
+                              val itx: Double = ground.toDouble()
                               val level: java.lang.Double = if (!java.lang.Double.isInfinite(itx) && !java.lang.Double.isNaN(itx)) ground else null
                               if (level != null) {
                                  var298 = RangesKt.coerceIn(level, 0.0, 1.25)
-                                 break label720
+                                 return@label720
                               }
                            }
 
                            var298 = null
                         }
 
-                        label709:
+                        label709@
                         if (var291 != null) {
                            var surfaces: Double = var291.getCollective()
                            if (!java.lang.Double.isInfinite(surfaces) && !java.lang.Double.isNaN(surfaces)) {
                               surfaces = var291.getRotorLift()
                               if (!java.lang.Double.isInfinite(surfaces) && !java.lang.Double.isNaN(surfaces)) {
                                  var299 = RangesKt.coerceIn(var291.getCollective() * (0.35 + 0.8 * var291.getRotorLift()), 0.0, 1.25)
-                                 break label709
+                                 break@label709
                               }
                            }
 
@@ -841,7 +841,7 @@ public data class FlightDisplayState(pitchUp: Double,
                         var var164: FixedWingControlSurfaceSnapshot
                         var var165: Level
                         var var166: Int
-                        label688: {
+                        run label688@{
                            var164 = if (var129 != null) var129.getControlSurfaces() else null
                            var165 = vehicle.level()
                            var166 = var165.getHeight(Types.MOTION_BLOCKING, Mth.floor(vehicle.getX()), Mth.floor(vehicle.getZ()))
@@ -853,20 +853,20 @@ public data class FlightDisplayState(pitchUp: Double,
                                     1.0
                                     else
                                     var168.getEnergyStored().toDouble() / var168.getMaxEnergyStored().toDouble()
-                                 break label688
+                                 return@label688
                               }
                            }
 
                            var300 = null
                         }
 
-                        label925: {
+                        run label925@{
                            if (!vehicle.hasFixedWingLandingGear()) {
                               val gear: JsonElement = vehicle.computed().getEngineInfo().get("HasGear")
                               if ((gear == null || !gear.isJsonPrimitive() || !gear.getAsJsonPrimitive().isBoolean() || !gear.getAsBoolean())
                                  && (!isHelicopter || !Annunciator.INSTANCE.hasGearLamp$superbwarfare(vehicle))) {
                                  var302 = false
-                                 break label925
+                                 return@label925
                               }
                            }
 
@@ -876,7 +876,7 @@ public data class FlightDisplayState(pitchUp: Double,
                         val var303: java.lang.Double
                         if (var302) {
                            val var173: java.lang.Double = vehicle.getSynchedGearRot().toDouble()
-                           val var177: Double = var173.doubleValue()
+                           val var177: Double = var173.toDouble()
                            val hoverMode: java.lang.Double = if (!java.lang.Double.isInfinite(var177) && !java.lang.Double.isNaN(var177)) var173 else null
                            var303 = 1.0 - (if (hoverMode != null) RangesKt.coerceIn(hoverMode, 0.0, 1.0) else 0.0)
                         } else {
@@ -894,10 +894,10 @@ public data class FlightDisplayState(pitchUp: Double,
                            val itx: Double = -Math.sin(maxHealth)
                            val var52: Vec3 = vehicle.getDeltaMovement()
                            var itxx: java.lang.Double = (var52.x * ammo + var52.z * sweepFraction) * 20.0
-                           var itxxx: Double = itxx.doubleValue()
+                           var itxxx: Double = itxx.toDouble()
                            var176 = if (!java.lang.Double.isInfinite(itxxx) && !java.lang.Double.isNaN(itxxx)) itxx else null
                            itxx = (var52.x * it + var52.z * itx) * 20.0
-                           itxxx = itxx.doubleValue()
+                           itxxx = itxx.toDouble()
                            var179 = if (!java.lang.Double.isInfinite(itxxx) && !java.lang.Double.isNaN(itxxx)) itxx else null
                         } else {
                            var176 = null
@@ -910,7 +910,7 @@ public data class FlightDisplayState(pitchUp: Double,
                         val var305: Int
                         if (var181 != null) {
                            val var185: Int = HighRateAmmoHud.INSTANCE.selected(vehicle, var181 as Player)
-                           var305 = if (var185.intValue() >= 0) var185 else null
+                           var305 = if (var185.toInt() >= 0) var185 else null
                         } else {
                            var305 = null
                         }
@@ -919,7 +919,7 @@ public data class FlightDisplayState(pitchUp: Double,
                         val var307: java.lang.Double
                         if (var184 != null) {
                            val var210: java.lang.Double = vehicle.wingSweep(partialTick).toDouble()
-                           val var51: Double = var210.doubleValue()
+                           val var51: Double = var210.toDouble()
                            val var306: java.lang.Double = if (!java.lang.Double.isInfinite(var51) && !java.lang.Double.isNaN(var51)) var210 else null
                            var307 = if (var306 != null) RangesKt.coerceIn(var306, 0.0, 1.0) else 0.0
                         } else {
@@ -929,7 +929,7 @@ public data class FlightDisplayState(pitchUp: Double,
                         val var308: java.lang.Double
                         if (var184 != null && var307 != null) {
                            val var191: java.lang.Double = var184.angleDegrees(var307)
-                           val itx: Double = var191.doubleValue()
+                           val itx: Double = var191.toDouble()
                            var308 = if (!java.lang.Double.isInfinite(itx) && !java.lang.Double.isNaN(itx)) var191 else null
                         } else {
                            var308 = null
@@ -939,11 +939,11 @@ public data class FlightDisplayState(pitchUp: Double,
                         val var313: Double = var132[1]
                         var var10002: Double = Mth.positiveModulo(var132[2] + 180.0, 360.0)
                         var var201: java.lang.Double = var290
-                        var var211: Double = var201.doubleValue()
+                        var var211: Double = var201.toDouble()
                         var var192: java.lang.Double = if (!java.lang.Double.isInfinite(var211) && !java.lang.Double.isNaN(var211)) var201 else null
                         var var10003: Double = var192 ?: 0.0
                         var201 = FlightDisplayState.access$getSmoothedVs$cp()
-                        var211 = var201.doubleValue()
+                        var211 = var201.toDouble()
                         val var71: Boolean = !java.lang.Double.isInfinite(var211) && !java.lang.Double.isNaN(var211)
                         var var310: Double = var309
                         var var314: Double = var313
@@ -953,7 +953,7 @@ public data class FlightDisplayState(pitchUp: Double,
                         var var10005: Double = if ((if (var71) var201 else null) != null) if (var71) var201 else null else 0.0
                         var var10006: java.lang.Double
                         if (var144 != null) {
-                           val var203: Double = var144.doubleValue()
+                           val var203: Double = var144.toDouble()
                            val var73: Boolean = !java.lang.Double.isInfinite(var203) && !java.lang.Double.isNaN(var203)
                            var310 = var309
                            var314 = var313
@@ -969,7 +969,7 @@ public data class FlightDisplayState(pitchUp: Double,
                         var var10008: java.lang.Double = FixedWingHudMetrics.INSTANCE.signedLiftG(var129)
                         var var10009: java.lang.Double
                         if (var157 != null) {
-                           val var204: Double = var157.doubleValue()
+                           val var204: Double = var157.toDouble()
                            val var76: Boolean = !java.lang.Double.isInfinite(var204) && !java.lang.Double.isNaN(var204)
                            var10007 = var294
                            var10009 = if (var76) var157 else null
@@ -979,7 +979,7 @@ public data class FlightDisplayState(pitchUp: Double,
 
                         var var10010: java.lang.Double
                         if (var159 != null) {
-                           val var205: Double = var159.doubleValue()
+                           val var205: Double = var159.toDouble()
                            var10010 = if (!java.lang.Double.isInfinite(var205) && !java.lang.Double.isNaN(var205)) var159 else null
                         } else {
                            var10010 = null
@@ -987,7 +987,7 @@ public data class FlightDisplayState(pitchUp: Double,
 
                         var var10011: java.lang.Double
                         if (var160 != null) {
-                           val var206: Double = var160.doubleValue()
+                           val var206: Double = var160.toDouble()
                            var10011 = if (!java.lang.Double.isInfinite(var206) && !java.lang.Double.isNaN(var206)) var160 else null
                         } else {
                            var10011 = null
@@ -996,18 +996,18 @@ public data class FlightDisplayState(pitchUp: Double,
                         var var10012: java.lang.Double
                         var var10013: java.lang.Double
                         var var10014: java.lang.Double
-                        label574: {
+                        run label574@{
                            var10012 = var298
                            var10013 = var299
                            if (var300 != null) {
-                              var211 = var300.doubleValue()
+                              var211 = var300.toDouble()
                               val var81: Boolean = !java.lang.Double.isInfinite(var211) && !java.lang.Double.isNaN(var211)
                               var10012 = var298
                               var10013 = var299
                               var192 = if (var81) var300 else null
                               if ((if (var81) var300 else null) != null) {
                                  var10014 = RangesKt.coerceIn(var192, 0.0, 1.0)
-                                 break label574
+                                 return@label574
                               }
                            }
 
@@ -1019,13 +1019,13 @@ public data class FlightDisplayState(pitchUp: Double,
                         var var10017: Boolean
                         var var10018: Boolean
                         var var10019: Double
-                        label551: {
+                        run label551@{
                            var201 = var135 - var166.toDouble()
-                           var211 = var201.doubleValue()
+                           var211 = var201.toDouble()
                            var192 = if (!java.lang.Double.isInfinite(var211) && !java.lang.Double.isNaN(var211)) var201 else null
                            var331 = if (var192 != null) RangesKt.coerceAtLeast(var192, 0.0) else null
                            var201 = Mth.wrapDegrees.toDouble()(vehicle.getYRot() - vehicle.yRotO) * 20.0
-                           var211 = var201.doubleValue()
+                           var211 = var201.toDouble()
                            val var83: Boolean = !java.lang.Double.isInfinite(var211) && !java.lang.Double.isNaN(var211)
                            var311 = var310
                            var315 = var314
@@ -1048,7 +1048,7 @@ public data class FlightDisplayState(pitchUp: Double,
                            var10018 = var164 != null && var164.getAfterburnerActive()
                            if (var164 != null) {
                               val var227: java.lang.Double = var164.getAirbrake().toDouble()
-                              val var231: Double = var227.doubleValue()
+                              val var231: Double = var227.toDouble()
                               val var87: Boolean = !java.lang.Double.isInfinite(var231) && !java.lang.Double.isNaN(var231)
                               var311 = var310
                               var315 = var314
@@ -1070,7 +1070,7 @@ public data class FlightDisplayState(pitchUp: Double,
                               val var221: java.lang.Double = if (var87) var227 else null
                               if ((if (var87) var227 else null) != null) {
                                  var10019 = RangesKt.coerceIn(var221, 0.0, 1.0)
-                                 break label551
+                                 return@label551
                               }
                            }
 

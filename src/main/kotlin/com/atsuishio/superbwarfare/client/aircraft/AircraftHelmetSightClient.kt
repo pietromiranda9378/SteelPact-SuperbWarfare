@@ -39,7 +39,7 @@ public object AircraftHelmetSightClient {
    private fun limit(vehicle: VehicleEntity, seek: AircraftSeekView?): Double? {
       if (seek != null && seek.getActiveAam() && seek.getCategory() == "AIR_TO_AIR") {
          val var10000: java.lang.String = AircraftStoreWeapons.INSTANCE.mountId(seek.getWeaponId())
-         label19:
+         label19@
          if (var10000 == null) {
             return null
          } else {

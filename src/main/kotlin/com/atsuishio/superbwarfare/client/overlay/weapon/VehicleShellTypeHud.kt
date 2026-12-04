@@ -50,14 +50,14 @@ public object VehicleShellTypeHud {
                val var46: java.lang.String = if (!StringsKt.isBlank(var31)) var31 else null
                if (var46 != null) {
                   var var29: Font
-                  label82: {
+                  run label82@{
                      var29 = Minecraft.getInstance().font
                      val var47: VehicleWeaponHudSnapshot = VehicleWeaponHudSnapshot.Companion.capture(vehicle, player)
                      if (var47 != null) {
                         val var48: java.util.List = var47.getSystems()
                         if (var48 != null) {
                            var49 = var48.size()
-                           break label82
+                           return@label82
                         }
                      }
 
@@ -183,7 +183,7 @@ public object VehicleShellTypeHud {
 
    internal fun labelTop(lineY: Int, zoneTop: Int, zoneBottom: Int, screenHeight: Int, fontHeight: Int): Int? {
       val var7: Int = lineY + 4
-      val it: Int = var7.intValue()
+      val it: Int = var7.toInt()
       return if (fontHeight > 0 && it >= zoneTop && it + fontHeight <= Math.min(zoneBottom, screenHeight - 24)) var7 else null
    }
 }

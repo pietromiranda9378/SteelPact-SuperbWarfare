@@ -383,7 +383,7 @@ public class FixedWingMouseAimState {
          return RangesKt.coerceIn(-var12.y / Math.max(Math.abs(var12.z), 1.0E-8) / Math.tan(Math.toRadians(35.0)), -1.0, 1.0)
       } else {
          val local: java.lang.Float = FixedWingMouseAimMath.INSTANCE.screenVerticalError(intent, `$noseX`, `$noseY`, `$noseZ`, `$modelView`, `$projection`)
-         return if (local != null) local.floatValue().toDouble() else null
+         return if (local != null) local.toFloat().toDouble() else null
       }
    }
 

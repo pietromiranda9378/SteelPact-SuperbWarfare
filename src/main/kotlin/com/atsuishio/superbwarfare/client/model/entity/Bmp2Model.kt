@@ -12,21 +12,21 @@ import software.bernie.geckolib.core.animation.AnimationState
 
 public class Bmp2Model : VehicleModel<Bmp2Entity> {
    public override fun collectTransform(boneName: String): TransformContext<Bmp2Entity>? {
-      label18: {
+      run label18@{
          switch (boneName.hashCode()) {
             case -1781848959:
                if (boneName.equals("TrackL")) {
-                  break label18
+                  return@label18
                }
                break
             case -1781848953:
                if (boneName.equals("TrackR")) {
-                  break label18
+                  return@label18
                }
                break
             case 3016401:
                if (boneName.equals("base")) {
-                  break label18
+                  return@label18
                }
             default:
          }

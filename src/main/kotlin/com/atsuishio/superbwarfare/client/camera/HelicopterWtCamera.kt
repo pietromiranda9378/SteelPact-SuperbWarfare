@@ -161,7 +161,7 @@ public object HelicopterWtCamera {
             }
 
             var look: Vec3
-            label76: {
+            run label76@{
                var var22: Vec3
                switch (HelicopterWtCamera.WhenMappings.$EnumSwitchMapping$0[var19.ordinal()]) {
                   case 1:
@@ -197,17 +197,17 @@ public object HelicopterWtCamera {
                         aimDirection(request.getPlayer(), request.getVehicle(), request.getPartialTicks())
                      var var10: Double = look.x
                      if (java.lang.Double.isInfinite(look.x) || java.lang.Double.isNaN(var10)) {
-                        break label76
+                        return@label76
                      }
 
                      var10 = look.y
                      if (java.lang.Double.isInfinite(look.y) || java.lang.Double.isNaN(var10)) {
-                        break label76
+                        return@label76
                      }
 
                      var10 = look.z
                      if (java.lang.Double.isInfinite(look.z) || java.lang.Double.isNaN(var10)) {
-                        break label76
+                        return@label76
                      }
 
                      val camera: Vec3 = pivot.subtract(look.scale(chase.getRadius()))

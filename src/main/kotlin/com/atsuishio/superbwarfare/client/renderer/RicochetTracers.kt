@@ -104,7 +104,7 @@ public object RicochetTracers {
       if (event.getStage() == Stage.AFTER_ENTITIES && !tracers.isEmpty()) {
          var var10000: BedrockModel = BedrockModelLoader.getModel(BedrockModelLoader.INSTANCE.getPROJECTILE_MODEL())
          if (var10000 != null) {
-            label59: {
+            run label59@{
                val model: BedrockModel = var10000
                val mc: Minecraft = Minecraft.getInstance()
                val camera: Vec3 = event.getCamera().getPosition()

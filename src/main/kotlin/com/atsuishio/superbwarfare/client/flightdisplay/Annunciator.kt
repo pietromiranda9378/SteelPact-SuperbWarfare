@@ -70,7 +70,7 @@ public object Annunciator {
    private final var lastEvaluated: Long
 
    public fun resetResources() {
-      label17: {
+      run label17@{
          panelCache.clear()
          cells.clear()
          pending.clear()
@@ -202,7 +202,7 @@ public object Annunciator {
          evaluate$on(out, Annunciator.Condition.GEAR_TRANSIT, gear > 0.01 && gear < 0.99)
       }
 
-      label137: {
+      run label137@{
          var10001 = Annunciator.Condition.STALL
          var10002 = s.getAngleOfAttack()
          evaluate$on(out, var10001, (var10002 ?: 0.0) > 18.0 && s.getSpeedKmh() > 60.0)
@@ -218,7 +218,7 @@ public object Annunciator {
             var10002 = s.getGear()
             if ((var10002 ?: 1.0) < 0.99) {
                var18 = true
-               break label137
+               return@label137
             }
          }
 
@@ -234,23 +234,23 @@ public object Annunciator {
          evaluate$on(out, Annunciator.Condition.ROTOR_RPM_HIGH, rotor > 1.1)
       }
 
-      label126: {
+      run label126@{
          var10001 = Annunciator.Condition.TORQUE_HIGH
          var10002 = s.getTorque()
          evaluate$on(out, var10001, (var10002 ?: 0.0) > 1.0)
          var10001 = Annunciator.Condition.AMMO_LOW
-         label125:
+         label125@
          if (s.getAmmo() != null) {
             val var20: Int = s.getAmmo()
             if (var20 != null) {
                if (var20 == Integer.MAX_VALUE) {
-                  break label125
+                  break@label125
                }
             }
 
             if (s.getAmmo() < 50) {
                var21 = true
-               break label126
+               return@label126
             }
          }
 
@@ -268,7 +268,7 @@ public object Annunciator {
       blink: Boolean
    ): Boolean {
       var var10000: Boolean
-      label86:
+      label86@
       switch (Annunciator.WhenMappings.$EnumSwitchMapping$0[lamp.getCondition().ordinal()]) {
          case 1:
             var10000 = false
@@ -284,7 +284,7 @@ public object Annunciator {
                      && (`element$ivx` as Annunciator.Lamp).getCondition() != Annunciator.Condition.MASTER_WARNING
                      && live.contains((`element$ivx` as Annunciator.Lamp).getCondition())) {
                      var10000 = true
-                     break label86
+                     break@label86
                   }
                }
 
@@ -302,7 +302,7 @@ public object Annunciator {
                      && (`element$iv` as Annunciator.Lamp).getCondition() != Annunciator.Condition.MASTER_WARNING
                      && live.contains((`element$iv` as Annunciator.Lamp).getCondition())) {
                      var10000 = true
-                     break label86
+                     break@label86
                   }
                }
 
@@ -353,12 +353,12 @@ public object Annunciator {
                whiteRequested = true
             } else {
                var var32: java.util.Set
-               label75: {
+               run label75@{
                   if (liveVehicleId == vehicle.getId()) {
                      val var10000: LocalPlayer = Minecraft.getInstance().player
                      if ((if (var10000 != null) var10000.getVehicle() else null) === vehicle) {
                         var32 = lit
-                        break label75
+                        return@label75
                      }
                   }
 
@@ -607,7 +607,7 @@ public object Annunciator {
    }
 
    private fun paint(target: RenderTarget, body: (GuiGraphics) -> Unit) {
-      label25: {
+      run label25@{
          val mc: Minecraft = Minecraft.getInstance()
          RenderSystem.assertOnRenderThread()
          RenderSystem.backupProjectionMatrix()
@@ -782,7 +782,7 @@ public object Annunciator {
       }
 
       pending.clear()
-      return Unit.INSTANCE
+      return Unit
    }
 
    @JvmStatic
@@ -1097,7 +1097,7 @@ public object Annunciator {
          private fun vec(a: DoubleArray?): Vector3f? {
             if (a != null) {
                var var18: Boolean
-               label47: {
+               run label47@{
                   if (a.length == 3) {
                      val `$this$all$iv`: DoubleArray = a
                      var var8: Int = 0
@@ -1119,7 +1119,7 @@ public object Annunciator {
 
                      if (var18) {
                         var18 = true
-                        break label47
+                        return@label47
                      }
                   }
 

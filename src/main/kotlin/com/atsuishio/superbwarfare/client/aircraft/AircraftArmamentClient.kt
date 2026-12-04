@@ -105,21 +105,21 @@ public object AircraftArmamentClient {
             return null
          } else {
             if (player.isAlive() && !player.isSpectator() && !var10000.isRemoved() && !var10000.isWreck() && var10000.level() === mc.level) {
-               label73: {
+               run label73@{
                   val seat: Int = var10000.getSeatIndex(player as Entity)
-                  label50:
+                  label50@
                   if (seat != 0 || var10000.getNthEntity(0) != player) {
                      if (seat > 0) {
                         val var9: UUID = var10000.getUUID()
                         val var10: JsonObject = getState(var9)
                         if (AircraftMissileLaunchers.isWeaponSeat(if (var10 != null) var10.getAsJsonObject("Definition") else null, seat)
                            || seat == var10000.sightSeatIndex()) {
-                           break label50
+                           break@label50
                         }
                      }
 
                      var11 = false
-                     break label73
+                     return@label73
                   }
 
                   var11 = true
@@ -431,13 +431,13 @@ public object AircraftArmamentClient {
             }
 
             var previousPointRevision: Long
-            label443: {
+            run label443@{
                previousPointRevision = if (var67 != null) var67.getPointRevision() else -1L
                if (var67 != null) {
                   val var68: AircraftArmamentSnapshot = var67.getSnapshot()
                   if (var68 != null) {
                      var69 = var68.getDesignationMarks()
-                     break label443
+                     return@label443
                   }
                }
 
@@ -458,7 +458,7 @@ public object AircraftArmamentClient {
                      val seek: AircraftSeekView = var38.getSeek()
                      if (!((if (lockTargetEntity != null) lockTargetEntity.getUUID() else null) == (if (seek != null) seek.getTarget() else null))
                         || lockTargetEntity != null && lockTargetEntity.isRemoved()) {
-                        label424: {
+                        run label424@{
                            if (seek != null) {
                               val var72: UUID = seek.getTarget()
                               if (var72 != null) {
@@ -484,12 +484,12 @@ public object AircraftArmamentClient {
                                        }
 
                                        var73 = var75 as Entity
-                                       break label424
+                                       return@label424
                                     }
                                  }
 
                                  var73 = null
-                                 break label424
+                                 return@label424
                               }
                            }
 
@@ -507,7 +507,7 @@ public object AircraftArmamentClient {
                         if (!var77) {
                            val var78: Int = AircraftDesignationMark.Companion.designated(var69, marks)
                            if (var78 != null) {
-                              val var48: Int = var78.intValue()
+                              val var48: Int = var78.toInt()
                               podSlewedSinceDesignate = false
                               podMark = var48
                               var39 = var48
@@ -524,7 +524,7 @@ public object AircraftArmamentClient {
                      }
 
                      if (var39 != null) {
-                        val var81: AircraftDesignationMark = CollectionsKt.getOrNull(marks, (var39 as java.lang.Number).intValue()) as AircraftDesignationMark
+                        val var81: AircraftDesignationMark = CollectionsKt.getOrNull(marks, (var39 as java.lang.Number).toInt()) as AircraftDesignationMark
                         if (var81 != null) {
                            val var82: AircraftDesignationMark = if (isPodActive(var65)) var81 else null
                            if (var82 != null) {
@@ -647,7 +647,7 @@ public object AircraftArmamentClient {
       val var10000: Int = mark.getEntityId()
       val var5: Entity
       if (var10000 != null) {
-         val it: Int = var10000.intValue()
+         val it: Int = var10000.toInt()
          val var4: ClientLevel = Minecraft.getInstance().level
          var5 = if (var4 != null) var4.getEntity(it) else null
       } else {
@@ -810,12 +810,12 @@ public object AircraftArmamentClient {
          if (yaw is java.util.Collection && (yaw as java.util.Collection).isEmpty()) {
             var17 = true
          } else {
-            label69: {
+            run label69@{
                for (Object element$iv : $this$none$iv) {
                   val var10000: AircraftStoreView = state.getStores().get(`$this$manualCommand_u24lambda_u2428` as java.lang.String)
                   if ((if (var10000 != null) var10000.getGuidanceMode() else null) == "MCLOS") {
                      var17 = false
-                     break label69
+                     return@label69
                   }
                }
 
@@ -879,14 +879,14 @@ public object AircraftArmamentClient {
          var var26: AircraftPodViewState = monitorView
          val var10001: VehicleEntity
          if (vehicle != null) {
-            label134: {
+            run label134@{
                if (var15) {
-                  label131: {
+                  run label131@{
                      if (state != null) {
                         val var27: AircraftDefinitionView = state.getDefinition()
                         if (var27 != null) {
                            var28 = var27.getPod()
-                           break label131
+                           return@label131
                         }
                      }
 
@@ -895,7 +895,7 @@ public object AircraftArmamentClient {
 
                   if (var28 != null) {
                      var29 = true
-                     break label134
+                     return@label134
                   }
                }
 
@@ -1122,13 +1122,13 @@ public object AircraftArmamentClient {
                   AircraftTvClient.INSTANCE.end()
                } else if (!AircraftTvClient.activeFor(var10000)) {
                   if (AircraftArmamentKeys.POD.isActiveAndMatches(key) && var10000.sightSeatIndex() >= 0) {
-                     label253: {
+                     run label253@{
                         val var79: AircraftArmamentSnapshot = getVehicleSnapshot(var10000)
                         if (var79 != null) {
                            val var80: AircraftDefinitionView = var79.getDefinition()
                            if (var80 != null) {
                               var81 = var80.getPod()
-                              break label253
+                              return@label253
                            }
                         }
 
@@ -1180,11 +1180,11 @@ public object AircraftArmamentClient {
                      val `$this$press_u24lambda_u2457_u24lambda_u2456`: Boolean = isPodActive(var10000) || var45 != null
                      var36.addProperty("Pod", `$this$press_u24lambda_u2457_u24lambda_u2456`)
                      if (`$this$press_u24lambda_u2457_u24lambda_u2456`) {
-                        label209: {
+                        run label209@{
                            if (var45 != null) {
                               var82 = var45.getLook()
                               if (var82 != null) {
-                                 break label209
+                                 return@label209
                               }
                            }
 
@@ -1201,11 +1201,11 @@ public object AircraftArmamentClient {
                      }
 
                      if (`$this$press_u24lambda_u2457_u24lambda_u2456`) {
-                        label200: {
+                        run label200@{
                            if (var45 != null) {
                               var83 = var45.getEye()
                               if (var83 != null) {
-                                 break label200
+                                 return@label200
                               }
                            }
 
@@ -1278,13 +1278,13 @@ public object AircraftArmamentClient {
                   } else if (AircraftArmamentKeys.CLEAR_EXTRA.isActiveAndMatches(key)) {
                      request$default(this, "CLEAR_EXTRA_POINTS", null, 2, null)
                   } else if (!var10000.usesGroundVehicleWeaponScheme() && AircraftArmamentKeys.CYCLE.isActiveAndMatches(key)) {
-                     label234: {
+                     run label234@{
                         val var90: AircraftArmamentSnapshot = getVehicleSnapshot(var10000)
                         if (var90 != null) {
                            val var91: AircraftDefinitionView = var90.getDefinition()
                            if (var91 != null) {
                               var92 = var91.getMounts()
-                              break label234
+                              return@label234
                            }
                         }
 
@@ -1574,7 +1574,7 @@ public object AircraftArmamentClient {
       if (var7 != null) {
          return var7
       } else {
-         label45: {
+         run label45@{
             if (!java.lang.Float.isInfinite(partial) && !java.lang.Float.isNaN(partial) && isSightActive(vehicle)) {
                val var8: LocalPlayer = Minecraft.getInstance().player
                if (var8 != null) {
@@ -1693,13 +1693,13 @@ public object AircraftArmamentClient {
                         var40 = if (!lockTargetEntity.isRemoved() && var32.getUUID() == var39.getTarget()) var32 else null
                      }
 
-                     label58: {
+                     run label58@{
                         if (var40 != null) {
                            val var41: Vec3 = var40.getPosition(partial)
                            if (var41 != null) {
                               var42 = var41.add(0.0, var40.getBbHeight().toDouble() * 0.5, 0.0)
                               if (var42 != null) {
-                                 break label58
+                                 return@label58
                               }
                            }
                         }

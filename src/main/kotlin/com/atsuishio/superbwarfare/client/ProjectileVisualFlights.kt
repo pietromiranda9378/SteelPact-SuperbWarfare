@@ -76,12 +76,12 @@ internal class ProjectileVisualFlights {
          var var10000: LoadedProjectileFlight = (LoadedProjectileFlight)iterator.next()
          f = var10000 as ProjectileVisualFlights.Flight
          val previous: Vec3 = (var10000 as ProjectileVisualFlights.Flight).getPosition()
-         label74:
+         label74@
          if (!(previous.y < floorY)) {
             if (f.getContact() != null) {
                var10000 = f.getContact()
                if (((Vec3)var10000).y < floorY) {
-                  break label74
+                  break@label74
                }
             }
 

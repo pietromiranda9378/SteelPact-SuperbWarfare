@@ -95,13 +95,13 @@ public object AircraftCombatParticles {
          var speed: Double
          var intensity: Double
          var var10000: Vec3
-         label59: {
+         run label59@{
             speed = velocity.horizontalDistance()
             intensity = RangesKt.coerceIn((speed - 0.02) / 0.8, 0.0, 1.0)
             if (previous != null) {
                var10000 = if (previous.distanceToSqr(contact) < 64.0) previous else null
                if (var10000 != null) {
-                  break label59
+                  return@label59
                }
             }
 

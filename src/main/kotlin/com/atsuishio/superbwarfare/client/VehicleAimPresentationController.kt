@@ -65,12 +65,12 @@ public object VehicleAimPresentationController {
                               && vehicle.isVehicleAimChannelReloadStowed(RangesKt.coerceAtLeast(vehicle.getSelectedWeapon(seatIndex), 0))
                            if (!vehicle.isVehicleAimChannelStowed(var14) && !var17) {
                               var profile: VehicleAimProfile
-                              label80: {
+                              run label80@{
                                  profile = vehicle.getVehicleAimPresentationProfile(player as Entity, var14)
                                  if (profile != null) {
                                     var10000 = profile.getDefaultMode()
                                     if (var10000 != null) {
-                                       break label80
+                                       return@label80
                                     }
                                  }
 
@@ -172,7 +172,7 @@ public object VehicleAimPresentationController {
 
       var groundTurret: Boolean
       var var34: Vec3
-      label92: {
+      run label92@{
          this.setPresentation(vehicle, channel, state.getYaw(), state.getPitch(), state.getYaw(), state.getPitch(), profile)
          groundTurret = channel === VehicleAimChannel.TURRET && vehicle.resolveVehicleFlightStrategy() == null
          val var10000: Player = controller as? Player
@@ -185,7 +185,7 @@ public object VehicleAimPresentationController {
                   else
                   null
                if (var34 != null) {
-                  break label92
+                  return@label92
                }
             }
          }

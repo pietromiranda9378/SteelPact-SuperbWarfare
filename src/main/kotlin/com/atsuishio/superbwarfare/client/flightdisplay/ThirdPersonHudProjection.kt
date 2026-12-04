@@ -25,7 +25,7 @@ internal object ThirdPersonHudProjection {
                   break
                }
 
-               val hudHeight: Double = (hudWidth.next() as java.lang.Number).doubleValue()
+               val hudHeight: Double = (hudWidth.next() as java.lang.Number).toDouble()
                if (java.lang.Double.isInfinite(hudHeight) || java.lang.Double.isNaN(hudHeight)) {
                   var10000 = false
                   break
