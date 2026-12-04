@@ -628,7 +628,7 @@ public final class AircraftLoadoutScreen extends Screen {
 
             Vec3 fuselageLocal = var80;
             AircraftLoadoutFraming.WingTarget targetSpec = AircraftLoadoutFraming.INSTANCE
-               .wingTarget(AircraftLoadoutFraming.WingView.FULL_AIRCRAFT, mountLocals, $this$filter$iv, fuselageLocal);
+               .wingTarget(AircraftLoadoutFraming.WingView.FULL_AIRCRAFT, mountLocals, (List<AircraftLoadoutFraming.LocalBox>)(List)$this$filter$iv, fuselageLocal);
             Matrix4d transform = vehicle.getVehicleTransform(partial);
             Vec3 center = AircraftCameraPivot.INSTANCE.center(vehicle, partial);
             Iterable $this$map$iv = targetSpec.getLocalPoints();
@@ -940,9 +940,9 @@ public final class AircraftLoadoutScreen extends Screen {
          Object var18 = null;
          label33: {
             int $i$a$_getOrPut_AircraftLoadoutScreen$owned$1 = 0;
-            var22 = Minecraft.getInstance().player;
-            if (var22 != null) {
-               Inventory var17 = var22.getInventory();
+            LocalPlayer _mcPlayer = Minecraft.getInstance().player;
+            if (_mcPlayer != null) {
+               Inventory var17 = _mcPlayer.getInventory();
                if (var17 != null) {
                   Inventory inventory = var17;
                   Item var19 = this.ammoItem(ammo);
@@ -2434,17 +2434,13 @@ public final class AircraftLoadoutScreen extends Screen {
                continue;
             }
 
-            var10000 = (String)element$iv;
+            _optFound = (AircraftLoadoutZonePlanner.SliderOption)element$iv;
             break;
          }
-
-         var10000 = null;
+         _optFound = null;
          break;
       }
-
-      AircraftStoreView loadedStore = (AircraftLoadoutZonePlanner.SliderOption)var10000 != null
-         ? ((AircraftLoadoutZonePlanner.SliderOption)var10000).getStore()
-         : null;
+      AircraftStoreView loadedStore = _optFound != null ? _optFound.getStore() : null;
       AircraftLoadoutTab shownTab = AircraftLoadoutTab.Companion.choose(allStores, this.zoneTab, loadedStore);
       List presentTabs = AircraftLoadoutTab.Companion.present(allStores);
       if (!presentTabs.isEmpty()) {
@@ -2492,7 +2488,7 @@ public final class AircraftLoadoutScreen extends Screen {
       }
 
       Object _elem_2494 = destination$iv$ivx;
-      Iterable $this$map$ivx = _elem_2494;
+      Iterable $this$map$ivx = (Iterable)_elem_2494;
       int $i$f$mapx = 0;
       var destination$iv$ivxx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivx, 10));
       int $i$f$mapTox = 0;
@@ -2553,8 +2549,7 @@ public final class AircraftLoadoutScreen extends Screen {
       }
 
       var var161 = (List)destination$iv$ivxxx;
-      Comparator var124 = new AircraftLoadoutScreen$renderZoneDrawer$$inlined$compareByDescending$1();
-      destination$iv$ivx = CollectionsKt.sortedWith(var161, new AircraftLoadoutScreen$renderZoneDrawer$$inlined$thenBy$1(var124));
+      destination$iv$ivx = CollectionsKt.sortedWith((Iterable<AircraftLoadoutZonePlanner.SliderOption>)var161, ((Comparator<AircraftLoadoutZonePlanner.SliderOption>)(_a, _b) -> kotlin.comparisons.ComparisonsKt.compareValues(_b.getCurrentTotal() > 0, _a.getCurrentTotal() > 0)).thenComparing((_a, _b) -> kotlin.comparisons.ComparisonsKt.compareValues(_a.getStore().getName(), _b.getStore().getName())));
       $i$f$filterTo = var70;
       $i$f$mapTox = drawerY + drawerH - 5;
       int listAvailH = RangesKt.coerceAtLeast($i$f$mapTox - var70, 34);
@@ -2950,123 +2945,6 @@ public final class AircraftLoadoutScreen extends Screen {
          int resetW = compact ? 44 : 66;
          int bx = 10;
 
-                  final class SubPlace {
-            private final AircraftTargetingSubTab st;
-            private final int x;
-            private final int row;
-            private final int w;
-
-            public SubPlace(AircraftTargetingSubTab st, int x, int row, int w) {
-               super();
-               Intrinsics.checkNotNullParameter(st, "st");
-               this.st = st;
-               this.x = x;
-               this.row = row;
-               this.w = w;
-            }
-
-            public final AircraftTargetingSubTab getSt() {
-               return this.st;
-            }
-
-            public final int getX() {
-               return this.x;
-            }
-
-            public final int getRow() {
-               return this.row;
-            }
-
-            public final int getW() {
-               return this.w;
-            }
-
-            public final AircraftTargetingSubTab component1() {
-               return this.st;
-            }
-
-            public final int component2() {
-               return this.x;
-            }
-
-            public final int component3() {
-               return this.row;
-            }
-
-            public final int component4() {
-               return this.w;
-            }
-
-            public final SubPlace copy(AircraftTargetingSubTab st, int x, int row, int w) {
-               Intrinsics.checkNotNullParameter(st, "st");
-               return new SubPlace(st, x, row, w);
-            }
-
-            // $VF: synthetic method
-            public static SubPlace copy$default(SubPlace var0, AircraftTargetingSubTab var1, int var2, int var3, int var4, int var5, Object var6) {
-               if ((var5 & 1) != 0) {
-                  var1 = var0.st;
-               }
-
-               if ((var5 & 2) != 0) {
-                  var2 = var0.x;
-               }
-
-               if ((var5 & 4) != 0) {
-                  var3 = var0.row;
-               }
-
-               if ((var5 & 8) != 0) {
-                  var4 = var0.w;
-               }
-
-               return var0.copy(var1, var2, var3, var4);
-            }
-
-            @Override
-            public String toString() {
-               return "SubPlace(st=" + this.st + ", x=" + this.x + ", row=" + this.row + ", w=" + this.w + ")";
-            }
-
-            @Override
-            public int hashCode() {
-               int result = this.st.hashCode();
-               result = result * 31 + Integer.hashCode(this.x);
-               result = result * 31 + Integer.hashCode(this.row);
-               return result * 31 + Integer.hashCode(this.w);
-            }
-
-            @Override
-            public boolean equals(Object other) {
-               if (this == other) {
-                  return true;
-               } else if (!(other instanceof SubPlace var2)) {
-                  return false;
-               } else if (this.st != var2.st) {
-                  return false;
-               } else if (this.x != var2.x) {
-                  return false;
-               } else {
-                  return this.row != var2.row ? false : this.w == var2.w;
-               }
-            }
-         }
-
-
-                  final class TabPlace {
-            private final AircraftLoadoutTab tab;
-            private final int x;
-            private final int row;
-            private final int w;
-
-            public TabPlace(AircraftLoadoutTab tab, int x, int row, int w) {
-               super();
-               Intrinsics.checkNotNullParameter(tab, "tab");
-               this.tab = tab;
-               this.x = x;
-               this.row = row;
-               this.w = w;
-            }
 
             public final AircraftLoadoutTab getTab() {
                return this.tab;
@@ -3313,9 +3191,10 @@ public final class AircraftLoadoutScreen extends Screen {
                }
             }
 
-            for (AircraftLoadoutLayout.Placement placement : AircraftLoadoutLayout.place$default(
+            for (Object _pl : AircraftLoadoutLayout.place$default(
                AircraftLoadoutLayout.INSTANCE, anchors, super.width, super.height, 0, 0, leftViewportClearance, 16, null
             )) {
+               AircraftLoadoutLayout.Placement placement = (AircraftLoadoutLayout.Placement)_pl;
                AircraftLoadoutLayout.Anchor anchor = placement.getAnchor();
                int px = placement.getX();
                int py = placement.getY();
@@ -3364,15 +3243,14 @@ public final class AircraftLoadoutScreen extends Screen {
                   CollectionsKt.throwIndexOverflow();
                }
 
-               String var186 = (String)item$iv;
-               int $i$a$_forEachIndexed_AircraftLoadoutScreen$render$8 = 0;
+               String name = (String)item$iv;
                int px = RangesKt.coerceAtMost(104, super.width - 160);
                int py = 50 + var180 * 21;
-               AircraftLoadoutScreen.Quote quote = this.presetQuote(var186);
+               AircraftLoadoutScreen.Quote quote = this.presetQuote(name);
                button$default(
                   this,
                   g,
-                  var186,
+                  name,
                   px,
                   py,
                   150,
@@ -3386,7 +3264,7 @@ public final class AircraftLoadoutScreen extends Screen {
                   768,
                   null
                );
-               this.hover(mx, my, px, py, 150, 20, quote, "Preset " + var186);
+               this.hover(mx, my, px, py, 150, 20, quote, "Preset " + name);
             }
 
             button$default(
@@ -3503,7 +3381,7 @@ public final class AircraftLoadoutScreen extends Screen {
             $i$f$forEach = x;
             $i$f$filterTox = 0;
 
-            for (AircraftLoadoutTab t : AircraftLoadoutTab.Companion.present(allOptions)) {
+            for (AircraftLoadoutTab t : (List<AircraftLoadoutTab>)(List)AircraftLoadoutTab.Companion.present(allOptions)) {
                int tw = super.font.width(t.getLabel()) + 10;
                if ($i$f$forEach + tw > x + pw && $i$f$forEach > x) {
                   $i$f$filterTox++;
@@ -3557,7 +3435,6 @@ public final class AircraftLoadoutScreen extends Screen {
             List options = (List)destination$iv$ivxxx;
             this.page = RangesKt.coerceIn(this.page, 0, RangesKt.coerceAtLeast(options.size() - 1, 0) / perPage);
             int panelH = rows * 18 + gridTopOffset + footerHeight;
-            $this$filter$iv = y + panelH;
             Collection var256 = this.uiPanelBounds;
             int[] subTop = new int[]{x, tabTop, pw, y + panelH - tabTop};
             var256.add(subTop);
@@ -3712,7 +3589,7 @@ public final class AircraftLoadoutScreen extends Screen {
                String ammo = this.ammoOf(var293.getId());
                AircraftLoadoutScreen.Quote quote = this.quote(choices, counts);
                var332 = var293.getCapacity();
-               int rounds = AircraftLoadoutCost.rounds(var332 != null ? var332 : 1, mount.getPositions().size(), count);
+               int rounds = AircraftLoadoutCost.rounds(var332 != null ? ((Number)var332).intValue() : 1, mount.getPositions().size(), count);
                this.inventorySlot(g, ix, iy, Intrinsics.areEqual(this.state.getSelections().get(mount.getId()), var293.getId()));
                Item item = this.resolveItem(AircraftLoadoutHotbar.INSTANCE.resolveIconItem(var293));
                g.renderItem(new ItemStack((ItemLike)item), ix + 1, iy + 1);
@@ -3872,8 +3749,7 @@ public final class AircraftLoadoutScreen extends Screen {
                      .getReason()
                   : null;
                if (emptyNext != null) {
-                  Object var363 = null;
-                  var363 = emptyNext.getChoices();
+                  var363 = ((AircraftLoadoutZonePlanner.StationProposal)emptyNext).getChoices();
                   if (var363 != null) {
                      break label949;
                   }
@@ -3885,7 +3761,7 @@ public final class AircraftLoadoutScreen extends Screen {
             Map var369;
             label944: {
                if (emptyNext != null) {
-                  var369 = emptyNext.getCounts();
+                  var369 = ((AircraftLoadoutZonePlanner.StationProposal)emptyNext).getCounts();
                   if (var369 != null) {
                      break label944;
                   }
@@ -3894,7 +3770,7 @@ public final class AircraftLoadoutScreen extends Screen {
                var369 = MapsKt.minus(this.state.getCounts(), mount.getId());
             }
 
-            AircraftLoadoutScreen.Quote emptyQuote = this.quote(var363, var369);
+            AircraftLoadoutScreen.Quote emptyQuote = this.quote((Map<String, String>)var363, var369);
             var $this$any$iv = mount.getAllowed();
             int $i$f$any = 0;
             boolean var346;
@@ -3929,7 +3805,7 @@ public final class AircraftLoadoutScreen extends Screen {
                this.editable()
                   && !turret
                   && emptyNext != null
-                  && this.state.loadoutErrors(emptyNext.getChoices(), emptyNext.getCounts()).isEmpty()
+                  && this.state.loadoutErrors(((AircraftLoadoutZonePlanner.StationProposal)emptyNext).getChoices(), ((AircraftLoadoutZonePlanner.StationProposal)emptyNext).getCounts()).isEmpty()
                   && emptyQuote.getAffordable(),
                0,
                controlHeight,
@@ -3949,7 +3825,7 @@ public final class AircraftLoadoutScreen extends Screen {
                      var364 = CollectionsKt.emptyList();
                   }
 
-                  this.hovered = CollectionsKt.plus(var364, this.companionLines(mount, ((StationProposal)emptyNext)));
+                  this.hovered = CollectionsKt.plus(var364, this.companionLines(mount, ((AircraftLoadoutZonePlanner.StationProposal)emptyNext)));
                } else if (emptyRefusal != null) {
                   List var365 = this.hovered;
                   if (this.hovered == null) {
@@ -4018,8 +3894,8 @@ public final class AircraftLoadoutScreen extends Screen {
                label912: {
                   store = this.state.getStores().get(this.state.getSelections().get(mount.getId()));
                   var332 = this.state.getCounts().get(mount.getId());
-                  $i$f$any = var332 != null ? var332 : 1;
-                  maxCopies = ((AircraftStoreView)store) != null ? this.state.maxCopies(mount, store) : 1;
+                  $i$f$any = var332 != null ? ((Number)var332).intValue() : 1;
+                  maxCopies = store != null ? this.state.maxCopies(mount, (AircraftStoreView)store) : 1;
                   if (this.activeBayDrag != null) {
                      AircraftLoadoutScreen.ActiveBayDrag var306 = this.activeBayDrag;
                      int $i$a$_takeIf_AircraftLoadoutScreen$render$12$displayCopies$1 = 0;
@@ -4039,7 +3915,7 @@ public final class AircraftLoadoutScreen extends Screen {
                   displayCopies = ((Number)var349).intValue();
                   countY = $i$f$filterToxx + controlHeight + controlGap;
                   if (store != null) {
-                     var332 = store.getCapacity();
+                     var332 = ((AircraftStoreView)store).getCapacity();
                      if (var332 != null) {
                         var351 = ((Number)var332).intValue();
                         break label906;
@@ -4059,8 +3935,8 @@ public final class AircraftLoadoutScreen extends Screen {
                AircraftLoadoutScreen.Quote more = store != null && $i$f$any < maxCopies
                   ? this.quote(this.state.getSelections(), MapsKt.plus(this.state.getCounts(), TuplesKt.to(mount.getId(), $i$f$any + 1)))
                   : null;
-               String lessRefusal = ((AircraftStoreView)store) != null ? this.bayCountRefusal(mount, store, $i$f$any - 1) : "Select a store for " + mount.getName() + " first";
-               String moreRefusal = ((AircraftStoreView)store) != null ? this.bayCountRefusal(mount, store, $i$f$any + 1) : "Select a store for " + mount.getName() + " first";
+               String lessRefusal = store != null ? this.bayCountRefusal(mount, (AircraftStoreView)store, $i$f$any - 1) : "Select a store for " + mount.getName() + " first";
+               String moreRefusal = store != null ? this.bayCountRefusal(mount, (AircraftStoreView)store, $i$f$any + 1) : "Select a store for " + mount.getName() + " first";
                button$default(
                   this,
                   g,
@@ -5898,4 +5774,123 @@ public final class AircraftLoadoutScreen extends Screen {
          $EnumSwitchMapping$0 = var0;
       }
    }
+
+   private static final class SubPlace {
+            private final AircraftTargetingSubTab st;
+            private final int x;
+            private final int row;
+            private final int w;
+
+            public SubPlace(AircraftTargetingSubTab st, int x, int row, int w) {
+               super();
+               Intrinsics.checkNotNullParameter(st, "st");
+               this.st = st;
+               this.x = x;
+               this.row = row;
+               this.w = w;
+            }
+
+            public final AircraftTargetingSubTab getSt() {
+               return this.st;
+            }
+
+            public final int getX() {
+               return this.x;
+            }
+
+            public final int getRow() {
+               return this.row;
+            }
+
+            public final int getW() {
+               return this.w;
+            }
+
+            public final AircraftTargetingSubTab component1() {
+               return this.st;
+            }
+
+            public final int component2() {
+               return this.x;
+            }
+
+            public final int component3() {
+               return this.row;
+            }
+
+            public final int component4() {
+               return this.w;
+            }
+
+            public final SubPlace copy(AircraftTargetingSubTab st, int x, int row, int w) {
+               Intrinsics.checkNotNullParameter(st, "st");
+               return new SubPlace(st, x, row, w);
+            }
+
+            // $VF: synthetic method
+            public static SubPlace copy$default(SubPlace var0, AircraftTargetingSubTab var1, int var2, int var3, int var4, int var5, Object var6) {
+               if ((var5 & 1) != 0) {
+                  var1 = var0.st;
+               }
+
+               if ((var5 & 2) != 0) {
+                  var2 = var0.x;
+               }
+
+               if ((var5 & 4) != 0) {
+                  var3 = var0.row;
+               }
+
+               if ((var5 & 8) != 0) {
+                  var4 = var0.w;
+               }
+
+               return var0.copy(var1, var2, var3, var4);
+            }
+
+            @Override
+            public String toString() {
+               return "SubPlace(st=" + this.st + ", x=" + this.x + ", row=" + this.row + ", w=" + this.w + ")";
+            }
+
+            @Override
+            public int hashCode() {
+               int result = this.st.hashCode();
+               result = result * 31 + Integer.hashCode(this.x);
+               result = result * 31 + Integer.hashCode(this.row);
+               return result * 31 + Integer.hashCode(this.w);
+            }
+
+            @Override
+            public boolean equals(Object other) {
+               if (this == other) {
+                  return true;
+               } else if (!(other instanceof SubPlace var2)) {
+                  return false;
+               } else if (this.st != var2.st) {
+                  return false;
+               } else if (this.x != var2.x) {
+                  return false;
+               } else {
+                  return this.row != var2.row ? false : this.w == var2.w;
+               }
+            }
+         }
+
+
+   private static final class TabPlace {
+            private final AircraftLoadoutTab tab;
+            private final int x;
+            private final int row;
+            private final int w;
+
+            public TabPlace(AircraftLoadoutTab tab, int x, int row, int w) {
+               super();
+               Intrinsics.checkNotNullParameter(tab, "tab");
+               this.tab = tab;
+               this.x = x;
+               this.row = row;
+               this.w = w;
+            }
+
 }

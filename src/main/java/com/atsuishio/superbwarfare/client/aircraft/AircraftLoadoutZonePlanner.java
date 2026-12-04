@@ -367,7 +367,7 @@ public final class AircraftLoadoutZonePlanner {
                int $i$a$_let_AircraftLoadoutZonePlanner$bayCountRefusalReason$1 = 0;
                return var8;
             } else {
-               var8 = (String)affordabilityError.invoke(state.getSelections(), counts);
+               var8 = (String)((Function2)affordabilityError).invoke(state.getSelections(), counts);
                if (var8 != null) {
                   int $i$a$_let_AircraftLoadoutZonePlanner$bayCountRefusalReason$2 = 0;
                   return var8;
@@ -584,7 +584,7 @@ public final class AircraftLoadoutZonePlanner {
    ) {
       if ((var6 & 16) != 0) {
          var5 = (Function3)(
-            ((p0, p1, p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, ((String)p1), p2))
+            ((p0, p1, p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, (String)p1, (String)p2))
          );
       }
 
@@ -625,7 +625,7 @@ public final class AircraftLoadoutZonePlanner {
    ) {
       if ((var4 & 4) != 0) {
          var3 = (Function3)(
-            ((p0, p1, p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, ((String)p1), p2))
+            ((p0, p1, p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, (String)p1, (String)p2))
          );
       }
 
@@ -696,16 +696,15 @@ public final class AircraftLoadoutZonePlanner {
 
       int currentTotal = var62;
       Iterable var63 = currentlyHoldingx;
-      destination$iv$iv = new LinkedHashSet();
+      LinkedHashSet _curAffSet = new LinkedHashSet();
       $i$f$filterTo = 0;
 
       for (Object item$iv : var63) {
          AircraftMountView var83 = (AircraftMountView)item$iv;
-         int $i$a$_mapTo_AircraftLoadoutZonePlanner$buildSliderOption$currentAffected$1 = 0;
-         destination$iv$iv.add(var83.getId());
+         _curAffSet.add(var83.getId());
       }
 
-      LinkedHashSet currentAffected = (LinkedHashSet)destination$iv$iv;
+      LinkedHashSet currentAffected = _curAffSet;
       Map $this$filter$ivx = state.getSelections();
       $i$f$filterTo = 0;
       Map destination$iv$ivx = new LinkedHashMap();
@@ -794,7 +793,7 @@ public final class AircraftLoadoutZonePlanner {
                Object element$iv = copyLadder.next();
                AircraftMountView m = (AircraftMountView)element$iv;
                int $i$a$_any_AircraftLoadoutZonePlanner$buildSliderOption$occupiedByOther$1 = 0;
-               String chosen = (String)var95.get(m.getId());
+               String chosen = (String)((Map)var95).get(m.getId());
                if (chosen != null && !Intrinsics.areEqual(chosen, store.getId()) && !isTurret) {
                   var162 = true;
                   break;
@@ -893,8 +892,8 @@ public final class AircraftLoadoutZonePlanner {
                      for (Object $i$f$mapToxx : affected) {
                         AircraftMountView destination$iv$ivxx = (AircraftMountView)$i$f$mapToxx;
                         int $i$a$_sumOfInt_AircraftLoadoutZonePlanner$buildSliderOption$total$1 = 0;
-                        int var160 = Intrinsics.areEqual(unitLastValidChoices.get(destination$iv$ivxx.getId()), store.getId())
-                           ? INSTANCE.mountMunitionCount(state, destination$iv$ivxx, store, (Integer)unitLastValidCounts.get(destination$iv$ivxx.getId()))
+                        int var160 = Intrinsics.areEqual(((Map)unitLastValidChoices).get(destination$iv$ivxx.getId()), store.getId())
+                           ? INSTANCE.mountMunitionCount(state, destination$iv$ivxx, store, (Integer)((Map)unitLastValidCounts).get(destination$iv$ivxx.getId()))
                            : 0;
                         $this$mapTo$iv += var160;
                      }
@@ -907,7 +906,7 @@ public final class AircraftLoadoutZonePlanner {
                      for (Object element$iv$ivxx : $this$filter$ivxx) {
                         AircraftMountView it = (AircraftMountView)element$iv$ivxx;
                         int $i$a$_filter_AircraftLoadoutZonePlanner$buildSliderOption$affected$1 = 0;
-                        if (Intrinsics.areEqual(unitLastValidChoices.get(it.getId()), store.getId())) {
+                        if (Intrinsics.areEqual(((Map)unitLastValidChoices).get(it.getId()), store.getId())) {
                            destination$iv$ivxx.add(element$iv$ivxx);
                         }
                      }
@@ -923,7 +922,7 @@ public final class AircraftLoadoutZonePlanner {
                      }
 
                      LinkedHashSet affectedx = (LinkedHashSet)destination$ivx;
-                     AircraftLoadoutZonePlanner.SliderStep var167 = stepsByTotal.putIfAbsent(
+                     AircraftLoadoutZonePlanner.SliderStep var167 = (AircraftLoadoutZonePlanner.SliderStep)stepsByTotal.putIfAbsent(
                         $this$mapTo$iv,
                         new AircraftLoadoutZonePlanner.SliderStep(
                            $this$mapTo$iv, (Map<String, String>)unitLastValidChoices, (Map<String, Integer>)unitLastValidCounts, affectedx
@@ -956,7 +955,7 @@ public final class AircraftLoadoutZonePlanner {
       Intrinsics.checkNotNullExpressionValue(var168, "<get-values>(...)");
       Iterable $this$sortedBy$iv = var168;
       int $i$f$sortedBy = 0;
-      List orderedSteps = CollectionsKt.sortedWith($this$sortedBy$iv, new AircraftLoadoutZonePlanner$buildSliderOption$$inlined$sortedBy$1());
+      List orderedSteps = CollectionsKt.sortedWith($this$sortedBy$iv, (Comparator<AircraftLoadoutZonePlanner.SliderStep>)(_a, _b) -> kotlin.comparisons.ComparisonsKt.compareValues(_a.getTotal(), _b.getTotal()));
       int $i$f$indexOfFirst = 0;
       int index$iv = 0;
       Iterator var127 = orderedSteps.iterator();
@@ -1035,7 +1034,7 @@ public final class AircraftLoadoutZonePlanner {
    ) {
       if ((var6 & 16) != 0) {
          var5 = (Function3)(
-            ((p0, p1, p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, ((String)p1), p2))
+            ((p0, p1, p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, (String)p1, (String)p2))
          );
       }
 
@@ -1091,7 +1090,7 @@ public final class AircraftLoadoutZonePlanner {
          return AircraftLoadoutZonePlanner.ClearZoneResult.AlreadyEmpty.INSTANCE;
       } else {
          $this$filter$iv = null;
-         Object var41 = state.getSelections();
+         Map<String, String> var41 = state.getSelections();
 
          for (AircraftMountView mountx : (java.util.List<AircraftMountView>)(clearablex)) {
             if (var41.containsKey(mountx.getId())) {
@@ -1191,7 +1190,7 @@ public final class AircraftLoadoutZonePlanner {
    ) {
       if ((var4 & 4) != 0) {
          var3 = (Function3)(
-            ((p0, p1, p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, ((String)p1), p2))
+            ((p0, p1, p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, (String)p1, (String)p2))
          );
       }
 
@@ -1230,16 +1229,15 @@ public final class AircraftLoadoutZonePlanner {
             }
          }
 
+         String _mountName;
          label55: {
-            var22 = var22;
             if (var22 != null) {
-               var22 = var22.getName();
-               if (var22 != null) {
+               _mountName = ((AircraftMountView)var22).getName();
+               if (_mountName != null) {
                   break label55;
                }
             }
-
-            var22 = mountId;
+            _mountName = mountId;
          }
 
          label50: {
@@ -1414,31 +1412,31 @@ public final class AircraftLoadoutZonePlanner {
          }
       }
 
-      Comparator base = new AircraftLoadoutZonePlanner$buildLoadUnits$$inlined$compareByDescending$1();
-      int $i$a$_let_AircraftLoadoutZonePlanner$buildLoadUnits$comparator$2 = 0;
-      Comparator var81;
+      Comparator<AircraftLoadoutZonePlanner.LoadUnit> base = (_a, _b) -> kotlin.comparisons.ComparisonsKt.compareValues(_b.getPriorityWasLoaded(), _a.getPriorityWasLoaded());
+      Comparator<AircraftLoadoutZonePlanner.LoadUnit> comparator;
       if (zone == AircraftLoadoutZonePlanner.LoadoutZone.BOMB_BAY) {
-         Comparator var40 = new AircraftLoadoutZonePlanner$buildLoadUnits$lambda$52$$inlined$thenByDescending$1(base);
-         var40 = new AircraftLoadoutZonePlanner$buildLoadUnits$lambda$52$$inlined$thenBy$1(var40);
-         var81 = new AircraftLoadoutZonePlanner$buildLoadUnits$lambda$52$$inlined$thenBy$2(var40);
+         comparator = base
+            .thenComparing((_a, _b) -> kotlin.comparisons.ComparisonsKt.compareValues(_b.getZCoord(), _a.getZCoord()))
+            .thenComparing((_a, _b) -> kotlin.comparisons.ComparisonsKt.compareValues(_a.getRadialX(), _b.getRadialX()))
+            .thenComparing((_a, _b) -> kotlin.comparisons.ComparisonsKt.compareValues(_a.getIdKey(), _b.getIdKey()));
       } else if (outboardFirst) {
-         Comparator var42 = new AircraftLoadoutZonePlanner$buildLoadUnits$lambda$52$$inlined$thenByDescending$2(base);
-         var42 = new AircraftLoadoutZonePlanner$buildLoadUnits$lambda$52$$inlined$thenByDescending$3(var42);
-         var81 = new AircraftLoadoutZonePlanner$buildLoadUnits$lambda$52$$inlined$thenBy$3(var42);
+         comparator = base
+            .thenComparing((_a, _b) -> kotlin.comparisons.ComparisonsKt.compareValues(_b.getRadialX(), _a.getRadialX()))
+            .thenComparing((_a, _b) -> kotlin.comparisons.ComparisonsKt.compareValues(_b.getZCoord(), _a.getZCoord()))
+            .thenComparing((_a, _b) -> kotlin.comparisons.ComparisonsKt.compareValues(_a.getIdKey(), _b.getIdKey()));
       } else {
-         Comparator var44 = new AircraftLoadoutZonePlanner$buildLoadUnits$lambda$52$$inlined$thenBy$4(base);
-         var44 = new AircraftLoadoutZonePlanner$buildLoadUnits$lambda$52$$inlined$thenByDescending$4(var44);
-         var81 = new AircraftLoadoutZonePlanner$buildLoadUnits$lambda$52$$inlined$thenBy$5(var44);
+         comparator = base
+            .thenComparing((_a, _b) -> kotlin.comparisons.ComparisonsKt.compareValues(_a.getRadialX(), _b.getRadialX()))
+            .thenComparing((_a, _b) -> kotlin.comparisons.ComparisonsKt.compareValues(_b.getZCoord(), _a.getZCoord()))
+            .thenComparing((_a, _b) -> kotlin.comparisons.ComparisonsKt.compareValues(_a.getIdKey(), _b.getIdKey()));
       }
-
-      Comparator comparator = var81;
       return CollectionsKt.sortedWith(units, comparator);
    }
 
    private final AircraftLoadoutZonePlanner.PlanOutcome clearMountsIfSafe(
       AircraftArmamentSnapshot state,
       List<String> mountIds,
-      Map<String, String> var3,
+      Map<String, String> protectedVal,
       Function3<? super Map<String, String>, ? super String, ? super String, ? extends Map<String, String>> planChange
    ) {
       Map choices = state.getSelections();
@@ -1488,7 +1486,7 @@ public final class AircraftLoadoutZonePlanner {
       List<? extends AircraftMountView> mounts,
       AircraftStoreView store,
       int copies,
-      Map<String, String> var7,
+      Map<String, String> protectedVal,
       boolean isTurret,
       Function3<? super Map<String, String>, ? super String, ? super String, ? extends Map<String, String>> planChange
    ) {
@@ -1522,7 +1520,7 @@ public final class AircraftLoadoutZonePlanner {
                continue;
             }
 
-            var10000 = (Integer)element$iv;
+            var10000 = (AircraftMountView)element$iv;
             break;
          }
 
@@ -1654,7 +1652,7 @@ public final class AircraftLoadoutZonePlanner {
       }
    }
 
-   private final String protectedConflictReason(AircraftArmamentSnapshot state, Map<String, String> var2, Map<String, String> proposed) {
+   private final String protectedConflictReason(AircraftArmamentSnapshot state, Map<String, String> protectedVal, Map<String, String> proposed) {
       for (Entry var5 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)protectedVal.entrySet()) {
          String id = (String)var5.getKey();
          String expectedStoreId = (String)var5.getValue();
@@ -1685,7 +1683,7 @@ public final class AircraftLoadoutZonePlanner {
             label29: {
                var10000 = var10000;
                if (var10000 != null) {
-                  var10000 = var10000.getName();
+                  var10000 = ((AircraftMountView)var10000).getName();
                   if (var10000 != null) {
                      break label29;
                   }
