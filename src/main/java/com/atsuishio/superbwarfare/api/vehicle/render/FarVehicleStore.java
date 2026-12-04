@@ -138,12 +138,12 @@ public final class FarVehicleStore {
             try {
                FarVehicleStore $this$accept_u24lambda_u242 = var45;
                int $i$a$_runCatching_FarVehicleStore$accept$2 = 0;
-               var49 = Result.constructor-impl(UUID.fromString(sessionId).toString());
+               var49 = ((Object)(UUID.fromString(sessionId).toString()));
             } catch (Throwable var44) {
-               var49 = Result.constructor-impl(ResultKt.createFailure(var44));
+               var49 = ((Object)(ResultKt.createFailure(var44)));
             }
 
-            if (!Intrinsics.areEqual(Result.isFailure-impl(var49) ? null : var49, sessionId)) {
+            if (!Intrinsics.areEqual(((var49) instanceof kotlin.Result.Failure) ? null : var49, sessionId)) {
                return false;
             }
 

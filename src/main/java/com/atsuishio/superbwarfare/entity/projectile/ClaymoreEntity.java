@@ -317,13 +317,13 @@ public class ClaymoreEntity extends Entity implements OwnableEntity {
          Level var10000 = this.level();
          Intrinsics.checkNotNullExpressionValue(var10000, "level(...)");
          Entity attacker = EntityFindUtil.findEntity(var10000, (String)super.entityData.get(LAST_ATTACKER_UUID));
-         CustomExplosion.Builder var2 = new CustomExplosion.Builder;
+         CustomExplosion.Builder var2;
          Entity var10002 = attacker;
          if (attacker == null) {
             var10002 = this;
          }
 
-         var2./* $VF: Unable to resugar constructor */<init>(var10002);
+         var2 = new CustomExplosion.Builder(var10002);
          CustomExplosion.Builder var3 = var2.damage((float)((Number)ExplosionConfig.CLAYMORE_EXPLOSION_DAMAGE.get()).intValue() / 5)
             .radius(((Number)ExplosionConfig.CLAYMORE_EXPLOSION_RADIUS.get()).intValue());
          Vec3 var10001 = this.position();

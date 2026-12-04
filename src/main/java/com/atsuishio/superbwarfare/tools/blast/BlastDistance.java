@@ -47,12 +47,12 @@ public final class BlastDistance {
          Object var15;
          try {
             int $i$a$_runCatching_BlastDistance$toVehicle$boxes$1 = 0;
-            var15 = Result.constructor-impl(vehicle.getOBBs());
+            var15 = ((Object)(vehicle.getOBBs()));
          } catch (Throwable var10) {
-            var15 = Result.constructor-impl(ResultKt.createFailure(var10));
+            var15 = ((Object)(ResultKt.createFailure(var10)));
          }
 
-         List var10000 = (List)(Result.isFailure-impl(var15) ? null : var15);
+         List var10000 = (List)(((var15) instanceof kotlin.Result.Failure) ? null : var15);
          if (var10000 == null) {
             return bestx;
          } else {

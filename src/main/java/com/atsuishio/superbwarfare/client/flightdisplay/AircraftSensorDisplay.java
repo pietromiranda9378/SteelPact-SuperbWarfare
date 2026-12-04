@@ -236,12 +236,12 @@ public final class AircraftSensorDisplay {
                UUID var10004 = UUID.fromString(feed.get("MunitionUUID").getAsString());
                Intrinsics.checkNotNullExpressionValue(var10004, "fromString(...)");
                AircraftSensorDisplay.Telemetry next = new AircraftSensorDisplay.Telemetry(sequence, tick, var10004, origin, point, velocity);
-               $this$receive_u24lambda_u244 = (AircraftSensorDisplay)Result.constructor-impl(feeds.accept(sequence, tick, next, System.nanoTime()));
+               $this$receive_u24lambda_u244 = (AircraftSensorDisplay)((Object)(feeds.accept(sequence, tick, next, System.nanoTime())));
             } catch (Throwable var16) {
-               $this$receive_u24lambda_u244 = (AircraftSensorDisplay)Result.constructor-impl(ResultKt.createFailure(var16));
+               $this$receive_u24lambda_u244 = (AircraftSensorDisplay)((Object)(ResultKt.createFailure(var16)));
             }
 
-            Throwable var26 = Result.exceptionOrNull-impl($this$receive_u24lambda_u244);
+            Throwable var26 = (($this$receive_u24lambda_u244) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$receive_u24lambda_u244)).exception : null);
             if (var26 != null) {
                $this$receive_u24lambda_u244 = var26;
                int $i$a$_onFailure_AircraftSensorDisplay$receive$2 = 0;

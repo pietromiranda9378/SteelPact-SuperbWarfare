@@ -114,12 +114,12 @@ public final class FireLoopClipLength {
             var39 = Double.NaN;
          }
 
-         $this$measure_u24lambda_u244 = (FireLoopClipLength)Result.constructor-impl(var39);
+         $this$measure_u24lambda_u244 = (FireLoopClipLength)((Object)(var39));
       } catch (Throwable var33) {
-         $this$measure_u24lambda_u244 = (FireLoopClipLength)Result.constructor-impl(ResultKt.createFailure(var33));
+         $this$measure_u24lambda_u244 = (FireLoopClipLength)((Object)(ResultKt.createFailure(var33)));
       }
 
-      Throwable var41 = Result.exceptionOrNull-impl($this$measure_u24lambda_u244);
+      Throwable var41 = (($this$measure_u24lambda_u244) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$measure_u24lambda_u244)).exception : null);
       if (var41 == null) {
          var41 = $this$measure_u24lambda_u244;
       } else {

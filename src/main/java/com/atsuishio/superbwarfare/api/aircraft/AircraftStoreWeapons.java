@@ -60,13 +60,13 @@ public final class AircraftStoreWeapons {
          $this$withReleaseRate_u24lambda_u241_u24lambda_u240.setMagazine(Math.max(1, capacity));
          $this$withReleaseRate_u24lambda_u241_u24lambda_u240.setEmptyReloadTime(0);
          $this$withReleaseRate_u24lambda_u241_u24lambda_u240.setNormalReloadTime(0);
-         $this$withReleaseRate_u24lambda_u241 = (AircraftStoreWeapons)Result.constructor-impl((DefaultGunData)var7);
+         $this$withReleaseRate_u24lambda_u241 = (AircraftStoreWeapons)((Object)((DefaultGunData)var7));
       } catch (Throwable var10) {
-         $this$withReleaseRate_u24lambda_u241 = (AircraftStoreWeapons)Result.constructor-impl(ResultKt.createFailure(var10));
+         $this$withReleaseRate_u24lambda_u241 = (AircraftStoreWeapons)((Object)(ResultKt.createFailure(var10)));
       }
 
       Object var10000;
-      if (Result.exceptionOrNull-impl($this$withReleaseRate_u24lambda_u241) == null) {
+      if ((($this$withReleaseRate_u24lambda_u241) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$withReleaseRate_u24lambda_u241)).exception : null) == null) {
          var10000 = $this$withReleaseRate_u24lambda_u241;
       } else {
          int $i$a$_getOrElse_AircraftStoreWeapons$withReleaseRate$2 = 0;
@@ -133,10 +133,10 @@ public final class AircraftStoreWeapons {
    @NotNull
    public final List<String> ids(@NotNull VehicleEntity vehicle, int seat, @NotNull List<String> var3) {
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
-      Intrinsics.checkNotNullParameter(native, "native");
+      Intrinsics.checkNotNullParameter(nativeVal, "nativeVal");
       JsonObject var10000 = AircraftArmamentManager.definition(vehicle);
       if (var10000 == null) {
-         return native;
+         return nativeVal;
       } else {
          JsonObject definition = var10000;
          List var17;
@@ -158,8 +158,8 @@ public final class AircraftStoreWeapons {
          }
 
          List stores = var17;
-         List pods = AircraftArmamentManager.INSTANCE.gunPodAliases$superbwarfare(vehicle, seat, native);
-         return CollectionsKt.plus(CollectionsKt.plus(native, stores), pods);
+         List pods = AircraftArmamentManager.INSTANCE.gunPodAliases$superbwarfare(vehicle, seat, nativeVal);
+         return CollectionsKt.plus(CollectionsKt.plus(nativeVal, stores), pods);
       }
    }
 

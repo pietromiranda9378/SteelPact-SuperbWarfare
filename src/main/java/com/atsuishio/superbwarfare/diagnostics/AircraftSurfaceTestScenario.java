@@ -985,7 +985,7 @@ public final class AircraftSurfaceTestScenario {
                throw new IllegalStateException(("No muzzle frame for weapon " + name).toString());
             } else {
                VehicleMuzzleFrame frame = var49;
-               ShootParameters var53 = new ShootParameters;
+               ShootParameters var53;
                VehicleEntity var54 = this.weapon;
                if (this.weapon == null) {
                   Intrinsics.throwUninitializedPropertyAccessException("weapon");
@@ -997,7 +997,7 @@ public final class AircraftSurfaceTestScenario {
                ServerLevel var10005 = this.level;
                Intrinsics.checkNotNullExpressionValue(this.level, "level");
                Intrinsics.checkNotNull(direction);
-               var53./* $VF: Unable to resugar constructor */<init>(
+               var53 = new ShootParameters(
                   var55,
                   var56,
                   var10005,
@@ -1338,7 +1338,7 @@ public final class AircraftSurfaceTestScenario {
                   Entity var10001 = (Entity)this.player;
                   ServerLevel var10002 = this.level;
                   GunData var10003 = this.toolData;
-                  EntityResult var31 = new EntityResult;
+                  EntityResult var31;
                   VehicleEntity var10006 = this.target;
                   if (this.target == null) {
                      Intrinsics.throwUninitializedPropertyAccessException("target");
@@ -1354,7 +1354,7 @@ public final class AircraftSurfaceTestScenario {
 
                   Vec3 var34 = var10007.position();
                   Intrinsics.checkNotNullExpressionValue(var34, "position(...)");
-                  var31./* $VF: Unable to resugar constructor */<init>(var32, var34, false, false, null, 16, null);
+                  var31 = new EntityResult(var32, var34, false, false, null, 16, null);
                   Vec3 var10005 = this.player.position();
                   var10006 = this.target;
                   if (this.target == null) {

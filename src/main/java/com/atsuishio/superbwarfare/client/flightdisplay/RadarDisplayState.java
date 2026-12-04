@@ -501,15 +501,15 @@ public final class RadarDisplayState {
             $this$sample_u24lambda_u240 = hasRadarDef;
             int $i$a$_runCatching_RadarDisplayState$Companion$sample$radar$1 = 0;
             JsonObject var10000 = AircraftArmamentManager.definition(vehicle);
-            $this$sample_u24lambda_u240 = (RadarDisplayState.Companion)Result.constructor-impl(var10000 != null ? var10000.getAsJsonObject("Radar") : null);
+            $this$sample_u24lambda_u240 = (RadarDisplayState.Companion)((Object)(var10000 != null ? var10000.getAsJsonObject("Radar") : null));
          } catch (Throwable var83) {
-            $this$sample_u24lambda_u240 = (RadarDisplayState.Companion)Result.constructor-impl(ResultKt.createFailure(var83));
+            $this$sample_u24lambda_u240 = (RadarDisplayState.Companion)((Object)(ResultKt.createFailure(var83)));
          }
 
          JsonObject radar;
          boolean var137;
          label427: {
-            radar = (JsonObject)(Result.isFailure-impl($this$sample_u24lambda_u240) ? null : $this$sample_u24lambda_u240);
+            radar = (JsonObject)((($this$sample_u24lambda_u240) instanceof kotlin.Result.Failure) ? null : $this$sample_u24lambda_u240);
             if (radar != null) {
                JsonElement var136 = radar.get("Enabled");
                if (var136 != null) {
@@ -528,14 +528,14 @@ public final class RadarDisplayState {
          try {
             $this$sample_u24lambda_u241 = var87;
             int $i$a$_runCatching_RadarDisplayState$Companion$sample$radarOffFlag$1 = 0;
-            $this$sample_u24lambda_u241 = (RadarDisplayState.Companion)Result.constructor-impl(vehicle.getPersistentData().getBoolean("FfaRadarOff"));
+            $this$sample_u24lambda_u241 = (RadarDisplayState.Companion)((Object)(vehicle.getPersistentData().getBoolean("FfaRadarOff")));
          } catch (Throwable var82) {
-            $this$sample_u24lambda_u241 = (RadarDisplayState.Companion)Result.constructor-impl(ResultKt.createFailure(var82));
+            $this$sample_u24lambda_u241 = (RadarDisplayState.Companion)((Object)(ResultKt.createFailure(var82)));
          }
 
          label416: {
             Boolean var91 = false;
-            boolean radarOffFlag = (Boolean)(Result.isFailure-impl($this$sample_u24lambda_u241) ? var91 : $this$sample_u24lambda_u241);
+            boolean radarOffFlag = (Boolean)((($this$sample_u24lambda_u241) instanceof kotlin.Result.Failure) ? var91 : $this$sample_u24lambda_u241);
             status = this.resolveStatus(hasRadarDefx, vehicle.isRadarEmitting(), radarOffFlag);
             if (radar != null) {
                JsonElement var138 = radar.get("Range");

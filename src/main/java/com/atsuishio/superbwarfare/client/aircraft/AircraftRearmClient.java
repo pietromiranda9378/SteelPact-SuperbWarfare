@@ -38,12 +38,12 @@ public final class AircraftRearmClient {
          Object $this$receive_u24lambda_u240;
          try {
             int $i$a$_runCatching_AircraftRearmClient$receive$id$1 = 0;
-            $this$receive_u24lambda_u240 = Result.constructor-impl(UUID.fromString(json.get("Vehicle").getAsString()));
+            $this$receive_u24lambda_u240 = ((Object)(UUID.fromString(json.get("Vehicle").getAsString())));
          } catch (Throwable var9) {
-            $this$receive_u24lambda_u240 = Result.constructor-impl(ResultKt.createFailure(var9));
+            $this$receive_u24lambda_u240 = ((Object)(ResultKt.createFailure(var9)));
          }
 
-         UUID var11 = (UUID)(Result.isFailure-impl($this$receive_u24lambda_u240) ? null : $this$receive_u24lambda_u240);
+         UUID var11 = (UUID)((($this$receive_u24lambda_u240) instanceof kotlin.Result.Failure) ? null : $this$receive_u24lambda_u240);
          if (var11 != null) {
             UUID id = var11;
             JsonElement var12 = json.get("EntityId");
@@ -53,7 +53,7 @@ public final class AircraftRearmClient {
                JsonElement var13 = var10.isJsonPrimitive() && var10.getAsJsonPrimitive().isNumber() ? var10 : null;
                if (var13 != null) {
                   int entityId = var13.getAsInt();
-                  AircraftRearmClient.HudState var14 = new AircraftRearmClient.HudState;
+                  AircraftRearmClient.HudState var14;
                   JsonElement var10004 = rearm.get("ShowPrompt");
                   boolean var15 = var10004 != null ? var10004.getAsBoolean() : false;
                   JsonElement var10005 = rearm.get("Active");
@@ -78,7 +78,7 @@ public final class AircraftRearmClient {
                      var22 = "";
                   }
 
-                  var14./* $VF: Unable to resugar constructor */<init>(
+                  var14 = new AircraftRearmClient.HudState(
                      id, entityId, var15, var16, var17, var18, var19, var20, var21, var22, System.currentTimeMillis()
                   );
                   state = var14;

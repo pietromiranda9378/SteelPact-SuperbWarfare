@@ -167,15 +167,13 @@ public final class ProjectileFactory {
                   try {
                      $this$prepare_u24lambda_u241 = roundWeight;
                      int $i$a$_runCatching_ProjectileFactory$prepare$1 = 0;
-                     $this$prepare_u24lambda_u241 = (ProjectileFactory)Result.constructor-impl(
-                        GunData.selectedAmmoConsumer$default(parameters.data, null, 1, null).getAmmo()
-                     );
+                     $this$prepare_u24lambda_u241 = (ProjectileFactory)((Object)(GunData.selectedAmmoConsumer$default(parameters.data, null, 1, null).getAmmo()));
                   } catch (Throwable var23) {
-                     $this$prepare_u24lambda_u241 = (ProjectileFactory)Result.constructor-impl(ResultKt.createFailure(var23));
+                     $this$prepare_u24lambda_u241 = (ProjectileFactory)((Object)(ResultKt.createFailure(var23)));
                   }
 
                   var19.setPresentationId(
-                     ProjectilePresentations.forShot(var20, (String)(Result.isFailure-impl($this$prepare_u24lambda_u241) ? null : $this$prepare_u24lambda_u241))
+                     ProjectilePresentations.forShot(var20, (String)((($this$prepare_u24lambda_u241) instanceof kotlin.Result.Failure) ? null : $this$prepare_u24lambda_u241))
                   );
                }
 
@@ -216,11 +214,9 @@ public final class ProjectileFactory {
                try {
                   ProjectileFactory $this$prepare_u24lambda_u242 = var28;
                   int $i$a$_runCatching_ProjectileFactory$prepare$2 = 0;
-                  $this$prepare_u24lambda_u242 = (ProjectileFactory)Result.constructor-impl(
-                     ProjectileProfiles.assignShotTracerPolicy(entity, parameters.projectileBeltTracer)
-                  );
+                  $this$prepare_u24lambda_u242 = (ProjectileFactory)((Object)(ProjectileProfiles.assignShotTracerPolicy(entity, parameters.projectileBeltTracer)));
                } catch (Throwable var22) {
-                  Object var31 = Result.constructor-impl(ResultKt.createFailure(var22));
+                  Object var31 = ((Object)(ResultKt.createFailure(var22)));
                }
 
                ProjectileProfiles.assignShotSequence(entity, GunItemKt.currentProjectileShotSequence());

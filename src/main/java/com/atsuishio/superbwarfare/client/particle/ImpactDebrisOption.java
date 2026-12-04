@@ -57,7 +57,7 @@ public final class ImpactDebrisOption implements ParticleOptions {
       public ImpactDebrisOption fromNetwork(ParticleType<ImpactDebrisOption> type, FriendlyByteBuf buffer) {
          Intrinsics.checkNotNullParameter(type, "type");
          Intrinsics.checkNotNullParameter(buffer, "buffer");
-         ImpactDebrisOption var10000 = new ImpactDebrisOption;
+         ImpactDebrisOption var10000;
          BlockState var10002 = (BlockState)buffer.readById((IdMap)Block.BLOCK_STATE_REGISTRY);
          if (var10002 == null) {
             var10002 = Blocks.AIR.defaultBlockState();
@@ -65,7 +65,7 @@ public final class ImpactDebrisOption implements ParticleOptions {
 
          BlockState var3 = var10002;
          Intrinsics.checkNotNull(var3);
-         var10000./* $VF: Unable to resugar constructor */<init>(var3, buffer.readFloat(), buffer.readFloat(), buffer.readFloat(), buffer.readFloat());
+         var10000 = new ImpactDebrisOption(var3, buffer.readFloat(), buffer.readFloat(), buffer.readFloat(), buffer.readFloat());
          return var10000;
       }
 

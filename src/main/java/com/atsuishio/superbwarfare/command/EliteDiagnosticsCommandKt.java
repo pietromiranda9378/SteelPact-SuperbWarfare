@@ -43,12 +43,12 @@ public final class EliteDiagnosticsCommandKt {
          EliteDiagnostics var10000 = EliteDiagnostics.INSTANCE;
          MinecraftServer var10001 = ((CommandSourceStack)it.getSource()).getServer();
          Intrinsics.checkNotNullExpressionValue(var10001, "getServer(...)");
-         var2 = Result.constructor-impl(var10000.start(var10001));
+         var2 = ((Object)(var10000.start(var10001)));
       } catch (Throwable var5) {
-         var2 = Result.constructor-impl(ResultKt.createFailure(var5));
+         var2 = ((Object)(ResultKt.createFailure(var5)));
       }
 
-      Throwable var7 = Result.exceptionOrNull-impl(var2);
+      Throwable var7 = ((var2) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)(var2)).exception : null);
       if (var7 == null) {
          var7 = (Throwable)var2;
       } else {

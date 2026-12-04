@@ -172,7 +172,7 @@ public final class AircraftArmamentManager {
          Long previousSequence = sequences.get(connection);
 
          try {
-            AircraftArmamentRequestMessage var10001 = new AircraftArmamentRequestMessage;
+            AircraftArmamentRequestMessage var10001;
             UUID var10003 = vehicle.getUUID();
             Intrinsics.checkNotNullExpressionValue(var10003, "getUUID(...)");
             ResourceLocation var9 = wrongDimension ? new ResourceLocation("minecraft:the_nether") : vehicle.level().dimension().location();
@@ -188,7 +188,7 @@ public final class AircraftArmamentManager {
             long var10006 = (previousSequence != null ? previousSequence : 0L) + 1L;
             String var10008 = body.toString();
             Intrinsics.checkNotNullExpressionValue(var10008, "toString(...)");
-            var10001./* $VF: Unable to resugar constructor */<init>(var10003, var9, var10005, var10006, operation, var10008);
+            var10001 = new AircraftArmamentRequestMessage(var10003, var9, var10005, var10006, operation, var10008);
             handle(player, var10001, body);
          } finally {
             if (previousSequence == null) {
@@ -1701,7 +1701,7 @@ public final class AircraftArmamentManager {
    @NotNull
    public final List<String> gunPodAliases$superbwarfare(@NotNull VehicleEntity vehicle, int seat, @NotNull List<String> var3) {
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
-      Intrinsics.checkNotNullParameter(native, "native");
+      Intrinsics.checkNotNullParameter(nativeVal, "nativeVal");
       Iterable $this$map$iv = this.fittedGroups(vehicle);
       int $i$f$filter = 0;
       var destination$iv$iv = new ArrayList();
@@ -1710,7 +1710,7 @@ public final class AircraftArmamentManager {
       for (Object element$iv$iv : $this$map$iv) {
          AircraftWeaponGroups.Group it = (AircraftWeaponGroups.Group)element$iv$iv;
          int $i$a$_filter_AircraftArmamentManager$gunPodAliases$1 = 0;
-         if (Intrinsics.areEqual(it.getCategory(), "GUN_POD") && (seat == 0 || !it.getMembers().isEmpty() && native.containsAll(it.getMembers()))) {
+         if (Intrinsics.areEqual(it.getCategory(), "GUN_POD") && (seat == 0 || !it.getMembers().isEmpty() && nativeVal.containsAll(it.getMembers()))) {
             destination$iv$iv.add(element$iv$iv);
          }
       }
@@ -4460,13 +4460,13 @@ public final class AircraftArmamentManager {
                   Intrinsics.checkNotNullExpressionValue(var10002, "getCompound(...)");
                   CompoundTag var10003 = preset.getCompound("Counts");
                   Intrinsics.checkNotNullExpressionValue(var10003, "getCompound(...)");
-                  $this$equipDefaultPreset_u24lambda_u24168 = Result.constructor-impl(var6.adminRestore$superbwarfare(vehicle, var10002, var10003));
+                  $this$equipDefaultPreset_u24lambda_u24168 = ((Object)(var6.adminRestore$superbwarfare(vehicle, var10002, var10003)));
                } catch (Throwable var9) {
-                  $this$equipDefaultPreset_u24lambda_u24168 = Result.constructor-impl(ResultKt.createFailure(var9));
+                  $this$equipDefaultPreset_u24lambda_u24168 = ((Object)(ResultKt.createFailure(var9)));
                }
 
                Integer var11 = 0;
-               return ((Number)(Result.isFailure-impl($this$equipDefaultPreset_u24lambda_u24168) ? var11 : $this$equipDefaultPreset_u24lambda_u24168))
+               return ((Number)((($this$equipDefaultPreset_u24lambda_u24168) instanceof kotlin.Result.Failure) ? var11 : $this$equipDefaultPreset_u24lambda_u24168))
                   .intValue();
             }
          }
@@ -5553,14 +5553,14 @@ public final class AircraftArmamentManager {
             try {
                $this$updateSeeker_u24lambda_u24223 = var99;
                int $i$a$_runCatching_AircraftArmamentManager$updateSeeker$tuning$1 = 0;
-               $this$updateSeeker_u24lambda_u24223 = (AircraftArmamentManager)Result.constructor-impl(AircraftMissileLauncher.INSTANCE.guidance(storexx));
+               $this$updateSeeker_u24lambda_u24223 = (AircraftArmamentManager)((Object)(AircraftMissileLauncher.INSTANCE.guidance(storexx)));
             } catch (Throwable var36) {
-               $this$updateSeeker_u24lambda_u24223 = (AircraftArmamentManager)Result.constructor-impl(ResultKt.createFailure(var36));
+               $this$updateSeeker_u24lambda_u24223 = (AircraftArmamentManager)((Object)(ResultKt.createFailure(var36)));
             }
 
             label229: {
                tuning = (AircraftMissileLauncher.Guidance)(
-                  Result.isFailure-impl($this$updateSeeker_u24lambda_u24223) ? null : $this$updateSeeker_u24lambda_u24223
+                  (($this$updateSeeker_u24lambda_u24223) instanceof kotlin.Result.Failure) ? null : $this$updateSeeker_u24lambda_u24223
                );
                var100 = new JsonObject();
                int $i$a$_apply_AircraftArmamentManager$updateSeeker$3 = 0;
@@ -5640,12 +5640,12 @@ public final class AircraftArmamentManager {
          Object var92;
          try {
             int $i$a$_runCatching_AircraftArmamentManager$updateSeeker$4$tuning$1 = 0;
-            var92 = Result.constructor-impl(AircraftMissileLauncher.INSTANCE.guidance(storexx));
+            var92 = ((Object)(AircraftMissileLauncher.INSTANCE.guidance(storexx)));
          } catch (Throwable var35) {
-            var92 = Result.constructor-impl(ResultKt.createFailure(var35));
+            var92 = ((Object)(ResultKt.createFailure(var35)));
          }
 
-         AircraftMissileLauncher.Guidance var124 = (AircraftMissileLauncher.Guidance)(Result.isFailure-impl(var92) ? null : var92);
+         AircraftMissileLauncher.Guidance var124 = (AircraftMissileLauncher.Guidance)(((var92) instanceof kotlin.Result.Failure) ? null : var92);
          if (var124 != null) {
             AircraftMissileLauncher.Guidance tuning = var124;
             JsonObject var105 = new JsonObject();
@@ -5797,14 +5797,12 @@ public final class AircraftArmamentManager {
                try {
                   $this$helmetReport_u24lambda_u24233 = var16;
                   int $i$a$_runCatching_AircraftArmamentManager$helmetReport$direction$1 = 0;
-                  $this$helmetReport_u24lambda_u24233 = (AircraftArmamentManager)Result.constructor-impl(
-                     AircraftArmamentRegistry.INSTANCE.vector(body.get("Direction"))
-                  );
+                  $this$helmetReport_u24lambda_u24233 = (AircraftArmamentManager)((Object)(AircraftArmamentRegistry.INSTANCE.vector(body.get("Direction"))));
                } catch (Throwable var15) {
-                  $this$helmetReport_u24lambda_u24233 = (AircraftArmamentManager)Result.constructor-impl(ResultKt.createFailure(var15));
+                  $this$helmetReport_u24lambda_u24233 = (AircraftArmamentManager)((Object)(ResultKt.createFailure(var15)));
                }
 
-               Vec3 var9 = (Vec3)(Result.isFailure-impl($this$helmetReport_u24lambda_u24233) ? null : $this$helmetReport_u24lambda_u24233);
+               Vec3 var9 = (Vec3)((($this$helmetReport_u24lambda_u24233) instanceof kotlin.Result.Failure) ? null : $this$helmetReport_u24lambda_u24233);
                Vec3 var22;
                if (var9 != null) {
                   label82: {
@@ -5895,12 +5893,12 @@ public final class AircraftArmamentManager {
             $this$helmetLine_u24lambda_u24237 = local;
             int $i$a$_runCatching_AircraftArmamentManager$helmetLine$cone$1 = 0;
             AircraftMissileLauncher.Guidance var23 = AircraftMissileLauncher.INSTANCE.guidance(store);
-            $this$helmetLine_u24lambda_u24237 = (AircraftArmamentManager)Result.constructor-impl(var23 != null ? var23.getCone() : null);
+            $this$helmetLine_u24lambda_u24237 = (AircraftArmamentManager)((Object)(var23 != null ? var23.getCone() : null));
          } catch (Throwable var16) {
-            $this$helmetLine_u24lambda_u24237 = (AircraftArmamentManager)Result.constructor-impl(ResultKt.createFailure(var16));
+            $this$helmetLine_u24lambda_u24237 = (AircraftArmamentManager)((Object)(ResultKt.createFailure(var16)));
          }
 
-         var10000 = (Double)(Result.isFailure-impl($this$helmetLine_u24lambda_u24237) ? null : $this$helmetLine_u24lambda_u24237);
+         var10000 = (Double)((($this$helmetLine_u24lambda_u24237) instanceof kotlin.Result.Failure) ? null : $this$helmetLine_u24lambda_u24237);
          if (var10000 != null) {
             double cone = var10000;
             AircraftArmamentManager.Lease var25 = leases.get(player);

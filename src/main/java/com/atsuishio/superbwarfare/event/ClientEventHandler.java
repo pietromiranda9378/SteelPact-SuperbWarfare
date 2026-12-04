@@ -1760,7 +1760,7 @@ public final class ClientEventHandler {
             GunData.Companion var7 = GunData.Companion;
             Intrinsics.checkNotNull(stack);
             GunData data = GunData.Companion.from$default(var7, stack, null, 2, null);
-            ShootMessage var8 = new ShootMessage;
+            ShootMessage var8;
             UUID var9;
             if (lockedEntity != null) {
                Entity var10004 = lockedEntity;
@@ -1770,7 +1770,7 @@ public final class ClientEventHandler {
                var9 = null;
             }
 
-            var8./* $VF: Unable to resugar constructor */<init>(gunSpread, zoom, var9, null);
+            var8 = new ShootMessage(gunSpread, zoom, var9, null);
             MinecraftUtil.sendPacketToServer(var8);
             fireRecoilTime = 10.0;
             if (data.get(GunProp.RECOIL).doubleValue() != 0.0) {

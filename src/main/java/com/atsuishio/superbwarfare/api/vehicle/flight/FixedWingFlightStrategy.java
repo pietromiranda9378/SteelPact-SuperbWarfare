@@ -744,13 +744,13 @@ public class FixedWingFlightStrategy extends VehicleFlightStrategy implements Pi
          int $i$a$_takeIf_FixedWingFlightStrategy$storeLoad$load$1$1 = 0;
          boolean var22 = !Double.isInfinite(it) && !Double.isNaN(it) && it >= 0.0;
          double var23 = (var22 ? var12 : null) != null ? var22 ? var12 : null : 0.0;
-         $this$storeLoad_u24lambda_u248 = (FixedWingFlightStrategy)Result.constructor-impl(new FixedWingStoreLoad(var17, var15, var23));
+         $this$storeLoad_u24lambda_u248 = (FixedWingFlightStrategy)((Object)(new FixedWingStoreLoad(var17, var15, var23)));
       } catch (Throwable var29) {
-         $this$storeLoad_u24lambda_u248 = (FixedWingFlightStrategy)Result.constructor-impl(ResultKt.createFailure(var29));
+         $this$storeLoad_u24lambda_u248 = (FixedWingFlightStrategy)((Object)(ResultKt.createFailure(var29)));
       }
 
       FixedWingStoreLoad var33 = FixedWingStoreLoad.CLEAN;
-      FixedWingStoreLoad load = (FixedWingStoreLoad)(Result.isFailure-impl($this$storeLoad_u24lambda_u248) ? var33 : $this$storeLoad_u24lambda_u248);
+      FixedWingStoreLoad load = (FixedWingStoreLoad)((($this$storeLoad_u24lambda_u248) instanceof kotlin.Result.Failure) ? var33 : $this$storeLoad_u24lambda_u248);
       this.storeLoadCache = load;
       this.storeLoadRevision = revision;
       this.storeLoadTick = tick;

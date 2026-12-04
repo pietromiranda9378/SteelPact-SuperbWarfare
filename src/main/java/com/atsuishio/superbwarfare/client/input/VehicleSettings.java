@@ -118,13 +118,13 @@ public final class VehicleSettings {
          obsolete = var8;
       } catch (Exception var4) {
          Mod.LOGGER.error("Vehicle Settings: could not read {}; vehicle sound levels are NOT applied", this.getFile(), var4);
-         VehicleSettings.Status.ReadError var10000 = new VehicleSettings.Status.ReadError;
+         VehicleSettings.Status.ReadError var10000;
          String var10002 = var4.getMessage();
          if (var10002 == null) {
             var10002 = var4.getClass().getSimpleName();
          }
 
-         var10000./* $VF: Unable to resugar constructor */<init>("Could not read berts_vehicle_pack_vehicle_settings.json: " + var10002);
+         var10000 = new VehicleSettings.Status.ReadError("Could not read berts_vehicle_pack_vehicle_settings.json: " + var10002);
          obsolete = var10000;
       }
 

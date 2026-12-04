@@ -141,13 +141,13 @@ public final class PerfProbe {
                         CharSequence batch = StringsKt.trim(FilesKt.readText$default(file, null, 1, null)).toString();
                         Regex $this$none$iv = new Regex("\\s+");
                         byte $i$f$none = 0;
-                        $this$onClientTick_u24lambda_u240 = (PerfProbe)Result.constructor-impl($this$none$iv.split(batch, $i$f$none));
+                        $this$onClientTick_u24lambda_u240 = (PerfProbe)((Object)($this$none$iv.split(batch, $i$f$none)));
                      } catch (Throwable var16) {
-                        $this$onClientTick_u24lambda_u240 = (PerfProbe)Result.constructor-impl(ResultKt.createFailure(var16));
+                        $this$onClientTick_u24lambda_u240 = (PerfProbe)((Object)(ResultKt.createFailure(var16)));
                      }
 
                      List var21 = CollectionsKt.emptyList();
-                     List parts = (List)(Result.isFailure-impl($this$onClientTick_u24lambda_u240) ? var21 : $this$onClientTick_u24lambda_u240);
+                     List parts = (List)((($this$onClientTick_u24lambda_u240) instanceof kotlin.Result.Failure) ? var21 : $this$onClientTick_u24lambda_u240);
                      file.delete();
                      String var10000 = (String)CollectionsKt.getOrNull(parts, 0);
                      if (var10000 != null) {
@@ -499,12 +499,12 @@ public final class PerfProbe {
       try {
          PerfProbe $this$finish_u24lambda_u2416 = var45;
          count$iv = 0;
-         var53 = Result.constructor-impl(mc.levelRenderer.getEntityStatistics());
+         var53 = ((Object)(mc.levelRenderer.getEntityStatistics()));
       } catch (Throwable var30) {
-         var53 = Result.constructor-impl(ResultKt.createFailure(var30));
+         var53 = ((Object)(ResultKt.createFailure(var30)));
       }
 
-      failure[var25] = TuplesKt.to(var79, Result.isFailure-impl(var53) ? null : var53);
+      failure[var25] = TuplesKt.to(var79, ((var53) instanceof kotlin.Result.Failure) ? null : var53);
       PerfProbe var46 = this;
       String var80 = "particles";
       var25 = 22;
@@ -512,12 +512,12 @@ public final class PerfProbe {
       try {
          PerfProbe $this$finish_u24lambda_u2417 = var46;
          count$iv = 0;
-         var55 = Result.constructor-impl(mc.particleEngine.countParticles());
+         var55 = ((Object)(mc.particleEngine.countParticles()));
       } catch (Throwable var29) {
-         var55 = Result.constructor-impl(ResultKt.createFailure(var29));
+         var55 = ((Object)(ResultKt.createFailure(var29)));
       }
 
-      failure[var25] = TuplesKt.to(var80, Result.isFailure-impl(var55) ? null : var55);
+      failure[var25] = TuplesKt.to(var80, ((var55) instanceof kotlin.Result.Failure) ? null : var55);
       failure[23] = TuplesKt.to("hidden", hidden);
       failure[24] = TuplesKt.to("drawnParticlesPerFrame", ParticleProbe.INSTANCE.finish(var33.length));
       failure[25] = TuplesKt.to("window", mc.getWindow().getWidth() + "x" + mc.getWindow().getHeight());
@@ -650,17 +650,15 @@ public final class PerfProbe {
          ThreadMXBean var10000 = ManagementFactory.getThreadMXBean();
          Intrinsics.checkNotNull(var10000, "null cannot be cast to non-null type com.sun.management.ThreadMXBean");
          com.sun.management.ThreadMXBean bean = (com.sun.management.ThreadMXBean)var10000;
-         $this$allocatedBytes_u24lambda_u2424 = (PerfProbe)Result.constructor-impl(
-            bean.isThreadAllocatedMemorySupported() && bean.isThreadAllocatedMemoryEnabled()
+         $this$allocatedBytes_u24lambda_u2424 = (PerfProbe)((Object)(bean.isThreadAllocatedMemorySupported() && bean.isThreadAllocatedMemoryEnabled()
                ? bean.getThreadAllocatedBytes(Thread.currentThread().getId())
-               : -1L
-         );
+               : -1L));
       } catch (Throwable var5) {
-         $this$allocatedBytes_u24lambda_u2424 = (PerfProbe)Result.constructor-impl(ResultKt.createFailure(var5));
+         $this$allocatedBytes_u24lambda_u2424 = (PerfProbe)((Object)(ResultKt.createFailure(var5)));
       }
 
       Long var8 = -1L;
-      return ((Number)(Result.isFailure-impl($this$allocatedBytes_u24lambda_u2424) ? var8 : $this$allocatedBytes_u24lambda_u2424)).longValue();
+      return ((Number)((($this$allocatedBytes_u24lambda_u2424) instanceof kotlin.Result.Failure) ? var8 : $this$allocatedBytes_u24lambda_u2424)).longValue();
    }
 
    private final Map<String, Integer> entityTypes() {

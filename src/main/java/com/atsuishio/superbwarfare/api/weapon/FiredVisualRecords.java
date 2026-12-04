@@ -75,7 +75,7 @@ public final class FiredVisualRecords {
             }
 
             Vec3 ballisticDirection = var14;
-            FiredVisualRecord var15 = new FiredVisualRecord;
+            FiredVisualRecord var15;
             UUID var10002 = serverSessionId;
             Intrinsics.checkNotNullExpressionValue(serverSessionId, "serverSessionId");
             long var10003 = nextSequence.incrementAndGet();
@@ -94,7 +94,7 @@ public final class FiredVisualRecords {
                var10014 = ballisticDirection;
             }
 
-            var15./* $VF: Unable to resugar constructor */<init>(
+            var15 = new FiredVisualRecord(
                var10002,
                var10003,
                var10004,

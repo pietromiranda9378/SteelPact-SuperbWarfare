@@ -844,15 +844,13 @@ public class WireGuideMissileEntity extends MissileProjectile implements BasicGe
                         try {
                            $this$tick_u24lambda_u2418_u24lambda_u2417 = var104;
                            int $i$a$_runCatching_WireGuideMissileEntity$tick$10$1 = 0;
-                           $this$tick_u24lambda_u2418_u24lambda_u2417 = (WireGuideMissileEntity)Result.constructor-impl(
-                              UUID.fromString($this$tick_u24lambda_u2418_u24lambda_u2417.getTargetUUID())
-                           );
+                           $this$tick_u24lambda_u2418_u24lambda_u2417 = (WireGuideMissileEntity)((Object)(UUID.fromString($this$tick_u24lambda_u2418_u24lambda_u2417.getTargetUUID())));
                         } catch (Throwable var55) {
-                           $this$tick_u24lambda_u2418_u24lambda_u2417 = (WireGuideMissileEntity)Result.constructor-impl(ResultKt.createFailure(var55));
+                           $this$tick_u24lambda_u2418_u24lambda_u2417 = (WireGuideMissileEntity)((Object)(ResultKt.createFailure(var55)));
                         }
 
                         this.actualGuidanceTargetUUID = (UUID)(
-                           Result.isFailure-impl($this$tick_u24lambda_u2418_u24lambda_u2417) ? null : $this$tick_u24lambda_u2418_u24lambda_u2417
+                           (($this$tick_u24lambda_u2418_u24lambda_u2417) instanceof kotlin.Result.Failure) ? null : $this$tick_u24lambda_u2418_u24lambda_u2417
                         );
                      }
                   } else {
@@ -1468,13 +1466,13 @@ public class WireGuideMissileEntity extends MissileProjectile implements BasicGe
                }
             }
 
-            var37 = Result.constructor-impl(var54);
+            var37 = ((Object)(var54));
          } catch (Throwable var28) {
-            var37 = Result.constructor-impl(ResultKt.createFailure(var28));
+            var37 = ((Object)(ResultKt.createFailure(var28)));
          }
 
          var51 = this;
-         var60 = (VehicleWeaponGuidanceContext)(Result.isFailure-impl(var37) ? null : var37);
+         var60 = (VehicleWeaponGuidanceContext)(((var37) instanceof kotlin.Result.Failure) ? null : var37);
       } else {
          var60 = null;
       }

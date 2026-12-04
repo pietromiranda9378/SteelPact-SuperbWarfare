@@ -126,12 +126,12 @@ public final class AircraftCruiseLauncher {
             }
          }
 
-         $this$launch_u24lambda_u247 = (AircraftCruiseLauncher)Result.constructor-impl(launched);
+         $this$launch_u24lambda_u247 = (AircraftCruiseLauncher)((Object)(launched));
       } catch (Throwable var26) {
-         $this$launch_u24lambda_u247 = (AircraftCruiseLauncher)Result.constructor-impl(ResultKt.createFailure(var26));
+         $this$launch_u24lambda_u247 = (AircraftCruiseLauncher)((Object)(ResultKt.createFailure(var26)));
       }
 
-      Throwable var44 = Result.exceptionOrNull-impl($this$launch_u24lambda_u247);
+      Throwable var44 = (($this$launch_u24lambda_u247) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$launch_u24lambda_u247)).exception : null);
       if (var44 == null) {
          var44 = $this$launch_u24lambda_u247;
       } else {
@@ -166,13 +166,13 @@ public final class AircraftCruiseLauncher {
          int $i$a$_runCatching_AircraftCruiseLauncher$launchMethod$2$1 = 0;
          Class var10000 = Class.forName("dev.ballistics.AircraftCruiseHooks");
          Class[] var3 = new Class[]{Entity.class, Entity.class, Vec3.class, Vec3.class, BlockPos.class, CompoundTag.class};
-         $this$launchMethod_delegate_u24lambda_u241_u24lambda_u240 = Result.constructor-impl(var10000.getMethod("launch", var3));
+         $this$launchMethod_delegate_u24lambda_u241_u24lambda_u240 = ((Object)(var10000.getMethod("launch", var3)));
       } catch (Throwable var4) {
-         $this$launchMethod_delegate_u24lambda_u241_u24lambda_u240 = Result.constructor-impl(ResultKt.createFailure(var4));
+         $this$launchMethod_delegate_u24lambda_u241_u24lambda_u240 = ((Object)(ResultKt.createFailure(var4)));
       }
 
       return (Method)(
-         Result.isFailure-impl($this$launchMethod_delegate_u24lambda_u241_u24lambda_u240) ? null : $this$launchMethod_delegate_u24lambda_u241_u24lambda_u240
+         (($this$launchMethod_delegate_u24lambda_u241_u24lambda_u240) instanceof kotlin.Result.Failure) ? null : $this$launchMethod_delegate_u24lambda_u241_u24lambda_u240
       );
    }
 

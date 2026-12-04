@@ -529,12 +529,12 @@ public final class AircraftArmamentRegistry {
             throw new IllegalArgumentException(var10.toString());
          }
 
-         $this$vector_u24lambda_u2413 = (AircraftArmamentRegistry)Result.constructor-impl(v);
+         $this$vector_u24lambda_u2413 = (AircraftArmamentRegistry)((Object)(v));
       } catch (Throwable var11) {
-         $this$vector_u24lambda_u2413 = (AircraftArmamentRegistry)Result.constructor-impl(ResultKt.createFailure(var11));
+         $this$vector_u24lambda_u2413 = (AircraftArmamentRegistry)((Object)(ResultKt.createFailure(var11)));
       }
 
-      return (Vec3)(Result.isFailure-impl($this$vector_u24lambda_u2413) ? null : $this$vector_u24lambda_u2413);
+      return (Vec3)((($this$vector_u24lambda_u2413) instanceof kotlin.Result.Failure) ? null : $this$vector_u24lambda_u2413);
    }
 
    @NotNull

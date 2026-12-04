@@ -582,12 +582,12 @@ public final class RoundParityScenario {
          Class[] var21 = new Class[]{Object.class, long.class, long.class};
          var39 = type.getMethod("putLong", var21);
          Object[] var37 = new Object[]{Thread.currentThread(), seedOffset, 77722333L + tick};
-         var24 = Result.constructor-impl(var39.invoke(unsafex, var37));
+         var24 = ((Object)(var39.invoke(unsafex, var37)));
       } catch (Throwable var22) {
-         var24 = Result.constructor-impl(ResultKt.createFailure(var22));
+         var24 = ((Object)(ResultKt.createFailure(var22)));
       }
 
-      Throwable var45 = Result.exceptionOrNull-impl(var24);
+      Throwable var45 = ((var24) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)(var24)).exception : null);
       if (var45 != null) {
          Throwable var26 = var45;
          int $i$a$_onFailure_RoundParityScenario$reseed$2 = 0;

@@ -346,18 +346,16 @@ public final class WarheadFragmentPolicy {
                      WarheadFragmentPolicy.Pattern pattern = var13 == null || StringsKt.isBlank(var13)
                         ? WarheadFragmentPolicy.Pattern.ISOTROPIC
                         : WarheadFragmentPolicy.Pattern.valueOf(patternName);
-                     $this$from_u24lambda_u240 = (WarheadFragmentPolicy.Companion)Result.constructor-impl(
-                        new WarheadFragmentPolicy((int)count, j.get("Range").getAsDouble(), j.get("Damage").getAsFloat(), (int)hits, pattern)
-                     );
-                     return (WarheadFragmentPolicy)(Result.isFailure-impl($this$from_u24lambda_u240) ? null : $this$from_u24lambda_u240);
+                     $this$from_u24lambda_u240 = (WarheadFragmentPolicy.Companion)((Object)(new WarheadFragmentPolicy((int)count, j.get("Range").getAsDouble(), j.get("Damage").getAsFloat(), (int)hits, pattern)));
+                     return (WarheadFragmentPolicy)((($this$from_u24lambda_u240) instanceof kotlin.Result.Failure) ? null : $this$from_u24lambda_u240);
                   }
                }
             }
 
             return null;
          } catch (Throwable var14) {
-            Object $this$from_u24lambda_u240 = Result.constructor-impl(ResultKt.createFailure(var14));
-            return (WarheadFragmentPolicy)(Result.isFailure-impl($this$from_u24lambda_u240) ? null : $this$from_u24lambda_u240);
+            Object $this$from_u24lambda_u240 = ((Object)(ResultKt.createFailure(var14)));
+            return (WarheadFragmentPolicy)((($this$from_u24lambda_u240) instanceof kotlin.Result.Failure) ? null : $this$from_u24lambda_u240);
          }
       }
 

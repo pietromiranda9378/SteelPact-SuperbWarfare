@@ -143,9 +143,9 @@ public final class FixedWingArcade {
          Object var10008 = VehicleConfig.FLIGHT_ROLL_RATE_MULTIPLIER.get();
          Intrinsics.checkNotNullExpressionValue(var10008, "get(...)");
          set(new FixedWingArcade.Factors(var6, var7, var8, var9, var10, var11, ((Number)var10008).doubleValue()));
-         Object var5 = Result.constructor-impl(Unit.INSTANCE);
+         Object var5 = ((Object)(Unit.INSTANCE));
       } catch (Throwable var4) {
-         Object $this$sync_u24lambda_u248 = Result.constructor-impl(ResultKt.createFailure(var4));
+         Object $this$sync_u24lambda_u248 = ((Object)(ResultKt.createFailure(var4)));
       }
    }
 

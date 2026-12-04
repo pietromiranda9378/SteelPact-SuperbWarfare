@@ -407,15 +407,13 @@ public final class BlastEffects {
       try {
          $this$farRange_u24lambda_u245 = var1;
          int $i$a$_runCatching_BlastEffects$farRange$1 = 0;
-         $this$farRange_u24lambda_u245 = (BlastEffects)Result.constructor-impl(
-            FarVehicleRenderConfig.ENABLED.get() && FarTerrainClient.ready() ? FarTerrainClient.renderRadius() : 0.0F
-         );
+         $this$farRange_u24lambda_u245 = (BlastEffects)((Object)(FarVehicleRenderConfig.ENABLED.get() && FarTerrainClient.ready() ? FarTerrainClient.renderRadius() : 0.0F));
       } catch (Throwable var4) {
-         $this$farRange_u24lambda_u245 = (BlastEffects)Result.constructor-impl(ResultKt.createFailure(var4));
+         $this$farRange_u24lambda_u245 = (BlastEffects)((Object)(ResultKt.createFailure(var4)));
       }
 
       Float var7 = 0.0F;
-      return ((Number)(Result.isFailure-impl($this$farRange_u24lambda_u245) ? var7 : $this$farRange_u24lambda_u245)).floatValue();
+      return ((Number)((($this$farRange_u24lambda_u245) instanceof kotlin.Result.Failure) ? var7 : $this$farRange_u24lambda_u245)).floatValue();
    }
 
    private final void renderChunks(Minecraft mc, ClientLevel level, PoseStack poseStack, double cx, double cy, double cz, double time, float partial) {

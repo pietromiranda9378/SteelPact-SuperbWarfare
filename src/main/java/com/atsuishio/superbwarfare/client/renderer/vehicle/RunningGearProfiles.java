@@ -161,13 +161,13 @@ public final class RunningGearProfiles {
          List steering = var34;
          kind = new RunningGearProfiles.Cached(new RunningGearProfile(leftWheelsx, rightWheels, track, steering), null, false, 4, null);
       } catch (IllegalArgumentException var15) {
-         RunningGearProfiles.Cached var10000 = new RunningGearProfiles.Cached;
+         RunningGearProfiles.Cached var10000;
          String var10003 = var15.getMessage();
          if (var10003 == null) {
             var10003 = var15.getClass().getSimpleName();
          }
 
-         var10000./* $VF: Unable to resugar constructor */<init>(null, var10003, false, 4, null);
+         var10000 = new RunningGearProfiles.Cached(null, var10003, false, 4, null);
          kind = var10000;
       }
 

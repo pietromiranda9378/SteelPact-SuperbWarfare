@@ -66,12 +66,12 @@ public final class FriendlyVehicleMarker {
                Object $this$receive_u24lambda_u241_u24lambda_u240;
                try {
                   int $i$a$_runCatching_FriendlyVehicleMarker$receive$1$1 = 0;
-                  $this$receive_u24lambda_u241_u24lambda_u240 = Result.constructor-impl(UUID.fromString(it));
+                  $this$receive_u24lambda_u241_u24lambda_u240 = ((Object)(UUID.fromString(it)));
                } catch (Throwable var22) {
-                  $this$receive_u24lambda_u241_u24lambda_u240 = Result.constructor-impl(ResultKt.createFailure(var22));
+                  $this$receive_u24lambda_u241_u24lambda_u240 = ((Object)(ResultKt.createFailure(var22)));
                }
 
-               UUID var23 = (UUID)(Result.isFailure-impl($this$receive_u24lambda_u241_u24lambda_u240) ? null : $this$receive_u24lambda_u241_u24lambda_u240);
+               UUID var23 = (UUID)((($this$receive_u24lambda_u241_u24lambda_u240) instanceof kotlin.Result.Failure) ? null : $this$receive_u24lambda_u241_u24lambda_u240);
                if (var23 != null) {
                   Object it$iv$iv = var23;
                   int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;

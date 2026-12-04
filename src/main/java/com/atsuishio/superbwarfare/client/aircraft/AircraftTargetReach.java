@@ -69,9 +69,9 @@ public final class AircraftTargetReach {
             Class[] var3 = new Class[]{BiFunction.class};
             Method var7 = var10000.getMethod("setMarkerNote", var3);
             Object[] var6 = new Object[]{AircraftTargetReach::install$lambda$1$lambda$0};
-            Object var5 = Result.constructor-impl(var7.invoke(null, var6));
+            Object var5 = ((Object)(var7.invoke(null, var6)));
          } catch (Throwable var4) {
-            Object $this$install_u24lambda_u241 = Result.constructor-impl(ResultKt.createFailure(var4));
+            Object $this$install_u24lambda_u241 = ((Object)(ResultKt.createFailure(var4)));
          }
       }
    }

@@ -82,12 +82,12 @@ public final class FixedWingGunSight {
             var10000 = null;
          }
 
-         $this$aimPoint_u24lambda_u241 = (FixedWingGunSight)Result.constructor-impl(var10000);
+         $this$aimPoint_u24lambda_u241 = (FixedWingGunSight)((Object)(var10000));
       } catch (Throwable var17) {
-         $this$aimPoint_u24lambda_u241 = (FixedWingGunSight)Result.constructor-impl(ResultKt.createFailure(var17));
+         $this$aimPoint_u24lambda_u241 = (FixedWingGunSight)((Object)(ResultKt.createFailure(var17)));
       }
 
-      Vec3 world = (Vec3)(Result.isFailure-impl($this$aimPoint_u24lambda_u241) ? null : $this$aimPoint_u24lambda_u241);
+      Vec3 world = (Vec3)((($this$aimPoint_u24lambda_u241) instanceof kotlin.Result.Failure) ? null : $this$aimPoint_u24lambda_u241);
       Vec3 var25;
       if (world != null) {
          label69: {
@@ -142,15 +142,13 @@ public final class FixedWingGunSight {
       try {
          $this$pilotBallisticSight_u24lambda_u243 = range;
          int $i$a$_runCatching_FixedWingGunSight$pilotBallisticSight$snapshot$1 = 0;
-         $this$pilotBallisticSight_u24lambda_u243 = (FixedWingGunSight)Result.constructor-impl(
-            VehicleShotPredictionService.captureClientNominalSnapshotIfFiredNow(vehicle, (Entity)player, partialTick).getSnapshot()
-         );
+         $this$pilotBallisticSight_u24lambda_u243 = (FixedWingGunSight)((Object)(VehicleShotPredictionService.captureClientNominalSnapshotIfFiredNow(vehicle, (Entity)player, partialTick).getSnapshot()));
       } catch (Throwable var19) {
-         $this$pilotBallisticSight_u24lambda_u243 = (FixedWingGunSight)Result.constructor-impl(ResultKt.createFailure(var19));
+         $this$pilotBallisticSight_u24lambda_u243 = (FixedWingGunSight)((Object)(ResultKt.createFailure(var19)));
       }
 
       NominalShotSnapshot traceDirection = (NominalShotSnapshot)(
-         Result.isFailure-impl($this$pilotBallisticSight_u24lambda_u243) ? null : $this$pilotBallisticSight_u24lambda_u243
+         (($this$pilotBallisticSight_u24lambda_u243) instanceof kotlin.Result.Failure) ? null : $this$pilotBallisticSight_u24lambda_u243
       );
       NominalShotSnapshot var10000;
       if (traceDirection != null) {
@@ -217,12 +215,12 @@ public final class FixedWingGunSight {
             var40 = null;
          }
 
-         $this$pilotBallisticSight_u24lambda_u247 = (FixedWingGunSight)Result.constructor-impl(var40);
+         $this$pilotBallisticSight_u24lambda_u247 = (FixedWingGunSight)((Object)(var40));
       } catch (Throwable var18) {
-         $this$pilotBallisticSight_u24lambda_u247 = (FixedWingGunSight)Result.constructor-impl(ResultKt.createFailure(var18));
+         $this$pilotBallisticSight_u24lambda_u247 = (FixedWingGunSight)((Object)(ResultKt.createFailure(var18)));
       }
 
-      Vec3 world = (Vec3)(Result.isFailure-impl($this$pilotBallisticSight_u24lambda_u247) ? null : $this$pilotBallisticSight_u24lambda_u247);
+      Vec3 world = (Vec3)((($this$pilotBallisticSight_u24lambda_u247) instanceof kotlin.Result.Failure) ? null : $this$pilotBallisticSight_u24lambda_u247);
       Vec3 var42;
       if (world != null) {
          label115: {

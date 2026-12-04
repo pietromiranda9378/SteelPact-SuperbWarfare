@@ -265,12 +265,12 @@ public final class ClientProjectileVisuals {
                }
             } else {
                ProjectileVisualFlights var23 = flights;
-               ProjectileVisualFlights.Flight var10001 = new ProjectileVisualFlights.Flight;
+               ProjectileVisualFlights.Flight var10001;
                if (seed == null) {
                   String now = "Required value was null.";
                   throw new IllegalStateException(now.toString());
                } else {
-                  var10001./* $VF: Unable to resugar constructor */<init>(id, seed, style.getFast(), gravity, lifetime, terrain, native != null, mayExtend);
+                  var10001 = new ProjectileVisualFlights.Flight(id, seed, style.getFast(), gravity, lifetime, terrain, native != null, mayExtend);
                   var23.add(var10001);
                }
             }

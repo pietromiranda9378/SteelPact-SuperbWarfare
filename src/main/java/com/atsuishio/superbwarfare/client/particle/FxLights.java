@@ -1125,13 +1125,13 @@ public final class FxLights {
                      try {
                         $this$onClientTick_u24lambda_u245 = key;
                         int $i$a$_runCatching_FxLights$onClientTick$nozzle$1 = 0;
-                        $this$onClientTick_u24lambda_u245 = (FxLights)Result.constructor-impl(MissilePresentation.nozzlePosition(entity, 1.0F));
+                        $this$onClientTick_u24lambda_u245 = (FxLights)((Object)(MissilePresentation.nozzlePosition(entity, 1.0F)));
                      } catch (Throwable var15) {
-                        $this$onClientTick_u24lambda_u245 = (FxLights)Result.constructor-impl(ResultKt.createFailure(var15));
+                        $this$onClientTick_u24lambda_u245 = (FxLights)((Object)(ResultKt.createFailure(var15)));
                      }
 
                      Object var10000;
-                     if (Result.exceptionOrNull-impl($this$onClientTick_u24lambda_u245) == null) {
+                     if ((($this$onClientTick_u24lambda_u245) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$onClientTick_u24lambda_u245)).exception : null) == null) {
                         var10000 = $this$onClientTick_u24lambda_u245;
                      } else {
                         int $i$a$_getOrElse_FxLights$onClientTick$nozzle$2 = 0;

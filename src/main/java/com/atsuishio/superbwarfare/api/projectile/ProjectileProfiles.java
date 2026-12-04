@@ -153,7 +153,7 @@ public final class ProjectileProfiles {
    ) {
       Intrinsics.checkNotNullParameter(template, "template");
       Intrinsics.checkNotNullParameter(fallbackTrail, "fallbackTrail");
-      ResolvedProjectileProfile var10000 = new ResolvedProjectileProfile;
+      ResolvedProjectileProfile var10000;
       ResourceLocation var10002 = template.getId();
       ProjectileCombatDescriptor var10003 = template.getCombat();
       ResourceLocation var10004 = template.getVisualProfileId();
@@ -183,7 +183,7 @@ public final class ProjectileProfiles {
          var10011 = template.extensions();
       }
 
-      var10000./* $VF: Unable to resugar constructor */<init>(
+      var10000 = new ResolvedProjectileProfile(
          var10002, var10003, var10004, var10005, var10006, var10007, var10008, var10009, var10010, var10011, template.getGuidedPropulsion()
       );
       return var10000;
@@ -467,14 +467,12 @@ public final class ProjectileProfiles {
                         Object $this$resolveUncached_u24lambda_u249_u24lambda_u248;
                         try {
                            int $i$a$_runCatching_ProjectileProfiles$resolveUncached$4$motor$1 = 0;
-                           $this$resolveUncached_u24lambda_u249_u24lambda_u248 = Result.constructor-impl(
-                              RocketMotorFlight.Companion.parseExtension(data.getExtensions().get(RocketMotorFlight.ID.toString()))
-                           );
+                           $this$resolveUncached_u24lambda_u249_u24lambda_u248 = ((Object)(RocketMotorFlight.Companion.parseExtension(data.getExtensions().get(RocketMotorFlight.ID.toString()))));
                         } catch (Throwable var38) {
-                           $this$resolveUncached_u24lambda_u249_u24lambda_u248 = Result.constructor-impl(ResultKt.createFailure(var38));
+                           $this$resolveUncached_u24lambda_u249_u24lambda_u248 = ((Object)(ResultKt.createFailure(var38)));
                         }
 
-                        GuidedPropulsionProfile var46 = Result.isFailure-impl($this$resolveUncached_u24lambda_u249_u24lambda_u248)
+                        GuidedPropulsionProfile var46 = (($this$resolveUncached_u24lambda_u249_u24lambda_u248) instanceof kotlin.Result.Failure)
                            ? null
                            : GuidedPropulsionProfile.copy$default(
                               var45,
@@ -490,7 +488,7 @@ public final class ProjectileProfiles {
                               0.0,
                               0.0,
                               (RocketMotorFlight.Motor)(
-                                 Result.isFailure-impl($this$resolveUncached_u24lambda_u249_u24lambda_u248)
+                                 (($this$resolveUncached_u24lambda_u249_u24lambda_u248) instanceof kotlin.Result.Failure)
                                     ? null
                                     : $this$resolveUncached_u24lambda_u249_u24lambda_u248
                               ),
@@ -955,12 +953,12 @@ public final class ProjectileProfiles {
             Object $this$readSpawnData_u24lambda_u2418;
             try {
                int $i$a$_runCatching_ProjectileProfiles$readSpawnData$id$1 = 0;
-               $this$readSpawnData_u24lambda_u2418 = Result.constructor-impl(buffer.readResourceLocation());
+               $this$readSpawnData_u24lambda_u2418 = ((Object)(buffer.readResourceLocation()));
             } catch (Throwable var12) {
-               $this$readSpawnData_u24lambda_u2418 = Result.constructor-impl(ResultKt.createFailure(var12));
+               $this$readSpawnData_u24lambda_u2418 = ((Object)(ResultKt.createFailure(var12)));
             }
 
-            var10000 = (ResourceLocation)(Result.isFailure-impl($this$readSpawnData_u24lambda_u2418) ? null : $this$readSpawnData_u24lambda_u2418);
+            var10000 = (ResourceLocation)((($this$readSpawnData_u24lambda_u2418) instanceof kotlin.Result.Failure) ? null : $this$readSpawnData_u24lambda_u2418);
             if (var10000 == null) {
                return;
             }
@@ -977,12 +975,12 @@ public final class ProjectileProfiles {
             Object var18;
             try {
                int $i$a$_runCatching_ProjectileProfiles$readSpawnData$snapshot$1 = 0;
-               var18 = Result.constructor-impl(buffer.readVarInt());
+               var18 = ((Object)(buffer.readVarInt()));
             } catch (Throwable var11) {
-               var18 = Result.constructor-impl(ResultKt.createFailure(var11));
+               var18 = ((Object)(ResultKt.createFailure(var11)));
             }
 
-            Integer var13 = (Integer)(Result.isFailure-impl(var18) ? null : var18);
+            Integer var13 = (Integer)(((var18) instanceof kotlin.Result.Failure) ? null : var18);
             if (var13 != null) {
                int it = var13.intValue();
                int $i$a$_let_ProjectileProfiles$readSpawnData$snapshot$2 = 0;
@@ -1007,12 +1005,12 @@ public final class ProjectileProfiles {
             Object var19;
             try {
                int $i$a$_runCatching_ProjectileProfiles$readSpawnData$1 = 0;
-               var19 = Result.constructor-impl(buffer.readVarLong());
+               var19 = ((Object)(buffer.readVarLong()));
             } catch (Throwable var10) {
-               var19 = Result.constructor-impl(ResultKt.createFailure(var10));
+               var19 = ((Object)(ResultKt.createFailure(var10)));
             }
 
-            Long var14 = (Long)(Result.isFailure-impl(var19) ? null : var19);
+            Long var14 = (Long)(((var19) instanceof kotlin.Result.Failure) ? null : var19);
             if (var14 != null) {
                long sequence = var14.longValue();
                int $i$a$_let_ProjectileProfiles$readSpawnData$2 = 0;
@@ -1771,12 +1769,12 @@ public final class ProjectileProfiles {
          try {
             $this$readExtensions_u24lambda_u2464 = var3;
             int $i$a$_runCatching_ProjectileProfiles$readExtensions$1 = 0;
-            $this$readExtensions_u24lambda_u2464 = (ProjectileProfiles)Result.constructor-impl(JsonParser.parseString(tag.getString("Extensions")));
+            $this$readExtensions_u24lambda_u2464 = (ProjectileProfiles)((Object)(JsonParser.parseString(tag.getString("Extensions"))));
          } catch (Throwable var7) {
-            $this$readExtensions_u24lambda_u2464 = (ProjectileProfiles)Result.constructor-impl(ResultKt.createFailure(var7));
+            $this$readExtensions_u24lambda_u2464 = (ProjectileProfiles)((Object)(ResultKt.createFailure(var7)));
          }
 
-         JsonElement var2 = (JsonElement)(Result.isFailure-impl($this$readExtensions_u24lambda_u2464) ? null : $this$readExtensions_u24lambda_u2464);
+         JsonElement var2 = (JsonElement)((($this$readExtensions_u24lambda_u2464) instanceof kotlin.Result.Failure) ? null : $this$readExtensions_u24lambda_u2464);
          if (var2 != null) {
             int $i$a$_takeIf_ProjectileProfiles$readExtensions$2 = 0;
             JsonElement var8 = var2.isJsonObject() ? var2 : null;

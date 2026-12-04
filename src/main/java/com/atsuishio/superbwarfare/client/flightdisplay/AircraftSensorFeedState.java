@@ -61,13 +61,13 @@ public final class AircraftSensorFeedState<T> {
          long elapsed = now - this.receivedAt;
          if (elapsed >= 0L && elapsed < 1000000000L) {
             double interval = RangesKt.coerceIn(this.tick - this.previousTick, 1L, 10L) * 5.0E7;
-            AircraftSensorFeedState.Sample var10000 = new AircraftSensorFeedState.Sample;
+            AircraftSensorFeedState.Sample var10000;
             Object var10002 = this.previous;
             if (this.previous == null) {
                var10002 = value;
             }
 
-            var10000./* $VF: Unable to resugar constructor */<init>(var10002, value, RangesKt.coerceIn(elapsed / interval, 0.0, 1.0));
+            var10000 = new AircraftSensorFeedState.Sample(var10002, value, RangesKt.coerceIn(elapsed / interval, 0.0, 1.0));
             return var10000;
          } else {
             return null;

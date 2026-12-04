@@ -262,12 +262,12 @@ public final class AircraftDefaultPresets {
                   CloseableKt.closeFinally(var12, var13);
                }
 
-               $this$reloadFromManager_u24lambda_u245 = (AircraftDefaultPresets)Result.constructor-impl(Unit.INSTANCE);
+               $this$reloadFromManager_u24lambda_u245 = (AircraftDefaultPresets)((Object)(Unit.INSTANCE));
             } catch (Throwable var21) {
-               $this$reloadFromManager_u24lambda_u245 = (AircraftDefaultPresets)Result.constructor-impl(ResultKt.createFailure(var21));
+               $this$reloadFromManager_u24lambda_u245 = (AircraftDefaultPresets)((Object)(ResultKt.createFailure(var21)));
             }
 
-            Throwable var10000 = Result.exceptionOrNull-impl($this$reloadFromManager_u24lambda_u245);
+            Throwable var10000 = (($this$reloadFromManager_u24lambda_u245) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$reloadFromManager_u24lambda_u245)).exception : null);
             if (var10000 != null) {
                Throwable var23 = var10000;
                int $i$a$_onFailure_AircraftDefaultPresets$reloadFromManager$2 = 0;
@@ -318,12 +318,12 @@ public final class AircraftDefaultPresets {
                      CloseableKt.closeFinally(var9, var10);
                   }
 
-                  $this$loadFromClasspath_u24lambda_u248 = (AircraftDefaultPresets)Result.constructor-impl(Unit.INSTANCE);
+                  $this$loadFromClasspath_u24lambda_u248 = (AircraftDefaultPresets)((Object)(Unit.INSTANCE));
                } catch (Throwable var18) {
-                  $this$loadFromClasspath_u24lambda_u248 = (AircraftDefaultPresets)Result.constructor-impl(ResultKt.createFailure(var18));
+                  $this$loadFromClasspath_u24lambda_u248 = (AircraftDefaultPresets)((Object)(ResultKt.createFailure(var18)));
                }
 
-               Throwable var24 = Result.exceptionOrNull-impl($this$loadFromClasspath_u24lambda_u248);
+               Throwable var24 = (($this$loadFromClasspath_u24lambda_u248) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$loadFromClasspath_u24lambda_u248)).exception : null);
                if (var24 != null) {
                   Throwable var21 = var24;
                   int $i$a$_onFailure_AircraftDefaultPresets$loadFromClasspath$2 = 0;

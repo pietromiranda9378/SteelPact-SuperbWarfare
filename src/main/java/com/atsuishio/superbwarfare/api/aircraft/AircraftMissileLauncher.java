@@ -171,9 +171,9 @@ public final class AircraftMissileLauncher {
             var10 = null;
          }
 
-         Object var8 = Result.constructor-impl(var10);
+         Object var8 = ((Object)(var10));
       } catch (Throwable var6) {
-         Object $this$clear_u24lambda_u248 = Result.constructor-impl(ResultKt.createFailure(var6));
+         Object $this$clear_u24lambda_u248 = ((Object)(ResultKt.createFailure(var6)));
       }
    }
 
@@ -200,9 +200,9 @@ public final class AircraftMissileLauncher {
             var11 = null;
          }
 
-         Object var9 = Result.constructor-impl(var11);
+         Object var9 = ((Object)(var11));
       } catch (Throwable var7) {
-         Object $this$clear_u24lambda_u249 = Result.constructor-impl(ResultKt.createFailure(var7));
+         Object $this$clear_u24lambda_u249 = ((Object)(ResultKt.createFailure(var7)));
       }
    }
 
@@ -237,13 +237,13 @@ public final class AircraftMissileLauncher {
             var14 = new CompoundTag();
          }
 
-         $this$state_u24lambda_u2410 = (AircraftMissileLauncher)Result.constructor-impl(var14);
+         $this$state_u24lambda_u2410 = (AircraftMissileLauncher)((Object)(var14));
       } catch (Throwable var8) {
-         $this$state_u24lambda_u2410 = (AircraftMissileLauncher)Result.constructor-impl(ResultKt.createFailure(var8));
+         $this$state_u24lambda_u2410 = (AircraftMissileLauncher)((Object)(ResultKt.createFailure(var8)));
       }
 
       CompoundTag var11 = new CompoundTag();
-      return (CompoundTag)(Result.isFailure-impl($this$state_u24lambda_u2410) ? var11 : $this$state_u24lambda_u2410);
+      return (CompoundTag)((($this$state_u24lambda_u2410) instanceof kotlin.Result.Failure) ? var11 : $this$state_u24lambda_u2410);
    }
 
    public final int update(
@@ -357,14 +357,12 @@ public final class AircraftMissileLauncher {
          }
 
          Object cuex = var10000;
-         $this$update_u24lambda_u2412 = (AircraftMissileLauncher)Result.constructor-impl(
-            (cuex instanceof Integer ? (Integer)cuex : null) != null ? cuex instanceof Integer ? (Integer)cuex : null : -1
-         );
+         $this$update_u24lambda_u2412 = (AircraftMissileLauncher)((Object)((cuex instanceof Integer ? (Integer)cuex : null) != null ? cuex instanceof Integer ? (Integer)cuex : null : -1));
       } catch (Throwable var21) {
-         $this$update_u24lambda_u2412 = (AircraftMissileLauncher)Result.constructor-impl(ResultKt.createFailure(var21));
+         $this$update_u24lambda_u2412 = (AircraftMissileLauncher)((Object)(ResultKt.createFailure(var21)));
       }
 
-      Throwable var34 = Result.exceptionOrNull-impl($this$update_u24lambda_u2412);
+      Throwable var34 = (($this$update_u24lambda_u2412) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$update_u24lambda_u2412)).exception : null);
       if (var34 != null) {
          Throwable var24 = var34;
          int $i$a$_onFailure_AircraftMissileLauncher$update$2 = 0;
@@ -372,7 +370,7 @@ public final class AircraftMissileLauncher {
       }
 
       Integer var25 = -1;
-      return ((Number)(Result.isFailure-impl($this$update_u24lambda_u2412) ? var25 : $this$update_u24lambda_u2412)).intValue();
+      return ((Number)((($this$update_u24lambda_u2412) instanceof kotlin.Result.Failure) ? var25 : $this$update_u24lambda_u2412)).intValue();
    }
 
    // $VF: synthetic method
@@ -614,14 +612,12 @@ public final class AircraftMissileLauncher {
          }
 
          Object var11 = var10000;
-         $this$updateToward_u24lambda_u2418 = (AircraftMissileLauncher)Result.constructor-impl(
-            (var11 instanceof Integer ? (Integer)var11 : null) != null ? var11 instanceof Integer ? (Integer)var11 : null : -1
-         );
+         $this$updateToward_u24lambda_u2418 = (AircraftMissileLauncher)((Object)((var11 instanceof Integer ? (Integer)var11 : null) != null ? var11 instanceof Integer ? (Integer)var11 : null : -1));
       } catch (Throwable var12) {
-         $this$updateToward_u24lambda_u2418 = (AircraftMissileLauncher)Result.constructor-impl(ResultKt.createFailure(var12));
+         $this$updateToward_u24lambda_u2418 = (AircraftMissileLauncher)((Object)(ResultKt.createFailure(var12)));
       }
 
-      Throwable var21 = Result.exceptionOrNull-impl($this$updateToward_u24lambda_u2418);
+      Throwable var21 = (($this$updateToward_u24lambda_u2418) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$updateToward_u24lambda_u2418)).exception : null);
       if (var21 != null) {
          Throwable var15 = var21;
          int $i$a$_onFailure_AircraftMissileLauncher$updateToward$2 = 0;
@@ -629,7 +625,7 @@ public final class AircraftMissileLauncher {
       }
 
       Integer var16 = -1;
-      return ((Number)(Result.isFailure-impl($this$updateToward_u24lambda_u2418) ? var16 : $this$updateToward_u24lambda_u2418)).intValue();
+      return ((Number)((($this$updateToward_u24lambda_u2418) instanceof kotlin.Result.Failure) ? var16 : $this$updateToward_u24lambda_u2418)).intValue();
    }
 
    public final int updateTowardSeeker(
@@ -679,14 +675,12 @@ public final class AircraftMissileLauncher {
             return (var17 instanceof Integer ? (Integer)var17 : null) != null ? var17 instanceof Integer ? (Integer)var17 : null : -1;
          }
 
-         $this$updateTowardSeeker_u24lambda_u2420 = (AircraftMissileLauncher)Result.constructor-impl(
-            $this$updateTowardSeeker_u24lambda_u2420.updateToward(vehicle, player, channel, forward, store)
-         );
+         $this$updateTowardSeeker_u24lambda_u2420 = (AircraftMissileLauncher)((Object)($this$updateTowardSeeker_u24lambda_u2420.updateToward(vehicle, player, channel, forward, store)));
       } catch (Throwable var18) {
-         $this$updateTowardSeeker_u24lambda_u2420 = (AircraftMissileLauncher)Result.constructor-impl(ResultKt.createFailure(var18));
+         $this$updateTowardSeeker_u24lambda_u2420 = (AircraftMissileLauncher)((Object)(ResultKt.createFailure(var18)));
       }
 
-      Throwable var25 = Result.exceptionOrNull-impl($this$updateTowardSeeker_u24lambda_u2420);
+      Throwable var25 = (($this$updateTowardSeeker_u24lambda_u2420) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$updateTowardSeeker_u24lambda_u2420)).exception : null);
       if (var25 != null) {
          Throwable var21 = var25;
          int $i$a$_onFailure_AircraftMissileLauncher$updateTowardSeeker$2 = 0;
@@ -694,7 +688,7 @@ public final class AircraftMissileLauncher {
       }
 
       Integer var22 = -1;
-      return ((Number)(Result.isFailure-impl($this$updateTowardSeeker_u24lambda_u2420) ? var22 : $this$updateTowardSeeker_u24lambda_u2420)).intValue();
+      return ((Number)((($this$updateTowardSeeker_u24lambda_u2420) instanceof kotlin.Result.Failure) ? var22 : $this$updateTowardSeeker_u24lambda_u2420)).intValue();
    }
 
    // $VF: synthetic method
@@ -772,14 +766,12 @@ public final class AircraftMissileLauncher {
                   Method method = var22;
                   Level var23 = vehicle.level();
                   Intrinsics.checkNotNullExpressionValue(var23, "level(...)");
-                  $this$launchAt_u24lambda_u2426 = (AircraftMissileLauncher)Result.constructor-impl(
-                     IncomingMissileWarning.<Boolean>launch(
+                  $this$launchAt_u24lambda_u2426 = (AircraftMissileLauncher)((Object)(IncomingMissileWarning.<Boolean>launch(
                         var23,
                         p.getMode(),
                         $this$launchAt_u24lambda_u2426.lockedTarget(vehicle, channel),
                         AircraftMissileLauncher::launchAt$lambda$26$lambda$25
-                     )
-                  );
+                     )));
                   break label50;
                }
             }
@@ -787,10 +779,10 @@ public final class AircraftMissileLauncher {
             return false;
          }
       } catch (Throwable var15) {
-         $this$launchAt_u24lambda_u2426 = (AircraftMissileLauncher)Result.constructor-impl(ResultKt.createFailure(var15));
+         $this$launchAt_u24lambda_u2426 = (AircraftMissileLauncher)((Object)(ResultKt.createFailure(var15)));
       }
 
-      Throwable var24 = Result.exceptionOrNull-impl($this$launchAt_u24lambda_u2426);
+      Throwable var24 = (($this$launchAt_u24lambda_u2426) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$launchAt_u24lambda_u2426)).exception : null);
       if (var24 != null) {
          Throwable var18 = var24;
          int $i$a$_onFailure_AircraftMissileLauncher$launchAt$2 = 0;
@@ -798,7 +790,7 @@ public final class AircraftMissileLauncher {
       }
 
       Boolean var19 = false;
-      return (Boolean)(Result.isFailure-impl($this$launchAt_u24lambda_u2426) ? var19 : $this$launchAt_u24lambda_u2426);
+      return (Boolean)((($this$launchAt_u24lambda_u2426) instanceof kotlin.Result.Failure) ? var19 : $this$launchAt_u24lambda_u2426);
    }
 
    private final UUID lockedTarget(VehicleEntity vehicle, String channel) {
@@ -831,13 +823,13 @@ public final class AircraftMissileLauncher {
                var13 = false;
             }
 
-            $this$launchMotor_u24lambda_u2430_u24lambda_u2429 = Result.constructor-impl(var13);
+            $this$launchMotor_u24lambda_u2430_u24lambda_u2429 = ((Object)(var13));
          } catch (Throwable var8) {
-            $this$launchMotor_u24lambda_u2430_u24lambda_u2429 = Result.constructor-impl(ResultKt.createFailure(var8));
+            $this$launchMotor_u24lambda_u2430_u24lambda_u2429 = ((Object)(ResultKt.createFailure(var8)));
          }
 
          Boolean var10 = false;
-         var10000 = Result.isFailure-impl($this$launchMotor_u24lambda_u2430_u24lambda_u2429) ? var10 : $this$launchMotor_u24lambda_u2430_u24lambda_u2429
+         var10000 = (($this$launchMotor_u24lambda_u2430_u24lambda_u2429) instanceof kotlin.Result.Failure) ? var10 : $this$launchMotor_u24lambda_u2430_u24lambda_u2429
             ? var2
             : null;
       } else {
@@ -1153,16 +1145,14 @@ public final class AircraftMissileLauncher {
          };
          Level var63 = vehicle.level();
          Intrinsics.checkNotNullExpressionValue(var63, "level(...)");
-         $this$launch_u24lambda_u2441 = (AircraftMissileLauncher)Result.constructor-impl(
-            IncomingMissileWarning.<Boolean>launch(
+         $this$launch_u24lambda_u2441 = (AircraftMissileLauncher)((Object)(IncomingMissileWarning.<Boolean>launch(
                var63, p.getMode(), $this$launch_u24lambda_u2441.lockedTarget(vehicle, channel), AircraftMissileLauncher::launch$lambda$41$lambda$40
-            )
-         );
+            )));
       } catch (Throwable var40) {
-         $this$launch_u24lambda_u2441 = (AircraftMissileLauncher)Result.constructor-impl(ResultKt.createFailure(var40));
+         $this$launch_u24lambda_u2441 = (AircraftMissileLauncher)((Object)(ResultKt.createFailure(var40)));
       }
 
-      Throwable var64 = Result.exceptionOrNull-impl($this$launch_u24lambda_u2441);
+      Throwable var64 = (($this$launch_u24lambda_u2441) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$launch_u24lambda_u2441)).exception : null);
       if (var64 != null) {
          Throwable var43 = var64;
          int $i$a$_onFailure_AircraftMissileLauncher$launch$2 = 0;
@@ -1170,7 +1160,7 @@ public final class AircraftMissileLauncher {
       }
 
       Boolean var44 = false;
-      return (Boolean)(Result.isFailure-impl($this$launch_u24lambda_u2441) ? var44 : $this$launch_u24lambda_u2441);
+      return (Boolean)((($this$launch_u24lambda_u2441) instanceof kotlin.Result.Failure) ? var44 : $this$launch_u24lambda_u2441);
    }
 
    // $VF: synthetic method
@@ -1230,13 +1220,13 @@ public final class AircraftMissileLauncher {
                double.class,
                CompoundTag.class
             };
-            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])Result.constructor-impl(cls.getMethod("launch", var9));
+            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])((Object)(cls.getMethod("launch", var9)));
          } catch (Throwable var32) {
-            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])Result.constructor-impl(ResultKt.createFailure(var32));
+            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])((Object)(ResultKt.createFailure(var32)));
          }
 
          Method var10002 = (Method)(
-            Result.isFailure-impl($this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244)
+            (($this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244) instanceof kotlin.Result.Failure)
                ? null
                : $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244
          );
@@ -1256,26 +1246,26 @@ public final class AircraftMissileLauncher {
 
          try {
             int $i$a$_runCatching_AircraftMissileLauncher$api$2$1$2 = 0;
-            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])Result.constructor-impl(cls.getMethod("supportsPhysicalMotorV1"));
+            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])((Object)(cls.getMethod("supportsPhysicalMotorV1")));
          } catch (Throwable var31) {
-            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])Result.constructor-impl(ResultKt.createFailure(var31));
+            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])((Object)(ResultKt.createFailure(var31)));
          }
 
          Method var14 = (Method)(
-            Result.isFailure-impl($this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244)
+            (($this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244) instanceof kotlin.Result.Failure)
                ? null
                : $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244
          );
 
          try {
             int $i$a$_runCatching_AircraftMissileLauncher$api$2$1$3 = 0;
-            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])Result.constructor-impl(cls.getMethod("supportsMissileMotorV1"));
+            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])((Object)(cls.getMethod("supportsMissileMotorV1")));
          } catch (Throwable var30) {
-            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])Result.constructor-impl(ResultKt.createFailure(var30));
+            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])((Object)(ResultKt.createFailure(var30)));
          }
 
          Method var15 = (Method)(
-            Result.isFailure-impl($this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244)
+            (($this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244) instanceof kotlin.Result.Failure)
                ? null
                : $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244
          );
@@ -1295,37 +1285,35 @@ public final class AircraftMissileLauncher {
                double.class,
                CompoundTag.class
             };
-            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])Result.constructor-impl(cls.getMethod("updateLockSeeker", var50));
+            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])((Object)(cls.getMethod("updateLockSeeker", var50)));
          } catch (Throwable var29) {
-            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])Result.constructor-impl(ResultKt.createFailure(var29));
+            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])((Object)(ResultKt.createFailure(var29)));
          }
 
          Method var16 = (Method)(
-            Result.isFailure-impl($this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244)
+            (($this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244) instanceof kotlin.Result.Failure)
                ? null
                : $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244
          );
 
          try {
             int $i$a$_runCatching_AircraftMissileLauncher$api$2$1$5 = 0;
-            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])Result.constructor-impl(cls.getMethod("supportsSeekerLockV1"));
+            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])((Object)(cls.getMethod("supportsSeekerLockV1")));
          } catch (Throwable var28) {
-            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])Result.constructor-impl(ResultKt.createFailure(var28));
+            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])((Object)(ResultKt.createFailure(var28)));
          }
 
          Method var18 = (Method)(
-            Result.isFailure-impl($this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244)
+            (($this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244) instanceof kotlin.Result.Failure)
                ? null
                : $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244
          );
-         $this$api_delegate_u24lambda_u247_u24lambda_u245 = Result.constructor-impl(
-            new AircraftMissileLauncher.Api(var7, var6, var10, var13, var12, var11, var14, var15, var16, var18)
-         );
+         $this$api_delegate_u24lambda_u247_u24lambda_u245 = ((Object)(new AircraftMissileLauncher.Api(var7, var6, var10, var13, var12, var11, var14, var15, var16, var18)));
       } catch (Throwable var33) {
-         $this$api_delegate_u24lambda_u247_u24lambda_u245 = Result.constructor-impl(ResultKt.createFailure(var33));
+         $this$api_delegate_u24lambda_u247_u24lambda_u245 = ((Object)(ResultKt.createFailure(var33)));
       }
 
-      Throwable var51 = Result.exceptionOrNull-impl($this$api_delegate_u24lambda_u247_u24lambda_u245);
+      Throwable var51 = (($this$api_delegate_u24lambda_u247_u24lambda_u245) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$api_delegate_u24lambda_u247_u24lambda_u245)).exception : null);
       if (var51 != null) {
          $this$api_delegate_u24lambda_u247_u24lambda_u245 = var51;
          int $i$a$_onFailure_AircraftMissileLauncher$api$2$2 = 0;
@@ -1337,7 +1325,7 @@ public final class AircraftMissileLauncher {
       }
 
       return (AircraftMissileLauncher.Api)(
-         Result.isFailure-impl($this$api_delegate_u24lambda_u247_u24lambda_u245) ? null : $this$api_delegate_u24lambda_u247_u24lambda_u245
+         (($this$api_delegate_u24lambda_u247_u24lambda_u245) instanceof kotlin.Result.Failure) ? null : $this$api_delegate_u24lambda_u247_u24lambda_u245
       );
    }
 
@@ -1361,13 +1349,13 @@ public final class AircraftMissileLauncher {
             var7 = false;
          }
 
-         $this$seeker_u24lambda_u2415_u24lambda_u2414 = Result.constructor-impl(var7);
+         $this$seeker_u24lambda_u2415_u24lambda_u2414 = ((Object)(var7));
       } catch (Throwable var3) {
-         $this$seeker_u24lambda_u2415_u24lambda_u2414 = Result.constructor-impl(ResultKt.createFailure(var3));
+         $this$seeker_u24lambda_u2415_u24lambda_u2414 = ((Object)(ResultKt.createFailure(var3)));
       }
 
       Boolean var5 = false;
-      return (Boolean)(Result.isFailure-impl($this$seeker_u24lambda_u2415_u24lambda_u2414) ? var5 : $this$seeker_u24lambda_u2415_u24lambda_u2414);
+      return (Boolean)((($this$seeker_u24lambda_u2415_u24lambda_u2414) instanceof kotlin.Result.Failure) ? var5 : $this$seeker_u24lambda_u2415_u24lambda_u2414);
    }
 
    private static final boolean physicalFlightAvailable$lambda$23() {
@@ -1390,14 +1378,14 @@ public final class AircraftMissileLauncher {
             var7 = false;
          }
 
-         $this$physicalFlightAvailable_u24lambda_u2423_u24lambda_u2422 = Result.constructor-impl(var7);
+         $this$physicalFlightAvailable_u24lambda_u2423_u24lambda_u2422 = ((Object)(var7));
       } catch (Throwable var3) {
-         $this$physicalFlightAvailable_u24lambda_u2423_u24lambda_u2422 = Result.constructor-impl(ResultKt.createFailure(var3));
+         $this$physicalFlightAvailable_u24lambda_u2423_u24lambda_u2422 = ((Object)(ResultKt.createFailure(var3)));
       }
 
       Boolean var5 = false;
       return (Boolean)(
-         Result.isFailure-impl($this$physicalFlightAvailable_u24lambda_u2423_u24lambda_u2422)
+         (($this$physicalFlightAvailable_u24lambda_u2423_u24lambda_u2422) instanceof kotlin.Result.Failure)
             ? var5
             : $this$physicalFlightAvailable_u24lambda_u2423_u24lambda_u2422
       );

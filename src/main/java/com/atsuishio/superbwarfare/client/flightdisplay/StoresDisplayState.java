@@ -350,13 +350,13 @@ public final class StoresDisplayState {
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");
          AircraftArmamentSnapshot var10000 = AircraftArmamentClient.getVehicleSnapshot(vehicle);
          if (var10000 == null) {
-            StoresDisplayState var128 = new StoresDisplayState;
+            StoresDisplayState var128;
             double[][] var129 = planform;
             if (planform == null) {
                var129 = new double[0][];
             }
 
-            var128./* $VF: Unable to resugar constructor */<init>(
+            var128 = new StoresDisplayState(
                var129, CollectionsKt.emptyList(), CollectionsKt.emptyList(), 0.0, true, null, null, null, 224, null
             );
             return var128;
@@ -648,13 +648,13 @@ public final class StoresDisplayState {
             }
 
             Pair cmx = vehicle.getCountermeasureCartridges();
-            StoresDisplayState var127 = new StoresDisplayState;
+            StoresDisplayState var127;
             double[][] var10002 = planform;
             if (planform == null) {
                var10002 = new double[0][];
             }
 
-            var127./* $VF: Unable to resugar constructor */<init>(
+            var127 = new StoresDisplayState(
                var10002,
                stations,
                snap.getDefinition().getBuiltIn(),

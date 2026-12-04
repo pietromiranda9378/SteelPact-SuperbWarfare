@@ -77,7 +77,7 @@ public final class MouseMovementHandler {
       }
 
       if (var10000.isMouseGrabbed()) {
-         Vec2 var4 = new Vec2;
+         Vec2 var4;
          MouseHandler var10002 = mouseHandler;
          if (mouseHandler == null) {
             Intrinsics.throwUninitializedPropertyAccessException("mouseHandler");
@@ -91,7 +91,7 @@ public final class MouseMovementHandler {
             var10003 = null;
          }
 
-         var4./* $VF: Unable to resugar constructor */<init>(var5, (float)var10003.ypos());
+         var4 = new Vec2(var5, (float)var10003.ypos());
          return var4;
       } else {
          double[] y = new double[]{0.0};

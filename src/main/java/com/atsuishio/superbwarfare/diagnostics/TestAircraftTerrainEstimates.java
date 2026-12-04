@@ -260,13 +260,13 @@ public final class TestAircraftTerrainEstimates {
             ((Number)$estimate.invoke($x0 + 3, $z0 + 12)).intValue(),
             ((Number)$estimate.invoke($x0 + 12, $z0 + 12)).intValue()
          };
-         $this$height_u24lambda_u244_u24lambda_u243 = Result.constructor-impl((double)ComparisonsKt.maxOf(var10000, var7));
+         $this$height_u24lambda_u244_u24lambda_u243 = ((Object)((double)ComparisonsKt.maxOf(var10000, var7)));
       } catch (Throwable var8) {
-         $this$height_u24lambda_u244_u24lambda_u243 = Result.constructor-impl(ResultKt.createFailure(var8));
+         $this$height_u24lambda_u244_u24lambda_u243 = ((Object)(ResultKt.createFailure(var8)));
       }
 
       Double var9 = Double.NaN;
-      return (Double)(Result.isFailure-impl($this$height_u24lambda_u244_u24lambda_u243) ? var9 : $this$height_u24lambda_u244_u24lambda_u243);
+      return (Double)((($this$height_u24lambda_u244_u24lambda_u243) instanceof kotlin.Result.Failure) ? var9 : $this$height_u24lambda_u244_u24lambda_u243);
    }
 
    public TestAircraftTerrainEstimates() {

@@ -693,15 +693,13 @@ public final class AircraftStorePerformance {
             try {
                $this$propulsion_u24lambda_u241 = motor;
                int $i$a$_runCatching_AircraftStorePerformance$LoadedProfiles$propulsion$tv$1 = 0;
-               $this$propulsion_u24lambda_u241 = (AircraftStorePerformance.LoadedProfiles)Result.constructor-impl(
-                  TvPhysicalRocketFlight.Companion.fromProfile(profile)
-               );
+               $this$propulsion_u24lambda_u241 = (AircraftStorePerformance.LoadedProfiles)((Object)(TvPhysicalRocketFlight.Companion.fromProfile(profile)));
             } catch (Throwable var22) {
-               $this$propulsion_u24lambda_u241 = (AircraftStorePerformance.LoadedProfiles)Result.constructor-impl(ResultKt.createFailure(var22));
+               $this$propulsion_u24lambda_u241 = (AircraftStorePerformance.LoadedProfiles)((Object)(ResultKt.createFailure(var22)));
             }
 
             TvPhysicalRocketFlight.Configuration tv = (TvPhysicalRocketFlight.Configuration)(
-               Result.isFailure-impl($this$propulsion_u24lambda_u241) ? null : $this$propulsion_u24lambda_u241
+               (($this$propulsion_u24lambda_u241) instanceof kotlin.Result.Failure) ? null : $this$propulsion_u24lambda_u241
             );
             if (tv != null) {
                PhysicalRocketMotor motorx = tv.getGuided().getFlight().getMotor();
@@ -783,13 +781,13 @@ public final class AircraftStorePerformance {
                         var44 = null;
                      }
 
-                     $this$propulsion_u24lambda_u245 = (AircraftStorePerformance.LoadedProfiles)Result.constructor-impl(var44);
+                     $this$propulsion_u24lambda_u245 = (AircraftStorePerformance.LoadedProfiles)((Object)(var44));
                   } catch (Throwable var23) {
-                     $this$propulsion_u24lambda_u245 = (AircraftStorePerformance.LoadedProfiles)Result.constructor-impl(ResultKt.createFailure(var23));
+                     $this$propulsion_u24lambda_u245 = (AircraftStorePerformance.LoadedProfiles)((Object)(ResultKt.createFailure(var23)));
                   }
 
                   PhysicalRocketFlight.Configuration var26 = (PhysicalRocketFlight.Configuration)(
-                     Result.isFailure-impl($this$propulsion_u24lambda_u245) ? null : $this$propulsion_u24lambda_u245
+                     (($this$propulsion_u24lambda_u245) instanceof kotlin.Result.Failure) ? null : $this$propulsion_u24lambda_u245
                   );
                   if (var26 != null) {
                      int $i$a$_let_AircraftStorePerformance$LoadedProfiles$propulsion$5 = 0;

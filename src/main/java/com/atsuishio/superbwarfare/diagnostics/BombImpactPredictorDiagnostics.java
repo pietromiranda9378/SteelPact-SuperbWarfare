@@ -175,7 +175,7 @@ public final class BombImpactPredictorDiagnostics {
             && Intrinsics.areEqual(s.getLocalIp(), "127.0.0.1")
             && s.getPort() == 25579
             && Files.isRegularFile(s.getWorldPath(LevelResource.ROOT).resolve("sbw-disposable-tests.marker"))) {
-            BombImpactPredictorDiagnostics.Run var7 = new BombImpactPredictorDiagnostics.Run;
+            BombImpactPredictorDiagnostics.Run var7;
             ServerPlayer var10003 = online;
             if (online == null) {
                String var6 = "BvpDiagnostics";
@@ -186,7 +186,7 @@ public final class BombImpactPredictorDiagnostics {
 
             ServerPlayer var5 = var10003;
             Intrinsics.checkNotNull(var5);
-            var7./* $VF: Unable to resugar constructor */<init>(level, var5);
+            var7 = new BombImpactPredictorDiagnostics.Run(level, var5);
             active = var7;
             return 1;
          } else {

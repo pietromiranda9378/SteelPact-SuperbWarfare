@@ -382,19 +382,19 @@ public class CustomExplosion extends Explosion {
             try {
                $this$explode_u24lambda_u243 = var58;
                int $i$a$_runCatching_CustomExplosion$explode$vehicleBlast$1 = 0;
-               $this$explode_u24lambda_u243 = (CustomExplosion)Result.constructor-impl(GroundVehicleBlastPolicy.Companion.parse(blastProfile));
+               $this$explode_u24lambda_u243 = (CustomExplosion)((Object)(GroundVehicleBlastPolicy.Companion.parse(blastProfile)));
             } catch (Throwable var49) {
-               $this$explode_u24lambda_u243 = (CustomExplosion)Result.constructor-impl(ResultKt.createFailure(var49));
+               $this$explode_u24lambda_u243 = (CustomExplosion)((Object)(ResultKt.createFailure(var49)));
             }
 
-            Throwable var89 = Result.exceptionOrNull-impl($this$explode_u24lambda_u243);
+            Throwable var89 = (($this$explode_u24lambda_u243) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$explode_u24lambda_u243)).exception : null);
             if (var89 != null) {
                $this$explode_u24lambda_u243 = var89;
                int $i$a$_onFailure_CustomExplosion$explode$vehicleBlast$2 = 0;
                policyFailure = $this$explode_u24lambda_u243;
             }
 
-            var90 = (GroundVehicleBlastPolicy)(Result.isFailure-impl($this$explode_u24lambda_u243) ? null : $this$explode_u24lambda_u243);
+            var90 = (GroundVehicleBlastPolicy)((($this$explode_u24lambda_u243) instanceof kotlin.Result.Failure) ? null : $this$explode_u24lambda_u243);
          } else {
             var90 = GroundVehicleBlastPolicy.Companion.from(blastProfile);
          }

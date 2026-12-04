@@ -73,12 +73,12 @@ public final class MissileSeekerClasses {
       try {
          $this$resolve_u24lambda_u240 = var2;
          int $i$a$_runCatching_MissileSeekerClasses$resolve$1 = 0;
-         $this$resolve_u24lambda_u240 = (MissileSeekerClasses)Result.constructor-impl(table.resolve(store));
+         $this$resolve_u24lambda_u240 = (MissileSeekerClasses)((Object)(table.resolve(store)));
       } catch (Throwable var5) {
-         $this$resolve_u24lambda_u240 = (MissileSeekerClasses)Result.constructor-impl(ResultKt.createFailure(var5));
+         $this$resolve_u24lambda_u240 = (MissileSeekerClasses)((Object)(ResultKt.createFailure(var5)));
       }
 
-      return (MissileSeekerClasses.SeekerClass)(Result.isFailure-impl($this$resolve_u24lambda_u240) ? null : $this$resolve_u24lambda_u240);
+      return (MissileSeekerClasses.SeekerClass)((($this$resolve_u24lambda_u240) instanceof kotlin.Result.Failure) ? null : $this$resolve_u24lambda_u240);
    }
 
    public final boolean writeTo(
@@ -511,18 +511,18 @@ public final class MissileSeekerClasses {
             try {
                $this$apply_u24lambda_u242_u24lambda_u240 = var20;
                int $i$a$_runCatching_MissileSeekerClasses$Listener$apply$files$1$1 = 0;
-               $this$apply_u24lambda_u242_u24lambda_u240 = (MissileSeekerClasses.Listener)Result.constructor-impl(value.getAsJsonObject());
+               $this$apply_u24lambda_u242_u24lambda_u240 = (MissileSeekerClasses.Listener)((Object)(value.getAsJsonObject()));
             } catch (Throwable var27) {
-               $this$apply_u24lambda_u242_u24lambda_u240 = (MissileSeekerClasses.Listener)Result.constructor-impl(ResultKt.createFailure(var27));
+               $this$apply_u24lambda_u242_u24lambda_u240 = (MissileSeekerClasses.Listener)((Object)(ResultKt.createFailure(var27)));
             }
 
-            if (Result.exceptionOrNull-impl($this$apply_u24lambda_u242_u24lambda_u240) != null) {
+            if ((($this$apply_u24lambda_u242_u24lambda_u240) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$apply_u24lambda_u242_u24lambda_u240)).exception : null) != null) {
                int $i$a$_onFailure_MissileSeekerClasses$Listener$apply$files$1$2 = 0;
                Mod.LOGGER.error("Invalid countermeasure tolerance file {}", id);
             }
 
             JsonObject var10000 = (JsonObject)(
-               Result.isFailure-impl($this$apply_u24lambda_u242_u24lambda_u240) ? null : $this$apply_u24lambda_u242_u24lambda_u240
+               (($this$apply_u24lambda_u242_u24lambda_u240) instanceof kotlin.Result.Failure) ? null : $this$apply_u24lambda_u242_u24lambda_u240
             );
             if (var10000 != null) {
                Object it$iv$iv = var10000;
@@ -537,12 +537,12 @@ public final class MissileSeekerClasses {
          try {
             MissileSeekerClasses.Listener $this$apply_u24lambda_u244 = $this$mapNotNull$iv;
             int $i$a$_runCatching_MissileSeekerClasses$Listener$apply$1 = 0;
-            var29 = Result.constructor-impl(MissileSeekerClasses.INSTANCE.parse$superbwarfare(files, MissileSeekerClasses.Listener::apply$lambda$4$lambda$3));
+            var29 = ((Object)(MissileSeekerClasses.INSTANCE.parse$superbwarfare(files, MissileSeekerClasses.Listener::apply$lambda$4$lambda$3)));
          } catch (Throwable var26) {
-            var29 = Result.constructor-impl(ResultKt.createFailure(var26));
+            var29 = ((Object)(ResultKt.createFailure(var26)));
          }
 
-         Throwable var35 = Result.exceptionOrNull-impl(var29);
+         Throwable var35 = ((var29) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)(var29)).exception : null);
          if (var35 != null) {
             Throwable var31 = var35;
             int $i$a$_onFailure_MissileSeekerClasses$Listener$apply$2 = 0;
@@ -550,7 +550,7 @@ public final class MissileSeekerClasses {
          }
 
          MissileSeekerClasses.Table var32 = new MissileSeekerClasses.Table(MapsKt.emptyMap(), MapsKt.emptyMap());
-         MissileSeekerClasses.table = (MissileSeekerClasses.Table)(Result.isFailure-impl(var29) ? var32 : var29);
+         MissileSeekerClasses.table = (MissileSeekerClasses.Table)(((var29) instanceof kotlin.Result.Failure) ? var32 : var29);
       }
 
       private static final Unit apply$lambda$4$lambda$3(String id, Exception e) {
@@ -1240,12 +1240,12 @@ public final class MissileSeekerClasses {
                var25 = null;
             }
 
-            $this$resolve_u24lambda_u240 = (MissileSeekerClasses.Table)Result.constructor-impl(var25);
+            $this$resolve_u24lambda_u240 = (MissileSeekerClasses.Table)((Object)(var25));
          } catch (Throwable var12) {
-            $this$resolve_u24lambda_u240 = (MissileSeekerClasses.Table)Result.constructor-impl(ResultKt.createFailure(var12));
+            $this$resolve_u24lambda_u240 = (MissileSeekerClasses.Table)((Object)(ResultKt.createFailure(var12)));
          }
 
-         String var26 = (String)(Result.isFailure-impl($this$resolve_u24lambda_u240) ? null : $this$resolve_u24lambda_u240);
+         String var26 = (String)((($this$resolve_u24lambda_u240) instanceof kotlin.Result.Failure) ? null : $this$resolve_u24lambda_u240);
          if (var26 == null) {
             return null;
          } else {

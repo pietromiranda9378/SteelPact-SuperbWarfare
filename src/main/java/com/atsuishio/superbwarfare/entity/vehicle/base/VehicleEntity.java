@@ -5870,12 +5870,12 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
             try {
                VehicleEntity $this$getVehicleWeaponPair_u24lambda_u2477 = var10;
                int $i$a$_runCatching_VehicleEntity$getVehicleWeaponPair$1 = 0;
-               var11 = Result.constructor-impl(new VehicleWeaponPair(authored.getPrimary(), authored.getSecondary()));
+               var11 = ((Object)(new VehicleWeaponPair(authored.getPrimary(), authored.getSecondary())));
             } catch (Throwable var9) {
-               var11 = Result.constructor-impl(ResultKt.createFailure(var9));
+               var11 = ((Object)(ResultKt.createFailure(var9)));
             }
 
-            return (VehicleWeaponPair)(Result.isFailure-impl(var11) ? null : var11);
+            return (VehicleWeaponPair)(((var11) instanceof kotlin.Result.Failure) ? null : var11);
          } else {
             return (this instanceof VehicleWeaponPairProvider ? (VehicleWeaponPairProvider)this : null) != null
                ? (this instanceof VehicleWeaponPairProvider ? (VehicleWeaponPairProvider)this : null).getVehicleWeaponPair(seatIndex)

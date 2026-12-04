@@ -2070,7 +2070,7 @@ public class ProjectileEntity
                }
 
                OBBHitter var10000 = OBBHitter.Companion.getInstance((Entity)this);
-               ProjectileContact var32 = new ProjectileContact;
+               ProjectileContact var32;
                UUID var10003 = entity.getUUID();
                long var10004 = this.level().getGameTime();
                OBB.Part var10005 = ((ExtendedEntityRayTraceResult)result).getHitPart();
@@ -2078,7 +2078,7 @@ public class ProjectileEntity
                   var10005 = OBB.Part.EMPTY;
                }
 
-               var32./* $VF: Unable to resugar constructor */<init>(var10003, var10004, var10005);
+               var32 = new ProjectileContact(var10003, var10004, var10005);
                var10000.sbw$setProjectileContact(var32);
                if (((ExtendedEntityRayTraceResult)result).getHitPart() != null
                   && this.level() instanceof ServerLevel

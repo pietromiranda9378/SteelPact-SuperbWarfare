@@ -167,26 +167,26 @@ public final class AircraftEcmPods {
       try {
          $this$extraCartridges_u24lambda_u246 = sharedPylons;
          int $i$a$_runCatching_AircraftEcmPods$extraCartridges$shared$1 = 0;
-         $this$extraCartridges_u24lambda_u246 = (AircraftEcmPods)Result.constructor-impl(AircraftStoreAttachment.INSTANCE.sharedAdapters(definition));
+         $this$extraCartridges_u24lambda_u246 = (AircraftEcmPods)((Object)(AircraftStoreAttachment.INSTANCE.sharedAdapters(definition)));
       } catch (Throwable var32) {
-         $this$extraCartridges_u24lambda_u246 = (AircraftEcmPods)Result.constructor-impl(ResultKt.createFailure(var32));
+         $this$extraCartridges_u24lambda_u246 = (AircraftEcmPods)((Object)(ResultKt.createFailure(var32)));
       }
 
       Map var36 = MapsKt.emptyMap();
-      Map shared = (Map)(Result.isFailure-impl($this$extraCartridges_u24lambda_u246) ? var36 : $this$extraCartridges_u24lambda_u246);
+      Map shared = (Map)((($this$extraCartridges_u24lambda_u246) instanceof kotlin.Result.Failure) ? var36 : $this$extraCartridges_u24lambda_u246);
       $this$extraCartridges_u24lambda_u246 = this;
 
       AircraftEcmPods $this$extraCartridges_u24lambda_u247;
       try {
          $this$extraCartridges_u24lambda_u247 = $this$extraCartridges_u24lambda_u246;
          int $i$a$_runCatching_AircraftEcmPods$extraCartridges$sharedPylons$1 = 0;
-         $this$extraCartridges_u24lambda_u247 = (AircraftEcmPods)Result.constructor-impl(AircraftStoreAttachment.INSTANCE.sharedPylonAdapters(definition));
+         $this$extraCartridges_u24lambda_u247 = (AircraftEcmPods)((Object)(AircraftStoreAttachment.INSTANCE.sharedPylonAdapters(definition)));
       } catch (Throwable var31) {
-         $this$extraCartridges_u24lambda_u247 = (AircraftEcmPods)Result.constructor-impl(ResultKt.createFailure(var31));
+         $this$extraCartridges_u24lambda_u247 = (AircraftEcmPods)((Object)(ResultKt.createFailure(var31)));
       }
 
       Map var42 = MapsKt.emptyMap();
-      Map sharedPylonsx = (Map)(Result.isFailure-impl($this$extraCartridges_u24lambda_u247) ? var42 : $this$extraCartridges_u24lambda_u247);
+      Map sharedPylonsx = (Map)((($this$extraCartridges_u24lambda_u247) instanceof kotlin.Result.Failure) ? var42 : $this$extraCartridges_u24lambda_u247);
 
       for (JsonObject mount : AircraftArmamentRegistry.INSTANCE.mounts(definition)) {
          String var10001 = mount.get("Id").getAsString();
@@ -296,15 +296,13 @@ public final class AircraftEcmPods {
                   try {
                      $this$extraCartridges_u24lambda_u2412 = var50;
                      int $i$a$_runCatching_AircraftEcmPods$extraCartridges$pylon$1 = 0;
-                     $this$extraCartridges_u24lambda_u2412 = (AircraftEcmPods)Result.constructor-impl(
-                        AircraftStoreAttachment.INSTANCE.pylonAdapter(mount, sharedPylonsx, shared)
-                     );
+                     $this$extraCartridges_u24lambda_u2412 = (AircraftEcmPods)((Object)(AircraftStoreAttachment.INSTANCE.pylonAdapter(mount, sharedPylonsx, shared)));
                   } catch (Throwable var30) {
-                     $this$extraCartridges_u24lambda_u2412 = (AircraftEcmPods)Result.constructor-impl(ResultKt.createFailure(var30));
+                     $this$extraCartridges_u24lambda_u2412 = (AircraftEcmPods)((Object)(ResultKt.createFailure(var30)));
                   }
 
                   AircraftStoreAttachment.PylonAdapter pylon = (AircraftStoreAttachment.PylonAdapter)(
-                     Result.isFailure-impl($this$extraCartridges_u24lambda_u2412) ? null : $this$extraCartridges_u24lambda_u2412
+                     (($this$extraCartridges_u24lambda_u2412) instanceof kotlin.Result.Failure) ? null : $this$extraCartridges_u24lambda_u2412
                   );
                   if (pylon != null && pylon.appliesTo(id)) {
                      perPosFlares += pylon.getExtraFlares();
@@ -317,15 +315,13 @@ public final class AircraftEcmPods {
                   try {
                      $this$extraCartridges_u24lambda_u2413 = $this$extraCartridges_u24lambda_u2412;
                      int $i$a$_runCatching_AircraftEcmPods$extraCartridges$adapter$1 = 0;
-                     $this$extraCartridges_u24lambda_u2413 = (AircraftEcmPods)Result.constructor-impl(
-                        AircraftStoreAttachment.INSTANCE.adapter(mount, fitted, id, shared)
-                     );
+                     $this$extraCartridges_u24lambda_u2413 = (AircraftEcmPods)((Object)(AircraftStoreAttachment.INSTANCE.adapter(mount, fitted, id, shared)));
                   } catch (Throwable var29) {
-                     $this$extraCartridges_u24lambda_u2413 = (AircraftEcmPods)Result.constructor-impl(ResultKt.createFailure(var29));
+                     $this$extraCartridges_u24lambda_u2413 = (AircraftEcmPods)((Object)(ResultKt.createFailure(var29)));
                   }
 
                   AircraftStoreAttachment.RackAdapter adapter = (AircraftStoreAttachment.RackAdapter)(
-                     Result.isFailure-impl($this$extraCartridges_u24lambda_u2413) ? null : $this$extraCartridges_u24lambda_u2413
+                     (($this$extraCartridges_u24lambda_u2413) instanceof kotlin.Result.Failure) ? null : $this$extraCartridges_u24lambda_u2413
                   );
                   if (adapter != null) {
                      perPosFlares += adapter.getExtraFlares();

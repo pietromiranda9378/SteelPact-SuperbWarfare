@@ -147,7 +147,7 @@ public class LungeMine extends Item implements GeoItem {
       }
 
       if (!playerIn.level().isClientSide()) {
-         MobEffectInstance var10001 = new MobEffectInstance;
+         MobEffectInstance var10001;
          MobEffect var10003 = MobEffects.MOVEMENT_SPEED;
          int var5;
          if (playerIn.hasEffect(MobEffects.MOVEMENT_SPEED)) {
@@ -158,7 +158,7 @@ public class LungeMine extends Item implements GeoItem {
             var5 = 0;
          }
 
-         var10001./* $VF: Unable to resugar constructor */<init>(var10003, 100, var5 + 2);
+         var10001 = new MobEffectInstance(var10003, 100, var5 + 2);
          playerIn.addEffect(var10001);
       } else {
          ClientEventHandler.lungeSprint = 180;

@@ -142,13 +142,13 @@ public final class ParticleTool {
    public static final void spawnExplosionParticles(@Nullable ParticleTool.ParticleType type, @NotNull Level level, @NotNull Vec3 pos) {
       Intrinsics.checkNotNullParameter(level, "level");
       Intrinsics.checkNotNullParameter(pos, "pos");
-      ExplosionFxContext var10001 = new ExplosionFxContext;
+      ExplosionFxContext var10001;
       ParticleTool.ParticleType var10009 = type;
       if (type == null) {
          var10009 = ParticleTool.ParticleType.MINI;
       }
 
-      var10001./* $VF: Unable to resugar constructor */<init>(null, null, pos, pos, 0.0F, true, var10009, null, null, 0.0F, 512, null);
+      var10001 = new ExplosionFxContext(null, null, pos, pos, 0.0F, true, var10009, null, null, 0.0F, 512, null);
       dispatchExplosionFx(level, var10001);
    }
 

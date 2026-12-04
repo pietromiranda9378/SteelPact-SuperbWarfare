@@ -115,12 +115,12 @@ public final class AircraftBombPenetrator {
             }
 
             Object var10 = var10000;
-            $this$protectedAt_u24lambda_u244 = (AircraftBombPenetrator)Result.constructor-impl(var10 instanceof Boolean ? (Boolean)var10 : null);
+            $this$protectedAt_u24lambda_u244 = (AircraftBombPenetrator)((Object)(var10 instanceof Boolean ? (Boolean)var10 : null));
          } catch (Throwable var11) {
-            $this$protectedAt_u24lambda_u244 = (AircraftBombPenetrator)Result.constructor-impl(ResultKt.createFailure(var11));
+            $this$protectedAt_u24lambda_u244 = (AircraftBombPenetrator)((Object)(ResultKt.createFailure(var11)));
          }
 
-         Boolean queried = (Boolean)(Result.isFailure-impl($this$protectedAt_u24lambda_u244) ? null : $this$protectedAt_u24lambda_u244);
+         Boolean queried = (Boolean)((($this$protectedAt_u24lambda_u244) instanceof kotlin.Result.Failure) ? null : $this$protectedAt_u24lambda_u244);
          return resolveProtected$superbwarfare(true, queried);
       }
    }
@@ -285,14 +285,14 @@ public final class AircraftBombPenetrator {
       try {
          int $i$a$_runCatching_AircraftBombPenetrator$factionsLoaded$2$1 = 0;
          ModList var10000 = ModList.get();
-         $this$factionsLoaded_delegate_u24lambda_u241_u24lambda_u240 = Result.constructor-impl(var10000 != null ? var10000.isLoaded("ffafactions") : false);
+         $this$factionsLoaded_delegate_u24lambda_u241_u24lambda_u240 = ((Object)(var10000 != null ? var10000.isLoaded("ffafactions") : false));
       } catch (Throwable var3) {
-         $this$factionsLoaded_delegate_u24lambda_u241_u24lambda_u240 = Result.constructor-impl(ResultKt.createFailure(var3));
+         $this$factionsLoaded_delegate_u24lambda_u241_u24lambda_u240 = ((Object)(ResultKt.createFailure(var3)));
       }
 
       Boolean var5 = false;
       return (Boolean)(
-         Result.isFailure-impl($this$factionsLoaded_delegate_u24lambda_u241_u24lambda_u240)
+         (($this$factionsLoaded_delegate_u24lambda_u241_u24lambda_u240) instanceof kotlin.Result.Failure)
             ? var5
             : $this$factionsLoaded_delegate_u24lambda_u241_u24lambda_u240
       );
@@ -306,13 +306,13 @@ public final class AircraftBombPenetrator {
          int $i$a$_runCatching_AircraftBombPenetrator$protectedAtMethod$2$1 = 0;
          Class var10000 = Class.forName("dev.ffafactions.FactionsApi");
          Class[] var3 = new Class[]{ServerLevel.class, BlockPos.class};
-         $this$protectedAtMethod_delegate_u24lambda_u243_u24lambda_u242 = Result.constructor-impl(var10000.getMethod("protectedAt", var3));
+         $this$protectedAtMethod_delegate_u24lambda_u243_u24lambda_u242 = ((Object)(var10000.getMethod("protectedAt", var3)));
       } catch (Throwable var4) {
-         $this$protectedAtMethod_delegate_u24lambda_u243_u24lambda_u242 = Result.constructor-impl(ResultKt.createFailure(var4));
+         $this$protectedAtMethod_delegate_u24lambda_u243_u24lambda_u242 = ((Object)(ResultKt.createFailure(var4)));
       }
 
       return (Method)(
-         Result.isFailure-impl($this$protectedAtMethod_delegate_u24lambda_u243_u24lambda_u242)
+         (($this$protectedAtMethod_delegate_u24lambda_u243_u24lambda_u242) instanceof kotlin.Result.Failure)
             ? null
             : $this$protectedAtMethod_delegate_u24lambda_u243_u24lambda_u242
       );

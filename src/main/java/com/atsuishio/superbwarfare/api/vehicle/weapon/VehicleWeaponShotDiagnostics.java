@@ -239,12 +239,12 @@ public final class VehicleWeaponShotDiagnostics {
          Double heatPerShoot;
          try {
             int $i$a$_runCatching_VehicleWeaponShotDiagnostics$recordCanShootFailure$projectileAmount$1 = 0;
-            heatPerShoot = (Double)Result.constructor-impl(data.get(GunProp.PROJECTILE_AMOUNT).intValue());
+            heatPerShoot = (Double)((Object)(data.get(GunProp.PROJECTILE_AMOUNT).intValue()));
          } catch (Throwable var22) {
-            heatPerShoot = (Double)Result.constructor-impl(ResultKt.createFailure(var22));
+            heatPerShoot = (Double)((Object)(ResultKt.createFailure(var22)));
          }
 
-         Integer projectileAmount = (Integer)(Result.isFailure-impl(heatPerShoot) ? null : heatPerShoot);
+         Integer projectileAmount = (Integer)(((heatPerShoot) instanceof kotlin.Result.Failure) ? null : heatPerShoot);
          if (projectileAmount == null) {
             failures.add("PROJECTILE_COUNT_UNREADABLE");
          } else if (projectileAmount <= 0) {
@@ -256,12 +256,12 @@ public final class VehicleWeaponShotDiagnostics {
          Double heat;
          try {
             int $i$a$_runCatching_VehicleWeaponShotDiagnostics$recordCanShootFailure$overHeat$1 = 0;
-            heat = (Double)Result.constructor-impl(data.overHeat.get());
+            heat = (Double)((Object)(data.overHeat.get()));
          } catch (Throwable var21) {
-            heat = (Double)Result.constructor-impl(ResultKt.createFailure(var21));
+            heat = (Double)((Object)(ResultKt.createFailure(var21)));
          }
 
-         Boolean overHeatx = (Boolean)(Result.isFailure-impl(heat) ? null : heat);
+         Boolean overHeatx = (Boolean)(((heat) instanceof kotlin.Result.Failure) ? null : heat);
          if (overHeatx == null) {
             failures.add("OVERHEAT_UNREADABLE");
          } else if (overHeatx) {
@@ -273,23 +273,23 @@ public final class VehicleWeaponShotDiagnostics {
          Integer ammoCost;
          try {
             int $i$a$_runCatching_VehicleWeaponShotDiagnostics$recordCanShootFailure$heatPerShoot$1 = 0;
-            ammoCost = (Integer)Result.constructor-impl(data.get(GunProp.HEAT_PER_SHOOT).doubleValue());
+            ammoCost = (Integer)((Object)(data.get(GunProp.HEAT_PER_SHOOT).doubleValue()));
          } catch (Throwable var20) {
-            ammoCost = (Integer)Result.constructor-impl(ResultKt.createFailure(var20));
+            ammoCost = (Integer)((Object)(ResultKt.createFailure(var20)));
          }
 
-         heatPerShoot = (Double)(Result.isFailure-impl(ammoCost) ? null : ammoCost);
+         heatPerShoot = (Double)(((ammoCost) instanceof kotlin.Result.Failure) ? null : ammoCost);
          ammoCost = INSTANCE;
 
          Integer ammo;
          try {
             int $i$a$_runCatching_VehicleWeaponShotDiagnostics$recordCanShootFailure$heat$1 = 0;
-            ammo = (Integer)Result.constructor-impl(data.heat.get());
+            ammo = (Integer)((Object)(data.heat.get()));
          } catch (Throwable var19) {
-            ammo = (Integer)Result.constructor-impl(ResultKt.createFailure(var19));
+            ammo = (Integer)((Object)(ResultKt.createFailure(var19)));
          }
 
-         heat = (Double)(Result.isFailure-impl(ammo) ? null : ammo);
+         heat = (Double)(((ammo) instanceof kotlin.Result.Failure) ? null : ammo);
          if (heatPerShoot != null && heat != null) {
             if (!(heatPerShoot <= 100.0 + heatPerShoot - heat)) {
                failures.add("HEAT");
@@ -302,12 +302,12 @@ public final class VehicleWeaponShotDiagnostics {
 
          try {
             int $i$a$_runCatching_VehicleWeaponShotDiagnostics$recordCanShootFailure$1 = 0;
-            ammo = (Integer)Result.constructor-impl(data.reloading());
+            ammo = (Integer)((Object)(data.reloading()));
          } catch (Throwable var18) {
-            ammo = (Integer)Result.constructor-impl(ResultKt.createFailure(var18));
+            ammo = (Integer)((Object)(ResultKt.createFailure(var18)));
          }
 
-         if (Result.exceptionOrNull-impl(ammo) == null) {
+         if (((ammo) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)(ammo)).exception : null) == null) {
             boolean it = (Boolean)ammo;
             int $i$a$_fold_VehicleWeaponShotDiagnostics$recordCanShootFailure$2 = 0;
             if (it) {
@@ -322,12 +322,12 @@ public final class VehicleWeaponShotDiagnostics {
 
          try {
             int $i$a$_runCatching_VehicleWeaponShotDiagnostics$recordCanShootFailure$4 = 0;
-            ammo = (Integer)Result.constructor-impl(data.charging());
+            ammo = (Integer)((Object)(data.charging()));
          } catch (Throwable var17) {
-            ammo = (Integer)Result.constructor-impl(ResultKt.createFailure(var17));
+            ammo = (Integer)((Object)(ResultKt.createFailure(var17)));
          }
 
-         if (Result.exceptionOrNull-impl(ammo) == null) {
+         if (((ammo) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)(ammo)).exception : null) == null) {
             boolean it = (Boolean)ammo;
             int $i$a$_fold_VehicleWeaponShotDiagnostics$recordCanShootFailure$5 = 0;
             if (it) {
@@ -342,12 +342,12 @@ public final class VehicleWeaponShotDiagnostics {
 
          try {
             int $i$a$_runCatching_VehicleWeaponShotDiagnostics$recordCanShootFailure$7 = 0;
-            ammo = (Integer)Result.constructor-impl(data.bolt.needed.get());
+            ammo = (Integer)((Object)(data.bolt.needed.get()));
          } catch (Throwable var16) {
-            ammo = (Integer)Result.constructor-impl(ResultKt.createFailure(var16));
+            ammo = (Integer)((Object)(ResultKt.createFailure(var16)));
          }
 
-         if (Result.exceptionOrNull-impl(ammo) == null) {
+         if (((ammo) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)(ammo)).exception : null) == null) {
             boolean it = (Boolean)ammo;
             int $i$a$_fold_VehicleWeaponShotDiagnostics$recordCanShootFailure$8 = 0;
             if (it) {
@@ -363,23 +363,23 @@ public final class VehicleWeaponShotDiagnostics {
          Object var53;
          try {
             int $i$a$_runCatching_VehicleWeaponShotDiagnostics$recordCanShootFailure$ammoCost$1 = 0;
-            var53 = Result.constructor-impl(data.get(GunProp.AMMO_COST_PER_SHOOT).intValue());
+            var53 = ((Object)(data.get(GunProp.AMMO_COST_PER_SHOOT).intValue()));
          } catch (Throwable var15) {
-            var53 = Result.constructor-impl(ResultKt.createFailure(var15));
+            var53 = ((Object)(ResultKt.createFailure(var15)));
          }
 
-         ammoCost = (Integer)(Result.isFailure-impl(var53) ? null : var53);
+         ammoCost = (Integer)(((var53) instanceof kotlin.Result.Failure) ? null : var53);
          var53 = INSTANCE;
 
          Object var55;
          try {
             int $i$a$_runCatching_VehicleWeaponShotDiagnostics$recordCanShootFailure$ammo$1 = 0;
-            var55 = Result.constructor-impl(vehicle.getAmmo(data));
+            var55 = ((Object)(vehicle.getAmmo(data)));
          } catch (Throwable var14) {
-            var55 = Result.constructor-impl(ResultKt.createFailure(var14));
+            var55 = ((Object)(ResultKt.createFailure(var14)));
          }
 
-         ammo = (Integer)(Result.isFailure-impl(var55) ? null : var55);
+         ammo = (Integer)(((var55) instanceof kotlin.Result.Failure) ? null : var55);
          if (ammoCost != null && ammo != null) {
             if (ammo < ammoCost) {
                failures.add("AMMO");

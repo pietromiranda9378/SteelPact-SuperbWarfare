@@ -158,9 +158,9 @@ public final class AircraftMobileRadar {
                   }
                }
 
-               Object var14 = Result.constructor-impl(var17);
+               Object var14 = ((Object)(var17));
             } catch (Throwable var12) {
-               Object $this$update_u24lambda_u244 = Result.constructor-impl(ResultKt.createFailure(var12));
+               Object $this$update_u24lambda_u244 = ((Object)(ResultKt.createFailure(var12)));
             }
 
             state.setFfaRegistered(shouldRegister);
@@ -277,9 +277,9 @@ public final class AircraftMobileRadar {
                   var10000 = null;
                }
 
-               Object var11 = Result.constructor-impl(var10000);
+               Object var11 = ((Object)(var10000));
             } catch (Throwable var10) {
-               Object $this$left_u24lambda_u249_u24lambda_u248 = Result.constructor-impl(ResultKt.createFailure(var10));
+               Object $this$left_u24lambda_u249_u24lambda_u248 = ((Object)(ResultKt.createFailure(var10)));
             }
          }
       }
@@ -320,9 +320,9 @@ public final class AircraftMobileRadar {
                            var10000 = null;
                         }
 
-                        Object var14 = Result.constructor-impl(var10000);
+                        Object var14 = ((Object)(var10000));
                      } catch (Throwable var12) {
-                        Object $this$tick_u24lambda_u2410 = Result.constructor-impl(ResultKt.createFailure(var12));
+                        Object $this$tick_u24lambda_u2410 = ((Object)(ResultKt.createFailure(var12)));
                      }
                   }
 
@@ -353,12 +353,12 @@ public final class AircraftMobileRadar {
          Class[] var4 = new Class[]{Entity.class, int.class};
          Method var10000 = cls.getMethod("setRadar", var4);
          var4 = new Class[]{Entity.class};
-         $this$api_delegate_u24lambda_u241_u24lambda_u240 = Result.constructor-impl(TuplesKt.to(var10000, cls.getMethod("clearRadar", var4)));
+         $this$api_delegate_u24lambda_u241_u24lambda_u240 = ((Object)(TuplesKt.to(var10000, cls.getMethod("clearRadar", var4))));
       } catch (Throwable var5) {
-         $this$api_delegate_u24lambda_u241_u24lambda_u240 = Result.constructor-impl(ResultKt.createFailure(var5));
+         $this$api_delegate_u24lambda_u241_u24lambda_u240 = ((Object)(ResultKt.createFailure(var5)));
       }
 
-      return (Pair)(Result.isFailure-impl($this$api_delegate_u24lambda_u241_u24lambda_u240) ? null : $this$api_delegate_u24lambda_u241_u24lambda_u240);
+      return (Pair)((($this$api_delegate_u24lambda_u241_u24lambda_u240) instanceof kotlin.Result.Failure) ? null : $this$api_delegate_u24lambda_u241_u24lambda_u240);
    }
 
    private static final int ffaMaxRange_delegate$lambda$3() {
@@ -367,16 +367,14 @@ public final class AircraftMobileRadar {
       Object $this$ffaMaxRange_delegate_u24lambda_u243_u24lambda_u242;
       try {
          int $i$a$_runCatching_AircraftMobileRadar$ffaMaxRange$2$1 = 0;
-         $this$ffaMaxRange_delegate_u24lambda_u243_u24lambda_u242 = Result.constructor-impl(
-            Class.forName("dev.ballistics.MobileRadarHooks").getField("MAX_RANGE").getInt(null)
-         );
+         $this$ffaMaxRange_delegate_u24lambda_u243_u24lambda_u242 = ((Object)(Class.forName("dev.ballistics.MobileRadarHooks").getField("MAX_RANGE").getInt(null)));
       } catch (Throwable var3) {
-         $this$ffaMaxRange_delegate_u24lambda_u243_u24lambda_u242 = Result.constructor-impl(ResultKt.createFailure(var3));
+         $this$ffaMaxRange_delegate_u24lambda_u243_u24lambda_u242 = ((Object)(ResultKt.createFailure(var3)));
       }
 
       Integer var5 = 4096;
       return ((Number)(
-            Result.isFailure-impl($this$ffaMaxRange_delegate_u24lambda_u243_u24lambda_u242) ? var5 : $this$ffaMaxRange_delegate_u24lambda_u243_u24lambda_u242
+            (($this$ffaMaxRange_delegate_u24lambda_u243_u24lambda_u242) instanceof kotlin.Result.Failure) ? var5 : $this$ffaMaxRange_delegate_u24lambda_u243_u24lambda_u242
          ))
          .intValue();
    }

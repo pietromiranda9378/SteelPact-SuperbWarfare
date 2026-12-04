@@ -319,9 +319,9 @@ public final class TestAircraftManager {
                TestAircraftManager $this$place_u24lambda_u2413 = var45;
                int $i$a$_runCatching_TestAircraftManager$place$1 = 0;
                vehicle.setEnergy(vehicle.getMaxEnergy());
-               $this$place_u24lambda_u2413 = (TestAircraftManager)Result.constructor-impl(Unit.INSTANCE);
+               $this$place_u24lambda_u2413 = (TestAircraftManager)((Object)(Unit.INSTANCE));
             } catch (Throwable var43) {
-               Object it = Result.constructor-impl(ResultKt.createFailure(var43));
+               Object it = ((Object)(ResultKt.createFailure(var43)));
             }
 
             if (vehicle.hasFixedWingLandingGear()) {

@@ -89,12 +89,12 @@ public final class MissileMotorTable {
       try {
          $this$resolve_u24lambda_u240 = var2;
          int $i$a$_runCatching_MissileMotorTable$resolve$1 = 0;
-         $this$resolve_u24lambda_u240 = (MissileMotorTable)Result.constructor-impl(table.resolve(store));
+         $this$resolve_u24lambda_u240 = (MissileMotorTable)((Object)(table.resolve(store)));
       } catch (Throwable var5) {
-         $this$resolve_u24lambda_u240 = (MissileMotorTable)Result.constructor-impl(ResultKt.createFailure(var5));
+         $this$resolve_u24lambda_u240 = (MissileMotorTable)((Object)(ResultKt.createFailure(var5)));
       }
 
-      return (MissileMotorTable.Entry)(Result.isFailure-impl($this$resolve_u24lambda_u240) ? null : $this$resolve_u24lambda_u240);
+      return (MissileMotorTable.Entry)((($this$resolve_u24lambda_u240) instanceof kotlin.Result.Failure) ? null : $this$resolve_u24lambda_u240);
    }
 
    @NotNull
@@ -1392,18 +1392,18 @@ public final class MissileMotorTable {
             try {
                $this$apply_u24lambda_u242_u24lambda_u240 = var20;
                int $i$a$_runCatching_MissileMotorTable$Listener$apply$files$1$1 = 0;
-               $this$apply_u24lambda_u242_u24lambda_u240 = (MissileMotorTable.Listener)Result.constructor-impl(value.getAsJsonObject());
+               $this$apply_u24lambda_u242_u24lambda_u240 = (MissileMotorTable.Listener)((Object)(value.getAsJsonObject()));
             } catch (Throwable var27) {
-               $this$apply_u24lambda_u242_u24lambda_u240 = (MissileMotorTable.Listener)Result.constructor-impl(ResultKt.createFailure(var27));
+               $this$apply_u24lambda_u242_u24lambda_u240 = (MissileMotorTable.Listener)((Object)(ResultKt.createFailure(var27)));
             }
 
-            if (Result.exceptionOrNull-impl($this$apply_u24lambda_u242_u24lambda_u240) != null) {
+            if ((($this$apply_u24lambda_u242_u24lambda_u240) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$apply_u24lambda_u242_u24lambda_u240)).exception : null) != null) {
                int $i$a$_onFailure_MissileMotorTable$Listener$apply$files$1$2 = 0;
                Mod.LOGGER.error("Invalid missile motor file {}", id);
             }
 
             JsonObject var10000 = (JsonObject)(
-               Result.isFailure-impl($this$apply_u24lambda_u242_u24lambda_u240) ? null : $this$apply_u24lambda_u242_u24lambda_u240
+               (($this$apply_u24lambda_u242_u24lambda_u240) instanceof kotlin.Result.Failure) ? null : $this$apply_u24lambda_u242_u24lambda_u240
             );
             if (var10000 != null) {
                Object it$iv$iv = var10000;
@@ -1418,12 +1418,12 @@ public final class MissileMotorTable {
          try {
             MissileMotorTable.Listener $this$apply_u24lambda_u244 = $this$mapNotNull$iv;
             int $i$a$_runCatching_MissileMotorTable$Listener$apply$1 = 0;
-            var29 = Result.constructor-impl(MissileMotorTable.INSTANCE.parse$superbwarfare(files, MissileMotorTable.Listener::apply$lambda$4$lambda$3));
+            var29 = ((Object)(MissileMotorTable.INSTANCE.parse$superbwarfare(files, MissileMotorTable.Listener::apply$lambda$4$lambda$3)));
          } catch (Throwable var26) {
-            var29 = Result.constructor-impl(ResultKt.createFailure(var26));
+            var29 = ((Object)(ResultKt.createFailure(var26)));
          }
 
-         Throwable var35 = Result.exceptionOrNull-impl(var29);
+         Throwable var35 = ((var29) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)(var29)).exception : null);
          if (var35 != null) {
             Throwable var31 = var35;
             int $i$a$_onFailure_MissileMotorTable$Listener$apply$2 = 0;
@@ -1431,7 +1431,7 @@ public final class MissileMotorTable {
          }
 
          MissileMotorTable.Table var32 = new MissileMotorTable.Table(MapsKt.emptyMap(), MapsKt.emptyMap(), SetsKt.emptySet());
-         MissileMotorTable.table = (MissileMotorTable.Table)(Result.isFailure-impl(var29) ? var32 : var29);
+         MissileMotorTable.table = (MissileMotorTable.Table)(((var29) instanceof kotlin.Result.Failure) ? var32 : var29);
       }
 
       private static final Unit apply$lambda$4$lambda$3(String id, Exception e) {

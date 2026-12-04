@@ -55,12 +55,12 @@ public final class AircraftArmamentStateMessage extends ClientPacketPayload {
          JsonObject p0;
          try {
             int $i$a$_runCatching_AircraftArmamentStateMessage$handler$1 = 0;
-            p0 = (JsonObject)Result.constructor-impl(JsonParser.parseString(this.body).getAsJsonObject());
+            p0 = (JsonObject)((Object)(JsonParser.parseString(this.body).getAsJsonObject()));
          } catch (Throwable var5) {
-            p0 = (JsonObject)Result.constructor-impl(ResultKt.createFailure(var5));
+            p0 = (JsonObject)((Object)(ResultKt.createFailure(var5)));
          }
 
-         JsonObject var10000 = Result.isFailure-impl(p0) ? null : p0;
+         JsonObject var10000 = ((p0) instanceof kotlin.Result.Failure) ? null : p0;
          if (var10000 != null) {
             p0 = var10000;
             int $i$a$_let_AircraftArmamentStateMessage$handler$2 = 0;

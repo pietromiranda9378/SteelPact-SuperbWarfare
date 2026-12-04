@@ -464,12 +464,12 @@ public final class AircraftClusterBomb {
          $this$burst_u24lambda_u2416 = var3;
          int $i$a$_runCatching_AircraftClusterBomb$burst$1 = 0;
          new CustomExplosion.Builder((Entity)bomb).attacker(bomb.getOwner()).damage(0.0F).radius(0.0F).position(at).tntEquivalent(1.0).keepBlock().explode();
-         $this$burst_u24lambda_u2416 = (AircraftClusterBomb)Result.constructor-impl(Unit.INSTANCE);
+         $this$burst_u24lambda_u2416 = (AircraftClusterBomb)((Object)(Unit.INSTANCE));
       } catch (Throwable var7) {
-         $this$burst_u24lambda_u2416 = (AircraftClusterBomb)Result.constructor-impl(ResultKt.createFailure(var7));
+         $this$burst_u24lambda_u2416 = (AircraftClusterBomb)((Object)(ResultKt.createFailure(var7)));
       }
 
-      Throwable var10000 = Result.exceptionOrNull-impl($this$burst_u24lambda_u2416);
+      Throwable var10000 = (($this$burst_u24lambda_u2416) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$burst_u24lambda_u2416)).exception : null);
       if (var10000 != null) {
          $this$burst_u24lambda_u2416 = var10000;
          int $i$a$_onFailure_AircraftClusterBomb$burst$2 = 0;

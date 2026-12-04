@@ -113,8 +113,7 @@ public final class VehicleWeaponScheduleSnapshots {
             try {
                $this$decodeEntry_u24lambda_u241 = var4;
                int $i$a$_runCatching_VehicleWeaponScheduleSnapshots$decodeEntry$1 = 0;
-               $this$decodeEntry_u24lambda_u241 = (VehicleWeaponScheduleSnapshots)Result.constructor-impl(
-                  new VehicleWeaponScheduleSnapshot(
+               $this$decodeEntry_u24lambda_u241 = (VehicleWeaponScheduleSnapshots)((Object)(new VehicleWeaponScheduleSnapshot(
                      profileIdx,
                      Integer.parseInt((String)values.get(1)),
                      Integer.parseInt((String)values.get(2)),
@@ -127,13 +126,12 @@ public final class VehicleWeaponScheduleSnapshots {
                      Integer.parseInt((String)values.get(9)),
                      Long.parseLong((String)values.get(10)),
                      (String)values.get(11)
-                  )
-               );
+                  )));
             } catch (Throwable var7) {
-               $this$decodeEntry_u24lambda_u241 = (VehicleWeaponScheduleSnapshots)Result.constructor-impl(ResultKt.createFailure(var7));
+               $this$decodeEntry_u24lambda_u241 = (VehicleWeaponScheduleSnapshots)((Object)(ResultKt.createFailure(var7)));
             }
 
-            return (VehicleWeaponScheduleSnapshot)(Result.isFailure-impl($this$decodeEntry_u24lambda_u241) ? null : $this$decodeEntry_u24lambda_u241);
+            return (VehicleWeaponScheduleSnapshot)((($this$decodeEntry_u24lambda_u241) instanceof kotlin.Result.Failure) ? null : $this$decodeEntry_u24lambda_u241);
          }
       }
    }

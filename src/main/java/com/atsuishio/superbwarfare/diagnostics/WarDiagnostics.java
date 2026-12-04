@@ -248,12 +248,12 @@ public final class WarDiagnostics {
          Intrinsics.checkNotNullExpressionValue(var10000, "getString(...)");
          var10000 = var10000.toUpperCase(Locale.ROOT);
          Intrinsics.checkNotNullExpressionValue(var10000, "toUpperCase(...)");
-         failure = Result.constructor-impl(WarDiagnostics.Size.valueOf(var10000));
+         failure = ((Object)(WarDiagnostics.Size.valueOf(var10000)));
       } catch (Throwable var8) {
-         failure = Result.constructor-impl(ResultKt.createFailure(var8));
+         failure = ((Object)(ResultKt.createFailure(var8)));
       }
 
-      WarDiagnostics.Size var12 = (WarDiagnostics.Size)(Result.isFailure-impl(failure) ? null : failure);
+      WarDiagnostics.Size var12 = (WarDiagnostics.Size)(((failure) instanceof kotlin.Result.Failure) ? null : failure);
       if (var12 == null) {
          return 0;
       } else {
@@ -908,9 +908,9 @@ public final class WarDiagnostics {
                WarDiagnostics.Run $this$spawn_u24lambda_u241 = var15;
                int $i$a$_runCatching_WarDiagnostics$Run$spawn$1 = 0;
                vehicle.setEnergy(vehicle.getMaxEnergy());
-               $this$spawn_u24lambda_u241 = (WarDiagnostics.Run)Result.constructor-impl(kotlin.Unit.INSTANCE);
+               $this$spawn_u24lambda_u241 = (WarDiagnostics.Run)((Object)(kotlin.Unit.INSTANCE));
             } catch (Throwable var12) {
-               Object var16 = Result.constructor-impl(ResultKt.createFailure(var12));
+               Object var16 = ((Object)(ResultKt.createFailure(var12)));
             }
 
             vehicle.addTag("bvp_war_fixture");

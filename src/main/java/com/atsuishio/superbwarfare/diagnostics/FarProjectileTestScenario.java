@@ -1446,7 +1446,7 @@ public final class FarProjectileTestScenario {
                            throw new IllegalStateException(("No muzzle frame for weapon " + name).toString());
                         } else {
                            VehicleMuzzleFrame frame = var54;
-                           ShootParameters var61 = new ShootParameters;
+                           ShootParameters var61;
                            VehicleEntity var10003 = this.weapon;
                            if (this.weapon == null) {
                               Intrinsics.throwUninitializedPropertyAccessException("weapon");
@@ -1460,7 +1460,7 @@ public final class FarProjectileTestScenario {
                            Vec3 var78 = this.muzzle;
                            ShotFrameReference var10016 = frame.getFrameReference();
                            ProjectileBeltRound var10019 = beltx.getRound();
-                           var61./* $VF: Unable to resugar constructor */<init>(
+                           var61 = new ShootParameters(
                               var62,
                               var68,
                               var76,

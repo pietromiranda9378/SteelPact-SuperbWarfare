@@ -350,13 +350,13 @@ public final class CanopyGlass {
       int v = 0;
 
       for (int var18 = p.length / 3; v < var18; v++) {
-         Vector3f var21 = new Vector3f;
+         Vector3f var21;
          Vector3f var10002 = (Vector3f)sums.get(smoothNormals$key(p, v * 3));
          if (var10002 == null) {
             var10002 = new Vector3f(0.0F, 1.0F, 0.0F);
          }
 
-         var21./* $VF: Unable to resugar constructor */<init>((Vector3fc)var10002);
+         var21 = new Vector3f((Vector3fc)var10002);
          Vector3f n = var21;
          if (n.lengthSquared() > 1.0E-12F) {
             n.normalize();
