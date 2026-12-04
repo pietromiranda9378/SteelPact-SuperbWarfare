@@ -1801,8 +1801,8 @@ public final class AircraftArmamentSnapshot {
                                     var657 = null;
                                  }
 
+                                 AircraftPodView pod = (AircraftPodView)var657;
                                  label923: {
-                                    pod = var657;
                                     if (pod != null) {
                                        String var203 = pod.getMount();
                                        if (var203 != null) {
@@ -1811,6 +1811,7 @@ public final class AircraftArmamentSnapshot {
                                           $i$f$mapToxx = 0;
                                           Iterable $this$firstOrNull$iv = var190;
                                           $i$f$mapTox = 0;
+                                          Object _pairFound = null;
                                           Iterator var262 = $this$firstOrNull$iv.iterator();
 
                                           while (true) {
@@ -1822,17 +1823,17 @@ public final class AircraftArmamentSnapshot {
                                                    continue;
                                                 }
 
-                                                var649 = (AircraftHelmetSight.Sight)element$iv;
+                                                _pairFound = element$iv;
                                                 break;
                                              }
 
-                                             var649 = null;
+                                             _pairFound = null;
                                              break;
                                           }
 
                                           label944: {
-                                             AircraftPairView var661 = (AircraftPairView)var649;
-                                             if ((AircraftPairView)var649 != null) {
+                                             AircraftPairView var661 = (AircraftPairView)_pairFound;
+                                             if (var661 != null) {
                                                 List var662 = var661.getPositions();
                                                 if (var662 != null) {
                                                    var666 = var662.size();
@@ -1842,11 +1843,12 @@ public final class AircraftArmamentSnapshot {
 
                                              Iterable $this$firstOrNull$ivx = singles;
                                              int $i$f$firstOrNull = 0;
+                                             Object _singleFound = null;
                                              Iterator var307 = $this$firstOrNull$ivx.iterator();
 
                                              while (true) {
                                                 if (!var307.hasNext()) {
-                                                   var649 = null;
+                                                   _singleFound = null;
                                                    break;
                                                 }
 
@@ -1854,13 +1856,13 @@ public final class AircraftArmamentSnapshot {
                                                 AircraftSingleView itx = (AircraftSingleView)element$iv;
                                                 int $i$a$_firstOrNull_AircraftArmamentSnapshot$Companion$decodeResult$3$positions$2 = 0;
                                                 if (Intrinsics.areEqual(itx.getId(), mountx)) {
-                                                   var649 = (AircraftHelmetSight.Sight)element$iv;
+                                                   _singleFound = element$iv;
                                                    break;
                                                 }
                                              }
 
-                                             AircraftSingleView var664 = (AircraftSingleView)var649;
-                                             if ((AircraftSingleView)var649 == null) {
+                                             AircraftSingleView var664 = (AircraftSingleView)_singleFound;
+                                             if (var664 == null) {
                                                 throw new IllegalStateException("unknown pod station".toString());
                                              }
 
@@ -2486,11 +2488,12 @@ public final class AircraftArmamentSnapshot {
                                           String key = (String)var372.getKey();
                                           Iterable $this$firstOrNull$iv = definition.getMounts();
                                           int $i$f$firstOrNull = 0;
+                                          Object _mountViewFound = null;
                                           Iterator var421 = $this$firstOrNull$iv.iterator();
 
                                           while (true) {
                                              if (!var421.hasNext()) {
-                                                var649 = null;
+                                                _mountViewFound = null;
                                                 break;
                                              }
 
@@ -2498,13 +2501,13 @@ public final class AircraftArmamentSnapshot {
                                              AircraftMountView itx = (AircraftMountView)element$iv;
                                              int $i$a$_firstOrNull_AircraftArmamentSnapshot$Companion$decodeResult$counts$1$mount$1 = 0;
                                              if (Intrinsics.areEqual(itx.getId(), key)) {
-                                                var649 = (AircraftHelmetSight.Sight)element$iv;
+                                                _mountViewFound = element$iv;
                                                 break;
                                              }
                                           }
 
-                                          AircraftMountView var676 = (AircraftMountView)var649;
-                                          if ((AircraftMountView)var649 == null) {
+                                          AircraftMountView var676 = (AircraftMountView)_mountViewFound;
+                                          if (var676 == null) {
                                              throw new IllegalStateException("unknown rack".toString());
                                           }
 
@@ -2842,7 +2845,7 @@ public final class AircraftArmamentSnapshot {
                                                 AircraftDefinitionView var710;
                                                 Map var721;
                                                 label595: {
-                                                   presetCosts = var688;
+                                                   presetCosts = (Map)var688;
                                                    Intrinsics.checkNotNull(vehicle);
                                                    var689 = vehicle;
                                                    var699 = entityId;
@@ -3102,7 +3105,7 @@ public final class AircraftArmamentSnapshot {
          return var0.stations(var1, var2, var3);
       }
 
-      private final int optionalInteger(JsonObject json, String key, int var3) {
+      private final int optionalInteger(JsonObject json, String key, int defaultVal) {
          return json.has(key) ? this.integer(json, key, 1, 12) : defaultVal;
       }
 
@@ -3148,8 +3151,9 @@ public final class AircraftArmamentSnapshot {
                         var41 = null;
                      }
 
+                     UUID targetUuid = (UUID)var41;
                      label163: {
-                        target = ((String)var41);
+                        
                         var10000 = json.get("TargetPosition");
                         if (var10000 != null) {
                            JsonElement it = var10000;
@@ -3172,13 +3176,13 @@ public final class AircraftArmamentSnapshot {
                      String weapon = this.string(json, "WeaponId", 128, true);
                      var10000 = json.get("TargetType");
                      boolean block = Intrinsics.areEqual(var10000 != null ? var10000.getAsString() : null, "BLOCK");
-                     if (position != null && target == null && !block) {
+                     if (position != null && targetUuid == null && !block) {
                         String var36 = "Failed requirement.";
                         throw new IllegalArgumentException(var36.toString());
-                     } else if (target != null && position == null) {
+                     } else if (targetUuid != null && position == null) {
                         String var35 = "Failed requirement.";
                         throw new IllegalArgumentException(var35.toString());
-                     } else if ((target != null || block) && StringsKt.isBlank(weapon)) {
+                     } else if ((targetUuid != null || block) && StringsKt.isBlank(weapon)) {
                         String var34 = "Failed requirement.";
                         throw new IllegalArgumentException(var34.toString());
                      } else if (Intrinsics.areEqual(target, "READY") != ready) {
@@ -3208,7 +3212,7 @@ public final class AircraftArmamentSnapshot {
                                  return new AircraftSeekView(
                                     status,
                                     weapon,
-                                    target,
+                                    targetUuid,
                                     position,
                                     progressx,
                                     ready,

@@ -6125,14 +6125,10 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
             }
 
             VehicleAimOpticalCameraPolicy policy = var19;
-            Object var20;
-
             return switch (policy) {
                case FOV_ONLY -> {
-                  yield this.serverSharedSightEye(controller, partialTicks, false);
-                  if (var20_4 == null) {
-                     yield this.getCameraPos(controller, partialTicks);
-                  }
+                  Vec3 v4 = this.serverSharedSightEye(controller, partialTicks, false);
+                  yield v4 != null ? v4 : this.getCameraPos(controller, partialTicks);
                }
                case WEAPON_ATTACHMENT -> {
                   GunData var21 = this.getGunData(controller);
@@ -6140,23 +6136,16 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                   if (view != null) {
                      CharSequence var11 = view.getViewAttachment();
                      if (var11 != null && !StringsKt.isBlank(var11) || view.getViewPosition() != null) {
-                        yield this.getViewPos(controller, partialTicks);
-                        if (var20_3 == null) {
-                           yield this.getZoomPos(controller, partialTicks);
-                        }
+                        Vec3 v3 = this.getViewPos(controller, partialTicks);
+                        yield v3 != null ? v3 : this.getZoomPos(controller, partialTicks);
                      }
                   }
-
-                  yield this.serverSharedSightEye(controller, partialTicks, true);
-                  if (var20_2 == null) {
-                     yield this.getZoomPos(controller, partialTicks);
-                  }
+                  Vec3 v2 = this.serverSharedSightEye(controller, partialTicks, true);
+                  yield v2 != null ? v2 : this.getZoomPos(controller, partialTicks);
                }
                case SEAT_AUTHORED -> {
-                  yield this.serverSharedSightEye(controller, partialTicks, true);
-                  if (var20_1 == null) {
-                     yield this.getZoomPos(controller, partialTicks);
-                  }
+                  Vec3 v1 = this.serverSharedSightEye(controller, partialTicks, true);
+                  yield v1 != null ? v1 : this.getZoomPos(controller, partialTicks);
                }
                default -> throw new NoWhenBranchMatchedException();
             };
@@ -7560,18 +7549,18 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    protected final void crashPassengers() {
       for (Entity entity : this.getPassengers()) {
          if (entity instanceof LivingEntity) {
-            LivingEntity var10000 = (LivingEntity)VehicleConfig.AIR_CRASH_EXPLOSION_COUNT.get();
-            Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
-            int var3 = ((Number)var10000).intValue();
+            Integer _cnt = VehicleConfig.AIR_CRASH_EXPLOSION_COUNT.get();
+            Intrinsics.checkNotNullExpressionValue(_cnt, "get(...)");
+            int var3 = _cnt.intValue();
 
             for (int var4 = 0; var4 < var3; var4++) {
                int $i$a$_repeat_VehicleEntity$crashPassengers$1 = 0;
                Entity tempAttacker = entity == this.getLastAttacker() ? null : this.getLastAttacker();
                ((LivingEntity)entity).invulnerableTime = 0;
-               var10000 = (LivingEntity)entity;
+               LivingEntity _le = (LivingEntity)entity;
                RegistryAccess var10001 = this.level().registryAccess();
                Intrinsics.checkNotNullExpressionValue(var10001, "registryAccess(...)");
-               var10000.hurt(
+               _le.hurt(
                   ModDamageTypes.causeAirCrashDamage(var10001, null, tempAttacker), ((Number)VehicleConfig.AIR_CRASH_EXPLOSION_DAMAGE.get()).intValue()
                );
             }
@@ -7586,18 +7575,18 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    protected final void explodePassengers() {
       for (Entity entity : this.getPassengers()) {
          if (entity instanceof LivingEntity) {
-            LivingEntity var10000 = (LivingEntity)VehicleConfig.SELF_EXPLOSION_COUNT.get();
-            Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
-            int var3 = ((Number)var10000).intValue();
+            Integer _cnt = VehicleConfig.SELF_EXPLOSION_COUNT.get();
+            Intrinsics.checkNotNullExpressionValue(_cnt, "get(...)");
+            int var3 = _cnt.intValue();
 
             for (int var4 = 0; var4 < var3; var4++) {
                int $i$a$_repeat_VehicleEntity$explodePassengers$1 = 0;
                Entity tempAttacker = entity == this.getLastAttacker() ? null : this.getLastAttacker();
                ((LivingEntity)entity).invulnerableTime = 0;
-               var10000 = (LivingEntity)entity;
+               LivingEntity _le = (LivingEntity)entity;
                RegistryAccess var10001 = this.level().registryAccess();
                Intrinsics.checkNotNullExpressionValue(var10001, "registryAccess(...)");
-               var10000.hurt(
+               _le.hurt(
                   ModDamageTypes.causeVehicleExplosionDamage(var10001, null, tempAttacker), ((Number)VehicleConfig.SELF_EXPLOSION_DAMAGE.get()).intValue()
                );
             }
@@ -9070,7 +9059,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                               VehicleAttachmentSnapshot currentBasisAttachments = var99;
                               Vec3 var59 = providerBacked
                                  ? currentBasisAttachments.direction(directionFrameName, new Vec3(0.0, 0.0, 1.0))
-                                 : sourceAttachments.direction(directionFrameName, new Vec3(0.0, 0.0, 1.0));
+                                 : ((VehicleAttachmentSnapshot)sourceAttachments).direction(directionFrameName, new Vec3(0.0, 0.0, 1.0));
                               if (var59 != null) {
                                  boolean var100 = false;
                                  label427: {
@@ -11888,7 +11877,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       Intrinsics.checkNotNullParameter(movement, "movement");
       Intrinsics.checkNotNullParameter(bounds, "bounds");
       Intrinsics.checkNotNullParameter(entityCollisions, "entityCollisions");
-      Vec3 var10000 = Entity.collideBoundingBox(this, movement, bounds, this.level(), entityCollisions);
+      Vec3 var10000 = Entity.collideBoundingBox(this, movement, bounds, this.level(), (List<VoxelShape>)(List)entityCollisions);
       Intrinsics.checkNotNullExpressionValue(var10000, "collideBoundingBox(...)");
       return var10000;
    }
@@ -12607,7 +12596,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
    public final void setDogTagIcon(@NotNull List<? extends List<Short>> var1) {
       Intrinsics.checkNotNullParameter(var1, "value");
-      EntityUtilKt.setValue(DOG_TAG_ICON, this, $$delegatedProperties[43], var1);
+      EntityUtilKt.setValue(DOG_TAG_ICON, this, $$delegatedProperties[43], (List<List<Short>>)(List)var1);
    }
 
    private static Object getDogTagIcon$delegate(VehicleEntity var0) {
@@ -13264,7 +13253,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    private static final void sendHitFeedback$collect(LinkedHashSet<ServerPlayer> players, Entity entity, int depth) {
       if (entity != null && depth <= 4) {
          if (entity instanceof ServerPlayer) {
-            players.add(entity);
+            players.add((ServerPlayer)entity);
          } else if (entity instanceof VehicleEntity) {
             ImmutableList var10000 = ((VehicleEntity)entity).passengers;
             Intrinsics.checkNotNullExpressionValue(((VehicleEntity)entity).passengers, "passengers");

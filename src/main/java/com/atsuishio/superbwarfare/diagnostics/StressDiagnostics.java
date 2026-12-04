@@ -875,9 +875,7 @@ public final class StressDiagnostics {
          Iterator var1 = var10000;
 
          while (var1.hasNext()) {
-            var10000 = (Iterator)var1.next();
-            Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-            StressDiagnostics.Run.Target t = (StressDiagnostics.Run.Target)var10000;
+            StressDiagnostics.Run.Target t = (StressDiagnostics.Run.Target)var1.next(); Intrinsics.checkNotNullExpressionValue(t, "next(...)");
             VehicleEntity e = t.getEntity();
             if (e == null) {
                if (this.age >= t.getRespawnAt()) {
@@ -981,9 +979,7 @@ public final class StressDiagnostics {
 
             List bombs = (List)destination$iv$iv;
             if (!bombs.isEmpty()) {
-               var10000 = this.bombCursor.merge(vehicle, 1, Integer::sum);
-               Intrinsics.checkNotNull(var10000);
-               int k = ((Number)var10000).intValue() % bombs.size();
+               Integer _cursor = this.bombCursor.merge(vehicle, 1, Integer::sum); Intrinsics.checkNotNull(_cursor); int k = _cursor.intValue() % bombs.size();
                Triple var27 = (Triple)bombs.get(k);
                JsonObject pairx = (JsonObject)var27.component1();
                JsonObject store = (JsonObject)var27.component2();
@@ -1009,70 +1005,63 @@ public final class StressDiagnostics {
          if (this.phase != null) {
             StressDiagnostics.Phase current = this.phase;
 
-            for (ResourceLocation var10000 : this.fleet.keySet()) {
-               Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-               VehicleEntity vehicle = (VehicleEntity)var10000;
+            for (VehicleEntity vehicle : this.fleet.keySet()) {
                if (!vehicle.isRemoved() && !vehicle.isWreck()) {
                   List natives = CollectionsKt.toList(vehicle.getGunDataMap().keySet());
+                  List<String> weaponIds;
                   if (this.aircraft.contains(vehicle)) {
                      int var29 = this.age;
                      Set var10001 = this.fleet.keySet();
                      Intrinsics.checkNotNullExpressionValue(var10001, "<get-keys>(...)");
+                     
                      if ((var29 + CollectionsKt.indexOf(var10001, vehicle) * 4) % 40 == 0) {
                         this.dropBomb(vehicle, current);
-                        var10000 = AircraftStoreWeapons.INSTANCE.ids(vehicle, 0, natives);
+                        weaponIds = AircraftStoreWeapons.INSTANCE.ids(vehicle, 0, natives);
                      } else {
-                        var10000 = natives;
+                        weaponIds = natives;
                      }
                   } else {
-                     var10000 = natives;
+                     weaponIds = natives;
                   }
 
-                  for (String name : (List<String>)var10000) {
-                     Pair key = TuplesKt.to(vehicle, name);
-                     Map $this$getOrPut$iv = this.cadence;
-                     int $i$f$getOrPut = 0;
-                     Object value$iv = $this$getOrPut$iv.get(key);
-                     if (value$iv != null) {
-                        var10000 = ((ResourceLocation)value$iv);
+               for (String name : weaponIds) {
+                  Pair key = TuplesKt.to(vehicle, name);
+                  Map $this$getOrPut$iv = this.cadence;
+                  Object value$iv = $this$getOrPut$iv.get(key);
+                  Object cadObj;
+                  if (value$iv != null) {
+                     cadObj = value$iv;
+                  } else {
+                     GunData data = vehicle.getGunData(name);
+                     double var31;
+                     if (data == null) {
+                        var31 = 1.0;
                      } else {
-                        int $i$a$_getOrPut_StressDiagnostics$Run$fire$perTick$1 = 0;
-                        GunData data = vehicle.getGunData(name);
-                        double var31;
-                        if (data == null) {
-                           var31 = 1.0;
-                        } else {
-                           int rpm = RangesKt.coerceAtLeast(data.get(GunProp.RPM).intValue(), 1);
-                           int reload = Math.max(data.get(GunProp.EMPTY_RELOAD_TIME).intValue(), data.get(GunProp.NORMAL_RELOAD_TIME).intValue());
-                           var31 = data.get(GunProp.MAGAZINE).intValue() <= 1 && reload > 0 ? Math.min(rpm / 1200.0, 1.0 / reload) : rpm / 1200.0;
-                        }
-
-                        Object answer$iv = var31;
-                        $this$getOrPut$iv.put(key, answer$iv);
-                        var10000 = ((ResourceLocation)answer$iv);
+                        int rpm = RangesKt.coerceAtLeast(data.get(GunProp.RPM).intValue(), 1);
+                        int reload = Math.max(data.get(GunProp.EMPTY_RELOAD_TIME).intValue(), data.get(GunProp.NORMAL_RELOAD_TIME).intValue());
+                        var31 = data.get(GunProp.MAGAZINE).intValue() <= 1 && reload > 0 ? Math.min(rpm / 1200.0, 1.0 / reload) : rpm / 1200.0;
                      }
+                     cadObj = var31;
+                     $this$getOrPut$iv.put(key, cadObj);
+                  }
 
-                     double perTick = ((Number)var10000).doubleValue();
-                     double var33;
-                     if (!natives.contains(name)) {
-                        var33 = 1.0;
+                  double perTick = ((Number)cadObj).doubleValue();
+                  double var33;
+                  if (!natives.contains(name)) {
+                     var33 = 1.0;
+                  } else {
+                     Map creditMap = this.credit;
+                     Object value$ivx = creditMap.get(key);
+                     Object credObj;
+                     if (value$ivx == null) {
+                        Set keysSet = this.fleet.keySet();
+                        credObj = (CollectionsKt.indexOf((Iterable)keysSet, vehicle) * 0.37 + name.length() * 0.11) % 1.0;
+                        creditMap.put(key, credObj);
                      } else {
-                        value$iv = this.credit;
-                        int $i$f$getOrPutx = 0;
-                        Object value$ivx = value$iv.get(key);
-                        if (value$ivx == null) {
-                           int $i$a$_getOrPut_StressDiagnostics$Run$fire$owed$1 = 0;
-                           var10000 = this.fleet.keySet();
-                           Intrinsics.checkNotNullExpressionValue(var10000, "<get-keys>(...)");
-                           Object answer$iv = (CollectionsKt.indexOf((Iterable)var10000, vehicle) * 0.37 + name.length() * 0.11) % 1.0;
-                           value$iv.put(key, answer$iv);
-                           var10000 = ((ResourceLocation)answer$iv);
-                        } else {
-                           var10000 = ((ResourceLocation)value$ivx);
-                        }
-
-                        var33 = ((Number)var10000).doubleValue() + perTick;
+                        credObj = value$ivx;
                      }
+                     var33 = ((Number)credObj).doubleValue() + perTick;
+                  }
 
                      double owed = var33;
                      int shots = 0;
@@ -1315,7 +1304,7 @@ public final class StressDiagnostics {
             $this$sortedByDescending$iv = var10003;
             $i$f$map = 0;
             $this$sortedByDescending$iv = CollectionsKt.sortedWith(
-               $this$sortedByDescending$iv, new StressDiagnostics$Run$finish$$inlined$sortedByDescending$1()
+               $this$sortedByDescending$iv, (Comparator<Entry<String, double[]>>)(_a, _b) -> Double.compare(_b.getValue()[0], _a.getValue()[0])
             );
             var19 = "warHits";
             var18 = 14;
@@ -1348,10 +1337,8 @@ public final class StressDiagnostics {
                Mod.LOGGER.error("BVP_STRESS report failed", var23);
             } finally {
                this.observeHits(false);
-               Iterable var10000 = this.level.getAllEntities();
-               Intrinsics.checkNotNullExpressionValue(var10000, "getAllEntities(...)");
-
-               for (Entity entity : CollectionsKt.toList(var10000)) {
+               Iterable<Entity> _allEnts = (Iterable<Entity>)this.level.getAllEntities();
+               for (Entity entity : CollectionsKt.toList(_allEnts)) {
                   if (entity instanceof Projectile || entity.getTags().contains("bvp_stress_fixture")) {
                      entity.discard();
                   }
@@ -1428,16 +1415,13 @@ public final class StressDiagnostics {
             Object key$iv = type + " <- " + cause;
             int $i$f$getOrPut = 0;
             Object value$iv = $this$getOrPut$iv.get(key$iv);
+            double[] row;
             if (value$iv == null) {
-               int $i$a$_getOrPut_StressDiagnostics$Run$observeHits$1$row$1 = 0;
-               Object answer$iv = new double[3];
-               $this$getOrPut$iv.put(key$iv, answer$iv);
-               var16 = (String)answer$iv;
+               row = new double[3];
+               $this$getOrPut$iv.put(key$iv, row);
             } else {
-               var16 = (String)value$iv;
+               row = (double[])value$iv;
             }
-
-            double[] row = (double[])var16;
             row[0]++;
             if (!(lost > 0.01F) && requested > 0.0F) {
                row[1]++;

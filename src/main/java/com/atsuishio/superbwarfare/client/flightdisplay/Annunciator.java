@@ -715,35 +715,20 @@ public final class Annunciator {
       if (!Intrinsics.areEqual(resource.frame, "VEHICLE_LOCAL_BLOCKS")) {
          var10000 = new Annunciator.ParsedPanels(CollectionsKt.emptyList(), false);
       } else {
-         Object[] $this$orEmpty$iv = resource.gauges;
-         int $i$f$orEmpty = 0;
-         Annunciator.Panel.Companion var41 = $this$orEmpty$iv;
-         if ($this$orEmpty$iv == null) {
-            var41 = new DefaultVehicleResource.CockpitGaugesResource.Gauge[0];
-         }
-
-         $this$orEmpty$iv = var41;
-         $i$f$orEmpty = 0;
-         Object $i$f$any = $this$orEmpty$iv;
+         Object[] gaugeArr = resource.gauges != null ? resource.gauges : new DefaultVehicleResource.CockpitGaugesResource.Gauge[0];
          var destination$iv$iv = new ArrayList();
-         int $i$f$filterTo = 0;
-         int p = 0;
-
-         for (int var8 = $this$orEmpty$iv.length; p < var8; p++) {
-            Object element$iv$iv = ((Object[])$i$f$any)[p];
-            int $i$a$_filter_Annunciator$panelCache$1$list$1 = 0;
+         for (int p = 0; p < gaugeArr.length; p++) {
+            Object element$iv$iv = gaugeArr[p];
             if (StringsKt.equals("ANNUNCIATOR", ((DefaultVehicleResource.CockpitGaugesResource.Gauge)element$iv$iv).kind, true)) {
                destination$iv$iv.add(element$iv$iv);
             }
          }
-
-         $this$orEmpty$iv = (List)destination$iv$iv;
-         $i$f$orEmpty = 0;
+         List filteredGauges = (List)destination$iv$iv;
          destination$iv$iv = new ArrayList();
-         $i$f$filterTo = 0;
          int $i$f$forEach = 0;
-
-         for (Object element$iv$iv$iv : $this$orEmpty$iv) {
+         int $i$f$orEmpty = 0;
+         int $i$f$filterTo = 0;
+         for (Object element$iv$iv$iv : filteredGauges) {
             int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
             DefaultVehicleResource.CockpitGaugesResource.Gauge g = (DefaultVehicleResource.CockpitGaugesResource.Gauge)element$iv$iv$iv;
             int $i$a$_mapNotNull_Annunciator$panelCache$1$list$2 = 0;
@@ -850,9 +835,8 @@ public final class Annunciator {
       Iterator var9 = var10000;
 
       while (var9.hasNext()) {
-         var10000 = (Iterator)var9.next();
-         Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-         String text = (String)var10000;
+         String text = (String)var9.next();
+         Intrinsics.checkNotNullExpressionValue(text, "next(...)");
          Integer var16 = cells.get(text);
          if (var16 != null) {
             int var11 = var16;
@@ -1298,19 +1282,13 @@ public final class Annunciator {
                               double w = d.width != null ? d.width : d.diameter;
                               double h = d.height != null ? d.height : d.diameter;
                               if (w > 0.01 && w < 1.0 && h > 0.01 && h < 1.0) {
-                                 Object[] $this$orEmpty$iv = d.lamps;
-                                 int $i$f$orEmpty = 0;
-                                 var10000 = $this$orEmpty$iv;
-                                 if ($this$orEmpty$iv == null) {
-                                    var10000 = new DefaultVehicleResource.CockpitGaugesResource.Lamp[0];
-                                 }
-
-                                 $this$orEmpty$iv = ArraysKt.filterNotNull(var10000);
+                                 DefaultVehicleResource.CockpitGaugesResource.Lamp[] lampArr = d.lamps != null ? d.lamps : new DefaultVehicleResource.CockpitGaugesResource.Lamp[0];
+                                 List nonNullLamps = ArraysKt.filterNotNull(lampArr);
                                  $i$f$orEmpty = 0;
                                  var destination$iv$iv = new ArrayList();
                                  int $i$f$filterTo = 0;
 
-                                 for (Object element$iv$iv : $this$orEmpty$iv) {
+                                 for (Object element$iv$iv : nonNullLamps) {
                                     DefaultVehicleResource.CockpitGaugesResource.Lamp it = (DefaultVehicleResource.CockpitGaugesResource.Lamp)element$iv$iv;
                                     int $i$a$_filter_Annunciator$Panel$Companion$of$lamps$1 = 0;
                                     CharSequence var19 = it.text;
@@ -1319,12 +1297,11 @@ public final class Annunciator {
                                     }
                                  }
 
-                                 $this$orEmpty$iv = (List)destination$iv$iv;
-                                 $i$f$orEmpty = 0;
-                                 destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$orEmpty$iv, 10));
-                                 $i$f$filterTo = 0;
-
-                                 for (Object item$iv$iv : $this$orEmpty$iv) {
+                                 List filteredLamps = (List)destination$iv$iv;
+                                 destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault(filteredLamps, 10));
+                                 int $i$f$orEmpty = 0;
+                                 int $i$f$filterTo = 0;
+                                 for (Object item$iv$iv : filteredLamps) {
                                     DefaultVehicleResource.CockpitGaugesResource.Lamp var33 = (DefaultVehicleResource.CockpitGaugesResource.Lamp)item$iv$iv;
                                     int $i$a$_map_Annunciator$Panel$Companion$of$lamps$2 = 0;
                                     String var10002 = var33.text;
@@ -1343,13 +1320,13 @@ public final class Annunciator {
                                     return null;
                                  }
 
-                                 $this$orEmpty$iv = new Vector3f((Vector3fc)u).cross((Vector3fc)n).normalize();
-                                 Intrinsics.checkNotNull($this$orEmpty$iv);
+                                 Vector3f crossVec = new Vector3f((Vector3fc)u).cross((Vector3fc)n).normalize();
+                                 Intrinsics.checkNotNull(crossVec);
                                  return new Annunciator.Panel(
                                     c,
                                     n,
                                     u,
-                                    $this$orEmpty$iv,
+                                    crossVec,
                                     (float)(w / 2),
                                     (float)(h / 2),
                                     RangesKt.coerceIn((float)d.depth, 0.004F, 0.1F),
