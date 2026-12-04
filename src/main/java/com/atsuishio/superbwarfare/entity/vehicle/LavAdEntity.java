@@ -32,7 +32,7 @@ public final class LavAdEntity extends GeoVehicleEntity {
    }
 
    public final void setBarrelSpin(float var1) {
-      this.barrelSpin = <set-?>;
+      this.barrelSpin = value;
    }
 
    public final float getBarrelSpinO() {
@@ -40,7 +40,7 @@ public final class LavAdEntity extends GeoVehicleEntity {
    }
 
    public final void setBarrelSpinO(float var1) {
-      this.barrelSpinO = <set-?>;
+      this.barrelSpinO = value;
    }
 
    @NotNull

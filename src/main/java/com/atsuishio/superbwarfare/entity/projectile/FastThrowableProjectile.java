@@ -306,7 +306,7 @@ public abstract class FastThrowableProjectile
    }
 
    public final void setDamageValue(float var1) {
-      this.damageValue = <set-?>;
+      this.damageValue = value;
    }
 
    public final float getExplosionDamageValue() {
@@ -314,7 +314,7 @@ public abstract class FastThrowableProjectile
    }
 
    public final void setExplosionDamageValue(float var1) {
-      this.explosionDamageValue = <set-?>;
+      this.explosionDamageValue = value;
    }
 
    public final float getExplosionRadiusValue() {
@@ -322,7 +322,7 @@ public abstract class FastThrowableProjectile
    }
 
    public final void setExplosionRadiusValue(float var1) {
-      this.explosionRadiusValue = <set-?>;
+      this.explosionRadiusValue = value;
    }
 
    @NotNull
@@ -335,7 +335,7 @@ public abstract class FastThrowableProjectile
    }
 
    public final void setGravityValue(float var1) {
-      this.gravityValue = <set-?>;
+      this.gravityValue = value;
    }
 
    public final int getLifeValue() {
@@ -343,7 +343,7 @@ public abstract class FastThrowableProjectile
    }
 
    public final void setLifeValue(int var1) {
-      this.lifeValue = <set-?>;
+      this.lifeValue = value;
    }
 
    public final int getDurability() {
@@ -351,7 +351,7 @@ public abstract class FastThrowableProjectile
    }
 
    public final void setDurability(int var1) {
-      this.durability = <set-?>;
+      this.durability = value;
    }
 
    public final boolean getFirstHit() {
@@ -359,7 +359,7 @@ public abstract class FastThrowableProjectile
    }
 
    public final void setFirstHit(boolean var1) {
-      this.firstHit = <set-?>;
+      this.firstHit = value;
    }
 
    public final boolean getExploded() {
@@ -367,7 +367,7 @@ public abstract class FastThrowableProjectile
    }
 
    public final void setExploded(boolean var1) {
-      this.exploded = <set-?>;
+      this.exploded = value;
    }
 
    public final void setSyncedTick(int value) {
@@ -2763,8 +2763,8 @@ public abstract class FastThrowableProjectile
       }
 
       public final void setPlayFlySound(@NotNull Consumer<FastThrowableProjectile> var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         FastThrowableProjectile.playFlySound = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         FastThrowableProjectile.playFlySound = value;
       }
 
       @NotNull
@@ -2773,8 +2773,8 @@ public abstract class FastThrowableProjectile
       }
 
       public final void setPlayCoastSound(@NotNull Consumer<FastThrowableProjectile> var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         FastThrowableProjectile.playCoastSound = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         FastThrowableProjectile.playCoastSound = value;
       }
 
       @NotNull
@@ -2783,8 +2783,8 @@ public abstract class FastThrowableProjectile
       }
 
       public final void setPlayNearFlySound(@NotNull Consumer<FastThrowableProjectile> var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         FastThrowableProjectile.playNearFlySound = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         FastThrowableProjectile.playNearFlySound = value;
       }
 
       // $VF: synthetic method

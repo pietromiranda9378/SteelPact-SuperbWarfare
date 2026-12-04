@@ -19,7 +19,7 @@ public final class VehicleTerminalKeys {
    @NotNull
    public static final VehicleTerminalKeys INSTANCE = new VehicleTerminalKeys();
    @NotNull
-   private static final <unrepresentable> context = new IKeyConflictContext() {
+   private static final IKeyConflictContext context = new IKeyConflictContext() {
       public boolean isActive() {
          return VehicleTerminalInput.INSTANCE.controlsActive();
       }

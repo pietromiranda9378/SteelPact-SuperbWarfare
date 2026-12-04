@@ -42,7 +42,7 @@ public final class FuMO25ScreenHelper {
    }
 
    public static final void setPos(@Nullable BlockPos var0) {
-      pos = <set-?>;
+      pos = value;
    }
 
    /** @deprecated */
@@ -57,7 +57,7 @@ public final class FuMO25ScreenHelper {
    }
 
    public static final void setEntities(@Nullable List<? extends Entity> var0) {
-      entities = <set-?>;
+      entities = value;
    }
 
    /** @deprecated */

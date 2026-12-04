@@ -736,7 +736,7 @@ public final class VehicleAimController {
          int var10004;
          label70: {
             var10000 = NetworkTelemetry.INSTANCE;
-            var10001 = new AimPresentationTraceSample;
+            // allocated below
             var10004 = this.vehicle.getId();
             if (snapshot != null) {
                VehicleAimChannel var10007 = snapshot.getChannel();
@@ -749,7 +749,7 @@ public final class VehicleAimController {
             var5 = -1;
          }
 
-         var10001./* $VF: Unable to resugar constructor */<init>(
+         var10001 = new AimPresentationTraceSample(
             stage,
             var10004,
             this.vehicle.tickCount,

@@ -106,7 +106,7 @@ public final class PreparedProjectile {
    }
 
    public final void setVisualOnly(boolean var1) {
-      this.visualOnly = <set-?>;
+      this.visualOnly = value;
    }
 
    @NotNull

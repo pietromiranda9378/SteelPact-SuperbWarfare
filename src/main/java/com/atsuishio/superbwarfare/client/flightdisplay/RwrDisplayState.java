@@ -938,8 +938,8 @@ public final class RwrDisplayState {
          }
 
          public final void setThreat(@NotNull RwrDisplayState.Threat var1) {
-            Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-            this.threat = <set-?>;
+            Intrinsics.checkNotNullParameter(value, "value");
+            this.threat = value;
          }
 
          public final boolean getFriendly() {

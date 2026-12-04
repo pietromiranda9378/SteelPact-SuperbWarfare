@@ -335,7 +335,7 @@ public final class AircraftDebrisMotion {
          if (var10000 != null) {
             AircraftDebrisMotion.Contact it = var10000;
             int $i$a$_let_AircraftDebrisMotion$sweep$1$1 = 0;
-            var10000 = new AircraftDebrisMotion.Contact;
+            // allocated below
             Vec3 var10002 = it.getPosition().subtract(offset);
             Intrinsics.checkNotNullExpressionValue(var10002, "subtract(...)");
             Vec3 var10003 = it.getNormal();
@@ -344,7 +344,7 @@ public final class AircraftDebrisMotion {
                var10004 = it.getPosition();
             }
 
-            var10000./* $VF: Unable to resugar constructor */<init>(var10002, var10003, var10004, it.fractionAlong(sampleFrom, sampleTo));
+            var10000 = new AircraftDebrisMotion.Contact(var10002, var10003, var10004, it.fractionAlong(sampleFrom, sampleTo));
          } else {
             var10000 = null;
          }

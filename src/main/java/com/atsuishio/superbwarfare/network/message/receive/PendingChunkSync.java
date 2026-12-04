@@ -33,7 +33,7 @@ final class PendingChunkSync {
    }
 
    public final void setNextIndex(int var1) {
-      this.nextIndex = <set-?>;
+      this.nextIndex = value;
    }
 
    @NotNull

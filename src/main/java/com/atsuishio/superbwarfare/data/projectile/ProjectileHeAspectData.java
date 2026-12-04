@@ -67,7 +67,7 @@ public final class ProjectileHeAspectData {
    }
 
    public final void setPenetrationMm(@Nullable Double var1) {
-      this.penetrationMm = <set-?>;
+      this.penetrationMm = value;
    }
 
    /** @deprecated */
@@ -82,7 +82,7 @@ public final class ProjectileHeAspectData {
    }
 
    public final void setHullDamage(@Nullable Integer var1) {
-      this.hullDamage = <set-?>;
+      this.hullDamage = value;
    }
 
    /** @deprecated */
@@ -97,7 +97,7 @@ public final class ProjectileHeAspectData {
    }
 
    public final void setModuleDamage(@Nullable Integer var1) {
-      this.moduleDamage = <set-?>;
+      this.moduleDamage = value;
    }
 
    /** @deprecated */

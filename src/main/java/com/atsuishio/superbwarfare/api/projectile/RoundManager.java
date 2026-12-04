@@ -948,7 +948,7 @@ public final class RoundManager {
       }
 
       public final void setSkipTick(long var1) {
-         this.skipTick = <set-?>;
+         this.skipTick = value;
       }
 
       @NotNull
@@ -967,7 +967,7 @@ public final class RoundManager {
       }
 
       public final void setRecord(@Nullable byte[] var1) {
-         this.record = <set-?>;
+         this.record = value;
       }
 
       public final long getRecordTick() {
@@ -975,7 +975,7 @@ public final class RoundManager {
       }
 
       public final void setRecordTick(long var1) {
-         this.recordTick = <set-?>;
+         this.recordTick = value;
       }
 
       public final long getChunk() {
@@ -983,7 +983,7 @@ public final class RoundManager {
       }
 
       public final void setChunk(long var1) {
-         this.chunk = <set-?>;
+         this.chunk = value;
       }
 
       public void onMove() {
@@ -1051,7 +1051,7 @@ public final class RoundManager {
       }
 
       public final void setHoles(boolean var1) {
-         this.holes = <set-?>;
+         this.holes = value;
       }
 
       public final void index(@NotNull RoundManager.Round round) {

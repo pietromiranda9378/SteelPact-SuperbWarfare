@@ -116,7 +116,7 @@ public final class BlastEffects {
    }
 
    public static final void setShader(@Nullable ShaderInstance var0) {
-      shader = <set-?>;
+      shader = value;
    }
 
    /** @deprecated */
@@ -969,7 +969,7 @@ public final class BlastEffects {
       }
 
       public final void setChunkRed(float var1) {
-         this.chunkRed = <set-?>;
+         this.chunkRed = value;
       }
 
       public final float getChunkGreen() {
@@ -977,7 +977,7 @@ public final class BlastEffects {
       }
 
       public final void setChunkGreen(float var1) {
-         this.chunkGreen = <set-?>;
+         this.chunkGreen = value;
       }
 
       public final float getChunkBlue() {
@@ -985,7 +985,7 @@ public final class BlastEffects {
       }
 
       public final void setChunkBlue(float var1) {
-         this.chunkBlue = <set-?>;
+         this.chunkBlue = value;
       }
 
       @NotNull
@@ -1375,7 +1375,7 @@ public final class BlastEffects {
       }
 
       public final void setX(double var1) {
-         this.x = <set-?>;
+         this.x = value;
       }
 
       public final double getY() {
@@ -1383,7 +1383,7 @@ public final class BlastEffects {
       }
 
       public final void setY(double var1) {
-         this.y = <set-?>;
+         this.y = value;
       }
 
       public final double getZ() {
@@ -1391,7 +1391,7 @@ public final class BlastEffects {
       }
 
       public final void setZ(double var1) {
-         this.z = <set-?>;
+         this.z = value;
       }
 
       public final double getVx() {
@@ -1399,7 +1399,7 @@ public final class BlastEffects {
       }
 
       public final void setVx(double var1) {
-         this.vx = <set-?>;
+         this.vx = value;
       }
 
       public final double getVy() {
@@ -1407,7 +1407,7 @@ public final class BlastEffects {
       }
 
       public final void setVy(double var1) {
-         this.vy = <set-?>;
+         this.vy = value;
       }
 
       public final double getVz() {
@@ -1415,7 +1415,7 @@ public final class BlastEffects {
       }
 
       public final void setVz(double var1) {
-         this.vz = <set-?>;
+         this.vz = value;
       }
 
       public final double getSize() {
@@ -1439,7 +1439,7 @@ public final class BlastEffects {
       }
 
       public final void setSpin(double var1) {
-         this.spin = <set-?>;
+         this.spin = value;
       }
 
       public final double getU0() {
@@ -1459,7 +1459,7 @@ public final class BlastEffects {
       }
 
       public final void setPx(double var1) {
-         this.px = <set-?>;
+         this.px = value;
       }
 
       public final double getPy() {
@@ -1467,7 +1467,7 @@ public final class BlastEffects {
       }
 
       public final void setPy(double var1) {
-         this.py = <set-?>;
+         this.py = value;
       }
 
       public final double getPz() {
@@ -1475,7 +1475,7 @@ public final class BlastEffects {
       }
 
       public final void setPz(double var1) {
-         this.pz = <set-?>;
+         this.pz = value;
       }
 
       public final double getAngle() {
@@ -1483,7 +1483,7 @@ public final class BlastEffects {
       }
 
       public final void setAngle(double var1) {
-         this.angle = <set-?>;
+         this.angle = value;
       }
 
       public final double getLandedAt() {
@@ -1491,7 +1491,7 @@ public final class BlastEffects {
       }
 
       public final void setLandedAt(double var1) {
-         this.landedAt = <set-?>;
+         this.landedAt = value;
       }
 
       public final double getRestTicks() {
@@ -1499,7 +1499,7 @@ public final class BlastEffects {
       }
 
       public final void setRestTicks(double var1) {
-         this.restTicks = <set-?>;
+         this.restTicks = value;
       }
 
       public final double scale(double time) {

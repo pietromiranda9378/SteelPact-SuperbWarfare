@@ -56,7 +56,7 @@ public class SwarmDroneEntity extends MissileProjectile implements BasicGeoProje
    }
 
    public final void setRandomFloat(float var1) {
-      this.randomFloat = <set-?>;
+      this.randomFloat = value;
    }
 
    @Override

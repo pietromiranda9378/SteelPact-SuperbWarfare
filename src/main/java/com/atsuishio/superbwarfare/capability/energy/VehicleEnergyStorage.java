@@ -24,8 +24,8 @@ public class VehicleEnergyStorage extends SyncedEntityEnergyStorage {
    }
 
    protected final void setVehicle(@NotNull VehicleEntity var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.vehicle = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.vehicle = value;
    }
 
    @Override

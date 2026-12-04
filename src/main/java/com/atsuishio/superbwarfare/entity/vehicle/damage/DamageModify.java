@@ -156,7 +156,7 @@ public final class DamageModify implements DeserializeFromString {
    }
 
    public final void setValue(float var1) {
-      this.value = <set-?>;
+      this.value = value;
    }
 
    /** @deprecated */
@@ -171,7 +171,7 @@ public final class DamageModify implements DeserializeFromString {
    }
 
    public final void setType(@Nullable DamageModify.ModifyType var1) {
-      this.type = <set-?>;
+      this.type = value;
    }
 
    /** @deprecated */
@@ -186,8 +186,8 @@ public final class DamageModify implements DeserializeFromString {
    }
 
    public final void setSource(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.source = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.source = value;
    }
 
    /** @deprecated */
@@ -202,7 +202,7 @@ public final class DamageModify implements DeserializeFromString {
    }
 
    public final void setEntityId(@Nullable String var1) {
-      this.entityId = <set-?>;
+      this.entityId = value;
    }
 
    /** @deprecated */
@@ -217,7 +217,7 @@ public final class DamageModify implements DeserializeFromString {
    }
 
    public final void setSourceType(@Nullable DamageModify.SourceType var1) {
-      this.sourceType = <set-?>;
+      this.sourceType = value;
    }
 
    /** @deprecated */
@@ -232,7 +232,7 @@ public final class DamageModify implements DeserializeFromString {
    }
 
    public final void setSourceTagKey(@Nullable TagKey<DamageType> var1) {
-      this.sourceTagKey = <set-?>;
+      this.sourceTagKey = value;
    }
 
    /** @deprecated */
@@ -247,7 +247,7 @@ public final class DamageModify implements DeserializeFromString {
    }
 
    public final void setSourceKey(@Nullable ResourceKey<DamageType> var1) {
-      this.sourceKey = <set-?>;
+      this.sourceKey = value;
    }
 
    /** @deprecated */
@@ -262,7 +262,7 @@ public final class DamageModify implements DeserializeFromString {
    }
 
    public final void setEntityTag(@Nullable TagKey<EntityType<?>> var1) {
-      this.entityTag = <set-?>;
+      this.entityTag = value;
    }
 
    /** @deprecated */
@@ -277,7 +277,7 @@ public final class DamageModify implements DeserializeFromString {
    }
 
    public final void setCondition(@Nullable Function<DamageSource, Boolean> var1) {
-      this.condition = <set-?>;
+      this.condition = value;
    }
 
    /** @deprecated */

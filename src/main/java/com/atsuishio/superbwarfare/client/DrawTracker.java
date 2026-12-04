@@ -604,8 +604,8 @@ public final class DrawTracker {
       }
 
       public final void setPoint(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.point = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.point = value;
       }
 
       public final long getFirstNs() {

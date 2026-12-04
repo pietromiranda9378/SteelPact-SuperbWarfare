@@ -31,7 +31,7 @@ public final class VehicleWeaponShotDiagnostics {
    private static final int MAX_KEYS = 256;
    private static final long REPEAT_INTERVAL_TICKS = 20L;
    @NotNull
-   private static final <unrepresentable> attempts = new LinkedHashMap<VehicleWeaponShotDiagnostics.AttemptKey, VehicleWeaponShotDiagnostics.LastAttempt>() {
+   private static final LinkedHashMap<VehicleWeaponShotDiagnostics.AttemptKey, VehicleWeaponShotDiagnostics.LastAttempt> attempts = new LinkedHashMap<VehicleWeaponShotDiagnostics.AttemptKey, VehicleWeaponShotDiagnostics.LastAttempt>() {
       @Override
       protected boolean removeEldestEntry(Entry<VehicleWeaponShotDiagnostics.AttemptKey, VehicleWeaponShotDiagnostics.LastAttempt> eldest) {
          return this.size() > 256;

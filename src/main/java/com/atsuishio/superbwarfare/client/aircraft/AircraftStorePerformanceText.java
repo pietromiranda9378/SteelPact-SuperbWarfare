@@ -107,13 +107,13 @@ public final class AircraftStorePerformanceText {
          int $i$a$_let_AircraftStorePerformanceText$line$1 = 0;
          var7 = new AircraftStorePerformanceText.Line(label, (String)format.invoke(it), true, null, 8, null);
       } else {
-         var7 = new AircraftStorePerformanceText.Line;
+         // allocated below
          String var10003 = figure.getReason();
          if (var10003 == null) {
             var10003 = "Unknown";
          }
 
-         var7./* $VF: Unable to resugar constructor */<init>(label, var10003, false, null, 8, null);
+         var7 = new AircraftStorePerformanceText.Line(label, var10003, false, null, 8, null);
       }
 
       return var7;

@@ -79,7 +79,7 @@ public final class TowEntity extends GeoVehicleEntity {
    }
 
    public final void setLoaded(boolean var1) {
-      EntityUtilKt.setValue(LOADED, this, $$delegatedProperties[0], <set-?>);
+      EntityUtilKt.setValue(LOADED, this, $$delegatedProperties[0], value);
    }
 
    private static Object getLoaded$delegate(TowEntity var0) {
@@ -91,7 +91,7 @@ public final class TowEntity extends GeoVehicleEntity {
    }
 
    public final void setReloadCooldown(int var1) {
-      EntityUtilKt.setValue(RELOAD_COOLDOWN, this, $$delegatedProperties[1], <set-?>);
+      EntityUtilKt.setValue(RELOAD_COOLDOWN, this, $$delegatedProperties[1], value);
    }
 
    private static Object getReloadCooldown$delegate(TowEntity var0) {

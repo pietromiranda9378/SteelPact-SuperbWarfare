@@ -1260,8 +1260,8 @@ public final class VehicleGeometricZeroDistanceClient {
       }
 
       public final void setContext(@NotNull VehicleGeometricZeroDistanceClient.Context var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.context = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.context = value;
       }
 
       public final int getAuthoritativeDistance() {
@@ -1269,7 +1269,7 @@ public final class VehicleGeometricZeroDistanceClient {
       }
 
       public final void setAuthoritativeDistance(int var1) {
-         this.authoritativeDistance = <set-?>;
+         this.authoritativeDistance = value;
       }
 
       @Nullable
@@ -1278,7 +1278,7 @@ public final class VehicleGeometricZeroDistanceClient {
       }
 
       public final void setPendingDistance(@Nullable Integer var1) {
-         this.pendingDistance = <set-?>;
+         this.pendingDistance = value;
       }
 
       @Nullable
@@ -1287,7 +1287,7 @@ public final class VehicleGeometricZeroDistanceClient {
       }
 
       public final void setFcsState(@Nullable VehicleGeometricZeroDistanceClient.ActiveFcsView var1) {
-         this.fcsState = <set-?>;
+         this.fcsState = value;
       }
 
       @Nullable
@@ -1296,7 +1296,7 @@ public final class VehicleGeometricZeroDistanceClient {
       }
 
       public final void setPendingFcsSequence(@Nullable Long var1) {
-         this.pendingFcsSequence = <set-?>;
+         this.pendingFcsSequence = value;
       }
 
       public final long getLastSentSequence() {
@@ -1304,7 +1304,7 @@ public final class VehicleGeometricZeroDistanceClient {
       }
 
       public final void setLastSentSequence(long var1) {
-         this.lastSentSequence = <set-?>;
+         this.lastSentSequence = value;
       }
 
       public final long getLastAcknowledgedSequence() {
@@ -1312,7 +1312,7 @@ public final class VehicleGeometricZeroDistanceClient {
       }
 
       public final void setLastAcknowledgedSequence(long var1) {
-         this.lastAcknowledgedSequence = <set-?>;
+         this.lastAcknowledgedSequence = value;
       }
 
       @NotNull

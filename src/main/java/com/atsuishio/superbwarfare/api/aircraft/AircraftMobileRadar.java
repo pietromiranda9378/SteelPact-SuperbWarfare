@@ -430,7 +430,7 @@ public final class AircraftMobileRadar {
       }
 
       public final void setHasRadar(boolean var1) {
-         this.hasRadar = <set-?>;
+         this.hasRadar = value;
       }
 
       public final boolean getEnabled() {
@@ -438,7 +438,7 @@ public final class AircraftMobileRadar {
       }
 
       public final void setEnabled(boolean var1) {
-         this.enabled = <set-?>;
+         this.enabled = value;
       }
 
       public final int getRange() {
@@ -446,7 +446,7 @@ public final class AircraftMobileRadar {
       }
 
       public final void setRange(int var1) {
-         this.range = <set-?>;
+         this.range = value;
       }
 
       public final long getDefRevision() {
@@ -454,7 +454,7 @@ public final class AircraftMobileRadar {
       }
 
       public final void setDefRevision(long var1) {
-         this.defRevision = <set-?>;
+         this.defRevision = value;
       }
 
       public final boolean getFfaRegistered() {
@@ -462,7 +462,7 @@ public final class AircraftMobileRadar {
       }
 
       public final void setFfaRegistered(boolean var1) {
-         this.ffaRegistered = <set-?>;
+         this.ffaRegistered = value;
       }
 
       public final int getFfaRange() {
@@ -470,7 +470,7 @@ public final class AircraftMobileRadar {
       }
 
       public final void setFfaRange(int var1) {
-         this.ffaRange = <set-?>;
+         this.ffaRange = value;
       }
 
       public RadarState() {

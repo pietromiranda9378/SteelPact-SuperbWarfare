@@ -31,7 +31,7 @@ public class FlareDecoyEntity extends Entity {
    }
 
    public final void setCountermeasureLifetimeTicks(int var1) {
-      this.countermeasureLifetimeTicks = <set-?>;
+      this.countermeasureLifetimeTicks = value;
    }
 
    public FlareDecoyEntity(@NotNull EntityType<? extends FlareDecoyEntity> type, @NotNull Level world) {

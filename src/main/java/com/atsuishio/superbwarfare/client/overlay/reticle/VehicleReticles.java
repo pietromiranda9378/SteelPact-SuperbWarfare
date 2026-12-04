@@ -351,7 +351,7 @@ public final class VehicleReticles {
          if ((data instanceof DefaultVehicleData ? (DefaultVehicleData)data : null) == null) {
             String var31;
             label26: {
-               var30 = new IllegalStateException;
+               // allocated below
                if (data != null) {
                   Class var10003 = data.getClass();
                   if (var10003 != null) {
@@ -363,7 +363,7 @@ public final class VehicleReticles {
                var31 = null;
             }
 
-            var30./* $VF: Unable to resugar constructor */<init>("Vehicle data entry " + id + " is " + var31 + ", not DefaultVehicleData");
+            var30 = new IllegalStateException("Vehicle data entry " + id + " is " + var31 + ", not DefaultVehicleData");
             throw var30;
          }
 

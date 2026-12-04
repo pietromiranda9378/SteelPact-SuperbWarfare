@@ -302,8 +302,8 @@ public final class RetainedProjectileModels {
       }
 
       public final void setEntity(@NotNull Entity var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.entity = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.entity = value;
       }
 
       @Nullable
@@ -312,7 +312,7 @@ public final class RetainedProjectileModels {
       }
 
       public final void setRemovedAt(@Nullable Long var1) {
-         this.removedAt = <set-?>;
+         this.removedAt = value;
       }
 
       public final boolean getBurstShown() {
@@ -320,7 +320,7 @@ public final class RetainedProjectileModels {
       }
 
       public final void setBurstShown(boolean var1) {
-         this.burstShown = <set-?>;
+         this.burstShown = value;
       }
 
       @NotNull

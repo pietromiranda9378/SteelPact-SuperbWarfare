@@ -495,7 +495,7 @@ public final class VehicleBeltScreen extends Screen {
       }
 
       public final void setPrimary(int var1) {
-         this.primary = <set-?>;
+         this.primary = value;
       }
 
       public final int getSecondary() {
@@ -503,7 +503,7 @@ public final class VehicleBeltScreen extends Screen {
       }
 
       public final void setSecondary(int var1) {
-         this.secondary = <set-?>;
+         this.secondary = value;
       }
 
       public final int getLoadedPrimary() {

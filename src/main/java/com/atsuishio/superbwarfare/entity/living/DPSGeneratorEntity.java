@@ -124,7 +124,7 @@ public class DPSGeneratorEntity extends LivingEntity {
    }
 
    public void setDownTime(int var1) {
-      EntityUtilKt.setValue(DOWN_TIME, this, $$delegatedProperties[0], <set-?>);
+      EntityUtilKt.setValue(DOWN_TIME, this, $$delegatedProperties[0], value);
    }
 
    private static Object getDownTime$delegate(DPSGeneratorEntity var0) {
@@ -136,7 +136,7 @@ public class DPSGeneratorEntity extends LivingEntity {
    }
 
    public void setEnergy(int var1) {
-      EntityUtilKt.setValue(ENERGY, this, $$delegatedProperties[1], <set-?>);
+      EntityUtilKt.setValue(ENERGY, this, $$delegatedProperties[1], value);
    }
 
    private static Object getEnergy$delegate(DPSGeneratorEntity var0) {
@@ -148,7 +148,7 @@ public class DPSGeneratorEntity extends LivingEntity {
    }
 
    public void setGeneratorLevel(int var1) {
-      EntityUtilKt.setValue(LEVEL, this, $$delegatedProperties[2], <set-?>);
+      EntityUtilKt.setValue(LEVEL, this, $$delegatedProperties[2], value);
    }
 
    private static Object getGeneratorLevel$delegate(DPSGeneratorEntity var0) {

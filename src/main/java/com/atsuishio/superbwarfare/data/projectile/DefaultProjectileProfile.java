@@ -89,7 +89,7 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
    }
 
    public final void setCombat(@Nullable ProjectileCombatData var1) {
-      this.combat = <set-?>;
+      this.combat = value;
    }
 
    /** @deprecated */
@@ -104,7 +104,7 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
    }
 
    public final void setVisualProfile(@Nullable ResourceLocation var1) {
-      this.visualProfile = <set-?>;
+      this.visualProfile = value;
    }
 
    /** @deprecated */
@@ -119,7 +119,7 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
    }
 
    public final void setImpactVisualProfile(@Nullable ResourceLocation var1) {
-      this.impactVisualProfile = <set-?>;
+      this.impactVisualProfile = value;
    }
 
    /** @deprecated */
@@ -134,8 +134,8 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
    }
 
    public final void setMotionSync(@NotNull MotionSyncPolicy var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.motionSync = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.motionSync = value;
    }
 
    /** @deprecated */
@@ -150,7 +150,7 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
    }
 
    public final void setCollision(@Nullable ProjectileCollisionData var1) {
-      this.collision = <set-?>;
+      this.collision = value;
    }
 
    /** @deprecated */
@@ -164,7 +164,7 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
    }
 
    public final void setLuminance(int var1) {
-      this.luminance = <set-?>;
+      this.luminance = value;
    }
 
    /** @deprecated */
@@ -179,8 +179,8 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
    }
 
    public final void setTrailMode(@NotNull ProjectileTrailMode var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.trailMode = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.trailMode = value;
    }
 
    /** @deprecated */
@@ -194,7 +194,7 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
    }
 
    public final void setRenderScale(float var1) {
-      this.renderScale = <set-?>;
+      this.renderScale = value;
    }
 
    /** @deprecated */
@@ -209,7 +209,7 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
    }
 
    public final void setGuidedPropulsion(@Nullable GuidedPropulsionData var1) {
-      this.guidedPropulsion = <set-?>;
+      this.guidedPropulsion = value;
    }
 
    /** @deprecated */
@@ -224,8 +224,8 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
    }
 
    public final void setExtensions(@NotNull JsonObject var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.extensions = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.extensions = value;
    }
 
    /** @deprecated */

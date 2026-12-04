@@ -39,7 +39,7 @@ public final class A10Entity extends GeoVehicleEntity {
    }
 
    public final void setBarrelRoll(float var1) {
-      this.barrelRoll = <set-?>;
+      this.barrelRoll = value;
    }
 
    public final float getPrevBarrelRoll() {
@@ -47,7 +47,7 @@ public final class A10Entity extends GeoVehicleEntity {
    }
 
    public final void setPrevBarrelRoll(float var1) {
-      this.prevBarrelRoll = <set-?>;
+      this.prevBarrelRoll = value;
    }
 
    @Override

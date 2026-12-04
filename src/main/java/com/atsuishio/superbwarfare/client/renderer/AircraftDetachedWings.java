@@ -1188,7 +1188,7 @@ public final class AircraftDetachedWings {
       }
 
       public final void setReported(boolean var1) {
-         this.reported = <set-?>;
+         this.reported = value;
       }
 
       @NotNull

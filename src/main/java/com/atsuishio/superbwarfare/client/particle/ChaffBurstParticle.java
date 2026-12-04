@@ -56,7 +56,7 @@ public final class ChaffBurstParticle extends TextureSheetParticle {
    }
 
    public final void setStrength(float var1) {
-      this.strength = <set-?>;
+      this.strength = value;
    }
 
    @NotNull

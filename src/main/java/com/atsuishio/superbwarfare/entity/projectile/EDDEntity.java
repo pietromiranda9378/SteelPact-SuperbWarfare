@@ -80,7 +80,7 @@ public class EDDEntity extends HangingEntity implements OwnableEntity {
    }
 
    public final void setCorner(int var1) {
-      this.corner = <set-?>;
+      this.corner = value;
    }
 
    @JvmOverloads

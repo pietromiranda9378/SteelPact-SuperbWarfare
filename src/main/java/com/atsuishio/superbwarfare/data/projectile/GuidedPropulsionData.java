@@ -151,7 +151,7 @@ public final class GuidedPropulsionData {
    }
 
    public final void setInitialSpeed(@Nullable Double var1) {
-      this.initialSpeed = <set-?>;
+      this.initialSpeed = value;
    }
 
    /** @deprecated */
@@ -166,7 +166,7 @@ public final class GuidedPropulsionData {
    }
 
    public final void setMaxSpeed(@Nullable Double var1) {
-      this.maxSpeed = <set-?>;
+      this.maxSpeed = value;
    }
 
    /** @deprecated */
@@ -181,7 +181,7 @@ public final class GuidedPropulsionData {
    }
 
    public final void setAccelerationPerTick(@Nullable Double var1) {
-      this.accelerationPerTick = <set-?>;
+      this.accelerationPerTick = value;
    }
 
    /** @deprecated */
@@ -196,7 +196,7 @@ public final class GuidedPropulsionData {
    }
 
    public final void setThrustDurationTicks(@Nullable Integer var1) {
-      this.thrustDurationTicks = <set-?>;
+      this.thrustDurationTicks = value;
    }
 
    /** @deprecated */
@@ -211,7 +211,7 @@ public final class GuidedPropulsionData {
    }
 
    public final void setMaxTurnRateDegreesPerSecond(@Nullable Double var1) {
-      this.maxTurnRateDegreesPerSecond = <set-?>;
+      this.maxTurnRateDegreesPerSecond = value;
    }
 
    /** @deprecated */
@@ -226,7 +226,7 @@ public final class GuidedPropulsionData {
    }
 
    public final void setGuidanceLookAheadTicks(@Nullable Integer var1) {
-      this.guidanceLookAheadTicks = <set-?>;
+      this.guidanceLookAheadTicks = value;
    }
 
    /** @deprecated */
@@ -241,7 +241,7 @@ public final class GuidedPropulsionData {
    }
 
    public final void setIgnitionDelayTicks(@Nullable Integer var1) {
-      this.ignitionDelayTicks = <set-?>;
+      this.ignitionDelayTicks = value;
    }
 
    /** @deprecated */
@@ -256,7 +256,7 @@ public final class GuidedPropulsionData {
    }
 
    public final void setEjectionSpeed(@Nullable Double var1) {
-      this.ejectionSpeed = <set-?>;
+      this.ejectionSpeed = value;
    }
 
    /** @deprecated */
@@ -271,7 +271,7 @@ public final class GuidedPropulsionData {
    }
 
    public final void setEjectionGravityPerTick(@Nullable Double var1) {
-      this.ejectionGravityPerTick = <set-?>;
+      this.ejectionGravityPerTick = value;
    }
 
    /** @deprecated */
@@ -286,7 +286,7 @@ public final class GuidedPropulsionData {
    }
 
    public final void setGlideDragAreaM2(@Nullable Double var1) {
-      this.glideDragAreaM2 = <set-?>;
+      this.glideDragAreaM2 = value;
    }
 
    /** @deprecated */
@@ -301,7 +301,7 @@ public final class GuidedPropulsionData {
    }
 
    public final void setGlideMassKg(@Nullable Double var1) {
-      this.glideMassKg = <set-?>;
+      this.glideMassKg = value;
    }
 
    /** @deprecated */

@@ -111,7 +111,7 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
    }
 
    public void setChangeTargetTimer(int var1) {
-      this.changeTargetTimer = <set-?>;
+      this.changeTargetTimer = value;
    }
 
    @NotNull
@@ -120,8 +120,8 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
    }
 
    public void setTargetUUID(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      EntityUtilKt.setValue(TARGET_UUID, this, $$delegatedProperties[0], <set-?>);
+      Intrinsics.checkNotNullParameter(value, "value");
+      EntityUtilKt.setValue(TARGET_UUID, this, $$delegatedProperties[0], value);
    }
 
    private static Object getTargetUUID$delegate(AutoAimableEntity var0) {
@@ -134,8 +134,8 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
    }
 
    public void setOptionalOwnerUUID(@NotNull Optional<UUID> var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      EntityUtilKt.setValue(OWNER_UUID, this, $$delegatedProperties[1], <set-?>);
+      Intrinsics.checkNotNullParameter(value, "value");
+      EntityUtilKt.setValue(OWNER_UUID, this, $$delegatedProperties[1], value);
    }
 
    private static Object getOptionalOwnerUUID$delegate(AutoAimableEntity var0) {
@@ -147,7 +147,7 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
    }
 
    public void setActive(boolean var1) {
-      EntityUtilKt.setValue(ACTIVE, this, $$delegatedProperties[2], <set-?>);
+      EntityUtilKt.setValue(ACTIVE, this, $$delegatedProperties[2], value);
    }
 
    private static Object getActive$delegate(AutoAimableEntity var0) {

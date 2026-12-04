@@ -65,7 +65,7 @@ public class CustomCloudParticle extends TextureSheetParticle {
    }
 
    protected final void setCooldown(boolean var1) {
-      this.cooldown = <set-?>;
+      this.cooldown = value;
    }
 
    protected final boolean getLight() {
@@ -73,7 +73,7 @@ public class CustomCloudParticle extends TextureSheetParticle {
    }
 
    protected final void setLight(boolean var1) {
-      this.light = <set-?>;
+      this.light = value;
    }
 
    public int getLightColor(float partialTick) {

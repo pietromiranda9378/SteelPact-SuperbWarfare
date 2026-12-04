@@ -129,7 +129,7 @@ public final class BaseHelicopterTailRotor {
       }
 
       public final void setLastTick(long var1) {
-         this.lastTick = <set-?>;
+         this.lastTick = value;
       }
    }
 }

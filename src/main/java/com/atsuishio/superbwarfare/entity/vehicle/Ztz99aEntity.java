@@ -40,7 +40,7 @@ public final class Ztz99aEntity extends GeoVehicleEntity {
 
    @Override
    public void setTurretXRot(float var1) {
-      this.turretXRot = <set-?>;
+      this.turretXRot = value;
    }
 
    @Override
@@ -50,7 +50,7 @@ public final class Ztz99aEntity extends GeoVehicleEntity {
 
    @Override
    public void setTurretXRotO(float var1) {
-      this.turretXRotO = <set-?>;
+      this.turretXRotO = value;
    }
 
    @NotNull

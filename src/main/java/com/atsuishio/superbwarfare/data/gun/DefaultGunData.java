@@ -293,8 +293,8 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setItemId(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.itemId = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.itemId = value;
    }
 
    /** @deprecated */
@@ -320,7 +320,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setDefaultData(boolean var1) {
-      this.isDefaultData = <set-?>;
+      this.isDefaultData = value;
    }
 
    /** @deprecated */
@@ -334,7 +334,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setMaxDurability(int var1) {
-      this.maxDurability = <set-?>;
+      this.maxDurability = value;
    }
 
    /** @deprecated */
@@ -348,7 +348,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setDurabilityPerShoot(int var1) {
-      this.durabilityPerShoot = <set-?>;
+      this.durabilityPerShoot = value;
    }
 
    /** @deprecated */
@@ -362,7 +362,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setMaxEnergy(int var1) {
-      this.maxEnergy = <set-?>;
+      this.maxEnergy = value;
    }
 
    /** @deprecated */
@@ -376,7 +376,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setMaxReceiveEnergy(int var1) {
-      this.maxReceiveEnergy = <set-?>;
+      this.maxReceiveEnergy = value;
    }
 
    /** @deprecated */
@@ -390,7 +390,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setMaxExtractEnergy(int var1) {
-      this.maxExtractEnergy = <set-?>;
+      this.maxExtractEnergy = value;
    }
 
    /** @deprecated */
@@ -404,7 +404,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setRecoilX(double var1) {
-      this.recoilX = <set-?>;
+      this.recoilX = value;
    }
 
    /** @deprecated */
@@ -418,7 +418,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setRecoilY(double var1) {
-      this.recoilY = <set-?>;
+      this.recoilY = value;
    }
 
    /** @deprecated */
@@ -432,7 +432,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setRecoil(double var1) {
-      this.recoil = <set-?>;
+      this.recoil = value;
    }
 
    /** @deprecated */
@@ -446,7 +446,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setRecoilTime(int var1) {
-      this.recoilTime = <set-?>;
+      this.recoilTime = value;
    }
 
    /** @deprecated */
@@ -460,7 +460,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setRecoilForce(float var1) {
-      this.recoilForce = <set-?>;
+      this.recoilForce = value;
    }
 
    /** @deprecated */
@@ -475,7 +475,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setShootShake(@Nullable Vec3 var1) {
-      this.shootShake = <set-?>;
+      this.shootShake = value;
    }
 
    /** @deprecated */
@@ -489,7 +489,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setDefaultZoom(double var1) {
-      this.defaultZoom = <set-?>;
+      this.defaultZoom = value;
    }
 
    /** @deprecated */
@@ -503,7 +503,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setMinZoom(double var1) {
-      this.minZoom = <set-?>;
+      this.minZoom = value;
    }
 
    /** @deprecated */
@@ -517,7 +517,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setMaxZoom(double var1) {
-      this.maxZoom = <set-?>;
+      this.maxZoom = value;
    }
 
    /** @deprecated */
@@ -531,7 +531,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setSpread(double var1) {
-      this.spread = <set-?>;
+      this.spread = value;
    }
 
    /** @deprecated */
@@ -551,7 +551,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setHeadshot(double var1) {
-      this.headshot = <set-?>;
+      this.headshot = value;
    }
 
    /** @deprecated */
@@ -571,7 +571,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setMagazine(int var1) {
-      this.magazine = <set-?>;
+      this.magazine = value;
    }
 
    /** @deprecated */
@@ -585,7 +585,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setRange(int var1) {
-      this.range = <set-?>;
+      this.range = value;
    }
 
    /** @deprecated */
@@ -599,7 +599,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setMeleeDamage(double var1) {
-      this.meleeDamage = <set-?>;
+      this.meleeDamage = value;
    }
 
    /** @deprecated */
@@ -613,7 +613,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setMeleeDuration(int var1) {
-      this.meleeDuration = <set-?>;
+      this.meleeDuration = value;
    }
 
    /** @deprecated */
@@ -627,7 +627,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setMeleeDamageTime(int var1) {
-      this.meleeDamageTime = <set-?>;
+      this.meleeDamageTime = value;
    }
 
    /** @deprecated */
@@ -641,7 +641,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setMeleeAngle(int var1) {
-      this.meleeAngle = <set-?>;
+      this.meleeAngle = value;
    }
 
    /** @deprecated */
@@ -655,7 +655,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setMeleeRange(double var1) {
-      this.meleeRange = <set-?>;
+      this.meleeRange = value;
    }
 
    /** @deprecated */
@@ -676,7 +676,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setProjectileBelt(@Nullable ProjectileBeltProfile var1) {
-      this.projectileBelt = <set-?>;
+      this.projectileBelt = value;
    }
 
    /** @deprecated */
@@ -691,8 +691,8 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setProjectileBeltAmmoType(@NotNull ObjectToList<StringToObject<AmmoConsumer>> var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.projectileBeltAmmoType = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.projectileBeltAmmoType = value;
    }
 
    /** @deprecated */
@@ -711,7 +711,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setRequiresRetractedLandingGear(boolean var1) {
-      this.requiresRetractedLandingGear = <set-?>;
+      this.requiresRetractedLandingGear = value;
    }
 
    /** @deprecated */
@@ -726,7 +726,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setNominalBallistics(@Nullable NominalBallisticsDescriptor var1) {
-      this.nominalBallistics = <set-?>;
+      this.nominalBallistics = value;
    }
 
    /** @deprecated */
@@ -741,8 +741,8 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setShootPos(@NotNull ShootPos var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.shootPos = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.shootPos = value;
    }
 
    /** @deprecated */
@@ -757,7 +757,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setSeekWeaponInfo(@Nullable SeekWeaponInfo var1) {
-      this.seekWeaponInfo = <set-?>;
+      this.seekWeaponInfo = value;
    }
 
    /** @deprecated */
@@ -771,7 +771,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setAmmoCostPerShoot(int var1) {
-      this.ammoCostPerShoot = <set-?>;
+      this.ammoCostPerShoot = value;
    }
 
    /** @deprecated */
@@ -785,7 +785,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setProjectileAmount(int var1) {
-      this.projectileAmount = <set-?>;
+      this.projectileAmount = value;
    }
 
    /** @deprecated */
@@ -799,7 +799,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setWeight(double var1) {
-      this.weight = <set-?>;
+      this.weight = value;
    }
 
    /** @deprecated */
@@ -814,8 +814,8 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setDefaultFireMode(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.defaultFireMode = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.defaultFireMode = value;
    }
 
    /** @deprecated */
@@ -830,8 +830,8 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setAvailableFireModes(@NotNull ObjectToList<StringToObject<FireModeInfo>> var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.availableFireModes = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.availableFireModes = value;
    }
 
    /** @deprecated */
@@ -862,8 +862,8 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setReloadTypes(@NotNull Set<? extends ReloadType> var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.reloadTypes = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.reloadTypes = value;
    }
 
    /** @deprecated */
@@ -878,7 +878,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setSeekType(@Nullable SeekType var1) {
-      this.seekType = <set-?>;
+      this.seekType = value;
    }
 
    /** @deprecated */
@@ -893,8 +893,8 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setGunType(@NotNull GunType var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.gunType = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.gunType = value;
    }
 
    /** @deprecated */
@@ -909,7 +909,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setAutoReload(@Nullable Boolean var1) {
-      this.autoReload = <set-?>;
+      this.autoReload = value;
    }
 
    /** @deprecated */
@@ -923,7 +923,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setWithdrawAmmoWhenChangeSlot(boolean var1) {
-      this.withdrawAmmoWhenChangeSlot = <set-?>;
+      this.withdrawAmmoWhenChangeSlot = value;
    }
 
    /** @deprecated */
@@ -937,7 +937,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setZoomReload(boolean var1) {
-      this.zoomReload = <set-?>;
+      this.zoomReload = value;
    }
 
    /** @deprecated */
@@ -951,7 +951,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setClearHoldProgressAfterShoot(boolean var1) {
-      this.clearHoldProgressAfterShoot = <set-?>;
+      this.clearHoldProgressAfterShoot = value;
    }
 
    /** @deprecated */
@@ -965,7 +965,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setBurstAmount(int var1) {
-      this.burstAmount = <set-?>;
+      this.burstAmount = value;
    }
 
    /** @deprecated */
@@ -979,7 +979,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setBypassesArmor(double var1) {
-      this.bypassesArmor = <set-?>;
+      this.bypassesArmor = value;
    }
 
    /** @deprecated */
@@ -994,8 +994,8 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setAmmoConsumers(@NotNull ObjectToList<StringToObject<AmmoConsumer>> var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.ammoConsumers = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.ammoConsumers = value;
    }
 
    /** @deprecated */
@@ -1090,7 +1090,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setBeltFed(boolean var1) {
-      this.beltFed = <set-?>;
+      this.beltFed = value;
    }
 
    /** @deprecated */
@@ -1104,7 +1104,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setNormalReloadTime(int var1) {
-      this.normalReloadTime = <set-?>;
+      this.normalReloadTime = value;
    }
 
    /** @deprecated */
@@ -1118,7 +1118,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setEmptyReloadTime(int var1) {
-      this.emptyReloadTime = <set-?>;
+      this.emptyReloadTime = value;
    }
 
    /** @deprecated */
@@ -1132,7 +1132,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setBarrelMarker(boolean var1) {
-      this.barrelMarker = <set-?>;
+      this.barrelMarker = value;
    }
 
    /** @deprecated */
@@ -1147,8 +1147,8 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setDepletionReload(@NotNull List<? extends List<Double>> var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.depletionReload = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.depletionReload = value;
    }
 
    /** @deprecated */
@@ -1163,8 +1163,8 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setMountGroup(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.mountGroup = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.mountGroup = value;
    }
 
    /** @deprecated */
@@ -1179,8 +1179,8 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setSimultaneousFireGroup(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.simultaneousFireGroup = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.simultaneousFireGroup = value;
    }
 
    /** @deprecated */
@@ -1194,7 +1194,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setSimultaneousFireSpreadMultiplier(double var1) {
-      this.simultaneousFireSpreadMultiplier = <set-?>;
+      this.simultaneousFireSpreadMultiplier = value;
    }
 
    /** @deprecated */
@@ -1208,7 +1208,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setBoltActionTime(int var1) {
-      this.boltActionTime = <set-?>;
+      this.boltActionTime = value;
    }
 
    /** @deprecated */
@@ -1222,7 +1222,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setPrepareTime(int var1) {
-      this.prepareTime = <set-?>;
+      this.prepareTime = value;
    }
 
    /** @deprecated */
@@ -1236,7 +1236,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setPrepareLoadTime(int var1) {
-      this.prepareLoadTime = <set-?>;
+      this.prepareLoadTime = value;
    }
 
    /** @deprecated */
@@ -1250,7 +1250,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setPrepareAmmoLoadTime(int var1) {
-      this.prepareAmmoLoadTime = <set-?>;
+      this.prepareAmmoLoadTime = value;
    }
 
    /** @deprecated */
@@ -1264,7 +1264,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setPrepareEmptyTime(int var1) {
-      this.prepareEmptyTime = <set-?>;
+      this.prepareEmptyTime = value;
    }
 
    /** @deprecated */
@@ -1278,7 +1278,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setIterativeTime(int var1) {
-      this.iterativeTime = <set-?>;
+      this.iterativeTime = value;
    }
 
    /** @deprecated */
@@ -1292,7 +1292,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setIterativeAmmoLoadTime(int var1) {
-      this.iterativeAmmoLoadTime = <set-?>;
+      this.iterativeAmmoLoadTime = value;
    }
 
    /** @deprecated */
@@ -1306,7 +1306,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setIterativeLoadAmount(int var1) {
-      this.iterativeLoadAmount = <set-?>;
+      this.iterativeLoadAmount = value;
    }
 
    /** @deprecated */
@@ -1320,7 +1320,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setFinishTime(int var1) {
-      this.finishTime = <set-?>;
+      this.finishTime = value;
    }
 
    /** @deprecated */
@@ -1334,7 +1334,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setBurstCooldown(int var1) {
-      this.burstCooldown = <set-?>;
+      this.burstCooldown = value;
    }
 
    /** @deprecated */
@@ -1348,7 +1348,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setSoundRadius(double var1) {
-      this.soundRadius = <set-?>;
+      this.soundRadius = value;
    }
 
    /** @deprecated */
@@ -1362,7 +1362,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setRpm(int var1) {
-      this.rpm = <set-?>;
+      this.rpm = value;
    }
 
    /** @deprecated */
@@ -1376,7 +1376,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setExplosionDamage(double var1) {
-      this.explosionDamage = <set-?>;
+      this.explosionDamage = value;
    }
 
    /** @deprecated */
@@ -1390,7 +1390,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setExplosionRadius(double var1) {
-      this.explosionRadius = <set-?>;
+      this.explosionRadius = value;
    }
 
    /** @deprecated */
@@ -1404,7 +1404,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setTntEquivalentKg(double var1) {
-      this.tntEquivalentKg = <set-?>;
+      this.tntEquivalentKg = value;
    }
 
    /** @deprecated */
@@ -1418,7 +1418,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setGravity(double var1) {
-      this.gravity = <set-?>;
+      this.gravity = value;
    }
 
    /** @deprecated */
@@ -1432,7 +1432,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setShootDelay(int var1) {
-      this.shootDelay = <set-?>;
+      this.shootDelay = value;
    }
 
    /** @deprecated */
@@ -1446,7 +1446,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setOverheatEnabled(boolean var1) {
-      this.overheatEnabled = <set-?>;
+      this.overheatEnabled = value;
    }
 
    /** @deprecated */
@@ -1460,7 +1460,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setVehicleDirectDamageScale(double var1) {
-      this.vehicleDirectDamageScale = <set-?>;
+      this.vehicleDirectDamageScale = value;
    }
 
    /** @deprecated */
@@ -1474,7 +1474,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setHeatPerShoot(double var1) {
-      this.heatPerShoot = <set-?>;
+      this.heatPerShoot = value;
    }
 
    /** @deprecated */
@@ -1489,8 +1489,8 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setAvailablePerks(@NotNull ObjectToList<String> var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.availablePerks = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.availablePerks = value;
    }
 
    /** @deprecated */
@@ -1510,8 +1510,8 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setDamageReduce(@NotNull DamageReduce var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.damageReduce = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.damageReduce = value;
    }
 
    /** @deprecated */
@@ -1525,7 +1525,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setNaturalCooldown(double var1) {
-      this.naturalCooldown = <set-?>;
+      this.naturalCooldown = value;
    }
 
    /** @deprecated */
@@ -1539,7 +1539,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setInWaterCooldownRate(double var1) {
-      this.inWaterCooldownRate = <set-?>;
+      this.inWaterCooldownRate = value;
    }
 
    /** @deprecated */
@@ -1553,7 +1553,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setInSnowCooldownRate(double var1) {
-      this.inSnowCooldownRate = <set-?>;
+      this.inSnowCooldownRate = value;
    }
 
    /** @deprecated */
@@ -1567,7 +1567,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setInFireCooldownRate(double var1) {
-      this.inFireCooldownRate = <set-?>;
+      this.inFireCooldownRate = value;
    }
 
    /** @deprecated */
@@ -1581,7 +1581,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setInLavaCooldownRate(double var1) {
-      this.inLavaCooldownRate = <set-?>;
+      this.inLavaCooldownRate = value;
    }
 
    /** @deprecated */
@@ -1595,7 +1595,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setZoomSpreadRate(double var1) {
-      this.zoomSpreadRate = <set-?>;
+      this.zoomSpreadRate = value;
    }
 
    /** @deprecated */
@@ -1609,7 +1609,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setSeekTime(int var1) {
-      this.seekTime = <set-?>;
+      this.seekTime = value;
    }
 
    /** @deprecated */
@@ -1623,7 +1623,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setSeekAngle(double var1) {
-      this.seekAngle = <set-?>;
+      this.seekAngle = value;
    }
 
    /** @deprecated */
@@ -1637,7 +1637,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setSeekRange(double var1) {
-      this.seekRange = <set-?>;
+      this.seekRange = value;
    }
 
    /** @deprecated */
@@ -1651,7 +1651,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setMaxGuidedRange(double var1) {
-      this.maxGuidedRange = <set-?>;
+      this.maxGuidedRange = value;
    }
 
    /** @deprecated */
@@ -1665,7 +1665,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setCanGuidedByRadar(boolean var1) {
-      this.canGuidedByRadar = <set-?>;
+      this.canGuidedByRadar = value;
    }
 
    /** @deprecated */
@@ -1679,7 +1679,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setAffectedByStealthTarget(boolean var1) {
-      this.affectedByStealthTarget = <set-?>;
+      this.affectedByStealthTarget = value;
    }
 
    /** @deprecated */
@@ -1693,7 +1693,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setMinTargetHeight(double var1) {
-      this.minTargetHeight = <set-?>;
+      this.minTargetHeight = value;
    }
 
    /** @deprecated */
@@ -1707,7 +1707,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setMaxTargetHeight(double var1) {
-      this.maxTargetHeight = <set-?>;
+      this.maxTargetHeight = value;
    }
 
    /** @deprecated */
@@ -1722,8 +1722,8 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setSoundInfo(@NotNull SoundInfo var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.soundInfo = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.soundInfo = value;
    }
 
    /** @deprecated */
@@ -1737,7 +1737,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setShootAnimationTime(int var1) {
-      this.shootAnimationTime = <set-?>;
+      this.shootAnimationTime = value;
    }
 
    /** @deprecated */
@@ -1751,7 +1751,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setSpreadAmount(int var1) {
-      this.spreadAmount = <set-?>;
+      this.spreadAmount = value;
    }
 
    /** @deprecated */
@@ -1765,7 +1765,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setApDurability(int var1) {
-      this.apDurability = <set-?>;
+      this.apDurability = value;
    }
 
    /** @deprecated */
@@ -1779,7 +1779,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setSpreadAngle(int var1) {
-      this.spreadAngle = <set-?>;
+      this.spreadAngle = value;
    }
 
    /** @deprecated */
@@ -1794,8 +1794,8 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setShellType(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.shellType = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.shellType = value;
    }
 
    /** @deprecated */
@@ -1809,7 +1809,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setProjectileLife(int var1) {
-      this.projectileLife = <set-?>;
+      this.projectileLife = value;
    }
 
    /** @deprecated */
@@ -1823,7 +1823,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setProximityFuzeRadius(double var1) {
-      this.proximityFuzeRadius = <set-?>;
+      this.proximityFuzeRadius = value;
    }
 
    /** @deprecated */
@@ -1837,7 +1837,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setProximityArmDistance(double var1) {
-      this.proximityArmDistance = <set-?>;
+      this.proximityArmDistance = value;
    }
 
    /** @deprecated */
@@ -1851,7 +1851,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setAddShooterDeltaMovement(boolean var1) {
-      this.addShooterDeltaMovement = <set-?>;
+      this.addShooterDeltaMovement = value;
    }
 
    /** @deprecated */
@@ -1866,8 +1866,8 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setIcon(@NotNull ResourceLocation var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.icon = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.icon = value;
    }
 
    /** @deprecated */
@@ -1882,8 +1882,8 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setCrosshair(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.crosshair = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.crosshair = value;
    }
 
    /** @deprecated */
@@ -1898,8 +1898,8 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setCrosshairZooming(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.crosshairZooming = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.crosshairZooming = value;
    }
 
    /** @deprecated */
@@ -1914,8 +1914,8 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setCrosshairColor(@NotNull ModColor var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.crosshairColor = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.crosshairColor = value;
    }
 
    /** @deprecated */
@@ -1930,7 +1930,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
    }
 
    public final void setName(@Nullable String var1) {
-      this.name = <set-?>;
+      this.name = value;
    }
 
    /** @deprecated */

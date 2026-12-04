@@ -98,8 +98,8 @@ public abstract class MissileProjectile extends DestroyableProjectile implements
    }
 
    public void setTargetUUID(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      EntityUtilKt.setValue(TARGET_UUID, this, $$delegatedProperties[0], <set-?>);
+      Intrinsics.checkNotNullParameter(value, "value");
+      EntityUtilKt.setValue(TARGET_UUID, this, $$delegatedProperties[0], value);
    }
 
    private static Object getTargetUUID$delegate(MissileProjectile var0) {

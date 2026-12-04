@@ -2131,7 +2131,7 @@ public final class AircraftArmamentManager {
                   String var10003 = store.get("Name").getAsString();
                   Intrinsics.checkNotNullExpressionValue(var10003, "getAsString(...)");
                   return new AircraftWeaponPresentation(
-                     category, var10003, ammox, capacity, AircraftGuidanceLabels.INSTANCE.short(AircraftGuidanceLabels.INSTANCE.mode(store))
+                     category, var10003, ammox, capacity, AircraftGuidanceLabels.INSTANCE.shortLabel(AircraftGuidanceLabels.INSTANCE.mode(store))
                   );
                } else {
                   return null;
@@ -5489,7 +5489,7 @@ public final class AircraftArmamentManager {
             int $i$a$_map_AircraftArmamentManager$updateSeeker$displayChannel$1 = 0;
             weaponx = (String)var89.component1();
             storex = (JsonObject)var89.component2();
-            var121 = new AircraftSeekerDisplayPolicy.Channel;
+            // allocated below
             JsonElement var10003 = storex.get("Category");
             if (var10003 != null) {
                var133 = var10003.getAsString();
@@ -5517,7 +5517,7 @@ public final class AircraftArmamentManager {
             var135 = "";
          }
 
-         var121./* $VF: Unable to resugar constructor */<init>(weaponx, var133, var135, Intrinsics.areEqual(weaponx, primaryWeapon) ? "PRIMARY" : "SECONDARY");
+         var121 = new AircraftSeekerDisplayPolicy.Channel(weaponx, var133, var135, Intrinsics.areEqual(weaponx, primaryWeapon) ? "PRIMARY" : "SECONDARY");
          destination$iv$ivxxx.add(var121);
       }
 
@@ -7041,7 +7041,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setPod(boolean var1) {
-         this.pod = <set-?>;
+         this.pod = value;
       }
 
       @NotNull
@@ -7050,8 +7050,8 @@ public final class AircraftArmamentManager {
       }
 
       public final void setSeek(@NotNull JsonObject var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.seek = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.seek = value;
       }
 
       public final long getSeekRevision() {
@@ -7059,7 +7059,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setSeekRevision(long var1) {
-         this.seekRevision = <set-?>;
+         this.seekRevision = value;
       }
 
       public final boolean getSight() {
@@ -7067,7 +7067,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setSight(boolean var1) {
-         this.sight = <set-?>;
+         this.sight = value;
       }
 
       public final int getSightSeat() {
@@ -7075,7 +7075,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setSightSeat(int var1) {
-         this.sightSeat = <set-?>;
+         this.sightSeat = value;
       }
 
       @NotNull
@@ -7084,8 +7084,8 @@ public final class AircraftArmamentManager {
       }
 
       public final void setSeekFingerprint(@NotNull String var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.seekFingerprint = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.seekFingerprint = value;
       }
 
       @NotNull
@@ -7094,8 +7094,8 @@ public final class AircraftArmamentManager {
       }
 
       public final void setSeekChannels(@NotNull Set<String> var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.seekChannels = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.seekChannels = value;
       }
 
       public final long getDesignationGeneration() {
@@ -7103,7 +7103,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setDesignationGeneration(long var1) {
-         this.designationGeneration = <set-?>;
+         this.designationGeneration = value;
       }
 
       public final boolean getDesignating() {
@@ -7111,7 +7111,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setDesignating(boolean var1) {
-         this.designating = <set-?>;
+         this.designating = value;
       }
 
       public final long getStabilizeGeneration() {
@@ -7119,7 +7119,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setStabilizeGeneration(long var1) {
-         this.stabilizeGeneration = <set-?>;
+         this.stabilizeGeneration = value;
       }
 
       public final boolean getStabilizing() {
@@ -7127,7 +7127,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setStabilizing(boolean var1) {
-         this.stabilizing = <set-?>;
+         this.stabilizing = value;
       }
 
       @Nullable
@@ -7136,7 +7136,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setHold(@Nullable AircraftArmamentManager.PendingHold var1) {
-         this.hold = <set-?>;
+         this.hold = value;
       }
 
       @NotNull
@@ -7150,7 +7150,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setHelmet(@Nullable Vec3 var1) {
-         this.helmet = <set-?>;
+         this.helmet = value;
       }
 
       public final long getHelmetTick() {
@@ -7158,7 +7158,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setHelmetTick(long var1) {
-         this.helmetTick = <set-?>;
+         this.helmetTick = value;
       }
 
       @NotNull
@@ -7524,7 +7524,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setMode(@Nullable String var1) {
-         this.mode = <set-?>;
+         this.mode = value;
       }
 
       @Nullable
@@ -7533,7 +7533,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setPoint(@Nullable Vec3 var1) {
-         this.point = <set-?>;
+         this.point = value;
       }
 
       @Nullable
@@ -7542,7 +7542,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setPainted(@Nullable VehicleEntity var1) {
-         this.painted = <set-?>;
+         this.painted = value;
       }
    }
 

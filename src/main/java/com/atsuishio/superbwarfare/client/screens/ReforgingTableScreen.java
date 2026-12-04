@@ -144,8 +144,8 @@ public class ReforgingTableScreen extends AbstractContainerScreen<ReforgingTable
       }
 
       public final void setType(@NotNull Perk.Type var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.type = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.type = value;
       }
 
       protected void renderWidget(@NotNull GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
@@ -256,8 +256,8 @@ public class ReforgingTableScreen extends AbstractContainerScreen<ReforgingTable
       }
 
       public final void setType(@NotNull Perk.Type var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.type = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.type = value;
       }
 
       protected void renderWidget(@NotNull GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {

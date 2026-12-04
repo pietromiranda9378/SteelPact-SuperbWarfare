@@ -215,8 +215,8 @@ public final class RicochetTracers {
       }
 
       public final void setPosition(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.position = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.position = value;
       }
 
       @NotNull
@@ -225,8 +225,8 @@ public final class RicochetTracers {
       }
 
       public final void setVelocity(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.velocity = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.velocity = value;
       }
 
       public final float getRed() {
@@ -255,8 +255,8 @@ public final class RicochetTracers {
       }
 
       public final void setPrevious(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.previous = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.previous = value;
       }
 
       public final int getAge() {
@@ -264,7 +264,7 @@ public final class RicochetTracers {
       }
 
       public final void setAge(int var1) {
-         this.age = <set-?>;
+         this.age = value;
       }
 
       public final boolean getDead() {
@@ -272,7 +272,7 @@ public final class RicochetTracers {
       }
 
       public final void setDead(boolean var1) {
-         this.dead = <set-?>;
+         this.dead = value;
       }
    }
 }

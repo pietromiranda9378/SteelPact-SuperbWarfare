@@ -599,8 +599,8 @@ public final class AircraftWreckFire {
       }
 
       public final void setVehicle(@NotNull VehicleEntity var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.vehicle = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.vehicle = value;
       }
 
       public final long getObserved() {
@@ -608,7 +608,7 @@ public final class AircraftWreckFire {
       }
 
       public final void setObserved(long var1) {
-         this.observed = <set-?>;
+         this.observed = value;
       }
 
       @NotNull
@@ -617,8 +617,8 @@ public final class AircraftWreckFire {
       }
 
       public final void setPrevious(@NotNull List<? extends Vec3> var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.previous = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.previous = value;
       }
 
       @Nullable
@@ -627,7 +627,7 @@ public final class AircraftWreckFire {
       }
 
       public final void setScrape(@Nullable Vec3 var1) {
-         this.scrape = <set-?>;
+         this.scrape = value;
       }
 
       @NotNull

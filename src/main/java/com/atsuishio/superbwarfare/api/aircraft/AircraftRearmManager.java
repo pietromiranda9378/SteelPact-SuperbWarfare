@@ -1445,7 +1445,7 @@ public final class AircraftRearmManager {
       }
 
       public final void setTicksRemaining(int var1) {
-         this.ticksRemaining = <set-?>;
+         this.ticksRemaining = value;
       }
 
       @NotNull
@@ -1486,7 +1486,7 @@ public final class AircraftRearmManager {
       }
 
       public final void setWasOnGround(boolean var1) {
-         this.wasOnGround = <set-?>;
+         this.wasOnGround = value;
       }
 
       @Nullable
@@ -1495,7 +1495,7 @@ public final class AircraftRearmManager {
       }
 
       public final void setActive(@Nullable AircraftRearmManager.ActiveRearm var1) {
-         this.active = <set-?>;
+         this.active = value;
       }
 
       @Nullable
@@ -1504,7 +1504,7 @@ public final class AircraftRearmManager {
       }
 
       public final void setPartialConfirmPilot(@Nullable UUID var1) {
-         this.partialConfirmPilot = <set-?>;
+         this.partialConfirmPilot = value;
       }
 
       public final long getPartialConfirmUntil() {
@@ -1512,7 +1512,7 @@ public final class AircraftRearmManager {
       }
 
       public final void setPartialConfirmUntil(long var1) {
-         this.partialConfirmUntil = <set-?>;
+         this.partialConfirmUntil = value;
       }
 
       @NotNull
@@ -1521,8 +1521,8 @@ public final class AircraftRearmManager {
       }
 
       public final void setNoticeText(@NotNull String var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.noticeText = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.noticeText = value;
       }
 
       @NotNull
@@ -1531,8 +1531,8 @@ public final class AircraftRearmManager {
       }
 
       public final void setNoticeMissing(@NotNull String var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.noticeMissing = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.noticeMissing = value;
       }
 
       public final long getNoticeUntil() {
@@ -1540,7 +1540,7 @@ public final class AircraftRearmManager {
       }
 
       public final void setNoticeUntil(long var1) {
-         this.noticeUntil = <set-?>;
+         this.noticeUntil = value;
       }
 
       @NotNull
@@ -1549,8 +1549,8 @@ public final class AircraftRearmManager {
       }
 
       public final void setLastSentJson(@NotNull String var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.lastSentJson = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.lastSentJson = value;
       }
 
       @Nullable
@@ -1559,7 +1559,7 @@ public final class AircraftRearmManager {
       }
 
       public final void setLastSentPilot(@Nullable UUID var1) {
-         this.lastSentPilot = <set-?>;
+         this.lastSentPilot = value;
       }
 
       public final long getLastCheckTick() {
@@ -1567,7 +1567,7 @@ public final class AircraftRearmManager {
       }
 
       public final void setLastCheckTick(long var1) {
-         this.lastCheckTick = <set-?>;
+         this.lastCheckTick = value;
       }
    }
 

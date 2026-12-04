@@ -333,7 +333,7 @@ public final class StressDiagnostics {
       }
 
       public final void setAccepted(int var1) {
-         this.accepted = <set-?>;
+         this.accepted = value;
       }
 
       @NotNull
@@ -512,7 +512,7 @@ public final class StressDiagnostics {
       }
 
       public final void setPhase(@Nullable StressDiagnostics.Phase var1) {
-         this.phase = <set-?>;
+         this.phase = value;
       }
 
       public final int getAge() {
@@ -520,7 +520,7 @@ public final class StressDiagnostics {
       }
 
       public final void setAge(int var1) {
-         this.age = <set-?>;
+         this.age = value;
       }
 
       @NotNull
@@ -538,7 +538,7 @@ public final class StressDiagnostics {
       }
 
       public final void setTickStartNanos(long var1) {
-         this.tickStartNanos = <set-?>;
+         this.tickStartNanos = value;
       }
 
       public final long getTickStartCpu() {
@@ -546,7 +546,7 @@ public final class StressDiagnostics {
       }
 
       public final void setTickStartCpu(long var1) {
-         this.tickStartCpu = <set-?>;
+         this.tickStartCpu = value;
       }
 
       public final boolean getFinished() {
@@ -554,7 +554,7 @@ public final class StressDiagnostics {
       }
 
       public final void setFinished(boolean var1) {
-         this.finished = <set-?>;
+         this.finished = value;
       }
 
       public final int getLostFixtures() {
@@ -562,7 +562,7 @@ public final class StressDiagnostics {
       }
 
       public final void setLostFixtures(int var1) {
-         this.lostFixtures = <set-?>;
+         this.lostFixtures = value;
       }
 
       public final void prepare() {
@@ -1520,7 +1520,7 @@ public final class StressDiagnostics {
          }
 
          public final void setEntity(@Nullable VehicleEntity var1) {
-            this.entity = <set-?>;
+            this.entity = value;
          }
 
          public final int getWreckedAt() {
@@ -1528,7 +1528,7 @@ public final class StressDiagnostics {
          }
 
          public final void setWreckedAt(int var1) {
-            this.wreckedAt = <set-?>;
+            this.wreckedAt = value;
          }
 
          public final int getRespawnAt() {
@@ -1536,7 +1536,7 @@ public final class StressDiagnostics {
          }
 
          public final void setRespawnAt(int var1) {
-            this.respawnAt = <set-?>;
+            this.respawnAt = value;
          }
       }
    }

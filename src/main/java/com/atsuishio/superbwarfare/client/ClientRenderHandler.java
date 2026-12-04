@@ -106,7 +106,7 @@ public final class ClientRenderHandler {
    private static final int MAX_BULLET_RENDER_ORIGINS = 2048;
    private static final double AIRCRAFT_DROP_BLEND_TICKS = 14.0;
    @NotNull
-   private static final <unrepresentable> bulletRenderOrigins = new LinkedHashMap<UUID, ClientRenderHandler.BulletRenderOrigin>() {
+   private static final LinkedHashMap<UUID, ClientRenderHandler.BulletRenderOrigin> bulletRenderOrigins = new LinkedHashMap<UUID, ClientRenderHandler.BulletRenderOrigin>() {
       @Override
       protected boolean removeEldestEntry(Entry<UUID, ClientRenderHandler.BulletRenderOrigin> eldest) {
          return this.size() > 2048;
@@ -245,7 +245,7 @@ public final class ClientRenderHandler {
       }
    };
    @NotNull
-   private static final <unrepresentable> aircraftDropOrigins = new LinkedHashMap<UUID, ClientRenderHandler.AircraftDropOrigin>() {
+   private static final LinkedHashMap<UUID, ClientRenderHandler.AircraftDropOrigin> aircraftDropOrigins = new LinkedHashMap<UUID, ClientRenderHandler.AircraftDropOrigin>() {
       @Override
       protected boolean removeEldestEntry(Entry<UUID, ClientRenderHandler.AircraftDropOrigin> eldest) {
          return this.size() > 512;
@@ -384,7 +384,7 @@ public final class ClientRenderHandler {
       }
    };
    @NotNull
-   private static final <unrepresentable> drawnWithoutOrigin = new LinkedHashMap<UUID, Boolean>() {
+   private static final LinkedHashMap<UUID, Boolean> drawnWithoutOrigin = new LinkedHashMap<UUID, Boolean>() {
       @Override
       protected boolean removeEldestEntry(Entry<UUID, Boolean> eldest) {
          return this.size() > 2048;
@@ -1033,7 +1033,7 @@ public final class ClientRenderHandler {
       }
 
       public final void setFirstAge(@Nullable Double var1) {
-         this.firstAge = <set-?>;
+         this.firstAge = value;
       }
 
       @NotNull
@@ -1042,8 +1042,8 @@ public final class ClientRenderHandler {
       }
 
       public final void setInitialLagOffset(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.initialLagOffset = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.initialLagOffset = value;
       }
    }
 
@@ -1070,7 +1070,7 @@ public final class ClientRenderHandler {
       }
 
       public final void setResolvedOrigin(@Nullable Vec3 var1) {
-         this.resolvedOrigin = <set-?>;
+         this.resolvedOrigin = value;
       }
 
       @Nullable
@@ -1079,7 +1079,7 @@ public final class ClientRenderHandler {
       }
 
       public final void setFirstVisibleAge(@Nullable Double var1) {
-         this.firstVisibleAge = <set-?>;
+         this.firstVisibleAge = value;
       }
 
       @NotNull

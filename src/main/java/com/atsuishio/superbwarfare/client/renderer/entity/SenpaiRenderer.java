@@ -99,8 +99,8 @@ public final class SenpaiRenderer extends EntityRenderer<SenpaiEntity> {
       }
 
       public final void setTEXTURE(@NotNull ResourceLocation var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         SenpaiRenderer.TEXTURE = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         SenpaiRenderer.TEXTURE = value;
       }
 
       @NotNull

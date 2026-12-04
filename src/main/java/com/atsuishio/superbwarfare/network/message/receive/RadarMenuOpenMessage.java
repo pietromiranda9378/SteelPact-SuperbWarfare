@@ -48,8 +48,8 @@ public final class RadarMenuOpenMessage extends ClientPacketPayload {
    }
 
    public final void setPos(@NotNull BlockPos var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.pos = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.pos = value;
    }
 
    @Override

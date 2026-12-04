@@ -321,7 +321,7 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void setIndex(int var1) {
-         this.index = <set-?>;
+         this.index = value;
       }
 
       public final int getWaiting() {
@@ -329,7 +329,7 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void setWaiting(int var1) {
-         this.waiting = <set-?>;
+         this.waiting = value;
       }
 
       @Nullable
@@ -338,7 +338,7 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void setSite(@Nullable Vec3 var1) {
-         this.site = <set-?>;
+         this.site = value;
       }
 
       public final double getGround() {
@@ -346,7 +346,7 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void setGround(double var1) {
-         this.ground = <set-?>;
+         this.ground = value;
       }
 
       @Nullable
@@ -355,7 +355,7 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void setBomb(@Nullable AerialBombEntity var1) {
-         this.bomb = <set-?>;
+         this.bomb = value;
       }
 
       @Nullable
@@ -364,7 +364,7 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void setImpact(@Nullable Vec3 var1) {
-         this.impact = <set-?>;
+         this.impact = value;
       }
 
       @Nullable
@@ -373,7 +373,7 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void setImpactBlock(@Nullable String var1) {
-         this.impactBlock = <set-?>;
+         this.impactBlock = value;
       }
 
       public final int getAge() {
@@ -381,7 +381,7 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void setAge(int var1) {
-         this.age = <set-?>;
+         this.age = value;
       }
 
       @Nullable
@@ -390,7 +390,7 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void setViaHud(@Nullable Vec3 var1) {
-         this.viaHud = <set-?>;
+         this.viaHud = value;
       }
 
       @Nullable
@@ -399,7 +399,7 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void setViaTrace(@Nullable Vec3 var1) {
-         this.viaTrace = <set-?>;
+         this.viaTrace = value;
       }
 
       public final int getFailures() {
@@ -407,7 +407,7 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void setFailures(int var1) {
-         this.failures = <set-?>;
+         this.failures = value;
       }
 
       @NotNull

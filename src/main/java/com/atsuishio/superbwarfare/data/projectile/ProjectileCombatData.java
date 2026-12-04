@@ -183,7 +183,7 @@ public final class ProjectileCombatData {
    }
 
    public final void setWeaponId(@Nullable ResourceLocation var1) {
-      this.weaponId = <set-?>;
+      this.weaponId = value;
    }
 
    /** @deprecated */
@@ -198,7 +198,7 @@ public final class ProjectileCombatData {
    }
 
    public final void setRoundId(@Nullable ResourceLocation var1) {
-      this.roundId = <set-?>;
+      this.roundId = value;
    }
 
    /** @deprecated */
@@ -213,7 +213,7 @@ public final class ProjectileCombatData {
    }
 
    public final void setMunitionType(@Nullable ResourceLocation var1) {
-      this.munitionType = <set-?>;
+      this.munitionType = value;
    }
 
    /** @deprecated */
@@ -228,7 +228,7 @@ public final class ProjectileCombatData {
    }
 
    public final void setDamageType(@Nullable ResourceLocation var1) {
-      this.damageType = <set-?>;
+      this.damageType = value;
    }
 
    /** @deprecated */
@@ -243,7 +243,7 @@ public final class ProjectileCombatData {
    }
 
    public final void setCaliberMm(@Nullable Double var1) {
-      this.caliberMm = <set-?>;
+      this.caliberMm = value;
    }
 
    /** @deprecated */
@@ -258,7 +258,7 @@ public final class ProjectileCombatData {
    }
 
    public final void setDiameterMm(@Nullable Double var1) {
-      this.diameterMm = <set-?>;
+      this.diameterMm = value;
    }
 
    /** @deprecated */
@@ -273,7 +273,7 @@ public final class ProjectileCombatData {
    }
 
    public final void setHullDamageClass(@Nullable ProjectileHullDamageClass var1) {
-      this.hullDamageClass = <set-?>;
+      this.hullDamageClass = value;
    }
 
    /** @deprecated */
@@ -288,7 +288,7 @@ public final class ProjectileCombatData {
    }
 
    public final void setHullDamage(@Nullable Integer var1) {
-      this.hullDamage = <set-?>;
+      this.hullDamage = value;
    }
 
    /** @deprecated */
@@ -303,7 +303,7 @@ public final class ProjectileCombatData {
    }
 
    public final void setModuleDamage(@Nullable Integer var1) {
-      this.moduleDamage = <set-?>;
+      this.moduleDamage = value;
    }
 
    /** @deprecated */
@@ -318,7 +318,7 @@ public final class ProjectileCombatData {
    }
 
    public final void setPenetrationMm(@Nullable Double var1) {
-      this.penetrationMm = <set-?>;
+      this.penetrationMm = value;
    }
 
    /** @deprecated */
@@ -333,7 +333,7 @@ public final class ProjectileCombatData {
    }
 
    public final void setPenetrationCurve(@Nullable PenetrationCurve var1) {
-      this.penetrationCurve = <set-?>;
+      this.penetrationCurve = value;
    }
 
    /** @deprecated */
@@ -348,7 +348,7 @@ public final class ProjectileCombatData {
    }
 
    public final void setRicochetCurve(@Nullable RicochetCurve var1) {
-      this.ricochetCurve = <set-?>;
+      this.ricochetCurve = value;
    }
 
    /** @deprecated */
@@ -362,7 +362,7 @@ public final class ProjectileCombatData {
    }
 
    public final void setTandem(boolean var1) {
-      this.tandem = <set-?>;
+      this.tandem = value;
    }
 
    /** @deprecated */
@@ -377,7 +377,7 @@ public final class ProjectileCombatData {
    }
 
    public final void setHeAspect(@Nullable ProjectileHeAspectData var1) {
-      this.heAspect = <set-?>;
+      this.heAspect = value;
    }
 
    /** @deprecated */

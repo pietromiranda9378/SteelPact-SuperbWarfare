@@ -67,8 +67,8 @@ public final class ProjectileInfo implements IDBasedData<ProjectileInfo>, Deseri
    }
 
    public final void setItemId(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.itemId = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.itemId = value;
    }
 
    /** @deprecated */
@@ -101,7 +101,7 @@ public final class ProjectileInfo implements IDBasedData<ProjectileInfo>, Deseri
    }
 
    public final void setProfile(@Nullable ResourceLocation var1) {
-      this.profile = <set-?>;
+      this.profile = value;
    }
 
    /** @deprecated */
@@ -116,7 +116,7 @@ public final class ProjectileInfo implements IDBasedData<ProjectileInfo>, Deseri
    }
 
    public final void setCaliberMm(@Nullable Double var1) {
-      this.caliberMm = <set-?>;
+      this.caliberMm = value;
    }
 
    /** @deprecated */

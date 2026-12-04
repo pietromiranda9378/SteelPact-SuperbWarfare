@@ -258,7 +258,7 @@ public final class VehicleBeltSelection {
                      String var38;
                      label76: {
                         label = var30;
-                        var28 = new VehicleBeltSelection.BeltRound;
+                        // allocated below
                         JsonElement var10002 = r.get("Shots");
                         var37 = var10002 != null ? var10002.getAsInt() : 1;
                         JsonElement var10004 = r.get("Tracer");
@@ -272,7 +272,7 @@ public final class VehicleBeltSelection {
                         var38 = "INHERIT";
                      }
 
-                     var28./* $VF: Unable to resugar constructor */<init>(var37, label, var38);
+                     var28 = new VehicleBeltSelection.BeltRound(var37, label, var38);
                   }
 
                   if (var28 != null) {

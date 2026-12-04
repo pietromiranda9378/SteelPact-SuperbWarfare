@@ -194,7 +194,7 @@ public final class EliteDiagnostics {
             int $i$a$_forEach_EliteDiagnostics$stop$1 = 0;
             Intrinsics.checkNotNull(it);
             var16 = (Player)it;
-            var10001 = new EliteDiagnosticsStateMessage;
+            // allocated below
             if (previous != null) {
                var10003 = previous.getSession();
                if (var10003 != null) {
@@ -205,7 +205,7 @@ public final class EliteDiagnostics {
             var10003 = new UUID(0L, 0L);
          }
 
-         var10001./* $VF: Unable to resugar constructor */<init>(var10003, false);
+         var10001 = new EliteDiagnosticsStateMessage(var10003, false);
          MinecraftUtil.sendPacketTo(var16, var10001);
       }
 

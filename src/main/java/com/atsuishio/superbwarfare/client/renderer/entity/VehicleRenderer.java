@@ -636,7 +636,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
       }
 
       public final void setAttempted(boolean var1) {
-         this.attempted = <set-?>;
+         this.attempted = value;
       }
 
       public final boolean getHandled() {
@@ -644,7 +644,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
       }
 
       public final void setHandled(boolean var1) {
-         this.handled = <set-?>;
+         this.handled = value;
       }
 
       @NotNull

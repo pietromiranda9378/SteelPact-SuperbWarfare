@@ -37,7 +37,7 @@ public final class ProjectileObbTargets {
    @NotNull
    private static final ConcurrentHashMap<Level, ProjectileObbTargets.State> levels = new ConcurrentHashMap<>();
    @NotNull
-   private static final <unrepresentable> publishesAuthoredBoxes = new ClassValue<Boolean>() {
+   private static final ClassValue<Boolean> publishesAuthoredBoxes = new ClassValue<Boolean>() {
       protected Boolean computeValue(Class<?> type) {
          Intrinsics.checkNotNullParameter(type, "type");
          return VehicleEntity.class.isAssignableFrom(type)
@@ -375,7 +375,7 @@ public final class ProjectileObbTargets {
       }
 
       public final void setBounds$superbwarfare(@Nullable AABB var1) {
-         this.bounds = <set-?>;
+         this.bounds = value;
       }
 
       public final boolean getPublished$superbwarfare() {
@@ -383,7 +383,7 @@ public final class ProjectileObbTargets {
       }
 
       public final void setPublished$superbwarfare(boolean var1) {
-         this.published = <set-?>;
+         this.published = value;
       }
 
       public final boolean mayOverlap(@NotNull AABB bounds) {

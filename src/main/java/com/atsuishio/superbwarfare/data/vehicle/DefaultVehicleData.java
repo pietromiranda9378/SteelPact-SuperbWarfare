@@ -355,7 +355,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setMaxHealth(float var1) {
-      this.maxHealth = <set-?>;
+      this.maxHealth = value;
    }
 
    /** @deprecated */
@@ -370,7 +370,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setLethalDirectCaliberMm(@Nullable Double var1) {
-      this.lethalDirectCaliberMm = <set-?>;
+      this.lethalDirectCaliberMm = value;
    }
 
    /** @deprecated */
@@ -384,7 +384,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setRepairCooldown(int var1) {
-      this.repairCooldown = <set-?>;
+      this.repairCooldown = value;
    }
 
    /** @deprecated */
@@ -398,7 +398,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setRepairAmount(float var1) {
-      this.repairAmount = <set-?>;
+      this.repairAmount = value;
    }
 
    /** @deprecated */
@@ -412,7 +412,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setSelfHurtPercent(float var1) {
-      this.selfHurtPercent = <set-?>;
+      this.selfHurtPercent = value;
    }
 
    /** @deprecated */
@@ -426,7 +426,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setSelfHurtAmount(float var1) {
-      this.selfHurtAmount = <set-?>;
+      this.selfHurtAmount = value;
    }
 
    /** @deprecated */
@@ -440,7 +440,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setMaxEnergy(int var1) {
-      this.maxEnergy = <set-?>;
+      this.maxEnergy = value;
    }
 
    /** @deprecated */
@@ -455,8 +455,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setObb(@NotNull List<OBBInfo> var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.obb = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.obb = value;
    }
 
    /** @deprecated */
@@ -471,7 +471,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setAircraftDamageLayout(@Nullable AircraftDamageLayout var1) {
-      this.aircraftDamageLayout = <set-?>;
+      this.aircraftDamageLayout = value;
    }
 
    /** @deprecated */
@@ -486,7 +486,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setAircraftTerrainContact(@Nullable AircraftTerrainContact var1) {
-      this.aircraftTerrainContact = <set-?>;
+      this.aircraftTerrainContact = value;
    }
 
    /** @deprecated */
@@ -501,8 +501,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setAircraftSurfaceModules(@NotNull List<AircraftSurfaceModuleInfo> var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.aircraftSurfaceModules = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.aircraftSurfaceModules = value;
    }
 
    /** @deprecated */
@@ -517,8 +517,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setAircraftSurfaceTransforms(@NotNull Map<String, AircraftSurfaceTransform> var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.aircraftSurfaceTransforms = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.aircraftSurfaceTransforms = value;
    }
 
    /** @deprecated */
@@ -533,8 +533,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setAttachments(@NotNull Map<String, VehicleAttachmentInfo> var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.attachments = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.attachments = value;
    }
 
    /** @deprecated */
@@ -549,7 +549,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setRoofCoaxPitch(@Nullable VehicleRoofCoaxPitchFrame var1) {
-      this.roofCoaxPitch = <set-?>;
+      this.roofCoaxPitch = value;
    }
 
    /** @deprecated */
@@ -564,7 +564,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setAgs30Pitch(@Nullable VehicleAgs30PitchFrame var1) {
-      this.ags30Pitch = <set-?>;
+      this.ags30Pitch = value;
    }
 
    /** @deprecated */
@@ -610,8 +610,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setWeaponPairs(@NotNull ObjectToList<VehicleWeaponPairData> var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.weaponPairs = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.weaponPairs = value;
    }
 
    /** @deprecated */
@@ -625,7 +625,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setUpStep(float var1) {
-      this.upStep = <set-?>;
+      this.upStep = value;
    }
 
    /** @deprecated */
@@ -645,7 +645,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setKeepChunkLoaded(boolean var1) {
-      this.keepChunkLoaded = <set-?>;
+      this.keepChunkLoaded = value;
    }
 
    /** @deprecated */
@@ -659,7 +659,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setParkingBrakeWhenUnoccupied(boolean var1) {
-      this.parkingBrakeWhenUnoccupied = <set-?>;
+      this.parkingBrakeWhenUnoccupied = value;
    }
 
    /** @deprecated */
@@ -673,7 +673,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setMouseSensitivity(double var1) {
-      this.mouseSensitivity = <set-?>;
+      this.mouseSensitivity = value;
    }
 
    /** @deprecated */
@@ -687,7 +687,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setPassengerRenderScale(float var1) {
-      this.passengerRenderScale = <set-?>;
+      this.passengerRenderScale = value;
    }
 
    /** @deprecated */
@@ -701,7 +701,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setAllowFreeCam(boolean var1) {
-      this.allowFreeCam = <set-?>;
+      this.allowFreeCam = value;
    }
 
    /** @deprecated */
@@ -715,7 +715,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHasDecoy(boolean var1) {
-      this.hasDecoy = <set-?>;
+      this.hasDecoy = value;
    }
 
    /** @deprecated */
@@ -730,7 +730,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setCountermeasures(@Nullable AircraftCountermeasureDefinition var1) {
-      this.countermeasures = <set-?>;
+      this.countermeasures = value;
    }
 
    /** @deprecated */
@@ -750,7 +750,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setLightlyArmored(boolean var1) {
-      this.lightlyArmored = <set-?>;
+      this.lightlyArmored = value;
    }
 
    /** @deprecated */
@@ -765,7 +765,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setDamageClass(@Nullable String var1) {
-      this.damageClass = <set-?>;
+      this.damageClass = value;
    }
 
    /** @deprecated */
@@ -779,7 +779,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setDeathChargeKg(double var1) {
-      this.deathChargeKg = <set-?>;
+      this.deathChargeKg = value;
    }
 
    /** @deprecated */
@@ -793,7 +793,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setAfterburner(boolean var1) {
-      this.afterburner = <set-?>;
+      this.afterburner = value;
    }
 
    /** @deprecated */
@@ -807,7 +807,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setSendHitParticles(boolean var1) {
-      this.sendHitParticles = <set-?>;
+      this.sendHitParticles = value;
    }
 
    /** @deprecated */
@@ -827,7 +827,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setMass(float var1) {
-      this.mass = <set-?>;
+      this.mass = value;
    }
 
    /** @deprecated */
@@ -842,8 +842,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setDestroyInfo(@NotNull DestroyInfo var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.destroyInfo = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.destroyInfo = value;
    }
 
    /** @deprecated */
@@ -858,7 +858,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setSeekInfo(@Nullable SeekInfo var1) {
-      this.seekInfo = <set-?>;
+      this.seekInfo = value;
    }
 
    /** @deprecated */
@@ -873,8 +873,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setVehicleContainerType(@NotNull VehicleContainerType var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.vehicleContainerType = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.vehicleContainerType = value;
    }
 
    /** @deprecated */
@@ -888,7 +888,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHasUpgradeSlots(boolean var1) {
-      this.hasUpgradeSlots = <set-?>;
+      this.hasUpgradeSlots = value;
    }
 
    /** @deprecated */
@@ -903,8 +903,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setVehicleIcon(@NotNull ResourceLocation var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.vehicleIcon = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.vehicleIcon = value;
    }
 
    /** @deprecated */
@@ -919,7 +919,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setContainerIcon(@Nullable ResourceLocation var1) {
-      this.containerIcon = <set-?>;
+      this.containerIcon = value;
    }
 
    /** @deprecated */
@@ -934,8 +934,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHudColor(@NotNull ModColor var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.hudColor = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.hudColor = value;
    }
 
    /** @deprecated */
@@ -950,8 +950,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setType(@NotNull VehicleType var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.type = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.type = value;
    }
 
    /** @deprecated */
@@ -966,8 +966,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setEngineType(@NotNull EngineType var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.engineType = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.engineType = value;
    }
 
    /** @deprecated */
@@ -981,7 +981,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setDriveAuthority(boolean var1) {
-      this.driveAuthority = <set-?>;
+      this.driveAuthority = value;
    }
 
    /** @deprecated */
@@ -996,8 +996,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setEngineInfo(@NotNull JsonObject var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.engineInfo = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.engineInfo = value;
    }
 
    /** @deprecated */
@@ -1012,8 +1012,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setEngineSound(@NotNull SoundEvent var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.engineSound = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.engineSound = value;
    }
 
    /** @deprecated */
@@ -1028,8 +1028,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setEngineSoundMode(@NotNull VehicleLoopSoundMode var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.engineSoundMode = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.engineSoundMode = value;
    }
 
    /** @deprecated */
@@ -1044,8 +1044,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setTrackSoundMode(@NotNull VehicleLoopSoundMode var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.trackSoundMode = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.trackSoundMode = value;
    }
 
    /** @deprecated */
@@ -1060,7 +1060,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setCustomSoundProfileId(@Nullable ResourceLocation var1) {
-      this.customSoundProfileId = <set-?>;
+      this.customSoundProfileId = value;
    }
 
    /** @deprecated */
@@ -1075,8 +1075,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHornSound(@NotNull SoundEvent var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.hornSound = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.hornSound = value;
    }
 
    /** @deprecated */
@@ -1091,8 +1091,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setThirdPersonCameraPos(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.thirdPersonCameraPos = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.thirdPersonCameraPos = value;
    }
 
    /** @deprecated */
@@ -1106,7 +1106,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHasLowHealthWarning(boolean var1) {
-      this.hasLowHealthWarning = <set-?>;
+      this.hasLowHealthWarning = value;
    }
 
    /** @deprecated */
@@ -1120,7 +1120,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setRotateOffsetHeight(float var1) {
-      this.rotateOffsetHeight = <set-?>;
+      this.rotateOffsetHeight = value;
    }
 
    /** @deprecated */
@@ -1212,8 +1212,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setCollisionLevel(@NotNull CollisionLevel var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.collisionLevel = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.collisionLevel = value;
    }
 
    /** @deprecated */
@@ -1228,7 +1228,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setTurretPos(@Nullable Vec3 var1) {
-      this.turretPos = <set-?>;
+      this.turretPos = value;
    }
 
    /** @deprecated */
@@ -1243,8 +1243,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setTurretTurnSpeed(@NotNull Vec2 var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.turretTurnSpeed = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.turretTurnSpeed = value;
    }
 
    /** @deprecated */
@@ -1259,8 +1259,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setTurretYawRange(@NotNull Vec2 var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.turretYawRange = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.turretYawRange = value;
    }
 
    /** @deprecated */
@@ -1275,8 +1275,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setTurretPitchRange(@NotNull Vec2 var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.turretPitchRange = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.turretPitchRange = value;
    }
 
    /** @deprecated */
@@ -1290,7 +1290,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHullAimTraverseSpeed(float var1) {
-      this.hullAimTraverseSpeed = <set-?>;
+      this.hullAimTraverseSpeed = value;
    }
 
    /** @deprecated */
@@ -1304,7 +1304,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setTurretControllerIndex(int var1) {
-      this.turretControllerIndex = <set-?>;
+      this.turretControllerIndex = value;
    }
 
    /** @deprecated */
@@ -1318,7 +1318,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setTurretCustomPitch(float var1) {
-      this.turretCustomPitch = <set-?>;
+      this.turretCustomPitch = value;
    }
 
    /** @deprecated */
@@ -1333,8 +1333,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHudType(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.hudType = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.hudType = value;
    }
 
    /** @deprecated */
@@ -1349,8 +1349,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setBarrelPos(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.barrelPos = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.barrelPos = value;
    }
 
    /** @deprecated */
@@ -1365,7 +1365,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setPassengerWeaponStationPos(@Nullable Vec3 var1) {
-      this.passengerWeaponStationPos = <set-?>;
+      this.passengerWeaponStationPos = value;
    }
 
    /** @deprecated */
@@ -1380,8 +1380,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setPassengerWeaponStationBarrelPos(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.passengerWeaponStationBarrelPos = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.passengerWeaponStationBarrelPos = value;
    }
 
    /** @deprecated */
@@ -1396,7 +1396,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setPassengerWeaponStationBinding(@Nullable PassengerWeaponStationBinding var1) {
-      this.passengerWeaponStationBinding = <set-?>;
+      this.passengerWeaponStationBinding = value;
    }
 
    /** @deprecated */
@@ -1411,8 +1411,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setPassengerWeaponStationTurnSpeed(@NotNull Vec2 var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.passengerWeaponStationTurnSpeed = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.passengerWeaponStationTurnSpeed = value;
    }
 
    /** @deprecated */
@@ -1427,8 +1427,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setPassengerWeaponStationYawRange(@NotNull Vec2 var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.passengerWeaponStationYawRange = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.passengerWeaponStationYawRange = value;
    }
 
    /** @deprecated */
@@ -1443,8 +1443,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setPassengerWeaponStationPitchRange(@NotNull Vec2 var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.passengerWeaponStationPitchRange = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.passengerWeaponStationPitchRange = value;
    }
 
    /** @deprecated */
@@ -1458,7 +1458,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setPassengerWeaponStationControllerIndex(int var1) {
-      this.passengerWeaponStationControllerIndex = <set-?>;
+      this.passengerWeaponStationControllerIndex = value;
    }
 
    /** @deprecated */
@@ -1472,7 +1472,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setRemoteWeaponStation(boolean var1) {
-      this.remoteWeaponStation = <set-?>;
+      this.remoteWeaponStation = value;
    }
 
    /** @deprecated */
@@ -1486,7 +1486,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHasCCIP(boolean var1) {
-      this.hasCCIP = <set-?>;
+      this.hasCCIP = value;
    }
 
    /** @deprecated */
@@ -1500,7 +1500,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHasFCS(boolean var1) {
-      this.hasFCS = <set-?>;
+      this.hasFCS = value;
    }
 
    /** @deprecated */
@@ -1514,7 +1514,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHasERA(boolean var1) {
-      this.hasERA = <set-?>;
+      this.hasERA = value;
    }
 
    /** @deprecated */
@@ -1529,8 +1529,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setOpticalZoomRange(@NotNull Vec2 var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.opticalZoomRange = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.opticalZoomRange = value;
    }
 
    /** @deprecated */
@@ -1544,7 +1544,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHasNVD(boolean var1) {
-      this.hasNVD = <set-?>;
+      this.hasNVD = value;
    }
 
    /** @deprecated */
@@ -1558,7 +1558,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHasTVD(boolean var1) {
-      this.hasTVD = <set-?>;
+      this.hasTVD = value;
    }
 
    /** @deprecated */
@@ -1572,7 +1572,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHasAutoloader(boolean var1) {
-      this.hasAutoloader = <set-?>;
+      this.hasAutoloader = value;
    }
 
    /** @deprecated */
@@ -1587,8 +1587,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setFires(@NotNull List<String> var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.fires = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.fires = value;
    }
 
    /** @deprecated */
@@ -1608,7 +1608,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setGravity(double var1) {
-      this.gravity = <set-?>;
+      this.gravity = value;
    }
 
    /** @deprecated */
@@ -1623,8 +1623,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setTerrainCompat(@NotNull List<Vec3> var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.terrainCompat = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.terrainCompat = value;
    }
 
    /** @deprecated */
@@ -1638,7 +1638,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setTerrainCompatRotateRate(float var1) {
-      this.terrainCompatRotateRate = <set-?>;
+      this.terrainCompatRotateRate = value;
    }
 
    /** @deprecated */
@@ -1652,7 +1652,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setTerrainCompatFitPlane(boolean var1) {
-      this.terrainCompatFitPlane = <set-?>;
+      this.terrainCompatFitPlane = value;
    }
 
    /** @deprecated */
@@ -1666,7 +1666,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setInertiaRotateRate(float var1) {
-      this.inertiaRotateRate = <set-?>;
+      this.inertiaRotateRate = value;
    }
 
    /** @deprecated */

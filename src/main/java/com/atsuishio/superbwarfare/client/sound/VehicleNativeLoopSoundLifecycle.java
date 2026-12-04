@@ -196,7 +196,7 @@ public final class VehicleNativeLoopSoundLifecycle {
       }
 
       public final void setLastSeenGameTime(long var1) {
-         this.lastSeenGameTime = <set-?>;
+         this.lastSeenGameTime = value;
       }
 
       public final long getNextRetryGameTime() {

@@ -33,8 +33,8 @@ public final class CategoryButton extends Button {
    }
 
    public final void setCategory(@NotNull VehicleAssemblingRecipe.Category var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.category = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.category = value;
    }
 
    protected void renderWidget(@NotNull GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {

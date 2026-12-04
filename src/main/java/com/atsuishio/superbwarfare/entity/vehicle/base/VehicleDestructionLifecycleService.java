@@ -54,7 +54,7 @@ public final class VehicleDestructionLifecycleService {
    }
 
    public final void setActiveContext(@Nullable VehicleDestructionContext var1) {
-      this.activeContext = <set-?>;
+      this.activeContext = value;
    }
 
    private final boolean getAircraft() {

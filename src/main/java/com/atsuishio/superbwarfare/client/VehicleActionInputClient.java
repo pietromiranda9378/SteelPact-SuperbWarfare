@@ -367,7 +367,7 @@ public final class VehicleActionInputClient {
       }
 
       public final void setLastHeld(boolean var1) {
-         this.lastHeld = <set-?>;
+         this.lastHeld = value;
       }
 
       @NotNull

@@ -2154,7 +2154,7 @@ public final class FlightDisplays {
       }
 
       public final void setGeom(@Nullable FlightDisplays.CachedDisplayGeometry var1) {
-         this.geom = <set-?>;
+         this.geom = value;
       }
 
       @Nullable
@@ -2163,7 +2163,7 @@ public final class FlightDisplays {
       }
 
       public final void setTexture(@Nullable ResourceLocation var1) {
-         this.texture = <set-?>;
+         this.texture = value;
       }
 
       public final boolean getDrawHousing() {
@@ -2171,7 +2171,7 @@ public final class FlightDisplays {
       }
 
       public final void setDrawHousing(boolean var1) {
-         this.drawHousing = <set-?>;
+         this.drawHousing = value;
       }
 
       public final boolean getCrt() {
@@ -2179,7 +2179,7 @@ public final class FlightDisplays {
       }
 
       public final void setCrt(boolean var1) {
-         this.crt = <set-?>;
+         this.crt = value;
       }
 
       public DrawItem() {
@@ -2978,7 +2978,7 @@ public final class FlightDisplays {
       }
 
       public final void setSpec(@Nullable FlightDisplays.RenderSpec var1) {
-         this.spec = <set-?>;
+         this.spec = value;
       }
 
       public final long getLastUsed() {
@@ -2986,7 +2986,7 @@ public final class FlightDisplays {
       }
 
       public final void setLastUsed(long var1) {
-         this.lastUsed = <set-?>;
+         this.lastUsed = value;
       }
    }
 

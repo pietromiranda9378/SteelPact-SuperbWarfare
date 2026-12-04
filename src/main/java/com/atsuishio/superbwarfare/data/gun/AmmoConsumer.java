@@ -143,7 +143,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
    }
 
    public final void setAmmo(@Nullable String var1) {
-      this.ammo = <set-?>;
+      this.ammo = value;
    }
 
    /** @deprecated */
@@ -158,7 +158,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
    }
 
    public final void setConsumptionItem(@Nullable String var1) {
-      this.consumptionItem = <set-?>;
+      this.consumptionItem = value;
    }
 
    /** @deprecated */
@@ -173,8 +173,8 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
    }
 
    public final void setAmmoSlot(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.ammoSlot = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.ammoSlot = value;
    }
 
    /** @deprecated */
@@ -189,7 +189,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
    }
 
    public final void setProjectile(@Nullable StringToObject<ProjectileInfo> var1) {
-      this.projectile = <set-?>;
+      this.projectile = value;
    }
 
    /** @deprecated */
@@ -204,7 +204,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
    }
 
    public final void setOverride(@Nullable JsonObject var1) {
-      this.override = <set-?>;
+      this.override = value;
    }
 
    /** @deprecated */
@@ -219,8 +219,8 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
    }
 
    public final void setIcon(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.icon = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.icon = value;
    }
 
    /** @deprecated */
@@ -234,7 +234,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
    }
 
    public final void setShouldUnload(boolean var1) {
-      this.shouldUnload = <set-?>;
+      this.shouldUnload = value;
    }
 
    /** @deprecated */
@@ -249,8 +249,8 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
    }
 
    public final void setType(@NotNull AmmoConsumer.AmmoConsumeType var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.type = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.type = value;
    }
 
    /** @deprecated */
@@ -264,7 +264,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
    }
 
    public final void setLoadAmount(int var1) {
-      this.loadAmount = <set-?>;
+      this.loadAmount = value;
    }
 
    /** @deprecated */

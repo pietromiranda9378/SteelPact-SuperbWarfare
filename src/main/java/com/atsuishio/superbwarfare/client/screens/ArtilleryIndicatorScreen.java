@@ -69,8 +69,8 @@ public class ArtilleryIndicatorScreen extends Screen {
    }
 
    public final void setPosX(@NotNull EditBox var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.posX = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.posX = value;
    }
 
    @NotNull
@@ -84,8 +84,8 @@ public class ArtilleryIndicatorScreen extends Screen {
    }
 
    public final void setPosY(@NotNull EditBox var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.posY = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.posY = value;
    }
 
    @NotNull
@@ -99,8 +99,8 @@ public class ArtilleryIndicatorScreen extends Screen {
    }
 
    public final void setPosZ(@NotNull EditBox var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.posZ = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.posZ = value;
    }
 
    @NotNull
@@ -114,8 +114,8 @@ public class ArtilleryIndicatorScreen extends Screen {
    }
 
    public final void setRadius(@NotNull EditBox var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.radius = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.radius = value;
    }
 
    public final boolean isDepressed() {
@@ -123,7 +123,7 @@ public class ArtilleryIndicatorScreen extends Screen {
    }
 
    public final void setDepressed(boolean var1) {
-      this.isDepressed = <set-?>;
+      this.isDepressed = value;
    }
 
    protected final int getImageWidth() {
@@ -131,7 +131,7 @@ public class ArtilleryIndicatorScreen extends Screen {
    }
 
    protected final void setImageWidth(int var1) {
-      this.imageWidth = <set-?>;
+      this.imageWidth = value;
    }
 
    protected final int getImageHeight() {
@@ -139,7 +139,7 @@ public class ArtilleryIndicatorScreen extends Screen {
    }
 
    protected final void setImageHeight(int var1) {
-      this.imageHeight = <set-?>;
+      this.imageHeight = value;
    }
 
    public void tick() {

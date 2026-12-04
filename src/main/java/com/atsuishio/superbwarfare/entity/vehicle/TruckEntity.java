@@ -51,7 +51,7 @@ public final class TruckEntity extends GeoVehicleEntity {
    }
 
    public final void setGreen(boolean var1) {
-      EntityUtilKt.setValue(GREEN, this, $$delegatedProperties[0], <set-?>);
+      EntityUtilKt.setValue(GREEN, this, $$delegatedProperties[0], value);
    }
 
    private static Object isGreen$delegate(TruckEntity var0) {

@@ -57,7 +57,7 @@ public class BasicEntityContext<T extends Entity> {
    }
 
    public final void setPartialTick(float var1) {
-      this.partialTick = <set-?>;
+      this.partialTick = value;
    }
 
    public final void tick() {

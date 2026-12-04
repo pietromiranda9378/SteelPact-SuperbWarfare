@@ -82,7 +82,7 @@ public final class OldAircraftHud {
    }
 
    public final void setBombHitPosX(double var1) {
-      bombHitPosX = <set-?>;
+      bombHitPosX = value;
    }
 
    public final double getBombHitPosY() {
@@ -90,7 +90,7 @@ public final class OldAircraftHud {
    }
 
    public final void setBombHitPosY(double var1) {
-      bombHitPosY = <set-?>;
+      bombHitPosY = value;
    }
 
    @SubscribeEvent

@@ -1248,7 +1248,7 @@ public final class VehicleAudioController {
       }
 
       public final void setKnown(boolean var1) {
-         this.known = <set-?>;
+         this.known = value;
       }
 
       public final boolean getRunning() {
@@ -1256,7 +1256,7 @@ public final class VehicleAudioController {
       }
 
       public final void setRunning(boolean var1) {
-         this.running = <set-?>;
+         this.running = value;
       }
 
       public final long getStartTick() {
@@ -1264,7 +1264,7 @@ public final class VehicleAudioController {
       }
 
       public final void setStartTick(long var1) {
-         this.startTick = <set-?>;
+         this.startTick = value;
       }
 
       public final long getReleaseAt() {
@@ -1272,7 +1272,7 @@ public final class VehicleAudioController {
       }
 
       public final void setReleaseAt(long var1) {
-         this.releaseAt = <set-?>;
+         this.releaseAt = value;
       }
 
       public final long getStopTick() {
@@ -1280,7 +1280,7 @@ public final class VehicleAudioController {
       }
 
       public final void setStopTick(long var1) {
-         this.stopTick = <set-?>;
+         this.stopTick = value;
       }
 
       public final int getOffTicks() {
@@ -1288,7 +1288,7 @@ public final class VehicleAudioController {
       }
 
       public final void setOffTicks(int var1) {
-         this.offTicks = <set-?>;
+         this.offTicks = value;
       }
 
       public final double getSx() {
@@ -1296,7 +1296,7 @@ public final class VehicleAudioController {
       }
 
       public final void setSx(double var1) {
-         this.sx = <set-?>;
+         this.sx = value;
       }
 
       public final double getSy() {
@@ -1304,7 +1304,7 @@ public final class VehicleAudioController {
       }
 
       public final void setSy(double var1) {
-         this.sy = <set-?>;
+         this.sy = value;
       }
 
       public final double getSz() {
@@ -1312,7 +1312,7 @@ public final class VehicleAudioController {
       }
 
       public final void setSz(double var1) {
-         this.sz = <set-?>;
+         this.sz = value;
       }
 
       public final float getRpm() {
@@ -1320,7 +1320,7 @@ public final class VehicleAudioController {
       }
 
       public final void setRpm(float var1) {
-         this.rpm = <set-?>;
+         this.rpm = value;
       }
 
       public final float getBoostLevel() {
@@ -1328,7 +1328,7 @@ public final class VehicleAudioController {
       }
 
       public final void setBoostLevel(float var1) {
-         this.boostLevel = <set-?>;
+         this.boostLevel = value;
       }
 
       public final float getBurnerLevel() {
@@ -1336,7 +1336,7 @@ public final class VehicleAudioController {
       }
 
       public final void setBurnerLevel(float var1) {
-         this.burnerLevel = <set-?>;
+         this.burnerLevel = value;
       }
 
       public final boolean getBurnerHeard() {
@@ -1344,7 +1344,7 @@ public final class VehicleAudioController {
       }
 
       public final void setBurnerHeard(boolean var1) {
-         this.burnerHeard = <set-?>;
+         this.burnerHeard = value;
       }
 
       public final long getIgnitionQuietUntil() {
@@ -1352,7 +1352,7 @@ public final class VehicleAudioController {
       }
 
       public final void setIgnitionQuietUntil(long var1) {
-         this.ignitionQuietUntil = <set-?>;
+         this.ignitionQuietUntil = value;
       }
 
       @Nullable
@@ -1361,7 +1361,7 @@ public final class VehicleAudioController {
       }
 
       public final void setIdle(@Nullable VehicleAudioController.Voice var1) {
-         this.idle = <set-?>;
+         this.idle = value;
       }
 
       @Nullable
@@ -1370,7 +1370,7 @@ public final class VehicleAudioController {
       }
 
       public final void setDrive(@Nullable VehicleAudioController.Voice var1) {
-         this.drive = <set-?>;
+         this.drive = value;
       }
 
       @Nullable
@@ -1379,7 +1379,7 @@ public final class VehicleAudioController {
       }
 
       public final void setBoost(@Nullable VehicleAudioController.Voice var1) {
-         this.boost = <set-?>;
+         this.boost = value;
       }
 
       @Nullable
@@ -1388,7 +1388,7 @@ public final class VehicleAudioController {
       }
 
       public final void setAfterburner(@Nullable VehicleAudioController.Voice var1) {
-         this.afterburner = <set-?>;
+         this.afterburner = value;
       }
 
       @Nullable
@@ -1397,7 +1397,7 @@ public final class VehicleAudioController {
       }
 
       public final void setAfterburnerBody(@Nullable VehicleAudioController.Voice var1) {
-         this.afterburnerBody = <set-?>;
+         this.afterburnerBody = value;
       }
 
       @Nullable
@@ -1406,7 +1406,7 @@ public final class VehicleAudioController {
       }
 
       public final void setAirflow(@Nullable VehicleAudioController.Voice var1) {
-         this.airflow = <set-?>;
+         this.airflow = value;
       }
 
       public final long getFlybyQuietUntil() {
@@ -1414,7 +1414,7 @@ public final class VehicleAudioController {
       }
 
       public final void setFlybyQuietUntil(long var1) {
-         this.flybyQuietUntil = <set-?>;
+         this.flybyQuietUntil = value;
       }
 
       @Nullable
@@ -1423,7 +1423,7 @@ public final class VehicleAudioController {
       }
 
       public final void setDistant(@Nullable VehicleAudioController.Voice var1) {
-         this.distant = <set-?>;
+         this.distant = value;
       }
 
       @Nullable
@@ -1432,7 +1432,7 @@ public final class VehicleAudioController {
       }
 
       public final void setRotor(@Nullable VehicleAudioController.Voice var1) {
-         this.rotor = <set-?>;
+         this.rotor = value;
       }
 
       @Nullable
@@ -1441,7 +1441,7 @@ public final class VehicleAudioController {
       }
 
       public final void setInterior(@Nullable VehicleAudioController.Voice var1) {
-         this.interior = <set-?>;
+         this.interior = value;
       }
 
       @Nullable
@@ -1450,7 +1450,7 @@ public final class VehicleAudioController {
       }
 
       public final void setTracks(@Nullable VehicleAudioController.Voice var1) {
-         this.tracks = <set-?>;
+         this.tracks = value;
       }
 
       @Nullable
@@ -1459,7 +1459,7 @@ public final class VehicleAudioController {
       }
 
       public final void setTurret(@Nullable VehicleAudioController.Voice var1) {
-         this.turret = <set-?>;
+         this.turret = value;
       }
 
       public final int getTurretStill() {
@@ -1467,7 +1467,7 @@ public final class VehicleAudioController {
       }
 
       public final void setTurretStill(int var1) {
-         this.turretStill = <set-?>;
+         this.turretStill = value;
       }
 
       public final float getLastYaw() {
@@ -1475,7 +1475,7 @@ public final class VehicleAudioController {
       }
 
       public final void setLastYaw(float var1) {
-         this.lastYaw = <set-?>;
+         this.lastYaw = value;
       }
 
       public final float getLastPitch() {
@@ -1483,7 +1483,7 @@ public final class VehicleAudioController {
       }
 
       public final void setLastPitch(float var1) {
-         this.lastPitch = <set-?>;
+         this.lastPitch = value;
       }
 
       public final long getSeen() {
@@ -1491,7 +1491,7 @@ public final class VehicleAudioController {
       }
 
       public final void setSeen(long var1) {
-         this.seen = <set-?>;
+         this.seen = value;
       }
 
       @NotNull
@@ -1524,7 +1524,7 @@ public final class VehicleAudioController {
       }
 
       public final void setHead(int var1) {
-         this.head = <set-?>;
+         this.head = value;
       }
 
       public final int getFilled() {
@@ -1532,7 +1532,7 @@ public final class VehicleAudioController {
       }
 
       public final void setFilled(int var1) {
-         this.filled = <set-?>;
+         this.filled = value;
       }
 
       public final void record(double x, double y, double z, float value, boolean burner) {

@@ -77,8 +77,8 @@ public class DogTagEditorScreen extends Screen {
    }
 
    public final void setStack(@NotNull ItemStack var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.stack = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.stack = value;
    }
 
    @NotNull
@@ -92,8 +92,8 @@ public class DogTagEditorScreen extends Screen {
    }
 
    public final void setName(@NotNull EditBox var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.name = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.name = value;
    }
 
    protected final int getImageWidth() {
@@ -101,7 +101,7 @@ public class DogTagEditorScreen extends Screen {
    }
 
    protected final void setImageWidth(int var1) {
-      this.imageWidth = <set-?>;
+      this.imageWidth = value;
    }
 
    protected final int getImageHeight() {
@@ -109,7 +109,7 @@ public class DogTagEditorScreen extends Screen {
    }
 
    protected final void setImageHeight(int var1) {
-      this.imageHeight = <set-?>;
+      this.imageHeight = value;
    }
 
    public boolean isPauseScreen() {
@@ -290,7 +290,7 @@ public class DogTagEditorScreen extends Screen {
       }
 
       public final void setColor(short var1) {
-         this.color = <set-?>;
+         this.color = value;
       }
 
       public void onPress() {

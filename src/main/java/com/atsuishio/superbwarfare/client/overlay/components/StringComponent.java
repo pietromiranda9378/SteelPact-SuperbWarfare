@@ -71,8 +71,8 @@ public final class StringComponent extends BaseComponent {
    }
 
    public final void setFont(@NotNull Font var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.font = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.font = value;
    }
 
    @NotNull
@@ -81,8 +81,8 @@ public final class StringComponent extends BaseComponent {
    }
 
    public final void setComponent(@NotNull MutableComponent var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.component = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.component = value;
    }
 
    public final int getColor() {
@@ -90,7 +90,7 @@ public final class StringComponent extends BaseComponent {
    }
 
    public final void setColor(int var1) {
-      this.color = <set-?>;
+      this.color = value;
    }
 
    public final boolean getDropShadow() {
@@ -98,7 +98,7 @@ public final class StringComponent extends BaseComponent {
    }
 
    public final void setDropShadow(boolean var1) {
-      this.dropShadow = <set-?>;
+      this.dropShadow = value;
    }
 
    @Override

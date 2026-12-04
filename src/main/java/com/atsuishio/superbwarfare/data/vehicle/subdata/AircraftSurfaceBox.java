@@ -52,8 +52,8 @@ public final class AircraftSurfaceBox {
    }
 
    public final void setBone(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.bone = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.bone = value;
    }
 
    /** @deprecated */
@@ -68,8 +68,8 @@ public final class AircraftSurfaceBox {
    }
 
    public final void setMin(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.min = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.min = value;
    }
 
    /** @deprecated */
@@ -84,8 +84,8 @@ public final class AircraftSurfaceBox {
    }
 
    public final void setMax(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.max = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.max = value;
    }
 
    /** @deprecated */

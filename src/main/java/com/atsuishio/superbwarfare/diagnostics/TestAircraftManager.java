@@ -728,8 +728,8 @@ public final class TestAircraftManager {
       }
 
       public final void setAnchor(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.anchor = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.anchor = value;
       }
 
       public final long getSpawnTick() {
@@ -755,7 +755,7 @@ public final class TestAircraftManager {
       }
 
       public final void setWreckedAt(@Nullable Long var1) {
-         this.wreckedAt = <set-?>;
+         this.wreckedAt = value;
       }
 
       public final int getSlowTicks() {
@@ -763,7 +763,7 @@ public final class TestAircraftManager {
       }
 
       public final void setSlowTicks(int var1) {
-         this.slowTicks = <set-?>;
+         this.slowTicks = value;
       }
    }
 }

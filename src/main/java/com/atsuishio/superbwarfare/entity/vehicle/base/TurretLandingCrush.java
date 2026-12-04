@@ -159,8 +159,8 @@ public final class TurretLandingCrush {
       }
 
       public final void setPosition(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.position = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.position = value;
       }
 
       @NotNull
@@ -169,8 +169,8 @@ public final class TurretLandingCrush {
       }
 
       public final void setVelocity(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.velocity = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.velocity = value;
       }
 
       @NotNull
@@ -183,7 +183,7 @@ public final class TurretLandingCrush {
       }
 
       public final void setTicks(int var1) {
-         this.ticks = <set-?>;
+         this.ticks = value;
       }
    }
 }

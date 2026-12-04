@@ -261,7 +261,7 @@ public final class GroundVehicleHullHud {
       }
 
       public final void setTexture(@Nullable ResourceLocation var1) {
-         this.texture = <set-?>;
+         this.texture = value;
       }
 
       @NotNull

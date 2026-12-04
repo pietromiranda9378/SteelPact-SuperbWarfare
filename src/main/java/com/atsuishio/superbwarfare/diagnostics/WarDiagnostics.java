@@ -450,7 +450,7 @@ public final class WarDiagnostics {
       }
 
       public final void setEntitySampleCount(int var1) {
-         this.entitySampleCount = <set-?>;
+         this.entitySampleCount = value;
       }
 
       public final int getAccepted() {
@@ -458,7 +458,7 @@ public final class WarDiagnostics {
       }
 
       public final void setAccepted(int var1) {
-         this.accepted = <set-?>;
+         this.accepted = value;
       }
 
       @NotNull
@@ -705,7 +705,7 @@ public final class WarDiagnostics {
       }
 
       public final void setPhase(@Nullable WarDiagnostics.Phase var1) {
-         this.phase = <set-?>;
+         this.phase = value;
       }
 
       public final int getAge() {
@@ -713,7 +713,7 @@ public final class WarDiagnostics {
       }
 
       public final void setAge(int var1) {
-         this.age = <set-?>;
+         this.age = value;
       }
 
       public final long getTickStartNanos() {
@@ -721,7 +721,7 @@ public final class WarDiagnostics {
       }
 
       public final void setTickStartNanos(long var1) {
-         this.tickStartNanos = <set-?>;
+         this.tickStartNanos = value;
       }
 
       public final long getTickStartCpu() {
@@ -729,7 +729,7 @@ public final class WarDiagnostics {
       }
 
       public final void setTickStartCpu(long var1) {
-         this.tickStartCpu = <set-?>;
+         this.tickStartCpu = value;
       }
 
       public final long getHarnessNanos() {
@@ -737,7 +737,7 @@ public final class WarDiagnostics {
       }
 
       public final void setHarnessNanos(long var1) {
-         this.harnessNanos = <set-?>;
+         this.harnessNanos = value;
       }
 
       public final boolean getFinished() {
@@ -745,7 +745,7 @@ public final class WarDiagnostics {
       }
 
       public final void setFinished(boolean var1) {
-         this.finished = <set-?>;
+         this.finished = value;
       }
 
       public final void prepare() {
@@ -2507,7 +2507,7 @@ public final class WarDiagnostics {
       }
 
       public final void setVehicle(@Nullable VehicleEntity var1) {
-         this.vehicle = <set-?>;
+         this.vehicle = value;
       }
 
       @NotNull
@@ -2521,7 +2521,7 @@ public final class WarDiagnostics {
       }
 
       public final void setGunner(@Nullable Mob var1) {
-         this.gunner = <set-?>;
+         this.gunner = value;
       }
 
       public final int getRespawnAt() {
@@ -2529,7 +2529,7 @@ public final class WarDiagnostics {
       }
 
       public final void setRespawnAt(int var1) {
-         this.respawnAt = <set-?>;
+         this.respawnAt = value;
       }
 
       public final int getWreckedAt() {
@@ -2537,7 +2537,7 @@ public final class WarDiagnostics {
       }
 
       public final void setWreckedAt(int var1) {
-         this.wreckedAt = <set-?>;
+         this.wreckedAt = value;
       }
 
       public final int getWaypoint() {
@@ -2545,7 +2545,7 @@ public final class WarDiagnostics {
       }
 
       public final void setWaypoint(int var1) {
-         this.waypoint = <set-?>;
+         this.waypoint = value;
       }
 
       public final int getSteerSign() {
@@ -2553,7 +2553,7 @@ public final class WarDiagnostics {
       }
 
       public final void setSteerSign(int var1) {
-         this.steerSign = <set-?>;
+         this.steerSign = value;
       }
 
       public final double getBestDistance() {
@@ -2561,7 +2561,7 @@ public final class WarDiagnostics {
       }
 
       public final void setBestDistance(double var1) {
-         this.bestDistance = <set-?>;
+         this.bestDistance = value;
       }
 
       public final int getProgressAt() {
@@ -2569,7 +2569,7 @@ public final class WarDiagnostics {
       }
 
       public final void setProgressAt(int var1) {
-         this.progressAt = <set-?>;
+         this.progressAt = value;
       }
 
       @Nullable
@@ -2578,7 +2578,7 @@ public final class WarDiagnostics {
       }
 
       public final void setTarget(@Nullable VehicleEntity var1) {
-         this.target = <set-?>;
+         this.target = value;
       }
 
       public final boolean getAligned() {
@@ -2586,7 +2586,7 @@ public final class WarDiagnostics {
       }
 
       public final void setAligned(boolean var1) {
-         this.aligned = <set-?>;
+         this.aligned = value;
       }
 
       public final int getReleaseCursor() {
@@ -2594,7 +2594,7 @@ public final class WarDiagnostics {
       }
 
       public final void setReleaseCursor(int var1) {
-         this.releaseCursor = <set-?>;
+         this.releaseCursor = value;
       }
 
       public final int getFfaLock() {
@@ -2602,7 +2602,7 @@ public final class WarDiagnostics {
       }
 
       public final void setFfaLock(int var1) {
-         this.ffaLock = <set-?>;
+         this.ffaLock = value;
       }
 
       public final int getFfaWait() {
@@ -2610,7 +2610,7 @@ public final class WarDiagnostics {
       }
 
       public final void setFfaWait(int var1) {
-         this.ffaWait = <set-?>;
+         this.ffaWait = value;
       }
 
       @NotNull
@@ -2674,7 +2674,7 @@ public final class WarDiagnostics {
       }
 
       public final void setFace(@Nullable Vec3 var1) {
-         this.face = <set-?>;
+         this.face = value;
       }
 
       public final double getAngle() {
@@ -2682,7 +2682,7 @@ public final class WarDiagnostics {
       }
 
       public final void setAngle(double var1) {
-         this.angle = <set-?>;
+         this.angle = value;
       }
 
       @NotNull

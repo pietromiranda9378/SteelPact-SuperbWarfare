@@ -53,7 +53,7 @@ public final class ProjectileCollisionData {
    }
 
    public final void setWidth(float var1) {
-      this.width = <set-?>;
+      this.width = value;
    }
 
    /** @deprecated */
@@ -67,7 +67,7 @@ public final class ProjectileCollisionData {
    }
 
    public final void setHeight(float var1) {
-      this.height = <set-?>;
+      this.height = value;
    }
 
    /** @deprecated */

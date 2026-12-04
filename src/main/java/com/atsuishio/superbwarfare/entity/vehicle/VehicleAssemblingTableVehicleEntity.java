@@ -67,7 +67,7 @@ public class VehicleAssemblingTableVehicleEntity extends GeoVehicleEntity implem
    }
 
    public final void setDeltaXo(float var1) {
-      this.deltaXo = <set-?>;
+      this.deltaXo = value;
    }
 
    public final float getDeltaYo() {
@@ -75,7 +75,7 @@ public class VehicleAssemblingTableVehicleEntity extends GeoVehicleEntity implem
    }
 
    public final void setDeltaYo(float var1) {
-      this.deltaYo = <set-?>;
+      this.deltaYo = value;
    }
 
    public final float getDeltaX() {
@@ -83,7 +83,7 @@ public class VehicleAssemblingTableVehicleEntity extends GeoVehicleEntity implem
    }
 
    public final void setDeltaX(float var1) {
-      this.deltaX = <set-?>;
+      this.deltaX = value;
    }
 
    public final float getDeltaY() {
@@ -91,7 +91,7 @@ public class VehicleAssemblingTableVehicleEntity extends GeoVehicleEntity implem
    }
 
    public final void setDeltaY(float var1) {
-      this.deltaY = <set-?>;
+      this.deltaY = value;
    }
 
    public final int getJumpCooldown() {
@@ -99,7 +99,7 @@ public class VehicleAssemblingTableVehicleEntity extends GeoVehicleEntity implem
    }
 
    public final void setJumpCooldown(int var1) {
-      this.jumpCooldown = <set-?>;
+      this.jumpCooldown = value;
    }
 
    public VehicleAssemblingTableVehicleEntity(@NotNull Level level) {

@@ -66,7 +66,7 @@ public enum AircraftTargetingSubTab {
       @NotNull
       public final AircraftTargetingSubTab of(@NotNull AircraftStoreView store) {
          Intrinsics.checkNotNullParameter(store, "store");
-         String var2 = AircraftGuidanceLabels.INSTANCE.short(store.getGuidanceMode());
+         String var2 = AircraftGuidanceLabels.INSTANCE.shortLabel(store.getGuidanceMode());
          switch (var2.hashCode()) {
             case -1856647333:
                if (var2.equals("SACLOS")) {

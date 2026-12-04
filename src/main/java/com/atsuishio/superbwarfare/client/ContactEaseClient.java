@@ -28,7 +28,7 @@ public final class ContactEaseClient {
    @NotNull
    public static final ContactEaseClient INSTANCE = new ContactEaseClient();
    @NotNull
-   private static final <unrepresentable> seen = new LinkedHashMap<Integer, ContactEaseClient.Seen>() {
+   private static final LinkedHashMap<Integer, ContactEaseClient.Seen> seen = new LinkedHashMap<Integer, ContactEaseClient.Seen>() {
       @Override
       protected boolean removeEldestEntry(Entry<Integer, ContactEaseClient.Seen> eldest) {
          return this.size() > 4096;

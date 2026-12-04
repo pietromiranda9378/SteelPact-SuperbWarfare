@@ -137,7 +137,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setQuaternionX(float var1) {
-      EntityUtilKt.setValue(QUATERNION_X, this, $$delegatedProperties[0], <set-?>);
+      EntityUtilKt.setValue(QUATERNION_X, this, $$delegatedProperties[0], value);
    }
 
    private static Object getQuaternionX$delegate(TurretWreckEntity var0) {
@@ -149,7 +149,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setQuaternionY(float var1) {
-      EntityUtilKt.setValue(QUATERNION_Y, this, $$delegatedProperties[1], <set-?>);
+      EntityUtilKt.setValue(QUATERNION_Y, this, $$delegatedProperties[1], value);
    }
 
    private static Object getQuaternionY$delegate(TurretWreckEntity var0) {
@@ -161,7 +161,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setQuaternionZ(float var1) {
-      EntityUtilKt.setValue(QUATERNION_Z, this, $$delegatedProperties[2], <set-?>);
+      EntityUtilKt.setValue(QUATERNION_Z, this, $$delegatedProperties[2], value);
    }
 
    private static Object getQuaternionZ$delegate(TurretWreckEntity var0) {
@@ -173,7 +173,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setQuaternionW(float var1) {
-      EntityUtilKt.setValue(QUATERNION_W, this, $$delegatedProperties[3], <set-?>);
+      EntityUtilKt.setValue(QUATERNION_W, this, $$delegatedProperties[3], value);
    }
 
    private static Object getQuaternionW$delegate(TurretWreckEntity var0) {
@@ -186,8 +186,8 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setVehicleName(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      EntityUtilKt.setValue(VEHICLE_NAME, this, $$delegatedProperties[4], <set-?>);
+      Intrinsics.checkNotNullParameter(value, "value");
+      EntityUtilKt.setValue(VEHICLE_NAME, this, $$delegatedProperties[4], value);
    }
 
    private static Object getVehicleName$delegate(TurretWreckEntity var0) {
@@ -199,7 +199,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setHealth(float var1) {
-      EntityUtilKt.setValue(HEALTH, this, $$delegatedProperties[5], <set-?>);
+      EntityUtilKt.setValue(HEALTH, this, $$delegatedProperties[5], value);
    }
 
    private static Object getHealth$delegate(TurretWreckEntity var0) {
@@ -212,8 +212,8 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setWreckVisualId(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      EntityUtilKt.setValue(WRECK_VISUAL_ID, this, $$delegatedProperties[6], <set-?>);
+      Intrinsics.checkNotNullParameter(value, "value");
+      EntityUtilKt.setValue(WRECK_VISUAL_ID, this, $$delegatedProperties[6], value);
    }
 
    private static Object getWreckVisualId$delegate(TurretWreckEntity var0) {
@@ -226,8 +226,8 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setCrushPolicyId(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      EntityUtilKt.setValue(CRUSH_POLICY_ID, this, $$delegatedProperties[7], <set-?>);
+      Intrinsics.checkNotNullParameter(value, "value");
+      EntityUtilKt.setValue(CRUSH_POLICY_ID, this, $$delegatedProperties[7], value);
    }
 
    private static Object getCrushPolicyId$delegate(TurretWreckEntity var0) {
@@ -239,7 +239,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setQxO(float var1) {
-      this.qxO = <set-?>;
+      this.qxO = value;
    }
 
    public float getQyO() {
@@ -247,7 +247,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setQyO(float var1) {
-      this.qyO = <set-?>;
+      this.qyO = value;
    }
 
    public float getQzO() {
@@ -255,7 +255,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setQzO(float var1) {
-      this.qzO = <set-?>;
+      this.qzO = value;
    }
 
    public float getQwO() {
@@ -263,7 +263,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setQwO(float var1) {
-      this.qwO = <set-?>;
+      this.qwO = value;
    }
 
    public boolean getSupportByVehicle() {
@@ -271,7 +271,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setSupportByVehicle(boolean var1) {
-      this.supportByVehicle = <set-?>;
+      this.supportByVehicle = value;
    }
 
    public double getLastTickSpeed() {
@@ -279,7 +279,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setLastTickSpeed(double var1) {
-      this.lastTickSpeed = <set-?>;
+      this.lastTickSpeed = value;
    }
 
    public double getLastTickVerticalSpeed() {
@@ -287,7 +287,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setLastTickVerticalSpeed(double var1) {
-      this.lastTickVerticalSpeed = <set-?>;
+      this.lastTickVerticalSpeed = value;
    }
 
    public int getCollisionCoolDown() {
@@ -295,7 +295,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setCollisionCoolDown(int var1) {
-      this.collisionCoolDown = <set-?>;
+      this.collisionCoolDown = value;
    }
 
    @Nullable
@@ -308,7 +308,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setLastDamageSource(@Nullable DamageSource var1) {
-      this.lastDamageSource = <set-?>;
+      this.lastDamageSource = value;
    }
 
    public long getLastDamageStamp() {
@@ -316,7 +316,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setLastDamageStamp(long var1) {
-      this.lastDamageStamp = <set-?>;
+      this.lastDamageStamp = value;
    }
 
    public boolean canBeCollidedWith() {

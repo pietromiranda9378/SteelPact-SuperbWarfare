@@ -876,8 +876,8 @@ public final class PerfProbe {
       }
 
       public final void setFrames(@NotNull float[] var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.frames = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.frames = value;
       }
 
       @NotNull
@@ -886,8 +886,8 @@ public final class PerfProbe {
       }
 
       public final void setPhases(@NotNull float[] var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.phases = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.phases = value;
       }
 
       public final int getCount() {
@@ -895,7 +895,7 @@ public final class PerfProbe {
       }
 
       public final void setCount(int var1) {
-         this.count = <set-?>;
+         this.count = value;
       }
 
       public final long getLastFrame() {
@@ -903,7 +903,7 @@ public final class PerfProbe {
       }
 
       public final void setLastFrame(long var1) {
-         this.lastFrame = <set-?>;
+         this.lastFrame = value;
       }
 
       public final long getGcCount0() {

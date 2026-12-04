@@ -520,7 +520,7 @@ public class ProjectileEntity
    }
 
    protected final void setShooterId(int var1) {
-      this.shooterId = <set-?>;
+      this.shooterId = value;
    }
 
    public final boolean isZoom() {
@@ -545,7 +545,7 @@ public class ProjectileEntity
    }
 
    public final void setPenetrating(boolean var1) {
-      this.isPenetrating = <set-?>;
+      this.isPenetrating = value;
    }
 
    @Nullable

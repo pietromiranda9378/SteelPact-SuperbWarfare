@@ -52,7 +52,7 @@ public final class ClientFlightPresentation {
    }
 
    public final void setServerPaused(boolean var1) {
-      this.serverPaused = <set-?>;
+      this.serverPaused = value;
    }
 
    public final boolean getFarFlightHeld() {
@@ -65,7 +65,7 @@ public final class ClientFlightPresentation {
    }
 
    public final void setStopAhead(@Nullable Pair<Integer, ? extends Vec3> var1) {
-      this.stopAhead = <set-?>;
+      this.stopAhead = value;
    }
 
    public final void tick(

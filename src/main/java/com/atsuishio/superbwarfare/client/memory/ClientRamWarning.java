@@ -689,7 +689,7 @@ public final class ClientRamWarning {
       }
 
       public final void setHelper$superbwarfare(@Nullable Process var1) {
-         this.helper = <set-?>;
+         this.helper = value;
       }
 
       @Nullable
@@ -698,7 +698,7 @@ public final class ClientRamWarning {
       }
 
       public final void setTemporary$superbwarfare(@Nullable Path var1) {
-         this.temporary = <set-?>;
+         this.temporary = value;
       }
 
       public final boolean getCommitted$superbwarfare() {
@@ -706,7 +706,7 @@ public final class ClientRamWarning {
       }
 
       public final void setCommitted$superbwarfare(boolean var1) {
-         this.committed = <set-?>;
+         this.committed = value;
       }
 
       public final void cancel() {

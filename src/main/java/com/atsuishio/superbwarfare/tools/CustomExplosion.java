@@ -1621,8 +1621,8 @@ public class CustomExplosion extends Explosion {
       }
 
       public final void setPosition(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.position = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.position = value;
       }
 
       @NotNull

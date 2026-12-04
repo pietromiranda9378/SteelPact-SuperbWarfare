@@ -212,7 +212,7 @@ public final class DistantBombDiagnostics {
       }
 
       public final void setCarrier(@Nullable VehicleEntity var1) {
-         this.carrier = <set-?>;
+         this.carrier = value;
       }
 
       @Nullable
@@ -221,7 +221,7 @@ public final class DistantBombDiagnostics {
       }
 
       public final void setBomb(@Nullable AerialBombEntity var1) {
-         this.bomb = <set-?>;
+         this.bomb = value;
       }
 
       @Nullable
@@ -230,7 +230,7 @@ public final class DistantBombDiagnostics {
       }
 
       public final void setImpact(@Nullable Vec3 var1) {
-         this.impact = <set-?>;
+         this.impact = value;
       }
 
       public final int getAge() {
@@ -238,7 +238,7 @@ public final class DistantBombDiagnostics {
       }
 
       public final void setAge(int var1) {
-         this.age = <set-?>;
+         this.age = value;
       }
 
       public final void checkCase(@NotNull String name, boolean pass) {

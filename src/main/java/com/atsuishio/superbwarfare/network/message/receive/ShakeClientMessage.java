@@ -69,7 +69,7 @@ public final class ShakeClientMessage extends ClientPacketPayload {
    }
 
    public final void setTime(double var1) {
-      this.time = <set-?>;
+      this.time = value;
    }
 
    public final double getRadius() {
@@ -77,7 +77,7 @@ public final class ShakeClientMessage extends ClientPacketPayload {
    }
 
    public final void setRadius(double var1) {
-      this.radius = <set-?>;
+      this.radius = value;
    }
 
    public final double getAmplitude() {
@@ -85,7 +85,7 @@ public final class ShakeClientMessage extends ClientPacketPayload {
    }
 
    public final void setAmplitude(double var1) {
-      this.amplitude = <set-?>;
+      this.amplitude = value;
    }
 
    public final double getX() {
@@ -93,7 +93,7 @@ public final class ShakeClientMessage extends ClientPacketPayload {
    }
 
    public final void setX(double var1) {
-      this.x = <set-?>;
+      this.x = value;
    }
 
    public final double getY() {
@@ -101,7 +101,7 @@ public final class ShakeClientMessage extends ClientPacketPayload {
    }
 
    public final void setY(double var1) {
-      this.y = <set-?>;
+      this.y = value;
    }
 
    public final double getZ() {
@@ -109,7 +109,7 @@ public final class ShakeClientMessage extends ClientPacketPayload {
    }
 
    public final void setZ(double var1) {
-      this.z = <set-?>;
+      this.z = value;
    }
 
    private final float getShakeStrength() {

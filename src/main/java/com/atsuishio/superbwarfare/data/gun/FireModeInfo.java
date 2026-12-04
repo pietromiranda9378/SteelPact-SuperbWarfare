@@ -82,7 +82,7 @@ public final class FireModeInfo implements DeserializeFromString, PropertyModifi
    }
 
    public final void setOverride(@Nullable JsonObject var1) {
-      this.override = <set-?>;
+      this.override = value;
    }
 
    /** @deprecated */

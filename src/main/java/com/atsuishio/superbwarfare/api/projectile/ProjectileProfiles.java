@@ -822,7 +822,7 @@ public final class ProjectileProfiles {
                ResourceLocation var10002;
                label35: {
                   ProfiledProjectile profiled = var6;
-                  var7 = new ProjectileTerrainInput;
+                  // allocated below
                   var10002 = profiled.getProjectileProfileId();
                   ResolvedProjectileProfile var10003 = profiled.getResolvedProjectileProfile();
                   if (var10003 != null) {
@@ -836,7 +836,7 @@ public final class ProjectileProfiles {
                   var9 = null;
                }
 
-               var7./* $VF: Unable to resugar constructor */<init>(var10002, var9, owner.getRootVehicle() instanceof VehicleEntity);
+               var7 = new ProjectileTerrainInput(var10002, var9, owner.getRootVehicle() instanceof VehicleEntity);
                return ProjectileProfilePolicies.terrain(var7) == ProjectileTerrainDecision.KEEP;
             }
          }
@@ -1400,13 +1400,13 @@ public final class ProjectileProfiles {
                   }
 
                   ProjectileHeAspect heAspect = var91;
-                  var92 = new ProjectileCombatDescriptor;
+                  // allocated below
                   ResourceLocation var100 = this.readResourceLocation(combatTag, "ProfileId");
                   if (var100 == null) {
                      var100 = id;
                   }
 
-                  var92./* $VF: Unable to resugar constructor */<init>(
+                  var92 = new ProjectileCombatDescriptor(
                      var100,
                      this.readResourceLocation(combatTag, "WeaponId"),
                      this.readResourceLocation(combatTag, "RoundId"),

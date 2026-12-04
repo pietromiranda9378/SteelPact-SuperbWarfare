@@ -63,7 +63,7 @@ public final class MortarInfoOverlay extends CommonOverlay {
    }
 
    public final void setMortar(@Nullable MortarEntity var1) {
-      mortar = <set-?>;
+      mortar = value;
    }
 
    @Override

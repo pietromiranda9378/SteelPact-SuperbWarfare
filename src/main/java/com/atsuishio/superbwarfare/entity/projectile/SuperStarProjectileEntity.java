@@ -59,7 +59,7 @@ public class SuperStarProjectileEntity extends FastThrowableProjectile {
    }
 
    public final void setTickO(int var1) {
-      this.tickO = <set-?>;
+      this.tickO = value;
    }
 
    public final int getTick() {
@@ -67,7 +67,7 @@ public class SuperStarProjectileEntity extends FastThrowableProjectile {
    }
 
    public final void setTick(int var1) {
-      this.tick = <set-?>;
+      this.tick = value;
    }
 
    @NotNull

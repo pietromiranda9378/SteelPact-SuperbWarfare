@@ -697,8 +697,8 @@ public final class FlightRoundVisuals {
       }
 
       public final void setStepStart(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.stepStart = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.stepStart = value;
       }
 
       @NotNull
@@ -707,8 +707,8 @@ public final class FlightRoundVisuals {
       }
 
       public final void setStepVelocity(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.stepVelocity = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.stepVelocity = value;
       }
 
       public final double getStepTime() {
@@ -716,7 +716,7 @@ public final class FlightRoundVisuals {
       }
 
       public final void setStepTime(double var1) {
-         this.stepTime = <set-?>;
+         this.stepTime = value;
       }
 
       public final boolean getHeld() {
@@ -724,7 +724,7 @@ public final class FlightRoundVisuals {
       }
 
       public final void setHeld(boolean var1) {
-         this.held = <set-?>;
+         this.held = value;
       }
 
       public final long getLastStepWorldEnd() {
@@ -732,7 +732,7 @@ public final class FlightRoundVisuals {
       }
 
       public final void setLastStepWorldEnd(long var1) {
-         this.lastStepWorldEnd = <set-?>;
+         this.lastStepWorldEnd = value;
       }
 
       public final double getStepAge() {
@@ -740,7 +740,7 @@ public final class FlightRoundVisuals {
       }
 
       public final void setStepAge(double var1) {
-         this.stepAge = <set-?>;
+         this.stepAge = value;
       }
 
       @NotNull

@@ -247,7 +247,7 @@ public final class WeaponEditScreen extends Screen {
       }
 
       public final void setType(int var1) {
-         this.type = <set-?>;
+         this.type = value;
       }
 
       public final boolean getLeft() {
@@ -255,7 +255,7 @@ public final class WeaponEditScreen extends Screen {
       }
 
       public final void setLeft(boolean var1) {
-         this.left = <set-?>;
+         this.left = value;
       }
 
       protected void renderWidget(@NotNull GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {

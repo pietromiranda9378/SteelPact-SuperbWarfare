@@ -1082,7 +1082,7 @@ public final class AircraftModuleHud {
       }
 
       public final void setTexture(@Nullable DynamicTexture var1) {
-         this.texture = <set-?>;
+         this.texture = value;
       }
 
       @Nullable
@@ -1091,7 +1091,7 @@ public final class AircraftModuleHud {
       }
 
       public final void setLocation(@Nullable ResourceLocation var1) {
-         this.location = <set-?>;
+         this.location = value;
       }
 
       public final long getStateKey() {
@@ -1099,7 +1099,7 @@ public final class AircraftModuleHud {
       }
 
       public final void setStateKey(long var1) {
-         this.stateKey = <set-?>;
+         this.stateKey = value;
       }
    }
 

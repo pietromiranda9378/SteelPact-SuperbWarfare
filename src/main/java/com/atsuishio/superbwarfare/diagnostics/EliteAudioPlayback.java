@@ -366,7 +366,7 @@ public final class EliteAudioPlayback {
       }
 
       public final void setActive(boolean var1) {
-         this.active = <set-?>;
+         this.active = value;
       }
 
       public final boolean getPreexisting() {

@@ -51,8 +51,8 @@ public final class PassengerWeaponFireExclusion {
    }
 
    public final void setYaw(@NotNull List<Float> var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.yaw = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.yaw = value;
    }
 
    /** @deprecated */
@@ -67,8 +67,8 @@ public final class PassengerWeaponFireExclusion {
    }
 
    public final void setPitch(@NotNull List<Float> var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.pitch = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.pitch = value;
    }
 
    /** @deprecated */

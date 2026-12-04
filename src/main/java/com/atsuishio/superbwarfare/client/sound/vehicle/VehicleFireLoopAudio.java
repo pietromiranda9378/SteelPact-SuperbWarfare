@@ -501,7 +501,7 @@ public final class VehicleFireLoopAudio {
       }
 
       public final void setNear(@Nullable VehicleFireLoopAudio.Voice var1) {
-         this.near = <set-?>;
+         this.near = value;
       }
 
       @Nullable
@@ -510,7 +510,7 @@ public final class VehicleFireLoopAudio {
       }
 
       public final void setFar(@Nullable VehicleFireLoopAudio.Voice var1) {
-         this.far = <set-?>;
+         this.far = value;
       }
 
       public final long getSeen() {
@@ -518,7 +518,7 @@ public final class VehicleFireLoopAudio {
       }
 
       public final void setSeen(long var1) {
-         this.seen = <set-?>;
+         this.seen = value;
       }
    }
 

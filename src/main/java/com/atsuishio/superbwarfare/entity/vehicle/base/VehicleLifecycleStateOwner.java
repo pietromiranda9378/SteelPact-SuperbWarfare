@@ -14,7 +14,7 @@ public final class VehicleLifecycleStateOwner {
    }
 
    public final void setWasEngineRunning(boolean var1) {
-      this.wasEngineRunning = <set-?>;
+      this.wasEngineRunning = value;
    }
 
    public final boolean getWasHornWorking() {
@@ -22,7 +22,7 @@ public final class VehicleLifecycleStateOwner {
    }
 
    public final void setWasHornWorking(boolean var1) {
-      this.wasHornWorking = <set-?>;
+      this.wasHornWorking = value;
    }
 
    public final boolean getWasStuka() {
@@ -30,7 +30,7 @@ public final class VehicleLifecycleStateOwner {
    }
 
    public final void setWasStuka(boolean var1) {
-      this.wasStuka = <set-?>;
+      this.wasStuka = value;
    }
 
    public final boolean getWasHeliCrash() {
@@ -38,7 +38,7 @@ public final class VehicleLifecycleStateOwner {
    }
 
    public final void setWasHeliCrash(boolean var1) {
-      this.wasHeliCrash = <set-?>;
+      this.wasHeliCrash = value;
    }
 
    public final boolean getWasVehicleSkip() {
@@ -46,7 +46,7 @@ public final class VehicleLifecycleStateOwner {
    }
 
    public final void setWasVehicleSkip(boolean var1) {
-      this.wasVehicleSkip = <set-?>;
+      this.wasVehicleSkip = value;
    }
 
    public final boolean getWasFiring() {
@@ -54,6 +54,6 @@ public final class VehicleLifecycleStateOwner {
    }
 
    public final void setWasFiring(boolean var1) {
-      this.wasFiring = <set-?>;
+      this.wasFiring = value;
    }
 }

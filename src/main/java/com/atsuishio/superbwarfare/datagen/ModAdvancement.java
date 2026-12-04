@@ -78,7 +78,7 @@ public final class ModAdvancement {
    }
 
    public final void setResult(@Nullable Advancement var1) {
-      this.result = <set-?>;
+      this.result = value;
    }
 
    private final String title() {
@@ -122,8 +122,8 @@ public final class ModAdvancement {
       }
 
       public final void setType(@NotNull ModAdvancement.Type var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.type = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.type = value;
       }
 
       public final int getKeyIndex() {
@@ -131,7 +131,7 @@ public final class ModAdvancement {
       }
 
       public final void setKeyIndex(int var1) {
-         this.keyIndex = <set-?>;
+         this.keyIndex = value;
       }
 
       @Nullable
@@ -140,7 +140,7 @@ public final class ModAdvancement {
       }
 
       public final void setIcon(@Nullable ItemStack var1) {
-         this.icon = <set-?>;
+         this.icon = value;
       }
 
       @NotNull

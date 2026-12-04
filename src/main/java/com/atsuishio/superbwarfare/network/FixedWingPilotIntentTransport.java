@@ -700,7 +700,7 @@ public final class FixedWingPilotIntentTransport {
       }
 
       public final void setKey(@Nullable FixedWingPilotIntentKey var1) {
-         this.key = <set-?>;
+         this.key = value;
       }
 
       public final long getEpoch() {
@@ -708,7 +708,7 @@ public final class FixedWingPilotIntentTransport {
       }
 
       public final void setEpoch(long var1) {
-         this.epoch = <set-?>;
+         this.epoch = value;
       }
 
       @Nullable
@@ -717,7 +717,7 @@ public final class FixedWingPilotIntentTransport {
       }
 
       public final void setLastPublished(@Nullable FixedWingPilotIntentSnapshot var1) {
-         this.lastPublished = <set-?>;
+         this.lastPublished = value;
       }
 
       public final long getLastPublishTick() {
@@ -725,7 +725,7 @@ public final class FixedWingPilotIntentTransport {
       }
 
       public final void setLastPublishTick(long var1) {
-         this.lastPublishTick = <set-?>;
+         this.lastPublishTick = value;
       }
 
       @Nullable
@@ -734,7 +734,7 @@ public final class FixedWingPilotIntentTransport {
       }
 
       public final void setReservedInput(@Nullable FixedWingPilotIntentTransport.ReservedInput var1) {
-         this.reservedInput = <set-?>;
+         this.reservedInput = value;
       }
    }
 }

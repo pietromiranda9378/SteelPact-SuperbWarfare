@@ -319,7 +319,7 @@ public final class AircraftTerrainMotionSolver {
       Vec3 var10003;
       FixedWingImpactModel.Damage var10011;
       label20: {
-         var10000 = new AircraftTerrainMotionSolver.Result;
+         // allocated below
          var10003 = new Vec3(incoming.x, climb ? Math.max(0.0, incoming.y) : 0.0, incoming.z);
          if (impact != null) {
             var10011 = impact.getDamage();
@@ -331,7 +331,7 @@ public final class AircraftTerrainMotionSolver {
          var10011 = new FixedWingImpactModel.Damage(0.0, false);
       }
 
-      var10000./* $VF: Unable to resugar constructor */<init>(
+      var10000 = new AircraftTerrainMotionSolver.Result(
          movement,
          var10003,
          true,

@@ -487,7 +487,7 @@ public final class VehicleAimPresentationController {
       }
 
       public final void setYaw(float var1) {
-         this.yaw = <set-?>;
+         this.yaw = value;
       }
 
       public final float getPitch() {
@@ -495,7 +495,7 @@ public final class VehicleAimPresentationController {
       }
 
       public final void setPitch(float var1) {
-         this.pitch = <set-?>;
+         this.pitch = value;
       }
 
       public final boolean getLocked() {
@@ -503,7 +503,7 @@ public final class VehicleAimPresentationController {
       }
 
       public final void setLocked(boolean var1) {
-         this.locked = <set-?>;
+         this.locked = value;
       }
 
       @NotNull

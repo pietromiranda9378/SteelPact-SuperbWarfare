@@ -1053,7 +1053,7 @@ public final class ServerImpactLookahead {
       }
 
       public final void setInUse(boolean var1) {
-         this.inUse = <set-?>;
+         this.inUse = value;
       }
    }
 }

@@ -457,7 +457,7 @@ public final class VehicleFreeCameraController {
       }
 
       public final void setClientTicks(int var1) {
-         this.clientTicks = <set-?>;
+         this.clientTicks = value;
       }
 
       @NotNull
@@ -760,7 +760,7 @@ public final class VehicleFreeCameraController {
       }
 
       public final void setYaw(float var1) {
-         this.yaw = <set-?>;
+         this.yaw = value;
       }
 
       public final float getPitch() {
@@ -768,7 +768,7 @@ public final class VehicleFreeCameraController {
       }
 
       public final void setPitch(float var1) {
-         this.pitch = <set-?>;
+         this.pitch = value;
       }
 
       @Nullable
@@ -781,7 +781,7 @@ public final class VehicleFreeCameraController {
       }
 
       public final void setClientTicks(int var1) {
-         this.clientTicks = <set-?>;
+         this.clientTicks = value;
       }
 
       @NotNull

@@ -64,7 +64,7 @@ public abstract class EngineInfo {
    }
 
    public final void setEnergyCostRate(double var1) {
-      this.energyCostRate = <set-?>;
+      this.energyCostRate = value;
    }
 
    /** @deprecated */
@@ -78,7 +78,7 @@ public abstract class EngineInfo {
    }
 
    public final void setBuoyancy(double var1) {
-      this.buoyancy = <set-?>;
+      this.buoyancy = value;
    }
 
    /** @deprecated */
@@ -92,7 +92,7 @@ public abstract class EngineInfo {
    }
 
    public final void setIncrement(float var1) {
-      this.increment = <set-?>;
+      this.increment = value;
    }
 
    /** @deprecated */
@@ -106,7 +106,7 @@ public abstract class EngineInfo {
    }
 
    public final void setDecrement(float var1) {
-      this.decrement = <set-?>;
+      this.decrement = value;
    }
 
    /** @deprecated */
@@ -120,7 +120,7 @@ public abstract class EngineInfo {
    }
 
    public final void setEngineSoundVolume(float var1) {
-      this.engineSoundVolume = <set-?>;
+      this.engineSoundVolume = value;
    }
 
    /** @deprecated */
@@ -214,7 +214,7 @@ public abstract class EngineInfo {
       }
 
       public final void setSpeedRate(float var1) {
-         this.speedRate = <set-?>;
+         this.speedRate = value;
       }
 
       /** @deprecated */
@@ -228,7 +228,7 @@ public abstract class EngineInfo {
       }
 
       public final void setGearRotateAngle(float var1) {
-         this.gearRotateAngle = <set-?>;
+         this.gearRotateAngle = value;
       }
 
       /** @deprecated */
@@ -242,7 +242,7 @@ public abstract class EngineInfo {
       }
 
       public final void setHasGear(boolean var1) {
-         this.hasGear = <set-?>;
+         this.hasGear = value;
       }
 
       /** @deprecated */
@@ -256,7 +256,7 @@ public abstract class EngineInfo {
       }
 
       public final void setHasStukaSound(boolean var1) {
-         this.hasStukaSound = <set-?>;
+         this.hasStukaSound = value;
       }
 
       /** @deprecated */
@@ -270,7 +270,7 @@ public abstract class EngineInfo {
       }
 
       public final void setResistance(float var1) {
-         this.resistance = <set-?>;
+         this.resistance = value;
       }
 
       /** @deprecated */
@@ -668,7 +668,7 @@ public abstract class EngineInfo {
       }
 
       public final void setPitchSpeed(float var1) {
-         this.pitchSpeed = <set-?>;
+         this.pitchSpeed = value;
       }
 
       /** @deprecated */
@@ -682,7 +682,7 @@ public abstract class EngineInfo {
       }
 
       public final void setYawSpeed(float var1) {
-         this.yawSpeed = <set-?>;
+         this.yawSpeed = value;
       }
 
       /** @deprecated */
@@ -696,7 +696,7 @@ public abstract class EngineInfo {
       }
 
       public final void setRollSpeed(float var1) {
-         this.rollSpeed = <set-?>;
+         this.rollSpeed = value;
       }
 
       /** @deprecated */
@@ -710,7 +710,7 @@ public abstract class EngineInfo {
       }
 
       public final void setLiftSpeed(float var1) {
-         this.liftSpeed = <set-?>;
+         this.liftSpeed = value;
       }
 
       /** @deprecated */
@@ -724,7 +724,7 @@ public abstract class EngineInfo {
       }
 
       public final void setSpeed(float var1) {
-         this.speed = <set-?>;
+         this.speed = value;
       }
 
       /** @deprecated */
@@ -739,8 +739,8 @@ public abstract class EngineInfo {
       }
 
       public final void setEngineStartSound(@NotNull SoundEvent var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.engineStartSound = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.engineStartSound = value;
       }
 
       /** @deprecated */
@@ -1068,7 +1068,7 @@ public abstract class EngineInfo {
       }
 
       public final void setBodyPitchRate(double var1) {
-         this.bodyPitchRate = <set-?>;
+         this.bodyPitchRate = value;
       }
 
       /** @deprecated */
@@ -1082,7 +1082,7 @@ public abstract class EngineInfo {
       }
 
       public final void setSteeringSpeed(float var1) {
-         this.steeringSpeed = <set-?>;
+         this.steeringSpeed = value;
       }
 
       /** @deprecated */
@@ -1096,7 +1096,7 @@ public abstract class EngineInfo {
       }
 
       public final void setMaxForwardSpeedRate(float var1) {
-         this.maxForwardSpeedRate = <set-?>;
+         this.maxForwardSpeedRate = value;
       }
 
       /** @deprecated */
@@ -1110,7 +1110,7 @@ public abstract class EngineInfo {
       }
 
       public final void setMaxBackwardSpeedRate(float var1) {
-         this.maxBackwardSpeedRate = <set-?>;
+         this.maxBackwardSpeedRate = value;
       }
 
       /** @deprecated */
@@ -1693,7 +1693,7 @@ public abstract class EngineInfo {
       }
 
       public final void setTrackRotSpeed(double var1) {
-         this.trackRotSpeed = <set-?>;
+         this.trackRotSpeed = value;
       }
 
       /** @deprecated */
@@ -1707,7 +1707,7 @@ public abstract class EngineInfo {
       }
 
       public final void setTrackDifferential(double var1) {
-         this.trackDifferential = <set-?>;
+         this.trackDifferential = value;
       }
 
       /** @deprecated */
@@ -2007,7 +2007,7 @@ public abstract class EngineInfo {
       }
 
       public final void setWheelRotSpeed(double var1) {
-         this.wheelRotSpeed = <set-?>;
+         this.wheelRotSpeed = value;
       }
 
       /** @deprecated */
@@ -2021,7 +2021,7 @@ public abstract class EngineInfo {
       }
 
       public final void setWheelDifferential(double var1) {
-         this.wheelDifferential = <set-?>;
+         this.wheelDifferential = value;
       }
 
       /** @deprecated */
@@ -2035,7 +2035,7 @@ public abstract class EngineInfo {
       }
 
       public final void setSteeringSpeed(float var1) {
-         this.steeringSpeed = <set-?>;
+         this.steeringSpeed = value;
       }
 
       /** @deprecated */
@@ -2049,7 +2049,7 @@ public abstract class EngineInfo {
       }
 
       public final void setMaxForwardSpeedRate(float var1) {
-         this.maxForwardSpeedRate = <set-?>;
+         this.maxForwardSpeedRate = value;
       }
 
       /** @deprecated */
@@ -2063,7 +2063,7 @@ public abstract class EngineInfo {
       }
 
       public final void setMaxBackwardSpeedRate(float var1) {
-         this.maxBackwardSpeedRate = <set-?>;
+         this.maxBackwardSpeedRate = value;
       }
 
       /** @deprecated */
@@ -2359,7 +2359,7 @@ public abstract class EngineInfo {
       }
 
       public final void setCanJump(boolean var1) {
-         this.canJump = <set-?>;
+         this.canJump = value;
       }
 
       /** @deprecated */
@@ -2373,7 +2373,7 @@ public abstract class EngineInfo {
       }
 
       public final void setJumpEnergyCost(int var1) {
-         this.jumpEnergyCost = <set-?>;
+         this.jumpEnergyCost = value;
       }
 
       /** @deprecated */
@@ -2387,7 +2387,7 @@ public abstract class EngineInfo {
       }
 
       public final void setJumpCoolDown(int var1) {
-         this.jumpCoolDown = <set-?>;
+         this.jumpCoolDown = value;
       }
 
       /** @deprecated */
@@ -2401,7 +2401,7 @@ public abstract class EngineInfo {
       }
 
       public final void setJumpForce(double var1) {
-         this.jumpForce = <set-?>;
+         this.jumpForce = value;
       }
 
       /** @deprecated */

@@ -59,8 +59,8 @@ public final class AircraftWheelContact {
    }
 
    public final void setId(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.id = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.id = value;
    }
 
    /** @deprecated */
@@ -75,8 +75,8 @@ public final class AircraftWheelContact {
    }
 
    public final void setGroup(@NotNull AircraftWheelContactGroup var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.group = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.group = value;
    }
 
    /** @deprecated */
@@ -91,8 +91,8 @@ public final class AircraftWheelContact {
    }
 
    public final void setPosition(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.position = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.position = value;
    }
 
    /** @deprecated */
@@ -107,7 +107,7 @@ public final class AircraftWheelContact {
    }
 
    public final void setBounds(@Nullable AircraftTerrainBox var1) {
-      this.bounds = <set-?>;
+      this.bounds = value;
    }
 
    /** @deprecated */

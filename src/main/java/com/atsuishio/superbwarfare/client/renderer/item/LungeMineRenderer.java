@@ -50,7 +50,7 @@ public class LungeMineRenderer extends GeoItemRenderer<LungeMine> {
    }
 
    protected final void setRenderArms(boolean var1) {
-      this.renderArms = <set-?>;
+      this.renderArms = value;
    }
 
    @Nullable
@@ -59,7 +59,7 @@ public class LungeMineRenderer extends GeoItemRenderer<LungeMine> {
    }
 
    protected final void setCurrentBuffer(@Nullable MultiBufferSource var1) {
-      this.currentBuffer = <set-?>;
+      this.currentBuffer = value;
    }
 
    @Nullable
@@ -68,7 +68,7 @@ public class LungeMineRenderer extends GeoItemRenderer<LungeMine> {
    }
 
    protected final void setRenderType(@Nullable RenderType var1) {
-      this.renderType = <set-?>;
+      this.renderType = value;
    }
 
    @Nullable
@@ -77,7 +77,7 @@ public class LungeMineRenderer extends GeoItemRenderer<LungeMine> {
    }
 
    public final void setTransformType(@Nullable ItemDisplayContext var1) {
-      this.transformType = <set-?>;
+      this.transformType = value;
    }
 
    @Nullable
@@ -86,7 +86,7 @@ public class LungeMineRenderer extends GeoItemRenderer<LungeMine> {
    }
 
    protected final void setAnimatable(@Nullable LungeMine var1) {
-      this.animatable = <set-?>;
+      this.animatable = value;
    }
 
    public void m_108829_(

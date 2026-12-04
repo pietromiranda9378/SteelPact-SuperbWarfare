@@ -50,8 +50,8 @@ public final class AircraftDamageEngine {
    }
 
    public final void setRole(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.role = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.role = value;
    }
 
    /** @deprecated */
@@ -66,8 +66,8 @@ public final class AircraftDamageEngine {
    }
 
    public final void setExhaust(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.exhaust = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.exhaust = value;
    }
 
    /** @deprecated */
@@ -82,8 +82,8 @@ public final class AircraftDamageEngine {
    }
 
    public final void setDirection(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.direction = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.direction = value;
    }
 
    /** @deprecated */
@@ -98,8 +98,8 @@ public final class AircraftDamageEngine {
    }
 
    public final void setMinimum(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.minimum = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.minimum = value;
    }
 
    /** @deprecated */
@@ -114,8 +114,8 @@ public final class AircraftDamageEngine {
    }
 
    public final void setMaximum(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.maximum = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.maximum = value;
    }
 
    /** @deprecated */

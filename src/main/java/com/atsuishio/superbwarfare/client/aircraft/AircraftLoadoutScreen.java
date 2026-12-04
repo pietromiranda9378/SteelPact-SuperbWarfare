@@ -4791,7 +4791,7 @@ public final class AircraftLoadoutScreen extends Screen {
       }
 
       public final void setCopies(int var1) {
-         this.copies = <set-?>;
+         this.copies = value;
       }
 
       @NotNull
@@ -4959,7 +4959,7 @@ public final class AircraftLoadoutScreen extends Screen {
       }
 
       public final void setStepIndex(int var1) {
-         this.stepIndex = <set-?>;
+         this.stepIndex = value;
       }
 
       @NotNull
@@ -5476,7 +5476,7 @@ public final class AircraftLoadoutScreen extends Screen {
       }
 
       public final void setClickedAfter(boolean var1) {
-         this.clickedAfter = <set-?>;
+         this.clickedAfter = value;
       }
 
       @NotNull

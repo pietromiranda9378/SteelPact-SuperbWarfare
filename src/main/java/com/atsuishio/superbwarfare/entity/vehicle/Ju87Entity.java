@@ -41,7 +41,7 @@ public final class Ju87Entity extends GeoVehicleEntity {
 
    @Override
    public void setTurretYRot(float var1) {
-      this.turretYRot = <set-?>;
+      this.turretYRot = value;
    }
 
    @Override
@@ -51,7 +51,7 @@ public final class Ju87Entity extends GeoVehicleEntity {
 
    @Override
    public void setTurretYRotO(float var1) {
-      this.turretYRotO = <set-?>;
+      this.turretYRotO = value;
    }
 
    @NotNull

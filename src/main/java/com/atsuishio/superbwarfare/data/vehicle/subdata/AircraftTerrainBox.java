@@ -56,8 +56,8 @@ public final class AircraftTerrainBox {
    }
 
    public final void setBone(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.bone = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.bone = value;
    }
 
    /** @deprecated */
@@ -72,8 +72,8 @@ public final class AircraftTerrainBox {
    }
 
    public final void setMinimum(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.minimum = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.minimum = value;
    }
 
    /** @deprecated */
@@ -88,8 +88,8 @@ public final class AircraftTerrainBox {
    }
 
    public final void setMaximum(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.maximum = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.maximum = value;
    }
 
    /** @deprecated */
@@ -103,7 +103,7 @@ public final class AircraftTerrainBox {
    }
 
    public final void setWingSide(int var1) {
-      this.wingSide = <set-?>;
+      this.wingSide = value;
    }
 
    /** @deprecated */

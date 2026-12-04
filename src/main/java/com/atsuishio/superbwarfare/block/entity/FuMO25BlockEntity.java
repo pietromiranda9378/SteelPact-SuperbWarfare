@@ -171,8 +171,8 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
    }
 
    public final void setType(@NotNull FuMO25BlockEntity.FuncType var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.type = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.type = value;
    }
 
    public final boolean getPowered() {
@@ -180,7 +180,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
    }
 
    public final void setPowered(boolean var1) {
-      this.powered = <set-?>;
+      this.powered = value;
    }
 
    public final int getTickO() {
@@ -188,7 +188,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
    }
 
    public final void setTickO(int var1) {
-      this.tickO = <set-?>;
+      this.tickO = value;
    }
 
    public final int getTick() {
@@ -196,7 +196,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
    }
 
    public final void setTick(int var1) {
-      this.tick = <set-?>;
+      this.tick = value;
    }
 
    @Nullable
@@ -205,7 +205,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
    }
 
    public final void setOwnerUUID(@Nullable UUID var1) {
-      this.ownerUUID = <set-?>;
+      this.ownerUUID = value;
    }
 
    @NotNull

@@ -41,7 +41,7 @@ public final class VehicleWeaponScheduleProviders {
    @NotNull
    private static final ResourceLocation nativeProviderId = Mod.Companion.loc("native_weapon_cadence");
    @NotNull
-   private static final <unrepresentable> nativeProvider = new VehicleWeaponScheduleProvider() {
+   private static final VehicleWeaponScheduleProvider nativeProvider = new VehicleWeaponScheduleProvider() {
       @Override
       public VehicleWeaponScheduleProfile resolve(VehicleWeaponSelection selection) {
          Intrinsics.checkNotNullParameter(selection, "selection");
@@ -199,7 +199,7 @@ public final class VehicleWeaponScheduleProviders {
       ProjectileBeltFamily var10002;
       label50: {
          profileId = var10000;
-         var24 = new VehicleWeaponCadenceInput;
+         // allocated below
          var10002 = belt != null ? belt.getFamily() : null;
          ResolvedProjectileProfile var10003 = ProjectileProfiles.resolve(profileId);
          if (var10003 != null) {
@@ -213,7 +213,7 @@ public final class VehicleWeaponScheduleProviders {
          var29 = null;
       }
 
-      var24./* $VF: Unable to resugar constructor */<init>(var10002, var29);
+      var24 = new VehicleWeaponCadenceInput(var10002, var29);
       VehicleWeaponScheduleProfile cadence = VehicleWeaponCadencePolicies.apply(var24, profile);
       int adjusted = cadence.getMaxCatchUpEvents();
       Integer var25 = VehicleFixedGunBanks.INSTANCE.eventCapacity$superbwarfare(cadence.getEventRpm());

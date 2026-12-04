@@ -28,7 +28,7 @@ public final class AircraftArmamentKeys {
    @NotNull
    public static final AircraftArmamentKeys INSTANCE = new AircraftArmamentKeys();
    @NotNull
-   private static final <unrepresentable> context = new IKeyConflictContext() {
+   private static final IKeyConflictContext context = new IKeyConflictContext() {
       public boolean isActive() {
          return AircraftArmamentClient.INSTANCE.controlsActive();
       }
@@ -39,7 +39,7 @@ public final class AircraftArmamentKeys {
       }
    };
    @NotNull
-   private static final <unrepresentable> legacyStoreContext = new IKeyConflictContext() {
+   private static final IKeyConflictContext legacyStoreContext = new IKeyConflictContext() {
       public boolean isActive() {
          return AircraftArmamentClient.INSTANCE.legacyStoreControlsActive();
       }
@@ -50,7 +50,7 @@ public final class AircraftArmamentKeys {
       }
    };
    @NotNull
-   private static final <unrepresentable> rearmContext = new IKeyConflictContext() {
+   private static final IKeyConflictContext rearmContext = new IKeyConflictContext() {
       public boolean isActive() {
          return AircraftArmamentClient.INSTANCE.rearmControlsActive();
       }

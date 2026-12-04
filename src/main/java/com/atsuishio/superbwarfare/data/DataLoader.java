@@ -560,8 +560,8 @@ public final class DataLoader {
       }
 
       public final void setDataMap(@NotNull HashMap<String, Object> var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.dataMap = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.dataMap = value;
       }
 
       public final boolean getSynced() {
@@ -589,7 +589,7 @@ public final class DataLoader {
       }
 
       public final void setCachedSyncSource$superbwarfare(@Nullable HashMap<String, Object> var1) {
-         this.cachedSyncSource = <set-?>;
+         this.cachedSyncSource = value;
       }
 
       @Nullable
@@ -598,7 +598,7 @@ public final class DataLoader {
       }
 
       public final void setCachedSyncPackets$superbwarfare(@Nullable List<DataSyncMessage> var1) {
-         this.cachedSyncPackets = <set-?>;
+         this.cachedSyncPackets = value;
       }
 
       @NotNull

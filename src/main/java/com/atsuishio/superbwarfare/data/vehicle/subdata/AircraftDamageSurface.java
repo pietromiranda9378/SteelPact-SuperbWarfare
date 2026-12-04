@@ -57,8 +57,8 @@ public final class AircraftDamageSurface {
    }
 
    public final void setId(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.id = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.id = value;
    }
 
    /** @deprecated */
@@ -73,8 +73,8 @@ public final class AircraftDamageSurface {
    }
 
    public final void setKind(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.kind = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.kind = value;
    }
 
    /** @deprecated */
@@ -89,8 +89,8 @@ public final class AircraftDamageSurface {
    }
 
    public final void setSections(@NotNull List<AircraftTerrainBox> var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.sections = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.sections = value;
    }
 
    /** @deprecated */
@@ -105,7 +105,7 @@ public final class AircraftDamageSurface {
    }
 
    public final void setMount(@Nullable String var1) {
-      this.mount = <set-?>;
+      this.mount = value;
    }
 
    /** @deprecated */
@@ -120,7 +120,7 @@ public final class AircraftDamageSurface {
    }
 
    public final void setCarriers(@Nullable List<String> var1) {
-      this.carriers = <set-?>;
+      this.carriers = value;
    }
 
    /** @deprecated */

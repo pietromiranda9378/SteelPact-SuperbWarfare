@@ -142,7 +142,7 @@ public class WireGuideMissileEntity extends MissileProjectile implements BasicGe
    }
 
    public final void setLauncherVehicleUUID(@Nullable UUID var1) {
-      this.launcherVehicleUUID = <set-?>;
+      this.launcherVehicleUUID = value;
    }
 
    @Nullable

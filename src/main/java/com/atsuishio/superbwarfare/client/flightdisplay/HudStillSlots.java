@@ -266,7 +266,7 @@ public final class HudStillSlots<K, V> {
       }
 
       public final void setUsed(long var1) {
-         this.used = <set-?>;
+         this.used = value;
       }
 
       public final boolean getLeased() {
@@ -274,7 +274,7 @@ public final class HudStillSlots<K, V> {
       }
 
       public final void setLeased(boolean var1) {
-         this.leased = <set-?>;
+         this.leased = value;
       }
    }
 }

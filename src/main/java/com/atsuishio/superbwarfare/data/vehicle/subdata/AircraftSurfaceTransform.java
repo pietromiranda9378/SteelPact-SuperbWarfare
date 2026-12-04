@@ -73,7 +73,7 @@ public final class AircraftSurfaceTransform {
    }
 
    public final void setNativeChannel(@Nullable String var1) {
-      this.nativeChannel = <set-?>;
+      this.nativeChannel = value;
    }
 
    /** @deprecated */
@@ -88,8 +88,8 @@ public final class AircraftSurfaceTransform {
    }
 
    public final void setParent(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.parent = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.parent = value;
    }
 
    /** @deprecated */
@@ -104,8 +104,8 @@ public final class AircraftSurfaceTransform {
    }
 
    public final void setPivot(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.pivot = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.pivot = value;
    }
 
    /** @deprecated */
@@ -120,8 +120,8 @@ public final class AircraftSurfaceTransform {
    }
 
    public final void setAxis(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.axis = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.axis = value;
    }
 
    /** @deprecated */
@@ -136,8 +136,8 @@ public final class AircraftSurfaceTransform {
    }
 
    public final void setControlWeights(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.controlWeights = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.controlWeights = value;
    }
 
    /** @deprecated */
@@ -151,7 +151,7 @@ public final class AircraftSurfaceTransform {
    }
 
    public final void setMaxDeflectionDegrees(double var1) {
-      this.maxDeflectionDegrees = <set-?>;
+      this.maxDeflectionDegrees = value;
    }
 
    /** @deprecated */
@@ -166,8 +166,8 @@ public final class AircraftSurfaceTransform {
    }
 
    public final void setSpeedSchedule(@NotNull List<? extends List<Double>> var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.speedSchedule = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.speedSchedule = value;
    }
 
    /** @deprecated */
@@ -181,7 +181,7 @@ public final class AircraftSurfaceTransform {
    }
 
    public final void setAngleSign(double var1) {
-      this.angleSign = <set-?>;
+      this.angleSign = value;
    }
 
    /** @deprecated */

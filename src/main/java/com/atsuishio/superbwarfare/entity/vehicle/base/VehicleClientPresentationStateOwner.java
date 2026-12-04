@@ -61,7 +61,7 @@ public final class VehicleClientPresentationStateOwner {
    }
 
    public final void setVehicleAimProfileDataOwner(@Nullable DefaultVehicleData var1) {
-      this.vehicleAimProfileDataOwner = <set-?>;
+      this.vehicleAimProfileDataOwner = value;
    }
 
    @NotNull
@@ -74,7 +74,7 @@ public final class VehicleClientPresentationStateOwner {
    }
 
    public final void setVehiclePoseSequence(int var1) {
-      this.vehiclePoseSequence = <set-?>;
+      this.vehiclePoseSequence = value;
    }
 
    @NotNull
@@ -83,8 +83,8 @@ public final class VehicleClientPresentationStateOwner {
    }
 
    public final void setVehiclePosePrevious(@NotNull VehiclePoseSnapshot var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.vehiclePosePrevious = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.vehiclePosePrevious = value;
    }
 
    @NotNull
@@ -93,8 +93,8 @@ public final class VehicleClientPresentationStateOwner {
    }
 
    public final void setVehiclePoseCurrent(@NotNull VehiclePoseSnapshot var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.vehiclePoseCurrent = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.vehiclePoseCurrent = value;
    }
 
    @NotNull
@@ -103,8 +103,8 @@ public final class VehicleClientPresentationStateOwner {
    }
 
    public final void setVehiclePosePayload(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-      this.vehiclePosePayload = <set-?>;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.vehiclePosePayload = value;
    }
 
    public final int getVehiclePoseClientUpdateTick() {
@@ -112,7 +112,7 @@ public final class VehicleClientPresentationStateOwner {
    }
 
    public final void setVehiclePoseClientUpdateTick(int var1) {
-      this.vehiclePoseClientUpdateTick = <set-?>;
+      this.vehiclePoseClientUpdateTick = value;
    }
 
    @Nullable
@@ -121,7 +121,7 @@ public final class VehicleClientPresentationStateOwner {
    }
 
    public final void setVehiclePoseAbsolutePending(@Nullable PendingVehiclePoseAbsolute var1) {
-      this.vehiclePoseAbsolutePending = <set-?>;
+      this.vehiclePoseAbsolutePending = value;
    }
 
    @NotNull
@@ -135,7 +135,7 @@ public final class VehicleClientPresentationStateOwner {
    }
 
    public final void setChassisPresentationCache(@Nullable VehicleChassisPresentation var1) {
-      this.chassisPresentationCache = <set-?>;
+      this.chassisPresentationCache = value;
    }
 
    public final int getChassisPresentationCacheTick() {
@@ -143,7 +143,7 @@ public final class VehicleClientPresentationStateOwner {
    }
 
    public final void setChassisPresentationCacheTick(int var1) {
-      this.chassisPresentationCacheTick = <set-?>;
+      this.chassisPresentationCacheTick = value;
    }
 
    public final int getChassisPresentationCachePartialBits() {
@@ -151,7 +151,7 @@ public final class VehicleClientPresentationStateOwner {
    }
 
    public final void setChassisPresentationCachePartialBits(int var1) {
-      this.chassisPresentationCachePartialBits = <set-?>;
+      this.chassisPresentationCachePartialBits = value;
    }
 
    @NotNull
@@ -164,7 +164,7 @@ public final class VehicleClientPresentationStateOwner {
    }
 
    public final void setAimPresentationCacheTick(int var1) {
-      this.aimPresentationCacheTick = <set-?>;
+      this.aimPresentationCacheTick = value;
    }
 
    public final int getAimPresentationCachePartialBits() {
@@ -172,7 +172,7 @@ public final class VehicleClientPresentationStateOwner {
    }
 
    public final void setAimPresentationCachePartialBits(int var1) {
-      this.aimPresentationCachePartialBits = <set-?>;
+      this.aimPresentationCachePartialBits = value;
    }
 
    public final int getAimPresentationCacheEpoch() {
@@ -180,7 +180,7 @@ public final class VehicleClientPresentationStateOwner {
    }
 
    public final void setAimPresentationCacheEpoch(int var1) {
-      this.aimPresentationCacheEpoch = <set-?>;
+      this.aimPresentationCacheEpoch = value;
    }
 
    @NotNull
@@ -203,7 +203,7 @@ public final class VehicleClientPresentationStateOwner {
    }
 
    public final void setAimPresentationContinuityEpoch(int var1) {
-      this.aimPresentationContinuityEpoch = <set-?>;
+      this.aimPresentationContinuityEpoch = value;
    }
 
    @NotNull
@@ -216,7 +216,7 @@ public final class VehicleClientPresentationStateOwner {
    }
 
    public final void setAimPresentationControllerEpochInitialized(boolean var1) {
-      this.aimPresentationControllerEpochInitialized = <set-?>;
+      this.aimPresentationControllerEpochInitialized = value;
    }
 
    @Nullable
@@ -225,7 +225,7 @@ public final class VehicleClientPresentationStateOwner {
    }
 
    public final void setAimPresentationTurretControllerUuid(@Nullable UUID var1) {
-      this.aimPresentationTurretControllerUuid = <set-?>;
+      this.aimPresentationTurretControllerUuid = value;
    }
 
    @Nullable
@@ -234,6 +234,6 @@ public final class VehicleClientPresentationStateOwner {
    }
 
    public final void setAimPresentationStationControllerUuid(@Nullable UUID var1) {
-      this.aimPresentationStationControllerUuid = <set-?>;
+      this.aimPresentationStationControllerUuid = value;
    }
 }

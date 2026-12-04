@@ -140,7 +140,7 @@ public final class AircraftSeekerSounds {
       }
 
       public final void setAcquiring(boolean var1) {
-         this.acquiring = <set-?>;
+         this.acquiring = value;
       }
 
       public boolean canPlaySound() {

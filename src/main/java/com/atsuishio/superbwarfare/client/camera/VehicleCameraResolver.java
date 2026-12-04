@@ -1733,7 +1733,7 @@ public final class VehicleCameraResolver {
       }
 
       public final void setTick(int var1) {
-         this.tick = <set-?>;
+         this.tick = value;
       }
 
       @NotNull

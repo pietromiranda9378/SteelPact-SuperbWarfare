@@ -125,7 +125,7 @@ public final class SnapshotWarningScreen extends Screen {
       }
 
       public final void setFirstTimeStart(boolean var1) {
-         SnapshotWarningScreen.firstTimeStart = <set-?>;
+         SnapshotWarningScreen.firstTimeStart = value;
       }
 
       @SubscribeEvent(priority = EventPriority.HIGH)

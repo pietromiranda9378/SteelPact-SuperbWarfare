@@ -1250,7 +1250,7 @@ public final class Annunciator {
       }
 
       public final void setSeat(int var1) {
-         this.seat = <set-?>;
+         this.seat = value;
       }
 
       @NotNull

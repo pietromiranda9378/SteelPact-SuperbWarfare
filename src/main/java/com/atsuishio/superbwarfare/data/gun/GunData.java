@@ -304,7 +304,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
    }
 
    public final void setLastTimeStack(@Nullable ItemStack var1) {
-      this.lastTimeStack = <set-?>;
+      this.lastTimeStack = value;
    }
 
    private final CompoundTag getOrPut(String name) {

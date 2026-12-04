@@ -9,6 +9,6 @@ public final class VehiclePersistentStateOwner {
    }
 
    public final void setInitialPassengerReloadProgressApplied(boolean var1) {
-      this.initialPassengerReloadProgressApplied = <set-?>;
+      this.initialPassengerReloadProgressApplied = value;
    }
 }

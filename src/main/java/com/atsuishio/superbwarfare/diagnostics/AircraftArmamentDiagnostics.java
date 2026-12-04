@@ -271,8 +271,8 @@ public final class AircraftArmamentDiagnostics {
       }
 
       public final void setAircraft(@NotNull VehicleEntity var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.aircraft = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.aircraft = value;
       }
 
       @Nullable
@@ -281,7 +281,7 @@ public final class AircraftArmamentDiagnostics {
       }
 
       public final void setRestore(@Nullable Function0<Unit> var1) {
-         this.restore = <set-?>;
+         this.restore = value;
       }
 
       @Nullable
@@ -290,7 +290,7 @@ public final class AircraftArmamentDiagnostics {
       }
 
       public final void setPreviousGun(@Nullable DefaultGunData var1) {
-         this.previousGun = <set-?>;
+         this.previousGun = value;
       }
 
       public final boolean getGunInstalled() {
@@ -298,7 +298,7 @@ public final class AircraftArmamentDiagnostics {
       }
 
       public final void setGunInstalled(boolean var1) {
-         this.gunInstalled = <set-?>;
+         this.gunInstalled = value;
       }
 
       public final int getAge() {
@@ -306,7 +306,7 @@ public final class AircraftArmamentDiagnostics {
       }
 
       public final void setAge(int var1) {
-         this.age = <set-?>;
+         this.age = value;
       }
 
       @Nullable
@@ -315,7 +315,7 @@ public final class AircraftArmamentDiagnostics {
       }
 
       public final void setPointA(@Nullable Vec3 var1) {
-         this.pointA = <set-?>;
+         this.pointA = value;
       }
 
       @NotNull
@@ -324,8 +324,8 @@ public final class AircraftArmamentDiagnostics {
       }
 
       public final void setLaunched(@NotNull List<? extends Entity> var1) {
-         Intrinsics.checkNotNullParameter(<set-?>, "<set-?>");
-         this.launched = <set-?>;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.launched = value;
       }
 
       public final JsonObject json(@NotNull String text) {

@@ -66,7 +66,7 @@ public class CannonMuzzleFlareParticle extends TextureSheetParticle {
    }
 
    public final void setFade(float var1) {
-      this.fade = <set-?>;
+      this.fade = value;
    }
 
    public final int getAnimationSpeed() {
@@ -74,7 +74,7 @@ public class CannonMuzzleFlareParticle extends TextureSheetParticle {
    }
 
    public final void setAnimationSpeed(int var1) {
-      this.animationSpeed = <set-?>;
+      this.animationSpeed = value;
    }
 
    public final float getSizeAdd() {
@@ -82,7 +82,7 @@ public class CannonMuzzleFlareParticle extends TextureSheetParticle {
    }
 
    public final void setSizeAdd(float var1) {
-      this.sizeAdd = <set-?>;
+      this.sizeAdd = value;
    }
 
    public int getLightColor(float partialTick) {

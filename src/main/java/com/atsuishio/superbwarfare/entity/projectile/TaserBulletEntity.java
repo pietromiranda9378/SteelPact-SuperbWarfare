@@ -64,7 +64,7 @@ public class TaserBulletEntity extends AbstractArrow implements BasicGeoProjecti
    }
 
    public final void setVolt(int var1) {
-      this.volt = <set-?>;
+      this.volt = value;
    }
 
    public final int getWireLength() {
@@ -72,7 +72,7 @@ public class TaserBulletEntity extends AbstractArrow implements BasicGeoProjecti
    }
 
    public final void setWireLength(int var1) {
-      this.wireLength = <set-?>;
+      this.wireLength = value;
    }
 
    public final float getDamage() {

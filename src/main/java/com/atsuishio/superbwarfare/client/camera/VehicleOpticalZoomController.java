@@ -567,7 +567,7 @@ public final class VehicleOpticalZoomController {
       }
 
       public final void setScrollRemainder(double var1) {
-         this.scrollRemainder = <set-?>;
+         this.scrollRemainder = value;
       }
 
       @NotNull
