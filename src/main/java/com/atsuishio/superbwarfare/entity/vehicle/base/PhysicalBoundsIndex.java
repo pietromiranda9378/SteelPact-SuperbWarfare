@@ -283,7 +283,7 @@ public final class PhysicalBoundsIndex<T> {
       }
 
       public final void setBounds(@NotNull AABB var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.bounds = var1;
       }
 

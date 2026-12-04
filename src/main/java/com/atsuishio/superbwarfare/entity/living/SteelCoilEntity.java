@@ -113,7 +113,7 @@ public class SteelCoilEntity extends PathfinderMob implements NeutralMob {
    }
 
    public void setTargetPosition(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.targetPosition = var1;
    }
 
@@ -498,7 +498,7 @@ public class SteelCoilEntity extends PathfinderMob implements NeutralMob {
       }
 
       public final void setPlayMoveSound(@NotNull Consumer<SteelCoilEntity> var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          SteelCoilEntity.playMoveSound = var1;
       }
 

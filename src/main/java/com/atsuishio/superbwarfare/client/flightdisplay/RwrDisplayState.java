@@ -922,7 +922,7 @@ public final class RwrDisplayState {
          }
 
          public final void setThreat(@NotNull RwrDisplayState.Threat var1) {
-            Intrinsics.checkNotNullParameter(@, "value");
+            Intrinsics.checkNotNullParameter(var1, "value");
             this.threat = var1;
          }
 

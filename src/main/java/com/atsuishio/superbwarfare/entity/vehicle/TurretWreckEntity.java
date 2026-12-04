@@ -186,8 +186,8 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setVehicleName(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
-      EntityUtilKt.setValue(VEHICLE_NAME, this, $$delegatedProperties[4], @);
+      Intrinsics.checkNotNullParameter(var1, "value");
+      EntityUtilKt.setValue(VEHICLE_NAME, this, $$delegatedProperties[4], var1);
    }
 
    private static Object getVehicleName$delegate(TurretWreckEntity var0) {
@@ -212,8 +212,8 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setWreckVisualId(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
-      EntityUtilKt.setValue(WRECK_VISUAL_ID, this, $$delegatedProperties[6], @);
+      Intrinsics.checkNotNullParameter(var1, "value");
+      EntityUtilKt.setValue(WRECK_VISUAL_ID, this, $$delegatedProperties[6], var1);
    }
 
    private static Object getWreckVisualId$delegate(TurretWreckEntity var0) {
@@ -226,8 +226,8 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setCrushPolicyId(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
-      EntityUtilKt.setValue(CRUSH_POLICY_ID, this, $$delegatedProperties[7], @);
+      Intrinsics.checkNotNullParameter(var1, "value");
+      EntityUtilKt.setValue(CRUSH_POLICY_ID, this, $$delegatedProperties[7], var1);
    }
 
    private static Object getCrushPolicyId$delegate(TurretWreckEntity var0) {

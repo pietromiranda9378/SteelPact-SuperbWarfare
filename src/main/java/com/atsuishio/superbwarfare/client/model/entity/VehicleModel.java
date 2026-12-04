@@ -203,7 +203,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setRunningGearProfile(@Nullable RunningGearProfile var1) {
-      this.runningGearProfile = @;
+      this.runningGearProfile = var1;
    }
 
    protected final boolean getHideForTurretControllerWhileZooming() {
@@ -234,7 +234,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setModelCache(@Nullable ResourceLocation var1) {
-      this.modelCache = @;
+      this.modelCache = var1;
    }
 
    @Nullable
@@ -273,7 +273,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setTextureCache(@Nullable ResourceLocation var1) {
-      this.textureCache = @;
+      this.textureCache = var1;
    }
 
    @Nullable

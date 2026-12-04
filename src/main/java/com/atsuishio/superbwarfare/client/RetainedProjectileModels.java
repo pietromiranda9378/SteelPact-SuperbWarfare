@@ -294,7 +294,7 @@ public final class RetainedProjectileModels {
       }
 
       public final void setEntity(@NotNull Entity var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.entity = var1;
       }
 

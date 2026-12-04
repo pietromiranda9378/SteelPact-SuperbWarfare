@@ -27,7 +27,7 @@ public final class VehicleKinematicStateOwner {
    }
 
    public final void setLastRequestedMovement(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.lastRequestedMovement = var1;
    }
 
@@ -37,7 +37,7 @@ public final class VehicleKinematicStateOwner {
    }
 
    public final void setLastResolvedMovement(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.lastResolvedMovement = var1;
    }
 

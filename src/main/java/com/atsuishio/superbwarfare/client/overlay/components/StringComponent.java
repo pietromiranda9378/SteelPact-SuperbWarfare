@@ -47,7 +47,7 @@ public final class StringComponent extends BaseComponent {
    }
 
    public final void setFont(@NotNull Font var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.font = var1;
    }
 
@@ -57,7 +57,7 @@ public final class StringComponent extends BaseComponent {
    }
 
    public final void setComponent(@NotNull MutableComponent var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.component = var1;
    }
 

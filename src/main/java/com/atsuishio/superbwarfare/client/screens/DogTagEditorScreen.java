@@ -77,7 +77,7 @@ public class DogTagEditorScreen extends Screen {
    }
 
    public final void setStack(@NotNull ItemStack var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.stack = var1;
    }
 
@@ -92,7 +92,7 @@ public class DogTagEditorScreen extends Screen {
    }
 
    public final void setName(@NotNull EditBox var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.name = var1;
    }
 

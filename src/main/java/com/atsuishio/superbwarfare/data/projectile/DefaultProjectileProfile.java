@@ -130,7 +130,7 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
    }
 
    public final void setMotionSync(@NotNull MotionSyncPolicy var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.motionSync = var1;
    }
 
@@ -172,7 +172,7 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
    }
 
    public final void setTrailMode(@NotNull ProjectileTrailMode var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.trailMode = var1;
    }
 
@@ -214,7 +214,7 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
    }
 
    public final void setExtensions(@NotNull JsonObject var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.extensions = var1;
    }
 

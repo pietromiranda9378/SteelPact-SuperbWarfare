@@ -102,8 +102,8 @@ public class ArtilleryEntity extends GeoVehicleEntity {
    }
 
    public void setBarrelAnim(@NotNull List<Integer> var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
-      EntityUtilKt.setValue(BARREL_ANIM, this, $$delegatedProperties[0], @);
+      Intrinsics.checkNotNullParameter(var1, "value");
+      EntityUtilKt.setValue(BARREL_ANIM, this, $$delegatedProperties[0], var1);
    }
 
    private static Object getBarrelAnim$delegate(ArtilleryEntity var0) {
@@ -116,8 +116,8 @@ public class ArtilleryEntity extends GeoVehicleEntity {
    }
 
    public void setShootVec(@NotNull Vector3f var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
-      EntityUtilKt.setValue(SHOOT_VEC, this, $$delegatedProperties[1], @);
+      Intrinsics.checkNotNullParameter(var1, "value");
+      EntityUtilKt.setValue(SHOOT_VEC, this, $$delegatedProperties[1], var1);
    }
 
    private static Object getShootVec$delegate(ArtilleryEntity var0) {
@@ -142,8 +142,8 @@ public class ArtilleryEntity extends GeoVehicleEntity {
    }
 
    public void setTargetPos(@NotNull BlockPos var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
-      EntityUtilKt.setValue(TARGET_POS, this, $$delegatedProperties[3], @);
+      Intrinsics.checkNotNullParameter(var1, "value");
+      EntityUtilKt.setValue(TARGET_POS, this, $$delegatedProperties[3], var1);
    }
 
    private static Object getTargetPos$delegate(ArtilleryEntity var0) {

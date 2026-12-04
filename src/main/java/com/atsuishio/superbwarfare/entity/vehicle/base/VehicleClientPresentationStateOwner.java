@@ -83,7 +83,7 @@ public final class VehicleClientPresentationStateOwner {
    }
 
    public final void setVehiclePosePrevious(@NotNull VehiclePoseSnapshot var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.vehiclePosePrevious = var1;
    }
 
@@ -93,7 +93,7 @@ public final class VehicleClientPresentationStateOwner {
    }
 
    public final void setVehiclePoseCurrent(@NotNull VehiclePoseSnapshot var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.vehiclePoseCurrent = var1;
    }
 
@@ -103,7 +103,7 @@ public final class VehicleClientPresentationStateOwner {
    }
 
    public final void setVehiclePosePayload(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.vehiclePosePayload = var1;
    }
 

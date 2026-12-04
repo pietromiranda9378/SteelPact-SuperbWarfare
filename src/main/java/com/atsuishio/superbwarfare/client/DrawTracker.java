@@ -600,7 +600,7 @@ public final class DrawTracker {
       }
 
       public final void setPoint(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.point = var1;
       }
 

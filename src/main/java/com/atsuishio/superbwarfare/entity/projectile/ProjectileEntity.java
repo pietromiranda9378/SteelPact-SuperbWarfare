@@ -511,8 +511,8 @@ public class ProjectileEntity
    }
 
    protected final void setShooter(@Nullable Entity value) {
-      this.shooter = @;
-      this.shooterId = @ != null ? @.getId() : 0;
+      this.shooter = value;
+      this.shooterId = value != null ? value.getId() : 0;
    }
 
    public final int getShooterId() {

@@ -292,7 +292,7 @@ public final class DistantVehicleAudio {
       }
 
       public final void setVehicle(@NotNull VehicleEntity var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.vehicle = var1;
       }
 

@@ -1945,7 +1945,7 @@ public final class AfterburnerPlumes {
       }
 
       public final void setPalette(@NotNull float[] var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.palette = var1;
       }
 

@@ -1042,7 +1042,7 @@ public final class ClientRenderHandler {
       }
 
       public final void setInitialLagOffset(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.initialLagOffset = var1;
       }
    }

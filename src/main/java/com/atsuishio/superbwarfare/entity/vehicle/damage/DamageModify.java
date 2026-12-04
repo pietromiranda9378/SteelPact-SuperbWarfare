@@ -184,7 +184,7 @@ public final class DamageModify implements DeserializeFromString {
    }
 
    public final void setSource(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.source = var1;
    }
 

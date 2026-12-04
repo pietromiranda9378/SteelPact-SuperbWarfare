@@ -1550,8 +1550,8 @@ public final class BlastEffects {
       }
 
       public final void setPuffs(@NotNull Set<? extends TextureAtlasSprite> value) {
-         Intrinsics.checkNotNullParameter(@, "value");
-         this.puffs = @;
+         Intrinsics.checkNotNullParameter(value, "value");
+         this.puffs = value;
          this.lastSprite = null;
       }
 

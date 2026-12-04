@@ -144,7 +144,7 @@ public class ReforgingTableScreen extends AbstractContainerScreen<ReforgingTable
       }
 
       public final void setType(@NotNull Perk.Type var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.type = var1;
       }
 
@@ -256,7 +256,7 @@ public class ReforgingTableScreen extends AbstractContainerScreen<ReforgingTable
       }
 
       public final void setType(@NotNull Perk.Type var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.type = var1;
       }
 

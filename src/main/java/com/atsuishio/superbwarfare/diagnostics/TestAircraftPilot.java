@@ -58,7 +58,7 @@ public final class TestAircraftPilot implements FixedWingExternalPilot {
    }
 
    public final void setArea(@NotNull TestAircraftArea var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.area = var1;
    }
 

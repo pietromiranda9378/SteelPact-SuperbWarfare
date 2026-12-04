@@ -876,7 +876,7 @@ public final class PerfProbe {
       }
 
       public final void setFrames(@NotNull float[] var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.frames = var1;
       }
 
@@ -886,7 +886,7 @@ public final class PerfProbe {
       }
 
       public final void setPhases(@NotNull float[] var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.phases = var1;
       }
 

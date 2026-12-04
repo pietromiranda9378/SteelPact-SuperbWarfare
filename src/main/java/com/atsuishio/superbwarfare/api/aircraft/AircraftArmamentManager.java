@@ -6985,7 +6985,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setSeek(@NotNull JsonObject var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.seek = var1;
       }
 
@@ -7019,7 +7019,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setSeekFingerprint(@NotNull String var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.seekFingerprint = var1;
       }
 
@@ -7029,7 +7029,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setSeekChannels(@NotNull Set<String> var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.seekChannels = var1;
       }
 

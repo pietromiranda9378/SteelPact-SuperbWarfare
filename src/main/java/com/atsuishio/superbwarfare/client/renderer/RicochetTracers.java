@@ -215,7 +215,7 @@ public final class RicochetTracers {
       }
 
       public final void setPosition(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.position = var1;
       }
 
@@ -225,7 +225,7 @@ public final class RicochetTracers {
       }
 
       public final void setVelocity(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.velocity = var1;
       }
 
@@ -255,7 +255,7 @@ public final class RicochetTracers {
       }
 
       public final void setPrevious(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.previous = var1;
       }
 

@@ -33,7 +33,7 @@ public final class CategoryButton extends Button {
    }
 
    public final void setCategory(@NotNull VehicleAssemblingRecipe.Category var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.category = var1;
    }
 

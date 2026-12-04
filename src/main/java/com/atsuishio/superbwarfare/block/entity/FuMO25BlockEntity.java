@@ -171,7 +171,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
    }
 
    public final void setType(@NotNull FuMO25BlockEntity.FuncType var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.type = var1;
    }
 

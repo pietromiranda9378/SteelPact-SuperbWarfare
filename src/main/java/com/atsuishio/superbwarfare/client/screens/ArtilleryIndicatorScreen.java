@@ -69,7 +69,7 @@ public class ArtilleryIndicatorScreen extends Screen {
    }
 
    public final void setPosX(@NotNull EditBox var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.posX = var1;
    }
 
@@ -84,7 +84,7 @@ public class ArtilleryIndicatorScreen extends Screen {
    }
 
    public final void setPosY(@NotNull EditBox var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.posY = var1;
    }
 
@@ -99,7 +99,7 @@ public class ArtilleryIndicatorScreen extends Screen {
    }
 
    public final void setPosZ(@NotNull EditBox var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.posZ = var1;
    }
 
@@ -114,7 +114,7 @@ public class ArtilleryIndicatorScreen extends Screen {
    }
 
    public final void setRadius(@NotNull EditBox var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.radius = var1;
    }
 

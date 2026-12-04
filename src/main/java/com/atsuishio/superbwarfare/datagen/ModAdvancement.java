@@ -122,7 +122,7 @@ public final class ModAdvancement {
       }
 
       public final void setType(@NotNull ModAdvancement.Type var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.type = var1;
       }
 

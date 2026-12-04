@@ -34,7 +34,7 @@ public final class MouseMovementHandler {
    }
 
    public final void setDelta(@NotNull Vec2 var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       delta = var1;
    }
 
@@ -49,7 +49,7 @@ public final class MouseMovementHandler {
    }
 
    public final void setLastPos(@NotNull Vec2 var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       lastPos = var1;
    }
 
@@ -64,7 +64,7 @@ public final class MouseMovementHandler {
    }
 
    public final void setVel(@NotNull Vec2 var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       vel = var1;
    }
 

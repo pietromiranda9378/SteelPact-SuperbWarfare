@@ -171,7 +171,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
    }
 
    public final void setAmmoSlot(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.ammoSlot = var1;
    }
 
@@ -214,7 +214,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
    }
 
    public final void setIcon(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.icon = var1;
    }
 
@@ -242,7 +242,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
    }
 
    public final void setType(@NotNull AmmoConsumer.AmmoConsumeType var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.type = var1;
    }
 

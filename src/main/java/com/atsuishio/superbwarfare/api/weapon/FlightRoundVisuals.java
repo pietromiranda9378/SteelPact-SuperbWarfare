@@ -677,7 +677,7 @@ public final class FlightRoundVisuals {
       }
 
       public final void setStepStart(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.stepStart = var1;
       }
 
@@ -687,7 +687,7 @@ public final class FlightRoundVisuals {
       }
 
       public final void setStepVelocity(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.stepVelocity = var1;
       }
 

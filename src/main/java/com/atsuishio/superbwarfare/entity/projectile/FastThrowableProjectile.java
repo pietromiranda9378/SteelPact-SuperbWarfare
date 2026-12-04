@@ -2748,7 +2748,7 @@ public abstract class FastThrowableProjectile
       }
 
       public final void setPlayFlySound(@NotNull Consumer<FastThrowableProjectile> var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          FastThrowableProjectile.playFlySound = var1;
       }
 
@@ -2758,7 +2758,7 @@ public abstract class FastThrowableProjectile
       }
 
       public final void setPlayCoastSound(@NotNull Consumer<FastThrowableProjectile> var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          FastThrowableProjectile.playCoastSound = var1;
       }
 
@@ -2768,7 +2768,7 @@ public abstract class FastThrowableProjectile
       }
 
       public final void setPlayNearFlySound(@NotNull Consumer<FastThrowableProjectile> var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          FastThrowableProjectile.playNearFlySound = var1;
       }
 

@@ -87,7 +87,7 @@ public final class AircraftSurfaceTransform {
    }
 
    public final void setParent(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.parent = var1;
    }
 
@@ -102,7 +102,7 @@ public final class AircraftSurfaceTransform {
    }
 
    public final void setPivot(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.pivot = var1;
    }
 
@@ -117,7 +117,7 @@ public final class AircraftSurfaceTransform {
    }
 
    public final void setAxis(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.axis = var1;
    }
 
@@ -132,7 +132,7 @@ public final class AircraftSurfaceTransform {
    }
 
    public final void setControlWeights(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.controlWeights = var1;
    }
 
@@ -160,7 +160,7 @@ public final class AircraftSurfaceTransform {
    }
 
    public final void setSpeedSchedule(@NotNull List<? extends List<Double>> var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.speedSchedule = var1;
    }
 

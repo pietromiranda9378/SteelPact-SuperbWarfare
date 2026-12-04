@@ -1373,7 +1373,7 @@ public final class FxLights {
       }
 
       public final void setFaces(@NotNull float[] var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.faces = var1;
       }
 

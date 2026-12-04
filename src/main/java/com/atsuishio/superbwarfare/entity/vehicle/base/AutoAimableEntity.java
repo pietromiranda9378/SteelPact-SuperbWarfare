@@ -120,8 +120,8 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
    }
 
    public void setTargetUUID(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
-      EntityUtilKt.setValue(TARGET_UUID, this, $$delegatedProperties[0], @);
+      Intrinsics.checkNotNullParameter(var1, "value");
+      EntityUtilKt.setValue(TARGET_UUID, this, $$delegatedProperties[0], var1);
    }
 
    private static Object getTargetUUID$delegate(AutoAimableEntity var0) {
@@ -134,8 +134,8 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
    }
 
    public void setOptionalOwnerUUID(@NotNull Optional<UUID> var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
-      EntityUtilKt.setValue(OWNER_UUID, this, $$delegatedProperties[1], @);
+      Intrinsics.checkNotNullParameter(var1, "value");
+      EntityUtilKt.setValue(OWNER_UUID, this, $$delegatedProperties[1], var1);
    }
 
    private static Object getOptionalOwnerUUID$delegate(AutoAimableEntity var0) {

@@ -1236,7 +1236,7 @@ public final class VehicleGeometricZeroDistanceClient {
       }
 
       public final void setContext(@NotNull VehicleGeometricZeroDistanceClient.Context var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.context = var1;
       }
 

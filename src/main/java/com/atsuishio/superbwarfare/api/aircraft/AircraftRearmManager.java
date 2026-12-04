@@ -1506,7 +1506,7 @@ public final class AircraftRearmManager {
       }
 
       public final void setNoticeText(@NotNull String var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.noticeText = var1;
       }
 
@@ -1516,7 +1516,7 @@ public final class AircraftRearmManager {
       }
 
       public final void setNoticeMissing(@NotNull String var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.noticeMissing = var1;
       }
 
@@ -1534,7 +1534,7 @@ public final class AircraftRearmManager {
       }
 
       public final void setLastSentJson(@NotNull String var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.lastSentJson = var1;
       }
 

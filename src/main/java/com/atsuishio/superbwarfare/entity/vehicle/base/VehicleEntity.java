@@ -1149,8 +1149,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    protected final void setObb(@NotNull List<OBBInfo> value) {
-      Intrinsics.checkNotNullParameter(@, "value");
-      this.obb = @;
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.obb = value;
       ProjectileObbTargets.INSTANCE.updated(this);
    }
 
@@ -1476,7 +1476,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    protected final void setDamageDebugResultReceiver(@Nullable Player var1) {
-      this.damageDebugResultReceiver = @;
+      this.damageDebugResultReceiver = var1;
    }
 
    public final int getDecoyReloadCoolDown() {
@@ -1869,7 +1869,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setDeltaMovementO(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.deltaMovementO = var1;
    }
 
@@ -1879,7 +1879,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setPositionO(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.positionO = var1;
    }
 
@@ -2896,8 +2896,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
    /** @deprecated */
    protected final void setEnergyStorage(@NotNull SyncedEntityEnergyStorage value) {
-      Intrinsics.checkNotNullParameter(@, "value");
-      this.inventoryEnergyService.replaceEnergyStorage(@);
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.inventoryEnergyService.replaceEnergyStorage(value);
    }
 
    /** @deprecated */
@@ -2914,8 +2914,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
    /** @deprecated */
    protected final void setEnergyOptional(@NotNull LazyOptional<IEnergyStorage> value) {
-      Intrinsics.checkNotNullParameter(@, "value");
-      this.inventoryEnergyService.replaceEnergyCapability(@);
+      Intrinsics.checkNotNullParameter(value, "value");
+      this.inventoryEnergyService.replaceEnergyCapability(value);
    }
 
    /** @deprecated */
@@ -12532,8 +12532,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setSelectedWeapon(@NotNull List<Integer> var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
-      EntityUtilKt.setValue(SELECTED_WEAPON, this, $$delegatedProperties[30], @);
+      Intrinsics.checkNotNullParameter(var1, "value");
+      EntityUtilKt.setValue(SELECTED_WEAPON, this, $$delegatedProperties[30], var1);
    }
 
    private static Object getSelectedWeapon$delegate(VehicleEntity var0) {
@@ -12546,8 +12546,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setSecondaryWeapon(@NotNull List<Integer> var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
-      EntityUtilKt.setValue(SECONDARY_WEAPON, this, $$delegatedProperties[31], @);
+      Intrinsics.checkNotNullParameter(var1, "value");
+      EntityUtilKt.setValue(SECONDARY_WEAPON, this, $$delegatedProperties[31], var1);
    }
 
    private static Object getSecondaryWeapon$delegate(VehicleEntity var0) {
@@ -12656,8 +12656,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setOverride(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
-      EntityUtilKt.setValue(OVERRIDE, this, $$delegatedProperties[40], @);
+      Intrinsics.checkNotNullParameter(var1, "value");
+      EntityUtilKt.setValue(OVERRIDE, this, $$delegatedProperties[40], var1);
    }
 
    private static Object getOverride$delegate(VehicleEntity var0) {
@@ -12670,8 +12670,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setLastAttackerUUID(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
-      EntityUtilKt.setValue(LAST_ATTACKER_UUID, this, $$delegatedProperties[41], @);
+      Intrinsics.checkNotNullParameter(var1, "value");
+      EntityUtilKt.setValue(LAST_ATTACKER_UUID, this, $$delegatedProperties[41], var1);
    }
 
    private static Object getLastAttackerUUID$delegate(VehicleEntity var0) {
@@ -12684,8 +12684,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setLastDriverUUID(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
-      EntityUtilKt.setValue(LAST_DRIVER_UUID, this, $$delegatedProperties[42], @);
+      Intrinsics.checkNotNullParameter(var1, "value");
+      EntityUtilKt.setValue(LAST_DRIVER_UUID, this, $$delegatedProperties[42], var1);
    }
 
    private static Object getLastDriverUUID$delegate(VehicleEntity var0) {
@@ -12698,8 +12698,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setDogTagIcon(@NotNull List<? extends List<Short>> var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
-      EntityUtilKt.setValue(DOG_TAG_ICON, this, $$delegatedProperties[43], @);
+      Intrinsics.checkNotNullParameter(var1, "value");
+      EntityUtilKt.setValue(DOG_TAG_ICON, this, $$delegatedProperties[43], var1);
    }
 
    private static Object getDogTagIcon$delegate(VehicleEntity var0) {
@@ -12712,8 +12712,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setAiTurretTargetUUID(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
-      EntityUtilKt.setValue(AI_TURRET_TARGET_UUID, this, $$delegatedProperties[44], @);
+      Intrinsics.checkNotNullParameter(var1, "value");
+      EntityUtilKt.setValue(AI_TURRET_TARGET_UUID, this, $$delegatedProperties[44], var1);
    }
 
    private static Object getAiTurretTargetUUID$delegate(VehicleEntity var0) {
@@ -12726,8 +12726,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setAiPassengerWeaponTargetUUID(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
-      EntityUtilKt.setValue(AI_PASSENGER_WEAPON_TARGET_UUID, this, $$delegatedProperties[45], @);
+      Intrinsics.checkNotNullParameter(var1, "value");
+      EntityUtilKt.setValue(AI_PASSENGER_WEAPON_TARGET_UUID, this, $$delegatedProperties[45], var1);
    }
 
    private static Object getAiPassengerWeaponTargetUUID$delegate(VehicleEntity var0) {

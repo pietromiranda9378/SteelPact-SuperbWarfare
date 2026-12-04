@@ -591,7 +591,7 @@ public final class AircraftWreckFire {
       }
 
       public final void setVehicle(@NotNull VehicleEntity var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.vehicle = var1;
       }
 
@@ -609,7 +609,7 @@ public final class AircraftWreckFire {
       }
 
       public final void setPrevious(@NotNull List<? extends Vec3> var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.previous = var1;
       }
 

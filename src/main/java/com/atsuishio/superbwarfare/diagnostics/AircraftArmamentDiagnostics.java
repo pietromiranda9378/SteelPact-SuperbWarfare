@@ -271,7 +271,7 @@ public final class AircraftArmamentDiagnostics {
       }
 
       public final void setAircraft(@NotNull VehicleEntity var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.aircraft = var1;
       }
 
@@ -324,7 +324,7 @@ public final class AircraftArmamentDiagnostics {
       }
 
       public final void setLaunched(@NotNull List<? extends Entity> var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.launched = var1;
       }
 

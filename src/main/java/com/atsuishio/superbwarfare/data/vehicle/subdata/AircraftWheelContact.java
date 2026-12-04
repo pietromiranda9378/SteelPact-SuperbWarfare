@@ -59,7 +59,7 @@ public final class AircraftWheelContact {
    }
 
    public final void setId(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.id = var1;
    }
 
@@ -74,7 +74,7 @@ public final class AircraftWheelContact {
    }
 
    public final void setGroup(@NotNull AircraftWheelContactGroup var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.group = var1;
    }
 
@@ -89,7 +89,7 @@ public final class AircraftWheelContact {
    }
 
    public final void setPosition(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.position = var1;
    }
 
