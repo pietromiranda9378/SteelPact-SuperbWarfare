@@ -272,23 +272,23 @@ public final class FarVehicleStore {
 
                         for (FarVehicleSnapshot snapshot : (java.util.List<FarVehicleSnapshot>)(complete)) {
                            FarVehicleSnapshot previous = null;
-                           destination$iv$ivxx = this.entries.get(snapshot.getId());
-                           boolean discontinuity = destination$iv$ivxx == null
-                              || !destination$iv$ivxx.getCurrent().sameIdentity(snapshot)
+                           FarVehicleStore.Entry existingEntry = this.entries.get(snapshot.getId());
+                           boolean discontinuity = existingEntry == null
+                              || !existingEntry.getCurrent().sameIdentity(snapshot)
                               || snapshot.distanceSquared(
-                                    destination$iv$ivxx.getCurrent().getX(), destination$iv$ivxx.getCurrent().getY(), destination$iv$ivxx.getCurrent().getZ()
+                                    existingEntry.getCurrent().getX(), existingEntry.getCurrent().getY(), existingEntry.getCurrent().getZ()
                                  )
                                  > 4096.0
-                              || destination$iv$ivxx.getInterval() != interval
-                              || serverTick <= destination$iv$ivxx.getSourceTick()
-                              || serverTick - destination$iv$ivxx.getSourceTick() > 60L
-                              || now - destination$iv$ivxx.getReceivedTick() > 60L;
+                              || existingEntry.getInterval() != interval
+                              || serverTick <= existingEntry.getSourceTick()
+                              || serverTick - existingEntry.getSourceTick() > 60L
+                              || now - existingEntry.getReceivedTick() > 60L;
                            FarVehicleSnapshot var110;
                            if (discontinuity) {
                               var110 = snapshot;
                            } else {
-                              Intrinsics.checkNotNull(destination$iv$ivxx);
-                              var110 = destination$iv$ivxx.getCurrent();
+                              Intrinsics.checkNotNull(existingEntry);
+                              var110 = existingEntry.getCurrent();
                            }
 
                            double delay;
@@ -296,8 +296,8 @@ public final class FarVehicleStore {
                               previous = var110;
                               delay = (double)2 * interval;
                               if (!discontinuity) {
-                                 Intrinsics.checkNotNull(destination$iv$ivxx);
-                                 if (destination$iv$ivxx.getEndTick() < now) {
+                                 Intrinsics.checkNotNull(existingEntry);
+                                 if (existingEntry.getEndTick() < now) {
                                     var10000 = true;
                                     break label203;
                                  }
@@ -310,8 +310,8 @@ public final class FarVehicleStore {
                            double observedOffset = (double)now - serverTick;
                            double var112;
                            if (!discontinuity && !depleted) {
-                              Intrinsics.checkNotNull(destination$iv$ivxx);
-                              var112 = Math.min(destination$iv$ivxx.getClockOffset$superbwarfare(), observedOffset);
+                              Intrinsics.checkNotNull(existingEntry);
+                              var112 = Math.min(existingEntry.getClockOffset$superbwarfare(), observedOffset);
                            } else {
                               var112 = observedOffset;
                            }
@@ -321,8 +321,8 @@ public final class FarVehicleStore {
                            if (discontinuity) {
                               var113 = now + delay;
                            } else {
-                              Intrinsics.checkNotNull(destination$iv$ivxx);
-                              var113 = Math.max(destination$iv$ivxx.getEndTick(), (double)now);
+                              Intrinsics.checkNotNull(existingEntry);
+                              var113 = Math.max(existingEntry.getEndTick(), (double)now);
                            }
 
                            double start = var113;
@@ -330,8 +330,8 @@ public final class FarVehicleStore {
                            if (discontinuity) {
                               var114 = 0.0;
                            } else {
-                              Intrinsics.checkNotNull(destination$iv$ivxx);
-                              var114 = serverTick - destination$iv$ivxx.getSourceTick();
+                              Intrinsics.checkNotNull(existingEntry);
+                              var114 = serverTick - existingEntry.getSourceTick();
                            }
 
                            double span = var114;
@@ -343,18 +343,18 @@ public final class FarVehicleStore {
                            FarVehicleSnapshot segmentPrevious = previous;
                            double segmentStart = start;
                            if (!discontinuity) {
-                              Intrinsics.checkNotNull(destination$iv$ivxx);
+                              Intrinsics.checkNotNull(existingEntry);
 
-                              for (FarVehicleStore.Entry entry : destination$iv$ivxx.getEarlierSegments$superbwarfare()) {
+                              for (FarVehicleStore.Entry entry : existingEntry.getEarlierSegments$superbwarfare()) {
                                  if (entry.getEndTick() > now) {
                                     earlier.add(entry);
                                  }
                               }
 
-                              if (destination$iv$ivxx.getEndTick() > now) {
+                              if (existingEntry.getEndTick() > now) {
                                  earlier.add(
                                     FarVehicleStore.Entry.copy$default(
-                                       destination$iv$ivxx, null, null, null, null, 0L, 0, 0L, 0.0, 0.0, 0.0, CollectionsKt.emptyList(), 1023, null
+                                       existingEntry, null, null, null, null, 0L, 0, 0L, 0.0, 0.0, 0.0, CollectionsKt.emptyList(), 1023, null
                                     )
                                  );
                               }
@@ -394,7 +394,7 @@ public final class FarVehicleStore {
 
                         this.entries.clear();
                         this.entries.putAll(next);
-                        $i$f$mapTo = this.revision++;
+                        long _unusedRev = this.revision++;
                         this.rangeBlocks = range;
                         this.sequence = frame;
                         this.pending = null;

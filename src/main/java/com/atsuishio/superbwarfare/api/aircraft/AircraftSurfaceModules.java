@@ -413,7 +413,7 @@ public final class AircraftSurfaceModules {
                return null;
             } else {
                AircraftSurfaceModuleInfo entryx = (AircraftSurfaceModuleInfo)var10000;
-               return new VehicleModuleDefinition(id, (float)(vehicle.getMaxHealth() * entryx.getMaxHealthFraction()), null, 4, null);
+               return new VehicleModuleDefinition(id, (float)(vehicle.getMaxHealth() * entryx.getMaxHealthFraction()));
             }
          }
       }

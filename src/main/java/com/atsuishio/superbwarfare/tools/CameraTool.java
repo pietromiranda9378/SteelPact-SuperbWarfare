@@ -16,7 +16,6 @@ import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4d;
 import org.joml.Vector4d;
 
-@JvmName(name = "CameraTool")
 public final class CameraTool {
    @OnlyIn(Dist.CLIENT)
    @NotNull

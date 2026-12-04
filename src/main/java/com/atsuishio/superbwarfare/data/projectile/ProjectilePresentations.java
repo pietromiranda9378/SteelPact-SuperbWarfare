@@ -86,20 +86,6 @@ public final class ProjectilePresentations {
    public final ResolvedProjectileProfile profile$superbwarfare(@NotNull ResourceLocation id, @NotNull ProjectilePresentation record) {
       Intrinsics.checkNotNullParameter(id, "id");
       Intrinsics.checkNotNullParameter(record, "record");
-      return new ResolvedProjectileProfile(
-         id,
-         null,
-         new ResourceLocation(record.getVisualProfile()),
-         null,
-         MotionSyncPolicy.INHERIT,
-         null,
-         0,
-         ProjectileTrailMode.DEFAULT,
-         1.0F,
-         record.getExtensions(),
-         null,
-         1024,
-         null
-      );
+      return new ResolvedProjectileProfile(id, null, new ResourceLocation(record.getVisualProfile()), null, MotionSyncPolicy.INHERIT, null, 0, ProjectileTrailMode.DEFAULT, 1.0F, record.getExtensions(), null);
    }
 }

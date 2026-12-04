@@ -115,12 +115,12 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
    public static final int DEFAULT_MODEL_Y = 80;
 
    public VehicleAssemblingScreen(@NotNull VehicleAssemblingMenu menu, @NotNull Inventory inventory, @NotNull Component title) {
-      ResourceLocation var6;
+      super(menu, inventory, title);ResourceLocation var6;
       label12: {
          Intrinsics.checkNotNullParameter(menu, "menu");
          Intrinsics.checkNotNullParameter(inventory, "inventory");
          Intrinsics.checkNotNullParameter(title, "title");
-         super(menu, inventory, title);
+         
          this.recipes = new LinkedHashMap<>();
          this.currentCategory = VehicleAssemblingRecipe.Category.LAND;
          this.currentRecipes = new ArrayList<>();

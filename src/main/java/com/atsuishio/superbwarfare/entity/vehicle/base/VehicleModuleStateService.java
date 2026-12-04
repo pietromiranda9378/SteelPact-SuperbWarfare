@@ -67,7 +67,7 @@ public final class VehicleModuleStateService {
             if (var7 != null) {
                VehicleModuleStateService.StoredState it = var7;
                int $i$a$_let_VehicleModuleStateService$getDefinition$2 = 0;
-               var10000 = new VehicleModuleDefinition(id, this.maximum(it.getMaxHealth()), null, 4, null);
+               var10000 = new VehicleModuleDefinition(id, this.maximum(it.getMaxHealth()));
             } else {
                var10000 = null;
             }

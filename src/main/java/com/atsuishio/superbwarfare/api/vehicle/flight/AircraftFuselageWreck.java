@@ -147,20 +147,7 @@ public final class AircraftFuselageWreck {
 
          Vec3 size = var15;
          double restingRoll = size != null && size.x < size.y * 0.5 ? 90.0 : 0.0;
-         return new VehicleFlightTickResult(
-            motion,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            (float)Mth.wrapDegrees(input.getBodyYawDegrees() + (resting ? 0.0 : sign * 0.6)),
-            resting ? step$settled$default(input.getBodyPitchDegrees(), 0.0, 2, null) : (float)Mth.wrapDegrees(input.getBodyPitchDegrees() + 0.7),
-            resting ? step$settled(input.getBodyRollDegrees(), restingRoll) : (float)Mth.wrapDegrees(input.getBodyRollDegrees() + sign * 1.0),
-            true,
-            null,
-            512,
-            null
-         );
+         return new VehicleFlightTickResult(motion, 0.0, 0.0, 0.0, 0.0, (float)Mth.wrapDegrees(input.getBodyYawDegrees() + (resting ? 0.0 : sign * 0.6)), resting ? step$settled$default(input.getBodyPitchDegrees(), 0.0, 2, null) : (float)Mth.wrapDegrees(input.getBodyPitchDegrees() + 0.7), resting ? step$settled(input.getBodyRollDegrees(), restingRoll) : (float)Mth.wrapDegrees(input.getBodyRollDegrees() + sign * 1.0), true);
       }
    }
 

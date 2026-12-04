@@ -442,8 +442,9 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
       while (true) {
          boolean var24 = false;
          Object var21 = null;
+         Entity _seekFound;
          if (!var20.hasNext()) {
-            var10000 = null;
+            _seekFound = null;
             break;
          }
 

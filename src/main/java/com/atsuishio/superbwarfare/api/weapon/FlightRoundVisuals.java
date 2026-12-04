@@ -159,7 +159,7 @@ public final class FlightRoundVisuals {
       Intrinsics.checkNotNullParameter(round, "round");
       Intrinsics.checkNotNullParameter(buffer, "buffer");
       if (buffer.readBoolean()) {
-         FlightRoundSpawn spawn = (FlightRoundSpawn)new ByteBufDecoder(buffer, PacketLimitProfiles.INSTANCE.getFIRED_VISUAL(), 0, 4, null)
+         FlightRoundSpawn spawn = (FlightRoundSpawn)new ByteBufDecoder(buffer, PacketLimitProfiles.INSTANCE.getFIRED_VISUAL(), 0)
             .decodeSerializableValue((DeserializationStrategy)FlightRoundSpawn.Companion.serializer());
          if (!Intrinsics.areEqual(spawn.getLaunch().getProjectileId(), round.getUUID())) {
             int $i$a$_require_FlightRoundVisuals$readSpawn$1 = 0;

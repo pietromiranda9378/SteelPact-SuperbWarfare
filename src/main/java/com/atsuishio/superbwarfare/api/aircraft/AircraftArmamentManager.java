@@ -1353,14 +1353,7 @@ public final class AircraftArmamentManager {
          String id = chosen.getString(var27);
          JsonObject store = (JsonObject)MapsKt.getValue(AircraftArmamentRegistry.INSTANCE.getStores(), new ResourceLocation(id));
          Intrinsics.checkNotNull(id);
-         AircraftLoadoutCost.Rack var19 = new AircraftLoadoutCost.Rack(
-            id,
-            AircraftLoadoutCost.ammoId(store),
-            INSTANCE.liveRounds(vehicle, (JsonObject)MapsKt.getValue(available, var27), store, RangesKt.coerceAtLeast(counts.getInt(var27), 1), 0, id),
-            0,
-            8,
-            null
-         );
+         AircraftLoadoutCost.Rack var19 = new AircraftLoadoutCost.Rack(id, AircraftLoadoutCost.ammoId(store), INSTANCE.liveRounds(vehicle, (JsonObject)MapsKt.getValue(available, var27), store, RangesKt.coerceAtLeast(counts.getInt(var27), 1), 0, id), INSTANCE.liveRounds(vehicle, (JsonObject)MapsKt.getValue(available, var27), store, RangesKt.coerceAtLeast(counts.getInt(var27), 1), 0, id));
          var17.put(element$iv$iv, var19);
       }
 
@@ -1613,9 +1606,7 @@ public final class AircraftArmamentManager {
                                     var39 = null;
                                  } else {
                                     Intrinsics.checkNotNull(key);
-                                    var39 = new AircraftWeaponGroups.Mount(
-                                       key, storeId, category, INSTANCE.nativeWeapons$superbwarfare(mount, storeId), null, 16, null
-                                    );
+                                    var39 = new AircraftWeaponGroups.Mount(key, storeId, category, INSTANCE.nativeWeapons$superbwarfare(mount, storeId), storeId);
                                  }
                                  break label82;
                               }

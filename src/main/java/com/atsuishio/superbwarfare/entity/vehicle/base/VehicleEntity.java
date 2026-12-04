@@ -2891,7 +2891,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
    /** @deprecated */
    @NotNull
-   protected final SyncedEntityEnergyStorage getEnergyStorage() {
+   protected final SyncedEntityEnergyStorage getEnergyStorageInternal() {
       return this.inventoryEnergyService.syncedEnergyStorage();
    }
 
@@ -7905,18 +7905,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          if (var3 != null) {
             FarFixedWingVisualState var4 = var3.getFixedWingControls();
             if (var4 != null) {
-               return new FixedWingControlSurfaceSnapshot(
-                  var4.getServerTick(),
-                  var4.getElevator(),
-                  var4.getAileron(),
-                  var4.getRudder(),
-                  var4.getAirbrake(),
-                  RangesKt.coerceIn((float)var4.getThrottle(), 0.0F, 1.0F),
-                  var4.getAfterburner(),
-                  false,
-                  128,
-                  null
-               );
+               return new FixedWingControlSurfaceSnapshot(var4.getServerTick(), var4.getElevator(), var4.getAileron(), var4.getRudder(), var4.getAirbrake(), RangesKt.coerceIn((float)var4.getThrottle(), 0.0F, 1.0F), var4.getAfterburner());
             }
          }
 

@@ -148,7 +148,7 @@ public final class ParticleTool {
          var10009 = ParticleTool.ParticleType.MINI;
       }
 
-      var10001 = new ExplosionFxContext(null, null, pos, pos, 0.0F, true, var10009, null, null, 0.0F, 512, null);
+      var10001 = new ExplosionFxContext(null, null, pos, pos, 0.0F, true, var10009, null, null, 0.0F);
       dispatchExplosionFx(level, var10001);
    }
 

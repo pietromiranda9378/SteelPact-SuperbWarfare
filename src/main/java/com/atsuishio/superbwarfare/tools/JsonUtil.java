@@ -18,7 +18,6 @@ import kotlinx.serialization.json.JsonObject;
 import kotlinx.serialization.json.JsonPrimitive;
 import org.jetbrains.annotations.NotNull;
 
-@JvmName(name = "JsonUtil")
 public final class JsonUtil {
    @NotNull
    public static final JsonElement convertKxJsonToGson(@NotNull kotlinx.serialization.json.JsonElement kxJson) {

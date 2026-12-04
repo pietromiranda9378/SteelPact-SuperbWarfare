@@ -435,7 +435,7 @@ public final class AircraftDamageSections {
             Double var9 = INSTANCE.share(layout, part, index, vehicle.getVehicleType() == VehicleType.HELICOPTER);
             if (var9 != null) {
                double fraction = var9;
-               return new VehicleModuleDefinition(id, (float)(vehicle.getMaxHealth() * fraction), null, 4, null);
+               return new VehicleModuleDefinition(id, (float)(vehicle.getMaxHealth() * fraction));
             } else {
                return null;
             }

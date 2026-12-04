@@ -129,7 +129,7 @@ public final class NativeVehicleModuleHudLayout {
             }
 
             String id = kind == VehicleModuleHudKind.TRACK ? "native_" + $i$f$map.getPart() : "native_" + $i$f$map.getPart() + "_" + $this$map$iv;
-            var91 = new VehicleModuleHudMarker(id, kind, local.x * 16, -local.z * 16, health, minZ, maxZ, null, 128, null);
+            var91 = new VehicleModuleHudMarker(id, kind, local.x * 16, -local.z * 16, health, minZ, maxZ, kotlin.collections.CollectionsKt.emptyList());
          }
 
          if (var91 != null) {

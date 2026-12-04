@@ -127,7 +127,7 @@ public final class FixedWingWorldContactProbe {
             boolean bodyOverlap = false;
             MutableBlockPos block = new MutableBlockPos();
             CollisionContext context = CollisionContext.of(this.vehicle);
-            FixedWingContactSurface.Budget surfaceBudget = new FixedWingContactSurface.Budget(0, 1, null);
+            FixedWingContactSurface.Budget surfaceBudget = new FixedWingContactSurface.Budget(32768);
             Iterator var24 = sources.iterator();
             int var25 = 0;
 

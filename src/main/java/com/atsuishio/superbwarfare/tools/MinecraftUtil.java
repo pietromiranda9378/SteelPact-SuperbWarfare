@@ -36,7 +36,6 @@ import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-@JvmName(name = "MinecraftUtil")
 public final class MinecraftUtil {
    @OnlyIn(Dist.CLIENT)
    @NotNull

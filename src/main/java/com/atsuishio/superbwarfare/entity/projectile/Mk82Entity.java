@@ -18,7 +18,7 @@ public class Mk82Entity extends AerialBombEntity implements BasicGeoProjectileEn
       super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      this.anim = this.level().isClientSide ? new BasicProjectileAnimationInstance((Entity)this, false, 2, null) : null;
+      this.anim = this.level().isClientSide ? new BasicProjectileAnimationInstance((Entity)this, false) : null;
       super.noCulling = true;
       this.setExplosionRadiusValue(22.0F);
       this.setExplosionDamageValue(650.0F);

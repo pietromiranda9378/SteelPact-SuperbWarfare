@@ -197,7 +197,7 @@ public final class VehicleRangeBallistics {
             return new VehicleRangeBallistics.Solution((Vec3)direction, ticks);
          }
 
-         direction = direction.add(miss.scale(1.0 / range)).normalize();
+         direction = ((Vec3)direction).add(miss.scale(1.0 / range)).normalize();
          VehicleRangeBallistics var46 = INSTANCE;
          Intrinsics.checkNotNullExpressionValue(direction, "element");
          if (!var46.finite((Vec3)direction)) {

@@ -127,9 +127,7 @@ public final class AircraftCountermeasures {
    private static final long PERIODIC_DURATION_TICKS = 80L;
    private static final int MAX_RWR_SYNC_THREATS = 24;
    @NotNull
-   private static final AircraftCountermeasureDefinition legacyFlares = new AircraftCountermeasureDefinition(
-      true, false, false, false, 0, 0, null, null, 0.0, 0, 0, 0, 0, 8190, null
-   );
+   private static final AircraftCountermeasureDefinition legacyFlares = new AircraftCountermeasureDefinition(true, false, true, false, 4, 12, new net.minecraft.world.phys.Vec3(-1.0, -0.2, 0.6), new net.minecraft.world.phys.Vec3(1.0, -0.2, 0.6), 0.7, 60, 0, 0, 0);
 
    public AircraftCountermeasures(@NotNull VehicleEntity vehicle) {
       super();

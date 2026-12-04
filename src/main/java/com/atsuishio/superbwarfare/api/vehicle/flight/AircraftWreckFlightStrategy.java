@@ -148,20 +148,7 @@ public final class AircraftWreckFlightStrategy extends VehicleFlightStrategy {
             : flatRock * (1 - dive) + handedness * 2.5 * dive;
          double roll = grounded ? input.getBodyRollDegrees() : Mth.wrapDegrees(input.getBodyRollDegrees() + rollStep);
          Intrinsics.checkNotNull(motion);
-         return new VehicleFlightTickResult(
-            motion,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            (float)Mth.wrapDegrees(input.getBodyYawDegrees() + (grounded ? 0.0 : spin)),
-            (float)pitch,
-            (float)roll,
-            true,
-            null,
-            512,
-            null
-         );
+         return new VehicleFlightTickResult(motion, 0.0, 0.0, 0.0, 0.0, (float)Mth.wrapDegrees(input.getBodyYawDegrees() + (grounded ? 0.0 : spin)), (float)pitch, (float)roll, true);
       }
 
       // $VF: synthetic method

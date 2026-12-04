@@ -66,9 +66,9 @@ public final class Ztz99aEntity extends GeoVehicleEntity {
       int $i$f$buildControllers = 0;
       ControllerBuilder var4 = new ControllerBuilder<>($this$buildControllers$iv, data);
       int $i$a$_buildControllers_Ztz99aEntity$registerControllers$1 = 0;
-      var4.add("cannon", 0, _animState -> Ztz99aEntity.registerControllers$lambda$4$lambda$1(this, var4, _animState));
-      var4.add("coax", 0, _animState -> Ztz99aEntity.registerControllers$lambda$4$lambda$2(this, var4, _animState));
-      var4.add("passengerWeaponStation", 0, _animState -> Ztz99aEntity.registerControllers$lambda$4$lambda$3(this, var4, _animState));
+      var4.add("cannon", 0, _animState -> Ztz99aEntity.registerControllers$lambda$4$lambda$1(this, var4, (AnimationState)_animState));
+      var4.add("coax", 0, _animState -> Ztz99aEntity.registerControllers$lambda$4$lambda$2(this, var4, (AnimationState)_animState));
+      var4.add("passengerWeaponStation", 0, _animState -> Ztz99aEntity.registerControllers$lambda$4$lambda$3(this, var4, (AnimationState)_animState));
    }
 
    @NotNull

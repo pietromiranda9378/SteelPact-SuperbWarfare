@@ -117,21 +117,7 @@ public final class ProjectileModelScales {
          return null;
       } else {
          String visual = var10000;
-         return new ResolvedProjectileProfile(
-            new ResourceLocation(record.getType()),
-            null,
-            new ResourceLocation(visual),
-            null,
-            MotionSyncPolicy.INHERIT,
-            null,
-            0,
-            ProjectileTrailMode.DEFAULT,
-            1.0F,
-            record.getExtensions(),
-            null,
-            1024,
-            null
-         );
+         return new ResolvedProjectileProfile(new ResourceLocation(record.getType()), null, new ResourceLocation(visual), null, MotionSyncPolicy.INHERIT, null, 0, ProjectileTrailMode.DEFAULT, 1.0F, record.getExtensions(), null);
       }
    }
 }
