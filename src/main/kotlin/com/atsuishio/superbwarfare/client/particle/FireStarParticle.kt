@@ -1,68 +1,80 @@
 package com.atsuishio.superbwarfare.client.particle
 
 import net.minecraft.client.multiplayer.ClientLevel
-import net.minecraft.client.particle.*
+import net.minecraft.client.particle.Particle
+import net.minecraft.client.particle.ParticleProvider
+import net.minecraft.client.particle.ParticleRenderType
+import net.minecraft.client.particle.SpriteSet
+import net.minecraft.client.particle.TextureSheetParticle
 import net.minecraft.core.particles.SimpleParticleType
 import net.minecraftforge.api.distmarker.Dist
 import net.minecraftforge.api.distmarker.OnlyIn
-import kotlin.math.max
 
 @OnlyIn(Dist.CLIENT)
-open class FireStarParticle protected constructor(
-    world: ClientLevel,
-    x: Double,
-    y: Double,
-    z: Double,
-    vx: Double,
-    vy: Double,
-    vz: Double,
-    private val spriteSet: SpriteSet
+public open class FireStarParticle protected constructor(world: ClientLevel,
+   x: Double,
+   y: Double,
+   z: Double,
+   vx: Double,
+   vy: Double,
+   vz: Double,
+   spriteSet: SpriteSet
 ) : TextureSheetParticle(world, x, y, z) {
-    class FireStarParticleProvider(private val spriteSet: SpriteSet) : ParticleProvider<SimpleParticleType> {
-        override fun createParticle(
-            typeIn: SimpleParticleType,
-            worldIn: ClientLevel,
-            x: Double,
-            y: Double,
-            z: Double,
-            xSpeed: Double,
-            ySpeed: Double,
-            zSpeed: Double
-        ): Particle {
-            return FireStarParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, this.spriteSet)
-        }
-    }
+   private final val spriteSet: SpriteSet
 
-    init {
-        this.setSize(0.35f, 0.35f)
-        this.quadSize *= 0.75f
-        this.lifetime = max(1, 40 + (this.random.nextInt(40) - 20))
-        this.gravity = 1f
-        this.hasPhysics = true
-        this.xd = vx * 0.98
-        this.yd = vy * 0.98
-        this.zd = vz * 0.98
-        this.setSpriteFromAge(spriteSet)
-    }
+   init {
+      this.spriteSet = spriteSet
+      this.setSize(0.35F, 0.35F)
+      this.quadSize *= 0.75F
+      this.lifetime = Math.max(1, 40 + (this.random.nextInt(40) - 20))
+      this.gravity = 1.0F
+      this.hasPhysics = true
+      this.xd = vx * 0.98
+      this.yd = vy * 0.98
+      this.zd = vz * 0.98
+      this.setSpriteFromAge(this.spriteSet)
+   }
 
-    public override fun getLightColor(partialTick: Float): Int {
-        return 15728880
-    }
+   public open fun getLightColor(partialTick: Float): Int {
+      return 15728880
+   }
 
-    override fun getRenderType(): ParticleRenderType {
-        return ParticleRenderType.PARTICLE_SHEET_LIT
-    }
+   public open fun getRenderType(): ParticleRenderType {
+      val var10000: ParticleRenderType = ParticleRenderType.PARTICLE_SHEET_LIT
+      return var10000
+   }
 
-    override fun tick() {
-        super.tick()
-        if (!this.removed) {
-            this.setSprite(this.spriteSet.get((this.age / 2) % 8 + 1, 8))
-        }
-    }
+   public open fun tick() {
+      super.tick()
+      if (!this.removed) {
+         this.setSprite(this.spriteSet.get(this.age / 2 % 8 + 1, 8))
+      }
+   }
 
-    companion object {
-        fun provider(spriteSet: SpriteSet): FireStarParticleProvider {
-            return FireStarParticleProvider(spriteSet)
-        }
-    }
+   public companion object {
+      public fun provider(spriteSet: SpriteSet): com.atsuishio.superbwarfare.client.particle.FireStarParticle.FireStarParticleProvider {
+         return FireStarParticle.FireStarParticleProvider(spriteSet)
+      }
+   }
+
+   public class FireStarParticleProvider(spriteSet: SpriteSet) : ParticleProvider<SimpleParticleType> {
+      private final val spriteSet: SpriteSet
+
+      init {
+         this.spriteSet = spriteSet
+      }
+
+      public open fun createParticle(
+         typeIn: SimpleParticleType,
+         worldIn: ClientLevel,
+         x: Double,
+         y: Double,
+         z: Double,
+         xSpeed: Double,
+         ySpeed: Double,
+         zSpeed: Double
+      ): Particle? {
+         return null
+      }
+   }
 }
