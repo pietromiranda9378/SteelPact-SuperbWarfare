@@ -295,7 +295,7 @@ public class WireGuideMissileEntity extends MissileProjectile implements BasicGe
       if (this.physicalLaserFlight == null && this.physicalTvFlight == null) {
          double syncSpeed = ((Number)super.entityData.get(GUIDED_PROPULSION_SPEED)).floatValue();
          return this.level().isClientSide && !Double.isInfinite(syncSpeed) && !Double.isNaN(syncSpeed) && syncSpeed > 0.0
-            ? synchronized
+            ? syncSpeed
             : (this.propulsionState != null ? this.propulsionState.getSpeed() : 0.0);
       } else {
          return this.getDeltaMovement().length();

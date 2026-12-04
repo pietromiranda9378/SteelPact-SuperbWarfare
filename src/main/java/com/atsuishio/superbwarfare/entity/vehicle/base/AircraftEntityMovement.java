@@ -42,8 +42,8 @@ public final class AircraftEntityMovement {
       for (int var9 = orderx.length; var21 < var9; var21++) {
          int axis = orderx[var21];
          if (admitted[axis] != 0.0) {
-            Vec3 native = (Vec3)nativeCollision.invoke(this.vector(axis, admitted[axis]), current);
-            double amount = this.component(native, axis);
+            Vec3 nativeVal = (Vec3)nativeCollision.invoke(this.vector(axis, admitted[axis]), current);
+            double amount = this.component(nativeVal, axis);
 
             for (OBB part : parts) {
                Vec3 movement = this.vector(axis, amount);

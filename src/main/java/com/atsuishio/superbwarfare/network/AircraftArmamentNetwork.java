@@ -211,22 +211,22 @@ public final class AircraftArmamentNetwork {
          int var5 = 0;
 
          for (int $this$parseRequest_u24lambda_u244 = text.length(); var5 < $this$parseRequest_u24lambda_u244; var5++) {
-            char char = text.charAt(var5);
+            char ch = text.charAt(var5);
             if (quoted) {
                if (escaped) {
                   escaped = false;
-               } else if (char == '\\') {
+               } else if (ch == '\\') {
                   escaped = true;
-               } else if (char == '"') {
+               } else if (ch == '"') {
                   quoted = false;
                }
-            } else if (char == '"') {
+            } else if (ch == '"') {
                quoted = true;
-            } else if (char == '{' || char == '[') {
+            } else if (ch == '{' || ch == '[') {
                if (++depth > 8) {
                   return null;
                }
-            } else if (char == '}' || char == ']') {
+            } else if (ch == '}' || ch == ']') {
                depth--;
             }
          }

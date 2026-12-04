@@ -271,7 +271,7 @@ public final class VehicleCollisionResponseService {
 
          DamageSource source = ModDamageTypes.causeVehicleStrikeDamage(var10000, var10001, var10002);
          float amount = (float)(target.getMaxHealth() * fraction);
-         if (protected) {
+         if (protectedVal) {
             amount = Math.min(amount, target.getHealth() - 1.0F);
          }
 

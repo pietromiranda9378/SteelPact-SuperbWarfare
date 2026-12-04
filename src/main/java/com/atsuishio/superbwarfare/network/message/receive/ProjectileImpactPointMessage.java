@@ -45,7 +45,7 @@ public final class ProjectileImpactPointMessage extends ClientPacketPayload {
    private final double y;
    private final double z;
    private final int step;
-   private final boolean final;
+   private final boolean finalFlag;
 
    public ProjectileImpactPointMessage(int id, double x, double y, double z, int step, boolean var9) {
       this.id = id;
@@ -53,7 +53,7 @@ public final class ProjectileImpactPointMessage extends ClientPacketPayload {
       this.y = y;
       this.z = z;
       this.step = step;
-      this.final = final;
+      this.finalFlag = var9;
    }
 
    public final int getId() {
@@ -77,7 +77,7 @@ public final class ProjectileImpactPointMessage extends ClientPacketPayload {
    }
 
    public final boolean getFinal() {
-      return this.final;
+      return this.finalFlag;
    }
 
    public final boolean valid() {
@@ -113,7 +113,7 @@ public final class ProjectileImpactPointMessage extends ClientPacketPayload {
                var10000 = MinecraftUtil.getClientLevel();
                Intrinsics.checkNotNull(var10000);
                ClientLevel level = var10000;
-               if (this.final) {
+               if (this.finalFlag) {
                   ContactEaseClient.exactPointArrived((Level)level, entity, (SmoothedBallisticProjectile)entity);
                   FarProjectilePlayback.INSTANCE.finalImpactArrived(entity);
                   ((SmoothedBallisticProjectile)entity).acceptImpactPoint(new Vec3(this.x, this.y, this.z), this.step);
@@ -169,7 +169,7 @@ public final class ProjectileImpactPointMessage extends ClientPacketPayload {
    }
 
    public final boolean component6() {
-      return this.final;
+      return this.finalFlag;
    }
 
    @NotNull
@@ -222,7 +222,7 @@ public final class ProjectileImpactPointMessage extends ClientPacketPayload {
          + ", step="
          + this.step
          + ", final="
-         + this.final
+         + this.finalFlag
          + ")";
    }
 
@@ -233,7 +233,7 @@ public final class ProjectileImpactPointMessage extends ClientPacketPayload {
       result = result * 31 + Double.hashCode(this.y);
       result = result * 31 + Double.hashCode(this.z);
       result = result * 31 + Integer.hashCode(this.step);
-      return result * 31 + Boolean.hashCode(this.final);
+      return result * 31 + Boolean.hashCode(this.finalFlag);
    }
 
    @Override
@@ -251,7 +251,7 @@ public final class ProjectileImpactPointMessage extends ClientPacketPayload {
       } else if (Double.compare(this.z, var2.z) != 0) {
          return false;
       } else {
-         return this.step != var2.step ? false : this.final == var2.final;
+         return this.step != var2.step ? false : this.finalFlag == var2.final;
       }
    }
 
@@ -280,7 +280,7 @@ public final class ProjectileImpactPointMessage extends ClientPacketPayload {
       this.y = y;
       this.z = z;
       this.step = step;
-      this.final = final;
+      this.finalFlag = var9;
    }
 
    /** @deprecated */

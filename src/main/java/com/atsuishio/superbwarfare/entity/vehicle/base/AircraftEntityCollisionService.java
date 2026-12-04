@@ -106,7 +106,7 @@ public final class AircraftEntityCollisionService {
             }
 
             List parts = (List)destination$iv$ivx;
-            ArrayList native = new ArrayList();
+            ArrayList nativeVal = new ArrayList();
 
             for (Entity other : candidates) {
                var $this$any$iv = aircraft;
@@ -130,7 +130,7 @@ public final class AircraftEntityCollisionService {
                }
 
                if (!var52 && entity.canCollideWith(other)) {
-                  native.add(Shapes.create(other.getBoundingBox()));
+                  nativeVal.add(Shapes.create(other.getBoundingBox()));
                }
             }
 
@@ -178,20 +178,20 @@ public final class AircraftEntityCollisionService {
       return (Boolean)$tmp0.invoke(p0);
    }
 
-   private static final Vec3 tryCollide$lambda$7$lambda$6(Entity $entity, ArrayList $native, Vec3 axisMovement, AABB axisBounds) {
+   private static final Vec3 tryCollide$lambda$7$lambda$6(Entity $entity, ArrayList $nativeVal, Vec3 axisMovement, AABB axisBounds) {
       Intrinsics.checkNotNullParameter($entity, "$entity");
-      Intrinsics.checkNotNullParameter($native, "$native");
+      Intrinsics.checkNotNullParameter($nativeVal, "$nativeVal");
       Intrinsics.checkNotNullParameter(axisMovement, "axisMovement");
       Intrinsics.checkNotNullParameter(axisBounds, "axisBounds");
-      Vec3 var10000 = Entity.collideBoundingBox($entity, axisMovement, axisBounds, $entity.level(), $native);
+      Vec3 var10000 = Entity.collideBoundingBox($entity, axisMovement, axisBounds, $entity.level(), $nativeVal);
       Intrinsics.checkNotNullExpressionValue(var10000, "collideBoundingBox(...)");
       return var10000;
    }
 
-   private static final Vec3 tryCollide$lambda$7(List $parts, Entity $entity, ArrayList $native, Vec3 movement, AABB box) {
+   private static final Vec3 tryCollide$lambda$7(List $parts, Entity $entity, ArrayList $nativeVal, Vec3 movement, AABB box) {
       Intrinsics.checkNotNullParameter($parts, "$parts");
       Intrinsics.checkNotNullParameter($entity, "$entity");
-      Intrinsics.checkNotNullParameter($native, "$native");
+      Intrinsics.checkNotNullParameter($nativeVal, "$nativeVal");
       Intrinsics.checkNotNullParameter(movement, "movement");
       Intrinsics.checkNotNullParameter(box, "box");
       return AircraftEntityMovement.INSTANCE.resolve(movement, box, $parts, AircraftEntityCollisionService::tryCollide$lambda$7$lambda$6);
