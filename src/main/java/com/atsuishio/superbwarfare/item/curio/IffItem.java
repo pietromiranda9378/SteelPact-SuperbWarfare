@@ -190,7 +190,7 @@ public class IffItem extends Item implements ICurioItem {
             }
          }
 
-         List list = CollectionsKt.toList((Iterable & List)destination$iv$iv);
+         List list = CollectionsKt.toList((List)destination$iv$iv);
          Intrinsics.checkNotNull($player);
          Player var24 = (Player)$player;
          ResourceLocation var26 = $level.dimension().location();

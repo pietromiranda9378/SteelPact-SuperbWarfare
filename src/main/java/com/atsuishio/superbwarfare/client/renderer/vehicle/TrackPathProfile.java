@@ -32,12 +32,13 @@ public final class TrackPathProfile {
       @NotNull List<TrackPathKeyframe> rotationX
    ) {
       TrackPathProfile var10000;
+      super();
       boolean var10001;
       label37: {
          Intrinsics.checkNotNullParameter(moveY, "moveY");
          Intrinsics.checkNotNullParameter(moveZ, "moveZ");
          Intrinsics.checkNotNullParameter(rotationX, "rotationX");
-         super();
+         
          this.sourceYMin = sourceYMin;
          this.sourceYMax = sourceYMax;
          this.sourceZMin = sourceZMin;
@@ -80,7 +81,7 @@ public final class TrackPathProfile {
          var10001 = false;
       }
 
-      var10000.sharedYZPhases = var10001;
+      this.sharedYZPhases = var10001;
    }
 
    public final float getSourceYMin() {

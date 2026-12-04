@@ -84,7 +84,7 @@ public final class AircraftRocketPodOrder {
             }
          }
 
-         return CollectionsKt.plus(var16, (Iterable & List)destination$iv$iv);
+         return CollectionsKt.plus(var16, (List)destination$iv$iv);
       }
    }
 

@@ -2214,13 +2214,7 @@ public abstract class FastThrowableProjectile
                      super.tickCount,
                      position,
                      velocity,
-                     (Function2<? super Integer, ? super Vec3, ? extends Vec3>)(new Function2<Integer, Vec3, Vec3>() {
-                        public final Vec3 invoke(int p0, Vec3 p1) {
-                           Intrinsics.checkNotNullParameter(p1, "p1");
-                           return FastThrowableProjectile.this.ballisticStepAt(p0, p1);
-                        }
-
-                     }),
+                     (p0, p1) -> FastThrowableProjectile.this.ballisticStepAt(p0, p1),
                      unstep
                   );
                if (aligned == null) {
@@ -2691,13 +2685,13 @@ public abstract class FastThrowableProjectile
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($unstep, "$unstep");
       return BallisticSync.INSTANCE
-         .alignAt($tick, k, $position, $velocity, (Function2<? super Integer, ? super Vec3, ? extends Vec3>)(new Function2<Integer, Vec3, Vec3>() {
+         .alignAt($tick, k, $position, $velocity, (p0, p1) -> ((FastThrowableProjectile)this(Function2<? super Integer, ? super Vec3, ? extends Vec3>)(new Function2<Integer, Vec3, Vec3>() {
             public final Vec3 invoke(int p0, Vec3 p1) {
                Intrinsics.checkNotNullParameter(p1, "p1");
                return ((FastThrowableProjectile)(this$0.receiver)).ballisticStepAt(p0, p1);
             }
 
-         }), $unstep);
+         }).receiver).ballisticStepAt(p0, p1), $unstep);
    }
 
    private static final Vec3 acceptBallisticState$lambda$49(Function1 $pathAt, int it) {

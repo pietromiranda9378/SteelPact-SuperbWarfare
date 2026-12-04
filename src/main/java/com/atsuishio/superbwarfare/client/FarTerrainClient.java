@@ -127,7 +127,7 @@ public final class FarTerrainClient implements BlockAndTintGetter {
          destination$iv$iv.add(it.getStringUUID());
       }
 
-      visibleVehicles = CollectionsKt.distinct((Iterable & List)destination$iv$iv);
+      visibleVehicles = CollectionsKt.distinct((List)destination$iv$iv);
    }
 
    @JvmStatic

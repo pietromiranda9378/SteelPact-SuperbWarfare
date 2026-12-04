@@ -1314,7 +1314,7 @@ public final class AircraftArmamentManager {
             }
          }
 
-         return MapsKt.toMap((Iterable & List)destination$iv$iv);
+         return MapsKt.toMap((List)destination$iv$iv);
       }
    }
 
@@ -1413,7 +1413,7 @@ public final class AircraftArmamentManager {
                      }
                   }
 
-                  var10000 = CollectionsKt.joinToString((Iterable & List)destination$iv$ivx, " ", "", "", -1, "...", AircraftArmamentManager::ammoName$lambda$45);
+                  var10000 = CollectionsKt.joinToString((List)destination$iv$ivx, " ", "", "", -1, "...", AircraftArmamentManager::ammoName$lambda$45);
                }
 
                return var10000;
@@ -1712,7 +1712,7 @@ public final class AircraftArmamentManager {
          }
       }
 
-      $this$map$iv = (Iterable & List)destination$iv$iv;
+      $this$map$iv = (List)destination$iv$iv;
       $i$f$filter = 0;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
       $i$f$filterTo = 0;
@@ -1832,7 +1832,7 @@ public final class AircraftArmamentManager {
                }
             }
 
-            $this$filter$iv = (Iterable & List)destination$iv$ivx;
+            $this$filter$iv = (List)destination$iv$ivx;
             $i$f$filter = 0;
             destination$iv$ivx = new ArrayList();
             $i$f$filterTo = 0;
@@ -1844,11 +1844,11 @@ public final class AircraftArmamentManager {
                CollectionsKt.addAll(destination$iv$ivx, list$iv$iv);
             }
 
-            var list$iv$iv = (Iterable & List)destination$iv$ivx;
+            var list$iv$iv = (List)destination$iv$ivx;
             CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
          }
 
-         List var31 = CollectionsKt.distinct((Iterable & List)destination$iv$iv);
+         List var31 = CollectionsKt.distinct((List)destination$iv$iv);
          int $i$a$_also_AircraftArmamentManager$gunPodChannels$4 = 0;
          if (!equippedOnly) {
             podChannelMemo.put(def, new AircraftArmamentManager.PodChannelMemo(source, var31));
@@ -1927,7 +1927,7 @@ public final class AircraftArmamentManager {
             CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
          }
 
-         return CollectionsKt.distinct((Iterable & List)destination$iv$iv);
+         return CollectionsKt.distinct((List)destination$iv$iv);
       }
    }
 
@@ -2074,7 +2074,7 @@ public final class AircraftArmamentManager {
                         }
                      }
 
-                     $this$filterNot$iv = (Iterable & List)destination$iv$iv;
+                     $this$filterNot$iv = (List)destination$iv$iv;
                      $i$f$filterNot = 0;
 
                      for (Object var35 : $this$filterNot$iv) {
@@ -3272,7 +3272,7 @@ public final class AircraftArmamentManager {
          }
       }
 
-      $this$filterIsInstance$iv = (Iterable & List)destination$iv$iv;
+      $this$filterIsInstance$iv = (List)destination$iv$iv;
       $i$f$filterIsInstance = 0;
 
       for (Object element$iv : $this$filterIsInstance$iv) {
@@ -5482,7 +5482,7 @@ public final class AircraftArmamentManager {
          destination$iv$ivx.add((String)var82.getFirst());
       }
 
-      Set channels = CollectionsKt.toSet((Iterable & List)destination$iv$ivx);
+      Set channels = CollectionsKt.toSet((List)destination$iv$ivx);
       Iterable $this$filter$iv = SetsKt.minus(lease.getSeekChannels(), channels);
       $i$f$map = 0;
       var destination$iv$ivxx = new ArrayList();
@@ -5496,7 +5496,7 @@ public final class AircraftArmamentManager {
          }
       }
 
-      var var44 = (Iterable & List)destination$iv$ivxx;
+      var var44 = (List)destination$iv$ivxx;
       $i$f$map = 0;
 
       for (Object element$ivx : var44) {
@@ -6056,7 +6056,7 @@ public final class AircraftArmamentManager {
             }
          }
 
-         var var14 = (Iterable & List)destination$iv$iv;
+         var var14 = (List)destination$iv$iv;
          $i$f$any = 0;
 
          for (Object element$iv : var14) {

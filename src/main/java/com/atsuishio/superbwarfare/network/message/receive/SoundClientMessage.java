@@ -191,7 +191,7 @@ public final class SoundClientMessage extends ClientPacketPayload {
                         double var15 = this.getX();
                         double var17 = this.getY();
                         double var19 = this.getZ();
-                        var21.play((SoundInstance)(new AttributedVehicleSound(var9, var10, var11, var12, var13, var14, var15, var17, var19) {
+                        var21.play((SoundInstance)(new AttributedSimpleSound(var9, var10, var11, var12, var13, false, 0, var14, var15, var17, var19) {
                            @Override
                            public UUID eliteSourceEntity() {
                               return SoundClientMessage.this.getSourceEntity();
@@ -651,6 +651,12 @@ public final class SoundClientMessage extends ClientPacketPayload {
       // $VF: synthetic method
       public Companion(DefaultConstructorMarker $constructor_marker) {
          this();
+      }
+   }
+
+   private static abstract class AttributedSimpleSound extends net.minecraft.client.resources.sounds.SimpleSoundInstance implements AttributedVehicleSound {
+      AttributedSimpleSound(ResourceLocation loc, SoundSource src, float vol, float pitch, RandomSource rng, boolean loop, int delay, Attenuation att, double x, double y, double z) {
+         super(loc, src, vol, pitch, rng, loop, delay, att, x, y, z);
       }
    }
 }

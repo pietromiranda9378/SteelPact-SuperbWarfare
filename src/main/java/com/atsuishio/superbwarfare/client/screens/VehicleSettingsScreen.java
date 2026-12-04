@@ -161,12 +161,7 @@ public final class VehicleSettingsScreen extends Screen {
                      effects.getWidth(),
                      "Aircraft Effects",
                      VehicleSettings.INSTANCE.aircraftEffectsVolume(),
-                     (Function1<? super Float, Unit>)(new Function1<Float, Unit>() {
-                        public final void invoke(float p0) {
-                           ((VehicleSettings)(VehicleSettings.INSTANCE)).setAircraftEffectsVolume(p0);
-                        }
-
-                     })
+                     p0 -> { VehicleSettings.INSTANCE.setAircraftEffectsVolume(p0); return Unit.INSTANCE; }
                   )
                )
             ))

@@ -88,7 +88,7 @@ public final class FixedWingGroundContactService {
          }
       }
 
-      minimum = (Iterable & List)destination$iv$iv;
+      minimum = (List)destination$iv$iv;
       $i$f$filter = 0;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault(minimum, 10));
       $i$f$filterTo = 0;

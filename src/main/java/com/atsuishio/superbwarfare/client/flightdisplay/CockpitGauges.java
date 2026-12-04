@@ -172,7 +172,7 @@ public final class CockpitGauges {
                         }
                      }
 
-                     var now = (Iterable & List)destination$iv$iv;
+                     var now = (List)destination$iv$iv;
                      $i$f$filter = 0;
                      destination$iv$iv = new ArrayList();
                      $i$f$filterTo = 0;
@@ -190,7 +190,7 @@ public final class CockpitGauges {
                         }
                      }
 
-                     now = (Iterable & List)destination$iv$iv;
+                     now = (List)destination$iv$iv;
                      $i$f$filter = 0;
                      destination$iv$iv = new ArrayList();
                      $i$f$filterTo = 0;
@@ -203,7 +203,7 @@ public final class CockpitGauges {
                         }
                      }
 
-                     Set kinds = CollectionsKt.toSet((Iterable & List)destination$iv$iv);
+                     Set kinds = CollectionsKt.toSet((List)destination$iv$iv);
                      if (kinds.isEmpty()) {
                         liveVehicleId = -1;
                      } else {

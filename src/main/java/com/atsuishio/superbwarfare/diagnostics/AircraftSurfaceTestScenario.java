@@ -846,7 +846,7 @@ public final class AircraftSurfaceTestScenario {
                destination$iv$iv.add(this.home.add(item$iv$iv, 5.0, -item$iv$iv));
             }
 
-            $this$map$iv = (Iterable & List)destination$iv$iv;
+            $this$map$iv = (List)destination$iv$iv;
             $i$f$map = 0;
             Iterator direction = $this$map$iv.iterator();
 

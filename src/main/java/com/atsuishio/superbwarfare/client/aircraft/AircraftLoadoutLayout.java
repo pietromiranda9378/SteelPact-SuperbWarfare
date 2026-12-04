@@ -63,11 +63,11 @@ public final class AircraftLoadoutLayout {
                destination$iv$ivx.add(TuplesKt.to(item$iv$iv, y));
             }
 
-            var list$iv$iv = (Iterable & List)destination$iv$ivx;
+            var list$iv$iv = (List)destination$iv$ivx;
             CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
          }
 
-         List candidates = CollectionsKt.plus(var36, (Iterable & List)destination$iv$iv);
+         List candidates = CollectionsKt.plus(var36, (List)destination$iv$iv);
          Iterable $this$filter$iv = candidates;
          int $i$f$filter = 0;
          var destination$iv$ivx = new ArrayList();
@@ -107,7 +107,7 @@ public final class AircraftLoadoutLayout {
             }
          }
 
-         $this$filter$iv = (Iterable & List)destination$iv$ivx;
+         $this$filter$iv = (List)destination$iv$ivx;
          int $i$f$minByOrNull = 0;
          Iterator iterator$iv = $this$filter$iv.iterator();
          if (!iterator$iv.hasNext()) {

@@ -41,7 +41,7 @@ public final class DepletionReload {
          }
       }
 
-      $this$filter$iv = (Iterable & List)destination$iv$iv;
+      $this$filter$iv = (List)destination$iv$iv;
       $i$f$filter = 0;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$filter$iv, 10));
       $i$f$filterTo = 0;
@@ -52,7 +52,7 @@ public final class DepletionReload {
          destination$iv$iv.add(TuplesKt.to(var31.get(0), var31.get(1)));
       }
 
-      $this$filter$iv = (Iterable & List)destination$iv$iv;
+      $this$filter$iv = (List)destination$iv$iv;
       $i$f$filter = 0;
       List pts = CollectionsKt.sortedWith($this$filter$iv, new DepletionReload$seconds$$inlined$sortedBy$1());
       if (!pts.isEmpty() && magazine > 0) {

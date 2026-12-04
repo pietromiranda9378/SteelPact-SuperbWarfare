@@ -781,7 +781,7 @@ public final class PerfProbe {
             destination$iv$ivx.add((double)$active.getPhases()[it * 8 + k]);
          }
 
-         double mean = CollectionsKt.averageOfDouble((Iterable & List)destination$iv$ivx);
+         double mean = CollectionsKt.averageOfDouble((List)destination$iv$ivx);
          Double var36 = mean;
          out.put(PHASE_NAMES.get(k), var36);
          switch (k) {

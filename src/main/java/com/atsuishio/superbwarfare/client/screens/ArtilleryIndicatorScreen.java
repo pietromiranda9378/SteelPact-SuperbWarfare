@@ -235,7 +235,7 @@ public class ArtilleryIndicatorScreen extends Screen {
       editBox.setTextColorUneditable(-1);
       editBox.setBordered(false);
       editBox.setMaxLength(9);
-      this.addWidget((GuiEventListener)editBox);
+      this.addWidget(editBox);
       editBox.setEditable(true);
       editBox.setFilter(ArtilleryIndicatorScreen::initEditBox$lambda$1);
    }

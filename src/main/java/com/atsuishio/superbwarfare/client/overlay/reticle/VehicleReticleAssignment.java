@@ -64,11 +64,11 @@ public final class VehicleReticleAssignment {
             destination$iv$ivx.add(it.getFamily());
          }
 
-         Iterable list$iv$iv = CollectionsKt.plus(var11, (Iterable & List)destination$iv$ivx);
+         Iterable list$iv$iv = CollectionsKt.plus(var11, (List)destination$iv$ivx);
          CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
       }
 
-      return CollectionsKt.toSet((Iterable & List)destination$iv$iv);
+      return CollectionsKt.toSet((List)destination$iv$iv);
    }
 
    @NotNull

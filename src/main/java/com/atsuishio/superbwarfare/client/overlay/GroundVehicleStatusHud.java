@@ -114,7 +114,7 @@ public final class GroundVehicleStatusHud {
             }
          }
 
-         $this$filter$iv = (Iterable & List)destination$iv$iv;
+         $this$filter$iv = (List)destination$iv$iv;
          $i$f$filter = 0;
 
          for (VehicleModuleHudMarker marker : CollectionsKt.sortedWith($this$filter$iv, new GroundVehicleStatusHud$render$$inlined$sortedByDescending$1(hull))) {

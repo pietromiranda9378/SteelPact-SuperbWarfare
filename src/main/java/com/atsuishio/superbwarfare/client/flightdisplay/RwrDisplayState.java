@@ -743,7 +743,7 @@ public final class RwrDisplayState {
                      }
                   }
 
-                  var var44 = (Iterable & List)destination$iv$iv;
+                  var var44 = (List)destination$iv$iv;
                   $i$f$filter = 0;
                   Iterator iterator$iv = var44.iterator();
                   if (!iterator$iv.hasNext()) {
@@ -790,7 +790,7 @@ public final class RwrDisplayState {
                destination$iv$iv.add(var93.getThreat());
             }
 
-            var var113 = (Iterable & List)destination$iv$iv;
+            var var113 = (List)destination$iv$iv;
             Comparator var46 = new RwrDisplayState$Companion$sample$$inlined$compareByDescending$1();
             List out = CollectionsKt.sortedWith(var113, new RwrDisplayState$Companion$sample$$inlined$thenByDescending$1(var46));
             Pair cm = vehicle.getCountermeasureCartridges();

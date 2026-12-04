@@ -440,7 +440,7 @@ public final class VehicleBeltSelection {
                   destination$iv$iv.add(it.getIndex());
                }
 
-               Set indices = CollectionsKt.toSet((Iterable & List)destination$iv$iv);
+               Set indices = CollectionsKt.toSet((List)destination$iv$iv);
                if (indices.contains(primary) && (secondary == -1 || indices.contains(secondary))) {
                   INSTANCE.apply(vehicle, weapon, primary, secondary);
                   if (save) {

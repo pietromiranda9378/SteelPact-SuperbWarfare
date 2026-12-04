@@ -288,7 +288,7 @@ public final class AircraftProjectileDamage {
                      }
                   }
 
-                  var var19 = (Iterable & List)destination$iv$iv;
+                  var var19 = (List)destination$iv$iv;
                   $i$f$filter = 0;
                   destination$iv$iv = new ArrayList();
                   $i$f$filterTo = 0;
@@ -306,7 +306,7 @@ public final class AircraftProjectileDamage {
                      }
                   }
 
-                  return CollectionsKt.toSet((Iterable & List)destination$iv$iv);
+                  return CollectionsKt.toSet((List)destination$iv$iv);
                }
             }
          }

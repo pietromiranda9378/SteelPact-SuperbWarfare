@@ -97,7 +97,7 @@ public final class AircraftLoadoutFraming {
             CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
          }
 
-         List allPoints = CollectionsKt.plus(var30, (Iterable & List)destination$iv$iv);
+         List allPoints = CollectionsKt.plus(var30, (List)destination$iv$iv);
          Vec3 var100 = fuselageCenter;
          Collection var35 = allPoints;
          Object var10001;

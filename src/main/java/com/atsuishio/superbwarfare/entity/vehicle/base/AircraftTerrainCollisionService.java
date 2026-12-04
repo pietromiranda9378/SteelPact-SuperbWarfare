@@ -190,7 +190,7 @@ public final class AircraftTerrainCollisionService {
                }
             }
 
-            $this$filter$iv = (Iterable & List)destination$iv$iv;
+            $this$filter$iv = (List)destination$iv$iv;
             $i$f$filter = 0;
             destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$filter$iv, 10));
             $i$f$filterTo = 0;
@@ -297,7 +297,7 @@ public final class AircraftTerrainCollisionService {
                }
             }
 
-            $this$filter$iv = (Iterable & List)destination$iv$iv;
+            $this$filter$iv = (List)destination$iv$iv;
             $i$f$filter = 0;
             destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$filter$iv, 10));
             $i$f$filterTo = 0;
@@ -330,7 +330,7 @@ public final class AircraftTerrainCollisionService {
                      }
                   }
 
-                  var var83 = (Iterable & List)destination$iv$ivx;
+                  var var83 = (List)destination$iv$ivx;
                   $i$f$filterx = 0;
                   destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault(var83, 10));
                   $i$f$filterTox = 0;

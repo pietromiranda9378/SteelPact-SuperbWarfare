@@ -1480,7 +1480,7 @@ public final class ClientEventHandler {
             }
          }
 
-         $this$filter$iv = (Iterable & List)destination$iv$iv;
+         $this$filter$iv = (List)destination$iv$iv;
          $i$f$filter = 0;
          List list = CollectionsKt.sortedWith($this$filter$iv, new ClientEventHandler$doGunMeleeAttack$$inlined$sortedBy$1(player));
          CollectionsKt.addAll(attackList, list);

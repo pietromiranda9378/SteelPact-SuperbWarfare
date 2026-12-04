@@ -816,7 +816,7 @@ public final class VehicleWeaponRuntime {
                }
             }
 
-            var var24 = (Iterable & List)destination$iv$iv;
+            var var24 = (List)destination$iv$iv;
             it = 0;
 
             for (Object element$iv : var24) {

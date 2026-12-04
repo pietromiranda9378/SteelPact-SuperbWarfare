@@ -137,7 +137,7 @@ public final class VehicleSettingsScreenLayout {
             CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
          }
 
-         var10000 = CollectionsKt.plus(var11, (Iterable & List)destination$iv$iv);
+         var10000 = CollectionsKt.plus(var11, (List)destination$iv$iv);
          $this$flatMap$iv = new VehicleSettingsMenuLayout.Box[]{
             this.plane != null ? (VehicleSettingsMenuLayout.Box)this.plane.getFirst() : null,
             this.plane != null ? (VehicleSettingsMenuLayout.Box)this.plane.getSecond() : null,

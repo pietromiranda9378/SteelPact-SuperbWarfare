@@ -667,7 +667,7 @@ public final class AircraftDetachedWings {
                      destination$iv$ivx.add(var79.getOwner());
                   }
 
-                  Set ids = CollectionsKt.toSet((Iterable & List)destination$iv$ivx);
+                  Set ids = CollectionsKt.toSet((List)destination$iv$ivx);
                   Iterable var106 = level.entitiesForRendering();
                   Intrinsics.checkNotNullExpressionValue(var106, "entitiesForRendering(...)");
                   Iterable $this$filterIsInstance$iv = var106;
@@ -681,7 +681,7 @@ public final class AircraftDetachedWings {
                      }
                   }
 
-                  $this$filterIsInstance$iv = (Iterable & List)destination$iv$ivxx;
+                  $this$filterIsInstance$iv = (List)destination$iv$ivxx;
                   $i$f$filterTo = 0;
                   var destination$iv$ivxxx = new ArrayList();
                   $i$f$filterIsInstanceTo = 0;
@@ -694,7 +694,7 @@ public final class AircraftDetachedWings {
                      }
                   }
 
-                  $this$filterIsInstance$iv = (Iterable & List)destination$iv$ivxxx;
+                  $this$filterIsInstance$iv = (List)destination$iv$ivxxx;
                   $i$f$filterTo = 0;
                   int capacity$iv = RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault($this$filterIsInstance$iv, 10)), 16);
                   Map destination$iv$ivxxxx = new LinkedHashMap(capacity$iv);

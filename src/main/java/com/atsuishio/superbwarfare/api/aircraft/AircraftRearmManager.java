@@ -1273,7 +1273,7 @@ public final class AircraftRearmManager {
                   }
                }
 
-               var17 = CollectionsKt.joinToString((Iterable & List)destination$iv$iv, " ", "", "", -1, "...", AircraftRearmManager::describeAmmoKey$lambda$34);
+               var17 = CollectionsKt.joinToString((List)destination$iv$iv, " ", "", "", -1, "...", AircraftRearmManager::describeAmmoKey$lambda$34);
             }
 
             return var17;

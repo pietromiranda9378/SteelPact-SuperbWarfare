@@ -173,11 +173,11 @@ public final class AircraftDebrisContact {
                destination$iv$ivx.add(x.cross(it));
             }
 
-            var list$iv$iv = (Iterable & List)destination$iv$ivx;
+            var list$iv$iv = (List)destination$iv$ivx;
             CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
          }
 
-         Collection var47 = CollectionsKt.plus(var45, (Iterable & List)destination$iv$iv);
+         Collection var47 = CollectionsKt.plus(var45, (List)destination$iv$iv);
          Vec3[] var41 = new Vec3[]{new Vec3(1.0, 0.0, 0.0), new Vec3(0.0, 0.0, 1.0)};
 
          for (Vec3 candidatex : CollectionsKt.plus(var47, CollectionsKt.listOf(var41))) {

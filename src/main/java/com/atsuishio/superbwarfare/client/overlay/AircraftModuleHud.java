@@ -552,7 +552,7 @@ public final class AircraftModuleHud {
          destination$iv$iv.add(name.getAsJsonObject());
       }
 
-      $this$map$iv = (Iterable & List)destination$iv$iv;
+      $this$map$iv = (List)destination$iv$iv;
       $i$f$map = 0;
       int capacity$iv = RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10)), 16);
       Map destination$iv$ivx = new LinkedHashMap(capacity$iv);
@@ -856,7 +856,7 @@ public final class AircraftModuleHud {
                destination$iv$iv.add(raster.getModules().indexOf(AircraftDamageSections.moduleId(surface.getId(), item$iv$iv)));
             }
 
-            $this$map$iv = (Iterable & List)destination$iv$iv;
+            $this$map$iv = (List)destination$iv$iv;
             $i$f$map = 0;
             destination$iv$iv = new ArrayList();
             $i$f$mapTo = 0;
@@ -869,7 +869,7 @@ public final class AircraftModuleHud {
                }
             }
 
-            Set own = CollectionsKt.toSet((Iterable & List)destination$iv$iv);
+            Set own = CollectionsKt.toSet((List)destination$iv$iv);
             if (!own.isEmpty()) {
                Iterable $this$map$ivx = (Iterable)CollectionsKt.getIndices(surface.getSections());
                int $i$f$mapx = 0;

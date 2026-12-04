@@ -171,7 +171,7 @@ public final class VehicleWeaponHudMetadata {
             destination$iv$iv.add(((Number)it.getSecond()).intValue());
          }
 
-         var $this$filter$iv = (Iterable & List)destination$iv$iv;
+         var $this$filter$iv = (List)destination$iv$iv;
          $i$f$map = 0;
          destination$iv$iv = new ArrayList();
          $i$f$mapTo = 0;
@@ -184,7 +184,7 @@ public final class VehicleWeaponHudMetadata {
             }
          }
 
-         Integer var27 = (Integer)CollectionsKt.minOrNull((Iterable & List)destination$iv$iv);
+         Integer var27 = (Integer)CollectionsKt.minOrNull((List)destination$iv$iv);
          return var27 != null ? var27 : 0;
       }
    }

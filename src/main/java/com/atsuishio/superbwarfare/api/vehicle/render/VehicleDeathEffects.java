@@ -93,7 +93,7 @@ public final class VehicleDeathEffects {
             }
          }
 
-         $this$filter$iv = (Iterable & List)destination$iv$iv;
+         $this$filter$iv = (List)destination$iv$iv;
          var var21 = new HashSet();
          int $i$f$mapTo = 0;
 

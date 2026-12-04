@@ -291,7 +291,7 @@ public final class DistantBombDiagnostics {
                   }
                }
 
-               $this$single$iv = (Iterable & List)destination$iv$iv;
+               $this$single$iv = (List)destination$iv$iv;
                int $i$f$singlex = 0;
                Object single$iv = null;
                boolean found$iv = false;

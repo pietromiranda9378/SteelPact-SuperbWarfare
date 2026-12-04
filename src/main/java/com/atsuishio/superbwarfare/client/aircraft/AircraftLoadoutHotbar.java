@@ -54,7 +54,7 @@ public final class AircraftLoadoutHotbar {
          }
       }
 
-      $this$filterNot$iv = (Iterable & List)destination$iv$iv;
+      $this$filterNot$iv = (List)destination$iv$iv;
       $i$f$filterNot = 0;
       destination$iv$iv = new ArrayList();
       $i$f$filterNotTo = 0;
@@ -79,11 +79,11 @@ public final class AircraftLoadoutHotbar {
             destination$iv$ivx.add(new Triple(mount, var19, pos));
          }
 
-         var list$iv$iv = (Iterable & List)destination$iv$ivx;
+         var list$iv$iv = (List)destination$iv$ivx;
          CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
       }
 
-      var var10000 = (Iterable & List)destination$iv$iv;
+      var var10000 = (List)destination$iv$iv;
       Comparator var26 = new AircraftLoadoutHotbar$externalStations$$inlined$compareByDescending$1();
       Comparator var27 = new AircraftLoadoutHotbar$externalStations$$inlined$thenByDescending$1(var26);
       Comparator var28 = new AircraftLoadoutHotbar$externalStations$$inlined$thenBy$1(var27);
@@ -126,7 +126,7 @@ public final class AircraftLoadoutHotbar {
          }
       }
 
-      $this$filter$iv = (Iterable & List)destination$iv$iv;
+      $this$filter$iv = (List)destination$iv$iv;
       $i$f$filter = 0;
       destination$iv$iv = new ArrayList();
       $i$f$filterTo = 0;
@@ -151,11 +151,11 @@ public final class AircraftLoadoutHotbar {
             destination$iv$ivx.add(new Triple(mount, var19, pos));
          }
 
-         var list$iv$iv = (Iterable & List)destination$iv$ivx;
+         var list$iv$iv = (List)destination$iv$ivx;
          CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
       }
 
-      var var10000 = (Iterable & List)destination$iv$iv;
+      var var10000 = (List)destination$iv$iv;
       Comparator var26 = new AircraftLoadoutHotbar$internalStations$$inlined$compareByDescending$1();
       Comparator var27 = new AircraftLoadoutHotbar$internalStations$$inlined$thenByDescending$1(var26);
       Comparator var28 = new AircraftLoadoutHotbar$internalStations$$inlined$thenBy$1(var27);

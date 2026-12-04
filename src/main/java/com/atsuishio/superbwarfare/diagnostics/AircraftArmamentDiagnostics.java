@@ -599,7 +599,7 @@ public final class AircraftArmamentDiagnostics {
                      }
                   }
 
-                  this.launched = CollectionsKt.toList((Iterable & List)destination$iv$iv);
+                  this.launched = CollectionsKt.toList((List)destination$iv$iv);
                   this.checkCase("laser launch spawns a tagged missile", this.launched.size() == 1);
                   this.checkCase("missile sees designated point", Intrinsics.areEqual(AircraftArmamentManager.laserTarget(this.launched.get(0)), this.pointA));
                   break;
@@ -686,7 +686,7 @@ public final class AircraftArmamentDiagnostics {
                   }
                }
 
-               $this$filter$iv = CollectionsKt.toList((Iterable & List)destination$iv$iv);
+               $this$filter$iv = CollectionsKt.toList((List)destination$iv$iv);
                $i$f$filter = 0;
 
                for (Object element$iv : $this$filter$iv) {

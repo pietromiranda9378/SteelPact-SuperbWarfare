@@ -155,7 +155,7 @@ public final class HudStillSlots<K, V> {
                   }
                }
 
-               var $this$minByOrNull$iv = (Iterable & List)destination$iv$iv;
+               var $this$minByOrNull$iv = (List)destination$iv$iv;
                $i$f$filter = 0;
                Iterator iterator$iv = $this$minByOrNull$iv.iterator();
                Object var41;

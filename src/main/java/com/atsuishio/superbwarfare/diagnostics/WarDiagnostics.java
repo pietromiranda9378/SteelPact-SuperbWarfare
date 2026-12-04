@@ -610,7 +610,7 @@ public final class WarDiagnostics {
             var8 = var4;
          }
 
-         var10000.origin = var8;
+         this.origin = var8;
          this.units = new ArrayList<>();
          this.byVehicle = new IdentityHashMap<>();
          this.flights = new IdentityHashMap<>();
@@ -1056,7 +1056,7 @@ public final class WarDiagnostics {
                         destination$iv$ivx.add(this.guidance((JsonObject)var49.getSecond()));
                      }
 
-                     List kinds = CollectionsKt.distinct((Iterable & List)destination$iv$ivx);
+                     List kinds = CollectionsKt.distinct((List)destination$iv$ivx);
                      String kind = (String)kinds.get((mountIndex + unit.getSlot()) % kinds.size());
                      Iterable $this$first$iv = options;
                      int $i$f$first = 0;
@@ -1639,7 +1639,7 @@ public final class WarDiagnostics {
                         }
                      }
 
-                     $this$filter$ivx = (Iterable & List)destination$iv$ivx;
+                     $this$filter$ivx = (List)destination$iv$ivx;
                      $i$f$filterx = 0;
                      Iterator iterator$iv = $this$filter$ivx.iterator();
                      if (!iterator$iv.hasNext()) {

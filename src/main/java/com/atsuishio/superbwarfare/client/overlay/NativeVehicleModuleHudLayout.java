@@ -139,7 +139,7 @@ public final class NativeVehicleModuleHudLayout {
          }
       }
 
-      $this$mapIndexedNotNull$iv = (Iterable & List)destination$iv$iv;
+      $this$mapIndexedNotNull$iv = (List)destination$iv$iv;
       $i$f$mapIndexedNotNull = 0;
       Map destination$iv$ivx = new LinkedHashMap();
       $i$f$mapIndexedNotNullTo = 0;

@@ -3899,7 +3899,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                destination$iv$iv.add(ArraysKt.toList(itx));
             }
 
-            this.setDogTagIcon(CollectionsKt.toList((Iterable & List)destination$iv$iv));
+            this.setDogTagIcon(CollectionsKt.toList((List)destination$iv$iv));
             return InteractionResult.SUCCESS;
          } else if (stack.getItem() instanceof NameTagItem && stack.hasCustomHoverName()) {
             this.setCustomName(stack.getHoverName());
@@ -5191,15 +5191,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          id,
          health,
          destroyed,
-         (Function3<? super ResourceLocation, ? super Double, ? super Boolean, VehicleModuleState>)(
-            new Function3<ResourceLocation, Double, Boolean, VehicleModuleState>() {
-               public final VehicleModuleState invoke(ResourceLocation p0, double p1, boolean p2) {
-                  Intrinsics.checkNotNullParameter(p0, "p0");
-                  return ((VehicleModuleStateService)(this.vehicleModuleStateService)).setState(p0, p1, p2);
-               }
-
-            }
-         )
+         (p0, p1, p2) -> this.vehicleModuleStateService.setState(p0, p1, p2)
       );
    }
 

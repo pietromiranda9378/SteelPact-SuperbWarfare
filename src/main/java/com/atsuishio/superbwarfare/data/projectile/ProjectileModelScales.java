@@ -89,7 +89,7 @@ public final class ProjectileModelScales {
          }
       }
 
-      standIns = MapsKt.toMap((Iterable & List)destination$iv$iv);
+      standIns = MapsKt.toMap((List)destination$iv$iv);
    }
 
    @NotNull

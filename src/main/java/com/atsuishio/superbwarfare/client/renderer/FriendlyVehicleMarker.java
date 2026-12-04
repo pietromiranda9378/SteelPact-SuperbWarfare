@@ -79,7 +79,7 @@ public final class FriendlyVehicleMarker {
                }
             }
 
-            friendly = CollectionsKt.toSet((Iterable & List)destination$iv$iv);
+            friendly = CollectionsKt.toSet((List)destination$iv$iv);
             level = current;
             expires = current.getGameTime() + 30;
          }

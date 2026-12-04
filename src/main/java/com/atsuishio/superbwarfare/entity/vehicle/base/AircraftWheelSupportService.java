@@ -117,7 +117,7 @@ public final class AircraftWheelSupportService {
                      }
                   }
 
-                  correction = (Iterable & List)destination$iv$iv;
+                  correction = (List)destination$iv$iv;
                   $i$f$filter = 0;
                   Iterator iterator$iv = correction.iterator();
                   if (!iterator$iv.hasNext()) {
@@ -252,7 +252,7 @@ public final class AircraftWheelSupportService {
             destination$iv$ivx.add(var34.terrainInfo());
          }
 
-         return CollectionsKt.plus(var16, (Iterable & List)destination$iv$ivx);
+         return CollectionsKt.plus(var16, (List)destination$iv$ivx);
       }
    }
 

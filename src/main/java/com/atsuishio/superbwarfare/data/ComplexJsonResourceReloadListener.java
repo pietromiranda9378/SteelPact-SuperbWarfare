@@ -49,7 +49,7 @@ import net.minecraft.util.profiling.ProfilerFiller;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public final class ComplexJsonResourceReloadListener extends SimplePreparableReloadListener<List<? extends ComplexJsonResourceReloadListener.PreparedData>> {
+public final class ComplexJsonResourceReloadListener extends SimplePreparableReloadListener<List<ComplexJsonResourceReloadListener.PreparedData>> {
    @NotNull
    private final Map<String, DataLoader.GeneralData<?>> data;
    @NotNull

@@ -83,45 +83,7 @@ public final class VehicleAssemblingTableVehicleRenderer extends GeoEntityRender
       poseStack.popPose();
    }
 
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void preRender(
-      PoseStack p0,
-      Entity p1,
-      BakedGeoModel p2,
-      MultiBufferSource p3,
-      VertexConsumer p4,
-      boolean p5,
-      float p6,
-      int p7,
-      int p8,
-      float p9,
-      float p10,
-      float p11,
-      float p12
-   ) {
-      this.preRender(p0, (VehicleAssemblingTableVehicleEntity)p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12);
-   }
 
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void preRender(
-      PoseStack p0,
-      GeoAnimatable p1,
-      BakedGeoModel p2,
-      MultiBufferSource p3,
-      VertexConsumer p4,
-      boolean p5,
-      float p6,
-      int p7,
-      int p8,
-      float p9,
-      float p10,
-      float p11,
-      float p12
-   ) {
-      this.preRender(p0, (VehicleAssemblingTableVehicleEntity)p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12);
-   }
 
    // $VF: synthetic method
    // $VF: bridge method

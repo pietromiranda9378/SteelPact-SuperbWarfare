@@ -653,8 +653,8 @@ public final class ServerImpactLookahead {
          }
 
          BallisticPass.Step passx = var80;
-         start = passx.end;
-         velocity = passx.velocity;
+         start = passx.getEnd();
+         velocity = passx.getVelocity();
          decided += result.getSteps();
       }
 

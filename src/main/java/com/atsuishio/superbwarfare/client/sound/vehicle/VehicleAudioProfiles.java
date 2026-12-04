@@ -34,7 +34,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 @EventBusSubscriber(value = Dist.CLIENT, modid = "superbwarfare", bus = Bus.MOD)
-public final class VehicleAudioProfiles extends SimplePreparableReloadListener<Map<ResourceLocation, ? extends JsonObject>> {
+public final class VehicleAudioProfiles extends SimplePreparableReloadListener<Map<ResourceLocation, JsonObject>> {
    @NotNull
    public static final VehicleAudioProfiles INSTANCE = new VehicleAudioProfiles();
    @NotNull
@@ -461,20 +461,7 @@ public final class VehicleAudioProfiles extends SimplePreparableReloadListener<M
          int var15,
          DefaultConstructorMarker var16
       ) {
-         if ((var15 & 2048) != 0) {
-            float[] var17 = new float[]{1.0F, 1.0F};
-            var12 = var17;
-         }
-
-         if ((var15 & 4096) != 0) {
-            var13 = 0.0F;
-         }
-
-         if ((var15 & 8192) != 0) {
-            var14 = 0.0F;
-         }
-
-         this(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, var12, var13, var14);
+         this(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, (var15 & 2048) != 0 ? new float[]{1.0F, 1.0F} : var12, (var15 & 4096) != 0 ? 0.0F : var13, (var15 & 8192) != 0 ? 0.0F : var14);
       }
 
       @Nullable

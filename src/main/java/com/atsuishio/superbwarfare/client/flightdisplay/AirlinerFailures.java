@@ -228,7 +228,7 @@ public final class AirlinerFailures {
          }
       }
 
-      var var10000 = (Iterable & List)destination$iv$iv;
+      var var10000 = (List)destination$iv$iv;
       Comparator var12 = new AirlinerFailures$shown$$inlined$compareBy$1();
       return CollectionsKt.sortedWith(var10000, new AirlinerFailures$shown$$inlined$thenByDescending$1(var12));
    }

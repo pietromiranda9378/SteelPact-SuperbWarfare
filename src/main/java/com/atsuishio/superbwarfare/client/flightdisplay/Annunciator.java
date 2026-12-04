@@ -191,7 +191,7 @@ public final class Annunciator {
                         CollectionsKt.addAll(destination$iv$ivx, list$iv$iv);
                      }
 
-                     var var27 = (Iterable & List)destination$iv$ivx;
+                     var var27 = (List)destination$iv$ivx;
                      $i$f$flatMap = 0;
                      var destination$iv$ivxx = new ArrayList(CollectionsKt.collectionSizeOrDefault(var27, 10));
                      $i$f$flatMapTo = 0;
@@ -202,7 +202,7 @@ public final class Annunciator {
                         destination$iv$ivxx.add(var43.getCondition());
                      }
 
-                     Set wanted = CollectionsKt.toSet((Iterable & List)destination$iv$ivxx);
+                     Set wanted = CollectionsKt.toSet((List)destination$iv$ivxx);
                      FlightDisplayState var46 = FlightDisplayState.Companion.sample(vehicle, partialTick);
                      if (var46 == null) {
                         Annunciator $this$renderTick_u24lambda_u2414 = this;
@@ -603,7 +603,7 @@ public final class Annunciator {
          destination$iv$iv.add(StringsKt.trim(k).toString());
       }
 
-      var var15 = (Iterable & List)destination$iv$iv;
+      var var15 = (List)destination$iv$iv;
       $i$f$map = 0;
       destination$iv$iv = new ArrayList();
       $i$f$mapTo = 0;
@@ -616,7 +616,7 @@ public final class Annunciator {
          }
       }
 
-      List lines = CollectionsKt.take((Iterable & List)destination$iv$iv, 2);
+      List lines = CollectionsKt.take((List)destination$iv$iv, 2);
       if (!lines.isEmpty()) {
          Font fontx = DisplayDraw.INSTANCE.getFont();
          Iterator var20 = lines.iterator();
@@ -737,7 +737,7 @@ public final class Annunciator {
             }
          }
 
-         $this$orEmpty$iv = (Iterable & List)destination$iv$iv;
+         $this$orEmpty$iv = (List)destination$iv$iv;
          $i$f$orEmpty = 0;
          destination$iv$iv = new ArrayList();
          $i$f$filterTo = 0;
@@ -1319,7 +1319,7 @@ public final class Annunciator {
                                     }
                                  }
 
-                                 $this$orEmpty$iv = (Iterable & List)destination$iv$iv;
+                                 $this$orEmpty$iv = (List)destination$iv$iv;
                                  $i$f$orEmpty = 0;
                                  destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$orEmpty$iv, 10));
                                  $i$f$filterTo = 0;

@@ -268,7 +268,7 @@ public final class AircraftDamageSections {
             }
          }
 
-         return CollectionsKt.joinToString((Iterable & List)destination$iv$iv, ",", "", "", -1, "...", AircraftDamageSections::brokenModules$lambda$2);
+         return CollectionsKt.joinToString((List)destination$iv$iv, ",", "", "", -1, "...", AircraftDamageSections::brokenModules$lambda$2);
       }
    }
 
@@ -291,7 +291,7 @@ public final class AircraftDamageSections {
          }
       }
 
-      return CollectionsKt.joinToString(CollectionsKt.sorted(CollectionsKt.take(CollectionsKt.distinct((Iterable & List)destination$iv$iv), 128)), ";", "", "", -1, "...", AircraftDamageSections::farModuleSnapshot$lambda$4);
+      return CollectionsKt.joinToString(CollectionsKt.sorted(CollectionsKt.take(CollectionsKt.distinct((List)destination$iv$iv), 128)), ";", "", "", -1, "...", AircraftDamageSections::farModuleSnapshot$lambda$4);
    }
 
    @JvmStatic
@@ -329,7 +329,7 @@ public final class AircraftDamageSections {
             destination$iv$iv.add(moduleId("engine", item$iv$iv));
          }
 
-         Collection var40 = CollectionsKt.plus(var21, (Iterable & List)destination$iv$iv);
+         Collection var40 = CollectionsKt.plus(var21, (List)destination$iv$iv);
          $this$map$iv = layout.getSurfaces();
          var21 = var40;
          $i$f$map = 0;
@@ -351,11 +351,11 @@ public final class AircraftDamageSections {
                destination$iv$ivx.add(moduleId(s.getId(), item$iv$iv));
             }
 
-            var list$iv$iv = (Iterable & List)destination$iv$ivx;
+            var list$iv$iv = (List)destination$iv$ivx;
             CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
          }
 
-         return CollectionsKt.plus(var21, (Iterable & List)destination$iv$iv);
+         return CollectionsKt.plus(var21, (List)destination$iv$iv);
       }
    }
 
@@ -595,7 +595,7 @@ public final class AircraftDamageSections {
                }
             }
 
-            var list$iv$iv = (Iterable & List)destination$iv$ivx;
+            var list$iv$iv = (List)destination$iv$ivx;
             CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
          }
 
@@ -2151,7 +2151,7 @@ public final class AircraftDamageSections {
             }
          }
 
-         $this$filter$ivxx = (Iterable & List)destination$iv$ivxx;
+         $this$filter$ivxx = (List)destination$iv$ivxx;
          $i$f$filterxx = 0;
          int capacity$iv = RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault($this$filter$ivxx, 10)), 16);
          Map destination$iv$ivxxx = new LinkedHashMap(capacity$iv);

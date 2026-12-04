@@ -52,7 +52,7 @@ public final class VehicleEntityContacts {
                }
             }
 
-            $this$filter$iv = (Iterable & List)destination$iv$iv;
+            $this$filter$iv = (List)destination$iv$iv;
             $i$f$filter = 0;
             destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$filter$iv, 10));
             $i$f$filterTo = 0;

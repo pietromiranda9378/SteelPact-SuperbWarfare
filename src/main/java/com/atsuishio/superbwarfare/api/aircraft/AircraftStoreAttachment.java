@@ -262,7 +262,7 @@ public final class AircraftStoreAttachment {
                      destination$iv$ivx.add(new AircraftStoreAttachment.Placement(var124, var180, var181, var182, var121, null, 32, null));
                   }
 
-                  var list$iv$iv = (Iterable & List)destination$iv$ivx;
+                  var list$iv$iv = (List)destination$iv$ivx;
                   CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
                }
 
@@ -528,7 +528,7 @@ public final class AircraftStoreAttachment {
                   destination$iv$ivxx.add((AircraftStoreAttachment.Placement)var125.get(copy));
                }
 
-               var list$iv$iv = (Iterable & List)destination$iv$ivxx;
+               var list$iv$iv = (List)destination$iv$ivxx;
                CollectionsKt.addAll(destination$iv$ivx, list$iv$iv);
             }
 
@@ -1003,7 +1003,7 @@ public final class AircraftStoreAttachment {
             destination$iv$iv.add(var14.getAsString());
          }
 
-         Set allowed = CollectionsKt.toSet((Iterable & List)destination$iv$iv);
+         Set allowed = CollectionsKt.toSet((List)destination$iv$iv);
 
          for (List list : (java.util.List<List>)(lists)) {
             for (AircraftStoreAttachment.Station station : (java.util.List<AircraftStoreAttachment.Station>)(list)) {

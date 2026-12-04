@@ -252,7 +252,7 @@ public final class VehicleReticles {
          }
       }
 
-      $this$filter$iv = (Iterable & List)destination$iv$iv;
+      $this$filter$iv = (List)destination$iv$iv;
       $i$f$filter = 0;
       int capacity$iv = RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault($this$filter$iv, 10)), 16);
       Map destination$iv$ivx = new LinkedHashMap(capacity$iv);

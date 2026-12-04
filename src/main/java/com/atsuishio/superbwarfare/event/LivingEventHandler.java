@@ -928,7 +928,7 @@ public final class LivingEventHandler {
             destination$iv$iv.add(p0.getEffect());
          }
 
-         $this$map$iv = (Iterable & List)destination$iv$iv;
+         $this$map$iv = (List)destination$iv$iv;
          $i$f$map = 0;
          destination$iv$iv = new ArrayList();
          $i$f$mapTo = 0;

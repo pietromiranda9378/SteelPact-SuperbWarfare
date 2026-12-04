@@ -62,7 +62,7 @@ public final class AircraftEntityCollisionService {
             }
          }
 
-         $this$filterIsInstance$iv = (Iterable & List)destination$iv$iv;
+         $this$filterIsInstance$iv = (List)destination$iv$iv;
          $i$f$filterIsInstance = 0;
          destination$iv$iv = new ArrayList();
          $i$f$filterIsInstanceTo = 0;

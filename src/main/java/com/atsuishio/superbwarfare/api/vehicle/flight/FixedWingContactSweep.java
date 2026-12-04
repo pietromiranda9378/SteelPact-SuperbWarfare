@@ -205,7 +205,7 @@ public final class FixedWingContactSweep {
                   }
                }
 
-               var var22 = (Iterable & List)destination$iv$iv;
+               var var22 = (List)destination$iv$iv;
                $i$f$filter = 0;
                destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault(var22, 10));
                $i$f$filterTo = 0;

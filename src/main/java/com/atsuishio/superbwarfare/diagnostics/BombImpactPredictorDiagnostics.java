@@ -717,7 +717,7 @@ public final class BombImpactPredictorDiagnostics {
                            }
                         }
 
-                        var43 = (Iterable & List)destination$iv$iv;
+                        var43 = (List)destination$iv$iv;
                         $i$f$filterIsInstance = 0;
                         Object single$iv = null;
                         boolean found$iv = false;

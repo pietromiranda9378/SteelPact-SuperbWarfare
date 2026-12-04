@@ -1337,7 +1337,7 @@ public final class AircraftArmamentRegistry {
                            destination$iv$iv.add((String)var482.getKey());
                         }
 
-                        Set var677 = CollectionsKt.toSet((Iterable & List)destination$iv$iv);
+                        Set var677 = CollectionsKt.toSet((List)destination$iv$iv);
                         String[] var286 = new String[]{"MaxDepthBlocks", "MaxBlockHardness", "FuzeDelayTicks"};
                         if (!Intrinsics.areEqual(var677, SetsKt.setOf(var286))) {
                            String var315 = "Failed requirement.";
@@ -1413,7 +1413,7 @@ public final class AircraftArmamentRegistry {
                         }
 
                         label1909: {
-                           Set keys = CollectionsKt.toSet((Iterable & List)destination$iv$iv);
+                           Set keys = CollectionsKt.toSet((List)destination$iv$iv);
                            if (keys.containsAll(required)) {
                               $this$map$iv = keys;
                               $i$f$map = 0;
@@ -2370,7 +2370,7 @@ public final class AircraftArmamentRegistry {
                                     destination$iv$iv.add(var488.getAsString());
                                  }
 
-                                 if (CollectionsKt.distinct((Iterable & List)destination$iv$iv).size() == var238.size()) {
+                                 if (CollectionsKt.distinct((List)destination$iv$iv).size() == var238.size()) {
                                     var554 = true;
                                     break label2385;
                                  }
@@ -2427,7 +2427,7 @@ public final class AircraftArmamentRegistry {
                         }
                      }
 
-                     $this$filter$iv = (Iterable & List)destination$iv$iv;
+                     $this$filter$iv = (List)destination$iv$iv;
                      $i$f$filter = 0;
                      destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$filter$iv, 10));
                      $i$f$filterTo = 0;
@@ -2439,7 +2439,7 @@ public final class AircraftArmamentRegistry {
                         destination$iv$iv.add(var37);
                      }
 
-                     Set singleIds = CollectionsKt.toSet((Iterable & List)destination$iv$iv);
+                     Set singleIds = CollectionsKt.toSet((List)destination$iv$iv);
 
                      for (JsonObject mountx : this.mounts(json)) {
                         JsonElement var273 = mountx.get("Mirror");
@@ -2483,7 +2483,7 @@ public final class AircraftArmamentRegistry {
                            destination$iv$ivxx.add(var539.getAsString());
                         }
 
-                        Pair var465 = TuplesKt.to(var496, CollectionsKt.toSet((Iterable & List)destination$iv$ivxx));
+                        Pair var465 = TuplesKt.to(var496, CollectionsKt.toSet((List)destination$iv$ivxx));
                         destination$iv$ivx.put(var465.getFirst(), var465.getSecond());
                      }
 
@@ -2524,7 +2524,7 @@ public final class AircraftArmamentRegistry {
                                  destination$iv$ivxx.add(var540.getAsJsonObject());
                               }
 
-                              for (JsonObject condition : CollectionsKt.plus(var497, (Iterable & List)destination$iv$ivxx)) {
+                              for (JsonObject condition : CollectionsKt.plus(var497, (List)destination$iv$ivxx)) {
                                  JsonArray var594 = condition.getAsJsonArray("Stores");
                                  Intrinsics.checkNotNullExpressionValue(var594, "getAsJsonArray(...)");
                                  Iterable $this$all$ivxxx = (Iterable)var594;
@@ -2894,7 +2894,7 @@ public final class AircraftArmamentRegistry {
                      CollectionsKt.addAll($this$associateByTo$iv$iv$iv, list$iv$iv);
                   }
 
-                  Set used = CollectionsKt.toSet((Iterable & List)$this$associateByTo$iv$iv$iv);
+                  Set used = CollectionsKt.toSet((List)$this$associateByTo$iv$iv$iv);
                   int var77 = resolvedx.toString().length();
                   $this$flatMap$iv = used;
                   int var70 = var77;

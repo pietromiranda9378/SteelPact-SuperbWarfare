@@ -254,7 +254,7 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
          }
       }
 
-      var14 = (Iterable & List)destination$iv$iv;
+      var14 = (List)destination$iv$iv;
       $i$f$filter = 0;
 
       for (Object element$iv : var14) {

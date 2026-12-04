@@ -165,7 +165,7 @@ public final class Mod {
          }
       }
 
-      $this$onEach$iv = (Iterable & List)destination$iv$iv;
+      $this$onEach$iv = (List)destination$iv$iv;
       $i$f$onEach = 0;
       $i$a$_apply_CollectionsKt___CollectionsKt$onEach$1$iv = 0;
 

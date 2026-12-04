@@ -564,7 +564,7 @@ public final class AircraftLoadoutScreen extends Screen {
                }
             }
 
-            $this$filter$iv = (Iterable & List)destination$iv$iv;
+            $this$filter$iv = (List)destination$iv$iv;
             $i$f$filter = 0;
             destination$iv$iv = new ArrayList();
             $i$f$filterTo = 0;
@@ -586,7 +586,7 @@ public final class AircraftLoadoutScreen extends Screen {
                   );
                }
 
-               var list$iv$iv = (Iterable & List)destination$iv$ivx;
+               var list$iv$iv = (List)destination$iv$ivx;
                CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
             }
 
@@ -1073,7 +1073,7 @@ public final class AircraftLoadoutScreen extends Screen {
             }
          }
 
-         Map var21 = MapsKt.toMap((Iterable & List)destination$iv$iv);
+         Map var21 = MapsKt.toMap((List)destination$iv$iv);
          int $i$a$_also_AircraftLoadoutScreen$fittedRacks$1$2 = 0;
          $this$fittedRacks_u24lambda_u2435.frameFitted = var21;
          var10000 = var21;
@@ -1112,7 +1112,7 @@ public final class AircraftLoadoutScreen extends Screen {
          }
       }
 
-      Map next = MapsKt.toMap((Iterable & List)destination$iv$iv);
+      Map next = MapsKt.toMap((List)destination$iv$iv);
       AircraftLoadoutCost.Plan plan = AircraftLoadoutCost.plan(this.fittedRacks(), next, false);
       return new AircraftLoadoutScreen.Quote(
          plan, AircraftLoadoutCost.shortfalls(plan.getNet(), (Function1<? super String, Integer>)(new Function1<String, Integer>() {
@@ -2552,7 +2552,7 @@ public final class AircraftLoadoutScreen extends Screen {
          }
       }
 
-      var var161 = (Iterable & List)destination$iv$ivxxx;
+      var var161 = (List)destination$iv$ivxxx;
       Comparator var124 = new AircraftLoadoutScreen$renderZoneDrawer$$inlined$compareByDescending$1();
       destination$iv$ivx = CollectionsKt.sortedWith(var161, new AircraftLoadoutScreen$renderZoneDrawer$$inlined$thenBy$1(var124));
       $i$f$filterTo = var70;
@@ -2828,7 +2828,7 @@ public final class AircraftLoadoutScreen extends Screen {
             destination$iv$iv.add(var72.component().copy().withStyle(var72.getKnown() ? ChatFormatting.AQUA : ChatFormatting.GRAY));
          }
 
-         $this$map$iv = (Iterable & List)destination$iv$iv;
+         $this$map$iv = (List)destination$iv$iv;
          CollectionsKt.addAll(var59, $this$map$iv);
          if (ammo != null) {
             lines.add(Component.literal("Inventory: " + this.owned(ammo) + " × " + this.ammoName(ammo)).withStyle(ChatFormatting.GRAY));
@@ -3273,7 +3273,7 @@ public final class AircraftLoadoutScreen extends Screen {
             }
          }
 
-         $this$filter$iv = (Iterable & List)destination$iv$iv;
+         $this$filter$iv = (List)destination$iv$iv;
          var destination$iv = new HashSet();
          int $i$f$mapTo = 0;
 
@@ -3603,7 +3603,7 @@ public final class AircraftLoadoutScreen extends Screen {
                   }
                }
 
-               var332 = CollectionsKt.joinToString((Iterable & List)destination$iv$ivxxxx, " / ", "", "", -1, "...", AircraftLoadoutScreen::render$lambda$154$lambda$136)
+               var332 = CollectionsKt.joinToString((List)destination$iv$ivxxxx, " / ", "", "", -1, "...", AircraftLoadoutScreen::render$lambda$154$lambda$136)
                   + (mount.getPositions().size() > 1 ? " · paired stations" : "");
             }
 

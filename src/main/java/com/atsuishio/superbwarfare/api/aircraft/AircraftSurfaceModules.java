@@ -437,7 +437,7 @@ public final class AircraftSurfaceModules {
             destination$iv$iv.add(element$iv.getId());
          }
 
-         if (CollectionsKt.distinct((Iterable & List)destination$iv$iv).size() != data.getAircraftSurfaceModules().size()) {
+         if (CollectionsKt.distinct((List)destination$iv$iv).size() != data.getAircraftSurfaceModules().size()) {
             String var28 = "Failed requirement.";
             throw new IllegalArgumentException(var28.toString());
          } else if (data.getAircraftSurfaceTransforms().size() > 64) {
@@ -1251,7 +1251,7 @@ public final class AircraftSurfaceModules {
             CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
          }
 
-         $this$flatMap$iv = (Iterable & List)destination$iv$iv;
+         $this$flatMap$iv = (List)destination$iv$iv;
          $i$f$flatMap = 0;
          destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$flatMap$iv, 10));
          $i$f$flatMapTo = 0;

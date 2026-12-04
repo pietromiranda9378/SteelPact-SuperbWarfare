@@ -50,34 +50,10 @@ public final class ModParticles {
    @SubscribeEvent
    public final void registerParticles(@NotNull RegisterParticleProvidersEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
-      ExplosionBurstClient $this$registerParticles_u24lambda_u2410 = ExplosionBurstClient.INSTANCE;
-      ExplosionBurstPresentations.registerClientEmitter(
-         new ExplosionBurstEmitter() {
-            // $VF: synthetic field
-            final ExplosionBurstClient $tmp0 = $this$registerParticles_u24lambda_u2410;
-}
-      );
-      BlastEffects var4 = BlastEffects.INSTANCE;
-      ShockwavePresentations.registerClientEmitter(
-         new ShockwaveEmitter() {
-            // $VF: synthetic field
-            final BlastEffects $tmp0 = var4;
-}
-      );
-      BlastEffects var5 = BlastEffects.INSTANCE;
-      FireballPresentations.registerClientEmitter(
-         new FireballEmitter() {
-            // $VF: synthetic field
-            final BlastEffects $tmp0 = var5;
-}
-      );
-      RicochetTracers var6 = RicochetTracers.INSTANCE;
-      RicochetTracerPresentations.registerClientEmitter(
-         new RicochetTracerEmitter() {
-            // $VF: synthetic field
-            final RicochetTracers $tmp0 = var6;
-}
-      );
+      ExplosionBurstPresentations.registerClientEmitter(p0 -> ExplosionBurstClient.spawn(p0));
+      ShockwavePresentations.registerClientEmitter(p0 -> BlastEffects.onShockwave(p0));
+      FireballPresentations.registerClientEmitter(p0 -> BlastEffects.onFireball(p0));
+      RicochetTracerPresentations.registerClientEmitter(p0 -> RicochetTracers.spawn(p0));
       int $i$a$_with_ModParticles$registerParticles$5 = 0;
       event.registerSpriteSet((ParticleType)ModParticleTypes.FIRE_STAR.get(), ModParticles::registerParticles$lambda$10$lambda$0);
       event.registerSpriteSet((ParticleType)ModParticleTypes.WHITE_STAR.get(), ModParticles::registerParticles$lambda$10$lambda$1);

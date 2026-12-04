@@ -238,7 +238,7 @@ public class FiringParametersScreen extends Screen {
       editBox.setTextColorUneditable(5983292);
       editBox.setBordered(false);
       editBox.setMaxLength(9);
-      this.addWidget((GuiEventListener)editBox);
+      this.addWidget(editBox);
       editBox.setEditable(true);
       editBox.setFilter(FiringParametersScreen::initEditBox$lambda$1);
    }

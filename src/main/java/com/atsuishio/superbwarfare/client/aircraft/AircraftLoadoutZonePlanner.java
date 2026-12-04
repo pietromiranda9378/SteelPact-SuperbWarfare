@@ -912,7 +912,7 @@ public final class AircraftLoadoutZonePlanner {
                         }
                      }
 
-                     var var150 = (Iterable & List)destination$iv$ivxx;
+                     var var150 = (List)destination$iv$ivxx;
                      var destination$ivx = new LinkedHashSet();
                      int $i$f$mapToxx = 0;
 
@@ -1374,7 +1374,7 @@ public final class AircraftLoadoutZonePlanner {
                CollectionsKt.addAll(destination$iv$ivx, list$iv$iv);
             }
 
-            $this$flatMap$iv = (Iterable & List)destination$iv$ivx;
+            $this$flatMap$iv = (List)destination$iv$ivx;
             $i$f$flatMap = 0;
             destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$flatMap$iv, 10));
             $i$f$flatMapTo = 0;
@@ -1385,7 +1385,7 @@ public final class AircraftLoadoutZonePlanner {
                destination$iv$ivx.add(Math.abs(var69.x));
             }
 
-            double avgAbsX = CollectionsKt.averageOfDouble((Iterable & List)destination$iv$ivx);
+            double avgAbsX = CollectionsKt.averageOfDouble((List)destination$iv$ivx);
             Iterable $this$flatMap$ivx = group;
             int $i$f$flatMapx = 0;
             var destination$iv$ivxx = new ArrayList();
@@ -1398,7 +1398,7 @@ public final class AircraftLoadoutZonePlanner {
                CollectionsKt.addAll(destination$iv$ivxx, list$iv$iv);
             }
 
-            $this$flatMap$ivx = (Iterable & List)destination$iv$ivxx;
+            $this$flatMap$ivx = (List)destination$iv$ivxx;
             int $i$f$map = 0;
             destination$iv$ivxx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$flatMap$ivx, 10));
             $i$f$flatMapTox = 0;
@@ -1409,7 +1409,7 @@ public final class AircraftLoadoutZonePlanner {
                destination$iv$ivxx.add(var76.z);
             }
 
-            double avgZ = CollectionsKt.averageOfDouble((Iterable & List)destination$iv$ivxx);
+            double avgZ = CollectionsKt.averageOfDouble((List)destination$iv$ivxx);
             units.add(new AircraftLoadoutZonePlanner.LoadUnit(group, wasLoaded, avgAbsX, avgZ, ((AircraftMountView)CollectionsKt.first(group)).getId()));
          }
       }

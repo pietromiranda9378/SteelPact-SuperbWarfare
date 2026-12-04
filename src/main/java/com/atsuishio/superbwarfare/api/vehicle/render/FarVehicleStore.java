@@ -159,7 +159,7 @@ public final class FarVehicleStore {
                destination$iv$iv.add(discontinuity.getId());
             }
 
-            if (CollectionsKt.toSet((Iterable & List)destination$iv$iv).size() != snapshots.size()) {
+            if (CollectionsKt.toSet((List)destination$iv$iv).size() != snapshots.size()) {
                return false;
             }
 
@@ -174,7 +174,7 @@ public final class FarVehicleStore {
                destination$iv$iv.add(var84.getUuid());
             }
 
-            if (CollectionsKt.toSet((Iterable & List)destination$iv$iv).size() != snapshots.size()) {
+            if (CollectionsKt.toSet((List)destination$iv$iv).size() != snapshots.size()) {
                return false;
             }
 
@@ -255,7 +255,7 @@ public final class FarVehicleStore {
                      destination$iv$ivxx.add(var101.getId());
                   }
 
-                  if (CollectionsKt.toSet((Iterable & List)destination$iv$ivxx).size() == complete.size()) {
+                  if (CollectionsKt.toSet((List)destination$iv$ivxx).size() == complete.size()) {
                      Iterable $this$map$ivxx = complete;
                      $i$f$mapTo = 0;
                      destination$iv$ivxx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivxx, 10));
@@ -267,7 +267,7 @@ public final class FarVehicleStore {
                         destination$iv$ivxx.add(var102.getUuid());
                      }
 
-                     if (CollectionsKt.toSet((Iterable & List)destination$iv$ivxx).size() == complete.size()) {
+                     if (CollectionsKt.toSet((List)destination$iv$ivxx).size() == complete.size()) {
                         LinkedHashMap next = new LinkedHashMap();
 
                         for (FarVehicleSnapshot snapshot : (java.util.List<FarVehicleSnapshot>)(complete)) {

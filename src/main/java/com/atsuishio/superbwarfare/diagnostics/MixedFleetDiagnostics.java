@@ -429,7 +429,7 @@ public final class MixedFleetDiagnostics {
                            }
                         }
 
-                        $this$mapNotNull$iv = (Iterable & List)destination$iv$iv;
+                        $this$mapNotNull$iv = (List)destination$iv$iv;
                         $i$f$mapNotNull = 0;
                         destination$iv$iv = new ArrayList();
                         $i$f$mapNotNullTo = 0;
@@ -443,7 +443,7 @@ public final class MixedFleetDiagnostics {
                            }
                         }
 
-                        $this$mapNotNull$iv = (Iterable & List)destination$iv$iv;
+                        $this$mapNotNull$iv = (List)destination$iv$iv;
                         $i$f$mapNotNull = 0;
                         List candidates = CollectionsKt.sortedWith($this$mapNotNull$iv, new MixedFleetDiagnostics$Run$fit$$inlined$sortedBy$1());
                         Iterable $this$firstOrNull$iv = candidates;

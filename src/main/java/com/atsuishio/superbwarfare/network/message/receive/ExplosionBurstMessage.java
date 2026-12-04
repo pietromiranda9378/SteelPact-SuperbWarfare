@@ -421,7 +421,7 @@ public final class ExplosionBurstMessage extends ClientPacketPayload {
                }
             }
 
-            var var14 = (Iterable & List)destination$iv$iv;
+            var var14 = (List)destination$iv$iv;
             $i$f$filter = 0;
 
             for (Object element$iv : var14) {

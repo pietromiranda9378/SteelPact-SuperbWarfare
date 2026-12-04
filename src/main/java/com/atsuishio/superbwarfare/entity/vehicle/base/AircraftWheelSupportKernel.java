@@ -186,7 +186,7 @@ public final class AircraftWheelSupportKernel {
                }
             }
 
-            $this$mapNotNull$iv = (Iterable & List)destination$iv$ivx;
+            $this$mapNotNull$iv = (List)destination$iv$ivx;
             $i$f$mapTo = 0;
             destination$iv$ivx = new ArrayList();
             $i$f$mapNotNullTo = 0;
@@ -199,7 +199,7 @@ public final class AircraftWheelSupportKernel {
                }
             }
 
-            Double var179 = CollectionsKt.minOrNull((Iterable & List)destination$iv$ivx);
+            Double var179 = CollectionsKt.minOrNull((List)destination$iv$ivx);
             if (var179 == null) {
                return unchanged;
             } else {
@@ -366,7 +366,7 @@ public final class AircraftWheelSupportKernel {
                destination$iv$ivx.add(next.getWheel().getId());
             }
 
-            Set supportedIds = CollectionsKt.toSet((Iterable & List)destination$iv$ivx);
+            Set supportedIds = CollectionsKt.toSet((List)destination$iv$ivx);
             var $this$any$ivxxx = support.getRows();
             $i$f$filterTo = 0;
             boolean var172;
@@ -401,7 +401,7 @@ public final class AircraftWheelSupportKernel {
                }
             }
 
-            var10000 = (Iterable & List)destination$iv$ivxx;
+            var10000 = (List)destination$iv$ivxx;
             Comparator var94 = new AircraftWheelSupportKernel$plan$$inlined$compareBy$1(targetGroup);
             var10000 = (AircraftWheelGeometry.Wheel)CollectionsKt.minWithOrNull(
                (Iterable)var10000, new AircraftWheelSupportKernel$plan$$inlined$thenBy$1(var94)

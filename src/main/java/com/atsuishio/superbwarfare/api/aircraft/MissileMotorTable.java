@@ -146,7 +146,7 @@ public final class MissileMotorTable {
          }
       }
 
-      return CollectionsKt.distinct((Iterable & List)destination$iv$iv);
+      return CollectionsKt.distinct((List)destination$iv$iv);
    }
 
    private final double bounded(JsonObject json, String key, ClosedFloatingPointRange<Double> range) {

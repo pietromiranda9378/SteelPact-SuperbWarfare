@@ -806,7 +806,7 @@ public final class AircraftLaserLaunchTestScenario {
                               }
                            }
 
-                           var69 = (Iterable & List)destination$iv$iv;
+                           var69 = (List)destination$iv$iv;
                            $i$f$filterIsInstance = 0;
                            Iterator var75 = var69.iterator();
 

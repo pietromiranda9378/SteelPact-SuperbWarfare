@@ -272,7 +272,7 @@ public final class CanopyGlass {
          destination$iv$iv.add((List)destination$iv$ivx);
       }
 
-      return CollectionsKt.flatten(CollectionsKt.sortedWith((Iterable & List)destination$iv$iv, CanopyGlass::triangleKey$lambda$6));
+      return CollectionsKt.flatten(CollectionsKt.sortedWith((List)destination$iv$iv, CanopyGlass::triangleKey$lambda$6));
    }
 
    @NotNull

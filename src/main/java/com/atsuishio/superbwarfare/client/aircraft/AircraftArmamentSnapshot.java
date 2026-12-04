@@ -403,7 +403,7 @@ public final class AircraftArmamentSnapshot {
          }
       }
 
-      return MapsKt.toMap((Iterable & List)destination$iv$iv);
+      return MapsKt.toMap((List)destination$iv$iv);
    }
 
    @Nullable
@@ -1568,7 +1568,7 @@ public final class AircraftArmamentSnapshot {
                            destination$iv$ivx.add(var288.getId());
                         }
 
-                        if (CollectionsKt.distinct((Iterable & List)destination$iv$ivx).size() != var190.size()) {
+                        if (CollectionsKt.distinct((List)destination$iv$ivx).size() != var190.size()) {
                            String var223 = "Failed requirement.";
                            throw new IllegalArgumentException(var223.toString());
                         } else {
@@ -2667,6 +2667,9 @@ public final class AircraftArmamentSnapshot {
                                                 Map var725 = null;
                                                 Object var688 = null;
                                                 Map var743 = null;
+                                                boolean messageError = false;
+                                                boolean ammoExempt = false;
+                                                Map presetCosts = null;
                                                 label637: {
                                                    messageError = hasMessageError ? this.readBoolean(json, "MessageError", false) : false;
                                                    ammoExempt = this.readBoolean(json, "AmmoExempt", false);

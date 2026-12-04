@@ -52,7 +52,7 @@ public final class AircraftCollisionSnapshot {
          }
       }
 
-      $this$reduce$iv = (Iterable & List)destination$iv$iv;
+      $this$reduce$iv = (List)destination$iv$iv;
       $i$f$filter = 0;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$reduce$iv, 10));
       $i$f$filterTo = 0;
@@ -63,7 +63,7 @@ public final class AircraftCollisionSnapshot {
          destination$iv$iv.add(var25.getWorldBounds());
       }
 
-      $this$reduce$iv = (Iterable & List)destination$iv$iv;
+      $this$reduce$iv = (List)destination$iv$iv;
       $i$f$filter = 0;
       Iterator iterator$iv = $this$reduce$iv.iterator();
       if (!iterator$iv.hasNext()) {
@@ -107,7 +107,7 @@ public final class AircraftCollisionSnapshot {
          }
       }
 
-      $this$filter$iv = (Iterable & List)destination$iv$iv;
+      $this$filter$iv = (List)destination$iv$iv;
       $i$f$filter = 0;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$filter$iv, 10));
       $i$f$filterTo = 0;
@@ -136,7 +136,7 @@ public final class AircraftCollisionSnapshot {
          }
       }
 
-      $this$filter$iv = (Iterable & List)destination$iv$iv;
+      $this$filter$iv = (List)destination$iv$iv;
       $i$f$filter = 0;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$filter$iv, 10));
       $i$f$filterTo = 0;
@@ -403,7 +403,7 @@ public final class AircraftCollisionSnapshot {
                   );
                }
 
-               var43 = CollectionsKt.plus(var22, (Iterable & List)destination$iv$ivx);
+               var43 = CollectionsKt.plus(var22, (List)destination$iv$ivx);
                Object var24 = null;
                List var25 = var43;
                return new AircraftCollisionSnapshot(var25, (DefaultConstructorMarker)var24);

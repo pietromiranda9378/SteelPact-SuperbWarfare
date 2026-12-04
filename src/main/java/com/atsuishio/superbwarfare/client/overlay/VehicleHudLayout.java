@@ -479,7 +479,7 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
                                        destination$iv$iv.add((String)var65.getKey());
                                     }
 
-                                    if (!Intrinsics.areEqual(CollectionsKt.toSet((Iterable & List)destination$iv$iv), CollectionsKt.toSet(requiredElements))) {
+                                    if (!Intrinsics.areEqual(CollectionsKt.toSet((List)destination$iv$iv), CollectionsKt.toSet(requiredElements))) {
                                        return null;
                                     }
 

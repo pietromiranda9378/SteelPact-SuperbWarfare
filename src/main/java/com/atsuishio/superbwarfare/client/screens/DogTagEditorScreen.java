@@ -215,7 +215,7 @@ public class DogTagEditorScreen extends Screen {
       this.getName().setBordered(false);
       this.getName().setMaxLength(30);
       this.getName().setResponder(_a0 -> DogTagEditorScreen.subInit$lambda$0(this, _a0));
-      this.addWidget((GuiEventListener)this.getName());
+      this.addWidget(this.getName());
       this.getName().setEditable(true);
    }
 

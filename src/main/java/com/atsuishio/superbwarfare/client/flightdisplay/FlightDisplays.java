@@ -215,7 +215,7 @@ public final class FlightDisplays {
                }
             }
 
-            var $this$filter$iv = (Iterable & List)destination$iv$iv;
+            var $this$filter$iv = (List)destination$iv$iv;
             int $i$f$filter = 0;
             var destination$iv$ivx = new ArrayList();
             int $i$f$filterTo = 0;
@@ -228,7 +228,7 @@ public final class FlightDisplays {
                }
             }
 
-            var36 = CollectionsKt.distinct((Iterable & List)destination$iv$ivx);
+            var36 = CollectionsKt.distinct((List)destination$iv$ivx);
          } else {
             var36 = null;
          }

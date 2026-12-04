@@ -87,6 +87,7 @@ public final class AircraftDebrisMotion {
       int groundLife,
       int maxAge
    ) {
+      super();
       AircraftDebrisMotion var10000;
       List var10001;
       label20: {
@@ -95,7 +96,7 @@ public final class AircraftDebrisMotion {
          Intrinsics.checkNotNullParameter(orientation, "orientation");
          Intrinsics.checkNotNullParameter(spin, "spin");
          Intrinsics.checkNotNullParameter(rest, "rest");
-         super();
+         
          this.spin = spin;
          this.phase = phase;
          this.gravity = gravity;
@@ -128,7 +129,7 @@ public final class AircraftDebrisMotion {
 
       Iterable var10002;
       label15: {
-         var10000.supports = var10001;
+         this.supports = var10001;
          var10000 = this;
          var10001 = CollectionsKt.listOf(Vec3.ZERO);
          if (this.halfExtents != null) {
@@ -147,7 +148,7 @@ public final class AircraftDebrisMotion {
          var10002 = CollectionsKt.emptyList();
       }
 
-      var10000.sweepSamples = CollectionsKt.plus(var10001, var10002);
+      this.sweepSamples = CollectionsKt.plus(var10001, var10002);
    }
 
    // $VF: synthetic method
@@ -324,7 +325,7 @@ public final class AircraftDebrisMotion {
          }
       }
 
-      $this$mapNotNull$iv = (Iterable & List)destination$iv$iv;
+      $this$mapNotNull$iv = (List)destination$iv$iv;
       $i$f$mapNotNull = 0;
       Iterator iterator$iv = $this$mapNotNull$iv.iterator();
       Object var36;
