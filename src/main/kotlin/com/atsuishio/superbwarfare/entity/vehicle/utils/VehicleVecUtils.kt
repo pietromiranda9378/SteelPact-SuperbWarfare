@@ -1,628 +1,503 @@
 package com.atsuishio.superbwarfare.entity.vehicle.utils
 
+import com.atsuishio.superbwarfare.data.StringOrVec3
+import com.atsuishio.superbwarfare.data.gun.GunData
 import com.atsuishio.superbwarfare.data.gun.GunProp
+import com.atsuishio.superbwarfare.data.gun.SeekWeaponInfo
+import com.atsuishio.superbwarfare.data.vehicle.subdata.CameraPos
+import com.atsuishio.superbwarfare.data.vehicle.subdata.SeatInfo
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
 import com.atsuishio.superbwarfare.event.ClientEventHandler
 import com.atsuishio.superbwarfare.event.ClientMouseHandler
-import com.atsuishio.superbwarfare.tools.angleTo
+import com.atsuishio.superbwarfare.tools.VectorToolKt
 import com.mojang.math.Axis
 import net.minecraft.util.Mth
 import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.phys.Vec2
 import net.minecraft.world.phys.Vec3
-import org.joml.Math
 import org.joml.Matrix4d
-import org.joml.Quaternionf
+import org.joml.Quaternionfc
 import org.joml.Vector4d
 
-/**
- * 处理载具相关动量、向量和旋转等数据的工具类
- */
-object VehicleVecUtils {
-    @JvmStatic
-    fun transformPosition(transform: Matrix4d, x: Double, y: Double, z: Double): Vector4d =
-        transform.transform(Vector4d(x, y, z, 1.0))
+public object VehicleVecUtils {
+   @JvmStatic
+   public fun transformPosition(transform: Matrix4d, x: Double, y: Double, z: Double): Vector4d {
+      val var10000: Vector4d = transform.transform(Vector4d(x, y, z, 1.0))
+      return var10000
+   }
 
-    @JvmStatic
-    fun getYRotFromVector(vec3: Vec3) =
-        Mth.atan2(vec3.x, vec3.z) * (180f / Math.PI)
+   @JvmStatic
+   public fun getYRotFromVector(vec3: Vec3): Double {
+      return Mth.atan2(vec3.x, vec3.z) * (180.0 / Math.PI)
+   }
 
-    @JvmStatic
-    fun getXRotFromVector(vec3: Vec3) =
-        Mth.atan2(vec3.y, vec3.horizontalDistance()) * (180f / Math.PI)
+   @JvmStatic
+   public fun getXRotFromVector(vec3: Vec3): Double {
+      return Mth.atan2(vec3.y, vec3.horizontalDistance()) * (180.0 / Math.PI)
+   }
 
-    @JvmStatic
-    fun getSubmergedHeight(entity: Entity) =
-        entity.getFluidTypeHeight(entity.level().getFluidState(entity.blockPosition()).fluidType)
+   @JvmStatic
+   public fun getSubmergedHeight(entity: Entity): Double {
+      return entity.getFluidTypeHeight(entity.level().getFluidState(entity.blockPosition()).getFluidType())
+   }
 
-    fun eulerToQuaternion(yaw: Float, pitch: Float, roll: Float): Quaternionf {
-        val cy = Math.cos(yaw * 0.5 * Mth.DEG_TO_RAD)
-        val sy = Math.sin(yaw * 0.5 * Mth.DEG_TO_RAD)
-        val cp = Math.cos(pitch * 0.5 * Mth.DEG_TO_RAD)
-        val sp = Math.sin(pitch * 0.5 * Mth.DEG_TO_RAD)
-        val cr = Math.cos(roll * 0.5 * Mth.DEG_TO_RAD)
-        val sr = Math.sin(roll * 0.5 * Mth.DEG_TO_RAD)
+   @JvmStatic
+   public fun calculateAngle(move: Vec3, view: Vec3): Double {
+      val nMove: Vec3 = move.multiply(1.0, 0.0, 1.0).normalize()
+      val nView: Vec3 = view.multiply(1.0, 0.0, 1.0).normalize()
+      return VectorToolKt.angleTo(nMove, nView)
+   }
 
-        val q = Quaternionf()
-        q.w = (cy * cp * cr + sy * sp * sr).toFloat()
-        q.x = (cy * cp * sr - sy * sp * cr).toFloat()
-        q.y = (sy * cp * sr + cy * sp * cr).toFloat()
-        q.z = (sy * cp * cr - cy * sp * sr).toFloat()
+   public fun entityEyePos(entity: Entity, partialTicks: Float): Vec3 {
+      return Vec3(
+         Mth.lerp(partialTicks.toDouble(), entity.xo, entity.getX()),
+         Mth.lerp(partialTicks.toDouble(), entity.yo + entity.getEyeHeight().toDouble(), entity.getEyeY()),
+         Mth.lerp(partialTicks.toDouble(), entity.zo, entity.getZ())
+      )
+   }
 
-        return q
-    }
+   public fun simulate3P(entity: Entity, partialTicks: Float, distance: Double, height: Double): Vec3 {
+      return Vec3(
+         Mth.lerp(partialTicks.toDouble(), entity.xo, entity.getX()) - distance * entity.getViewVector(partialTicks).x,
+         Mth.lerp(partialTicks.toDouble(), entity.yo + entity.getEyeHeight().toDouble() + height, entity.getEyeY() + height)
+            - distance * entity.getViewVector(partialTicks).y,
+         Mth.lerp(partialTicks.toDouble(), entity.zo, entity.getZ()) - distance * entity.getViewVector(partialTicks).z
+      )
+   }
 
-    @JvmStatic
-    fun calculateAngle(move: Vec3, view: Vec3): Double {
-        val nMove = move.multiply(1.0, 0.0, 1.0).normalize()
-        val nView = view.multiply(1.0, 0.0, 1.0).normalize()
-        return nMove.angleTo(nView)
-    }
+   public fun setDriverAngle(vehicle: VehicleEntity, player: Player) {
+      if (vehicle.hasTurret()) {
+         val barrelVector: Vec3 = vehicle.getBarrelVector(1.0F)
+         val xRot: Double = getXRotFromVector(barrelVector)
+         val yRot: Double = getYRotFromVector(barrelVector)
+         player.xRotO = -(xRot.toFloat())
+         player.setXRot(-(xRot.toFloat()))
+         player.yRotO = -(yRot.toFloat())
+         player.setYRot(-(yRot.toFloat()))
+         player.setYHeadRot(-(yRot.toFloat()))
+      } else {
+         player.xRotO = vehicle.getXRot()
+         player.setXRot(vehicle.getXRot())
+         player.yRotO = vehicle.getYRot()
+         player.setYRot(vehicle.getYRot())
+      }
+   }
 
-    fun entityEyePos(entity: Entity, partialTicks: Float): Vec3 {
-        return Vec3(
-            Mth.lerp(partialTicks.toDouble(), entity.xo, entity.x),
-            Mth.lerp(partialTicks.toDouble(), entity.yo + entity.eyeHeight, entity.eyeY),
-            Mth.lerp(partialTicks.toDouble(), entity.zo, entity.z)
-        )
-    }
+   public fun getDamageSourceAngle(vehicle: VehicleEntity, source: DamageSource, multiplier: Float): Float {
+      label13: {
+         var attacker: Entity = source.getDirectEntity()
+         if (attacker == null) {
+            attacker = source.getEntity()
+         }
 
-    fun simulate3P(entity: Entity, partialTicks: Float, distance: Double, height: Double): Vec3 {
-        return Vec3(
-            Mth.lerp(
-                partialTicks.toDouble(),
-                entity.xo,
-                entity.x
-            ) - distance * entity.getViewVector(partialTicks).x,
-            Mth.lerp(
-                partialTicks.toDouble(),
-                entity.yo + entity.eyeHeight + height,
-                entity.eyeY + height
-            ) - distance * entity.getViewVector(partialTicks).y,
-            Mth.lerp(
-                partialTicks.toDouble(),
-                entity.zo,
-                entity.z
-            ) - distance * entity.getViewVector(partialTicks).z
-        )
-    }
+         return if (attacker != null)
+            org.joml.Math.max.toFloat()(
+               1.0F.toDouble()
+                  - multiplier.toDouble()
+                     * Vec3(vehicle.getX(), vehicle.getY() + (double)(vehicle.getBbHeight() / 2.toFloat()), vehicle.getZ())
+                        .vectorTo(attacker.position())
+                        .normalize()
+                        .dot(vehicle.getViewVector(1.0F)),
+               0.5
+            )
+            else
+            1.0F
+      }
+   }
 
-    /**
-     * 将有炮塔的载具驾驶员的面朝方向设置为炮塔角度
-     *
-     * @param player 载具驾驶员
-     */
-    fun setDriverAngle(vehicle: VehicleEntity, player: Player) {
-        if (vehicle.hasTurret()) {
-            val barrelVector = vehicle.getBarrelVector(1f)
-
-            val xRot = getXRotFromVector(barrelVector)
-            val yRot = getYRotFromVector(barrelVector)
-
-            player.xRotO = -xRot.toFloat()
-            player.xRot = -xRot.toFloat()
-            player.yRotO = -yRot.toFloat()
-            player.yRot = -yRot.toFloat()
-            player.setYHeadRot(-yRot.toFloat())
-        } else {
-            player.xRotO = vehicle.xRot
-            player.xRot = vehicle.xRot
-            player.yRotO = vehicle.yRot
-            player.yRot = vehicle.yRot
-        }
-    }
-
-    /**
-     * 计算载具受伤来源的角度
-     *
-     * @param vehicle    载具
-     * @param source     伤害来源
-     * @param multiplier 伤害倍率
-     * @return 角度
-     */
-    fun getDamageSourceAngle(vehicle: VehicleEntity, source: DamageSource, multiplier: Float): Float {
-        var attacker = source.directEntity
-        if (attacker == null) {
-            attacker = source.entity
-        }
-
-        if (attacker != null) {
-            val toVec = Vec3(
-                vehicle.x,
-                vehicle.y + vehicle.bbHeight / 2,
-                vehicle.z
-            ).vectorTo(attacker.position()).normalize()
-            return Math.max(1f - multiplier * toVec.dot(vehicle.getViewVector(1f)), 0.5).toFloat()
-        }
-        return 1f
-    }
-
-    /**
-     * 获取载具视角向量
-     *
-     * @param vehicle      载具
-     * @param entity       乘客
-     * @param partialTicks 客户端ticks
-     * @return 视角向量
-     */
-    fun getViewVec(vehicle: VehicleEntity, entity: Entity, partialTicks: Float): Vec3 {
-        val data = vehicle.getGunData(vehicle.getSeatIndex(entity)) ?: return vehicle.getViewVector(partialTicks)
-
-        val stringOrVec3 = data.get(GunProp.SHOOT_POS).viewDirection
-
-        if (stringOrVec3 == null) {
+   public fun getViewVec(vehicle: VehicleEntity, entity: Entity, partialTicks: Float): Vec3 {
+      val var10000: GunData = vehicle.getGunData(vehicle.getSeatIndex(entity))
+      if (var10000 == null) {
+         val var21: Vec3 = vehicle.getViewVector(partialTicks)
+         return var21
+      } else {
+         val stringOrVec3: StringOrVec3 = var10000.get(GunProp.SHOOT_POS).getViewDirection()
+         if (stringOrVec3 == null) {
             return vehicle.getShootVec(entity, partialTicks)
-        } else if (stringOrVec3.isString) {
-            if (stringOrVec3.string == "Bomb") {
-                val bombHitPosO = ClientEventHandler.bombHitPosO
-                val bombHitPos = ClientEventHandler.bombHitPos
-                val bombHitPosX = Mth.lerp(partialTicks.toDouble(), bombHitPosO.x, bombHitPos.x)
-                val bombHitPosY = Mth.lerp(partialTicks.toDouble(), bombHitPosO.y, bombHitPos.y)
-                val bombHitPosZ = Mth.lerp(partialTicks.toDouble(), bombHitPosO.z, bombHitPos.z)
-                return getViewPos(vehicle, entity, partialTicks).vectorTo(Vec3(bombHitPosX, bombHitPosY, bombHitPosZ))
+         } else if (stringOrVec3.isString()) {
+            if (stringOrVec3.getString() == "Bomb") {
+               val var14: Vec3 = ClientEventHandler.bombHitPosO
+               val var15: Vec3 = ClientEventHandler.bombHitPos
+               val var20: Vec3 = this.getViewPos(vehicle, entity, partialTicks)
+                  .vectorTo(
+                     Vec3(
+                        Mth.lerp(partialTicks.toDouble(), ClientEventHandler.bombHitPosO.x, ClientEventHandler.bombHitPos.x),
+                        Mth.lerp(partialTicks.toDouble(), var14.y, var15.y),
+                        Mth.lerp(partialTicks.toDouble(), var14.z, var15.z)
+                     )
+                  )
+               return var20
+            } else {
+               val var10001: java.lang.String = stringOrVec3.getString()
+               return vehicle.getVectorFromString(var10001, partialTicks, vehicle.getSeatIndex(entity))
             }
-            return vehicle.getVectorFromString(stringOrVec3.string!!, partialTicks, vehicle.getSeatIndex(entity))
-        } else {
-            val vec3 = stringOrVec3.vec3!!
-            val worldPosition = transformPosition(
-                vehicle.getTransformFromString(data.get(GunProp.SHOOT_POS).transform, partialTicks),
-                vec3.x + stringOrVec3.vec3.x,
-                vec3.y + stringOrVec3.vec3.y,
-                vec3.z + stringOrVec3.vec3.z
+         } else {
+            val var18: Vec3 = stringOrVec3.getVec3()
+            val worldPosition: Vector4d = transformPosition(
+               vehicle.getTransformFromString(var10000.get(GunProp.SHOOT_POS).getTransform(), partialTicks),
+               var18.x + stringOrVec3.getVec3().x,
+               var18.y + stringOrVec3.getVec3().y,
+               var18.z + stringOrVec3.getVec3().z
             )
-
-            val worldPositionO = transformPosition(
-                vehicle.getTransformFromString(data.get(GunProp.SHOOT_POS).transform, partialTicks),
-                vec3.x,
-                vec3.y,
-                vec3.z
+            val worldPositionO: Vector4d = transformPosition(
+               vehicle.getTransformFromString(var10000.get(GunProp.SHOOT_POS).getTransform(), partialTicks), var18.x, var18.y, var18.z
             )
+            val var19: Vec3 = Vec3(worldPositionO.x, worldPositionO.y, worldPositionO.z)
+               .vectorTo(Vec3(worldPosition.x, worldPosition.y, worldPosition.z))
+               .normalize()
+            return var19
+         }
+      }
+   }
 
-            val startPos = Vec3(worldPositionO.x, worldPositionO.y, worldPositionO.z)
-            val endPos = Vec3(worldPosition.x, worldPosition.y, worldPosition.z)
-            return startPos.vectorTo(endPos).normalize()
-        }
-    }
-
-    fun getViewPos(vehicle: VehicleEntity, entity: Entity, partialTicks: Float): Vec3 {
-        val data = vehicle.getGunData(vehicle.getSeatIndex(entity)) ?: return entityEyePos(entity, partialTicks)
-
-        val vec3 = data.get(GunProp.SHOOT_POS).viewPosition
-
-        return if (vec3 == null) {
-            vehicle.getCameraPos(entity, partialTicks)
-        } else {
-            val worldPosition = transformPosition(
-                vehicle.getTransformFromString(data.get(GunProp.SHOOT_POS).transform, partialTicks),
-                vec3.x,
-                vec3.y,
-                vec3.z
+   public fun getViewPos(vehicle: VehicleEntity, entity: Entity, partialTicks: Float): Vec3 {
+      val var10000: GunData = vehicle.getGunData(vehicle.getSeatIndex(entity))
+      if (var10000 == null) {
+         return this.entityEyePos(entity, partialTicks)
+      } else {
+         val vec3: Vec3 = var10000.get(GunProp.SHOOT_POS).getViewPosition()
+         val var7: Vec3
+         if (vec3 == null) {
+            var7 = vehicle.getCameraPos(entity, partialTicks)
+         } else {
+            val worldPosition: Vector4d = transformPosition(
+               vehicle.getTransformFromString(var10000.get(GunProp.SHOOT_POS).getTransform(), partialTicks), vec3.x, vec3.y, vec3.z
             )
-            Vec3(worldPosition.x, worldPosition.y, worldPosition.z)
-        }
-    }
+            var7 = Vec3(worldPosition.x, worldPosition.y, worldPosition.z)
+         }
 
-    /**
-     * 获取载具锁定向量
-     *
-     * @param vehicle      载具
-     * @param entity       乘客
-     * @param partialTicks 客户端ticks
-     * @return 视角向量
-     */
-    fun getSeekVec(vehicle: VehicleEntity, entity: Entity?, partialTicks: Float): Vec3? {
-        val data = vehicle.getGunData(vehicle.getSeatIndex(entity)) ?: return vehicle.getViewVector(partialTicks)
+         return var7
+      }
+   }
 
-        val stringOrVec3 = data.get(GunProp.SEEK_WEAPON_INFO)?.seekDirection
-
-        if (stringOrVec3 == null) {
+   public fun getSeekVec(vehicle: VehicleEntity, entity: Entity?, partialTicks: Float): Vec3? {
+      val var10000: GunData = vehicle.getGunData(vehicle.getSeatIndex(entity))
+      if (var10000 == null) {
+         return vehicle.getViewVector(partialTicks)
+      } else {
+         val var11: SeekWeaponInfo = var10000.get(GunProp.SEEK_WEAPON_INFO)
+         val stringOrVec3: StringOrVec3 = if (var11 != null) var11.getSeekDirection() else null
+         if (stringOrVec3 == null) {
             return vehicle.getShootVec(entity, partialTicks)
-        } else if (stringOrVec3.isString) {
-            return vehicle.getVectorFromString(stringOrVec3.string!!, partialTicks, vehicle.getSeatIndex(entity))
-        } else {
-            val vec3 = stringOrVec3.vec3!!
-            val worldPosition = transformPosition(
-                vehicle.getTransformFromString(data.get(GunProp.SHOOT_POS).transform, partialTicks),
-                vec3.x + stringOrVec3.vec3.x,
-                vec3.y + stringOrVec3.vec3.y,
-                vec3.z + stringOrVec3.vec3.z
+         } else if (stringOrVec3.isString()) {
+            val var10001: java.lang.String = stringOrVec3.getString()
+            return vehicle.getVectorFromString(var10001, partialTicks, vehicle.getSeatIndex(entity))
+         } else {
+            val var12: Vec3 = stringOrVec3.getVec3()
+            val worldPosition: Vector4d = transformPosition(
+               vehicle.getTransformFromString(var10000.get(GunProp.SHOOT_POS).getTransform(), partialTicks),
+               var12.x + stringOrVec3.getVec3().x,
+               var12.y + stringOrVec3.getVec3().y,
+               var12.z + stringOrVec3.getVec3().z
             )
-
-            val worldPositionO = transformPosition(
-                vehicle.getTransformFromString(data.get(GunProp.SHOOT_POS).transform, partialTicks),
-                vec3.x,
-                vec3.y,
-                vec3.z
+            val worldPositionO: Vector4d = transformPosition(
+               vehicle.getTransformFromString(var10000.get(GunProp.SHOOT_POS).getTransform(), partialTicks), var12.x, var12.y, var12.z
             )
+            return Vec3(worldPositionO.x, worldPositionO.y, worldPositionO.z)
+               .vectorTo(Vec3(worldPosition.x, worldPosition.y, worldPosition.z))
+               .normalize()
+         }
+      }
+   }
 
-            val startPos = Vec3(worldPositionO.x, worldPositionO.y, worldPositionO.z)
-            val endPos = Vec3(worldPosition.x, worldPosition.y, worldPosition.z)
-            return startPos.vectorTo(endPos).normalize()
-        }
-    }
-
-    /**
-     * 获取载具射击向量
-     *
-     * @param vehicle      载具
-     * @param entity       乘客
-     * @param partialTicks 客户端ticks
-     * @return 射击向量
-     */
-    fun getShootVec(vehicle: VehicleEntity, entity: Entity?, partialTicks: Float): Vec3 {
-        val data = vehicle.getGunData(vehicle.getSeatIndex(entity)) ?: return vehicle.getViewVector(partialTicks)
-
-        val stringOrVec3 = data.fireDirection()
-
-        if (stringOrVec3.isString) {
-            return vehicle.getVectorFromString(stringOrVec3.string!!, partialTicks, vehicle.getSeatIndex(entity))
-        } else {
-            val vec3 = data.firePosition()
-
-            val worldPosition = transformPosition(
-                vehicle.getTransformFromString(data.get(GunProp.SHOOT_POS).transform, partialTicks),
-                vec3.x + stringOrVec3.vec3!!.x,
-                vec3.y + stringOrVec3.vec3.y,
-                vec3.z + stringOrVec3.vec3.z
+   public fun getShootVec(vehicle: VehicleEntity, entity: Entity?, partialTicks: Float): Vec3 {
+      val var10000: GunData = vehicle.getGunData(vehicle.getSeatIndex(entity))
+      if (var10000 == null) {
+         val var13: Vec3 = vehicle.getViewVector(partialTicks)
+         return var13
+      } else {
+         val stringOrVec3: StringOrVec3 = var10000.fireDirection()
+         if (stringOrVec3.isString()) {
+            val var14: java.lang.String = stringOrVec3.getString()
+            return vehicle.getVectorFromString(var14, partialTicks, vehicle.getSeatIndex(entity))
+         } else {
+            val vec3: Vec3 = var10000.firePosition()
+            val var11: Matrix4d = vehicle.getTransformFromString(var10000.get(GunProp.SHOOT_POS).getTransform(), partialTicks)
+            val var10001: Double = vec3.x
+            val var10002: Vec3 = stringOrVec3.getVec3()
+            val worldPosition: Vector4d = transformPosition(var11, var10001 + var10002.x, vec3.y + stringOrVec3.getVec3().y, vec3.z + stringOrVec3.getVec3().z)
+            val worldPositionO: Vector4d = transformPosition(
+               vehicle.getTransformFromString(var10000.get(GunProp.SHOOT_POS).getTransform(), partialTicks), vec3.x, vec3.y, vec3.z
             )
+            val var12: Vec3 = Vec3(worldPositionO.x, worldPositionO.y, worldPositionO.z)
+               .vectorTo(Vec3(worldPosition.x, worldPosition.y, worldPosition.z))
+               .normalize()
+            return var12
+         }
+      }
+   }
 
-            val worldPositionO = transformPosition(
-                vehicle.getTransformFromString(data.get(GunProp.SHOOT_POS).transform, partialTicks),
-                vec3.x,
-                vec3.y,
-                vec3.z
+   public fun getShootVec(vehicle: VehicleEntity, weaponName: String, partialTicks: Float): Vec3 {
+      val var10000: GunData = vehicle.getGunData(weaponName)
+      if (var10000 == null) {
+         val var13: Vec3 = vehicle.getViewVector(partialTicks)
+         return var13
+      } else {
+         val stringOrVec3: StringOrVec3 = var10000.fireDirection()
+         if (stringOrVec3.isString()) {
+            return vehicle.getVectorFromString(stringOrVec3.getString(), partialTicks)
+         } else {
+            val vec3: Vec3 = var10000.firePosition()
+            val var11: Matrix4d = vehicle.getTransformFromString(var10000.get(GunProp.SHOOT_POS).getTransform(), partialTicks)
+            val var10001: Double = vec3.x
+            val var10002: Vec3 = stringOrVec3.getVec3()
+            val worldPosition: Vector4d = transformPosition(var11, var10001 + var10002.x, vec3.y + stringOrVec3.getVec3().y, vec3.z + stringOrVec3.getVec3().z)
+            val worldPositionO: Vector4d = transformPosition(
+               vehicle.getTransformFromString(var10000.get(GunProp.SHOOT_POS).getTransform(), partialTicks), vec3.x, vec3.y, vec3.z
             )
+            val var12: Vec3 = Vec3(worldPositionO.x, worldPositionO.y, worldPositionO.z)
+               .vectorTo(Vec3(worldPosition.x, worldPosition.y, worldPosition.z))
+               .normalize()
+            return var12
+         }
+      }
+   }
 
-            val startPos = Vec3(worldPositionO.x, worldPositionO.y, worldPositionO.z)
-            val endPos = Vec3(worldPosition.x, worldPosition.y, worldPosition.z)
-            return startPos.vectorTo(endPos).normalize()
-        }
-    }
-
-    fun getShootVec(vehicle: VehicleEntity, weaponName: String, partialTicks: Float): Vec3 {
-        val data = vehicle.getGunData(weaponName) ?: return vehicle.getViewVector(partialTicks)
-
-        val stringOrVec3 = data.fireDirection()
-
-        if (stringOrVec3.isString) {
-            return vehicle.getVectorFromString(stringOrVec3.string, partialTicks)
-        } else {
-            val vec3 = data.firePosition()
-
-            val worldPosition = transformPosition(
-                vehicle.getTransformFromString(data.get(GunProp.SHOOT_POS).transform, partialTicks),
-                vec3.x + stringOrVec3.vec3!!.x,
-                vec3.y + stringOrVec3.vec3.y,
-                vec3.z + stringOrVec3.vec3.z
-            )
-
-            val worldPositionO = transformPosition(
-                vehicle.getTransformFromString(data.get(GunProp.SHOOT_POS).transform, partialTicks),
-                vec3.x,
-                vec3.y,
-                vec3.z
-            )
-
-            val startPos = Vec3(worldPositionO.x, worldPositionO.y, worldPositionO.z)
-            val endPos = Vec3(worldPosition.x, worldPosition.y, worldPosition.z)
-            return startPos.vectorTo(endPos).normalize()
-        }
-    }
-
-    /**
-     * 获取乘客在载具上的摄像机位置
-     *
-     * @param vehicle      载具
-     * @param entity       乘客
-     * @param partialTicks 客户端ticks
-     * @return 摄像机位置
-     */
-    fun getCameraPos(vehicle: VehicleEntity, entity: Entity, partialTicks: Float): Vec3 {
-        val index = vehicle.getSeatIndex(entity)
-        val seat = vehicle.computed().seats().getOrNull(index) ?: return entityEyePos(entity, partialTicks)
-
-        val data = seat.cameraPos ?: return entityEyePos(entity, partialTicks)
-
-        if (data.useSimulate3P) {
-            val simulate3PPos = data.simulate3PPos
-            return simulate3P(entity, partialTicks, simulate3PPos.x.toDouble(), simulate3PPos.y.toDouble())
-        }
-        if (data.useFixedCameraPos) {
-            val vec3 = data.position
-            val worldPosition =
-                transformPosition(vehicle.getTransformFromString(data.transform, partialTicks), vec3.x, vec3.y, vec3.z)
+   public fun getCameraPos(vehicle: VehicleEntity, entity: Entity, partialTicks: Float): Vec3 {
+      val var10000: SeatInfo = CollectionsKt.getOrNull(vehicle.computed().seats(), vehicle.getSeatIndex(entity)) as SeatInfo
+      if (var10000 == null) {
+         return this.entityEyePos(entity, partialTicks)
+      } else {
+         val var10: CameraPos = var10000.getCameraPos()
+         if (var10 == null) {
+            return this.entityEyePos(entity, partialTicks)
+         } else if (var10.getUseSimulate3P()) {
+            val var9: Vec2 = var10.getSimulate3PPos()
+            return this.simulate3P(entity, partialTicks, var9.x.toDouble(), var9.y.toDouble())
+         } else if (var10.getUseFixedCameraPos()) {
+            val vec3: Vec3 = var10.getPosition()
+            val worldPosition: Vector4d = transformPosition(vehicle.getTransformFromString(var10.getTransform(), partialTicks), vec3.x, vec3.y, vec3.z)
             return Vec3(worldPosition.x, worldPosition.y, worldPosition.z)
-        }
+         } else {
+            return this.entityEyePos(entity, partialTicks)
+         }
+      }
+   }
 
-        return entityEyePos(entity, partialTicks)
-    }
+   public fun getCameraDirection(vehicle: VehicleEntity, entity: Entity, partialTicks: Float): Vec3 {
+      val var10000: SeatInfo = CollectionsKt.getOrNull(vehicle.computed().seats(), vehicle.getSeatIndex(entity)) as SeatInfo
+      if (var10000 == null) {
+         val var19: Vec3 = entity.getViewVector(partialTicks)
+         return var19
+      } else {
+         val var13: CameraPos = var10000.getCameraPos()
+         if (var13 == null) {
+            val var18: Vec3 = entity.getViewVector(partialTicks)
+            return var18
+         } else if (var13.getUseSimulate3P()) {
+            val var17: Vec3 = entity.getViewVector(partialTicks)
+            return var17
+         } else {
+            val stringOrVec3: StringOrVec3 = var13.getDirection()
+            if (stringOrVec3.isString()) {
+               val var16: Vec3
+               if (stringOrVec3.getString() == "Default") {
+                  if (ClientEventHandler.zoomVehicle) {
+                     var16 = vehicle.getZoomDirection(entity, partialTicks)
+                  } else {
+                     val var12: Vec3 = entity.getViewVector(partialTicks)
+                     var16 = var12
+                  }
+               } else {
+                  val var20: java.lang.String = stringOrVec3.getString()
+                  var16 = vehicle.getVectorFromString(var20, partialTicks, vehicle.getSeatIndex(entity))
+               }
 
-    /**
-     * 获取乘客在载具上的摄像机方向
-     *
-     * @param vehicle      载具
-     * @param entity       乘客
-     * @param partialTicks 客户端ticks
-     * @return 摄像机方向
-     */
-    fun getCameraDirection(vehicle: VehicleEntity, entity: Entity, partialTicks: Float): Vec3 {
-        val index = vehicle.getSeatIndex(entity)
-        val seat = vehicle.computed().seats().getOrNull(index) ?: return entity.getViewVector(partialTicks)
-
-        val data = seat.cameraPos ?: return entity.getViewVector(partialTicks)
-
-        if (data.useSimulate3P) {
-            return entity.getViewVector(partialTicks)
-        }
-
-        val stringOrVec3 = data.direction
-        if (stringOrVec3.isString) {
-            return if (stringOrVec3.string == "Default") {
-                if (ClientEventHandler.zoomVehicle) {
-                    vehicle.getZoomDirection(entity, partialTicks)
-                } else {
-                    entity.getViewVector(partialTicks)
-                }
+               return var16
             } else {
-                vehicle.getVectorFromString(stringOrVec3.string!!, partialTicks, vehicle.getSeatIndex(entity))
+               val vec3: Vec3 = var13.getPosition()
+               val var14: Matrix4d = vehicle.getTransformFromString(var13.getTransform(), partialTicks)
+               val var10001: Double = vec3.x
+               val var10002: Vec3 = stringOrVec3.getVec3()
+               val worldPosition: Vector4d = transformPosition(
+                  var14, var10001 + var10002.x, vec3.y + stringOrVec3.getVec3().y, vec3.z + stringOrVec3.getVec3().z
+               )
+               val var15: Vec3 = this.getCameraPos(vehicle, entity, partialTicks)
+                  .vectorTo(Vec3(worldPosition.x, worldPosition.y, worldPosition.z))
+                  .normalize()
+               return var15
             }
-        } else {
-            val vec3 = data.position
+         }
+      }
+   }
 
-            val worldPosition = transformPosition(
-                vehicle.getTransformFromString(data.transform, partialTicks),
-                vec3.x + stringOrVec3.vec3!!.x,
-                vec3.y + stringOrVec3.vec3.y,
-                vec3.z + stringOrVec3.vec3.z
-            )
-
-            val startPos = getCameraPos(vehicle, entity, partialTicks)
-            val endPos = Vec3(worldPosition.x, worldPosition.y, worldPosition.z)
-            return startPos.vectorTo(endPos).normalize()
-        }
-    }
-
-    /**
-     * 获取载具瞄准的坐标
-     *
-     * @param vehicle      载具
-     * @param entity       乘客
-     * @param partialTicks 客户端ticks
-     * @return 瞄准坐标
-     */
-    fun getZoomPos(vehicle: VehicleEntity, entity: Entity, partialTicks: Float): Vec3 {
-        val index = vehicle.getSeatIndex(entity)
-        val seat = vehicle.computed().seats().getOrNull(index) ?: return entityEyePos(entity, partialTicks)
-
-        val data = seat.cameraPos ?: return entityEyePos(entity, partialTicks)
-
-        val vec3 = data.zoomPosition
-        return if (vec3 != null) {
-            val worldPosition = transformPosition(
-                vehicle.getTransformFromString(data.transform, partialTicks), vec3.x, vec3.y, vec3.z
-            )
-            Vec3(worldPosition.x, worldPosition.y, worldPosition.z)
-        } else {
-            getCameraPos(vehicle, entity, partialTicks)
-        }
-    }
-
-    /**
-     * 获取载具瞄准的方向
-     *
-     * @param vehicle      载具
-     * @param entity       乘客
-     * @param partialTicks 客户端ticks
-     * @return 瞄准方向
-     */
-    fun getZoomDirection(vehicle: VehicleEntity, entity: Entity, partialTicks: Float): Vec3 {
-        val index = vehicle.getSeatIndex(entity)
-        val seat = vehicle.computed().seats().getOrNull(index) ?: return entity.getViewVector(partialTicks)
-
-        val data = seat.cameraPos ?: return entity.getViewVector(partialTicks)
-
-        val stringOrVec3 = data.zoomDirection
-        if (stringOrVec3 != null) {
-            return if (stringOrVec3.isString) {
-                vehicle.getVectorFromString(stringOrVec3.string!!, partialTicks, vehicle.getSeatIndex(entity))
+   public fun getZoomPos(vehicle: VehicleEntity, entity: Entity, partialTicks: Float): Vec3 {
+      val var10000: SeatInfo = CollectionsKt.getOrNull(vehicle.computed().seats(), vehicle.getSeatIndex(entity)) as SeatInfo
+      if (var10000 == null) {
+         return this.entityEyePos(entity, partialTicks)
+      } else {
+         val var9: CameraPos = var10000.getCameraPos()
+         if (var9 == null) {
+            return this.entityEyePos(entity, partialTicks)
+         } else {
+            val vec3: Vec3 = var9.getZoomPosition()
+            val var10: Vec3
+            if (vec3 != null) {
+               val worldPosition: Vector4d = transformPosition(vehicle.getTransformFromString(var9.getTransform(), partialTicks), vec3.x, vec3.y, vec3.z)
+               var10 = Vec3(worldPosition.x, worldPosition.y, worldPosition.z)
             } else {
-                val vec3 = data.zoomPosition ?: Vec3.ZERO
-                val worldPosition = transformPosition(
-                    vehicle.getTransformFromString(data.transform, partialTicks),
-                    vec3.x + stringOrVec3.vec3!!.x,
-                    vec3.y + stringOrVec3.vec3.y,
-                    vec3.z + stringOrVec3.vec3.z
-                )
-
-                val startPos = vehicle.getShootPos(entity, partialTicks)
-                val endPos = Vec3(worldPosition.x, worldPosition.y, worldPosition.z)
-                startPos.vectorTo(endPos).normalize()
+               var10 = this.getCameraPos(vehicle, entity, partialTicks)
             }
-        }
-        return entity.getViewVector(partialTicks)
-    }
 
-    // From Immersive_Aircraft
-    fun getVehicleYawOffsetTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
-        val transform = Matrix4d()
-        val chassisPosition = vehicle.getResolvedChassisPosition(partialTicks)
-        transform.translate(
-            chassisPosition.x,
-            chassisPosition.y + vehicle.rotateOffsetHeight,
-            chassisPosition.z
-        )
-        transform.rotate(Axis.YP.rotationDegrees(-vehicle.getResolvedChassisYaw(partialTicks)))
-        return transform
-    }
+            return var10
+         }
+      }
+   }
 
-    fun getVehicleYOffsetTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
-        val transform = getVehicleYawOffsetTransform(vehicle, partialTicks)
-        transform.rotate(Axis.XP.rotationDegrees(vehicle.getPitch(partialTicks)))
-        transform.rotate(Axis.ZP.rotationDegrees(vehicle.getRoll(partialTicks)))
-        return transform
-    }
+   public fun getZoomDirection(vehicle: VehicleEntity, entity: Entity, partialTicks: Float): Vec3 {
+      val var10000: SeatInfo = CollectionsKt.getOrNull(vehicle.computed().seats(), vehicle.getSeatIndex(entity)) as SeatInfo
+      if (var10000 == null) {
+         val var19: Vec3 = entity.getViewVector(partialTicks)
+         return var19
+      } else {
+         val var13: CameraPos = var10000.getCameraPos()
+         if (var13 == null) {
+            val var18: Vec3 = entity.getViewVector(partialTicks)
+            return var18
+         } else {
+            val stringOrVec3: StringOrVec3 = var13.getZoomDirection()
+            if (stringOrVec3 != null) {
+               val var15: Vec3
+               if (stringOrVec3.isString()) {
+                  val var10001: java.lang.String = stringOrVec3.getString()
+                  var15 = vehicle.getVectorFromString(var10001, partialTicks, vehicle.getSeatIndex(entity))
+               } else {
+                  var var16: Vec3 = var13.getZoomPosition()
+                  if (var16 == null) {
+                     var16 = Vec3.ZERO
+                  }
 
-    fun getVehicleFlatTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
-        val transform = Matrix4d()
-        val chassisPosition = vehicle.getResolvedChassisPosition(partialTicks)
-        transform.translate(
-            chassisPosition.x,
-            chassisPosition.y,
-            chassisPosition.z
-        )
-        transform.rotate(Axis.YP.rotationDegrees(-vehicle.getResolvedChassisYaw(partialTicks)))
-        return transform
-    }
+                  val var17: Matrix4d = vehicle.getTransformFromString(var13.getTransform(), partialTicks)
+                  val var20: Double = var16.x
+                  val var10002: Vec3 = stringOrVec3.getVec3()
+                  val worldPosition: Vector4d = transformPosition(
+                     var17, var20 + var10002.x, var16.y + stringOrVec3.getVec3().y, var16.z + stringOrVec3.getVec3().z
+                  )
+                  val var8: Vec3 = vehicle.getShootPos(entity, partialTicks).vectorTo(Vec3(worldPosition.x, worldPosition.y, worldPosition.z)).normalize()
+                  var15 = var8
+               }
 
-    fun getClientVehicleYawOffsetTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
-        val transform = Matrix4d()
-        val chassisPosition = vehicle.getResolvedChassisPosition(partialTicks)
-        transform.translate(
-            chassisPosition.x,
-            chassisPosition.y + vehicle.rotateOffsetHeight,
-            chassisPosition.z
-        )
-        transform.rotate(
-            Axis.YP.rotationDegrees(
-                (-vehicle.getResolvedChassisYaw(partialTicks) + ClientMouseHandler.freeCameraYaw).toFloat()
-            )
-        )
-        return transform
-    }
+               return var15
+            } else {
+               val var14: Vec3 = entity.getViewVector(partialTicks)
+               return var14
+            }
+         }
+      }
+   }
 
-    fun getClientVehicleTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
-        val transform = getClientVehicleYawOffsetTransform(vehicle, partialTicks)
-        transform.rotate(
-            Axis.XP.rotationDegrees(
-                (vehicle.getPitch(partialTicks) + ClientMouseHandler.freeCameraPitch).toFloat()
-            )
-        )
-        return transform
-    }
+   public fun getVehicleYawOffsetTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
+      val transform: Matrix4d = Matrix4d()
+      val chassisPosition: Vec3 = vehicle.getResolvedChassisPosition(partialTicks)
+      transform.translate(chassisPosition.x, chassisPosition.y + vehicle.getRotateOffsetHeight(), chassisPosition.z)
+      transform.rotate(Axis.YP.rotationDegrees(-vehicle.getResolvedChassisYaw(partialTicks)) as Quaternionfc)
+      return transform
+   }
 
-    /**
-     * 获取炮塔的旋转矩阵
-     *
-     * @param vehicle      载具
-     * @param partialTicks 客户端ticks
-     * @return 旋转矩阵
-     */
-    fun getTurretTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
-        val transformV = vehicle.getVehicleTransformWithCustomPitch(partialTicks)
+   public fun getVehicleYOffsetTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
+      val transform: Matrix4d = this.getVehicleYawOffsetTransform(vehicle, partialTicks)
+      transform.rotate(Axis.XP.rotationDegrees(vehicle.getPitch(partialTicks)) as Quaternionfc)
+      transform.rotate(Axis.ZP.rotationDegrees(vehicle.getRoll(partialTicks)) as Quaternionfc)
+      return transform
+   }
 
-        val transform = Matrix4d()
-        val pos = vehicle.turretPos ?: return transformV
-        val worldPosition = transformPosition(
-            transform,
-            pos.x,
-            pos.y,
-            pos.z
-        )
+   public fun getVehicleFlatTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
+      val transform: Matrix4d = Matrix4d()
+      val chassisPosition: Vec3 = vehicle.getResolvedChassisPosition(partialTicks)
+      transform.translate(chassisPosition.x, chassisPosition.y, chassisPosition.z)
+      transform.rotate(Axis.YP.rotationDegrees(-vehicle.getResolvedChassisYaw(partialTicks)) as Quaternionfc)
+      return transform
+   }
 
-        transformV.translate(worldPosition.x, worldPosition.y, worldPosition.z)
-        transformV.rotate(Axis.YP.rotationDegrees(Mth.rotLerp(partialTicks, vehicle.turretYRotO, vehicle.turretYRot)))
-        return transformV
-    }
+   public fun getClientVehicleYawOffsetTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
+      val transform: Matrix4d = Matrix4d()
+      val chassisPosition: Vec3 = vehicle.getResolvedChassisPosition(partialTicks)
+      transform.translate(chassisPosition.x, chassisPosition.y + vehicle.getRotateOffsetHeight(), chassisPosition.z)
+      transform.rotate(
+         Axis.YP.rotationDegrees((float)((double)(-vehicle.getResolvedChassisYaw(partialTicks)) + ClientMouseHandler.freeCameraYaw)) as Quaternionfc
+      )
+      return transform
+   }
 
-    /**
-     * 获取炮塔的向量
-     *
-     * @param vehicle      载具
-     * @param partialTicks 客户端ticks
-     * @return 炮塔向量
-     */
-    fun getTurretVector(vehicle: VehicleEntity, partialTicks: Float): Vec3 {
-        val transform = getTurretTransform(vehicle, partialTicks)
-        val rootPosition = transformPosition(transform, 0.0, 0.0, 0.0)
-        val targetPosition = transformPosition(transform, 0.0, 0.0, 1.0)
-        return Vec3(rootPosition.x, rootPosition.y, rootPosition.z).vectorTo(
-            Vec3(
-                targetPosition.x,
-                targetPosition.y,
-                targetPosition.z
-            )
-        )
-    }
+   public fun getClientVehicleTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
+      val transform: Matrix4d = this.getClientVehicleYawOffsetTransform(vehicle, partialTicks)
+      transform.rotate(Axis.XP.rotationDegrees((float)(vehicle.getPitch(partialTicks).toDouble() + ClientMouseHandler.freeCameraPitch)) as Quaternionfc)
+      return transform
+   }
 
-    fun getBarrelTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
-        val transformT = getTurretTransform(vehicle, partialTicks)
+   public fun getTurretTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
+      val transformV: Matrix4d = vehicle.getVehicleTransformWithCustomPitch(partialTicks)
+      val transform: Matrix4d = Matrix4d()
+      val var10000: Vec3 = vehicle.getTurretPos()
+      if (var10000 == null) {
+         return transformV
+      } else {
+         val worldPosition: Vector4d = transformPosition(transform, var10000.x, var10000.y, var10000.z)
+         transformV.translate(worldPosition.x, worldPosition.y, worldPosition.z)
+         transformV.rotate(Axis.YP.rotationDegrees(Mth.rotLerp(partialTicks, vehicle.getTurretYRotO(), vehicle.getTurretYRot())) as Quaternionfc)
+         return transformV
+      }
+   }
 
-        val transform = Matrix4d()
-        val pos = vehicle.barrelPosition
-        val worldPosition = transformPosition(
-            transform,
-            pos!!.x,
-            pos.y,
-            pos.z
-        )
+   public fun getTurretVector(vehicle: VehicleEntity, partialTicks: Float): Vec3 {
+      val transform: Matrix4d = this.getTurretTransform(vehicle, partialTicks)
+      val rootPosition: Vector4d = transformPosition(transform, 0.0, 0.0, 0.0)
+      val targetPosition: Vector4d = transformPosition(transform, 0.0, 0.0, 1.0)
+      val var10000: Vec3 = Vec3(rootPosition.x, rootPosition.y, rootPosition.z).vectorTo(Vec3(targetPosition.x, targetPosition.y, targetPosition.z))
+      return var10000
+   }
 
-        transformT.translate(worldPosition.x, worldPosition.y, worldPosition.z)
-        val x = Mth.lerp(partialTicks, vehicle.turretXRotO, vehicle.turretXRot)
+   public fun getBarrelTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
+      val transformT: Matrix4d = this.getTurretTransform(vehicle, partialTicks)
+      val transform: Matrix4d = Matrix4d()
+      val pos: Vec3 = vehicle.getBarrelPosition()
+      val worldPosition: Vector4d = transformPosition(transform, pos.x, pos.y, pos.z)
+      transformT.translate(worldPosition.x, worldPosition.y, worldPosition.z)
+      transformT.rotate(Axis.XP.rotationDegrees(Mth.lerp(partialTicks, vehicle.getTurretXRotO(), vehicle.getTurretXRot())) as Quaternionfc)
+      return transformT
+   }
 
-        transformT.rotate(Axis.XP.rotationDegrees(x))
-        return transformT
-    }
+   public fun getGunTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
+      val hullParented: Boolean = vehicle.isHullParentedPassengerWeaponStation()
+      val transformT: Matrix4d = if (hullParented) vehicle.getVehicleTransform(partialTicks) else this.getTurretTransform(vehicle, partialTicks)
+      val transform: Matrix4d = Matrix4d()
+      val var10000: Vec3 = vehicle.getPassengerWeaponStationPosition()
+      if (var10000 == null) {
+         return transformT
+      } else {
+         val worldPosition: Vector4d = transformPosition(transform, var10000.x, var10000.y, var10000.z)
+         transformT.translate(worldPosition.x, worldPosition.y, worldPosition.z)
+         val stationYaw: Float = Mth.rotLerp(partialTicks, vehicle.getGunYRotO(), vehicle.getGunYRot())
+         transformT.rotate(
+            Axis.YP
+               .rotationDegrees(
+                  Mth.wrapDegrees(
+                     (if (hullParented) stationYaw else stationYaw - Mth.rotLerp(partialTicks, vehicle.getTurretYRotO(), vehicle.getTurretYRot()))
+                        + vehicle.getPassengerWeaponStationBaseYawDegrees()
+                  )
+               ) as Quaternionfc
+         )
+         return transformT
+      }
+   }
 
-    fun getGunTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
-        val hullParented = vehicle.isHullParentedPassengerWeaponStation()
-        val transformT = if (hullParented) vehicle.getVehicleTransform(partialTicks) else getTurretTransform(vehicle, partialTicks)
+   public fun getPassengerWeaponStationBarrelTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
+      val transformG: Matrix4d = this.getGunTransform(vehicle, partialTicks)
+      val transform: Matrix4d = Matrix4d()
+      val pos: Vec3 = vehicle.getPassengerWeaponStationBarrelPosition()
+      val worldPosition: Vector4d = transformPosition(transform, pos.x, pos.y, pos.z)
+      transformG.translate(worldPosition.x, worldPosition.y, worldPosition.z)
+      transformG.rotate(Axis.XP.rotationDegrees(Mth.lerp(partialTicks, vehicle.getGunXRotO(), vehicle.getGunXRot())) as Quaternionfc)
+      return transformG
+   }
 
-        val transform = Matrix4d()
-        val pos = vehicle.passengerWeaponStationPosition ?: return transformT
-        val worldPosition = transformPosition(
-            transform,
-            pos.x,
-            pos.y,
-            pos.z
-        )
-
-        transformT.translate(worldPosition.x, worldPosition.y, worldPosition.z)
-        val stationYaw = Mth.rotLerp(partialTicks, vehicle.gunYRotO, vehicle.gunYRot)
-        transformT.rotate(
-            Axis.YP.rotationDegrees(
-                Mth.wrapDegrees(
-                    (if (hullParented) stationYaw else stationYaw - Mth.rotLerp(
-                        partialTicks,
-                        vehicle.turretYRotO,
-                        vehicle.turretYRot
-                    )) + vehicle.getPassengerWeaponStationBaseYawDegrees()
-                )
-            )
-        )
-        return transformT
-    }
-
-    fun getPassengerWeaponStationBarrelTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
-        val transformG = getGunTransform(vehicle, partialTicks)
-
-        val transform = Matrix4d()
-        val pos = vehicle.passengerWeaponStationBarrelPosition
-        val worldPosition = transformPosition(
-            transform,
-            pos!!.x,
-            pos.y,
-            pos.z
-        )
-
-        transformG.translate(worldPosition.x, worldPosition.y, worldPosition.z)
-
-        val x = Mth.lerp(partialTicks, vehicle.gunXRotO, vehicle.gunXRot)
-
-        transformG.rotate(Axis.XP.rotationDegrees(x))
-        return transformG
-    }
-
-    fun getPassengerWeaponStationVector(vehicle: VehicleEntity, partialTicks: Float): Vec3 {
-        val transform = getPassengerWeaponStationBarrelTransform(vehicle, partialTicks)
-        val rootPosition = transformPosition(transform, 0.0, 0.0, 0.0)
-        val targetPosition = transformPosition(transform, 0.0, 0.0, 1.0)
-        return Vec3(rootPosition.x, rootPosition.y, rootPosition.z).vectorTo(
-            Vec3(
-                targetPosition.x,
-                targetPosition.y,
-                targetPosition.z
-            )
-        )
-    }
+   public fun getPassengerWeaponStationVector(vehicle: VehicleEntity, partialTicks: Float): Vec3 {
+      val transform: Matrix4d = this.getPassengerWeaponStationBarrelTransform(vehicle, partialTicks)
+      val rootPosition: Vector4d = transformPosition(transform, 0.0, 0.0, 0.0)
+      val targetPosition: Vector4d = transformPosition(transform, 0.0, 0.0, 1.0)
+      val var10000: Vec3 = Vec3(rootPosition.x, rootPosition.y, rootPosition.z).vectorTo(Vec3(targetPosition.x, targetPosition.y, targetPosition.z))
+      return var10000
+   }
 }

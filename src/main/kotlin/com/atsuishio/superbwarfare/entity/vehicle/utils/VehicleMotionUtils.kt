@@ -1,596 +1,736 @@
 package com.atsuishio.superbwarfare.entity.vehicle.utils
 
+import com.atsuishio.superbwarfare.api.vehicle.collision.AircraftCollisionSnapshot
+import com.atsuishio.superbwarfare.api.vehicle.deck.DeckCollisions
+import com.atsuishio.superbwarfare.api.vehicle.deck.DeckSurfaceEntity
+import com.atsuishio.superbwarfare.api.vehicle.pose.VehiclePoseProvider
 import com.atsuishio.superbwarfare.client.particle.CustomCloudOption
 import com.atsuishio.superbwarfare.config.server.VehicleConfig
+import com.atsuishio.superbwarfare.data.vehicle.subdata.CollisionLevel
 import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineInfo
 import com.atsuishio.superbwarfare.entity.living.TargetEntity
 import com.atsuishio.superbwarfare.entity.vehicle.DroneEntity
 import com.atsuishio.superbwarfare.entity.vehicle.TurretWreckEntity
 import com.atsuishio.superbwarfare.entity.vehicle.Type63Entity
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
-import com.atsuishio.superbwarfare.entity.vehicle.utils.VehicleEngineUtils.lerpAngle
-import com.atsuishio.superbwarfare.entity.vehicle.utils.VehicleVecUtils.transformPosition
-import com.atsuishio.superbwarfare.init.*
+import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntityContacts
+import com.atsuishio.superbwarfare.init.ModBlocks
+import com.atsuishio.superbwarfare.init.ModDamageTypes
+import com.atsuishio.superbwarfare.init.ModMobEffects
+import com.atsuishio.superbwarfare.init.ModParticleTypes
+import com.atsuishio.superbwarfare.init.ModSounds
+import com.atsuishio.superbwarfare.init.ModTags
+import com.atsuishio.superbwarfare.tools.DamageHandlerKt
 import com.atsuishio.superbwarfare.tools.OBB
 import com.atsuishio.superbwarfare.tools.SpritePixelHelper
-import com.atsuishio.superbwarfare.tools.angleTo
-import com.atsuishio.superbwarfare.tools.forceHurt
-import com.mojang.math.Axis
+import com.atsuishio.superbwarfare.tools.VectorToolKt
+import java.util.ArrayList
+import kotlin.jvm.functions.Function1
 import net.minecraft.client.Minecraft
+import net.minecraft.client.renderer.texture.TextureAtlasSprite
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.core.Position
+import net.minecraft.core.RegistryAccess
+import net.minecraft.core.Direction.Axis
 import net.minecraft.core.particles.BlockParticleOption
+import net.minecraft.core.particles.ParticleOptions
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.sounds.SoundEvent
 import net.minecraft.tags.BlockTags
 import net.minecraft.util.Mth
+import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.entity.vehicle.Boat
 import net.minecraft.world.entity.vehicle.Minecart
+import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.ClipContext
+import net.minecraft.world.level.Level
+import net.minecraft.world.level.ClipContext.Fluid
+import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.entity.EntityTypeTest
 import net.minecraft.world.phys.AABB
-import net.minecraft.world.phys.HitResult
+import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
+import net.minecraft.world.phys.HitResult.Type
+import net.minecraft.world.phys.shapes.VoxelShape
 import org.joml.Math
 import org.joml.Matrix4d
+import org.joml.Quaternionfc
 import org.joml.Vector3d
+import org.joml.Vector4d
 
-
-/**
- * 处理载具运动相关方法的工具类
- */
-object VehicleMotionUtils {
-
-    /**
-     * 防止载具堆叠
-     *
-     * @param vehicle 载具
-     */
-    fun preventStacking(vehicle: VehicleEntity) {
-        val entities = vehicle.level().getEntities(
-            EntityTypeTest.forClass(VehicleEntity::class.java),
-            vehicle.boundingBox.inflate(6.0)
-        ) { entity: VehicleEntity ->
-            entity !== vehicle && !vehicle.getPassengers().contains(entity) && entity.vehicle == null
-        }
-
-        for (entity in entities) {
-            if (entity.boundingBox.intersects(vehicle.boundingBox)) {
-                val toVec = vehicle.position()
-                    .add(Vec3(1.0, 1.0, 1.0).scale((vehicle.getRandom().nextFloat() * 0.01f + 1f).toDouble()))
-                    .vectorTo(entity.position())
-                val velAdd = toVec.normalize().scale(
-                    Math.max(
-                        (vehicle.bbWidth + 2) - vehicle.position().distanceTo(entity.position()),
-                        0.0
-                    ) * 0.1
-                )
-                val entitySize = (entity.bbWidth * entity.bbHeight).toDouble()
-                val thisSize = (vehicle.bbWidth * vehicle.bbHeight).toDouble()
-                val f = Math.min(entitySize / thisSize, 2.0)
-                val f1 = Math.min(thisSize / entitySize, 2.0)
-
-                vehicle.pushNew(-f * velAdd.x, -f * velAdd.y, -f * velAdd.z)
-                entity.push(f1 * velAdd.x, f1 * velAdd.y, f1 * velAdd.z)
+public object VehicleMotionUtils {
+   public fun supportEntities(vehicle: VehicleEntity) {
+      if (!vehicle.isRemoved()) {
+         if (vehicle !is DeckSurfaceEntity) {
+            if ((!vehicle.enableAABB() || vehicle.usesAircraftPhysicalCollision$superbwarfare()) && vehicle !is Type63Entity) {
+               val `$this$forEach$iv`: java.lang.Iterable
+               for (Object element$iv : $this$forEach$iv) {
+                  val e: Entity = `element$iv` as Entity
+                  if (`element$iv` as Entity is Player && vehicle.level().isClientSide) {
+                     vehicle.support(e)
+                  } else if (!vehicle.level().isClientSide) {
+                     vehicle.support(e)
+                  }
+               }
             }
-        }
-    }
+         }
+      }
+   }
 
-    /**
-     * 支撑自身范围内的实体
-     *
-     * @param vehicle 载具
-     */
-    fun supportEntities(vehicle: VehicleEntity) {
-        if (vehicle.isRemoved) return
-        if (vehicle.enableAABB() || vehicle is Type63Entity) {
-            return
-        }
+   public fun support(vehicle: VehicleEntity, entity: Entity) {
+      if (entity !is DroneEntity) {
+         if (!vehicle.enableAABB() || vehicle.usesAircraftPhysicalCollision$superbwarfare()) {
+            if (!entity.noPhysics && !vehicle.noPhysics) {
+               if (entity is TurretWreckEntity) {
+                  (entity as TurretWreckEntity).setSupportByVehicle(true)
+               }
 
-        val frontBox = calculateCombinedAABBOptimized(vehicle).inflate(1.0)
-        val entities = vehicle.level().getEntities(
-            EntityTypeTest.forClass(Entity::class.java), frontBox
-        ) { entity -> entity !== vehicle && entity !== vehicle.getFirstPassenger() && entity!!.vehicle == null }
-            .stream().filter { entity ->
-                if (entity!!.isAlive && vehicle.isInObb(entity, vehicle.deltaMovement)) {
-                    val type = BuiltInRegistries.ENTITY_TYPE.getKey(entity.type)
-                    return@filter (entity is VehicleEntity || entity is Boat || entity is Minecart || (entity is TurretWreckEntity && entity.tickCount > 5) || (entity is LivingEntity && !(entity is Player && entity.isSpectator))) || VehicleConfig.COLLISION_ENTITY_WHITELIST.get()
-                        .contains(type.toString())
-                }
-                false
-            }
-            .toList()
+               val feetPos: Vec3 = entity.position().subtract(Vec3(0.0, 0.1, 0.0))
+               val lowPos: Vec3 = feetPos.add(0.0, (double)(entity.getEyeHeight() / 4.toFloat()), 0.0)
+               val midPos: Vec3 = feetPos.add(0.0, (double)(entity.getEyeHeight() / 2.toFloat()), 0.0)
+               val eyePos: Vec3 = feetPos.add(0.0, entity.getEyeHeight().toDouble(), 0.0)
 
-        entities.forEach { e ->
-            if (e is Player && vehicle.level().isClientSide) {
-                vehicle.support(e)
-            } else if (!vehicle.level().isClientSide) {
-                vehicle.support(e)
-            }
-        }
-    }
-
-    /**
-     * 支撑某一个实体
-     *
-     * @param vehicle 载具
-     * @author YWZJ Ranpoes
-     */
-    fun support(vehicle: VehicleEntity, entity: Entity) {
-        if (entity is DroneEntity) return
-
-        if (vehicle.enableAABB()) return
-        if (entity.noPhysics || vehicle.noPhysics) {
-            return
-        }
-
-        if (entity is TurretWreckEntity) {
-            entity.supportByVehicle = true
-        }
-
-        val feetPos = entity.position().subtract(Vec3(0.0, 0.1, 0.0))
-        val lowPos = feetPos.add(0.0, (entity.eyeHeight / 4).toDouble(), 0.0)
-        val midPos = feetPos.add(0.0, (entity.eyeHeight / 2).toDouble(), 0.0)
-        val eyePos = feetPos.add(0.0, entity.eyeHeight.toDouble(), 0.0)
-
-        for (obb in vehicle.getOBBs()) {
-            if (obb.contains(feetPos)) {
-                if (!entity.noPhysics && !vehicle.noPhysics) {
-                    val gravity = Math.max(entity.deltaMovement.y, 0.0)
-                    if (gravity == 0.0) {
+               for (OBB obb : vehicle.entityCollisionObbs$superbwarfare()) {
+                  if (obb.contains(feetPos) && !entity.noPhysics && !vehicle.noPhysics) {
+                     val var23: Double = Math.max(entity.getDeltaMovement().y, 0.0)
+                     if (var23 == 0.0) {
                         entity.setOnGround(true)
-                    }
-                    val depth = obb.getEmbeddingDepth(feetPos)
-                    entity.deltaMovement =
-                        vehicle.deltaMovement.add(0.0, if (gravity + depth <= 0.4f) 0.0 else depth * 1.1, 0.0)
-                    entity.fallDistance = 0f
+                     }
 
-                    continue
-                }
-            }
+                     val var28: Double = obb.getEmbeddingDepth(feetPos)
+                     if (entity is VehicleEntity) {
+                        val var31: Vec3 = (entity as VehicleEntity).getDeltaMovement()
+                        val carrier: Vec3 = vehicle.getDeltaMovement()
+                        val var34: Double = if (var23 + var28 <= 0.4F) 0.0 else Math.min(var28 * 0.5, 0.25)
+                        val grip: Double = if (carrier.horizontalDistanceSqr() < 1.0) 0.5 else 0.0
+                        (entity as VehicleEntity)
+                           .setDeltaMovement(
+                              Vec3(
+                                 var31.x + (carrier.x - var31.x) * grip, Math.max(Math.max(var31.y, carrier.y), var34), var31.z + (carrier.z - var31.z) * grip
+                              )
+                           )
+                     } else {
+                        entity.setDeltaMovement(vehicle.getDeltaMovement().add(0.0, if (var23 + var28 <= 0.4F) 0.0 else var28 * 1.1, 0.0))
+                     }
 
-            if (obb.contains(midPos) || obb.contains(lowPos) || obb.contains(eyePos)) {
-                entity.isSprinting = false
-                var dx = entity.x - obb.center.x
-                var dz = entity.z - obb.center.z
-                var dMax = Mth.absMax(dx, dz)
-                if (dMax >= 0.01) {
-                    dMax = Math.sqrt(dMax)
-                    dx /= dMax
-                    dz /= dMax
-                    var d = 1 / dMax
-                    if (d > 1) {
-                        d = 1.0
-                    }
-                    dx *= d
-                    dz *= d
-                    dx *= 0.12
-                    dz *= 0.12
-                    if (entity.isPushable) {
-                        entity.push(dx, 0.0, dz)
-                    }
-                    continue
-                }
-            }
-
-            val aabb = entity.boundingBox
-            if (OBB.isColliding(obb, aabb)) {
-                val face = obb.getEmbeddingFace(midPos)
-                val axes = obb.getAxes()
-                val support: Vector3d = axes[Math.abs(face) - 1]!!
-                if (face < 0) {
-                    support.negate()
-                }
-
-                if (entity is Player && entity.onGround() && entity.isCrouching && entity.level() is ServerLevel) {
-                    // 推车
-                    vehicle.setDeltaMovement(
-                        vehicle.deltaMovement.add(OBB.vector3dToVec3(support).normalize().multiply(-1.0, 0.0, -1.0))
-                            .normalize()
-                            .scale(entity.deltaMovement.length())
-                    )
-                }
-
-                entity.isSprinting = false
-                if (entity.isPushable) {
-                    var force = entity.deltaMovement.horizontalDistance() * 2
-                    if (vehicle.deltaMovement.length() > 0.01 && Math.abs(face) != 2) {
-                        force = 0.2
-                    }
-                    var vec = OBB.vector3dToVec3(support).scale(force)
-                    vec = Vec3(vec.x, 0.0, vec.z)
-                    entity.setPos(entity.position().add(vec))
-                    vehicle.hasImpulse = true
-                }
-            }
-        }
-    }
-
-    /**
-     * 撞击实体并造成伤害
-     *
-     * @param vehicle 载具
-     */
-    fun crushEntities(vehicle: VehicleEntity) {
-        if (!vehicle.canCrushEntities()) return
-        if (vehicle.isRemoved) return
-
-        val vec3 = vehicle.deltaMovement
-
-        val entities: MutableList<Entity>?
-        if (!vehicle.enableAABB()) {
-            val frontBox = calculateCombinedAABBOptimized(vehicle)
-            entities = vehicle.level().getEntities(
-                EntityTypeTest.forClass(Entity::class.java), frontBox
-            ) { entity -> entity !== vehicle && entity !== vehicle.getFirstPassenger() && entity!!.vehicle == null }
-                .stream().filter { entity ->
-                    if (entity.isAlive && vehicle.isInObb(entity, vec3)) {
-                        val type = BuiltInRegistries.ENTITY_TYPE.getKey(entity.type)
-                        return@filter (entity is VehicleEntity || entity is Boat || entity is Minecart || (entity is TurretWreckEntity && entity.tickCount > 5) || (entity is LivingEntity && !(entity is Player && entity.isSpectator))) || VehicleConfig.COLLISION_ENTITY_WHITELIST.get()
-                            .contains(type.toString())
-                    }
-                    false
-                }
-                .toList()
-        } else {
-            val frontBox = vehicle.boundingBox.move(vec3)
-            entities = vehicle.level().getEntities(
-                EntityTypeTest.forClass(Entity::class.java), frontBox
-            ) { entity -> entity !== vehicle && entity !== vehicle.getFirstPassenger() && entity!!.vehicle == null }
-                .stream().filter { entity ->
-                    if (entity.isAlive) {
-                        val type = BuiltInRegistries.ENTITY_TYPE.getKey(entity.type)
-                        return@filter (entity is VehicleEntity || entity is Boat || entity is Minecart || (entity is TurretWreckEntity && entity.tickCount > 5)
-                                || (entity is LivingEntity && !(entity is Player && entity.isSpectator)))
-                                || VehicleConfig.COLLISION_ENTITY_WHITELIST.get().contains(type.toString())
-                    }
-                    false
-                }
-                .toList()
-        }
-
-        // TODO 继续优化这个逆天碰撞
-        for (entity in entities) {
-            val entitySize = entity.boundingBox.getSize()
-            val thisSize = vehicle.boundingBox.getSize()
-            val f: Double
-            val f1: Double
-
-            val v0 = vec3.subtract(entity.deltaMovement)
-            if (v0.angleTo(vehicle.position().vectorTo(entity.position())) > 90) return
-
-            if (vehicle.deltaMovement.lengthSqr() < 0.09) return
-
-            // TODO 给非载具实体也设置质量
-            if (entity is LivingEntity && entity.hasEffect(ModMobEffects.STRIKE_PROTECTION.get())) {
-                continue
-            }
-
-            if (entity is VehicleEntity) {
-                f = Mth.clamp((entity.mass / vehicle.mass).toDouble(), 0.25, 4.0)
-                f1 = Mth.clamp((vehicle.mass / entity.mass).toDouble(), 0.25, 4.0)
-            } else {
-                f = Mth.clamp(entitySize / thisSize, 0.25, 4.0)
-                f1 = Mth.clamp(thisSize / entitySize, 0.25, 4.0)
-            }
-
-            val length = v0.length().toFloat()
-            var velAdd = v0.normalize().scale(0.8 * length)
-
-            if (length <= 0.3) {
-                continue
-            }
-
-            vehicle.level().playSound(null, vehicle, ModSounds.VEHICLE_STRIKE.get(), vehicle.soundSource, 1f, 1f)
-
-            if (entity is LivingEntity) {
-                entity.forceHurt(
-                    ModDamageTypes.causeVehicleStrikeDamage(
-                        vehicle.level().registryAccess(),
-                        vehicle,
-                        if (vehicle.getFirstPassenger() == null) vehicle else vehicle.getFirstPassenger()
-                    ),
-                    (f1 * 80 * (Mth.abs(length) - 0.3) * (Mth.abs(length) - 0.3)).toFloat()
-                )
-            } else {
-                entity.hurt(
-                    ModDamageTypes.causeVehicleStrikeDamage(
-                        vehicle.level().registryAccess(),
-                        vehicle,
-                        if (vehicle.getFirstPassenger() == null) vehicle else vehicle.getFirstPassenger()
-                    ), (f1 * 60 * (Mth.abs(length) - 0.3) * (Mth.abs(length) - 0.3)).toFloat()
-                )
-            }
-
-            if (entity !is TargetEntity) {
-                vehicle.pushNew(-0.3f * f * velAdd.x, -0.3f * f * velAdd.y, -0.3f * f * velAdd.z)
-            }
-
-            if (entity is VehicleEntity) {
-                vehicle.hurt(
-                    ModDamageTypes.causeVehicleStrikeDamage(
-                        vehicle.level().registryAccess(),
-                        entity,
-                        if (entity.getFirstPassenger() == null) entity else entity.getFirstPassenger()
-                    ), (f * 40 * (Mth.abs(length) - 0.3) * (Mth.abs(length) - 0.3)).toFloat()
-                )
-
-                if (!vehicle.enableAABB()) {
-                    if (vehicle.isInObb(entity, Vec3.ZERO)) {
-                        var thisPos = vehicle.position()
-                        var otherPos = entity.position()
-
-                        for (obb in vehicle.getOBBs()) {
-                            if (!entity.enableAABB()) {
-                                val obbList2 = entity.getOBBs()
-                                for (obb2 in obbList2) {
-                                    if (OBB.isColliding(obb, obb2)) {
-                                        thisPos = OBB.vector3dToVec3(obb.center)
-                                        otherPos = OBB.vector3dToVec3(obb2.center)
-                                    }
-                                }
-                            } else {
-                                if (OBB.isColliding(obb, entity.boundingBox)) {
-                                    thisPos = OBB.vector3dToVec3(obb.center)
-                                }
-                            }
+                     entity.fallDistance = 0.0F
+                  } else {
+                     label101: {
+                        if (!obb.contains(midPos)) {
+                           if (!obb.contains(lowPos)) {
+                              if (!obb.contains(eyePos)) {
+                                 break label101
+                              }
+                           }
                         }
 
-                        val toVec = thisPos.add(
-                            Vec3(1.0, 1.0, 1.0).scale(
-                                (vehicle.getRandom().nextFloat() * 0.01f + 1f).toDouble()
-                            )
-                        ).vectorTo(otherPos)
-                        velAdd = toVec.normalize().scale(Math.max(thisPos.distanceTo(otherPos), 0.0) * 0.01)
-                        vehicle.pushNew(-f * velAdd.x, -f * velAdd.y, -f * velAdd.z)
-                    }
-                }
+                        entity.setSprinting(false)
+                        var aabb: Double = entity.getX() - obb.center.x
+                        var axes: Double = entity.getZ() - obb.center.z
+                        var force: Double = Mth.absMax(aabb, axes)
+                        if (force >= 0.01) {
+                           force = Math.sqrt(force)
+                           aabb = aabb / force
+                           axes = axes / force
+                           var vec: Double = 1 / force
+                           if (1 / force > 1.0) {
+                              vec = 1.0
+                           }
 
-                val vec31 = vehicle.deltaMovement.normalize().scale(velAdd.length())
-                entity.pushNew(f1 * vec31.x, f1 * vec31.y, f1 * vec31.z)
-            } else {
-                val vec31 = vehicle.deltaMovement.normalize().scale(velAdd.length())
-                entity.push(f1 * vec31.x, f1 * vec31.y, f1 * vec31.z)
-            }
-        }
-    }
-
-    // TODO 实现正确的AABB包围箱
-    fun calculateCombinedAABBOptimized(vehicle: VehicleEntity): AABB {
-        if (vehicle.enableAABB()) {
-            return vehicle.boundingBox
-        }
-
-        val obbList = vehicle.getOBBs()
-
-        val min = Vector3d(Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE)
-        val max = Vector3d(-Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE)
-
-        for (obb in obbList) {
-            val vertices = obb.getVertices()
-
-            for (vertex in vertices) {
-                min.x = Math.min(min.x, vertex.x)
-                min.y = Math.min(min.y, vertex.y)
-                min.z = Math.min(min.z, vertex.z)
-
-                max.x = Math.max(max.x, vertex.x)
-                max.y = Math.max(max.y, vertex.y)
-                max.z = Math.max(max.z, vertex.z)
-            }
-        }
-
-        return AABB(OBB.vector3dToVec3(min), OBB.vector3dToVec3(max))
-    }
-
-    /**
-     * 根据条件来碰撞方块
-     *
-     * @param vehicle 载具
-     */
-    fun collideBlocks(vehicle: VehicleEntity) {
-        if (!VehicleConfig.COLLISION_DESTROY_SOFT_BLOCKS.get()
-            && !VehicleConfig.COLLISION_DESTROY_NORMAL_BLOCKS.get()
-            && !VehicleConfig.COLLISION_DESTROY_HARD_BLOCKS.get()
-            && !VehicleConfig.COLLISION_DESTROY_BLOCKS_BEASTLY.get()
-        ) return
-
-        val collisionLevel = vehicle.computed().collisionLevel
-        val limits = collisionLevel.powerLimits
-
-        val power = vehicle.power
-        val motion = vehicle.deltaMovement.horizontalDistance()
-
-        val flags = booleanArrayOf(
-            VehicleConfig.COLLISION_DESTROY_SOFT_BLOCKS.get() && collisionLevel.level >= 1,
-            VehicleConfig.COLLISION_DESTROY_NORMAL_BLOCKS.get() && collisionLevel.level >= 2,
-            VehicleConfig.COLLISION_DESTROY_HARD_BLOCKS.get() && collisionLevel.level >= 3,
-            VehicleConfig.COLLISION_DESTROY_BLOCKS_BEASTLY.get() && collisionLevel.level >= 4
-        )
-
-        var i = 0
-        while (i < flags.size && i < limits.size) {
-            val limit = limits[i]
-            flags[i] =
-                flags[i] and if (limit.equals) power >= limit.power || motion >= limit.motion else power > limit.power || motion > limit.motion
-            i++
-        }
-
-        if (!vehicle.enableAABB()) {
-            val aabb = calculateCombinedAABBOptimized(vehicle)
-            BlockPos.betweenClosedStream(aabb).forEach { pos ->
-                val state = vehicle.level().getBlockState(pos)
-                if (vehicle.isInObb(pos, vehicle.deltaMovement)) {
-                    if ((flags[0] && state.`is`(ModTags.Blocks.SOFT_COLLISION)) ||
-                        (flags[1] && state.`is`(ModTags.Blocks.NORMAL_COLLISION)) ||
-                        (flags[2] && state.`is`(ModTags.Blocks.HARD_COLLISION)) ||
-                        (flags[3] && (state.block.defaultDestroyTime() > 0 || state.block
-                            .defaultDestroyTime() <= 4))
-                    ) {
-                        vehicle.level().destroyBlock(pos, true)
-                    }
-                }
-            }
-        }
-
-        val aabb = vehicle.boundingBox.inflate(0.25, 0.0, 0.25).move(vehicle.deltaMovement).move(0.0, 0.5, 0.0)
-        BlockPos.betweenClosedStream(aabb).forEach { pos ->
-            val state = vehicle.level().getBlockState(pos)
-            if ((flags[0] && state.`is`(ModTags.Blocks.SOFT_COLLISION)) ||
-                (flags[1] && state.`is`(ModTags.Blocks.NORMAL_COLLISION)) ||
-                (flags[2] && state.`is`(ModTags.Blocks.HARD_COLLISION)) ||
-                (flags[3] && (state.block.defaultDestroyTime() > 0 || state.block
-                    .defaultDestroyTime() <= 4))
-            ) {
-                vehicle.level().destroyBlock(pos, true)
-            }
-        }
-    }
-
-    /**
-     * 载具在龙牙上行驶时，减速
-     *
-     * @param vehicle 载具
-     */
-    fun handleVehicleMoveOnDragonTeeth(vehicle: VehicleEntity) {
-        val aabb = vehicle.boundingBox
-        val aabb1 = AABB(aabb.minX, aabb.minY - 1.0E-6, aabb.minZ, aabb.maxX, aabb.minY, aabb.maxZ)
-        val pos = vehicle.level().findSupportingBlock(vehicle, aabb1).orElse(null) ?: return
-
-        val state = vehicle.level().getBlockState(pos)
-        if (state.`is`(ModBlocks.DRAGON_TEETH.get())) {
-            vehicle.power *= 0.8f
-            vehicle.setDeltaMovement(vehicle.deltaMovement.multiply(-0.1, 0.0, -0.1))
-        }
-    }
-
-    fun bounceHorizontal(vehicle: VehicleEntity, direction: Direction) {
-        when (direction.axis) {
-            Direction.Axis.X -> vehicle.setDeltaMovement(vehicle.deltaMovement.multiply(0.8, 0.99, 0.99))
-            Direction.Axis.Z -> vehicle.setDeltaMovement(vehicle.deltaMovement.multiply(0.99, 0.99, 0.8))
-            else -> {}
-        }
-    }
-
-    fun bounceVertical(vehicle: VehicleEntity, direction: Direction) {
-        if (!vehicle.level().isClientSide) {
-            vehicle.level().playSound(null, vehicle, ModSounds.VEHICLE_STRIKE.get(), vehicle.soundSource, 1f, 1f)
-        }
-        vehicle.collisionCoolDown = 4
-        vehicle.crash = true
-        if (direction.axis === Direction.Axis.Y) {
-            vehicle.setDeltaMovement(vehicle.deltaMovement.multiply(0.9, -0.8, 0.9))
-        }
-    }
-
-    fun terrainCompact(vehicle: VehicleEntity, positions: MutableList<Vec3>) {
-        if (vehicle.onGround()) {
-            val transform = vehicle.getWheelsTransform(1f)
-            for (vec3 in positions) {
-                val vector4d = transformPosition(transform, vec3.x, vec3.y - 0.02, vec3.z)
-                val p = Vec3(vector4d.x, vector4d.y, vector4d.z)
-                val level = vehicle.level()
-                val res = level.clip(
-                    ClipContext(
-                        p, p.add(0.0, -128.0, 0.0),
-                        ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, vehicle
-                    )
-                )
-
-                val heightY: Double
-
-                var blockPos = BlockPos.containing(p)
-                val blockPosUp = BlockPos.containing(p.add(0.0, 1.0, 0.0))
-                if (level.getBlockState(blockPosUp).canOcclude()) {
-                    blockPos = blockPosUp
-                }
-                val state = level.getBlockState(blockPos)
-                val shape = state.getCollisionShape(level, blockPos)
-
-                if (vehicle.level().isClientSide && vehicle.deltaMovement.horizontalDistanceSqr() > 0.01) {
-                    if (state.`is`(BlockTags.SAND) || state.`is`(BlockTags.SNOW)) {
-                        val model = Minecraft.getInstance().modelManager.blockModelShaper.getBlockModel(state)
-                        val sprite = model.particleIcon
-                        val color = SpritePixelHelper.getRandomPixelRGB(sprite, 0)
-                        val speed = Math.min(vehicle.deltaMovement.length(), 0.5).toFloat()
-
-                        val particleOption = CustomCloudOption(color, 70, 1f + 7f * speed + Math.random().toFloat() * 2, Math.random().toFloat() * -0.12f, false, false)
-                        vehicle.addRandomParticle(particleOption, p.add(0.0, 0.2, 0.0).subtract(vehicle.deltaMovement.scale(1.5)), speed, vehicle.level(), 1, vehicle.deltaMovement.scale(60.0))
-                    } else {
-                        val particleData = BlockParticleOption(ParticleTypes.BLOCK, state)
-                        vehicle.addRandomParticle(particleData, p.add(0.0, 0.1, 0.0), 0.2f, vehicle.level(), 0f, 1)
-
-                        if (vehicle.engineInfo is EngineInfo.Track && vehicle.drift() && vehicle.deltaMovement.horizontalDistanceSqr() > 0.0004 && state.`is`(BlockTags.MINEABLE_WITH_PICKAXE)) {
-                            vehicle.addRandomParticle(ModParticleTypes.FIRE_STAR.get(), p.add(0.0, 0.1, 0.0), 0.25f, vehicle.level(), 0.08f, 1)
+                           aabb = aabb * vec
+                           axes = axes * vec
+                           aabb = aabb * 0.12
+                           axes = axes * 0.12
+                           if (entity.isPushable()) {
+                              entity.push(aabb, 0.0, axes)
+                           }
+                           continue
                         }
-                    }
-                }
+                     }
 
-                heightY = if (!shape.isEmpty) {
-                    p.y - (shape.max(Direction.Axis.Y) + blockPos.y)
-                } else if (res.type == HitResult.Type.BLOCK && level.noCollision(AABB(p, p))) {
-                    Mth.clamp(p.y - res.location.y, 0.0, 20.0)
-                } else {
-                    0.0
-                }
+                     val var22: AABB = entity.getBoundingBox()
+                     val var10000: OBB.Companion = OBB.Companion
+                     if (var10000.isColliding(obb, var22)) {
+                        val face: Int = obb.getEmbeddingFace(midPos)
+                        val var27: Array<Vector3d> = obb.getAxes()
+                        val var10001: Int = Math.abs(face)
+                        val var35: Vector3d = var27[var10001 - 1]
+                        if (face < 0) {
+                           var35.negate()
+                        }
 
-                updateTerrainCompact(vehicle, p, heightY)
+                        if (entity is Player && entity.onGround() && (entity as Player).isCrouching() && entity.level() is ServerLevel) {
+                           val var36: Vec3 = vehicle.getDeltaMovement()
+                              .add(OBB.Companion.vector3dToVec3(var35).normalize().multiply(-1.0, 0.0, -1.0))
+                              .normalize()
+                              .scale((entity as Player).getDeltaMovement().length())
+                           vehicle.setDeltaMovement(var36)
+                        }
+
+                        entity.setSprinting(false)
+                        if (entity.isPushable()) {
+                           var var30: Double = entity.getDeltaMovement().horizontalDistance() * 2
+                           if (vehicle.getDeltaMovement().length() > 0.01 && Math.abs(face) != 2) {
+                              var30 = 0.2
+                           }
+
+                           val var32: Vec3 = OBB.Companion.vector3dToVec3(var35).scale(var30)
+                           entity.setPos(entity.position().add(Vec3(var32.x, 0.0, var32.z)))
+                           vehicle.hasImpulse = true
+                        }
+                     }
+                  }
+               }
             }
-        } else if (vehicle.isInFluidType) {
-            vehicle.xRot *= 0.9f
-            vehicle.setZRot(vehicle.roll * 0.9f)
-        }
-    }
+         }
+      }
+   }
 
-    fun updateTerrainCompact(entity: VehicleEntity, landingTarget: Vec3, heightY: Double) {
-        var currentPos = entity.position()
-        val aabb = entity.boundingBox
-        val aabb1 = AABB(aabb.minX, aabb.minY - 1.0E-6, aabb.minZ, aabb.maxX, aabb.minY, aabb.maxZ)
-        val optional = entity.level().findSupportingBlock(entity, aabb1)
-        if (optional.isPresent) {
-            currentPos = currentPos.add(currentPos.vectorTo(optional.get().center).scale(0.6))
-        }
-        val horizontalOffset = Vec3(
-            landingTarget.x - currentPos.x,
-            0.0,
-            landingTarget.z - currentPos.z
-        )
+   public fun crushEntities(vehicle: VehicleEntity) {
+      if (vehicle.canCrushEntities()) {
+         if (!vehicle.isRemoved()) {
+            if (!(vehicle.getDeltaMovement().lengthSqr() < 0.09)) {
+               val vec3: Vec3 = vehicle.getDeltaMovement()
+               val var19: java.util.List
+               if (vehicle.enableAABB() && !vehicle.usesAircraftPhysicalCollision$superbwarfare()) {
+                  var19 = vehicle.level()
+                     .getEntities(EntityTypeTest.forClass(Entity.class), vehicle.getBoundingBox().move(vec3), VehicleMotionUtils::crushEntities$lambda$10)
+                     .stream()
+                     .filter(VehicleMotionUtils::crushEntities$lambda$12)
+                     .toList()
+               } else {
+                  val frontBox: AABB = this.calculateCombinedAABBOptimized(vehicle)
+                  var19 = vehicle.level()
+                     .getEntities(
+                        EntityTypeTest.forClass(Entity.class),
+                        if (vehicle.usesAircraftPhysicalCollision$superbwarfare()) frontBox.expandTowards(vec3) else frontBox,
+                        VehicleMotionUtils::crushEntities$lambda$6
+                     )
+                     .stream()
+                     .filter(VehicleMotionUtils::crushEntities$lambda$8)
+                     .toList()
+               }
 
-        val horizontalDistance = horizontalOffset.length()
-        val horizontalDirection = if (horizontalDistance > 0) horizontalOffset.normalize() else Vec3.ZERO
+               for (Entity entity : var19) {
+                  val var23: VehicleEntityContacts.Contact
+                  if (vehicle.usesAircraftPhysicalCollision$superbwarfare()) {
+                     val var10000: VehicleEntityContacts = VehicleEntityContacts.INSTANCE
+                     var23 = var10000.find(vehicle, var22, vec3)
+                     if (var23 == null) {
+                        continue
+                     }
+                  } else {
+                     var23 = null
+                  }
 
+                  val entitySize: Double = var22.getBoundingBox().getSize()
+                  val thisSize: Double = vehicle.getBoundingBox().getSize()
+                  val v0: Vec3 = vec3.subtract(var22.getDeltaMovement())
+                  val var10001: Vec3 = vehicle.position().vectorTo(var22.position())
+                  if (!(VectorToolKt.angleTo(v0, var10001) > 90.0)
+                     && (var22 !is LivingEntity || !(var22 as LivingEntity).hasEffect(ModMobEffects.STRIKE_PROTECTION.get() as MobEffect))) {
+                     val f: Double = Mth.clamp(entitySize / thisSize, 0.25, 4.0)
+                     val f1: Double = Mth.clamp(thisSize / entitySize, 0.25, if (var22 is LivingEntity) 4.0 else 1.0)
+                     val length: Float = v0.length().toFloat()
+                     val velAdd: Vec3 = v0.normalize().scale(0.8 * length.toDouble())
+                     if (!(length <= 0.3)) {
+                        vehicle.level().playSound(null, vehicle, ModSounds.VEHICLE_STRIKE.get() as SoundEvent, vehicle.getSoundSource(), 1.0F, 1.0F)
+                        if (var22 is LivingEntity) {
+                           val var24: RegistryAccess = vehicle.level().registryAccess()
+                           DamageHandlerKt.forceHurt(
+                              var22,
+                              ModDamageTypes.causeVehicleStrikeDamage(
+                                 var24, vehicle, if (vehicle.getFirstPassenger() == null) vehicle else vehicle.getFirstPassenger()
+                              ),
+                              (float)(f1 * 80.toDouble() * (Mth.abs(length).toDouble() - 0.3) * (Mth.abs(length).toDouble() - 0.3))
+                           )
+                        } else if (var23 == null || var23.getOtherBody()) {
+                           val var25: RegistryAccess = vehicle.level().registryAccess()
+                           var22.hurt(
+                              ModDamageTypes.causeVehicleStrikeDamage(
+                                 var25, vehicle, if (vehicle.getFirstPassenger() == null) vehicle else vehicle.getFirstPassenger()
+                              ),
+                              (float)(f1 * 60.toDouble() * (Mth.abs(length).toDouble() - 0.3) * (Mth.abs(length).toDouble() - 0.3))
+                           )
+                        }
 
-        val tiltSmoothingFactor = 0.01f
+                        if (var22 !is TargetEntity) {
+                           vehicle.pushNew((double)-0.3F * f * velAdd.x, (double)-0.3F * f * velAdd.y, (double)-0.3F * f * velAdd.z)
+                        }
 
-        val targetTilt =
-            Math.min(heightY * 9 * entity.data().compute().terrainCompatRotateRate * horizontalDistance, 45.0).toFloat()
+                        val vec31: Vec3 = vehicle.getDeltaMovement().normalize().scale(velAdd.length())
+                        var22.push(f1 * vec31.x, f1 * vec31.y, f1 * vec31.z)
+                     }
+                  }
+               }
+            }
+         }
+      }
+   }
 
-        val yawRad = Math.toRadians(-entity.yRot)
-        val localDirection = Vec3(
-            horizontalDirection.x * Math.cos(yawRad) - horizontalDirection.z * Math.sin(yawRad),
-            0.0,
-            horizontalDirection.x * Math.sin(yawRad) + horizontalDirection.z * Math.cos(yawRad)
-        )
+   public fun calculateCombinedAABBOptimized(vehicle: VehicleEntity): AABB {
+      val obbList: AircraftCollisionSnapshot = vehicle.getAircraftCollisionSnapshot(1.0F)
+      if (obbList != null) {
+         return obbList.getQueryBounds()
+      } else if (vehicle.enableAABB()) {
+         val var10000: AABB = vehicle.getBoundingBox()
+         return var10000
+      } else {
+         val var11: java.util.List = vehicle.getOBBs()
+         val min: Vector3d = Vector3d(java.lang.Double.MAX_VALUE, java.lang.Double.MAX_VALUE, java.lang.Double.MAX_VALUE)
+         val max: Vector3d = Vector3d(-java.lang.Double.MAX_VALUE, -java.lang.Double.MAX_VALUE, -java.lang.Double.MAX_VALUE)
 
-        val targetXRot = (-localDirection.z * targetTilt).toFloat()
-        val targetZRot = (localDirection.x * targetTilt).toFloat()
+         for (OBB obb : obbList) {
+            for (Vector3d vertex : obb.getVertices()) {
+               min.x = Math.min(min.x, vertex.x)
+               min.y = Math.min(min.y, vertex.y)
+               min.z = Math.min(min.z, vertex.z)
+               max.x = Math.max(max.x, vertex.x)
+               max.y = Math.max(max.y, vertex.y)
+               max.z = Math.max(max.z, vertex.z)
+            }
+         }
 
-        entity.xRot = lerpAngle(entity.xRot, -targetXRot, tiltSmoothingFactor)
-        entity.setZRot(lerpAngle(entity.roll, -targetZRot, tiltSmoothingFactor))
-    }
+         return AABB(OBB.Companion.vector3dToVec3(min), OBB.Companion.vector3dToVec3(max))
+      }
+   }
 
-    fun getWheelsTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
-        val transform = Matrix4d()
-        transform.translate(
-            Mth.lerp(partialTicks.toDouble(), vehicle.xo, vehicle.x).toFloat().toDouble(),
-            Mth.lerp(partialTicks.toDouble(), vehicle.yo, vehicle.y).toFloat().toDouble(),
-            Mth.lerp(partialTicks.toDouble(), vehicle.zo, vehicle.z).toFloat().toDouble()
-        )
-        transform.rotate(Axis.YP.rotationDegrees(-Mth.lerp(partialTicks, vehicle.yRotO, vehicle.yRot)))
-        return transform
-    }
+   public fun collideBlocks(vehicle: VehicleEntity) {
+      if (VehicleConfig.COLLISION_DESTROY_SOFT_BLOCKS.get() as java.lang.Boolean
+         || VehicleConfig.COLLISION_DESTROY_NORMAL_BLOCKS.get() as java.lang.Boolean
+         || VehicleConfig.COLLISION_DESTROY_HARD_BLOCKS.get() as java.lang.Boolean
+         || VehicleConfig.COLLISION_DESTROY_BLOCKS_BEASTLY.get() as java.lang.Boolean) {
+         val collisionLevel: CollisionLevel = vehicle.computed().getCollisionLevel()
+         val limits: java.util.List = collisionLevel.getPowerLimits()
+         val power: Float = vehicle.getPower()
+         val motion: Double = vehicle.getDeltaMovement().horizontalDistance()
+         val flags: BooleanArray = new boolean[]{
+            VehicleConfig.COLLISION_DESTROY_SOFT_BLOCKS.get() as java.lang.Boolean && collisionLevel.getLevel() >= 1,
+            VehicleConfig.COLLISION_DESTROY_NORMAL_BLOCKS.get() as java.lang.Boolean && collisionLevel.getLevel() >= 2,
+            VehicleConfig.COLLISION_DESTROY_HARD_BLOCKS.get() as java.lang.Boolean && collisionLevel.getLevel() >= 3,
+            VehicleConfig.COLLISION_DESTROY_BLOCKS_BEASTLY.get() as java.lang.Boolean && collisionLevel.getLevel() >= 4
+         }
+
+         for (int i = 0; i < flags.length && i < limits.size(); i++) {
+            val aabb: CollisionLevel.Limit = limits.get(var10) as CollisionLevel.Limit
+            flags[var10] &= if (aabb.equals()) power >= aabb.power() || motion >= aabb.motion() else power > aabb.power() || motion > aabb.motion()
+         }
+
+         if (!vehicle.enableAABB()) {
+            BlockPos.betweenClosedStream(this.calculateCombinedAABBOptimized(vehicle)).forEach(VehicleMotionUtils::collideBlocks$lambda$15)
+         }
+
+         BlockPos.betweenClosedStream(vehicle.getBoundingBox().inflate(0.25, 0.0, 0.25).move(vehicle.getDeltaMovement()).move(0.0, 0.5, 0.0))
+            .forEach(VehicleMotionUtils::collideBlocks$lambda$17)
+      }
+   }
+
+   public fun handleVehicleMoveOnDragonTeeth(vehicle: VehicleEntity) {
+      if (!vehicle.isFixedWingFlightVehicle()) {
+         val aabb: AABB = vehicle.getBoundingBox()
+         val var10000: BlockPos = vehicle.level()
+            .findSupportingBlock(vehicle, AABB(aabb.minX, aabb.minY - 1.0E-6, aabb.minZ, aabb.maxX, aabb.minY, aabb.maxZ))
+            .orElse(null) as BlockPos
+         if (var10000 != null) {
+            if (vehicle.level().getBlockState(var10000).is(ModBlocks.DRAGON_TEETH.get() as Block)) {
+               vehicle.setPower(vehicle.getPower() * 0.8F)
+               val var10001: Vec3 = vehicle.getDeltaMovement().multiply(-0.1, 0.0, -0.1)
+               vehicle.setDeltaMovement(var10001)
+            }
+         }
+      }
+   }
+
+   public fun bounceHorizontal(vehicle: VehicleEntity, direction: Direction) {
+      val var10000: Axis = direction.getAxis()
+      switch (var10000 == null ? -1 : VehicleMotionUtils.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
+         case 1:
+            val var3: Vec3 = vehicle.getDeltaMovement().multiply(0.8, 0.99, 0.99)
+            vehicle.setDeltaMovement(var3)
+            break
+         case 2:
+            val var10001: Vec3 = vehicle.getDeltaMovement().multiply(0.99, 0.99, 0.8)
+            vehicle.setDeltaMovement(var10001)
+         default:
+      }
+   }
+
+   public fun bounceVertical(vehicle: VehicleEntity, direction: Direction) {
+      if (!vehicle.level().isClientSide) {
+         vehicle.level().playSound(null, vehicle, ModSounds.VEHICLE_STRIKE.get() as SoundEvent, vehicle.getSoundSource(), 1.0F, 1.0F)
+      }
+
+      vehicle.setCollisionCoolDown(4)
+      vehicle.setCrash(true)
+      if (direction.getAxis() === Axis.Y) {
+         val var10001: Vec3 = vehicle.getDeltaMovement().multiply(0.9, -0.8, 0.9)
+         vehicle.setDeltaMovement(var10001)
+      }
+   }
+
+   public fun terrainCompact(vehicle: VehicleEntity, positions: MutableList<Vec3>) {
+      val provider: VehiclePoseProvider = vehicle.resolveVehiclePoseProvider()
+      val mutatesLegacyPose: Boolean = !vehicle.getFlightStrategyOwnsAttitudeThisTick()
+         && (provider == null || provider.usesLegacyBasePose() && !vehicle.level().isClientSide)
+      if (vehicle.level().isClientSide || mutatesLegacyPose) {
+         val previousPitch: Float = vehicle.getXRot()
+         val previousRoll: Float = vehicle.getRoll()
+         if (vehicle.computed().getTerrainCompatFitPlane() && vehicle.onGround()) {
+            this.fitTerrainSupportPlane(vehicle, positions, mutatesLegacyPose)
+            terrainCompact$settleGroundAttitude(mutatesLegacyPose, vehicle, previousPitch, previousRoll)
+         } else {
+            if (vehicle.onGround()) {
+               val transform: Matrix4d = vehicle.getWheelsTransform(1.0F)
+
+               for (Vec3 vec3 : positions) {
+                  val vector4d: Vector4d = VehicleVecUtils.transformPosition(transform, vec3.x, vec3.y - 0.02, vec3.z)
+                  val p: Vec3 = Vec3(vector4d.x, vector4d.y, vector4d.z)
+                  val level: Level = vehicle.level()
+                  val res: BlockHitResult = level.clip(
+                     ClipContext(p, p.add(0.0, -128.0, 0.0), net.minecraft.world.level.ClipContext.Block.COLLIDER, Fluid.NONE, vehicle)
+                  )
+                  var blockPos: BlockPos = BlockPos.containing(p as Position)
+                  val blockPosUp: BlockPos = BlockPos.containing(p.add(0.0, 1.0, 0.0) as Position)
+                  if (level.getBlockState(blockPosUp).canOcclude()) {
+                     blockPos = blockPosUp
+                  }
+
+                  val state: BlockState = level.getBlockState(blockPos)
+                  val shape: VoxelShape = state.getCollisionShape(level as BlockGetter, blockPos)
+                  this.emitTerrainContactEffects(vehicle, p, state)
+                  val deckTop: Double = DeckCollisions.surfaceBelow(level, p.x, p.y + 0.5, p.z, 20.5, vehicle)
+                  val heightY: Double = if (!shape.isEmpty())
+                     p.y - (shape.max(Axis.Y) + blockPos.getY())
+                     else
+                     (
+                        if (java.lang.Double.isNaN(deckTop) || res.getType() === Type.BLOCK && !(deckTop >= res.getLocation().y))
+                           (if (res.getType() === Type.BLOCK && level.noCollision(AABB(p, p))) Mth.clamp(p.y - res.getLocation().y, 0.0, 20.0) else 0.0)
+                           else
+                           Mth.clamp(p.y - deckTop, 0.0, 20.0)
+                     )
+                  if (mutatesLegacyPose) {
+                     this.updateTerrainCompact(vehicle, p, heightY)
+                  }
+               }
+            } else if (vehicle.isInFluidType() && mutatesLegacyPose) {
+               vehicle.setXRot(vehicle.getXRot() * 0.9F)
+               vehicle.setZRot(vehicle.getRoll() * 0.9F)
+            }
+
+            terrainCompact$settleGroundAttitude(mutatesLegacyPose, vehicle, previousPitch, previousRoll)
+         }
+      }
+   }
+
+   private fun fitTerrainSupportPlane(vehicle: VehicleEntity, positions: List<Vec3>, mutate: Boolean) {
+      val transform: Matrix4d = vehicle.getWheelsTransform(1.0F)
+      val contacts: ArrayList = ArrayList(RangesKt.coerceAtMost(positions.size(), 16))
+      val slope: java.lang.Iterable = CollectionsKt.take(positions, 16)
+      val `destination$iv$iv`: java.util.Collection = ArrayList()
+
+      for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
+         val local: Vec3 = `element$iv$iv$iv` as Vec3
+         val world: Vector4d = VehicleVecUtils.transformPosition(
+            transform, (`element$iv$iv$iv` as Vec3).x, (`element$iv$iv$iv` as Vec3).y, (`element$iv$iv$iv` as Vec3).z
+         )
+         val point: Vec3 = Vec3(world.x, world.y, world.z)
+         val level: Level = vehicle.level()
+         val hit: BlockHitResult = level.clip(
+            ClipContext(point.add(0.0, 1.5, 0.0), point.add(0.0, -3.0, 0.0), net.minecraft.world.level.ClipContext.Block.COLLIDER, Fluid.NONE, vehicle)
+         )
+         val deckTop: Double = DeckCollisions.surfaceBelow(level, point.x, point.y + 1.5, point.z, 4.5, vehicle)
+         val var10000: Vec3
+         if (java.lang.Double.isNaN(deckTop) || hit.getType() === Type.BLOCK && !(deckTop >= hit.getLocation().y)) {
+            if (hit.getType() != Type.BLOCK) {
+               var10000 = null
+            } else {
+               val var29: VehicleMotionUtils = INSTANCE
+               val var10002: Vec3 = hit.getLocation()
+               val var10003: BlockState = level.getBlockState(hit.getBlockPos())
+               var29.emitTerrainContactEffects(vehicle, var10002, var10003)
+               contacts.add(TuplesKt.to(local, hit.getLocation().y - vehicle.getY()))
+               var10000 = Vec3(local.x, hit.getLocation().y - vehicle.getY() - local.y, local.z)
+            }
+         } else {
+            contacts.add(TuplesKt.to(local, deckTop - vehicle.getY()))
+            var10000 = Vec3(local.x, deckTop - vehicle.getY() - local.y, local.z)
+         }
+
+         if (var10000 != null) {
+            `destination$iv$iv`.add(var10000)
+         }
+      }
+
+      val samples: java.util.List = `destination$iv$iv` as java.util.List
+      if (mutate) {
+         vehicle.getTerrainSupportPose().setContacts(contacts)
+         val var30: Vec3 = TerrainSupportPlane.INSTANCE.fit(samples)
+         if (var30 != null) {
+            vehicle.setXRot(
+               VehicleEngineUtils.lerpAngle(vehicle.getXRot(), RangesKt.coerceIn((float)(-Math.toDegrees(Math.atan2(var30.z, 1.0))), -40.0F, 40.0F), 0.15F)
+            )
+            vehicle.setZRot(
+               VehicleEngineUtils.lerpAngle(vehicle.getRoll(), RangesKt.coerceIn(Math.toDegrees.toFloat()(Math.atan2(var30.x, 1.0)), -40.0F, 40.0F), 0.15F)
+            )
+         }
+      }
+   }
+
+   public fun emitTerrainContactEffects(vehicle: VehicleEntity, contact: Vec3, state: BlockState) {
+      if (vehicle.level().isClientSide && !(vehicle.getDeltaMovement().horizontalDistanceSqr() <= 0.01)) {
+         if (!state.is(BlockTags.SAND) && !state.is(BlockTags.SNOW)) {
+            var var10: ParticleOptions = (BlockParticleOption(ParticleTypes.BLOCK, state)) as ParticleOptions
+            var var13: Vec3 = contact.add(0.0, 0.1, 0.0)
+            var var15: Level = vehicle.level()
+            vehicle.addRandomParticle(var10, var13, 0.2F, var15, 0.0F, 1)
+            if (vehicle.getEngineInfo() is EngineInfo.Track
+               && vehicle.drift()
+               && vehicle.getDeltaMovement().horizontalDistanceSqr() > 4.0E-4
+               && state.is(BlockTags.MINEABLE_WITH_PICKAXE)) {
+               var10 = (ParticleOptions)ModParticleTypes.FIRE_STAR.get()
+               var10 = var10
+               var13 = contact.add(0.0, 0.1, 0.0)
+               var15 = vehicle.level()
+               vehicle.addRandomParticle(var10, var13, 0.25F, var15, 0.08F, 1)
+            }
+         } else {
+            val sprite: TextureAtlasSprite = Minecraft.getInstance().getModelManager().getBlockModelShaper().getBlockModel(state).getParticleIcon()
+            val var10000: SpritePixelHelper = SpritePixelHelper.INSTANCE
+            val color: Int = var10000.getRandomPixelRGB(sprite, 0)
+            val speed: Float = Math.min.toFloat()(vehicle.getDeltaMovement().length(), 0.5)
+            val var10001: ParticleOptions = CustomCloudOption(
+               color, 70, 1.0F + 7.0F * speed + Math.random().toFloat() * 2, Math.random().toFloat() * -0.12F, false, false
+            )
+            val var10002: Vec3 = contact.add(0.0, 0.2, 0.0).subtract(vehicle.getDeltaMovement().scale(1.5))
+            val var10004: Level = vehicle.level()
+            val var10006: Vec3 = vehicle.getDeltaMovement().scale(60.0)
+            vehicle.addRandomParticle(var10001, var10002, speed, var10004, 1, var10006)
+         }
+      }
+   }
+
+   private fun updateTerrainCompact(entity: VehicleEntity, landingTarget: Vec3, heightY: Double) {
+      val currentPos: Vec3 = entity.position()
+      val horizontalOffset: Vec3 = Vec3(landingTarget.x - currentPos.x, 0.0, landingTarget.z - currentPos.z)
+      val horizontalDistance: Double = horizontalOffset.length()
+      val horizontalDirection: Vec3 = if (horizontalDistance > 0.0) horizontalOffset.normalize() else Vec3.ZERO
+      val targetTilt: Float = Math.min.toFloat()(heightY * 9.toDouble() * entity.data().compute().getTerrainCompatRotateRate().toDouble() * horizontalDistance, 45.0)
+      val yawRad: Float = Math.toRadians(-entity.getYRot())
+      val localDirection: Vec3 = Vec3(
+         horizontalDirection.x * Math.cos(yawRad) - horizontalDirection.z * Math.sin(yawRad),
+         0.0,
+         horizontalDirection.x * Math.sin(yawRad) + horizontalDirection.z * Math.cos(yawRad)
+      )
+      val targetXRot: Float = (-localDirection.z * targetTilt).toFloat()
+      val targetZRot: Float = (localDirection.x * targetTilt).toFloat()
+      entity.setXRot(VehicleEngineUtils.lerpAngle(entity.getXRot(), -targetXRot, 0.01F))
+      entity.setZRot(VehicleEngineUtils.lerpAngle(entity.getRoll(), -targetZRot, 0.01F))
+   }
+
+   public fun getWheelsTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
+      val transform: Matrix4d = Matrix4d()
+      transform.translate(
+         Mth.lerp(partialTicks.toDouble(), vehicle.xo, vehicle.getX()),
+         Mth.lerp(partialTicks.toDouble(), vehicle.yo, vehicle.getY()),
+         Mth.lerp(partialTicks.toDouble(), vehicle.zo, vehicle.getZ())
+      )
+      transform.rotate(com.mojang.math.Axis.YP.rotationDegrees(-Mth.lerp(partialTicks, vehicle.yRotO, vehicle.getYRot())) as Quaternionfc)
+      return transform
+   }
+
+   @JvmStatic
+   fun `supportEntities$lambda$0`(`$vehicle`: VehicleEntity, entity: Entity): Boolean {
+      if (entity != `$vehicle` && entity != `$vehicle`.getFirstPassenger()) {
+         if (entity.getVehicle() == null && entity !is DeckSurfaceEntity) {
+            return true
+         }
+      }
+
+      return false
+   }
+
+   @JvmStatic
+   fun `supportEntities$lambda$1`(`$tmp0`: Function1, p0: Any): Boolean {
+      return `$tmp0`.invoke(p0) as java.lang.Boolean
+   }
+
+   @JvmStatic
+   fun `supportEntities$lambda$2`(`$vehicle`: VehicleEntity, entity: Entity): Boolean {
+      if (entity.isAlive()) {
+         val var10002: Vec3 = `$vehicle`.getDeltaMovement()
+         if (`$vehicle`.isInObb(entity, var10002)) {
+            var var10000: ResourceLocation = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType())
+            if (entity !is VehicleEntity
+               && entity !is Boat
+               && entity !is Minecart
+               && (entity !is TurretWreckEntity || (entity as TurretWreckEntity).tickCount <= 5)
+               && (entity !is LivingEntity || entity is Player && (entity as Player).isSpectator())) {
+               var10000 = (ResourceLocation)VehicleConfig.COLLISION_ENTITY_WHITELIST.get()
+               if (!CollectionsKt.contains(var10000 as java.lang.Iterable, var10000.toString())) {
+                  return false
+               }
+            }
+
+            return true
+         }
+      }
+
+      return false
+   }
+
+   @JvmStatic
+   fun `supportEntities$lambda$3`(`$tmp0`: Function1, p0: Any): Boolean {
+      return `$tmp0`.invoke(p0) as java.lang.Boolean
+   }
+
+   @JvmStatic
+   fun `crushEntities$lambda$5`(`$vehicle`: VehicleEntity, entity: Entity): Boolean {
+      if (entity != `$vehicle` && entity != `$vehicle`.getFirstPassenger()) {
+         if (entity.getVehicle() == null) {
+            return true
+         }
+      }
+
+      return false
+   }
+
+   @JvmStatic
+   fun `crushEntities$lambda$6`(`$tmp0`: Function1, p0: Any): Boolean {
+      return `$tmp0`.invoke(p0) as java.lang.Boolean
+   }
+
+   @JvmStatic
+   fun `crushEntities$lambda$7`(`$vehicle`: VehicleEntity, `$vec3`: Vec3, entity: Entity): Boolean {
+      if (entity.isAlive()) {
+         if (`$vehicle`.isInObb(entity, `$vec3`)) {
+            var var10000: ResourceLocation = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType())
+            if (entity is VehicleEntity) {
+               return false
+            }
+
+            if (entity !is Boat
+               && entity !is Minecart
+               && (entity !is TurretWreckEntity || (entity as TurretWreckEntity).tickCount <= 5)
+               && (entity !is LivingEntity || entity is Player && (entity as Player).isSpectator())) {
+               var10000 = (ResourceLocation)VehicleConfig.COLLISION_ENTITY_WHITELIST.get()
+               if (!CollectionsKt.contains(var10000 as java.lang.Iterable, var10000.toString())) {
+                  return false
+               }
+            }
+
+            return true
+         }
+      }
+
+      return false
+   }
+
+   @JvmStatic
+   fun `crushEntities$lambda$8`(`$tmp0`: Function1, p0: Any): Boolean {
+      return `$tmp0`.invoke(p0) as java.lang.Boolean
+   }
+
+   @JvmStatic
+   fun `crushEntities$lambda$9`(`$vehicle`: VehicleEntity, entity: Entity): Boolean {
+      if (entity != `$vehicle` && entity != `$vehicle`.getFirstPassenger()) {
+         if (entity.getVehicle() == null) {
+            return true
+         }
+      }
+
+      return false
+   }
+
+   @JvmStatic
+   fun `crushEntities$lambda$10`(`$tmp0`: Function1, p0: Any): Boolean {
+      return `$tmp0`.invoke(p0) as java.lang.Boolean
+   }
+
+   @JvmStatic
+   fun `crushEntities$lambda$11`(entity: Entity): Boolean {
+      if (entity.isAlive() && entity !is VehicleEntity) {
+         var var10000: ResourceLocation = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType())
+         if (entity !is Boat
+            && entity !is Minecart
+            && (entity !is TurretWreckEntity || (entity as TurretWreckEntity).tickCount <= 5)
+            && (entity !is LivingEntity || entity is Player && (entity as Player).isSpectator())) {
+            var10000 = (ResourceLocation)VehicleConfig.COLLISION_ENTITY_WHITELIST.get()
+            if (!CollectionsKt.contains(var10000 as java.lang.Iterable, var10000.toString())) {
+               return false
+            }
+         }
+
+         return true
+      } else {
+         return false
+      }
+   }
+
+   @JvmStatic
+   fun `crushEntities$lambda$12`(`$tmp0`: Function1, p0: Any): Boolean {
+      return `$tmp0`.invoke(p0) as java.lang.Boolean
+   }
+
+   @JvmStatic
+   fun `collideBlocks$lambda$14`(`$vehicle`: VehicleEntity, `$flags`: BooleanArray, pos: BlockPos): Unit {
+      val state: BlockState = `$vehicle`.level().getBlockState(pos)
+      val var10002: Vec3 = `$vehicle`.getDeltaMovement()
+      if (`$vehicle`.isInObb(pos, var10002)
+         && (
+            `$flags`[0] && state.is(ModTags.Blocks.SOFT_COLLISION)
+               || `$flags`[1] && state.is(ModTags.Blocks.NORMAL_COLLISION)
+               || `$flags`[2] && state.is(ModTags.Blocks.HARD_COLLISION)
+               || `$flags`[3] && (state.getBlock().defaultDestroyTime() > 0.0F || state.getBlock().defaultDestroyTime() <= 4.0F)
+         )) {
+         `$vehicle`.level().destroyBlock(pos, true)
+      }
+
+      return Unit.INSTANCE
+   }
+
+   @JvmStatic
+   fun `collideBlocks$lambda$15`(`$tmp0`: Function1, p0: Any) {
+      `$tmp0`.invoke(p0)
+   }
+
+   @JvmStatic
+   fun `collideBlocks$lambda$16`(`$vehicle`: VehicleEntity, `$flags`: BooleanArray, pos: BlockPos): Unit {
+      val state: BlockState = `$vehicle`.level().getBlockState(pos)
+      if (`$flags`[0] && state.is(ModTags.Blocks.SOFT_COLLISION)
+         || `$flags`[1] && state.is(ModTags.Blocks.NORMAL_COLLISION)
+         || `$flags`[2] && state.is(ModTags.Blocks.HARD_COLLISION)
+         || `$flags`[3] && (state.getBlock().defaultDestroyTime() > 0.0F || state.getBlock().defaultDestroyTime() <= 4.0F)) {
+         `$vehicle`.level().destroyBlock(pos, true)
+      }
+
+      return Unit.INSTANCE
+   }
+
+   @JvmStatic
+   fun `collideBlocks$lambda$17`(`$tmp0`: Function1, p0: Any) {
+      `$tmp0`.invoke(p0)
+   }
+
+   @JvmStatic
+   fun `terrainCompact$settleGroundAttitude`(mutatesLegacyPose: Boolean, `$vehicle`: VehicleEntity, previousPitch: Float, previousRoll: Float) {
+      if (mutatesLegacyPose) {
+         val atRest: Boolean = GroundRestPolicy.INSTANCE
+            .isAtRest(
+               `$vehicle`.onGround(),
+               `$vehicle`.isInFluidType(),
+               `$vehicle`.getDeltaMovement().horizontalDistanceSqr(),
+               `$vehicle`.forwardInputDown() || `$vehicle`.backInputDown() || `$vehicle`.leftInputDown() || `$vehicle`.rightInputDown()
+            )
+         `$vehicle`.setXRot(GroundRestPolicy.INSTANCE.settleAngle(previousPitch, `$vehicle`.getXRot(), atRest))
+         `$vehicle`.setZRot(GroundRestPolicy.INSTANCE.settleAngle(previousRoll, `$vehicle`.getRoll(), atRest))
+      }
+   }
 }
