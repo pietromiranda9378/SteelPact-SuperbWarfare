@@ -2,39 +2,51 @@ package com.atsuishio.superbwarfare.client.model.entity
 
 import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.api.vehicle.aim.VehicleAimOpticalCameraPolicy
+import com.atsuishio.superbwarfare.api.vehicle.aim.VehicleAimReticleProfileProvider
 import com.atsuishio.superbwarfare.client.RenderHelper
+import com.atsuishio.superbwarfare.client.renderer.vehicle.RunningGearProfile
+import com.atsuishio.superbwarfare.client.renderer.vehicle.RunningGearProfiles
+import com.atsuishio.superbwarfare.client.renderer.vehicle.RunningGearRenderState
+import com.atsuishio.superbwarfare.client.renderer.vehicle.RunningGearSide
+import com.atsuishio.superbwarfare.client.renderer.vehicle.RunningGearTrackEvaluator
+import com.atsuishio.superbwarfare.client.renderer.vehicle.TrackRenderMode
+import com.atsuishio.superbwarfare.client.renderer.vehicle.VehicleRenderPartSnapshot
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
 import com.atsuishio.superbwarfare.event.ClientEventHandler
 import com.atsuishio.superbwarfare.resource.vehicle.DefaultVehicleResource
 import com.atsuishio.superbwarfare.resource.vehicle.VehicleResource
 import com.atsuishio.superbwarfare.tools.ResourceOnceLogger
+import net.minecraft.client.CameraType
 import net.minecraft.client.Minecraft
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.player.Player
-import oshi.util.tuples.Pair
 import software.bernie.geckolib.core.animatable.GeoAnimatable
 import software.bernie.geckolib.core.animatable.model.CoreGeoBone
 import software.bernie.geckolib.core.animation.AnimationState
 import software.bernie.geckolib.model.GeoModel
-import java.util.regex.Matcher
+import java.util.IdentityHashMap
 import java.util.regex.Pattern
 
 open class VehicleModel<T> : GeoModel<T>() where T : VehicleEntity, T : GeoAnimatable {
-    protected var pitch = 0f
-    protected var yaw = 0f
-    protected var roll = 0f
     protected var leftWheelRot = 0f
     protected var rightWheelRot = 0f
     protected var leftTrack = 0f
     protected var rightTrack = 0f
 
     protected var turretYRot = 0f
-
     protected var turretXRot = 0f
-    protected var turretYaw = 0f
+    protected var barrelPitch = 0f
     protected var recoilShake = 0f
+    protected var passengerWeaponStationYaw = 0f
+    protected var passengerWeaponStationPitchRadians = 0f
+    protected var nativeTurretHidden = false
+    protected var rudderRotation = 0f
+    protected var runningGearTrackAnimationLength = 1
+    protected var runningGearProfile: RunningGearProfile? = null
+    private val profiledTrackPose = FloatArray(4)
 
     protected var hideForTurretControllerWhileZooming = false
     protected var hideForPassengerWeaponStationControllerWhileZooming = false
@@ -121,21 +133,20 @@ open class VehicleModel<T> : GeoModel<T>() where T : VehicleEntity, T : GeoAnima
         fun transform(bone: CoreGeoBone, vehicle: T, animationState: AnimationState<T>)
     }
 
-    protected var init = false
-
-    // TODO 在重载资源包时清空缓存
-    protected val TRANSFORMS = mutableListOf<Pair<String, TransformContext<T>>>()
+    private val transformsByBoneSet = mutableMapOf<List<String>, List<Pair<String, TransformContext<T>>>>()
+    private val transformsByFirstBone = IdentityHashMap<Any, Pair<Int, List<Pair<String, TransformContext<T>>>>>()
+    private var trackPoseCacheLeft = FloatArray(0)
+    private var trackPoseCacheRight = FloatArray(0)
+    private var trackPoseCacheProfile: Any? = null
 
     open fun collectTransform(boneName: String): TransformContext<T>? {
-        // 瞄准时隐藏车体
-        if (boneName == "root" && hideForTurretControllerWhileZooming()) {
+        if (boneName == "root") {
             return TransformContext { bone, _, _ ->
                 bone.isHidden = hideForTurretControllerWhileZooming
             }
         }
 
-        // 瞄准时隐藏乘客武器站
-        if (boneName == "passengerWeaponStation" && hideForTurretControllerWhileZooming()) {
+        if (boneName == "passengerWeaponStation") {
             return TransformContext { bone, _, _ ->
                 bone.isHidden = hideForPassengerWeaponStationControllerWhileZooming
             }
@@ -155,7 +166,6 @@ open class VehicleModel<T> : GeoModel<T>() where T : VehicleEntity, T : GeoAnima
             }
         }
 
-        //射击时带来的车体摇晃视觉效果
         when (boneName) {
             "base" -> {
                 return TransformContext { bone, vehicle, _ ->
@@ -180,22 +190,18 @@ open class VehicleModel<T> : GeoModel<T>() where T : VehicleEntity, T : GeoAnima
             }
 
             "turret" -> {
-                return TransformContext { bone, vehicle, _ ->
+                return TransformContext { bone, _, _ ->
                     bone.rotY = turretYRot * Mth.DEG_TO_RAD
                     val turretLaser = animationProcessor.getBone("turretLaser")
                     turretLaser?.rotY = bone.rotY
 
-                    bone.isHidden = vehicle.isWreck && vehicle.hasTurret() && vehicle.sympatheticDetonated
+                    bone.isHidden = nativeTurretHidden
                 }
             }
 
             "barrel" -> {
-                return TransformContext { bone, vehicle, _ ->
-                    bone.rotX = Mth.clamp(
-                        -turretXRot,
-                        vehicle.turretMinPitch,
-                        vehicle.turretMaxPitch
-                    ) * Mth.DEG_TO_RAD
+                return TransformContext { bone, _, _ ->
+                    bone.rotX = barrelPitch * Mth.DEG_TO_RAD
 
                     val barrelLaser = animationProcessor.getBone("barrelLaser")
                     barrelLaser?.rotX = bone.rotX
@@ -203,78 +209,69 @@ open class VehicleModel<T> : GeoModel<T>() where T : VehicleEntity, T : GeoAnima
             }
 
             "passengerWeaponStationYaw" -> {
-                return TransformContext { bone, vehicle, state ->
-                    bone.rotY = Mth.lerp(
-                        state.partialTick,
-                        vehicle.gunYRotO,
-                        vehicle.gunYRot
-                    ) * Mth.DEG_TO_RAD - turretYRot * Mth.DEG_TO_RAD
+                return TransformContext { bone, _, _ ->
+                    bone.rotY = passengerWeaponStationYaw * Mth.DEG_TO_RAD
                 }
             }
 
             "passengerWeaponStationPitch" -> {
-                return TransformContext { bone, vehicle, state ->
-
-                    bone.rotX = Mth.clamp(
-                        -Mth.lerp(
-                            state.partialTick,
-                            vehicle.gunXRotO,
-                            vehicle.gunXRot
-                        ) * Mth.DEG_TO_RAD,
-                        vehicle.passengerWeaponMinPitch * Mth.DEG_TO_RAD,
-                        vehicle.passengerWeaponMaxPitch * Mth.DEG_TO_RAD
-                    )
+                return TransformContext { bone, _, _ ->
+                    bone.rotX = passengerWeaponStationPitchRadians
                 }
             }
         }
 
-        // track(Mov|Rot)[RL]\d+
-        val trackMatcher: Matcher = TRACK_PATTERN.matcher(boneName)
+        val trackMatcher = TRACK_PATTERN.matcher(boneName)
         if (trackMatcher.matches()) {
             val isRot = trackMatcher.group("type") == "Rot"
             val isL = trackMatcher.group("direction") == "L"
             val index = trackMatcher.group("id").toInt()
 
-            if (isRot) {
-                return if (isL) {
-                    TransformContext { bone, vehicle, _ ->
-                        val t = wrap(leftTrack + getTrackDistance() * index, vehicle)
-                        bone.rotX = -getBoneRotX(t) * Mth.DEG_TO_RAD
+            return if (isRot) {
+                TransformContext { bone, _, _ ->
+                    val hasProfile = profiledTrackPoseInto(isL, index)
+                    bone.rotX = if (hasProfile) {
+                        profiledTrackPose[2] * Mth.DEG_TO_RAD
+                    } else {
+                        -getBoneRotX(
+                            wrap(
+                                (if (isL) leftTrack else rightTrack) + getTrackDistance() * index,
+                                runningGearTrackAnimationLength
+                            )
+                        ) * Mth.DEG_TO_RAD
                     }
-                } else {
-                    TransformContext { bone, vehicle, _ ->
-                        val t2 = wrap(rightTrack + getTrackDistance() * index, vehicle)
-                        bone.rotX = -getBoneRotX(t2) * Mth.DEG_TO_RAD
-                    }
+                    bone.scaleZ = if (hasProfile) profiledTrackPose[3] else 1f
                 }
             } else {
-                return if (isL) {
-                    TransformContext { bone, vehicle, _ ->
-                        val t = wrap(leftTrack + getTrackDistance() * index, vehicle)
+                TransformContext { bone, _, _ ->
+                    if (profiledTrackPoseInto(isL, index)) {
+                        bone.posY = profiledTrackPose[0]
+                        bone.posZ = profiledTrackPose[1]
+                    } else {
+                        val t = wrap(
+                            (if (isL) leftTrack else rightTrack) + getTrackDistance() * index,
+                            runningGearTrackAnimationLength
+                        )
                         bone.posY = getBoneMoveY(t)
                         bone.posZ = getBoneMoveZ(t)
-                    }
-                } else {
-                    TransformContext { bone, vehicle, _ ->
-                        val t2 = wrap(rightTrack + getTrackDistance() * index, vehicle)
-                        bone.posY = getBoneMoveY(t2)
-                        bone.posZ = getBoneMoveZ(t2)
                     }
                 }
             }
         }
 
-        val wheelMatcher: Matcher = WHEEL_PATTERN.matcher(boneName)
+        val wheelMatcher = WHEEL_PATTERN.matcher(boneName)
         if (wheelMatcher.matches()) {
             val isL = wheelMatcher.group("direction") == "L"
 
             return if (boneName.endsWith("Turn")) {
-                TransformContext { bone, vehicle, state ->
+                TransformContext { bone, _, _ ->
                     bone.rotX = 1.5f * (if (isL) leftWheelRot else rightWheelRot)
-                    bone.rotY = Mth.lerp(state.partialTick, vehicle.rudderRotO, vehicle.rudderRot)
+                    bone.rotY = rudderRotation
                 }
             } else {
-                TransformContext { bone, _, _ -> bone.rotX = 1.5f * (if (isL) leftWheelRot else rightWheelRot) }
+                TransformContext { bone, _, _ ->
+                    bone.rotX = 1.5f * (if (isL) leftWheelRot else rightWheelRot)
+                }
             }
         }
 
@@ -282,68 +279,145 @@ open class VehicleModel<T> : GeoModel<T>() where T : VehicleEntity, T : GeoAnima
     }
 
     override fun setCustomAnimations(vehicle: T, instanceId: Long, animationState: AnimationState<T>) {
-        if (!init) {
-            animationProcessor.registeredBones.forEach { bone ->
-                val name = bone.name
-                try {
-                    val transform = collectTransform(name)
-                    if (transform != null) {
-                        TRANSFORMS.add(Pair(name, transform))
+        val registered = animationProcessor.registeredBones
+        val first = registered.firstOrNull()
+        val cachedSet = first?.let { transformsByFirstBone[it] }?.takeIf { it.first == registered.size }
+
+        val transforms = cachedSet?.second ?: transformsByBoneSet.getOrPut(registered.map { it.name }) {
+            buildList {
+                animationProcessor.registeredBones.forEach { bone ->
+                    val name = bone.name
+                    try {
+                        val transform = collectTransform(name)
+                        if (transform != null) {
+                            add(name to transform)
+                        }
+                    } catch (exception: Exception) {
+                        Mod.LOGGER.error("failed to collect transform for vehicle {} bone {}:", vehicle, name, exception)
                     }
-                } catch (exception: Exception) {
-                    Mod.LOGGER.error("failed to collect transform for vehicle {} bone {}:", vehicle, name, exception)
                 }
             }
-            init = true
+        }
+
+        if (first != null && cachedSet == null) {
+            transformsByFirstBone[first] = registered.size to transforms
         }
 
         val partialTick = animationState.partialTick
+        val parts = VehicleRenderPartSnapshot.capture(vehicle, partialTick)
+        val runningGear = RunningGearRenderState.capture(vehicle, partialTick)
+        runningGearProfile = RunningGearProfiles.resolve(vehicle)
 
-        pitch = vehicle.getPitch(partialTick)
-        yaw = vehicle.getYaw(partialTick)
-        roll = vehicle.getRoll(partialTick)
+        leftWheelRot = runningGear.leftWheelRotation
+        rightWheelRot = runningGear.rightWheelRotation
+        leftTrack = runningGear.leftTrackPhase
+        rightTrack = runningGear.rightTrackPhase
+        turretYRot = parts.turretWorldYawDegrees
+        turretXRot = parts.turretPitchDegrees
+        barrelPitch = parts.barrelPitchDegrees
+        recoilShake = parts.recoilShake
+        passengerWeaponStationYaw = parts.stationYawRelativeToTurretDegrees
+        passengerWeaponStationPitchRadians = parts.stationPitchRadians
+        nativeTurretHidden = parts.turretHiddenByVehicleState
+        rudderRotation = runningGear.rudderRotation
+        runningGearTrackAnimationLength = runningGear.trackAnimationLength
 
-        leftWheelRot = Mth.lerp(partialTick, vehicle.leftWheelRotO, vehicle.leftWheelRot)
-        rightWheelRot = Mth.lerp(partialTick, vehicle.rightWheelRotO, vehicle.rightWheelRot)
+        val minecraft = Minecraft.getInstance()
+        val localPlayer = minecraft.player
+        val turretSeat = vehicle.turretControllerIndex
+        val turretWeapon = turretSeat.takeIf { it >= 0 }?.let { vehicle.getSelectedWeapon(it) } ?: -1
+        val reticleProvider = vehicle as? VehicleAimReticleProfileProvider
+        val turretOpticalPolicy = reticleProvider?.getVehicleAimReticleRole(turretSeat, turretWeapon)?.opticalCameraPolicy
+        val hideTypedBvpRoot = if (reticleProvider != null) {
+            turretOpticalPolicy === VehicleAimOpticalCameraPolicy.WEAPON_ATTACHMENT
+        } else {
+            hideForTurretControllerWhileZooming()
+        }
 
-        leftTrack = Mth.lerp(partialTick, vehicle.leftTrackO, vehicle.leftTrack)
-        rightTrack = Mth.lerp(partialTick, vehicle.rightTrackO, vehicle.rightTrack)
-
-        turretYRot = Mth.lerp(partialTick, vehicle.turretYRotO, vehicle.turretYRot)
-        turretXRot = Mth.lerp(partialTick, vehicle.turretXRotO, vehicle.turretXRot)
-
-        turretYaw = vehicle.getTurretYaw(partialTick)
-
-        recoilShake = Mth.lerp(partialTick, vehicle.recoilShakeO.toFloat(), vehicle.recoilShake.toFloat())
+        val stationSeat = vehicle.passengerWeaponStationControllerIndex
+        val stationWeapon = stationSeat.takeIf { it >= 0 }?.let { vehicle.getSelectedWeapon(it) } ?: -1
+        val stationOpticalPolicy = reticleProvider?.getVehicleAimReticleRole(stationSeat, stationWeapon)?.opticalCameraPolicy
+        val hideTypedBvpStation = if (reticleProvider != null) {
+            stationOpticalPolicy === VehicleAimOpticalCameraPolicy.WEAPON_ATTACHMENT
+        } else {
+            hideForPassengerWeaponStationControllerWhileZooming()
+        }
 
         hideForTurretControllerWhileZooming =
-            ClientEventHandler.zoomVehicle && vehicle.getNthEntity(vehicle.turretControllerIndex) === Minecraft.getInstance().player
+            ClientEventHandler.zoomVehicle &&
+            minecraft.options.cameraType === CameraType.FIRST_PERSON &&
+            vehicle.getNthEntity(turretSeat) === localPlayer &&
+            hideTypedBvpRoot
+
         hideForPassengerWeaponStationControllerWhileZooming =
-            ClientEventHandler.zoomVehicle && vehicle.getNthEntity(vehicle.passengerWeaponStationControllerIndex) === Minecraft.getInstance().player
+            ClientEventHandler.zoomVehicle &&
+            minecraft.options.cameraType === CameraType.FIRST_PERSON &&
+            vehicle.getNthEntity(stationSeat) === localPlayer &&
+            hideTypedBvpStation
 
-        TRANSFORMS.forEach { pair ->
-            val name = pair.getA()
+        transforms.forEach { (name, transform) ->
             val bone = animationProcessor.getBone(name)
-
-            // TODO 这里怎么可能为空？
             if (bone != null) {
-                pair.getB().transform(bone, vehicle, animationState)
+                transform.transform(bone, vehicle, animationState)
             }
         }
     }
 
     open fun hideForTurretControllerWhileZooming() = false
 
+    open fun hideForPassengerWeaponStationControllerWhileZooming() = hideForTurretControllerWhileZooming()
+
     open fun getBoneRotX(t: Float) = t
     open fun getBoneMoveY(t: Float) = t
     open fun getBoneMoveZ(t: Float) = t
     open fun getTrackDistance() = 2f
 
+    private fun profiledTrackPoseInto(left: Boolean, index: Int): Boolean {
+        val profile = runningGearProfile?.trackRender ?: return false
+        if (profile.mode != TrackRenderMode.LINKS) {
+            return false
+        }
+
+        val side = if (left) RunningGearSide.LEFT else RunningGearSide.RIGHT
+        val phase = RunningGearTrackEvaluator.normalizePhase(
+            if (left) leftTrack else rightTrack,
+            runningGearTrackAnimationLength
+        ) * profile.side(side).direction
+
+        if (trackPoseCacheProfile !== profile) {
+            trackPoseCacheLeft.fill(Float.NaN)
+            trackPoseCacheRight.fill(Float.NaN)
+            trackPoseCacheProfile = profile
+        }
+
+        var cache = if (left) trackPoseCacheLeft else trackPoseCacheRight
+        val base = index * 5
+        if (index >= 0 && base + 4 < cache.size && cache[base] == phase) {
+            System.arraycopy(cache, base + 1, profiledTrackPose, 0, 4)
+            return true
+        }
+
+        RunningGearTrackEvaluator.linkPoseInto(profile, side, index, phase, profiledTrackPose, 0)
+        if (index in 0 until 4096) {
+            if (base + 4 >= cache.size) {
+                val newSize = maxOf(base + 5, cache.size * 2)
+                val grown = FloatArray(newSize) { Float.NaN }
+                System.arraycopy(cache, 0, grown, 0, cache.size)
+                cache = grown
+                if (left) {
+                    trackPoseCacheLeft = grown
+                } else {
+                    trackPoseCacheRight = grown
+                }
+            }
+            cache[base] = phase
+            System.arraycopy(profiledTrackPose, 0, cache, base + 1, 4)
+        }
+
+        return true
+    }
+
     protected fun wrap(value: Float, range: Int) = ((value % range) + range) % range
-
-    protected fun wrap(value: Float, vehicle: VehicleEntity) = wrap(value, getDefaultWrapRange(vehicle))
-
-    fun getDefaultWrapRange(vehicle: VehicleEntity) = vehicle.getTrackAnimationLength()
 
     companion object {
         private fun <T> getDefault(vehicle: T): DefaultVehicleResource where T : VehicleEntity, T : GeoAnimatable {

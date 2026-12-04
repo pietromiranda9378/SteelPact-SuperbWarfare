@@ -4,8 +4,6 @@ import com.atsuishio.superbwarfare.entity.vehicle.T90aEntity
 import net.minecraft.util.Mth
 
 class T90aModel : VehicleModel<T90aEntity>() {
-    override fun hideForTurretControllerWhileZooming() = true
-
     override fun getBoneRotX(t: Float): Float {
         if (t <= 42.3333) return -1.25F
         if (t <= 47.6667) return Mth.lerp((t - 42.3333F) / (47.6667F - 42.3333F), -1.25F, -135F)

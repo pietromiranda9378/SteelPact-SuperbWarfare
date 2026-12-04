@@ -1,76 +1,83 @@
 package com.atsuishio.superbwarfare.entity.vehicle
 
 import com.atsuishio.superbwarfare.client.particle.CustomCloudOption
+import com.atsuishio.superbwarfare.data.gun.GunData
 import com.atsuishio.superbwarfare.entity.vehicle.base.GeoVehicleEntity
 import com.atsuishio.superbwarfare.init.ModParticleTypes
+import net.minecraft.core.particles.ParticleOptions
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.level.Level
 import net.minecraft.world.phys.Vec3
 
-class A10Entity(type: EntityType<A10Entity>, world: Level) : GeoVehicleEntity(type, world) {
+public class A10Entity(type: EntityType<A10Entity>, world: Level) : GeoVehicleEntity(type, world) {
+   public final var barrelRoll: Float
+      internal set
 
-    override fun baseTick() {
-        super.baseTick()
+   public final var prevBarrelRoll: Float
+      internal set
 
-        //测试粒子
-//        if (level().isClientSide) {
-//            val pos1 = Vec3(6.6, 1.66, -0.68)
-//            val pos2 = Vec3(-6.6, 1.66, -0.68)
-//
-//            val worldPosition1 = transformPosition(
-//                getVehicleTransform(1f),
-//                pos1.x, pos1.y, pos1.z
-//            )
-//
-//            val worldPosition2 = transformPosition(
-//                getVehicleTransform(1f),
-//                pos2.x, pos2.y, pos2.z
-//            )
-//
-//            addRandomParticle(ParticleTypes.CLOUD, Vec3(worldPosition1.x, worldPosition1.y, worldPosition1.z), 0f, level(), 0f, 1)
-//            addRandomParticle(ParticleTypes.CLOUD, Vec3(worldPosition2.x, worldPosition2.y, worldPosition2.z), 0f, level(), 0f, 1)
-//        }
+   private final var barrelSpinSpeed: Float
 
-    }
+   protected override fun afterVehicleTick() {
+      super.afterVehicleTick()
+      if (this.level().isClientSide) {
+         var var10000: GunData = this.getGunData("Cannon")
+         if (var10000 == null) {
+            var10000 = this.getGunData(0, 0)
+         }
 
-    override fun onEngine1Damaged(pos: Vec3) {
-        if (level().isClientSide) {
-            val random = 2 * (this.random.nextFloat() - 0.5f)
-            addRandomParticle(ModParticleTypes.FIRE_STAR.get(), pos, 0f, level(), 0.25f, 5)
-            addRandomParticle(ParticleTypes.LARGE_SMOKE, pos, 0.5f, level(), 0.001f, 1)
-            addRandomParticle(
-                CustomCloudOption(
-                    1f,
-                    0.25f,
-                    0f,
-                    (240 + 40 * random).toInt(),
-                    2.5f + 0.5f * random,
-                    -0.07f,
-                    true,
-                    true
-                ), pos, 0.5f, level(), 1.5f, 1
-            )
-        }
-    }
+         this.barrelSpinSpeed = if ((if (var10000 != null && var10000.shootTimer != null) var10000.shootTimer.get() else 0) > 0)
+            Math.min(this.barrelSpinSpeed + 0.2857143F, 1.0F)
+            else
+            Math.max(this.barrelSpinSpeed - 0.055555556F, 0.0F)
+         this.prevBarrelRoll = this.barrelRoll
+         this.barrelRoll = this.barrelRoll + 0.62F * this.barrelSpinSpeed
+         if (this.barrelRoll > (Math.PI * 2).toFloat()) {
+            this.barrelRoll -= (Math.PI * 2).toFloat()
+            this.prevBarrelRoll -= (Math.PI * 2).toFloat()
+         }
+      }
+   }
 
-    override fun onEngine2Damaged(pos: Vec3) {
-        if (level().isClientSide) {
-            val random = 2 * (this.random.nextFloat() - 0.5f)
-            addRandomParticle(ModParticleTypes.FIRE_STAR.get(), pos, 0f, level(), 0.25f, 5)
-            addRandomParticle(ParticleTypes.LARGE_SMOKE, pos, 0.5f, level(), 0.001f, 1)
-            addRandomParticle(
-                CustomCloudOption(
-                    1f,
-                    0.25f,
-                    0f,
-                    (240 + 40 * random).toInt(),
-                    2.5f + 0.5f * random,
-                    -0.07f,
-                    true,
-                    true
-                ), pos, 0.5f, level(), 1.5f, 1
-            )
-        }
-    }
+   public override fun onEngine1Damaged(pos: Vec3) {
+      if (this.level().isClientSide) {
+         val random: Float = 2 * (this.random.nextFloat() - 0.5F)
+         var var10001: Any = ModParticleTypes.FIRE_STAR.get()
+         var10001 = var10001 as ParticleOptions
+         var var10004: Level = this.level()
+         this.addRandomParticle((ParticleOptions)var10001, pos, 0.0F, var10004, 0.25F, 5)
+         var10001 = ParticleTypes.LARGE_SMOKE
+         var10001 = var10001 as ParticleOptions
+         var10004 = this.level()
+         this.addRandomParticle((ParticleOptions)var10001, pos, 0.5F, var10004, 0.001F, 1)
+         var10001 = CustomCloudOption(1.0F, 0.25F, 0.0F, (240 + 40 * random).toInt(), 2.5F + 0.5F * random, -0.07F, true, true)
+         var10004 = this.level()
+         this.addRandomParticle((ParticleOptions)var10001, pos, 0.5F, var10004, 1.5F, 1)
+      }
+   }
+
+   public override fun onEngine2Damaged(pos: Vec3) {
+      if (this.level().isClientSide) {
+         val random: Float = 2 * (this.random.nextFloat() - 0.5F)
+         var var10001: Any = ModParticleTypes.FIRE_STAR.get()
+         var10001 = var10001 as ParticleOptions
+         var var10004: Level = this.level()
+         this.addRandomParticle((ParticleOptions)var10001, pos, 0.0F, var10004, 0.25F, 5)
+         var10001 = ParticleTypes.LARGE_SMOKE
+         var10001 = var10001 as ParticleOptions
+         var10004 = this.level()
+         this.addRandomParticle((ParticleOptions)var10001, pos, 0.5F, var10004, 0.001F, 1)
+         var10001 = CustomCloudOption(1.0F, 0.25F, 0.0F, (240 + 40 * random).toInt(), 2.5F + 0.5F * random, -0.07F, true, true)
+         var10004 = this.level()
+         this.addRandomParticle((ParticleOptions)var10001, pos, 0.5F, var10004, 1.5F, 1)
+      }
+   }
+
+   private companion object {
+      public const val BARREL_SPIN_PER_TICK: Float
+      public const val SPIN_UP_TICKS: Float
+      public const val SPIN_DOWN_TICKS: Float
+      public const val FULL_TURN: Float
+   }
 }

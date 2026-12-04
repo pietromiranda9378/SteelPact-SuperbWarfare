@@ -7,7 +7,7 @@ class PrismTankModel : VehicleModel<PrismTankEntity>() {
     override fun collectTransform(boneName: String): TransformContext<PrismTankEntity>? {
         return when (boneName) {
             "fanL", "fanR" -> TransformContext { fanL, vehicle, _ ->
-                if (vehicle.energy > 0) {
+                if (vehicle.hasOperationalPower(1)) {
                     fanL.rotY = (System.currentTimeMillis() % 36000000) / 75f
                 }
             }

@@ -1,13 +1,11 @@
 package com.atsuishio.superbwarfare.entity.vehicle.utils
 
-import com.atsuishio.superbwarfare.client.particle.CustomCloudOption
+import com.atsuishio.superbwarfare.api.vehicle.flight.HelicopterPedals
 import com.atsuishio.superbwarfare.data.vehicle.subdata.EngineInfo
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
 import com.atsuishio.superbwarfare.init.ModDamageTypes
 import com.atsuishio.superbwarfare.init.ModSounds
-import com.atsuishio.superbwarfare.init.ModTags
 import com.atsuishio.superbwarfare.tools.VectorTool.calculateY
-import net.minecraft.core.BlockPos
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
@@ -15,397 +13,18 @@ import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.player.Player
-import net.minecraft.world.phys.Vec3
 import org.joml.Math
-import kotlin.math.min
 
 object VehicleEngineUtils {
     @JvmStatic
+    @JvmStatic
     fun VehicleEntity.trackEngine(engineInfo: EngineInfo.Track) {
-        val buoyancy = engineInfo.buoyancy
-        val energyCost = (engineInfo.energyCostRate * Mth.abs(power)).toInt()
-        val wheelRotSpeed = engineInfo.wheelRotSpeed
-        val wheelDifferential = engineInfo.wheelDifferential
-        val trackSpeed = engineInfo.trackRotSpeed
-        val trackDifferential = engineInfo.trackDifferential
-        val maxForwardSpeedRate = engineInfo.maxForwardSpeedRate
-        val maxBackwardSpeedRate = engineInfo.maxBackwardSpeedRate
-        var powerAdd = engineInfo.increment
-        var powerReduce = engineInfo.decrement
-        var steeringSpeed = engineInfo.steeringSpeed
-
-        if (buoyancy != 0.0) {
-            val fluidFloat = buoyancy * VehicleVecUtils.getSubmergedHeight(this)
-            deltaMovement = deltaMovement.add(0.0, fluidFloat, 0.0)
-        }
-
-        val rightDrift = if (drift() && rightInputDown) 0f else 1f
-        val leftDrift = if (drift() && leftInputDown) 0f else 1f
-
-        if (onGround()) {
-
-            var f0 = (if (drift()) 0.95f
-            else 0.54f + 0.25f * Mth.abs(deltaMovement.normalize().dot(getViewVector(1f)).toFloat()))
-
-            if (isInFluidType) {
-                f0 -= 3f * VehicleVecUtils.getSubmergedHeight(this).toFloat() * deltaMovement.lengthSqr().toFloat()
-            }
-
-            deltaMovement = deltaMovement.add(
-                getViewVector(1f).normalize()
-                    .scale((if (drift()) 0.001 else 0.05) * deltaMovement.dot(getViewVector(1f)))
-            )
-
-            deltaMovement = deltaMovement.multiply(f0.toDouble(), 0.99, f0.toDouble())
-
-        } else if (isInFluidType) {
-
-            powerAdd *= 0.1f
-            powerReduce *= 0.1f
-
-            val f1 = Mth.clamp(0.9f
-                    + 0.09f * Mth.abs(deltaMovement.normalize().dot(getViewVector(1f)).toFloat())
-                    - 4f * deltaMovement.lengthSqr().toFloat()
-                - VehicleVecUtils.getSubmergedHeight(this).toFloat() * 0.02f
-                , 0f, 0.99f)
-
-            deltaMovement = deltaMovement.add(
-                getViewVector(1f).normalize()
-                    .scale(0.04 * deltaMovement.dot(getViewVector(1f)))
-            )
-            deltaMovement = deltaMovement.multiply(f1.toDouble(), 0.85, f1.toDouble())
-        } else {
-            deltaMovement = deltaMovement.multiply(0.99, 0.99, 0.99)
-        }
-
-        if (level().isClientSide) {
-            if (isInFluidType && deltaMovement.horizontalDistanceSqr() > 0.3162) {
-                addRandomParticle(ParticleTypes.CLOUD, position().add(
-                    0.0,
-                    VehicleVecUtils.getSubmergedHeight(this) - 0.2,
-                    0.0),
-                    1f, level(), 0f, (2 + 4 * deltaMovement.length()).toInt())
-
-                addRandomParticle(ParticleTypes.BUBBLE_COLUMN_UP, position().add(
-                    0.0,
-                    VehicleVecUtils.getSubmergedHeight(this) - 0.2,
-                    0.0), 1f, level(), 0f, (2 + 10 * deltaMovement.length()).toInt())
-
-            }
-        }
-
-        val passenger0 = getFirstPassenger()
-
-        if (energy <= energyCost || (maxEnergy > 0 && energy <= 0)) {
-            forwardInputDown = false
-            backInputDown = false
-            leftInputDown = false
-            rightInputDown = false
-            power *= 0.95f
-        }
-
-        if (passenger0 == null) {
-            leftInputDown = false
-            rightInputDown = false
-            forwardInputDown = false
-            backInputDown = false
-            power = 0f
-        }
-
-        val maxPower = if (sprintInputDown) 1.25f else (if (power > 1) power - 0.002f else 1f)
-
-        if (forwardInputDown && !backInputDown) {
-            power = Math.min(power + (if (power < 0) powerAdd * 2f else powerAdd) * (maxPower - (Mth.abs(power) / 1.02f)), maxPower)
-        }
-
-        if (backInputDown) {
-            power = Math.max(power - (if (power > 0) powerReduce * 4f else powerReduce) * (maxPower - (Mth.abs(power) / 1.02f)), -1f)
-            if (rightInputDown) {
-                holdTick++
-                deltaRot += steeringSpeed * 0.12f * Math.min(holdTick, 10)
-            } else if (leftInputDown) {
-                holdTick++
-                deltaRot -= steeringSpeed * 0.12f * Math.min(holdTick, 10)
-            } else {
-                holdTick = 0
-            }
-        } else {
-            if (rightInputDown) {
-                holdTick++
-                deltaRot -= steeringSpeed * 0.12f * Math.min(holdTick, 10)
-            } else if (leftInputDown) {
-                holdTick++
-                deltaRot += steeringSpeed * 0.12f * Math.min(holdTick, 10)
-            } else {
-                holdTick = 0
-            }
-        }
-
-        targetSpeed = if (power > 0) {
-            (maxForwardSpeedRate * (1 + xRot / 40)).toDouble()
-        } else {
-            (maxBackwardSpeedRate * (1 - xRot / 40)).toDouble()
-        }
-
-        if (!forwardInputDown && !backInputDown) {
-            power *= 0.96f
-        }
-
-        if (upInputDown) {
-            power *= if (isInFluidType) 0.97f else (if (drift()) 0.96f else 0.6f)
-        }
-
-        if (rightInputDown || leftInputDown) {
-            power *= 0.995f
-        }
-
-        if (level() is ServerLevel) {
-            consumeEnergy(energyCost)
-        }
-
-        if (drift()) {
-            steeringSpeed *= 3.4f
-        }
-
-        deltaRot *= Math.max(0.76f - 0.1f * deltaMovement.horizontalDistance(), 0.3).toFloat()
-
-        val s0 = deltaMovement.dot(getViewVector(1f))
-
-        leftWheelRot = ((leftWheelRot - wheelRotSpeed * s0 * leftDrift) + Mth.clamp(
-            wheelDifferential * deltaRot * leftDrift, -5.0, 5.0
-        )).toFloat()
-        rightWheelRot = ((rightWheelRot - wheelRotSpeed * s0 * rightDrift) - Mth.clamp(
-            wheelDifferential * deltaRot * rightDrift, -5.0, 5.0
-        )).toFloat()
-
-        leftTrack = ((leftTrack - trackSpeed * java.lang.Math.PI * s0 * leftDrift) + Mth.clamp(
-            trackDifferential * java.lang.Math.PI * deltaRot * leftDrift, -5.0, 5.0
-        )).toFloat()
-        rightTrack = ((rightTrack - trackSpeed * java.lang.Math.PI * s0 * rightDrift) - Mth.clamp(
-            trackDifferential * java.lang.Math.PI * deltaRot * rightDrift, -5.0, 5.0
-        )).toFloat()
-
-        val i: Int
-        if (leftWheelDamaged && rightWheelDamaged) {
-            power *= 0.93f
-            i = 0
-        } else if (leftWheelDamaged) {
-            power *= 0.975f
-            i = 3
-        } else if (rightWheelDamaged) {
-            power *= 0.975f
-            i = -3
-        } else {
-            i = 0
-        }
-
-        if (mainEngineDamaged) {
-            power *= 0.96f
-        }
-
-        yRot = (yRot - (if (isInFluidType && !onGround()) 2.5 else 8.0) * deltaRot - i * s0).toFloat()
-
-        if (isInFluidType || onGround()) {
-            deltaMovement = deltaMovement.add(getViewVector(1f).scale((if (drift()) 0.03 else 0.15) * targetSpeed * power))
-        }
+        applyTrackGroundMotion(engineInfo)
     }
 
     @JvmStatic
     fun VehicleEntity.wheelEngine(engineInfo: EngineInfo.Wheel) {
-        val buoyancy = engineInfo.buoyancy
-        val energyCost = (engineInfo.energyCostRate * Mth.abs(power)).toInt()
-        val wheelRotSpeed = engineInfo.wheelRotSpeed
-        val wheelDifferential = engineInfo.wheelDifferential
-        val maxForwardSpeedRate = engineInfo.maxForwardSpeedRate
-        val maxBackwardSpeedRate = engineInfo.maxBackwardSpeedRate
-        var powerAdd = engineInfo.increment
-        var powerReduce = engineInfo.decrement
-        var steeringSpeed = engineInfo.steeringSpeed
-
-        val level = level()
-
-        if (buoyancy != 0.0) {
-            val fluidFloat = buoyancy * VehicleVecUtils.getSubmergedHeight(this)
-            deltaMovement = deltaMovement.add(0.0, fluidFloat, 0.0)
-        }
-
-        if (onGround()) {
-            var f0 = (if (drift()) 0.96f
-            else 0.54f + 0.25f * Mth.abs(deltaMovement.normalize().dot(getViewVector(1f)).toFloat()))
-
-            if (isInFluidType) {
-                f0 -= 3f * VehicleVecUtils.getSubmergedHeight(this).toFloat() * deltaMovement.lengthSqr().toFloat()
-            }
-
-            deltaMovement = deltaMovement.add(
-                getViewVector(1f).normalize()
-                    .scale((if (drift()) 0.001 else 0.05) * deltaMovement.dot(getViewVector(1f)))
-            )
-
-            deltaMovement = deltaMovement.multiply(f0.toDouble(), 0.99, f0.toDouble())
-        } else if (isInFluidType) {
-            powerAdd *= 0.1f
-            powerReduce *= 0.1f
-
-            val f1 = Mth.clamp(0.9f
-                    + 0.09f * Mth.abs(deltaMovement.normalize().dot(getViewVector(1f)).toFloat())
-                    - 4f * deltaMovement.lengthSqr().toFloat()
-                    - VehicleVecUtils.getSubmergedHeight(this).toFloat() * 0.02f
-                , 0f, 0.99f)
-
-            deltaMovement = deltaMovement.add(
-                getViewVector(1f).normalize()
-                    .scale(0.04 * deltaMovement.dot(getViewVector(1f)))
-            )
-            deltaMovement = deltaMovement.multiply(f1.toDouble(), 0.85, f1.toDouble())
-        } else {
-            deltaMovement = deltaMovement.multiply(0.99, 0.99, 0.99)
-        }
-
-        if (level.isClientSide) {
-            if (isInFluidType && deltaMovement.horizontalDistanceSqr() > 0.3162) {
-                addRandomParticle(ParticleTypes.CLOUD, position().add(
-                    0.0,
-                    VehicleVecUtils.getSubmergedHeight(this) - 0.2,
-                    0.0),
-                    1f, level(), 0f, (2 + 4 * deltaMovement.length()).toInt())
-
-                addRandomParticle(ParticleTypes.BUBBLE_COLUMN_UP, position().add(
-                    0.0,
-                    VehicleVecUtils.getSubmergedHeight(this) - 0.2,
-                    0.0), 1f, level(), 0f, (2 + 10 * deltaMovement.length()).toInt())
-
-            }
-
-            if (upInputDown && onGround() && deltaMovement.horizontalDistanceSqr() > 0.01) {
-                for (pos in computed().terrainCompat) {
-                    val worldPosition = transformPosition(
-                        getVehicleTransform(1f),
-                        pos.x, pos.y, pos.z
-                    )
-
-                    val option = CustomCloudOption(0x000000, 200, 1.5f, 0f, false, false)
-
-                    level().addParticle(option,
-                        worldPosition.x,
-                        worldPosition.y,
-                        worldPosition.z,
-                        0.0, 0.0, 0.0
-                    )
-                }
-            }
-        }
-
-        val passenger0 = getFirstPassenger()
-
-        if (energy <= energyCost || (maxEnergy > 0 && energy <= 0)) {
-            forwardInputDown = false
-            backInputDown = false
-            leftInputDown = false
-            rightInputDown = false
-            power *= 0.95f
-            deltaRot *= 0.5f
-        }
-
-        if (passenger0 == null) {
-            leftInputDown = false
-            rightInputDown = false
-            forwardInputDown = false
-            backInputDown = false
-            power = 0f
-        }
-
-        val maxPower = if (sprintInputDown) 1.3f else (if (power > 1) power - 0.002f else 1f)
-
-        if (forwardInputDown && !backInputDown) {
-            power = Math.min(power + (if (power < 0) powerAdd * 2f else powerAdd) * (maxPower - (Mth.abs(power) / 1.02f)), maxPower)
-        }
-
-        if (backInputDown) {
-            power = Math.max(
-                power - (if (power > 0) powerReduce * 4f else powerReduce) * (maxPower - (Mth.abs(power) / 1.02f)), -1f
-            )
-        }
-
-        targetSpeed = if (power > 0) {
-            (maxForwardSpeedRate * (1 + xRot / 40)).toDouble()
-        } else {
-            (maxBackwardSpeedRate * (1 - xRot / 40)).toDouble()
-        }
-
-        if (!forwardInputDown && !backInputDown) {
-            power *= 0.97f
-        }
-
-        if (upInputDown) {
-            power *= if (isInFluidType) 0.97f else (if (drift()) 0.93f else 0.6f)
-        }
-
-        if (rightInputDown || leftInputDown) {
-            power *= 0.995f
-        }
-
-        if (level is ServerLevel) {
-            consumeEnergy(energyCost)
-        }
-
-        val i: Int
-        if (leftWheelDamaged && rightWheelDamaged) {
-            power *= 0.93f
-            i = 0
-        } else if (leftWheelDamaged) {
-            power *= 0.975f
-            i = 3
-        } else if (rightWheelDamaged) {
-            power *= 0.975f
-            i = -3
-        } else {
-            i = 0
-        }
-
-        if (mainEngineDamaged) {
-            power *= 0.875f
-        }
-
-        if (drift()) {
-            steeringSpeed *= 1.5f
-        }
-
-        if (rightInputDown) {
-            holdTick++
-            deltaRot += steeringSpeed * 0.12f * Math.min(holdTick, 10)
-        } else if (leftInputDown) {
-            holdTick++
-            deltaRot -= steeringSpeed * 0.12f * Math.min(holdTick, 10)
-        } else {
-            holdTick = 0
-        }
-
-        deltaRot *= Math.max(0.78f - 0.25f * deltaMovement.horizontalDistance(), 0.1).toFloat()
-
-        val s0 = deltaMovement.dot(getViewVector(1f))
-
-        leftWheelRot = ((leftWheelRot - wheelRotSpeed * s0) - Mth.clamp(
-            wheelDifferential * deltaRot, -5.0, 5.0
-        ) * deltaMovement.length()).toFloat()
-        rightWheelRot = ((rightWheelRot - wheelRotSpeed * s0) + Mth.clamp(
-            wheelDifferential * deltaRot, -5.0, 5.0
-        ) * deltaMovement.length()).toFloat()
-
-        rudderRot = Mth.clamp(
-            rudderRot - deltaRot,
-            -0.8f,
-            0.8f
-        ) * 0.75f
-
-        yRot = (yRot - Math.max(
-            (if (isInFluidType && !onGround()) 6 else 12) * deltaMovement
-                .horizontalDistance(), 0.0
-        ) * rudderRot * (if (power > 0) 1 else -1) - i * s0).toFloat()
-
-        if ((isInFluidType || onGround())) {
-            deltaMovement = deltaMovement.add(getViewVector(1f).scale((if (drift()) 0.02 else 0.15) * targetSpeed * power))
-        }
+        applyWheelGroundMotion(engineInfo)
     }
 
     @JvmStatic
@@ -459,7 +78,7 @@ object VehicleEngineUtils {
 
         val passenger0 = getFirstPassenger()
 
-        if (energy <= energyCost || (maxEnergy > 0 && energy <= 0)) {
+        if (!hasOperationalPower(energyCost)) {
             forwardInputDown = false
             backInputDown = false
             power *= 0.95f
@@ -503,7 +122,7 @@ object VehicleEngineUtils {
         }
 
         if (level() is ServerLevel) {
-            consumeEnergy(energyCost)
+            consumeOperationalPower(energyCost)
         }
 
         if (rightInputDown) {
@@ -546,7 +165,17 @@ object VehicleEngineUtils {
     }
 
     @JvmStatic
+    @JvmStatic
     fun VehicleEntity.helicopterEngine(engineInfo: EngineInfo.Helicopter) {
+        runHelicopterEngine(engineInfo, true)
+    }
+
+    @JvmStatic
+    fun VehicleEntity.helicopterControlLifecycle(engineInfo: EngineInfo.Helicopter) {
+        runHelicopterEngine(engineInfo, false)
+    }
+
+    private fun VehicleEntity.runHelicopterEngine(engineInfo: EngineInfo.Helicopter, applyMotion: Boolean) {
         val energyCost = engineInfo.energyCostRate.toInt()
         val powerAdd = engineInfo.increment
         val powerReduce = engineInfo.decrement
@@ -557,39 +186,45 @@ object VehicleEngineUtils {
         val speed = engineInfo.speed
 
         if (onGround()) {
-            deltaMovement = deltaMovement.multiply(0.8, 1.0, 0.8)
+            if (applyMotion) {
+                deltaMovement = deltaMovement.multiply(0.8, 1.0, 0.8)
+            }
         } else {
             if (!sympatheticDetonated) {
                 setZRot(roll * (if (backInputDown) 0.9f else 0.99f))
             }
-            val f = Mth.clamp(
-                0.93499f - 0.01 * deltaMovement.lengthSqr() + (0.07 * speed) + 0.001f * Mth.abs(deltaMovement.normalize().dot(getViewVector(1f)).toFloat()), 0.01, 0.99
-            ).toFloat()
-            deltaMovement = deltaMovement.add(
-                getViewVector(1f).scale(
-                    (if (xRot < 0) -0.001 else (if (xRot > 0) 0.001 else 0.0)) * deltaMovement.length()
+            if (applyMotion) {
+                val f = Mth.clamp(
+                    0.93499f - 0.01 * deltaMovement.lengthSqr() + (0.07 * speed) + 0.001f * Mth.abs(deltaMovement.normalize().dot(getViewVector(1f)).toFloat()),
+                    0.01,
+                    0.99
+                ).toFloat()
+                deltaMovement = deltaMovement.add(
+                    getViewVector(1f).scale(
+                        (if (xRot < 0) -0.001 else (if (xRot > 0) 0.001 else 0.0)) * deltaMovement.length()
+                    )
                 )
-            )
-            deltaMovement = deltaMovement.multiply(f.toDouble(), 0.95, f.toDouble())
+                deltaMovement = deltaMovement.multiply(f.toDouble(), 0.95, f.toDouble())
+            }
         }
 
         if (isInFluidType && tickCount % 4 == 0 && VehicleVecUtils.getSubmergedHeight(this) > 0.5 * bbHeight) {
-            deltaMovement = deltaMovement.multiply(0.6, 0.6, 0.6)
+            if (applyMotion) {
+                deltaMovement = deltaMovement.multiply(0.6, 0.6, 0.6)
+            }
             hurt(
                 ModDamageTypes.causeVehicleStrikeDamage(
                     level().registryAccess(),
                     vehicle,
                     if (getFirstPassenger() == null) vehicle else getFirstPassenger()
-                ), 6 + (20 * ((lastTickSpeed - 0.4) * (lastTickSpeed - 0.4))).toFloat()
+                ),
+                6 + (20 * ((lastTickSpeed - 0.4) * (lastTickSpeed - 0.4))).toFloat()
             )
             crash = true
         }
 
         val pilot = getFirstPassenger()
         val hasPassenger = getPassengers().isNotEmpty()
-
-        val diffX: Float
-        val diffZ: Float
 
         if (health > 0.1f * getMaxHealth()) {
             if (pilot == null) {
@@ -621,7 +256,9 @@ object VehicleEngineUtils {
                     yawSpeed *= 0.5f
                     pitchSpeed *= 0.2f
 
-                    deltaMovement = deltaMovement.multiply(0.95, 1.0, 0.95)
+                    if (applyMotion) {
+                        deltaMovement = deltaMovement.multiply(0.95, 1.0, 0.95)
+                    }
                 }
 
                 if (rightInputDown) {
@@ -641,6 +278,12 @@ object VehicleEngineUtils {
                     -10f,
                     10f
                 )
+                yRot += BaseHelicopterTailRotor.step(
+                    this,
+                    engineInfo,
+                    HelicopterPedals.direction(getVehicleFlightControlBits()),
+                    subEngineDamaged
+                )
 
                 if (onGround()) {
                     hoverMode = false
@@ -649,12 +292,30 @@ object VehicleEngineUtils {
                 }
             }
 
-            if (energy <= energyCost || (maxEnergy > 0 && energy <= 0)) {
+            if (!hasOperationalPower(energyCost)) {
                 power *= 0.995f
                 forwardInputDown = false
                 backInputDown = false
                 engineStart = false
                 engineStartOver = false
+            } else if (applyMotion && pilot != null && !level().isClientSide) {
+                if (upInputDown) {
+                    upInputDown = false
+                    hoverMode = !hoverMode
+                }
+
+                if (!engineStart && BaseHelicopterLevers.move(this, pilot) > 0.0) {
+                    engineStart = true
+                    level().playSound(null, this, engineInfo.engineStartSound, soundSource, 3f, 1f)
+                }
+
+                if (engineStart && !engineStartOver) {
+                    power = Math.min(power + 0.0012f * powerAdd, 0.045f)
+                } else if (engineStartOver) {
+                    power = BaseHelicopterLevers.power(this, engineInfo, power)
+                }
+
+                holdPowerTick = 0
             } else {
                 val up = forwardInputDown
                 val down = downInputDown
@@ -713,13 +374,15 @@ object VehicleEngineUtils {
 
             destroyRot *= if (onGround()) 0.99f else 0.994f
 
-            diffX = -15 - xRot
-            diffZ = -35 - roll
+            val diffX = -15 - xRot
+            val diffZ = -35 - roll
 
             xRot += diffX * 0.2f * synchedPropellerRot
             yRot += destroyRot
             setZRot(roll + diffZ * 0.75f * synchedPropellerRot)
-            deltaMovement = deltaMovement.add(getViewVector(1f).scale(-0.006f * destroyRot.toDouble()))
+            if (applyMotion) {
+                deltaMovement = deltaMovement.add(getViewVector(1f).scale(-0.006f * destroyRot.toDouble()))
+            }
         }
 
         if (mainEngineDamaged) {
@@ -728,18 +391,18 @@ object VehicleEngineUtils {
 
         deltaRot *= 0.9f
         synchedPropellerRot = Mth.lerp(0.18f, synchedPropellerRot, power)
-        propellerRot += 30 * synchedPropellerRot
+        advanceHelicopterRotorDegrees(225.0f * synchedPropellerRot)
         synchedPropellerRot *= 0.9995f
 
         if (engineStart) {
-            consumeEnergy(
-                (energyCost * 8.3333f * Mth.abs(power)).toInt()
-            )
+            consumeOperationalPower((energyCost * 8.3333f * Mth.abs(power)).toInt())
         }
 
-        deltaMovement = deltaMovement.add(
-            getUpVec(1f).scale((synchedPropellerRot * lift * 0.66f).toDouble())
-        )
+        if (applyMotion) {
+            deltaMovement = deltaMovement.add(
+                getUpVec(1f).scale((synchedPropellerRot * lift * 0.66f).toDouble())
+            )
+        }
 
         if (power > 0.04f) {
             engineStart = true
@@ -805,7 +468,7 @@ object VehicleEngineUtils {
             crash = true
         }
 
-        if (energy <= energyCost || (maxEnergy > 0 && energy <= 0)) {
+        if (!hasOperationalPower(energyCost)) {
             forwardInputDown = false
             backInputDown = false
             engineStart = false
@@ -813,7 +476,7 @@ object VehicleEngineUtils {
             power *= 0.996f
             deltaMovement = deltaMovement.multiply(0.998, 1.0, 0.998)
         } else {
-            consumeEnergy(energyCost)
+            consumeOperationalPower(energyCost)
         }
 
         if (health > 0.1f * getMaxHealth()) {
@@ -841,7 +504,7 @@ object VehicleEngineUtils {
                     powerAdd *= 1.6f
                 }
 
-                if (energy >= energyCost) {
+                if (hasOperationalPower(energyCost)) {
                     val maxPower = if (sprintInputDown || onGround()) 3 else (if (power > 1) power - 0.012 else 1)
 
                     if (forwardInputDown) {
@@ -1085,14 +748,14 @@ object VehicleEngineUtils {
 
         val passenger = getFirstPassenger()
 
-        if (energy <= energyCost || (maxEnergy > 0 && energy <= 0)) {
+        if (!hasOperationalPower(energyCost)) {
             forwardInputDown = false
             backInputDown = false
             engineStart = false
             engineStartOver = false
             power *= 0.996f
         } else {
-            consumeEnergy(energyCost)
+            consumeOperationalPower(energyCost)
         }
 
         if (passenger == null || isInFluidType) {
@@ -1252,7 +915,7 @@ object VehicleEngineUtils {
         }
 
         if (forwardInputDown) {
-            if ((energy <= energyCost || (maxEnergy > 0 && energy <= 0)) && passenger0 is Player) {
+            if (!hasOperationalPower(energyCost) && passenger0 is Player) {
                 moveWithOutPower(passenger0, true)
             } else {
                 power = Math.min(
@@ -1262,7 +925,7 @@ object VehicleEngineUtils {
         }
 
         if (backInputDown) {
-            if (energy <= 0 && passenger0 is Player) {
+            if (!hasOperationalPower(energyCost) && passenger0 is Player) {
                 moveWithOutPower(passenger0, false)
             } else {
                 power = Math.max(
@@ -1287,7 +950,7 @@ object VehicleEngineUtils {
             power *= 0.96f
         }
 
-        if (upInputDown && onGround() && energy > jumpEnergyCost && jumpCoolDown == 0 && engineInfo.canJump) {
+        if (upInputDown && onGround() && hasOperationalPower(jumpEnergyCost) && jumpCoolDown == 0 && engineInfo.canJump) {
             if (passenger0 is ServerPlayer) {
                 passenger0.level().playSound(
                     null,
@@ -1298,13 +961,13 @@ object VehicleEngineUtils {
                     1f
                 )
             }
-            consumeEnergy(jumpEnergyCost)
+            consumeOperationalPower(jumpEnergyCost)
             deltaMovement = deltaMovement.add(getUpVec(1f).scale(engineInfo.jumpForce))
             jumpCoolDown = engineInfo.jumpCoolDown
         }
 
         if (level() is ServerLevel) {
-            consumeEnergy(energyCost)
+            consumeOperationalPower(energyCost)
         }
 
         val s0 = deltaMovement.dot(getViewVector(1f))
@@ -1339,92 +1002,6 @@ object VehicleEngineUtils {
 
         forwardInputDown = false
         backInputDown = false
-    }
-
-    /**
-     * 查找实体下方半球区域内最近的降落辅助方块位置
-     *
-     * @param radius 搜索半径
-     * @return 辅助方块顶面位置，如果未找到则返回null
-     */
-    fun VehicleEntity.findNearestLandingPos(radius: Int): Vec3? {
-        val world = level()
-        val entityPos = blockPosition()
-        val landingBlocks = ArrayList<BlockPos?>()
-
-        // 遍历半球区域内的所有方块
-        for (x in -radius..radius) {
-            for (z in -radius..radius) {
-                for (y in -radius..0) { // 只检查实体下方的区域
-                    // 检查是否在半球内 (x² + y² + z² ≤ r²)
-                    if (x * x + y * y + z * z <= radius * radius) {
-                        val checkPos = entityPos.offset(x, y, z)
-
-                        // 检查是否为降落辅助方块
-                        if (world.getBlockState(checkPos).`is`(ModTags.Blocks.AUTO_LANDING)) {
-                            landingBlocks.add(checkPos)
-                        }
-                    }
-                }
-            }
-        }
-
-        // 如果没有找到降落辅助方块，返回null
-        if (landingBlocks.isEmpty()) {
-            return null
-        }
-
-        // 按距离排序，找到最近的降落辅助方块
-        landingBlocks.sortWith(Comparator.comparingDouble { pos ->
-            position().distanceToSqr(pos!!.x + 0.5, (pos.y + 1).toDouble(), pos.z + 0.5)
-        })
-
-        return landingBlocks[0]?.center
-    }
-
-    fun VehicleEntity.updateAutoLanding(landingTarget: Vec3) {
-        // 计算水平方向上的偏移向量 (忽略Y轴)
-        val currentPos = position()
-        val horizontalOffset = Vec3(
-            landingTarget.x - currentPos.x,
-            0.0,
-            landingTarget.z - currentPos.z
-        )
-
-        deltaMovement = deltaMovement.multiply(0.975, 0.99, 0.975)
-
-        // 计算距离和方向
-        val horizontalDistance = horizontalOffset.length()
-        val horizontalDirection = if (horizontalDistance > 0) horizontalOffset.normalize() else Vec3.ZERO
-
-
-        // 倾斜平滑因子
-        val tiltSmoothingFactor = 0.1f
-
-        val horizontalDistanceNew = horizontalDistance - 5 * deltaMovement.horizontalDistance()
-
-        // 计算需要的倾斜角度 (与距离成正比，但有最大限制)
-        // 直升机辅助降落这一块
-        // 最大倾斜角度(度)
-        val maxTiltAngle = 15.0f
-        val targetTilt = Math.min(maxTiltAngle.toDouble(), horizontalDistanceNew * 2).toFloat()
-
-        // 将世界方向转换为本地倾斜方向
-        // 需要考虑直升机的当前偏航角(yRot)
-        val yawRad = Math.toRadians(-yRot)
-        val localDirection = Vec3(
-            horizontalDirection.x * Math.cos(yawRad) - horizontalDirection.z * Math.sin(yawRad),
-            0.0,
-            horizontalDirection.x * Math.sin(yawRad) + horizontalDirection.z * Math.cos(yawRad)
-        )
-
-        // 计算目标俯仰和滚转
-        val targetXRot = (-localDirection.z * targetTilt).toFloat()
-        val targetZRot = (localDirection.x * targetTilt).toFloat()
-
-        // 平滑过渡到目标姿态
-        xRot = lerpAngle(xRot, -targetXRot, tiltSmoothingFactor)
-        setZRot(lerpAngle(roll, -targetZRot, tiltSmoothingFactor))
     }
 
     // 角度线性插值方法

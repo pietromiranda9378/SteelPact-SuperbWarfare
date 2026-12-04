@@ -5,6 +5,7 @@ import com.atsuishio.superbwarfare.event.ClientEventHandler
 import com.atsuishio.superbwarfare.tools.localPlayer
 import com.atsuishio.superbwarfare.tools.options
 import net.minecraft.client.CameraType
+import net.minecraft.util.Mth
 
 class Hpj11Model : VehicleModel<Hpj11Entity>() {
     override fun collectTransform(boneName: String): TransformContext<Hpj11Entity>? {
@@ -18,11 +19,8 @@ class Hpj11Model : VehicleModel<Hpj11Entity>() {
                 bone.rotX = animationProcessor.getBone("barrel").rotX
             }
 
-            "paoguanroll" -> TransformContext { bone, vehicle, _ ->
-                val gunData = vehicle.getGunData(0, 0)
-                if (gunData != null) {
-                    bone.rotZ += gunData.shootTimer.get()
-                }
+            "paoguanroll" -> TransformContext { bone, vehicle, state ->
+                bone.rotZ = Mth.lerp(state.partialTick, vehicle.prevBarrelRoll, vehicle.barrelRoll)
             }
 
             "flare" -> TransformContext { bone, vehicle, _ ->

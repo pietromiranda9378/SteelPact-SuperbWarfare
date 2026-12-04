@@ -67,6 +67,14 @@ class A10Model : VehicleModel<A10Entity>() {
                 bone.rotZ = Mth.lerp(state.partialTick, vehicle.propellerRotO, vehicle.propellerRot)
             }
 
+            "maingun" -> TransformContext { bone, vehicle, state ->
+                bone.rotZ = (bone.initialSnapshot?.rotZ ?: 0f) + Mth.lerp(
+                    state.partialTick,
+                    vehicle.prevBarrelRoll,
+                    vehicle.barrelRoll
+                )
+            }
+
             "bomb1" -> TransformContext { bone, vehicle, _ ->
                 bone.isHidden = shouldHideBomb(vehicle, 3)
             }

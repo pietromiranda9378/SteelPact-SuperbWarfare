@@ -1,49 +1,64 @@
 package com.atsuishio.superbwarfare.entity.vehicle
 
-import com.atsuishio.superbwarfare.entity.buildControllers
+import com.atsuishio.superbwarfare.entity.ControllerBuilder
 import com.atsuishio.superbwarfare.entity.vehicle.base.ArtilleryEntity
-import com.atsuishio.superbwarfare.tools.angleTo
-import com.atsuishio.superbwarfare.tools.toVec3
+import com.atsuishio.superbwarfare.entity.vehicle.damage.DamageModifier
+import com.atsuishio.superbwarfare.tools.VectorToolKt
+import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.level.Level
-import software.bernie.geckolib.core.animation.AnimatableManager
+import software.bernie.geckolib.core.animatable.GeoAnimatable
+import software.bernie.geckolib.core.animation.AnimationState
+import software.bernie.geckolib.core.animation.AnimatableManager.ControllerRegistrar
+import software.bernie.geckolib.core.object.PlayState
 
-class Plz05Entity(type: EntityType<Plz05Entity>, world: Level) : ArtilleryEntity(type, world) {
+public class Plz05Entity(type: EntityType<Plz05Entity>, world: Level) : ArtilleryEntity(type, world) {
+   public override fun getDamageModifier(): DamageModifier {
+      return super.getDamageModifier().custom(Plz05Entity::getDamageModifier$lambda$0)
+   }
 
-    override fun getDamageModifier() = super.getDamageModifier()
-        .custom { source, damage -> getSourceAngle(source, 0.3f) * damage }
-
-    override fun baseTick() {
-        super.baseTick()
-
-        if (getNthEntity(turretControllerIndex) == null) {
-            if (deltaMovement.horizontalDistanceSqr() > 0.007) {
-                shootVec = getViewVec(this, 1f).toVector3f()
-                if (shootVec.toVec3().angleTo(getShootVec("Main", 1f)) < 0.1) {
-                    lockTurret = true
-                }
+   protected override fun afterVehicleTick() {
+      super.afterVehicleTick()
+      if (this.getNthEntity(this.getTurretControllerIndex()) == null) {
+         if (this.getDeltaMovement().horizontalDistanceSqr() > 0.007) {
+            this.setShootVec(this.getViewVec(this, 1.0F).toVector3f())
+            if (VectorToolKt.angleTo(VectorToolKt.toVec3(this.getShootVec()), this.getShootVec("Main", 1.0F)) < 0.1) {
+               this.setLockTurret(true)
             }
-        } else {
-            lockTurret = false
-        }
-    }
+         }
+      } else {
+         this.setLockTurret(false)
+      }
+   }
 
-    override fun registerControllers(data: AnimatableManager.ControllerRegistrar) = buildControllers(data) {
-        "shoot" {
-            if (getShootAnimationTimer(1, 0) > 0) {
-                thenPlay("animation.plz_05.shoot")
-            } else {
-                thenLoop("animation.plz_05.idle")
-            }
-        }
-        "lockTurret"(10) {
-            if (lockTurret) {
-                thenPlay("animation.plz_05.lock_turret")
-            } else {
-                thenLoop("animation.plz_05.idle")
-            }
-        }
-    }
+   public override fun registerControllers(data: ControllerRegistrar) {
+      val var4: ControllerBuilder = ControllerBuilder(this as GeoAnimatable, data)
+      ControllerBuilder.invoke$default(var4, "shoot", 0, Plz05Entity::registerControllers$lambda$3$lambda$1, 1, null)
+      var4.invoke("lockTurret", 10, Plz05Entity::registerControllers$lambda$3$lambda$2)
+   }
 
-    override fun canBind() = true
+   public override fun canBind(): Boolean {
+      return true
+   }
+
+   @JvmStatic
+   fun `getDamageModifier$lambda$0`(`this$0`: Plz05Entity, source: DamageSource, damage: Float): Float {
+      return `this$0`.getSourceAngle(source, 0.3F) * damage
+   }
+
+   @JvmStatic
+   fun `registerControllers$lambda$3$lambda$1`(`this$0`: Plz05Entity, `$this_buildControllers`: ControllerBuilder, `$this$invoke`: AnimationState): PlayState {
+      return if (`this$0`.getShootAnimationTimer(1, 0) > 0)
+         `$this_buildControllers`.thenPlay(`$this$invoke`, "animation.plz_05.shoot")
+         else
+         `$this_buildControllers`.thenLoop(`$this$invoke`, "animation.plz_05.idle")
+   }
+
+   @JvmStatic
+   fun `registerControllers$lambda$3$lambda$2`(`this$0`: Plz05Entity, `$this_buildControllers`: ControllerBuilder, `$this$invoke`: AnimationState): PlayState {
+      return if (`this$0`.getLockTurret())
+         `$this_buildControllers`.thenPlay(`$this$invoke`, "animation.plz_05.lock_turret")
+         else
+         `$this_buildControllers`.thenLoop(`$this$invoke`, "animation.plz_05.idle")
+   }
 }

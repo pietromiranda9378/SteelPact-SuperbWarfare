@@ -444,61 +444,58 @@ object VehicleVecUtils {
     }
 
     // From Immersive_Aircraft
-    fun getVehicleYOffsetTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
+    fun getVehicleYawOffsetTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
         val transform = Matrix4d()
+        val chassisPosition = vehicle.getResolvedChassisPosition(partialTicks)
         transform.translate(
-            Mth.lerp(partialTicks.toDouble(), vehicle.xo, vehicle.x),
-            Mth.lerp(
-                partialTicks.toDouble(),
-                vehicle.yo + vehicle.rotateOffsetHeight,
-                vehicle.y + vehicle.rotateOffsetHeight
-            ),
-            Mth.lerp(partialTicks.toDouble(), vehicle.zo, vehicle.z)
+            chassisPosition.x,
+            chassisPosition.y + vehicle.rotateOffsetHeight,
+            chassisPosition.z
         )
-        transform.rotate(Axis.YP.rotationDegrees(-Mth.lerp(partialTicks, vehicle.yRotO, vehicle.yRot)))
-        transform.rotate(Axis.XP.rotationDegrees(Mth.lerp(partialTicks, vehicle.xRotO, vehicle.xRot)))
-        transform.rotate(Axis.ZP.rotationDegrees(Mth.lerp(partialTicks, vehicle.prevRoll, vehicle.roll)))
+        transform.rotate(Axis.YP.rotationDegrees(-vehicle.getResolvedChassisYaw(partialTicks)))
+        return transform
+    }
+
+    fun getVehicleYOffsetTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
+        val transform = getVehicleYawOffsetTransform(vehicle, partialTicks)
+        transform.rotate(Axis.XP.rotationDegrees(vehicle.getPitch(partialTicks)))
+        transform.rotate(Axis.ZP.rotationDegrees(vehicle.getRoll(partialTicks)))
         return transform
     }
 
     fun getVehicleFlatTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
         val transform = Matrix4d()
+        val chassisPosition = vehicle.getResolvedChassisPosition(partialTicks)
         transform.translate(
-            Mth.lerp(partialTicks.toDouble(), vehicle.xo, vehicle.x),
-            Mth.lerp(partialTicks.toDouble(), vehicle.yo, vehicle.y),
-            Mth.lerp(partialTicks.toDouble(), vehicle.zo, vehicle.z)
+            chassisPosition.x,
+            chassisPosition.y,
+            chassisPosition.z
         )
-        transform.rotate(Axis.YP.rotationDegrees(-Mth.lerp(partialTicks, vehicle.yRotO, vehicle.yRot)))
+        transform.rotate(Axis.YP.rotationDegrees(-vehicle.getResolvedChassisYaw(partialTicks)))
+        return transform
+    }
+
+    fun getClientVehicleYawOffsetTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
+        val transform = Matrix4d()
+        val chassisPosition = vehicle.getResolvedChassisPosition(partialTicks)
+        transform.translate(
+            chassisPosition.x,
+            chassisPosition.y + vehicle.rotateOffsetHeight,
+            chassisPosition.z
+        )
+        transform.rotate(
+            Axis.YP.rotationDegrees(
+                (-vehicle.getResolvedChassisYaw(partialTicks) + ClientMouseHandler.freeCameraYaw).toFloat()
+            )
+        )
         return transform
     }
 
     fun getClientVehicleTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
-        val transform = Matrix4d()
-        transform.translate(
-            Mth.lerp(partialTicks.toDouble(), vehicle.xo, vehicle.x),
-            Mth.lerp(
-                partialTicks.toDouble(),
-                vehicle.yo + vehicle.rotateOffsetHeight,
-                vehicle.y + vehicle.rotateOffsetHeight
-            ),
-            Mth.lerp(partialTicks.toDouble(), vehicle.zo, vehicle.z)
-        )
-        transform.rotate(
-            Axis.YP.rotationDegrees(
-                (-Mth.lerp(
-                    partialTicks,
-                    vehicle.yRotO,
-                    vehicle.yRot
-                ) + ClientMouseHandler.freeCameraYaw).toFloat()
-            )
-        )
+        val transform = getClientVehicleYawOffsetTransform(vehicle, partialTicks)
         transform.rotate(
             Axis.XP.rotationDegrees(
-                (Mth.lerp(
-                    partialTicks,
-                    vehicle.xRotO,
-                    vehicle.xRot
-                ) + ClientMouseHandler.freeCameraPitch).toFloat()
+                (vehicle.getPitch(partialTicks) + ClientMouseHandler.freeCameraPitch).toFloat()
             )
         )
         return transform
@@ -524,7 +521,7 @@ object VehicleVecUtils {
         )
 
         transformV.translate(worldPosition.x, worldPosition.y, worldPosition.z)
-        transformV.rotate(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, vehicle.turretYRotO, vehicle.turretYRot)))
+        transformV.rotate(Axis.YP.rotationDegrees(Mth.rotLerp(partialTicks, vehicle.turretYRotO, vehicle.turretYRot)))
         return transformV
     }
 
@@ -568,7 +565,8 @@ object VehicleVecUtils {
     }
 
     fun getGunTransform(vehicle: VehicleEntity, partialTicks: Float): Matrix4d {
-        val transformT = getTurretTransform(vehicle, partialTicks)
+        val hullParented = vehicle.isHullParentedPassengerWeaponStation()
+        val transformT = if (hullParented) vehicle.getVehicleTransform(partialTicks) else getTurretTransform(vehicle, partialTicks)
 
         val transform = Matrix4d()
         val pos = vehicle.passengerWeaponStationPosition ?: return transformT
@@ -580,12 +578,15 @@ object VehicleVecUtils {
         )
 
         transformT.translate(worldPosition.x, worldPosition.y, worldPosition.z)
+        val stationYaw = Mth.rotLerp(partialTicks, vehicle.gunYRotO, vehicle.gunYRot)
         transformT.rotate(
             Axis.YP.rotationDegrees(
-                Mth.lerp(partialTicks, vehicle.gunYRotO, vehicle.gunYRot) - Mth.lerp(
-                    partialTicks,
-                    vehicle.turretYRotO,
-                    vehicle.turretYRot
+                Mth.wrapDegrees(
+                    (if (hullParented) stationYaw else stationYaw - Mth.rotLerp(
+                        partialTicks,
+                        vehicle.turretYRotO,
+                        vehicle.turretYRot
+                    )) + vehicle.getPassengerWeaponStationBaseYawDegrees()
                 )
             )
         )

@@ -82,6 +82,4 @@ class Bmp2Model : VehicleModel<Bmp2Entity>() {
 
         return Mth.lerp((t - 99.25f) / (100f - 99.25f), -1.95f, 0f)
     }
-
-    override fun hideForTurretControllerWhileZooming() = true
 }
