@@ -362,7 +362,7 @@ public final class VehicleWeaponRuntime {
          }
       }
 
-      Map var10000 = WeaponSnapshotPublisher.INSTANCE.changedSnapshot(live, published, <unrepresentable>.INSTANCE);
+      Map var10000 = WeaponSnapshotPublisher.INSTANCE.changedSnapshot(live, published, GunData::copy);
       if (var10000 != null) {
          Map snapshot = var10000;
          this.vehicle.publishWeaponRuntimeSnapshot$superbwarfare(snapshot);
@@ -390,7 +390,7 @@ public final class VehicleWeaponRuntime {
          consumer.accept(data);
          data.save();
          Map published = this.vehicle.publishedGunDataSnapshot$superbwarfare();
-         Map var7 = WeaponSnapshotPublisher.INSTANCE.changedSnapshot(live, published, <unrepresentable>.INSTANCE);
+         Map var7 = WeaponSnapshotPublisher.INSTANCE.changedSnapshot(live, published, GunData::copy);
          if (var7 == null) {
             return true;
          } else {

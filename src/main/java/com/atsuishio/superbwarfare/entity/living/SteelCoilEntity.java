@@ -472,7 +472,8 @@ public class SteelCoilEntity extends PathfinderMob implements NeutralMob {
       DAMAGE_MODIFIER = var10000.multiply(0.5F, var10002).multiply(2.0F, ModDamageTypes.REPAIR_TOOL);
    }
 
-      public static final class Companion {
+      public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { return Companion.createAttributes(); }
+   public static final class Companion {
       private Companion() {
       }
 

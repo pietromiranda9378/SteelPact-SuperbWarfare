@@ -39,7 +39,7 @@ public final class ClientImpactRemoval {
    public static final ClientImpactRemoval INSTANCE = new ClientImpactRemoval();
    @NotNull
    private static final DeferredRemovals<ClientImpactRemoval.Pending> removals = new DeferredRemovals<>(
-      <unrepresentable>.INSTANCE, ClientImpactRemoval::removals$lambda$0
+      p -> p.getRound(), ClientImpactRemoval::removals$lambda$0
    );
    private static boolean removing;
    private static int stalls;

@@ -94,7 +94,7 @@ public final class ClientProjectileTerrainImpacts {
             }
          }
       ),
-      <unrepresentable>.INSTANCE
+      ClientTerrainImpact::new
    );
    @Nullable
    private static Predicate<ClientTerrainImpact> impactPresenter;

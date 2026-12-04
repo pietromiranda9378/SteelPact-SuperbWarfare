@@ -555,7 +555,8 @@ public class DPSGeneratorEntity extends LivingEntity {
    }
 
    @EventBusSubscriber
-      public static final class Companion {
+      public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { return Companion.createAttributes(); }
+   public static final class Companion {
       private Companion() {
       }
 

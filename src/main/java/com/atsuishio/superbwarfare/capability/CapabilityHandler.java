@@ -133,14 +133,14 @@ public final class CapabilityHandler {
          }
 
          public CompoundTag serializeNBT() {
-            Tag var10000 = ((INBTSerializable)instance.orElseThrow(<unrepresentable>::serializeNBT$lambda$0)).serializeNBT();
+            Tag var10000 = ((INBTSerializable)instance.orElseThrow(() -> serializeNBT$lambda$0())).serializeNBT();
             Intrinsics.checkNotNullExpressionValue(var10000, "serializeNBT(...)");
             return (CompoundTag)var10000;
          }
 
          public void deserializeNBT(CompoundTag nbt) {
             Intrinsics.checkNotNullParameter(nbt, "nbt");
-            ((INBTSerializable)instance.orElseThrow(<unrepresentable>::deserializeNBT$lambda$1)).deserializeNBT((Tag)nbt);
+            ((INBTSerializable)instance.orElseThrow(() -> deserializeNBT$lambda$1())).deserializeNBT((Tag)nbt);
          }
 
          private static final NullPointerException serializeNBT$lambda$0() {

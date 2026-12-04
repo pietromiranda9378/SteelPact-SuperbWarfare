@@ -77,7 +77,7 @@ public final class SuperStarShooterItem extends GunGeoItem {
             Object var10001 = $receiver.getRenderer().get();
             Intrinsics.checkNotNullExpressionValue(var10001, "get(...)");
             this.renderer = (BlockEntityWithoutLevelRenderer)var10001;
-            var10001 = ArmPose.create("SuperStarShooterItem", false, <unrepresentable>::POSE$lambda$0);
+            var10001 = ArmPose.create("SuperStarShooterItem", false, (model, entity, arm) -> POSE$lambda$0(model, entity, arm));
             Intrinsics.checkNotNullExpressionValue(var10001, "create(...)");
             this.POSE = (ArmPose)var10001;
          }

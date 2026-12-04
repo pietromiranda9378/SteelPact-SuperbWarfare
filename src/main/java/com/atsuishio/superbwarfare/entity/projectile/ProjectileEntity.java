@@ -229,7 +229,7 @@ public class ProjectileEntity
    private Vec3 spawnPosition;
    private boolean resumePending;
    @NotNull
-   private final <unrepresentable> presentedRound;
+   private final PresentedRound presentedRound;
    @Nullable
    private Entity shooter;
    private int shooterId;

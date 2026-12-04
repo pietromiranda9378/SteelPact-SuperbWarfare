@@ -22,9 +22,9 @@ public final class DrawTracker {
    public static final DrawTracker.Companion Companion = new DrawTracker.Companion(null);
    private final int maxTracked;
    @NotNull
-   private final <unrepresentable> lastDrawn;
+   private final LinkedHashMap<UUID, DrawTracker.Drawn> lastDrawn;
    @NotNull
-   private final <unrepresentable> expected;
+   private final LinkedHashMap<UUID, DrawTracker.Expected> expected;
    @NotNull
    private final DrawTracker.Counts back;
    @NotNull

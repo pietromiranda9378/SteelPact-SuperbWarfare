@@ -1671,7 +1671,8 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
       DATA_CACHE = var10000;
    }
 
-         public static final class Companion {
+         public static int getPerkPriority(String s) { return Companion.getPerkPriority(s); }
+   public static final class Companion {
       private Companion() {
       }
 

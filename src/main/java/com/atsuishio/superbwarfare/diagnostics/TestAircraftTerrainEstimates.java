@@ -22,7 +22,7 @@ public final class TestAircraftTerrainEstimates {
    private final Executor executor;
    private final int maxPending;
    @NotNull
-   private final <unrepresentable> columns;
+   private final LinkedHashMap<Long, Double> columns;
    @NotNull
    private final HashMap<Long, CompletableFuture<Double>> pending;
    private int estimated;

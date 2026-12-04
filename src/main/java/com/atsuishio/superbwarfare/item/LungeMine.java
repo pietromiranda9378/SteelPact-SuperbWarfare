@@ -65,7 +65,7 @@ public class LungeMine extends Item implements GeoItem {
          private final ArmPose LUNGE_MINE_POSE;
 
          {
-            ArmPose var10001 = ArmPose.create("LungeMine", false, <unrepresentable>::LUNGE_MINE_POSE$lambda$0);
+            ArmPose var10001 = ArmPose.create("LungeMine", false, (model, entity, arm) -> LUNGE_MINE_POSE$lambda$0(model, entity, arm));
             Intrinsics.checkNotNullExpressionValue(var10001, "create(...)");
             this.LUNGE_MINE_POSE = var10001;
          }

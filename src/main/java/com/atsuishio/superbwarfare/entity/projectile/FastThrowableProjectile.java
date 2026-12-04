@@ -199,7 +199,7 @@ public abstract class FastThrowableProjectile
    private Vec3 spawnPosition;
    private boolean resumePending;
    @NotNull
-   private final <unrepresentable> presentedRound;
+   private final PresentedRound presentedRound;
    @NotNull
    private final PassedBody passedBody;
    @Nullable

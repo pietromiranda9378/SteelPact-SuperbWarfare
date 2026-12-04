@@ -103,7 +103,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
          public long get(int index) {
             return switch (index) {
                case 0 -> {
-                  Object var2 = FuMO25BlockEntity.this.energyHandler.map(<unrepresentable>::get$lambda$1).orElse(0L);
+                  Object var2 = FuMO25BlockEntity.this.energyHandler.map(x -> get$lambda$1(x)).orElse(0L);
                   Intrinsics.checkNotNullExpressionValue(var2, "orElse(...)");
                   yield ((Number)var2).longValue();
                }
@@ -119,7 +119,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
          public void set(int index, long value) {
             switch (index) {
                case 0:
-                  FuMO25BlockEntity.this.energyHandler.ifPresent(<unrepresentable>::set$lambda$3);
+                  FuMO25BlockEntity.this.energyHandler.ifPresent(x -> set$lambda$3(x));
                   break;
                case 1:
                   FuMO25BlockEntity.this.setType((FuMO25BlockEntity.FuncType)FuMO25BlockEntity.FuncType.getEntries().get((int)value));
