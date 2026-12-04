@@ -128,7 +128,7 @@ public final class WarheadFragmentPolicy {
          Vec3 var34;
          if (axis != null) {
             label80: {
-               int $i$a$-takeIf-WarheadFragmentPolicy$direction$validAxis$1 = 0;
+               int $i$a$_takeIf_WarheadFragmentPolicy$direction$validAxis$1 = 0;
                double v = axis.x;
                if (!Double.isInfinite(v) && !Double.isNaN(v)) {
                   v = axis.y;
@@ -310,7 +310,7 @@ public final class WarheadFragmentPolicy {
 
          try {
             WarheadFragmentPolicy.Companion $this$from_u24lambda_u240 = var2;
-            int $i$a$-runCatching-WarheadFragmentPolicy$Companion$from$1 = 0;
+            int $i$a$_runCatching_WarheadFragmentPolicy$Companion$from$1 = 0;
             if (profile != null) {
                JsonElement var10000 = profile.extension($this$from_u24lambda_u240.getID());
                if (var10000 != null) {

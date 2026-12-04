@@ -50,7 +50,7 @@ public final class AircraftMountPresentation {
          double speed = var10000;
          Double var13 = speed;
          double it = var13.doubleValue();
-         int $i$a$-takeIf-AircraftMountPresentation$speed$1 = 0;
+         int $i$a$_takeIf_AircraftMountPresentation$speed$1 = 0;
          Double var14 = !Double.isInfinite(it) && !Double.isNaN(it) ? var13 : null;
          return var14 != null ? var14 : 0.0;
       }

@@ -187,7 +187,7 @@ public final class SoundClientMessage extends ClientPacketPayload {
                if (delay$iv > 0) {
                   Mod.Companion.queueClientWork(delay$iv, new SoundClientMessage$handler$$inlined$queueClientWorkIfDelayed$1(player, this, sound));
                } else {
-                  int $i$a$-queueClientWorkIfDelayed-SoundClientMessage$handler$1 = 0;
+                  int $i$a$_queueClientWorkIfDelayed_SoundClientMessage$handler$1 = 0;
                   if (Minecraft.getInstance().level == player.level()) {
                      if (this.getSourceEntity() == null) {
                         player.level()

@@ -66,7 +66,7 @@ public final class NativeProjectileEventBatchMessage extends ClientPacketPayload
 
       for (ClientPacketPayload record : this.records) {
          try {
-            int $i$a$-with-NativeProjectileEventBatchMessage$handler$1 = 0;
+            int $i$a$_with_NativeProjectileEventBatchMessage$handler$1 = 0;
             record.handler(context);
          } catch (Throwable var7) {
             PacketFailureLog.INSTANCE.report("client", record, var7);

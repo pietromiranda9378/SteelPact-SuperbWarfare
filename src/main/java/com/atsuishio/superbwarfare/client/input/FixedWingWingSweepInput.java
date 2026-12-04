@@ -102,7 +102,7 @@ public final class FixedWingWingSweepInput {
          FixedWingWingSweepInput.Context var10000 = this.current();
          if (var10000 == null) {
             FixedWingWingSweepInput $this$input_u24lambda_u240 = this;
-            int $i$a$-run-FixedWingWingSweepInput$input$next$1 = 0;
+            int $i$a$_run_FixedWingWingSweepInput$input$next$1 = 0;
             $this$input_u24lambda_u240.clear();
          } else {
             FixedWingWingSweepInput.Context next = var10000;

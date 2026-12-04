@@ -36,7 +36,7 @@ public final class FixedWingPilotIntentMailbox {
       if (this.reservation == null && FixedWingPilotInputReservation.Companion.validRequest$superbwarfare(runToken, epoch, serverTick, durationTicks)) {
          this.discardPending();
          FixedWingPilotInputReservation var10 = new FixedWingPilotInputReservation(key, runToken, epoch, serverTick, durationTicks, nowNanos);
-         int $i$a$-also-FixedWingPilotIntentMailbox$reserve$1 = 0;
+         int $i$a$_also_FixedWingPilotIntentMailbox$reserve$1 = 0;
          this.reservation = var10;
          return var10;
       } else {
@@ -100,7 +100,7 @@ public final class FixedWingPilotIntentMailbox {
                      var10 = false;
                   } else {
                      FixedWingPilotIntentMessage it = this.pending;
-                     int $i$a$-let-FixedWingPilotIntentMailbox$offer$center$1 = 0;
+                     int $i$a$_let_FixedWingPilotIntentMailbox$offer$center$1 = 0;
                      var10 = it.getControlEpoch() == message.getControlEpoch() && it.getCenterAim();
                   }
 
@@ -131,7 +131,7 @@ public final class FixedWingPilotIntentMailbox {
          var10000 = null;
       } else {
          FixedWingPilotIntentMessage var1 = this.pending;
-         int $i$a$-also-FixedWingPilotIntentMailbox$take$1 = 0;
+         int $i$a$_also_FixedWingPilotIntentMailbox$take$1 = 0;
          this.pending = null;
          var10000 = var1;
       }

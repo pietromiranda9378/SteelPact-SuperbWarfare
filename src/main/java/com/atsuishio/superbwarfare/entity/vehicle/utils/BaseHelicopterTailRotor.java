@@ -41,7 +41,7 @@ public final class BaseHelicopterTailRotor {
       } else {
          int sense = var10000;
          if (Float.isInfinite(yawSpeed) || Float.isNaN(yawSpeed) || !(yawSpeed > 0.0F)) {
-            int $i$a$-require-BaseHelicopterTailRotor$spec$1 = 0;
+            int $i$a$_require_BaseHelicopterTailRotor$spec$1 = 0;
             String var5 = "Base helicopter " + typeId + ": YawSpeed " + yawSpeed + " is not above 0";
             throw new IllegalArgumentException(var5.toString());
          } else {
@@ -56,7 +56,7 @@ public final class BaseHelicopterTailRotor {
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       Intrinsics.checkNotNullParameter(engineInfo, "engineInfo");
       if (-1 <= direction ? direction >= 2 : true) {
-         int $i$a$-require-BaseHelicopterTailRotor$step$1 = 0;
+         int $i$a$_require_BaseHelicopterTailRotor$step$1 = 0;
          String var24 = "Helicopter pedal direction " + direction + " is not -1, 0 or 1";
          throw new IllegalArgumentException(var24.toString());
       } else {
@@ -67,7 +67,7 @@ public final class BaseHelicopterTailRotor {
          int $i$f$getOrPut = 0;
          Object value$iv = $this$getOrPut$iv.get(vehicle);
          if (value$iv == null) {
-            int $i$a$-getOrPut-BaseHelicopterTailRotor$step$state$1 = 0;
+            int $i$a$_getOrPut_BaseHelicopterTailRotor$step$state$1 = 0;
             Object answer$iv = new BaseHelicopterTailRotor.State(new TailRotorYaw(spec(typeId, engineInfo.getYawSpeed())));
             $this$getOrPut$iv.put(vehicle, answer$iv);
             var10000 = (String)answer$iv;

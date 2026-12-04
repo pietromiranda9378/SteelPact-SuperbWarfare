@@ -47,7 +47,7 @@ public final class ProjectileVisualRenderHost {
             Object value$iv = $this$getOrPut$iv.get(visualId);
             Object var17;
             if (value$iv == null) {
-               int $i$a$-getOrPut-ProjectileVisualRenderHost$render$provider$1 = 0;
+               int $i$a$_getOrPut_ProjectileVisualRenderHost$render$provider$1 = 0;
                Object answer$iv = factory.create(this.context);
                $this$getOrPut$iv.put(visualId, answer$iv);
                var17 = answer$iv;

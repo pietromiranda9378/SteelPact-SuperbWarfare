@@ -145,7 +145,7 @@ public final class AircraftBombPredictor {
                if (remaining.hasNext()) {
                   Object element$iv = remaining.next();
                   JsonObject it = (JsonObject)element$iv;
-                  int $i$a$-firstOrNull-AircraftBombPredictor$predictImpact$mount$1 = 0;
+                  int $i$a$_firstOrNull_AircraftBombPredictor$predictImpact$mount$1 = 0;
                   if (!Intrinsics.areEqual(it.get("Id").getAsString(), key)) {
                      continue;
                   }
@@ -220,7 +220,7 @@ public final class AircraftBombPredictor {
                                  if (var55 != null) {
                                     AircraftBombRetarder.Configuration drag = var55;
                                     AircraftBombRetarder.Companion var19 = AircraftBombRetarder.Companion;
-                                    int $i$a$-let-AircraftBombPredictor$predictImpact$retarder$1 = 0;
+                                    int $i$a$_let_AircraftBombPredictor$predictImpact$retarder$1 = 0;
                                     var56 = var19.start(drag);
                                  } else {
                                     var56 = null;
@@ -260,7 +260,7 @@ public final class AircraftBombPredictor {
                                                 for (int tick$iv = 0; tick$iv < 600; tick$iv++) {
                                                    Vec3 next$iv = point$iv.add(velocity$iv);
                                                    Intrinsics.checkNotNull(next$iv);
-                                                   int $i$a$-trace$superbwarfare-AircraftBombPredictor$predictImpact$1 = 0;
+                                                   int $i$a$_trace$superbwarfare_AircraftBombPredictor$predictImpact$1 = 0;
                                                    Intrinsics.checkNotNull(levelx);
                                                    AircraftBombPredictor.Hit hit$iv = terrainSegment(levelx, point$iv, next$iv, vehicle);
                                                    if (hit$iv == AircraftBombPredictor.Hit.UNKNOWN) {

@@ -129,7 +129,7 @@ public final class ShakeClientMessage extends ClientPacketPayload {
             if (delay$iv > 0) {
                Mod.Companion.queueClientWork(delay$iv, new ShakeClientMessage$handler$$inlined$queueClientWorkIfDelayed$1(player, this));
             } else {
-               int $i$a$-queueClientWorkIfDelayed-ShakeClientMessage$handler$1 = 0;
+               int $i$a$_queueClientWorkIfDelayed_ShakeClientMessage$handler$1 = 0;
                if (EliteDiagnostics.isClientEnabled()) {
                   long var10000 = player.level().getGameTime();
                   Object[] var8 = new Object[]{

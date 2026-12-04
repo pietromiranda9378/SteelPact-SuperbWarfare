@@ -72,7 +72,7 @@ public final class VehicleFireLoopAudio {
       Object value$iv = $this$getOrPut$iv.get(key$iv);
       Object var65;
       if (value$iv == null) {
-         int $i$a$-getOrPut-VehicleFireLoopAudio$loopChannelsOf$1 = 0;
+         int $i$a$_getOrPut_VehicleFireLoopAudio$loopChannelsOf$1 = 0;
          HashMap seats = new HashMap();
          Iterable $this$forEachIndexed$iv = vehicle.computed().seats();
          int $i$f$forEachIndexed = 0;
@@ -86,7 +86,7 @@ public final class VehicleFireLoopAudio {
 
             SeatInfo $i$f$mapValuesTo = (SeatInfo)item$iv;
             int index = destination$iv$iv;
-            int $i$a$-forEachIndexed-VehicleFireLoopAudio$loopChannelsOf$1$1 = 0;
+            int $i$a$_forEachIndexed_VehicleFireLoopAudio$loopChannelsOf$1$1 = 0;
 
             for (String weapon : $i$f$mapValuesTo.weapons()) {
                seats.putIfAbsent(weapon, index);
@@ -125,11 +125,11 @@ public final class VehicleFireLoopAudio {
 
          for (Object element$iv$iv$iv : $this$associateByTo$iv$iv$iv) {
             Entry it$iv$iv = (Entry)element$iv$iv$iv;
-            int $i$a$-associateByTo-MapsKt__MapsKt$mapValuesTo$1$iv$iv = 0;
+            int $i$a$_associateByTo_MapsKt__MapsKt$mapValuesTo$1$iv$iv = 0;
             Object var10001 = it$iv$iv.getKey();
             Entry var22 = (Entry)element$iv$iv$iv;
             Object var23 = var10001;
-            int $i$a$-mapValues-VehicleFireLoopAudio$loopChannelsOf$1$2 = 0;
+            int $i$a$_mapValues_VehicleFireLoopAudio$loopChannelsOf$1$2 = 0;
             List names = (List)var22.getValue();
             FireLoopInfo var63 = (FireLoopInfo)MapsKt.getValue(infos, CollectionsKt.first(names));
             Iterable $this$associateWith$iv = names;
@@ -144,7 +144,7 @@ public final class VehicleFireLoopAudio {
                Map var64 = result$iv;
                String it = (String)element$iv$iv;
                Map var37 = var64;
-               int $i$a$-associateWith-VehicleFireLoopAudio$loopChannelsOf$1$2$1 = 0;
+               int $i$a$_associateWith_VehicleFireLoopAudio$loopChannelsOf$1$2$1 = 0;
                Integer var39 = ((FireLoopInfo)MapsKt.getValue(infos, it)).getHoldTicks();
                var37.put(element$iv$iv, var39);
             }
@@ -214,7 +214,7 @@ public final class VehicleFireLoopAudio {
                               VehicleFireLoopAudio.Burst var26 = bursts.get(key);
                               if (var26 != null) {
                                  VehicleFireLoopAudio.Burst var15 = var26;
-                                 int $i$a$-takeIf-VehicleFireLoopAudio$tick$burst$1 = 0;
+                                 int $i$a$_takeIf_VehicleFireLoopAudio$tick$burst$1 = 0;
                                  var27 = var15.getVehicle() == vehicle ? var15 : null;
                                  if (var27 != null) {
                                     break label93;
@@ -222,12 +222,12 @@ public final class VehicleFireLoopAudio {
                               }
 
                               VehicleFireLoopAudio.Burst var24 = new VehicleFireLoopAudio.Burst(vehicle, channel);
-                              int $i$a$-also-VehicleFireLoopAudio$tick$burst$2 = 0;
+                              int $i$a$_also_VehicleFireLoopAudio$tick$burst$2 = 0;
                               VehicleFireLoopAudio.Burst var28 = bursts.remove(key);
                               if (var28 != null) {
                                  VehicleFireLoopAudio.Burst var18 = var28;
                                  VehicleFireLoopAudio var19 = INSTANCE;
-                                 int $i$a$-let-VehicleFireLoopAudio$tick$burst$2$1 = 0;
+                                 int $i$a$_let_VehicleFireLoopAudio$tick$burst$2$1 = 0;
                                  var19.stop(var18);
                               }
 
@@ -307,7 +307,7 @@ public final class VehicleFireLoopAudio {
             double it = var10002.doubleValue();
             int var27 = var10001;
             FireLoopTimeline.Companion var26 = var32;
-            int $i$a$-let-VehicleFireLoopAudio$update$join$1 = 0;
+            int $i$a$_let_VehicleFireLoopAudio$update$join$1 = 0;
             double var38;
             if (crew) {
                var38 = 1.0;
@@ -412,7 +412,7 @@ public final class VehicleFireLoopAudio {
          return null;
       } else {
          VehicleFireLoopAudio.Voice var7 = new VehicleFireLoopAudio.Voice(sound, vehicle, true, RangesKt.coerceIn(gain, 0.0F, 1.0F), lag, relative);
-         int $i$a$-also-VehicleFireLoopAudio$loop$1 = 0;
+         int $i$a$_also_VehicleFireLoopAudio$loop$1 = 0;
          mc.getSoundManager().play((SoundInstance)var7);
          return var7;
       }

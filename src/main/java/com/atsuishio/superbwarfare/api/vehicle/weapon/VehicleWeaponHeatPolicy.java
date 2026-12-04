@@ -16,19 +16,19 @@ public final class VehicleWeaponHeatPolicy {
       this.cooldownTicks = cooldownTicks;
       this.releaseDecayTicks = releaseDecayTicks;
       if (this.projectileLimit <= 0) {
-         int $i$a$-require-VehicleWeaponHeatPolicy$1 = 0;
+         int $i$a$_require_VehicleWeaponHeatPolicy$1 = 0;
          String var12 = "projectileLimit must be positive";
          throw new IllegalArgumentException(var12.toString());
       } else if (this.windowTicks <= 0) {
-         int $i$a$-require-VehicleWeaponHeatPolicy$2 = 0;
+         int $i$a$_require_VehicleWeaponHeatPolicy$2 = 0;
          String var10 = "windowTicks must be positive";
          throw new IllegalArgumentException(var10.toString());
       } else if (this.cooldownTicks <= 0) {
-         int $i$a$-require-VehicleWeaponHeatPolicy$3 = 0;
+         int $i$a$_require_VehicleWeaponHeatPolicy$3 = 0;
          String var8 = "cooldownTicks must be positive";
          throw new IllegalArgumentException(var8.toString());
       } else if (this.releaseDecayTicks <= 0) {
-         int $i$a$-require-VehicleWeaponHeatPolicy$4 = 0;
+         int $i$a$_require_VehicleWeaponHeatPolicy$4 = 0;
          String var6 = "releaseDecayTicks must be positive";
          throw new IllegalArgumentException(var6.toString());
       }

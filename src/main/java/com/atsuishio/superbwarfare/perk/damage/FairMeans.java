@@ -29,7 +29,7 @@ public final class FairMeans extends Perk {
       if (var10000 != null) {
          CompoundTag tag = var10000;
          GunProp.Companion $this$modifyProperty_u24lambda_u240 = GunProp.Companion;
-         int $i$a$-with-FairMeans$modifyProperty$1 = 0;
+         int $i$a$_with_FairMeans$modifyProperty$1 = 0;
          if (tag.getBoolean("FairMeans")) {
             GunProp var5 = GunProp.DAMAGE;
             modifier.set(var5, modifier.get(var5).doubleValue() * (1.5 + 0.225 * ((GunData)modifier.getData()).perk.getLevel(INSTANCE)));

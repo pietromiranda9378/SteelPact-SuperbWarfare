@@ -94,7 +94,7 @@ public final class VehicleReticleSpec {
             }
 
             JsonElement element = (JsonElement)item$iv$iv;
-            int $i$a$-mapIndexed-VehicleReticleSpec$parseFamily$readouts$1 = 0;
+            int $i$a$_mapIndexed_VehicleReticleSpec$parseFamily$readouts$1 = 0;
             String at = where + " Readouts[" + var16 + "]";
             JsonObject var29 = element instanceof JsonObject ? (JsonObject)element : null;
             if ((element instanceof JsonObject ? (JsonObject)element : null) == null) {
@@ -199,7 +199,7 @@ public final class VehicleReticleSpec {
          }
 
          JsonElement element = (JsonElement)item$iv$iv;
-         int $i$a$-mapIndexed-VehicleReticleSpec$parseAssignments$1 = 0;
+         int $i$a$_mapIndexed_VehicleReticleSpec$parseAssignments$1 = 0;
          String where = "Vehicles[" + var13 + "]";
          JsonObject var10000 = element instanceof JsonObject ? (JsonObject)element : null;
          if ((element instanceof JsonObject ? (JsonObject)element : null) == null) {
@@ -347,7 +347,7 @@ public final class VehicleReticleSpec {
       JsonElement var10000 = o.get(key);
       if (var10000 != null) {
          JsonElement var4 = var10000;
-         int $i$a$-takeIf-VehicleReticleSpec$primitive$1 = 0;
+         int $i$a$_takeIf_VehicleReticleSpec$primitive$1 = 0;
          var10000 = var4.isJsonPrimitive() ? var4 : null;
          if (var10000 != null) {
             return var10000;
@@ -363,7 +363,7 @@ public final class VehicleReticleSpec {
          throw new VehicleReticleFormatException(key + " is not a string");
       } else {
          String var4 = p.getAsString();
-         int $i$a$-takeIf-VehicleReticleSpec$string$1 = 0;
+         int $i$a$_takeIf_VehicleReticleSpec$string$1 = 0;
          Intrinsics.checkNotNull(var4);
          String var10000 = !StringsKt.isBlank(var4) ? var4 : null;
          if (var10000 == null) {
@@ -385,7 +385,7 @@ public final class VehicleReticleSpec {
 
    private final double positive(JsonObject o, String key, String where) {
       double var4 = this.number(o, key, where);
-      int $i$a$-also-VehicleReticleSpec$positive$1 = 0;
+      int $i$a$_also_VehicleReticleSpec$positive$1 = 0;
       if (var4 <= 0.0) {
          throw new VehicleReticleFormatException(where + ": " + key + " must be > 0");
       } else {
@@ -396,7 +396,7 @@ public final class VehicleReticleSpec {
    private final double finite(double v, String what) {
       Double var4 = v;
       double it = var4.doubleValue();
-      int $i$a$-takeIf-VehicleReticleSpec$finite$1 = 0;
+      int $i$a$_takeIf_VehicleReticleSpec$finite$1 = 0;
       Double var10000 = !Double.isInfinite(it) && !Double.isNaN(it) ? var4 : null;
       if (var10000 != null) {
          return var10000;
@@ -433,7 +433,7 @@ public final class VehicleReticleSpec {
 
       for (Object item$iv$iv : $this$map$iv) {
          JsonElement it = (JsonElement)item$iv$iv;
-         int $i$a$-map-VehicleReticleSpec$numbers$values$1 = 0;
+         int $i$a$_map_VehicleReticleSpec$numbers$values$1 = 0;
          if (!it.isJsonPrimitive() || !it.getAsJsonPrimitive().isNumber()) {
             throw new VehicleReticleFormatException(where + ": " + key + " holds a non-number");
          }
@@ -500,7 +500,7 @@ public final class VehicleReticleSpec {
          }
 
          JsonElement element = (JsonElement)item$iv$iv;
-         int $i$a$-mapIndexed-VehicleReticleSpec$marks$1 = 0;
+         int $i$a$_mapIndexed_VehicleReticleSpec$marks$1 = 0;
          String at = where + "[" + var12 + "]";
          JsonObject var10000 = element instanceof JsonObject ? (JsonObject)element : null;
          if ((element instanceof JsonObject ? (JsonObject)element : null) == null) {

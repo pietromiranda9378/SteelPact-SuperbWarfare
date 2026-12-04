@@ -43,7 +43,7 @@ public final class AircraftWheelGeometry {
       Intrinsics.checkNotNullParameter(point, "point");
       Intrinsics.checkNotNullParameter(orientation, "orientation");
       OBBInfo var3 = new OBBInfo();
-      int $i$a$-apply-AircraftWheelGeometry$pointInfo$1 = 0;
+      int $i$a$_apply_AircraftWheelGeometry$pointInfo$1 = 0;
       var3.setSize(Vec3.ZERO);
       var3.setLandingGear(true);
       var3.getOBB().center.set(point.x, point.y, point.z);
@@ -72,7 +72,7 @@ public final class AircraftWheelGeometry {
 
       for (Object item$iv$iv : $this$map$iv) {
          AircraftWheelContact wheel = (AircraftWheelContact)item$iv$iv;
-         int $i$a$-map-AircraftWheelGeometry$sample$1 = 0;
+         int $i$a$_map_AircraftWheelGeometry$sample$1 = 0;
          AircraftTerrainBox bounds = wheel.getBounds();
          AircraftWheelGeometry.Wheel var10000;
          if (bounds == null) {
@@ -88,7 +88,7 @@ public final class AircraftWheelGeometry {
 
             while ($i$f$reduce.hasNext()) {
                int item$iv$ivx = ((IntIterator)$i$f$reduce).nextInt();
-               int $i$a$-map-AircraftWheelGeometry$sample$1$corners$1 = 0;
+               int $i$a$_map_AircraftWheelGeometry$sample$1$corners$1 = 0;
                destination$iv$ivx.add(
                   new Vec3(
                      (item$iv$ivx & 1) == 0 ? bounds.getMinimum().x : bounds.getMaximum().x,
@@ -105,12 +105,12 @@ public final class AircraftWheelGeometry {
             }
 
             Vec3 it = (Vec3)var35.next();
-            int $i$a$-minOf-AircraftWheelGeometry$sample$1$lowest$1 = 0;
+            int $i$a$_minOf_AircraftWheelGeometry$sample$1$lowest$1 = 0;
             double var25 = INSTANCE.transform(frame, it).y;
 
             while (var35.hasNext()) {
                Vec3 itx = (Vec3)var35.next();
-               int $i$a$-minOf-AircraftWheelGeometry$sample$1$lowest$1x = 0;
+               int $i$a$_minOf_AircraftWheelGeometry$sample$1$lowest$1x = 0;
                double var28 = INSTANCE.transform(frame, itx).y;
                var25 = Math.min(var25, var28);
             }
@@ -123,7 +123,7 @@ public final class AircraftWheelGeometry {
 
             for (Object element$iv$iv : $this$filter$iv) {
                Vec3 itx = (Vec3)element$iv$iv;
-               int $i$a$-filter-AircraftWheelGeometry$sample$1$supports$1 = 0;
+               int $i$a$_filter_AircraftWheelGeometry$sample$1$supports$1 = 0;
                if (INSTANCE.transform(frame, itx).y <= lowest + 1.0E-8) {
                   destination$iv$ivxx.add(element$iv$iv);
                }
@@ -142,7 +142,7 @@ public final class AircraftWheelGeometry {
             while (iterator$iv.hasNext()) {
                Vec3 var48 = (Vec3)iterator$iv.next();
                Vec3 p0 = (Vec3)accumulator$iv;
-               int $i$a$-reduce-AircraftWheelGeometry$sample$1$local$1 = 0;
+               int $i$a$_reduce_AircraftWheelGeometry$sample$1$local$1 = 0;
                accumulator$iv = p0.add(var48);
             }
 
@@ -173,7 +173,7 @@ public final class AircraftWheelGeometry {
 
       for (Object item$iv$iv : $this$map$iv) {
          AircraftWheelGeometry.Wheel it = (AircraftWheelGeometry.Wheel)item$iv$iv;
-         int $i$a$-map-AircraftWheelGeometry$envelope$boxes$1 = 0;
+         int $i$a$_map_AircraftWheelGeometry$envelope$boxes$1 = 0;
          destination$iv$iv.add(new FixedWingContactSweep.Body(it.terrainInfo().getOBB()).getBounds());
       }
 
@@ -188,7 +188,7 @@ public final class AircraftWheelGeometry {
 
          while (center.hasNext()) {
             AABB itx = (AABB)center.next();
-            int $i$a$-minOf-AircraftWheelGeometry$envelope$min$1 = 0;
+            int $i$a$_minOf_AircraftWheelGeometry$envelope$min$1 = 0;
             double var12 = itx.minX;
             var56 = Math.min(var56, var12);
          }
@@ -204,7 +204,7 @@ public final class AircraftWheelGeometry {
 
             while (center.hasNext()) {
                AABB itx = (AABB)center.next();
-               int $i$a$-minOf-AircraftWheelGeometry$envelope$min$2 = 0;
+               int $i$a$_minOf_AircraftWheelGeometry$envelope$min$2 = 0;
                double var74 = itx.minY;
                var56 = Math.min(var56, var74);
             }
@@ -220,7 +220,7 @@ public final class AircraftWheelGeometry {
 
                while (center.hasNext()) {
                   AABB itx = (AABB)center.next();
-                  int $i$a$-minOf-AircraftWheelGeometry$envelope$min$3 = 0;
+                  int $i$a$_minOf_AircraftWheelGeometry$envelope$min$3 = 0;
                   double var75 = itx.minZ;
                   var56 = Math.min(var56, var75);
                }
@@ -231,12 +231,12 @@ public final class AircraftWheelGeometry {
                   throw new NoSuchElementException();
                } else {
                   AABB itx = (AABB)var46.next();
-                  int $i$a$-maxOf-AircraftWheelGeometry$envelope$max$1 = 0;
+                  int $i$a$_maxOf_AircraftWheelGeometry$envelope$max$1 = 0;
                   double var62 = itx.maxX;
 
                   while (var46.hasNext()) {
                      AABB itxx = (AABB)var46.next();
-                     int $i$a$-maxOf-AircraftWheelGeometry$envelope$max$1x = 0;
+                     int $i$a$_maxOf_AircraftWheelGeometry$envelope$max$1x = 0;
                      double var13 = itxx.maxX;
                      var62 = Math.max(var62, var13);
                   }
@@ -247,12 +247,12 @@ public final class AircraftWheelGeometry {
                      throw new NoSuchElementException();
                   } else {
                      AABB itxx = (AABB)var47.next();
-                     int $i$a$-maxOf-AircraftWheelGeometry$envelope$max$2 = 0;
+                     int $i$a$_maxOf_AircraftWheelGeometry$envelope$max$2 = 0;
                      var62 = itxx.maxY;
 
                      while (var47.hasNext()) {
                         AABB itxxx = (AABB)var47.next();
-                        int $i$a$-maxOf-AircraftWheelGeometry$envelope$max$2x = 0;
+                        int $i$a$_maxOf_AircraftWheelGeometry$envelope$max$2x = 0;
                         double var79 = itxxx.maxY;
                         var62 = Math.max(var62, var79);
                      }
@@ -263,12 +263,12 @@ public final class AircraftWheelGeometry {
                         throw new NoSuchElementException();
                      } else {
                         AABB itxxx = (AABB)var48.next();
-                        int $i$a$-maxOf-AircraftWheelGeometry$envelope$max$3 = 0;
+                        int $i$a$_maxOf_AircraftWheelGeometry$envelope$max$3 = 0;
                         var62 = itxxx.maxZ;
 
                         while (var48.hasNext()) {
                            AABB itxxxx = (AABB)var48.next();
-                           int $i$a$-maxOf-AircraftWheelGeometry$envelope$max$3x = 0;
+                           int $i$a$_maxOf_AircraftWheelGeometry$envelope$max$3x = 0;
                            double var80 = itxxxx.maxZ;
                            var62 = Math.max(var62, var80);
                         }
@@ -308,7 +308,7 @@ public final class AircraftWheelGeometry {
 
       for (Object element$iv$iv : $this$associateBy$iv) {
          AircraftWheelGeometry.Wheel element$iv$ivx = (AircraftWheelGeometry.Wheel)element$iv$iv;
-         int $i$a$-associateBy-AircraftWheelGeometry$addRotation$old$1 = 0;
+         int $i$a$_associateBy_AircraftWheelGeometry$addRotation$old$1 = 0;
          destination$iv$iv.put(element$iv$ivx.getId(), element$iv$iv);
       }
 
@@ -321,7 +321,7 @@ public final class AircraftWheelGeometry {
 
       for (Object element$iv$iv : $this$associateBy$ivx) {
          AircraftWheelGeometry.Wheel var38 = (AircraftWheelGeometry.Wheel)element$iv$iv;
-         int $i$a$-associateBy-AircraftWheelGeometry$addRotation$next$1 = 0;
+         int $i$a$_associateBy_AircraftWheelGeometry$addRotation$next$1 = 0;
          destination$iv$ivx.put(var38.getId(), element$iv$iv);
       }
 
@@ -334,11 +334,11 @@ public final class AircraftWheelGeometry {
 
       for (Object element$iv$iv$iv : $this$associateByTo$iv$iv$iv) {
          Entry var40 = (Entry)element$iv$iv$iv;
-         int $i$a$-associateByTo-MapsKt__MapsKt$mapValuesTo$1$iv$iv = 0;
+         int $i$a$_associateByTo_MapsKt__MapsKt$mapValuesTo$1$iv$iv = 0;
          Object var10001 = var40.getKey();
          Entry var18 = (Entry)element$iv$iv$iv;
          Object var23 = var10001;
-         int $i$a$-mapValues-AircraftWheelGeometry$addRotation$1 = 0;
+         int $i$a$_mapValues_AircraftWheelGeometry$addRotation$1 = 0;
          String id = (String)var18.getKey();
          Vec3 position = (Vec3)var18.getValue();
          Vec3 var24 = position.add(
@@ -368,13 +368,13 @@ public final class AircraftWheelGeometry {
 
       for (Object element$iv$iv : $this$groupBy$iv) {
          AircraftWheelSupportKernel.Contact it = (AircraftWheelSupportKernel.Contact)element$iv$iv;
-         int $i$a$-groupBy-AircraftWheelGeometry$closingSpeeds$1 = 0;
+         int $i$a$_groupBy_AircraftWheelGeometry$closingSpeeds$1 = 0;
          Object key$iv$iv = it.getWheel().getGroup();
          int $i$f$getOrPut = 0;
          Object value$iv$iv$iv = destination$iv$iv.get(key$iv$iv);
          Object var10000;
          if (value$iv$iv$iv == null) {
-            int $i$a$-getOrPut-CollectionsKt___CollectionsKt$groupByTo$list$1$iv$iv = 0;
+            int $i$a$_getOrPut_CollectionsKt___CollectionsKt$groupByTo$list$1$iv$iv = 0;
             Object answer$iv$iv$iv = new ArrayList();
             destination$iv$iv.put(key$iv$iv, answer$iv$iv$iv);
             var10000 = answer$iv$iv$iv;
@@ -394,11 +394,11 @@ public final class AircraftWheelGeometry {
 
       for (Object element$iv$iv$iv : $this$associateByTo$iv$iv$iv) {
          Entry var44 = (Entry)element$iv$iv$iv;
-         int $i$a$-associateByTo-MapsKt__MapsKt$mapValuesTo$1$iv$iv = 0;
+         int $i$a$_associateByTo_MapsKt__MapsKt$mapValuesTo$1$iv$iv = 0;
          Object var10001 = var44.getKey();
          Entry var46 = (Entry)element$iv$iv$iv;
          Object var34 = var10001;
-         int $i$a$-mapValues-AircraftWheelGeometry$closingSpeeds$2 = 0;
+         int $i$a$_mapValues_AircraftWheelGeometry$closingSpeeds$2 = 0;
          List rows = (List)var46.getValue();
          Iterator var20 = rows.iterator();
          if (!var20.hasNext()) {
@@ -406,7 +406,7 @@ public final class AircraftWheelGeometry {
          }
 
          AircraftWheelSupportKernel.Contact row = (AircraftWheelSupportKernel.Contact)var20.next();
-         int $i$a$-maxOf-AircraftWheelGeometry$closingSpeeds$2$1 = 0;
+         int $i$a$_maxOf_AircraftWheelGeometry$closingSpeeds$2$1 = 0;
          double var23 = 0.0;
          Vec3 var51 = (Vec3)previous.get(row.getWheel().getId());
          if (var51 == null) {
@@ -418,7 +418,7 @@ public final class AircraftWheelGeometry {
 
          while (var20.hasNext()) {
             AircraftWheelSupportKernel.Contact rowx = (AircraftWheelSupportKernel.Contact)var20.next();
-            int $i$a$-maxOf-AircraftWheelGeometry$closingSpeeds$2$1x = 0;
+            int $i$a$_maxOf_AircraftWheelGeometry$closingSpeeds$2$1x = 0;
             var25 = 0.0;
             var51 = (Vec3)previous.get(rowx.getWheel().getId());
             if (var51 == null) {
@@ -560,11 +560,11 @@ public final class AircraftWheelGeometry {
       @NotNull
       public final OBBInfo terrainInfo() {
          OBBInfo var1 = AircraftWheelGeometry.INSTANCE.pointInfo(this.center, this.orientation);
-         int $i$a$-apply-AircraftWheelGeometry$Wheel$terrainInfo$1 = 0;
+         int $i$a$_apply_AircraftWheelGeometry$Wheel$terrainInfo$1 = 0;
          AircraftTerrainBox var10000 = this.definition.getBounds();
          if (var10000 != null) {
             AircraftTerrainBox it = var10000;
-            int $i$a$-let-AircraftWheelGeometry$Wheel$terrainInfo$1$1 = 0;
+            int $i$a$_let_AircraftWheelGeometry$Wheel$terrainInfo$1$1 = 0;
             var1.setSize(it.getMaximum().subtract(it.getMinimum()).scale(0.5));
             var1.getOBB().extents().set(var1.getSize().x, var1.getSize().y, var1.getSize().z);
          }

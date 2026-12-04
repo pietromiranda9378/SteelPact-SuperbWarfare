@@ -156,7 +156,7 @@ public final class FarVehiclePublisher {
                      List selected = FarTerrainServer.INSTANCE.frame(player, updates);
                      Collection $this$forEachIndexed$iv = CollectionsKt.chunked(selected, 16);
                      if ($this$forEachIndexed$iv.isEmpty()) {
-                        int $i$a$-ifEmpty-FarVehiclePublisher$tick$parts$1 = 0;
+                        int $i$a$_ifEmpty_FarVehiclePublisher$tick$parts$1 = 0;
                         var10000 = CollectionsKt.listOf(CollectionsKt.emptyList());
                      } else {
                         var10000 = $this$forEachIndexed$iv;
@@ -194,7 +194,7 @@ public final class FarVehiclePublisher {
                         }
 
                         List part = (List)item$iv;
-                        int $i$a$-forEachIndexed-FarVehiclePublisher$tick$1 = 0;
+                        int $i$a$_forEachIndexed_FarVehiclePublisher$tick$1 = 0;
                         Player var38 = (Player)player;
                         String var10003 = session;
                         String var10004 = level.dimension().location().toString();
@@ -260,7 +260,7 @@ public final class FarVehiclePublisher {
 
                      Object element$iv = var6.next();
                      Entity it = (Entity)element$iv;
-                     int $i$a$-any-FarVehiclePublisher$isAlliedObserver$1 = 0;
+                     int $i$a$_any_FarVehiclePublisher$isAlliedObserver$1 = 0;
                      if (it == viewer || it.getTeam() == viewerTeam) {
                         var11 = true;
                         break;
@@ -302,7 +302,7 @@ public final class FarVehiclePublisher {
       ArrayList var4 = new ArrayList(var3);
 
       for (int var5 = 0; var5 < var3; var5++) {
-         int $i$a$-List-FarVehiclePublisher$redactNonAlly$1 = 0;
+         int $i$a$_List_FarVehiclePublisher$redactNonAlly$1 = 0;
          var4.add(0);
       }
 
@@ -371,7 +371,7 @@ public final class FarVehiclePublisher {
 
       for (Object element$iv$iv : $this$associateBy$iv) {
          VehicleEntity it = (VehicleEntity)element$iv$iv;
-         int $i$a$-associateBy-FarVehiclePublisher$tick$byId$2$1 = 0;
+         int $i$a$_associateBy_FarVehiclePublisher$tick$byId$2$1 = 0;
          destination$iv$iv.put(it.getUUID(), element$iv$iv);
       }
 
@@ -406,7 +406,7 @@ public final class FarVehiclePublisher {
          FarVehicleSnapshot var4;
          try {
             var4 = FarVehicleCopies.INSTANCE.capture(vehicle);
-            int $i$a$-takeIf-FarVehiclePublisher$tick$updates$5$1 = 0;
+            int $i$a$_takeIf_FarVehiclePublisher$tick$updates$5$1 = 0;
             var4 = var4.valid() ? var4 : null;
          } catch (RuntimeException var7) {
             if (sequence - lastCaptureWarning >= 1200L) {

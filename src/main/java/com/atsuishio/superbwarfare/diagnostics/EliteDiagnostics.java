@@ -86,7 +86,7 @@ public final class EliteDiagnostics {
    public static final UUID clientSessionId() {
       if (clientSink != null) {
          EliteDiagnosticSink var0 = clientSink;
-         int $i$a$-takeIf-EliteDiagnostics$clientSessionId$1 = 0;
+         int $i$a$_takeIf_EliteDiagnostics$clientSessionId$1 = 0;
          EliteDiagnosticSink var10000 = var0.getAccepting() ? var0 : null;
          if (var10000 != null) {
             return var10000.getSession();
@@ -113,7 +113,7 @@ public final class EliteDiagnostics {
       Intrinsics.checkNotNullParameter(server, "server");
       Intrinsics.checkNotNullParameter(entityIds, "entityIds");
       if (entityIds.isEmpty() || entityIds.size() > 256) {
-         int $i$a$-require-EliteDiagnostics$startForEntities$1 = 0;
+         int $i$a$_require_EliteDiagnostics$startForEntities$1 = 0;
          String var4 = "Expected 1 to 256 diagnostic entities";
          throw new IllegalArgumentException(var4.toString());
       } else {
@@ -128,7 +128,7 @@ public final class EliteDiagnostics {
          Set scope = serverEntityScope;
          if (!scope.contains(entityId)) {
             if (scope.size() >= 256) {
-               int $i$a$-require-EliteDiagnostics$includeServerEntity$1 = 0;
+               int $i$a$_require_EliteDiagnostics$includeServerEntity$1 = 0;
                String var3 = "Diagnostic entity selection is full";
                throw new IllegalArgumentException(var3.toString());
             } else {
@@ -159,7 +159,7 @@ public final class EliteDiagnostics {
 
          for (Object element$iv : $this$forEach$iv) {
             ServerPlayer it = (ServerPlayer)element$iv;
-            int $i$a$-forEach-EliteDiagnostics$startWithScope$1 = 0;
+            int $i$a$_forEach_EliteDiagnostics$startWithScope$1 = 0;
             Intrinsics.checkNotNull(it);
             MinecraftUtil.sendPacketTo((Player)it, new EliteDiagnosticsStateMessage(session, true));
          }
@@ -191,7 +191,7 @@ public final class EliteDiagnostics {
          UUID var10003;
          label37: {
             ServerPlayer it = (ServerPlayer)element$iv;
-            int $i$a$-forEach-EliteDiagnostics$stop$1 = 0;
+            int $i$a$_forEach_EliteDiagnostics$stop$1 = 0;
             Intrinsics.checkNotNull(it);
             var16 = (Player)it;
             var10001 = new EliteDiagnosticsStateMessage;
@@ -214,7 +214,7 @@ public final class EliteDiagnostics {
             long var19;
             String var20;
             label27: {
-               int $i$a$-let-EliteDiagnostics$stop$2 = 0;
+               int $i$a$_let_EliteDiagnostics$stop$2 = 0;
                var17 = previous.getPath();
                var19 = previous.getDropped().get();
                var20 = previous.getFailure();
@@ -222,7 +222,7 @@ public final class EliteDiagnostics {
                   String var14 = var20;
                   long var15 = var19;
                   Path var10 = var17;
-                  int $i$a$-let-EliteDiagnostics$stop$2$1 = 0;
+                  int $i$a$_let_EliteDiagnostics$stop$2$1 = 0;
                   String var12 = "; error=" + var14;
                   var17 = var10;
                   var19 = var15;
@@ -257,7 +257,7 @@ public final class EliteDiagnostics {
          Path var10002;
          label20: {
             EliteDiagnosticSink it = serverSink;
-            int $i$a$-let-EliteDiagnostics$status$1 = 0;
+            int $i$a$_let_EliteDiagnostics$status$1 = 0;
             var10000 = it.getAccepting() ? "enabled" : "stopped";
             var10001 = it.getDropped().get();
             var10002 = it.getPath();
@@ -267,7 +267,7 @@ public final class EliteDiagnostics {
                Path var4 = var10002;
                long var5 = var10001;
                String var7 = var10000;
-               int $i$a$-let-EliteDiagnostics$status$1$1 = 0;
+               int $i$a$_let_EliteDiagnostics$status$1$1 = 0;
                String var9 = "; error=" + failure;
                var10000 = var7;
                var10001 = var5;
@@ -325,7 +325,7 @@ public final class EliteDiagnostics {
 
       for (Object element$iv$iv : $this$filter$iv) {
          IModInfo it = (IModInfo)element$iv$iv;
-         int $i$a$-filter-EliteDiagnostics$open$versions$1 = 0;
+         int $i$a$_filter_EliteDiagnostics$open$versions$1 = 0;
          String[] item$iv$iv = new String[]{"superbwarfare", "berts_vehicle_pack", "ballistics", "tacz", "clowder_modern"};
          if (SetsKt.setOf(item$iv$iv).contains(it.getModId())) {
             destination$iv$iv.add(element$iv$iv);
@@ -340,7 +340,7 @@ public final class EliteDiagnostics {
 
       for (Object element$iv$ivx : $this$filter$iv) {
          IModInfo it = (IModInfo)element$iv$ivx;
-         int $i$a$-associate-EliteDiagnostics$open$versions$2 = 0;
+         int $i$a$_associate_EliteDiagnostics$open$versions$2 = 0;
          Pair var57 = TuplesKt.to(it.getModId(), it.getVersion().toString());
          destination$iv$ivx.put(var57.getFirst(), var57.getSecond());
       }
@@ -356,7 +356,7 @@ public final class EliteDiagnostics {
          Map var62 = result$iv;
          String var54 = (String)element$iv$ivx;
          Map var17 = var62;
-         int $i$a$-associateWith-EliteDiagnostics$open$artifacts$1 = 0;
+         int $i$a$_associateWith_EliteDiagnostics$open$artifacts$1 = 0;
          String var19 = ModList.get().getModFileById(var54).getFile().getFilePath().toString();
          var17.put(element$iv$ivx, var19);
       }
@@ -409,7 +409,7 @@ public final class EliteDiagnostics {
 
          for (Object item$iv$iv : var43) {
             UUID var60 = (UUID)item$iv$iv;
-            int $i$a$-map-EliteDiagnostics$open$1 = 0;
+            int $i$a$_map_EliteDiagnostics$open$1 = 0;
             destination$iv$ivxx.add(var60.toString());
          }
 
@@ -489,7 +489,7 @@ public final class EliteDiagnostics {
          Intrinsics.checkNotNullParameter(fields, "fields");
          if (serverSink != null) {
             EliteDiagnosticSink var5 = serverSink;
-            int $i$a$-takeIf-EliteDiagnostics$recordProcess$sink$1 = 0;
+            int $i$a$_takeIf_EliteDiagnostics$recordProcess$sink$1 = 0;
             var10000 = var5.getAccepting() ? var5 : null;
             if (var10000 != null) {
                break label36;
@@ -498,7 +498,7 @@ public final class EliteDiagnostics {
 
          if (clientSink != null) {
             EliteDiagnosticSink var10 = clientSink;
-            int $i$a$-takeIf-EliteDiagnostics$recordProcess$sink$2 = 0;
+            int $i$a$_takeIf_EliteDiagnostics$recordProcess$sink$2 = 0;
             var10000 = var10.getAccepting() ? var10 : null;
          } else {
             var10000 = null;
@@ -565,7 +565,7 @@ public final class EliteDiagnostics {
          ServerPlayer player = var10000;
          if (serverSink != null) {
             EliteDiagnosticSink var5 = serverSink;
-            int $i$a$-takeIf-EliteDiagnostics$login$sink$1 = 0;
+            int $i$a$_takeIf_EliteDiagnostics$login$sink$1 = 0;
             EliteDiagnosticSink var8 = var5.getAccepting() ? var5 : null;
             if (var8 != null) {
                EliteDiagnosticSink sink = var8;

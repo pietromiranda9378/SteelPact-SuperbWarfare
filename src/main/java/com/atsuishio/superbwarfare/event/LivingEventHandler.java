@@ -527,7 +527,7 @@ public final class LivingEventHandler {
 
                      for (Object element$iv : $this$forEach$iv) {
                         PerkInstance it = (PerkInstance)element$iv;
-                        int $i$a$-forEach-LivingEventHandler$handleChangeSlot$1 = 0;
+                        int $i$a$_forEach_LivingEventHandler$handleChangeSlot$1 = 0;
                         it.perk().onChangeSlot(newData, it, (Entity)entity);
                      }
                   }
@@ -573,7 +573,7 @@ public final class LivingEventHandler {
 
       for (Object element$iv : $this$forEach$iv) {
          String it = (String)element$iv;
-         int $i$a$-forEach-LivingEventHandler$stopGunReloadSound$1 = 0;
+         int $i$a$_forEach_LivingEventHandler$stopGunReloadSound$1 = 0;
          ResourceLocation var10000 = ResourceLocation.tryParse(it);
          if (var10000 != null) {
             ResourceLocation location = var10000;
@@ -659,7 +659,7 @@ public final class LivingEventHandler {
 
                   for (Object element$iv : $this$forEach$iv) {
                      PerkInstance it = (PerkInstance)element$iv;
-                     int $i$a$-forEach-LivingEventHandler$handleGunPerksWhenHurt$1 = 0;
+                     int $i$a$_forEach_LivingEventHandler$handleGunPerksWhenHurt$1 = 0;
                      if (DamageTypeTool.isGunDamage(source)) {
                         Perk var21 = it.perk();
                         LivingEntity var10004 = event.getEntity();
@@ -720,7 +720,7 @@ public final class LivingEventHandler {
 
                   for (Object element$iv : $this$forEach$iv) {
                      PerkInstance it = (PerkInstance)element$iv;
-                     int $i$a$-forEach-LivingEventHandler$handleGunPerksWhenDeath$1 = 0;
+                     int $i$a$_forEach_LivingEventHandler$handleGunPerksWhenDeath$1 = 0;
                      Perk var19 = it.perk();
                      LivingEntity var10003 = event.getEntity();
                      Intrinsics.checkNotNullExpressionValue(var10003, "getEntity(...)");
@@ -780,7 +780,7 @@ public final class LivingEventHandler {
 
             for (Object var8 : stack) {
                Ammo it = (Ammo)var8;
-               int $i$a$-sumOfInt-LivingEventHandler$playerDropAmmoBox$drop$1 = 0;
+               int $i$a$_sumOfInt_LivingEventHandler$playerDropAmmoBox$drop$1 = 0;
                int var12 = it.get(cap);
                var6 += var12;
             }
@@ -827,7 +827,7 @@ public final class LivingEventHandler {
 
                      for (Object element$iv : $this$forEach$iv) {
                         ItemEntity it = (ItemEntity)element$iv;
-                        int $i$a$-forEach-LivingEventHandler$vehicleCollectDrops$1 = 0;
+                        int $i$a$_forEach_LivingEventHandler$vehicleCollectDrops$1 = 0;
                         ItemStack stack = it.getItem();
                         InventoryTool.insertItem(vehicle.getInventory().getItems(), stack);
                         if (stack.getCount() <= 0) {
@@ -924,7 +924,7 @@ public final class LivingEventHandler {
 
          for (Object item$iv$iv : $this$map$iv) {
             MobEffectInstance p0 = (MobEffectInstance)item$iv$iv;
-            int $i$a$-map-LivingEventHandler$stripScreenEffectsInVehicle$strip$1 = 0;
+            int $i$a$_map_LivingEventHandler$stripScreenEffectsInVehicle$strip$1 = 0;
             destination$iv$iv.add(p0.getEffect());
          }
 
@@ -935,7 +935,7 @@ public final class LivingEventHandler {
 
          for (Object element$iv$iv : $this$map$iv) {
             MobEffect p0 = (MobEffect)element$iv$iv;
-            int $i$a$-filter-LivingEventHandler$stripScreenEffectsInVehicle$strip$2 = 0;
+            int $i$a$_filter_LivingEventHandler$stripScreenEffectsInVehicle$strip$2 = 0;
             if (VehicleScreenEffects.isScreenEffect(p0)) {
                destination$iv$iv.add(element$iv$iv);
             }

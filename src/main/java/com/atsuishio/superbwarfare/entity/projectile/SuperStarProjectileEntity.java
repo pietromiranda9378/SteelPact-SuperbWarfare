@@ -106,7 +106,7 @@ public class SuperStarProjectileEntity extends FastThrowableProjectile {
          }
 
          PrismaticBoltEntity var9 = new PrismaticBoltEntity((Level)level);
-         int $i$a$-apply-SuperStarProjectileEntity$hitAndSlash$1 = 0;
+         int $i$a$_apply_SuperStarProjectileEntity$hitAndSlash$1 = 0;
          var9.setPos(((Vec3)hitVec).x, ((Vec3)hitVec).y, ((Vec3)hitVec).z);
          level.addFreshEntity(var9);
          RegistryAccess var10001 = level.registryAccess();
@@ -163,7 +163,7 @@ public class SuperStarProjectileEntity extends FastThrowableProjectile {
       byte soundType = 2;
 
       for (int var6 = 0; var6 < soundType; var6++) {
-         int $i$a$-repeat-SuperStarProjectileEntity$summonVectorParticle$1 = 0;
+         int $i$a$_repeat_SuperStarProjectileEntity$summonVectorParticle$1 = 0;
          Vec3 vec3 = this.randomVec(dir, 80.0);
          Object var10001 = ModParticleTypes.WHITE_STAR.get();
          Intrinsics.checkNotNullExpressionValue(var10001, "get(...)");
@@ -202,7 +202,7 @@ public class SuperStarProjectileEntity extends FastThrowableProjectile {
             byte var15 = 9;
 
             for (int var16 = 0; var16 < var15; var16++) {
-               int $i$a$-repeat-SuperStarProjectileEntity$onHitWater$1 = 0;
+               int $i$a$_repeat_SuperStarProjectileEntity$onHitWater$1 = 0;
                Vec3 vec3 = this.randomVec(dir, 40.0);
                ParticleTool.sendParticle(
                   serverLevel,

@@ -121,7 +121,7 @@ public final class ClientSyncedEntityHandler {
 
       for (Entry entry$iv : $this$filterKeys$iv.entrySet()) {
          ClientSyncedEntityHandler.SyncedKey it = (ClientSyncedEntityHandler.SyncedKey)entry$iv.getKey();
-         int $i$a$-filterKeys-ClientSyncedEntityHandler$getSyncedFriendlyEntities$1 = 0;
+         int $i$a$_filterKeys_ClientSyncedEntityHandler$getSyncedFriendlyEntities$1 = 0;
          if (Intrinsics.areEqual(it.getDim(), level.dimension().location()) && it.getFriendly()) {
             result$iv.put(entry$iv.getKey(), entry$iv.getValue());
          }
@@ -133,7 +133,7 @@ public final class ClientSyncedEntityHandler {
       int $i$f$mapTo = 0;
 
       for (Entry item$iv$iv : $this$filterKeys$iv.entrySet()) {
-         int $i$a$-map-ClientSyncedEntityHandler$getSyncedFriendlyEntities$2 = 0;
+         int $i$a$_map_ClientSyncedEntityHandler$getSyncedFriendlyEntities$2 = 0;
          destination$iv$iv.add(((ClientSyncedEntityHandler.ClientSyncedEntity)item$iv$iv.getValue()).getEntity());
       }
 
@@ -150,7 +150,7 @@ public final class ClientSyncedEntityHandler {
 
       for (Entry entry$iv : $this$filterKeys$iv.entrySet()) {
          ClientSyncedEntityHandler.SyncedKey it = (ClientSyncedEntityHandler.SyncedKey)entry$iv.getKey();
-         int $i$a$-filterKeys-ClientSyncedEntityHandler$getSyncedHostileEntities$1 = 0;
+         int $i$a$_filterKeys_ClientSyncedEntityHandler$getSyncedHostileEntities$1 = 0;
          if (Intrinsics.areEqual(it.getDim(), level.dimension().location()) && !it.getFriendly()) {
             result$iv.put(entry$iv.getKey(), entry$iv.getValue());
          }
@@ -162,7 +162,7 @@ public final class ClientSyncedEntityHandler {
       int $i$f$mapTo = 0;
 
       for (Entry item$iv$iv : $this$filterKeys$iv.entrySet()) {
-         int $i$a$-map-ClientSyncedEntityHandler$getSyncedHostileEntities$2 = 0;
+         int $i$a$_map_ClientSyncedEntityHandler$getSyncedHostileEntities$2 = 0;
          destination$iv$iv.add(((ClientSyncedEntityHandler.ClientSyncedEntity)item$iv$iv.getValue()).getEntity());
       }
 
@@ -179,7 +179,7 @@ public final class ClientSyncedEntityHandler {
 
       for (Entry entry$iv : $this$filterKeys$iv.entrySet()) {
          ClientSyncedEntityHandler.SyncedKey it = (ClientSyncedEntityHandler.SyncedKey)entry$iv.getKey();
-         int $i$a$-filterKeys-ClientSyncedEntityHandler$getSyncedEntities$1 = 0;
+         int $i$a$_filterKeys_ClientSyncedEntityHandler$getSyncedEntities$1 = 0;
          if (Intrinsics.areEqual(it.getDim(), level.dimension().location())) {
             result$iv.put(entry$iv.getKey(), entry$iv.getValue());
          }
@@ -191,7 +191,7 @@ public final class ClientSyncedEntityHandler {
       int $i$f$mapTo = 0;
 
       for (Entry item$iv$iv : $this$filterKeys$iv.entrySet()) {
-         int $i$a$-map-ClientSyncedEntityHandler$getSyncedEntities$2 = 0;
+         int $i$a$_map_ClientSyncedEntityHandler$getSyncedEntities$2 = 0;
          destination$iv$iv.add(((ClientSyncedEntityHandler.ClientSyncedEntity)item$iv$iv.getValue()).getEntity());
       }
 
@@ -208,7 +208,7 @@ public final class ClientSyncedEntityHandler {
 
       for (Entry entry$iv : $this$filterKeys$iv.entrySet()) {
          ClientSyncedEntityHandler.SyncedPlayerKey it = (ClientSyncedEntityHandler.SyncedPlayerKey)entry$iv.getKey();
-         int $i$a$-filterKeys-ClientSyncedEntityHandler$getSyncedPlayerInfo$1 = 0;
+         int $i$a$_filterKeys_ClientSyncedEntityHandler$getSyncedPlayerInfo$1 = 0;
          if (Intrinsics.areEqual(it.getDim(), level.dimension().location())) {
             result$iv.put(entry$iv.getKey(), entry$iv.getValue());
          }
@@ -220,7 +220,7 @@ public final class ClientSyncedEntityHandler {
       int $i$f$mapTo = 0;
 
       for (Entry item$iv$iv : $this$filterKeys$iv.entrySet()) {
-         int $i$a$-map-ClientSyncedEntityHandler$getSyncedPlayerInfo$2 = 0;
+         int $i$a$_map_ClientSyncedEntityHandler$getSyncedPlayerInfo$2 = 0;
          destination$iv$iv.add((ClientSyncedEntityHandler.ClientSyncedPlayer)item$iv$iv.getValue());
       }
 

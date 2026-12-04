@@ -48,14 +48,14 @@ public final class AircraftStoreWeapons {
       AircraftStoreWeapons $this$withReleaseRate_u24lambda_u241;
       try {
          $this$withReleaseRate_u24lambda_u241 = var3;
-         int $i$a$-runCatching-AircraftStoreWeapons$withReleaseRate$1 = 0;
+         int $i$a$_runCatching_AircraftStoreWeapons$withReleaseRate$1 = 0;
          Json json = DataLoader.INSTANCE.getJSON();
          Object var7 = json.decodeFromJsonElement(
             (DeserializationStrategy)DefaultGunData.Companion.serializer(),
             json.encodeToJsonElement((SerializationStrategy)DefaultGunData.Companion.serializer(), profile)
          );
          DefaultGunData $this$withReleaseRate_u24lambda_u241_u24lambda_u240 = (DefaultGunData)var7;
-         int $i$a$-apply-AircraftStoreWeapons$withReleaseRate$1$1 = 0;
+         int $i$a$_apply_AircraftStoreWeapons$withReleaseRate$1$1 = 0;
          $this$withReleaseRate_u24lambda_u241_u24lambda_u240.setRpm(600);
          $this$withReleaseRate_u24lambda_u241_u24lambda_u240.setMagazine(Math.max(1, capacity));
          $this$withReleaseRate_u24lambda_u241_u24lambda_u240.setEmptyReloadTime(0);
@@ -69,7 +69,7 @@ public final class AircraftStoreWeapons {
       if (Result.exceptionOrNull-impl($this$withReleaseRate_u24lambda_u241) == null) {
          var10000 = $this$withReleaseRate_u24lambda_u241;
       } else {
-         int $i$a$-getOrElse-AircraftStoreWeapons$withReleaseRate$2 = 0;
+         int $i$a$_getOrElse_AircraftStoreWeapons$withReleaseRate$2 = 0;
          var10000 = profile;
       }
 
@@ -79,7 +79,7 @@ public final class AircraftStoreWeapons {
    @Nullable
    public final String mountId(@NotNull String weapon) {
       Intrinsics.checkNotNullParameter(weapon, "weapon");
-      int $i$a$-takeIf-AircraftStoreWeapons$mountId$1 = 0;
+      int $i$a$_takeIf_AircraftStoreWeapons$mountId$1 = 0;
       String var10000 = StringsKt.startsWith$default(weapon, "AircraftStore:", false, 2, null) ? weapon : null;
       return var10000 != null ? StringsKt.removePrefix(var10000, "AircraftStore:") : null;
    }
@@ -148,7 +148,7 @@ public final class AircraftStoreWeapons {
 
             for (Object item$iv$iv : $this$map$iv) {
                JsonObject it = (JsonObject)item$iv$iv;
-               int $i$a$-map-AircraftStoreWeapons$ids$stores$1 = 0;
+               int $i$a$_map_AircraftStoreWeapons$ids$stores$1 = 0;
                destination$iv$iv.add("AircraftStore:" + it.get("Id").getAsString());
             }
 
@@ -208,7 +208,7 @@ public final class AircraftStoreWeapons {
 
                   for (Object it : entries) {
                      String var11 = (String)it;
-                     int $i$a$-sumOfInt-AircraftStoreWeapons$data$capacity$1 = 0;
+                     int $i$a$_sumOfInt_AircraftStoreWeapons$data$capacity$1 = 0;
                      AircraftArmamentManager var41 = AircraftArmamentManager.INSTANCE;
                      String var10002 = INSTANCE.mountId(var11);
                      int var42;
@@ -227,7 +227,7 @@ public final class AircraftStoreWeapons {
                   int $i$f$getOrPut = 0;
                   Object value$iv = $this$getOrPut$iv.get(vehicle);
                   if (value$iv == null) {
-                     int $i$a$-getOrPut-AircraftStoreWeapons$data$entries$1 = 0;
+                     int $i$a$_getOrPut_AircraftStoreWeapons$data$entries$1 = 0;
                      Object answer$iv = new LinkedHashMap();
                      $this$getOrPut$iv.put(vehicle, answer$iv);
                      var10000 = (String)answer$iv;
@@ -252,7 +252,7 @@ public final class AircraftStoreWeapons {
                         var47 = this.withReleaseRate((DefaultGunData)value$iv, cached);
                      } else {
                         value$iv = new DefaultGunData();
-                        int $i$a$-apply-AircraftStoreWeapons$data$profile$1 = 0;
+                        int $i$a$_apply_AircraftStoreWeapons$data$profile$1 = 0;
                         ((DefaultGunData)value$iv).setName(store.get("Name").getAsString());
                         ((DefaultGunData)value$iv).setMagazine(cached);
                         ((DefaultGunData)value$iv).setRpm(600);
@@ -269,14 +269,14 @@ public final class AircraftStoreWeapons {
                   }
 
                   GunData var29 = cachedx.getData();
-                  int $i$a$-also-AircraftStoreWeapons$data$2 = 0;
+                  int $i$a$_also_AircraftStoreWeapons$data$2 = 0;
                   var29.vehicleWeaponIdentity = weapon;
                   Iterable var37 = members;
                   int var38 = 0;
 
                   for (Object var15 : var37) {
                      String it = (String)var15;
-                     int $i$a$-sumOfInt-AircraftStoreWeapons$data$2$remaining$1 = 0;
+                     int $i$a$_sumOfInt_AircraftStoreWeapons$data$2$remaining$1 = 0;
                      AircraftArmamentManager var48 = AircraftArmamentManager.INSTANCE;
                      String var50 = INSTANCE.mountId(it);
                      int var49;

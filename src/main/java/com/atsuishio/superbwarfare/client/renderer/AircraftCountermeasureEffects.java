@@ -93,7 +93,7 @@ public final class AircraftCountermeasureEffects {
             float flameDiameter = 0.85F + 0.55F * brightness;
 
             for (int smokeSize = 0; smokeSize < samples; smokeSize++) {
-               int $i$a$-repeat-AircraftCountermeasureEffects$flareTrail$1 = 0;
+               int $i$a$_repeat_AircraftCountermeasureEffects$flareTrail$1 = 0;
                double t = (double)smokeSize / samples;
                AircraftCombatParticles var10000 = AircraftCombatParticles.INSTANCE;
                Vec3 var10001 = previous.lerp(point, t);
@@ -320,7 +320,7 @@ public final class AircraftCountermeasureEffects {
             byte var25 = 3;
 
             for (int var17 = 0; var17 < var25; var17++) {
-               int $i$a$-repeat-AircraftCountermeasureEffects$spawnChaffBurst$1 = 0;
+               int $i$a$_repeat_AircraftCountermeasureEffects$spawnChaffBurst$1 = 0;
                double spread = 0.65 + var17 * 0.55;
                Vec3 puffPos = new Vec3(point.x + worldDir.x * spread, point.y + worldDir.y * spread, point.z + worldDir.z * spread);
                Vec3 puffMotion = drift.scale(0.55 + var17 * 0.15);

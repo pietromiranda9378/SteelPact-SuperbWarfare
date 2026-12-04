@@ -48,7 +48,7 @@ public final class PhysicalBoundsIndex<T> {
                Set var10000 = (Set)this.sections.get(cell);
                if (var10000 == null) {
                   HashSet var11 = new HashSet();
-                  int $i$a$-also-PhysicalBoundsIndex$update$1 = 0;
+                  int $i$a$_also_PhysicalBoundsIndex$update$1 = 0;
                   this.sections.put(cell, var11);
                   var10000 = var11;
                }
@@ -74,7 +74,7 @@ public final class PhysicalBoundsIndex<T> {
                Set var10 = (Set)this.sections.get(cell);
                if (var10 != null) {
                   Set occupants = var10;
-                  int $i$a$-let-PhysicalBoundsIndex$remove$1 = 0;
+                  int $i$a$_let_PhysicalBoundsIndex$remove$1 = 0;
                   occupants.remove(entry);
                   if (occupants.isEmpty()) {
                      this.sections.remove(cell);
@@ -126,7 +126,7 @@ public final class PhysicalBoundsIndex<T> {
                               Set var29 = (Set)this.sections.get(SectionPos.asLong(x, y, z));
                               if (var29 != null) {
                                  Set cell = var29;
-                                 int $i$a$-let-PhysicalBoundsIndex$query$1 = 0;
+                                 int $i$a$_let_PhysicalBoundsIndex$query$1 = 0;
 
                                  for (PhysicalBoundsIndex.Entry entry : cell) {
                                     query$offer(bounds, seen, out, entry);
@@ -187,7 +187,7 @@ public final class PhysicalBoundsIndex<T> {
          } else {
             Set var16 = SetsKt.createSetBuilder();
             Set $this$cells_u24lambda_u245 = var16;
-            int $i$a$-buildSet-PhysicalBoundsIndex$cells$1 = 0;
+            int $i$a$_buildSet_PhysicalBoundsIndex$cells$1 = 0;
             int x = minX;
             if (minX <= maxX) {
                while (true) {
@@ -239,7 +239,7 @@ public final class PhysicalBoundsIndex<T> {
             var10000 = (HashSet)seen.element;
             if ((HashSet)seen.element == null) {
                HashSet var6 = new HashSet();
-               int $i$a$-also-PhysicalBoundsIndex$query$offer$unique$1 = 0;
+               int $i$a$_also_PhysicalBoundsIndex$query$offer$unique$1 = 0;
                seen.element = var6;
                var10000 = var6;
             }
@@ -249,7 +249,7 @@ public final class PhysicalBoundsIndex<T> {
                var10000 = (ArrayList)out.element;
                if ((ArrayList)out.element == null) {
                   ArrayList var9 = new ArrayList();
-                  int $i$a$-also-PhysicalBoundsIndex$query$offer$1 = 0;
+                  int $i$a$_also_PhysicalBoundsIndex$query$offer$1 = 0;
                   out.element = var9;
                   var10000 = var9;
                }

@@ -89,7 +89,7 @@ public final class GaugePainter {
       DisplayDraw this_$iv = DisplayDraw.INSTANCE;
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
-      int $i$a$-shapes-GaugePainter$paint$1 = 0;
+      int $i$a$_shapes_GaugePainter$paint$1 = 0;
       DisplayDraw.Shapes.disc$default(s$iv, 128.0F, 128.0F, 128.0F, 0.0F, -16448251, 0, 32, null);
       DisplayDraw.Shapes.disc$default(s$iv, 128.0F, 128.0F, 120.0F, 0.0F, INSTANCE.getFACE(), 0, 32, null);
       if (INSTANCE.getRu()) {
@@ -304,7 +304,7 @@ public final class GaugePainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$dial_u24lambda_u241 = s$iv;
-      int $i$a$-shapes-GaugePainter$dial$1 = 0;
+      int $i$a$_shapes_GaugePainter$dial$1 = 0;
       if (greenFrom != null) {
          dial$lambda$1$arc(hi, lo, s$iv, greenFrom, greenTo != null ? greenTo : hi, -12601008);
       }
@@ -412,7 +412,7 @@ public final class GaugePainter {
       DisplayDraw this_$iv = DisplayDraw.INSTANCE;
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
-      int $i$a$-shapes-GaugePainter$needle$1 = 0;
+      int $i$a$_shapes_GaugePainter$needle$1 = 0;
       float w = width / 2;
       float tipX = 128.0F + sx * length;
       float tipY = 128.0F + sy * length;
@@ -453,7 +453,7 @@ public final class GaugePainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$altimeter_u24lambda_u243 = s$iv;
-      int $i$a$-shapes-GaugePainter$altimeter$1 = 0;
+      int $i$a$_shapes_GaugePainter$altimeter$1 = 0;
 
       for (int k = 0; k < 50; k++) {
          $this$altimeter_u24lambda_u243.tick(128.0F, 128.0F, k * 7.2, k % 5 == 0 ? 96.0F : 108.0F, 118.0F, k % 5 == 0 ? 5.0F : 2.5F, INSTANCE.getMARK());
@@ -509,7 +509,7 @@ public final class GaugePainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$attitude_u24lambda_u244 = s$iv;
-      int $i$a$-shapes-GaugePainter$attitude$1 = 0;
+      int $i$a$_shapes_GaugePainter$attitude$1 = 0;
       DisplayDraw.Shapes.disc$default(s$iv, 128.0F, 128.0F, 120.0F, inner, -14803426, 0, 32, null);
       float[] sky = attitude$clip(ny, nxx, cr, pitchPx, true);
       if (sky.length >= 6) {
@@ -576,7 +576,7 @@ public final class GaugePainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$heading_u24lambda_u245 = s$iv;
-      int $i$a$-shapes-GaugePainter$heading$1 = 0;
+      int $i$a$_shapes_GaugePainter$heading$1 = 0;
 
       for (int d = 0; d < 360; d += 5) {
          boolean major = d % 10 == 0;
@@ -637,7 +637,7 @@ public final class GaugePainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$fuel_u24lambda_u246 = s$iv;
-      int $i$a$-shapes-GaugePainter$fuel$1 = 0;
+      int $i$a$_shapes_GaugePainter$fuel$1 = 0;
 
       for (int k = 0; k < 17; k++) {
          $this$fuel_u24lambda_u246.tick(
@@ -675,7 +675,7 @@ public final class GaugePainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$clock_u24lambda_u247 = s$iv;
-      int $i$a$-shapes-GaugePainter$clock$1 = 0;
+      int $i$a$_shapes_GaugePainter$clock$1 = 0;
 
       for (int k = 0; k < 60; k++) {
          $this$clock_u24lambda_u247.tick(128.0F, 128.0F, k * 6.0, k % 5 == 0 ? 100.0F : 110.0F, 118.0F, k % 5 == 0 ? 5.0F : 2.0F, INSTANCE.getMARK());
@@ -703,7 +703,7 @@ public final class GaugePainter {
          DisplayDraw this_$ivx = DisplayDraw.INSTANCE;
          int $i$f$shapesx = 0;
          DisplayDraw.Shapes s$ivx = new DisplayDraw.Shapes(g);
-         int $i$a$-shapes-GaugePainter$clock$2 = 0;
+         int $i$a$_shapes_GaugePainter$clock$2 = 0;
          s$ivx.line(
             128.0F - (float)Math.sin(a) * 20,
             128.0F + (float)Math.cos(a) * 20,
@@ -730,11 +730,11 @@ public final class GaugePainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$radarAlt_u24lambda_u249 = s$iv;
-      int $i$a$-shapes-GaugePainter$radarAlt$1 = 0;
-      int $i$a$-let-GaugePainter$radarAlt$h$1 = 0;
+      int $i$a$_shapes_GaugePainter$radarAlt$1 = 0;
+      int $i$a$_let_GaugePainter$radarAlt$h$1 = 0;
 
-      for (int var10 = h.length; $i$a$-let-GaugePainter$radarAlt$h$1 < var10; $i$a$-let-GaugePainter$radarAlt$h$1++) {
-         double m = marks[$i$a$-let-GaugePainter$radarAlt$h$1];
+      for (int var10 = h.length; $i$a$_let_GaugePainter$radarAlt$h$1 < var10; $i$a$_let_GaugePainter$radarAlt$h$1++) {
+         double m = marks[$i$a$_let_GaugePainter$radarAlt$h$1];
          boolean major = m % 20.0 == 0.0 && m <= 100.0 || m % 200.0 == 0.0;
          $this$radarAlt_u24lambda_u249.tick(128.0F, 128.0F, INSTANCE.raltAngle(m), 120.0F - (major ? 26 : 13), 118.0F, major ? 5.0F : 2.5F, INSTANCE.getMARK());
       }
@@ -784,7 +784,7 @@ public final class GaugePainter {
       Double var10000 = s.getRadarAltitude();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         $i$a$-let-GaugePainter$radarAlt$h$1 = 0;
+         $i$a$_let_GaugePainter$radarAlt$h$1 = 0;
          var10000 = INSTANCE.getRu() ? it : it * 3.28084 / 5;
       } else {
          var10000 = null;
@@ -803,7 +803,7 @@ public final class GaugePainter {
          DisplayDraw this_$ivx = DisplayDraw.INSTANCE;
          int $i$f$shapesx = 0;
          $this$radarAlt_u24lambda_u249 = new DisplayDraw.Shapes(g);
-         $i$a$-let-GaugePainter$radarAlt$h$1 = 0;
+         $i$a$_let_GaugePainter$radarAlt$h$1 = 0;
          float[] var39 = new float[]{102.0F, 156.0F, 154.0F, 156.0F, 154.0F, 180.0F, 102.0F, 180.0F};
          $this$radarAlt_u24lambda_u249.poly(var39, -2083798);
          $this$radarAlt_u24lambda_u249.draw();
@@ -823,7 +823,7 @@ public final class GaugePainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$turnSlip_u24lambda_u2412 = s$iv;
-      int $i$a$-shapes-GaugePainter$turnSlip$1 = 0;
+      int $i$a$_shapes_GaugePainter$turnSlip$1 = 0;
       int[] bx = new int[]{-25, 0, 25};
       int[] cy = bx;
       int var16 = 0;
@@ -868,7 +868,7 @@ public final class GaugePainter {
          DisplayDraw this_$iv = DisplayDraw.INSTANCE;
          int $i$f$shapes = 0;
          s$iv = new DisplayDraw.Shapes(g);
-         int $i$a$-shapes-GaugePainter$ammo$1 = 0;
+         int $i$a$_shapes_GaugePainter$ammo$1 = 0;
          float[] low = new float[]{54.0F, 94.0F, 202.0F, 94.0F, 202.0F, 162.0F, 54.0F, 162.0F};
          s$iv.poly(low, -12961222);
          low = new float[]{58.0F, 98.0F, 198.0F, 98.0F, 198.0F, 158.0F, 58.0F, 158.0F};
@@ -925,7 +925,7 @@ public final class GaugePainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$airspeed_u24lambda_u2414 = s$iv;
-      int $i$a$-shapes-GaugePainter$airspeed$1 = 0;
+      int $i$a$_shapes_GaugePainter$airspeed$1 = 0;
 
       for (double v = 0.0; v <= top + 1.0E-6; v += minor) {
          boolean isMajor = v % major == 0.0;
@@ -966,7 +966,7 @@ public final class GaugePainter {
          int $i$f$shapesx = 0;
          DisplayDraw.Shapes s$ivx = new DisplayDraw.Shapes(g);
          DisplayDraw.Shapes $this$airspeed_u24lambda_u2415 = s$ivx;
-         int $i$a$-shapes-GaugePainter$airspeed$2 = 0;
+         int $i$a$_shapes_GaugePainter$airspeed$2 = 0;
 
          for (int k = 0; k < 6; k++) {
             double t0 = Math.toRadians(a);
@@ -995,7 +995,7 @@ public final class GaugePainter {
       DisplayDraw this_$iv = DisplayDraw.INSTANCE;
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
-      int $i$a$-shapes-GaugePainter$drum$1 = 0;
+      int $i$a$_shapes_GaugePainter$drum$1 = 0;
       float[] var11 = new float[]{
          128.0F - w / 2 - 3, y - h / 2 - 3, 128.0F + w / 2 + 3, y - h / 2 - 3, 128.0F + w / 2 + 3, y + h / 2 + 3, 128.0F - w / 2 - 3, y + h / 2 + 3
       };
@@ -1046,7 +1046,7 @@ public final class GaugePainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$vvi_u24lambda_u2417 = s$iv;
-      int $i$a$-shapes-GaugePainter$vvi$1 = 0;
+      int $i$a$_shapes_GaugePainter$vvi$1 = 0;
       int var13 = 0;
 
       for (int var14 = marks.length; var13 < var14; var13++) {
@@ -1132,7 +1132,7 @@ public final class GaugePainter {
       DisplayDraw this_$iv = DisplayDraw.INSTANCE;
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
-      int $i$a$-shapes-GaugePainter$gMeter$1 = 0;
+      int $i$a$_shapes_GaugePainter$gMeter$1 = 0;
       s$iv.line(128.0F, 128.0F, 128.0F + (float)Math.sin(hi) * 90.0F, 128.0F - (float)Math.cos(hi) * 90.0F, 3.0F, -30180);
       s$iv.line(128.0F, 128.0F, 128.0F + (float)Math.sin(lo) * 90.0F, 128.0F - (float)Math.cos(lo) * 90.0F, 3.0F, -30180);
       s$iv.draw();
@@ -1151,7 +1151,7 @@ public final class GaugePainter {
          int $i$f$shapes = 0;
          DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
          DisplayDraw.Shapes $this$rwr_u24lambda_u2419 = s$iv;
-         int $i$a$-shapes-GaugePainter$rwr$1 = 0;
+         int $i$a$_shapes_GaugePainter$rwr$1 = 0;
          DisplayDraw.Shapes.disc$default(s$iv, 128.0F, 128.0F, 120.0F, 0.0F, -16381433, 0, 32, null);
          DisplayDraw.Shapes.disc$default(s$iv, 128.0F, 128.0F, outer, outer - 2.5F, dimGreen, 0, 32, null);
          DisplayDraw.Shapes.disc$default(s$iv, 128.0F, 128.0F, outer * 0.62F, outer * 0.62F - 2.0F, dimGreen, 0, 32, null);
@@ -1186,7 +1186,7 @@ public final class GaugePainter {
                DisplayDraw this_$ivx = DisplayDraw.INSTANCE;
                int $i$f$shapesx = 0;
                DisplayDraw.Shapes s$ivx = new DisplayDraw.Shapes(g);
-               int $i$a$-shapes-GaugePainter$rwr$2 = 0;
+               int $i$a$_shapes_GaugePainter$rwr$2 = 0;
                switch (t.getType()) {
                   case AIR:
                      s$ivx.line(xx - 14, y - 6, xx, y - 18, 3.0F, color);
@@ -1251,7 +1251,7 @@ public final class GaugePainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$glass_u24lambda_u2421 = s$iv;
-      int $i$a$-shapes-GaugePainter$glass$1 = 0;
+      int $i$a$_shapes_GaugePainter$glass$1 = 0;
       int steps = 24;
 
       for (int k = 0; k < steps; k++) {
@@ -1442,7 +1442,7 @@ public final class GaugePainter {
 
          for (int var7 = $this$associateBy$iv.length; var6 < var7; var6++) {
             Object element$iv$iv = ((Object[])$this$associateByTo$iv$iv)[var6];
-            int $i$a$-associateBy-GaugePainter$Kind$Companion$byName$1 = 0;
+            int $i$a$_associateBy_GaugePainter$Kind$Companion$byName$1 = 0;
             destination$iv$iv.put(((GaugePainter.Kind)element$iv$iv).name(), element$iv$iv);
          }
 
@@ -1461,7 +1461,7 @@ public final class GaugePainter {
                if (var10000 != null) {
                   String var2 = var10000;
                   Map var3 = GaugePainter.Kind.byName;
-                  int $i$a$-let-GaugePainter$Kind$Companion$of$1 = 0;
+                  int $i$a$_let_GaugePainter$Kind$Companion$of$1 = 0;
                   return (GaugePainter.Kind)var3.get(var2);
                }
             }

@@ -89,7 +89,7 @@ public final class VehicleSettingsScreen extends Screen {
       VehicleSettingsMenuLayout.Box var10000 = layout.getAction();
       if (var10000 != null) {
          VehicleSettingsMenuLayout.Box box = var10000;
-         int $i$a$-let-VehicleSettingsScreen$init$2 = 0;
+         int $i$a$_let_VehicleSettingsScreen$init$2 = 0;
          if (status instanceof VehicleSettings.Status.Obsolete) {
             Button var21 = (Button)this.addRenderableWidget(
                (GuiEventListener)Button.builder(
@@ -193,7 +193,7 @@ public final class VehicleSettingsScreen extends Screen {
       Triple var26 = layout.getPlane();
       if (var26 != null) {
          Triple var15 = var26;
-         int $i$a$-let-VehicleSettingsScreen$init$6 = 0;
+         int $i$a$_let_VehicleSettingsScreen$init$6 = 0;
          VehicleSettingsMenuLayout.Box sensitivity = (VehicleSettingsMenuLayout.Box)var15.component1();
          VehicleSettingsMenuLayout.Box invert = (VehicleSettingsMenuLayout.Box)var15.component2();
          VehicleSettingsMenuLayout.Box camera = (VehicleSettingsMenuLayout.Box)var15.component3();
@@ -276,7 +276,7 @@ public final class VehicleSettingsScreen extends Screen {
       String var10000 = VehicleSettings.INSTANCE.getSaveFailure();
       if (var10000 != null) {
          String it = var10000;
-         int $i$a$-let-VehicleSettingsScreen$render$1 = 0;
+         int $i$a$_let_VehicleSettingsScreen$render$1 = 0;
          graphics.drawCenteredString(super.font, super.font.plainSubstrByWidth(it, super.width - 16), super.width / 2, super.height - 38, 16733525);
       }
 
@@ -372,7 +372,7 @@ public final class VehicleSettingsScreen extends Screen {
 
             for (Object item$iv$iv : var20) {
                AbstractWidget it = (AbstractWidget)item$iv$iv;
-               int $i$a$-map-VehicleSettingsScreen$VehicleSettingsMenuSubscriber$onVehicleSettingsMenuInit$placement$1 = 0;
+               int $i$a$_map_VehicleSettingsScreen$VehicleSettingsMenuSubscriber$onVehicleSettingsMenuInit$placement$1 = 0;
                destination$iv$ivx.add(new VehicleSettingsMenuLayout.Box(it.getX(), it.getY(), it.getWidth(), it.getHeight()));
             }
 

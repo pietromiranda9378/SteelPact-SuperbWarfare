@@ -104,11 +104,11 @@ public final class HelicopterWtHudLayout {
       this.height = height;
       this.guiScale = guiScale;
       if (this.width <= 0 || this.height <= 0) {
-         int $i$a$-require-HelicopterWtHudLayout$1 = 0;
+         int $i$a$_require_HelicopterWtHudLayout$1 = 0;
          String var9 = "HUD layout: screen size " + this.width + "x" + this.height;
          throw new IllegalArgumentException(var9.toString());
       } else if (Double.isInfinite(guiScale) || Double.isNaN(guiScale) || !(guiScale > 0.0)) {
-         int $i$a$-require-HelicopterWtHudLayout$2 = 0;
+         int $i$a$_require_HelicopterWtHudLayout$2 = 0;
          String var7 = "HUD layout: GUI scale " + guiScale;
          throw new IllegalArgumentException(var7.toString());
       } else {
@@ -225,11 +225,11 @@ public final class HelicopterWtHudLayout {
    @NotNull
    public final HelicopterWtHudLayout.Arrow arrow(double forwardKmh, double rightKmh, double topSpeedKmh) {
       if (Double.isInfinite(forwardKmh) || Double.isNaN(forwardKmh) || Double.isInfinite(rightKmh) || Double.isNaN(rightKmh)) {
-         int $i$a$-require-HelicopterWtHudLayout$arrow$1 = 0;
+         int $i$a$_require_HelicopterWtHudLayout$arrow$1 = 0;
          String var12 = "HUD arrow: speed " + forwardKmh + ", " + rightKmh + " km/h";
          throw new IllegalArgumentException(var12.toString());
       } else if (Double.isInfinite(topSpeedKmh) || Double.isNaN(topSpeedKmh) || !(topSpeedKmh > 0.0)) {
-         int $i$a$-require-HelicopterWtHudLayout$arrow$2 = 0;
+         int $i$a$_require_HelicopterWtHudLayout$arrow$2 = 0;
          String var10 = "HUD arrow: top speed " + topSpeedKmh + " km/h";
          throw new IllegalArgumentException(var10.toString());
       } else {
@@ -277,7 +277,7 @@ public final class HelicopterWtHudLayout {
 
    public final float ladderCaretY(double verticalSpeedMps) {
       if (Double.isInfinite(verticalSpeedMps) || Double.isNaN(verticalSpeedMps)) {
-         int $i$a$-require-HelicopterWtHudLayout$ladderCaretY$1 = 0;
+         int $i$a$_require_HelicopterWtHudLayout$ladderCaretY$1 = 0;
          String var5 = "HUD ladder: vertical speed " + verticalSpeedMps + " m/s";
          throw new IllegalArgumentException(var5.toString());
       } else {
@@ -391,11 +391,11 @@ public final class HelicopterWtHudLayout {
    @NotNull
    public final HelicopterWtHudLayout.Point boxMark(double yaw, double pitch, double yawLimit, double pitchUp, double pitchDown) {
       if (Double.isInfinite(yaw) || Double.isNaN(yaw) || Double.isInfinite(pitch) || Double.isNaN(pitch)) {
-         int $i$a$-require-HelicopterWtHudLayout$boxMark$1 = 0;
+         int $i$a$_require_HelicopterWtHudLayout$boxMark$1 = 0;
          String var19 = "HUD sight box: look " + yaw + ", " + pitch + " degrees";
          throw new IllegalArgumentException(var19.toString());
       } else if (!(yawLimit > 0.0) || !(pitchUp > 0.0) || !(pitchDown > 0.0)) {
-         int $i$a$-require-HelicopterWtHudLayout$boxMark$2 = 0;
+         int $i$a$_require_HelicopterWtHudLayout$boxMark$2 = 0;
          String var17 = "HUD sight box: limits " + yawLimit + ", " + pitchUp + ", " + pitchDown;
          throw new IllegalArgumentException(var17.toString());
       } else {
@@ -545,7 +545,7 @@ public final class HelicopterWtHudLayout {
       @JvmStatic
       public final int whole(double value) {
          if (Double.isInfinite(value) || Double.isNaN(value)) {
-            int $i$a$-require-HelicopterWtHudLayout$Companion$whole$1 = 0;
+            int $i$a$_require_HelicopterWtHudLayout$Companion$whole$1 = 0;
             String var5 = "HUD readout: " + value + " is not a number";
             throw new IllegalArgumentException(var5.toString());
          } else {
@@ -556,7 +556,7 @@ public final class HelicopterWtHudLayout {
       @JvmStatic
       public final int collectivePercent(double share) {
          if (Double.isInfinite(share) || Double.isNaN(share)) {
-            int $i$a$-require-HelicopterWtHudLayout$Companion$collectivePercent$1 = 0;
+            int $i$a$_require_HelicopterWtHudLayout$Companion$collectivePercent$1 = 0;
             String var5 = "HUD collective: " + share + " is not a number";
             throw new IllegalArgumentException(var5.toString());
          } else {

@@ -276,7 +276,7 @@ public final class VehicleDestructionLifecycleService {
          var10000 = this.vehicle.getTurretPos();
          if (var10000 != null) {
             Vec3 it = var10000;
-            int $i$a$-let-VehicleDestructionLifecycleService$spawnTurretWreck$start$1 = 0;
+            int $i$a$_let_VehicleDestructionLifecycleService$spawnTurretWreck$start$1 = 0;
             var10000 = this.vehicle.position().add(it);
             if (var10000 != null) {
                break label24;
@@ -370,7 +370,7 @@ public final class VehicleDestructionLifecycleService {
       Vec3 var10000 = $context.particlePosition();
       if (var10000 != null) {
          Vec3 p0 = var10000;
-         int $i$a$-let-VehicleDestructionLifecycleService$performVehicleExplosion$1$1 = 0;
+         int $i$a$_let_VehicleDestructionLifecycleService$performVehicleExplosion$1$1 = 0;
          explosion.particlePosition(p0);
       }
 
@@ -402,7 +402,7 @@ public final class VehicleDestructionLifecycleService {
       Vec3 var10000 = $context.particlePosition();
       if (var10000 != null) {
          Vec3 p0 = var10000;
-         int $i$a$-let-VehicleDestructionLifecycleService$performVehicleExplosion$2$1 = 0;
+         int $i$a$_let_VehicleDestructionLifecycleService$performVehicleExplosion$2$1 = 0;
          explosion.particlePosition(p0);
       }
 

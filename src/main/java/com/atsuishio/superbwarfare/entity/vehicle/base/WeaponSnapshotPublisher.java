@@ -32,7 +32,7 @@ public final class WeaponSnapshotPublisher {
             Object var10000 = changed;
             if (changed == null) {
                Map var10 = MapsKt.toMutableMap(published);
-               int $i$a$-also-WeaponSnapshotPublisher$changedSnapshot$next$1 = 0;
+               int $i$a$_also_WeaponSnapshotPublisher$changedSnapshot$next$1 = 0;
                changed = var10;
                var10000 = var10;
             }
@@ -46,7 +46,7 @@ public final class WeaponSnapshotPublisher {
          Object var17 = changed;
          if (changed == null) {
             Map var14 = MapsKt.toMutableMap(published);
-            int $i$a$-also-WeaponSnapshotPublisher$changedSnapshot$next$2 = 0;
+            int $i$a$_also_WeaponSnapshotPublisher$changedSnapshot$next$2 = 0;
             changed = var14;
             var17 = var14;
          }
@@ -57,7 +57,7 @@ public final class WeaponSnapshotPublisher {
 
       Map var18;
       if (changed != null) {
-         int $i$a$-let-WeaponSnapshotPublisher$changedSnapshot$1 = 0;
+         int $i$a$_let_WeaponSnapshotPublisher$changedSnapshot$1 = 0;
          var18 = Collections.unmodifiableMap((Map)changed);
       } else {
          var18 = null;

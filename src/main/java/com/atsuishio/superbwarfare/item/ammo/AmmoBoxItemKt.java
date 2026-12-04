@@ -30,7 +30,7 @@ public final class AmmoBoxItemKt {
          Map var10000 = result$iv;
          Ammo it = (Ammo)element$iv$iv;
          Map var12 = var10000;
-         int $i$a$-associateWith-AmmoBoxItemKt$ammoBoxData$map$1 = 0;
+         int $i$a$_associateWith_AmmoBoxItemKt$ammoBoxData$map$1 = 0;
          Integer var14 = it.get(tag);
          var12.put(element$iv$iv, var14);
       }
@@ -41,7 +41,7 @@ public final class AmmoBoxItemKt {
 
       for (Entry entry$iv : var15.entrySet()) {
          int it = ((Number)entry$iv.getValue()).intValue();
-         int $i$a$-filterValues-AmmoBoxItemKt$ammoBoxData$map$2 = 0;
+         int $i$a$_filterValues_AmmoBoxItemKt$ammoBoxData$map$2 = 0;
          if (it > 0) {
             result$iv.put(entry$iv.getKey(), entry$iv.getValue());
          }
@@ -76,7 +76,7 @@ public final class AmmoBoxItemKt {
          int $i$f$forEach = 0;
 
          for (Entry element$iv : $this$forEach$iv.entrySet()) {
-            int $i$a$-forEach-AmmoBoxItemKt$ammoBoxData$1 = 0;
+            int $i$a$_forEach_AmmoBoxItemKt$ammoBoxData$1 = 0;
             Ammo ammo = (Ammo)element$iv.getKey();
             int count = ((Number)element$iv.getValue()).intValue();
             ammo.set(tag, count);

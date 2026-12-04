@@ -126,7 +126,7 @@ public final class VehicleCcipPresentation {
                   INSTANCE.reportAdmissionTransition(vehicle, VehicleCcipPresentation.AdmissionDiagnostic.ADMITTED);
                   NominalShotCaptureResult capture = VehicleShotPredictionService.captureClientNominalSnapshotIfFiredNow(vehicle, (Entity)player, 1.0F);
                   NominalShotSnapshot previous = capture.getSnapshot();
-                  int $i$a$-takeIf-VehicleCcipPresentation$tickClientEnd$snapshot$1 = 0;
+                  int $i$a$_takeIf_VehicleCcipPresentation$tickClientEnd$snapshot$1 = 0;
                   NominalShotSnapshot snapshot = capture.getStatus() == NominalShotStatus.READY ? previous : null;
                   if (snapshot == null) {
                      INSTANCE.invalidateForCaptureFailure(vehicle, (Player)player, current, capture.getStatus(), capture.getDiagnostic());
@@ -224,7 +224,7 @@ public final class VehicleCcipPresentation {
 
                      boolean presentationValid = var17;
                      VehicleCcipPresentation.View var11 = view;
-                     int $i$a$-takeIf-VehicleCcipPresentation$activeView$1 = 0;
+                     int $i$a$_takeIf_VehicleCcipPresentation$activeView$1 = 0;
                      return presentationValid ? var11 : null;
                   }
                }
@@ -241,7 +241,7 @@ public final class VehicleCcipPresentation {
       boolean presentationValid = evaluationState == VehicleCcipPresentation.EvaluationState.VALID_SOLUTION
          || evaluationState == VehicleCcipPresentation.EvaluationState.IN_PROGRESS && currentImpact != null;
       Vec3 var1 = currentImpact;
-      int $i$a$-takeIf-VehicleCcipPresentation$presentationPoint$1 = 0;
+      int $i$a$_takeIf_VehicleCcipPresentation$presentationPoint$1 = 0;
       return presentationValid ? var1 : null;
    }
 
@@ -384,7 +384,7 @@ public final class VehicleCcipPresentation {
          NominalPredictionCursor cursor = pendingCursor;
          if (pendingSnapshot == null) {
             VehicleCcipPresentation $this$advancePending_u24lambda_u243 = this;
-            int $i$a$-run-VehicleCcipPresentation$advancePending$snapshot$1 = 0;
+            int $i$a$_run_VehicleCcipPresentation$advancePending$snapshot$1 = 0;
             $this$advancePending_u24lambda_u243.cancelPending();
             evaluationState = VehicleCcipPresentation.EvaluationState.TEMPORARY_INVALID_CONTEXT;
          } else {
@@ -418,7 +418,7 @@ public final class VehicleCcipPresentation {
                            NominalPredictionCursor var24 = slice.getCursor();
                            if (var24 == null) {
                               VehicleCcipPresentation $this$advancePending_u24lambda_u244 = this;
-                              int $i$a$-run-VehicleCcipPresentation$advancePending$1 = 0;
+                              int $i$a$_run_VehicleCcipPresentation$advancePending$1 = 0;
                               $this$advancePending_u24lambda_u244.clearDisplayedImpact();
                               $this$advancePending_u24lambda_u244.cancelPending();
                               evaluationState = VehicleCcipPresentation.EvaluationState.TEMPORARY_INVALID_CONTEXT;
@@ -437,7 +437,7 @@ public final class VehicleCcipPresentation {
                            NominalShotResult var10000 = slice.getResult();
                            if (var10000 == null) {
                               VehicleCcipPresentation $this$advancePending_u24lambda_u245 = this;
-                              int $i$a$-run-VehicleCcipPresentation$advancePending$result$1 = 0;
+                              int $i$a$_run_VehicleCcipPresentation$advancePending$result$1 = 0;
                               $this$advancePending_u24lambda_u245.clearDisplayedImpact();
                               $this$advancePending_u24lambda_u245.cancelPending();
                               evaluationState = VehicleCcipPresentation.EvaluationState.INVALID_NUMERIC;
@@ -497,7 +497,7 @@ public final class VehicleCcipPresentation {
          Vec3 it;
          label58: {
             it = var10000;
-            int $i$a$-takeIf-VehicleCcipPresentation$consumeResult$point$1 = 0;
+            int $i$a$_takeIf_VehicleCcipPresentation$consumeResult$point$1 = 0;
             if (VISIBLE_IMPACT_STATUSES.contains(result.getStatus())) {
                double var9 = it.x;
                if (!Double.isInfinite(var9) && !Double.isNaN(var9)) {
@@ -524,7 +524,7 @@ public final class VehicleCcipPresentation {
       currentImpact = point;
       VehicleCcipPresentation.View var15;
       if (point != null) {
-         int $i$a$-let-VehicleCcipPresentation$consumeResult$1 = 0;
+         int $i$a$_let_VehicleCcipPresentation$consumeResult$1 = 0;
          UUID var10002 = vehicle.getUUID();
          Intrinsics.checkNotNullExpressionValue(var10002, "getUUID(...)");
          var15 = new VehicleCcipPresentation.View(var10002, current.getSeatIndex(), current.getSelectedWeaponIndex(), current.getWeaponName(), result);
@@ -598,7 +598,7 @@ public final class VehicleCcipPresentation {
                int levelIdentity = System.identityHashCode(player.level());
                VehicleCcipPresentation.Context var7 = context;
                if (var7 != null) {
-                  int $i$a$-takeIf-VehicleCcipPresentation$context$1 = 0;
+                  int $i$a$_takeIf_VehicleCcipPresentation$context$1 = 0;
                   VehicleCcipPresentation.Context var8 = var7.getLevelIdentity() == levelIdentity
                         && Intrinsics.areEqual(var7.getPlayerUuid(), player.getUUID())
                         && var7.getVehicleId() == vehicle.getId()
@@ -609,7 +609,7 @@ public final class VehicleCcipPresentation {
                      ? var7
                      : null;
                   if (var8 != null) {
-                     $i$a$-takeIf-VehicleCcipPresentation$context$1 = 0;
+                     $i$a$_takeIf_VehicleCcipPresentation$context$1 = 0;
                      return var8;
                   }
                }

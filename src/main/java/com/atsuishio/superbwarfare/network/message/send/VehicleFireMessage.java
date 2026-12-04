@@ -87,7 +87,7 @@ public final class VehicleFireMessage extends ServerPacketPayload {
          Vec3 var8;
          if (this.targetPos != null) {
             Vector3f p0 = this.targetPos;
-            int $i$a$-let-VehicleFireMessage$handler$target$1 = 0;
+            int $i$a$_let_VehicleFireMessage$handler$target$1 = 0;
             var8 = new Vec3(p0);
          } else {
             var8 = null;

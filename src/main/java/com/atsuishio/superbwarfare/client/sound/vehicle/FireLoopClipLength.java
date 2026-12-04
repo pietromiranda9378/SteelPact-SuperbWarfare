@@ -41,7 +41,7 @@ public final class FireLoopClipLength {
          Object value$iv = $this$getOrPut$iv.get(key$iv);
          Object var12;
          if (value$iv == null) {
-            int $i$a$-getOrPut-FireLoopClipLength$millis$1 = 0;
+            int $i$a$_getOrPut_FireLoopClipLength$millis$1 = 0;
             var12 = INSTANCE;
             ResourceLocation var10001 = sound.getLocation();
             Intrinsics.checkNotNullExpressionValue(var10001, "getLocation(...)");
@@ -54,7 +54,7 @@ public final class FireLoopClipLength {
 
          Object var8 = var12;
          double it = ((Number)var8).doubleValue();
-         int $i$a$-takeIf-FireLoopClipLength$millis$2 = 0;
+         int $i$a$_takeIf_FireLoopClipLength$millis$2 = 0;
          return (Double)(!Double.isInfinite(it) && !Double.isNaN(it) ? var8 : null);
       }
    }
@@ -70,7 +70,7 @@ public final class FireLoopClipLength {
       FireLoopClipLength $this$measure_u24lambda_u244;
       try {
          $this$measure_u24lambda_u244 = var3;
-         int $i$a$-runCatching-FireLoopClipLength$measure$1 = 0;
+         int $i$a$_runCatching_FireLoopClipLength$measure$1 = 0;
          WeighedSoundEvents var10000 = mc.getSoundManager().getSoundEvent(id);
          Sound sound = var10000 != null ? var10000.getSound(RandomSource.create()) : null;
          double var39;
@@ -81,14 +81,14 @@ public final class FireLoopClipLength {
             double var37;
             try {
                InputStream input = var7;
-               int $i$a$-use-FireLoopClipLength$measure$1$1 = 0;
+               int $i$a$_use_FireLoopClipLength$measure$1$1 = 0;
                var var12 = (Closeable & OggAudioStream)(new OggAudioStream(input));
                Throwable var13 = null;
 
                double var38;
                try {
                   OggAudioStream stream = (OggAudioStream)var12;
-                  int $i$a$-use-FireLoopClipLength$measure$1$1$1 = 0;
+                  int $i$a$_use_FireLoopClipLength$measure$1$1$1 = 0;
                   AudioFormat var40 = stream.getFormat();
                   Intrinsics.checkNotNullExpressionValue(var40, "getFormat(...)");
                   AudioFormat format = var40;
@@ -124,7 +124,7 @@ public final class FireLoopClipLength {
          var41 = $this$measure_u24lambda_u244;
       } else {
          $this$measure_u24lambda_u244 = var41;
-         int $i$a$-getOrElse-FireLoopClipLength$measure$2 = 0;
+         int $i$a$_getOrElse_FireLoopClipLength$measure$2 = 0;
          Mod.LOGGER.debug("Fire loop: could not measure {}: {}", id, $this$measure_u24lambda_u244.toString());
          var41 = Double.NaN;
       }

@@ -57,11 +57,11 @@ public final class RunningGearProfiles {
          WeakHashMap var4 = cache;
          RunningGearProfiles.Cached var13;
          synchronized (var4) {
-            int $i$a$-synchronized-RunningGearProfiles$resolve$cached$1 = 0;
+            int $i$a$_synchronized_RunningGearProfiles$resolve$cached$1 = 0;
             RunningGearProfiles.Cached var12 = cache.get(raw);
             if (var12 == null) {
                RunningGearProfiles.Cached var6 = INSTANCE.validate(raw);
-               int $i$a$-also-RunningGearProfiles$resolve$cached$1$value$1 = 0;
+               int $i$a$_also_RunningGearProfiles$resolve$cached$1$value$1 = 0;
                cache.put(raw, var6);
                var12 = var6;
             }
@@ -103,7 +103,7 @@ public final class RunningGearProfiles {
 
          RunningGearKind kindx = (RunningGearKind)var23;
          if (raw.getRoadWheelCount() <= 0) {
-            int $i$a$-require-RunningGearProfiles$validate$1 = 0;
+            int $i$a$_require_RunningGearProfiles$validate$1 = 0;
             leftWheels = "RoadWheelCount must be positive";
             throw new IllegalArgumentException(leftWheels.toString());
          }
@@ -116,7 +116,7 @@ public final class RunningGearProfiles {
          Intrinsics.checkNotNullExpressionValue(var10001, "getRight(...)");
          List rightWheels = this.validateNames(var10001, "WheelBones.Right");
          if (leftWheelsx.isEmpty() || rightWheels.isEmpty()) {
-            int $i$a$-require-RunningGearProfiles$validate$2 = 0;
+            int $i$a$_require_RunningGearProfiles$validate$2 = 0;
             String var26 = "both wheel-bone lists must be non-empty";
             throw new IllegalArgumentException(var26.toString());
          }
@@ -125,7 +125,7 @@ public final class RunningGearProfiles {
          TrackRenderProfile var32;
          if (var31 != null) {
             RunningGearResource.TrackRender p0 = var31;
-            int $i$a$-let-RunningGearProfiles$validate$track$1 = 0;
+            int $i$a$_let_RunningGearProfiles$validate$track$1 = 0;
             var32 = this.validateTrack(p0);
          } else {
             var32 = null;
@@ -133,7 +133,7 @@ public final class RunningGearProfiles {
 
          TrackRenderProfile track = var32;
          if (kindx == RunningGearKind.TRACKED != (track != null)) {
-            int $i$a$-require-RunningGearProfiles$validate$3 = 0;
+            int $i$a$_require_RunningGearProfiles$validate$3 = 0;
             String var27 = "TRACKED profiles require TrackRender and WHEELED profiles must omit it";
             throw new IllegalArgumentException(var27.toString());
          }
@@ -142,9 +142,9 @@ public final class RunningGearProfiles {
             RunningGearResource.SteeringRig var33 = raw.getSteering();
             if (var33 != null) {
                RunningGearResource.SteeringRig it = var33;
-               int $i$a$-let-RunningGearProfiles$validate$steering$1 = 0;
+               int $i$a$_let_RunningGearProfiles$validate$steering$1 = 0;
                if (kindx != RunningGearKind.WHEELED) {
-                  int $i$a$-require-RunningGearProfiles$validate$steering$1$1 = 0;
+                  int $i$a$_require_RunningGearProfiles$validate$steering$1$1 = 0;
                   String var28 = "Steering requires WHEELED running gear";
                   throw new IllegalArgumentException(var28.toString());
                }
@@ -178,26 +178,26 @@ public final class RunningGearProfiles {
       Integer var10000 = raw.getSchema();
       byte wheels = 1;
       if (var10000 == null || var10000 != wheels) {
-         int $i$a$-require-RunningGearProfiles$validateSteering$1 = 0;
+         int $i$a$_require_RunningGearProfiles$validateSteering$1 = 0;
          String var30 = "Steering.Schema must be 1";
          throw new IllegalArgumentException(var30.toString());
       } else {
          RunningGearResource.SteeringWheel[] var52 = raw.getWheels();
          if (var52 == null) {
-            int $i$a$-requireNotNull-RunningGearProfiles$validateSteering$wheels$1 = 0;
+            int $i$a$_requireNotNull_RunningGearProfiles$validateSteering$wheels$1 = 0;
             String var34 = "Steering.Wheels is required";
             throw new IllegalArgumentException(var34.toString());
          } else {
             RunningGearResource.SteeringWheel[] wheelsx = var52;
             int wheelNames = wheelsx.length;
             if (1 <= wheelNames ? wheelNames >= 17 : true) {
-               int $i$a$-require-RunningGearProfiles$validateSteering$2 = 0;
+               int $i$a$_require_RunningGearProfiles$validateSteering$2 = 0;
                String var32 = "Steering.Wheels must contain 1..16 entries";
                throw new IllegalArgumentException(var32.toString());
             } else {
                Set wheelNamesx = CollectionsKt.toSet(CollectionsKt.plus(leftWheels, rightWheels));
                if (wheelNamesx.size() != leftWheels.size() + rightWheels.size()) {
-                  int $i$a$-require-RunningGearProfiles$validateSteering$3 = 0;
+                  int $i$a$_require_RunningGearProfiles$validateSteering$3 = 0;
                   String var36 = "Steering requires distinct WheelBones identities";
                   throw new IllegalArgumentException(var36.toString());
                } else {
@@ -211,9 +211,9 @@ public final class RunningGearProfiles {
 
                   for (int var15 = wheelsx.length; var14 < var15; var14++) {
                      Object item$iv$iv = $this$mapTo$iv$iv[var14];
-                     int $i$a$-map-RunningGearProfiles$validateSteering$profiles$1 = 0;
+                     int $i$a$_map_RunningGearProfiles$validateSteering$profiles$1 = 0;
                      if (item$iv$iv == null) {
-                        int $i$a$-requireNotNull-RunningGearProfiles$validateSteering$profiles$1$wheel$1 = 0;
+                        int $i$a$_requireNotNull_RunningGearProfiles$validateSteering$profiles$1$wheel$1 = 0;
                         String var38 = "Steering.Wheels cannot contain null";
                         throw new IllegalArgumentException(var38.toString());
                      }
@@ -221,47 +221,47 @@ public final class RunningGearProfiles {
                      String steeringBone = INSTANCE.requireName(((RunningGearResource.SteeringWheel)item$iv$iv).getSteeringBone(), "SteeringBone");
                      String wheelBone = INSTANCE.requireName(((RunningGearResource.SteeringWheel)item$iv$iv).getWheelBone(), "WheelBone");
                      if (steeringBone.length() > 96 || wheelBone.length() > 96) {
-                        int $i$a$-require-RunningGearProfiles$validateSteering$profiles$1$1 = 0;
+                        int $i$a$_require_RunningGearProfiles$validateSteering$profiles$1$1 = 0;
                         String var44 = "steering bone name too long";
                         throw new IllegalArgumentException(var44.toString());
                      }
 
                      if (!wheelNamesx.contains(wheelBone) || !assignedWheels.add(wheelBone)) {
-                        int $i$a$-require-RunningGearProfiles$validateSteering$profiles$1$2 = 0;
+                        int $i$a$_require_RunningGearProfiles$validateSteering$profiles$1$2 = 0;
                         String var42 = "Steering.WheelBone must identify one distinct declared spin bone";
                         throw new IllegalArgumentException(var42.toString());
                      }
 
                      if (wheelNamesx.contains(steeringBone) || !steeringNames.add(steeringBone)) {
-                        int $i$a$-require-RunningGearProfiles$validateSteering$profiles$1$3 = 0;
+                        int $i$a$_require_RunningGearProfiles$validateSteering$profiles$1$3 = 0;
                         String var40 = "SteeringBone must be distinct from every spin bone and other steering parent";
                         throw new IllegalArgumentException(var40.toString());
                      }
 
                      Float var53 = ((RunningGearResource.SteeringWheel)item$iv$iv).getMaxAngleDegrees();
                      if (var53 == null) {
-                        int $i$a$-requireNotNull-RunningGearProfiles$validateSteering$profiles$1$maximum$1 = 0;
+                        int $i$a$_requireNotNull_RunningGearProfiles$validateSteering$profiles$1$maximum$1 = 0;
                         String var47 = "MaxAngleDegrees is required";
                         throw new IllegalArgumentException(var47.toString());
                      }
 
                      float maximum = var53.floatValue();
                      if (Float.isInfinite(maximum) || Float.isNaN(maximum) || !(maximum > 0.0F) || !(maximum <= 90.0F)) {
-                        int $i$a$-require-RunningGearProfiles$validateSteering$profiles$1$4 = 0;
+                        int $i$a$_require_RunningGearProfiles$validateSteering$profiles$1$4 = 0;
                         String var45 = "MaxAngleDegrees must be finite and in (0,90]";
                         throw new IllegalArgumentException(var45.toString());
                      }
 
                      var10000 = ((RunningGearResource.SteeringWheel)item$iv$iv).getSign();
                      if (var10000 == null) {
-                        int $i$a$-requireNotNull-RunningGearProfiles$validateSteering$profiles$1$sign$1 = 0;
+                        int $i$a$_requireNotNull_RunningGearProfiles$validateSteering$profiles$1$sign$1 = 0;
                         String var50 = "Sign is required";
                         throw new IllegalArgumentException(var50.toString());
                      }
 
                      int sign = var10000.intValue();
                      if (sign != -1 && sign != 1) {
-                        int $i$a$-require-RunningGearProfiles$validateSteering$profiles$1$5 = 0;
+                        int $i$a$_require_RunningGearProfiles$validateSteering$profiles$1$5 = 0;
                         String var48 = "Sign must be -1 or 1";
                         throw new IllegalArgumentException(var48.toString());
                      }
@@ -317,14 +317,14 @@ public final class RunningGearProfiles {
 
       TrackLinkFit linkFitx = (TrackLinkFit)var67;
       if (raw.getLinkCount() <= 0) {
-         int $i$a$-require-RunningGearProfiles$validateTrack$1 = 0;
+         int $i$a$_require_RunningGearProfiles$validateTrack$1 = 0;
          name$iv = "TrackRender.LinkCount must be positive";
          throw new IllegalArgumentException(name$iv.toString());
       } else {
          this.requireFinitePositive(raw.getPhaseDistance(), "TrackRender.PhaseDistance");
          float var41 = raw.getTravelScale();
          if (Float.isInfinite(var41) || Float.isNaN(var41) || !(raw.getTravelScale() >= 0.0F)) {
-            int $i$a$-require-RunningGearProfiles$validateTrack$2 = 0;
+            int $i$a$_require_RunningGearProfiles$validateTrack$2 = 0;
             name$iv = "TrackRender.TravelScale must be finite and non-negative";
             throw new IllegalArgumentException(name$iv.toString());
          } else {
@@ -343,12 +343,12 @@ public final class RunningGearProfiles {
             }
 
             if (!var91) {
-               int $i$a$-require-RunningGearProfiles$validateTrack$3 = 0;
+               int $i$a$_require_RunningGearProfiles$validateTrack$3 = 0;
                name$iv = "TrackRender.LinkHalfThickness must be finite and between zero and 64 model units";
                throw new IllegalArgumentException(name$iv.toString());
             } else if (linkFitx == TrackLinkFit.RIGID_PATH
                && (raw.getTravelScale() != 1.0F || !(Math.abs(raw.getPhaseDistance() * raw.getLinkCount() - 100.0F) < 0.001F))) {
-               int $i$a$-require-RunningGearProfiles$validateTrack$4 = 0;
+               int $i$a$_require_RunningGearProfiles$validateTrack$4 = 0;
                name$iv = "Rigid track links require unit travel scale and one complete closed-path phase cycle";
                throw new IllegalArgumentException(name$iv.toString());
             } else {
@@ -365,21 +365,21 @@ public final class RunningGearProfiles {
                   while (var56.hasNext()) {
                      RunningGearResource.TrackSide rawSide = (RunningGearResource.TrackSide)var56.next();
                      if (rawSide == null) {
-                        int $i$a$-requireNotNull-RunningGearProfiles$validateTrack$side$1 = 0;
+                        int $i$a$_requireNotNull_RunningGearProfiles$validateTrack$side$1 = 0;
                         String var71 = "TrackRender.Sides cannot contain null";
                         throw new IllegalArgumentException(var71.toString());
                      }
 
                      TrackSideProfile side = this.validateSide(rawSide, mode);
                      if (sides.put(side.getSide(), side) != null) {
-                        int $i$a$-require-RunningGearProfiles$validateTrack$5 = 0;
+                        int $i$a$_require_RunningGearProfiles$validateTrack$5 = 0;
                         String var74 = "TrackRender.Sides must contain exactly LEFT and RIGHT";
                         throw new IllegalArgumentException(var74.toString());
                      }
                   }
 
                   if (sides.size() != 2) {
-                     int $i$a$-require-RunningGearProfiles$validateTrack$6 = 0;
+                     int $i$a$_require_RunningGearProfiles$validateTrack$6 = 0;
                      String var66 = "TrackRender.Sides must contain exactly LEFT and RIGHT";
                      throw new IllegalArgumentException(var66.toString());
                   } else {
@@ -394,7 +394,7 @@ public final class RunningGearProfiles {
 
                         for (Object element$iv : $this$count$iv) {
                            TrackSideProfile it = (TrackSideProfile)element$iv;
-                           int $i$a$-count-RunningGearProfiles$validateTrack$explicitSidePathCount$1 = 0;
+                           int $i$a$_count_RunningGearProfiles$validateTrack$explicitSidePathCount$1 = 0;
                            if (it.getPath() != null) {
                               if (++count$iv < 0) {
                                  CollectionsKt.throwCountOverflow();
@@ -410,7 +410,7 @@ public final class RunningGearProfiles {
                      TrackPathProfile var95;
                      if (var94 != null) {
                         RunningGearResource.TrackPath it = var94;
-                        int $i$a$-let-RunningGearProfiles$validateTrack$topPath$1 = 0;
+                        int $i$a$_let_RunningGearProfiles$validateTrack$topPath$1 = 0;
                         var95 = validatePath$default(INSTANCE, it, null, 2, null);
                      } else {
                         var95 = null;
@@ -427,7 +427,7 @@ public final class RunningGearProfiles {
                         if (var82.hasNext()) {
                            Object element$ivx = var82.next();
                            TrackSideProfile it = (TrackSideProfile)element$ivx;
-                           int $i$a$-firstOrNull-RunningGearProfiles$validateTrack$explicitSidePath$1 = 0;
+                           int $i$a$_firstOrNull_RunningGearProfiles$validateTrack$explicitSidePath$1 = 0;
                            if (it.getPath() == null) {
                               continue;
                            }
@@ -493,7 +493,7 @@ public final class RunningGearProfiles {
                            float var20 = var10003;
                            float var19 = var10002;
                            int var18 = var101;
-                           int $i$a$-let-RunningGearProfiles$validateTrack$7 = 0;
+                           int $i$a$_let_RunningGearProfiles$validateTrack$7 = 0;
                            TrackAutoProfile var26 = this.validateAuto(var86);
                            var100 = mode;
                            var101 = var18;
@@ -534,19 +534,19 @@ public final class RunningGearProfiles {
    private final TrackAutoProfile validateAuto(RunningGearResource.TrackAuto raw) {
       float radii = raw.getOffsetX();
       if (Float.isInfinite(radii) || Float.isNaN(radii) || !(Math.abs(raw.getOffsetX()) <= 64.0F)) {
-         int $i$a$-require-RunningGearProfiles$validateAuto$1 = 0;
+         int $i$a$_require_RunningGearProfiles$validateAuto$1 = 0;
          String var31 = "TrackRender.Auto.OffsetX must be finite, |x| <= 64";
          throw new IllegalArgumentException(var31.toString());
       } else {
          radii = raw.getOffsetY();
          if (Float.isInfinite(radii) || Float.isNaN(radii) || !(Math.abs(raw.getOffsetY()) <= 64.0F)) {
-            int $i$a$-require-RunningGearProfiles$validateAuto$2 = 0;
+            int $i$a$_require_RunningGearProfiles$validateAuto$2 = 0;
             String var29 = "TrackRender.Auto.OffsetY must be finite, |y| <= 64";
             throw new IllegalArgumentException(var29.toString());
          } else {
             radii = raw.getFarLinksBlocks();
             if (Float.isInfinite(radii) || Float.isNaN(radii) || !(raw.getFarLinksBlocks() >= 0.0F)) {
-               int $i$a$-require-RunningGearProfiles$validateAuto$3 = 0;
+               int $i$a$_require_RunningGearProfiles$validateAuto$3 = 0;
                String var27 = "TrackRender.Auto.FarLinksBlocks must be >= 0";
                throw new IllegalArgumentException(var27.toString());
             } else {
@@ -573,7 +573,7 @@ public final class RunningGearProfiles {
                   }
 
                   if (!var40) {
-                     int $i$a$-require-RunningGearProfiles$validateAuto$4 = 0;
+                     int $i$a$_require_RunningGearProfiles$validateAuto$4 = 0;
                      String var34 = "TrackRender.Auto.Radii." + name + " must be in (0,256]";
                      throw new IllegalArgumentException(var34.toString());
                   }
@@ -598,7 +598,7 @@ public final class RunningGearProfiles {
                      float var11 = var10002;
                      float var10 = var10001;
                      boolean var9 = var41;
-                     int $i$a$-let-RunningGearProfiles$validateAuto$5 = 0;
+                     int $i$a$_let_RunningGearProfiles$validateAuto$5 = 0;
                      RunningGearProfiles var42 = INSTANCE;
                      String[] var44 = order.getLeft();
                      Intrinsics.checkNotNullExpressionValue(var44, "getLeft(...)");
@@ -624,7 +624,7 @@ public final class RunningGearProfiles {
                      float var37 = var10002;
                      float var36 = var10001;
                      boolean var35 = var41;
-                     int $i$a$-let-RunningGearProfiles$validateAuto$6 = 0;
+                     int $i$a$_let_RunningGearProfiles$validateAuto$6 = 0;
                      RunningGearProfiles var43 = INSTANCE;
                      String[] var45 = order.getRight();
                      Intrinsics.checkNotNullExpressionValue(var45, "getRight(...)");
@@ -706,7 +706,7 @@ public final class RunningGearProfiles {
 
          RunningGearSide side = var47;
          if (raw.getDirection() != -1 && raw.getDirection() != 1) {
-            int $i$a$-require-RunningGearProfiles$validateSide$1 = 0;
+            int $i$a$_require_RunningGearProfiles$validateSide$1 = 0;
             String var43 = "TrackRender side " + raw.getSide() + " Direction must be -1 or 1";
             throw new IllegalArgumentException(var43.toString());
          } else {
@@ -728,11 +728,11 @@ public final class RunningGearProfiles {
             }
 
             if (!var48) {
-               int $i$a$-require-RunningGearProfiles$validateSide$2 = 0;
+               int $i$a$_require_RunningGearProfiles$validateSide$2 = 0;
                String var41 = "TrackRender side " + raw.getSide() + " coordinates must be finite";
                throw new IllegalArgumentException(var41.toString());
             } else if (!(raw.getYTop() > raw.getYBottom())) {
-               int $i$a$-require-RunningGearProfiles$validateSide$3 = 0;
+               int $i$a$_require_RunningGearProfiles$validateSide$3 = 0;
                String var39 = "TrackRender side " + raw.getSide() + " YTop must exceed YBottom";
                throw new IllegalArgumentException(var39.toString());
             } else {
@@ -744,9 +744,9 @@ public final class RunningGearProfiles {
 
                for (int var8 = $this$forEach$iv.length; var7 < var8; var7++) {
                   float element$iv = $this$forEach$iv[var7];
-                  int $i$a$-forEach-RunningGearProfiles$validateSide$4 = 0;
+                  int $i$a$_forEach_RunningGearProfiles$validateSide$4 = 0;
                   if (Float.isInfinite(element$iv) || Float.isNaN(element$iv)) {
-                     int $i$a$-require-RunningGearProfiles$validateSide$4$1 = 0;
+                     int $i$a$_require_RunningGearProfiles$validateSide$4$1 = 0;
                      String var45 = "TrackRender side " + raw.getSide() + " RoadCenters must be finite";
                      throw new IllegalArgumentException(var45.toString());
                   }
@@ -793,7 +793,7 @@ public final class RunningGearProfiles {
                   String var17 = var10003;
                   String var16 = var10002;
                   int var15 = var10001;
-                  int $i$a$-let-RunningGearProfiles$validateSide$5 = 0;
+                  int $i$a$_let_RunningGearProfiles$validateSide$5 = 0;
                   TrackPathProfile var22 = INSTANCE.validatePath(var44, "TrackRender side " + raw.getSide() + " Path");
                   var52 = side;
                   var10001 = var15;
@@ -828,7 +828,7 @@ public final class RunningGearProfiles {
    private final TrackBoundsProfile validateBounds(RunningGearResource.TrackBounds raw, String name) {
       float var3 = raw.getYCenter();
       if (Float.isInfinite(var3) || Float.isNaN(var3)) {
-         int $i$a$-require-RunningGearProfiles$validateBounds$1 = 0;
+         int $i$a$_require_RunningGearProfiles$validateBounds$1 = 0;
          String var9 = name + " YCenter must be finite";
          throw new IllegalArgumentException(var9.toString());
       } else {
@@ -848,7 +848,7 @@ public final class RunningGearProfiles {
          }
 
          if (!var10000) {
-            int $i$a$-require-RunningGearProfiles$validateBounds$2 = 0;
+            int $i$a$_require_RunningGearProfiles$validateBounds$2 = 0;
             String var7 = name + " ZFront must be finite and exceed ZRear";
             throw new IllegalArgumentException(var7.toString());
          } else {
@@ -873,7 +873,7 @@ public final class RunningGearProfiles {
       }
 
       if (!var10000) {
-         int $i$a$-require-RunningGearProfiles$validatePath$1 = 0;
+         int $i$a$_require_RunningGearProfiles$validatePath$1 = 0;
          String var10 = namePrefix + " source Y range is invalid";
          throw new IllegalArgumentException(var10.toString());
       } else {
@@ -891,7 +891,7 @@ public final class RunningGearProfiles {
          }
 
          if (!var10000) {
-            int $i$a$-require-RunningGearProfiles$validatePath$2 = 0;
+            int $i$a$_require_RunningGearProfiles$validatePath$2 = 0;
             String var8 = namePrefix + " source Z range is invalid";
             throw new IllegalArgumentException(var8.toString());
          } else {
@@ -923,7 +923,7 @@ public final class RunningGearProfiles {
 
    private final List<TrackPathKeyframe> validateCurve(float[][] raw, String name) {
       if (((Object[])raw).length < 2) {
-         int $i$a$-require-RunningGearProfiles$validateCurve$1 = 0;
+         int $i$a$_require_RunningGearProfiles$validateCurve$1 = 0;
          String var22 = name + " must contain at least two keyframes";
          throw new IllegalArgumentException(var22.toString());
       } else {
@@ -940,9 +940,9 @@ public final class RunningGearProfiles {
             int var10001 = index$iv$iv++;
             float[] rawValues = (float[])item$iv$iv;
             int index = var10001;
-            int $i$a$-mapIndexed-RunningGearProfiles$validateCurve$points$1 = 0;
+            int $i$a$_mapIndexed_RunningGearProfiles$validateCurve$points$1 = 0;
             if (rawValues == null) {
-               int $i$a$-requireNotNull-RunningGearProfiles$validateCurve$points$1$values$1 = 0;
+               int $i$a$_requireNotNull_RunningGearProfiles$validateCurve$points$1$values$1 = 0;
                String var30 = name + " keyframe " + index + " must be [finite phase, finite value]";
                throw new IllegalArgumentException(var30.toString());
             }
@@ -964,7 +964,7 @@ public final class RunningGearProfiles {
             }
 
             if (!var10000) {
-               int $i$a$-require-RunningGearProfiles$validateCurve$points$1$1 = 0;
+               int $i$a$_require_RunningGearProfiles$validateCurve$points$1$1 = 0;
                String var31 = name + " keyframe " + index + " must be [finite phase, finite value]";
                throw new IllegalArgumentException(var31.toString());
             }
@@ -982,7 +982,7 @@ public final class RunningGearProfiles {
 
             for (int var23 = points.size(); indexx < var23; indexx++) {
                if (!(((TrackPathKeyframe)points.get(indexx)).getPhase() > ((TrackPathKeyframe)points.get(indexx - 1)).getPhase())) {
-                  int $i$a$-require-RunningGearProfiles$validateCurve$3 = 0;
+                  int $i$a$_require_RunningGearProfiles$validateCurve$3 = 0;
                   String var27 = name + " phases must be strictly increasing";
                   throw new IllegalArgumentException(var27.toString());
                }
@@ -1022,7 +1022,7 @@ public final class RunningGearProfiles {
       for (int var10 = values.length; var9 < var10; var9++) {
          Object item$iv$iv = $this$mapIndexedTo$iv$iv[var9];
          int index = index$iv$iv++;
-         int $i$a$-mapIndexed-RunningGearProfiles$validateNames$1 = 0;
+         int $i$a$_mapIndexed_RunningGearProfiles$validateNames$1 = 0;
          destination$iv$iv.add(INSTANCE.requireName((String)item$iv$iv, name + "[" + index + "]"));
       }
 
@@ -1032,7 +1032,7 @@ public final class RunningGearProfiles {
    private final String requireName(String value, String name) {
       CharSequence var3 = value;
       if (var3 == null || StringsKt.isBlank(var3)) {
-         int $i$a$-require-RunningGearProfiles$requireName$1 = 0;
+         int $i$a$_require_RunningGearProfiles$requireName$1 = 0;
          String var5 = name + " must be non-empty";
          throw new IllegalArgumentException(var5.toString());
       } else {
@@ -1042,7 +1042,7 @@ public final class RunningGearProfiles {
 
    private final void requireFinitePositive(float value, String name) {
       if (Float.isInfinite(value) || Float.isNaN(value) || !(value > 0.0F)) {
-         int $i$a$-require-RunningGearProfiles$requireFinitePositive$1 = 0;
+         int $i$a$_require_RunningGearProfiles$requireFinitePositive$1 = 0;
          String var5 = name + " must be finite and positive";
          throw new IllegalArgumentException(var5.toString());
       }

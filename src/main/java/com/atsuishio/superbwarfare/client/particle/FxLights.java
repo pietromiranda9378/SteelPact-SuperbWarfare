@@ -828,7 +828,7 @@ public final class FxLights {
       ly = l.getY();
       double lz = l.getZ();
       FxLights $this$buildInterior_u24lambda_u243 = this;
-      int $i$a$-run-FxLights$buildInterior$1 = 0;
+      int $i$a$_run_FxLights$buildInterior$1 = 0;
       int gyx = lby - y0;
       int gx = lbx - x0;
       int gzx = lbz - z0;
@@ -1086,7 +1086,7 @@ public final class FxLights {
                         Vec3 var24;
                         label77: {
                            Vec3 key = ((FastThrowableProjectile)entity).getDeltaMovement();
-                           int $i$a$-takeIf-FxLights$onClientTick$direction$1 = 0;
+                           int $i$a$_takeIf_FxLights$onClientTick$direction$1 = 0;
                            var24 = key.lengthSqr() > 1.0E-8 ? key : null;
                            if (var24 != null) {
                               var24 = var24.normalize();
@@ -1124,7 +1124,7 @@ public final class FxLights {
                      FxLights $this$onClientTick_u24lambda_u245;
                      try {
                         $this$onClientTick_u24lambda_u245 = key;
-                        int $i$a$-runCatching-FxLights$onClientTick$nozzle$1 = 0;
+                        int $i$a$_runCatching_FxLights$onClientTick$nozzle$1 = 0;
                         $this$onClientTick_u24lambda_u245 = (FxLights)Result.constructor-impl(MissilePresentation.nozzlePosition(entity, 1.0F));
                      } catch (Throwable var15) {
                         $this$onClientTick_u24lambda_u245 = (FxLights)Result.constructor-impl(ResultKt.createFailure(var15));
@@ -1134,7 +1134,7 @@ public final class FxLights {
                      if (Result.exceptionOrNull-impl($this$onClientTick_u24lambda_u245) == null) {
                         var10000 = $this$onClientTick_u24lambda_u245;
                      } else {
-                        int $i$a$-getOrElse-FxLights$onClientTick$nozzle$2 = 0;
+                        int $i$a$_getOrElse_FxLights$onClientTick$nozzle$2 = 0;
                         var10000 = ((Projectile)entity).position().subtract(((Projectile)entity).getDeltaMovement().normalize().scale(0.6));
                      }
 

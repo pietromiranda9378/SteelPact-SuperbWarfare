@@ -75,7 +75,7 @@ public final class EliteAudioPlayback {
 
             for (Object element$iv : $this$forEach$iv) {
                SoundInstance instance = (SoundInstance)element$iv;
-               int $i$a$-forEach-EliteAudioPlayback$observeExisting$2 = 0;
+               int $i$a$_forEach_EliteAudioPlayback$observeExisting$2 = 0;
                UUID var10002 = UUID.randomUUID();
                Intrinsics.checkNotNullExpressionValue(var10002, "randomUUID(...)");
                EliteAudioPlayback.Playback playback = new EliteAudioPlayback.Playback(var10002, tick, System.nanoTime(), true, true);
@@ -262,7 +262,7 @@ public final class EliteAudioPlayback {
          Sound var10000 = instance.getSound();
          if (var10000 != null) {
             Sound var9 = var10000;
-            int $i$a$-takeUnless-EliteAudioPlayback$record$resolved$1 = 0;
+            int $i$a$_takeUnless_EliteAudioPlayback$record$resolved$1 = 0;
             Sound var12 = !Intrinsics.areEqual(var9, SoundManager.EMPTY_SOUND) ? var9 : null;
             if (var12 != null) {
                var13 = var12.getPath();

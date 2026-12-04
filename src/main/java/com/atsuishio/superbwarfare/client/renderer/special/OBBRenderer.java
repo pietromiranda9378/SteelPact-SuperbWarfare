@@ -58,9 +58,9 @@ public final class OBBRenderer {
                CollectionsKt.throwIndexOverflow();
             }
 
-            int $i$a$-forEachIndexed-CollectionsKt___CollectionsKt$mapIndexedNotNullTo$1$iv$iv = 0;
+            int $i$a$_forEachIndexed_CollectionsKt___CollectionsKt$mapIndexedNotNullTo$1$iv$iv = 0;
             OBBInfo info = (OBBInfo)item$iv$iv$iv;
-            int $i$a$-mapIndexedNotNull-OBBRenderer$render$renderedObbs$1 = 0;
+            int $i$a$_mapIndexedNotNull_OBBRenderer$render$renderedObbs$1 = 0;
             OBB var38 = (OBB)CollectionsKt.getOrNull(obbList, var22);
             OBB var39;
             if (var38 == null) {
@@ -78,7 +78,7 @@ public final class OBBRenderer {
 
             if (var39 != null) {
                Object it$iv$iv = var39;
-               int $i$a$-let-CollectionsKt___CollectionsKt$mapIndexedNotNullTo$1$1$iv$iv = 0;
+               int $i$a$_let_CollectionsKt___CollectionsKt$mapIndexedNotNullTo$1$1$iv$iv = 0;
                destination$iv$iv.add(it$iv$iv);
             }
          }

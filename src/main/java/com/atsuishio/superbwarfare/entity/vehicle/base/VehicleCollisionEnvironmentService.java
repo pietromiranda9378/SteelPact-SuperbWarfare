@@ -35,7 +35,7 @@ public final class VehicleCollisionEnvironmentService {
          Vec3 collisions = AircraftEntityCollisionService.INSTANCE
             .tryCollide(this.vehicle, requestedMovement, bounds, allowAirborneStep || this.vehicle.onGround(), this.vehicle.getStepHeight());
          if (collisions != null) {
-            int $i$a$-let-VehicleCollisionEnvironmentService$collide$1 = 0;
+            int $i$a$_let_VehicleCollisionEnvironmentService$collide$1 = 0;
             return collisions;
          } else {
             List collisionsx = this.vehicle.level().getEntityCollisions(this.vehicle, bounds.expandTowards(requestedMovement));

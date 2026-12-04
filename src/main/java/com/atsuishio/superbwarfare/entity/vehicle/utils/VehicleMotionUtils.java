@@ -99,7 +99,7 @@ public final class VehicleMotionUtils {
 
                for (Object element$iv : $this$forEach$iv) {
                   Entity e = (Entity)element$iv;
-                  int $i$a$-forEach-VehicleMotionUtils$supportEntities$1 = 0;
+                  int $i$a$_forEach_VehicleMotionUtils$supportEntities$1 = 0;
                   if (e instanceof Player && vehicle.level().isClientSide) {
                      vehicle.support(e);
                   } else if (!vehicle.level().isClientSide) {
@@ -326,7 +326,7 @@ public final class VehicleMotionUtils {
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       AircraftCollisionSnapshot obbList = vehicle.getAircraftCollisionSnapshot(1.0F);
       if (obbList != null) {
-         int $i$a$-let-VehicleMotionUtils$calculateCombinedAABBOptimized$1 = 0;
+         int $i$a$_let_VehicleMotionUtils$calculateCombinedAABBOptimized$1 = 0;
          return obbList.getQueryBounds();
       } else if (vehicle.enableAABB()) {
          AABB var10000 = vehicle.getBoundingBox();
@@ -507,9 +507,9 @@ public final class VehicleMotionUtils {
       int $i$f$forEach = 0;
 
       for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-         int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+         int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
          Vec3 local = (Vec3)element$iv$iv$iv;
-         int $i$a$-mapNotNull-VehicleMotionUtils$fitTerrainSupportPlane$samples$1 = 0;
+         int $i$a$_mapNotNull_VehicleMotionUtils$fitTerrainSupportPlane$samples$1 = 0;
          Vector4d world = VehicleVecUtils.transformPosition(transform, local.x, local.y, local.z);
          Vec3 point = new Vec3(world.x, world.y, world.z);
          Level level = vehicle.level();
@@ -539,7 +539,7 @@ public final class VehicleMotionUtils {
 
          if (var10000 != null) {
             Object it$iv$iv = var10000;
-            int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+            int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
             destination$iv$iv.add(it$iv$iv);
          }
       }

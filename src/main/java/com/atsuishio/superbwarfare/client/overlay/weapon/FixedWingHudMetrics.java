@@ -26,7 +26,7 @@ public final class FixedWingHudMetrics {
             Vec3 motion = var9;
             Double var3 = motion.length() * 72.0;
             double it = var3.doubleValue();
-            int $i$a$-takeIf-FixedWingHudMetrics$speedKmh$1 = 0;
+            int $i$a$_takeIf_FixedWingHudMetrics$speedKmh$1 = 0;
             return !Double.isInfinite(it) && !Double.isNaN(it) ? var3 : null;
          }
       }
@@ -44,7 +44,7 @@ public final class FixedWingHudMetrics {
          && !Float.isNaN(partialTick)) {
          Float var4 = Mth.rotLerp(RangesKt.coerceIn(partialTick, 0.0F, 1.0F), previous, current);
          float it = var4.floatValue();
-         int $i$a$-takeIf-FixedWingHudMetrics$angle$1 = 0;
+         int $i$a$_takeIf_FixedWingHudMetrics$angle$1 = 0;
          return !Float.isInfinite(it) && !Float.isNaN(it) ? var4 : null;
       } else {
          return null;
@@ -85,7 +85,7 @@ public final class FixedWingHudMetrics {
             return null;
          } else {
             FixedWingControlSurfaceSnapshot controls = var10000;
-            int $i$a$-takeIf-FixedWingHudMetrics$acceptedSnapshot$1 = 0;
+            int $i$a$_takeIf_FixedWingHudMetrics$acceptedSnapshot$1 = 0;
             return controls.getServerTick() == snapshot.getServerTick() ? snapshot : null;
          }
       }
@@ -122,7 +122,7 @@ public final class FixedWingHudMetrics {
                         double soundSpeed = Math.sqrt(401.874018 * temperature) * 1.3060602613200636;
                         Double var18 = speedMetresPerSecond / soundSpeed;
                         double it = var18.doubleValue();
-                        int $i$a$-takeIf-FixedWingHudMetrics$mach$1 = 0;
+                        int $i$a$_takeIf_FixedWingHudMetrics$mach$1 = 0;
                         return !Double.isInfinite(it) && !Double.isNaN(it) && it >= 0.0 ? var18 : null;
                      }
 
@@ -146,7 +146,7 @@ public final class FixedWingHudMetrics {
          if (var8 != null) {
             Double var2 = var8;
             double it = var2.doubleValue();
-            int $i$a$-takeIf-FixedWingHudMetrics$signedLiftG$1 = 0;
+            int $i$a$_takeIf_FixedWingHudMetrics$signedLiftG$1 = 0;
             return !Double.isInfinite(it) && !Double.isNaN(it) ? var2 : null;
          }
       }

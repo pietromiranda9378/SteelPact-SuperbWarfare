@@ -69,37 +69,37 @@ public final class VehicleWeaponScheduleProfile {
       this.roundWeight = roundWeight;
       this.spinUpTicks = spinUpTicks;
       if (this.bulletRpm <= 0) {
-         int $i$a$-require-VehicleWeaponScheduleProfile$1 = 0;
+         int $i$a$_require_VehicleWeaponScheduleProfile$1 = 0;
          String var33 = "bulletRpm must be positive";
          throw new IllegalArgumentException(var33.toString());
       } else if (this.eventRpm <= 0) {
-         int $i$a$-require-VehicleWeaponScheduleProfile$2 = 0;
+         int $i$a$_require_VehicleWeaponScheduleProfile$2 = 0;
          String var31 = "eventRpm must be positive";
          throw new IllegalArgumentException(var31.toString());
       } else if (this.projectilesPerEvent <= 0) {
-         int $i$a$-require-VehicleWeaponScheduleProfile$3 = 0;
+         int $i$a$_require_VehicleWeaponScheduleProfile$3 = 0;
          String var29 = "projectilesPerEvent must be positive";
          throw new IllegalArgumentException(var29.toString());
       } else if (this.soundIntervalProjectiles <= 0) {
-         int $i$a$-require-VehicleWeaponScheduleProfile$4 = 0;
+         int $i$a$_require_VehicleWeaponScheduleProfile$4 = 0;
          String var27 = "soundIntervalProjectiles must be positive";
          throw new IllegalArgumentException(var27.toString());
       } else if (this.releaseGraceTicks < 0) {
-         int $i$a$-require-VehicleWeaponScheduleProfile$5 = 0;
+         int $i$a$_require_VehicleWeaponScheduleProfile$5 = 0;
          String var25 = "releaseGraceTicks cannot be negative";
          throw new IllegalArgumentException(var25.toString());
       } else if (this.maxCatchUpEvents <= 0) {
-         int $i$a$-require-VehicleWeaponScheduleProfile$6 = 0;
+         int $i$a$_require_VehicleWeaponScheduleProfile$6 = 0;
          String var23 = "maxCatchUpEvents must be positive";
          throw new IllegalArgumentException(var23.toString());
       } else {
          int var17 = this.roundWeight;
          if (1 <= var17 ? var17 >= 3 : true) {
-            int $i$a$-require-VehicleWeaponScheduleProfile$7 = 0;
+            int $i$a$_require_VehicleWeaponScheduleProfile$7 = 0;
             String var21 = "roundWeight out of range";
             throw new IllegalArgumentException(var21.toString());
          } else if (this.spinUpTicks < 0) {
-            int $i$a$-require-VehicleWeaponScheduleProfile$8 = 0;
+            int $i$a$_require_VehicleWeaponScheduleProfile$8 = 0;
             String var19 = "spinUpTicks cannot be negative";
             throw new IllegalArgumentException(var19.toString());
          }

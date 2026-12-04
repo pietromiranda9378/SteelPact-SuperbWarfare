@@ -208,7 +208,7 @@ public final class ModParticles {
             }
          }
       );
-      int $i$a$-with-ModParticles$registerParticles$5 = 0;
+      int $i$a$_with_ModParticles$registerParticles$5 = 0;
       event.registerSpriteSet((ParticleType)ModParticleTypes.FIRE_STAR.get(), ModParticles::registerParticles$lambda$10$lambda$0);
       event.registerSpriteSet((ParticleType)ModParticleTypes.WHITE_STAR.get(), ModParticles::registerParticles$lambda$10$lambda$1);
       event.registerSpriteSet((ParticleType)ModParticleTypes.CHAFF_BURST.get(), ModParticles::registerParticles$lambda$10$lambda$2);

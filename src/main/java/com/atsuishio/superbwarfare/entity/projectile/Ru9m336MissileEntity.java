@@ -52,7 +52,7 @@ public class Ru9m336MissileEntity extends MissileProjectile implements BasicGeoP
             Entity var6 = SeekTool.seekDecoy((Entity)this, 32.0, 90.0);
             if (var6 != null) {
                Entity e = var6;
-               int $i$a$-let-Ru9m336MissileEntity$tick$1 = 0;
+               int $i$a$_let_Ru9m336MissileEntity$tick$1 = 0;
                this.setTargetUUID(e.getStringUUID());
                this.distracted = true;
             }

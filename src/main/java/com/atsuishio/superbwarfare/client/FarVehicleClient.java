@@ -93,7 +93,7 @@ public final class FarVehicleClient {
 
       for (Object element$iv : $this$forEach$iv) {
          FarVehicleClient.Copy it = (FarVehicleClient.Copy)element$iv;
-         int $i$a$-forEach-FarVehicleClient$clear$1 = 0;
+         int $i$a$_forEach_FarVehicleClient$clear$1 = 0;
          FarVehicleCopies.INSTANCE.remove(it.getEntity());
       }
 
@@ -139,7 +139,7 @@ public final class FarVehicleClient {
                && vehicle.getVehiclePositionInterpolationSteps() > 0) {
                FarVehicleStore.Entry var9 = store.get(vehicle.getId());
                if (var9 != null) {
-                  int $i$a$-takeIf-FarVehicleClient$renderPresentation$overlap$1 = 0;
+                  int $i$a$_takeIf_FarVehicleClient$renderPresentation$overlap$1 = 0;
                   FarVehicleStore.Entry var10 = Intrinsics.areEqual(var9.getCurrent().getUuid(), vehicle.getUUID().toString())
                         && Intrinsics.areEqual(var9.getCurrent().getType(), BuiltInRegistries.ENTITY_TYPE.getKey(vehicle.getType()).toString())
                         && Intrinsics.areEqual(var9.getCurrent().getOverrideData(), vehicle.getOverride())
@@ -148,7 +148,7 @@ public final class FarVehicleClient {
                      ? var9
                      : null;
                   if (var10 != null) {
-                     $i$a$-takeIf-FarVehicleClient$renderPresentation$overlap$1 = 0;
+                     $i$a$_takeIf_FarVehicleClient$renderPresentation$overlap$1 = 0;
                      FarVehicleStore.Entry segment = FarVehicleStore.Companion.segment(var10, renderTick);
                      float a = FarVehicleStore.Companion.alpha(segment, renderTick);
                      FarVehicleSnapshot from = segment.getPrevious();
@@ -286,7 +286,7 @@ public final class FarVehicleClient {
                      LocalPlayer it = var10003;
                      boolean var10 = var10002;
                      boolean var9 = var10001;
-                     int $i$a$-let-FarVehicleClient$shouldUseRenderCopy$1 = 0;
+                     int $i$a$_let_FarVehicleClient$shouldUseRenderCopy$1 = 0;
                      boolean var11 = vehicle.hasPassenger((Entity)it);
                      var14 = this;
                      var10001 = var9;
@@ -329,7 +329,7 @@ public final class FarVehicleClient {
                   FarVehicleClient.Copy var17 = copies.remove(snapshot.getId());
                   if (var17 != null) {
                      FarVehicleClient.Copy it = var17;
-                     int $i$a$-let-FarVehicleClient$resolve$1 = 0;
+                     int $i$a$_let_FarVehicleClient$resolve$1 = 0;
                      FarVehicleCopies.INSTANCE.remove(it.getEntity());
                   }
 
@@ -340,7 +340,7 @@ public final class FarVehicleClient {
                   FarVehicleClient.Copy var16 = copies.remove(snapshot.getId());
                   if (var16 != null) {
                      FarVehicleClient.Copy it = var16;
-                     int $i$a$-let-FarVehicleClient$resolve$2 = 0;
+                     int $i$a$_let_FarVehicleClient$resolve$2 = 0;
                      FarVehicleCopies.INSTANCE.remove(it.getEntity());
                   }
 

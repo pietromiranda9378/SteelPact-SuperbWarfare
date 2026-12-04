@@ -119,7 +119,7 @@ public class MediumRocketEntity extends FastThrowableProjectile implements Basic
       compound.putInt("FireTime", this.fireTime);
       if (this.type != null) {
          MediumRocketEntity.Type it = this.type;
-         int $i$a$-let-MediumRocketEntity$addAdditionalSaveData$1 = 0;
+         int $i$a$_let_MediumRocketEntity$addAdditionalSaveData$1 = 0;
          compound.putString("Type", it.name());
       }
 
@@ -136,7 +136,7 @@ public class MediumRocketEntity extends FastThrowableProjectile implements Basic
       int $i$f$readIfPresent = 0;
       boolean present$iv = compound.contains(key$iv);
       if (present$iv) {
-         int $i$a$-readIfPresent$default-MediumRocketEntity$readAdditionalSaveData$1 = 0;
+         int $i$a$_readIfPresent$default_MediumRocketEntity$readAdditionalSaveData$1 = 0;
          this.fireProbability = compound.getFloat(key$iv);
       }
 
@@ -145,7 +145,7 @@ public class MediumRocketEntity extends FastThrowableProjectile implements Basic
       $i$f$readIfPresent = 0;
       present$iv = compound.contains(key$iv);
       if (present$iv) {
-         int $i$a$-readIfPresent$default-MediumRocketEntity$readAdditionalSaveData$2 = 0;
+         int $i$a$_readIfPresent$default_MediumRocketEntity$readAdditionalSaveData$2 = 0;
          this.fireTime = compound.getInt(key$iv);
       }
 
@@ -156,32 +156,32 @@ public class MediumRocketEntity extends FastThrowableProjectile implements Basic
       if (present$iv) {
          String it = key$iv;
          CompoundTag $this$readAdditionalSaveData_u24lambda_u245 = compound;
-         int $i$a$-readIfPresent$default-MediumRocketEntity$readAdditionalSaveData$3 = 0;
+         int $i$a$_readIfPresent$default_MediumRocketEntity$readAdditionalSaveData$3 = 0;
          Object[] $this$firstOrNull$iv = MediumRocketEntity.Type.values();
          int $i$f$firstOrNull = 0;
-         int $i$a$-let-MediumRocketEntity$readAdditionalSaveData$3$2 = 0;
+         int $i$a$_let_MediumRocketEntity$readAdditionalSaveData$3$2 = 0;
          int var13 = $this$firstOrNull$iv.length;
 
          Object var10000;
          while (true) {
-            if ($i$a$-let-MediumRocketEntity$readAdditionalSaveData$3$2 >= var13) {
+            if ($i$a$_let_MediumRocketEntity$readAdditionalSaveData$3$2 >= var13) {
                var10000 = null;
                break;
             }
 
-            Object element$iv = $this$firstOrNull$iv[$i$a$-let-MediumRocketEntity$readAdditionalSaveData$3$2];
-            int $i$a$-firstOrNull-MediumRocketEntity$readAdditionalSaveData$3$1 = 0;
+            Object element$iv = $this$firstOrNull$iv[$i$a$_let_MediumRocketEntity$readAdditionalSaveData$3$2];
+            int $i$a$_firstOrNull_MediumRocketEntity$readAdditionalSaveData$3$1 = 0;
             if (Intrinsics.areEqual(((MediumRocketEntity.Type)element$iv).name(), $this$readAdditionalSaveData_u24lambda_u245.getString(it))) {
                var10000 = element$iv;
                break;
             }
 
-            $i$a$-let-MediumRocketEntity$readAdditionalSaveData$3$2++;
+            $i$a$_let_MediumRocketEntity$readAdditionalSaveData$3$2++;
          }
 
          if (var10000 != null) {
             MediumRocketEntity.Type itx = (MediumRocketEntity.Type)var10000;
-            $i$a$-let-MediumRocketEntity$readAdditionalSaveData$3$2 = 0;
+            $i$a$_let_MediumRocketEntity$readAdditionalSaveData$3$2 = 0;
             this.type = itx;
          }
       }
@@ -191,7 +191,7 @@ public class MediumRocketEntity extends FastThrowableProjectile implements Basic
       $i$f$readIfPresent = 0;
       present$iv = compound.contains(key$iv);
       if (present$iv) {
-         int $i$a$-readIfPresent$default-MediumRocketEntity$readAdditionalSaveData$4 = 0;
+         int $i$a$_readIfPresent$default_MediumRocketEntity$readAdditionalSaveData$4 = 0;
          this.spreadAmount = compound.getInt(key$iv);
       }
 
@@ -200,7 +200,7 @@ public class MediumRocketEntity extends FastThrowableProjectile implements Basic
       $i$f$readIfPresent = 0;
       present$iv = compound.contains(key$iv);
       if (present$iv) {
-         int $i$a$-readIfPresent$default-MediumRocketEntity$readAdditionalSaveData$5 = 0;
+         int $i$a$_readIfPresent$default_MediumRocketEntity$readAdditionalSaveData$5 = 0;
          this.spreadAngle = compound.getInt(key$iv);
       }
    }
@@ -355,7 +355,7 @@ public class MediumRocketEntity extends FastThrowableProjectile implements Basic
          int var3 = this.spreadAmount;
 
          for (int var4 = 0; var4 < var3; var4++) {
-            int $i$a$-repeat-MediumRocketEntity$releaseClusterMunitions$1 = 0;
+            int $i$a$_repeat_MediumRocketEntity$releaseClusterMunitions$1 = 0;
             GunGrenadeEntity gunGrenadeEntity = new GunGrenadeEntity(
                shooter,
                level,

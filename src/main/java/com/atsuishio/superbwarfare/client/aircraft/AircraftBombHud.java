@@ -59,7 +59,7 @@ public final class AircraftBombHud {
       if (var10002 != null) {
          int element$iv = var10002.intValue();
          byte var11 = 1;
-         int $i$a$-let-AircraftBombHud$selectedBomb$1 = 0;
+         int $i$a$_let_AircraftBombHud$selectedBomb$1 = 0;
          String var12 = current.getGunName(0, element$iv);
          var10000 = $this$firstOrNull$iv;
          var10001 = var11;
@@ -77,12 +77,12 @@ public final class AircraftBombHud {
          if (var4.hasNext()) {
             Object element$iv = var4.next();
             String id = (String)element$iv;
-            int $i$a$-firstOrNull-AircraftBombHud$selectedBomb$2 = 0;
+            int $i$a$_firstOrNull_AircraftBombHud$selectedBomb$2 = 0;
             String var17 = AircraftStoreWeapons.INSTANCE.mountId(id);
             boolean var18;
             if (var17 != null) {
                String mount = var17;
-               int $i$a$-let-AircraftBombHud$selectedBomb$2$1 = 0;
+               int $i$a$_let_AircraftBombHud$selectedBomb$2$1 = 0;
                var18 = AircraftBombPredictor.isFreeFall(AircraftArmamentManager.INSTANCE.equippedStore$superbwarfare(current, mount));
             } else {
                var18 = false;
@@ -134,7 +134,7 @@ public final class AircraftBombHud {
                   if (mc.player != null) {
                      label43: {
                         LocalPlayer it = mc.player;
-                        int $i$a$-let-AircraftBombHud$release$latencyMs$1 = 0;
+                        int $i$a$_let_AircraftBombHud$release$latencyMs$1 = 0;
                         ClientPacketListener var10000 = mc.getConnection();
                         if (var10000 != null) {
                            PlayerInfo var15 = var10000.getPlayerInfo(it.getUUID());
@@ -183,7 +183,7 @@ public final class AircraftBombHud {
             VehicleEntity current = selected instanceof VehicleEntity ? (VehicleEntity)selected : null;
             String var10000;
             if (current != null) {
-               int $i$a$-let-AircraftBombHud$tick$selected$1 = 0;
+               int $i$a$_let_AircraftBombHud$tick$selected$1 = 0;
                var10000 = this.selectedBomb(current);
             } else {
                var10000 = null;
@@ -200,7 +200,7 @@ public final class AircraftBombHud {
                boolean var11;
                if (mc.player != null) {
                   Entity p0 = (Entity)mc.player;
-                  int $i$a$-let-AircraftBombHud$tick$1 = 0;
+                  int $i$a$_let_AircraftBombHud$tick$1 = 0;
                   var11 = current.getSeatIndex(p0) == 0;
                } else {
                   var11 = false;

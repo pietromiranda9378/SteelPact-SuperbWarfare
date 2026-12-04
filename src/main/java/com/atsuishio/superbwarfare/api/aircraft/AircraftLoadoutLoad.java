@@ -74,12 +74,12 @@ public final class AircraftLoadoutLoad {
                }
 
                Vec3 it = (Vec3)capacity.next();
-               int $i$a$-maxOf-AircraftLoadoutLoad$of$1 = 0;
+               int $i$a$_maxOf_AircraftLoadoutLoad$of$1 = 0;
                double share = Math.abs(it.x);
 
                while (capacity.hasNext()) {
                   Vec3 itx = (Vec3)capacity.next();
-                  int $i$a$-maxOf-AircraftLoadoutLoad$of$1x = 0;
+                  int $i$a$_maxOf_AircraftLoadoutLoad$of$1x = 0;
                   double index = Math.abs(itx.x);
                   share = Math.max(share, index);
                }
@@ -140,12 +140,12 @@ public final class AircraftLoadoutLoad {
             var10000 = store.get("DragAreaM2");
             if (var10000 != null) {
                JsonElement drag = var10000;
-               int $i$a$-takeIf-AircraftLoadoutLoad$mountLoad$authored$1 = 0;
+               int $i$a$_takeIf_AircraftLoadoutLoad$mountLoad$authored$1 = 0;
                var10000 = drag.isJsonPrimitive() && drag.getAsJsonPrimitive().isNumber() ? drag : null;
                if (var10000 != null) {
                   Double var24 = var10000.getAsDouble();
                   double it = var24.doubleValue();
-                  int $i$a$-takeIf-AircraftLoadoutLoad$mountLoad$authored$2 = 0;
+                  int $i$a$_takeIf_AircraftLoadoutLoad$mountLoad$authored$2 = 0;
                   var27 = !Double.isInfinite(it) && !Double.isNaN(it) && it >= 0.0 ? var24 : null;
                   break label75;
                }

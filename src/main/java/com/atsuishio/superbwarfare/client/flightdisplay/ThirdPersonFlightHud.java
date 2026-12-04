@@ -80,7 +80,7 @@ public final class ThirdPersonFlightHud {
                      float paintHeight = 368.0F;
                      Double frame = mc.getWindow().getGuiScale();
                      double it = frame.doubleValue();
-                     int $i$a$-takeIf-ThirdPersonFlightHud$render$guiScale$1 = 0;
+                     int $i$a$_takeIf_ThirdPersonFlightHud$render$guiScale$1 = 0;
                      Double var41 = !Double.isInfinite(it) && !Double.isNaN(it) && it > 0.0 ? frame : null;
                      double guiScale = var41 != null ? var41 : 1.0;
                      HudPainter.StrokeStyle stroke = new HudPainter.StrokeStyle(

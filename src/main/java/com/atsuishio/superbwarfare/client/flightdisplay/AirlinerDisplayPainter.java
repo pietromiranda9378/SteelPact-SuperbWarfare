@@ -150,7 +150,7 @@ public final class AirlinerDisplayPainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$eadi_u24lambda_u240 = s$iv;
-      int $i$a$-shapes-AirlinerDisplayPainter$eadi$1 = 0;
+      int $i$a$_shapes_AirlinerDisplayPainter$eadi$1 = 0;
       s$iv.rect(-700.0F, -1600.0F, 700.0F, 0.0F, p.getSky());
       s$iv.rect(-700.0F, 0.0F, 700.0F, 1600.0F, p.getGround());
       s$iv.rect(-700.0F, -2.0F, 700.0F, 2.0F, p.getWhite());
@@ -179,7 +179,7 @@ public final class AirlinerDisplayPainter {
       DisplayDraw this_$ivx = DisplayDraw.INSTANCE;
       int $i$f$shapesx = 0;
       DisplayDraw.Shapes s$ivx = new DisplayDraw.Shapes(g);
-      int $i$a$-shapes-AirlinerDisplayPainter$eadi$2 = 0;
+      int $i$a$_shapes_AirlinerDisplayPainter$eadi$2 = 0;
       s$ivx.disc(260.0F, 250.0F, 400.0F, 196.0F, p.getBlack(), 72);
       s$ivx.draw();
       RenderSystem.disableScissor();
@@ -188,10 +188,10 @@ public final class AirlinerDisplayPainter {
       Double var10001 = s.getPathUp();
       float fdPitch = (float)RangesKt.coerceIn((s.getPitchUp() - (var10001 != null ? var10001 : s.getPitchUp())) * 7.2F, -90.0, 90.0);
       DisplayDraw this_$ivxx = DisplayDraw.INSTANCE;
-      $i$a$-shapes-AirlinerDisplayPainter$eadi$2 = 0;
+      $i$a$_shapes_AirlinerDisplayPainter$eadi$2 = 0;
       DisplayDraw.Shapes s$ivxx = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$eadi_u24lambda_u242 = s$ivxx;
-      int $i$a$-shapes-AirlinerDisplayPainter$eadi$3 = 0;
+      int $i$a$_shapes_AirlinerDisplayPainter$eadi$3 = 0;
       int[] ra = new int[]{-60, -45, -30, -20, -10, 10, 20, 30, 45, 60};
       int[] color = ra;
       int var46 = 0;
@@ -246,9 +246,9 @@ public final class AirlinerDisplayPainter {
       pose.translate(260.0F, 250.0F, 0.0F);
       pose.mulPose(Axis.ZP.rotationDegrees(-((float)s.getRollRight())));
       this_$ivxx = DisplayDraw.INSTANCE;
-      $i$a$-shapes-AirlinerDisplayPainter$eadi$2 = 0;
+      $i$a$_shapes_AirlinerDisplayPainter$eadi$2 = 0;
       s$ivxx = new DisplayDraw.Shapes(g);
-      $i$a$-shapes-AirlinerDisplayPainter$eadi$3 = 0;
+      $i$a$_shapes_AirlinerDisplayPainter$eadi$3 = 0;
       s$ivxx.tri(-10.0F, -r + 18.0F, 10.0F, -r + 18.0F, 0.0F, -r + 2.0F, p.getWhite());
       s$ivxx.draw();
       pose.popPose();
@@ -286,7 +286,7 @@ public final class AirlinerDisplayPainter {
       Double var66;
       if (var65 != null) {
          double it = var65.doubleValue();
-         int $i$a$-let-AirlinerDisplayPainter$eadi$ra$1 = 0;
+         int $i$a$_let_AirlinerDisplayPainter$eadi$ra$1 = 0;
          var66 = it * 3.2808;
       } else {
          var66 = null;
@@ -369,7 +369,7 @@ public final class AirlinerDisplayPainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$ehsi_u24lambda_u245 = s$iv;
-      int $i$a$-shapes-AirlinerDisplayPainter$ehsi$1 = 0;
+      int $i$a$_shapes_AirlinerDisplayPainter$ehsi$1 = 0;
 
       for (int d = 0; d < 360; d += 5) {
          double rel = INSTANCE.Mth_wrap(d - hdg);
@@ -431,11 +431,11 @@ public final class AirlinerDisplayPainter {
       RenderSystem.disableScissor();
       DisplayDraw.INSTANCE.triangle(g, cx, cy - 26.0F, cx - 16.0F, cy + 10.0F, cx + 16.0F, cy + 10.0F, p.getWhite());
       DisplayDraw.INSTANCE.triangle(g, cx, cy - 18.0F, cx - 10.0F, cy + 5.0F, cx + 10.0F, cy + 5.0F, p.getBlack());
-      $i$a$-shapes-AirlinerDisplayPainter$ehsi$1 = MathKt.roundToInt((hdg % 360.0 + 360.0) % 360.0) % 360;
+      $i$a$_shapes_AirlinerDisplayPainter$ehsi$1 = MathKt.roundToInt((hdg % 360.0 + 360.0) % 360.0) % 360;
       DisplayDraw.INSTANCE.outline(g, 206, 22, 306, 66, 3, p.getWhite());
       DisplayDraw var41 = DisplayDraw.INSTANCE;
       String var30 = "%03d";
-      Object[] var34 = new Object[]{$i$a$-shapes-AirlinerDisplayPainter$ehsi$1 == 0 ? 360 : $i$a$-shapes-AirlinerDisplayPainter$ehsi$1};
+      Object[] var34 = new Object[]{$i$a$_shapes_AirlinerDisplayPainter$ehsi$1 == 0 ? 360 : $i$a$_shapes_AirlinerDisplayPainter$ehsi$1};
       String var10002 = String.format(var30, Arrays.copyOf(var34, var34.length));
       Intrinsics.checkNotNullExpressionValue(var10002, "format(...)");
       var41.text(g, var10002, 256.0F, 46.0F, 2.8F, p.getWhite(), DisplayDraw.Align.CENTER);
@@ -483,7 +483,7 @@ public final class AirlinerDisplayPainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$dial_u24lambda_u246 = s$iv;
-      int $i$a$-shapes-AirlinerDisplayPainter$dial$1 = 0;
+      int $i$a$_shapes_AirlinerDisplayPainter$dial$1 = 0;
 
       for (double a = 0.0; a < sweep; a += 4.0) {
          $this$dial_u24lambda_u246.tick(cx, cy, start + a, r - 1.5F, r + 1.5F, 3.2F, p.getWhite());
@@ -716,7 +716,7 @@ public final class AirlinerDisplayPainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$eicasLower_u24lambda_u247 = s$iv;
-      int $i$a$-shapes-AirlinerDisplayPainter$eicasLower$1 = 0;
+      int $i$a$_shapes_AirlinerDisplayPainter$eicasLower$1 = 0;
       int k = 0;
 
       for (int var33 = rowsx.size(); k < var33; k++) {
@@ -776,7 +776,7 @@ public final class AirlinerDisplayPainter {
 
       for (Object item$iv$iv : var80) {
          double low = ((Number)item$iv$iv).doubleValue();
-         int $i$a$-map-AirlinerDisplayPainter$eicasLower$2 = 0;
+         int $i$a$_map_AirlinerDisplayPainter$eicasLower$2 = 0;
          String var44 = "%.2f";
          Object[] var45 = new Object[]{low};
          String var104 = String.format(var44, Arrays.copyOf(var45, var45.length));
@@ -795,7 +795,7 @@ public final class AirlinerDisplayPainter {
 
       for (Object item$iv$iv : var80) {
          double var93 = ((Number)item$iv$iv).doubleValue();
-         int $i$a$-map-AirlinerDisplayPainter$eicasLower$3 = 0;
+         int $i$a$_map_AirlinerDisplayPainter$eicasLower$3 = 0;
          String var96 = "%.1f";
          Object[] var97 = new Object[]{var93};
          String var105 = String.format(var96, Arrays.copyOf(var97, var97.length));

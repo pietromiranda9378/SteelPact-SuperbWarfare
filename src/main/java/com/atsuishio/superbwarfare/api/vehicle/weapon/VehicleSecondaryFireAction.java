@@ -97,7 +97,7 @@ public final class VehicleSecondaryFireAction extends VehicleAction {
       Player var10000 = context.operator();
       if (var10000 != null) {
          Player it = var10000;
-         int $i$a$-let-VehicleSecondaryFireAction$update$1 = 0;
+         int $i$a$_let_VehicleSecondaryFireAction$update$1 = 0;
          this.vehicle.updateSecondaryWeaponTrigger((LivingEntity)it, value);
       }
    }

@@ -61,7 +61,7 @@ public enum ReticleUnit {
             if (var4.hasNext()) {
                Object element$iv = var4.next();
                ReticleUnit it = (ReticleUnit)element$iv;
-               int $i$a$-firstOrNull-ReticleUnit$Companion$of$1 = 0;
+               int $i$a$_firstOrNull_ReticleUnit$Companion$of$1 = 0;
                if (!Intrinsics.areEqual(it.getKey(), key)) {
                   continue;
                }

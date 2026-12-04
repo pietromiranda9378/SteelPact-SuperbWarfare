@@ -57,7 +57,7 @@ public final class ProjectilePresentation {
       this.extensions = extensions;
       CharSequence var5 = this.weapon;
       if (!WEAPON.matches(var5)) {
-         int $i$a$-require-ProjectilePresentation$4 = 0;
+         int $i$a$_require_ProjectilePresentation$4 = 0;
          String var13 = "Weapon must be <entity type>/<weapon> or a gun id";
          throw new IllegalArgumentException(var13.toString());
       } else {
@@ -75,13 +75,13 @@ public final class ProjectilePresentation {
          }
 
          if (!var10000) {
-            int $i$a$-require-ProjectilePresentation$5 = 0;
+            int $i$a$_require_ProjectilePresentation$5 = 0;
             String var11 = "Ammo must be an item id";
             throw new IllegalArgumentException(var11.toString());
          } else {
             var5 = this.visualProfile;
             if (!RESOURCE_ID.matches(var5)) {
-               int $i$a$-require-ProjectilePresentation$6 = 0;
+               int $i$a$_require_ProjectilePresentation$6 = 0;
                String var9 = "VisualProfile must be a resource id";
                throw new IllegalArgumentException(var9.toString());
             }
@@ -271,7 +271,7 @@ public final class ProjectilePresentation {
 
       CharSequence var7 = this.weapon;
       if (!WEAPON.matches(var7)) {
-         int $i$a$-require-ProjectilePresentation$4 = 0;
+         int $i$a$_require_ProjectilePresentation$4 = 0;
          String var15 = "Weapon must be <entity type>/<weapon> or a gun id";
          throw new IllegalArgumentException(var15.toString());
       } else {
@@ -289,13 +289,13 @@ public final class ProjectilePresentation {
          }
 
          if (!var10000) {
-            int $i$a$-require-ProjectilePresentation$5 = 0;
+            int $i$a$_require_ProjectilePresentation$5 = 0;
             String var13 = "Ammo must be an item id";
             throw new IllegalArgumentException(var13.toString());
          } else {
             var7 = this.visualProfile;
             if (!RESOURCE_ID.matches(var7)) {
-               int $i$a$-require-ProjectilePresentation$6 = 0;
+               int $i$a$_require_ProjectilePresentation$6 = 0;
                String var11 = "VisualProfile must be a resource id";
                throw new IllegalArgumentException(var11.toString());
             }

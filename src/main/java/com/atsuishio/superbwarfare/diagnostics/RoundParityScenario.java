@@ -190,7 +190,7 @@ public final class RoundParityScenario {
             }
 
             String id = (String)item$iv;
-            int $i$a$-forEachIndexed-RoundParityScenario$start$1 = 0;
+            int $i$a$_forEachIndexed_RoundParityScenario$start$1 = 0;
             Entity entity = INSTANCE.spawn(level, id, new Vec3(origin.getX() + (var16 - 2) * 9.0, origin.getY(), origin.getZ()));
             VehicleEntity var42 = entity instanceof VehicleEntity ? (VehicleEntity)entity : null;
             if ((entity instanceof VehicleEntity ? (VehicleEntity)entity : null) != null) {
@@ -212,7 +212,7 @@ public final class RoundParityScenario {
             }
 
             String var39 = (String)item$iv;
-            int $i$a$-forEachIndexed-RoundParityScenario$start$2 = 0;
+            int $i$a$_forEachIndexed_RoundParityScenario$start$2 = 0;
             Entity var44 = INSTANCE.spawn(
                level, var39, new Vec3(origin.getX() + (var38 % 3 - 1) * 12.0, origin.getY(), origin.getZ() + 60.0 + var38 / 3 * 70.0)
             );
@@ -325,7 +325,7 @@ public final class RoundParityScenario {
 
       for (Object element$iv$iv : $this$filter$iv) {
          Entity it = (Entity)element$iv$iv;
-         int $i$a$-filter-RoundParityScenario$aim$alive$1 = 0;
+         int $i$a$_filter_RoundParityScenario$aim$alive$1 = 0;
          if (!it.isRemoved()) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -503,7 +503,7 @@ public final class RoundParityScenario {
 
                for (Object element$iv : var18) {
                   Entity it = (Entity)element$iv;
-                  int $i$a$-count-RoundParityScenario$tick$1 = 0;
+                  int $i$a$_count_RoundParityScenario$tick$1 = 0;
                   if (!it.isRemoved() && r.getLevel().getEntities().get(it.getId()) == it) {
                      if (++count$iv < 0) {
                         CollectionsKt.throwCountOverflow();
@@ -547,11 +547,11 @@ public final class RoundParityScenario {
 
       try {
          RoundParityScenario $this$reseed_u24lambda_u2411x = var23;
-         int $i$a$-runCatching-RoundParityScenario$reseed$1 = 0;
+         int $i$a$_runCatching_RoundParityScenario$reseed$1 = 0;
          Math.random();
          Field field = Class.forName("java.lang.Math$RandomNumberGeneratorHolder").getDeclaredField("randomNumberGenerator");
          Field unsafe = Class.forName("sun.misc.Unsafe").getDeclaredField("theUnsafe");
-         int $i$a$-also-RoundParityScenario$reseed$1$unsafeField$1 = 0;
+         int $i$a$_also_RoundParityScenario$reseed$1$unsafeField$1 = 0;
          unsafe.setAccessible(true);
          Object unsafex = unsafe.get(null);
          Class type = unsafex.getClass();
@@ -590,7 +590,7 @@ public final class RoundParityScenario {
       Throwable var45 = Result.exceptionOrNull-impl(var24);
       if (var45 != null) {
          Throwable var26 = var45;
-         int $i$a$-onFailure-RoundParityScenario$reseed$2 = 0;
+         int $i$a$_onFailure_RoundParityScenario$reseed$2 = 0;
          if (r.getAge() == 0) {
             INSTANCE.log(r, "math_random_reseed_failed " + var26);
          }

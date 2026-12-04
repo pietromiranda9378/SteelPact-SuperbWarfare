@@ -60,7 +60,7 @@ public final class SonicBoomClient {
                         int var7 = burst.getCount();
 
                         for (int var12 = 0; var12 < var7; var12++) {
-                           int $i$a$-repeat-SonicBoomClient$emitNative$1 = 0;
+                           int $i$a$_repeat_SonicBoomClient$emitNative$1 = 0;
                            level.addAlwaysVisibleParticle(
                               (ParticleOptions)type,
                               true,

@@ -23,7 +23,7 @@ public final class StallHold {
 
    public final void anchorAt(int step, long clock, long nowNs) {
       if (clock < 0L) {
-         int $i$a$-require-StallHold$anchorAt$1 = 0;
+         int $i$a$_require_StallHold$anchorAt$1 = 0;
          String var7 = "Negative anchor clock " + clock;
          throw new IllegalArgumentException(var7.toString());
       } else {
@@ -76,7 +76,7 @@ public final class StallHold {
    @Nullable
    public final Double serverStepAt(double serverTime, long nowNs) {
       if (Double.isInfinite(serverTime) || Double.isNaN(serverTime)) {
-         int $i$a$-require-StallHold$serverStepAt$1 = 0;
+         int $i$a$_require_StallHold$serverStepAt$1 = 0;
          String var7 = "Smoothed server time " + serverTime;
          throw new IllegalArgumentException(var7.toString());
       } else if (this.anchorStep == Integer.MIN_VALUE) {

@@ -97,7 +97,7 @@ public final class TestAircraftPilot implements FixedWingExternalPilot {
                level = var10000;
                if (this.terrain != null) {
                   TestAircraftTerrain ahead = this.terrain;
-                  int $i$a$-takeIf-TestAircraftPilot$command$sampler$1 = 0;
+                  int $i$a$_takeIf_TestAircraftPilot$command$sampler$1 = 0;
                   var28 = this.terrainLevel == level ? ahead : null;
                   if ((this.terrainLevel == level ? ahead : null) != null) {
                      break label72;
@@ -105,7 +105,7 @@ public final class TestAircraftPilot implements FixedWingExternalPilot {
                }
 
                TestAircraftTerrain var20 = Companion.terrainFor(level);
-               int $i$a$-also-TestAircraftPilot$command$sampler$2 = 0;
+               int $i$a$_also_TestAircraftPilot$command$sampler$2 = 0;
                this.terrain = var20;
                this.terrainLevel = level;
                var28 = var20;
@@ -125,7 +125,7 @@ public final class TestAircraftPilot implements FixedWingExternalPilot {
 
             Double density = sampler.height(vehicle.getX(), vehicle.getZ(), input.getServerTick());
             double p0 = density.doubleValue();
-            int $i$a$-takeIf-TestAircraftPilot$command$below$1 = 0;
+            int $i$a$_takeIf_TestAircraftPilot$command$below$1 = 0;
             Double var29 = !Double.isInfinite(p0) && !Double.isNaN(p0) ? density : null;
             double belowx = var29 != null ? var29 : level.getMinBuildHeight();
             TestAircraftPilotLogic.Sensors sensorsx = new TestAircraftPilotLogic.Sensors(
@@ -191,7 +191,7 @@ public final class TestAircraftPilot implements FixedWingExternalPilot {
             Function2 var9 = var10002;
             Function2 var8 = var10001;
             Function2 var7 = var10000;
-            int $i$a$-getOrPut-TestAircraftPilot$Companion$terrainFor$4 = 0;
+            int $i$a$_getOrPut_TestAircraftPilot$Companion$terrainFor$4 = 0;
             ExecutorService var15 = Util.backgroundExecutor();
             Intrinsics.checkNotNullExpressionValue(var15, "backgroundExecutor(...)");
             TestAircraftTerrainEstimates var10 = new TestAircraftTerrainEstimates(var15, 0, 2, null);

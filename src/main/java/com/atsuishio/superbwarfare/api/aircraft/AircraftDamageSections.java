@@ -143,15 +143,15 @@ public final class AircraftDamageSections {
                   var23 = (Integer)minElem$iv;
                } else {
                   int i = ((Number)minElem$iv).intValue();
-                  int $i$a$-minByOrNull-AircraftDamageSections$fuselageOf$nearest$1 = 0;
+                  int $i$a$_minByOrNull_AircraftDamageSections$fuselageOf$nearest$1 = 0;
                   AircraftTerrainBox b = (AircraftTerrainBox)boxes.get(i);
                   double minValue$iv = Math.max(b.getMinimum().z - z, Math.max(0.0, z - b.getMaximum().z));
 
                   do {
                      Object e$iv = iterator$iv.next();
-                     $i$a$-minByOrNull-AircraftDamageSections$fuselageOf$nearest$1 = ((Number)e$iv).intValue();
-                     int $i$a$-minByOrNull-AircraftDamageSections$fuselageOf$nearest$1x = 0;
-                     AircraftTerrainBox bx = (AircraftTerrainBox)boxes.get($i$a$-minByOrNull-AircraftDamageSections$fuselageOf$nearest$1);
+                     $i$a$_minByOrNull_AircraftDamageSections$fuselageOf$nearest$1 = ((Number)e$iv).intValue();
+                     int $i$a$_minByOrNull_AircraftDamageSections$fuselageOf$nearest$1x = 0;
+                     AircraftTerrainBox bx = (AircraftTerrainBox)boxes.get($i$a$_minByOrNull_AircraftDamageSections$fuselageOf$nearest$1);
                      double v$iv = Math.max(bx.getMinimum().z - z, Math.max(0.0, z - bx.getMaximum().z));
                      if (Double.compare(minValue$iv, v$iv) > 0) {
                         minElem$iv = e$iv;
@@ -262,7 +262,7 @@ public final class AircraftDamageSections {
 
          for (Object element$iv$iv : $this$filter$iv) {
             ResourceLocation it = (ResourceLocation)element$iv$iv;
-            int $i$a$-filter-AircraftDamageSections$brokenModules$1 = 0;
+            int $i$a$_filter_AircraftDamageSections$brokenModules$1 = 0;
             if (gone(vehicle, it)) {
                destination$iv$iv.add(element$iv$iv);
             }
@@ -287,7 +287,7 @@ public final class AircraftDamageSections {
 
       for (Object element$iv$iv : $this$filter$ivx) {
          String it = (String)element$iv$iv;
-         int $i$a$-filter-AircraftDamageSections$farModuleSnapshot$1 = 0;
+         int $i$a$_filter_AircraftDamageSections$farModuleSnapshot$1 = 0;
          if (FAR_MODULE.matches(it)) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -323,7 +323,7 @@ public final class AircraftDamageSections {
 
          while (var7.hasNext()) {
             int item$iv$iv = ((IntIterator)var7).nextInt();
-            int $i$a$-map-AircraftDamageSections$moduleIds$1 = 0;
+            int $i$a$_map_AircraftDamageSections$moduleIds$1 = 0;
             destination$iv$iv.add(moduleId("fuselage", item$iv$iv));
          }
 
@@ -337,7 +337,7 @@ public final class AircraftDamageSections {
 
          while (var7.hasNext()) {
             int item$iv$iv = ((IntIterator)var7).nextInt();
-            int $i$a$-map-AircraftDamageSections$moduleIds$2 = 0;
+            int $i$a$_map_AircraftDamageSections$moduleIds$2 = 0;
             destination$iv$iv.add(moduleId("engine", item$iv$iv));
          }
 
@@ -350,7 +350,7 @@ public final class AircraftDamageSections {
 
          for (Object element$iv$iv : $this$map$iv) {
             AircraftDamageSurface s = (AircraftDamageSurface)element$iv$iv;
-            int $i$a$-flatMap-AircraftDamageSections$moduleIds$3 = 0;
+            int $i$a$_flatMap_AircraftDamageSections$moduleIds$3 = 0;
             Iterable $this$map$ivx = (Iterable)CollectionsKt.getIndices(s.getSections());
             int $i$f$mapx = 0;
             var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivx, 10));
@@ -359,7 +359,7 @@ public final class AircraftDamageSections {
 
             while (var16.hasNext()) {
                int item$iv$iv = ((IntIterator)var16).nextInt();
-               int $i$a$-map-AircraftDamageSections$moduleIds$3$1 = 0;
+               int $i$a$_map_AircraftDamageSections$moduleIds$3$1 = 0;
                destination$iv$ivx.add(moduleId(s.getId(), item$iv$iv));
             }
 
@@ -390,7 +390,7 @@ public final class AircraftDamageSections {
 
             Object element$iv = it.next();
             AircraftDamageSurface itx = (AircraftDamageSurface)element$iv;
-            int $i$a$-firstOrNull-AircraftDamageSections$share$1 = 0;
+            int $i$a$_firstOrNull_AircraftDamageSections$share$1 = 0;
             if (Intrinsics.areEqual(itx.getId(), part)) {
                var16 = element$iv;
                break;
@@ -400,11 +400,11 @@ public final class AircraftDamageSections {
          AircraftDamageSurface var17 = (AircraftDamageSurface)var16;
          if ((AircraftDamageSurface)var16 != null) {
             AircraftDamageSurface var12 = var17;
-            int $i$a$-takeIf-AircraftDamageSections$share$2 = 0;
+            int $i$a$_takeIf_AircraftDamageSections$share$2 = 0;
             AircraftDamageSurface var18 = (0 <= index ? index < var12.getSections().size() : false) ? var12 : null;
             if (var18 != null) {
                AircraftDamageSurface itx = var18;
-               $i$a$-takeIf-AircraftDamageSections$share$2 = 0;
+               $i$a$_takeIf_AircraftDamageSections$share$2 = 0;
                return ArraysKt.getOrNull(
                   Intrinsics.areEqual(itx.getKind(), "WING") ? (rotorcraft ? ROTORCRAFT_WING_SHARES : WING_SHARES) : SURFACE_SHARES, index
                );
@@ -559,7 +559,7 @@ public final class AircraftDamageSections {
 
                for (Object element$iv : $this$forEach$iv) {
                   ResourceLocation it = (ResourceLocation)element$iv;
-                  int $i$a$-forEach-AircraftDamageSections$enforceTailMount$1 = 0;
+                  int $i$a$_forEach_AircraftDamageSections$enforceTailMount$1 = 0;
                   INSTANCE.destroy(vehicle, it);
                }
 
@@ -595,7 +595,7 @@ public final class AircraftDamageSections {
 
          for (Object element$iv$iv : $this$flatMap$iv) {
             AircraftDamageSurface s = (AircraftDamageSurface)element$iv$iv;
-            int $i$a$-flatMap-AircraftDamageSections$goneBoxes$1 = 0;
+            int $i$a$_flatMap_AircraftDamageSections$goneBoxes$1 = 0;
             Iterable $this$filterIndexed$iv = s.getSections();
             int $i$f$filterIndexed = 0;
             var destination$iv$ivx = new ArrayList();
@@ -609,8 +609,8 @@ public final class AircraftDamageSections {
                   CollectionsKt.throwIndexOverflow();
                }
 
-               int $i$a$-forEachIndexed-CollectionsKt___CollectionsKt$filterIndexedTo$1$iv$iv = 0;
-               int $i$a$-filterIndexed-AircraftDamageSections$goneBoxes$1$1 = 0;
+               int $i$a$_forEachIndexed_CollectionsKt___CollectionsKt$filterIndexedTo$1$iv$iv = 0;
+               int $i$a$_filterIndexed_AircraftDamageSections$goneBoxes$1$1 = 0;
                if (INSTANCE.gone(vehicle, s, var21)) {
                   destination$iv$ivx.add(item$iv$iv$iv);
                }
@@ -639,7 +639,7 @@ public final class AircraftDamageSections {
 
             for (Object element$iv$iv : $this$flatMap$iv) {
                AircraftDamageSurface it = (AircraftDamageSurface)element$iv$iv;
-               int $i$a$-flatMap-AircraftDamageSections$surfaceBoxes$1 = 0;
+               int $i$a$_flatMap_AircraftDamageSections$surfaceBoxes$1 = 0;
                Iterable list$iv$iv = it.getSections();
                CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
             }
@@ -765,7 +765,7 @@ public final class AircraftDamageSections {
             VehicleModuleState var10000 = vehicle.getVehicleModuleState(moduleId("fuselage", RangesKt.coerceIn(segment, 0, 2)));
             if (var10000 != null) {
                VehicleModuleState it = var10000;
-               int $i$a$-let-AircraftDamageSections$damageFuselage$1 = 0;
+               int $i$a$_let_AircraftDamageSections$damageFuselage$1 = 0;
                vehicle.damageVehicleModule(it.getId(), it.getMaxHealth() * 2.0 + 1.0);
             }
 
@@ -794,7 +794,7 @@ public final class AircraftDamageSections {
             if (index.hasNext()) {
                Object element$iv = index.next();
                int it = ((Number)element$iv).intValue();
-               int $i$a$-firstOrNull-AircraftDamageSections$checkFuselage$broken$1 = 0;
+               int $i$a$_firstOrNull_AircraftDamageSections$checkFuselage$broken$1 = 0;
                if (!gone(vehicle, moduleId("fuselage", it))) {
                   continue;
                }
@@ -887,7 +887,7 @@ public final class AircraftDamageSections {
                   }
 
                   AircraftTerrainBox box = (AircraftTerrainBox)item$iv;
-                  int $i$a$-forEachIndexed-AircraftDamageSections$blastTargets$1 = 0;
+                  int $i$a$_forEachIndexed_AircraftDamageSections$blastTargets$1 = 0;
                   double d = blastTargets$distance(local, box.getMinimum(), box.getMaximum());
                   if (fuselage == null || d < ((AircraftDamageSections.BlastTarget)fuselage).getDistance()) {
                      fuselage = new AircraftDamageSections.BlastTarget(moduleId("fuselage", FUSELAGE_OF_WRECK[RangesKt.coerceAtMost(var14, 3)]), d);
@@ -900,7 +900,7 @@ public final class AircraftDamageSections {
          label106: {
             var26 = out;
             if (fuselage != null) {
-               int $i$a$-let-AircraftDamageSections$blastTargets$2 = 0;
+               int $i$a$_let_AircraftDamageSections$blastTargets$2 = 0;
                var49 = AircraftDamageSections.BlastTarget.copy$default(
                   (AircraftDamageSections.BlastTarget)fuselage, null, ((AircraftDamageSections.BlastTarget)fuselage).getDistance() + 0.01, 1, null
                );
@@ -918,12 +918,12 @@ public final class AircraftDamageSections {
                var51 = null;
             } else {
                AircraftDamageSections.BlastTarget it = (AircraftDamageSections.BlastTarget)var40.next();
-               int $i$a$-minOfOrNull-AircraftDamageSections$blastTargets$3 = 0;
+               int $i$a$_minOfOrNull_AircraftDamageSections$blastTargets$3 = 0;
                double var43 = it.getDistance();
 
                while (var40.hasNext()) {
                   AircraftDamageSections.BlastTarget itx = (AircraftDamageSections.BlastTarget)var40.next();
-                  int $i$a$-minOfOrNull-AircraftDamageSections$blastTargets$3x = 0;
+                  int $i$a$_minOfOrNull_AircraftDamageSections$blastTargets$3x = 0;
                   double var19 = itx.getDistance();
                   var43 = Math.min(var43, var19);
                }
@@ -982,12 +982,12 @@ public final class AircraftDamageSections {
             throw new NoSuchElementException();
          } else {
             AircraftDamageSections.BlastTarget it = (AircraftDamageSections.BlastTarget)var10.next();
-            int $i$a$-minOf-AircraftDamageSections$splash$nearest$1 = 0;
+            int $i$a$_minOf_AircraftDamageSections$splash$nearest$1 = 0;
             double $i$f$associate = it.getDistance();
 
             while (var10.hasNext()) {
                AircraftDamageSections.BlastTarget itx = (AircraftDamageSections.BlastTarget)var10.next();
-               int $i$a$-minOf-AircraftDamageSections$splash$nearest$1x = 0;
+               int $i$a$_minOf_AircraftDamageSections$splash$nearest$1x = 0;
                double destination$iv$iv = itx.getDistance();
                $i$f$associate = Math.min($i$f$associate, destination$iv$iv);
             }
@@ -1002,10 +1002,10 @@ public final class AircraftDamageSections {
 
             for (Object element$iv$iv : $this$associate$iv) {
                AircraftDamageSections.BlastTarget itx = (AircraftDamageSections.BlastTarget)element$iv$iv;
-               int $i$a$-associate-AircraftDamageSections$splash$weights$1 = 0;
+               int $i$a$_associate_AircraftDamageSections$splash$weights$1 = 0;
                double it$iv$iv = RangesKt.coerceAtLeast(1.0 - (itx.getDistance() - nearest) / r, 0.0);
                ResourceLocation var25 = itx.getId();
-               int $i$a$-let-AircraftDamageSections$splash$weights$1$1 = 0;
+               int $i$a$_let_AircraftDamageSections$splash$weights$1$1 = 0;
                Pair var27 = TuplesKt.to(var25, it$iv$iv * it$iv$iv);
                destination$iv$iv.put(var27.getFirst(), var27.getSecond());
             }
@@ -1019,7 +1019,7 @@ public final class AircraftDamageSections {
                int $i$f$filterTo = 0;
 
                for (Entry element$iv$iv : destination$iv$iv.entrySet()) {
-                  int $i$a$-filter-AircraftDamageSections$splash$1 = 0;
+                  int $i$a$_filter_AircraftDamageSections$splash$1 = 0;
                   if (((Number)element$iv$iv.getValue()).doubleValue() > 0.0 && !struck.contains(element$iv$iv.getKey())) {
                      destination$iv$ivx.put(element$iv$iv.getKey(), element$iv$iv.getValue());
                   }
@@ -1033,11 +1033,11 @@ public final class AircraftDamageSections {
 
                for (Object element$iv$iv$iv : $this$associateByTo$iv$iv$iv) {
                   Entry var49 = (Entry)element$iv$iv$iv;
-                  int $i$a$-associateByTo-MapsKt__MapsKt$mapValuesTo$1$iv$iv = 0;
+                  int $i$a$_associateByTo_MapsKt__MapsKt$mapValuesTo$1$iv$iv = 0;
                   Object var10001 = var49.getKey();
                   Entry var51 = (Entry)element$iv$iv$iv;
                   Object var29 = var10001;
-                  int $i$a$-mapValues-AircraftDamageSections$splash$2 = 0;
+                  int $i$a$_mapValues_AircraftDamageSections$splash$2 = 0;
                   Double var30 = total * ((Number)var51.getValue()).doubleValue() / sum;
                   destination$iv$ivxx.put(var29, var30);
                }
@@ -1145,11 +1145,11 @@ public final class AircraftDamageSections {
 
             label98: {
                AircraftDamageSections.BlastTarget target = (AircraftDamageSections.BlastTarget)$i$f$firstOrNull.next();
-               int $i$a$-firstNotNullOfOrNull-AircraftDamageSections$missileBlast$segment$1 = 0;
+               int $i$a$_firstNotNullOfOrNull_AircraftDamageSections$missileBlast$segment$1 = 0;
                Pair var10000 = INSTANCE.split(target.getId());
                if (var10000 != null) {
                   Pair t = var10000;
-                  int $i$a$-takeIf-AircraftDamageSections$missileBlast$segment$1$1 = 0;
+                  int $i$a$_takeIf_AircraftDamageSections$missileBlast$segment$1$1 = 0;
                   Pair var33 = Intrinsics.areEqual(t.getFirst(), "fuselage") ? t : null;
                   if (var33 != null) {
                      var35 = (Integer)var33.getSecond();
@@ -1176,10 +1176,10 @@ public final class AircraftDamageSections {
             label84: {
                for (Object element$iv : $this$firstOrNull$iv) {
                   AircraftDamageSections.BlastTarget t = (AircraftDamageSections.BlastTarget)element$iv;
-                  int $i$a$-firstOrNull-AircraftDamageSections$missileBlast$nearestSurface$1 = 0;
+                  int $i$a$_firstOrNull_AircraftDamageSections$missileBlast$nearestSurface$1 = 0;
                   Pair var36 = INSTANCE.split(t.getId());
                   String it = var36 != null ? (String)var36.getFirst() : null;
-                  int $i$a$-let-AircraftDamageSections$missileBlast$nearestSurface$1$1 = 0;
+                  int $i$a$_let_AircraftDamageSections$missileBlast$nearestSurface$1$1 = 0;
                   if (!Intrinsics.areEqual(it, "fuselage") && !Intrinsics.areEqual(it, "engine")) {
                      var37 = element$iv;
                      break label84;
@@ -1251,10 +1251,10 @@ public final class AircraftDamageSections {
             if (surface.hasNext()) {
                Object element$iv = surface.next();
                AircraftDamageSections.BlastTarget t = (AircraftDamageSections.BlastTarget)element$iv;
-               int $i$a$-firstOrNull-AircraftDamageSections$breakNearest$nearest$1 = 0;
+               int $i$a$_firstOrNull_AircraftDamageSections$breakNearest$nearest$1 = 0;
                Pair var30 = INSTANCE.split(t.getId());
                String it = var30 != null ? (String)var30.getFirst() : null;
-               int $i$a$-let-AircraftDamageSections$breakNearest$nearest$1$1 = 0;
+               int $i$a$_let_AircraftDamageSections$breakNearest$nearest$1$1 = 0;
                if (Intrinsics.areEqual(it, "fuselage") || Intrinsics.areEqual(it, "engine")) {
                   continue;
                }
@@ -1284,7 +1284,7 @@ public final class AircraftDamageSections {
                      if (var27.hasNext()) {
                         Object element$iv = var27.next();
                         AircraftDamageSurface it = (AircraftDamageSurface)element$iv;
-                        int $i$a$-firstOrNull-AircraftDamageSections$breakNearest$surface$1 = 0;
+                        int $i$a$_firstOrNull_AircraftDamageSections$breakNearest$surface$1 = 0;
                         if (!Intrinsics.areEqual(it.getId(), part)) {
                            continue;
                         }
@@ -1341,7 +1341,7 @@ public final class AircraftDamageSections {
                   if (var14.hasNext()) {
                      Object element$iv = var14.next();
                      AircraftDamageSurface it = (AircraftDamageSurface)element$iv;
-                     int $i$a$-firstOrNull-AircraftDamageSections$sectionBlast$surface$1 = 0;
+                     int $i$a$_firstOrNull_AircraftDamageSections$sectionBlast$surface$1 = 0;
                      if (!Intrinsics.areEqual(it.getId(), part)) {
                         continue;
                      }
@@ -1375,7 +1375,7 @@ public final class AircraftDamageSections {
       VehicleModuleState var10000 = vehicle.getVehicleModuleState(id);
       if (var10000 != null) {
          VehicleModuleState var7 = var10000;
-         int $i$a$-takeIf-AircraftDamageSections$absorbInto$before$1 = 0;
+         int $i$a$_takeIf_AircraftDamageSections$absorbInto$before$1 = 0;
          var10000 = !var7.getDestroyed() ? var7 : null;
          if (var10000 != null) {
             double before = var10000.getHealth();
@@ -1481,7 +1481,7 @@ public final class AircraftDamageSections {
 
                for (Object element$iv : $this$forEach$iv) {
                   AircraftTerrainBox it = (AircraftTerrainBox)element$iv;
-                  int $i$a$-forEach-AircraftDamageSections$debugBoxes$1 = 0;
+                  int $i$a$_forEach_AircraftDamageSections$debugBoxes$1 = 0;
                   out.add(debugBoxes$make(frame, rotation, it.getMinimum(), it.getMaximum(), 0.75F, 0.75F, 0.75F));
                }
             }
@@ -1490,7 +1490,7 @@ public final class AircraftDamageSections {
          for (AircraftDamageEngine engine : layout.getEngines()) {
             Collection var17 = out;
             AircraftDamageSections.DebugBox it = debugBoxes$make(frame, rotation, engine.getMinimum(), engine.getMaximum(), 1.0F, 0.1F, 0.1F);
-            int $i$a$-let-AircraftDamageSections$debugBoxes$2 = 0;
+            int $i$a$_let_AircraftDamageSections$debugBoxes$2 = 0;
             AircraftDamageSections.DebugBox var19 = new AircraftDamageSections.DebugBox(it.box, it.red, it.green, it.blue, true);
             var17.add(var19);
          }
@@ -1533,7 +1533,7 @@ public final class AircraftDamageSections {
                      if (module.hasNext()) {
                         Object element$iv = module.next();
                         AircraftDamageSurface it = (AircraftDamageSurface)element$iv;
-                        int $i$a$-firstOrNull-AircraftDamageSections$damage$surface$1 = 0;
+                        int $i$a$_firstOrNull_AircraftDamageSections$damage$surface$1 = 0;
                         if (!Intrinsics.areEqual(it.getId(), part)) {
                            continue;
                         }
@@ -1563,7 +1563,7 @@ public final class AircraftDamageSections {
                         label80: {
                            for (Object element$iv : $this$firstOrNull$ivx) {
                               int it = ((Number)element$iv).intValue();
-                              int $i$a$-firstOrNull-AircraftDamageSections$damage$target$1 = 0;
+                              int $i$a$_firstOrNull_AircraftDamageSections$damage$target$1 = 0;
                               if (!INSTANCE.gone(vehicle, surface, it)) {
                                  var10000 = (AircraftDamageLayout)element$iv;
                                  break label80;
@@ -1634,7 +1634,7 @@ public final class AircraftDamageSections {
 
                   Object element$iv = var11.next();
                   AircraftDamageSurface it = (AircraftDamageSurface)element$iv;
-                  int $i$a$-firstOrNull-AircraftDamageSections$onWingDetached$surface$1 = 0;
+                  int $i$a$_firstOrNull_AircraftDamageSections$onWingDetached$surface$1 = 0;
                   if (Intrinsics.areEqual(it.getId(), name)) {
                      var10000 = (AircraftDamageLayout)element$iv;
                      break;
@@ -1688,7 +1688,7 @@ public final class AircraftDamageSections {
             Object var10002;
             if (var11.length() == 0) {
                String var9 = "KILL_BREAK";
-               int $i$a$-ifEmpty-AircraftDamageSections$onKilled$1 = 0;
+               int $i$a$_ifEmpty_AircraftDamageSections$onKilled$1 = 0;
                String var10 = "none";
                var13 = vehicle;
                var10001 = var9;
@@ -1772,7 +1772,7 @@ public final class AircraftDamageSections {
          if (var6.hasNext()) {
             Object element$iv = var6.next();
             int it = ((Number)element$iv).intValue();
-            int $i$a$-firstOrNull-AircraftDamageSections$severed$first$1 = 0;
+            int $i$a$_firstOrNull_AircraftDamageSections$severed$first$1 = 0;
             if (!(Boolean)gone.invoke(moduleId(surface.getId(), it))) {
                continue;
             }
@@ -1817,7 +1817,7 @@ public final class AircraftDamageSections {
 
          Object element$iv = var6.next();
          AircraftDamageSurface it = (AircraftDamageSurface)element$iv;
-         int $i$a$-firstOrNull-AircraftDamageSections$elevatorSide$1 = 0;
+         int $i$a$_firstOrNull_AircraftDamageSections$elevatorSide$1 = 0;
          if (Intrinsics.areEqual(it.getKind(), "ELEVATOR") && Intrinsics.areEqual(it.getId(), id)) {
             var10000 = element$iv;
             break;
@@ -1828,7 +1828,7 @@ public final class AircraftDamageSections {
       double var13;
       if ((AircraftDamageSurface)var10000 != null) {
          AircraftDamageSurface it = (AircraftDamageSurface)var10000;
-         int $i$a$-let-AircraftDamageSections$elevatorSide$2 = 0;
+         int $i$a$_let_AircraftDamageSections$elevatorSide$2 = 0;
          var13 = INSTANCE.elevatorAuthority$superbwarfare(INSTANCE.severed$superbwarfare(it, gone));
       } else {
          var13 = 1.0;
@@ -1898,7 +1898,7 @@ public final class AircraftDamageSections {
 
          for (Object element$iv$iv : $this$filter$iv) {
             AircraftDamageSurface it = (AircraftDamageSurface)element$iv$iv;
-            int $i$a$-filter-AircraftDamageSections$flight$rudders$1 = 0;
+            int $i$a$_filter_AircraftDamageSections$flight$rudders$1 = 0;
             if (Intrinsics.areEqual(it.getKind(), "RUDDER")) {
                destination$iv$iv.add(element$iv$iv);
             }
@@ -1912,7 +1912,7 @@ public final class AircraftDamageSections {
 
          for (Object item$iv$iv : $this$map$iv) {
             AircraftDamageSurface var57 = (AircraftDamageSurface)item$iv$iv;
-            int $i$a$-map-AircraftDamageSections$flight$ruddersLost$1 = 0;
+            int $i$a$_map_AircraftDamageSections$flight$ruddersLost$1 = 0;
             destination$iv$ivx.add(INSTANCE.severed(vehicle, var57));
          }
 
@@ -1926,7 +1926,7 @@ public final class AircraftDamageSections {
 
             for (Object var55 : var44) {
                int var58 = ((Number)var55).intValue();
-               int $i$a$-sumOfDouble-AircraftDamageSections$flight$yawAuthority$1 = 0;
+               int $i$a$_sumOfDouble_AircraftDamageSections$flight$yawAuthority$1 = 0;
                double var39 = INSTANCE.rudderAuthority$superbwarfare(var58);
                var47 += var39;
             }
@@ -1944,7 +1944,7 @@ public final class AircraftDamageSections {
 
             for (Object var61 : var49) {
                int it = ((Number)var61).intValue();
-               int $i$a$-sumOfDouble-AircraftDamageSections$flight$wander$1 = 0;
+               int $i$a$_sumOfDouble_AircraftDamageSections$flight$wander$1 = 0;
                double var99 = INSTANCE.yawWander$superbwarfare(it);
                var53 += var99;
             }
@@ -1969,7 +1969,7 @@ public final class AircraftDamageSections {
                   label174: {
                      for (Object element$iv : $this$all$iv) {
                         int it = ((Number)element$iv).intValue();
-                        int $i$a$-all-AircraftDamageSections$flight$1 = 0;
+                        int $i$a$_all_AircraftDamageSections$flight$1 = 0;
                         if (it < 3) {
                            var105 = false;
                            break label174;
@@ -1985,7 +1985,7 @@ public final class AircraftDamageSections {
                   int $i$f$getOrPut = 0;
                   Object value$iv = $this$getOrPut$iv.get(vehicle);
                   if (value$iv == null) {
-                     int $i$a$-getOrPut-AircraftDamageSections$flight$since$1 = 0;
+                     int $i$a$_getOrPut_AircraftDamageSections$flight$since$1 = 0;
                      Object answer$iv = tick;
                      $this$getOrPut$iv.put(vehicle, answer$iv);
                      var10000 = (AircraftDamageLayout)answer$iv;
@@ -2012,7 +2012,7 @@ public final class AircraftDamageSections {
 
          for (Object element$iv$ivx : $this$filter$ivx) {
             IndexedValue it = (IndexedValue)element$iv$ivx;
-            int $i$a$-filter-AircraftDamageSections$flight$thrusters$1 = 0;
+            int $i$a$_filter_AircraftDamageSections$flight$thrusters$1 = 0;
             if (Intrinsics.areEqual(((AircraftDamageEngine)it.getValue()).getRole(), "THRUST")) {
                destination$iv$ivxx.add(element$iv$ivx);
             }
@@ -2027,7 +2027,7 @@ public final class AircraftDamageSections {
 
             for (Object item$iv$iv : $this$map$ivx) {
                IndexedValue var97 = (IndexedValue)item$iv$iv;
-               int $i$a$-map-AircraftDamageSections$flight$bands$1 = 0;
+               int $i$a$_map_AircraftDamageSections$flight$bands$1 = 0;
                destination$iv$ivxxx.add(band(engineFraction(vehicle, var97.getIndex())));
             }
 
@@ -2037,7 +2037,7 @@ public final class AircraftDamageSections {
 
             for (Object var87 : var77) {
                AircraftDamageSections.EngineBand var90 = (AircraftDamageSections.EngineBand)var87;
-               int $i$a$-sumOfDouble-AircraftDamageSections$flight$2 = 0;
+               int $i$a$_sumOfDouble_AircraftDamageSections$flight$2 = 0;
                double var100 = var90.getCap();
                var79 += var100;
             }
@@ -2048,7 +2048,7 @@ public final class AircraftDamageSections {
 
             for (Object var88 : var78) {
                AircraftDamageSections.EngineBand var91 = (AircraftDamageSections.EngineBand)var88;
-               int $i$a$-sumOfDouble-AircraftDamageSections$flight$3 = 0;
+               int $i$a$_sumOfDouble_AircraftDamageSections$flight$3 = 0;
                double var101 = var91.getAfterburner();
                var80 += var101;
             }
@@ -2060,7 +2060,7 @@ public final class AircraftDamageSections {
 
             while (var92.hasNext()) {
                int var96 = ((IntIterator)var92).nextInt();
-               int $i$a$-sumOfDouble-AircraftDamageSections$flight$deficit$1 = 0;
+               int $i$a$_sumOfDouble_AircraftDamageSections$flight$deficit$1 = 0;
                double var102 = (1.0 - ((AircraftDamageSections.EngineBand)bands.get(var96)).getCap())
                   * ((AircraftDamageEngine)((IndexedValue)thrusters.get(var96)).getValue()).getExhaust().x;
                var85 += var102;
@@ -2100,7 +2100,7 @@ public final class AircraftDamageSections {
 
          for (Object element$iv$iv : $this$filter$iv) {
             IndexedValue it = (IndexedValue)element$iv$iv;
-            int $i$a$-filter-AircraftDamageSections$rotorcraft$rotors$1 = 0;
+            int $i$a$_filter_AircraftDamageSections$rotorcraft$rotors$1 = 0;
             if (Intrinsics.areEqual(((AircraftDamageEngine)it.getValue()).getRole(), "ROTOR")) {
                destination$iv$iv.add(element$iv$iv);
             }
@@ -2114,7 +2114,7 @@ public final class AircraftDamageSections {
 
          for (Object element$iv$ivx : $this$filter$ivx) {
             IndexedValue it = (IndexedValue)element$iv$ivx;
-            int $i$a$-filter-AircraftDamageSections$rotorcraft$shafts$1 = 0;
+            int $i$a$_filter_AircraftDamageSections$rotorcraft$shafts$1 = 0;
             if (Intrinsics.areEqual(((AircraftDamageEngine)it.getValue()).getRole(), "TURBOSHAFT")) {
                destination$iv$ivx.add(element$iv$ivx);
             }
@@ -2130,7 +2130,7 @@ public final class AircraftDamageSections {
 
             for (Object var49 : var36) {
                IndexedValue var54 = (IndexedValue)var49;
-               int $i$a$-sumOfDouble-AircraftDamageSections$rotorcraft$power$1 = 0;
+               int $i$a$_sumOfDouble_AircraftDamageSections$rotorcraft$power$1 = 0;
                double var31 = band(engineFraction(vehicle, var54.getIndex())).getCap();
                var39 += var31;
             }
@@ -2148,7 +2148,7 @@ public final class AircraftDamageSections {
 
             for (Object var59 : var41) {
                IndexedValue rollBias = (IndexedValue)var59;
-               int $i$a$-sumOfDouble-AircraftDamageSections$rotorcraft$rotor$1 = 0;
+               int $i$a$_sumOfDouble_AircraftDamageSections$rotorcraft$rotor$1 = 0;
                double var88 = band(engineFraction(vehicle, rollBias.getIndex())).getCap();
                var44 += var88;
             }
@@ -2164,7 +2164,7 @@ public final class AircraftDamageSections {
 
          for (Object element$iv$ivxx : $this$filter$ivxx) {
             AircraftDamageSurface it = (AircraftDamageSurface)element$iv$ivxx;
-            int $i$a$-filter-AircraftDamageSections$rotorcraft$wingLost$1 = 0;
+            int $i$a$_filter_AircraftDamageSections$rotorcraft$wingLost$1 = 0;
             if (Intrinsics.areEqual(it.getKind(), "WING")) {
                destination$iv$ivxx.add(element$iv$ivxx);
             }
@@ -2178,7 +2178,7 @@ public final class AircraftDamageSections {
 
          for (Object element$iv$ivxxx : $this$filter$ivxx) {
             AircraftDamageSurface s = (AircraftDamageSurface)element$iv$ivxxx;
-            int $i$a$-associate-AircraftDamageSections$rotorcraft$wingLost$2 = 0;
+            int $i$a$_associate_AircraftDamageSections$rotorcraft$wingLost$2 = 0;
             Iterable sign = (Iterable)CollectionsKt.getIndices(s.getSections());
             String element$iv = s.getId();
             int $i$f$count = 0;
@@ -2191,7 +2191,7 @@ public final class AircraftDamageSections {
 
                while (var24.hasNext()) {
                   int element$ivx = ((IntIterator)var24).nextInt();
-                  int $i$a$-count-AircraftDamageSections$rotorcraft$wingLost$2$1 = 0;
+                  int $i$a$_count_AircraftDamageSections$rotorcraft$wingLost$2$1 = 0;
                   if (INSTANCE.gone(vehicle, s, element$ivx)) {
                      if (++count$iv < 0) {
                         CollectionsKt.throwCountOverflow();
@@ -2221,7 +2221,7 @@ public final class AircraftDamageSections {
             if (var74.hasNext()) {
                Object element$iv = var74.next();
                AircraftDamageSurface it = (AircraftDamageSurface)element$iv;
-               int $i$a$-firstOrNull-AircraftDamageSections$rotorcraft$tail$1 = 0;
+               int $i$a$_firstOrNull_AircraftDamageSections$rotorcraft$tail$1 = 0;
                if (!Intrinsics.areEqual(it.getKind(), "TAIL")) {
                   continue;
                }
@@ -2237,7 +2237,7 @@ public final class AircraftDamageSections {
          AircraftDamageSurface tail = (AircraftDamageSurface)var10000;
          int var95;
          if (tail != null) {
-            int $i$a$-let-AircraftDamageSections$rotorcraft$tailLost$1 = 0;
+            int $i$a$_let_AircraftDamageSections$rotorcraft$tailLost$1 = 0;
             var95 = INSTANCE.severed(vehicle, tail);
          } else {
             var95 = 0;
@@ -2252,7 +2252,7 @@ public final class AircraftDamageSections {
             if (var81.hasNext()) {
                Object element$iv = var81.next();
                IndexedValue it = (IndexedValue)element$iv;
-               int $i$a$-firstOrNull-AircraftDamageSections$rotorcraft$tailEngine$1 = 0;
+               int $i$a$_firstOrNull_AircraftDamageSections$rotorcraft$tailEngine$1 = 0;
                if (!Intrinsics.areEqual(((AircraftDamageEngine)it.getValue()).getRole(), "TAIL_ROTOR")) {
                   continue;
                }
@@ -2268,7 +2268,7 @@ public final class AircraftDamageSections {
          IndexedValue tailEngine = (IndexedValue)var10000;
          double var97;
          if (tailEngine != null) {
-            int $i$a$-let-AircraftDamageSections$rotorcraft$tailPower$1 = 0;
+            int $i$a$_let_AircraftDamageSections$rotorcraft$tailPower$1 = 0;
             var97 = band(engineFraction(vehicle, tailEngine.getIndex())).getCap();
          } else {
             var97 = 1.0;
@@ -2416,7 +2416,7 @@ public final class AircraftDamageSections {
          if (it.hasNext()) {
             Object element$iv = it.next();
             AircraftDamageSurface itx = (AircraftDamageSurface)element$iv;
-            int $i$a$-firstOrNull-AircraftDamageSections$flight$lost$1 = 0;
+            int $i$a$_firstOrNull_AircraftDamageSections$flight$lost$1 = 0;
             if (!Intrinsics.areEqual(itx.getId(), id)) {
                continue;
             }
@@ -2433,7 +2433,7 @@ public final class AircraftDamageSections {
       int var12;
       if ((AircraftDamageSurface)var10000 != null) {
          AircraftDamageSurface itx = (AircraftDamageSurface)var10000;
-         int $i$a$-let-AircraftDamageSections$flight$lost$2 = 0;
+         int $i$a$_let_AircraftDamageSections$flight$lost$2 = 0;
          var12 = INSTANCE.severed($vehicle, itx);
       } else {
          var12 = 0;

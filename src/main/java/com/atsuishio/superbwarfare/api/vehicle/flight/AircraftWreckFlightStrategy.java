@@ -49,11 +49,11 @@ public final class AircraftWreckFlightStrategy extends VehicleFlightStrategy {
       }
 
       double it = Companion.gravityPerTick$superbwarfare(var13, input.getGravityPerTick());
-      int $i$a$-let-AircraftWreckFlightStrategy$tickServer$gravity$1 = 0;
+      int $i$a$_let_AircraftWreckFlightStrategy$tickServer$gravity$1 = 0;
       double gravity = AircraftWreckBreakup.mask(vehicle) != 0 ? RangesKt.coerceAtLeast(it, 0.024516625) : it;
       VehicleFlightTickResult var6 = AircraftFuselageWreck.INSTANCE.step$superbwarfare(vehicle, input, gravity);
       if (var6 != null) {
-         $i$a$-let-AircraftWreckFlightStrategy$tickServer$gravity$1 = 0;
+         $i$a$_let_AircraftWreckFlightStrategy$tickServer$gravity$1 = 0;
          return var6;
       } else {
          AircraftWreckFlightStrategy.Companion var10000 = Companion;
@@ -119,7 +119,7 @@ public final class AircraftWreckFlightStrategy extends VehicleFlightStrategy {
 
       private final double smooth(double value) {
          double it = RangesKt.coerceIn(value, 0.0, 1.0);
-         int $i$a$-let-AircraftWreckFlightStrategy$Companion$smooth$1 = 0;
+         int $i$a$_let_AircraftWreckFlightStrategy$Companion$smooth$1 = 0;
          return it * it * (3 - 2 * it);
       }
 

@@ -131,7 +131,7 @@ public final class JettisonedParts {
       if (var3 != null) {
          BlockHitResult var4 = var3.clip(new ClipContext(start, end, Block.COLLIDER, Fluid.NONE, (Entity)Minecraft.getInstance().player));
          if (var4 != null) {
-            int $i$a$-takeUnless-JettisonedParts$clip$1 = 0;
+            int $i$a$_takeUnless_JettisonedParts$clip$1 = 0;
             return var4.getType() != Type.MISS ? var4 : null;
          }
       }

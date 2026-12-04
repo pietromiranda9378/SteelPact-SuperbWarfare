@@ -202,7 +202,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
 
       for (Object element$iv : $this$forEach$iv) {
          RegistryObject it = (RegistryObject)element$iv;
-         int $i$a$-forEach-ModItemModelProvider$registerModels$1 = 0;
+         int $i$a$_forEach_ModItemModelProvider$registerModels$1 = 0;
          Object var10001 = ModItems.PERK_ITEMS.get(it);
          Intrinsics.checkNotNull(var10001);
          simpleItem$default(this, (RegistryObject)var10001, null, 2, null);
@@ -215,7 +215,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
 
       for (Object element$iv : $this$forEach$iv) {
          RegistryObject it = (RegistryObject)element$iv;
-         int $i$a$-forEach-ModItemModelProvider$registerModels$2 = 0;
+         int $i$a$_forEach_ModItemModelProvider$registerModels$2 = 0;
          Object var21 = ModItems.PERK_ITEMS.get(it);
          Intrinsics.checkNotNull(var21);
          simpleItem$default(this, (RegistryObject)var21, null, 2, null);
@@ -228,7 +228,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
 
       for (Object element$iv : $this$forEach$iv) {
          RegistryObject it = (RegistryObject)element$iv;
-         int $i$a$-forEach-ModItemModelProvider$registerModels$3 = 0;
+         int $i$a$_forEach_ModItemModelProvider$registerModels$3 = 0;
          Object var22 = ModItems.PERK_ITEMS.get(it);
          Intrinsics.checkNotNull(var22);
          simpleItem$default(this, (RegistryObject)var22, null, 2, null);

@@ -136,7 +136,7 @@ public final class AircraftTvClient {
                Vec3 var15 = point.subtract(start);
                if (var15 != null) {
                   Vec3 var9 = var15;
-                  int $i$a$-takeIf-AircraftTvClient$begin$look$1 = 0;
+                  int $i$a$_takeIf_AircraftTvClient$begin$look$1 = 0;
                   Vec3 var16 = var9.lengthSqr() > 1.0 ? var9 : null;
                   if (var16 != null) {
                      var17 = var16.normalize();
@@ -148,7 +148,7 @@ public final class AircraftTvClient {
             }
 
             Vector3f it = mc.gameRenderer.getMainCamera().getLookVector();
-            int $i$a$-let-AircraftTvClient$begin$look$2 = 0;
+            int $i$a$_let_AircraftTvClient$begin$look$2 = 0;
             var17 = new Vec3(it.x(), it.y(), it.z());
          }
 
@@ -168,7 +168,7 @@ public final class AircraftTvClient {
             JsonObject var2 = new JsonObject();
             String var8 = "TV";
             AircraftArmamentClient var7 = var10000;
-            int $i$a$-apply-AircraftTvClient$end$1 = 0;
+            int $i$a$_apply_AircraftTvClient$end$1 = 0;
             var2.addProperty("Entity", munitionId);
             var2.addProperty("Release", true);
             Unit var9 = Unit.INSTANCE;
@@ -183,7 +183,7 @@ public final class AircraftTvClient {
             if (previousView != null) {
                CameraType $this$end_u24lambda_u242 = previousView;
                Options var10 = mc.options;
-               int $i$a$-let-AircraftTvClient$end$2 = 0;
+               int $i$a$_let_AircraftTvClient$end$2 = 0;
                var10.setCameraType($this$end_u24lambda_u242);
             }
          }
@@ -199,7 +199,7 @@ public final class AircraftTvClient {
          Entity var4 = var10000.getEntity(munitionId);
          if (var4 != null) {
             Entity var1 = var4;
-            int $i$a$-takeIf-AircraftTvClient$munition$1 = 0;
+            int $i$a$_takeIf_AircraftTvClient$munition$1 = 0;
             return !var1.isRemoved() && !ClientProjectileTerrainImpacts.hidden(var1) ? var1 : null;
          }
       }
@@ -221,7 +221,7 @@ public final class AircraftTvClient {
 
    private final Vec3 rawHeading(Entity munition) {
       Vec3 var2 = munition.getDeltaMovement();
-      int $i$a$-takeIf-AircraftTvClient$rawHeading$1 = 0;
+      int $i$a$_takeIf_AircraftTvClient$rawHeading$1 = 0;
       Vec3 var10000 = var2.lengthSqr() > 1.0E-4 ? var2 : null;
       if (var10000 != null) {
          var10000 = var10000.normalize();
@@ -231,7 +231,7 @@ public final class AircraftTvClient {
       }
 
       Vec3 var5 = new Vec3(munition.getX() - munition.xo, munition.getY() - munition.yo, munition.getZ() - munition.zo);
-      int $i$a$-takeIf-AircraftTvClient$rawHeading$2 = 0;
+      int $i$a$_takeIf_AircraftTvClient$rawHeading$2 = 0;
       Vec3 var8 = var5.lengthSqr() > 1.0E-4 ? var5 : null;
       var10000 = var8 != null ? var8.normalize() : null;
       if (var10000 == null) {
@@ -284,7 +284,7 @@ public final class AircraftTvClient {
          if (var10000 != null) {
             Entity var6 = var10000;
             AircraftTvClient var7 = INSTANCE;
-            int $i$a$-let-AircraftTvClient$applyMouseDelta$1 = 0;
+            int $i$a$_let_AircraftTvClient$applyMouseDelta$1 = 0;
             var7.clampToGimbal(var6);
          }
       }
@@ -381,11 +381,11 @@ public final class AircraftTvClient {
                   JsonObject var8 = new JsonObject();
                   String var18 = "TV";
                   AircraftArmamentClient var17 = var24;
-                  int $i$a$-apply-AircraftTvClient$tick$1 = 0;
+                  int $i$a$_apply_AircraftTvClient$tick$1 = 0;
                   var8.addProperty("Entity", munitionId);
                   JsonArray var11 = new JsonArray();
                   String var13 = "Origin";
-                  int $i$a$-apply-AircraftTvClient$tick$1$1 = 0;
+                  int $i$a$_apply_AircraftTvClient$tick$1$1 = 0;
                   var11.add(eye.x);
                   var11.add(eye.y);
                   var11.add(eye.z);
@@ -393,7 +393,7 @@ public final class AircraftTvClient {
                   var8.add(var13, (JsonElement)var11);
                   var11 = new JsonArray();
                   var13 = "Direction";
-                  $i$a$-apply-AircraftTvClient$tick$1$1 = 0;
+                  $i$a$_apply_AircraftTvClient$tick$1$1 = 0;
                   var11.add(los.x);
                   var11.add(los.y);
                   var11.add(los.z);
@@ -478,7 +478,7 @@ public final class AircraftTvClient {
          if (munition != null) {
             Vec3 var10001;
             label32: {
-               int $i$a$-let-AircraftTvClient$renderHud$1 = 0;
+               int $i$a$_let_AircraftTvClient$renderHud$1 = 0;
                var29 = munition.position();
                if (mc.player != null) {
                   var10001 = mc.player.position();

@@ -55,7 +55,7 @@ public final class FarProjectilePlayback {
             int $i$f$getOrPut = 0;
             Object value$iv = $this$getOrPut$iv.get(level);
             if (value$iv == null) {
-               int $i$a$-getOrPut-FarProjectilePlayback$accept$queue$1 = 0;
+               int $i$a$_getOrPut_FarProjectilePlayback$accept$queue$1 = 0;
                Object answer$iv = new LinkedHashMap();
                $this$getOrPut$iv.put(level, answer$iv);
                var10000 = (ClientLevel)answer$iv;
@@ -86,7 +86,7 @@ public final class FarProjectilePlayback {
             FarProjectileStateMessage var4 = (FarProjectileStateMessage)var10000.remove(event.getEntity().getId());
             if (var4 != null) {
                FarProjectileStateMessage it = var4;
-               int $i$a$-let-FarProjectilePlayback$joined$1 = 0;
+               int $i$a$_let_FarProjectilePlayback$joined$1 = 0;
                FarProjectilePlayback var5 = INSTANCE;
                Entity var10001 = event.getEntity();
                Intrinsics.checkNotNullExpressionValue(var10001, "getEntity(...)");
@@ -126,7 +126,7 @@ public final class FarProjectilePlayback {
                if (entity instanceof SmoothedBallisticProjectile
                   && ((SmoothedBallisticProjectile)entity).smoothsBallisticFlight()
                   && Double.isNaN(((SmoothedBallisticProjectile)entity).clientPresentedSteps())) {
-                  int $i$a$-check-FarProjectilePlayback$tickStarted$1 = 0;
+                  int $i$a$_check_FarProjectilePlayback$tickStarted$1 = 0;
                   String var8 = "Far-projectile state for client-flown "
                      + entity.getStringUUID()
                      + ": still no presentation at the client tick after its spawn";
@@ -201,7 +201,7 @@ public final class FarProjectilePlayback {
    public final void finalImpactArrived(@NotNull Entity entity) {
       Intrinsics.checkNotNullParameter(entity, "entity");
       if (!(entity instanceof SmoothedBallisticProjectile) || !((SmoothedBallisticProjectile)entity).smoothsBallisticFlight()) {
-         int $i$a$-check-FarProjectilePlayback$finalImpactArrived$1 = 0;
+         int $i$a$_check_FarProjectilePlayback$finalImpactArrived$1 = 0;
          String var4 = "Final impact point for " + entity.getStringUUID() + ": not a client-flown round";
          throw new IllegalStateException(var4.toString());
       } else if (paused.remove(entity) != null) {

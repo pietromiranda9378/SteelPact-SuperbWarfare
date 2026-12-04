@@ -31,7 +31,7 @@ public final class AircraftWheelContactEvents {
          Map var10000 = result$iv;
          AircraftWheelContactGroup it = (AircraftWheelContactGroup)element$iv$iv;
          Map var11 = var10000;
-         int $i$a$-associateWith-AircraftWheelContactEvents$gates$1 = 0;
+         int $i$a$_associateWith_AircraftWheelContactEvents$gates$1 = 0;
          AircraftGearImpactGate var13 = new AircraftGearImpactGate(1.0E-5);
          var11.put(element$iv$iv, var13);
       }
@@ -55,9 +55,9 @@ public final class AircraftWheelContactEvents {
       int $i$f$forEach = 0;
 
       for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-         int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+         int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
          AircraftWheelContactGroup group = (AircraftWheelContactGroup)element$iv$iv$iv;
-         int $i$a$-mapNotNull-AircraftWheelContactEvents$sample$1 = 0;
+         int $i$a$_mapNotNull_AircraftWheelContactEvents$sample$1 = 0;
          List var10000 = (List)contacts.get(group);
          if (var10000 == null) {
             var10000 = CollectionsKt.emptyList();
@@ -78,7 +78,7 @@ public final class AircraftWheelContactEvents {
 
          if (var25 != null) {
             Object it$iv$iv = var25;
-            int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+            int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
             destination$iv$iv.add(it$iv$iv);
          }
       }

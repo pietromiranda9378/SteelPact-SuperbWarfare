@@ -370,7 +370,7 @@ public final class ProjectileInfo implements IDBasedData<ProjectileInfo>, Deseri
       public ProjectileInfo fromString(@NotNull String value) {
          Intrinsics.checkNotNullParameter(value, "value");
          ProjectileInfo var2 = new ProjectileInfo();
-         int $i$a$-apply-ProjectileInfo$ProjectileInfoInstanceBuilder$fromString$1 = 0;
+         int $i$a$_apply_ProjectileInfo$ProjectileInfoInstanceBuilder$fromString$1 = 0;
          var2.setItemId(value);
          return var2;
       }

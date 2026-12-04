@@ -18,7 +18,7 @@ public final class BulletOriginEase {
       Intrinsics.checkNotNullParameter(origin, "origin");
       Intrinsics.checkNotNullParameter(position, "position");
       if (Double.isInfinite(age) || Double.isNaN(age)) {
-         int $i$a$-require-BulletOriginEase$offset$1 = 0;
+         int $i$a$_require_BulletOriginEase$offset$1 = 0;
          String var7 = "Muzzle ease at a non-finite flight age " + age;
          throw new IllegalArgumentException(var7.toString());
       } else if (age >= 5.0) {

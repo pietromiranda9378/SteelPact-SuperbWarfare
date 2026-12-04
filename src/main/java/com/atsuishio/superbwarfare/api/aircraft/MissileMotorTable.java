@@ -88,7 +88,7 @@ public final class MissileMotorTable {
       MissileMotorTable $this$resolve_u24lambda_u240;
       try {
          $this$resolve_u24lambda_u240 = var2;
-         int $i$a$-runCatching-MissileMotorTable$resolve$1 = 0;
+         int $i$a$_runCatching_MissileMotorTable$resolve$1 = 0;
          $this$resolve_u24lambda_u240 = (MissileMotorTable)Result.constructor-impl(table.resolve(store));
       } catch (Throwable var5) {
          $this$resolve_u24lambda_u240 = (MissileMotorTable)Result.constructor-impl(ResultKt.createFailure(var5));
@@ -111,7 +111,7 @@ public final class MissileMotorTable {
 
       for (int var8 = $this$filterTo$iv$iv.length(); index$iv$iv < var8; index$iv$iv++) {
          char element$iv$iv = $this$filterTo$iv$iv.charAt(index$iv$iv);
-         int $i$a$-filter-MissileMotorTable$normalize$1 = 0;
+         int $i$a$_filter_MissileMotorTable$normalize$1 = 0;
          if (('a' <= element$iv$iv ? element$iv$iv < '{' : false) || ('0' <= element$iv$iv ? element$iv$iv < ':' : false)) {
             destination$iv$iv.append(element$iv$iv);
          }
@@ -140,7 +140,7 @@ public final class MissileMotorTable {
 
       for (Object element$iv$iv : $this$filter$ivx) {
          String it = (String)element$iv$iv;
-         int $i$a$-filter-MissileMotorTable$designations$1 = 0;
+         int $i$a$_filter_MissileMotorTable$designations$1 = 0;
          if (it.length() > 0) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -156,14 +156,14 @@ public final class MissileMotorTable {
       } else {
          JsonElement element = var10000;
          if (!element.isJsonPrimitive() || !element.getAsJsonPrimitive().isNumber()) {
-            int $i$a$-require-MissileMotorTable$bounded$1 = 0;
+            int $i$a$_require_MissileMotorTable$bounded$1 = 0;
             String var13 = "Motor " + key + " must be a number";
             throw new IllegalArgumentException(var13.toString());
          } else {
             double var5 = element.getAsDouble();
-            int $i$a$-also-MissileMotorTable$bounded$2 = 0;
+            int $i$a$_also_MissileMotorTable$bounded$2 = 0;
             if (Double.isInfinite(var5) || Double.isNaN(var5) || !range.contains(var5)) {
-               int $i$a$-require-MissileMotorTable$bounded$2$1 = 0;
+               int $i$a$_require_MissileMotorTable$bounded$2$1 = 0;
                String var14 = "Motor " + key + " out of range: " + var5;
                throw new IllegalArgumentException(var14.toString());
             } else {
@@ -184,7 +184,7 @@ public final class MissileMotorTable {
       } else {
          JsonElement element = var10000;
          if (!element.isJsonPrimitive() || !element.getAsJsonPrimitive().isBoolean()) {
-            int $i$a$-require-MissileMotorTable$optionalFlag$1 = 0;
+            int $i$a$_require_MissileMotorTable$optionalFlag$1 = 0;
             String var6 = "Motor " + key + " must be a boolean";
             throw new IllegalArgumentException(var6.toString());
          } else {
@@ -200,13 +200,13 @@ public final class MissileMotorTable {
       } else {
          JsonElement element = var10000;
          if (!element.isJsonPrimitive() || !element.getAsJsonPrimitive().isString()) {
-            int $i$a$-require-MissileMotorTable$optionalEnum$1 = 0;
+            int $i$a$_require_MissileMotorTable$optionalEnum$1 = 0;
             String var9 = "Motor " + key + " must be a string";
             throw new IllegalArgumentException(var9.toString());
          } else {
             String value = element.getAsString();
             if (!allowed.contains(value)) {
-               int $i$a$-require-MissileMotorTable$optionalEnum$2 = 0;
+               int $i$a$_require_MissileMotorTable$optionalEnum$2 = 0;
                String var10 = "Motor " + key + " invalid value '" + value + "'";
                throw new IllegalArgumentException(var10.toString());
             } else {
@@ -231,7 +231,7 @@ public final class MissileMotorTable {
 
       for (Object item$iv$iv : $this$map$iv) {
          JsonElement raw = (JsonElement)item$iv$iv;
-         int $i$a$-map-MissileMotorTable$parseEntry$stages$1 = 0;
+         int $i$a$_map_MissileMotorTable$parseEntry$stages$1 = 0;
          JsonObject stage = raw.getAsJsonObject();
          MissileMotorTable var10002 = INSTANCE;
          Intrinsics.checkNotNull(stage);
@@ -256,7 +256,7 @@ public final class MissileMotorTable {
 
          for (Object var93 : $this$map$iv) {
             MissileMotorTable.Stage var94 = (MissileMotorTable.Stage)var93;
-            int $i$a$-sumOfDouble-MissileMotorTable$parseEntry$2 = 0;
+            int $i$a$_sumOfDouble_MissileMotorTable$parseEntry$2 = 0;
             double var20 = var94.getMassLossKg();
             var86 += var20;
          }
@@ -291,7 +291,7 @@ public final class MissileMotorTable {
                double var29 = var10005;
                double var27 = var10004;
                double var24 = var97;
-               int $i$a$-let-MissileMotorTable$parseEntry$4 = 0;
+               int $i$a$_let_MissileMotorTable$parseEntry$4 = 0;
                MissileMotorTable.Seeker var43 = this.parseSeeker$superbwarfare(p0);
                var96 = id;
                var10001 = massKg;
@@ -389,14 +389,14 @@ public final class MissileMotorTable {
       String kind = var10000 != null ? var10000.getAsString() : null;
       String[] lock = new String[]{"IR", "RADAR"};
       if (!CollectionsKt.contains(SetsKt.setOf(lock), kind)) {
-         int $i$a$-require-MissileMotorTable$parseSeeker$1 = 0;
+         int $i$a$_require_MissileMotorTable$parseSeeker$1 = 0;
          String var14 = "Seeker kind must be IR or RADAR";
          throw new IllegalArgumentException(var14.toString());
       } else {
          double lockx = this.bounded(json, "lockAngleMaxDeg", RangesKt.rangeTo(1.0, 120.0));
          double gimbal = this.bounded(json, "gimbalDeg", RangesKt.rangeTo(1.0, 120.0));
          if (!(gimbal >= lockx)) {
-            int $i$a$-require-MissileMotorTable$parseSeeker$2 = 0;
+            int $i$a$_require_MissileMotorTable$parseSeeker$2 = 0;
             String var16 = "Seeker gimbal narrower than its lock limit";
             throw new IllegalArgumentException(var16.toString());
          } else {
@@ -404,9 +404,9 @@ public final class MissileMotorTable {
             boolean var20;
             if (var10000 != null) {
                JsonElement it = var10000;
-               int $i$a$-let-MissileMotorTable$parseSeeker$designation$1 = 0;
+               int $i$a$_let_MissileMotorTable$parseSeeker$designation$1 = 0;
                if (!it.isJsonPrimitive() || !it.getAsJsonPrimitive().isBoolean()) {
-                  int $i$a$-require-MissileMotorTable$parseSeeker$designation$1$1 = 0;
+                  int $i$a$_require_MissileMotorTable$parseSeeker$designation$1$1 = 0;
                   String var18 = "Seeker radarDesignation must be a boolean";
                   throw new IllegalArgumentException(var18.toString());
                }
@@ -418,7 +418,7 @@ public final class MissileMotorTable {
 
             boolean designation = var20;
             if (designation && !Intrinsics.areEqual(kind, "IR")) {
-               int $i$a$-require-MissileMotorTable$parseSeeker$3 = 0;
+               int $i$a$_require_MissileMotorTable$parseSeeker$3 = 0;
                String var17 = "Only an IR seeker is designated by the radar";
                throw new IllegalArgumentException(var17.toString());
             } else {
@@ -452,7 +452,7 @@ public final class MissileMotorTable {
       int $i$f$forEach = 0;
 
       for (Map.Entry element$iv : $this$forEach$iv.entrySet()) {
-         int $i$a$-forEach-MissileMotorTable$parse$2 = 0;
+         int $i$a$_forEach_MissileMotorTable$parse$2 = 0;
          String from = (String)element$iv.getKey();
          String to = (String)element$iv.getValue();
          aliases.put(INSTANCE.normalize(from), to);
@@ -463,7 +463,7 @@ public final class MissileMotorTable {
       for (JsonObject file : files) {
          JsonElement var10000 = file.get("Schema");
          if (var10000 != null ? var10000.getAsInt() != 1 : true) {
-            int $i$a$-require-MissileMotorTable$parse$3 = 0;
+            int $i$a$_require_MissileMotorTable$parse$3 = 0;
             String var25 = "Schema must be 1";
             throw new IllegalArgumentException(var25.toString());
          }
@@ -498,7 +498,7 @@ public final class MissileMotorTable {
 
                for (Object element$iv : $this$forEach$ivx) {
                   Map.Entry var38 = (Map.Entry)element$iv;
-                  int $i$a$-forEach-MissileMotorTable$parse$4 = 0;
+                  int $i$a$_forEach_MissileMotorTable$parse$4 = 0;
                   Intrinsics.checkNotNull(var38);
                   String from = (String)var38.getKey();
                   JsonElement to = (JsonElement)var38.getValue();
@@ -517,7 +517,7 @@ public final class MissileMotorTable {
 
             for (Object element$iv : $this$forEach$ivx) {
                JsonElement it = (JsonElement)element$iv;
-               int $i$a$-forEach-MissileMotorTable$parse$5 = 0;
+               int $i$a$_forEach_MissileMotorTable$parse$5 = 0;
                Collection var40 = unresolved;
                MissileMotorTable var45 = INSTANCE;
                String var46 = it.getAsString();
@@ -850,7 +850,7 @@ public final class MissileMotorTable {
 
          for (Object var5 : var1) {
             MissileMotorTable.Stage it = (MissileMotorTable.Stage)var5;
-            int $i$a$-sumOfDouble-MissileMotorTable$Entry$burnSeconds$1 = 0;
+            int $i$a$_sumOfDouble_MissileMotorTable$Entry$burnSeconds$1 = 0;
             double var10 = it.getSeconds();
             var2 += var10;
          }
@@ -878,7 +878,7 @@ public final class MissileMotorTable {
             }
 
             MissileMotorTable.Stage stage = (MissileMotorTable.Stage)item$iv;
-            int $i$a$-forEachIndexed-MissileMotorTable$Entry$writeTo$1 = 0;
+            int $i$a$_forEachIndexed_MissileMotorTable$Entry$writeTo$1 = 0;
             tag.putDouble("Stage" + var7 + "Seconds", stage.getSeconds());
             tag.putDouble("Stage" + var7 + "ThrustN", stage.getThrustN());
             tag.putDouble("Stage" + var7 + "MassLossKg", stage.getMassLossKg());
@@ -919,7 +919,7 @@ public final class MissileMotorTable {
       @NotNull
       public final JsonObject summary() {
          JsonObject var1 = new JsonObject();
-         int $i$a$-apply-MissileMotorTable$Entry$summary$1 = 0;
+         int $i$a$_apply_MissileMotorTable$Entry$summary$1 = 0;
          var1.addProperty("G", this.maxLoadFactorG);
          var1.addProperty("B", this.getBurnSeconds());
          var1.addProperty("M", this.peakMach);
@@ -1382,8 +1382,8 @@ public final class MissileMotorTable {
          int $i$f$forEach = 0;
 
          for (Map.Entry element$iv$iv$iv : input.entrySet()) {
-            int $i$a$-forEach-MapsKt___MapsKt$mapNotNullTo$1$iv$iv = 0;
-            int $i$a$-mapNotNull-MissileMotorTable$Listener$apply$files$1 = 0;
+            int $i$a$_forEach_MapsKt___MapsKt$mapNotNullTo$1$iv$iv = 0;
+            int $i$a$_mapNotNull_MissileMotorTable$Listener$apply$files$1 = 0;
             ResourceLocation id = (ResourceLocation)element$iv$iv$iv.getKey();
             JsonElement value = (JsonElement)element$iv$iv$iv.getValue();
             MissileMotorTable.Listener var20 = this;
@@ -1391,14 +1391,14 @@ public final class MissileMotorTable {
             MissileMotorTable.Listener $this$apply_u24lambda_u242_u24lambda_u240;
             try {
                $this$apply_u24lambda_u242_u24lambda_u240 = var20;
-               int $i$a$-runCatching-MissileMotorTable$Listener$apply$files$1$1 = 0;
+               int $i$a$_runCatching_MissileMotorTable$Listener$apply$files$1$1 = 0;
                $this$apply_u24lambda_u242_u24lambda_u240 = (MissileMotorTable.Listener)Result.constructor-impl(value.getAsJsonObject());
             } catch (Throwable var27) {
                $this$apply_u24lambda_u242_u24lambda_u240 = (MissileMotorTable.Listener)Result.constructor-impl(ResultKt.createFailure(var27));
             }
 
             if (Result.exceptionOrNull-impl($this$apply_u24lambda_u242_u24lambda_u240) != null) {
-               int $i$a$-onFailure-MissileMotorTable$Listener$apply$files$1$2 = 0;
+               int $i$a$_onFailure_MissileMotorTable$Listener$apply$files$1$2 = 0;
                Mod.LOGGER.error("Invalid missile motor file {}", id);
             }
 
@@ -1407,7 +1407,7 @@ public final class MissileMotorTable {
             );
             if (var10000 != null) {
                Object it$iv$iv = var10000;
-               int $i$a$-let-MapsKt___MapsKt$mapNotNullTo$1$1$iv$iv = 0;
+               int $i$a$_let_MapsKt___MapsKt$mapNotNullTo$1$1$iv$iv = 0;
                destination$iv$iv.add(it$iv$iv);
             }
          }
@@ -1417,7 +1417,7 @@ public final class MissileMotorTable {
 
          try {
             MissileMotorTable.Listener $this$apply_u24lambda_u244 = $this$mapNotNull$iv;
-            int $i$a$-runCatching-MissileMotorTable$Listener$apply$1 = 0;
+            int $i$a$_runCatching_MissileMotorTable$Listener$apply$1 = 0;
             var29 = Result.constructor-impl(MissileMotorTable.INSTANCE.parse$superbwarfare(files, MissileMotorTable.Listener::apply$lambda$4$lambda$3));
          } catch (Throwable var26) {
             var29 = Result.constructor-impl(ResultKt.createFailure(var26));
@@ -1426,7 +1426,7 @@ public final class MissileMotorTable {
          Throwable var35 = Result.exceptionOrNull-impl(var29);
          if (var35 != null) {
             Throwable var31 = var35;
-            int $i$a$-onFailure-MissileMotorTable$Listener$apply$2 = 0;
+            int $i$a$_onFailure_MissileMotorTable$Listener$apply$2 = 0;
             Mod.LOGGER.error("Invalid missile motor table: {}", var31.getMessage());
          }
 
@@ -1549,7 +1549,7 @@ public final class MissileMotorTable {
       @NotNull
       public final CompoundTag toTag() {
          CompoundTag var1 = new CompoundTag();
-         int $i$a$-apply-MissileMotorTable$Seeker$toTag$1 = 0;
+         int $i$a$_apply_MissileMotorTable$Seeker$toTag$1 = 0;
          var1.putDouble("FovDegrees", this.fovDegrees);
          var1.putDouble("LockAngleMaxDegrees", this.lockAngleMaxDegrees);
          var1.putDouble("GimbalDegrees", this.gimbalDegrees);
@@ -1863,7 +1863,7 @@ public final class MissileMotorTable {
          if (var2 != null) {
             String designation = var2.getAsString();
             if (designation != null) {
-               int $i$a$-let-MissileMotorTable$Table$resolve$1 = 0;
+               int $i$a$_let_MissileMotorTable$Table$resolve$1 = 0;
                return this.entries.get(MissileMotorTable.INSTANCE.normalize(designation));
             }
          }
@@ -1878,7 +1878,7 @@ public final class MissileMotorTable {
          for (String designation : var10000.designations$superbwarfare(var13)) {
             MissileMotorTable.Entry it = this.lookup(designation);
             if (it != null) {
-               int $i$a$-let-MissileMotorTable$Table$resolve$2 = 0;
+               int $i$a$_let_MissileMotorTable$Table$resolve$2 = 0;
                return it;
             }
          }
@@ -1887,7 +1887,7 @@ public final class MissileMotorTable {
          MissileMotorTable.Entry var12;
          if (var11 != null) {
             String it = var11;
-            int $i$a$-let-MissileMotorTable$Table$resolve$3 = 0;
+            int $i$a$_let_MissileMotorTable$Table$resolve$3 = 0;
             var12 = this.lookup(MissileMotorTable.INSTANCE.normalize(it));
          } else {
             var12 = null;
@@ -1899,7 +1899,7 @@ public final class MissileMotorTable {
       private final MissileMotorTable.Entry lookup(String key) {
          MissileMotorTable.Entry target = this.entries.get(key);
          if (target != null) {
-            int $i$a$-let-MissileMotorTable$Table$lookup$1 = 0;
+            int $i$a$_let_MissileMotorTable$Table$lookup$1 = 0;
             return target;
          } else {
             String var10000 = this.aliases.get(key);
@@ -1916,7 +1916,7 @@ public final class MissileMotorTable {
 
                   Object element$iv = var7.next();
                   Map.Entry it = (Map.Entry)element$iv;
-                  int $i$a$-firstOrNull-MissileMotorTable$Table$lookup$target$1 = 0;
+                  int $i$a$_firstOrNull_MissileMotorTable$Table$lookup$target$1 = 0;
                   if (Intrinsics.areEqual(MissileMotorTable.INSTANCE.normalize((String)it.getKey()), key)) {
                      var10000 = (String)element$iv;
                      break;
@@ -1959,7 +1959,7 @@ public final class MissileMotorTable {
 
                Object element$iv = var4.next();
                String it = (String)element$iv;
-               int $i$a$-any-MissileMotorTable$Table$legacy$1 = 0;
+               int $i$a$_any_MissileMotorTable$Table$legacy$1 = 0;
                if (this.unresolved.contains(it)) {
                   var8 = true;
                   break;

@@ -58,7 +58,7 @@ public final class TrackPathProfile {
 
                   while (var10.hasNext()) {
                      int element$iv = ((IntIterator)var10).nextInt();
-                     int $i$a$-all-TrackPathProfile$sharedYZPhases$1 = 0;
+                     int $i$a$_all_TrackPathProfile$sharedYZPhases$1 = 0;
                      if (this.moveY.get(element$iv).getPhase() != this.moveZ.get(element$iv).getPhase()) {
                         var16 = false;
                         break label42;

@@ -31,7 +31,7 @@ public final class VehicleRenderPartAngles {
       } else {
          Float var6 = current;
          float p0 = var6.floatValue();
-         int $i$a$-takeIf-VehicleRenderPartAngles$sample$1 = 0;
+         int $i$a$_takeIf_VehicleRenderPartAngles$sample$1 = 0;
          Float var10000 = !Float.isInfinite(p0) && !Float.isNaN(p0) ? var6 : null;
          float var13;
          if (var10000 != null) {
@@ -39,7 +39,7 @@ public final class VehicleRenderPartAngles {
          } else {
             Float var11 = previous;
             float p0x = var11.floatValue();
-            int $i$a$-takeIf-VehicleRenderPartAngles$sample$2 = 0;
+            int $i$a$_takeIf_VehicleRenderPartAngles$sample$2 = 0;
             Float var14 = !Float.isInfinite(p0x) && !Float.isNaN(p0x) ? var11 : null;
             var13 = var14 != null ? var14 : 0.0F;
          }

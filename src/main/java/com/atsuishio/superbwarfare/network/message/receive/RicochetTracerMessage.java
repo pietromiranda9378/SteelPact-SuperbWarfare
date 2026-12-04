@@ -124,7 +124,7 @@ public final class RicochetTracerMessage extends ClientPacketPayload {
 
                Object element$iv = var3.next();
                float it = ((Number)element$iv).floatValue();
-               int $i$a$-all-RicochetTracerMessage$valid$1 = 0;
+               int $i$a$_all_RicochetTracerMessage$valid$1 = 0;
                if (Float.isInfinite(it) || Float.isNaN(it) || (0.0F <= it ? !(it <= 1.0F) : true)) {
                   var10000 = false;
                   break;

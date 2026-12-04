@@ -169,7 +169,7 @@ public final class AircraftDefaultPresets {
 
       for (Object element$iv$iv : $this$associateBy$iv) {
          JsonObject it = (JsonObject)element$iv$iv;
-         int $i$a$-associateBy-AircraftDefaultPresets$toPresetCompound$available$1 = 0;
+         int $i$a$_associateBy_AircraftDefaultPresets$toPresetCompound$available$1 = 0;
          destination$iv$iv.put(it.get("Id").getAsString(), element$iv$iv);
       }
 
@@ -200,7 +200,7 @@ public final class AircraftDefaultPresets {
 
                      Object element$iv = var28.next();
                      JsonElement it = (JsonElement)element$iv;
-                     int $i$a$-any-AircraftDefaultPresets$toPresetCompound$1 = 0;
+                     int $i$a$_any_AircraftDefaultPresets$toPresetCompound$1 = 0;
                      if (Intrinsics.areEqual(it.getAsString(), storeId)) {
                         var31 = true;
                         break;
@@ -244,13 +244,13 @@ public final class AircraftDefaultPresets {
             AircraftDefaultPresets $this$reloadFromManager_u24lambda_u245;
             try {
                $this$reloadFromManager_u24lambda_u245 = var9;
-               int $i$a$-runCatching-AircraftDefaultPresets$reloadFromManager$1 = 0;
+               int $i$a$_runCatching_AircraftDefaultPresets$reloadFromManager$1 = 0;
                var var12 = res.open();
                Throwable var13 = null;
 
                try {
                   InputStream stream = var12;
-                  int $i$a$-use-AircraftDefaultPresets$reloadFromManager$1$1 = 0;
+                  int $i$a$_use_AircraftDefaultPresets$reloadFromManager$1$1 = 0;
                   JsonObject var10001 = JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
                   Intrinsics.checkNotNullExpressionValue(var10001, "getAsJsonObject(...)");
                   $this$reloadFromManager_u24lambda_u245.parseInto$superbwarfare(var10001, merged);
@@ -270,7 +270,7 @@ public final class AircraftDefaultPresets {
             Throwable var10000 = Result.exceptionOrNull-impl($this$reloadFromManager_u24lambda_u245);
             if (var10000 != null) {
                Throwable var23 = var10000;
-               int $i$a$-onFailure-AircraftDefaultPresets$reloadFromManager$2 = 0;
+               int $i$a$_onFailure_AircraftDefaultPresets$reloadFromManager$2 = 0;
                Mod.LOGGER.error("Failed to parse default aircraft presets from {}: {}", loc, var23.getMessage());
             }
          }
@@ -300,13 +300,13 @@ public final class AircraftDefaultPresets {
                AircraftDefaultPresets $this$loadFromClasspath_u24lambda_u248;
                try {
                   $this$loadFromClasspath_u24lambda_u248 = var6;
-                  int $i$a$-runCatching-AircraftDefaultPresets$loadFromClasspath$1 = 0;
+                  int $i$a$_runCatching_AircraftDefaultPresets$loadFromClasspath$1 = 0;
                   var var9 = stream;
                   Throwable var10 = null;
 
                   try {
                      InputStream it = var9;
-                     int $i$a$-use-AircraftDefaultPresets$loadFromClasspath$1$1 = 0;
+                     int $i$a$_use_AircraftDefaultPresets$loadFromClasspath$1$1 = 0;
                      JsonObject var10001 = JsonParser.parseReader(new InputStreamReader(it, StandardCharsets.UTF_8)).getAsJsonObject();
                      Intrinsics.checkNotNullExpressionValue(var10001, "getAsJsonObject(...)");
                      $this$loadFromClasspath_u24lambda_u248.parseInto$superbwarfare(var10001, merged);
@@ -326,7 +326,7 @@ public final class AircraftDefaultPresets {
                Throwable var24 = Result.exceptionOrNull-impl($this$loadFromClasspath_u24lambda_u248);
                if (var24 != null) {
                   Throwable var21 = var24;
-                  int $i$a$-onFailure-AircraftDefaultPresets$loadFromClasspath$2 = 0;
+                  int $i$a$_onFailure_AircraftDefaultPresets$loadFromClasspath$2 = 0;
                   Mod.LOGGER.error("Failed to load classpath aircraft presets {}: {}", path, var21.getMessage());
                }
             }
@@ -342,7 +342,7 @@ public final class AircraftDefaultPresets {
       Intrinsics.checkNotNullParameter(out, "out");
       JsonElement var10000 = root.get("version");
       if (var10000 != null ? var10000.getAsInt() != 1 : true) {
-         int $i$a$-require-AircraftDefaultPresets$parseInto$1 = 0;
+         int $i$a$_require_AircraftDefaultPresets$parseInto$1 = 0;
          String var22 = "Unsupported aircraft_default_presets version";
          throw new IllegalArgumentException(var22.toString());
       } else {

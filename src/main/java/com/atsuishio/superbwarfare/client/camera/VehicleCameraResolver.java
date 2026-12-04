@@ -69,18 +69,18 @@ public final class VehicleCameraResolver {
    @Nullable
    public final Vec2 rotation(@NotNull VehicleCameraRequest request) {
       Intrinsics.checkNotNullParameter(request, "request");
-      int $i$a$-with-VehicleCameraResolver$rotation$1 = 0;
+      int $i$a$_with_VehicleCameraResolver$rotation$1 = 0;
       FixedWingThirdPersonAngles thirdPersonFlight = INSTANCE.thirdPersonFlightAngles(request);
       Vec2 var10000 = AircraftArmamentClient.cameraRotation(request.getVehicle(), request.getPartialTicks());
       if (var10000 != null) {
          Vec2 it = var10000;
-         int $i$a$-let-VehicleCameraResolver$rotation$1$1 = 0;
+         int $i$a$_let_VehicleCameraResolver$rotation$1$1 = 0;
          return it;
       } else {
          var10000 = HelicopterWtCamera.INSTANCE.rotation$superbwarfare(request);
          if (var10000 != null) {
             Vec2 it = var10000;
-            int $i$a$-let-VehicleCameraResolver$rotation$1$2 = 0;
+            int $i$a$_let_VehicleCameraResolver$rotation$1$2 = 0;
             return it;
          } else {
             int seatIndex;
@@ -176,7 +176,7 @@ public final class VehicleCameraResolver {
                         var10000 = INSTANCE.rotationFromDirection(request.getVehicle().getViewVec((Entity)request.getPlayer(), request.getPartialTicks()));
                         if (var10000 != null) {
                            Vec2 it = var10000;
-                           int $i$a$-let-VehicleCameraResolver$rotation$1$3 = 0;
+                           int $i$a$_let_VehicleCameraResolver$rotation$1$3 = 0;
                            return it;
                         }
                      }
@@ -235,24 +235,24 @@ public final class VehicleCameraResolver {
    @Nullable
    public final Vec3 position(@NotNull VehicleCameraRequest request) {
       Intrinsics.checkNotNullParameter(request, "request");
-      int $i$a$-with-VehicleCameraResolver$position$1 = 0;
+      int $i$a$_with_VehicleCameraResolver$position$1 = 0;
       FixedWingThirdPersonAngles thirdPersonFlight = INSTANCE.thirdPersonFlightAngles(request);
       Vec3 var10000 = AircraftArmamentClient.cameraPosition(request.getVehicle(), request.getPartialTicks());
       if (var10000 != null) {
          Vec3 it = var10000;
-         int $i$a$-let-VehicleCameraResolver$position$1$1 = 0;
+         int $i$a$_let_VehicleCameraResolver$position$1$1 = 0;
          return it;
       } else {
          var10000 = HelicopterWtCamera.INSTANCE.position$superbwarfare(request);
          if (var10000 != null) {
             Vec3 it = var10000;
-            int $i$a$-let-VehicleCameraResolver$position$1$2 = 0;
+            int $i$a$_let_VehicleCameraResolver$position$1$2 = 0;
             return it;
          } else {
             var10000 = FixedWingNoseCamera.INSTANCE.position$superbwarfare(request);
             if (var10000 != null) {
                Vec3 it = var10000;
-               int $i$a$-let-VehicleCameraResolver$position$1$3 = 0;
+               int $i$a$_let_VehicleCameraResolver$position$1$3 = 0;
                return it;
             } else {
                int seatIndex;
@@ -304,7 +304,7 @@ public final class VehicleCameraResolver {
                      var10000 = request.getVehicle().getViewPos((Entity)request.getPlayer(), request.getPartialTicks());
                      if (var10000 != null) {
                         Vec3 it = var10000;
-                        int $i$a$-let-VehicleCameraResolver$position$1$4 = 0;
+                        int $i$a$_let_VehicleCameraResolver$position$1$4 = 0;
                         return it;
                      }
                   }
@@ -315,7 +315,7 @@ public final class VehicleCameraResolver {
                      request.getVehicle(), request.getPlayer(), request.getPartialTicks(), seatIndex, selectedWeaponIndex, seatZoom
                   );
                   if (var27 != null) {
-                     int $i$a$-let-VehicleCameraResolver$position$1$5 = 0;
+                     int $i$a$_let_VehicleCameraResolver$position$1$5 = 0;
                      return var27.getEyePosition();
                   }
                }
@@ -444,7 +444,7 @@ public final class VehicleCameraResolver {
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       Intrinsics.checkNotNullParameter(offset, "offset");
       VehicleCameraResolver.HelicopterChaseView it = this.helicopterChaseView(vehicle, partialTicks, offset);
-      int $i$a$-let-VehicleCameraResolver$helicopterChaseFrame$1 = 0;
+      int $i$a$_let_VehicleCameraResolver$helicopterChaseFrame$1 = 0;
       return new VehicleCameraResolver.ChaseFrame(it.getCenter(), it.getRadius());
    }
 
@@ -470,7 +470,7 @@ public final class VehicleCameraResolver {
    }
 
    private final FixedWingThirdPersonAngles thirdPersonFlightAngles(VehicleCameraRequest request) {
-      int $i$a$-with-VehicleCameraResolver$thirdPersonFlightAngles$1 = 0;
+      int $i$a$_with_VehicleCameraResolver$thirdPersonFlightAngles$1 = 0;
       int seat = request.getVehicle().getSeatIndex((Entity)request.getPlayer());
       if (!request.getFirstPerson()) {
          float type = request.getPartialTicks();
@@ -523,10 +523,10 @@ public final class VehicleCameraResolver {
 
    private final Vec2 rotationFromDirection(Vec3 direction) {
       if (direction != null) {
-         int $i$a$-takeIf-VehicleCameraResolver$rotationFromDirection$1 = 0;
+         int $i$a$_takeIf_VehicleCameraResolver$rotationFromDirection$1 = 0;
          Vec3 var2 = direction.lengthSqr() > 1.0E-8 ? direction : null;
          if (var2 != null) {
-            $i$a$-takeIf-VehicleCameraResolver$rotationFromDirection$1 = 0;
+            $i$a$_takeIf_VehicleCameraResolver$rotationFromDirection$1 = 0;
             return new Vec2(-((float)VehicleVecUtils.getYRotFromVector(var2)), -((float)VehicleVecUtils.getXRotFromVector(var2)));
          }
       }
@@ -549,12 +549,12 @@ public final class VehicleCameraResolver {
       VehicleEntity vehicle, Player player, float partialTicks, int seatIndex, int selectedWeaponIndex, String positionAttachment, String directionAttachment
    ) {
       if (positionAttachment != null) {
-         int $i$a$-takeIf-VehicleCameraResolver$resolveWeaponViewPose$positionName$1 = 0;
+         int $i$a$_takeIf_VehicleCameraResolver$resolveWeaponViewPose$positionName$1 = 0;
          String var10000 = !StringsKt.isBlank(positionAttachment) ? positionAttachment : null;
          if (var10000 != null) {
             String positionName = var10000;
             if (directionAttachment != null) {
-               int $i$a$-takeIf-VehicleCameraResolver$resolveWeaponViewPose$directionName$1 = 0;
+               int $i$a$_takeIf_VehicleCameraResolver$resolveWeaponViewPose$directionName$1 = 0;
                var10000 = !StringsKt.isBlank(directionAttachment) ? directionAttachment : null;
                if (var10000 != null) {
                   String directionName = var10000;
@@ -575,7 +575,7 @@ public final class VehicleCameraResolver {
                   VehicleAimPresentationFrame var21 = vehicle.resolveAimPresentationFrame((Entity)player, partialTicks);
                   VehicleAimPresentationFrame var30;
                   if (var21 != null) {
-                     int $i$a$-takeIf-VehicleCameraResolver$resolveWeaponViewPose$authoritativeFrame$1 = 0;
+                     int $i$a$_takeIf_VehicleCameraResolver$resolveWeaponViewPose$authoritativeFrame$1 = 0;
                      var30 = var21.getPresentationEpoch() == key.getPresentationEpoch() ? var21 : null;
                   } else {
                      var30 = null;
@@ -585,7 +585,7 @@ public final class VehicleCameraResolver {
                   VehicleAimPresentationFrame var31 = authoritativeFrame;
                   if (authoritativeFrame == null) {
                      VehicleCameraResolver $this$resolveWeaponViewPose_u24lambda_u2417 = this;
-                     int $i$a$-run-VehicleCameraResolver$resolveWeaponViewPose$frame$1 = 0;
+                     int $i$a$_run_VehicleCameraResolver$resolveWeaponViewPose$frame$1 = 0;
                      VehicleCameraResolver.HeldWeaponView var32 = heldWeaponViews.get(player.getUUID());
                      if (var32 == null) {
                         return null;
@@ -713,10 +713,10 @@ public final class VehicleCameraResolver {
       );
       VehicleCameraResolver.CachedSeatPose pose = cachedSeatPoses.get(player.getUUID());
       if (pose != null) {
-         int $i$a$-takeIf-VehicleCameraResolver$resolveSeatPose$1 = 0;
+         int $i$a$_takeIf_VehicleCameraResolver$resolveSeatPose$1 = 0;
          VehicleCameraResolver.CachedSeatPose iterator = Intrinsics.areEqual(pose.getKey(), key) ? pose : null;
          if (iterator != null) {
-            $i$a$-takeIf-VehicleCameraResolver$resolveSeatPose$1 = 0;
+            $i$a$_takeIf_VehicleCameraResolver$resolveSeatPose$1 = 0;
             return iterator.getPose();
          }
       }
@@ -750,7 +750,7 @@ public final class VehicleCameraResolver {
    }
 
    private final void trackCameraSession(VehicleCameraRequest request, VehicleAimOpticalCameraPolicy opticalPolicy) {
-      int $i$a$-with-VehicleCameraResolver$trackCameraSession$1 = 0;
+      int $i$a$_with_VehicleCameraResolver$trackCameraSession$1 = 0;
       Level var10002 = request.getVehicle().level();
       Intrinsics.checkNotNullExpressionValue(var10002, "level(...)");
       UUID var10003 = request.getVehicle().getUUID();

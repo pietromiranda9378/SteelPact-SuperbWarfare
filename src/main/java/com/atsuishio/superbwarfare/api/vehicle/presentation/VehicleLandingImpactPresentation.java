@@ -114,7 +114,7 @@ public final class VehicleLandingImpactPresentation {
 
                   for (Object point : remainder) {
                      Vec3 it = (Vec3)point;
-                     int $i$a$-sumOfDouble-VehicleLandingImpactPresentation$onWheelTouchdown$x$1 = 0;
+                     int $i$a$_sumOfDouble_VehicleLandingImpactPresentation$onWheelTouchdown$x$1 = 0;
                      double var21 = it.x;
                      index += var21;
                   }
@@ -125,7 +125,7 @@ public final class VehicleLandingImpactPresentation {
 
                   for (Object var36 : z) {
                      Vec3 it = (Vec3)var36;
-                     int $i$a$-sumOfDouble-VehicleLandingImpactPresentation$onWheelTouchdown$y$1 = 0;
+                     int $i$a$_sumOfDouble_VehicleLandingImpactPresentation$onWheelTouchdown$y$1 = 0;
                      double var39 = it.y;
                      var29 += var39;
                   }
@@ -136,7 +136,7 @@ public final class VehicleLandingImpactPresentation {
 
                   for (Object var38 : var31) {
                      Vec3 it = (Vec3)var38;
-                     int $i$a$-sumOfDouble-VehicleLandingImpactPresentation$onWheelTouchdown$z$1 = 0;
+                     int $i$a$_sumOfDouble_VehicleLandingImpactPresentation$onWheelTouchdown$z$1 = 0;
                      double var40 = it.z;
                      var35 += var40;
                   }

@@ -88,7 +88,7 @@ public final class TestAircraftManager {
 
          for (Object element$iv : $this$count$iv) {
             TestAircraftManager.Run it = (TestAircraftManager.Run)element$iv;
-            int $i$a$-count-TestAircraftManager$live$1 = 0;
+            int $i$a$_count_TestAircraftManager$live$1 = 0;
             if (it.getWreckedAt() == null) {
                if (++count$iv < 0) {
                   CollectionsKt.throwCountOverflow();
@@ -110,15 +110,15 @@ public final class TestAircraftManager {
       Intrinsics.checkNotNullParameter(era, "era");
       Intrinsics.checkNotNullParameter(role, "role");
       if (!TestAircraftPlacement.INSTANCE.validDistance(distance)) {
-         int $i$a$-require-TestAircraftManager$spawn$1 = 0;
+         int $i$a$_require_TestAircraftManager$spawn$1 = 0;
          String var31 = "Distance must be 0..1000 blocks.";
          throw new IllegalArgumentException(var31.toString());
       } else if (!TestAircraftPlacement.INSTANCE.validAmount(amount)) {
-         int $i$a$-require-TestAircraftManager$spawn$2 = 0;
+         int $i$a$_require_TestAircraftManager$spawn$2 = 0;
          String var29 = "Amount must be 1..5.";
          throw new IllegalArgumentException(var29.toString());
       } else if (this.live() + amount > 20) {
-         int $i$a$-require-TestAircraftManager$spawn$3 = 0;
+         int $i$a$_require_TestAircraftManager$spawn$3 = 0;
          String var27 = INSTANCE.live() + " test aircraft are flying; the limit is 20. Wait for them to expire or use /sbw test terminate.";
          throw new IllegalArgumentException(var27.toString());
       } else {
@@ -148,10 +148,10 @@ public final class TestAircraftManager {
 
          for (Object element$iv$iv : $this$filter$iv) {
             String id = (String)element$iv$iv;
-            int $i$a$-filter-TestAircraftManager$spawn$candidates$1 = 0;
+            int $i$a$_filter_TestAircraftManager$spawn$candidates$1 = 0;
             ResourceLocation key = ResourceLocation.tryParse(id);
             boolean var21 = key != null && ForgeRegistries.ENTITY_TYPES.containsKey(key);
-            int $i$a$-also-TestAircraftManager$spawn$candidates$1$1 = 0;
+            int $i$a$_also_TestAircraftManager$spawn$candidates$1$1 = 0;
             if (!var21) {
                notes.add(id + " is not registered");
             }
@@ -187,7 +187,7 @@ public final class TestAircraftManager {
                      String var53 = (String)CollectionsKt.getOrNull(picks, index);
                      if (var53 != null) {
                         String var50 = var53;
-                        int $i$a$-takeIf-TestAircraftManager$spawn$id$1 = 0;
+                        int $i$a$_takeIf_TestAircraftManager$spawn$id$1 = 0;
                         var54 = candidates.contains(var50) ? var50 : null;
                         if (var54 != null) {
                            break label173;
@@ -205,7 +205,7 @@ public final class TestAircraftManager {
                      Entity var48 = var55 != null ? var55.create((Level)level) : null;
                      created = var48 instanceof VehicleEntity ? (VehicleEntity)var48 : null;
                      if (created != null) {
-                        int $i$a$-takeIf-TestAircraftManager$spawn$flight$1 = 0;
+                        int $i$a$_takeIf_TestAircraftManager$spawn$flight$1 = 0;
                         VehicleEntity it = created.getVehicleType() == VehicleType.AIRPLANE ? created : null;
                         if (it != null) {
                            var56 = it.resolveVehicleFlightStrategy();
@@ -249,14 +249,14 @@ public final class TestAircraftManager {
             }
 
             if (destination$iv$iv.isEmpty()) {
-               int $i$a$-require-TestAircraftManager$spawn$5 = 0;
+               int $i$a$_require_TestAircraftManager$spawn$5 = 0;
                String var42 = "No test aircraft spawned"
                   + (notes.isEmpty() ? "" : " (" + CollectionsKt.joinToString$default(notes, "; ", null, null, 0, null, null, 62, null) + ")")
                   + ".";
                throw new IllegalArgumentException(var42.toString());
             } else {
                StringBuilder var39 = new StringBuilder();
-               int $i$a$-buildString-TestAircraftManager$spawn$6 = 0;
+               int $i$a$_buildString_TestAircraftManager$spawn$6 = 0;
                var39.append("Spawned " + destination$iv$iv.size() + " " + era.getId() + " " + role.getId() + (destination$iv$iv.size() == 1 ? "" : "s") + ": ");
                var39.append(CollectionsKt.joinToString$default(destination$iv$iv, ", ", null, null, 0, null, null, 62, null));
                var39.append(distance == 0 ? ", right above you." : ", " + distance + " blocks out.");
@@ -317,7 +317,7 @@ public final class TestAircraftManager {
 
             try {
                TestAircraftManager $this$place_u24lambda_u2413 = var45;
-               int $i$a$-runCatching-TestAircraftManager$place$1 = 0;
+               int $i$a$_runCatching_TestAircraftManager$place$1 = 0;
                vehicle.setEnergy(vehicle.getMaxEnergy());
                $this$place_u24lambda_u2413 = (TestAircraftManager)Result.constructor-impl(Unit.INSTANCE);
             } catch (Throwable var43) {
@@ -338,7 +338,7 @@ public final class TestAircraftManager {
                var46 = new CompoundTag();
                var41 = "SbwTestAircraft";
                var40 = var53;
-               int $i$a$-also-TestAircraftManager$place$2 = 0;
+               int $i$a$_also_TestAircraftManager$place$2 = 0;
                var46.putLong("SpawnTick", level.getGameTime());
                if (player != null) {
                   UUID var10002 = player.getUUID();
@@ -370,7 +370,7 @@ public final class TestAircraftManager {
             try {
                this.updateTickets(run);
                if (!level.addFreshEntity(vehicle)) {
-                  int $i$a$-require-TestAircraftManager$place$3 = 0;
+                  int $i$a$_require_TestAircraftManager$place$3 = 0;
                   String var52 = "The server rejected the aircraft spawn.";
                   throw new IllegalArgumentException(var52.toString());
                }
@@ -385,7 +385,7 @@ public final class TestAircraftManager {
             return vehicle.getType().getDescription().getString();
          } else {
             TestAircraftManager $this$place_u24lambda_u2412 = this;
-            int $i$a$-run-TestAircraftManager$place$y$1 = 0;
+            int $i$a$_run_TestAircraftManager$place$y$1 = 0;
             vehicle.discard();
             return null;
          }
@@ -454,7 +454,7 @@ public final class TestAircraftManager {
 
          for (int var10 = $this$mapTo$iv.length; var9 < var10; var9++) {
             int item$iv = $this$mapTo$iv[var9];
-            int $i$a$-mapTo-TestAircraftManager$updateTickets$needed$1 = 0;
+            int $i$a$_mapTo_TestAircraftManager$updateTickets$needed$1 = 0;
             destination$iv.add(new ChunkPos(BlockPos.containing((Position)vehicle.position().add(motion.scale(item$iv)))));
          }
 
@@ -502,11 +502,11 @@ public final class TestAircraftManager {
       UUID var10000 = run.getAnchorPlayer();
       if (var10000 != null) {
          UUID it = var10000;
-         int $i$a$-let-TestAircraftManager$anchorPlayer$1 = 0;
+         int $i$a$_let_TestAircraftManager$anchorPlayer$1 = 0;
          ServerPlayer var6 = run.getLevel().getServer().getPlayerList().getPlayer(it);
          if (var6 != null) {
             ServerPlayer var2 = var6;
-            $i$a$-let-TestAircraftManager$anchorPlayer$1 = 0;
+            $i$a$_let_TestAircraftManager$anchorPlayer$1 = 0;
             return var2.level() == run.getLevel() ? var2 : null;
          }
       }
@@ -550,7 +550,7 @@ public final class TestAircraftManager {
 
                         Object element$iv = it.next();
                         Entity itx = (Entity)element$iv;
-                        int $i$a$-any-TestAircraftManager$tick$1 = 0;
+                        int $i$a$_any_TestAircraftManager$tick$1 = 0;
                         if (itx instanceof Player) {
                            var21 = true;
                            break;
@@ -584,7 +584,7 @@ public final class TestAircraftManager {
                         ServerPlayer var22 = this.anchorPlayer(run);
                         if (var22 != null) {
                            ServerPlayer it = var22;
-                           int $i$a$-let-TestAircraftManager$tick$2 = 0;
+                           int $i$a$_let_TestAircraftManager$tick$2 = 0;
                            run.setAnchor(it.position());
                         }
 
@@ -599,7 +599,7 @@ public final class TestAircraftManager {
                if (var18 != null) {
                   var19 = var18;
                } else {
-                  int $i$a$-also-TestAircraftManager$tick$since$1 = 0;
+                  int $i$a$_also_TestAircraftManager$tick$since$1 = 0;
                   run.setWreckedAt(now);
                   FixedWingExternalPilot.Companion.unregister(vehicle);
                   var19 = now;
@@ -637,7 +637,7 @@ public final class TestAircraftManager {
 
       for (Object element$iv : $this$forEach$iv) {
          TestAircraftManager.Run it = (TestAircraftManager.Run)element$iv;
-         int $i$a$-forEach-TestAircraftManager$stopping$1 = 0;
+         int $i$a$_forEach_TestAircraftManager$stopping$1 = 0;
          TestAircraftManager var8 = INSTANCE;
          Intrinsics.checkNotNull(it);
          var8.remove(it, true);

@@ -24,7 +24,7 @@ public final class VehicleReticleGeometry {
    public final double boreRiseUnits(@NotNull ReticleScale scale, double elevationOffsetDegrees) {
       Intrinsics.checkNotNullParameter(scale, "scale");
       if (Double.isInfinite(elevationOffsetDegrees) || Double.isNaN(elevationOffsetDegrees)) {
-         int $i$a$-require-VehicleReticleGeometry$boreRiseUnits$1 = 0;
+         int $i$a$_require_VehicleReticleGeometry$boreRiseUnits$1 = 0;
          String var6 = "elevation offset is not finite: " + elevationOffsetDegrees;
          throw new IllegalArgumentException(var6.toString());
       } else {
@@ -46,11 +46,11 @@ public final class VehicleReticleGeometry {
    public final double pixelsPerUnit(@NotNull ReticleScale scale, double screenWidth, double screenHeight, double baseFovDegrees) {
       Intrinsics.checkNotNullParameter(scale, "scale");
       if (!(screenWidth > 0.0) || !(screenHeight > 0.0)) {
-         int $i$a$-require-VehicleReticleGeometry$pixelsPerUnit$1 = 0;
+         int $i$a$_require_VehicleReticleGeometry$pixelsPerUnit$1 = 0;
          String var14 = "screen size must be > 0: " + screenWidth + " x " + screenHeight;
          throw new IllegalArgumentException(var14.toString());
       } else if (Double.isInfinite(baseFovDegrees) || Double.isNaN(baseFovDegrees) || !(baseFovDegrees > 0.0) || !(baseFovDegrees < 180.0)) {
-         int $i$a$-require-VehicleReticleGeometry$pixelsPerUnit$2 = 0;
+         int $i$a$_require_VehicleReticleGeometry$pixelsPerUnit$2 = 0;
          String var12 = "field of view out of range: " + baseFovDegrees;
          throw new IllegalArgumentException(var12.toString());
       } else {
@@ -207,7 +207,7 @@ public final class VehicleReticleGeometry {
    private final void line(double x0, double y0, double x1, double y1, double width, double fringe, int color, VehicleReticleGeometry.VertexSink sink) {
       double length = Math.hypot(x1 - x0, y1 - y0);
       if (!(length > 0.0)) {
-         int $i$a$-require-VehicleReticleGeometry$line$1 = 0;
+         int $i$a$_require_VehicleReticleGeometry$line$1 = 0;
          String var30 = "zero-length reticle segment at " + x0 + ", " + y0;
          throw new IllegalArgumentException(var30.toString());
       } else {
@@ -342,25 +342,25 @@ public final class VehicleReticleGeometry {
          }
 
          if (!var10000) {
-            int $i$a$-require-VehicleReticleGeometry$Frame$1 = 0;
+            int $i$a$_require_VehicleReticleGeometry$Frame$1 = 0;
             String var23 = "reticle centre is not finite: " + this.centerX + ", " + this.centerY;
             throw new IllegalArgumentException(var23.toString());
          } else {
             double var14 = this.pixelsPerUnit;
             if (Double.isInfinite(var14) || Double.isNaN(var14) || !(this.pixelsPerUnit > 0.0)) {
-               int $i$a$-require-VehicleReticleGeometry$Frame$2 = 0;
+               int $i$a$_require_VehicleReticleGeometry$Frame$2 = 0;
                String var21 = "pixels per unit must be > 0: " + this.pixelsPerUnit;
                throw new IllegalArgumentException(var21.toString());
             } else {
                var14 = this.guiScale;
                if (Double.isInfinite(var14) || Double.isNaN(var14) || !(this.guiScale > 0.0)) {
-                  int $i$a$-require-VehicleReticleGeometry$Frame$3 = 0;
+                  int $i$a$_require_VehicleReticleGeometry$Frame$3 = 0;
                   String var19 = "GUI scale must be > 0: " + this.guiScale;
                   throw new IllegalArgumentException(var19.toString());
                } else {
                   var14 = this.boreRiseUnits;
                   if (Double.isInfinite(var14) || Double.isNaN(var14)) {
-                     int $i$a$-require-VehicleReticleGeometry$Frame$4 = 0;
+                     int $i$a$_require_VehicleReticleGeometry$Frame$4 = 0;
                      String var17 = "bore rise is not finite: " + this.boreRiseUnits;
                      throw new IllegalArgumentException(var17.toString());
                   }

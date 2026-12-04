@@ -66,7 +66,7 @@ public final class AircraftTerminalAccess {
                   label53: {
                      Object element$iv = var5.next();
                      JsonObject mount = (JsonObject)element$iv;
-                     int $i$a$-any-AircraftTerminalAccess$gpsCapable$1 = 0;
+                     int $i$a$_any_AircraftTerminalAccess$gpsCapable$1 = 0;
                      AircraftArmamentManager var11 = AircraftArmamentManager.INSTANCE;
                      String var10002 = mount.get("Id").getAsString();
                      Intrinsics.checkNotNullExpressionValue(var10002, "getAsString(...)");
@@ -143,7 +143,7 @@ public final class AircraftTerminalAccess {
                   JsonElement var10 = radar.get("Range");
                   Integer var4 = var10 != null ? var10.getAsInt() : 500;
                   int it = var4.intValue();
-                  int $i$a$-takeIf-AircraftTerminalAccess$radarRange$1 = 0;
+                  int $i$a$_takeIf_AircraftTerminalAccess$radarRange$1 = 0;
                   return ((16 <= it ? it < 5001 : false) ? var4 : null) != null ? (16 <= it ? it < 5001 : false) ? var4 : null : 0;
                }
             }

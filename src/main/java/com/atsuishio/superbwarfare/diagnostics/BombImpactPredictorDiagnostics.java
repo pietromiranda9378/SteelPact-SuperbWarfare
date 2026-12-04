@@ -124,7 +124,7 @@ public final class BombImpactPredictorDiagnostics {
             String var8;
             if ((var3 instanceof BlockHitResult ? (BlockHitResult)var3 : null) != null) {
                BlockHitResult hit = var10001;
-               int $i$a$-let-BombImpactPredictorDiagnostics$impact$1 = 0;
+               int $i$a$_let_BombImpactPredictorDiagnostics$impact$1 = 0;
                ResourceLocation var7 = ForgeRegistries.BLOCKS.getKey(run.getLevel().getBlockState(hit.getBlockPos()).getBlock());
                var8 = var7 != null ? var7.toString() : null;
                var10000 = run;
@@ -488,7 +488,7 @@ public final class BombImpactPredictorDiagnostics {
                            for (int tick$iv = 0; tick$iv < 600; tick$iv++) {
                               Vec3 next$iv = point$iv.add(velocity$iv);
                               Intrinsics.checkNotNull(next$iv);
-                              int $i$a$-trace$superbwarfare$default-BombImpactPredictorDiagnostics$Run$prepare$1 = 0;
+                              int $i$a$_trace$superbwarfare$default_BombImpactPredictorDiagnostics$Run$prepare$1 = 0;
                               this.force(new ChunkPos(BlockPos.containing((Position)next$iv)));
                               AircraftBombPredictor.Hit hit$iv = next$iv.y < this.ground - 64.0
                                  ? AircraftBombPredictor.Hit.UNKNOWN
@@ -517,7 +517,7 @@ public final class BombImpactPredictorDiagnostics {
 
          for (Object element$iv : $this$forEach$ivx) {
             ChunkPos itx = (ChunkPos)element$iv;
-            int $i$a$-forEach-BombImpactPredictorDiagnostics$Run$prepare$2 = 0;
+            int $i$a$_forEach_BombImpactPredictorDiagnostics$Run$prepare$2 = 0;
             this.level.getChunk(itx.x, itx.z);
          }
 
@@ -542,7 +542,7 @@ public final class BombImpactPredictorDiagnostics {
             plane.xRotO = plane.getXRot();
             plane.setDeltaMovement(this.direction(case).scale(case.getSpeed()));
             if (!this.level.addFreshEntity(plane)) {
-               int $i$a$-check-BombImpactPredictorDiagnostics$Run$release$1 = 0;
+               int $i$a$_check_BombImpactPredictorDiagnostics$Run$release$1 = 0;
                String var33 = "Carrier refused";
                throw new IllegalStateException(var33.toString());
             } else {
@@ -563,7 +563,7 @@ public final class BombImpactPredictorDiagnostics {
 
                      Object element$iv = offset.next();
                      JsonObject pair = (JsonObject)element$iv;
-                     int $i$a$-firstOrNull-BombImpactPredictorDiagnostics$Run$release$mount$1 = 0;
+                     int $i$a$_firstOrNull_BombImpactPredictorDiagnostics$Run$release$mount$1 = 0;
                      JsonArray var71 = pair.getAsJsonArray("AllowedStores");
                      boolean var73;
                      if (var71 != null) {
@@ -583,7 +583,7 @@ public final class BombImpactPredictorDiagnostics {
 
                               Object element$ivx = $i$f$filterIsInstanceTo.next();
                               JsonElement it = (JsonElement)element$ivx;
-                              int $i$a$-any-BombImpactPredictorDiagnostics$Run$release$mount$1$1 = 0;
+                              int $i$a$_any_BombImpactPredictorDiagnostics$Run$release$mount$1$1 = 0;
                               if (Intrinsics.areEqual(it.getAsString(), "berts_vehicle_pack:fab_250")) {
                                  var72 = true;
                                  break;
@@ -610,13 +610,13 @@ public final class BombImpactPredictorDiagnostics {
                         JsonObject mountx = var75;
                         String key = mountx.get("Id").getAsString();
                         CompoundTag var35 = new CompoundTag();
-                        int $i$a$-also-BombImpactPredictorDiagnostics$Run$release$selections$1 = 0;
+                        int $i$a$_also_BombImpactPredictorDiagnostics$Run$release$selections$1 = 0;
                         var35.putString(key, "berts_vehicle_pack:fab_250");
                         CompoundTag var76 = plane.getPersistentData();
                         CompoundTag var36 = new CompoundTag();
                         String var29 = "BvpAircraftArmament";
                         CompoundTag var28 = var76;
-                        $i$a$-also-BombImpactPredictorDiagnostics$Run$release$selections$1 = 0;
+                        $i$a$_also_BombImpactPredictorDiagnostics$Run$release$selections$1 = 0;
                         var36.put("Selections", (Tag)var35);
                         Unit var30 = Unit.INSTANCE;
                         var28.put(var29, (Tag)var36);
@@ -665,7 +665,7 @@ public final class BombImpactPredictorDiagnostics {
                                           for (int tick$iv = 0; tick$iv < 600; tick$iv++) {
                                              Vec3 next$iv = point$iv.add(velocity$iv);
                                              Intrinsics.checkNotNull(next$iv);
-                                             int $i$a$-trace$superbwarfare$default-BombImpactPredictorDiagnostics$Run$release$3 = 0;
+                                             int $i$a$_trace$superbwarfare$default_BombImpactPredictorDiagnostics$Run$release$3 = 0;
                                              AircraftBombPredictor.Hit hit$iv = AircraftBombPredictor.terrainSegment(
                                                 (Level)this.level, point$iv, next$iv, plane
                                              );
@@ -697,7 +697,7 @@ public final class BombImpactPredictorDiagnostics {
 
                      this.viaTrace = var77;
                      if (!AircraftBombLauncher.launch(plane, this.player, mountPoint, this.store, null, offset)) {
-                        int $i$a$-check-BombImpactPredictorDiagnostics$Run$release$4 = 0;
+                        int $i$a$_check_BombImpactPredictorDiagnostics$Run$release$4 = 0;
                         String var49 = "Launch refused";
                         throw new IllegalStateException(var49.toString());
                      } else {
@@ -721,7 +721,7 @@ public final class BombImpactPredictorDiagnostics {
 
                         for (Object element$ivx : var43) {
                            AerialBombEntity it = (AerialBombEntity)element$ivx;
-                           int $i$a$-single-BombImpactPredictorDiagnostics$Run$release$5 = 0;
+                           int $i$a$_single_BombImpactPredictorDiagnostics$Run$release$5 = 0;
                            if (it.getPersistentData().hasUUID("BvpBombAircraft")
                               && Intrinsics.areEqual(it.getPersistentData().getUUID("BvpBombAircraft"), plane.getUUID())) {
                               if (found$iv) {
@@ -773,7 +773,7 @@ public final class BombImpactPredictorDiagnostics {
 
                         Object element$iv = var6.next();
                         ChunkPos it = (ChunkPos)element$iv;
-                        int $i$a$-all-BombImpactPredictorDiagnostics$Run$tick$ready$1 = 0;
+                        int $i$a$_all_BombImpactPredictorDiagnostics$Run$tick$ready$1 = 0;
                         if (!this.level.isPositionEntityTicking(it.getWorldPosition())) {
                            var10000 = false;
                            break;
@@ -805,7 +805,7 @@ public final class BombImpactPredictorDiagnostics {
                int ready = this.age++;
                if (!shot.isRemoved()) {
                   if (this.age >= 620) {
-                     int $i$a$-check-BombImpactPredictorDiagnostics$Run$tick$2 = 0;
+                     int $i$a$_check_BombImpactPredictorDiagnostics$Run$tick$2 = 0;
                      String var12 = case.getName() + ": bomb outlived its 600-tick life";
                      throw new IllegalStateException(var12.toString());
                   } else {
@@ -882,7 +882,7 @@ public final class BombImpactPredictorDiagnostics {
          if (this.bomb != null) {
             AerialBombEntity it = this.bomb;
             Entity p0 = (Entity)it;
-            int $i$a$-takeUnless-BombImpactPredictorDiagnostics$Run$finish$1 = 0;
+            int $i$a$_takeUnless_BombImpactPredictorDiagnostics$Run$finish$1 = 0;
             AerialBombEntity var10000 = !p0.isRemoved() ? it : null;
             if (var10000 != null) {
                var10000.discard();
@@ -894,19 +894,19 @@ public final class BombImpactPredictorDiagnostics {
 
          for (Object element$iv : $this$forEach$iv) {
             ChunkPos it = (ChunkPos)element$iv;
-            int $i$a$-forEach-BombImpactPredictorDiagnostics$Run$finish$2 = 0;
+            int $i$a$_forEach_BombImpactPredictorDiagnostics$Run$finish$2 = 0;
             this.level.setChunkForced(it.x, it.z, false);
          }
 
          JsonObject var8 = new JsonObject();
-         int $i$a$-also-BombImpactPredictorDiagnostics$Run$finish$out$1 = 0;
+         int $i$a$_also_BombImpactPredictorDiagnostics$Run$finish$out$1 = 0;
          var8.addProperty("status", error == null && this.failures == 0 && this.results.size() == BombImpactPredictorDiagnostics.CASES.size() ? "PASS" : "FAIL");
          var8.addProperty("store", "berts_vehicle_pack:fab_250");
          var8.addProperty("carrier", "berts_vehicle_pack:su_25");
          var8.addProperty("passMissBlocks", 0.5);
          var8.add("cases", (JsonElement)this.results);
          if (error != null) {
-            int $i$a$-let-BombImpactPredictorDiagnostics$Run$finish$out$1$1 = 0;
+            int $i$a$_let_BombImpactPredictorDiagnostics$Run$finish$out$1$1 = 0;
             var8.addProperty("error", error.toString());
          }
 
@@ -916,9 +916,9 @@ public final class BombImpactPredictorDiagnostics {
 
       private static final void record$vec(JsonObject out, String name, Vec3 value) {
          JsonArray var3 = new JsonArray();
-         int $i$a$-also-BombImpactPredictorDiagnostics$Run$record$vec$1 = 0;
+         int $i$a$_also_BombImpactPredictorDiagnostics$Run$record$vec$1 = 0;
          if (value != null) {
-            int $i$a$-let-BombImpactPredictorDiagnostics$Run$record$vec$1$1 = 0;
+            int $i$a$_let_BombImpactPredictorDiagnostics$Run$record$vec$1$1 = 0;
             var3.add(value.x);
             var3.add(value.y);
             var3.add(value.z);

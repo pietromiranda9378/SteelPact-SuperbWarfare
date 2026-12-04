@@ -203,19 +203,19 @@ public final class TestAircraftTerrainEstimates {
       Double x0 = (Double)this.columns.get(key);
       if (x0 != null) {
          double it = x0.doubleValue();
-         int $i$a$-let-TestAircraftTerrainEstimates$height$1 = 0;
+         int $i$a$_let_TestAircraftTerrainEstimates$height$1 = 0;
          return it;
       } else {
          CompletableFuture var14 = this.pending.get(key);
          if (var14 != null) {
-            int $i$a$-let-TestAircraftTerrainEstimates$height$2 = 0;
+            int $i$a$_let_TestAircraftTerrainEstimates$height$2 = 0;
             if (!var14.isDone()) {
                return Double.NaN;
             } else {
                this.pending.remove(key);
                Object var20 = var14.getNow(Double.NaN);
                Double it = (Double)var20;
-               int $i$a$-also-TestAircraftTerrainEstimates$height$2$1 = 0;
+               int $i$a$_also_TestAircraftTerrainEstimates$height$2$1 = 0;
                Long var24 = key;
                this.columns.put(var24, it);
                Intrinsics.checkNotNullExpressionValue(var20, "also(...)");
@@ -232,7 +232,7 @@ public final class TestAircraftTerrainEstimates {
             if (future.isDone()) {
                Object var19 = future.getNow(Double.NaN);
                Double it = (Double)var19;
-               int $i$a$-also-TestAircraftTerrainEstimates$height$3 = 0;
+               int $i$a$_also_TestAircraftTerrainEstimates$height$3 = 0;
                Long var13 = key;
                this.columns.put(var13, it);
                Intrinsics.checkNotNullExpressionValue(var19, "also(...)");
@@ -252,7 +252,7 @@ public final class TestAircraftTerrainEstimates {
 
       Object $this$height_u24lambda_u244_u24lambda_u243;
       try {
-         int $i$a$-runCatching-TestAircraftTerrainEstimates$height$future$1$1 = 0;
+         int $i$a$_runCatching_TestAircraftTerrainEstimates$height$future$1$1 = 0;
          int var10000 = ((Number)$estimate.invoke($x0 + 8, $z0 + 8)).intValue();
          int[] var7 = new int[]{
             ((Number)$estimate.invoke($x0 + 3, $z0 + 3)).intValue(),

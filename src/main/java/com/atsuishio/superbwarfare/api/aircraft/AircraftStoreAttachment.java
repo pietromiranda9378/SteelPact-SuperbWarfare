@@ -114,7 +114,7 @@ public final class AircraftStoreAttachment {
 
       for (Object element$iv$iv : $this$filter$iv) {
          AircraftStoreAttachment.Station it = (AircraftStoreAttachment.Station)element$iv$iv;
-         int $i$a$-filter-AircraftStoreAttachment$stationsFor$usable$1 = 0;
+         int $i$a$_filter_AircraftStoreAttachment$stationsFor$usable$1 = 0;
          if (it.serves(copies, store)) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -141,7 +141,7 @@ public final class AircraftStoreAttachment {
 
          Object element$iv = var6.next();
          AircraftStoreAttachment.Station it = (AircraftStoreAttachment.Station)element$iv;
-         int $i$a$-firstOrNull-AircraftStoreAttachment$primary$1 = 0;
+         int $i$a$_firstOrNull_AircraftStoreAttachment$primary$1 = 0;
          if (it.getFace() == AircraftStoreAttachment.Face.BOTTOM && it.getStores() == null && (it.getCopies() == null || it.getCopies().contains(1))) {
             var10000 = element$iv;
             break;
@@ -189,7 +189,7 @@ public final class AircraftStoreAttachment {
       } else {
          AircraftStoreAttachment.PylonAdapter var10000;
          if (pylonAdapter != null) {
-            int $i$a$-takeIf-AircraftStoreAttachment$layout$activePylon$1 = 0;
+            int $i$a$_takeIf_AircraftStoreAttachment$layout$activePylon$1 = 0;
             var10000 = pylonAdapter.appliesTo(store) ? pylonAdapter : null;
          } else {
             var10000 = null;
@@ -208,7 +208,7 @@ public final class AircraftStoreAttachment {
                   label369: {
                      for (Object element$iv : $this$any$iv) {
                         List it = (List)element$iv;
-                        int $i$a$-any-AircraftStoreAttachment$layout$hasInternalLayout$1 = 0;
+                        int $i$a$_any_AircraftStoreAttachment$layout$hasInternalLayout$1 = 0;
                         if (!it.isEmpty()) {
                            var163 = true;
                            break label369;
@@ -239,7 +239,7 @@ public final class AircraftStoreAttachment {
 
                while (var88.hasNext()) {
                   int element$iv$iv = ((IntIterator)var88).nextInt();
-                  int $i$a$-flatMap-AircraftStoreAttachment$layout$1 = 0;
+                  int $i$a$_flatMap_AircraftStoreAttachment$layout$1 = 0;
                   Iterable $this$mapIndexed$iv = positions;
                   int $i$f$mapIndexed = 0;
                   var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$mapIndexed$iv, 10));
@@ -253,7 +253,7 @@ public final class AircraftStoreAttachment {
                      }
 
                      Vec3 var124 = (Vec3)item$iv$iv;
-                     int $i$a$-mapIndexed-AircraftStoreAttachment$layout$1$1 = 0;
+                     int $i$a$_mapIndexed_AircraftStoreAttachment$layout$1$1 = 0;
                      AircraftStoreAttachment.Face var180 = AircraftStoreAttachment.Face.BOTTOM;
                      Vec3 var181 = anchors.getTop();
                      Vec3 var182 = var124.add(anchors.getLaunchOffset());
@@ -284,9 +284,9 @@ public final class AircraftStoreAttachment {
                      CollectionsKt.throwIndexOverflow();
                   }
 
-                  int $i$a$-forEachIndexed-CollectionsKt___CollectionsKt$mapIndexedNotNullTo$1$iv$iv = 0;
+                  int $i$a$_forEachIndexed_CollectionsKt___CollectionsKt$mapIndexedNotNullTo$1$iv$iv = 0;
                   Vec3 var118 = (Vec3)item$iv$iv$iv;
-                  int $i$a$-mapIndexedNotNull-AircraftStoreAttachment$layout$perPos$1 = 0;
+                  int $i$a$_mapIndexedNotNull_AircraftStoreAttachment$layout$perPos$1 = 0;
                   AircraftStoreAttachment.Placement var175;
                   if (only != null && var111 != only) {
                      var175 = null;
@@ -307,7 +307,7 @@ public final class AircraftStoreAttachment {
 
                   if (var175 != null) {
                      Object it$iv$iv = var175;
-                     int $i$a$-let-CollectionsKt___CollectionsKt$mapIndexedNotNullTo$1$1$iv$iv = 0;
+                     int $i$a$_let_CollectionsKt___CollectionsKt$mapIndexedNotNullTo$1$1$iv$iv = 0;
                      destination$iv$iv.add(it$iv$iv);
                   }
                }
@@ -321,7 +321,7 @@ public final class AircraftStoreAttachment {
 
                while (var93.hasNext()) {
                   $i$f$forEachIndexed = ((IntIterator)var93).nextInt();
-                  int $i$a$-flatMap-AircraftStoreAttachment$layout$2 = 0;
+                  int $i$a$_flatMap_AircraftStoreAttachment$layout$2 = 0;
                   Iterable list$iv$iv = perPos;
                   CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
                }
@@ -346,10 +346,10 @@ public final class AircraftStoreAttachment {
                   CollectionsKt.throwIndexOverflow();
                }
 
-               int $i$a$-forEachIndexed-CollectionsKt___CollectionsKt$mapIndexedNotNullTo$1$iv$ivx = 0;
+               int $i$a$_forEachIndexed_CollectionsKt___CollectionsKt$mapIndexedNotNullTo$1$iv$ivx = 0;
                Vec3 $i$f$mapTo = (Vec3)item$iv$iv$iv;
                int index = $this$map$iv;
-               int $i$a$-mapIndexedNotNull-AircraftStoreAttachment$layout$perPosition$1 = 0;
+               int $i$a$_mapIndexedNotNull_AircraftStoreAttachment$layout$perPosition$1 = 0;
                List var173;
                if (only != null && $this$map$iv != only) {
                   var173 = null;
@@ -410,7 +410,7 @@ public final class AircraftStoreAttachment {
                            if (var170 != null) {
                               Vec3 var142 = var170;
                               AircraftStoreAttachment var146 = INSTANCE;
-                              int $i$a$-let-AircraftStoreAttachment$layout$perPosition$1$adapterRot$1 = 0;
+                              int $i$a$_let_AircraftStoreAttachment$layout$perPosition$1$adapterRot$1 = 0;
                               var171 = var146.mirrorRotation(var142);
                            } else {
                               var171 = null;
@@ -432,7 +432,7 @@ public final class AircraftStoreAttachment {
 
                         for (Object item$iv$iv : $this$map$ivx) {
                            AircraftStoreAttachment.Station s = (AircraftStoreAttachment.Station)item$iv$iv;
-                           int $i$a$-map-AircraftStoreAttachment$layout$perPosition$1$2 = 0;
+                           int $i$a$_map_AircraftStoreAttachment$layout$perPosition$1$2 = 0;
                            AircraftStoreAttachment.Station station = mirror ? s.mirrored() : s;
                            Vec3 var178 = effectiveBase.add(station.getPoint());
                            Intrinsics.checkNotNullExpressionValue(var178, "add(...)");
@@ -451,7 +451,7 @@ public final class AircraftStoreAttachment {
 
                         while (var149.hasNext()) {
                            int item$iv$iv = ((IntIterator)var149).nextInt();
-                           int $i$a$-map-AircraftStoreAttachment$layout$perPosition$1$3 = 0;
+                           int $i$a$_map_AircraftStoreAttachment$layout$perPosition$1$3 = 0;
                            Vec3 rel = internal && copies > 12 ? Vec3.ZERO : AircraftPylonRacks.INSTANCE.offset(item$iv$iv, copies, spacing, columns);
                            Vec3 var10001 = effectiveBase.add(rel);
                            Intrinsics.checkNotNullExpressionValue(var10001, "add(...)");
@@ -468,7 +468,7 @@ public final class AircraftStoreAttachment {
 
                      for (Object item$iv$iv : $this$map$ivx) {
                         AircraftStoreAttachment.Station it = (AircraftStoreAttachment.Station)item$iv$iv;
-                        int $i$a$-map-AircraftStoreAttachment$layout$perPosition$1$1 = 0;
+                        int $i$a$_map_AircraftStoreAttachment$layout$perPosition$1$1 = 0;
                         Vec3 pt = activePylon != null ? it.getPoint().add(lugOffset) : it.getPoint();
                         AircraftStoreAttachment.Face face = activePylon != null
                               && it.getFace() == AircraftStoreAttachment.Face.BOTTOM
@@ -489,7 +489,7 @@ public final class AircraftStoreAttachment {
 
                   for (Object item$iv$iv : var137) {
                      AircraftStoreAttachment.Placement var156 = (AircraftStoreAttachment.Placement)item$iv$iv;
-                     int $i$a$-map-AircraftStoreAttachment$layout$perPosition$1$4 = 0;
+                     int $i$a$_map_AircraftStoreAttachment$layout$perPosition$1$4 = 0;
                      destination$iv$ivx.add(AircraftStoreAttachment.Placement.copy$default(var156, null, null, null, null, index, null, 47, null));
                   }
 
@@ -498,7 +498,7 @@ public final class AircraftStoreAttachment {
 
                if (var173 != null) {
                   Object it$iv$iv = var173;
-                  int $i$a$-let-CollectionsKt___CollectionsKt$mapIndexedNotNullTo$1$1$iv$iv = 0;
+                  int $i$a$_let_CollectionsKt___CollectionsKt$mapIndexedNotNullTo$1$1$iv$iv = 0;
                   destination$iv$iv.add(it$iv$iv);
                }
             }
@@ -513,7 +513,7 @@ public final class AircraftStoreAttachment {
             while (var95.hasNext()) {
                index$iv$iv$iv = ((IntIterator)var95).nextInt();
                int copy = index$iv$iv$iv;
-               int $i$a$-flatMap-AircraftStoreAttachment$layout$placements$1 = 0;
+               int $i$a$_flatMap_AircraftStoreAttachment$layout$placements$1 = 0;
                Iterable $this$map$ivx = perPosition;
                int $i$f$map = 0;
                var destination$iv$ivxx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivx, 10));
@@ -521,7 +521,7 @@ public final class AircraftStoreAttachment {
 
                for (Object item$iv$iv : $this$map$ivx) {
                   List var125 = (List)item$iv$iv;
-                  int $i$a$-map-AircraftStoreAttachment$layout$placements$1$1 = 0;
+                  int $i$a$_map_AircraftStoreAttachment$layout$placements$1$1 = 0;
                   destination$iv$ivxx.add((AircraftStoreAttachment.Placement)var125.get(copy));
                }
 
@@ -580,13 +580,13 @@ public final class AircraftStoreAttachment {
    private final Vec3 vector(JsonElement value, double limit, String what) {
       Vec3 var10000 = AircraftArmamentRegistry.INSTANCE.vector(value);
       if (var10000 == null) {
-         int $i$a$-requireNotNull-AircraftStoreAttachment$vector$v$1 = 0;
+         int $i$a$_requireNotNull_AircraftStoreAttachment$vector$v$1 = 0;
          String var9 = what + " must be a finite [x, y, z]";
          throw new IllegalArgumentException(var9.toString());
       } else {
          Vec3 v = var10000;
          if (!(v.length() <= limit)) {
-            int $i$a$-require-AircraftStoreAttachment$vector$1 = 0;
+            int $i$a$_require_AircraftStoreAttachment$vector$1 = 0;
             String var7 = what + " is too far from its reference point";
             throw new IllegalArgumentException(var7.toString());
          } else {
@@ -598,14 +598,14 @@ public final class AircraftStoreAttachment {
    private final Set<String> ids(JsonElement element, String what, int minSize) {
       JsonArray var10000 = element instanceof JsonArray ? (JsonArray)element : null;
       if ((element instanceof JsonArray ? (JsonArray)element : null) == null) {
-         int $i$a$-requireNotNull-AircraftStoreAttachment$ids$array$1 = 0;
+         int $i$a$_requireNotNull_AircraftStoreAttachment$ids$array$1 = 0;
          String var24 = what + " must be a list of store ids";
          throw new IllegalArgumentException(var24.toString());
       } else {
          JsonArray array = var10000;
          int out = array.size();
          if (minSize <= out ? out >= 257 : true) {
-            int $i$a$-require-AircraftStoreAttachment$ids$1 = 0;
+            int $i$a$_require_AircraftStoreAttachment$ids$1 = 0;
             String var22 = what + " must list " + minSize + " to 256 stores";
             throw new IllegalArgumentException(var22.toString());
          } else {
@@ -616,17 +616,17 @@ public final class AircraftStoreAttachment {
 
             for (Object item$iv$iv : $this$map$iv) {
                JsonElement it = (JsonElement)item$iv$iv;
-               int $i$a$-map-AircraftStoreAttachment$ids$out$1 = 0;
+               int $i$a$_map_AircraftStoreAttachment$ids$out$1 = 0;
                if (!it.isJsonPrimitive() || !it.getAsJsonPrimitive().isString()) {
-                  int $i$a$-require-AircraftStoreAttachment$ids$out$1$1 = 0;
+                  int $i$a$_require_AircraftStoreAttachment$ids$out$1$1 = 0;
                   String var27 = what + " must be a list of store ids";
                   throw new IllegalArgumentException(var27.toString());
                }
 
                String var16 = it.getAsString();
-               int $i$a$-also-AircraftStoreAttachment$ids$out$1$2 = 0;
+               int $i$a$_also_AircraftStoreAttachment$ids$out$1$2 = 0;
                if (var16.length() > 128 || ResourceLocation.tryParse(var16) == null) {
-                  int $i$a$-require-AircraftStoreAttachment$ids$out$1$2$1 = 0;
+                  int $i$a$_require_AircraftStoreAttachment$ids$out$1$2$1 = 0;
                   String var28 = what + " contains invalid store id: " + var16;
                   throw new IllegalArgumentException(var28.toString());
                }
@@ -658,7 +658,7 @@ public final class AircraftStoreAttachment {
    private final Vec3 rotation(JsonElement value, String what) {
       Vec3 var10000 = AircraftArmamentRegistry.INSTANCE.vector(value);
       if (var10000 == null) {
-         int $i$a$-requireNotNull-AircraftStoreAttachment$rotation$v$1 = 0;
+         int $i$a$_requireNotNull_AircraftStoreAttachment$rotation$v$1 = 0;
          String var10 = what + " must be a finite [pitch, yaw, roll]";
          throw new IllegalArgumentException(var10.toString());
       } else {
@@ -681,7 +681,7 @@ public final class AircraftStoreAttachment {
          }
 
          if (!var11) {
-            int $i$a$-require-AircraftStoreAttachment$rotation$1 = 0;
+            int $i$a$_require_AircraftStoreAttachment$rotation$1 = 0;
             String var8 = what + " angles must be within -180..180 degrees";
             throw new IllegalArgumentException(var8.toString());
          } else {
@@ -695,7 +695,7 @@ public final class AircraftStoreAttachment {
       Intrinsics.checkNotNullParameter(json, "json");
       Intrinsics.checkNotNullParameter(reference, "reference");
       if (!json.isJsonObject()) {
-         int $i$a$-require-AircraftStoreAttachment$station$1 = 0;
+         int $i$a$_require_AircraftStoreAttachment$station$1 = 0;
          String var41 = "A station must be an object";
          throw new IllegalArgumentException(var41.toString());
       } else {
@@ -718,7 +718,7 @@ public final class AircraftStoreAttachment {
 
                Object element$iv = copies.next();
                String it = (String)element$iv;
-               int $i$a$-all-AircraftStoreAttachment$station$2 = 0;
+               int $i$a$_all_AircraftStoreAttachment$station$2 = 0;
                String[] itx = new String[]{"Point", "Face", "Copies", "Stores", "ExceptStores", "Rotation"};
                if (!SetsKt.setOf(itx).contains(it)) {
                   var68 = false;
@@ -734,7 +734,7 @@ public final class AircraftStoreAttachment {
          } else {
             Vec3 point = this.vector(obj.get("Point"), 128.0, "Station Point");
             if (!(point.distanceTo(reference) <= reach)) {
-               int $i$a$-require-AircraftStoreAttachment$station$4 = 0;
+               int $i$a$_require_AircraftStoreAttachment$station$4 = 0;
                String var47 = "Station Point is too far from its mount";
                throw new IllegalArgumentException(var47.toString());
             } else {
@@ -742,9 +742,9 @@ public final class AircraftStoreAttachment {
                   JsonElement var69 = obj.get("Face");
                   if (var69 != null) {
                      JsonElement it = var69;
-                     int $i$a$-let-AircraftStoreAttachment$station$face$1 = 0;
+                     int $i$a$_let_AircraftStoreAttachment$station$face$1 = 0;
                      if (!it.isJsonPrimitive() || !it.getAsJsonPrimitive().isString()) {
-                        int $i$a$-require-AircraftStoreAttachment$station$face$1$1 = 0;
+                        int $i$a$_require_AircraftStoreAttachment$station$face$1$1 = 0;
                         String var62 = "Face must be a string";
                         throw new IllegalArgumentException(var62.toString());
                      }
@@ -765,10 +765,10 @@ public final class AircraftStoreAttachment {
                JsonElement var72 = obj.get("Copies");
                if (var72 != null) {
                   JsonElement raw = var72;
-                  int $i$a$-let-AircraftStoreAttachment$station$copies$1 = 0;
+                  int $i$a$_let_AircraftStoreAttachment$station$copies$1 = 0;
                   JsonArray var73 = raw instanceof JsonArray ? (JsonArray)raw : null;
                   if ((raw instanceof JsonArray ? (JsonArray)raw : null) == null) {
-                     int $i$a$-requireNotNull-AircraftStoreAttachment$station$copies$1$array$1 = 0;
+                     int $i$a$_requireNotNull_AircraftStoreAttachment$station$copies$1$array$1 = 0;
                      String var57 = "Copies must be a list";
                      throw new IllegalArgumentException(var57.toString());
                   }
@@ -787,9 +787,9 @@ public final class AircraftStoreAttachment {
 
                   for (Object item$iv$iv : $this$map$ivx) {
                      JsonElement itx = (JsonElement)item$iv$iv;
-                     int $i$a$-map-AircraftStoreAttachment$station$copies$1$1 = 0;
+                     int $i$a$_map_AircraftStoreAttachment$station$copies$1$1 = 0;
                      int var24 = itx.getAsBigDecimal().intValueExact();
-                     int $i$a$-also-AircraftStoreAttachment$station$copies$1$1$1 = 0;
+                     int $i$a$_also_AircraftStoreAttachment$station$copies$1$1$1 = 0;
                      if (1 <= var24 ? var24 >= 13 : true) {
                         String var27 = "Failed requirement.";
                         throw new IllegalArgumentException(var27.toString());
@@ -799,7 +799,7 @@ public final class AircraftStoreAttachment {
                   }
 
                   List var65 = (List)destination$iv$iv;
-                  int $i$a$-also-AircraftStoreAttachment$station$copies$1$2 = 0;
+                  int $i$a$_also_AircraftStoreAttachment$station$copies$1$2 = 0;
                   if (CollectionsKt.distinct(var65).size() != var65.size()) {
                      String var66 = "Failed requirement.";
                      throw new IllegalArgumentException(var66.toString());
@@ -815,7 +815,7 @@ public final class AircraftStoreAttachment {
                Vec3 var76;
                if (var75 != null) {
                   JsonElement itx = var75;
-                  int $i$a$-let-AircraftStoreAttachment$station$rot$1 = 0;
+                  int $i$a$_let_AircraftStoreAttachment$station$rot$1 = 0;
                   var76 = INSTANCE.rotation(itx, "Station Rotation");
                } else {
                   var76 = null;
@@ -829,7 +829,7 @@ public final class AircraftStoreAttachment {
                Set var79;
                if (var10003 != null) {
                   JsonElement var54 = var10003;
-                  int $i$a$-let-AircraftStoreAttachment$station$5 = 0;
+                  int $i$a$_let_AircraftStoreAttachment$station$5 = 0;
                   Set var31 = ids$default(INSTANCE, var54, "Stores", 0, 4, null);
                   var77 = point;
                   var78 = face;
@@ -848,7 +848,7 @@ public final class AircraftStoreAttachment {
                      Set var30 = var10002;
                      AircraftStoreAttachment.Face var29 = var78;
                      Vec3 var28 = var77;
-                     int $i$a$-let-AircraftStoreAttachment$station$6 = 0;
+                     int $i$a$_let_AircraftStoreAttachment$station$6 = 0;
                      Set var32 = ids$default(INSTANCE, var60, "ExceptStores", 0, 4, null);
                      var77 = var28;
                      var78 = var29;
@@ -889,14 +889,14 @@ public final class AircraftStoreAttachment {
       } else {
          JsonArray var10000 = json instanceof JsonArray ? (JsonArray)json : null;
          if ((json instanceof JsonArray ? (JsonArray)json : null) == null) {
-            int $i$a$-requireNotNull-AircraftStoreAttachment$stationList$array$1 = 0;
+            int $i$a$_requireNotNull_AircraftStoreAttachment$stationList$array$1 = 0;
             String var18 = "Stations must be a list";
             throw new IllegalArgumentException(var18.toString());
          } else {
             JsonArray array = var10000;
             int $this$map$iv = array.size();
             if (1 <= $this$map$iv ? $this$map$iv >= 33 : true) {
-               int $i$a$-require-AircraftStoreAttachment$stationList$1 = 0;
+               int $i$a$_require_AircraftStoreAttachment$stationList$1 = 0;
                String var16 = "A mount has 1 to 32 stations";
                throw new IllegalArgumentException(var16.toString());
             } else {
@@ -907,7 +907,7 @@ public final class AircraftStoreAttachment {
 
                for (Object item$iv$iv : $this$map$ivx) {
                   JsonElement it = (JsonElement)item$iv$iv;
-                  int $i$a$-map-AircraftStoreAttachment$stationList$2 = 0;
+                  int $i$a$_map_AircraftStoreAttachment$stationList$2 = 0;
                   AircraftStoreAttachment var19 = INSTANCE;
                   Intrinsics.checkNotNull(it);
                   destination$iv$iv.add(station$default(var19, it, reference, 0.0, 4, null));
@@ -946,12 +946,12 @@ public final class AircraftStoreAttachment {
       boolean single = mount.has("Position");
       if (single) {
          if (mount.has("LeftStations") || mount.has("RightStations")) {
-            int $i$a$-require-AircraftStoreAttachment$validateMount$1 = 0;
+            int $i$a$_require_AircraftStoreAttachment$validateMount$1 = 0;
             String var18 = "A single mount uses Stations";
             throw new IllegalArgumentException(var18.toString());
          }
       } else if (mount.has("Stations")) {
-         int $i$a$-require-AircraftStoreAttachment$validateMount$2 = 0;
+         int $i$a$_require_AircraftStoreAttachment$validateMount$2 = 0;
          String var22 = "A paired mount uses LeftStations and RightStations";
          throw new IllegalArgumentException(var22.toString());
       }
@@ -973,7 +973,7 @@ public final class AircraftStoreAttachment {
 
             Object element$iv = right.next();
             List it = (List)element$iv;
-            int $i$a$-all-AircraftStoreAttachment$validateMount$3 = 0;
+            int $i$a$_all_AircraftStoreAttachment$validateMount$3 = 0;
             if (!it.isEmpty()) {
                var10000 = false;
                break;
@@ -994,7 +994,7 @@ public final class AircraftStoreAttachment {
 
          for (Object item$iv$iv : $this$map$iv) {
             JsonElement var14 = (JsonElement)item$iv$iv;
-            int $i$a$-map-AircraftStoreAttachment$validateMount$allowed$1 = 0;
+            int $i$a$_map_AircraftStoreAttachment$validateMount$allowed$1 = 0;
             destination$iv$iv.add(var14.getAsString());
          }
 
@@ -1022,7 +1022,7 @@ public final class AircraftStoreAttachment {
 
                      Object element$iv = var45.next();
                      String it = (String)element$iv;
-                     int $i$a$-all-AircraftStoreAttachment$validateMount$4 = 0;
+                     int $i$a$_all_AircraftStoreAttachment$validateMount$4 = 0;
                      if (!allowed.contains(it)) {
                         var10000 = false;
                         break;
@@ -1047,7 +1047,7 @@ public final class AircraftStoreAttachment {
 
                            Object element$iv = var46.next();
                            String it = (String)element$iv;
-                           int $i$a$-all-AircraftStoreAttachment$validateMount$5 = 0;
+                           int $i$a$_all_AircraftStoreAttachment$validateMount$5 = 0;
                            if (!allowed.contains(it)) {
                               var10000 = false;
                               break;
@@ -1076,7 +1076,7 @@ public final class AircraftStoreAttachment {
             List left = (List)lists.get(0);
             List right = (List)lists.get(1);
             if (left.size() != right.size()) {
-               int $i$a$-require-AircraftStoreAttachment$validateMount$7 = 0;
+               int $i$a$_require_AircraftStoreAttachment$validateMount$7 = 0;
                String var35 = "LeftStations and RightStations must mirror each other";
                throw new IllegalArgumentException(var35.toString());
             }
@@ -1088,7 +1088,7 @@ public final class AircraftStoreAttachment {
                   || !Intrinsics.areEqual(l.getCopies(), r.getCopies())
                   || !Intrinsics.areEqual(l.getStores(), r.getStores())
                   || !Intrinsics.areEqual(l.getExcept(), r.getExcept())) {
-                  int $i$a$-require-AircraftStoreAttachment$validateMount$8 = 0;
+                  int $i$a$_require_AircraftStoreAttachment$validateMount$8 = 0;
                   String var50 = "LeftStations and RightStations must mirror each other";
                   throw new IllegalArgumentException(var50.toString());
                }
@@ -1119,13 +1119,13 @@ public final class AircraftStoreAttachment {
       } else {
          JsonElement raw = var10000;
          if (!raw.isJsonObject() || !store.has("Model")) {
-            int $i$a$-require-AircraftStoreAttachment$sideModel$1 = 0;
+            int $i$a$_require_AircraftStoreAttachment$sideModel$1 = 0;
             String var8 = "SideModels describes an authored model";
             throw new IllegalArgumentException(var8.toString());
          } else {
             JsonObject sides = raw.getAsJsonObject();
             if (!Intrinsics.areEqual(sides.keySet(), SetsKt.setOf("Right"))) {
-               int $i$a$-require-AircraftStoreAttachment$sideModel$2 = 0;
+               int $i$a$_require_AircraftStoreAttachment$sideModel$2 = 0;
                String var10 = "SideModels holds the Right model";
                throw new IllegalArgumentException(var10.toString());
             } else {
@@ -1145,7 +1145,7 @@ public final class AircraftStoreAttachment {
                }
 
                if (!var13) {
-                  int $i$a$-require-AircraftStoreAttachment$sideModel$3 = 0;
+                  int $i$a$_require_AircraftStoreAttachment$sideModel$3 = 0;
                   String var11 = "SideModels Right needs Model and Texture";
                   throw new IllegalArgumentException(var11.toString());
                } else {
@@ -1171,7 +1171,7 @@ public final class AircraftStoreAttachment {
                JsonElement var4 = var10001;
                AircraftArmamentRegistry var5 = AircraftArmamentRegistry.INSTANCE;
                Vec3 var8 = var10000;
-               int $i$a$-let-AircraftStoreAttachment$anchors$1 = 0;
+               int $i$a$_let_AircraftStoreAttachment$anchors$1 = 0;
                var31 = var5.vector(var4);
                var10000 = var8;
                break label51;
@@ -1190,7 +1190,7 @@ public final class AircraftStoreAttachment {
                AircraftArmamentRegistry var23 = AircraftArmamentRegistry.INSTANCE;
                Vec3 var9 = var31;
                Vec3 var27 = var10000;
-               int $i$a$-let-AircraftStoreAttachment$anchors$2 = 0;
+               int $i$a$_let_AircraftStoreAttachment$anchors$2 = 0;
                Vec3 var10 = var23.vector(var21);
                var10000 = var27;
                var31 = var9;
@@ -1210,7 +1210,7 @@ public final class AircraftStoreAttachment {
          Vec3 var30 = var32;
          Vec3 var29 = var31;
          Vec3 var28 = var10000;
-         int $i$a$-let-AircraftStoreAttachment$anchors$3 = 0;
+         int $i$a$_let_AircraftStoreAttachment$anchors$3 = 0;
          Vec3 var11 = var24.vector(var22);
          var10000 = var28;
          var31 = var29;
@@ -1262,7 +1262,7 @@ public final class AircraftStoreAttachment {
       } else {
          JsonElement raw = var10000;
          if (!raw.isJsonObject() || raw.getAsJsonObject().size() > 192) {
-            int $i$a$-require-AircraftStoreAttachment$sharedAdapters$1 = 0;
+            int $i$a$_require_AircraftStoreAttachment$sharedAdapters$1 = 0;
             String var12 = "Adapters must be an object with at most 192 entries";
             throw new IllegalArgumentException(var12.toString());
          } else {
@@ -1275,20 +1275,20 @@ public final class AircraftStoreAttachment {
                Intrinsics.checkNotNull(name);
                CharSequence obj = name;
                if (!new Regex("[a-zA-Z0-9_.:/-]{1,64}").matches(obj)) {
-                  int $i$a$-require-AircraftStoreAttachment$sharedAdapters$2 = 0;
+                  int $i$a$_require_AircraftStoreAttachment$sharedAdapters$2 = 0;
                   String var16 = "Invalid shared adapter ID: " + name;
                   throw new IllegalArgumentException(var16.toString());
                }
 
                if (!value.isJsonObject()) {
-                  int $i$a$-require-AircraftStoreAttachment$sharedAdapters$3 = 0;
+                  int $i$a$_require_AircraftStoreAttachment$sharedAdapters$3 = 0;
                   String var14 = "Shared adapter " + name + " must be an object";
                   throw new IllegalArgumentException(var14.toString());
                }
 
                JsonObject objx = value.getAsJsonObject();
                if (objx.has("AdapterRef")) {
-                  int $i$a$-require-AircraftStoreAttachment$sharedAdapters$4 = 0;
+                  int $i$a$_require_AircraftStoreAttachment$sharedAdapters$4 = 0;
                   String var17 = "Shared adapter " + name + " cannot chain AdapterRef";
                   throw new IllegalArgumentException(var17.toString());
                }
@@ -1316,7 +1316,7 @@ public final class AircraftStoreAttachment {
          if (raw.isJsonNull()) {
             return MapsKt.emptyMap();
          } else if (!raw.isJsonObject() || raw.getAsJsonObject().size() > 192) {
-            int $i$a$-require-AircraftStoreAttachment$sharedPylonAdapters$1 = 0;
+            int $i$a$_require_AircraftStoreAttachment$sharedPylonAdapters$1 = 0;
             String var12 = "PylonAdapters must be an object with at most 192 entries";
             throw new IllegalArgumentException(var12.toString());
          } else {
@@ -1329,20 +1329,20 @@ public final class AircraftStoreAttachment {
                Intrinsics.checkNotNull(name);
                CharSequence obj = name;
                if (!new Regex("[a-zA-Z0-9_.:/-]{1,64}").matches(obj)) {
-                  int $i$a$-require-AircraftStoreAttachment$sharedPylonAdapters$2 = 0;
+                  int $i$a$_require_AircraftStoreAttachment$sharedPylonAdapters$2 = 0;
                   String var16 = "Invalid shared pylon adapter ID: " + name;
                   throw new IllegalArgumentException(var16.toString());
                }
 
                if (!value.isJsonObject()) {
-                  int $i$a$-require-AircraftStoreAttachment$sharedPylonAdapters$3 = 0;
+                  int $i$a$_require_AircraftStoreAttachment$sharedPylonAdapters$3 = 0;
                   String var14 = "Shared pylon adapter " + name + " must be an object";
                   throw new IllegalArgumentException(var14.toString());
                }
 
                JsonObject objx = value.getAsJsonObject();
                if (objx.has("AdapterRef") || objx.has("PylonAdapterRef")) {
-                  int $i$a$-require-AircraftStoreAttachment$sharedPylonAdapters$4 = 0;
+                  int $i$a$_require_AircraftStoreAttachment$sharedPylonAdapters$4 = 0;
                   String var17 = "Shared pylon adapter " + name + " cannot chain AdapterRef or PylonAdapterRef";
                   throw new IllegalArgumentException(var17.toString());
                }
@@ -1361,11 +1361,11 @@ public final class AircraftStoreAttachment {
 
    private final JsonObject mergePylonTemplate(JsonObject template, JsonObject override, String context) {
       if (override.has("LugOffset") && override.has("Stations")) {
-         int $i$a$-require-AircraftStoreAttachment$mergePylonTemplate$1 = 0;
+         int $i$a$_require_AircraftStoreAttachment$mergePylonTemplate$1 = 0;
          String var12 = context + ": cannot specify both LugOffset and Stations";
          throw new IllegalArgumentException(var12.toString());
       } else if (override.has("SideModels") && (override.has("RightModel") || override.has("RightTexture"))) {
-         int $i$a$-require-AircraftStoreAttachment$mergePylonTemplate$2 = 0;
+         int $i$a$_require_AircraftStoreAttachment$mergePylonTemplate$2 = 0;
          String var10 = context + ": cannot combine SideModels with RightModel/RightTexture";
          throw new IllegalArgumentException(var10.toString());
       } else {
@@ -1430,7 +1430,7 @@ public final class AircraftStoreAttachment {
                      JsonElement var43 = obj.get("AdapterRef");
                      if (var43 != null) {
                         JsonElement var16 = var43;
-                        int $i$a$-takeIf-AircraftStoreAttachment$resolveSharedAdapters$ref$1 = 0;
+                        int $i$a$_takeIf_AircraftStoreAttachment$resolveSharedAdapters$ref$1 = 0;
                         JsonElement var44 = var16.isJsonPrimitive() && var16.getAsJsonPrimitive().isString() ? var16 : null;
                         if (var44 != null) {
                            String var45 = var44.getAsString();
@@ -1438,7 +1438,7 @@ public final class AircraftStoreAttachment {
                               String ref = var45;
                               var10000 = (AircraftArmamentRegistry)shared.get(ref);
                               if (var10000 == null) {
-                                 int $i$a$-requireNotNull-AircraftStoreAttachment$resolveSharedAdapters$template$1 = 0;
+                                 int $i$a$_requireNotNull_AircraftStoreAttachment$resolveSharedAdapters$template$1 = 0;
                                  String var38 = "Unknown AdapterRef: " + ref;
                                  throw new IllegalArgumentException(var38.toString());
                               }
@@ -1469,7 +1469,7 @@ public final class AircraftStoreAttachment {
                   JsonElement var47 = mount.get("Id");
                   if (var47 != null) {
                      JsonElement var25 = var47;
-                     int $i$a$-takeIf-AircraftStoreAttachment$resolveSharedAdapters$mountId$1 = 0;
+                     int $i$a$_takeIf_AircraftStoreAttachment$resolveSharedAdapters$mountId$1 = 0;
                      JsonElement var48 = var25.isJsonPrimitive() && var25.getAsJsonPrimitive().isString() ? var25 : null;
                      if (var48 != null) {
                         var49 = var48.getAsString();
@@ -1492,7 +1492,7 @@ public final class AircraftStoreAttachment {
                   }
 
                   if (var51 == null) {
-                     int $i$a$-requireNotNull-AircraftStoreAttachment$resolveSharedAdapters$template$2 = 0;
+                     int $i$a$_requireNotNull_AircraftStoreAttachment$resolveSharedAdapters$template$2 = 0;
                      String var32 = context + ": Unknown PylonAdapterRef '" + ref + "'";
                      throw new IllegalArgumentException(var32.toString());
                   }
@@ -1509,7 +1509,7 @@ public final class AircraftStoreAttachment {
                   if (refKey != null) {
                      JsonElement refEl = obj.get(refKey);
                      if (!refEl.isJsonPrimitive() || !refEl.getAsJsonPrimitive().isString()) {
-                        int $i$a$-require-AircraftStoreAttachment$resolveSharedAdapters$1 = 0;
+                        int $i$a$_require_AircraftStoreAttachment$resolveSharedAdapters$1 = 0;
                         String var35 = context + ": " + refKey + " must be a string";
                         throw new IllegalArgumentException(var35.toString());
                      }
@@ -1521,7 +1521,7 @@ public final class AircraftStoreAttachment {
                      }
 
                      if (var50 == null) {
-                        int $i$a$-requireNotNull-AircraftStoreAttachment$resolveSharedAdapters$template$3 = 0;
+                        int $i$a$_requireNotNull_AircraftStoreAttachment$resolveSharedAdapters$template$3 = 0;
                         String var40 = context + ": Unknown " + refKey + " '" + refx + "'";
                         throw new IllegalArgumentException(var40.toString());
                      }
@@ -1558,7 +1558,7 @@ public final class AircraftStoreAttachment {
                var10000 = mount.get("Id");
                if (var10000 != null) {
                   JsonElement var6 = var10000;
-                  int $i$a$-takeIf-AircraftStoreAttachment$pylonAdapter$mountId$1 = 0;
+                  int $i$a$_takeIf_AircraftStoreAttachment$pylonAdapter$mountId$1 = 0;
                   var10000 = var6.isJsonPrimitive() && var6.getAsJsonPrimitive().isString() ? var6 : null;
                   if (var10000 != null) {
                      var11 = var10000.getAsString();
@@ -1601,7 +1601,7 @@ public final class AircraftStoreAttachment {
       } else {
          JsonElement value = var10000;
          if (!value.isJsonObject()) {
-            int $i$a$-require-AircraftStoreAttachment$adapter$1 = 0;
+            int $i$a$_require_AircraftStoreAttachment$adapter$1 = 0;
             String var4 = "RackAdapter must be an object";
             throw new IllegalArgumentException(var4.toString());
          } else {
@@ -1623,7 +1623,7 @@ public final class AircraftStoreAttachment {
       } else {
          JsonElement raw = var10000;
          if (!raw.isJsonObject() || raw.getAsJsonObject().size() > 256) {
-            int $i$a$-require-AircraftStoreAttachment$mountAdapters$1 = 0;
+            int $i$a$_require_AircraftStoreAttachment$mountAdapters$1 = 0;
             String var13 = "RackAdapters exceeds the bounded store catalogue";
             throw new IllegalArgumentException(var13.toString());
          } else {
@@ -1631,9 +1631,9 @@ public final class AircraftStoreAttachment {
             Set var25;
             if (var10000 != null) {
                JsonElement it = var10000;
-               int $i$a$-let-AircraftStoreAttachment$mountAdapters$allowed$1 = 0;
+               int $i$a$_let_AircraftStoreAttachment$mountAdapters$allowed$1 = 0;
                if (!it.isJsonArray() || it.getAsJsonArray().size() > 256) {
-                  int $i$a$-require-AircraftStoreAttachment$mountAdapters$allowed$1$1 = 0;
+                  int $i$a$_require_AircraftStoreAttachment$mountAdapters$allowed$1$1 = 0;
                   String var16 = "AllowedStores must be a bounded list";
                   throw new IllegalArgumentException(var16.toString());
                }
@@ -1651,19 +1651,19 @@ public final class AircraftStoreAttachment {
                String id = (String)var14.getKey();
                JsonElement value = (JsonElement)var14.getValue();
                if (id.length() > 128 || ResourceLocation.tryParse(id) == null) {
-                  int $i$a$-require-AircraftStoreAttachment$mountAdapters$2 = 0;
+                  int $i$a$_require_AircraftStoreAttachment$mountAdapters$2 = 0;
                   String var23 = "Invalid RackAdapters store ID";
                   throw new IllegalArgumentException(var23.toString());
                }
 
                if (allowed != null && !allowed.contains(id)) {
-                  int $i$a$-require-AircraftStoreAttachment$mountAdapters$3 = 0;
+                  int $i$a$_require_AircraftStoreAttachment$mountAdapters$3 = 0;
                   String var21 = "RackAdapters store must be allowed on mount: " + id;
                   throw new IllegalArgumentException(var21.toString());
                }
 
                if (!value.isJsonObject()) {
-                  int $i$a$-require-AircraftStoreAttachment$mountAdapters$4 = 0;
+                  int $i$a$_require_AircraftStoreAttachment$mountAdapters$4 = 0;
                   String var19 = "RackAdapters descriptor must be an object";
                   throw new IllegalArgumentException(var19.toString());
                }
@@ -1743,7 +1743,7 @@ public final class AircraftStoreAttachment {
       } else {
          JsonElement raw = var10000;
          if (!raw.isJsonPrimitive() || !raw.getAsJsonPrimitive().isBoolean()) {
-            int $i$a$-require-AircraftStoreAttachment$prefersAdapter$1 = 0;
+            int $i$a$_require_AircraftStoreAttachment$prefersAdapter$1 = 0;
             String var4 = "PreferRackAdapter must be boolean";
             throw new IllegalArgumentException(var4.toString());
          } else {
@@ -1756,7 +1756,7 @@ public final class AircraftStoreAttachment {
       String var12;
       label43: {
          if (element != null) {
-            int $i$a$-takeIf-AircraftStoreAttachment$parseResourceLocation$text$1 = 0;
+            int $i$a$_takeIf_AircraftStoreAttachment$parseResourceLocation$text$1 = 0;
             JsonElement var10000 = element.isJsonPrimitive() && element.getAsJsonPrimitive().isString() ? element : null;
             if (var10000 != null) {
                var12 = var10000.getAsString();
@@ -1769,17 +1769,17 @@ public final class AircraftStoreAttachment {
 
       String text = var12;
       if (text == null) {
-         int $i$a$-requireNotNull-AircraftStoreAttachment$parseResourceLocation$1 = 0;
+         int $i$a$_requireNotNull_AircraftStoreAttachment$parseResourceLocation$1 = 0;
          String var8 = what + " is required";
          throw new IllegalArgumentException(var8.toString());
       } else if (text.length() > 128) {
-         int $i$a$-require-AircraftStoreAttachment$parseResourceLocation$2 = 0;
+         int $i$a$_require_AircraftStoreAttachment$parseResourceLocation$2 = 0;
          String var11 = what + " is too long";
          throw new IllegalArgumentException(var11.toString());
       } else {
          ResourceLocation var13 = ResourceLocation.tryParse(text);
          if (var13 == null) {
-            int $i$a$-requireNotNull-AircraftStoreAttachment$parseResourceLocation$3 = 0;
+            int $i$a$_requireNotNull_AircraftStoreAttachment$parseResourceLocation$3 = 0;
             String var9 = what + " must be a resource location";
             throw new IllegalArgumentException(var9.toString());
          } else {
@@ -1790,7 +1790,7 @@ public final class AircraftStoreAttachment {
 
    private final AircraftStoreAttachment.SideModel parseAdapterSideModel(JsonElement sideRaw, ResourceLocation fallbackTexture, String context) {
       if (!sideRaw.isJsonObject() || !Intrinsics.areEqual(sideRaw.getAsJsonObject().keySet(), SetsKt.setOf("Right"))) {
-         int $i$a$-require-AircraftStoreAttachment$parseAdapterSideModel$1 = 0;
+         int $i$a$_require_AircraftStoreAttachment$parseAdapterSideModel$1 = 0;
          String var18 = context + " SideModels holds Right";
          throw new IllegalArgumentException(var18.toString());
       } else {
@@ -1799,14 +1799,14 @@ public final class AircraftStoreAttachment {
          if (rightEl.isJsonPrimitive() && rightEl.getAsJsonPrimitive().isString()) {
             String mText = rightEl.getAsString();
             if (mText.length() > 128) {
-               int $i$a$-require-AircraftStoreAttachment$parseAdapterSideModel$2 = 0;
+               int $i$a$_require_AircraftStoreAttachment$parseAdapterSideModel$2 = 0;
                String var26 = context + " SideModels Right model too long";
                throw new IllegalArgumentException(var26.toString());
             }
 
             ResourceLocation var33 = ResourceLocation.tryParse(mText);
             if (var33 == null) {
-               int $i$a$-requireNotNull-AircraftStoreAttachment$parseAdapterSideModel$3 = 0;
+               int $i$a$_requireNotNull_AircraftStoreAttachment$parseAdapterSideModel$3 = 0;
                String var24 = "Invalid " + context + " Right model";
                throw new IllegalArgumentException(var24.toString());
             }
@@ -1834,7 +1834,7 @@ public final class AircraftStoreAttachment {
 
                         Object element$iv = rTex.next();
                         String it = (String)element$iv;
-                        int $i$a$-all-AircraftStoreAttachment$parseAdapterSideModel$4 = 0;
+                        int $i$a$_all_AircraftStoreAttachment$parseAdapterSideModel$4 = 0;
                         String[] itx = new String[]{"Model", "Texture"};
                         if (!SetsKt.setOf(itx).contains(it)) {
                            var28 = false;
@@ -1853,7 +1853,7 @@ public final class AircraftStoreAttachment {
             }
 
             if (!var29) {
-               int $i$a$-require-AircraftStoreAttachment$parseAdapterSideModel$5 = 0;
+               int $i$a$_require_AircraftStoreAttachment$parseAdapterSideModel$5 = 0;
                String var21 = context + " SideModels Right needs Model (and optional Texture)";
                throw new IllegalArgumentException(var21.toString());
             }
@@ -1865,7 +1865,7 @@ public final class AircraftStoreAttachment {
                JsonElement var30 = rObj.get("Texture");
                if (var30 != null) {
                   JsonElement it = var30;
-                  int $i$a$-let-AircraftStoreAttachment$parseAdapterSideModel$rTex$1 = 0;
+                  int $i$a$_let_AircraftStoreAttachment$parseAdapterSideModel$rTex$1 = 0;
                   var31 = INSTANCE.parseResourceLocation(it, context + " SideModels Texture");
                   if (var31 != null) {
                      break label51;
@@ -1886,17 +1886,17 @@ public final class AircraftStoreAttachment {
    private final double parseAdapterScale(JsonElement element, String context) {
       double var10000;
       if (element != null) {
-         int $i$a$-let-AircraftStoreAttachment$parseAdapterScale$1 = 0;
+         int $i$a$_let_AircraftStoreAttachment$parseAdapterScale$1 = 0;
          if (!element.isJsonPrimitive() || !element.getAsJsonPrimitive().isNumber()) {
-            int $i$a$-require-AircraftStoreAttachment$parseAdapterScale$1$1 = 0;
+            int $i$a$_require_AircraftStoreAttachment$parseAdapterScale$1$1 = 0;
             String var14 = context + " Scale must be numeric";
             throw new IllegalArgumentException(var14.toString());
          }
 
          double var6 = element.getAsDouble();
-         int $i$a$-also-AircraftStoreAttachment$parseAdapterScale$1$2 = 0;
+         int $i$a$_also_AircraftStoreAttachment$parseAdapterScale$1$2 = 0;
          if (Double.isInfinite(var6) || Double.isNaN(var6) || (0.001 <= var6 ? !(var6 <= 32.0) : true)) {
-            int $i$a$-require-AircraftStoreAttachment$parseAdapterScale$1$2$1 = 0;
+            int $i$a$_require_AircraftStoreAttachment$parseAdapterScale$1$2$1 = 0;
             String var15 = context + " Scale out of range";
             throw new IllegalArgumentException(var15.toString());
          }
@@ -1911,11 +1911,11 @@ public final class AircraftStoreAttachment {
 
    private final String parseAdapterForward(JsonElement element, String context) {
       if (element != null) {
-         int $i$a$-let-AircraftStoreAttachment$parseAdapterForward$1 = 0;
+         int $i$a$_let_AircraftStoreAttachment$parseAdapterForward$1 = 0;
          if (!element.isJsonPrimitive()
             || !element.getAsJsonPrimitive().isString()
             || !AircraftStoreModelForward.INSTANCE.getValues().contains(element.getAsString())) {
-            int $i$a$-require-AircraftStoreAttachment$parseAdapterForward$1$1 = 0;
+            int $i$a$_require_AircraftStoreAttachment$parseAdapterForward$1$1 = 0;
             String var6 = context + " ModelForward must be -Z or +Z";
             throw new IllegalArgumentException(var6.toString());
          }
@@ -1936,7 +1936,7 @@ public final class AircraftStoreAttachment {
          JsonElement el;
          label29: {
             el = var10000;
-            int $i$a$-let-AircraftStoreAttachment$parseAdapterExtraCm$1 = 0;
+            int $i$a$_let_AircraftStoreAttachment$parseAdapterExtraCm$1 = 0;
             if (el.isJsonPrimitive() && el.getAsJsonPrimitive().isNumber()) {
                int var6 = el.getAsBigDecimal().intValueExact();
                if (0 <= var6 ? var6 < 2001 : false) {
@@ -1949,7 +1949,7 @@ public final class AircraftStoreAttachment {
          }
 
          if (!var9) {
-            int $i$a$-require-AircraftStoreAttachment$parseAdapterExtraCm$1$1 = 0;
+            int $i$a$_require_AircraftStoreAttachment$parseAdapterExtraCm$1$1 = 0;
             String var8 = context + " " + key + " must be an integer in 0..2000";
             throw new IllegalArgumentException(var8.toString());
          }
@@ -1974,7 +1974,7 @@ public final class AircraftStoreAttachment {
          }
 
          if (var109 == null) {
-            int $i$a$-requireNotNull-AircraftStoreAttachment$parsePylonAdapter$effective$1 = 0;
+            int $i$a$_requireNotNull_AircraftStoreAttachment$parsePylonAdapter$effective$1 = 0;
             String var52 = context + ": Unknown PylonAdapterRef '" + ref + "'";
             throw new IllegalArgumentException(var52.toString());
          }
@@ -1992,7 +1992,7 @@ public final class AircraftStoreAttachment {
          label302: {
             for (Object element$iv : $this$firstOrNull$iv) {
                String it = (String)element$iv;
-               int $i$a$-firstOrNull-AircraftStoreAttachment$parsePylonAdapter$effective$badKey$1 = 0;
+               int $i$a$_firstOrNull_AircraftStoreAttachment$parsePylonAdapter$effective$badKey$1 = 0;
                if (!PYLON_ADAPTER_KEYS.contains(it)) {
                   var109 = (JsonObject)element$iv;
                   break label302;
@@ -2031,7 +2031,7 @@ public final class AircraftStoreAttachment {
          if (refKey != null) {
             JsonElement refEl = obj.get(refKey);
             if (!refEl.isJsonPrimitive() || !refEl.getAsJsonPrimitive().isString()) {
-               int $i$a$-require-AircraftStoreAttachment$parsePylonAdapter$effective$6 = 0;
+               int $i$a$_require_AircraftStoreAttachment$parsePylonAdapter$effective$6 = 0;
                String var70 = context + ": " + refKey + " must be a string";
                throw new IllegalArgumentException(var70.toString());
             }
@@ -2043,7 +2043,7 @@ public final class AircraftStoreAttachment {
             }
 
             if (var109 == null) {
-               int $i$a$-requireNotNull-AircraftStoreAttachment$parsePylonAdapter$effective$template$1 = 0;
+               int $i$a$_requireNotNull_AircraftStoreAttachment$parsePylonAdapter$effective$template$1 = 0;
                String var78 = context + ": Unknown " + refKey + " '" + refx + "'";
                throw new IllegalArgumentException(var78.toString());
             }
@@ -2068,7 +2068,7 @@ public final class AircraftStoreAttachment {
          if (var62.hasNext()) {
             Object element$ivx = var62.next();
             String it = (String)element$ivx;
-            int $i$a$-firstOrNull-AircraftStoreAttachment$parsePylonAdapter$badKey$1 = 0;
+            int $i$a$_firstOrNull_AircraftStoreAttachment$parsePylonAdapter$badKey$1 = 0;
             if (PYLON_ADAPTER_KEYS.contains(it)) {
                continue;
             }
@@ -2101,7 +2101,7 @@ public final class AircraftStoreAttachment {
             JsonElement var112 = effective.get("MountAnchor");
             if (var112 != null) {
                JsonElement it = var112;
-               int $i$a$-let-AircraftStoreAttachment$parsePylonAdapter$anchor$1 = 0;
+               int $i$a$_let_AircraftStoreAttachment$parsePylonAdapter$anchor$1 = 0;
                var113 = INSTANCE.vector(it, 8.0, context + " MountAnchor");
                if (var113 != null) {
                   break label236;
@@ -2123,14 +2123,14 @@ public final class AircraftStoreAttachment {
             JsonElement var82 = effective.get("Stations");
             JsonArray var114 = var82 instanceof JsonArray ? (JsonArray)var82 : null;
             if ((var82 instanceof JsonArray ? (JsonArray)var82 : null) == null) {
-               int $i$a$-requireNotNull-AircraftStoreAttachment$parsePylonAdapter$list$1 = 0;
+               int $i$a$_requireNotNull_AircraftStoreAttachment$parsePylonAdapter$list$1 = 0;
                String var87 = context + " Stations must be a list";
                throw new IllegalArgumentException(var87.toString());
             }
 
             JsonArray list = var114;
             if (list.size() != 1) {
-               int $i$a$-require-AircraftStoreAttachment$parsePylonAdapter$4 = 0;
+               int $i$a$_require_AircraftStoreAttachment$parsePylonAdapter$4 = 0;
                String var85 = context + " Stations must have exactly 1 entry (bottom lug)";
                throw new IllegalArgumentException(var85.toString());
             }
@@ -2141,7 +2141,7 @@ public final class AircraftStoreAttachment {
             Intrinsics.checkNotNullExpressionValue(Vec3.ZERO, "ZERO");
             AircraftStoreAttachment.Station lugStation = this.station(var10001, var10002, 4.0);
             if (lugStation.getCopies() != null || lugStation.getStores() != null || !lugStation.getExcept().isEmpty()) {
-               int $i$a$-require-AircraftStoreAttachment$parsePylonAdapter$5 = 0;
+               int $i$a$_require_AircraftStoreAttachment$parsePylonAdapter$5 = 0;
                String var90 = context + " station cannot filter copies or stores";
                throw new IllegalArgumentException(var90.toString());
             }
@@ -2159,7 +2159,7 @@ public final class AircraftStoreAttachment {
          Vec3 var116;
          if (var115 != null) {
             JsonElement it = var115;
-            int $i$a$-let-AircraftStoreAttachment$parsePylonAdapter$rot$1 = 0;
+            int $i$a$_let_AircraftStoreAttachment$parsePylonAdapter$rot$1 = 0;
             var116 = INSTANCE.rotation(it, context + " Rotation");
          } else {
             var116 = null;
@@ -2178,7 +2178,7 @@ public final class AircraftStoreAttachment {
                JsonElement var118 = effective.get("RightModel");
                if (var118 != null) {
                   JsonElement it = var118;
-                  int $i$a$-let-AircraftStoreAttachment$parsePylonAdapter$rightModel$rModel$1 = 0;
+                  int $i$a$_let_AircraftStoreAttachment$parsePylonAdapter$rightModel$rModel$1 = 0;
                   var119 = INSTANCE.parseResourceLocation(it, context + " RightModel");
                   if (var119 != null) {
                      break label211;
@@ -2194,7 +2194,7 @@ public final class AircraftStoreAttachment {
                JsonElement var120 = effective.get("RightTexture");
                if (var120 != null) {
                   JsonElement it = var120;
-                  int $i$a$-let-AircraftStoreAttachment$parsePylonAdapter$rightModel$rTex$1 = 0;
+                  int $i$a$_let_AircraftStoreAttachment$parsePylonAdapter$rightModel$rTex$1 = 0;
                   var121 = INSTANCE.parseResourceLocation(it, context + " RightTexture");
                   if (var121 != null) {
                      break label206;
@@ -2215,9 +2215,9 @@ public final class AircraftStoreAttachment {
          Boolean var123;
          if (var122 != null) {
             JsonElement mrEl = var122;
-            int $i$a$-let-AircraftStoreAttachment$parsePylonAdapter$mirrorRight$1 = 0;
+            int $i$a$_let_AircraftStoreAttachment$parsePylonAdapter$mirrorRight$1 = 0;
             if (!mrEl.isJsonPrimitive() || !mrEl.getAsJsonPrimitive().isBoolean()) {
-               int $i$a$-require-AircraftStoreAttachment$parsePylonAdapter$mirrorRight$1$1 = 0;
+               int $i$a$_require_AircraftStoreAttachment$parsePylonAdapter$mirrorRight$1$1 = 0;
                String var100 = context + " MirrorRight must be boolean";
                throw new IllegalArgumentException(var100.toString());
             }
@@ -2233,7 +2233,7 @@ public final class AircraftStoreAttachment {
             JsonElement var124 = effective.get("ExceptStores");
             if (var124 != null) {
                JsonElement it = var124;
-               int $i$a$-let-AircraftStoreAttachment$parsePylonAdapter$exceptStores$1 = 0;
+               int $i$a$_let_AircraftStoreAttachment$parsePylonAdapter$exceptStores$1 = 0;
                var125 = INSTANCE.ids(it, context + " ExceptStores", 0);
                if (var125 != null) {
                   break label194;
@@ -2248,7 +2248,7 @@ public final class AircraftStoreAttachment {
          Set var127;
          if (var126 != null) {
             JsonElement it = var126;
-            int $i$a$-let-AircraftStoreAttachment$parsePylonAdapter$onlyStores$1 = 0;
+            int $i$a$_let_AircraftStoreAttachment$parsePylonAdapter$onlyStores$1 = 0;
             var127 = INSTANCE.ids(it, context + " OnlyStores", 1);
          } else {
             var127 = null;
@@ -2258,7 +2258,7 @@ public final class AircraftStoreAttachment {
          if (onlyStores != null) {
             Set overlap = CollectionsKt.intersect(onlyStores, exceptStores);
             if (!overlap.isEmpty()) {
-               int $i$a$-require-AircraftStoreAttachment$parsePylonAdapter$6 = 0;
+               int $i$a$_require_AircraftStoreAttachment$parsePylonAdapter$6 = 0;
                String var104 = context + ": OnlyStores and ExceptStores cannot overlap: " + overlap;
                throw new IllegalArgumentException(var104.toString());
             }
@@ -2288,7 +2288,7 @@ public final class AircraftStoreAttachment {
          Set var132;
          if (onlyStores != null) {
             Set var29 = var10004;
-            int $i$a$-let-AircraftStoreAttachment$parsePylonAdapter$7 = 0;
+            int $i$a$_let_AircraftStoreAttachment$parsePylonAdapter$7 = 0;
             Set var30 = Collections.unmodifiableSet(onlyStores);
             var128 = rack;
             var130 = lugOffset;
@@ -2348,7 +2348,7 @@ public final class AircraftStoreAttachment {
 
             Object element$iv = texture.next();
             String it = (String)element$iv;
-            int $i$a$-all-AircraftStoreAttachment$parseAdapter$1 = 0;
+            int $i$a$_all_AircraftStoreAttachment$parseAdapter$1 = 0;
             if (!ADAPTER_KEYS.contains(it)) {
                var64 = false;
                break;
@@ -2365,16 +2365,16 @@ public final class AircraftStoreAttachment {
             JsonElement var65 = raw.get("AdapterRef");
             if (var65 != null) {
                JsonElement refEl = var65;
-               int $i$a$-let-AircraftStoreAttachment$parseAdapter$effective$1 = 0;
+               int $i$a$_let_AircraftStoreAttachment$parseAdapter$effective$1 = 0;
                if (!refEl.isJsonPrimitive() || !refEl.getAsJsonPrimitive().isString()) {
-                  int $i$a$-require-AircraftStoreAttachment$parseAdapter$effective$1$1 = 0;
+                  int $i$a$_require_AircraftStoreAttachment$parseAdapter$effective$1$1 = 0;
                   String var39 = "AdapterRef must be a string";
                   throw new IllegalArgumentException(var39.toString());
                }
 
                var10000 = (Set)shared.get(refEl.getAsString());
                if (var10000 == null) {
-                  int $i$a$-requireNotNull-AircraftStoreAttachment$parseAdapter$effective$1$template$1 = 0;
+                  int $i$a$_requireNotNull_AircraftStoreAttachment$parseAdapter$effective$1$template$1 = 0;
                   String var47 = "Unknown AdapterRef: " + refEl.getAsString();
                   throw new IllegalArgumentException(var47.toString());
                }
@@ -2382,7 +2382,7 @@ public final class AircraftStoreAttachment {
                JsonObject template = (JsonObject)var10000;
                JsonObject rot = template.deepCopy();
                JsonObject merged = rot;
-               int $i$a$-also-AircraftStoreAttachment$parseAdapter$effective$1$2 = 0;
+               int $i$a$_also_AircraftStoreAttachment$parseAdapter$effective$1$2 = 0;
 
                for (Entry var14 : raw.entrySet()) {
                   Intrinsics.checkNotNull(var14);
@@ -2410,7 +2410,7 @@ public final class AircraftStoreAttachment {
             JsonElement var68 = effective.get("MountAnchor");
             if (var68 != null) {
                JsonElement it = var68;
-               int $i$a$-let-AircraftStoreAttachment$parseAdapter$anchor$1 = 0;
+               int $i$a$_let_AircraftStoreAttachment$parseAdapter$anchor$1 = 0;
                var69 = INSTANCE.vector(it, 8.0, "RackAdapter MountAnchor");
                if (var69 != null) {
                   break label117;
@@ -2424,14 +2424,14 @@ public final class AircraftStoreAttachment {
          JsonElement var28 = effective.get("Stations");
          JsonArray var70 = var28 instanceof JsonArray ? (JsonArray)var28 : null;
          if ((var28 instanceof JsonArray ? (JsonArray)var28 : null) == null) {
-            int $i$a$-requireNotNull-AircraftStoreAttachment$parseAdapter$list$1 = 0;
+            int $i$a$_requireNotNull_AircraftStoreAttachment$parseAdapter$list$1 = 0;
             String var37 = "RackAdapter Stations must be a list";
             throw new IllegalArgumentException(var37.toString());
          } else {
             JsonArray list = var70;
             int var29 = list.size();
             if (1 <= var29 ? var29 >= 13 : true) {
-               int $i$a$-require-AircraftStoreAttachment$parseAdapter$3 = 0;
+               int $i$a$_require_AircraftStoreAttachment$parseAdapter$3 = 0;
                String var35 = "RackAdapter carries 1 to 12 copies";
                throw new IllegalArgumentException(var35.toString());
             } else {
@@ -2442,7 +2442,7 @@ public final class AircraftStoreAttachment {
 
                for (Object item$iv$iv : $this$map$iv) {
                   JsonElement var63 = (JsonElement)item$iv$iv;
-                  int $i$a$-map-AircraftStoreAttachment$parseAdapter$stations$1 = 0;
+                  int $i$a$_map_AircraftStoreAttachment$parseAdapter$stations$1 = 0;
                   AircraftStoreAttachment var71 = INSTANCE;
                   Intrinsics.checkNotNull(var63);
                   Vec3 var10002 = Vec3.ZERO;
@@ -2467,7 +2467,7 @@ public final class AircraftStoreAttachment {
 
                      destination$iv$iv = (Collection)var49.next();
                      AircraftStoreAttachment.Station it = (AircraftStoreAttachment.Station)destination$iv$iv;
-                     int $i$a$-all-AircraftStoreAttachment$parseAdapter$4 = 0;
+                     int $i$a$_all_AircraftStoreAttachment$parseAdapter$4 = 0;
                      if (it.getCopies() != null || it.getStores() != null || !it.getExcept().isEmpty()) {
                         var72 = false;
                         break;
@@ -2495,7 +2495,7 @@ public final class AircraftStoreAttachment {
                   AircraftStoreAttachment.SideModel var76;
                   if (var75 != null) {
                      JsonElement it = var75;
-                     int $i$a$-let-AircraftStoreAttachment$parseAdapter$rightModel$1 = 0;
+                     int $i$a$_let_AircraftStoreAttachment$parseAdapter$rightModel$1 = 0;
                      var76 = INSTANCE.parseAdapterSideModel(it, texture, "RackAdapter");
                   } else {
                      var76 = null;
@@ -2540,9 +2540,9 @@ public final class AircraftStoreAttachment {
       JsonElement var10000 = store.get("NativePayloadModel");
       if (var10000 != null) {
          JsonElement it = var10000;
-         int $i$a$-let-AircraftStoreAttachment$validateStore$1 = 0;
+         int $i$a$_let_AircraftStoreAttachment$validateStore$1 = 0;
          if (!it.isJsonPrimitive() || !it.getAsJsonPrimitive().isBoolean()) {
-            int $i$a$-require-AircraftStoreAttachment$validateStore$1$1 = 0;
+            int $i$a$_require_AircraftStoreAttachment$validateStore$1$1 = 0;
             String var22 = "NativePayloadModel must be boolean";
             throw new IllegalArgumentException(var22.toString());
          }
@@ -2557,7 +2557,7 @@ public final class AircraftStoreAttachment {
                      var46 = false;
                   } else {
                      JsonElement capacity = var10000;
-                     int $i$a$-let-AircraftStoreAttachment$validateStore$1$2 = 0;
+                     int $i$a$_let_AircraftStoreAttachment$validateStore$1$2 = 0;
                      var46 = capacity.isJsonPrimitive()
                         && capacity.getAsJsonPrimitive().isNumber()
                         && capacity.getAsBigDecimal().compareTo(BigDecimal.ONE) == 0;
@@ -2573,7 +2573,7 @@ public final class AircraftStoreAttachment {
             }
 
             if (!var47) {
-               int $i$a$-require-AircraftStoreAttachment$validateStore$1$3 = 0;
+               int $i$a$_require_AircraftStoreAttachment$validateStore$1$3 = 0;
                String var20 = "NativePayloadModel requires one native rocket";
                throw new IllegalArgumentException(var20.toString());
             }
@@ -2585,14 +2585,14 @@ public final class AircraftStoreAttachment {
                boolean var49;
                if (var10000 != null) {
                   JsonElement value = var10000;
-                  int $i$a$-let-AircraftStoreAttachment$validateStore$1$4 = 0;
+                  int $i$a$_let_AircraftStoreAttachment$validateStore$1$4 = 0;
                   var49 = value.isJsonPrimitive() && value.getAsJsonPrimitive().isString() && ResourceLocation.tryParse(value.getAsString()) != null;
                } else {
                   var49 = false;
                }
 
                if (!var49) {
-                  int $i$a$-require-AircraftStoreAttachment$validateStore$1$5 = 0;
+                  int $i$a$_require_AircraftStoreAttachment$validateStore$1$5 = 0;
                   String var38 = "NativePayloadModel requires " + key;
                   throw new IllegalArgumentException(var38.toString());
                }
@@ -2603,9 +2603,9 @@ public final class AircraftStoreAttachment {
       var10000 = store.get("SideMountAnchors");
       if (var10000 != null) {
          JsonElement itx = var10000;
-         int $i$a$-let-AircraftStoreAttachment$validateStore$2 = 0;
+         int $i$a$_let_AircraftStoreAttachment$validateStore$2 = 0;
          if (!store.has("Model") || !itx.isJsonObject()) {
-            int $i$a$-require-AircraftStoreAttachment$validateStore$2$1 = 0;
+            int $i$a$_require_AircraftStoreAttachment$validateStore$2$1 = 0;
             String var26 = "SideMountAnchors describes an authored model";
             throw new IllegalArgumentException(var26.toString());
          }
@@ -2614,7 +2614,7 @@ public final class AircraftStoreAttachment {
          Set var51 = obj.keySet();
          String[] var23 = new String[]{"Left", "Right"};
          if (!Intrinsics.areEqual(var51, SetsKt.setOf(var23))) {
-            int $i$a$-require-AircraftStoreAttachment$validateStore$2$2 = 0;
+            int $i$a$_require_AircraftStoreAttachment$validateStore$2$2 = 0;
             String var42 = "SideMountAnchors needs Left and Right";
             throw new IllegalArgumentException(var42.toString());
          }
@@ -2630,9 +2630,9 @@ public final class AircraftStoreAttachment {
       var10000 = store.get("MountAxis");
       if (var10000 != null) {
          JsonElement itxx = var10000;
-         int $i$a$-let-AircraftStoreAttachment$validateStore$3 = 0;
+         int $i$a$_let_AircraftStoreAttachment$validateStore$3 = 0;
          if (!store.has("Model")) {
-            int $i$a$-require-AircraftStoreAttachment$validateStore$3$1 = 0;
+            int $i$a$_require_AircraftStoreAttachment$validateStore$3$1 = 0;
             String var28 = "MountAxis describes an authored model";
             throw new IllegalArgumentException(var28.toString());
          }
@@ -2643,9 +2643,9 @@ public final class AircraftStoreAttachment {
       var10000 = store.get("LaunchOffsetOverride");
       if (var10000 != null) {
          JsonElement itxx = var10000;
-         int $i$a$-let-AircraftStoreAttachment$validateStore$4 = 0;
+         int $i$a$_let_AircraftStoreAttachment$validateStore$4 = 0;
          if (!itxx.isJsonPrimitive() || !itxx.getAsJsonPrimitive().isBoolean() || !store.has("LaunchOffset")) {
-            int $i$a$-require-AircraftStoreAttachment$validateStore$4$1 = 0;
+            int $i$a$_require_AircraftStoreAttachment$validateStore$4$1 = 0;
             String var30 = "LaunchOffsetOverride is a boolean that needs LaunchOffset";
             throw new IllegalArgumentException(var30.toString());
          }
@@ -2654,9 +2654,9 @@ public final class AircraftStoreAttachment {
       var10000 = store.get("RackAdapter");
       if (var10000 != null) {
          JsonElement itxx = var10000;
-         int $i$a$-let-AircraftStoreAttachment$validateStore$5 = 0;
+         int $i$a$_let_AircraftStoreAttachment$validateStore$5 = 0;
          if (!itxx.isJsonObject() || !store.has("Model")) {
-            int $i$a$-require-AircraftStoreAttachment$validateStore$5$1 = 0;
+            int $i$a$_require_AircraftStoreAttachment$validateStore$5$1 = 0;
             String var32 = "RackAdapter belongs to a modelled fixed rack store";
             throw new IllegalArgumentException(var32.toString());
          }
@@ -2671,7 +2671,7 @@ public final class AircraftStoreAttachment {
          int var56 = adapter.getStations().size();
          JsonElement var10001 = store.get("FixedRackCount");
          if (var56 != (var10001 != null ? var10001.getAsInt() : 1)) {
-            int $i$a$-require-AircraftStoreAttachment$validateStore$5$2 = 0;
+            int $i$a$_require_AircraftStoreAttachment$validateStore$5$2 = 0;
             String var35 = "RackAdapter needs one station per rack copy";
             throw new IllegalArgumentException(var35.toString());
          }
@@ -2839,7 +2839,7 @@ public final class AircraftStoreAttachment {
          JsonElement var10000 = right.getAsJsonObject().get(key);
          if (var10000 != null) {
             JsonElement var4 = var10000;
-            int $i$a$-takeIf-AircraftStoreAttachment$sideModel$location$text$1 = 0;
+            int $i$a$_takeIf_AircraftStoreAttachment$sideModel$location$text$1 = 0;
             JsonElement var10 = var4.isJsonPrimitive() && var4.getAsJsonPrimitive().isString() ? var4 : null;
             if (var10 != null) {
                var11 = var10.getAsString();
@@ -2852,13 +2852,13 @@ public final class AircraftStoreAttachment {
 
       String text = var11;
       if (text == null || text.length() > 128) {
-         int $i$a$-require-AircraftStoreAttachment$sideModel$location$1 = 0;
+         int $i$a$_require_AircraftStoreAttachment$sideModel$location$1 = 0;
          String var9 = "SideModels " + key + " must be a resource location";
          throw new IllegalArgumentException(var9.toString());
       } else {
          ResourceLocation var12 = ResourceLocation.tryParse(text);
          if (var12 == null) {
-            int $i$a$-requireNotNull-AircraftStoreAttachment$sideModel$location$2 = 0;
+            int $i$a$_requireNotNull_AircraftStoreAttachment$sideModel$location$2 = 0;
             String var7 = "SideModels " + key + " must be a resource location";
             throw new IllegalArgumentException(var7.toString());
          } else {
@@ -3533,7 +3533,7 @@ public final class AircraftStoreAttachment {
                if (var4.hasNext()) {
                   Object element$iv = var4.next();
                   AircraftStoreAttachment.Face it = (AircraftStoreAttachment.Face)element$iv;
-                  int $i$a$-firstOrNull-AircraftStoreAttachment$Face$Companion$of$1 = 0;
+                  int $i$a$_firstOrNull_AircraftStoreAttachment$Face$Companion$of$1 = 0;
                   if (!Intrinsics.areEqual(it.getKey(), key)) {
                      continue;
                   }
@@ -3621,7 +3621,7 @@ public final class AircraftStoreAttachment {
 
          for (Object item$iv$iv : $this$map$iv) {
             AircraftStoreAttachment.Placement it = (AircraftStoreAttachment.Placement)item$iv$iv;
-            int $i$a$-map-AircraftStoreAttachment$Layout$points$1 = 0;
+            int $i$a$_map_AircraftStoreAttachment$Layout$points$1 = 0;
             destination$iv$iv.add(it.getPoint());
          }
 
@@ -4090,7 +4090,7 @@ public final class AircraftStoreAttachment {
             if (var6 != null) {
                Vec3 var2 = var6;
                AircraftStoreAttachment var3 = AircraftStoreAttachment.INSTANCE;
-               int $i$a$-let-AircraftStoreAttachment$PylonAdapter$effectiveRotationDeg$1 = 0;
+               int $i$a$_let_AircraftStoreAttachment$PylonAdapter$effectiveRotationDeg$1 = 0;
                var6 = var3.mirrorRotation(var2);
             } else {
                var6 = null;
@@ -4110,7 +4110,7 @@ public final class AircraftStoreAttachment {
             if (this.lugRotationDeg != null) {
                Vec3 var4 = this.lugRotationDeg;
                AircraftStoreAttachment var5 = AircraftStoreAttachment.INSTANCE;
-               int $i$a$-let-AircraftStoreAttachment$PylonAdapter$effectiveLugRotationDeg$stationRot$1 = 0;
+               int $i$a$_let_AircraftStoreAttachment$PylonAdapter$effectiveLugRotationDeg$stationRot$1 = 0;
                var10000 = var5.mirrorRotation(var4);
             } else {
                var10000 = null;
@@ -4977,7 +4977,7 @@ public final class AircraftStoreAttachment {
             Object var6 = null;
             AircraftStoreAttachment.Face var5 = var10002;
             Vec3 var4 = var10001;
-            int $i$a$-let-AircraftStoreAttachment$Station$mirrored$1 = 0;
+            int $i$a$_let_AircraftStoreAttachment$Station$mirrored$1 = 0;
             Vec3 var9 = new Vec3(it.x, -it.y, -it.z);
             var10000 = this;
             var10001 = var4;

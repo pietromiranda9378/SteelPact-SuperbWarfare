@@ -55,7 +55,7 @@ public final class ProjectileContactWithdrawnMessage extends ClientPacketPayload
       Intrinsics.checkNotNullParameter($this$handler, "<this>");
       int entity = this.step;
       if (1 <= entity ? entity >= 40001 : true) {
-         int $i$a$-check-ProjectileContactWithdrawnMessage$handler$1 = 0;
+         int $i$a$_check_ProjectileContactWithdrawnMessage$handler$1 = 0;
          String var10 = "Invalid withdrawn contact step " + this.step + " for entity " + this.id;
          throw new IllegalStateException(var10.toString());
       } else {
@@ -73,7 +73,7 @@ public final class ProjectileContactWithdrawnMessage extends ClientPacketPayload
                   if (entityx != null) {
                      int var7 = this.id;
                      UnmatchedImpactPoints var6 = UnmatchedImpactPoints.INSTANCE;
-                     int $i$a$-let-ProjectileContactWithdrawnMessage$handler$2 = 0;
+                     int $i$a$_let_ProjectileContactWithdrawnMessage$handler$2 = 0;
                      String var8 = entityx.getType() + " (not a client-flown ballistic round)";
                      var11 = var6;
                      var10001 = var7;

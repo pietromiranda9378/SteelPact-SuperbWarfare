@@ -41,7 +41,7 @@ public final class ThirdPersonHudProjection {
 
                Object element$iv = hudWidth.next();
                double p0 = ((Number)element$iv).doubleValue();
-               int $i$a$-all-ThirdPersonHudProjection$fit$1 = 0;
+               int $i$a$_all_ThirdPersonHudProjection$fit$1 = 0;
                if (Double.isInfinite(p0) || Double.isNaN(p0)) {
                   var10000 = false;
                   break;

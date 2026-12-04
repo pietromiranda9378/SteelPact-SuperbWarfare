@@ -57,11 +57,11 @@ public final class ProjectileModelScale {
       this.extensions = extensions;
       CharSequence var6 = this.type;
       if (!RESOURCE_ID.matches(var6)) {
-         int $i$a$-require-ProjectileModelScale$5 = 0;
+         int $i$a$_require_ProjectileModelScale$5 = 0;
          String var15 = "Type must be an entity type id";
          throw new IllegalArgumentException(var15.toString());
       } else if (!Companion.valid(this.lengthScale) || !Companion.valid(this.diameterScale)) {
-         int $i$a$-require-ProjectileModelScale$6 = 0;
+         int $i$a$_require_ProjectileModelScale$6 = 0;
          String var13 = "scales must be finite and in (0, 4.0]";
          throw new IllegalArgumentException(var13.toString());
       } else {
@@ -79,11 +79,11 @@ public final class ProjectileModelScale {
          }
 
          if (!var10000) {
-            int $i$a$-require-ProjectileModelScale$7 = 0;
+            int $i$a$_require_ProjectileModelScale$7 = 0;
             String var11 = "VisualProfile must be a resource id";
             throw new IllegalArgumentException(var11.toString());
          } else if (this.visualProfile == null && this.extensions.size() != 0) {
-            int $i$a$-require-ProjectileModelScale$8 = 0;
+            int $i$a$_require_ProjectileModelScale$8 = 0;
             String var9 = "Extensions need a VisualProfile";
             throw new IllegalArgumentException(var9.toString());
          }
@@ -328,11 +328,11 @@ public final class ProjectileModelScale {
 
       CharSequence var8 = this.type;
       if (!RESOURCE_ID.matches(var8)) {
-         int $i$a$-require-ProjectileModelScale$5 = 0;
+         int $i$a$_require_ProjectileModelScale$5 = 0;
          String var17 = "Type must be an entity type id";
          throw new IllegalArgumentException(var17.toString());
       } else if (!Companion.valid(this.lengthScale) || !Companion.valid(this.diameterScale)) {
-         int $i$a$-require-ProjectileModelScale$6 = 0;
+         int $i$a$_require_ProjectileModelScale$6 = 0;
          String var15 = "scales must be finite and in (0, 4.0]";
          throw new IllegalArgumentException(var15.toString());
       } else {
@@ -350,11 +350,11 @@ public final class ProjectileModelScale {
          }
 
          if (!var10000) {
-            int $i$a$-require-ProjectileModelScale$7 = 0;
+            int $i$a$_require_ProjectileModelScale$7 = 0;
             String var13 = "VisualProfile must be a resource id";
             throw new IllegalArgumentException(var13.toString());
          } else if (this.visualProfile == null && this.extensions.size() != 0) {
-            int $i$a$-require-ProjectileModelScale$8 = 0;
+            int $i$a$_require_ProjectileModelScale$8 = 0;
             String var11 = "Extensions need a VisualProfile";
             throw new IllegalArgumentException(var11.toString());
          }

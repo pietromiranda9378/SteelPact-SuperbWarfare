@@ -70,13 +70,13 @@ public final class VehicleBeltSelection {
             CollectionsKt.throwIndexOverflow();
          }
 
-         int $i$a$-forEachIndexed-CollectionsKt___CollectionsKt$mapIndexedNotNullTo$1$iv$iv = 0;
+         int $i$a$_forEachIndexed_CollectionsKt___CollectionsKt$mapIndexedNotNullTo$1$iv$iv = 0;
          AmmoConsumer consumer = (AmmoConsumer)item$iv$iv$iv;
-         int $i$a$-mapIndexedNotNull-VehicleBeltSelection$belts$belted$1 = 0;
+         int $i$a$_mapIndexedNotNull_VehicleBeltSelection$belts$belted$1 = 0;
          VehicleBeltSelection.Belt var33 = INSTANCE.belt(var13, consumer);
          if (var33 != null) {
             Object it$iv$iv = var33;
-            int $i$a$-let-CollectionsKt___CollectionsKt$mapIndexedNotNullTo$1$1$iv$iv = 0;
+            int $i$a$_let_CollectionsKt___CollectionsKt$mapIndexedNotNullTo$1$1$iv$iv = 0;
             destination$iv$iv.add(it$iv$iv);
          }
       }
@@ -103,13 +103,13 @@ public final class VehicleBeltSelection {
          for (Object item$iv$iv : $this$map$iv) {
             label58: {
                AmmoConsumer var30 = (AmmoConsumer)item$iv$iv;
-               int $i$a$-map-VehicleBeltSelection$belts$1 = 0;
+               int $i$a$_map_VehicleBeltSelection$belts$1 = 0;
                JsonObject var36 = var30.getOverride();
                if (var36 != null) {
                   JsonElement var37 = var36.get("Name");
                   if (var37 != null) {
                      JsonElement var32 = var37;
-                     int $i$a$-takeIf-VehicleBeltSelection$belts$1$1 = 0;
+                     int $i$a$_takeIf_VehicleBeltSelection$belts$1$1 = 0;
                      JsonElement var38 = var32.isJsonPrimitive() ? var32 : null;
                      if (var38 != null) {
                         var34 = var38.getAsString();
@@ -150,9 +150,9 @@ public final class VehicleBeltSelection {
             String var10000;
             label66: {
                String n = (String)item$iv$iv;
-               int $i$a$-mapIndexed-VehicleBeltSelection$singleShells$base$1 = 0;
+               int $i$a$_mapIndexed_VehicleBeltSelection$singleShells$base$1 = 0;
                if (n != null) {
-                  int $i$a$-takeIf-VehicleBeltSelection$singleShells$base$1$1 = 0;
+                  int $i$a$_takeIf_VehicleBeltSelection$singleShells$base$1$1 = 0;
                   var10000 = !StringsKt.isBlank(n) ? n : null;
                   if (var10000 != null) {
                      break label66;
@@ -177,7 +177,7 @@ public final class VehicleBeltSelection {
 
          for (Entry entry$iv : $this$filterValues$iv.entrySet()) {
             int it = ((Number)entry$iv.getValue()).intValue();
-            int $i$a$-filterValues-VehicleBeltSelection$singleShells$repeated$2 = 0;
+            int $i$a$_filterValues_VehicleBeltSelection$singleShells$repeated$2 = 0;
             if (it > 1) {
                result$iv.put(entry$iv.getKey(), entry$iv.getValue());
             }
@@ -197,7 +197,7 @@ public final class VehicleBeltSelection {
             }
 
             String nx = (String)item$iv$iv;
-            int $i$a$-mapIndexed-VehicleBeltSelection$singleShells$1 = 0;
+            int $i$a$_mapIndexed_VehicleBeltSelection$singleShells$1 = 0;
             String name = repeated.contains(nx) ? nx + " #" + (var35 + 1) : nx;
             destination$iv$ivx.add(new VehicleBeltSelection.Belt(var35, name, CollectionsKt.listOf(new VehicleBeltSelection.BeltRound(1, nx, "INHERIT"))));
          }
@@ -227,9 +227,9 @@ public final class VehicleBeltSelection {
                int $i$f$forEach = 0;
 
                for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-                  int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+                  int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                   JsonElement e = (JsonElement)element$iv$iv$iv;
-                  int $i$a$-mapNotNull-VehicleBeltSelection$belt$rounds$1 = 0;
+                  int $i$a$_mapNotNull_VehicleBeltSelection$belt$rounds$1 = 0;
                   var10000 = e instanceof JsonObject ? (JsonObject)e : null;
                   VehicleBeltSelection.BeltRound var28;
                   if ((e instanceof JsonObject ? (JsonObject)e : null) == null) {
@@ -277,7 +277,7 @@ public final class VehicleBeltSelection {
 
                   if (var28 != null) {
                      Object it$iv$iv = var28;
-                     int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+                     int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                      destination$iv$iv.add(it$iv$iv);
                   }
                }
@@ -295,7 +295,7 @@ public final class VehicleBeltSelection {
                   String var34 = var33.getAsString();
                   if (var34 != null) {
                      String $this$mapNotNullTo$iv$iv = var34;
-                     int $i$a$-takeIf-VehicleBeltSelection$belt$name$1 = 0;
+                     int $i$a$_takeIf_VehicleBeltSelection$belt$name$1 = 0;
                      var35 = !StringsKt.isBlank($this$mapNotNullTo$iv$iv) ? $this$mapNotNullTo$iv$iv : null;
                      if (var35 != null) {
                         break label103;
@@ -352,12 +352,12 @@ public final class VehicleBeltSelection {
 
       for (Object element$iv$iv : $this$filter$iv) {
          String name = (String)element$iv$iv;
-         int $i$a$-filter-VehicleBeltSelection$beltGuns$1 = 0;
+         int $i$a$_filter_VehicleBeltSelection$beltGuns$1 = 0;
          GunData var10000 = vehicle.getGunData(name);
          boolean var13;
          if (var10000 != null) {
             GunData it = var10000;
-            int $i$a$-let-VehicleBeltSelection$beltGuns$1$1 = 0;
+            int $i$a$_let_VehicleBeltSelection$beltGuns$1$1 = 0;
             var13 = !belts(it).isEmpty();
          } else {
             var13 = false;
@@ -434,7 +434,7 @@ public final class VehicleBeltSelection {
 
                for (Object item$iv$iv : $this$map$iv) {
                   VehicleBeltSelection.Belt it = (VehicleBeltSelection.Belt)item$iv$iv;
-                  int $i$a$-map-VehicleBeltSelection$select$indices$1 = 0;
+                  int $i$a$_map_VehicleBeltSelection$select$indices$1 = 0;
                   destination$iv$iv.add(it.getIndex());
                }
 
@@ -497,7 +497,7 @@ public final class VehicleBeltSelection {
             if (var10.hasNext()) {
                Object element$iv = var10.next();
                VehicleBeltSelection.Belt it = (VehicleBeltSelection.Belt)element$iv;
-               int $i$a$-firstOrNull-VehicleBeltSelection$save$1 = 0;
+               int $i$a$_firstOrNull_VehicleBeltSelection$save$1 = 0;
                if (it.getIndex() != data.selectedAmmoType.get()) {
                   continue;
                }
@@ -513,7 +513,7 @@ public final class VehicleBeltSelection {
          VehicleBeltSelection.Belt var25 = (VehicleBeltSelection.Belt)var10000;
          if ((VehicleBeltSelection.Belt)var10000 != null) {
             VehicleBeltSelection.Belt it = var25;
-            int $i$a$-let-VehicleBeltSelection$save$2 = 0;
+            int $i$a$_let_VehicleBeltSelection$save$2 = 0;
             tag.putString("Primary", it.getName());
          }
 
@@ -525,7 +525,7 @@ public final class VehicleBeltSelection {
             if (var10.hasNext()) {
                Object element$iv = var10.next();
                VehicleBeltSelection.Belt it = (VehicleBeltSelection.Belt)element$iv;
-               int $i$a$-firstOrNull-VehicleBeltSelection$save$3 = 0;
+               int $i$a$_firstOrNull_VehicleBeltSelection$save$3 = 0;
                if (it.getIndex() != secondary(data)) {
                   continue;
                }
@@ -541,7 +541,7 @@ public final class VehicleBeltSelection {
          VehicleBeltSelection.Belt var27 = (VehicleBeltSelection.Belt)var10000;
          if ((VehicleBeltSelection.Belt)var10000 != null) {
             VehicleBeltSelection.Belt it = var27;
-            int $i$a$-let-VehicleBeltSelection$save$4 = 0;
+            int $i$a$_let_VehicleBeltSelection$save$4 = 0;
             tag.putString("Secondary", it.getName());
          }
 
@@ -567,7 +567,7 @@ public final class VehicleBeltSelection {
                   if ($i$f$firstOrNullx.hasNext()) {
                      Object element$iv = $i$f$firstOrNullx.next();
                      VehicleBeltSelection.Belt it = (VehicleBeltSelection.Belt)element$iv;
-                     int $i$a$-firstOrNull-VehicleBeltSelection$applySaved$primary$1 = 0;
+                     int $i$a$_firstOrNull_VehicleBeltSelection$applySaved$primary$1 = 0;
                      if (!Intrinsics.areEqual(it.getName(), tag.getString("Primary"))) {
                         continue;
                      }
@@ -591,7 +591,7 @@ public final class VehicleBeltSelection {
                      if (var21.hasNext()) {
                         Object element$iv = var21.next();
                         VehicleBeltSelection.Belt it = (VehicleBeltSelection.Belt)element$iv;
-                        int $i$a$-firstOrNull-VehicleBeltSelection$applySaved$secondary$1 = 0;
+                        int $i$a$_firstOrNull_VehicleBeltSelection$applySaved$secondary$1 = 0;
                         if (!Intrinsics.areEqual(it.getName(), tag.getString("Secondary"))) {
                            continue;
                         }

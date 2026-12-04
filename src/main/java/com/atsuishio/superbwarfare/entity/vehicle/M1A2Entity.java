@@ -42,7 +42,7 @@ public final class M1A2Entity extends GeoVehicleEntity {
       GeoAnimatable $this$buildControllers$iv = (GeoAnimatable)this;
       int $i$f$buildControllers = 0;
       ControllerBuilder var4 = new ControllerBuilder<>($this$buildControllers$iv, data);
-      int $i$a$-buildControllers-M1A2Entity$registerControllers$1 = 0;
+      int $i$a$_buildControllers_M1A2Entity$registerControllers$1 = 0;
       ControllerBuilder.invoke$default(var4, "cannon", 0, M1A2Entity::registerControllers$lambda$4$lambda$1, 1, null);
       ControllerBuilder.invoke$default(var4, "coax", 0, M1A2Entity::registerControllers$lambda$4$lambda$2, 1, null);
       ControllerBuilder.invoke$default(var4, "passengerWeaponStation", 0, M1A2Entity::registerControllers$lambda$4$lambda$3, 1, null);

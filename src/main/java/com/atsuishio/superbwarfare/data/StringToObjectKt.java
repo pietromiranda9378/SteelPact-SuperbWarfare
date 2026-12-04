@@ -21,7 +21,7 @@ public final class StringToObjectKt {
       Object value$iv = $this$getOrPut$iv.get($this$getInstance);
       Object var6;
       if (value$iv == null) {
-         int $i$a$-getOrPut-StringToObjectKt$getInstance$1 = 0;
+         int $i$a$_getOrPut_StringToObjectKt$getInstance$1 = 0;
          var6 = $this$getInstance.getObjectInstance();
          if (var6 == null) {
             var6 = KClasses.createInstance($this$getInstance);

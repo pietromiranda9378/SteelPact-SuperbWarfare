@@ -103,7 +103,7 @@ public final class VehicleSettingsStore {
 
       private final float level(float value) {
          if (Float.isInfinite(value) || Float.isNaN(value) || (0.0F <= value ? !(value <= 2.0F) : true)) {
-            int $i$a$-require-VehicleSettingsStore$Companion$level$1 = 0;
+            int $i$a$_require_VehicleSettingsStore$Companion$level$1 = 0;
             String var4 = "Sound level " + value + " is outside 0..2.0";
             throw new IllegalArgumentException(var4.toString());
          } else {
@@ -128,7 +128,7 @@ public final class VehicleSettingsStore {
       public final Integer formatVersion(@NotNull Path path) {
          Intrinsics.checkNotNullParameter(path, "path");
          if (Files.size(path) > 1048576L) {
-            int $i$a$-require-VehicleSettingsStore$Companion$formatVersion$1 = 0;
+            int $i$a$_require_VehicleSettingsStore$Companion$formatVersion$1 = 0;
             String var9 = path.getFileName() + " is larger than 1 MiB";
             throw new IllegalArgumentException(var9.toString());
          } else {
@@ -141,7 +141,7 @@ public final class VehicleSettingsStore {
                   JsonElement var10000 = root.getAsJsonObject().get("format");
                   if (var10000 != null) {
                      JsonElement var5 = var10000;
-                     int $i$a$-takeIf-VehicleSettingsStore$Companion$formatVersion$format$1 = 0;
+                     int $i$a$_takeIf_VehicleSettingsStore$Companion$formatVersion$format$1 = 0;
                      JsonElement var12 = var5.isJsonPrimitive() ? var5 : null;
                      if (var12 != null) {
                         var13 = var12.getAsString();
@@ -157,7 +157,7 @@ public final class VehicleSettingsStore {
                JsonElement var15;
                if (var14 != null) {
                   JsonElement var10 = var14;
-                  int $i$a$-takeIf-VehicleSettingsStore$Companion$formatVersion$version$1 = 0;
+                  int $i$a$_takeIf_VehicleSettingsStore$Companion$formatVersion$version$1 = 0;
                   var15 = var10.isJsonPrimitive() && var10.getAsJsonPrimitive().isNumber() ? var10 : null;
                } else {
                   var15 = null;
@@ -173,7 +173,7 @@ public final class VehicleSettingsStore {
       public final VehicleSettingsStore load(@NotNull Path path) {
          Intrinsics.checkNotNullParameter(path, "path");
          if (Files.size(path) > 1048576L) {
-            int $i$a$-require-VehicleSettingsStore$Companion$load$1 = 0;
+            int $i$a$_require_VehicleSettingsStore$Companion$load$1 = 0;
             String var16 = path.getFileName() + " is larger than 1 MiB";
             throw new IllegalArgumentException(var16.toString());
          } else {
@@ -184,7 +184,7 @@ public final class VehicleSettingsStore {
                JsonElement var10000 = root.get("format");
                if (var10000 != null) {
                   JsonElement categories = var10000;
-                  int $i$a$-takeIf-VehicleSettingsStore$Companion$load$format$1 = 0;
+                  int $i$a$_takeIf_VehicleSettingsStore$Companion$load$format$1 = 0;
                   JsonElement var25 = categories.isJsonPrimitive() ? categories : null;
                   if (var25 != null) {
                      var26 = var25.getAsString();
@@ -201,7 +201,7 @@ public final class VehicleSettingsStore {
                JsonElement var27 = root.get("version");
                if (var27 != null) {
                   JsonElement it = var27;
-                  int $i$a$-takeIf-VehicleSettingsStore$Companion$load$version$1 = 0;
+                  int $i$a$_takeIf_VehicleSettingsStore$Companion$load$version$1 = 0;
                   JsonElement var28 = it.isJsonPrimitive() ? it : null;
                   if (var28 != null) {
                      var29 = var28.getAsInt();
@@ -227,7 +227,7 @@ public final class VehicleSettingsStore {
             }
 
             if (!var30) {
-               int $i$a$-require-VehicleSettingsStore$Companion$load$2 = 0;
+               int $i$a$_require_VehicleSettingsStore$Companion$load$2 = 0;
                String var20 = path.getFileName()
                   + " has format '"
                   + format
@@ -242,7 +242,7 @@ public final class VehicleSettingsStore {
                JsonElement var31 = root.get("categories");
                if (var31 != null) {
                   JsonElement var23 = var31;
-                  int $i$a$-takeIf-VehicleSettingsStore$Companion$load$categories$1 = 0;
+                  int $i$a$_takeIf_VehicleSettingsStore$Companion$load$categories$1 = 0;
                   JsonElement var32 = var23.isJsonObject() ? var23 : null;
                   if (var32 != null) {
                      JsonObject var33 = var32.getAsJsonObject();
@@ -263,7 +263,7 @@ public final class VehicleSettingsStore {
                            }
 
                            JsonElement var12 = var34;
-                           int $i$a$-takeIf-VehicleSettingsStore$Companion$load$page$1 = 0;
+                           int $i$a$_takeIf_VehicleSettingsStore$Companion$load$page$1 = 0;
                            JsonElement var35 = var12.isJsonObject() ? var12 : null;
                            if (var35 == null) {
                               break;
@@ -292,7 +292,7 @@ public final class VehicleSettingsStore {
       private final float number(JsonObject owner, String name) {
          JsonElement value = owner.get(name);
          if (value == null || !value.isJsonPrimitive() || !value.getAsJsonPrimitive().isNumber()) {
-            int $i$a$-require-VehicleSettingsStore$Companion$number$1 = 0;
+            int $i$a$_require_VehicleSettingsStore$Companion$number$1 = 0;
             String var5 = "'" + name + "' is not a number";
             throw new IllegalArgumentException(var5.toString());
          } else {

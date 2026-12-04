@@ -32,7 +32,7 @@ public final class ThirdPersonHudAttitude {
 
             Object element$iv = dy.next();
             double it = ((Number)element$iv).doubleValue();
-            int $i$a$-all-ThirdPersonHudAttitude$bankDegrees$1 = 0;
+            int $i$a$_all_ThirdPersonHudAttitude$bankDegrees$1 = 0;
             if (Double.isInfinite(it) || Double.isNaN(it)) {
                var10000 = false;
                break;

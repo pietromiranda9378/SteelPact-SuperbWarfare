@@ -128,7 +128,7 @@ public final class AircraftMobileRadar {
             try {
                Pair var17;
                AircraftMobileRadar $this$update_u24lambda_u244 = var8;
-               int $i$a$-runCatching-AircraftMobileRadar$update$1 = 0;
+               int $i$a$_runCatching_AircraftMobileRadar$update$1 = 0;
                label55:
                if (shouldRegister) {
                   var17 = $this$update_u24lambda_u244.getApi();
@@ -178,7 +178,7 @@ public final class AircraftMobileRadar {
          Object value$iv = $this$getOrPut$iv.get(vehicle);
          Object var10000;
          if (value$iv == null) {
-            int $i$a$-getOrPut-AircraftMobileRadar$refresh$state$1 = 0;
+            int $i$a$_getOrPut_AircraftMobileRadar$refresh$state$1 = 0;
             Object answer$iv = new AircraftMobileRadar.RadarState(false, false, 0, 0L, false, 0, 63, null);
             $this$getOrPut$iv.put(vehicle, answer$iv);
             var10000 = answer$iv;
@@ -230,12 +230,12 @@ public final class AircraftMobileRadar {
          VehicleEntity var10000 = entity instanceof VehicleEntity ? (VehicleEntity)entity : null;
          if ((entity instanceof VehicleEntity ? (VehicleEntity)entity : null) != null) {
             VehicleEntity it = var10000;
-            int $i$a$-let-AircraftMobileRadar$tracked$1 = 0;
+            int $i$a$_let_AircraftMobileRadar$tracked$1 = 0;
             Map $this$getOrPut$iv = states;
             int $i$f$getOrPut = 0;
             Object value$iv = $this$getOrPut$iv.get(it);
             if (value$iv == null) {
-               int $i$a$-getOrPut-AircraftMobileRadar$tracked$1$state$1 = 0;
+               int $i$a$_getOrPut_AircraftMobileRadar$tracked$1$state$1 = 0;
                Object answer$iv = new AircraftMobileRadar.RadarState(false, false, 0, 0L, false, 0, 63, null);
                $this$getOrPut$iv.put(it, answer$iv);
                var10000 = (VehicleEntity)answer$iv;
@@ -256,14 +256,14 @@ public final class AircraftMobileRadar {
       VehicleEntity var10000 = var2 instanceof VehicleEntity ? (VehicleEntity)var2 : null;
       if ((var2 instanceof VehicleEntity ? (VehicleEntity)var2 : null) != null) {
          VehicleEntity vehicle = var10000;
-         int $i$a$-let-AircraftMobileRadar$left$1 = 0;
+         int $i$a$_let_AircraftMobileRadar$left$1 = 0;
          AircraftMobileRadar.RadarState previous = states.remove(vehicle);
          if (previous != null ? previous.getFfaRegistered() : false) {
             AircraftMobileRadar var6 = INSTANCE;
 
             try {
                label36: {
-                  int $i$a$-runCatching-AircraftMobileRadar$left$1$1 = 0;
+                  int $i$a$_runCatching_AircraftMobileRadar$left$1$1 = 0;
                   Pair var12 = var6.getApi();
                   if (var12 != null) {
                      Method var13 = (Method)var12.getSecond();
@@ -306,7 +306,7 @@ public final class AircraftMobileRadar {
                      try {
                         label51: {
                            AircraftMobileRadar $this$tick_u24lambda_u2410 = var8;
-                           int $i$a$-runCatching-AircraftMobileRadar$tick$1 = 0;
+                           int $i$a$_runCatching_AircraftMobileRadar$tick$1 = 0;
                            var10000 = $this$tick_u24lambda_u2410.getApi();
                            if (var10000 != null) {
                               Method var16 = (Method)var10000.getSecond();
@@ -348,7 +348,7 @@ public final class AircraftMobileRadar {
 
       Object $this$api_delegate_u24lambda_u241_u24lambda_u240;
       try {
-         int $i$a$-runCatching-AircraftMobileRadar$api$2$1 = 0;
+         int $i$a$_runCatching_AircraftMobileRadar$api$2$1 = 0;
          Class cls = Class.forName("dev.ballistics.MobileRadarHooks");
          Class[] var4 = new Class[]{Entity.class, int.class};
          Method var10000 = cls.getMethod("setRadar", var4);
@@ -366,7 +366,7 @@ public final class AircraftMobileRadar {
 
       Object $this$ffaMaxRange_delegate_u24lambda_u243_u24lambda_u242;
       try {
-         int $i$a$-runCatching-AircraftMobileRadar$ffaMaxRange$2$1 = 0;
+         int $i$a$_runCatching_AircraftMobileRadar$ffaMaxRange$2$1 = 0;
          $this$ffaMaxRange_delegate_u24lambda_u243_u24lambda_u242 = Result.constructor-impl(
             Class.forName("dev.ballistics.MobileRadarHooks").getField("MAX_RANGE").getInt(null)
          );

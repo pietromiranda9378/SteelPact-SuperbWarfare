@@ -117,7 +117,7 @@ public final class IncomingMissileOverlay extends CommonOverlay {
 
                         Object element$iv = note.next();
                         IncomingMissileOverlay.Button it = (IncomingMissileOverlay.Button)element$iv;
-                        int $i$a$-none-IncomingMissileOverlay$render$1 = 0;
+                        int $i$a$_none_IncomingMissileOverlay$render$1 = 0;
                         if (it.getEffective()) {
                            var40 = false;
                            break;
@@ -150,7 +150,7 @@ public final class IncomingMissileOverlay extends CommonOverlay {
 
                for (Object pulse : var32) {
                   Pair it = (Pair)pulse;
-                  int $i$a$-sumOfInt-IncomingMissileOverlay$render$total$1 = 0;
+                  int $i$a$_sumOfInt_IncomingMissileOverlay$render$total$1 = 0;
                   int var24 = ((Number)it.getFirst()).intValue();
                   top += var24;
                }
@@ -262,15 +262,15 @@ public final class IncomingMissileOverlay extends CommonOverlay {
          }
 
          AircraftCountermeasureHud.Row it = (AircraftCountermeasureHud.Row)textWidth.next();
-         int $i$a$-maxOf-IncomingMissileOverlay$aircraft$width$1 = 0;
+         int $i$a$_maxOf_IncomingMissileOverlay$aircraft$width$1 = 0;
          int var35 = font.width(aircraft$left(it)) + 12 + font.width(aircraft$right(it));
 
          while (textWidth.hasNext()) {
             AircraftCountermeasureHud.Row itx = (AircraftCountermeasureHud.Row)textWidth.next();
-            int $i$a$-maxOf-IncomingMissileOverlay$aircraft$width$1x = 0;
-            $i$a$-maxOf-IncomingMissileOverlay$aircraft$width$1 = font.width(aircraft$left(itx)) + 12 + font.width(aircraft$right(itx));
-            if (var35 < $i$a$-maxOf-IncomingMissileOverlay$aircraft$width$1) {
-               var35 = $i$a$-maxOf-IncomingMissileOverlay$aircraft$width$1;
+            int $i$a$_maxOf_IncomingMissileOverlay$aircraft$width$1x = 0;
+            $i$a$_maxOf_IncomingMissileOverlay$aircraft$width$1 = font.width(aircraft$left(itx)) + 12 + font.width(aircraft$right(itx));
+            if (var35 < $i$a$_maxOf_IncomingMissileOverlay$aircraft$width$1) {
+               var35 = $i$a$_maxOf_IncomingMissileOverlay$aircraft$width$1;
             }
          }
 
@@ -338,7 +338,7 @@ public final class IncomingMissileOverlay extends CommonOverlay {
          g.drawString(font, text, 0, 0, color, true);
          g.pose().popPose();
          List var49 = CollectionsKt.createListBuilder();
-         int $i$a$-buildList-IncomingMissileOverlay$aircraft$missing$1 = 0;
+         int $i$a$_buildList_IncomingMissileOverlay$aircraft$missing$1 = 0;
          if (incoming && AircraftCountermeasureHud.INSTANCE.respondFlare(flags) && !flares) {
             var49.add("NO FLARES");
          }
@@ -361,9 +361,9 @@ public final class IncomingMissileOverlay extends CommonOverlay {
 
       while (var5.hasNext()) {
          int var6 = ((IntIterator)var5).nextInt();
-         int $i$a$-sumOfInt-IncomingMissileOverlay$stock$1 = 0;
+         int $i$a$_sumOfInt_IncomingMissileOverlay$stock$1 = 0;
          ItemStack var9 = vehicle.getInventory().getStackInSlot(var6);
-         int $i$a$-takeIf-IncomingMissileOverlay$stock$1$1 = 0;
+         int $i$a$_takeIf_IncomingMissileOverlay$stock$1$1 = 0;
          ItemStack var10000 = var9.is(item) ? var9 : null;
          int var13 = var10000 != null ? var10000.getCount() : 0;
          var4 += var13;

@@ -63,7 +63,7 @@ public final class VehicleDogTagRenderer {
 
                Object element$iv = consumer.next();
                List row = (List)element$iv;
-               int $i$a$-all-VehicleDogTagRenderer$render$1 = 0;
+               int $i$a$_all_VehicleDogTagRenderer$render$1 = 0;
                var $this$all$ivx = row;
                int $i$f$allx = 0;
                if ($this$all$ivx instanceof Collection && ((Collection)$this$all$ivx).isEmpty()) {
@@ -72,7 +72,7 @@ public final class VehicleDogTagRenderer {
                   label113: {
                      for (Object element$ivx : $this$all$ivx) {
                         short it = ((Number)element$ivx).shortValue();
-                        int $i$a$-all-VehicleDogTagRenderer$render$1$1 = 0;
+                        int $i$a$_all_VehicleDogTagRenderer$render$1$1 = 0;
                         if (it != -1) {
                            var27 = false;
                            break label113;

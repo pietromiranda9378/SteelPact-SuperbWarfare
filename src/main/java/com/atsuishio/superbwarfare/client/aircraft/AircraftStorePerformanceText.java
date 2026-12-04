@@ -40,7 +40,7 @@ public final class AircraftStorePerformanceText {
       if (var10002 != null) {
          double it = var10002.doubleValue();
          byte var8 = 3;
-         int $i$a$-let-AircraftStorePerformanceText$lines$4 = 0;
+         int $i$a$_let_AircraftStorePerformanceText$lines$4 = 0;
          AircraftStorePerformanceText.Line var9 = new AircraftStorePerformanceText.Line(
             "Top speed", "Mach " + INSTANCE.number(it), true, "tips.superbwarfare.aircraft_store.top_speed_mach"
          );
@@ -62,7 +62,7 @@ public final class AircraftStorePerformanceText {
          double it = var10003.doubleValue();
          byte var15 = 0;
          Collection var7 = var18;
-         int $i$a$-let-AircraftStorePerformanceText$lines$6 = 0;
+         int $i$a$_let_AircraftStorePerformanceText$lines$6 = 0;
          AircraftStorePerformanceText.Line var10 = new AircraftStorePerformanceText.Line(
             "Max load", INSTANCE.number(it) + " G", true, "tips.superbwarfare.aircraft_store.max_load"
          );
@@ -83,7 +83,7 @@ public final class AircraftStorePerformanceText {
          double var12 = var10003.doubleValue();
          byte var16 = 1;
          Collection var14 = var18;
-         int $i$a$-let-AircraftStorePerformanceText$lines$7 = 0;
+         int $i$a$_let_AircraftStorePerformanceText$lines$7 = 0;
          AircraftStorePerformanceText.Line var17 = new AircraftStorePerformanceText.Line(
             "Motor burn", INSTANCE.number(var12) + " s", true, "tips.superbwarfare.aircraft_store.motor_burn"
          );
@@ -104,7 +104,7 @@ public final class AircraftStorePerformanceText {
       AircraftStorePerformanceText.Line var7;
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-AircraftStorePerformanceText$line$1 = 0;
+         int $i$a$_let_AircraftStorePerformanceText$line$1 = 0;
          var7 = new AircraftStorePerformanceText.Line(label, (String)format.invoke(it), true, null, 8, null);
       } else {
          var7 = new AircraftStorePerformanceText.Line;
@@ -222,7 +222,7 @@ public final class AircraftStorePerformanceText {
       public final Component component() {
          if (this.langKey != null) {
             String it = this.langKey;
-            int $i$a$-let-AircraftStorePerformanceText$Line$component$1 = 0;
+            int $i$a$_let_AircraftStorePerformanceText$Line$component$1 = 0;
             Object[] var3 = new Object[]{this.value};
             MutableComponent var10000 = Component.translatable(it, var3);
             if (var10000 != null) {

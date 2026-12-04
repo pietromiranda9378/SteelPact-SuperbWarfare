@@ -65,7 +65,7 @@ public abstract class EnergyMenu extends AbstractContainerMenu {
 
          for (Object element$iv : $this$forEach$iv) {
             ServerPlayer p = (ServerPlayer)element$iv;
-            int $i$a$-forEach-EnergyMenu$broadcastChanges$1 = 0;
+            int $i$a$_forEach_EnergyMenu$broadcastChanges$1 = 0;
             MinecraftUtil.sendPacket((Player)p, new ContainerDataMessage(super.containerId, pairs));
          }
       }

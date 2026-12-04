@@ -116,7 +116,7 @@ public final class HelicopterWtHud {
          Vec3 var10000 = this.onScreen$superbwarfare(boresight, l);
          if (var10000 != null) {
             Vec3 it = var10000;
-            int $i$a$-let-HelicopterWtHud$pilot$1 = 0;
+            int $i$a$_let_HelicopterWtHud$pilot$1 = 0;
             INSTANCE.hardpoint$superbwarfare(g, l, (float)it.x, (float)it.y);
          }
       }
@@ -130,7 +130,7 @@ public final class HelicopterWtHud {
          Vec3 var22 = this.onScreen$superbwarfare(aimPoint, l);
          if (var22 != null) {
             Vec3 it = var22;
-            int $i$a$-let-HelicopterWtHud$pilot$2 = 0;
+            int $i$a$_let_HelicopterWtHud$pilot$2 = 0;
             DisplayDraw.INSTANCE
                .disc(g, (float)it.x, (float)it.y, l.getAimRingRadius() + l.getStroke() / 2.0F, l.getAimRingRadius() - l.getStroke() / 2.0F, -11731094, 48);
          }
@@ -145,7 +145,7 @@ public final class HelicopterWtHud {
          Vec3 var24 = this.onScreen$superbwarfare(sight.getPoint(), l);
          if (var24 != null) {
             Vec3 it = var24;
-            int $i$a$-let-HelicopterWtHud$pilot$3 = 0;
+            int $i$a$_let_HelicopterWtHud$pilot$3 = 0;
             INSTANCE.crosshair$superbwarfare(g, l, (float)it.x, (float)it.y);
          }
       }
@@ -484,7 +484,7 @@ public final class HelicopterWtHud {
 
       HelicopterWtGunnerView var10000 = data.getGunner();
       if (var10000 == null) {
-         int $i$a$-requireNotNull-HelicopterWtHud$sightBox$station$1 = 0;
+         int $i$a$_requireNotNull_HelicopterWtHud$sightBox$station$1 = 0;
          String var30 = "Helicopter suite: a gunner HUD on a type without a gunner";
          throw new IllegalArgumentException(var30.toString());
       } else {
@@ -521,7 +521,7 @@ public final class HelicopterWtHud {
                if (font.hasNext()) {
                   Object element$iv = font.next();
                   VehicleWeaponHudSystem it = (VehicleWeaponHudSystem)element$iv;
-                  int $i$a$-firstOrNull-HelicopterWtHud$weaponName$primary$1 = 0;
+                  int $i$a$_firstOrNull_HelicopterWtHud$weaponName$primary$1 = 0;
                   if (!it.getPrimary()) {
                      continue;
                   }
@@ -547,7 +547,7 @@ public final class HelicopterWtHud {
 
                Object element$iv = var21.next();
                VehicleWeaponHudSystem it = (VehicleWeaponHudSystem)element$iv;
-               int $i$a$-firstOrNull-HelicopterWtHud$weaponName$secondary$1 = 0;
+               int $i$a$_firstOrNull_HelicopterWtHud$weaponName$secondary$1 = 0;
                if (it.getSecondary() && !it.getPrimary()) {
                   var10000 = (VehicleWeaponHudSnapshot)element$iv;
                   break;
@@ -556,7 +556,7 @@ public final class HelicopterWtHud {
 
             VehicleWeaponHudSystem secondary = (VehicleWeaponHudSystem)var10000;
             StringBuilder var19 = new StringBuilder();
-            int $i$a$-buildString-HelicopterWtHud$weaponName$text$1 = 0;
+            int $i$a$_buildString_HelicopterWtHud$weaponName$text$1 = 0;
             if (secondary != null) {
                var19.append("2 ").append(secondary.getDisplayName().getString()).append("    ");
             }

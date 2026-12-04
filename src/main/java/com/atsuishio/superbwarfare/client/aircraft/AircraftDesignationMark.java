@@ -87,7 +87,7 @@ public final class AircraftDesignationMark {
                   label72: {
                      Vector3d w = vehicle.getVehicleTransform(partial).transformPosition(new Vector3d(local.x, local.y, local.z));
                      var8 = new Vec3(w.x, w.y, w.z);
-                     int $i$a$-takeIf-AircraftDesignationMark$display$1 = 0;
+                     int $i$a$_takeIf_AircraftDesignationMark$display$1 = 0;
                      double var11 = var8.x;
                      if (!Double.isInfinite(var11) && !Double.isNaN(var11)) {
                         var11 = var8.y;
@@ -207,7 +207,7 @@ public final class AircraftDesignationMark {
                if (var5.hasNext()) {
                   Object element$iv = var5.next();
                   int it = ((Number)element$iv).intValue();
-                  int $i$a$-firstOrNull-AircraftDesignationMark$Companion$designated$1 = 0;
+                  int $i$a$_firstOrNull_AircraftDesignationMark$Companion$designated$1 = 0;
                   if (Intrinsics.areEqual(((AircraftDesignationMark)before.get(it)).getPosition(), ((AircraftDesignationMark)after.get(it)).getPosition())) {
                      continue;
                   }
@@ -230,7 +230,7 @@ public final class AircraftDesignationMark {
          JsonElement var10000 = json.get("Marks");
          if (var10000 != null) {
             JsonElement $i$f$map = var10000;
-            int $i$a$-takeUnless-AircraftDesignationMark$Companion$decode$raw$1 = 0;
+            int $i$a$_takeUnless_AircraftDesignationMark$Companion$decode$raw$1 = 0;
             var10000 = !$i$f$map.isJsonNull() ? $i$f$map : null;
             if (var10000 != null) {
                JsonElement raw = var10000;
@@ -248,7 +248,7 @@ public final class AircraftDesignationMark {
 
                for (Object item$iv$iv : $this$map$iv) {
                   JsonElement element = (JsonElement)item$iv$iv;
-                  int $i$a$-map-AircraftDesignationMark$Companion$decode$1 = 0;
+                  int $i$a$_map_AircraftDesignationMark$Companion$decode$1 = 0;
                   if (!element.isJsonObject()) {
                      String var24 = "Failed requirement.";
                      throw new IllegalArgumentException(var24.toString());
@@ -262,11 +262,11 @@ public final class AircraftDesignationMark {
                      var10000 = mark.get("E");
                      if (var10000 != null) {
                         JsonElement var14 = var10000;
-                        int $i$a$-takeUnless-AircraftDesignationMark$Companion$decode$1$entity$1 = 0;
+                        int $i$a$_takeUnless_AircraftDesignationMark$Companion$decode$1$entity$1 = 0;
                         var10000 = !var14.isJsonNull() ? var14 : null;
                         if (var10000 != null) {
                            JsonElement it = var10000;
-                           $i$a$-takeUnless-AircraftDesignationMark$Companion$decode$1$entity$1 = 0;
+                           $i$a$_takeUnless_AircraftDesignationMark$Companion$decode$1$entity$1 = 0;
                            if (!it.isJsonPrimitive() || !it.getAsJsonPrimitive().isNumber()) {
                               String var30 = "Failed requirement.";
                               throw new IllegalArgumentException(var30.toString());
@@ -286,11 +286,11 @@ public final class AircraftDesignationMark {
                      var10000 = mark.get("O");
                      if (var10000 != null) {
                         JsonElement var26 = var10000;
-                        int $i$a$-takeUnless-AircraftDesignationMark$Companion$decode$1$offset$1 = 0;
+                        int $i$a$_takeUnless_AircraftDesignationMark$Companion$decode$1$offset$1 = 0;
                         var10000 = !var26.isJsonNull() ? var26 : null;
                         if (var10000 != null) {
                            JsonElement it = var10000;
-                           $i$a$-takeUnless-AircraftDesignationMark$Companion$decode$1$offset$1 = 0;
+                           $i$a$_takeUnless_AircraftDesignationMark$Companion$decode$1$offset$1 = 0;
                            var38 = AircraftArmamentSnapshot.Companion.vector(it, 4096.0);
                            break label76;
                         }

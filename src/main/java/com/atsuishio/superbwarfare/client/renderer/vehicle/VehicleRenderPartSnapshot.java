@@ -845,19 +845,19 @@ public final class VehicleRenderPartSnapshot {
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");
          FarVehiclePresentation turretSeat = FarVehicleCopies.frame(vehicle);
          if (turretSeat != null) {
-            int $i$a$-let-VehicleRenderPartSnapshot$Companion$capture$1 = 0;
+            int $i$a$_let_VehicleRenderPartSnapshot$Companion$capture$1 = 0;
             return turretSeat.getSnapshot().getParts();
          } else {
             int turretSeatx = vehicle.getTurretControllerIndex();
             Integer stationWeapon = turretSeatx;
             int it = stationWeapon.intValue();
-            int $i$a$-takeIf-VehicleRenderPartSnapshot$Companion$capture$turretWeapon$1 = 0;
+            int $i$a$_takeIf_VehicleRenderPartSnapshot$Companion$capture$turretWeapon$1 = 0;
             Integer var10000 = it >= 0 ? stationWeapon : null;
             int var93;
             if ((it >= 0 ? stationWeapon : null) != null) {
-               $i$a$-takeIf-VehicleRenderPartSnapshot$Companion$capture$turretWeapon$1 = var10000.intValue();
-               int $i$a$-let-VehicleRenderPartSnapshot$Companion$capture$turretWeapon$2 = 0;
-               var93 = vehicle.getSelectedWeapon($i$a$-takeIf-VehicleRenderPartSnapshot$Companion$capture$turretWeapon$1);
+               $i$a$_takeIf_VehicleRenderPartSnapshot$Companion$capture$turretWeapon$1 = var10000.intValue();
+               int $i$a$_let_VehicleRenderPartSnapshot$Companion$capture$turretWeapon$2 = 0;
+               var93 = vehicle.getSelectedWeapon($i$a$_takeIf_VehicleRenderPartSnapshot$Companion$capture$turretWeapon$1);
             } else {
                var93 = -1;
             }
@@ -866,13 +866,13 @@ public final class VehicleRenderPartSnapshot {
             int stationSeat = vehicle.getPassengerWeaponStationControllerIndex();
             Integer var47 = stationSeat;
             int itx = var47.intValue();
-            int $i$a$-takeIf-VehicleRenderPartSnapshot$Companion$capture$stationWeapon$1 = 0;
+            int $i$a$_takeIf_VehicleRenderPartSnapshot$Companion$capture$stationWeapon$1 = 0;
             Integer var94 = itx >= 0 ? var47 : null;
             int var95;
             if ((itx >= 0 ? var47 : null) != null) {
-               $i$a$-takeIf-VehicleRenderPartSnapshot$Companion$capture$stationWeapon$1 = var94.intValue();
-               int $i$a$-let-VehicleRenderPartSnapshot$Companion$capture$stationWeapon$2 = 0;
-               var95 = vehicle.getSelectedWeapon($i$a$-takeIf-VehicleRenderPartSnapshot$Companion$capture$stationWeapon$1);
+               $i$a$_takeIf_VehicleRenderPartSnapshot$Companion$capture$stationWeapon$1 = var94.intValue();
+               int $i$a$_let_VehicleRenderPartSnapshot$Companion$capture$stationWeapon$2 = 0;
+               var95 = vehicle.getSelectedWeapon($i$a$_takeIf_VehicleRenderPartSnapshot$Companion$capture$stationWeapon$1);
             } else {
                var95 = -1;
             }
@@ -883,7 +883,7 @@ public final class VehicleRenderPartSnapshot {
             if (localStation && !vehicle.level().isClientSide && !vehicle.isWreck()) {
                VehicleAimSnapshot var50 = vehicle.getVehicleAimSnapshot(stationSeat, stationWeaponx);
                if (var50 != null) {
-                  int $i$a$-takeIf-VehicleRenderPartSnapshot$Companion$capture$serverStation$1 = 0;
+                  int $i$a$_takeIf_VehicleRenderPartSnapshot$Companion$capture$serverStation$1 = 0;
                   var96 = var50.getChannel() == VehicleAimChannel.PASSENGER_WEAPON ? var50 : null;
                } else {
                   var96 = null;
@@ -915,7 +915,7 @@ public final class VehicleRenderPartSnapshot {
                   VehicleAimChannel.TURRET, turretSeatx, turretWeapon, partialTick
                );
                if (resolvedStation != null) {
-                  int $i$a$-takeIf-VehicleRenderPartSnapshot$Companion$capture$resolvedTurret$1 = 0;
+                  int $i$a$_takeIf_VehicleRenderPartSnapshot$Companion$capture$resolvedTurret$1 = 0;
                   var97 = resolvedStation.getPresentationEpoch() == presentationEpoch ? resolvedStation : null;
                } else {
                   var97 = null;
@@ -931,7 +931,7 @@ public final class VehicleRenderPartSnapshot {
                   VehicleAimChannel.PASSENGER_WEAPON, stationSeat, stationWeaponx, partialTick
                );
                if (turretFrame != null) {
-                  int $i$a$-takeIf-VehicleRenderPartSnapshot$Companion$capture$resolvedStation$1 = 0;
+                  int $i$a$_takeIf_VehicleRenderPartSnapshot$Companion$capture$resolvedStation$1 = 0;
                   var98 = turretFrame.getPresentationEpoch() == presentationEpoch ? turretFrame : null;
                } else {
                   var98 = null;
@@ -985,7 +985,7 @@ public final class VehicleRenderPartSnapshot {
                VehicleRenderPartSnapshot.Companion.HeldTurretPose synchronizedTurretYaw;
                label537: {
                   synchronizedTurretYaw = var101;
-                  int $i$a$-takeIf-VehicleRenderPartSnapshot$Companion$capture$heldTurret$1 = 0;
+                  int $i$a$_takeIf_VehicleRenderPartSnapshot$Companion$capture$heldTurret$1 = 0;
                   if (synchronizedTurretYaw.getEpoch() == presentationEpoch
                      && synchronizedTurretYaw.getSeat() == turretSeatx
                      && synchronizedTurretYaw.getWeapon() == turretWeapon) {
@@ -1011,7 +1011,7 @@ public final class VehicleRenderPartSnapshot {
                VehicleRenderPartSnapshot.Companion.HeldStationPose synchronizedTurretPitch;
                label527: {
                   synchronizedTurretPitch = var104;
-                  int $i$a$-takeIf-VehicleRenderPartSnapshot$Companion$capture$heldStation$1 = 0;
+                  int $i$a$_takeIf_VehicleRenderPartSnapshot$Companion$capture$heldStation$1 = 0;
                   if (synchronizedTurretPitch.getEpoch() == presentationEpoch
                      && synchronizedTurretPitch.getSeat() == stationSeat
                      && synchronizedTurretPitch.getWeapon() == stationWeaponx) {
@@ -1048,7 +1048,7 @@ public final class VehicleRenderPartSnapshot {
                if (turretFrame != null) {
                   Float stationWorldYaw = turretFrame.getPresentedTurretYaw();
                   float p0 = stationWorldYaw.floatValue();
-                  int $i$a$-takeIf-VehicleRenderPartSnapshot$Companion$capture$turretWorldYaw$1 = 0;
+                  int $i$a$_takeIf_VehicleRenderPartSnapshot$Companion$capture$turretWorldYaw$1 = 0;
                   Float var107 = !Float.isInfinite(p0) && !Float.isNaN(p0) ? stationWorldYaw : null;
                   if (var107 != null) {
                      var109 = var107;
@@ -1062,7 +1062,7 @@ public final class VehicleRenderPartSnapshot {
                } else {
                   Float var68 = heldTurret.getYaw();
                   float p0 = var68.floatValue();
-                  int $i$a$-takeIf-VehicleRenderPartSnapshot$Companion$capture$turretWorldYaw$2 = 0;
+                  int $i$a$_takeIf_VehicleRenderPartSnapshot$Companion$capture$turretWorldYaw$2 = 0;
                   var108 = !Float.isInfinite(p0) && !Float.isNaN(p0) ? var68 : null;
                }
 
@@ -1078,7 +1078,7 @@ public final class VehicleRenderPartSnapshot {
                if (turretFrame != null) {
                   Float var66 = turretFrame.getPresentedTurretPitch();
                   float p0 = var66.floatValue();
-                  int $i$a$-takeIf-VehicleRenderPartSnapshot$Companion$capture$turretPitch$1 = 0;
+                  int $i$a$_takeIf_VehicleRenderPartSnapshot$Companion$capture$turretPitch$1 = 0;
                   Float var110 = !Float.isInfinite(p0) && !Float.isNaN(p0) ? var66 : null;
                   if (var110 != null) {
                      var112 = var110;
@@ -1092,7 +1092,7 @@ public final class VehicleRenderPartSnapshot {
                } else {
                   Float var72 = heldTurret.getPitch();
                   float p0 = var72.floatValue();
-                  int $i$a$-takeIf-VehicleRenderPartSnapshot$Companion$capture$turretPitch$2 = 0;
+                  int $i$a$_takeIf_VehicleRenderPartSnapshot$Companion$capture$turretPitch$2 = 0;
                   var111 = !Float.isInfinite(p0) && !Float.isNaN(p0) ? var72 : null;
                }
 
@@ -1124,7 +1124,7 @@ public final class VehicleRenderPartSnapshot {
                      if (var115 != null) {
                         Float var73 = var115;
                         float p0 = var73.floatValue();
-                        int $i$a$-takeIf-VehicleRenderPartSnapshot$Companion$capture$stationWorldYaw$1 = 0;
+                        int $i$a$_takeIf_VehicleRenderPartSnapshot$Companion$capture$stationWorldYaw$1 = 0;
                         Float var116 = !Float.isInfinite(p0) && !Float.isNaN(p0) ? var73 : null;
                         if (var116 != null) {
                            var114 = var116;
@@ -1139,7 +1139,7 @@ public final class VehicleRenderPartSnapshot {
                   } else {
                      Float var82 = heldStation.getYaw();
                      float p0 = var82.floatValue();
-                     int $i$a$-takeIf-VehicleRenderPartSnapshot$Companion$capture$stationWorldYaw$2 = 0;
+                     int $i$a$_takeIf_VehicleRenderPartSnapshot$Companion$capture$stationWorldYaw$2 = 0;
                      var117 = !Float.isInfinite(p0) && !Float.isNaN(p0) ? var82 : null;
                   }
 
@@ -1172,7 +1172,7 @@ public final class VehicleRenderPartSnapshot {
                      if (var121 != null) {
                         Float var78 = var121;
                         float p0 = var78.floatValue();
-                        int $i$a$-takeIf-VehicleRenderPartSnapshot$Companion$capture$stationPitch$1 = 0;
+                        int $i$a$_takeIf_VehicleRenderPartSnapshot$Companion$capture$stationPitch$1 = 0;
                         Float var122 = !Float.isInfinite(p0) && !Float.isNaN(p0) ? var78 : null;
                         if (var122 != null) {
                            var124 = var122;
@@ -1185,7 +1185,7 @@ public final class VehicleRenderPartSnapshot {
                   if (heldStation != null) {
                      Float var86 = heldStation.getPitch();
                      float p0 = var86.floatValue();
-                     int $i$a$-takeIf-VehicleRenderPartSnapshot$Companion$capture$stationPitch$2 = 0;
+                     int $i$a$_takeIf_VehicleRenderPartSnapshot$Companion$capture$stationPitch$2 = 0;
                      var123 = !Float.isInfinite(p0) && !Float.isNaN(p0) ? var86 : null;
                   } else {
                      var123 = null;
@@ -1195,7 +1195,7 @@ public final class VehicleRenderPartSnapshot {
                }
 
                float itxx = var124;
-               int $i$a$-let-VehicleRenderPartSnapshot$Companion$capture$stationPitch$3 = 0;
+               int $i$a$_let_VehicleRenderPartSnapshot$Companion$capture$stationPitch$3 = 0;
                var120 = Mth.clamp(-itxx, vehicle.getPassengerWeaponMinPitch(), vehicle.getPassengerWeaponMaxPitch());
             } else {
                var120 = Mth.clamp(-synchronizedStationPitch, vehicle.getPassengerWeaponMinPitch(), vehicle.getPassengerWeaponMaxPitch());
@@ -1206,7 +1206,7 @@ public final class VehicleRenderPartSnapshot {
             if (localStation) {
                var125 = stationWorldYaw;
             } else if (coherentStation) {
-               int $i$a$-let-VehicleRenderPartSnapshot$Companion$capture$stationYawRelativeToTurret$1 = 0;
+               int $i$a$_let_VehicleRenderPartSnapshot$Companion$capture$stationYawRelativeToTurret$1 = 0;
                var125 = Mth.wrapDegrees(stationWorldYaw - turretWorldYaw);
             } else {
                var125 = Mth.wrapDegrees(stationWorldYaw - turretWorldYaw);
@@ -1221,11 +1221,11 @@ public final class VehicleRenderPartSnapshot {
                      Float var80 = turretFrame != null ? turretFrame.getPresentedTurretPitch() : (heldTurret != null ? heldTurret.getPitch() : null);
                      if (var80 != null) {
                         float p0 = var80.floatValue();
-                        int $i$a$-takeIf-VehicleRenderPartSnapshot$Companion$capture$ags30PitchDegrees$1 = 0;
+                        int $i$a$_takeIf_VehicleRenderPartSnapshot$Companion$capture$ags30PitchDegrees$1 = 0;
                         Float var84 = !Float.isInfinite(p0) && !Float.isNaN(p0) ? var80 : null;
                         if (var84 != null) {
                            p0 = var84.floatValue();
-                           $i$a$-takeIf-VehicleRenderPartSnapshot$Companion$capture$ags30PitchDegrees$1 = 0;
+                           $i$a$_takeIf_VehicleRenderPartSnapshot$Companion$capture$ags30PitchDegrees$1 = 0;
                            var127 = Mth.clamp(-p0, vehicle.getTurretMinPitch(), vehicle.getTurretMaxPitch());
                            break label415;
                         }
@@ -1362,7 +1362,7 @@ public final class VehicleRenderPartSnapshot {
                   int var21 = var10002;
                   String var20 = "RENDERED";
                   NetworkTelemetry var19 = var10000;
-                  int $i$a$-takeIf-VehicleRenderPartSnapshot$Companion$recordRendererAimTrace$1 = 0;
+                  int $i$a$_takeIf_VehicleRenderPartSnapshot$Companion$recordRendererAimTrace$1 = 0;
                   boolean var29 = !Double.isInfinite(it) && !Double.isNaN(it);
                   var10000 = var19;
                   var10001 = var20;
@@ -1400,7 +1400,7 @@ public final class VehicleRenderPartSnapshot {
                   int var62 = var10002;
                   String var61 = var10001;
                   NetworkTelemetry var60 = var10000;
-                  int $i$a$-takeIf-VehicleRenderPartSnapshot$Companion$recordRendererAimTrace$2 = 0;
+                  int $i$a$_takeIf_VehicleRenderPartSnapshot$Companion$recordRendererAimTrace$2 = 0;
                   boolean var31 = !Double.isInfinite(var58) && !Double.isNaN(var58);
                   var10000 = var60;
                   var10001 = var61;

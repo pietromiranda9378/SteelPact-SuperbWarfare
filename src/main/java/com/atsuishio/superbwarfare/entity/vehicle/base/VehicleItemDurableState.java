@@ -47,13 +47,13 @@ public final class VehicleItemDurableState {
       Intrinsics.checkNotNullParameter(state, "state");
       CompoundTag var2 = new CompoundTag();
       CompoundTag durable = var2;
-      int $i$a$-also-VehicleItemDurableState$project$1 = 0;
+      int $i$a$_also_VehicleItemDurableState$project$1 = 0;
 
       for (String key : keys) {
          Tag var10000 = state.get(key);
          if (var10000 != null) {
             Tag it = var10000;
-            int $i$a$-let-VehicleItemDurableState$project$1$1 = 0;
+            int $i$a$_let_VehicleItemDurableState$project$1$1 = 0;
             durable.put(key, it.copy());
          }
       }
@@ -65,7 +65,7 @@ public final class VehicleItemDurableState {
    public final CompoundTag forRestore(@NotNull CompoundTag validatedState, boolean armsOnFirstBoarding) {
       Intrinsics.checkNotNullParameter(validatedState, "validatedState");
       CompoundTag var3 = this.project(validatedState);
-      int $i$a$-also-VehicleItemDurableState$forRestore$1 = 0;
+      int $i$a$_also_VehicleItemDurableState$forRestore$1 = 0;
       if (armsOnFirstBoarding && !var3.contains("InitialPassengerReloadProgressApplied")) {
          var3.putBoolean("InitialPassengerReloadProgressApplied", true);
       }

@@ -153,7 +153,7 @@ public final class FixedWingPilotIntentClient {
             FixedWingPilotIntentMessage var7 = stream.nextMessage(clientTick);
             if (var7 != null) {
                Object p0 = var7;
-               int $i$a$-let-FixedWingPilotIntentClient$tick$1 = 0;
+               int $i$a$_let_FixedWingPilotIntentClient$tick$1 = 0;
                MinecraftUtil.sendPacketToServer(p0);
             }
          }

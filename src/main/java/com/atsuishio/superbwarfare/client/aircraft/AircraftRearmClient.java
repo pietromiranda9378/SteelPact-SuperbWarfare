@@ -37,7 +37,7 @@ public final class AircraftRearmClient {
 
          Object $this$receive_u24lambda_u240;
          try {
-            int $i$a$-runCatching-AircraftRearmClient$receive$id$1 = 0;
+            int $i$a$_runCatching_AircraftRearmClient$receive$id$1 = 0;
             $this$receive_u24lambda_u240 = Result.constructor-impl(UUID.fromString(json.get("Vehicle").getAsString()));
          } catch (Throwable var9) {
             $this$receive_u24lambda_u240 = Result.constructor-impl(ResultKt.createFailure(var9));
@@ -49,7 +49,7 @@ public final class AircraftRearmClient {
             JsonElement var12 = json.get("EntityId");
             if (var12 != null) {
                JsonElement var10 = var12;
-               int $i$a$-takeIf-AircraftRearmClient$receive$entityId$1 = 0;
+               int $i$a$_takeIf_AircraftRearmClient$receive$entityId$1 = 0;
                JsonElement var13 = var10.isJsonPrimitive() && var10.getAsJsonPrimitive().isNumber() ? var10 : null;
                if (var13 != null) {
                   int entityId = var13.getAsInt();
@@ -108,7 +108,7 @@ public final class AircraftRearmClient {
             CharSequence nextY = AircraftArmamentKeys.REARM.getTranslatedKeyMessage().getString();
             Object var10000;
             if (StringsKt.isBlank(nextY)) {
-               int $i$a$-ifBlank-AircraftRearmClient$renderHud$keyLabel$1 = 0;
+               int $i$a$_ifBlank_AircraftRearmClient$renderHud$keyLabel$1 = 0;
                var10000 = "F";
             } else {
                var10000 = nextY;

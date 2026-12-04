@@ -65,12 +65,12 @@ public final class AircraftLoadoutZonePlanner {
             var10000 = null;
          } else {
             Vec3 it = (Vec3)$i$f$none.next();
-            int $i$a$-maxOfOrNull-AircraftLoadoutZonePlanner$zoneOf$maxAbsX$1 = 0;
+            int $i$a$_maxOfOrNull_AircraftLoadoutZonePlanner$zoneOf$maxAbsX$1 = 0;
             double itx = Math.abs(it.x);
 
             while ($i$f$none.hasNext()) {
                Vec3 itxx = (Vec3)$i$f$none.next();
-               int $i$a$-maxOfOrNull-AircraftLoadoutZonePlanner$zoneOf$maxAbsX$1x = 0;
+               int $i$a$_maxOfOrNull_AircraftLoadoutZonePlanner$zoneOf$maxAbsX$1x = 0;
                double var13 = Math.abs(itxx.x);
                itx = Math.max(itx, var13);
             }
@@ -104,7 +104,7 @@ public final class AircraftLoadoutZonePlanner {
 
                   Object element$iv = var21.next();
                   String it = (String)element$iv;
-                  int $i$a$-any-AircraftLoadoutZonePlanner$zoneOf$1 = 0;
+                  int $i$a$_any_AircraftLoadoutZonePlanner$zoneOf$1 = 0;
                   if (StringsKt.contains$default(text, it, false, 2, null)) {
                      var34 = true;
                      break;
@@ -131,7 +131,7 @@ public final class AircraftLoadoutZonePlanner {
 
                      Object element$iv = var22.next();
                      String it = (String)element$iv;
-                     int $i$a$-any-AircraftLoadoutZonePlanner$zoneOf$2 = 0;
+                     int $i$a$_any_AircraftLoadoutZonePlanner$zoneOf$2 = 0;
                      if (StringsKt.contains$default(text, it, false, 2, null)) {
                         var35 = true;
                         break;
@@ -159,7 +159,7 @@ public final class AircraftLoadoutZonePlanner {
 
                            Object element$iv = var23.next();
                            String it = (String)element$iv;
-                           int $i$a$-none-AircraftLoadoutZonePlanner$zoneOf$3 = 0;
+                           int $i$a$_none_AircraftLoadoutZonePlanner$zoneOf$3 = 0;
                            if (StringsKt.contains$default(text, it, false, 2, null)) {
                               var36 = false;
                               break;
@@ -190,7 +190,7 @@ public final class AircraftLoadoutZonePlanner {
 
       for (Object element$iv$iv : $this$filter$iv) {
          AircraftMountView it = (AircraftMountView)element$iv$iv;
-         int $i$a$-filter-AircraftLoadoutZonePlanner$mountsInZone$1 = 0;
+         int $i$a$_filter_AircraftLoadoutZonePlanner$mountsInZone$1 = 0;
          if (INSTANCE.zoneOf(it) == zone) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -210,7 +210,7 @@ public final class AircraftLoadoutZonePlanner {
       } else {
          for (Object element$iv : $this$any$iv) {
             AircraftMountView it = (AircraftMountView)element$iv;
-            int $i$a$-any-AircraftLoadoutZonePlanner$hasZone$1 = 0;
+            int $i$a$_any_AircraftLoadoutZonePlanner$hasZone$1 = 0;
             if (INSTANCE.zoneOf(it) == zone) {
                return true;
             }
@@ -267,7 +267,7 @@ public final class AircraftLoadoutZonePlanner {
                AircraftStoreView var10000 = state.getStores().get(storeId);
                if (var10000 != null) {
                   AircraftStoreView p0 = var10000;
-                  int $i$a$-let-AircraftLoadoutZonePlanner$allowedStoresInZone$1 = 0;
+                  int $i$a$_let_AircraftLoadoutZonePlanner$allowedStoresInZone$1 = 0;
                   result.add(p0);
                }
             }
@@ -298,7 +298,7 @@ public final class AircraftLoadoutZonePlanner {
 
          int copies = var10000;
          if (1 <= copies ? copies > max : true) {
-            int $i$a$-require-AircraftLoadoutZonePlanner$mountMunitionCount$1 = 0;
+            int $i$a$_require_AircraftLoadoutZonePlanner$mountMunitionCount$1 = 0;
             String var10 = "Copy count " + copies + " exceeds the limit of " + max + " on " + mount.getName();
             throw new IllegalArgumentException(var10.toString());
          } else {
@@ -364,12 +364,12 @@ public final class AircraftLoadoutZonePlanner {
             Map counts = MapsKt.plus(state.getCounts(), TuplesKt.to(mount.getId(), targetCount));
             String var8 = (String)CollectionsKt.firstOrNull(state.loadoutErrors(state.getSelections(), counts));
             if (var8 != null) {
-               int $i$a$-let-AircraftLoadoutZonePlanner$bayCountRefusalReason$1 = 0;
+               int $i$a$_let_AircraftLoadoutZonePlanner$bayCountRefusalReason$1 = 0;
                return var8;
             } else {
                var8 = (String)affordabilityError.invoke(state.getSelections(), counts);
                if (var8 != null) {
-                  int $i$a$-let-AircraftLoadoutZonePlanner$bayCountRefusalReason$2 = 0;
+                  int $i$a$_let_AircraftLoadoutZonePlanner$bayCountRefusalReason$2 = 0;
                   return var8;
                } else {
                   return null;
@@ -417,7 +417,7 @@ public final class AircraftLoadoutZonePlanner {
 
                Object element$iv = counts.next();
                AircraftMountView it = (AircraftMountView)element$iv;
-               int $i$a$-firstOrNull-AircraftLoadoutZonePlanner$planStationEdit$mirror$1 = 0;
+               int $i$a$_firstOrNull_AircraftLoadoutZonePlanner$planStationEdit$mirror$1 = 0;
                if (Intrinsics.areEqual(it.getId(), mount.getMirror()) && !it.getInternal()) {
                   var10000 = (AircraftMountView)element$iv;
                   break;
@@ -514,7 +514,7 @@ public final class AircraftLoadoutZonePlanner {
 
                Object element$iv = var19.next();
                AircraftMountView it = (AircraftMountView)element$iv;
-               int $i$a$-firstOrNull-AircraftLoadoutZonePlanner$planStationEdit$station$1 = 0;
+               int $i$a$_firstOrNull_AircraftLoadoutZonePlanner$planStationEdit$station$1 = 0;
                if (Intrinsics.areEqual(it.getId(), id)) {
                   var10000 = (AircraftMountView)element$iv;
                   break;
@@ -623,7 +623,7 @@ public final class AircraftLoadoutZonePlanner {
 
          for (Object item$iv$iv : $this$map$iv) {
             AircraftStoreView store = (AircraftStoreView)item$iv$iv;
-            int $i$a$-map-AircraftLoadoutZonePlanner$sliderOptions$2 = 0;
+            int $i$a$_map_AircraftLoadoutZonePlanner$sliderOptions$2 = 0;
             destination$iv$iv.add(INSTANCE.buildSliderOption(state, zone, zoneMounts, store, planChange));
          }
 
@@ -688,7 +688,7 @@ public final class AircraftLoadoutZonePlanner {
 
       for (Object item$iv : currentlyHolding) {
          AircraftMountView baseCounts = (AircraftMountView)item$iv;
-         int $i$a$-mapTo-AircraftLoadoutZonePlanner$buildSliderOption$zoneMountIds$1 = 0;
+         int $i$a$_mapTo_AircraftLoadoutZonePlanner$buildSliderOption$zoneMountIds$1 = 0;
          destination$iv.add(baseCounts.getId());
       }
 
@@ -700,7 +700,7 @@ public final class AircraftLoadoutZonePlanner {
 
       for (Object element$iv$iv : $this$filter$iv) {
          AircraftMountView it = (AircraftMountView)element$iv$iv;
-         int $i$a$-filter-AircraftLoadoutZonePlanner$buildSliderOption$currentlyHolding$1 = 0;
+         int $i$a$_filter_AircraftLoadoutZonePlanner$buildSliderOption$currentlyHolding$1 = 0;
          if (Intrinsics.areEqual(state.getSelections().get(it.getId()), store.getId())) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -712,7 +712,7 @@ public final class AircraftLoadoutZonePlanner {
 
       for (Object var71 : var60) {
          AircraftMountView var76 = (AircraftMountView)var71;
-         int $i$a$-sumOfInt-AircraftLoadoutZonePlanner$buildSliderOption$currentTotal$1 = 0;
+         int $i$a$_sumOfInt_AircraftLoadoutZonePlanner$buildSliderOption$currentTotal$1 = 0;
          int var52 = INSTANCE.mountMunitionCount(state, var76, store, state.getCounts().get(var76.getId()));
          var62 += var52;
       }
@@ -724,7 +724,7 @@ public final class AircraftLoadoutZonePlanner {
 
       for (Object item$iv : var63) {
          AircraftMountView var83 = (AircraftMountView)item$iv;
-         int $i$a$-mapTo-AircraftLoadoutZonePlanner$buildSliderOption$currentAffected$1 = 0;
+         int $i$a$_mapTo_AircraftLoadoutZonePlanner$buildSliderOption$currentAffected$1 = 0;
          destination$iv$iv.add(var83.getId());
       }
 
@@ -735,7 +735,7 @@ public final class AircraftLoadoutZonePlanner {
       int $i$f$filterTox = 0;
 
       for (Entry element$iv$ivx : $this$filter$ivx.entrySet()) {
-         int $i$a$-filter-AircraftLoadoutZonePlanner$buildSliderOption$protectedMounts$1 = 0;
+         int $i$a$_filter_AircraftLoadoutZonePlanner$buildSliderOption$protectedMounts$1 = 0;
          String id = (String)element$iv$ivx.getKey();
          String chosen = (String)element$iv$ivx.getValue();
          if (!zoneMountIds.contains(id) || !Intrinsics.areEqual(chosen, store.getId())) {
@@ -757,7 +757,7 @@ public final class AircraftLoadoutZonePlanner {
 
          for (Object item$iv$iv : var90) {
             AircraftMountView currentIdx = (AircraftMountView)item$iv$iv;
-            int $i$a$-map-AircraftLoadoutZonePlanner$buildSliderOption$cleared$1 = 0;
+            int $i$a$_map_AircraftLoadoutZonePlanner$buildSliderOption$cleared$1 = 0;
             destination$iv$ivxx.add(currentIdx.getId());
          }
 
@@ -787,7 +787,7 @@ public final class AircraftLoadoutZonePlanner {
 
       for (Object item$iv : var93) {
          AircraftMountView var106 = (AircraftMountView)item$iv;
-         int $i$a$-mapTo-AircraftLoadoutZonePlanner$buildSliderOption$units$1 = 0;
+         int $i$a$_mapTo_AircraftLoadoutZonePlanner$buildSliderOption$units$1 = 0;
          var96.add(var106.getId());
       }
 
@@ -816,7 +816,7 @@ public final class AircraftLoadoutZonePlanner {
 
                Object element$iv = copyLadder.next();
                AircraftMountView m = (AircraftMountView)element$iv;
-               int $i$a$-any-AircraftLoadoutZonePlanner$buildSliderOption$occupiedByOther$1 = 0;
+               int $i$a$_any_AircraftLoadoutZonePlanner$buildSliderOption$occupiedByOther$1 = 0;
                String chosen = (String)var95.get(m.getId());
                if (chosen != null && !Intrinsics.areEqual(chosen, store.getId()) && !isTurret) {
                   var162 = true;
@@ -845,7 +845,7 @@ public final class AircraftLoadoutZonePlanner {
 
                   Object element$iv = var128.next();
                   AircraftMountView it = (AircraftMountView)element$iv;
-                  int $i$a$-all-AircraftLoadoutZonePlanner$buildSliderOption$quantitySelectable$1 = 0;
+                  int $i$a$_all_AircraftLoadoutZonePlanner$buildSliderOption$quantitySelectable$1 = 0;
                   if (!it.getQuantitySelectable()) {
                      var163 = false;
                      break;
@@ -860,12 +860,12 @@ public final class AircraftLoadoutZonePlanner {
                var164 = null;
             } else {
                AircraftMountView it = (AircraftMountView)var133.next();
-               int $i$a$-minOfOrNull-AircraftLoadoutZonePlanner$buildSliderOption$maxCopies$1 = 0;
+               int $i$a$_minOfOrNull_AircraftLoadoutZonePlanner$buildSliderOption$maxCopies$1 = 0;
                Comparable var139 = state.maxCopies(it, store);
 
                while (var133.hasNext()) {
                   AircraftMountView itx = (AircraftMountView)var133.next();
-                  int $i$a$-minOfOrNull-AircraftLoadoutZonePlanner$buildSliderOption$maxCopies$1x = 0;
+                  int $i$a$_minOfOrNull_AircraftLoadoutZonePlanner$buildSliderOption$maxCopies$1x = 0;
                   Comparable var145 = state.maxCopies(itx, store);
                   if (var139.compareTo(var145) > 0) {
                      var139 = var145;
@@ -915,7 +915,7 @@ public final class AircraftLoadoutZonePlanner {
 
                      for (Object $i$f$mapToxx : affected) {
                         AircraftMountView destination$iv$ivxx = (AircraftMountView)$i$f$mapToxx;
-                        int $i$a$-sumOfInt-AircraftLoadoutZonePlanner$buildSliderOption$total$1 = 0;
+                        int $i$a$_sumOfInt_AircraftLoadoutZonePlanner$buildSliderOption$total$1 = 0;
                         int var160 = Intrinsics.areEqual(unitLastValidChoices.get(destination$iv$ivxx.getId()), store.getId())
                            ? INSTANCE.mountMunitionCount(state, destination$iv$ivxx, store, (Integer)unitLastValidCounts.get(destination$iv$ivxx.getId()))
                            : 0;
@@ -929,7 +929,7 @@ public final class AircraftLoadoutZonePlanner {
 
                      for (Object element$iv$ivxx : $this$filter$ivxx) {
                         AircraftMountView it = (AircraftMountView)element$iv$ivxx;
-                        int $i$a$-filter-AircraftLoadoutZonePlanner$buildSliderOption$affected$1 = 0;
+                        int $i$a$_filter_AircraftLoadoutZonePlanner$buildSliderOption$affected$1 = 0;
                         if (Intrinsics.areEqual(unitLastValidChoices.get(it.getId()), store.getId())) {
                            destination$iv$ivxx.add(element$iv$ivxx);
                         }
@@ -941,7 +941,7 @@ public final class AircraftLoadoutZonePlanner {
 
                      for (Object item$iv : var150) {
                         AircraftMountView var158 = (AircraftMountView)item$iv;
-                        int $i$a$-mapTo-AircraftLoadoutZonePlanner$buildSliderOption$affected$2 = 0;
+                        int $i$a$_mapTo_AircraftLoadoutZonePlanner$buildSliderOption$affected$2 = 0;
                         destination$ivx.add(var158.getId());
                      }
 
@@ -992,7 +992,7 @@ public final class AircraftLoadoutZonePlanner {
 
          Object item$iv = var127.next();
          AircraftLoadoutZonePlanner.SliderStep it = (AircraftLoadoutZonePlanner.SliderStep)item$iv;
-         int $i$a$-indexOfFirst-AircraftLoadoutZonePlanner$buildSliderOption$currentIdx$1 = 0;
+         int $i$a$_indexOfFirst_AircraftLoadoutZonePlanner$buildSliderOption$currentIdx$1 = 0;
          if (it.getTotal() == currentTotal) {
             var169 = index$iv;
             break;
@@ -1093,7 +1093,7 @@ public final class AircraftLoadoutZonePlanner {
 
       for (Object item$iv : clearable) {
          AircraftMountView $i$f$mapNotNull = (AircraftMountView)item$iv;
-         int $i$a$-mapTo-AircraftLoadoutZonePlanner$planClearZone$zoneIds$1 = 0;
+         int $i$a$_mapTo_AircraftLoadoutZonePlanner$planClearZone$zoneIds$1 = 0;
          destination$iv.add($i$f$mapNotNull.getId());
       }
 
@@ -1105,7 +1105,7 @@ public final class AircraftLoadoutZonePlanner {
 
       for (Object element$iv$iv : $this$filter$iv) {
          AircraftMountView mount = (AircraftMountView)element$iv$iv;
-         int $i$a$-filter-AircraftLoadoutZonePlanner$planClearZone$clearable$1 = 0;
+         int $i$a$_filter_AircraftLoadoutZonePlanner$planClearZone$clearable$1 = 0;
          String var10000 = state.getSelections().get(mount.getId());
          boolean var61;
          if (var10000 == null) {
@@ -1148,7 +1148,7 @@ public final class AircraftLoadoutZonePlanner {
             Map var44 = ((AircraftLoadoutZonePlanner.CountsResult.Ok)norm).getCounts();
             String var47 = (String)CollectionsKt.firstOrNull(state.loadoutErrors(var41, var44));
             if (var47 != null) {
-               int $i$a$-let-AircraftLoadoutZonePlanner$planClearZone$2 = 0;
+               int $i$a$_let_AircraftLoadoutZonePlanner$planClearZone$2 = 0;
                return new AircraftLoadoutZonePlanner.ClearZoneResult.Refused(var47);
             } else {
                Iterable $this$mapNotNull$iv = state.getDefinition().getMounts();
@@ -1158,9 +1158,9 @@ public final class AircraftLoadoutZonePlanner {
                int $i$f$forEach = 0;
 
                for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-                  int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+                  int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                   AircraftMountView mountxx = (AircraftMountView)element$iv$iv$iv;
-                  int $i$a$-mapNotNull-AircraftLoadoutZonePlanner$planClearZone$outsideChanges$1 = 0;
+                  int $i$a$_mapNotNull_AircraftLoadoutZonePlanner$planClearZone$outsideChanges$1 = 0;
                   AircraftLoadoutZonePlanner.OutsideChange var63;
                   if (zoneIds.contains(mountxx.getId())) {
                      var63 = null;
@@ -1174,7 +1174,7 @@ public final class AircraftLoadoutZonePlanner {
                         AircraftStoreView var10001;
                         if (before != null) {
                            Map var26 = state.getStores();
-                           int $i$a$-let-AircraftLoadoutZonePlanner$planClearZone$outsideChanges$1$1 = 0;
+                           int $i$a$_let_AircraftLoadoutZonePlanner$planClearZone$outsideChanges$1$1 = 0;
                            var10001 = (AircraftStoreView)var26.get(before);
                            var64 = mountxx;
                         } else {
@@ -1186,7 +1186,7 @@ public final class AircraftLoadoutZonePlanner {
                            Map var59 = state.getStores();
                            AircraftStoreView var30 = var10001;
                            AircraftMountView var28 = var64;
-                           int $i$a$-let-AircraftLoadoutZonePlanner$planClearZone$outsideChanges$1$2 = 0;
+                           int $i$a$_let_AircraftLoadoutZonePlanner$planClearZone$outsideChanges$1$2 = 0;
                            AircraftStoreView var31 = (AircraftStoreView)var59.get(after);
                            var64 = var28;
                            var10001 = var30;
@@ -1204,7 +1204,7 @@ public final class AircraftLoadoutZonePlanner {
 
                   if (var63 != null) {
                      Object it$iv$iv = var63;
-                     int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+                     int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                      destination$iv$ivx.add(it$iv$iv);
                   }
                }
@@ -1269,7 +1269,7 @@ public final class AircraftLoadoutZonePlanner {
 
             Object element$iv = it.next();
             AircraftMountView itx = (AircraftMountView)element$iv;
-            int $i$a$-firstOrNull-AircraftLoadoutZonePlanner$invokePlanChange$stationName$1 = 0;
+            int $i$a$_firstOrNull_AircraftLoadoutZonePlanner$invokePlanChange$stationName$1 = 0;
             if (Intrinsics.areEqual(itx.getId(), mountId)) {
                var22 = (AircraftMountView)element$iv;
                break;
@@ -1293,7 +1293,7 @@ public final class AircraftLoadoutZonePlanner {
             String var25 = var16.getMessage();
             if (var25 != null) {
                String var19 = var25;
-               int $i$a$-takeIf-AircraftLoadoutZonePlanner$invokePlanChange$1 = 0;
+               int $i$a$_takeIf_AircraftLoadoutZonePlanner$invokePlanChange$1 = 0;
                var26 = !StringsKt.isBlank(var19) ? var19 : null;
                if (var26 != null) {
                   break label50;
@@ -1341,7 +1341,7 @@ public final class AircraftLoadoutZonePlanner {
 
       for (Object element$iv$iv : $this$associateBy$iv) {
          AircraftMountView avgAbsX = (AircraftMountView)element$iv$iv;
-         int $i$a$-associateBy-AircraftLoadoutZonePlanner$buildLoadUnits$byId$1 = 0;
+         int $i$a$_associateBy_AircraftLoadoutZonePlanner$buildLoadUnits$byId$1 = 0;
          destination$iv$iv.put(avgAbsX.getId(), element$iv$iv);
       }
 
@@ -1359,7 +1359,7 @@ public final class AircraftLoadoutZonePlanner {
                   var10000 = null;
                } else {
                   AircraftMountView var37 = var10000;
-                  int $i$a$-takeIf-AircraftLoadoutZonePlanner$buildLoadUnits$mirror$1 = 0;
+                  int $i$a$_takeIf_AircraftLoadoutZonePlanner$buildLoadUnits$mirror$1 = 0;
                   var10000 = !visited.contains(var37.getId())
                         && Intrinsics.areEqual(var37.getMirror(), mount.getId())
                         && var37.getAllowed().contains(store.getId())
@@ -1399,7 +1399,7 @@ public final class AircraftLoadoutZonePlanner {
 
                   Object element$iv = avgZ.next();
                   AircraftMountView it = (AircraftMountView)element$iv;
-                  int $i$a$-any-AircraftLoadoutZonePlanner$buildLoadUnits$wasLoaded$1 = 0;
+                  int $i$a$_any_AircraftLoadoutZonePlanner$buildLoadUnits$wasLoaded$1 = 0;
                   if (loadedIds.contains(it.getId())) {
                      var80 = true;
                      break;
@@ -1415,7 +1415,7 @@ public final class AircraftLoadoutZonePlanner {
 
             for (Object element$iv$iv : $this$flatMap$iv) {
                AircraftMountView it = (AircraftMountView)element$iv$iv;
-               int $i$a$-flatMap-AircraftLoadoutZonePlanner$buildLoadUnits$avgAbsX$1 = 0;
+               int $i$a$_flatMap_AircraftLoadoutZonePlanner$buildLoadUnits$avgAbsX$1 = 0;
                Iterable list$iv$iv = it.getPositions();
                CollectionsKt.addAll(destination$iv$ivx, list$iv$iv);
             }
@@ -1427,7 +1427,7 @@ public final class AircraftLoadoutZonePlanner {
 
             for (Object item$iv$iv : $this$flatMap$iv) {
                Vec3 var69 = (Vec3)item$iv$iv;
-               int $i$a$-map-AircraftLoadoutZonePlanner$buildLoadUnits$avgAbsX$2 = 0;
+               int $i$a$_map_AircraftLoadoutZonePlanner$buildLoadUnits$avgAbsX$2 = 0;
                destination$iv$ivx.add(Math.abs(var69.x));
             }
 
@@ -1439,7 +1439,7 @@ public final class AircraftLoadoutZonePlanner {
 
             for (Object element$iv$iv : $this$flatMap$ivx) {
                AircraftMountView it = (AircraftMountView)element$iv$iv;
-               int $i$a$-flatMap-AircraftLoadoutZonePlanner$buildLoadUnits$avgZ$1 = 0;
+               int $i$a$_flatMap_AircraftLoadoutZonePlanner$buildLoadUnits$avgZ$1 = 0;
                Iterable list$iv$iv = it.getPositions();
                CollectionsKt.addAll(destination$iv$ivxx, list$iv$iv);
             }
@@ -1451,7 +1451,7 @@ public final class AircraftLoadoutZonePlanner {
 
             for (Object item$iv$iv : $this$flatMap$ivx) {
                Vec3 var76 = (Vec3)item$iv$iv;
-               int $i$a$-map-AircraftLoadoutZonePlanner$buildLoadUnits$avgZ$2 = 0;
+               int $i$a$_map_AircraftLoadoutZonePlanner$buildLoadUnits$avgZ$2 = 0;
                destination$iv$ivxx.add(var76.z);
             }
 
@@ -1461,7 +1461,7 @@ public final class AircraftLoadoutZonePlanner {
       }
 
       Comparator base = new AircraftLoadoutZonePlanner$buildLoadUnits$$inlined$compareByDescending$1();
-      int $i$a$-let-AircraftLoadoutZonePlanner$buildLoadUnits$comparator$2 = 0;
+      int $i$a$_let_AircraftLoadoutZonePlanner$buildLoadUnits$comparator$2 = 0;
       Comparator var81;
       if (zone == AircraftLoadoutZonePlanner.LoadoutZone.BOMB_BAY) {
          Comparator var40 = new AircraftLoadoutZonePlanner$buildLoadUnits$lambda$52$$inlined$thenByDescending$1(base);
@@ -1506,7 +1506,7 @@ public final class AircraftLoadoutZonePlanner {
 
       String var11 = this.protectedConflictReason(state, protected, choices);
       if (var11 != null) {
-         int $i$a$-let-AircraftLoadoutZonePlanner$clearMountsIfSafe$1 = 0;
+         int $i$a$_let_AircraftLoadoutZonePlanner$clearMountsIfSafe$1 = 0;
          return new AircraftLoadoutZonePlanner.PlanOutcome.Refused(var11);
       } else {
          AircraftLoadoutZonePlanner.CountsResult norm = this.normalizeCounts(state, choices, state.getCounts());
@@ -1514,7 +1514,7 @@ public final class AircraftLoadoutZonePlanner {
             Map var12 = ((AircraftLoadoutZonePlanner.CountsResult.Ok)norm).getCounts();
             String var14 = (String)CollectionsKt.firstOrNull(state.loadoutErrors(choices, var12));
             if (var14 != null) {
-               int $i$a$-let-AircraftLoadoutZonePlanner$clearMountsIfSafe$2 = 0;
+               int $i$a$_let_AircraftLoadoutZonePlanner$clearMountsIfSafe$2 = 0;
                return new AircraftLoadoutZonePlanner.PlanOutcome.Refused(var14);
             } else {
                return new AircraftLoadoutZonePlanner.PlanOutcome.Planned(choices, var12);
@@ -1563,7 +1563,7 @@ public final class AircraftLoadoutZonePlanner {
          if (it.hasNext()) {
             Object element$iv = it.next();
             AircraftMountView itx = (AircraftMountView)element$iv;
-            int $i$a$-firstOrNull-AircraftLoadoutZonePlanner$applyUnitStep$1 = 0;
+            int $i$a$_firstOrNull_AircraftLoadoutZonePlanner$applyUnitStep$1 = 0;
             if (Intrinsics.areEqual(choices.get(itx.getId()), store.getId())) {
                continue;
             }
@@ -1578,13 +1578,13 @@ public final class AircraftLoadoutZonePlanner {
 
       AircraftMountView var27 = (AircraftMountView)var10000;
       if (var27 != null) {
-         int $i$a$-let-AircraftLoadoutZonePlanner$applyUnitStep$2 = 0;
+         int $i$a$_let_AircraftLoadoutZonePlanner$applyUnitStep$2 = 0;
          return new AircraftLoadoutZonePlanner.PlanOutcome.Refused("Loadout rules prevent keeping " + store.getName() + " on " + var27.getName());
       } else {
          if (!isTurret) {
             String var28 = this.protectedConflictReason(state, protected, (Map<String, String>)choices);
             if (var28 != null) {
-               int $i$a$-let-AircraftLoadoutZonePlanner$applyUnitStep$3 = 0;
+               int $i$a$_let_AircraftLoadoutZonePlanner$applyUnitStep$3 = 0;
                return new AircraftLoadoutZonePlanner.PlanOutcome.Refused(var28);
             }
          }
@@ -1606,7 +1606,7 @@ public final class AircraftLoadoutZonePlanner {
 
                Object element$iv = kept.next();
                AircraftMountView itx = (AircraftMountView)element$iv;
-               int $i$a$-firstOrNull-AircraftLoadoutZonePlanner$applyUnitStep$station$1 = 0;
+               int $i$a$_firstOrNull_AircraftLoadoutZonePlanner$applyUnitStep$station$1 = 0;
                if (Intrinsics.areEqual(itx.getId(), id)) {
                   var10000 = element$iv;
                   break;
@@ -1646,7 +1646,7 @@ public final class AircraftLoadoutZonePlanner {
 
                   Object element$iv = var48.next();
                   AircraftMountView itx = (AircraftMountView)element$iv;
-                  int $i$a$-any-AircraftLoadoutZonePlanner$applyUnitStep$count$1 = 0;
+                  int $i$a$_any_AircraftLoadoutZonePlanner$applyUnitStep$count$1 = 0;
                   if (Intrinsics.areEqual(itx.getId(), id)) {
                      var53 = true;
                      break;
@@ -1692,7 +1692,7 @@ public final class AircraftLoadoutZonePlanner {
 
          String var32 = (String)CollectionsKt.firstOrNull(state.loadoutErrors((Map<String, String>)choices, nextCounts));
          if (var32 != null) {
-            int $i$a$-let-AircraftLoadoutZonePlanner$applyUnitStep$4 = 0;
+            int $i$a$_let_AircraftLoadoutZonePlanner$applyUnitStep$4 = 0;
             return new AircraftLoadoutZonePlanner.PlanOutcome.Refused(var32);
          } else {
             return new AircraftLoadoutZonePlanner.PlanOutcome.Planned((Map<String, String>)choices, nextCounts);
@@ -1714,7 +1714,7 @@ public final class AircraftLoadoutZonePlanner {
                if (var12.hasNext()) {
                   Object element$iv = var12.next();
                   AircraftMountView it = (AircraftMountView)element$iv;
-                  int $i$a$-firstOrNull-AircraftLoadoutZonePlanner$protectedConflictReason$stationName$1 = 0;
+                  int $i$a$_firstOrNull_AircraftLoadoutZonePlanner$protectedConflictReason$stationName$1 = 0;
                   if (!Intrinsics.areEqual(it.getId(), id)) {
                      continue;
                   }
@@ -1782,7 +1782,7 @@ public final class AircraftLoadoutZonePlanner {
 
             Object element$iv = var13.next();
             AircraftMountView it = (AircraftMountView)element$iv;
-            int $i$a$-firstOrNull-AircraftLoadoutZonePlanner$normalizeCounts$station$1 = 0;
+            int $i$a$_firstOrNull_AircraftLoadoutZonePlanner$normalizeCounts$station$1 = 0;
             if (Intrinsics.areEqual(it.getId(), id)) {
                var10000 = (Integer)element$iv;
                break;

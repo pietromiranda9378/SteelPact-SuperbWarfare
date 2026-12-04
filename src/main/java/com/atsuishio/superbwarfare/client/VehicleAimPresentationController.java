@@ -66,7 +66,7 @@ public final class VehicleAimPresentationController {
                         Object value$iv = $this$getOrPut$iv.get(vehicle);
                         Object var10000;
                         if (value$iv == null) {
-                           int $i$a$-getOrPut-VehicleAimPresentationController$tick$channelStates$1 = 0;
+                           int $i$a$_getOrPut_VehicleAimPresentationController$tick$channelStates$1 = 0;
                            Object answer$iv = new EnumMap<>(VehicleAimChannel.class);
                            $this$getOrPut$iv.put(vehicle, answer$iv);
                            var10000 = (VehicleAimPresentationController)answer$iv;
@@ -158,7 +158,7 @@ public final class VehicleAimPresentationController {
 
                Object element$iv = var8.next();
                VehicleAimPresentationController.State it = (VehicleAimPresentationController.State)element$iv;
-               int $i$a$-firstOrNull-VehicleAimPresentationController$localLock$1 = 0;
+               int $i$a$_firstOrNull_VehicleAimPresentationController$localLock$1 = 0;
                if (it.getContext().getSeatIndex() == seatIndex && it.getContext().getSelectedWeaponIndex() == selectedWeaponIndex) {
                   var10000 = element$iv;
                   break;
@@ -205,15 +205,15 @@ public final class VehicleAimPresentationController {
          Player var10000 = controller instanceof Player ? (Player)controller : null;
          if ((controller instanceof Player ? (Player)controller : null) != null) {
             Player pitchDelta = var10000;
-            int $i$a$-takeIf-VehicleAimPresentationController$predict$desired$1 = 0;
+            int $i$a$_takeIf_VehicleAimPresentationController$predict$desired$1 = 0;
             Player var32 = groundTurret ? pitchDelta : null;
             if ((groundTurret ? pitchDelta : null) != null) {
                Player player = var32;
-               int $i$a$-let-VehicleAimPresentationController$predict$desired$2 = 0;
+               int $i$a$_let_VehicleAimPresentationController$predict$desired$2 = 0;
                VehicleGunnerSightClient.Sight var33 = VehicleGunnerSightClient.INSTANCE.tickSight(vehicle, player);
                if (var33 != null) {
                   VehicleGunnerSightClient.Sight sight = var33;
-                  int $i$a$-let-VehicleAimPresentationController$predict$desired$2$1 = 0;
+                  int $i$a$_let_VehicleAimPresentationController$predict$desired$2$1 = 0;
                   var34 = VehicleGunnerSightClient.INSTANCE.desiredBore(vehicle, player, vehicle.getShootPos((Entity)player, 1.0F), sight);
                } else {
                   var34 = null;

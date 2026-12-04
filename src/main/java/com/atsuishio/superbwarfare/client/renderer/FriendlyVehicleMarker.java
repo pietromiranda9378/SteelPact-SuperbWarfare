@@ -58,14 +58,14 @@ public final class FriendlyVehicleMarker {
             int $i$f$forEach = 0;
 
             for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-               int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+               int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                String it = (String)element$iv$iv$iv;
-               int $i$a$-mapNotNull-FriendlyVehicleMarker$receive$1 = 0;
+               int $i$a$_mapNotNull_FriendlyVehicleMarker$receive$1 = 0;
                FriendlyVehicleMarker var17 = INSTANCE;
 
                Object $this$receive_u24lambda_u241_u24lambda_u240;
                try {
-                  int $i$a$-runCatching-FriendlyVehicleMarker$receive$1$1 = 0;
+                  int $i$a$_runCatching_FriendlyVehicleMarker$receive$1$1 = 0;
                   $this$receive_u24lambda_u241_u24lambda_u240 = Result.constructor-impl(UUID.fromString(it));
                } catch (Throwable var22) {
                   $this$receive_u24lambda_u241_u24lambda_u240 = Result.constructor-impl(ResultKt.createFailure(var22));
@@ -74,7 +74,7 @@ public final class FriendlyVehicleMarker {
                UUID var23 = (UUID)(Result.isFailure-impl($this$receive_u24lambda_u241_u24lambda_u240) ? null : $this$receive_u24lambda_u241_u24lambda_u240);
                if (var23 != null) {
                   Object it$iv$iv = var23;
-                  int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+                  int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                   destination$iv$iv.add(it$iv$iv);
                }
             }

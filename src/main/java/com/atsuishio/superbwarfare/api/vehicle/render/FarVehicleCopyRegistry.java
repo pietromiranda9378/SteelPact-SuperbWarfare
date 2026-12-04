@@ -40,7 +40,7 @@ public final class FarVehicleCopyRegistry<K, V> {
    public final synchronized void register(@NotNull K key) {
       Intrinsics.checkNotNullParameter(key, "key");
       if (!this.entries.containsKey(key) && this.entries.size() >= this.capacity) {
-         int $i$a$-check-FarVehicleCopyRegistry$register$1 = 0;
+         int $i$a$_check_FarVehicleCopyRegistry$register$1 = 0;
          String var3 = "Far vehicle copy capacity exceeded";
          throw new IllegalStateException(var3.toString());
       } else {
@@ -52,7 +52,7 @@ public final class FarVehicleCopyRegistry<K, V> {
       Intrinsics.checkNotNullParameter(key, "key");
       Intrinsics.checkNotNullParameter(value, "value");
       if (!this.entries.containsKey(key)) {
-         int $i$a$-check-FarVehicleCopyRegistry$update$1 = 0;
+         int $i$a$_check_FarVehicleCopyRegistry$update$1 = 0;
          String var4 = "Unregistered far vehicle copy";
          throw new IllegalStateException(var4.toString());
       } else {

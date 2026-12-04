@@ -61,7 +61,7 @@ public final class FixedWingJoystickRing {
       coverage = var6;
       var0 = new float[194];
       float[] points = var0;
-      int $i$a$-also-FixedWingJoystickRing$circle$1 = 0;
+      int $i$a$_also_FixedWingJoystickRing$circle$1 = 0;
 
       for (int i = 0; i < 96; i++) {
          double angle = i * 0.06544984694978735;

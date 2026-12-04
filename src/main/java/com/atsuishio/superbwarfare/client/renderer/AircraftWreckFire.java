@@ -173,7 +173,7 @@ public final class AircraftWreckFire {
                      }
 
                      int bits = ((IntIterator)var52).nextInt();
-                     int $i$a$-maxOf-AircraftWreckFire$tick$surfaceY$1 = 0;
+                     int $i$a$_maxOf_AircraftWreckFire$tick$surfaceY$1 = 0;
                      double travel = transform.transformPosition(
                            new Vector3d(
                               (bits & 1) == 0 ? section.getMinimum().x : section.getMaximum().x,
@@ -185,7 +185,7 @@ public final class AircraftWreckFire {
 
                      while (var52.hasNext()) {
                         int bitsx = ((IntIterator)var52).nextInt();
-                        int $i$a$-maxOf-AircraftWreckFire$tick$surfaceY$1x = 0;
+                        int $i$a$_maxOf_AircraftWreckFire$tick$surfaceY$1x = 0;
                         double var29 = transform.transformPosition(
                               new Vector3d(
                                  (bitsx & 1) == 0 ? section.getMinimum().x : section.getMaximum().x,
@@ -250,7 +250,7 @@ public final class AircraftWreckFire {
                         Vec3 var60 = (Vec3)CollectionsKt.getOrNull(value.getPrevious(), indexx);
                         if (var60 != null) {
                            Vec3 pointxx = var60;
-                           int $i$a$-takeIf-AircraftWreckFire$tick$previous$1 = 0;
+                           int $i$a$_takeIf_AircraftWreckFire$tick$previous$1 = 0;
                            var61 = pointxx.distanceToSqr(pointx) < 256.0 ? pointxx : null;
                            if (var61 != null) {
                               break label197;
@@ -263,7 +263,7 @@ public final class AircraftWreckFire {
                      Vec3 previous = var61;
 
                      for (int indexx = 0; indexx < segments; indexx++) {
-                        int $i$a$-repeat-AircraftWreckFire$tick$2 = 0;
+                        int $i$a$_repeat_AircraftWreckFire$tick$2 = 0;
                         if (budget > 0) {
                            AircraftCombatParticles var62 = AircraftCombatParticles.INSTANCE;
                            Vec3 var10001 = previous.lerp(pointx, (double)(indexx + 1) / segments);
@@ -330,7 +330,7 @@ public final class AircraftWreckFire {
 
       while (initial$iv.hasNext()) {
          int item$iv$iv = ((IntIterator)initial$iv).nextInt();
-         int $i$a$-map-AircraftWreckFire$belly$corners$1 = 0;
+         int $i$a$_map_AircraftWreckFire$belly$corners$1 = 0;
          Vector3d point = transform.transformPosition(
             new Vector3d(
                (item$iv$iv & 1) == 0 ? minimum.x : maximum.x, (item$iv$iv & 2) == 0 ? minimum.y : maximum.y, (item$iv$iv & 4) == 0 ? minimum.z : maximum.z
@@ -345,12 +345,12 @@ public final class AircraftWreckFire {
          throw new NoSuchElementException();
       } else {
          Vec3 it = (Vec3)var24.next();
-         int $i$a$-minOf-AircraftWreckFire$belly$low$1 = 0;
+         int $i$a$_minOf_AircraftWreckFire$belly$low$1 = 0;
          double var32 = it.y;
 
          while (var24.hasNext()) {
             Vec3 itx = (Vec3)var24.next();
-            int $i$a$-minOf-AircraftWreckFire$belly$low$1x = 0;
+            int $i$a$_minOf_AircraftWreckFire$belly$low$1x = 0;
             double point = itx.y;
             var32 = Math.min(var32, point);
          }
@@ -363,7 +363,7 @@ public final class AircraftWreckFire {
 
          for (Object element$iv$iv : $this$filter$iv) {
             Vec3 itx = (Vec3)element$iv$iv;
-            int $i$a$-filter-AircraftWreckFire$belly$touching$1 = 0;
+            int $i$a$_filter_AircraftWreckFire$belly$touching$1 = 0;
             if (itx.y <= low + 0.2) {
                destination$iv$ivx.add(element$iv$iv);
             }
@@ -377,7 +377,7 @@ public final class AircraftWreckFire {
 
          for (Object element$iv : var29) {
             Vec3 var46 = (Vec3)element$iv;
-            int $i$a$-fold-AircraftWreckFire$belly$center$1 = 0;
+            int $i$a$_fold_AircraftWreckFire$belly$center$1 = 0;
             accumulator$iv = accumulator$iv.add(var46);
          }
 
@@ -387,12 +387,12 @@ public final class AircraftWreckFire {
             throw new NoSuchElementException();
          } else {
             Vec3 itx = (Vec3)var36.next();
-            int $i$a$-maxOf-AircraftWreckFire$belly$spread$1 = 0;
+            int $i$a$_maxOf_AircraftWreckFire$belly$spread$1 = 0;
             double var47 = Math.hypot(itx.x - center.x, itx.z - center.z);
 
             while (var36.hasNext()) {
                Vec3 itxx = (Vec3)var36.next();
-               int $i$a$-maxOf-AircraftWreckFire$belly$spread$1x = 0;
+               int $i$a$_maxOf_AircraftWreckFire$belly$spread$1x = 0;
                double var20 = Math.hypot(itxx.x - center.x, itxx.z - center.z);
                var47 = Math.max(var47, var20);
             }
@@ -421,13 +421,13 @@ public final class AircraftWreckFire {
          int $i$f$forEach = 0;
 
          for (Object element$iv$iv$iv : $this$orEmpty$iv) {
-            int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+            int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
             DefaultVehicleResource.AfterburnerResource.Outlet it = (DefaultVehicleResource.AfterburnerResource.Outlet)element$iv$iv$iv;
-            int $i$a$-mapNotNull-AircraftWreckFire$engines$locals$1 = 0;
+            int $i$a$_mapNotNull_AircraftWreckFire$engines$locals$1 = 0;
             Vec3 var46 = INSTANCE.vector(it.position, false);
             if (var46 != null) {
                Object it$iv$iv = var46;
-               int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+               int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                destination$iv$iv.add(it$iv$iv);
             }
          }
@@ -443,7 +443,7 @@ public final class AircraftWreckFire {
             DefaultVehicleResource.EngineExhaustResource var48 = resource.getEngineExhaust();
             if (var48 != null) {
                DefaultVehicleResource.EngineExhaustResource $i$f$map = var48;
-               int $i$a$-takeIf-AircraftWreckFire$engines$1 = 0;
+               int $i$a$_takeIf_AircraftWreckFire$engines$1 = 0;
                DefaultVehicleResource.EngineExhaustResource var49 = Intrinsics.areEqual($i$f$map.getParent(), "HULL") ? $i$f$map : null;
                if (var49 != null) {
                   var50 = var49.getOrigins();
@@ -468,13 +468,13 @@ public final class AircraftWreckFire {
          int $i$f$forEach = 0;
 
          for (Object element$iv$iv$ivx : $this$orEmpty$iv) {
-            int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+            int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
             DefaultVehicleResource.EngineExhaustResource.Origin it = (DefaultVehicleResource.EngineExhaustResource.Origin)element$iv$iv$ivx;
-            int $i$a$-mapNotNull-AircraftWreckFire$engines$2 = 0;
+            int $i$a$_mapNotNull_AircraftWreckFire$engines$2 = 0;
             Vec3 var52 = INSTANCE.vector(it.getPosition(), true);
             if (var52 != null) {
                Object it$iv$iv = var52;
-               int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+               int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                destination$iv$iv.add(it$iv$iv);
             }
          }
@@ -494,7 +494,7 @@ public final class AircraftWreckFire {
 
       for (Object item$iv$iv : $this$map$iv) {
          Vec3 var39 = (Vec3)item$iv$iv;
-         int $i$a$-map-AircraftWreckFire$engines$3 = 0;
+         int $i$a$_map_AircraftWreckFire$engines$3 = 0;
          Vector3d point = transform.transformPosition(new Vector3d(var39.x, var39.y, var39.z));
          destination$iv$iv.add(new Vec3(point.x, point.y, point.z));
       }
@@ -506,7 +506,7 @@ public final class AircraftWreckFire {
       if (values != null) {
          boolean var19;
          label61: {
-            int $i$a$-takeIf-AircraftWreckFire$vector$1 = 0;
+            int $i$a$_takeIf_AircraftWreckFire$vector$1 = 0;
             if (values.length == 3) {
                double[] $this$all$iv = values;
                int $i$f$all = 0;
@@ -520,7 +520,7 @@ public final class AircraftWreckFire {
                   }
 
                   double element$iv = $this$all$iv[var9];
-                  int $i$a$-all-AircraftWreckFire$vector$1$1 = 0;
+                  int $i$a$_all_AircraftWreckFire$vector$1$1 = 0;
                   if (Double.isInfinite(element$iv) || Double.isNaN(element$iv) || !(Math.abs(element$iv) <= 64.0)) {
                      var19 = false;
                      break;
@@ -540,7 +540,7 @@ public final class AircraftWreckFire {
 
          double[] var3 = var19 ? values : null;
          if (var3 != null) {
-            int $i$a$-let-AircraftWreckFire$vector$2 = 0;
+            int $i$a$_let_AircraftWreckFire$vector$2 = 0;
             return new Vec3(var3[0], var3[1], var3[2] * (flipZ ? -1 : 1));
          }
       }

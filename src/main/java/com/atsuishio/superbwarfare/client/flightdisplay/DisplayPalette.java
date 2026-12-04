@@ -294,7 +294,7 @@ public final class DisplayPalette {
          int $i$f$shapes = 0;
          DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
          DisplayDraw.Shapes $this$finish_u24lambda_u240 = s$iv;
-         int $i$a$-shapes-DisplayPalette$finish$1 = 0;
+         int $i$a$_shapes_DisplayPalette$finish$1 = 0;
          float y = 0.0F;
 
          float sf;

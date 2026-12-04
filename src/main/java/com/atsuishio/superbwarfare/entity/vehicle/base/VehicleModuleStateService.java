@@ -56,7 +56,7 @@ public final class VehicleModuleStateService {
       VehicleModuleDefinition var10000 = this.access.providedDefinition(id);
       if (var10000 != null) {
          VehicleModuleDefinition it = var10000;
-         int $i$a$-let-VehicleModuleStateService$getDefinition$1 = 0;
+         int $i$a$_let_VehicleModuleStateService$getDefinition$1 = 0;
          return it;
       } else {
          VehicleModuleAdapter adapter = LEGACY_MODULES.get(id);
@@ -66,7 +66,7 @@ public final class VehicleModuleStateService {
             VehicleModuleStateService.StoredState var7 = this.states.get(id);
             if (var7 != null) {
                VehicleModuleStateService.StoredState it = var7;
-               int $i$a$-let-VehicleModuleStateService$getDefinition$2 = 0;
+               int $i$a$_let_VehicleModuleStateService$getDefinition$2 = 0;
                var10000 = new VehicleModuleDefinition(id, this.maximum(it.getMaxHealth()), null, 4, null);
             } else {
                var10000 = null;
@@ -120,13 +120,13 @@ public final class VehicleModuleStateService {
       int $i$f$forEach = 0;
 
       for (Object element$iv$iv : $this$mapNotNullTo$iv) {
-         int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv = 0;
+         int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv = 0;
          ResourceLocation p0 = (ResourceLocation)element$iv$iv;
-         int $i$a$-mapNotNullTo-VehicleModuleStateService$getStates$1 = 0;
+         int $i$a$_mapNotNullTo_VehicleModuleStateService$getStates$1 = 0;
          VehicleModuleState var26 = var3.state(p0);
          if (var26 != null) {
             Object it$iv = var26;
-            int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv = 0;
+            int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv = 0;
             result.add(it$iv);
          }
       }
@@ -139,13 +139,13 @@ public final class VehicleModuleStateService {
       $i$f$forEach = 0;
 
       for (Object element$iv$ivx : $this$mapNotNullTo$iv) {
-         int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv = 0;
+         int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv = 0;
          ResourceLocation p0 = (ResourceLocation)element$iv$ivx;
-         int $i$a$-mapNotNullTo-VehicleModuleStateService$getStates$2 = 0;
+         int $i$a$_mapNotNullTo_VehicleModuleStateService$getStates$2 = 0;
          VehicleModuleState var28 = var3.state(p0);
          if (var28 != null) {
             Object it$iv = var28;
-            int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv = 0;
+            int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv = 0;
             result.add(it$iv);
          }
       }
@@ -181,7 +181,7 @@ public final class VehicleModuleStateService {
          VehicleModuleState previous = var10000;
          Float var7 = previous.getMaxHealth();
          float it = var7.floatValue();
-         int $i$a$-takeIf-VehicleModuleStateService$setHealth$boundedHealth$1 = 0;
+         int $i$a$_takeIf_VehicleModuleStateService$setHealth$boundedHealth$1 = 0;
          boolean var14 = !Float.isInfinite(it) && !Float.isNaN(it) && it >= 0.0F;
          float boundedHealth = this.boundedHealth(health, (var14 ? var7 : null) != null ? var14 ? var7 : null : 1.0F);
          boolean destroyed = boundedHealth >= previous.getMaxHealth() ? false : previous.getDestroyed() || boundedHealth <= 0.0F;
@@ -240,7 +240,7 @@ public final class VehicleModuleStateService {
                CompoundTag tag = savedStates.getCompound(rawId);
                Float healthValue = tag.getFloat("MaxHealth");
                float it = healthValue.floatValue();
-               int $i$a$-takeIf-VehicleModuleStateService$readAdditionalSaveData$maxHealth$1 = 0;
+               int $i$a$_takeIf_VehicleModuleStateService$readAdditionalSaveData$maxHealth$1 = 0;
                Float var21 = !Float.isInfinite(it) && !Float.isNaN(it) && it > 0.0F ? healthValue : null;
                float var22;
                if (var21 != null) {
@@ -256,7 +256,7 @@ public final class VehicleModuleStateService {
                label104: {
                   Float current = var22;
                   float itx = current.floatValue();
-                  int $i$a$-takeIf-VehicleModuleStateService$readAdditionalSaveData$maxHealth$2 = 0;
+                  int $i$a$_takeIf_VehicleModuleStateService$readAdditionalSaveData$maxHealth$2 = 0;
                   Float var25 = !Float.isInfinite(itx) && !Float.isNaN(itx) && itx > 0.0F ? current : null;
                   maxHealth = var25 != null ? var25 : 1.0F;
                   storedHealth = this.boundedHealth(tag.getFloat("Health"), maxHealth);
@@ -264,7 +264,7 @@ public final class VehicleModuleStateService {
                   if (var26 != null) {
                      Float var13 = var26.getMaxHealth();
                      float itxx = var13.floatValue();
-                     int $i$a$-takeIf-VehicleModuleStateService$readAdditionalSaveData$current$1 = 0;
+                     int $i$a$_takeIf_VehicleModuleStateService$readAdditionalSaveData$current$1 = 0;
                      Float var27 = !Float.isInfinite(itxx) && !Float.isNaN(itxx) && itxx > 0.0F ? var13 : null;
                      if (var27 != null) {
                         var28 = var27;
@@ -337,14 +337,14 @@ public final class VehicleModuleStateService {
                         if (var20 != null) {
                            Float var9 = var20;
                            float it = var9.floatValue();
-                           int $i$a$-takeIf-VehicleModuleStateService$ensureClientSnapshot$maxHealth$1 = 0;
+                           int $i$a$_takeIf_VehicleModuleStateService$ensureClientSnapshot$maxHealth$1 = 0;
                            Float var21 = !Float.isInfinite(it) && !Float.isNaN(it) && it > 0.0F ? var9 : null;
                            if (var21 != null) {
                               float maxHealth = var21;
                               Float var8 = StringsKt.toFloatOrNull((String)fields.get(2));
                               if (var8 != null) {
                                  float itx = var8.floatValue();
-                                 int $i$a$-takeIf-VehicleModuleStateService$ensureClientSnapshot$healthValue$1 = 0;
+                                 int $i$a$_takeIf_VehicleModuleStateService$ensureClientSnapshot$healthValue$1 = 0;
                                  var9 = !Float.isInfinite(itx) && !Float.isNaN(itx) ? var8 : null;
                                  if (var9 != null) {
                                     float healthValue = RangesKt.coerceIn(var9, 0.0F, maxHealth);

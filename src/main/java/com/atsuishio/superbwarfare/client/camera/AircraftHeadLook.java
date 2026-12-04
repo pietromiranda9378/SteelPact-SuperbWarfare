@@ -73,7 +73,7 @@ public final class AircraftHeadLook {
             double free = RangesKt.coerceIn(this.pitch + deltaPitch, -90.0, 90.0);
             double next = this.noseView ? PilotNoseView.clampHeadPitch(free) : free;
             double var9 = next - this.pitch;
-            int $i$a$-also-AircraftHeadLook$Angles$turn$1 = 0;
+            int $i$a$_also_AircraftHeadLook$Angles$turn$1 = 0;
             this.pitch = next;
             return var9;
          } else {

@@ -114,7 +114,7 @@ public final class ProjectileTrailProviders {
 
             Object element$iv = var4.next();
             ProjectileTrailProvider it = (ProjectileTrailProvider)element$iv;
-            int $i$a$-any-ProjectileTrailProviders$emit$1$1 = 0;
+            int $i$a$_any_ProjectileTrailProviders$emit$1$1 = 0;
             if (it.emit($projectile, $kind)) {
                var8 = true;
                break;

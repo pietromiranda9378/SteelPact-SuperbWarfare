@@ -87,7 +87,7 @@ public class BasicProjectileRenderer<T extends Entity & BasicGeoProjectileEntity
       Object value$iv = $this$getOrPut$iv.get(key$iv);
       Object var9;
       if (value$iv == null) {
-         int $i$a$-getOrPut-BasicProjectileRenderer$getTextureLocation$1 = 0;
+         int $i$a$_getOrPut_BasicProjectileRenderer$getTextureLocation$1 = 0;
          var9 = Mod.Companion;
          String var10001 = entity.getType().getDescriptionId();
          Intrinsics.checkNotNullExpressionValue(var10001, "getDescriptionId(...)");
@@ -136,7 +136,7 @@ public class BasicProjectileRenderer<T extends Entity & BasicGeoProjectileEntity
                   Vec3 vertexConsumer = Vec3.directionFromRotation(
                      Mth.lerp(partialTick, entity.xRotO, entity.getXRot()), Mth.rotLerp(partialTick, entity.yRotO, entity.getYRot())
                   );
-                  int $i$a$-takeIf-BasicProjectileRenderer$render$look$1 = 0;
+                  int $i$a$_takeIf_BasicProjectileRenderer$render$look$1 = 0;
                   var23 = vertexConsumer.lengthSqr() > 1.0E-6 ? vertexConsumer : null;
                   if (var23 == null) {
                      var23 = entity.getLookAngle();
@@ -153,7 +153,7 @@ public class BasicProjectileRenderer<T extends Entity & BasicGeoProjectileEntity
                ProjectileModelScale var25 = ProjectileModelScales.forType(var24);
                if (var25 != null) {
                   ProjectileModelScale it = var25;
-                  int $i$a$-let-BasicProjectileRenderer$render$1 = 0;
+                  int $i$a$_let_BasicProjectileRenderer$render$1 = 0;
                   poseStack.scale(it.getDiameterScale(), it.getDiameterScale(), it.getLengthScale());
                }
 

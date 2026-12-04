@@ -230,7 +230,7 @@ public final class DataLoader {
          int $i$f$mapTo = 0;
 
          for (Object item$iv$iv : $this$map$iv) {
-            int $i$a$-map-DataLoader$processValue$1 = 0;
+            int $i$a$_map_DataLoader$processValue$1 = 0;
             destination$iv$iv.add(processValue(item$iv$iv));
          }
 
@@ -296,7 +296,7 @@ public final class DataLoader {
             Intrinsics.checkNotNullExpressionValue(var10003, "get(...)");
             return CollectionsKt.listOf(new DataSyncMessage(key, (String)var10003));
          } else if (chunkPayloads.size() > 128) {
-            int $i$a$-require-DataLoader$buildChunkedSyncPackets$1 = 0;
+            int $i$a$_require_DataLoader$buildChunkedSyncPackets$1 = 0;
             String var31 = "Data sync '" + key + "' required " + chunkPayloads.size() + " chunks (limit=128)";
             throw new IllegalArgumentException(var31.toString());
          } else {
@@ -314,7 +314,7 @@ public final class DataLoader {
                }
 
                String payload = (String)item$iv$iv;
-               int $i$a$-mapIndexed-DataLoader$buildChunkedSyncPackets$2 = 0;
+               int $i$a$_mapIndexed_DataLoader$buildChunkedSyncPackets$2 = 0;
                destination$iv$iv.add(new DataSyncMessage(DataSyncMessage.Companion.chunkPath$superbwarfare(key, syncId, var23, chunkPayloads.size()), payload));
             }
 
@@ -333,7 +333,7 @@ public final class DataLoader {
       int $i$f$filterTo = 0;
 
       for (Entry element$iv$iv : $this$filter$iv.entrySet()) {
-         int $i$a$-filter-DataLoader$onDataPackSync$1 = 0;
+         int $i$a$_filter_DataLoader$onDataPackSync$1 = 0;
          if (((DataLoader.GeneralData)element$iv$iv.getValue()).getSynced()) {
             destination$iv$iv.put(element$iv$iv.getKey(), element$iv$iv.getValue());
          }
@@ -342,7 +342,7 @@ public final class DataLoader {
       $i$f$filter = 0;
 
       for (Entry element$iv : destination$iv$iv.entrySet()) {
-         int $i$a$-forEach-DataLoader$onDataPackSync$2 = 0;
+         int $i$a$_forEach_DataLoader$onDataPackSync$2 = 0;
          String key = (String)element$iv.getKey();
          DataLoader.GeneralData data = (DataLoader.GeneralData)element$iv.getValue();
          List packets = INSTANCE.buildSyncPackets$superbwarfare(key, data);
@@ -442,7 +442,7 @@ public final class DataLoader {
             buildChunkedSyncPackets$emitRange(entries, $data, chunkPayloads, $key, start, mid);
             buildChunkedSyncPackets$emitRange(entries, $data, chunkPayloads, $key, mid, endExclusive);
          } else if (utf8Bytes > PacketLimitProfiles.DATASET.getMaxDecompressedBytes() || compressedBytes > 1047552) {
-            int $i$a$-require-DataLoader$buildChunkedSyncPackets$emitRange$1 = 0;
+            int $i$a$_require_DataLoader$buildChunkedSyncPackets$emitRange$1 = 0;
             String var16 = "Single data sync entry '"
                + ((Entry)entries.get(start)).getKey()
                + "' in '"

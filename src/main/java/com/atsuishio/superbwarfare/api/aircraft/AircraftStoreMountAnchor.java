@@ -23,17 +23,17 @@ public final class AircraftStoreMountAnchor {
          JsonElement raw = var10000;
          Vec3 var10 = AircraftArmamentRegistry.INSTANCE.vector(raw);
          if (var10 == null) {
-            int $i$a$-requireNotNull-AircraftStoreMountAnchor$validate$anchor$1 = 0;
+            int $i$a$_requireNotNull_AircraftStoreMountAnchor$validate$anchor$1 = 0;
             String var9 = "MountAnchor must be a finite [x, y, z]";
             throw new IllegalArgumentException(var9.toString());
          } else {
             Vec3 anchor = var10;
             if (!store.has("Model")) {
-               int $i$a$-require-AircraftStoreMountAnchor$validate$1 = 0;
+               int $i$a$_require_AircraftStoreMountAnchor$validate$1 = 0;
                String var7 = "MountAnchor describes an authored model";
                throw new IllegalArgumentException(var7.toString());
             } else if (!(anchor.length() <= 8.0)) {
-               int $i$a$-require-AircraftStoreMountAnchor$validate$2 = 0;
+               int $i$a$_require_AircraftStoreMountAnchor$validate$2 = 0;
                String var5 = "MountAnchor is outside the store model";
                throw new IllegalArgumentException(var5.toString());
             }
@@ -47,7 +47,7 @@ public final class AircraftStoreMountAnchor {
       JsonElement var10000 = store.get("MountAnchor");
       if (var10000 != null) {
          JsonElement it = var10000;
-         int $i$a$-let-AircraftStoreMountAnchor$read$1 = 0;
+         int $i$a$_let_AircraftStoreMountAnchor$read$1 = 0;
          Vec3 var4 = AircraftArmamentRegistry.INSTANCE.vector(it);
          if (var4 != null) {
             return var4;

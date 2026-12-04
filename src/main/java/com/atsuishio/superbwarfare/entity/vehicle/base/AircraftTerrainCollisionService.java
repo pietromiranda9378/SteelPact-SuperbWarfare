@@ -103,7 +103,7 @@ public final class AircraftTerrainCollisionService {
 
                Object element$iv = canFollowGear.next();
                AircraftCollisionPart it = (AircraftCollisionPart)element$iv;
-               int $i$a$-any-AircraftTerrainCollisionService$move$gearDown$1 = 0;
+               int $i$a$_any_AircraftTerrainCollisionService$move$gearDown$1 = 0;
                if (it.getRole() == AircraftCollisionRole.LANDING_GEAR && it.getActive()) {
                   var127 = true;
                   break;
@@ -125,7 +125,7 @@ public final class AircraftTerrainCollisionService {
                         OBB var129 = var128.getOBB();
                         if (var129 != null) {
                            OBB it = var129;
-                           int $i$a$-let-AircraftTerrainCollisionService$move$canFollowGear$1 = 0;
+                           int $i$a$_let_AircraftTerrainCollisionService$move$canFollowGear$1 = 0;
                            var130 = AircraftTerrainMotionSolver.INSTANCE.acceptsGearContact(new Vec3(0.0, 1.0, 0.0), it);
                            break label366;
                         }
@@ -181,7 +181,7 @@ public final class AircraftTerrainCollisionService {
 
             for (Object element$iv$iv : $this$filter$iv) {
                AircraftCollisionPart it = (AircraftCollisionPart)element$iv$iv;
-               int $i$a$-filter-AircraftTerrainCollisionService$move$core$1 = 0;
+               int $i$a$_filter_AircraftTerrainCollisionService$move$core$1 = 0;
                if (it.getActive() && !it.getOnSection() && it.getWingSide() == 0 && it.getRole() != AircraftCollisionRole.LANDING_GEAR) {
                   destination$iv$iv.add(element$iv$iv);
                }
@@ -194,7 +194,7 @@ public final class AircraftTerrainCollisionService {
 
             for (Object item$iv$iv : $this$filter$iv) {
                AircraftCollisionPart var102 = (AircraftCollisionPart)item$iv$iv;
-               int $i$a$-map-AircraftTerrainCollisionService$move$core$2 = 0;
+               int $i$a$_map_AircraftTerrainCollisionService$move$core$2 = 0;
                destination$iv$iv.add(var102.toTerrainInfo$superbwarfare());
             }
 
@@ -221,7 +221,7 @@ public final class AircraftTerrainCollisionService {
 
                      Object element$iv = var28.next();
                      int index = ((Number)element$iv).intValue();
-                     int $i$a$-firstOrNull-AircraftTerrainCollisionService$move$struck$1 = 0;
+                     int $i$a$_firstOrNull_AircraftTerrainCollisionService$move$struck$1 = 0;
                      AircraftTerrainBox box = surface.getSections().get(index);
                      boolean var136;
                      if (AircraftDamageSections.gone(this.vehicle, AircraftDamageSections.moduleId(surface.getId(), index))) {
@@ -231,7 +231,7 @@ public final class AircraftTerrainCollisionService {
                            Vec3 centre = box.getMinimum().add(box.getMaximum()).scale(0.5);
                            Vector3d world = frame.transformPosition(new Vector3d(centre.x, centre.y, centre.z));
                            OBBInfo contact = new OBBInfo();
-                           int $i$a$-apply-AircraftTerrainCollisionService$move$struck$1$info$1 = 0;
+                           int $i$a$_apply_AircraftTerrainCollisionService$move$struck$1$info$1 = 0;
                            contact.setSize(box.getMaximum().subtract(box.getMinimum()).scale(0.5));
                            contact.getOBB().center.set(world.x, world.y, world.z);
                            contact.getOBB().updateRotation(rotation);
@@ -288,7 +288,7 @@ public final class AircraftTerrainCollisionService {
 
             for (Object element$iv$ivx : $this$filter$iv) {
                AircraftCollisionPart it = (AircraftCollisionPart)element$iv$ivx;
-               int $i$a$-filter-AircraftTerrainCollisionService$move$core$3 = 0;
+               int $i$a$_filter_AircraftTerrainCollisionService$move$core$3 = 0;
                if (it.getActive() && it.getWingSide() == 0 && it.getRole() != AircraftCollisionRole.LANDING_GEAR) {
                   destination$iv$iv.add(element$iv$ivx);
                }
@@ -301,7 +301,7 @@ public final class AircraftTerrainCollisionService {
 
             for (Object item$iv$iv : $this$filter$iv) {
                AircraftCollisionPart var105 = (AircraftCollisionPart)item$iv$iv;
-               int $i$a$-map-AircraftTerrainCollisionService$move$core$4 = 0;
+               int $i$a$_map_AircraftTerrainCollisionService$move$core$4 = 0;
                destination$iv$iv.add(var105.toTerrainInfo$superbwarfare());
             }
 
@@ -321,7 +321,7 @@ public final class AircraftTerrainCollisionService {
 
                   for (Object element$iv$ivxx : $this$filter$ivx) {
                      AircraftCollisionPart it = (AircraftCollisionPart)element$iv$ivxx;
-                     int $i$a$-filter-AircraftTerrainCollisionService$move$wing$1 = 0;
+                     int $i$a$_filter_AircraftTerrainCollisionService$move$wing$1 = 0;
                      if (it.getActive() && it.getWingSide() == side) {
                         destination$iv$ivx.add(element$iv$ivxx);
                      }
@@ -334,7 +334,7 @@ public final class AircraftTerrainCollisionService {
 
                   for (Object item$iv$iv : var83) {
                      AircraftCollisionPart var123 = (AircraftCollisionPart)item$iv$iv;
-                     int $i$a$-map-AircraftTerrainCollisionService$move$wing$2 = 0;
+                     int $i$a$_map_AircraftTerrainCollisionService$move$wing$2 = 0;
                      destination$iv$ivx.add(var123.toTerrainInfo$superbwarfare());
                   }
 
@@ -479,7 +479,7 @@ public final class AircraftTerrainCollisionService {
 
                for (Object element$ivx : var86) {
                   AircraftCollisionPart it = (AircraftCollisionPart)element$ivx;
-                  int $i$a$-count-AircraftTerrainCollisionService$move$1 = 0;
+                  int $i$a$_count_AircraftTerrainCollisionService$move$1 = 0;
                   if (it.getActive()) {
                      if (++count$iv < 0) {
                         CollectionsKt.throwCountOverflow();

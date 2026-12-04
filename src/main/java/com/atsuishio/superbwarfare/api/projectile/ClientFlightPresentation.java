@@ -111,7 +111,7 @@ public final class ClientFlightPresentation {
                this.clock.approach(this.clock.getContactStep(), contact, previous);
             } else if (this.stopAhead != null) {
                Pair var14 = this.stopAhead;
-               int $i$a$-let-ClientFlightPresentation$tick$1 = 0;
+               int $i$a$_let_ClientFlightPresentation$tick$1 = 0;
                int step = ((Number)var14.component1()).intValue();
                Vec3 point = (Vec3)var14.component2();
                this.clock.approach(step, point, previous);
@@ -145,7 +145,7 @@ public final class ClientFlightPresentation {
          var10000 = this.clock.positionAt(step);
          if (var10000 == null) {
             ClientFlightPresentation $this$stopOnTakenStep_u24lambda_u241 = this;
-            int $i$a$-run-ClientFlightPresentation$stopOnTakenStep$segmentEnd$1 = 0;
+            int $i$a$_run_ClientFlightPresentation$stopOnTakenStep$segmentEnd$1 = 0;
             Mod.LOGGER
                .error(
                   "[SBW PROJECTILE] Contact on step {}: copy position after that step is not kept (copy at step {}, presented {}); resting at contact point",

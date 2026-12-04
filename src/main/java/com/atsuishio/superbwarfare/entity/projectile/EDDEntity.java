@@ -453,7 +453,7 @@ public class EDDEntity extends HangingEntity implements OwnableEntity {
          if (var6.hasNext()) {
             Object element$iv = var6.next();
             Entity it = (Entity)element$iv;
-            int $i$a$-firstOrNull-EDDEntity$tick$entity$3 = 0;
+            int $i$a$_firstOrNull_EDDEntity$tick$entity$3 = 0;
             if (this.level().clip(new ClipContext(this.position(), it.position(), Block.COLLIDER, Fluid.NONE, null)).getType() == Type.BLOCK) {
                continue;
             }

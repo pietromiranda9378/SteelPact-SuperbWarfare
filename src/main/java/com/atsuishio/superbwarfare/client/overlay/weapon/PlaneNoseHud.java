@@ -60,7 +60,7 @@ public final class PlaneNoseHud {
                Vec3 var23 = HelicopterWtHud.INSTANCE.onScreen$superbwarfare(boresight, l);
                if (var23 != null) {
                   Vec3 it = var23;
-                  int $i$a$-let-PlaneNoseHud$render$1 = 0;
+                  int $i$a$_let_PlaneNoseHud$render$1 = 0;
                   HelicopterWtHud.INSTANCE.hardpoint$superbwarfare(g, l, (float)it.x, (float)it.y);
                }
             }
@@ -78,7 +78,7 @@ public final class PlaneNoseHud {
                   Vec3 var25 = HelicopterWtHud.INSTANCE.onScreen$superbwarfare(aimPoint, l);
                   if (var25 != null) {
                      Vec3 it = var25;
-                     int $i$a$-let-PlaneNoseHud$render$2 = 0;
+                     int $i$a$_let_PlaneNoseHud$render$2 = 0;
                      DisplayDraw.INSTANCE
                         .disc(
                            g, (float)it.x, (float)it.y, l.getAimRingRadius() + l.getStroke() / 2.0F, l.getAimRingRadius() - l.getStroke() / 2.0F, -11731094, 48
@@ -97,7 +97,7 @@ public final class PlaneNoseHud {
                Vec3 var27 = HelicopterWtHud.INSTANCE.onScreen$superbwarfare(sight.getPoint(), l);
                if (var27 != null) {
                   Vec3 it = var27;
-                  int $i$a$-let-PlaneNoseHud$render$3 = 0;
+                  int $i$a$_let_PlaneNoseHud$render$3 = 0;
                   HelicopterWtHud.INSTANCE.crosshair$superbwarfare(g, l, (float)it.x, (float)it.y);
                }
             }
@@ -160,7 +160,7 @@ public final class PlaneNoseHud {
             if (var10001 != null) {
                double var7 = var10001.doubleValue();
                String var13 = "THR";
-               int $i$a$-let-PlaneNoseHud$blockLines$1 = 0;
+               int $i$a$_let_PlaneNoseHud$blockLines$1 = 0;
                var37 = HelicopterWtHud.INSTANCE.readout$superbwarfare(vehicle, "throttle", var7 * 100.0, " %");
                var10000 = var13;
                if (var37 != null) {
@@ -180,7 +180,7 @@ public final class PlaneNoseHud {
             if (var38 != null) {
                double var18 = var38.doubleValue();
                String var27 = "M";
-               int $i$a$-let-PlaneNoseHud$blockLines$2 = 0;
+               int $i$a$_let_PlaneNoseHud$blockLines$2 = 0;
                var37 = INSTANCE.mach(vehicle, var18);
                var10000 = var27;
                if (var37 != null) {
@@ -199,7 +199,7 @@ public final class PlaneNoseHud {
             if (var40 != null) {
                double var19 = var40.doubleValue();
                String var28 = "G";
-               int $i$a$-let-PlaneNoseHud$blockLines$3 = 0;
+               int $i$a$_let_PlaneNoseHud$blockLines$3 = 0;
                var37 = INSTANCE.decimal(vehicle, "G", var19);
                var10000 = var28;
                if (var37 != null) {
@@ -218,7 +218,7 @@ public final class PlaneNoseHud {
             if (var42 != null) {
                double var20 = var42.doubleValue();
                String var29 = "AOA";
-               int $i$a$-let-PlaneNoseHud$blockLines$4 = 0;
+               int $i$a$_let_PlaneNoseHud$blockLines$4 = 0;
                var37 = INSTANCE.decimal(vehicle, "angle of attack", var20) + " deg";
                var10000 = var29;
                if (var37 != null) {
@@ -233,7 +233,7 @@ public final class PlaneNoseHud {
          Double var33 = state.getGear();
          if (var33 != null) {
             double it = var33.doubleValue();
-            int $i$a$-let-PlaneNoseHud$blockLines$5 = 0;
+            int $i$a$_let_PlaneNoseHud$blockLines$5 = 0;
             lines.add(TuplesKt.to("GEAR", it > 0.99 ? "DOWN" : (it < 0.01 ? "UP" : "MOVING")));
          }
 
@@ -242,12 +242,12 @@ public final class PlaneNoseHud {
             String status;
             label58: {
                double sweep = var34.doubleValue();
-               int $i$a$-let-PlaneNoseHud$blockLines$6 = 0;
+               int $i$a$_let_PlaneNoseHud$blockLines$6 = 0;
                status = sweep >= 0.99 && state.getWingSweepSwept() ? "SWEPT" : (sweep <= 0.01 && !state.getWingSweepSwept() ? "EXT" : "MOVING");
                Double var35 = state.getWingSweepDegrees();
                if (var35 != null) {
                   double it = var35.doubleValue();
-                  int $i$a$-let-PlaneNoseHud$blockLines$6$deg$1 = 0;
+                  int $i$a$_let_PlaneNoseHud$blockLines$6$deg$1 = 0;
                   var10000 = (int)Math.rint(it) + "°";
                   if (var10000 != null) {
                      break label58;

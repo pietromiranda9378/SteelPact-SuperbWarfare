@@ -62,7 +62,7 @@ public final class AircraftDamageLog {
             byte var24 = 1;
             String var21 = "HIT";
             AircraftDamageLog var19 = var10000;
-            int $i$a$-let-AircraftDamageLog$hit$1 = 0;
+            int $i$a$_let_AircraftDamageLog$hit$1 = 0;
             Locale var16 = Locale.ROOT;
             String var17 = "%.1f";
             Object[] var18 = new Object[]{it};

@@ -468,18 +468,18 @@ public class ProjectileEntity
    private final ClientFlightPresentation clientPresentation() {
       ClientFlightPresentation start = this.presentation;
       if (start != null) {
-         int $i$a$-let-ProjectileEntity$clientPresentation$1 = 0;
+         int $i$a$_let_ProjectileEntity$clientPresentation$1 = 0;
          return start;
       } else if (!this.level().isClientSide || !this.ballisticSpawned || !this.smoothsBallisticFlight()) {
          return null;
       } else if (this.spawnPosition == null) {
-         int $i$a$-checkNotNull-ProjectileEntity$clientPresentation$start$1 = 0;
+         int $i$a$_checkNotNull_ProjectileEntity$clientPresentation$start$1 = 0;
          String var6 = "Client-flown round " + super.stringUUID + " has spawn data but no spawn position";
          throw new IllegalStateException(var6.toString());
       } else {
          Vec3 startx = this.spawnPosition;
          ClientFlightPresentation var2 = new ClientFlightPresentation(this.spawnStep, startx);
-         int $i$a$-also-ProjectileEntity$clientPresentation$2 = 0;
+         int $i$a$_also_ProjectileEntity$clientPresentation$2 = 0;
          this.presentation = var2;
          return var2;
       }
@@ -488,7 +488,7 @@ public class ProjectileEntity
    private final ClientFlightPresentation requirePresentation(String what) {
       ClientFlightPresentation var10000 = this.clientPresentation();
       if (var10000 == null) {
-         int $i$a$-checkNotNull-ProjectileEntity$requirePresentation$1 = 0;
+         int $i$a$_checkNotNull_ProjectileEntity$requirePresentation$1 = 0;
          String var3 = what + " for " + EntityType.getKey(this.getType()) + " " + super.stringUUID + ", which this client does not fly";
          throw new IllegalStateException(var3.toString());
       } else {
@@ -588,7 +588,7 @@ public class ProjectileEntity
       projectileData.putInt("Age", RangesKt.coerceAtLeast(super.tickCount, 0));
       if (this.gunItemId != null) {
          String it = this.gunItemId;
-         int $i$a$-let-ProjectileEntity$addAdditionalSaveData$1 = 0;
+         int $i$a$_let_ProjectileEntity$addAdditionalSaveData$1 = 0;
          projectileData.putString("GunItemId", it);
       }
 
@@ -598,7 +598,7 @@ public class ProjectileEntity
 
       for (Object element$iv : $this$forEach$iv) {
          MobEffectInstance it = (MobEffectInstance)element$iv;
-         int $i$a$-forEach-ProjectileEntity$addAdditionalSaveData$2 = 0;
+         int $i$a$_forEach_ProjectileEntity$addAdditionalSaveData$2 = 0;
          effects.add(it.save(new CompoundTag()));
       }
 
@@ -619,7 +619,7 @@ public class ProjectileEntity
          int $i$f$readIfPresent = 0;
          boolean present$iv = projectileData.contains(index, tagType$iv);
          if (present$iv) {
-            int $i$a$-readIfPresent-ProjectileEntity$readAdditionalSaveData$1 = 0;
+            int $i$a$_readIfPresent_ProjectileEntity$readAdditionalSaveData$1 = 0;
             this.damage = projectileData.getFloat(index);
          }
 
@@ -628,7 +628,7 @@ public class ProjectileEntity
          $i$f$readIfPresent = 0;
          present$iv = projectileData.contains(index, tagType$iv);
          if (present$iv) {
-            int $i$a$-readIfPresent-ProjectileEntity$readAdditionalSaveData$2 = 0;
+            int $i$a$_readIfPresent_ProjectileEntity$readAdditionalSaveData$2 = 0;
             this.headShot = projectileData.getFloat(index);
          }
 
@@ -637,7 +637,7 @@ public class ProjectileEntity
          $i$f$readIfPresent = 0;
          present$iv = projectileData.contains(index, tagType$iv);
          if (present$iv) {
-            int $i$a$-readIfPresent-ProjectileEntity$readAdditionalSaveData$3 = 0;
+            int $i$a$_readIfPresent_ProjectileEntity$readAdditionalSaveData$3 = 0;
             this.legShot = projectileData.getFloat(index);
          }
 
@@ -646,7 +646,7 @@ public class ProjectileEntity
          $i$f$readIfPresent = 0;
          present$iv = projectileData.contains(index, tagType$iv);
          if (present$iv) {
-            int $i$a$-readIfPresent-ProjectileEntity$readAdditionalSaveData$4 = 0;
+            int $i$a$_readIfPresent_ProjectileEntity$readAdditionalSaveData$4 = 0;
             this.beast = projectileData.getBoolean(index);
          }
 
@@ -655,7 +655,7 @@ public class ProjectileEntity
          $i$f$readIfPresent = 0;
          present$iv = projectileData.contains(index, tagType$iv);
          if (present$iv) {
-            int $i$a$-readIfPresent-ProjectileEntity$readAdditionalSaveData$5 = 0;
+            int $i$a$_readIfPresent_ProjectileEntity$readAdditionalSaveData$5 = 0;
             this.isZoom = projectileData.getBoolean(index);
          }
 
@@ -664,7 +664,7 @@ public class ProjectileEntity
          $i$f$readIfPresent = 0;
          present$iv = projectileData.contains(index, tagType$iv);
          if (present$iv) {
-            int $i$a$-readIfPresent-ProjectileEntity$readAdditionalSaveData$6 = 0;
+            int $i$a$_readIfPresent_ProjectileEntity$readAdditionalSaveData$6 = 0;
             this.bypassArmorRate = projectileData.getFloat(index);
          }
 
@@ -673,7 +673,7 @@ public class ProjectileEntity
          $i$f$readIfPresent = 0;
          present$iv = projectileData.contains(index, tagType$iv);
          if (present$iv) {
-            int $i$a$-readIfPresent-ProjectileEntity$readAdditionalSaveData$7 = 0;
+            int $i$a$_readIfPresent_ProjectileEntity$readAdditionalSaveData$7 = 0;
             this.explosionDamage = projectileData.getFloat(index);
          }
 
@@ -682,7 +682,7 @@ public class ProjectileEntity
          $i$f$readIfPresent = 0;
          present$iv = projectileData.contains(index, tagType$iv);
          if (present$iv) {
-            int $i$a$-readIfPresent-ProjectileEntity$readAdditionalSaveData$8 = 0;
+            int $i$a$_readIfPresent_ProjectileEntity$readAdditionalSaveData$8 = 0;
             this.explosionRadius = projectileData.getFloat(index);
          }
 
@@ -691,7 +691,7 @@ public class ProjectileEntity
          $i$f$readIfPresent = 0;
          present$iv = projectileData.contains(index, tagType$iv);
          if (present$iv) {
-            int $i$a$-readIfPresent-ProjectileEntity$readAdditionalSaveData$9 = 0;
+            int $i$a$_readIfPresent_ProjectileEntity$readAdditionalSaveData$9 = 0;
             this.fireLevel = projectileData.getInt(index);
          }
 
@@ -700,7 +700,7 @@ public class ProjectileEntity
          $i$f$readIfPresent = 0;
          present$iv = projectileData.contains(index, tagType$iv);
          if (present$iv) {
-            int $i$a$-readIfPresent-ProjectileEntity$readAdditionalSaveData$10 = 0;
+            int $i$a$_readIfPresent_ProjectileEntity$readAdditionalSaveData$10 = 0;
             this.dragonBreath = projectileData.getBoolean(index);
          }
 
@@ -709,7 +709,7 @@ public class ProjectileEntity
          $i$f$readIfPresent = 0;
          present$iv = projectileData.contains(index, tagType$iv);
          if (present$iv) {
-            int $i$a$-readIfPresent-ProjectileEntity$readAdditionalSaveData$11 = 0;
+            int $i$a$_readIfPresent_ProjectileEntity$readAdditionalSaveData$11 = 0;
             this.knockback = projectileData.getFloat(index);
          }
 
@@ -718,7 +718,7 @@ public class ProjectileEntity
          $i$f$readIfPresent = 0;
          present$iv = projectileData.contains(index, tagType$iv);
          if (present$iv) {
-            int $i$a$-readIfPresent-ProjectileEntity$readAdditionalSaveData$12 = 0;
+            int $i$a$_readIfPresent_ProjectileEntity$readAdditionalSaveData$12 = 0;
             this.velocity = projectileData.getFloat(index);
          }
 
@@ -727,7 +727,7 @@ public class ProjectileEntity
          $i$f$readIfPresent = 0;
          present$iv = projectileData.contains(index, tagType$iv);
          if (present$iv) {
-            int $i$a$-readIfPresent-ProjectileEntity$readAdditionalSaveData$13 = 0;
+            int $i$a$_readIfPresent_ProjectileEntity$readAdditionalSaveData$13 = 0;
             this.forceKnockback = projectileData.getBoolean(index);
          }
 
@@ -737,7 +737,7 @@ public class ProjectileEntity
          $i$f$readIfPresent = 0;
          present$iv = projectileData.contains(index, tagType$iv);
          if (present$iv) {
-            int $i$a$-readIfPresent-ProjectileEntity$readAdditionalSaveData$14 = 0;
+            int $i$a$_readIfPresent_ProjectileEntity$readAdditionalSaveData$14 = 0;
             this.isPenetrating = projectileData.getBoolean(index);
          }
 
@@ -746,7 +746,7 @@ public class ProjectileEntity
          $i$f$readIfPresent = 0;
          present$iv = projectileData.contains(index, tagType$iv);
          if (present$iv) {
-            int $i$a$-readIfPresent-ProjectileEntity$readAdditionalSaveData$15 = 0;
+            int $i$a$_readIfPresent_ProjectileEntity$readAdditionalSaveData$15 = 0;
             this.impactShrapnel = projectileData.getBoolean(index);
             super.entityData.set(IMPACT_SHRAPNEL, this.impactShrapnel);
          }
@@ -757,7 +757,7 @@ public class ProjectileEntity
             $i$f$readIfPresent = 0;
             present$iv = projectileData.contains(index, tagType$iv);
             if (present$iv) {
-               int $i$a$-readIfPresent-ProjectileEntity$readAdditionalSaveData$16 = 0;
+               int $i$a$_readIfPresent_ProjectileEntity$readAdditionalSaveData$16 = 0;
                this.gravity = projectileData.getFloat(index);
             }
 
@@ -766,7 +766,7 @@ public class ProjectileEntity
             $i$f$readIfPresent = 0;
             present$iv = projectileData.contains(index, tagType$iv);
             if (present$iv) {
-               int $i$a$-readIfPresent-ProjectileEntity$readAdditionalSaveData$17 = 0;
+               int $i$a$_readIfPresent_ProjectileEntity$readAdditionalSaveData$17 = 0;
                this.life = projectileData.getInt(index);
             }
 
@@ -779,7 +779,7 @@ public class ProjectileEntity
             $i$f$readIfPresent = 0;
             present$iv = projectileData.contains(index, tagType$iv);
             if (present$iv) {
-               int $i$a$-readIfPresent-ProjectileEntity$readAdditionalSaveData$18 = 0;
+               int $i$a$_readIfPresent_ProjectileEntity$readAdditionalSaveData$18 = 0;
                super.tickCount = RangesKt.coerceAtLeast(projectileData.getInt(index), 0);
             }
 
@@ -788,7 +788,7 @@ public class ProjectileEntity
             $i$f$readIfPresent = 0;
             present$iv = projectileData.contains(index, tagType$iv);
             if (present$iv) {
-               int $i$a$-readIfPresent-ProjectileEntity$readAdditionalSaveData$19 = 0;
+               int $i$a$_readIfPresent_ProjectileEntity$readAdditionalSaveData$19 = 0;
                this.gunItemId = projectileData.getString(index);
             }
 
@@ -802,7 +802,7 @@ public class ProjectileEntity
                   if (var10000 != null) {
                      MobEffectInstance var85 = var10000;
                      ArrayList it = this.mobEffects;
-                     int $i$a$-let-ProjectileEntity$readAdditionalSaveData$20 = 0;
+                     int $i$a$_let_ProjectileEntity$readAdditionalSaveData$20 = 0;
                      it.add(var85);
                   }
                }
@@ -860,7 +860,7 @@ public class ProjectileEntity
             ResolvedProjectileCollision var10001 = profile.getCollision();
             if (var10001 != null) {
                ResolvedProjectileCollision it = var10001;
-               int $i$a$-let-ProjectileEntity$applyProjectileProfile$1 = 0;
+               int $i$a$_let_ProjectileEntity$applyProjectileProfile$1 = 0;
                var6 = EntityDimensions.fixed(it.getWidth(), it.getHeight());
                var10000 = this;
                break label12;
@@ -1115,7 +1115,7 @@ public class ProjectileEntity
    public Integer clientShooterId() {
       Integer var1 = this.clipShooterId;
       int it = var1.intValue();
-      int $i$a$-takeIf-ProjectileEntity$clientShooterId$1 = 0;
+      int $i$a$_takeIf_ProjectileEntity$clientShooterId$1 = 0;
       return it >= 0 ? var1 : null;
    }
 
@@ -1136,7 +1136,7 @@ public class ProjectileEntity
    public Integer clientShooterRootVehicleId() {
       Integer var1 = this.clipShooterRootId;
       int it = var1.intValue();
-      int $i$a$-takeIf-ProjectileEntity$clientShooterRootVehicleId$1 = 0;
+      int $i$a$_takeIf_ProjectileEntity$clientShooterRootVehicleId$1 = 0;
       return it >= 0 ? var1 : null;
    }
 
@@ -1150,7 +1150,7 @@ public class ProjectileEntity
    public void acceptImpactPoint(@NotNull Vec3 point, int step) {
       Intrinsics.checkNotNullParameter(point, "point");
       if (!this.level().isClientSide) {
-         int $i$a$-check-ProjectileEntity$acceptImpactPoint$1 = 0;
+         int $i$a$_check_ProjectileEntity$acceptImpactPoint$1 = 0;
          String var4 = "Impact points are presented on the client";
          throw new IllegalStateException(var4.toString());
       } else if (!this.isRemoved()) {
@@ -1182,7 +1182,7 @@ public class ProjectileEntity
    public void acceptPredictedContact(int step, @NotNull Vec3 point) {
       Intrinsics.checkNotNullParameter(point, "point");
       if (!this.level().isClientSide) {
-         int $i$a$-check-ProjectileEntity$acceptPredictedContact$1 = 0;
+         int $i$a$_check_ProjectileEntity$acceptPredictedContact$1 = 0;
          String var4 = "Predicted contacts are presented on the client";
          throw new IllegalStateException(var4.toString());
       } else if (!this.isRemoved() && !this.clientImpact.getStopped() && !this.clientImpact.getPending()) {
@@ -1203,7 +1203,7 @@ public class ProjectileEntity
    @Override
    public void withdrawPredictedContact(int step) {
       if (!this.level().isClientSide) {
-         int $i$a$-check-ProjectileEntity$withdrawPredictedContact$1 = 0;
+         int $i$a$_check_ProjectileEntity$withdrawPredictedContact$1 = 0;
          String var3 = "Predicted contacts are presented on the client";
          throw new IllegalStateException(var3.toString());
       } else if (!this.isRemoved()) {
@@ -1218,7 +1218,7 @@ public class ProjectileEntity
       Intrinsics.checkNotNullParameter(position, "position");
       Intrinsics.checkNotNullParameter(velocity, "velocity");
       if (!this.level().isClientSide) {
-         int $i$a$-check-ProjectileEntity$clientRebaseFlight$1 = 0;
+         int $i$a$_check_ProjectileEntity$clientRebaseFlight$1 = 0;
          String var6 = "Client-flown rounds are rebased on the client";
          throw new IllegalStateException(var6.toString());
       } else {
@@ -1242,7 +1242,7 @@ public class ProjectileEntity
    @Override
    public void clientFarFlightPaused(boolean paused) {
       if (!this.level().isClientSide) {
-         int $i$a$-check-ProjectileEntity$clientFarFlightPaused$1 = 0;
+         int $i$a$_check_ProjectileEntity$clientFarFlightPaused$1 = 0;
          String var3 = "Far-flight pauses are presented on the client";
          throw new IllegalStateException(var3.toString());
       } else {
@@ -1256,7 +1256,7 @@ public class ProjectileEntity
    @Override
    public boolean clientFarFlightPaused() {
       if (!this.level().isClientSide) {
-         int $i$a$-check-ProjectileEntity$clientFarFlightPaused$2 = 0;
+         int $i$a$_check_ProjectileEntity$clientFarFlightPaused$2 = 0;
          String var2 = "Far-flight pauses are presented on the client";
          throw new IllegalStateException(var2.toString());
       } else {
@@ -1639,7 +1639,7 @@ public class ProjectileEntity
             Double var11 = ServerTimeEstimate.serverTime();
             if (var11 != null) {
                double it = var11.doubleValue();
-               int $i$a$-let-ProjectileEntity$tick$smoothed$1 = 0;
+               int $i$a$_let_ProjectileEntity$tick$smoothed$1 = 0;
                var11 = this.stallHold.serverStepAt(it, now);
             } else {
                var11 = null;
@@ -1759,7 +1759,7 @@ public class ProjectileEntity
                Intrinsics.checkNotNull(startVec);
                Intrinsics.checkNotNull(endVec);
                List stopAt = this.findEntitiesOnPath(startVec, endVec);
-               int $i$a$-also-ProjectileEntity$stepOnce$entityResults$1 = 0;
+               int $i$a$_also_ProjectileEntity$stepOnce$entityResults$1 = 0;
                if (stopAt.size() > 1) {
                   ProjectileHitSelection.sortFromStart(stopAt, startVec, ProjectileEntity::stepOnce$lambda$49$lambda$48);
                }
@@ -1972,7 +1972,7 @@ public class ProjectileEntity
                         Vec3 var10003 = this.getDeltaMovement();
                         Intrinsics.checkNotNullExpressionValue(var10003, "getDeltaMovement(...)");
                         if (this.ballisticExpectedVelocity == null) {
-                           int $i$a$-checkNotNull-ProjectileEntity$syncMotion$deviated$1 = 0;
+                           int $i$a$_checkNotNull_ProjectileEntity$syncMotion$deviated$1 = 0;
                            String var9 = EntityType.getKey(this.getType()) + " step " + super.tickCount + " without its expected velocity";
                            throw new IllegalStateException(var9.toString());
                         }
@@ -2146,7 +2146,7 @@ public class ProjectileEntity
                label297: {
                   ProjectileImpactContext context = var27;
                   if (context != null) {
-                     int $i$a$-let-ProjectileEntity$onHitResolved$resolution$1 = 0;
+                     int $i$a$_let_ProjectileEntity$onHitResolved$resolution$1 = 0;
                      var28 = ProjectileImpactResolver.resolve(context);
                      if (var28 != null) {
                         break label297;
@@ -2182,21 +2182,21 @@ public class ProjectileEntity
                   Float var29 = resolution.getResidualDamage();
                   if (var29 != null) {
                      float it = var29.floatValue();
-                     int $i$a$-let-ProjectileEntity$onHitResolved$1 = 0;
+                     int $i$a$_let_ProjectileEntity$onHitResolved$1 = 0;
                      this.damage = it;
                   }
 
                   Float var30 = resolution.getResidualExplosionDamage();
                   if (var30 != null) {
                      float it = var30.floatValue();
-                     int $i$a$-let-ProjectileEntity$onHitResolved$2 = 0;
+                     int $i$a$_let_ProjectileEntity$onHitResolved$2 = 0;
                      this.explosionDamage = it;
                   }
 
                   Float var31 = resolution.getResidualExplosionRadius();
                   if (var31 != null) {
                      float it = var31.floatValue();
-                     int $i$a$-let-ProjectileEntity$onHitResolved$3 = 0;
+                     int $i$a$_let_ProjectileEntity$onHitResolved$3 = 0;
                      this.explosionRadius = it;
                   }
 
@@ -3268,7 +3268,7 @@ public class ProjectileEntity
                if (var10000 != null) {
                   Vec3 var16 = var10000;
                   Vec3 var17 = context.getFrom();
-                  int $i$a$-let-ProjectileEntity$Companion$clipAcceptedCell$blockDistance$1 = 0;
+                  int $i$a$_let_ProjectileEntity$Companion$clipAcceptedCell$blockDistance$1 = 0;
                   var23 = var17.distanceToSqr(var16);
                   break label26;
                }
@@ -3285,7 +3285,7 @@ public class ProjectileEntity
                if (var24 != null) {
                   Vec3 p0 = var24;
                   Vec3 var22 = context.getFrom();
-                  int $i$a$-let-ProjectileEntity$Companion$clipAcceptedCell$fluidDistance$1 = 0;
+                  int $i$a$_let_ProjectileEntity$Companion$clipAcceptedCell$fluidDistance$1 = 0;
                   var23 = var22.distanceToSqr(p0);
                   break label21;
                }

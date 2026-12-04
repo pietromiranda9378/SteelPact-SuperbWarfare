@@ -84,7 +84,7 @@ public final class AircraftSurfaceTestScenario {
 
    private final boolean allowed(ServerPlayer p) {
       MinecraftServer s = p.server;
-      int $i$a$-let-AircraftSurfaceTestScenario$allowed$1 = 0;
+      int $i$a$_let_AircraftSurfaceTestScenario$allowed$1 = 0;
       return DebugFeaturePolicy.isDiagnosticPropertyEnabled("bvp.diagnostics.scenarios")
          && s.isDedicatedServer()
          && !s.usesAuthentication()
@@ -163,7 +163,7 @@ public final class AircraftSurfaceTestScenario {
       if (e.phase == Phase.END) {
          if (active != null) {
             AircraftSurfaceTestScenario.Run run = active;
-            int $i$a$-let-AircraftSurfaceTestScenario$tick$1 = 0;
+            int $i$a$_let_AircraftSurfaceTestScenario$tick$1 = 0;
 
             try {
                run.tick();
@@ -347,7 +347,7 @@ public final class AircraftSurfaceTestScenario {
                for (int z = -20; z < 21; z++) {
                   BlockPos pos = BlockPos.containing((Position)this.home.add(x, -2.0, z));
                   if (this.level.getBlockEntity(pos) != null) {
-                     int $i$a$-check-AircraftSurfaceTestScenario$Run$prepare$1 = 0;
+                     int $i$a$_check_AircraftSurfaceTestScenario$Run$prepare$1 = 0;
                      String var7 = "Refuses block entities";
                      throw new IllegalStateException(var7.toString());
                   }
@@ -391,7 +391,7 @@ public final class AircraftSurfaceTestScenario {
          if (Intrinsics.areEqual(command, "cancel")) {
             finish$default(this, "CANCELLED", false, 2, null);
          } else if (!this.resolveOwned()) {
-            int $i$a$-check-AircraftSurfaceTestScenario$Run$command$1 = 0;
+            int $i$a$_check_AircraftSurfaceTestScenario$Run$command$1 = 0;
             String var18 = "Owned aircraft/weapon residency pending";
             throw new IllegalStateException(var18.toString());
          } else {
@@ -419,7 +419,7 @@ public final class AircraftSurfaceTestScenario {
             }
 
             if (!var35) {
-               int $i$a$-check-AircraftSurfaceTestScenario$Run$command$2 = 0;
+               int $i$a$_check_AircraftSurfaceTestScenario$Run$command$2 = 0;
                String var16 = "Target unavailable; cancel and restart";
                throw new IllegalStateException(var16.toString());
             } else {
@@ -469,7 +469,7 @@ public final class AircraftSurfaceTestScenario {
                         }
 
                         if (!var10000.onGround()) {
-                           int $i$a$-check-AircraftSurfaceTestScenario$Run$command$4 = 0;
+                           int $i$a$_check_AircraftSurfaceTestScenario$Run$command$4 = 0;
                            String var30 = "Repair requires actual ground contact; use land first";
                            throw new IllegalStateException(var30.toString());
                         }
@@ -714,7 +714,7 @@ public final class AircraftSurfaceTestScenario {
                         }
 
                         if (!var10000.onGround()) {
-                           int $i$a$-check-AircraftSurfaceTestScenario$Run$command$3 = 0;
+                           int $i$a$_check_AircraftSurfaceTestScenario$Run$command$3 = 0;
                            String var23 = "Ground pilot requires actual ground contact";
                            throw new IllegalStateException(var23.toString());
                         }
@@ -778,7 +778,7 @@ public final class AircraftSurfaceTestScenario {
                         }
 
                         if (!var38) {
-                           int $i$a$-check-AircraftSurfaceTestScenario$Run$command$5 = 0;
+                           int $i$a$_check_AircraftSurfaceTestScenario$Run$command$5 = 0;
                            String var20 = "Requires grounded mounted fixture pilot";
                            throw new IllegalStateException(var20.toString());
                         }
@@ -819,7 +819,7 @@ public final class AircraftSurfaceTestScenario {
                         Object[] var7 = new Object[]{"pressed_accepted", pressed, "released_accepted", released};
                         this.record("FIELD_REPAIR_INPUT", var7);
                         if (!pressed || !released) {
-                           int $i$a$-check-AircraftSurfaceTestScenario$Run$command$6 = 0;
+                           int $i$a$_check_AircraftSurfaceTestScenario$Run$command$6 = 0;
                            String var33 = "Production action input rejected";
                            throw new IllegalStateException(var33.toString());
                         }
@@ -840,7 +840,7 @@ public final class AircraftSurfaceTestScenario {
 
             while (name.hasNext()) {
                int item$iv$iv = ((IntIterator)name).nextInt();
-               int $i$a$-map-AircraftSurfaceTestScenario$Run$fire$center$1 = 0;
+               int $i$a$_map_AircraftSurfaceTestScenario$Run$fire$center$1 = 0;
                destination$iv$iv.add(this.home.add(item$iv$iv, 5.0, -item$iv$iv));
             }
 
@@ -857,7 +857,7 @@ public final class AircraftSurfaceTestScenario {
 
                destination$iv$iv = (Collection)direction.next();
                Vec3 p = (Vec3)destination$iv$iv;
-               int $i$a$-first-AircraftSurfaceTestScenario$Run$fire$center$2 = 0;
+               int $i$a$_first_AircraftSurfaceTestScenario$Run$fire$center$2 = 0;
                var10000 = this.target;
                if (this.target == null) {
                   Intrinsics.throwUninitializedPropertyAccessException("target");
@@ -916,7 +916,7 @@ public final class AircraftSurfaceTestScenario {
          ProjectileCollisionTarget.Hit contact = var42.clipProjectile(muzzle, center);
          ResourceLocation var44;
          if (contact != null) {
-            int $i$a$-let-AircraftSurfaceTestScenario$Run$fire$predicted$1 = 0;
+            int $i$a$_let_AircraftSurfaceTestScenario$Run$fire$predicted$1 = 0;
             AircraftSurfaceModules var43 = AircraftSurfaceModules.INSTANCE;
             VehicleEntity var52 = this.target;
             if (this.target == null) {
@@ -1020,7 +1020,7 @@ public final class AircraftSurfaceTestScenario {
                );
                ShotResult shot = gun.shootWithResult(var53);
                if (!shot.isAccepted()) {
-                  int $i$a$-check-AircraftSurfaceTestScenario$Run$fire$2 = 0;
+                  int $i$a$_check_AircraftSurfaceTestScenario$Run$fire$2 = 0;
                   String var38 = "Shot rejected " + shot.getReason();
                   throw new IllegalStateException(var38.toString());
                } else {
@@ -1262,7 +1262,7 @@ public final class AircraftSurfaceTestScenario {
                label147:
                if (this.damaging != null) {
                   ResourceLocation id = this.damaging;
-                  int $i$a$-let-AircraftSurfaceTestScenario$Run$tick$1 = 0;
+                  int $i$a$_let_AircraftSurfaceTestScenario$Run$tick$1 = 0;
                   VehicleEntity var18 = this.target;
                   if (this.target == null) {
                      Intrinsics.throwUninitializedPropertyAccessException("target");
@@ -1329,7 +1329,7 @@ public final class AircraftSurfaceTestScenario {
                   }
 
                   if (!var22.onGround()) {
-                     int $i$a$-check-AircraftSurfaceTestScenario$Run$tick$2 = 0;
+                     int $i$a$_check_AircraftSurfaceTestScenario$Run$tick$2 = 0;
                      String var12 = "Lost ground during tool repair";
                      throw new IllegalStateException(var12.toString());
                   }
@@ -1372,7 +1372,7 @@ public final class AircraftSurfaceTestScenario {
                      label169: {
                         for (Object element$iv : $this$all$ivx) {
                            ResourceLocation idx = (ResourceLocation)element$iv;
-                           int $i$a$-all-AircraftSurfaceTestScenario$Run$tick$3 = 0;
+                           int $i$a$_all_AircraftSurfaceTestScenario$Run$tick$3 = 0;
                            var22 = this.target;
                            if (this.target == null) {
                               Intrinsics.throwUninitializedPropertyAccessException("target");
@@ -1383,7 +1383,7 @@ public final class AircraftSurfaceTestScenario {
                            boolean var26;
                            if (var25 != null) {
                               VehicleModuleState it = var25;
-                              int $i$a$-let-AircraftSurfaceTestScenario$Run$tick$3$1 = 0;
+                              int $i$a$_let_AircraftSurfaceTestScenario$Run$tick$3$1 = 0;
                               var26 = !it.getDestroyed() && it.getHealth() >= it.getMaxHealth();
                            } else {
                               var26 = true;
@@ -1436,7 +1436,7 @@ public final class AircraftSurfaceTestScenario {
 
                for (Object element$iv : $this$forEach$iv) {
                   Entity it = (Entity)element$iv;
-                  int $i$a$-forEach-AircraftSurfaceTestScenario$Run$finish$1 = 0;
+                  int $i$a$_forEach_AircraftSurfaceTestScenario$Run$finish$1 = 0;
                   this.pending.put(it.getUUID(), it);
                }
             }
@@ -1470,7 +1470,7 @@ public final class AircraftSurfaceTestScenario {
             Entity previous = (Entity)var10000;
             var10000 = this.level.getEntity(id);
             if (var10000 == null) {
-               int $i$a$-takeIf-AircraftSurfaceTestScenario$Run$cleanup$entity$1 = 0;
+               int $i$a$_takeIf_AircraftSurfaceTestScenario$Run$cleanup$entity$1 = 0;
                var10000 = !previous.isRemoved() ? previous : null;
             }
 
@@ -1510,7 +1510,7 @@ public final class AircraftSurfaceTestScenario {
             int $i$f$forEach = 0;
 
             for (Entry element$iv : $this$forEach$ivx.entrySet()) {
-               int $i$a$-forEach-AircraftSurfaceTestScenario$Run$cleanup$1 = 0;
+               int $i$a$_forEach_AircraftSurfaceTestScenario$Run$cleanup$1 = 0;
                BlockPos pos = (BlockPos)element$iv.getKey();
                BlockState state = (BlockState)element$iv.getValue();
                this.level.setBlock(pos, state, 3);
@@ -1570,7 +1570,7 @@ public final class AircraftSurfaceTestScenario {
          } else {
             VehicleEntity live = var10000;
             if (!live.getTags().contains("sbw_aircraft_surface_test")) {
-               int $i$a$-check-AircraftSurfaceTestScenario$Run$resolveOwned$current$1 = 0;
+               int $i$a$_check_AircraftSurfaceTestScenario$Run$resolveOwned$current$1 = 0;
                String var7 = "Owned " + role + " lost fixture tag";
                throw new IllegalStateException(var7.toString());
             } else {

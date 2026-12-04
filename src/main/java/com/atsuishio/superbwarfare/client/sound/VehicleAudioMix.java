@@ -49,7 +49,7 @@ public final class VehicleAudioMix {
    public static final void applyLevels(@NotNull float[] values) {
       Intrinsics.checkNotNullParameter(values, "values");
       if (values.length != levels.length) {
-         int $i$a$-require-VehicleAudioMix$applyLevels$1 = 0;
+         int $i$a$_require_VehicleAudioMix$applyLevels$1 = 0;
          String var7 = "Expected " + levels.length + " vehicle sound levels, got " + values.length;
          throw new IllegalArgumentException(var7.toString());
       } else {
@@ -58,7 +58,7 @@ public final class VehicleAudioMix {
          for (int var2 = values.length; var1 < var2; var1++) {
             float value = values[var1];
             if (Float.isInfinite(value) || Float.isNaN(value) || (0.0F <= value ? !(value <= 2.0F) : true)) {
-               int $i$a$-require-VehicleAudioMix$applyLevels$2 = 0;
+               int $i$a$_require_VehicleAudioMix$applyLevels$2 = 0;
                String var8 = "Vehicle sound level " + value;
                throw new IllegalArgumentException(var8.toString());
             }
@@ -104,7 +104,7 @@ public final class VehicleAudioMix {
    @Nullable
    public static final VehicleAudioMix.Category engineOf(@Nullable VehicleEntity vehicle) {
       if (vehicle != null) {
-         int $i$a$-let-VehicleAudioMix$engineOf$1 = 0;
+         int $i$a$_let_VehicleAudioMix$engineOf$1 = 0;
          VehicleSettingsCategory var10000 = VehicleSettingsCategory.Companion.ofVehicle(vehicle);
          if (var10000 != null) {
             VehicleSettingsCategory var1 = var10000;
@@ -130,7 +130,7 @@ public final class VehicleAudioMix {
    @Nullable
    public static final VehicleAudioMix.Category weaponsOf(@Nullable VehicleEntity vehicle) {
       if (vehicle != null) {
-         int $i$a$-let-VehicleAudioMix$weaponsOf$1 = 0;
+         int $i$a$_let_VehicleAudioMix$weaponsOf$1 = 0;
          VehicleSettingsCategory var10000 = VehicleSettingsCategory.Companion.ofVehicle(vehicle);
          if (var10000 != null) {
             VehicleSettingsCategory var1 = var10000;

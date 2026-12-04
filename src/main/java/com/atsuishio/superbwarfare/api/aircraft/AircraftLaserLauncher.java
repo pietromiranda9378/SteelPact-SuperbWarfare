@@ -76,7 +76,7 @@ public final class AircraftLaserLauncher {
                   String var48 = var10000.getAsString();
                   if (var48 != null) {
                      String p0 = var48;
-                     int $i$a$-let-AircraftLaserLauncher$launch$profileId$1 = 0;
+                     int $i$a$_let_AircraftLaserLauncher$launch$profileId$1 = 0;
                      ResourceLocation var49 = ResourceLocation.tryParse(p0);
                      if (var49 != null) {
                         ResourceLocation profileId = var49;
@@ -121,7 +121,7 @@ public final class AircraftLaserLauncher {
 
                         label261: {
                            if (launchOffset != null) {
-                              int $i$a$-takeIf-AircraftLaserLauncher$launch$offset$1 = 0;
+                              int $i$a$_takeIf_AircraftLaserLauncher$launch$offset$1 = 0;
                               var52 = launchOffset.length() <= 8.0 ? launchOffset : null;
                               if (var52 != null) {
                                  break label261;
@@ -135,7 +135,7 @@ public final class AircraftLaserLauncher {
                               }
 
                               Vec3 var34 = var53;
-                              int $i$a$-takeIf-AircraftLaserLauncher$launch$offset$2 = 0;
+                              int $i$a$_takeIf_AircraftLaserLauncher$launch$offset$2 = 0;
                               var52 = var34.length() <= 8.0 ? var34 : null;
                               if (var52 == null) {
                                  return false;

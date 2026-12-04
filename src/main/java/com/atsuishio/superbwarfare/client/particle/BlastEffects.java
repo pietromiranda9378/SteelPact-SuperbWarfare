@@ -406,7 +406,7 @@ public final class BlastEffects {
       BlastEffects $this$farRange_u24lambda_u245;
       try {
          $this$farRange_u24lambda_u245 = var1;
-         int $i$a$-runCatching-BlastEffects$farRange$1 = 0;
+         int $i$a$_runCatching_BlastEffects$farRange$1 = 0;
          $this$farRange_u24lambda_u245 = (BlastEffects)Result.constructor-impl(
             FarVehicleRenderConfig.ENABLED.get() && FarTerrainClient.ready() ? FarTerrainClient.renderRadius() : 0.0F
          );
@@ -428,7 +428,7 @@ public final class BlastEffects {
          label97: {
             for (Object element$iv : $this$none$iv) {
                BlastEffects.Blast it = (BlastEffects.Blast)element$iv;
-               int $i$a$-none-BlastEffects$renderChunks$1 = 0;
+               int $i$a$_none_BlastEffects$renderChunks$1 = 0;
                if (!it.getChunks().isEmpty()) {
                   var10000 = false;
                   break label97;
@@ -767,7 +767,7 @@ public final class BlastEffects {
          TextureAtlasSprite var10001;
          if (this.groundState != null) {
             BlockState var44 = this.groundState;
-            int $i$a$-let-BlastEffects$Blast$1 = 0;
+            int $i$a$_let_BlastEffects$Blast$1 = 0;
             var10001 = mc.getBlockRenderer().getBlockModelShaper().getParticleIcon(var44);
             var68 = this;
          } else {
@@ -1127,7 +1127,7 @@ public final class BlastEffects {
 
             double smokeLife = BlastVisuals.smokeTicks(this.kg);
             BlastEffects.Blast $this$emit_u24lambda_u241 = this;
-            int $i$a$-run-BlastEffects$Blast$emit$1 = 0;
+            int $i$a$_run_BlastEffects$Blast$emit$1 = 0;
             int count = $this$emit_u24lambda_u241.smoke.length / 8;
 
             for (int ix = 0; ix < count; ix++) {
@@ -1168,31 +1168,31 @@ public final class BlastEffects {
                int countx = this.ejecta.length / 6;
 
                for (int ixx = 0; ixx < countx; ixx++) {
-                  $i$a$-run-BlastEffects$Blast$emit$1 = ixx * 6;
-                  double v = this.ejecta[$i$a$-run-BlastEffects$Blast$emit$1 + 2];
-                  double vy = v * Math.sin(this.ejecta[$i$a$-run-BlastEffects$Blast$emit$1 + 1]);
-                  double vh = v * Math.cos(this.ejecta[$i$a$-run-BlastEffects$Blast$emit$1 + 1]);
+                  $i$a$_run_BlastEffects$Blast$emit$1 = ixx * 6;
+                  double v = this.ejecta[$i$a$_run_BlastEffects$Blast$emit$1 + 2];
+                  double vy = v * Math.sin(this.ejecta[$i$a$_run_BlastEffects$Blast$emit$1 + 1]);
+                  double vh = v * Math.cos(this.ejecta[$i$a$_run_BlastEffects$Blast$emit$1 + 1]);
                   double flight = 2.0 * vy / 0.04;
                   double t = RangesKt.coerceAtMost(age, flight * 1.15);
                   if (!(age > flight * 1.6)) {
                      double h = RangesKt.coerceAtLeast(vy * t - 0.02 * t * t, 0.0);
-                     double px = ox + Math.cos(this.ejecta[$i$a$-run-BlastEffects$Blast$emit$1]) * (vh * t + this.radius * 0.2);
-                     double pz = oz + Math.sin(this.ejecta[$i$a$-run-BlastEffects$Blast$emit$1]) * (vh * t + this.radius * 0.2);
-                     double py = this.groundY - cy + h + this.ejecta[$i$a$-run-BlastEffects$Blast$emit$1 + 3] * 0.5;
+                     double px = ox + Math.cos(this.ejecta[$i$a$_run_BlastEffects$Blast$emit$1]) * (vh * t + this.radius * 0.2);
+                     double pz = oz + Math.sin(this.ejecta[$i$a$_run_BlastEffects$Blast$emit$1]) * (vh * t + this.radius * 0.2);
+                     double py = this.groundY - cy + h + this.ejecta[$i$a$_run_BlastEffects$Blast$emit$1 + 3] * 0.5;
                      double p = RangesKt.coerceIn(age / (flight * 1.6), 0.0, 1.0);
                      double alpha = 0.7 * BlastEffects.INSTANCE.smoothstep(0.0, 0.05, p) * (1.0 - BlastEffects.INSTANCE.smoothstep(0.55, 1.0, p));
-                     double half = this.ejecta[$i$a$-run-BlastEffects$Blast$emit$1 + 3] * (0.6 + 0.8 * p);
+                     double half = this.ejecta[$i$a$_run_BlastEffects$Blast$emit$1 + 3] * (0.6 + 0.8 * p);
                      out.add(
                         px,
                         py,
                         pz,
                         half,
-                        this.ejecta[$i$a$-run-BlastEffects$Blast$emit$1 + 4],
+                        this.ejecta[$i$a$_run_BlastEffects$Blast$emit$1 + 4],
                         this.dustR * 0.8 * alpha,
                         this.dustG * 0.8 * alpha,
                         this.dustB * 0.8 * alpha,
                         alpha,
-                        sprites.getSmoke()[(int)this.ejecta[$i$a$-run-BlastEffects$Blast$emit$1 + 5]],
+                        sprites.getSmoke()[(int)this.ejecta[$i$a$_run_BlastEffects$Blast$emit$1 + 5]],
                         this.light
                      );
                   }
@@ -1815,7 +1815,7 @@ public final class BlastEffects {
          this.flash = flash;
          this.ring = ring;
          Set var5 = Collections.newSetFromMap(new IdentityHashMap());
-         int $i$a$-also-BlastEffects$Sprites$puffs$1 = 0;
+         int $i$a$_also_BlastEffects$Sprites$puffs$1 = 0;
          Intrinsics.checkNotNull(var5);
          CollectionsKt.addAll(var5, this.fire);
          CollectionsKt.addAll(var5, this.smoke);

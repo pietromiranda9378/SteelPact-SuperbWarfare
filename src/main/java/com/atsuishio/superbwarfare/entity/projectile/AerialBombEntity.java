@@ -115,12 +115,12 @@ public class AerialBombEntity extends DestroyableProjectile {
          this.getPersistentData().putDouble("BvpBombDrag", drag);
          this.getPersistentData().putDouble("BvpBombTurn", turnDegrees);
          if (target != null) {
-            int $i$a$-let-AerialBombEntity$configure$1 = 0;
+            int $i$a$_let_AerialBombEntity$configure$1 = 0;
             this.getPersistentData().putUUID("BvpBombTarget", target);
          }
 
          if (gps != null) {
-            int $i$a$-let-AerialBombEntity$configure$2 = 0;
+            int $i$a$_let_AerialBombEntity$configure$2 = 0;
             this.getPersistentData().putDouble("BvpBombGpsX", gps.x);
             this.getPersistentData().putDouble("BvpBombGpsY", gps.y);
             this.getPersistentData().putDouble("BvpBombGpsZ", gps.z);
@@ -173,7 +173,7 @@ public class AerialBombEntity extends DestroyableProjectile {
       super.addAdditionalSaveData(compound);
       if (this.retarder != null) {
          AircraftBombRetarder it = this.retarder;
-         int $i$a$-let-AerialBombEntity$addAdditionalSaveData$1 = 0;
+         int $i$a$_let_AerialBombEntity$addAdditionalSaveData$1 = 0;
          compound.put("BvpBombRetarderV1", (Tag)it.toTag());
       }
    }
@@ -287,7 +287,7 @@ public class AerialBombEntity extends DestroyableProjectile {
       Double var10000 = this.bombDrag();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-AerialBombEntity$afterClientFlightStep$1 = 0;
+         int $i$a$_let_AerialBombEntity$afterClientFlightStep$1 = 0;
          Vec3 var10001 = this.getDeltaMovement();
          Intrinsics.checkNotNullExpressionValue(var10001, "getDeltaMovement(...)");
          this.setDeltaMovement(AircraftBombFlight.applyHorizontalDrag(var10001, it));
@@ -311,7 +311,7 @@ public class AerialBombEntity extends DestroyableProjectile {
                if (!AircraftClusterBomb.INSTANCE.tick(this)) {
                   AircraftBombRetarder data = this.retarder;
                   if (data != null) {
-                     int $i$a$-let-AerialBombEntity$flightTick$1 = 0;
+                     int $i$a$_let_AerialBombEntity$flightTick$1 = 0;
                      Vec3 var10002 = this.getDeltaMovement();
                      Intrinsics.checkNotNullExpressionValue(var10002, "getDeltaMovement(...)");
                      this.setDeltaMovement(data.advance(var10002));
@@ -380,7 +380,7 @@ public class AerialBombEntity extends DestroyableProjectile {
                                        ServerLevel var10000 = var8 instanceof ServerLevel ? (ServerLevel)var8 : null;
                                        if ((var8 instanceof ServerLevel ? (ServerLevel)var8 : null) != null) {
                                           ServerLevel server = var10000;
-                                          int $i$a$-let-AerialBombEntity$flightTick$target$1 = 0;
+                                          int $i$a$_let_AerialBombEntity$flightTick$target$1 = 0;
                                           if (datax.hasUUID("BvpBombAircraft")) {
                                              AircraftDesignationData var24 = AircraftDesignationData.Companion.get(server);
                                              UUID var10001 = datax.getUUID("BvpBombAircraft");
@@ -432,7 +432,7 @@ public class AerialBombEntity extends DestroyableProjectile {
                               Intrinsics.checkNotNull(datax);
                               AircraftBombFlight.Glide glide = AircraftBombFlight.Glide.Companion.of$default(var27, datax, null, 2, null);
                               if (target != null) {
-                                 int $i$a$-let-AerialBombEntity$flightTick$desired$1 = 0;
+                                 int $i$a$_let_AerialBombEntity$flightTick$desired$1 = 0;
                                  var25 = this.position();
                                  Intrinsics.checkNotNullExpressionValue(var25, "position(...)");
                                  var25 = AircraftBombFlight.guidedDirection(var25, target, glide);

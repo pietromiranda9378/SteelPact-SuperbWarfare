@@ -108,7 +108,7 @@ public final class GroundVehicleStatusHud {
 
          for (Object element$iv$iv : $this$filter$iv) {
             VehicleModuleHudMarker it = (VehicleModuleHudMarker)element$iv$iv;
-            int $i$a$-filter-GroundVehicleStatusHud$render$outlined$1 = 0;
+            int $i$a$_filter_GroundVehicleStatusHud$render$outlined$1 = 0;
             if (VehicleModuleFootprints.INSTANCE.hasFootprint(it)) {
                destination$iv$iv.add(element$iv$iv);
             }
@@ -241,7 +241,7 @@ public final class GroundVehicleStatusHud {
 
                   Object element$iv = var37.next();
                   float[] it = (float[])element$iv;
-                  int $i$a$-any-GroundVehicleStatusHud$render$1 = 0;
+                  int $i$a$_any_GroundVehicleStatusHud$render$1 = 0;
                   if (it[0] < box[2] && box[0] < it[2] && it[1] < box[3] && box[1] < it[3]) {
                      var82 = true;
                      break;

@@ -31,7 +31,7 @@ public final class VehicleWeaponScheduleSnapshots {
          int var1 = snapshots.size() * 96;
          StringBuilder var2 = new StringBuilder(var1);
          StringBuilder $this$encode_u24lambda_u240 = var2;
-         int $i$a$-buildString-VehicleWeaponScheduleSnapshots$encode$1 = 0;
+         int $i$a$_buildString_VehicleWeaponScheduleSnapshots$encode$1 = 0;
          boolean first = true;
 
          for (VehicleWeaponScheduleSnapshot snapshot : snapshots) {
@@ -80,13 +80,13 @@ public final class VehicleWeaponScheduleSnapshots {
          int $i$f$forEach = 0;
 
          for (Object element$iv$iv$iv : var18) {
-            int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+            int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
             String p0 = (String)element$iv$iv$iv;
-            int $i$a$-mapNotNull-VehicleWeaponScheduleSnapshots$decode$1 = 0;
+            int $i$a$_mapNotNull_VehicleWeaponScheduleSnapshots$decode$1 = 0;
             VehicleWeaponScheduleSnapshot var19 = var2.decodeEntry(p0);
             if (var19 != null) {
                Object it$iv$iv = var19;
-               int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+               int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                destination$iv$iv.add(it$iv$iv);
             }
          }
@@ -112,7 +112,7 @@ public final class VehicleWeaponScheduleSnapshots {
             VehicleWeaponScheduleSnapshots $this$decodeEntry_u24lambda_u241;
             try {
                $this$decodeEntry_u24lambda_u241 = var4;
-               int $i$a$-runCatching-VehicleWeaponScheduleSnapshots$decodeEntry$1 = 0;
+               int $i$a$_runCatching_VehicleWeaponScheduleSnapshots$decodeEntry$1 = 0;
                $this$decodeEntry_u24lambda_u241 = (VehicleWeaponScheduleSnapshots)Result.constructor-impl(
                   new VehicleWeaponScheduleSnapshot(
                      profileIdx,

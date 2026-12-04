@@ -284,7 +284,7 @@ public class ClientGunImageTooltip implements ClientTooltipComponent {
          int count = (int)(percentage * 50);
 
          for (int var8 = 0; var8 < count; var8++) {
-            int $i$a$-repeat-ClientGunImageTooltip$energyComponent$1 = 0;
+            int $i$a$_repeat_ClientGunImageTooltip$energyComponent$1 = 0;
             component.append((Component)Component.literal("|").withStyle(format));
          }
 
@@ -292,7 +292,7 @@ public class ClientGunImageTooltip implements ClientTooltipComponent {
          int var14 = 50 - count;
 
          for (int it = 0; it < var14; it++) {
-            int $i$a$-repeat-ClientGunImageTooltip$energyComponent$2 = 0;
+            int $i$a$_repeat_ClientGunImageTooltip$energyComponent$2 = 0;
             component.append((Component)Component.literal("|").withStyle(ChatFormatting.GRAY));
          }
 

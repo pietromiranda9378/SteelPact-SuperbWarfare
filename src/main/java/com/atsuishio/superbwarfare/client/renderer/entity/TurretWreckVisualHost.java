@@ -41,7 +41,7 @@ public final class TurretWreckVisualHost {
                TurretWreckVisualProvider var17;
                try {
                   var17 = factory.create();
-                  int $i$a$-also-TurretWreckVisualHost$render$provider$1 = 0;
+                  int $i$a$_also_TurretWreckVisualHost$render$provider$1 = 0;
                   this.instances.put(providerId, var17);
                   var17 = var17;
                } catch (RuntimeException var16) {

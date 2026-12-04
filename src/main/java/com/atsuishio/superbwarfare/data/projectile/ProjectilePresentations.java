@@ -29,7 +29,7 @@ public final class ProjectilePresentations {
          return null;
       } else {
          if (ammo != null) {
-            int $i$a$-let-ProjectilePresentations$forShot$1 = 0;
+            int $i$a$_let_ProjectilePresentations$forShot$1 = 0;
             ResourceLocation var10000 = byShot.get(INSTANCE.key(weapon, ammo));
             if (var10000 != null) {
                return var10000;
@@ -45,7 +45,7 @@ public final class ProjectilePresentations {
    public static final ResolvedProjectileProfile profile(@Nullable ResourceLocation id) {
       ResolvedProjectileProfile var10000;
       if (id != null) {
-         int $i$a$-let-ProjectilePresentations$profile$1 = 0;
+         int $i$a$_let_ProjectilePresentations$profile$1 = 0;
          var10000 = byId.get(id);
       } else {
          var10000 = null;

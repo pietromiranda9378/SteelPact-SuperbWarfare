@@ -57,7 +57,7 @@ public final class TestAircraftTerrain {
          } else {
             int before = this.estimates.getEstimated();
             double var12 = this.estimates.height(cx, cz, this.estimate);
-            int $i$a$-also-TestAircraftTerrain$height$1 = 0;
+            int $i$a$_also_TestAircraftTerrain$height$1 = 0;
             this.estimated = this.estimated + (this.estimates.getEstimated() - before);
             return var12;
          }

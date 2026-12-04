@@ -87,7 +87,7 @@ public final class AircraftRearmManager {
       Object value$iv = $this$getOrPut$iv.get(vehicle);
       Object var10000;
       if (value$iv == null) {
-         int $i$a$-getOrPut-AircraftRearmManager$state$1 = 0;
+         int $i$a$_getOrPut_AircraftRearmManager$state$1 = 0;
          Object answer$iv = new AircraftRearmManager.TrackState();
          $this$getOrPut$iv.put(vehicle, answer$iv);
          var10000 = answer$iv;
@@ -107,7 +107,7 @@ public final class AircraftRearmManager {
          return null;
       } else {
          CompoundTag tag = root.getCompound("BvpAircraftTakeoffLoadout");
-         int $i$a$-takeIf-AircraftRearmManager$takeoffTag$1 = 0;
+         int $i$a$_takeIf_AircraftRearmManager$takeoffTag$1 = 0;
          return tag.getBoolean("Saved") ? tag : null;
       }
    }
@@ -133,7 +133,7 @@ public final class AircraftRearmManager {
 
             for (Object element$iv$iv : $this$associateBy$iv) {
                JsonObject element$iv = (JsonObject)element$iv$iv;
-               int $i$a$-associateBy-AircraftRearmManager$captureTakeoffSnapshot$available$1 = 0;
+               int $i$a$_associateBy_AircraftRearmManager$captureTakeoffSnapshot$available$1 = 0;
                destination$iv$iv.put(element$iv.get("Id").getAsString(), element$iv$iv);
             }
 
@@ -163,7 +163,7 @@ public final class AircraftRearmManager {
 
                            Object element$iv = var39.next();
                            JsonElement it = (JsonElement)element$iv;
-                           int $i$a$-any-AircraftRearmManager$captureTakeoffSnapshot$1 = 0;
+                           int $i$a$_any_AircraftRearmManager$captureTakeoffSnapshot$1 = 0;
                            if (Intrinsics.areEqual(it.getAsString(), storeId)) {
                               var43 = true;
                               break;
@@ -373,7 +373,7 @@ public final class AircraftRearmManager {
                st = INSTANCE.state(vehicle);
                JsonElement takeoff = body.get("KeyLabel");
                if (takeoff != null) {
-                  int $i$a$-takeIf-AircraftRearmManager$handleRequest$keyLabel$1 = 0;
+                  int $i$a$_takeIf_AircraftRearmManager$handleRequest$keyLabel$1 = 0;
                   JsonElement var9 = takeoff.isJsonPrimitive() && takeoff.getAsJsonPrimitive().isString() ? takeoff : null;
                   if (var9 != null) {
                      String demands = var9.getAsString();
@@ -396,7 +396,7 @@ public final class AircraftRearmManager {
 
             CharSequence var17 = var10000;
             if (StringsKt.isBlank(var17)) {
-               int $i$a$-ifBlank-AircraftRearmManager$handleRequest$keyLabel$2 = 0;
+               int $i$a$_ifBlank_AircraftRearmManager$handleRequest$keyLabel$2 = 0;
                var10000 = "F";
             } else {
                var10000 = var17;
@@ -415,7 +415,7 @@ public final class AircraftRearmManager {
                   CompoundTag var30 = takeoffTag(vehicle);
                   if (var30 == null) {
                      AircraftRearmManager $this$handleRequest_u24lambda_u246 = INSTANCE;
-                     int $i$a$-run-AircraftRearmManager$handleRequest$takeoff$1 = 0;
+                     int $i$a$_run_AircraftRearmManager$handleRequest$takeoff$1 = 0;
                      captureTakeoffSnapshot(vehicle);
                      var30 = takeoffTag(vehicle);
                      if (var30 == null) {
@@ -566,21 +566,21 @@ public final class AircraftRearmManager {
                         break;
                      }
 
-                     int $i$a$-let-AircraftRearmManager$finishRearm$mount$1 = 0;
+                     int $i$a$_let_AircraftRearmManager$finishRearm$mount$1 = 0;
                      List store = AircraftArmamentRegistry.INSTANCE.mounts(def);
                      if (store == null) {
                         break;
                      }
 
                      Iterable currentlySame = store;
-                     $i$a$-let-AircraftRearmManager$finishRearm$mount$1 = 0;
+                     $i$a$_let_AircraftRearmManager$finishRearm$mount$1 = 0;
                      Iterator newRemaining = currentlySame.iterator();
 
                      while (true) {
                         if (newRemaining.hasNext()) {
                            Object element$iv = newRemaining.next();
                            JsonObject it = (JsonObject)element$iv;
-                           int $i$a$-firstOrNull-AircraftRearmManager$finishRearm$mount$2 = 0;
+                           int $i$a$_firstOrNull_AircraftRearmManager$finishRearm$mount$2 = 0;
                            if (!Intrinsics.areEqual(it.get("Id").getAsString(), mountId)) {
                               continue;
                            }
@@ -603,10 +603,10 @@ public final class AircraftRearmManager {
                            int capx = var54.mountCapacity(cap, var10002 != null ? var10002.getAsInt() : 1) * copies;
                            boolean currentlySamex = Intrinsics.areEqual(selTag.getString(mountId), storeId)
                               && RangesKt.coerceAtLeast(countsTag.getInt(mountId), 1) == copies;
-                           $i$a$-let-AircraftRearmManager$finishRearm$mount$1 = currentlySamex
+                           $i$a$_let_AircraftRearmManager$finishRearm$mount$1 = currentlySamex
                               ? RangesKt.coerceIn(capx - firedTag.getInt(mountId), 0, capx)
                               : 0;
-                           int newRemainingx = RangesKt.coerceIn($i$a$-let-AircraftRearmManager$finishRearm$mount$1 + alloc.getUnitsToRestore(), 0, capx);
+                           int newRemainingx = RangesKt.coerceIn($i$a$_let_AircraftRearmManager$finishRearm$mount$1 + alloc.getUnitsToRestore(), 0, capx);
                            if (newRemainingx > 0 || line.getFreePylonRestore()) {
                               selTag.putString(mountId, storeId);
                               countsTag.putInt(mountId, copies);
@@ -708,12 +708,12 @@ public final class AircraftRearmManager {
          boolean partialPending = showPrompt && Intrinsics.areEqual(st.getPartialConfirmPilot(), pilot.getUUID()) && now <= st.getPartialConfirmUntil();
          boolean noticeActive = st.getNoticeText().length() > 0 && now <= st.getNoticeUntil();
          JsonObject serialized = new JsonObject();
-         int $i$a$-apply-AircraftRearmManager$syncToPilot$payload$1 = 0;
+         int $i$a$_apply_AircraftRearmManager$syncToPilot$payload$1 = 0;
          serialized.addProperty("Vehicle", vehicle.getUUID().toString());
          serialized.addProperty("EntityId", vehicle.getId());
          JsonObject var16 = new JsonObject();
          String var18 = "Rearm";
-         int $i$a$-apply-AircraftRearmManager$syncToPilot$payload$1$1 = 0;
+         int $i$a$_apply_AircraftRearmManager$syncToPilot$payload$1$1 = 0;
          var16.addProperty("ShowPrompt", showPrompt);
          var16.addProperty("Active", active != null);
          var16.addProperty("Partial", active != null ? active.getPartial() : false);
@@ -754,7 +754,7 @@ public final class AircraftRearmManager {
 
          for (Object element$iv$iv : $this$associateBy$iv) {
             JsonObject currentlySame = (JsonObject)element$iv$iv;
-            int $i$a$-associateBy-AircraftRearmManager$buildDemands$mountMap$1 = 0;
+            int $i$a$_associateBy_AircraftRearmManager$buildDemands$mountMap$1 = 0;
             destination$iv$iv.put(currentlySame.get("Id").getAsString(), element$iv$iv);
          }
 
@@ -786,7 +786,7 @@ public final class AircraftRearmManager {
 
                         Object element$iv = var58.next();
                         Vec3 it = (Vec3)element$iv;
-                        int $i$a$-all-AircraftRearmManager$buildDemands$1 = 0;
+                        int $i$a$_all_AircraftRearmManager$buildDemands$1 = 0;
                         if (!AircraftWreckBreakup.detachedAt(vehicle, it)) {
                            var66 = false;
                            break;
@@ -863,7 +863,7 @@ public final class AircraftRearmManager {
                            Ammo var72 = consumer.getPlayerAmmoType();
                            if (var72 != null) {
                               Ammo it = var72;
-                              int $i$a$-let-AircraftRearmManager$buildDemands$key$1 = 0;
+                              int $i$a$_let_AircraftRearmManager$buildDemands$key$1 = 0;
                               yield "player_ammo:" + it.name;
                            } else {
                               yield null;
@@ -929,7 +929,7 @@ public final class AircraftRearmManager {
          label75: {
             for (Object element$iv : $this$any$iv) {
                String it = (String)element$iv;
-               int $i$a$-any-AircraftRearmManager$hasAnyExpenditure$1 = 0;
+               int $i$a$_any_AircraftRearmManager$hasAnyExpenditure$1 = 0;
                if (fired.getInt(it) > 0) {
                   var19 = true;
                   break label75;
@@ -983,7 +983,7 @@ public final class AircraftRearmManager {
 
             for (Object element$iv : $this$forEach$iv) {
                JsonElement it = (JsonElement)element$iv;
-               int $i$a$-forEach-AircraftRearmManager$activeGunChannelsFor$1 = 0;
+               int $i$a$_forEach_AircraftRearmManager$activeGunChannelsFor$1 = 0;
                out.add(it.getAsString());
             }
          }
@@ -996,7 +996,7 @@ public final class AircraftRearmManager {
 
             for (Object item$iv : var22) {
                JsonElement var13 = (JsonElement)item$iv;
-               int $i$a$-mapTo-AircraftRearmManager$activeGunChannelsFor$suspended$1 = 0;
+               int $i$a$_mapTo_AircraftRearmManager$activeGunChannelsFor$suspended$1 = 0;
                destination$iv.add(var13.getAsString());
             }
 
@@ -1020,7 +1020,7 @@ public final class AircraftRearmManager {
                if (var33 != null) {
                   String id = var33;
                   String var28 = selections.getString(id);
-                  int $i$a$-takeIf-AircraftRearmManager$activeGunChannelsFor$storeId$1 = 0;
+                  int $i$a$_takeIf_AircraftRearmManager$activeGunChannelsFor$storeId$1 = 0;
                   Intrinsics.checkNotNull(var28);
                   String var34 = !StringsKt.isBlank(var28) ? var28 : null;
                   if (var34 != null) {
@@ -1075,13 +1075,13 @@ public final class AircraftRearmManager {
       int $i$f$forEach = 0;
 
       for (Object element$iv$iv : pInv) {
-         int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv = 0;
+         int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv = 0;
          AircraftRearmPolicy.DemandLine it = (AircraftRearmPolicy.DemandLine)element$iv$iv;
-         int $i$a$-mapNotNullTo-AircraftRearmManager$collectAvailableItems$neededKeys$1 = 0;
+         int $i$a$_mapNotNullTo_AircraftRearmManager$collectAvailableItems$neededKeys$1 = 0;
          String var10000 = it.getAmmoItemId();
          if (var10000 != null) {
             Object it$iv = var10000;
-            int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv = 0;
+            int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv = 0;
             destination$iv.add(it$iv);
          }
       }
@@ -1112,7 +1112,7 @@ public final class AircraftRearmManager {
 
                Object element$iv = var28.next();
                Ammo it = (Ammo)element$iv;
-               int $i$a$-firstOrNull-AircraftRearmManager$collectAvailableItems$ammoType$1 = 0;
+               int $i$a$_firstOrNull_AircraftRearmManager$collectAvailableItems$ammoType$1 = 0;
                if (Intrinsics.areEqual(it.name, ammoName)) {
                   var33 = (Iterator)element$iv;
                   break;
@@ -1163,7 +1163,7 @@ public final class AircraftRearmManager {
 
                   Object element$iv = inPlayerBoxes.next();
                   Ammo it = (Ammo)element$iv;
-                  int $i$a$-firstOrNull-AircraftRearmManager$consumeItems$ammoType$1 = 0;
+                  int $i$a$_firstOrNull_AircraftRearmManager$consumeItems$ammoType$1 = 0;
                   if (Intrinsics.areEqual(it.name, ammoName)) {
                      var27 = element$iv;
                      break;
@@ -1233,14 +1233,14 @@ public final class AircraftRearmManager {
       ResourceLocation var2 = ResourceLocation.tryParse(key);
       if (var2 != null) {
          IForgeRegistry var5 = ForgeRegistries.ITEMS;
-         int $i$a$-takeIf-AircraftRearmManager$resolveItem$1 = 0;
+         int $i$a$_takeIf_AircraftRearmManager$resolveItem$1 = 0;
          ResourceLocation var3 = var5.containsKey(var2) ? var2 : null;
          if (var3 != null) {
             IForgeRegistry it = ForgeRegistries.ITEMS;
-            int $i$a$-let-AircraftRearmManager$resolveItem$2 = 0;
+            int $i$a$_let_AircraftRearmManager$resolveItem$2 = 0;
             Item var4 = (Item)it.getValue(var3);
             if (var4 != null) {
-               $i$a$-takeIf-AircraftRearmManager$resolveItem$1 = 0;
+               $i$a$_takeIf_AircraftRearmManager$resolveItem$1 = 0;
                return !Intrinsics.areEqual(var4, Items.AIR) ? var4 : null;
             }
          }
@@ -1284,7 +1284,7 @@ public final class AircraftRearmManager {
 
                for (Object element$iv$iv : $this$filter$iv) {
                   String it = (String)element$iv$iv;
-                  int $i$a$-filter-AircraftRearmManager$describeAmmoKey$2 = 0;
+                  int $i$a$_filter_AircraftRearmManager$describeAmmoKey$2 = 0;
                   if (it.length() > 0) {
                      destination$iv$iv.add(element$iv$iv);
                   }
@@ -1307,7 +1307,7 @@ public final class AircraftRearmManager {
          return null;
       } else {
          ServerPlayer passenger = var10000;
-         int $i$a$-takeIf-AircraftRearmManager$seatedPilot$1 = 0;
+         int $i$a$_takeIf_AircraftRearmManager$seatedPilot$1 = 0;
          return passenger.getVehicle() == vehicle && passenger.isAlive() && !passenger.isSpectator() ? passenger : null;
       }
    }
@@ -1360,7 +1360,7 @@ public final class AircraftRearmManager {
       Intrinsics.checkNotNullParameter($selections, "$selections");
       Intrinsics.checkNotNullParameter(it, "it");
       String var2 = $selections.getString(it);
-      int $i$a$-takeIf-AircraftRearmManager$targetCountermeasureCapacity$bonus$1$1 = 0;
+      int $i$a$_takeIf_AircraftRearmManager$targetCountermeasureCapacity$bonus$1$1 = 0;
       return !StringsKt.isBlank(var2) ? var2 : null;
    }
 
@@ -1380,7 +1380,7 @@ public final class AircraftRearmManager {
       String var7;
       if (it.length() > 0) {
          char p0 = it.charAt(0);
-         int $i$a$-replaceFirstCharWithChar-AircraftRearmManager$describeAmmoKey$1$1 = 0;
+         int $i$a$_replaceFirstCharWithChar_AircraftRearmManager$describeAmmoKey$1$1 = 0;
          p0 = Character.toUpperCase(p0);
          byte var4 = 1;
          var7 = it.substring(var4);
@@ -1399,7 +1399,7 @@ public final class AircraftRearmManager {
       String var7;
       if (it.length() > 0) {
          char p0 = it.charAt(0);
-         int $i$a$-replaceFirstCharWithChar-AircraftRearmManager$describeAmmoKey$3$1 = 0;
+         int $i$a$_replaceFirstCharWithChar_AircraftRearmManager$describeAmmoKey$3$1 = 0;
          p0 = Character.toUpperCase(p0);
          byte var4 = 1;
          var7 = it.substring(var4);

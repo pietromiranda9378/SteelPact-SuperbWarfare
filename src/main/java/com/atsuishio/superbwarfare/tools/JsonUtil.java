@@ -34,7 +34,7 @@ public final class JsonUtil {
          int $i$f$forEach = 0;
 
          for (Entry element$iv : $this$forEach$iv.entrySet()) {
-            int $i$a$-forEach-JsonUtil$convertKxJsonToGson$1 = 0;
+            int $i$a$_forEach_JsonUtil$convertKxJsonToGson$1 = 0;
             String key = (String)element$iv.getKey();
             kotlinx.serialization.json.JsonElement value = (kotlinx.serialization.json.JsonElement)element$iv.getValue();
             gsonObj.add(key, convertKxJsonToGson(value));
@@ -48,7 +48,7 @@ public final class JsonUtil {
 
          for (Object element$iv : $this$forEach$iv) {
             kotlinx.serialization.json.JsonElement it = (kotlinx.serialization.json.JsonElement)element$iv;
-            int $i$a$-forEach-JsonUtil$convertKxJsonToGson$2 = 0;
+            int $i$a$_forEach_JsonUtil$convertKxJsonToGson$2 = 0;
             gsonArray.add(convertKxJsonToGson(it));
          }
 
@@ -103,7 +103,7 @@ public final class JsonUtil {
       } else if (gson instanceof com.google.gson.JsonObject) {
          Map $i$f$map = MapsKt.createMapBuilder(((com.google.gson.JsonObject)gson).size());
          Map $this$convertGsonToKxJson_u24lambda_u242 = $i$f$map;
-         int $i$a$-buildMap-JsonUtil$convertGsonToKxJson$1 = 0;
+         int $i$a$_buildMap_JsonUtil$convertGsonToKxJson$1 = 0;
 
          for (Entry var7 : ((com.google.gson.JsonObject)gson).entrySet()) {
             Intrinsics.checkNotNull(var7);
@@ -124,7 +124,7 @@ public final class JsonUtil {
 
          for (Object item$iv$iv : $this$map$iv) {
             JsonElement var19 = (JsonElement)item$iv$iv;
-            int $i$a$-map-JsonUtil$convertGsonToKxJson$2 = 0;
+            int $i$a$_map_JsonUtil$convertGsonToKxJson$2 = 0;
             Intrinsics.checkNotNull(var19);
             destination$iv$iv.add(convertGsonToKxJson(var19));
          }

@@ -72,11 +72,11 @@ public final class FixedWingGunSight {
       FixedWingGunSight $this$aimPoint_u24lambda_u241;
       try {
          $this$aimPoint_u24lambda_u241 = var11;
-         int $i$a$-runCatching-FixedWingGunSight$aimPoint$gunPoint$1 = 0;
+         int $i$a$_runCatching_FixedWingGunSight$aimPoint$gunPoint$1 = 0;
          NominalShotSnapshot var14 = VehicleShotPredictionService.captureClientNominalSnapshotIfFiredNow(vehicle, (Entity)player, partialTick).getSnapshot();
          Vec3 var10000;
          if (var14 != null) {
-            int $i$a$-let-FixedWingGunSight$aimPoint$gunPoint$1$1 = 0;
+            int $i$a$_let_FixedWingGunSight$aimPoint$gunPoint$1$1 = 0;
             var10000 = VehicleRangeBallistics.INSTANCE.atRangePlane(var14, camera, direction, range);
          } else {
             var10000 = null;
@@ -91,7 +91,7 @@ public final class FixedWingGunSight {
       Vec3 var25;
       if (world != null) {
          label69: {
-            int $i$a$-takeIf-FixedWingGunSight$aimPoint$gunPoint$2 = 0;
+            int $i$a$_takeIf_FixedWingGunSight$aimPoint$gunPoint$2 = 0;
             double var21 = world.x;
             if (!Double.isInfinite(var21) && !Double.isNaN(var21)) {
                var21 = world.y;
@@ -141,7 +141,7 @@ public final class FixedWingGunSight {
       FixedWingGunSight $this$pilotBallisticSight_u24lambda_u243;
       try {
          $this$pilotBallisticSight_u24lambda_u243 = range;
-         int $i$a$-runCatching-FixedWingGunSight$pilotBallisticSight$snapshot$1 = 0;
+         int $i$a$_runCatching_FixedWingGunSight$pilotBallisticSight$snapshot$1 = 0;
          $this$pilotBallisticSight_u24lambda_u243 = (FixedWingGunSight)Result.constructor-impl(
             VehicleShotPredictionService.captureClientNominalSnapshotIfFiredNow(vehicle, (Entity)player, partialTick).getSnapshot()
          );
@@ -154,7 +154,7 @@ public final class FixedWingGunSight {
       );
       NominalShotSnapshot var10000;
       if (traceDirection != null) {
-         int $i$a$-let-FixedWingGunSight$pilotBallisticSight$snapshot$2 = 0;
+         int $i$a$_let_FixedWingGunSight$pilotBallisticSight$snapshot$2 = 0;
          var10000 = INSTANCE.centerSymmetricWingPod(vehicle, partialTick, traceDirection);
       } else {
          var10000 = null;
@@ -169,7 +169,7 @@ public final class FixedWingGunSight {
                $this$pilotBallisticSight_u24lambda_u243 = var21.getDirection();
                if ($this$pilotBallisticSight_u24lambda_u243 != null) {
                   label144: {
-                     int $i$a$-takeIf-FixedWingGunSight$pilotBallisticSight$traceDirection$1 = 0;
+                     int $i$a$_takeIf_FixedWingGunSight$pilotBallisticSight$traceDirection$1 = 0;
                      double var15 = $this$pilotBallisticSight_u24lambda_u243.x;
                      if (!Double.isInfinite(var15) && !Double.isNaN(var15)) {
                         var15 = $this$pilotBallisticSight_u24lambda_u243.y;
@@ -208,10 +208,10 @@ public final class FixedWingGunSight {
       FixedWingGunSight $this$pilotBallisticSight_u24lambda_u247;
       try {
          $this$pilotBallisticSight_u24lambda_u247 = it;
-         int $i$a$-runCatching-FixedWingGunSight$pilotBallisticSight$gunPoint$1 = 0;
+         int $i$a$_runCatching_FixedWingGunSight$pilotBallisticSight$gunPoint$1 = 0;
          Vec3 var40;
          if (snapshot != null) {
-            int $i$a$-let-FixedWingGunSight$pilotBallisticSight$gunPoint$1$1 = 0;
+            int $i$a$_let_FixedWingGunSight$pilotBallisticSight$gunPoint$1$1 = 0;
             var40 = VehicleRangeBallistics.INSTANCE.atRangePlane(snapshot, referenceOrigin, traceDirectionx, rangex);
          } else {
             var40 = null;
@@ -226,7 +226,7 @@ public final class FixedWingGunSight {
       Vec3 var42;
       if (world != null) {
          label115: {
-            int $i$a$-takeIf-FixedWingGunSight$pilotBallisticSight$gunPoint$2 = 0;
+            int $i$a$_takeIf_FixedWingGunSight$pilotBallisticSight$gunPoint$2 = 0;
             double itx = world.x;
             if (!Double.isInfinite(itx) && !Double.isNaN(itx)) {
                itx = world.y;
@@ -282,12 +282,12 @@ public final class FixedWingGunSight {
                   }
 
                   Vec3 it = (Vec3)hull.next();
-                  int $i$a$-minOf-FixedWingGunSight$centerSymmetricWingPod$spansBothSides$1 = 0;
+                  int $i$a$_minOf_FixedWingGunSight$centerSymmetricWingPod$spansBothSides$1 = 0;
                   double localDir = it.x;
 
                   while (hull.hasNext()) {
                      Vec3 itx = (Vec3)hull.next();
-                     int $i$a$-minOf-FixedWingGunSight$centerSymmetricWingPod$spansBothSides$1x = 0;
+                     int $i$a$_minOf_FixedWingGunSight$centerSymmetricWingPod$spansBothSides$1x = 0;
                      double centeredDir = itx.x;
                      localDir = Math.min(localDir, centeredDir);
                   }
@@ -299,12 +299,12 @@ public final class FixedWingGunSight {
                      }
 
                      it = (Vec3)hull.next();
-                     $i$a$-minOf-FixedWingGunSight$centerSymmetricWingPod$spansBothSides$1 = 0;
+                     $i$a$_minOf_FixedWingGunSight$centerSymmetricWingPod$spansBothSides$1 = 0;
                      localDir = it.x;
 
                      while (hull.hasNext()) {
                         Vec3 itx = (Vec3)hull.next();
-                        int $i$a$-maxOf-FixedWingGunSight$centerSymmetricWingPod$spansBothSides$2 = 0;
+                        int $i$a$_maxOf_FixedWingGunSight$centerSymmetricWingPod$spansBothSides$2 = 0;
                         double var35 = itx.x;
                         localDir = Math.max(localDir, var35);
                      }
@@ -364,7 +364,7 @@ public final class FixedWingGunSight {
                                     RocketMotorFlight var45;
                                     if (var44 != null) {
                                        RocketMotorFlight it = var44;
-                                       int $i$a$-let-FixedWingGunSight$centerSymmetricWingPod$centeredRocket$1 = 0;
+                                       int $i$a$_let_FixedWingGunSight$centerSymmetricWingPod$centeredRocket$1 = 0;
                                        var45 = new RocketMotorFlight(it.getMotor(), 0.0, 0.0, centeredDir);
                                     } else {
                                        var45 = null;

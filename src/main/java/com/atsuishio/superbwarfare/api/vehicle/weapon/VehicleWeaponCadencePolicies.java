@@ -40,7 +40,7 @@ public final class VehicleWeaponCadencePolicies {
          if (var10000 != null) {
             int rate = var10000;
             if (rate <= 0) {
-               int $i$a$-require-VehicleWeaponCadencePolicies$apply$1 = 0;
+               int $i$a$_require_VehicleWeaponCadencePolicies$apply$1 = 0;
                String var7 = "Cadence policy must provide a positive event rate";
                throw new IllegalArgumentException(var7.toString());
             }

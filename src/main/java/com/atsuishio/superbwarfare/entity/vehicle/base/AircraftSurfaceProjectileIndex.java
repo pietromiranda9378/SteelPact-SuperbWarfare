@@ -35,7 +35,7 @@ public final class AircraftSurfaceProjectileIndex {
             Object value$iv = $this$getOrPut$iv.get(key$iv);
             Object var10000;
             if (value$iv == null) {
-               int $i$a$-getOrPut-AircraftSurfaceProjectileIndex$update$1 = 0;
+               int $i$a$_getOrPut_AircraftSurfaceProjectileIndex$update$1 = 0;
                Object answer$iv = new PhysicalBoundsIndex();
                $this$getOrPut$iv.put(key$iv, answer$iv);
                var10000 = answer$iv;
@@ -80,7 +80,7 @@ public final class AircraftSurfaceProjectileIndex {
 
                   for (Object element$iv$iv : $this$filter$iv) {
                      VehicleEntity it = (VehicleEntity)element$iv$iv;
-                     int $i$a$-filter-AircraftSurfaceProjectileIndex$query$1 = 0;
+                     int $i$a$_filter_AircraftSurfaceProjectileIndex$query$1 = 0;
                      if (!it.isRemoved() && it.isAddedToWorld() && it.level() == level) {
                         destination$iv$iv.add(element$iv$iv);
                      }

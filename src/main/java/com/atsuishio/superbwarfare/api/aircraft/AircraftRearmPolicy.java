@@ -151,7 +151,7 @@ public final class AircraftRearmPolicy {
 
                      for (Object item$iv$iv : $this$map$iv) {
                         JsonElement item$iv$ivx = (JsonElement)item$iv$iv;
-                        int $i$a$-map-AircraftRearmPolicy$isIntegratedAircraftGun$builtIn$1 = 0;
+                        int $i$a$_map_AircraftRearmPolicy$isIntegratedAircraftGun$builtIn$1 = 0;
                         destination$iv$iv.add(item$iv$ivx.getAsString());
                      }
 
@@ -180,7 +180,7 @@ public final class AircraftRearmPolicy {
 
                      for (Object item$iv$iv : $this$map$iv) {
                         JsonElement var26 = (JsonElement)item$iv$iv;
-                        int $i$a$-map-AircraftRearmPolicy$isIntegratedAircraftGun$suspended$1 = 0;
+                        int $i$a$_map_AircraftRearmPolicy$isIntegratedAircraftGun$suspended$1 = 0;
                         destination$iv$iv.add(var26.getAsString());
                      }
 
@@ -290,7 +290,7 @@ public final class AircraftRearmPolicy {
 
             Object element$iv = $i$f$anyx.next();
             String it = (String)element$iv;
-            int $i$a$-any-AircraftRearmPolicy$isNativeBulletOrAutocannon$1 = 0;
+            int $i$a$_any_AircraftRearmPolicy$isNativeBulletOrAutocannon$1 = 0;
             if (StringsKt.contains$default(lower, it, false, 2, null)) {
                var19 = true;
                break;
@@ -341,7 +341,7 @@ public final class AircraftRearmPolicy {
 
                Object element$iv = var15.next();
                String it = (String)element$iv;
-               int $i$a$-any-AircraftRearmPolicy$isNativeBulletOrAutocannon$2 = 0;
+               int $i$a$_any_AircraftRearmPolicy$isNativeBulletOrAutocannon$2 = 0;
                if (StringsKt.contains$default(projectileId, it, false, 2, null)) {
                   var24 = true;
                   break;
@@ -396,7 +396,7 @@ public final class AircraftRearmPolicy {
 
       for (Object element$iv$iv : $this$filter$iv) {
          AircraftRearmPolicy.DemandLine it = (AircraftRearmPolicy.DemandLine)element$iv$iv;
-         int $i$a$-filter-AircraftRearmPolicy$plan$activeLines$1 = 0;
+         int $i$a$_filter_AircraftRearmPolicy$plan$activeLines$1 = 0;
          if (it.getUnitsMissing() > 0 || it.getFreePylonRestore()) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -415,7 +415,7 @@ public final class AircraftRearmPolicy {
 
          for (Object item$iv$iv : $this$map$iv) {
             AircraftRearmPolicy.DemandLine var55 = (AircraftRearmPolicy.DemandLine)item$iv$iv;
-            int $i$a$-map-AircraftRearmPolicy$plan$allocs$1 = 0;
+            int $i$a$_map_AircraftRearmPolicy$plan$allocs$1 = 0;
             destination$iv$ivx.add(new AircraftRearmPolicy.AllocatedLine(var55, var55.getUnitsMissing(), 0));
          }
 
@@ -442,8 +442,8 @@ public final class AircraftRearmPolicy {
          int $i$f$forEach = 0;
 
          for (Entry element$iv$iv$iv : $this$mapNotNull$iv.entrySet()) {
-            int $i$a$-forEach-MapsKt___MapsKt$mapNotNullTo$1$iv$iv = 0;
-            int $i$a$-mapNotNull-AircraftRearmPolicy$plan$shortfalls$1 = 0;
+            int $i$a$_forEach_MapsKt___MapsKt$mapNotNullTo$1$iv$iv = 0;
+            int $i$a$_mapNotNull_AircraftRearmPolicy$plan$shortfalls$1 = 0;
             String item = (String)element$iv$iv$iv.getKey();
             int need = ((Number)element$iv$iv$iv.getValue()).intValue();
             Integer var63 = (Integer)availableItems.get(item);
@@ -451,7 +451,7 @@ public final class AircraftRearmPolicy {
             AircraftRearmPolicy.Shortfall var64 = have >= need ? null : new AircraftRearmPolicy.Shortfall(item, need, have);
             if (var64 != null) {
                Object it$iv$iv = var64;
-               int $i$a$-let-MapsKt___MapsKt$mapNotNullTo$1$1$iv$iv = 0;
+               int $i$a$_let_MapsKt___MapsKt$mapNotNullTo$1$1$iv$iv = 0;
                destination$iv$ivx.add(it$iv$iv);
             }
          }
@@ -523,7 +523,7 @@ public final class AircraftRearmPolicy {
       CharSequence var2 = keyLabel;
       Object var10000;
       if (StringsKt.isBlank(var2)) {
-         int $i$a$-ifBlank-AircraftRearmPolicy$partialPromptMessage$clean$1 = 0;
+         int $i$a$_ifBlank_AircraftRearmPolicy$partialPromptMessage$clean$1 = 0;
          var10000 = "F";
       } else {
          var10000 = var2;

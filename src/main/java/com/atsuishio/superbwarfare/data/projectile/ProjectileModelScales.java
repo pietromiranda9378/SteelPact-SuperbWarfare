@@ -69,14 +69,14 @@ public final class ProjectileModelScales {
       int $i$f$forEach = 0;
 
       for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-         int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+         int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
          ProjectileModelScale record = (ProjectileModelScale)element$iv$iv$iv;
-         int $i$a$-mapNotNull-ProjectileModelScales$reload$1 = 0;
+         int $i$a$_mapNotNull_ProjectileModelScales$reload$1 = 0;
          ResolvedProjectileProfile var10000 = INSTANCE.standIn$superbwarfare(record);
          Pair var19;
          if (var10000 != null) {
             ResolvedProjectileProfile it = var10000;
-            int $i$a$-let-ProjectileModelScales$reload$1$1 = 0;
+            int $i$a$_let_ProjectileModelScales$reload$1$1 = 0;
             var19 = TuplesKt.to(record.getType(), it);
          } else {
             var19 = null;
@@ -84,7 +84,7 @@ public final class ProjectileModelScales {
 
          if (var19 != null) {
             Object it$iv$iv = var19;
-            int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+            int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
             destination$iv$iv.add(it$iv$iv);
          }
       }

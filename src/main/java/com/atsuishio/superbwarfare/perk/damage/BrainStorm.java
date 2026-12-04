@@ -20,7 +20,7 @@ public final class BrainStorm extends Perk {
    public void modifyProperty(@NotNull PMC<GunData, DefaultGunData> modifier) {
       Intrinsics.checkNotNullParameter(modifier, "modifier");
       GunProp.Companion $this$modifyProperty_u24lambda_u240 = GunProp.Companion;
-      int $i$a$-with-BrainStorm$modifyProperty$1 = 0;
+      int $i$a$_with_BrainStorm$modifyProperty$1 = 0;
       GunProp var4 = GunProp.HEADSHOT;
       modifier.set(var4, modifier.get(var4).doubleValue() + 0.25 * ((GunData)modifier.getData()).perk.getLevel(INSTANCE));
    }

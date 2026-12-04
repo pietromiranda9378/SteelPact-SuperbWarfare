@@ -33,7 +33,7 @@ public final class AircraftMissileLaunchers {
          JsonElement var10000 = definition.get("WeaponSeat");
          if (var10000 != null) {
             JsonElement var1 = var10000;
-            int $i$a$-takeIf-AircraftMissileLaunchers$weaponSeat$1 = 0;
+            int $i$a$_takeIf_AircraftMissileLaunchers$weaponSeat$1 = 0;
             var10000 = var1.isJsonPrimitive() && var1.getAsJsonPrimitive().isNumber() ? var1 : null;
             if (var10000 != null) {
                return RangesKt.coerceIn(var10000.getAsInt(), 0, 31);
@@ -60,7 +60,7 @@ public final class AircraftMissileLaunchers {
          if (definition != null) {
             JsonElement var3 = definition.get("WeaponSeats");
             if (var3 != null) {
-               int $i$a$-takeIf-AircraftMissileLaunchers$weaponSeats$listed$1 = 0;
+               int $i$a$_takeIf_AircraftMissileLaunchers$weaponSeats$listed$1 = 0;
                JsonElement var4 = var3.isJsonArray() ? var3 : null;
                if (var4 != null) {
                   JsonArray var5 = var4.getAsJsonArray();
@@ -72,19 +72,19 @@ public final class AircraftMissileLaunchers {
                      int $i$f$forEach = 0;
 
                      for (Object element$iv$iv$iv : var26) {
-                        int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+                        int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                         JsonElement e = (JsonElement)element$iv$iv$iv;
-                        int $i$a$-mapNotNull-AircraftMissileLaunchers$weaponSeats$listed$2 = 0;
-                        int $i$a$-takeIf-AircraftMissileLaunchers$weaponSeats$listed$2$1 = 0;
+                        int $i$a$_mapNotNull_AircraftMissileLaunchers$weaponSeats$listed$2 = 0;
+                        int $i$a$_takeIf_AircraftMissileLaunchers$weaponSeats$listed$2$1 = 0;
                         JsonElement var28 = e.isJsonPrimitive() && e.getAsJsonPrimitive().isNumber() ? e : null;
                         Integer var29;
                         if (var28 != null) {
                            Integer it = var28.getAsInt();
-                           $i$a$-takeIf-AircraftMissileLaunchers$weaponSeats$listed$2$1 = it.intValue();
-                           int $i$a$-takeIf-AircraftMissileLaunchers$weaponSeats$listed$2$2 = 0;
+                           $i$a$_takeIf_AircraftMissileLaunchers$weaponSeats$listed$2$1 = it.intValue();
+                           int $i$a$_takeIf_AircraftMissileLaunchers$weaponSeats$listed$2$2 = 0;
                            var29 = (
-                                 0 <= $i$a$-takeIf-AircraftMissileLaunchers$weaponSeats$listed$2$1
-                                    ? $i$a$-takeIf-AircraftMissileLaunchers$weaponSeats$listed$2$1 < 32
+                                 0 <= $i$a$_takeIf_AircraftMissileLaunchers$weaponSeats$listed$2$1
+                                    ? $i$a$_takeIf_AircraftMissileLaunchers$weaponSeats$listed$2$1 < 32
                                     : false
                               )
                               ? it
@@ -95,7 +95,7 @@ public final class AircraftMissileLaunchers {
 
                         if (var29 != null) {
                            Object it$iv$iv = var29;
-                           int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+                           int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                            destination$iv$iv.add(it$iv$iv);
                         }
                      }

@@ -158,7 +158,7 @@ public final class ClientProjectileVisuals {
          } else {
             var10000 = ProjectileProfileTable.received(message.getProfileHandle());
             if (var10000 == null) {
-               int $i$a$-requireNotNull-ClientProjectileVisuals$launch$profile$1 = 0;
+               int $i$a$_requireNotNull_ClientProjectileVisuals$launch$profile$1 = 0;
                String var5 = "Missing projectile visual profile handle " + message.getProfileHandle() + " for " + message.getId();
                throw new IllegalArgumentException(var5.toString());
             }

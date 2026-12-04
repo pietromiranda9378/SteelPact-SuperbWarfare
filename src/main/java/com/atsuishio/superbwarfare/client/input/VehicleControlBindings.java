@@ -266,7 +266,7 @@ public final class VehicleControlBindings {
 
                Object element$iv = var3.next();
                VehicleKeyMapping it = (VehicleKeyMapping)element$iv;
-               int $i$a$-any-VehicleControlBindings$shouldSuppress$1 = 0;
+               int $i$a$_any_VehicleControlBindings$shouldSuppress$1 = 0;
                Key var10001 = mapping.getKey();
                Intrinsics.checkNotNullExpressionValue(var10001, "getKey(...)");
                if (it.claims(var10001)) {

@@ -50,7 +50,7 @@ public final class AircraftLoadoutLayout {
          while (minElem$iv.hasNext()) {
             int element$iv$iv = ((IntIterator)minElem$iv).nextInt();
             int y = element$iv$iv;
-            int $i$a$-flatMap-AircraftLoadoutLayout$place$candidates$1 = 0;
+            int $i$a$_flatMap_AircraftLoadoutLayout$place$candidates$1 = 0;
             Iterable $this$map$iv = (Iterable)RangesKt.step((IntProgression)(new IntRange(left, right)), 24);
             int $i$f$map = 0;
             var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
@@ -59,7 +59,7 @@ public final class AircraftLoadoutLayout {
 
             while ($i$f$none.hasNext()) {
                int item$iv$iv = ((IntIterator)$i$f$none).nextInt();
-               int $i$a$-map-AircraftLoadoutLayout$place$candidates$1$1 = 0;
+               int $i$a$_map_AircraftLoadoutLayout$place$candidates$1$1 = 0;
                destination$iv$ivx.add(TuplesKt.to(item$iv$iv, y));
             }
 
@@ -75,7 +75,7 @@ public final class AircraftLoadoutLayout {
 
          for (Object element$iv$iv : $this$filter$iv) {
             Pair var57 = (Pair)element$iv$iv;
-            int $i$a$-filter-AircraftLoadoutLayout$place$position$1 = 0;
+            int $i$a$_filter_AircraftLoadoutLayout$place$position$1 = 0;
             int x = ((Number)var57.component1()).intValue();
             int y = ((Number)var57.component2()).intValue();
             var $this$none$iv = assigned;
@@ -94,7 +94,7 @@ public final class AircraftLoadoutLayout {
 
                   Object element$iv = var66.next();
                   AircraftLoadoutLayout.Placement it = (AircraftLoadoutLayout.Placement)element$iv;
-                  int $i$a$-none-AircraftLoadoutLayout$place$position$1$1 = 0;
+                  int $i$a$_none_AircraftLoadoutLayout$place$position$1$1 = 0;
                   if (x < it.getX() + 20 + 3 && x + 20 + 3 > it.getX() && y < it.getY() + 14 + 3 && y + 14 + 3 > it.getY()) {
                      var68 = false;
                      break;
@@ -118,7 +118,7 @@ public final class AircraftLoadoutLayout {
                var10000 = destination$iv$ivx;
             } else {
                Pair var47 = (Pair)destination$iv$ivx;
-               int $i$a$-minByOrNull-AircraftLoadoutLayout$place$position$2 = 0;
+               int $i$a$_minByOrNull_AircraftLoadoutLayout$place$position$2 = 0;
                int xx = ((Number)var47.component1()).intValue();
                int yx = ((Number)var47.component2()).intValue();
                double minValue$iv = Math.pow(xx - ((Number)preferred.getFirst()).intValue(), 2) + Math.pow(yx - ((Number)preferred.getSecond()).intValue(), 2);

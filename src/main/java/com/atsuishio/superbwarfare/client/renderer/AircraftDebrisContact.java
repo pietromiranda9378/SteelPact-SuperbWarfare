@@ -142,7 +142,7 @@ public final class AircraftDebrisContact {
       double var10000 = a.distanceToSqr(b);
       double ba = ah.length() + bh.length();
       double var35 = var10000;
-      int $i$a$-let-AircraftDebrisContact$separation$1 = 0;
+      int $i$a$_let_AircraftDebrisContact$separation$1 = 0;
       double var37 = ba * ba;
       if (var35 > var37) {
          return null;
@@ -161,7 +161,7 @@ public final class AircraftDebrisContact {
 
          for (Object element$iv$iv : candidate) {
             Vec3 x = (Vec3)element$iv$iv;
-            int $i$a$-flatMap-AircraftDebrisContact$separation$2 = 0;
+            int $i$a$_flatMap_AircraftDebrisContact$separation$2 = 0;
             Iterable $this$map$iv = bax;
             int $i$f$map = 0;
             var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
@@ -169,7 +169,7 @@ public final class AircraftDebrisContact {
 
             for (Object item$iv$iv : $this$map$iv) {
                Vec3 it = (Vec3)item$iv$iv;
-               int $i$a$-map-AircraftDebrisContact$separation$2$1 = 0;
+               int $i$a$_map_AircraftDebrisContact$separation$2$1 = 0;
                destination$iv$ivx.add(x.cross(it));
             }
 
@@ -219,7 +219,7 @@ public final class AircraftDebrisContact {
 
       for (Object item$iv$iv : var11) {
          Vector3f it = (Vector3f)item$iv$iv;
-         int $i$a$-map-AircraftDebrisContact$separation$axes$1 = 0;
+         int $i$a$_map_AircraftDebrisContact$separation$axes$1 = 0;
          q.transform(it);
          destination$iv$iv.add(new Vec3(it.x, it.y, it.z));
       }

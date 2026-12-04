@@ -68,7 +68,7 @@ public final class GroundVehicleHullHud {
       ResourceLocation var10000 = entry.getTexture();
       if (var10000 != null) {
          ResourceLocation it = var10000;
-         int $i$a$-let-GroundVehicleHullHud$close$1 = 0;
+         int $i$a$_let_GroundVehicleHullHud$close$1 = 0;
          Minecraft.getInstance().textureManager.release(it);
       }
    }
@@ -94,7 +94,7 @@ public final class GroundVehicleHullHud {
          int $i$f$getOrPut = 0;
          Object value$iv = $this$getOrPut$iv.get(source);
          if (value$iv == null) {
-            int $i$a$-getOrPut-GroundVehicleHullHud$draw$entry$1 = 0;
+            int $i$a$_getOrPut_GroundVehicleHullHud$draw$entry$1 = 0;
             if (cache.size() >= 64) {
                Iterator oldest = cache.entrySet().iterator();
                var10000 = (ResourceLocation)oldest.next();
@@ -199,10 +199,10 @@ public final class GroundVehicleHullHud {
          VehicleHullRaster.Image var15;
          try {
             InputStream input = var14;
-            int $i$a$-use-GroundVehicleHullHud$draw$entry$1$1$1 = 0;
+            int $i$a$_use_GroundVehicleHullHud$draw$entry$1$1$1 = 0;
             byte[] bytes = input.readNBytes(67108865);
             if (bytes.length > 67108864) {
-               int $i$a$-require-GroundVehicleHullHud$draw$entry$1$1$1$1 = 0;
+               int $i$a$_require_GroundVehicleHullHud$draw$entry$1$1$1$1 = 0;
                String var16 = "Hull source exceeds size bound";
                throw new IllegalArgumentException(var16.toString());
             }

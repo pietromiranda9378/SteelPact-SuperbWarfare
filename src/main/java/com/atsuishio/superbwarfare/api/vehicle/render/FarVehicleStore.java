@@ -80,7 +80,7 @@ public final class FarVehicleStore {
       boolean var10000;
       if (this.pending != null) {
          FarVehicleStore.Pending it = this.pending;
-         int $i$a$-let-FarVehicleStore$expire$1 = 0;
+         int $i$a$_let_FarVehicleStore$expire$1 = 0;
          var10000 = now - it.getStartedTick() > 60L;
       } else {
          var10000 = false;
@@ -121,7 +121,7 @@ public final class FarVehicleStore {
             label328: {
                for (Object element$iv : $this$any$iv) {
                   FarVehicleSnapshot it = (FarVehicleSnapshot)element$iv;
-                  int $i$a$-any-FarVehicleStore$accept$1 = 0;
+                  int $i$a$_any_FarVehicleStore$accept$1 = 0;
                   if (!it.valid()) {
                      var10000 = true;
                      break label328;
@@ -137,7 +137,7 @@ public final class FarVehicleStore {
 
             try {
                FarVehicleStore $this$accept_u24lambda_u242 = var45;
-               int $i$a$-runCatching-FarVehicleStore$accept$2 = 0;
+               int $i$a$_runCatching_FarVehicleStore$accept$2 = 0;
                var49 = Result.constructor-impl(UUID.fromString(sessionId).toString());
             } catch (Throwable var44) {
                var49 = Result.constructor-impl(ResultKt.createFailure(var44));
@@ -154,7 +154,7 @@ public final class FarVehicleStore {
 
             for (Object item$iv$iv : $this$any$iv) {
                FarVehicleSnapshot discontinuity = (FarVehicleSnapshot)item$iv$iv;
-               int $i$a$-map-FarVehicleStore$accept$3 = 0;
+               int $i$a$_map_FarVehicleStore$accept$3 = 0;
                destination$iv$iv.add(discontinuity.getId());
             }
 
@@ -169,7 +169,7 @@ public final class FarVehicleStore {
 
             for (Object item$iv$iv : $this$any$iv) {
                FarVehicleSnapshot var84 = (FarVehicleSnapshot)item$iv$iv;
-               int $i$a$-map-FarVehicleStore$accept$4 = 0;
+               int $i$a$_map_FarVehicleStore$accept$4 = 0;
                destination$iv$iv.add(var84.getUuid());
             }
 
@@ -216,7 +216,7 @@ public final class FarVehicleStore {
 
                for (Object item$iv$iv : $this$map$iv) {
                   FarVehicleSnapshot depleted = (FarVehicleSnapshot)item$iv$iv;
-                  int $i$a$-map-FarVehicleStore$accept$5 = 0;
+                  int $i$a$_map_FarVehicleStore$accept$5 = 0;
                   destination$iv$ivx.add(
                      FarVehicleSnapshot.copy$default(
                         depleted,
@@ -277,7 +277,7 @@ public final class FarVehicleStore {
 
                while (var92.hasNext()) {
                   int element$iv$iv = ((IntIterator)var92).nextInt();
-                  int $i$a$-flatMap-FarVehicleStore$accept$complete$1 = 0;
+                  int $i$a$_flatMap_FarVehicleStore$accept$complete$1 = 0;
                   Iterable list$iv$iv = (Iterable)MapsKt.getValue(p.getParts(), element$iv$iv);
                   CollectionsKt.addAll(destination$iv$ivxx, list$iv$iv);
                }
@@ -291,7 +291,7 @@ public final class FarVehicleStore {
 
                   for (Object item$iv$iv : $this$map$ivx) {
                      FarVehicleSnapshot var101 = (FarVehicleSnapshot)item$iv$iv;
-                     int $i$a$-map-FarVehicleStore$accept$6 = 0;
+                     int $i$a$_map_FarVehicleStore$accept$6 = 0;
                      destination$iv$ivxx.add(var101.getId());
                   }
 
@@ -303,7 +303,7 @@ public final class FarVehicleStore {
 
                      for (Object item$iv$iv : $this$map$ivxx) {
                         FarVehicleSnapshot var102 = (FarVehicleSnapshot)item$iv$iv;
-                        int $i$a$-map-FarVehicleStore$accept$7 = 0;
+                        int $i$a$_map_FarVehicleStore$accept$7 = 0;
                         destination$iv$ivxx.add(var102.getUuid());
                      }
 
@@ -554,7 +554,7 @@ public final class FarVehicleStore {
             }
 
             float f = ((Number)item$iv$iv).floatValue();
-            int $i$a$-mapIndexed-FarVehicleStore$Companion$interpolate$1 = 0;
+            int $i$a$_mapIndexed_FarVehicleStore$Companion$interpolate$1 = 0;
             destination$iv$iv.add(interpolate$linear(a, old.getFlaps().get(var31).floatValue(), f));
          }
 

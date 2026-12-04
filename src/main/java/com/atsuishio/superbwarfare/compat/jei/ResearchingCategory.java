@@ -159,7 +159,7 @@ public final class ResearchingCategory implements IRecipeCategory<ResearchingRec
 
          for (Object item$iv$iv : $this$map$iv) {
             Item it = (Item)item$iv$iv;
-            int $i$a$-map-ResearchingCategory$setRecipe$list$1 = 0;
+            int $i$a$_map_ResearchingCategory$setRecipe$list$1 = 0;
             destination$iv$iv.add(new ItemStack((ItemLike)it, count));
          }
 

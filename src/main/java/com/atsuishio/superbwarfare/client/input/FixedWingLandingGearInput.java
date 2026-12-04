@@ -102,7 +102,7 @@ public final class FixedWingLandingGearInput {
          FixedWingLandingGearInput.Context var10000 = this.current();
          if (var10000 == null) {
             FixedWingLandingGearInput $this$input_u24lambda_u240 = this;
-            int $i$a$-run-FixedWingLandingGearInput$input$next$1 = 0;
+            int $i$a$_run_FixedWingLandingGearInput$input$next$1 = 0;
             $this$input_u24lambda_u240.clear();
          } else {
             FixedWingLandingGearInput.Context next = var10000;

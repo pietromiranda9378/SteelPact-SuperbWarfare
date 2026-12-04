@@ -44,10 +44,10 @@ public final class VehicleWeaponSlots {
             && (secondaryIndex == null || secondaryIndex != primaryIndex)
             && (secondaryIndex == null || ordered.contains(secondaryIndex))) {
             List s = CollectionsKt.toMutableList(this.primary);
-            int $i$a$-also-VehicleWeaponSlots$select$p$1 = 0;
+            int $i$a$_also_VehicleWeaponSlots$select$p$1 = 0;
             s.set(seat, primaryIndex);
             List it = CollectionsKt.toMutableList(this.secondary);
-            int $i$a$-also-VehicleWeaponSlots$select$s$1 = 0;
+            int $i$a$_also_VehicleWeaponSlots$select$s$1 = 0;
             it.set(seat, secondaryIndex != null ? secondaryIndex : -1);
             return new VehicleWeaponSlots(CollectionsKt.toList(s), CollectionsKt.toList(it));
          } else {
@@ -136,7 +136,7 @@ public final class VehicleWeaponSlots {
                if (var10000 != null) {
                   Integer var11 = var10000;
                   int it = var11.intValue();
-                  int $i$a$-takeIf-VehicleWeaponSlots$Companion$normalize$selected$1 = 0;
+                  int $i$a$_takeIf_VehicleWeaponSlots$Companion$normalize$selected$1 = 0;
                   var10000 = ordered.contains(it) ? var11 : null;
                   if (var10000 != null) {
                      var27 = var10000;
@@ -157,7 +157,7 @@ public final class VehicleWeaponSlots {
                if (var10001 != null) {
                   Integer var20 = var10001;
                   int var21 = var20.intValue();
-                  int $i$a$-takeIf-VehicleWeaponSlots$Companion$normalize$1 = 0;
+                  int $i$a$_takeIf_VehicleWeaponSlots$Companion$normalize$1 = 0;
                   boolean var19 = ordered.contains(var21) && var21 != selected;
                   var28 = s;
                   var10001 = var19 ? var20 : null;
@@ -176,7 +176,7 @@ public final class VehicleWeaponSlots {
                   if (var14.hasNext()) {
                      Object element$iv = var14.next();
                      int it = ((Number)element$iv).intValue();
-                     int $i$a$-firstOrNull-VehicleWeaponSlots$Companion$normalize$2 = 0;
+                     int $i$a$_firstOrNull_VehicleWeaponSlots$Companion$normalize$2 = 0;
                      if (it == selected) {
                         continue;
                      }

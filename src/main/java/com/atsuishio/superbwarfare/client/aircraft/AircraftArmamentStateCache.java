@@ -54,7 +54,7 @@ public final class AircraftArmamentStateCache {
          JsonElement var40 = json.get("Vehicle");
          if (var40 != null) {
             JsonElement result = var40;
-            int $i$a$-takeIf-AircraftArmamentStateCache$receiveResult$rawId$1 = 0;
+            int $i$a$_takeIf_AircraftArmamentStateCache$receiveResult$rawId$1 = 0;
             var40 = result.isJsonPrimitive() && result.getAsJsonPrimitive().isString() ? result : null;
             if (var40 != null) {
                String var42 = var40.getAsString();
@@ -244,7 +244,7 @@ public final class AircraftArmamentStateCache {
                      Long entityId = this.revision(json, "EntityId");
                      long var28 = previous.getSnapshot().getEntityId();
                      if (entityId == null || entityId != var28) {
-                        int $i$a$-require-AircraftArmamentStateCache$receiveResult$result$1 = 0;
+                        int $i$a$_require_AircraftArmamentStateCache$receiveResult$result$1 = 0;
                         String var33 = "thin update EntityId " + entityId + " does not match " + previous.getSnapshot().getEntityId();
                         throw new IllegalArgumentException(var33.toString());
                      }
@@ -320,9 +320,9 @@ public final class AircraftArmamentStateCache {
                         var54 = false;
                      } else {
                         JsonElement it = var40;
-                        int $i$a$-let-AircraftArmamentStateCache$receiveResult$result$clear$1 = 0;
+                        int $i$a$_let_AircraftArmamentStateCache$receiveResult$result$clear$1 = 0;
                         if (!it.isJsonPrimitive() || !it.getAsJsonPrimitive().isBoolean()) {
-                           int $i$a$-require-AircraftArmamentStateCache$receiveResult$result$clear$1$1 = 0;
+                           int $i$a$_require_AircraftArmamentStateCache$receiveResult$result$clear$1$1 = 0;
                            String var39 = "ClearPoint must be boolean";
                            throw new IllegalArgumentException(var39.toString());
                         }
@@ -413,7 +413,7 @@ public final class AircraftArmamentStateCache {
             var58 = var21.getMessage();
             if (var58 != null) {
                String pointRevisionxx = var58;
-               int $i$a$-takeIf-AircraftArmamentStateCache$receiveResult$1 = 0;
+               int $i$a$_takeIf_AircraftArmamentStateCache$receiveResult$1 = 0;
                boolean var18 = !StringsKt.isBlank(pointRevisionxx);
                var10000 = vehicleId;
                var58 = var18 ? pointRevisionxx : null;
@@ -435,7 +435,7 @@ public final class AircraftArmamentStateCache {
    private final JsonObject copyHeader(JsonObject source) {
       JsonObject var2 = new JsonObject();
       JsonObject copy = var2;
-      int $i$a$-also-AircraftArmamentStateCache$copyHeader$1 = 0;
+      int $i$a$_also_AircraftArmamentStateCache$copyHeader$1 = 0;
 
       for (Map.Entry var6 : source.entrySet()) {
          Intrinsics.checkNotNull(var6);
@@ -452,17 +452,17 @@ public final class AircraftArmamentStateCache {
       Long var14;
       if (var10000 != null) {
          JsonElement it = var10000;
-         int $i$a$-let-AircraftArmamentStateCache$revision$1 = 0;
+         int $i$a$_let_AircraftArmamentStateCache$revision$1 = 0;
          if (!it.isJsonPrimitive() || !it.getAsJsonPrimitive().isNumber()) {
-            int $i$a$-require-AircraftArmamentStateCache$revision$1$1 = 0;
+            int $i$a$_require_AircraftArmamentStateCache$revision$1$1 = 0;
             String var12 = key + " must be an integer";
             throw new IllegalArgumentException(var12.toString());
          }
 
          long var6 = it.getAsBigDecimal().longValueExact();
-         int $i$a$-also-AircraftArmamentStateCache$revision$1$2 = 0;
+         int $i$a$_also_AircraftArmamentStateCache$revision$1$2 = 0;
          if (var6 < 0L) {
-            int $i$a$-require-AircraftArmamentStateCache$revision$1$2$1 = 0;
+            int $i$a$_require_AircraftArmamentStateCache$revision$1$2$1 = 0;
             String var13 = key + " must be non-negative";
             throw new IllegalArgumentException(var13.toString());
          }

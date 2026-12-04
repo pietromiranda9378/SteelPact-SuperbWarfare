@@ -45,7 +45,7 @@ public final class ClientBallisticArrival {
          List batch$iv = stepping;
          int $i$f$run = 0;
          if (!batch$iv.isEmpty()) {
-            int $i$a$-check-ArrivalSteps$run$1$iv = 0;
+            int $i$a$_check_ArrivalSteps$run$1$iv = 0;
             String var18 = "Arrival steps re-entered while " + batch$iv.size() + " arrival(s) were being stepped";
             throw new IllegalStateException(var18.toString());
          } else {
@@ -57,11 +57,11 @@ public final class ClientBallisticArrival {
                for (Object item$iv : batch$iv) {
                   try {
                      Entity it = (Entity)item$iv;
-                     int $i$a$-run-ClientBallisticArrival$bundleHandled$1 = 0;
+                     int $i$a$_run_ClientBallisticArrival$bundleHandled$1 = 0;
                      INSTANCE.step(it);
                   } catch (Exception var15) {
                      Entity itx = (Entity)item$iv;
-                     int $i$a$-run-ClientBallisticArrival$bundleHandled$2 = 0;
+                     int $i$a$_run_ClientBallisticArrival$bundleHandled$2 = 0;
                      String var10000 = "[SBW PROJECTILE] Arrival step of " + EntityType.getKey(itx.getType()) + " " + itx.getStringUUID() + " failed";
                      Throwable var11 = var15;
                      String var12 = var10000;
@@ -78,7 +78,7 @@ public final class ClientBallisticArrival {
             }
 
             if (failure$iv != null) {
-               int $i$a$-let-ArrivalSteps$run$2$iv = 0;
+               int $i$a$_let_ArrivalSteps$run$2$iv = 0;
                throw failure$iv;
             }
          }
@@ -120,7 +120,7 @@ public final class ClientBallisticArrival {
                } else {
                   ClientLevel level = var10000;
                   if (level.getEntity(entity.getId()) != entity) {
-                     int $i$a$-check-ClientBallisticArrival$step$1 = 0;
+                     int $i$a$_check_ClientBallisticArrival$step$1 = 0;
                      String var5 = "Ballistic round " + entity.getUUID() + " (id " + entity.getId() + ") arrived without being in its client level";
                      throw new IllegalStateException(var5.toString());
                   } else {

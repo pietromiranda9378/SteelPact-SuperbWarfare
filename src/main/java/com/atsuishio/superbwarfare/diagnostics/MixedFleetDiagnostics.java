@@ -276,7 +276,7 @@ public final class MixedFleetDiagnostics {
 
          for (Object element$iv$iv : $this$flatMap$ivx) {
             Pair it = (Pair)element$iv$iv;
-            int $i$a$-flatMap-MixedFleetDiagnostics$Run$record$fields$1 = 0;
+            int $i$a$_flatMap_MixedFleetDiagnostics$Run$record$fields$1 = 0;
             Object[] var13 = new Object[]{it.getFirst(), it.getSecond()};
             Iterable list$iv$iv = CollectionsKt.listOf(var13);
             CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
@@ -303,7 +303,7 @@ public final class MixedFleetDiagnostics {
             this.player.onUpdateAbilities();
             if (!this.player.isCreative() && !InventoryTool.hasCreativeAmmoBox((Entity)this.player)) {
                if (!this.player.getInventory().add(new ItemStack((ItemLike)ModItems.CREATIVE_AMMO_BOX.get()))) {
-                  int $i$a$-check-MixedFleetDiagnostics$Run$prepare$1 = 0;
+                  int $i$a$_check_MixedFleetDiagnostics$Run$prepare$1 = 0;
                   String var3 = "No room for a creative ammo box";
                   throw new IllegalStateException(var3.toString());
                }
@@ -334,7 +334,7 @@ public final class MixedFleetDiagnostics {
 
       public final void hold() {
          if (!MixedFleetDiagnostics.INSTANCE.privateOperator(this.player) || this.player.getVehicle() != null) {
-            int $i$a$-check-MixedFleetDiagnostics$Run$hold$1 = 0;
+            int $i$a$_check_MixedFleetDiagnostics$Run$hold$1 = 0;
             String var7 = "Private observer context changed";
             throw new IllegalStateException(var7.toString());
          } else {
@@ -342,7 +342,7 @@ public final class MixedFleetDiagnostics {
                VehicleEntity vehicle = (VehicleEntity)var2.getKey();
                Vec3 position = (Vec3)var2.getValue();
                if (vehicle.isRemoved() || vehicle.isWreck()) {
-                  int $i$a$-check-MixedFleetDiagnostics$Run$hold$2 = 0;
+                  int $i$a$_check_MixedFleetDiagnostics$Run$hold$2 = 0;
                   String var8 = "Fixture vehicle lost";
                   throw new IllegalStateException(var8.toString());
                }
@@ -373,7 +373,7 @@ public final class MixedFleetDiagnostics {
                vehicle.setNoGravity(true);
                vehicle.setOnGround(true);
                if (!this.level.addFreshEntity(vehicle)) {
-                  int $i$a$-check-MixedFleetDiagnostics$Run$spawn$1 = 0;
+                  int $i$a$_check_MixedFleetDiagnostics$Run$spawn$1 = 0;
                   String var10 = "Fixture insertion failed " + id;
                   throw new IllegalStateException(var10.toString());
                }
@@ -409,14 +409,14 @@ public final class MixedFleetDiagnostics {
                         int $i$f$forEach = 0;
 
                         for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-                           int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+                           int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                            JsonElement value = (JsonElement)element$iv$iv$iv;
-                           int $i$a$-mapNotNull-MixedFleetDiagnostics$Run$fit$candidates$1 = 0;
+                           int $i$a$_mapNotNull_MixedFleetDiagnostics$Run$fit$candidates$1 = 0;
                            String id = value.getAsString();
                            var10000 = AircraftArmamentRegistry.INSTANCE.getStores().get(new ResourceLocation(id));
                            if (var10000 != null) {
                               JsonObject it = (JsonObject)var10000;
-                              int $i$a$-let-MixedFleetDiagnostics$Run$fit$candidates$1$1 = 0;
+                              int $i$a$_let_MixedFleetDiagnostics$Run$fit$candidates$1$1 = 0;
                               var10000 = TuplesKt.to(id, it);
                            } else {
                               var10000 = null;
@@ -424,7 +424,7 @@ public final class MixedFleetDiagnostics {
 
                            if (var10000 != null) {
                               Object it$iv$iv = var10000;
-                              int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+                              int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                               destination$iv$iv.add(it$iv$iv);
                            }
                         }
@@ -436,7 +436,7 @@ public final class MixedFleetDiagnostics {
 
                         for (Object element$iv$iv : $this$mapNotNull$iv) {
                            Pair var66 = (Pair)element$iv$iv;
-                           int $i$a$-filterNot-MixedFleetDiagnostics$Run$fit$candidates$2 = 0;
+                           int $i$a$_filterNot_MixedFleetDiagnostics$Run$fit$candidates$2 = 0;
                            JsonObject store = (JsonObject)var66.component2();
                            if (!AircraftTargetingPods.INSTANCE.isPod(store)) {
                               destination$iv$iv.add(element$iv$iv);
@@ -458,7 +458,7 @@ public final class MixedFleetDiagnostics {
 
                            Object element$iv = var62.next();
                            Pair var65 = (Pair)element$iv;
-                           int $i$a$-firstOrNull-MixedFleetDiagnostics$Run$fit$chosen$1 = 0;
+                           int $i$a$_firstOrNull_MixedFleetDiagnostics$Run$fit$chosen$1 = 0;
                            String idx = (String)var65.component1();
                            JsonObject store = (JsonObject)var65.component2();
                            var10000 = store.get("MassKg");
@@ -478,7 +478,7 @@ public final class MixedFleetDiagnostics {
                               Map var84 = result$iv;
                               String it = (String)element$iv$ivx;
                               Map var32 = var84;
-                              int $i$a$-associateWith-MixedFleetDiagnostics$Run$fit$chosen$1$nextChoices$1 = 0;
+                              int $i$a$_associateWith_MixedFleetDiagnostics$Run$fit$chosen$1$nextChoices$1 = 0;
                               String var34 = choices.get(it).getAsString();
                               var32.put(element$iv$ivx, var34);
                            }
@@ -502,13 +502,13 @@ public final class MixedFleetDiagnostics {
                   }
 
                   if (loaded && choices.size() <= 0) {
-                     int $i$a$-check-MixedFleetDiagnostics$Run$fit$1 = 0;
+                     int $i$a$_check_MixedFleetDiagnostics$Run$fit$1 = 0;
                      String var41 = "No eligible stores on " + vehicle.getType();
                      throw new IllegalStateException(var41.toString());
                   }
 
                   if (!this.player.startRiding(vehicle, true)) {
-                     int $i$a$-check-MixedFleetDiagnostics$Run$fit$2 = 0;
+                     int $i$a$_check_MixedFleetDiagnostics$Run$fit$2 = 0;
                      String var39 = "Cannot operate fixture aircraft";
                      throw new IllegalStateException(var39.toString());
                   }
@@ -516,7 +516,7 @@ public final class MixedFleetDiagnostics {
                   vehicle.setDeltaMovement(Vec3.ZERO);
                   vehicle.setOnGround(true);
                   JsonObject result = new JsonObject();
-                  int $i$a$-also-MixedFleetDiagnostics$Run$fit$body$1 = 0;
+                  int $i$a$_also_MixedFleetDiagnostics$Run$fit$body$1 = 0;
                   result.addProperty("Revision", AircraftArmamentManager.snapshot(vehicle).get("Revision").getAsLong());
                   result.add("Selections", (JsonElement)choices);
                   AircraftArmamentManager.diagnosticRequest$superbwarfare$default(
@@ -530,14 +530,14 @@ public final class MixedFleetDiagnostics {
 
                   result = AircraftArmamentManager.snapshot(vehicle);
                   if (!Intrinsics.areEqual(result.getAsJsonObject("Selections"), choices)) {
-                     $i$a$-also-MixedFleetDiagnostics$Run$fit$body$1 = 0;
+                     $i$a$_also_MixedFleetDiagnostics$Run$fit$body$1 = 0;
                      String var46 = "Actual loadout admission failed";
                      throw new IllegalStateException(var46.toString());
                   }
 
                   JsonObject var43 = new JsonObject();
                   JsonObject compact = var43;
-                  int $i$a$-also-MixedFleetDiagnostics$Run$fit$receipt$1 = 0;
+                  int $i$a$_also_MixedFleetDiagnostics$Run$fit$receipt$1 = 0;
                   String[] var56 = new String[]{"Revision", "Selections", "Counts"};
 
                   for (String key : CollectionsKt.listOf(var56)) {
@@ -545,7 +545,7 @@ public final class MixedFleetDiagnostics {
                   }
 
                   if (var43.toString().length() > 4096) {
-                     int $i$a$-check-MixedFleetDiagnostics$Run$fit$4 = 0;
+                     int $i$a$_check_MixedFleetDiagnostics$Run$fit$4 = 0;
                      String var52 = "Loadout receipt exceeds diagnostic scalar limit";
                      throw new IllegalStateException(var52.toString());
                   }
@@ -593,7 +593,7 @@ public final class MixedFleetDiagnostics {
 
                   for (Object element$iv : $this$forEach$iv) {
                      VehicleEntity it = (VehicleEntity)element$iv;
-                     int $i$a$-forEach-MixedFleetDiagnostics$Run$tick$1 = 0;
+                     int $i$a$_forEach_MixedFleetDiagnostics$Run$tick$1 = 0;
                      it.discard();
                   }
 
@@ -638,7 +638,7 @@ public final class MixedFleetDiagnostics {
 
             for (Object element$iv : $this$forEach$iv) {
                VehicleEntity it = (VehicleEntity)element$iv;
-               int $i$a$-forEach-MixedFleetDiagnostics$Run$finish$1 = 0;
+               int $i$a$_forEach_MixedFleetDiagnostics$Run$finish$1 = 0;
                it.discard();
             }
 
@@ -662,7 +662,7 @@ public final class MixedFleetDiagnostics {
 
                   Object element$iv = var17.next();
                   int it = ((Number)element$iv).intValue();
-                  int $i$a$-firstOrNull-MixedFleetDiagnostics$Run$finish$2 = 0;
+                  int $i$a$_firstOrNull_MixedFleetDiagnostics$Run$finish$2 = 0;
                   if (this.player.getInventory().getItem(it).is((Item)ModItems.CREATIVE_AMMO_BOX.get())) {
                      var21 = (Set)element$iv;
                      break;
@@ -672,7 +672,7 @@ public final class MixedFleetDiagnostics {
                Integer var13 = (Integer)var21;
                if (var13 != null) {
                   $i$f$firstOrNull = var13.intValue();
-                  int $i$a$-let-MixedFleetDiagnostics$Run$finish$3 = 0;
+                  int $i$a$_let_MixedFleetDiagnostics$Run$finish$3 = 0;
                   this.player.getInventory().removeItem($i$f$firstOrNull, 1);
                }
             }

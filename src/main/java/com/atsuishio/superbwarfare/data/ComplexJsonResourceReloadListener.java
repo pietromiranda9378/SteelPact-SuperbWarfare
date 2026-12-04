@@ -86,7 +86,7 @@ public final class ComplexJsonResourceReloadListener extends SimplePreparableRel
       int $i$f$mapTo = 0;
 
       for (Entry item$iv$iv : $this$map$iv.entrySet()) {
-         int $i$a$-map-ComplexJsonResourceReloadListener$prepareAll$prepared$1 = 0;
+         int $i$a$_map_ComplexJsonResourceReloadListener$prepareAll$prepared$1 = 0;
          String name = (String)item$iv$iv.getKey();
          DataLoader.GeneralData value = (DataLoader.GeneralData)item$iv$iv.getValue();
          HashMap map = new HashMap();
@@ -109,7 +109,7 @@ public final class ComplexJsonResourceReloadListener extends SimplePreparableRel
                String var41;
                try {
                   BufferedReader reader = var38;
-                  int $i$a$-use-ComplexJsonResourceReloadListener$prepareAll$prepared$1$jsonStr$1 = 0;
+                  int $i$a$_use_ComplexJsonResourceReloadListener$prepareAll$prepared$1$jsonStr$1 = 0;
                   Intrinsics.checkNotNull(reader);
                   var41 = SequencesKt.joinToString$default(TextStreamsKt.lineSequence(reader), "\n", null, null, 0, null, null, 62, null);
                } catch (Throwable var35) {
@@ -237,7 +237,7 @@ public final class ComplexJsonResourceReloadListener extends SimplePreparableRel
                               JsonElement listKey = baseProj != null ? (JsonElement)baseProj.get("Profile") : null;
                               JsonPrimitive var18 = listKey instanceof JsonPrimitive ? (JsonPrimitive)listKey : null;
                               if (var18 != null) {
-                                 int $i$a$-takeIf-ComplexJsonResourceReloadListener$validateBvpVehicleProjectileProfiles$baseProfile$1 = 0;
+                                 int $i$a$_takeIf_ComplexJsonResourceReloadListener$validateBvpVehicleProjectileProfiles$baseProfile$1 = 0;
                                  JsonPrimitive var43 = var18.isString() ? var18 : null;
                                  if (var43 != null) {
                                     String rawList = var43.getContent();
@@ -292,7 +292,7 @@ public final class ComplexJsonResourceReloadListener extends SimplePreparableRel
                                              JsonElement var31 = projObjx != null ? (JsonElement)projObjx.get("Profile") : null;
                                              JsonPrimitive var30 = var31 instanceof JsonPrimitive ? (JsonPrimitive)var31 : null;
                                              if (var30 != null) {
-                                                int $i$a$-takeIf-ComplexJsonResourceReloadListener$validateBvpVehicleProjectileProfiles$overrideProfile$1 = 0;
+                                                int $i$a$_takeIf_ComplexJsonResourceReloadListener$validateBvpVehicleProjectileProfiles$overrideProfile$1 = 0;
                                                 JsonPrimitive var50 = var30.isString() ? var30 : null;
                                                 if (var50 != null) {
                                                    String var32 = var50.getContent();

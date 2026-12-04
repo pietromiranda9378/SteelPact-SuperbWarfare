@@ -104,7 +104,7 @@ public final class VehicleSupportingBlockSearch {
                                     Object var48 = entityShape;
                                     if (entityShape == null) {
                                        VoxelShape dy = Shapes.create(box);
-                                       int $i$a$-also-VehicleSupportingBlockSearch$find$supports$bodyShape$1 = 0;
+                                       int $i$a$_also_VehicleSupportingBlockSearch$find$supports$bodyShape$1 = 0;
                                        entityShape = dy;
                                        var48 = dy;
                                     }

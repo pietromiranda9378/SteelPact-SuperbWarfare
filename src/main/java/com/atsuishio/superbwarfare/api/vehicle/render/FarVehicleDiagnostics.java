@@ -54,7 +54,7 @@ public final class FarVehicleDiagnostics {
          boolean var35;
          if (var10000 != null) {
             long it = var10000.longValue();
-            int $i$a$-let-FarVehicleDiagnostics$terrainWait$1 = 0;
+            int $i$a$_let_FarVehicleDiagnostics$terrainWait$1 = 0;
             long count$iv = tick - it;
             var35 = 0L <= count$iv ? count$iv < 20L : false;
          } else {
@@ -87,7 +87,7 @@ public final class FarVehicleDiagnostics {
 
                for (Object element$iv : $this$count$iv) {
                   long it = ((Number)element$iv).longValue();
-                  int $i$a$-count-FarVehicleDiagnostics$terrainWait$2 = 0;
+                  int $i$a$_count_FarVehicleDiagnostics$terrainWait$2 = 0;
                   if (!FarTerrainClient.contains(it)) {
                      if (++count$iv < 0) {
                         CollectionsKt.throwCountOverflow();
@@ -112,7 +112,7 @@ public final class FarVehicleDiagnostics {
 
                for (Object element$ivx : $this$count$iv) {
                   FarTerrainVisibility.Section it = (FarTerrainVisibility.Section)element$ivx;
-                  int $i$a$-count-FarVehicleDiagnostics$terrainWait$3 = 0;
+                  int $i$a$_count_FarVehicleDiagnostics$terrainWait$3 = 0;
                   if (!FarTerrainMeshes.ready(it)) {
                      if (++count$iv < 0) {
                         CollectionsKt.throwCountOverflow();
@@ -182,7 +182,7 @@ public final class FarVehicleDiagnostics {
          boolean var11;
          if (var10000 != null) {
             long it = var10000.longValue();
-            int $i$a$-let-FarVehicleDiagnostics$lighting$1 = 0;
+            int $i$a$_let_FarVehicleDiagnostics$lighting$1 = 0;
             long var9 = tick - it;
             var11 = 0L <= var9 ? var9 < 20L : false;
          } else {
@@ -251,7 +251,7 @@ public final class FarVehicleDiagnostics {
             FarVehicleStore.Entry var10000 = FarVehicleClient.INSTANCE.getStore().get(vehicle.getId());
             if (var10000 != null) {
                FarVehicleStore.Entry var11 = var10000;
-               int $i$a$-takeIf-FarVehicleDiagnostics$modelRendered$entry$1 = 0;
+               int $i$a$_takeIf_FarVehicleDiagnostics$modelRendered$entry$1 = 0;
                var10000 = Intrinsics.areEqual(var11.getCurrent().getUuid(), vehicle.getStringUUID())
                      && Intrinsics.areEqual(var11.getCurrent().getType(), vehicle.getEncodeId())
                      && Intrinsics.areEqual(var11.getCurrent().getOverrideData(), vehicle.getOverride())
@@ -264,7 +264,7 @@ public final class FarVehicleDiagnostics {
 
             FarVehicleStore.Entry entry = var10000;
             if (entry != null) {
-               int $i$a$-let-FarVehicleDiagnostics$modelRendered$segment$1 = 0;
+               int $i$a$_let_FarVehicleDiagnostics$modelRendered$segment$1 = 0;
                var10000 = FarVehicleStore.Companion.segment(entry, presentationTick);
             } else {
                var10000 = null;
@@ -304,7 +304,7 @@ public final class FarVehicleDiagnostics {
                String var17 = "MODEL_SAMPLE";
                String var16 = "far_render";
                Entity var15 = var26;
-               int $i$a$-let-FarVehicleDiagnostics$modelRendered$1 = 0;
+               int $i$a$_let_FarVehicleDiagnostics$modelRendered$1 = 0;
                Float var20 = FarVehicleStore.Companion.alpha(segmentx, presentationTick);
                var26 = var15;
                var10001 = var16;

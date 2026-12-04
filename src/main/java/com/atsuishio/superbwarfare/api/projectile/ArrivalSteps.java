@@ -24,7 +24,7 @@ public final class ArrivalSteps {
       Intrinsics.checkNotNullParameter(name, "name");
       int $i$f$run = 0;
       if (!batch.isEmpty()) {
-         int $i$a$-check-ArrivalSteps$run$1 = 0;
+         int $i$a$_check_ArrivalSteps$run$1 = 0;
          String var17 = "Arrival steps re-entered while " + batch.size() + " arrival(s) were being stepped";
          throw new IllegalStateException(var17.toString());
       } else {
@@ -52,7 +52,7 @@ public final class ArrivalSteps {
          }
 
          if (failure != null) {
-            int $i$a$-let-ArrivalSteps$run$2 = 0;
+            int $i$a$_let_ArrivalSteps$run$2 = 0;
             throw failure;
          }
       }

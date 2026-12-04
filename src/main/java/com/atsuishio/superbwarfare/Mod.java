@@ -89,7 +89,7 @@ public final class Mod {
 
    public Mod() {
       ModLoadingContext $this$_init__u24lambda_u240 = ModLoadingContext.get();
-      int $i$a$-with-Mod$1 = 0;
+      int $i$a$_with_Mod$1 = 0;
       $this$_init__u24lambda_u240.registerConfig(Type.CLIENT, (IConfigSpec)ClientConfigKt.getCLIENT_CONFIG());
       $this$_init__u24lambda_u240.registerConfig(Type.COMMON, (IConfigSpec)CommonConfigKt.getCOMMON_CONFIG());
       $this$_init__u24lambda_u240.registerConfig(Type.SERVER, (IConfigSpec)ServerConfigKt.getSERVER_CONFIG());
@@ -145,21 +145,21 @@ public final class Mod {
    private final void executeWork(Collection<SimpleEntry<Runnable, Integer>> workQueueC) {
       Iterable $this$onEach$iv = workQueueC;
       int $i$f$onEach = 0;
-      int $i$a$-apply-CollectionsKt___CollectionsKt$onEach$1$iv = 0;
+      int $i$a$_apply_CollectionsKt___CollectionsKt$onEach$1$iv = 0;
 
       for (Object element$iv : $this$onEach$iv) {
          SimpleEntry it = (SimpleEntry)element$iv;
-         int $i$a$-onEach-Mod$executeWork$1 = 0;
+         int $i$a$_onEach_Mod$executeWork$1 = 0;
          it.setValue(((Number)it.getValue()).intValue() - 1);
       }
 
       $i$f$onEach = 0;
       var destination$iv$iv = new ArrayList();
-      $i$a$-apply-CollectionsKt___CollectionsKt$onEach$1$iv = 0;
+      $i$a$_apply_CollectionsKt___CollectionsKt$onEach$1$iv = 0;
 
       for (Object element$iv$iv : $this$onEach$iv) {
          SimpleEntry it = (SimpleEntry)element$iv$iv;
-         int $i$a$-filter-Mod$executeWork$2 = 0;
+         int $i$a$_filter_Mod$executeWork$2 = 0;
          if (((Number)it.getValue()).intValue() <= 0) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -167,11 +167,11 @@ public final class Mod {
 
       $this$onEach$iv = (Iterable & List)destination$iv$iv;
       $i$f$onEach = 0;
-      $i$a$-apply-CollectionsKt___CollectionsKt$onEach$1$iv = 0;
+      $i$a$_apply_CollectionsKt___CollectionsKt$onEach$1$iv = 0;
 
       for (Object element$iv : $this$onEach$iv) {
          SimpleEntry it = (SimpleEntry)element$iv;
-         int $i$a$-onEach-Mod$executeWork$3 = 0;
+         int $i$a$_onEach_Mod$executeWork$3 = 0;
          ((Runnable)it.getKey()).run();
       }
 

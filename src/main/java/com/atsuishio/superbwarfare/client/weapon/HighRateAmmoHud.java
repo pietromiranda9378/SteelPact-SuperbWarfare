@@ -123,7 +123,7 @@ public final class HighRateAmmoHud {
       Object value$iv = $this$getOrPut$iv.get(channel);
       Object var10000;
       if (value$iv == null) {
-         int $i$a$-getOrPut-HighRateAmmoHud$read$digits$1 = 0;
+         int $i$a$_getOrPut_HighRateAmmoHud$read$digits$1 = 0;
          Object answer$iv = new HighRateAmmoCountdown();
          $this$getOrPut$iv.put(channel, answer$iv);
          var10000 = answer$iv;

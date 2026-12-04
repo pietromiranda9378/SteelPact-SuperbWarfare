@@ -201,7 +201,7 @@ public final class ContactEaseClient {
          ContactEase.Stop stop = var10000;
          ContactEaseClient.Seen var14;
          if (prediction != null) {
-            int $i$a$-takeIf-ContactEaseClient$exactPointArrived$atPrediction$1 = 0;
+            int $i$a$_takeIf_ContactEaseClient$exactPointArrived$atPrediction$1 = 0;
             var14 = stop.fromPrediction && prediction.getStep() == stop.step ? prediction : null;
          } else {
             var14 = null;
@@ -211,7 +211,7 @@ public final class ContactEaseClient {
          Entity var15;
          if (stop.fromPrediction) {
             if (atPrediction != null) {
-               int $i$a$-let-ContactEaseClient$exactPointArrived$body$1 = 0;
+               int $i$a$_let_ContactEaseClient$exactPointArrived$body$1 = 0;
                var15 = level.getEntity(atPrediction.getBodyId());
             } else {
                var15 = null;
@@ -224,7 +224,7 @@ public final class ContactEaseClient {
          Vec3 var16;
          if (body != null) {
             ContactEaseClient var13 = INSTANCE;
-            int $i$a$-let-ContactEaseClient$exactPointArrived$velocityNow$1 = 0;
+            int $i$a$_let_ContactEaseClient$exactPointArrived$velocityNow$1 = 0;
             var16 = var13.lastMove(body);
          } else {
             var16 = null;
@@ -261,7 +261,7 @@ public final class ContactEaseClient {
       Entity var9;
       if (var10000 != null) {
          int it = var10000.intValue();
-         int $i$a$-let-ContactEaseClient$otherPlayerPingTicks$shooter$1 = 0;
+         int $i$a$_let_ContactEaseClient$otherPlayerPingTicks$shooter$1 = 0;
          var9 = level.getEntity(it);
       } else {
          var9 = null;

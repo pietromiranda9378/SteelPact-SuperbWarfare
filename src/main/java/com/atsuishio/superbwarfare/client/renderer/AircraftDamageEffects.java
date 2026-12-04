@@ -126,7 +126,7 @@ public final class AircraftDamageEffects {
       Object value$iv = $this$getOrPut$iv.get(vehicle);
       Object var10000;
       if (value$iv == null) {
-         int $i$a$-getOrPut-AircraftDamageEffects$engines$died$1 = 0;
+         int $i$a$_getOrPut_AircraftDamageEffects$engines$died$1 = 0;
          Object answer$iv = new HashMap();
          $this$getOrPut$iv.put(vehicle, answer$iv);
          var10000 = (ClientLevel)answer$iv;
@@ -152,7 +152,7 @@ public final class AircraftDamageEffects {
             int $i$f$getOrPutx = 0;
             Object value$ivx = died.get(key$iv);
             if (value$ivx == null) {
-               int $i$a$-getOrPut-AircraftDamageEffects$engines$since$1 = 0;
+               int $i$a$_getOrPut_AircraftDamageEffects$engines$since$1 = 0;
                Object answer$iv = tick;
                died.put(key$iv, answer$iv);
                var10000 = answer$iv;
@@ -212,7 +212,7 @@ public final class AircraftDamageEffects {
                if (point.hasNext()) {
                   Object element$iv = point.next();
                   int it = ((Number)element$iv).intValue();
-                  int $i$a$-firstOrNull-AircraftDamageEffects$leaks$brokenFrom$1 = 0;
+                  int $i$a$_firstOrNull_AircraftDamageEffects$leaks$brokenFrom$1 = 0;
                   if (!AircraftDamageSections.gone(vehicle, AircraftDamageSections.moduleId(surface.getId(), it))) {
                      continue;
                   }

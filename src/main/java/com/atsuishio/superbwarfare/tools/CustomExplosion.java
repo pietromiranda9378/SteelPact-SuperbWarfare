@@ -331,7 +331,7 @@ public class CustomExplosion extends Explosion {
    public void explode() {
       TntBlast.Plan diagnosticSubject = this.tntPlan;
       if (diagnosticSubject != null) {
-         int $i$a$-let-CustomExplosion$explode$1 = 0;
+         int $i$a$_let_CustomExplosion$explode$1 = 0;
          this.explodeTnt(diagnosticSubject);
       } else {
          if (ExplosionConfig.explosionsBreakBlocks()) {
@@ -366,7 +366,7 @@ public class CustomExplosion extends Explosion {
          ResolvedProjectileProfile var88;
          if (this.pSource != null) {
             Entity p0 = this.pSource;
-            int $i$a$-let-CustomExplosion$explode$blastProfile$1 = 0;
+            int $i$a$_let_CustomExplosion$explode$blastProfile$1 = 0;
             var88 = ProjectileProfiles.resolve(p0);
          } else {
             var88 = null;
@@ -381,7 +381,7 @@ public class CustomExplosion extends Explosion {
             CustomExplosion $this$explode_u24lambda_u243;
             try {
                $this$explode_u24lambda_u243 = var58;
-               int $i$a$-runCatching-CustomExplosion$explode$vehicleBlast$1 = 0;
+               int $i$a$_runCatching_CustomExplosion$explode$vehicleBlast$1 = 0;
                $this$explode_u24lambda_u243 = (CustomExplosion)Result.constructor-impl(GroundVehicleBlastPolicy.Companion.parse(blastProfile));
             } catch (Throwable var49) {
                $this$explode_u24lambda_u243 = (CustomExplosion)Result.constructor-impl(ResultKt.createFailure(var49));
@@ -390,7 +390,7 @@ public class CustomExplosion extends Explosion {
             Throwable var89 = Result.exceptionOrNull-impl($this$explode_u24lambda_u243);
             if (var89 != null) {
                $this$explode_u24lambda_u243 = var89;
-               int $i$a$-onFailure-CustomExplosion$explode$vehicleBlast$2 = 0;
+               int $i$a$_onFailure_CustomExplosion$explode$vehicleBlast$2 = 0;
                policyFailure = $this$explode_u24lambda_u243;
             }
 
@@ -752,7 +752,7 @@ public class CustomExplosion extends Explosion {
       BlastCylinder var50;
       if (var10000 != null) {
          Vec3 it = var10000;
-         int $i$a$-let-CustomExplosion$explodeTnt$cylinder$1 = 0;
+         int $i$a$_let_CustomExplosion$explodeTnt$cylinder$1 = 0;
          var50 = BlastModel.penetratorCylinder(this.x, this.y, this.z, it.x, it.y, it.z, radii.getFireball(), parameters);
       } else {
          var50 = null;
@@ -781,7 +781,7 @@ public class CustomExplosion extends Explosion {
       ResolvedProjectileProfile var52;
       if (this.pSource != null) {
          Entity p0 = this.pSource;
-         int $i$a$-let-CustomExplosion$explodeTnt$blastProfile$1 = 0;
+         int $i$a$_let_CustomExplosion$explodeTnt$blastProfile$1 = 0;
          var52 = ProjectileProfiles.resolve(p0);
       } else {
          var52 = null;
@@ -798,7 +798,7 @@ public class CustomExplosion extends Explosion {
       if (var54 == null) {
          if (this.pSource != null) {
             Entity p0 = this.pSource;
-            int $i$a$-let-CustomExplosion$explodeTnt$shapedVehicleBlast$1 = 0;
+            int $i$a$_let_CustomExplosion$explodeTnt$shapedVehicleBlast$1 = 0;
             var54 = ExternalMunitionBlasts.shapedBlast(p0);
          } else {
             var54 = null;
@@ -808,7 +808,7 @@ public class CustomExplosion extends Explosion {
       HeavyWarheadBlastPolicy var41 = var54;
       HeavyWarheadBlastPolicy var55;
       if (var41 != null) {
-         int $i$a$-takeIf-CustomExplosion$explodeTnt$shapedVehicleBlast$2 = 0;
+         int $i$a$_takeIf_CustomExplosion$explodeTnt$shapedVehicleBlast$2 = 0;
          var55 = var41.getOverridesTntVehicleBlast() ? var41 : null;
       } else {
          var55 = null;
@@ -1430,7 +1430,7 @@ public class CustomExplosion extends Explosion {
 
             for (Object element$iv$iv : $this$filter$iv) {
                BlockPos it = (BlockPos)element$iv$iv;
-               int $i$a$-filter-CustomExplosion$finalizeExplosion$blowList$1 = 0;
+               int $i$a$_filter_CustomExplosion$finalizeExplosion$blowList$1 = 0;
                ProjectileExplosionEffects var29 = ProjectileExplosionEffects.INSTANCE;
                Level var10001 = this.level;
                Intrinsics.checkNotNull(it);
@@ -1467,7 +1467,7 @@ public class CustomExplosion extends Explosion {
 
                      for (Object element$iv : $this$forEach$iv) {
                         ItemStack it = (ItemStack)element$iv;
-                        int $i$a$-forEach-CustomExplosion$finalizeExplosion$1 = 0;
+                        int $i$a$_forEach_CustomExplosion$finalizeExplosion$1 = 0;
                         CustomExplosion.Companion var34 = Companion;
                         Intrinsics.checkNotNull(it);
                         Intrinsics.checkNotNull(blockpos1);
@@ -1857,7 +1857,7 @@ public class CustomExplosion extends Explosion {
                      ServerLevel var24 = var11 instanceof ServerLevel ? (ServerLevel)var11 : null;
                      if ((var11 instanceof ServerLevel ? (ServerLevel)var11 : null) != null) {
                         ServerLevel it = var24;
-                        int $i$a$-let-CustomExplosion$Builder$explodeInScope$1 = 0;
+                        int $i$a$_let_CustomExplosion$Builder$explodeInScope$1 = 0;
                         FireballMessage.Companion.send(it, visualAt, plan.getRadii().getFireball());
                      }
                   }
@@ -1867,7 +1867,7 @@ public class CustomExplosion extends Explosion {
                      ServerLevel var25 = var15 instanceof ServerLevel ? (ServerLevel)var15 : null;
                      if ((var15 instanceof ServerLevel ? (ServerLevel)var15 : null) != null) {
                         ServerLevel it = var25;
-                        int $i$a$-let-CustomExplosion$Builder$explodeInScope$2 = 0;
+                        int $i$a$_let_CustomExplosion$Builder$explodeInScope$2 = 0;
                         ShockwaveMessage.Companion.send(it, visualAt, plan);
                      }
                   }

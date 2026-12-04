@@ -243,7 +243,7 @@ public final class WarDiagnostics {
 
       Object failure;
       try {
-         int $i$a$-runCatching-WarDiagnostics$commands$2$size$1 = 0;
+         int $i$a$_runCatching_WarDiagnostics$commands$2$size$1 = 0;
          String var10000 = StringArgumentType.getString(context, "size");
          Intrinsics.checkNotNullExpressionValue(var10000, "getString(...)");
          var10000 = var10000.toUpperCase(Locale.ROOT);
@@ -515,7 +515,7 @@ public final class WarDiagnostics {
 
          for (Object element$iv$iv : var18) {
             Entry it = (Entry)element$iv$iv;
-            int $i$a$-associate-WarDiagnostics$Phase$report$2 = 0;
+            int $i$a$_associate_WarDiagnostics$Phase$report$2 = 0;
             Pair var29 = TuplesKt.to(it.getKey(), (double)((Number)it.getValue()).longValue() / Math.max(1, this.entitySampleCount));
             destination$iv$iv.put(var29.getFirst(), var29.getSecond());
          }
@@ -538,7 +538,7 @@ public final class WarDiagnostics {
 
          for (Object element$iv$iv : var20) {
             Entry it = (Entry)element$iv$iv;
-            int $i$a$-associate-WarDiagnostics$Phase$report$4 = 0;
+            int $i$a$_associate_WarDiagnostics$Phase$report$4 = 0;
             Pair var31 = TuplesKt.to(it.getKey(), it.getValue());
             destination$iv$iv.put(var31.getFirst(), var31.getSecond());
          }
@@ -604,7 +604,7 @@ public final class WarDiagnostics {
          Vec3 var8 = WarDiagnostics.anchor;
          if (var8 == null) {
             Vec3 var4 = new Vec3(Math.floor(this.player.getX()) + 8, Math.floor(this.player.getY()), Math.floor(this.player.getZ()) + 8);
-            int $i$a$-also-WarDiagnostics$Run$origin$1 = 0;
+            int $i$a$_also_WarDiagnostics$Run$origin$1 = 0;
             WarDiagnostics.anchor = var4;
             var10000 = this;
             var8 = var4;
@@ -906,7 +906,7 @@ public final class WarDiagnostics {
 
             try {
                WarDiagnostics.Run $this$spawn_u24lambda_u241 = var15;
-               int $i$a$-runCatching-WarDiagnostics$Run$spawn$1 = 0;
+               int $i$a$_runCatching_WarDiagnostics$Run$spawn$1 = 0;
                vehicle.setEnergy(vehicle.getMaxEnergy());
                $this$spawn_u24lambda_u241 = (WarDiagnostics.Run)Result.constructor-impl(kotlin.Unit.INSTANCE);
             } catch (Throwable var12) {
@@ -937,7 +937,7 @@ public final class WarDiagnostics {
 
          for (Object element$iv : $this$forEach$iv) {
             Mob it = (Mob)element$iv;
-            int $i$a$-forEach-WarDiagnostics$Run$crew$1 = 0;
+            int $i$a$_forEach_WarDiagnostics$Run$crew$1 = 0;
             it.discard();
          }
 
@@ -1001,7 +1001,7 @@ public final class WarDiagnostics {
          JsonObject var10000 = AircraftArmamentRegistry.INSTANCE.getAircraft().get(new ResourceLocation("berts_vehicle_pack", unit.getId()));
          if (var10000 == null) {
             WarDiagnostics.Run $this$loadout_u24lambda_u243 = this;
-            int $i$a$-run-WarDiagnostics$Run$loadout$definition$1 = 0;
+            int $i$a$_run_WarDiagnostics$Run$loadout$definition$1 = 0;
             $this$loadout_u24lambda_u243.notes.add("no armament " + unit.getId());
          } else {
             JsonObject definition = var10000;
@@ -1023,9 +1023,9 @@ public final class WarDiagnostics {
                   int $i$f$forEach = 0;
 
                   for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-                     int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+                     int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                      JsonElement value = (JsonElement)element$iv$iv$iv;
-                     int $i$a$-mapNotNull-WarDiagnostics$Run$loadout$options$1 = 0;
+                     int $i$a$_mapNotNull_WarDiagnostics$Run$loadout$options$1 = 0;
                      var10000 = AircraftArmamentRegistry.INSTANCE.getStores().get(new ResourceLocation(value.getAsString()));
                      Triple var54;
                      if (var10000 == null) {
@@ -1038,7 +1038,7 @@ public final class WarDiagnostics {
 
                      if (var54 != null) {
                         Object it$iv$iv = var54;
-                        int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+                        int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                         destination$iv$iv.add(it$iv$iv);
                      }
                   }
@@ -1052,7 +1052,7 @@ public final class WarDiagnostics {
 
                      for (Object item$iv$iv : $this$map$iv) {
                         Triple var49 = (Triple)item$iv$iv;
-                        int $i$a$-map-WarDiagnostics$Run$loadout$kinds$1 = 0;
+                        int $i$a$_map_WarDiagnostics$Run$loadout$kinds$1 = 0;
                         destination$iv$ivx.add(this.guidance((JsonObject)var49.getSecond()));
                      }
 
@@ -1086,7 +1086,7 @@ public final class WarDiagnostics {
                CompoundTag var33 = new CompoundTag();
                String var31 = "BvpAircraftArmament";
                CompoundTag var30 = var55;
-               int $i$a$-also-WarDiagnostics$Run$loadout$2 = 0;
+               int $i$a$_also_WarDiagnostics$Run$loadout$2 = 0;
                var33.put("Selections", (Tag)selections);
                var33.put("Counts", (Tag)counts);
                kotlin.Unit var32 = kotlin.Unit.INSTANCE;
@@ -1214,7 +1214,7 @@ public final class WarDiagnostics {
                }
 
                String it = var7;
-               int $i$a$-let-WarDiagnostics$Run$guidance$1 = 0;
+               int $i$a$_let_WarDiagnostics$Run$guidance$1 = 0;
                return !Intrinsics.areEqual(it, "MISSILE_MCLOS") && !Intrinsics.areEqual(it, "MISSILE_SACLOS") ? it : "OTHER";
             }
          }
@@ -1234,14 +1234,14 @@ public final class WarDiagnostics {
             boolean var14;
             label38: {
                WarDiagnostics.Unit it = (WarDiagnostics.Unit)element$iv$iv;
-               int $i$a$-filter-WarDiagnostics$Run$enemies$1 = 0;
+               int $i$a$_filter_WarDiagnostics$Run$enemies$1 = 0;
                if (it.getTeam() != unit.getTeam()) {
                   VehicleEntity var10000 = it.getVehicle();
                   if (var10000 == null) {
                      var14 = false;
                   } else {
                      VehicleEntity v = var10000;
-                     int $i$a$-let-WarDiagnostics$Run$enemies$1$1 = 0;
+                     int $i$a$_let_WarDiagnostics$Run$enemies$1$1 = 0;
                      var14 = !v.isRemoved() && !v.isWreck();
                   }
 
@@ -1276,7 +1276,7 @@ public final class WarDiagnostics {
 
             for (Object element$iv$iv : $this$filter$iv) {
                WarDiagnostics.Unit it = (WarDiagnostics.Unit)element$iv$iv;
-               int $i$a$-filter-WarDiagnostics$Run$retarget$preferred$1 = 0;
+               int $i$a$_filter_WarDiagnostics$Run$retarget$preferred$1 = 0;
                if (it.getKind() == WarDiagnostics.Kind.GROUND) {
                   destination$iv$iv.add(element$iv$iv);
                }
@@ -1291,7 +1291,7 @@ public final class WarDiagnostics {
 
             for (Object element$iv$ivx : $this$filter$iv) {
                WarDiagnostics.Unit it = (WarDiagnostics.Unit)element$iv$ivx;
-               int $i$a$-filter-WarDiagnostics$Run$retarget$preferred$2 = 0;
+               int $i$a$_filter_WarDiagnostics$Run$retarget$preferred$2 = 0;
                if (it.getKind() != WarDiagnostics.Kind.GROUND) {
                   destination$iv$iv.add(element$iv$ivx);
                }
@@ -1309,7 +1309,7 @@ public final class WarDiagnostics {
 
                for (Object element$iv$ivxx : $this$filter$ivx) {
                   WarDiagnostics.Unit it = (WarDiagnostics.Unit)element$iv$ivxx;
-                  int $i$a$-filter-WarDiagnostics$Run$retarget$preferred$3$1 = 0;
+                  int $i$a$_filter_WarDiagnostics$Run$retarget$preferred$3$1 = 0;
                   if (it.getKind() == WarDiagnostics.Kind.GROUND) {
                      destination$iv$ivx.add(element$iv$ivxx);
                   }
@@ -1327,7 +1327,7 @@ public final class WarDiagnostics {
 
             for (Object element$iv$ivxxx : $this$filter$iv) {
                WarDiagnostics.Unit it = (WarDiagnostics.Unit)element$iv$ivxxx;
-               int $i$a$-filter-WarDiagnostics$Run$retarget$preferred$4 = 0;
+               int $i$a$_filter_WarDiagnostics$Run$retarget$preferred$4 = 0;
                if (it.getKind() == WarDiagnostics.Kind.GROUND) {
                   destination$iv$iv.add(element$iv$ivxxx);
                }
@@ -1342,7 +1342,7 @@ public final class WarDiagnostics {
 
             for (Object element$iv$ivxxxx : $this$filter$iv) {
                WarDiagnostics.Unit it = (WarDiagnostics.Unit)element$iv$ivxxxx;
-               int $i$a$-filter-WarDiagnostics$Run$retarget$preferred$5 = 0;
+               int $i$a$_filter_WarDiagnostics$Run$retarget$preferred$5 = 0;
                if (it.getKind() != WarDiagnostics.Kind.JET) {
                   destination$iv$iv.add(element$iv$ivxxxx);
                }
@@ -1363,7 +1363,7 @@ public final class WarDiagnostics {
                var10000 = (List)minElem$iv;
             } else {
                WarDiagnostics.Unit it = (WarDiagnostics.Unit)minElem$iv;
-               int $i$a$-minByOrNull-WarDiagnostics$Run$retarget$best$1 = 0;
+               int $i$a$_minByOrNull_WarDiagnostics$Run$retarget$best$1 = 0;
                VehicleEntity var64 = it.getVehicle();
                Intrinsics.checkNotNull(var64);
                double minValue$iv = var64.distanceToSqr(vehicle);
@@ -1371,7 +1371,7 @@ public final class WarDiagnostics {
                do {
                   Object e$iv = iterator$iv.next();
                   WarDiagnostics.Unit itx = (WarDiagnostics.Unit)e$iv;
-                  int $i$a$-minByOrNull-WarDiagnostics$Run$retarget$best$1x = 0;
+                  int $i$a$_minByOrNull_WarDiagnostics$Run$retarget$best$1x = 0;
                   VehicleEntity var65 = itx.getVehicle();
                   Intrinsics.checkNotNull(var65);
                   double v$iv = var65.distanceToSqr(vehicle);
@@ -1449,7 +1449,7 @@ public final class WarDiagnostics {
          Object value$iv = $this$getOrPut$iv.get(name);
          Object var12;
          if (value$iv == null) {
-            int $i$a$-getOrPut-WarDiagnostics$Run$perTick$1 = 0;
+            int $i$a$_getOrPut_WarDiagnostics$Run$perTick$1 = 0;
             GunData data = vehicle.getGunData(name);
             double var10000;
             if (data == null) {
@@ -1477,7 +1477,7 @@ public final class WarDiagnostics {
          VehicleEntity var10000 = unit.getTarget();
          if (var10000 != null) {
             VehicleEntity name = var10000;
-            int $i$a$-takeIf-WarDiagnostics$Run$fireGround$target$1 = 0;
+            int $i$a$_takeIf_WarDiagnostics$Run$fireGround$target$1 = 0;
             var10000 = !name.isRemoved() && !name.isWreck() ? name : null;
             if (var10000 != null) {
                VehicleEntity target = var10000;
@@ -1536,7 +1536,7 @@ public final class WarDiagnostics {
          Object value$iv = $this$getOrPut$iv.get(name);
          Object var10000;
          if (value$iv == null) {
-            int $i$a$-getOrPut-WarDiagnostics$Run$shoot$owed$1 = 0;
+            int $i$a$_getOrPut_WarDiagnostics$Run$shoot$owed$1 = 0;
             Object answer$iv = (unit.getSlot() * 0.37 + name.length() * 0.11) % 1.0;
             $this$getOrPut$iv.put(name, answer$iv);
             var10000 = answer$iv;
@@ -1570,7 +1570,7 @@ public final class WarDiagnostics {
          VehicleEntity var10000 = unit.getTarget();
          if (var10000 != null) {
             VehicleEntity selections = var10000;
-            int $i$a$-takeIf-WarDiagnostics$Run$fireAir$target$1 = 0;
+            int $i$a$_takeIf_WarDiagnostics$Run$fireAir$target$1 = 0;
             var10000 = !selections.isRemoved() && !selections.isWreck() ? selections : null;
          } else {
             var10000 = null;
@@ -1602,7 +1602,7 @@ public final class WarDiagnostics {
 
             for (Object element$iv$iv : $this$filter$iv) {
                JsonObject it = (JsonObject)element$iv$iv;
-               int $i$a$-filter-WarDiagnostics$Run$fireAir$mounts$1 = 0;
+               int $i$a$_filter_WarDiagnostics$Run$fireAir$mounts$1 = 0;
                if (selections.contains(it.get("Id").getAsString())) {
                   destination$iv$iv.add(element$iv$iv);
                }
@@ -1629,7 +1629,7 @@ public final class WarDiagnostics {
 
                      for (Object element$iv$ivx : $this$filter$ivx) {
                         WarDiagnostics.Unit it = (WarDiagnostics.Unit)element$iv$ivx;
-                        int $i$a$-filter-WarDiagnostics$Run$fireAir$ffaTarget$1 = 0;
+                        int $i$a$_filter_WarDiagnostics$Run$fireAir$ffaTarget$1 = 0;
                         if (it.getKind() != WarDiagnostics.Kind.GROUND == air) {
                            destination$iv$ivx.add(element$iv$ivx);
                         }
@@ -1646,7 +1646,7 @@ public final class WarDiagnostics {
                            var10000 = destination$iv$ivx;
                         } else {
                            WarDiagnostics.Unit it = (WarDiagnostics.Unit)destination$iv$ivx;
-                           int $i$a$-minByOrNull-WarDiagnostics$Run$fireAir$ffaTarget$2 = 0;
+                           int $i$a$_minByOrNull_WarDiagnostics$Run$fireAir$ffaTarget$2 = 0;
                            var10000 = it.getVehicle();
                            Intrinsics.checkNotNull(var10000);
                            double minValue$iv = var10000.distanceToSqr(vehicle);
@@ -1654,7 +1654,7 @@ public final class WarDiagnostics {
                            do {
                               Object e$iv = iterator$iv.next();
                               WarDiagnostics.Unit itx = (WarDiagnostics.Unit)e$iv;
-                              int $i$a$-minByOrNull-WarDiagnostics$Run$fireAir$ffaTarget$2x = 0;
+                              int $i$a$_minByOrNull_WarDiagnostics$Run$fireAir$ffaTarget$2x = 0;
                               var10000 = itx.getVehicle();
                               Intrinsics.checkNotNull(var10000);
                               double v$iv = var10000.distanceToSqr(vehicle);
@@ -1764,7 +1764,7 @@ public final class WarDiagnostics {
 
                               for (Object element$iv : $this$forEach$iv) {
                                  String it = (String)element$iv;
-                                 int $i$a$-forEach-WarDiagnostics$Run$fireAir$ok$1 = 0;
+                                 int $i$a$_forEach_WarDiagnostics$Run$fireAir$ok$1 = 0;
                                  this.shoot(unit, vehicle, it, aim, current);
                               }
 
@@ -1831,7 +1831,7 @@ public final class WarDiagnostics {
 
                   for (Object element$iv : $this$forEach$iv) {
                      Mob it = (Mob)element$iv;
-                     int $i$a$-forEach-WarDiagnostics$Run$lifecycle$2 = 0;
+                     int $i$a$_forEach_WarDiagnostics$Run$lifecycle$2 = 0;
                      it.stopRiding();
                      it.discard();
                   }
@@ -1858,7 +1858,7 @@ public final class WarDiagnostics {
 
             for (Object element$iv : $this$forEach$iv) {
                WarDiagnostics.Unit it = (WarDiagnostics.Unit)element$iv;
-               int $i$a$-forEach-WarDiagnostics$Run$tick$1 = 0;
+               int $i$a$_forEach_WarDiagnostics$Run$tick$1 = 0;
                this.spawn(it);
             }
 
@@ -1875,7 +1875,7 @@ public final class WarDiagnostics {
             if (var24.hasNext()) {
                Object element$iv = var24.next();
                Pair it = (Pair)element$iv;
-               int $i$a$-firstOrNull-WarDiagnostics$Run$tick$next$1 = 0;
+               int $i$a$_firstOrNull_WarDiagnostics$Run$tick$next$1 = 0;
                if (((Number)it.getSecond()).intValue() != this.age) {
                   continue;
                }
@@ -1892,7 +1892,7 @@ public final class WarDiagnostics {
          if (next != null) {
             if (this.phase != null) {
                WarDiagnostics.Phase it = this.phase;
-               int $i$a$-let-WarDiagnostics$Run$tick$2 = 0;
+               int $i$a$_let_WarDiagnostics$Run$tick$2 = 0;
                this.log(it.getName(), "END");
             }
 
@@ -1905,7 +1905,7 @@ public final class WarDiagnostics {
             }
 
             WarDiagnostics.Phase var20 = new WarDiagnostics.Phase((String)next.getFirst());
-            int $i$a$-also-WarDiagnostics$Run$tick$3 = 0;
+            int $i$a$_also_WarDiagnostics$Run$tick$3 = 0;
             this.phases.add(var20);
             this.phase = var20;
             this.log((String)next.getFirst(), "START");
@@ -1938,7 +1938,7 @@ public final class WarDiagnostics {
                            var48 = false;
                         } else {
                            VehicleEntity it = (VehicleEntity)var10000;
-                           int $i$a$-let-WarDiagnostics$Run$tick$4 = 0;
+                           int $i$a$_let_WarDiagnostics$Run$tick$4 = 0;
                            var48 = it.isRemoved() || it.isWreck();
                         }
 
@@ -2009,7 +2009,7 @@ public final class WarDiagnostics {
 
                for (Object element$iv : var36) {
                   WarDiagnostics.Unit it = (WarDiagnostics.Unit)element$iv;
-                  int $i$a$-count-WarDiagnostics$Run$tick$6 = 0;
+                  int $i$a$_count_WarDiagnostics$Run$tick$6 = 0;
                   VehicleEntity var51 = it.getVehicle();
                   if (var51 != null ? !var51.isWreck() : false) {
                      if (++count$iv < 0) {
@@ -2058,7 +2058,7 @@ public final class WarDiagnostics {
             this.finished = true;
             if (this.phase != null) {
                WarDiagnostics.Phase it = this.phase;
-               int $i$a$-let-WarDiagnostics$Run$finish$1 = 0;
+               int $i$a$_let_WarDiagnostics$Run$finish$1 = 0;
                this.log(it.getName(), "END");
             } else {
                Object var10000 = null;
@@ -2092,7 +2092,7 @@ public final class WarDiagnostics {
                String var10002;
                label289: {
                   WarDiagnostics.Unit $this$forEach$iv = (WarDiagnostics.Unit)item$iv$iv;
-                  int $i$a$-map-WarDiagnostics$Run$finish$report$1 = 0;
+                  int $i$a$_map_WarDiagnostics$Run$finish$report$1 = 0;
                   element$iv = new Pair[]{
                      TuplesKt.to("id", $this$forEach$iv.getId()),
                      TuplesKt.to("team", $this$forEach$iv.getTeam()),
@@ -2114,7 +2114,7 @@ public final class WarDiagnostics {
                               CompoundTag s = var18;
                               String var20 = "loadout";
                               byte var21 = 4;
-                              int $i$a$-let-WarDiagnostics$Run$finish$report$1$1 = 0;
+                              int $i$a$_let_WarDiagnostics$Run$finish$report$1$1 = 0;
                               Set var96 = var18.getAllKeys();
                               Intrinsics.checkNotNullExpressionValue(var96, "getAllKeys(...)");
                               Iterable $this$associateWith$iv = var96;
@@ -2128,7 +2128,7 @@ public final class WarDiagnostics {
                                  Map var97 = result$iv;
                                  String k = (String)element$iv$iv;
                                  Map var33 = var97;
-                                 int $i$a$-associateWith-WarDiagnostics$Run$finish$report$1$1$1 = 0;
+                                 int $i$a$_associateWith_WarDiagnostics$Run$finish$report$1$1$1 = 0;
                                  String var35 = s.getString(k);
                                  var33.put(element$iv$iv, var35);
                               }
@@ -2163,7 +2163,7 @@ public final class WarDiagnostics {
 
             for (Object item$iv$iv : $this$sortedByDescending$iv) {
                WarDiagnostics.Phase var77 = (WarDiagnostics.Phase)item$iv$iv;
-               int $i$a$-map-WarDiagnostics$Run$finish$report$2 = 0;
+               int $i$a$_map_WarDiagnostics$Run$finish$report$2 = 0;
                destination$iv$iv.add(var77.report());
             }
 
@@ -2186,7 +2186,7 @@ public final class WarDiagnostics {
 
             for (Object element$iv$iv : $this$sortedByDescending$iv) {
                Entry it = (Entry)element$iv$iv;
-               int $i$a$-associate-WarDiagnostics$Run$finish$report$4 = 0;
+               int $i$a$_associate_WarDiagnostics$Run$finish$report$4 = 0;
                Pair[] var87 = new Pair[]{
                   TuplesKt.to("hits", (int)((double[])it.getValue())[0]),
                   TuplesKt.to("noDamage", (int)((double[])it.getValue())[1]),
@@ -2223,13 +2223,13 @@ public final class WarDiagnostics {
 
                for (Object element$ivx : $this$forEach$iv) {
                   WarDiagnostics.Unit u = (WarDiagnostics.Unit)element$ivx;
-                  int $i$a$-forEach-WarDiagnostics$Run$finish$2 = 0;
+                  int $i$a$_forEach_WarDiagnostics$Run$finish$2 = 0;
                   Iterable $this$forEach$ivx = u.getCrew();
                   int $i$f$forEach = 0;
 
                   for (Object element$ivxx : $this$forEach$ivx) {
                      Mob it = (Mob)element$ivxx;
-                     int $i$a$-forEach-WarDiagnostics$Run$finish$2$1 = 0;
+                     int $i$a$_forEach_WarDiagnostics$Run$finish$2$1 = 0;
                      it.discard();
                   }
                }
@@ -2239,7 +2239,7 @@ public final class WarDiagnostics {
 
                for (Object element$ivx : $this$forEach$ivx) {
                   ChunkPos it = (ChunkPos)element$ivx;
-                  int $i$a$-forEach-WarDiagnostics$Run$finish$3 = 0;
+                  int $i$a$_forEach_WarDiagnostics$Run$finish$3 = 0;
                   this.level.setChunkForced(it.x, it.z, false);
                }
 
@@ -2329,7 +2329,7 @@ public final class WarDiagnostics {
                Entity var17 = source.getDirectEntity();
                if (var17 != null) {
                   Entity it = var17;
-                  int $i$a$-let-WarDiagnostics$Run$observeHits$1$cause$1 = 0;
+                  int $i$a$_let_WarDiagnostics$Run$observeHits$1$cause$1 = 0;
                   ResourceLocation var18 = ForgeRegistries.ENTITY_TYPES.getKey(it.getType());
                   var16 = var18 != null ? var18.getPath() : null;
                   if (var16 != null) {
@@ -2346,7 +2346,7 @@ public final class WarDiagnostics {
             int $i$f$getOrPut = 0;
             Object value$iv = $this$getOrPut$iv.get(key$iv);
             if (value$iv == null) {
-               int $i$a$-getOrPut-WarDiagnostics$Run$observeHits$1$row$1 = 0;
+               int $i$a$_getOrPut_WarDiagnostics$Run$observeHits$1$row$1 = 0;
                Object answer$iv = new double[3];
                $this$getOrPut$iv.put(key$iv, answer$iv);
                var16 = (String)answer$iv;
@@ -2706,7 +2706,7 @@ public final class WarDiagnostics {
                var15 = this.face.subtract(vehicle.position());
                if (var15 != null) {
                   Vec3 var12 = var15;
-                  int $i$a$-takeIf-WarDiagnostics$WarFlight$tickServer$look$1 = 0;
+                  int $i$a$_takeIf_WarDiagnostics$WarFlight$tickServer$look$1 = 0;
                   var15 = var12.horizontalDistanceSqr() > 1.0 ? var12 : null;
                   if (var15 != null) {
                      break label34;

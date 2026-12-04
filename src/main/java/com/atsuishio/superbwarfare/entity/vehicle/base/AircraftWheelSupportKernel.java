@@ -79,16 +79,16 @@ public final class AircraftWheelSupportKernel {
       int $i$f$forEach = 0;
 
       for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-         int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+         int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
          AircraftWheelGeometry.Wheel wheel = (AircraftWheelGeometry.Wheel)element$iv$iv$iv;
-         int $i$a$-mapNotNull-AircraftWheelSupportKernel$contacts$rows$1 = 0;
+         int $i$a$_mapNotNull_AircraftWheelSupportKernel$contacts$rows$1 = 0;
          AircraftWheelSupportKernel.Floor result = floor$default(this, wheel, 0.0, 2, null);
          complete = complete && result.getComplete();
          Vec3 var10000 = result.getPoint();
          AircraftWheelSupportKernel.Contact var23;
          if (var10000 != null) {
             Vec3 it = var10000;
-            int $i$a$-let-AircraftWheelSupportKernel$contacts$rows$1$1 = 0;
+            int $i$a$_let_AircraftWheelSupportKernel$contacts$rows$1$1 = 0;
             var23 = new AircraftWheelSupportKernel.Contact(wheel, it);
          } else {
             var23 = null;
@@ -96,7 +96,7 @@ public final class AircraftWheelSupportKernel {
 
          if (var23 != null) {
             Object it$iv$iv = var23;
-            int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+            int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
             destination$iv$iv.add(it$iv$iv);
          }
       }
@@ -129,7 +129,7 @@ public final class AircraftWheelSupportKernel {
 
          for (Object item$iv$iv : $this$map$iv) {
             AircraftWheelGeometry.Wheel var114 = (AircraftWheelGeometry.Wheel)item$iv$iv;
-            int $i$a$-map-AircraftWheelSupportKernel$plan$floors$1 = 0;
+            int $i$a$_map_AircraftWheelSupportKernel$plan$floors$1 = 0;
             destination$iv$iv.add(TuplesKt.to(var114, this.floor(var114, RangesKt.coerceIn(captureGap, 0.0, 0.15))));
          }
 
@@ -143,7 +143,7 @@ public final class AircraftWheelSupportKernel {
             label470: {
                for (Object element$iv : $this$map$iv) {
                   Pair it = (Pair)element$iv;
-                  int $i$a$-any-AircraftWheelSupportKernel$plan$1 = 0;
+                  int $i$a$_any_AircraftWheelSupportKernel$plan$1 = 0;
                   if (!((AircraftWheelSupportKernel.Floor)it.getSecond()).getComplete()) {
                      var176 = true;
                      break label470;
@@ -164,16 +164,16 @@ public final class AircraftWheelSupportKernel {
             int $i$f$forEach = 0;
 
             for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-               int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+               int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                Pair var149 = (Pair)element$iv$iv$iv;
-               int $i$a$-mapNotNull-AircraftWheelSupportKernel$plan$gap$1 = 0;
+               int $i$a$_mapNotNull_AircraftWheelSupportKernel$plan$gap$1 = 0;
                AircraftWheelGeometry.Wheel wheel = (AircraftWheelGeometry.Wheel)var149.component1();
                AircraftWheelSupportKernel.Floor floor = (AircraftWheelSupportKernel.Floor)var149.component2();
                Vec3 var177 = floor.getPoint();
                Double var178;
                if (var177 != null) {
                   Vec3 it = var177;
-                  int $i$a$-let-AircraftWheelSupportKernel$plan$gap$1$1 = 0;
+                  int $i$a$_let_AircraftWheelSupportKernel$plan$gap$1$1 = 0;
                   var178 = wheel.getWorld().y - it.y;
                } else {
                   var178 = null;
@@ -181,7 +181,7 @@ public final class AircraftWheelSupportKernel {
 
                if (var178 != null) {
                   Object it$iv$iv = var178;
-                  int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+                  int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                   destination$iv$ivx.add(it$iv$iv);
                }
             }
@@ -193,7 +193,7 @@ public final class AircraftWheelSupportKernel {
 
             for (Object element$iv$iv : $this$mapNotNull$iv) {
                double it = ((Number)element$iv$iv).doubleValue();
-               int $i$a$-filter-AircraftWheelSupportKernel$plan$gap$2 = 0;
+               int $i$a$_filter_AircraftWheelSupportKernel$plan$gap$2 = 0;
                if (0.0 <= it ? it <= RangesKt.coerceAtMost(captureGap, 0.15) : false) {
                   destination$iv$ivx.add(element$iv$iv);
                }
@@ -219,7 +219,7 @@ public final class AircraftWheelSupportKernel {
                      var176 = false;
                   } else {
                      FixedWingContactSweep.Contact it = var181;
-                     int $i$a$-let-AircraftWheelSupportKernel$plan$2 = 0;
+                     int $i$a$_let_AircraftWheelSupportKernel$plan$2 = 0;
                      var176 = it.getFraction() < 0.999999 || it.getPenetrationDepth() > 1.0E-6;
                   }
 
@@ -241,7 +241,7 @@ public final class AircraftWheelSupportKernel {
 
          for (Object element$iv$ivx : $this$filter$iv) {
             AircraftWheelSupportKernel.Contact it = (AircraftWheelSupportKernel.Contact)element$iv$ivx;
-            int $i$a$-filter-AircraftWheelSupportKernel$plan$mains$1 = 0;
+            int $i$a$_filter_AircraftWheelSupportKernel$plan$mains$1 = 0;
             if (it.getWheel().getGroup() == AircraftWheelContactGroup.MAIN) {
                destination$iv$iv.add(element$iv$ivx);
             }
@@ -266,7 +266,7 @@ public final class AircraftWheelSupportKernel {
             label472: {
                for (Object element$ivx : $this$any$iv) {
                   AircraftWheelGeometry.Wheel it = (AircraftWheelGeometry.Wheel)element$ivx;
-                  int $i$a$-any-AircraftWheelSupportKernel$plan$secondaryGroup$1 = 0;
+                  int $i$a$_any_AircraftWheelSupportKernel$plan$secondaryGroup$1 = 0;
                   if (it.getGroup() == AircraftWheelContactGroup.NOSE) {
                      var167 = true;
                      break label472;
@@ -289,7 +289,7 @@ public final class AircraftWheelSupportKernel {
                label473: {
                   for (Object element$ivxx : $this$any$ivx) {
                      AircraftWheelGeometry.Wheel it = (AircraftWheelGeometry.Wheel)element$ivxx;
-                     int $i$a$-any-AircraftWheelSupportKernel$plan$secondaryGroup$2 = 0;
+                     int $i$a$_any_AircraftWheelSupportKernel$plan$secondaryGroup$2 = 0;
                      if (it.getGroup() == AircraftWheelContactGroup.TAIL) {
                         var169 = true;
                         break label473;
@@ -317,7 +317,7 @@ public final class AircraftWheelSupportKernel {
                   label474: {
                      for (Object element$ivxxx : $this$any$ivx) {
                         AircraftWheelSupportKernel.Contact it = (AircraftWheelSupportKernel.Contact)element$ivxxx;
-                        int $i$a$-any-AircraftWheelSupportKernel$plan$3 = 0;
+                        int $i$a$_any_AircraftWheelSupportKernel$plan$3 = 0;
                         if (it.getWheel().getGroup() == AircraftWheelContactGroup.MAIN) {
                            var170 = true;
                            break label474;
@@ -338,7 +338,7 @@ public final class AircraftWheelSupportKernel {
                      label475: {
                         for (Object element$ivxxxx : $this$any$ivxx) {
                            AircraftWheelSupportKernel.Contact it = (AircraftWheelSupportKernel.Contact)element$ivxxxx;
-                           int $i$a$-any-AircraftWheelSupportKernel$plan$4 = 0;
+                           int $i$a$_any_AircraftWheelSupportKernel$plan$4 = 0;
                            if (it.getWheel().getGroup() == secondaryGroup) {
                               var171 = true;
                               break label475;
@@ -362,7 +362,7 @@ public final class AircraftWheelSupportKernel {
 
             for (Object item$iv$iv : $this$map$iv) {
                AircraftWheelSupportKernel.Contact next = (AircraftWheelSupportKernel.Contact)item$iv$iv;
-               int $i$a$-map-AircraftWheelSupportKernel$plan$supportedIds$1 = 0;
+               int $i$a$_map_AircraftWheelSupportKernel$plan$supportedIds$1 = 0;
                destination$iv$ivx.add(next.getWheel().getId());
             }
 
@@ -376,7 +376,7 @@ public final class AircraftWheelSupportKernel {
                label476: {
                   for (Object element$ivxxxxx : $this$any$ivxxx) {
                      AircraftWheelSupportKernel.Contact it = (AircraftWheelSupportKernel.Contact)element$ivxxxxx;
-                     int $i$a$-any-AircraftWheelSupportKernel$plan$targetGroup$1 = 0;
+                     int $i$a$_any_AircraftWheelSupportKernel$plan$targetGroup$1 = 0;
                      if (it.getWheel().getGroup() == AircraftWheelContactGroup.MAIN) {
                         var172 = true;
                         break label476;
@@ -395,7 +395,7 @@ public final class AircraftWheelSupportKernel {
 
             for (Object element$iv$ivxx : $this$filter$ivx) {
                AircraftWheelGeometry.Wheel it = (AircraftWheelGeometry.Wheel)element$iv$ivxx;
-               int $i$a$-filter-AircraftWheelSupportKernel$plan$secondary$1 = 0;
+               int $i$a$_filter_AircraftWheelSupportKernel$plan$secondary$1 = 0;
                if (!supportedIds.contains(it.getId())) {
                   destination$iv$ivxx.add(element$iv$ivxx);
                }
@@ -432,7 +432,7 @@ public final class AircraftWheelSupportKernel {
 
                            for (Object element$ivxxxxxx : $this$first$iv) {
                               AircraftWheelGeometry.Wheel it = (AircraftWheelGeometry.Wheel)element$ivxxxxxx;
-                              int $i$a$-first-AircraftWheelSupportKernel$plan$nextAnchor$1 = 0;
+                              int $i$a$_first_AircraftWheelSupportKernel$plan$nextAnchor$1 = 0;
                               if (Intrinsics.areEqual(it.getId(), main.getWheel().getId())) {
                                  Vec3 var130 = ((AircraftWheelGeometry.Wheel)element$ivxxxxxx).getLocalSupport();
                                  double gap = AircraftWheelGeometry.INSTANCE.transform(frame, var130).y - main.getWheel().getWorld().y;
@@ -443,7 +443,7 @@ public final class AircraftWheelSupportKernel {
                                     byte var150 = 30;
 
                                     for (int var154 = 0; var154 < var150; var154++) {
-                                       int $i$a$-repeat-AircraftWheelSupportKernel$plan$5 = 0;
+                                       int $i$a$_repeat_AircraftWheelSupportKernel$plan$5 = 0;
                                        double fraction = (low + high) * 0.5;
                                        Matrix4d middle = AircraftWheelGeometry.INSTANCE.pitchAround(frame, (Vec3)anchor, roll, delta * fraction);
                                        if (AircraftWheelGeometry.INSTANCE.transform(middle, var130).y > main.getWheel().getWorld().y) {
@@ -479,7 +479,7 @@ public final class AircraftWheelSupportKernel {
 
                         for (Object element$iv$ivxxx : $this$associateBy$iv) {
                            AircraftWheelGeometry.Wheel var161 = (AircraftWheelGeometry.Wheel)element$iv$ivxxx;
-                           int $i$a$-associateBy-AircraftWheelSupportKernel$plan$nextWheels$1 = 0;
+                           int $i$a$_associateBy_AircraftWheelSupportKernel$plan$nextWheels$1 = 0;
                            destination$iv$ivxxx.put(var161.getId(), element$iv$ivxxx);
                         }
 
@@ -568,7 +568,7 @@ public final class AircraftWheelSupportKernel {
 
       for (Object element$iv$iv : $this$filterNot$iv) {
          OBBInfo it = (OBBInfo)element$iv$iv;
-         int $i$a$-filterNot-AircraftWheelSupportKernel$clearSettlingPath$bodies$1 = 0;
+         int $i$a$_filterNot_AircraftWheelSupportKernel$clearSettlingPath$bodies$1 = 0;
          if (!it.getLandingGear()) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -610,7 +610,7 @@ public final class AircraftWheelSupportKernel {
 
          for (Object element$iv$ivx : $this$associateBy$iv) {
             AircraftWheelGeometry.Wheel it = (AircraftWheelGeometry.Wheel)element$iv$ivx;
-            int $i$a$-associateBy-AircraftWheelSupportKernel$clearSettlingPath$end$1 = 0;
+            int $i$a$_associateBy_AircraftWheelSupportKernel$clearSettlingPath$end$1 = 0;
             destination$iv$ivx.put(it.getId(), element$iv$ivx);
          }
 
@@ -628,7 +628,7 @@ public final class AircraftWheelSupportKernel {
 
                for (Object item$iv$iv : var47) {
                   AircraftWheelGeometry.Wheel it = (AircraftWheelGeometry.Wheel)item$iv$iv;
-                  int $i$a$-map-AircraftWheelSupportKernel$clearSettlingPath$gearClearance$1 = 0;
+                  int $i$a$_map_AircraftWheelSupportKernel$clearSettlingPath$gearClearance$1 = 0;
                   destination$iv$ivxx.add(it.terrainInfo());
                }
 
@@ -646,7 +646,7 @@ public final class AircraftWheelSupportKernel {
                boolean var65;
                if (var64 != null) {
                   FixedWingContactSweep.Contact it = var64;
-                  int $i$a$-let-AircraftWheelSupportKernel$clearSettlingPath$1 = 0;
+                  int $i$a$_let_AircraftWheelSupportKernel$clearSettlingPath$1 = 0;
                   var65 = it.getPenetrationDepth() > 1.0E-6;
                } else {
                   var65 = false;
@@ -682,7 +682,7 @@ public final class AircraftWheelSupportKernel {
                boolean var68;
                if (var67 != null) {
                   FixedWingContactSweep.Contact it = var67;
-                  int $i$a$-let-AircraftWheelSupportKernel$clearSettlingPath$2 = 0;
+                  int $i$a$_let_AircraftWheelSupportKernel$clearSettlingPath$2 = 0;
                   var68 = it.getFraction() < 0.999999 || it.getPenetrationDepth() > 1.0E-6;
                } else {
                   var68 = false;

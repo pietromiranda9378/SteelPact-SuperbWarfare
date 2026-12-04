@@ -45,7 +45,7 @@ public final class VehicleClientPresentationService {
    @NotNull
    public final VehicleChassisPresentation resolveChassisPresentation(float partialTicks) {
       VehicleEntity $this$resolveChassisPresentation_u24lambda_u243 = this.vehicle;
-      int $i$a$-with-VehicleClientPresentationService$resolveChassisPresentation$1 = 0;
+      int $i$a$_with_VehicleClientPresentationService$resolveChassisPresentation$1 = 0;
       VehicleChassisPresentation var32;
       if (!$this$resolveChassisPresentation_u24lambda_u243.level().isClientSide) {
          Vec3 var10000 = this.state.getVehiclePoseCurrent().getAnchor();
@@ -87,7 +87,7 @@ public final class VehicleClientPresentationService {
          var32 = this.state.getChassisPresentationCache();
          if (var32 != null) {
             VehicleChassisPresentation cached = var32;
-            int $i$a$-let-VehicleClientPresentationService$resolveChassisPresentation$1$1 = 0;
+            int $i$a$_let_VehicleClientPresentationService$resolveChassisPresentation$1$1 = 0;
             if (this.state.getChassisPresentationCacheTick() == $this$resolveChassisPresentation_u24lambda_u243.tickCount
                && this.state.getChassisPresentationCachePartialBits() == partialBits
                && this.chassisCacheStationLocal == localStation) {
@@ -104,7 +104,7 @@ public final class VehicleClientPresentationService {
             VehicleChassisPresentation var25 = this.state.getVehicleChassisPresentationTimeline().resolveRemote(partial);
             if (var25 != null) {
                StampedFlightPresentation var27 = StampedFlightPresentation.INSTANCE;
-               int $i$a$-let-VehicleClientPresentationService$resolveChassisPresentation$1$result$1 = 0;
+               int $i$a$_let_VehicleClientPresentationService$resolveChassisPresentation$1$result$1 = 0;
                var32 = var27.sampledTime(var25);
             } else {
                var32 = null;
@@ -172,11 +172,11 @@ public final class VehicleClientPresentationService {
 
          if (var32 == null) {
             label68: {
-               int $i$a$-run-VehicleClientPresentationService$resolveChassisPresentation$1$result$2 = 0;
+               int $i$a$_run_VehicleClientPresentationService$resolveChassisPresentation$1$result$2 = 0;
                Vec3 var37 = this.state.getVehiclePoseCurrent().getAnchor();
                if (var37 != null) {
                   Vec3 it = var37;
-                  int $i$a$-let-VehicleClientPresentationService$resolveChassisPresentation$1$result$2$fallback$1 = 0;
+                  int $i$a$_let_VehicleClientPresentationService$resolveChassisPresentation$1$result$2$fallback$1 = 0;
                   var38 = VehiclePoseSnapshot.copy$default(
                      this.state.getVehiclePoseCurrent(), 0, 0L, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0, 0.0, 0.0, it, 1023, null
                   );
@@ -266,7 +266,7 @@ public final class VehicleClientPresentationService {
    public final VehicleAimPresentationFrame resolveAimPresentationFrame(@NotNull VehicleAimChannel channel, int seatIndex, int weaponIndex, float partialTicks) {
       Intrinsics.checkNotNullParameter(channel, "channel");
       VehicleEntity $this$resolveAimPresentationFrame_u24lambda_u249 = this.vehicle;
-      int $i$a$-with-VehicleClientPresentationService$resolveAimPresentationFrame$1 = 0;
+      int $i$a$_with_VehicleClientPresentationService$resolveAimPresentationFrame$1 = 0;
       $this$resolveAimPresentationFrame_u24lambda_u249.refreshClientAimPresentationFromSyncedData$superbwarfare(partialTicks);
       VehicleAimPresentationFrame var10000;
       if ($this$resolveAimPresentationFrame_u24lambda_u249.level().isClientSide
@@ -342,7 +342,7 @@ public final class VehicleClientPresentationService {
 
                      Object element$iv = previous.next();
                      Entry reboundWeaponName = (Entry)element$iv;
-                     int $i$a$-firstOrNull-VehicleClientPresentationService$resolveAimPresentationFrame$1$result$continuity$1 = 0;
+                     int $i$a$_firstOrNull_VehicleClientPresentationService$resolveAimPresentationFrame$1$result$continuity$1 = 0;
                      Intrinsics.checkNotNull(reboundWeaponName);
                      Object var32 = reboundWeaponName.getKey();
                      Intrinsics.checkNotNullExpressionValue(var32, "component1(...)");
@@ -365,7 +365,7 @@ public final class VehicleClientPresentationService {
                   if (var20 != null) {
                      VehicleAimPresentationFrame var24 = (VehicleAimPresentationFrame)var20.getValue();
                      if (var24 != null) {
-                        int $i$a$-let-VehicleClientPresentationService$resolveAimPresentationFrame$1$result$continuity$2 = 0;
+                        int $i$a$_let_VehicleClientPresentationService$resolveAimPresentationFrame$1$result$continuity$2 = 0;
                         String var35 = $this$resolveAimPresentationFrame_u24lambda_u249.getGunName(seatIndex, weaponIndex);
                         if (var35 == null) {
                            var10000 = null;
@@ -407,7 +407,7 @@ public final class VehicleClientPresentationService {
 
                VehicleAimPresentationFrame continuity = var10000;
                if (continuity != null) {
-                  int $i$a$-let-VehicleClientPresentationService$resolveAimPresentationFrame$1$result$1 = 0;
+                  int $i$a$_let_VehicleClientPresentationService$resolveAimPresentationFrame$1$result$1 = 0;
                   var10000 = $this$resolveAimPresentationFrame_u24lambda_u249.reprojectAimPresentationContinuity(continuity, partial);
                } else {
                   var10000 = null;
@@ -417,7 +417,7 @@ public final class VehicleClientPresentationService {
             VehicleAimPresentationFrame result = var10000;
             this.state.getAimPresentationCache().put(key, result);
             if (result != null) {
-               int $i$a$-let-VehicleClientPresentationService$resolveAimPresentationFrame$1$2 = 0;
+               int $i$a$_let_VehicleClientPresentationService$resolveAimPresentationFrame$1$2 = 0;
                Integer var37 = this.state.getAimPresentationResolvedSequences().get(key);
                int var26 = result.getAim().getUpperSequence();
                if (var37 == null || var37 != var26) {

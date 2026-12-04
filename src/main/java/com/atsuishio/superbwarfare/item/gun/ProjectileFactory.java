@@ -97,7 +97,7 @@ public final class ProjectileFactory {
          while (true) {
             if (var5.hasNext()) {
                Entity it = (Entity)var5.next();
-               int $i$a$-firstNotNullOfOrNull-ProjectileFactory$presentationWeapon$vehicle$1 = 0;
+               int $i$a$_firstNotNullOfOrNull_ProjectileFactory$presentationWeapon$vehicle$1 = 0;
                VehicleEntity var8 = it instanceof VehicleEntity ? (VehicleEntity)it : null;
                if (var8 == null) {
                   continue;
@@ -166,7 +166,7 @@ public final class ProjectileFactory {
                   ProjectileFactory $this$prepare_u24lambda_u241;
                   try {
                      $this$prepare_u24lambda_u241 = roundWeight;
-                     int $i$a$-runCatching-ProjectileFactory$prepare$1 = 0;
+                     int $i$a$_runCatching_ProjectileFactory$prepare$1 = 0;
                      $this$prepare_u24lambda_u241 = (ProjectileFactory)Result.constructor-impl(
                         GunData.selectedAmmoConsumer$default(parameters.data, null, 1, null).getAmmo()
                      );
@@ -215,7 +215,7 @@ public final class ProjectileFactory {
 
                try {
                   ProjectileFactory $this$prepare_u24lambda_u242 = var28;
-                  int $i$a$-runCatching-ProjectileFactory$prepare$2 = 0;
+                  int $i$a$_runCatching_ProjectileFactory$prepare$2 = 0;
                   $this$prepare_u24lambda_u242 = (ProjectileFactory)Result.constructor-impl(
                      ProjectileProfiles.assignShotTracerPolicy(entity, parameters.projectileBeltTracer)
                   );
@@ -242,13 +242,13 @@ public final class ProjectileFactory {
                      : null;
                   if (!(entity instanceof WireGuideMissileEntity)) {
                      if ((profile != null ? profile.extension(GuidedPhysicalRocketFlight.ID) : null) != null) {
-                        int $i$a$-require-ProjectileFactory$prepare$3 = 0;
+                        int $i$a$_require_ProjectileFactory$prepare$3 = 0;
                         String var43 = "LASER motor requires a guided missile";
                         throw new IllegalArgumentException(var43.toString());
                      }
 
                      if ((profile != null ? profile.extension(TvPhysicalRocketFlight.ID) : null) != null) {
-                        int $i$a$-require-ProjectileFactory$prepare$4 = 0;
+                        int $i$a$_require_ProjectileFactory$prepare$4 = 0;
                         String var41 = "TV motor requires a guided missile";
                         throw new IllegalArgumentException(var41.toString());
                      }
@@ -263,15 +263,15 @@ public final class ProjectileFactory {
                            JsonElement var54 = profile.extension(PhysicalRocketFlight.ID);
                            if (var54 != null) {
                               JsonElement it = var54;
-                              int $i$a$-let-ProjectileFactory$prepare$5 = 0;
+                              int $i$a$_let_ProjectileFactory$prepare$5 = 0;
                               if (!(entity instanceof SmallRocketEntity) && !(entity instanceof MediumRocketEntity)) {
-                                 int $i$a$-require-ProjectileFactory$prepare$5$1 = 0;
+                                 int $i$a$_require_ProjectileFactory$prepare$5$1 = 0;
                                  String var47 = "Motor requires a supported rocket";
                                  throw new IllegalArgumentException(var47.toString());
                               }
 
                               if (!it.isJsonObject()) {
-                                 int $i$a$-require-ProjectileFactory$prepare$5$2 = 0;
+                                 int $i$a$_require_ProjectileFactory$prepare$5$2 = 0;
                                  String var45 = "Motor extension must be an object";
                                  throw new IllegalArgumentException(var45.toString());
                               }
@@ -296,15 +296,15 @@ public final class ProjectileFactory {
                         var57 = null;
                      } else {
                         RocketMotorFlight.Motor var15 = var58;
-                        int $i$a$-also-ProjectileFactory$prepare$6 = 0;
+                        int $i$a$_also_ProjectileFactory$prepare$6 = 0;
                         if (!(entity instanceof SmallRocketEntity) && !(entity instanceof MediumRocketEntity)) {
-                           int $i$a$-require-ProjectileFactory$prepare$6$1 = 0;
+                           int $i$a$_require_ProjectileFactory$prepare$6$1 = 0;
                            String var51 = "Rocket motor requires a supported rocket";
                            throw new IllegalArgumentException(var51.toString());
                         }
 
                         if (var30 != null) {
-                           int $i$a$-require-ProjectileFactory$prepare$6$2 = 0;
+                           int $i$a$_require_ProjectileFactory$prepare$6$2 = 0;
                            String var49 = "Rocket motor and physical rocket motor conflict";
                            throw new IllegalArgumentException(var49.toString());
                         }
@@ -368,7 +368,7 @@ public final class ProjectileFactory {
 
             this.applyTrajectory(entity, parameters.shootDirection, 1.0F, parameters.spread);
             var20 = entity.getDeltaMovement();
-            int $i$a$-also-ProjectileFactory$spawn$physicalLaunchAxis$1 = 0;
+            int $i$a$_also_ProjectileFactory$spawn$physicalLaunchAxis$1 = 0;
             PhysicalRocketFlight.Companion var10001 = PhysicalRocketFlight.Companion;
             Intrinsics.checkNotNull(var20);
             entity.setDeltaMovement(var10001.relativeLaunchMotion(var20, prepared.getVelocity()));
@@ -415,7 +415,7 @@ public final class ProjectileFactory {
             var10000 = var35.getDeltaMovement();
             if (var10000 != null) {
                Vec3 it = var10000;
-               int $i$a$-let-ProjectileFactory$spawn$1 = 0;
+               int $i$a$_let_ProjectileFactory$spawn$1 = 0;
                inheritedMotion = it;
                entity.setDeltaMovement(entity.getDeltaMovement().add(it));
             }
@@ -498,7 +498,7 @@ public final class ProjectileFactory {
       RocketMotorFlight.Motor var41 = prepared.getRocketMotor();
       if (var41 != null) {
          RocketMotorFlight.Motor it = var41;
-         int $i$a$-let-ProjectileFactory$spawn$2 = 0;
+         int $i$a$_let_ProjectileFactory$spawn$2 = 0;
          Intrinsics.checkNotNull(entity, "null cannot be cast to non-null type com.atsuishio.superbwarfare.entity.projectile.FastThrowableProjectile");
          FastThrowableProjectile var42 = (FastThrowableProjectile)entity;
          RocketMotorFlight.Companion var49 = RocketMotorFlight.Companion;
@@ -518,7 +518,7 @@ public final class ProjectileFactory {
          LeadWindow.Group group = window.lead(phase, groupSize);
          Entity var43;
          if (group != null) {
-            int $i$a$-let-ProjectileFactory$spawn$previous$1 = 0;
+            int $i$a$_let_ProjectileFactory$spawn$previous$1 = 0;
             var43 = parameters.level.getEntity(group.getId());
          } else {
             var43 = null;
@@ -745,7 +745,7 @@ public final class ProjectileFactory {
          if (parameters.weaponGuidanceContext != null) {
             VehicleWeaponGuidanceContext var5 = parameters.weaponGuidanceContext;
             WireGuideMissileEntity var6 = (WireGuideMissileEntity)entity;
-            int $i$a$-let-ProjectileFactory$configureGuidance$1 = 0;
+            int $i$a$_let_ProjectileFactory$configureGuidance$1 = 0;
             var6.setLauncherWeaponGuidanceContext(var5);
          }
       }
@@ -755,12 +755,12 @@ public final class ProjectileFactory {
          label52: {
             UUID var11 = parameters.targetEntityUUID;
             if (var11 != null) {
-               int $i$a$-let-ProjectileFactory$configureGuidance$target$1 = 0;
+               int $i$a$_let_ProjectileFactory$configureGuidance$target$1 = 0;
                Level var15 = shooter.level();
                Intrinsics.checkNotNullExpressionValue(var15, "level(...)");
                Entity var13 = EntityFindUtil.findEntity(var15, var11.toString());
                if (var13 != null) {
-                  $i$a$-let-ProjectileFactory$configureGuidance$target$1 = 0;
+                  $i$a$_let_ProjectileFactory$configureGuidance$target$1 = 0;
                   var16 = isLockTargetAllowed(parameters, var13) ? var13 : null;
                   break label52;
                }
@@ -790,15 +790,15 @@ public final class ProjectileFactory {
    }
 
    private final void configureLaunchableData(Entity entity, ShootParameters parameters, GunData gunData, ProjectileInfo projectileInfo, String projectileType) {
-      int $i$a$-takeIf-ProjectileFactory$configureLaunchableData$launchableInfo$1 = 0;
+      int $i$a$_takeIf_ProjectileFactory$configureLaunchableData$launchableInfo$1 = 0;
       ProjectileInfo var10000 = projectileInfo.data != null ? projectileInfo : null;
       if ((projectileInfo.data != null ? projectileInfo : null) == null) {
          var10000 = CustomData.LAUNCHABLE_ENTITY.get(projectileType);
          if (var10000 != null) {
             ProjectileInfo definition = var10000;
-            int $i$a$-let-ProjectileFactory$configureLaunchableData$launchableInfo$2 = 0;
+            int $i$a$_let_ProjectileFactory$configureLaunchableData$launchableInfo$2 = 0;
             ProjectileInfo var13 = new ProjectileInfo();
-            int $i$a$-apply-ProjectileFactory$configureLaunchableData$launchableInfo$2$1 = 0;
+            int $i$a$_apply_ProjectileFactory$configureLaunchableData$launchableInfo$2$1 = 0;
             var13.setItemId(projectileType);
             var13.data = definition.data;
             var10000 = var13;
@@ -822,7 +822,7 @@ public final class ProjectileFactory {
       CompoundTag var19 = LaunchableEntityTool.getModifiedTag(launchableInfo, shootData);
       if (var19 != null) {
          CompoundTag p0 = var19;
-         int $i$a$-let-ProjectileFactory$configureLaunchableData$1 = 0;
+         int $i$a$_let_ProjectileFactory$configureLaunchableData$1 = 0;
          entity.load(p0);
       }
    }
@@ -893,7 +893,7 @@ public final class ProjectileFactory {
                if (var4.hasNext()) {
                   Object element$iv = var4.next();
                   ProjectileFactory.ShellMode it = (ProjectileFactory.ShellMode)element$iv;
-                  int $i$a$-firstOrNull-ProjectileFactory$ShellMode$Companion$parse$1 = 0;
+                  int $i$a$_firstOrNull_ProjectileFactory$ShellMode$Companion$parse$1 = 0;
                   var10000 = it.name();
                   String var10001 = StringsKt.trim(value).toString().toUpperCase(Locale.ROOT);
                   Intrinsics.checkNotNullExpressionValue(var10001, "toUpperCase(...)");

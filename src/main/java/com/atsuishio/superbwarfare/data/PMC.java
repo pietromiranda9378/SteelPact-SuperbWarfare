@@ -31,7 +31,7 @@ public final class PMC<DATA extends DefaultDataSupplier<DEFAULT_DATA>, DEFAULT_D
       Object value$iv = $this$getOrPut$iv.get(prop);
       Object var10000;
       if (value$iv == null) {
-         int $i$a$-getOrPut-PMC$get$1 = 0;
+         int $i$a$_getOrPut_PMC$get$1 = 0;
          Object answer$iv = prop.getDefault(this.data.getDefault());
          $this$getOrPut$iv.put(prop, answer$iv);
          var10000 = answer$iv;
@@ -55,7 +55,7 @@ public final class PMC<DATA extends DefaultDataSupplier<DEFAULT_DATA>, DEFAULT_D
    public final PMC<DATA, DEFAULT_DATA> copyFor(@NotNull DATA other) {
       Intrinsics.checkNotNullParameter(other, "other");
       PMC var2 = new PMC((DATA)other);
-      int $i$a$-also-PMC$copyFor$1 = 0;
+      int $i$a$_also_PMC$copyFor$1 = 0;
       var2.currentProps.putAll(this.currentProps);
       return var2;
    }

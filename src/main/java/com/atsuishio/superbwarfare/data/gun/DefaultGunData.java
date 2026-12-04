@@ -849,7 +849,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
 
       for (Object item$iv$iv : $this$map$iv) {
          StringToObject it = (StringToObject)item$iv$iv;
-         int $i$a$-map-DefaultGunData$availableFireModes$1 = 0;
+         int $i$a$_map_DefaultGunData$availableFireModes$1 = 0;
          destination$iv$iv.add(it.value);
       }
 
@@ -1020,7 +1020,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
 
          for (Object item$iv$iv : $this$filter$iv) {
             StringToObject c = (StringToObject)item$iv$iv;
-            int $i$a$-map-DefaultGunData$getProcessedAmmoConsumers$1 = 0;
+            int $i$a$_map_DefaultGunData$getProcessedAmmoConsumers$1 = 0;
             if (!((AmmoConsumer)c.value).initialized()) {
                ((AmmoConsumer)c.value).init();
             }
@@ -1035,7 +1035,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
 
          for (Object element$iv$iv : $this$filter$iv) {
             AmmoConsumer c = (AmmoConsumer)element$iv$iv;
-            int $i$a$-filter-DefaultGunData$getProcessedAmmoConsumers$2 = 0;
+            int $i$a$_filter_DefaultGunData$getProcessedAmmoConsumers$2 = 0;
             boolean var10000;
             if (c.getType() == AmmoConsumer.AmmoConsumeType.INVALID) {
                Mod.LOGGER.warn("invalid ammo string {} for {}", c.getAmmo(), this.getId());
@@ -1073,7 +1073,7 @@ public final class DefaultGunData implements IDBasedData<DefaultGunData> {
 
          for (Object item$iv$iv : $this$map$iv) {
             StringToObject it = (StringToObject)item$iv$iv;
-            int $i$a$-map-DefaultGunData$fireModes$1 = 0;
+            int $i$a$_map_DefaultGunData$fireModes$1 = 0;
             destination$iv$iv.add(it.value);
          }
 

@@ -401,7 +401,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
          var73 = this.transformsByFirstBone.get(first);
          if (var73 != null) {
             Pair partialTick = var73;
-            int $i$a$-takeIf-VehicleModel$setCustomAnimations$cachedSet$1 = 0;
+            int $i$a$_takeIf_VehicleModel$setCustomAnimations$cachedSet$1 = 0;
             var73 = ((Number)partialTick.getFirst()).intValue() == registered.size() ? partialTick : null;
          } else {
             var73 = null;
@@ -428,7 +428,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
 
          for (Object item$iv$iv : $this$map$iv) {
             CoreGeoBone hideTypedBvpRoot = (CoreGeoBone)item$iv$iv;
-            int $i$a$-map-VehicleModel$setCustomAnimations$transforms$1 = 0;
+            int $i$a$_map_VehicleModel$setCustomAnimations$transforms$1 = 0;
             destination$iv$iv.add(hideTypedBvpRoot.getName());
          }
 
@@ -438,10 +438,10 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
          if (value$iv != null) {
             var73 = (Pair)value$iv;
          } else {
-            int $i$a$-getOrPut-VehicleModel$setCustomAnimations$transforms$2 = 0;
+            int $i$a$_getOrPut_VehicleModel$setCustomAnimations$transforms$2 = 0;
             List var44 = CollectionsKt.createListBuilder();
             List $this$setCustomAnimations_u24lambda_u2418_u24lambda_u2417 = var44;
-            int $i$a$-buildList-VehicleModel$setCustomAnimations$transforms$2$1 = 0;
+            int $i$a$_buildList_VehicleModel$setCustomAnimations$transforms$2$1 = 0;
             Collection var75 = this.getAnimationProcessor().getRegisteredBones();
             Intrinsics.checkNotNullExpressionValue(var75, "getRegisteredBones(...)");
             Iterable $this$forEach$iv = var75;
@@ -449,7 +449,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
 
             for (Object element$iv : $this$forEach$iv) {
                CoreGeoBone bone = (CoreGeoBone)element$iv;
-               int $i$a$-forEach-VehicleModel$setCustomAnimations$transforms$2$1$1 = 0;
+               int $i$a$_forEach_VehicleModel$setCustomAnimations$transforms$2$1$1 = 0;
                String name = bone.getName();
 
                try {
@@ -498,13 +498,13 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
       int turretSeat = vehicle.getTurretControllerIndex();
       Integer var49 = turretSeat;
       int it = var49.intValue();
-      int $i$a$-takeIf-VehicleModel$setCustomAnimations$turretWeapon$1 = 0;
+      int $i$a$_takeIf_VehicleModel$setCustomAnimations$turretWeapon$1 = 0;
       Integer var77 = it >= 0 ? var49 : null;
       int var78;
       if ((it >= 0 ? var49 : null) != null) {
-         $i$a$-takeIf-VehicleModel$setCustomAnimations$turretWeapon$1 = var77.intValue();
-         int $i$a$-let-VehicleModel$setCustomAnimations$turretWeapon$2 = 0;
-         var78 = vehicle.getSelectedWeapon($i$a$-takeIf-VehicleModel$setCustomAnimations$turretWeapon$1);
+         $i$a$_takeIf_VehicleModel$setCustomAnimations$turretWeapon$1 = var77.intValue();
+         int $i$a$_let_VehicleModel$setCustomAnimations$turretWeapon$2 = 0;
+         var78 = vehicle.getSelectedWeapon($i$a$_takeIf_VehicleModel$setCustomAnimations$turretWeapon$1);
       } else {
          var78 = -1;
       }
@@ -528,16 +528,16 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
       boolean hideTypedBvpRoot = reticleProvider != null
          ? turretOpticalPolicy == VehicleAimOpticalCameraPolicy.WEAPON_ATTACHMENT
          : this.hideForTurretControllerWhileZooming();
-      $i$a$-takeIf-VehicleModel$setCustomAnimations$turretWeapon$1 = vehicle.getPassengerWeaponStationControllerIndex();
-      Integer var62 = $i$a$-takeIf-VehicleModel$setCustomAnimations$turretWeapon$1;
+      $i$a$_takeIf_VehicleModel$setCustomAnimations$turretWeapon$1 = vehicle.getPassengerWeaponStationControllerIndex();
+      Integer var62 = $i$a$_takeIf_VehicleModel$setCustomAnimations$turretWeapon$1;
       int itx = var62.intValue();
-      int $i$a$-takeIf-VehicleModel$setCustomAnimations$stationWeapon$1 = 0;
+      int $i$a$_takeIf_VehicleModel$setCustomAnimations$stationWeapon$1 = 0;
       Integer var80 = itx >= 0 ? var62 : null;
       int var81;
       if ((itx >= 0 ? var62 : null) != null) {
-         $i$a$-takeIf-VehicleModel$setCustomAnimations$stationWeapon$1 = var80.intValue();
-         int $i$a$-let-VehicleModel$setCustomAnimations$stationWeapon$2 = 0;
-         var81 = vehicle.getSelectedWeapon($i$a$-takeIf-VehicleModel$setCustomAnimations$stationWeapon$1);
+         $i$a$_takeIf_VehicleModel$setCustomAnimations$stationWeapon$1 = var80.intValue();
+         int $i$a$_let_VehicleModel$setCustomAnimations$stationWeapon$2 = 0;
+         var81 = vehicle.getSelectedWeapon($i$a$_takeIf_VehicleModel$setCustomAnimations$stationWeapon$1);
       } else {
          var81 = -1;
       }
@@ -545,7 +545,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
       label144: {
          int stationWeapon = var81;
          if (reticleProvider != null) {
-            VehicleAimReticleRole var63 = reticleProvider.getVehicleAimReticleRole($i$a$-takeIf-VehicleModel$setCustomAnimations$turretWeapon$1, stationWeapon);
+            VehicleAimReticleRole var63 = reticleProvider.getVehicleAimReticleRole($i$a$_takeIf_VehicleModel$setCustomAnimations$turretWeapon$1, stationWeapon);
             if (var63 != null) {
                var82 = var63.getOpticalCameraPolicy();
                break label144;
@@ -565,14 +565,14 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
          && hideTypedBvpRoot;
       this.hideForPassengerWeaponStationControllerWhileZooming = ClientEventHandler.zoomVehicle
          && minecraft.options.getCameraType() == CameraType.FIRST_PERSON
-         && vehicle.getNthEntity($i$a$-takeIf-VehicleModel$setCustomAnimations$turretWeapon$1) == localPlayer
+         && vehicle.getNthEntity($i$a$_takeIf_VehicleModel$setCustomAnimations$turretWeapon$1) == localPlayer
          && hideTypedBvpStation;
       Iterable $this$forEach$iv = transforms;
-      $i$a$-takeIf-VehicleModel$setCustomAnimations$stationWeapon$1 = 0;
+      $i$a$_takeIf_VehicleModel$setCustomAnimations$stationWeapon$1 = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          Pair var27 = (Pair)element$iv;
-         int $i$a$-forEach-VehicleModel$setCustomAnimations$1 = 0;
+         int $i$a$_forEach_VehicleModel$setCustomAnimations$1 = 0;
          String name = (String)var27.component1();
          VehicleModel.TransformContext transform = (VehicleModel.TransformContext)var27.component2();
          CoreGeoBone bone = this.getAnimationProcessor().getBone(name);

@@ -86,7 +86,7 @@ public final class VehicleAudioProfiles extends SimplePreparableReloadListener<M
 
             try {
                BufferedReader readerx = var20;
-               int $i$a$-use-VehicleAudioProfiles$prepare$2 = 0;
+               int $i$a$_use_VehicleAudioProfiles$prepare$2 = 0;
                JsonElement json = JsonParser.parseReader(readerx);
                if (json.isJsonObject()) {
                   out.put(new ResourceLocation(file.getNamespace(), path), json.getAsJsonObject());
@@ -160,7 +160,7 @@ public final class VehicleAudioProfiles extends SimplePreparableReloadListener<M
       JsonElement var10000 = $this$obj.get(key);
       if (var10000 != null) {
          JsonElement var3 = var10000;
-         int $i$a$-takeIf-VehicleAudioProfiles$obj$1 = 0;
+         int $i$a$_takeIf_VehicleAudioProfiles$obj$1 = 0;
          var10000 = var3.isJsonObject() ? var3 : null;
          if (var10000 != null) {
             return var10000.getAsJsonObject();
@@ -183,7 +183,7 @@ public final class VehicleAudioProfiles extends SimplePreparableReloadListener<M
                String var21 = var20.getAsString();
                if (var21 != null) {
                   String p0 = var21;
-                  int $i$a$-let-VehicleAudioProfiles$flatten$parentId$1 = 0;
+                  int $i$a$_let_VehicleAudioProfiles$flatten$parentId$1 = 0;
                   var22 = ResourceLocation.tryParse(p0);
                   break label57;
                }
@@ -236,13 +236,13 @@ public final class VehicleAudioProfiles extends SimplePreparableReloadListener<M
       JsonElement var10000 = $this$sound.get(key);
       if (var10000 != null) {
          JsonElement var3 = var10000;
-         int $i$a$-takeIf-VehicleAudioProfiles$sound$1 = 0;
+         int $i$a$_takeIf_VehicleAudioProfiles$sound$1 = 0;
          var10000 = var3.isJsonPrimitive() ? var3 : null;
          if (var10000 != null) {
             String var9 = var10000.getAsString();
             if (var9 != null) {
                String p0 = var9;
-               int $i$a$-let-VehicleAudioProfiles$sound$2 = 0;
+               int $i$a$_let_VehicleAudioProfiles$sound$2 = 0;
                return ResourceLocation.tryParse(p0);
             }
          }
@@ -255,7 +255,7 @@ public final class VehicleAudioProfiles extends SimplePreparableReloadListener<M
       JsonElement var10000 = $this$float.get(key);
       if (var10000 != null) {
          JsonElement var4 = var10000;
-         int $i$a$-takeIf-VehicleAudioProfiles$float$1 = 0;
+         int $i$a$_takeIf_VehicleAudioProfiles$float$1 = 0;
          var10000 = var4.isJsonPrimitive() ? var4 : null;
          if (var10000 != null) {
             return var10000.getAsFloat();

@@ -127,7 +127,7 @@ public final class AircraftHelmetSightClient {
          AircraftHelmetSightClient.Cue var10000;
          if (latest != null) {
             AircraftHelmetSightClient.Cue var6 = latest;
-            int $i$a$-takeIf-AircraftHelmetSightClient$tick$cue$1 = 0;
+            int $i$a$_takeIf_AircraftHelmetSightClient$tick$cue$1 = 0;
             var10000 = vehicle != null && var6.getVehicle() == vehicle && var6.getWithin() && latestAge <= 2 && mc.screen == null && !mc.isPaused()
                ? var6
                : null;
@@ -150,7 +150,7 @@ public final class AircraftHelmetSightClient {
                boolean var23;
                if (lastSent != null) {
                   Vec3 it = lastSent;
-                  int $i$a$-let-AircraftHelmetSightClient$tick$moved$1 = 0;
+                  int $i$a$_let_AircraftHelmetSightClient$tick$moved$1 = 0;
                   var23 = AircraftHelmetSight.angleDegrees(it, cue.getLocal()) > 0.25;
                } else {
                   var23 = true;
@@ -162,10 +162,10 @@ public final class AircraftHelmetSightClient {
                   JsonObject var20 = new JsonObject();
                   String var16 = "HELMET";
                   AircraftArmamentClient var15 = var24;
-                  int $i$a$-apply-AircraftHelmetSightClient$tick$1 = 0;
+                  int $i$a$_apply_AircraftHelmetSightClient$tick$1 = 0;
                   JsonArray var22 = new JsonArray();
                   String var11 = "Direction";
-                  int $i$a$-apply-AircraftHelmetSightClient$tick$1$1 = 0;
+                  int $i$a$_apply_AircraftHelmetSightClient$tick$1$1 = 0;
                   var22.add(cue.getLocal().x);
                   var22.add(cue.getLocal().y);
                   var22.add(cue.getLocal().z);
@@ -218,7 +218,7 @@ public final class AircraftHelmetSightClient {
                   Vec3 edge = VectorToolKt.worldToScreen(var10000);
                   Double previous = Math.hypot(edge.x - centre.x, edge.y - centre.y);
                   double it = previous.doubleValue();
-                  int $i$a$-takeIf-AircraftHelmetSightClient$render$radius$1 = 0;
+                  int $i$a$_takeIf_AircraftHelmetSightClient$render$radius$1 = 0;
                   Double var35 = !Double.isInfinite(it) && !Double.isNaN(it) ? previous : null;
                   if (var35 != null) {
                      double radius = RangesKt.coerceIn(var35, 4.0, height * 0.25);
@@ -232,7 +232,7 @@ public final class AircraftHelmetSightClient {
                            double angle = i * Math.PI * 2 / 64;
                            Vec3 point = new Vec3(centre.x + Math.cos(angle) * radius, centre.y - Math.sin(angle) * radius, 1.0);
                            if (previousx != null) {
-                              int $i$a$-let-AircraftHelmetSightClient$render$1 = 0;
+                              int $i$a$_let_AircraftHelmetSightClient$render$1 = 0;
                               AircraftSeekerHud.INSTANCE.line$superbwarfare(graphics, previousx, point, width, height, color);
                            }
 

@@ -82,7 +82,7 @@ public final class FixedWingGroundContactService {
 
       for (Object element$iv$iv : minimum) {
          OBBInfo it = (OBBInfo)element$iv$iv;
-         int $i$a$-filter-FixedWingGroundContactService$beginMove$1 = 0;
+         int $i$a$_filter_FixedWingGroundContactService$beginMove$1 = 0;
          if (it.getLandingGear()) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -95,7 +95,7 @@ public final class FixedWingGroundContactService {
 
       for (Object item$iv$iv : minimum) {
          OBBInfo var26 = (OBBInfo)item$iv$iv;
-         int $i$a$-map-FixedWingGroundContactService$beginMove$2 = 0;
+         int $i$a$_map_FixedWingGroundContactService$beginMove$2 = 0;
          OBB var10000 = var26.getOBB();
          Vec3 var10001 = Vec3.ZERO;
          Intrinsics.checkNotNullExpressionValue(Vec3.ZERO, "ZERO");
@@ -106,7 +106,7 @@ public final class FixedWingGroundContactService {
       Double var29 = this.gearMinimum(this.gear);
       if (var29 == null) {
          FixedWingGroundContactService $this$beginMove_u24lambda_u242 = this;
-         int $i$a$-run-FixedWingGroundContactService$beginMove$minimum$1 = 0;
+         int $i$a$_run_FixedWingGroundContactService$beginMove$minimum$1 = 0;
          $this$beginMove_u24lambda_u242.gear = CollectionsKt.emptyList();
       } else {
          label82: {
@@ -115,7 +115,7 @@ public final class FixedWingGroundContactService {
                boolean var30;
                if (this.previousPosition != null) {
                   double it = this.previousPosition.distanceToSqr(this.vehicle.position());
-                  int $i$a$-let-FixedWingGroundContactService$beginMove$continuous$1 = 0;
+                  int $i$a$_let_FixedWingGroundContactService$beginMove$continuous$1 = 0;
                   var30 = it < 1.0E-10;
                } else {
                   var30 = false;
@@ -168,12 +168,12 @@ public final class FixedWingGroundContactService {
             var10000 = null;
          } else {
             OBB it = (OBB)var3.next();
-            int $i$a$-minOfOrNull-FixedWingGroundContactService$gearMinimum$1 = 0;
+            int $i$a$_minOfOrNull_FixedWingGroundContactService$gearMinimum$1 = 0;
             double var6 = new FixedWingContactSweep.Body(it).getBounds().minY;
 
             while (var3.hasNext()) {
                OBB itx = (OBB)var3.next();
-               int $i$a$-minOfOrNull-FixedWingGroundContactService$gearMinimum$1x = 0;
+               int $i$a$_minOfOrNull_FixedWingGroundContactService$gearMinimum$1x = 0;
                double var10 = new FixedWingContactSweep.Body(itx).getBounds().minY;
                var6 = Math.min(var6, var10);
             }
@@ -238,7 +238,7 @@ public final class FixedWingGroundContactService {
                         Vec3 var22 = var21.getNormal();
                         if (var22 != null) {
                            double it = var22.dot(lift);
-                           int $i$a$-let-FixedWingGroundContactService$constrainMovement$1 = 0;
+                           int $i$a$_let_FixedWingGroundContactService$constrainMovement$1 = 0;
                            var23 = it < -1.0E-8;
                            break label93;
                         }
@@ -312,7 +312,7 @@ public final class FixedWingGroundContactService {
          boolean var10000;
          if (this.supportedMovement != null) {
             double it = this.supportedMovement.distanceToSqr(resolved);
-            int $i$a$-let-FixedWingGroundContactService$afterMove$supported$1 = 0;
+            int $i$a$_let_FixedWingGroundContactService$afterMove$supported$1 = 0;
             var10000 = it < 1.0E-10;
          } else {
             var10000 = 0;
@@ -336,7 +336,7 @@ public final class FixedWingGroundContactService {
 
          for (Object element$iv$iv : clippedY) {
             OBBInfo it = (OBBInfo)element$iv$iv;
-            int $i$a$-filter-FixedWingGroundContactService$afterMove$1 = 0;
+            int $i$a$_filter_FixedWingGroundContactService$afterMove$1 = 0;
             if (it.getLandingGear()) {
                destination$iv$iv.add(element$iv$iv);
             }
@@ -350,7 +350,7 @@ public final class FixedWingGroundContactService {
 
          for (Object item$iv$iv : clippedY) {
             OBBInfo var62 = (OBBInfo)item$iv$iv;
-            int $i$a$-map-FixedWingGroundContactService$afterMove$2 = 0;
+            int $i$a$_map_FixedWingGroundContactService$afterMove$2 = 0;
             destination$iv$iv.add(var62.getOBB());
          }
 
@@ -368,7 +368,7 @@ public final class FixedWingGroundContactService {
 
             for (Object item$iv$iv : var39) {
                OBBInfo var59 = (OBBInfo)item$iv$iv;
-               int $i$a$-map-FixedWingGroundContactService$afterMove$3 = 0;
+               int $i$a$_map_FixedWingGroundContactService$afterMove$3 = 0;
                destination$iv$ivx.add(new FixedWingContactSweep.Body(var59.getOBB()));
             }
 
@@ -398,7 +398,7 @@ public final class FixedWingGroundContactService {
             Double var56 = this.initialSupportFloor;
             Vec3 var77 = var10002;
             FixedWingWorldContactProbe var74 = var81;
-            int $i$a$-takeIf-FixedWingGroundContactService$afterMove$observed$1 = 0;
+            int $i$a$_takeIf_FixedWingGroundContactService$afterMove$observed$1 = 0;
             boolean var35 = poseLift > 0.0;
             var82 = FixedWingWorldContactProbe.sample$default(var74, resolved, var77, var35 ? var56 : null, this.initialSupportBodies, null, 16, null);
          }
@@ -426,7 +426,7 @@ public final class FixedWingGroundContactService {
 
                   for (Object element$iv : var65) {
                      OBBInfo it = (OBBInfo)element$iv;
-                     int $i$a$-count-FixedWingGroundContactService$afterMove$4 = 0;
+                     int $i$a$_count_FixedWingGroundContactService$afterMove$4 = 0;
                      if (it.getLandingGear()) {
                         if (++count$iv < 0) {
                            CollectionsKt.throwCountOverflow();
@@ -455,7 +455,7 @@ public final class FixedWingGroundContactService {
                * 400.0;
             double var86;
             if (authored != null) {
-               int $i$a$-let-FixedWingGroundContactService$afterMove$authoredNormal$1 = 0;
+               int $i$a$_let_FixedWingGroundContactService$afterMove$authoredNormal$1 = 0;
                var86 = Math.max(0.0, -incomingVelocity.dot(authored.getNormal())) * 20.0;
             } else {
                var86 = 0.0;

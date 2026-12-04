@@ -47,7 +47,7 @@ public final class VehicleNativeLoopSoundLifecycle {
       Minecraft minecraft = Minecraft.getInstance();
       if (minecraft.level == null) {
          VehicleNativeLoopSoundLifecycle $this$ensure_u24lambda_u240 = INSTANCE;
-         int $i$a$-run-VehicleNativeLoopSoundLifecycle$ensure$currentLevel$1 = 0;
+         int $i$a$_run_VehicleNativeLoopSoundLifecycle$ensure$currentLevel$1 = 0;
          Intrinsics.checkNotNull(minecraft);
          $this$ensure_u24lambda_u240.clear(minecraft);
       } else {
@@ -82,7 +82,7 @@ public final class VehicleNativeLoopSoundLifecycle {
                   VehicleSoundInstance var10 = var16;
                   SoundManager var11 = minecraft.getSoundManager();
                   SoundInstance p0 = (SoundInstance)var10;
-                  int $i$a$-let-VehicleNativeLoopSoundLifecycle$ensure$1 = 0;
+                  int $i$a$_let_VehicleNativeLoopSoundLifecycle$ensure$1 = 0;
                   var11.stop(p0);
                }
             }
@@ -145,7 +145,7 @@ public final class VehicleNativeLoopSoundLifecycle {
 
       for (Object element$iv : $this$forEach$iv) {
          VehicleNativeLoopSoundLifecycle.ActiveLoop it = (VehicleNativeLoopSoundLifecycle.ActiveLoop)element$iv;
-         int $i$a$-forEach-VehicleNativeLoopSoundLifecycle$clear$1 = 0;
+         int $i$a$_forEach_VehicleNativeLoopSoundLifecycle$clear$1 = 0;
          minecraft.getSoundManager().stop((SoundInstance)it.getSound());
       }
 

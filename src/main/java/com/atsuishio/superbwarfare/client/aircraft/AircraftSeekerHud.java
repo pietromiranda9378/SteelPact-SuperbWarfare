@@ -70,7 +70,7 @@ public final class AircraftSeekerHud {
          Vec3 centre = origin.add(forward.scale(200.0));
          Vec3 var10000;
          if (search != null) {
-            int $i$a$-let-AircraftSeekerHud$render$projectedCentre$1 = 0;
+            int $i$a$_let_AircraftSeekerHud$render$projectedCentre$1 = 0;
             var10000 = new Vec3(search.getX(), search.getY(), 1.0);
          } else {
             Intrinsics.checkNotNull(centre);
@@ -101,7 +101,7 @@ public final class AircraftSeekerHud {
                            Vec3 color;
                            label290: {
                               color = var10000;
-                              int $i$a$-takeIf-AircraftSeekerHud$render$acquired$1 = 0;
+                              int $i$a$_takeIf_AircraftSeekerHud$render$acquired$1 = 0;
                               if (color.z > 0.01) {
                                  double i = color.x;
                                  if (!Double.isInfinite(i) && !Double.isNaN(i)) {
@@ -138,7 +138,7 @@ public final class AircraftSeekerHud {
                      double var41 = projectedCentre.x;
                      double var39 = var10002;
                      AircraftSeekerPresentation var37 = var73;
-                     int $i$a$-let-AircraftSeekerHud$render$circle$1 = 0;
+                     int $i$a$_let_AircraftSeekerHud$render$circle$1 = 0;
                      Pair var47 = new Pair(acquired.x, acquired.y);
                      var73 = var37;
                      var10001 = seek;

@@ -49,7 +49,7 @@ public final class AircraftExternalFuelTanks {
          JsonElement var10000 = store.get("Category");
          if (var10000 != null) {
             JsonElement litres = var10000;
-            int $i$a$-takeIf-AircraftExternalFuelTanks$validateStore$category$1 = 0;
+            int $i$a$_takeIf_AircraftExternalFuelTanks$validateStore$category$1 = 0;
             JsonElement var33 = litres.isJsonPrimitive() && litres.getAsJsonPrimitive().isString() ? litres : null;
             if (var33 != null) {
                var34 = var33.getAsString();
@@ -62,7 +62,7 @@ public final class AircraftExternalFuelTanks {
 
       String category = var34;
       if (Intrinsics.areEqual(category, "FUEL_TANK") != store.has("FuelTank")) {
-         int $i$a$-require-AircraftExternalFuelTanks$validateStore$1 = 0;
+         int $i$a$_require_AircraftExternalFuelTanks$validateStore$1 = 0;
          String var16 = "Only FUEL_TANK stores carry a required FuelTank block.";
          throw new IllegalArgumentException(var16.toString());
       } else if (Intrinsics.areEqual(category, "FUEL_TANK")) {
@@ -82,7 +82,7 @@ public final class AircraftExternalFuelTanks {
 
                Object element$iv = var17.next();
                String p0 = (String)element$iv;
-               int $i$a$-none-AircraftExternalFuelTanks$validateStore$2 = 0;
+               int $i$a$_none_AircraftExternalFuelTanks$validateStore$2 = 0;
                if (store.has(p0)) {
                   var35 = false;
                   break;
@@ -114,7 +114,7 @@ public final class AircraftExternalFuelTanks {
                }
 
                if (!var37) {
-                  int $i$a$-require-AircraftExternalFuelTanks$validateStore$4 = 0;
+                  int $i$a$_require_AircraftExternalFuelTanks$validateStore$4 = 0;
                   String var28 = "Fuel tank " + key + " requires a resource ID.";
                   throw new IllegalArgumentException(var28.toString());
                }
@@ -123,9 +123,9 @@ public final class AircraftExternalFuelTanks {
             JsonElement var38 = store.get("Capacity");
             if (var38 != null) {
                JsonElement it = var38;
-               int $i$a$-let-AircraftExternalFuelTanks$validateStore$5 = 0;
+               int $i$a$_let_AircraftExternalFuelTanks$validateStore$5 = 0;
                if (!it.isJsonPrimitive() || !it.getAsJsonPrimitive().isNumber() || it.getAsBigDecimal().compareTo(BigDecimal.ONE) != 0) {
-                  int $i$a$-require-AircraftExternalFuelTanks$validateStore$5$1 = 0;
+                  int $i$a$_require_AircraftExternalFuelTanks$validateStore$5$1 = 0;
                   String var30 = "Fuel tank Capacity is one physical item, not an ammunition count.";
                   throw new IllegalArgumentException(var30.toString());
                }
@@ -133,19 +133,19 @@ public final class AircraftExternalFuelTanks {
 
             JsonElement raw = store.get("FuelTank");
             if (!raw.isJsonObject() || !Intrinsics.areEqual(raw.getAsJsonObject().keySet(), SetsKt.setOf("CapacityLitres"))) {
-               int $i$a$-require-AircraftExternalFuelTanks$validateStore$6 = 0;
+               int $i$a$_require_AircraftExternalFuelTanks$validateStore$6 = 0;
                String var22 = "FuelTank requires only CapacityLitres.";
                throw new IllegalArgumentException(var22.toString());
             } else {
                JsonElement capacity = raw.getAsJsonObject().get("CapacityLitres");
                if (!capacity.isJsonPrimitive() || !capacity.getAsJsonPrimitive().isNumber()) {
-                  int $i$a$-require-AircraftExternalFuelTanks$validateStore$7 = 0;
+                  int $i$a$_require_AircraftExternalFuelTanks$validateStore$7 = 0;
                   String var25 = "CapacityLitres must be numeric.";
                   throw new IllegalArgumentException(var25.toString());
                } else {
                   double litres = capacity.getAsDouble();
                   if (Double.isInfinite(litres) || Double.isNaN(litres) || !(litres > 0.0) || !(litres <= 100000.0)) {
-                     int $i$a$-require-AircraftExternalFuelTanks$validateStore$8 = 0;
+                     int $i$a$_require_AircraftExternalFuelTanks$validateStore$8 = 0;
                      String var32 = "Invalid external fuel capacity.";
                      throw new IllegalArgumentException(var32.toString());
                   }
@@ -162,7 +162,7 @@ public final class AircraftExternalFuelTanks {
       JsonElement var10000 = store.get("Category");
       if (var10000 != null) {
          JsonElement var1 = var10000;
-         int $i$a$-takeIf-AircraftExternalFuelTanks$capacityLitres$1 = 0;
+         int $i$a$_takeIf_AircraftExternalFuelTanks$capacityLitres$1 = 0;
          var10000 = var1.isJsonPrimitive() && var1.getAsJsonPrimitive().isString() ? var1 : null;
          if (var10000 != null) {
             return Intrinsics.areEqual(var10000.getAsString(), "FUEL_TANK") ? store.getAsJsonObject("FuelTank").get("CapacityLitres").getAsDouble() : 0.0;
@@ -192,7 +192,7 @@ public final class AircraftExternalFuelTanks {
 
             Object element$iv = var4.next();
             String p0 = (String)element$iv;
-            int $i$a$-all-AircraftExternalFuelTanks$carriedCapacityLitres$1 = 0;
+            int $i$a$_all_AircraftExternalFuelTanks$carriedCapacityLitres$1 = 0;
             if (!storesByMount.containsKey(p0)) {
                var10000 = false;
                break;
@@ -214,21 +214,21 @@ public final class AircraftExternalFuelTanks {
             if (litres != 0.0) {
                Object var25 = physicalCountsByMount.get(mount);
                if (var25 == null) {
-                  int $i$a$-requireNotNull-AircraftExternalFuelTanks$carriedCapacityLitres$count$1 = 0;
+                  int $i$a$_requireNotNull_AircraftExternalFuelTanks$carriedCapacityLitres$count$1 = 0;
                   String var24 = "Missing physical tank count for " + mount + ".";
                   throw new IllegalArgumentException(var24.toString());
                }
 
                int count = ((Number)var25).intValue();
                if (0 <= count ? count >= 33 : true) {
-                  int $i$a$-require-AircraftExternalFuelTanks$carriedCapacityLitres$3 = 0;
+                  int $i$a$_require_AircraftExternalFuelTanks$carriedCapacityLitres$3 = 0;
                   String var22 = "Invalid physical tank count for " + mount + ".";
                   throw new IllegalArgumentException(var22.toString());
                }
 
                total += litres * count;
                if (Double.isInfinite(total) || Double.isNaN(total)) {
-                  int $i$a$-require-AircraftExternalFuelTanks$carriedCapacityLitres$4 = 0;
+                  int $i$a$_require_AircraftExternalFuelTanks$carriedCapacityLitres$4 = 0;
                   String var20 = "Carried fuel capacity overflow.";
                   throw new IllegalArgumentException(var20.toString());
                }
@@ -293,7 +293,7 @@ public final class AircraftExternalFuelTanks {
 
                      Object element$iv = $this$count$iv.next();
                      JsonElement it = (JsonElement)element$iv;
-                     int $i$a$-none-AircraftExternalFuelTanks$carriedLitres$1 = 0;
+                     int $i$a$_none_AircraftExternalFuelTanks$carriedLitres$1 = 0;
                      if (Intrinsics.areEqual(it.getAsString(), id)) {
                         var30 = false;
                         break;
@@ -315,7 +315,7 @@ public final class AircraftExternalFuelTanks {
                      JsonElement var33 = fitted.get("Category");
                      if (var33 != null) {
                         JsonElement var22 = var33;
-                        int $i$a$-takeIf-AircraftExternalFuelTanks$carriedLitres$2 = 0;
+                        int $i$a$_takeIf_AircraftExternalFuelTanks$carriedLitres$2 = 0;
                         JsonElement var34 = var22.isJsonPrimitive() && var22.getAsJsonPrimitive().isString() ? var22 : null;
                         if (var34 != null) {
                            var10000 = var34.getAsString();
@@ -338,7 +338,7 @@ public final class AircraftExternalFuelTanks {
 
                         for (Object element$iv : $this$count$iv) {
                            int it = ((Number)element$iv).intValue();
-                           int $i$a$-count-AircraftExternalFuelTanks$carriedLitres$intact$1 = 0;
+                           int $i$a$_count_AircraftExternalFuelTanks$carriedLitres$intact$1 = 0;
                            if (!(Boolean)detached.invoke(positions.get(it))) {
                               if (++count$iv < 0) {
                                  CollectionsKt.throwCountOverflow();

@@ -426,7 +426,7 @@ public final class RwrDisplayState {
                                     if (var39 != null) {
                                        Double var21 = var39.getAsDouble();
                                        double it = var21.doubleValue();
-                                       int $i$a$-takeIf-RwrDisplayState$Companion$receiveServerThreats$range$1 = 0;
+                                       int $i$a$_takeIf_RwrDisplayState$Companion$receiveServerThreats$range$1 = 0;
                                        Double var40 = !Double.isInfinite(it) && !Double.isNaN(it) && it > 0.0 ? var21 : null;
                                        if (var40 != null) {
                                           var41 = var40;
@@ -476,7 +476,7 @@ public final class RwrDisplayState {
                LocalPlayer var100 = Minecraft.getInstance().player;
                if (var100 != null) {
                   LocalPlayer seenEntityIds = var100;
-                  int $i$a$-takeIf-RwrDisplayState$Companion$sample$selfCrew$1 = 0;
+                  int $i$a$_takeIf_RwrDisplayState$Companion$sample$selfCrew$1 = 0;
                   LocalPlayer var101 = seenEntityIds.getVehicle() == vehicle ? seenEntityIds : null;
                   if (var101 != null) {
                      var102 = (Entity)var101;
@@ -499,7 +499,7 @@ public final class RwrDisplayState {
                RwrDisplayState.Companion.ServerFeed out;
                label449: {
                   out = var103;
-                  int $i$a$-takeIf-RwrDisplayState$Companion$sample$feed$1 = 0;
+                  int $i$a$_takeIf_RwrDisplayState$Companion$sample$feed$1 = 0;
                   if (RwrDisplayState.serverFeedLevel == level && out.getVehicleId() == vehicle.getId()) {
                      long ecmOn = level.getGameTime() - out.getReceivedAt();
                      if (0L <= ecmOn ? ecmOn < 41L : false) {
@@ -731,7 +731,7 @@ public final class RwrDisplayState {
 
                      Object element$iv = var51.next();
                      RwrDisplayState.Companion.Candidate it = (RwrDisplayState.Companion.Candidate)element$iv;
-                     int $i$a$-none-RwrDisplayState$Companion$sample$1 = 0;
+                     int $i$a$_none_RwrDisplayState$Companion$sample$1 = 0;
                      if (it.getThreat().getType() != RwrDisplayState.Type.MISSILE && it.getThreat().getTracking()) {
                         var111 = false;
                         break;
@@ -747,7 +747,7 @@ public final class RwrDisplayState {
 
                   for (Object element$iv$iv : $this$filter$iv) {
                      RwrDisplayState.Companion.Candidate it = (RwrDisplayState.Companion.Candidate)element$iv$iv;
-                     int $i$a$-filter-RwrDisplayState$Companion$sample$tracker$1 = 0;
+                     int $i$a$_filter_RwrDisplayState$Companion$sample$tracker$1 = 0;
                      if (it.getThreat().getType() != RwrDisplayState.Type.MISSILE && !it.getFriendly()) {
                         destination$iv$iv.add(element$iv$iv);
                      }
@@ -764,13 +764,13 @@ public final class RwrDisplayState {
                         var10000 = destination$iv$iv;
                      } else {
                         RwrDisplayState.Companion.Candidate it = (RwrDisplayState.Companion.Candidate)destination$iv$iv;
-                        int $i$a$-maxByOrNull-RwrDisplayState$Companion$sample$tracker$2 = 0;
+                        int $i$a$_maxByOrNull_RwrDisplayState$Companion$sample$tracker$2 = 0;
                         double maxValue$iv = it.getThreat().getProximity();
 
                         do {
                            Object e$iv = iterator$iv.next();
                            RwrDisplayState.Companion.Candidate itx = (RwrDisplayState.Companion.Candidate)e$iv;
-                           int $i$a$-maxByOrNull-RwrDisplayState$Companion$sample$tracker$2x = 0;
+                           int $i$a$_maxByOrNull_RwrDisplayState$Companion$sample$tracker$2x = 0;
                            double v$iv = itx.getThreat().getProximity();
                            if (Double.compare(maxValue$iv, v$iv) < 0) {
                               destination$iv$iv = (Collection)e$iv;
@@ -796,7 +796,7 @@ public final class RwrDisplayState {
 
             for (Object item$iv$iv : $this$map$iv) {
                RwrDisplayState.Companion.Candidate var93 = (RwrDisplayState.Companion.Candidate)item$iv$iv;
-               int $i$a$-map-RwrDisplayState$Companion$sample$out$1 = 0;
+               int $i$a$_map_RwrDisplayState$Companion$sample$out$1 = 0;
                destination$iv$iv.add(var93.getThreat());
             }
 
@@ -846,7 +846,7 @@ public final class RwrDisplayState {
 
                      Object element$iv = var6.next();
                      Entity it = (Entity)element$iv;
-                     int $i$a$-any-RwrDisplayState$Companion$isSameTeam$1 = 0;
+                     int $i$a$_any_RwrDisplayState$Companion$isSameTeam$1 = 0;
                      if (it.isAlliedTo(selfCrew)) {
                         var10 = true;
                         break;

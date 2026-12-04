@@ -259,15 +259,15 @@ public final class DataSyncMessage extends ClientPacketPayload {
       public final String chunkPath$superbwarfare(@NotNull String directory, long syncId, int index, int total) {
          Intrinsics.checkNotNullParameter(directory, "directory");
          if (StringsKt.contains$default(directory, "#chunk/", false, 2, null)) {
-            int $i$a$-require-DataSyncMessage$Companion$chunkPath$1 = 0;
+            int $i$a$_require_DataSyncMessage$Companion$chunkPath$1 = 0;
             String var11 = "Data directory '" + directory + "' must not contain '#chunk/'";
             throw new IllegalArgumentException(var11.toString());
          } else if (2 <= total ? total >= 129 : true) {
-            int $i$a$-require-DataSyncMessage$Companion$chunkPath$2 = 0;
+            int $i$a$_require_DataSyncMessage$Companion$chunkPath$2 = 0;
             String var9 = "Invalid data sync chunk total " + total + " for '" + directory + "'";
             throw new IllegalArgumentException(var9.toString());
          } else if (0 <= index ? index >= total : true) {
-            int $i$a$-require-DataSyncMessage$Companion$chunkPath$3 = 0;
+            int $i$a$_require_DataSyncMessage$Companion$chunkPath$3 = 0;
             String var7 = "Invalid data sync chunk index " + index + "/" + total + " for '" + directory + "'";
             throw new IllegalArgumentException(var7.toString());
          } else {

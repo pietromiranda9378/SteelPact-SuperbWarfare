@@ -104,12 +104,12 @@ public final class AircraftSensorDisplay {
       podLine = null;
       rememberedPodLocal = null;
       if (oldTarget != null) {
-         int $i$a$-let-AircraftSensorDisplay$resetResources$1 = 0;
+         int $i$a$_let_AircraftSensorDisplay$resetResources$1 = 0;
          INSTANCE.disposeTarget(oldTarget, LIVE);
       }
 
       if (oldOff != null) {
-         int $i$a$-let-AircraftSensorDisplay$resetResources$2 = 0;
+         int $i$a$_let_AircraftSensorDisplay$resetResources$2 = 0;
          INSTANCE.disposeTarget(oldOff, OFF);
       }
    }
@@ -122,7 +122,7 @@ public final class AircraftSensorDisplay {
       if (var10000 != null) {
          label42: {
             DefaultVehicleResource.FlightDisplaysResource it = var10000;
-            int $i$a$-let-AircraftSensorDisplay$has$1 = 0;
+            int $i$a$_let_AircraftSensorDisplay$has$1 = 0;
             if (Intrinsics.areEqual(it.frame, "VEHICLE_LOCAL_BLOCKS")) {
                boolean var11;
                if (it.displays == null) {
@@ -140,7 +140,7 @@ public final class AircraftSensorDisplay {
                      }
 
                      Object element$iv = $this$any$iv[var5];
-                     int $i$a$-any-AircraftSensorDisplay$has$1$1 = 0;
+                     int $i$a$_any_AircraftSensorDisplay$has$1$1 = 0;
                      if (StringsKt.equals(((DefaultVehicleResource.FlightDisplaysResource.Display)element$iv).kind, "SENSOR", true)) {
                         var10 = true;
                         break;
@@ -196,7 +196,7 @@ public final class AircraftSensorDisplay {
             AircraftSensorDisplay $this$receive_u24lambda_u244;
             try {
                $this$receive_u24lambda_u244 = var4;
-               int $i$a$-runCatching-AircraftSensorDisplay$receive$1 = 0;
+               int $i$a$_runCatching_AircraftSensorDisplay$receive$1 = 0;
                long sequence = feed.get("Sequence").getAsLong();
                long tick = feed.get("Tick").getAsLong();
                if (!feed.get("Active").getAsBoolean()) {
@@ -244,7 +244,7 @@ public final class AircraftSensorDisplay {
             Throwable var26 = Result.exceptionOrNull-impl($this$receive_u24lambda_u244);
             if (var26 != null) {
                $this$receive_u24lambda_u244 = var26;
-               int $i$a$-onFailure-AircraftSensorDisplay$receive$2 = 0;
+               int $i$a$_onFailure_AircraftSensorDisplay$receive$2 = 0;
                Mod.LOGGER.debug("Rejected aircraft sensor telemetry", $this$receive_u24lambda_u244);
             }
          }
@@ -260,7 +260,7 @@ public final class AircraftSensorDisplay {
             var4 = false;
          } else {
             AircraftArmamentSnapshot it = var10000;
-            int $i$a$-let-AircraftSensorDisplay$podEnabled$1 = 0;
+            int $i$a$_let_AircraftSensorDisplay$podEnabled$1 = 0;
             var4 = it.getPodActive() && it.getDefinition().getPod() != null;
          }
 
@@ -309,7 +309,7 @@ public final class AircraftSensorDisplay {
                      Vec3 var28;
                      if (camera.isInitialized()) {
                         Vector3f it = camera.getLookVector();
-                        int $i$a$-let-AircraftSensorDisplay$podView$fromView$1 = 0;
+                        int $i$a$_let_AircraftSensorDisplay$podView$fromView$1 = 0;
                         var28 = new Vec3(it.x(), it.y(), it.z());
                      } else {
                         var28 = null;
@@ -334,11 +334,11 @@ public final class AircraftSensorDisplay {
                   Vector3d var30;
                   if (rememberedPodLocal != null) {
                      Vector3d it = rememberedPodLocal;
-                     int $i$a$-let-AircraftSensorDisplay$podView$local$1 = 0;
+                     int $i$a$_let_AircraftSensorDisplay$podView$local$1 = 0;
                      var30 = new Vector3d((Vector3dc)it);
                   } else {
                      AircraftSensorDisplay $this$podView_u24lambda_u249 = this;
-                     int $i$a$-run-AircraftSensorDisplay$podView$local$2 = 0;
+                     int $i$a$_run_AircraftSensorDisplay$podView$local$2 = 0;
                      if (podLine == null) {
                         return null;
                      }
@@ -386,7 +386,7 @@ public final class AircraftSensorDisplay {
             point = from.getPoint().lerp(current.getPoint(), t);
             Vec3 line = point.subtract(origin).normalize();
             Vec3 var13 = current.getVelocity();
-            int $i$a$-takeIf-AircraftSensorDisplay$view$heading$1 = 0;
+            int $i$a$_takeIf_AircraftSensorDisplay$view$heading$1 = 0;
             var16 = var13.lengthSqr() > 1.0E-6 ? var13 : null;
             if (var16 != null) {
                var16 = var16.normalize();
@@ -428,7 +428,7 @@ public final class AircraftSensorDisplay {
                }
 
                Object element$iv = $this$none$iv[var6];
-               int $i$a$-none-AircraftSensorDisplay$isSensorCrewSeat$1 = 0;
+               int $i$a$_none_AircraftSensorDisplay$isSensorCrewSeat$1 = 0;
                if (StringsKt.equals(((DefaultVehicleResource.FlightDisplaysResource.Display)element$iv).kind, "SENSOR", true)) {
                   var18 = false;
                   break;
@@ -453,7 +453,7 @@ public final class AircraftSensorDisplay {
                      }
 
                      Object element$iv = $this$none$iv[var6];
-                     int $i$a$-any-AircraftSensorDisplay$isSensorCrewSeat$2 = 0;
+                     int $i$a$_any_AircraftSensorDisplay$isSensorCrewSeat$2 = 0;
                      if (((DefaultVehicleResource.FlightDisplaysResource.Display)element$iv).seat == seat
                         && StringsKt.equals(((DefaultVehicleResource.FlightDisplaysResource.Display)element$iv).kind, "SENSOR", true)) {
                         var19 = true;
@@ -483,7 +483,7 @@ public final class AircraftSensorDisplay {
          VehicleEntity var10000 = frame instanceof VehicleEntity ? (VehicleEntity)frame : null;
          if ((frame instanceof VehicleEntity ? (VehicleEntity)frame : null) != null) {
             VehicleEntity var13 = var10000;
-            int $i$a$-takeIf-AircraftSensorDisplay$renderTick$vehicle$1 = 0;
+            int $i$a$_takeIf_AircraftSensorDisplay$renderTick$vehicle$1 = 0;
             var10000 = has(var13) && !var13.isWreck() && !var13.isRemoved() ? var13 : null;
          } else {
             var10000 = null;
@@ -494,7 +494,7 @@ public final class AircraftSensorDisplay {
          if (mc.level != null) {
             if (offTarget == null && (offRequested || vehicle != null)) {
                RenderTarget seat = this.create(OFF);
-               int $i$a$-also-AircraftSensorDisplay$renderTick$1 = 0;
+               int $i$a$_also_AircraftSensorDisplay$renderTick$1 = 0;
                draw$default(INSTANCE, seat, "OFF", true, null, 0.0F, 0.0F, false, 120, null);
                offTarget = seat;
                offRequested = false;
@@ -512,14 +512,14 @@ public final class AircraftSensorDisplay {
                   } else if (!failureLogged) {
                      if (mc.player != null) {
                         Entity p0 = (Entity)mc.player;
-                        int $i$a$-let-AircraftSensorDisplay$renderTick$seat$1 = 0;
+                        int $i$a$_let_AircraftSensorDisplay$renderTick$seat$1 = 0;
                         int var12 = vehicle.getSeatIndex(p0);
                         if (this.isSensorCrewSeat(vehicle, var12)) {
                            if (mc.options.getCameraType() == CameraType.FIRST_PERSON && mc.screen == null) {
                               AircraftSensorDisplay.View var22 = this.view(vehicle, partial);
                               if (var22 == null) {
                                  AircraftSensorDisplay $this$renderTick_u24lambda_u2415 = this;
-                                 $i$a$-let-AircraftSensorDisplay$renderTick$seat$1 = 0;
+                                 $i$a$_let_AircraftSensorDisplay$renderTick$seat$1 = 0;
                                  renderedOwner = null;
                               } else {
                                  AircraftSensorDisplay.View framex = var22;
@@ -527,7 +527,7 @@ public final class AircraftSensorDisplay {
                                     RenderTarget var23 = target;
                                     if (target == null) {
                                        RenderTarget var17 = this.create(LIVE);
-                                       int $i$a$-also-AircraftSensorDisplay$renderTick$screen$1 = 0;
+                                       int $i$a$_also_AircraftSensorDisplay$renderTick$screen$1 = 0;
                                        target = var17;
                                        var23 = var17;
                                     }
@@ -573,7 +573,7 @@ public final class AircraftSensorDisplay {
          if ((mc.player != null ? mc.player.getVehicle() : null) == vehicle) {
             if (mc.player != null) {
                Entity p0 = (Entity)mc.player;
-               int $i$a$-let-AircraftSensorDisplay$texture$playerSeat$1 = 0;
+               int $i$a$_let_AircraftSensorDisplay$texture$playerSeat$1 = 0;
                var10000 = vehicle.getSeatIndex(p0);
             } else {
                var10000 = -1;
@@ -663,7 +663,7 @@ public final class AircraftSensorDisplay {
             int $i$f$shapesx = 0;
             DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(graphics);
             DisplayDraw.Shapes $this$draw_u24lambda_u2418 = s$iv;
-            int $i$a$-shapes-AircraftSensorDisplay$draw$1 = 0;
+            int $i$a$_shapes_AircraftSensorDisplay$draw$1 = 0;
             s$iv.rect(x - 24.0F, y - 0.8F, x - 7.0F, y + 0.8F, color);
             s$iv.rect(x + 7.0F, y - 0.8F, x + 24.0F, y + 0.8F, color);
             s$iv.rect(x - 0.8F, y - 24.0F, x + 0.8F, y - 7.0F, color);

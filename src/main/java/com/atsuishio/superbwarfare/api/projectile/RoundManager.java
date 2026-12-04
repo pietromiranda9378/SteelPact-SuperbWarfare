@@ -142,7 +142,7 @@ public final class RoundManager {
                   RoundManager.Round var9 = (RoundManager.Round)var8.get(entity.getId());
                   if (var9 != null) {
                      RoundManager.Round var4 = var9;
-                     int $i$a$-takeIf-RoundManager$roundOf$1 = 0;
+                     int $i$a$_takeIf_RoundManager$roundOf$1 = 0;
                      return var4.getEntity() == entity ? var4 : null;
                   }
                }
@@ -168,7 +168,7 @@ public final class RoundManager {
             Object value$iv = $this$getOrPut$iv.get(level);
             Object var10000;
             if (value$iv == null) {
-               int $i$a$-getOrPut-RoundManager$add$rounds$1 = 0;
+               int $i$a$_getOrPut_RoundManager$add$rounds$1 = 0;
                Object answer$iv = new RoundManager.Rounds(level);
                $this$getOrPut$iv.put(level, answer$iv);
                var10000 = (RoundManager)answer$iv;
@@ -426,7 +426,7 @@ public final class RoundManager {
 
                   Object element$iv = var4.next();
                   RoundManager.Out it = (RoundManager.Out)element$iv;
-                  int $i$a$-all-RoundManager$serverTick$1 = 0;
+                  int $i$a$_all_RoundManager$serverTick$1 = 0;
                   if (!it.getSpawns().isEmpty() || !it.getRemoved().isEmpty()) {
                      var12 = false;
                      break;
@@ -545,7 +545,7 @@ public final class RoundManager {
                   if (var14 != null) {
                      RoundManager.Out var8 = var14;
                      RoundManager var9 = INSTANCE;
-                     int $i$a$-let-RoundManager$sendToTracking$1 = 0;
+                     int $i$a$_let_RoundManager$sendToTracking$1 = 0;
                      var9.flush(var8);
                   }
                }
@@ -600,7 +600,7 @@ public final class RoundManager {
             Object value$iv = $this$getOrPut$iv.get(player);
             Object var10000;
             if (value$iv == null) {
-               int $i$a$-getOrPut-RoundManager$pair$1 = 0;
+               int $i$a$_getOrPut_RoundManager$pair$1 = 0;
                Object answer$iv = new RoundManager.Out(player);
                $this$getOrPut$iv.put(player, answer$iv);
                var10000 = answer$iv;
@@ -639,7 +639,7 @@ public final class RoundManager {
                   int $i$f$getOrPut = 0;
                   Object value$iv = $this$getOrPut$iv.get(player);
                   if (value$iv == null) {
-                     int $i$a$-getOrPut-RoundManager$updatePairings$1 = 0;
+                     int $i$a$_getOrPut_RoundManager$updatePairings$1 = 0;
                      Object answer$iv = new RoundManager.Out(player);
                      $this$getOrPut$iv.put(player, answer$iv);
                      var10000 = (Iterator)answer$iv;
@@ -687,7 +687,7 @@ public final class RoundManager {
       Object value$iv = $this$getOrPut$iv.get(player);
       Object var10000;
       if (value$iv == null) {
-         int $i$a$-getOrPut-RoundManager$unpaired$1 = 0;
+         int $i$a$_getOrPut_RoundManager$unpaired$1 = 0;
          Object answer$iv = new RoundManager.Out(player);
          $this$getOrPut$iv.put(player, answer$iv);
          var10000 = answer$iv;
@@ -787,7 +787,7 @@ public final class RoundManager {
       byte[] var10000 = round.getRecord();
       if (var10000 != null) {
          byte[] it = var10000;
-         int $i$a$-let-RoundManager$record$1 = 0;
+         int $i$a$_let_RoundManager$record$1 = 0;
          if (round.getRecordTick() == now) {
             return it;
          }
@@ -820,14 +820,14 @@ public final class RoundManager {
 
          for (Object element$iv : $this$forEach$iv) {
             DataValue it = (DataValue)element$iv;
-            int $i$a$-forEach-RoundManager$record$2 = 0;
+            int $i$a$_forEach_RoundManager$record$2 = 0;
             it.write(buf);
          }
       }
 
       buf.writeByte(255);
       byte[] var16 = new byte[buf.readableBytes()];
-      int $i$a$-also-RoundManager$record$bytes$1 = 0;
+      int $i$a$_also_RoundManager$record$bytes$1 = 0;
       buf.readBytes(var16);
       buf.release();
       round.setRecord(var16);

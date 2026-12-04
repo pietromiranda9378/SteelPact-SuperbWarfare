@@ -99,7 +99,7 @@ public final class VehicleRenderBackendHost {
             boolean var17;
             try {
                var17 = backend.render(context);
-               int $i$a$-also-VehicleRenderBackendHost$render$1 = 0;
+               int $i$a$_also_VehicleRenderBackendHost$render$1 = 0;
                if (var17) {
                   Map var27 = this.renderFailures.get(context.getVehicle());
                   if (var27 != null) {
@@ -115,7 +115,7 @@ public final class VehicleRenderBackendHost {
                Object value$iv = failures.get(key$iv);
                Object var25;
                if (value$iv == null) {
-                  int $i$a$-getOrPut-VehicleRenderBackendHost$render$vehicleFailures$1 = 0;
+                  int $i$a$_getOrPut_VehicleRenderBackendHost$render$vehicleFailures$1 = 0;
                   Object answer$iv = new HashMap();
                   failures.put(key$iv, answer$iv);
                   var25 = answer$iv;

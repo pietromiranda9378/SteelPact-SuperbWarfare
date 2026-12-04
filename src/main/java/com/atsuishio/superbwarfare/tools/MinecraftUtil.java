@@ -151,10 +151,10 @@ public final class MinecraftUtil {
          return ItemStack.isSameItemSameTags($this$sameWith, that);
       } else {
          ItemStack b = $this$sameWith.copy();
-         int $i$a$-apply-MinecraftUtil$sameWith$a$1 = 0;
+         int $i$a$_apply_MinecraftUtil$sameWith$a$1 = 0;
          b.setTag(null);
          ItemStack $this$sameWith_u24lambda_u240 = that.copy();
-         int $i$a$-apply-MinecraftUtil$sameWith$b$1 = 0;
+         int $i$a$_apply_MinecraftUtil$sameWith$b$1 = 0;
          $this$sameWith_u24lambda_u240.setTag(null);
          return ItemStack.isSameItemSameTags(b, $this$sameWith_u24lambda_u240);
       }
@@ -258,7 +258,7 @@ public final class MinecraftUtil {
          }
 
          Object element$iv = $this$any$iv[var4];
-         int $i$a$-any-MinecraftUtil$is$1 = 0;
+         int $i$a$_any_MinecraftUtil$is$1 = 0;
          if ($this$is.is((Item)element$iv.get())) {
             var10000 = true;
             break;
@@ -286,7 +286,7 @@ public final class MinecraftUtil {
          }
 
          Object element$iv = $this$any$iv[var4];
-         int $i$a$-any-MinecraftUtil$is$2 = 0;
+         int $i$a$_any_MinecraftUtil$is$2 = 0;
          if ($this$is.is((Item)element$iv)) {
             var10000 = true;
             break;

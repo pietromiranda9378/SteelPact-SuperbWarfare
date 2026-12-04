@@ -74,7 +74,7 @@ public final class GunShotPairing {
       ServerPlayer var10000 = var2 instanceof ServerPlayer ? (ServerPlayer)var2 : null;
       if ((var2 instanceof ServerPlayer ? (ServerPlayer)var2 : null) != null) {
          ServerPlayer var5 = var10000;
-         int $i$a$-takeIf-GunShotPairing$hand$1 = 0;
+         int $i$a$_takeIf_GunShotPairing$hand$1 = 0;
          var10000 = var5 == parameters.ammoSupplier && var5.getMainHandItem() == parameters.data.stack ? var5 : null;
       } else {
          var10000 = null;
@@ -86,7 +86,7 @@ public final class GunShotPairing {
    private final int bonus(ServerPlayer player, GunData data) {
       GunShotPairing.Spin var3 = heldSpin.get(player);
       if (var3 != null) {
-         int $i$a$-takeIf-GunShotPairing$bonus$1 = 0;
+         int $i$a$_takeIf_GunShotPairing$bonus$1 = 0;
          GunShotPairing.Spin var4 = var3.getStack() == data.stack && var3.getMode() == data.selectedFireMode.get() ? var3 : null;
          if (var4 != null) {
             return var4.getBonus();
@@ -99,10 +99,10 @@ public final class GunShotPairing {
    private final long rate(ShootParameters parameters) {
       GunShotPairing.ScheduledRate data = current.get();
       if (data != null) {
-         int $i$a$-takeIf-GunShotPairing$rate$1 = 0;
+         int $i$a$_takeIf_GunShotPairing$rate$1 = 0;
          GunShotPairing.ScheduledRate player = data.getParameters() == parameters ? data : null;
          if (player != null) {
-            $i$a$-takeIf-GunShotPairing$rate$1 = 0;
+            $i$a$_takeIf_GunShotPairing$rate$1 = 0;
             return player.getEventRpm();
          }
       }
@@ -124,12 +124,12 @@ public final class GunShotPairing {
             var10000 = null;
          } else {
             PerkInstance it = (PerkInstance)var6.next();
-            int $i$a$-maxOfOrNull-GunShotPairing$nextHandheldBonus$1 = 0;
+            int $i$a$_maxOfOrNull_GunShotPairing$nextHandheldBonus$1 = 0;
             Comparable var11 = it.perk().getModifiedCustomRPM(value, data, it);
 
             while (var6.hasNext()) {
                PerkInstance itx = (PerkInstance)var6.next();
-               int $i$a$-maxOfOrNull-GunShotPairing$nextHandheldBonus$1x = 0;
+               int $i$a$_maxOfOrNull_GunShotPairing$nextHandheldBonus$1x = 0;
                Comparable var13 = itx.perk().getModifiedCustomRPM(value, data, itx);
                if (var11.compareTo(var13) < 0) {
                   var11 = var13;
@@ -217,7 +217,7 @@ public final class GunShotPairing {
       Object value$iv = $this$getOrPut$iv.get(level);
       Object var10000;
       if (value$iv == null) {
-         int $i$a$-getOrPut-GunShotPairing$window$1 = 0;
+         int $i$a$_getOrPut_GunShotPairing$window$1 = 0;
          Object answer$iv = new LeadWindow();
          $this$getOrPut$iv.put(level, answer$iv);
          var10000 = answer$iv;
@@ -227,7 +227,7 @@ public final class GunShotPairing {
 
       Object var6 = var10000;
       LeadWindow it = (LeadWindow)var6;
-      int $i$a$-also-GunShotPairing$window$2 = 0;
+      int $i$a$_also_GunShotPairing$window$2 = 0;
       it.advance(level.getGameTime());
       return (LeadWindow<GunShotPairing.Stream>)var6;
    }
@@ -270,7 +270,7 @@ public final class GunShotPairing {
       if ((var1 instanceof ServerLevel ? (ServerLevel)var1 : null) != null) {
          ServerLevel var5 = var10000;
          WeakHashMap var2 = worlds;
-         int $i$a$-let-GunShotPairing$unload$1 = 0;
+         int $i$a$_let_GunShotPairing$unload$1 = 0;
          LeadWindow var6 = (LeadWindow)var2.remove(var5);
       }
    }

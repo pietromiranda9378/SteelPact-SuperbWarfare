@@ -49,7 +49,7 @@ public final class RadarDisplayPainter {
          DisplayDraw this_$iv = DisplayDraw.INSTANCE;
          int $i$f$shapes = 0;
          DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
-         int $i$a$-shapes-RadarDisplayPainter$paint$1 = 0;
+         int $i$a$_shapes_RadarDisplayPainter$paint$1 = 0;
          s$iv.rect(x - 1.5F, 70.0F, x + 1.5F, 432.0F, p.getGreen() & 16777215 | -1610612736);
          s$iv.rect(x - 9.0F, 70.0F, x + 9.0F, 432.0F, p.getGreen() & 16777215 | 570425344);
          s$iv.draw();
@@ -94,7 +94,7 @@ public final class RadarDisplayPainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$paintPpi_u24lambda_u242 = s$iv;
-      int $i$a$-shapes-RadarDisplayPainter$paintPpi$1 = 0;
+      int $i$a$_shapes_RadarDisplayPainter$paintPpi$1 = 0;
       s$iv.disc(cx, cy, rad + 3.0F, 0.0F, p.getBlack(), 64);
       s$iv.disc(cx, cy, rad, rad - 2.2F, p.getFrame(), 64);
       s$iv.disc(cx, cy, rad * 0.75F, rad * 0.75F - 1.6F, p.getDim(), 64);
@@ -204,7 +204,7 @@ public final class RadarDisplayPainter {
          DisplayDraw this_$iv = DisplayDraw.INSTANCE;
          int $i$f$shapes = 0;
          DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
-         int $i$a$-shapes-RadarDisplayPainter$drawStatusBanner$1 = 0;
+         int $i$a$_shapes_RadarDisplayPainter$drawStatusBanner$1 = 0;
          s$iv.rect(cx - 88.0F, cy - 20.0F, cx + 88.0F, cy + 20.0F, p.getBlack());
          s$iv.outline(cx - 88.0F, cy - 20.0F, cx + 88.0F, cy + 20.0F, 2.0F, color);
          s$iv.draw();
@@ -314,7 +314,7 @@ public final class RadarDisplayPainter {
       DisplayDraw.INSTANCE.text(g, "4B", 14.0F, this.buttonY(5), 1.45F, p.getCyan(), DisplayDraw.Align.LEFT);
       DisplayDraw.INSTANCE.text(g, theme.getCyrillic() ? "КРС" : "HDG", 498.0F, this.buttonY(0), 1.4F, p.getCyan(), DisplayDraw.Align.RIGHT);
       int it = MathKt.roundToInt(s.getHeading()) % 360;
-      int $i$a$-let-RadarDisplayPainter$legends$hdg$1 = 0;
+      int $i$a$_let_RadarDisplayPainter$legends$hdg$1 = 0;
       hdgx = it == 0 ? 360 : it;
       DisplayDraw.INSTANCE.text(g, StringsKt.padStart(String.valueOf(hdgx), 3, '0'), 498.0F, this.buttonY(1), 1.55F, p.getWhite(), DisplayDraw.Align.RIGHT);
       DisplayDraw.INSTANCE.text(g, theme.getCyrillic() ? "ЦЕЛ" : "TGT", 498.0F, this.buttonY(3), 1.4F, p.getCyan(), DisplayDraw.Align.RIGHT);
@@ -326,7 +326,7 @@ public final class RadarDisplayPainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$grid_u24lambda_u246 = s$iv;
-      int $i$a$-shapes-RadarDisplayPainter$grid$1 = 0;
+      int $i$a$_shapes_RadarDisplayPainter$grid$1 = 0;
       s$iv.rect(70.0F, 70.0F, 442.0F, 432.0F, p.getBlack());
 
       for (int q = 1; q < 4; q++) {
@@ -375,7 +375,7 @@ public final class RadarDisplayPainter {
       DisplayDraw this_$iv = DisplayDraw.INSTANCE;
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
-      int $i$a$-shapes-RadarDisplayPainter$drawContactSymbol$1 = 0;
+      int $i$a$_shapes_RadarDisplayPainter$drawContactSymbol$1 = 0;
       if (c.getFriendly()) {
          s$iv.disc(x, y, 9.5F, 7.0F, color, 20);
       } else if (c.getAir()) {
@@ -402,7 +402,7 @@ public final class RadarDisplayPainter {
          if (it.hasNext()) {
             Object element$iv = it.next();
             RadarDisplayState.Contact itx = (RadarDisplayState.Contact)element$iv;
-            int $i$a$-firstOrNull-RadarDisplayPainter$lockedData$c$1 = 0;
+            int $i$a$_firstOrNull_RadarDisplayPainter$lockedData$c$1 = 0;
             if (!itx.getLocked()) {
                continue;
             }
@@ -421,11 +421,11 @@ public final class RadarDisplayPainter {
          String dist = this.formatRangeValue(c.getRange(), theme);
          if (theme.getCyrillic()) {
             int itx = MathKt.roundToInt(c.getBearing());
-            int $i$a$-let-RadarDisplayPainter$lockedData$text$1 = 0;
+            int $i$a$_let_RadarDisplayPainter$lockedData$text$1 = 0;
             var10000 = "П" + (itx >= 0 ? "+" + itx : String.valueOf(itx)) + "  Д" + dist + "  V" + MathKt.roundToInt(c.getClosing());
          } else {
             int itx = MathKt.roundToInt(c.getBearing());
-            int $i$a$-let-RadarDisplayPainter$lockedData$text$2 = 0;
+            int $i$a$_let_RadarDisplayPainter$lockedData$text$2 = 0;
             var10000 = "B" + (itx >= 0 ? "R" + itx : "L" + Math.abs(itx)) + "  R" + dist + "  Vc" + MathKt.roundToInt(c.getClosing());
          }
 

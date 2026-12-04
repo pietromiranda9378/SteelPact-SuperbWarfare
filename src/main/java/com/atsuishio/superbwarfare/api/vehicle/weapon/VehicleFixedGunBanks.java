@@ -82,7 +82,7 @@ public final class VehicleFixedGunBanks {
                   }
 
                   char element$iv = $this$any$iv.charAt(var11);
-                  int $i$a$-any-VehicleFixedGunBanks$memberIndices$1 = 0;
+                  int $i$a$_any_VehicleFixedGunBanks$memberIndices$1 = 0;
                   if (Character.isISOControl(element$iv)) {
                      var10000 = true;
                      break;
@@ -140,7 +140,7 @@ public final class VehicleFixedGunBanks {
 
             for (Object element$iv : $this$count$iv) {
                String it = (String)element$iv;
-               int $i$a$-count-VehicleFixedGunBanks$ownsMember$1 = 0;
+               int $i$a$_count_VehicleFixedGunBanks$ownsMember$1 = 0;
                if (Intrinsics.areEqual(it, name)) {
                   if (++count$iv < 0) {
                      CollectionsKt.throwCountOverflow();
@@ -175,7 +175,7 @@ public final class VehicleFixedGunBanks {
             var10000 = var5.getFixedGunBank();
             if (var10000 != null) {
                List var2 = var10000;
-               int $i$a$-takeIf-VehicleFixedGunBanks$bankSnapshot$1 = 0;
+               int $i$a$_takeIf_VehicleFixedGunBanks$bankSnapshot$1 = 0;
                var10000 = var2.contains(selection.getWeaponName()) ? var2 : null;
                if (var10000 != null) {
                   return CollectionsKt.toList(var10000);
@@ -240,7 +240,7 @@ public final class VehicleFixedGunBanks {
 
                      for (Object item$iv$iv : isPodChannel) {
                         SeatInfo it = (SeatInfo)item$iv$iv;
-                        int $i$a$-map-VehicleFixedGunBanks$expand$1 = 0;
+                        int $i$a$_map_VehicleFixedGunBanks$expand$1 = 0;
                         destination$iv$iv.add(it.weapons());
                      }
 

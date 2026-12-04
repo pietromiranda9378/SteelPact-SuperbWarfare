@@ -338,12 +338,12 @@ public final class AircraftArmamentDiagnostics {
          JsonArray var10000 = this.results;
          JsonObject var3 = new JsonObject();
          JsonArray var6 = var10000;
-         int $i$a$-also-AircraftArmamentDiagnostics$Run$checkCase$1 = 0;
+         int $i$a$_also_AircraftArmamentDiagnostics$Run$checkCase$1 = 0;
          var3.addProperty("case", name);
          var3.addProperty("pass", good);
          var6.add((JsonElement)var3);
          if (!good) {
-            int $i$a$-check-AircraftArmamentDiagnostics$Run$checkCase$2 = 0;
+            int $i$a$_check_AircraftArmamentDiagnostics$Run$checkCase$2 = 0;
             throw new IllegalStateException(name.toString());
          }
       }
@@ -378,7 +378,7 @@ public final class AircraftArmamentDiagnostics {
                   Intrinsics.checkNotNull(var21);
                   JsonObject definition = (JsonObject)var21;
                   JsonObject it = definition;
-                  int $i$a$-also-AircraftArmamentDiagnostics$Run$prepare$1 = 0;
+                  int $i$a$_also_AircraftArmamentDiagnostics$Run$prepare$1 = 0;
                   it.addProperty("LaunchGunProfile", "bvp_diagnostics:laser");
                   it.addProperty("ProjectileProfile", String.valueOf(ProjectileFactoryKt.resolvedProfileId(launchData.get(GunProp.PROJECTILE))));
                   definition = this.json(
@@ -451,7 +451,7 @@ public final class AircraftArmamentDiagnostics {
          body.addProperty("Revision", AircraftArmamentManager.snapshot(this.getAircraft()).get("Revision").getAsLong());
          JsonObject var5 = new JsonObject();
          String var9 = "Selections";
-         int $i$a$-also-AircraftArmamentDiagnostics$Run$apply$1 = 0;
+         int $i$a$_also_AircraftArmamentDiagnostics$Run$apply$1 = 0;
          if (id != null) {
             var5.addProperty("outer", id);
          }
@@ -592,7 +592,7 @@ public final class AircraftArmamentDiagnostics {
 
                   for (Object element$iv$iv : var12) {
                      Entity it = (Entity)element$iv$iv;
-                     int $i$a$-filter-AircraftArmamentDiagnostics$Run$tick$1 = 0;
+                     int $i$a$_filter_AircraftArmamentDiagnostics$Run$tick$1 = 0;
                      if (it.getPersistentData().hasUUID("BvpLaserAircraft")
                         && Intrinsics.areEqual(it.getPersistentData().getUUID("BvpLaserAircraft"), this.getAircraft().getUUID())) {
                         destination$iv$iv.add(element$iv$iv);
@@ -662,7 +662,7 @@ public final class AircraftArmamentDiagnostics {
             JsonArray var10000 = this.results;
             JsonObject output = new JsonObject();
             JsonArray var11 = var10000;
-            int $i$a$-also-AircraftArmamentDiagnostics$Run$finish$1 = 0;
+            int $i$a$_also_AircraftArmamentDiagnostics$Run$finish$1 = 0;
             output.addProperty("error", error.toString());
             output.addProperty("pass", false);
             var11.add((JsonElement)output);
@@ -679,7 +679,7 @@ public final class AircraftArmamentDiagnostics {
 
                for (Object element$iv$iv : $this$filter$iv) {
                   Entity it = (Entity)element$iv$iv;
-                  int $i$a$-filter-AircraftArmamentDiagnostics$Run$finish$2 = 0;
+                  int $i$a$_filter_AircraftArmamentDiagnostics$Run$finish$2 = 0;
                   if (it.getPersistentData().hasUUID("BvpLaserAircraft")
                      && Intrinsics.areEqual(it.getPersistentData().getUUID("BvpLaserAircraft"), this.getAircraft().getUUID())) {
                      destination$iv$iv.add(element$iv$iv);
@@ -691,7 +691,7 @@ public final class AircraftArmamentDiagnostics {
 
                for (Object element$iv : $this$filter$iv) {
                   Entity p0 = (Entity)element$iv;
-                  int $i$a$-forEach-AircraftArmamentDiagnostics$Run$finish$3 = 0;
+                  int $i$a$_forEach_AircraftArmamentDiagnostics$Run$finish$3 = 0;
                   p0.discard();
                }
 
@@ -709,7 +709,7 @@ public final class AircraftArmamentDiagnostics {
             if (this.gunInstalled) {
                if (this.previousGun != null) {
                   DefaultGunData it = this.previousGun;
-                  int $i$a$-let-AircraftArmamentDiagnostics$Run$finish$4 = 0;
+                  int $i$a$_let_AircraftArmamentDiagnostics$Run$finish$4 = 0;
                   ((Map)CustomData.GUN_DATA).put("bvp_diagnostics:laser", it);
                } else {
                   CustomData.GUN_DATA.remove("bvp_diagnostics:laser");
@@ -729,7 +729,7 @@ public final class AircraftArmamentDiagnostics {
             }
          } finally {
             JsonObject var20 = new JsonObject();
-            int $i$a$-also-AircraftArmamentDiagnostics$Run$finish$output$1 = 0;
+            int $i$a$_also_AircraftArmamentDiagnostics$Run$finish$output$1 = 0;
             var20.addProperty("status", error != null ? "FAIL" : (this.preview ? "PREVIEW_CLOSED" : "PASS"));
             var20.add("cases", (JsonElement)this.results);
             Path path = Path.of(this.preview ? "aircraft-armament-preview.json" : "aircraft-armament-acceptance.json");

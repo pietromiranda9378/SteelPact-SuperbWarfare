@@ -245,12 +245,12 @@ public final class ProjectileProfiles {
    @JvmStatic
    public static final boolean hasConflictingPhysicalPropulsion(@Nullable ResourceLocation id) {
       if (id != null) {
-         int $i$a$-let-ProjectileProfiles$hasConflictingPhysicalPropulsion$1 = 0;
+         int $i$a$_let_ProjectileProfiles$hasConflictingPhysicalPropulsion$1 = 0;
          DefaultProjectileProfile var10000 = CustomData.PROJECTILE_PROFILE.get(id.toString());
          if (var10000 != null) {
             DefaultProjectileProfile it = var10000;
             ProjectileProfiles var5 = INSTANCE;
-            int $i$a$-let-ProjectileProfiles$hasConflictingPhysicalPropulsion$2 = 0;
+            int $i$a$_let_ProjectileProfiles$hasConflictingPhysicalPropulsion$2 = 0;
             return var5.hasConflictingPhysicalPropulsion$superbwarfare(it);
          }
       }
@@ -287,10 +287,10 @@ public final class ProjectileProfiles {
             long generation = cacheGeneration.get();
             ProjectileProfiles.CachedProfile resolved = resolvedProfiles.get(id);
             if (resolved != null) {
-               int $i$a$-takeIf-ProjectileProfiles$resolve$1 = 0;
+               int $i$a$_takeIf_ProjectileProfiles$resolve$1 = 0;
                ProjectileProfiles.CachedProfile cached = resolved.getGeneration() == generation ? resolved : null;
                if (cached != null) {
-                  $i$a$-takeIf-ProjectileProfiles$resolve$1 = 0;
+                  $i$a$_takeIf_ProjectileProfiles$resolve$1 = 0;
                   return cached.getProfile();
                }
             }
@@ -354,7 +354,7 @@ public final class ProjectileProfiles {
             double distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
             Double var11 = distance;
             double it = var11.doubleValue();
-            int $i$a$-takeIf-ProjectileProfiles$launchToImpactTravelRangeMetres$1 = 0;
+            int $i$a$_takeIf_ProjectileProfiles$launchToImpactTravelRangeMetres$1 = 0;
             return !Double.isInfinite(it) && !Double.isNaN(it) && it >= 0.0 ? var11 : null;
          }
       } else {
@@ -387,7 +387,7 @@ public final class ProjectileProfiles {
             ResolvedProjectileCollision var49;
             if (var48 != null) {
                ProjectileCollisionData it = var48;
-               int $i$a$-let-ProjectileProfiles$resolveUncached$collision$1 = 0;
+               int $i$a$_let_ProjectileProfiles$resolveUncached$collision$1 = 0;
                var49 = it.getWidth() > 0.0F && it.getHeight() > 0.0F ? new ResolvedProjectileCollision(it.getWidth(), it.getHeight()) : null;
             } else {
                var49 = null;
@@ -417,7 +417,7 @@ public final class ProjectileProfiles {
                MotionSyncPolicy var20 = var53;
                ResourceLocation var19 = var52;
                ResourceLocation var18 = var51;
-               int $i$a$-takeIf-ProjectileProfiles$resolveUncached$1 = 0;
+               int $i$a$_takeIf_ProjectileProfiles$resolveUncached$1 = 0;
                boolean var24 = var40 > 0.0F;
                var50 = id;
                var10001 = combat;
@@ -433,7 +433,7 @@ public final class ProjectileProfiles {
                if (var6 != null) {
                   JsonObject var25 = var10009;
                   float var44 = var10008;
-                  int $i$a$-takeIf-ProjectileProfiles$resolveUncached$2 = 0;
+                  int $i$a$_takeIf_ProjectileProfiles$resolveUncached$2 = 0;
                   boolean var26 = INSTANCE.supportsGuidedMunition(combat != null ? combat.getMunitionType() : null);
                   var50 = id;
                   var10001 = combat;
@@ -448,7 +448,7 @@ public final class ProjectileProfiles {
                   GuidedPropulsionData var39 = var26 ? var6 : null;
                   if (var39 != null) {
                      GuidedPropulsionProfile.Companion var42 = GuidedPropulsionProfile.Companion;
-                     int $i$a$-let-ProjectileProfiles$resolveUncached$3 = 0;
+                     int $i$a$_let_ProjectileProfiles$resolveUncached$3 = 0;
                      GuidedPropulsionProfile var45 = var42.from(var39);
                      var50 = id;
                      var10001 = combat;
@@ -461,12 +461,12 @@ public final class ProjectileProfiles {
                      var10008 = var44;
                      var10009 = var25;
                      if (var45 != null) {
-                        int $i$a$-let-ProjectileProfiles$resolveUncached$4 = 0;
+                        int $i$a$_let_ProjectileProfiles$resolveUncached$4 = 0;
                         ProjectileProfiles var43 = INSTANCE;
 
                         Object $this$resolveUncached_u24lambda_u249_u24lambda_u248;
                         try {
-                           int $i$a$-runCatching-ProjectileProfiles$resolveUncached$4$motor$1 = 0;
+                           int $i$a$_runCatching_ProjectileProfiles$resolveUncached$4$motor$1 = 0;
                            $this$resolveUncached_u24lambda_u249_u24lambda_u248 = Result.constructor-impl(
                               RocketMotorFlight.Companion.parseExtension(data.getExtensions().get(RocketMotorFlight.ID.toString()))
                            );
@@ -568,7 +568,7 @@ public final class ProjectileProfiles {
                   if (var71 != null) {
                      Double heAspect = var71;
                      double it = heAspect.doubleValue();
-                     int $i$a$-takeIf-ProjectileProfiles$completeCombatDescriptor$caliber$1 = 0;
+                     int $i$a$_takeIf_ProjectileProfiles$completeCombatDescriptor$caliber$1 = 0;
                      var72 = !Double.isInfinite(it) && !Double.isNaN(it) && it > 0.0 ? heAspect : null;
                   } else {
                      var72 = null;
@@ -583,7 +583,7 @@ public final class ProjectileProfiles {
                      if (var73 != null) {
                         Double var52 = var73;
                         double it = var52.doubleValue();
-                        int $i$a$-takeIf-ProjectileProfiles$completeCombatDescriptor$diameter$1 = 0;
+                        int $i$a$_takeIf_ProjectileProfiles$completeCombatDescriptor$diameter$1 = 0;
                         var74 = !Double.isInfinite(it) && !Double.isNaN(it) && it > 0.0 ? var52 : null;
                      } else {
                         var74 = null;
@@ -599,7 +599,7 @@ public final class ProjectileProfiles {
                         ProjectileHeAspect var76;
                         if (var75 != null) {
                            ProjectileHeAspectData raw = var75;
-                           int $i$a$-let-ProjectileProfiles$completeCombatDescriptor$heAspect$1 = 0;
+                           int $i$a$_let_ProjectileProfiles$completeCombatDescriptor$heAspect$1 = 0;
                            Double var77 = raw.getPenetrationMm();
                            if (var77 == null) {
                               return null;
@@ -607,7 +607,7 @@ public final class ProjectileProfiles {
 
                            Double var13 = var77;
                            double it = var13.doubleValue();
-                           int $i$a$-takeIf-ProjectileProfiles$completeCombatDescriptor$heAspect$1$penetration$1 = 0;
+                           int $i$a$_takeIf_ProjectileProfiles$completeCombatDescriptor$heAspect$1$penetration$1 = 0;
                            Double var78 = !Double.isInfinite(it) && !Double.isNaN(it) && it >= 0.0 ? var13 : null;
                            if (var78 == null) {
                               return null;
@@ -621,7 +621,7 @@ public final class ProjectileProfiles {
 
                            Integer var21 = var79;
                            int itx = var21.intValue();
-                           $i$a$-takeIf-ProjectileProfiles$completeCombatDescriptor$heAspect$1$penetration$1 = 0;
+                           $i$a$_takeIf_ProjectileProfiles$completeCombatDescriptor$heAspect$1$penetration$1 = 0;
                            Integer var80 = itx >= 0 ? var21 : null;
                            if ((itx >= 0 ? var21 : null) == null) {
                               return null;
@@ -634,10 +634,10 @@ public final class ProjectileProfiles {
                            }
 
                            Integer var61 = var81;
-                           $i$a$-takeIf-ProjectileProfiles$completeCombatDescriptor$heAspect$1$penetration$1 = var61.intValue();
-                           int $i$a$-takeIf-ProjectileProfiles$completeCombatDescriptor$heAspect$1$heModule$1 = 0;
-                           Integer var82 = $i$a$-takeIf-ProjectileProfiles$completeCombatDescriptor$heAspect$1$penetration$1 >= 0 ? var61 : null;
-                           if (($i$a$-takeIf-ProjectileProfiles$completeCombatDescriptor$heAspect$1$penetration$1 >= 0 ? var61 : null) == null) {
+                           $i$a$_takeIf_ProjectileProfiles$completeCombatDescriptor$heAspect$1$penetration$1 = var61.intValue();
+                           int $i$a$_takeIf_ProjectileProfiles$completeCombatDescriptor$heAspect$1$heModule$1 = 0;
+                           Integer var82 = $i$a$_takeIf_ProjectileProfiles$completeCombatDescriptor$heAspect$1$penetration$1 >= 0 ? var61 : null;
+                           if (($i$a$_takeIf_ProjectileProfiles$completeCombatDescriptor$heAspect$1$penetration$1 >= 0 ? var61 : null) == null) {
                               return null;
                            }
 
@@ -665,7 +665,7 @@ public final class ProjectileProfiles {
                            ResourceLocation var29 = var10003;
                            ResourceLocation var28 = var10002;
                            ResourceLocation var27 = var10001;
-                           int $i$a$-takeIf-ProjectileProfiles$completeCombatDescriptor$1 = 0;
+                           int $i$a$_takeIf_ProjectileProfiles$completeCombatDescriptor$1 = 0;
                            boolean var34 = var53.isValid();
                            var83 = profileId;
                            var10001 = var27;
@@ -692,7 +692,7 @@ public final class ProjectileProfiles {
                            ResourceLocation var63 = var10002;
                            ResourceLocation var62 = var10001;
                            ResourceLocation var26 = var83;
-                           int $i$a$-takeIf-ProjectileProfiles$completeCombatDescriptor$2 = 0;
+                           int $i$a$_takeIf_ProjectileProfiles$completeCombatDescriptor$2 = 0;
                            boolean var35 = var54.isValid();
                            var83 = var26;
                            var10001 = var62;
@@ -954,7 +954,7 @@ public final class ProjectileProfiles {
 
             Object $this$readSpawnData_u24lambda_u2418;
             try {
-               int $i$a$-runCatching-ProjectileProfiles$readSpawnData$id$1 = 0;
+               int $i$a$_runCatching_ProjectileProfiles$readSpawnData$id$1 = 0;
                $this$readSpawnData_u24lambda_u2418 = Result.constructor-impl(buffer.readResourceLocation());
             } catch (Throwable var12) {
                $this$readSpawnData_u24lambda_u2418 = Result.constructor-impl(ResultKt.createFailure(var12));
@@ -976,7 +976,7 @@ public final class ProjectileProfiles {
 
             Object var18;
             try {
-               int $i$a$-runCatching-ProjectileProfiles$readSpawnData$snapshot$1 = 0;
+               int $i$a$_runCatching_ProjectileProfiles$readSpawnData$snapshot$1 = 0;
                var18 = Result.constructor-impl(buffer.readVarInt());
             } catch (Throwable var11) {
                var18 = Result.constructor-impl(ResultKt.createFailure(var11));
@@ -985,10 +985,10 @@ public final class ProjectileProfiles {
             Integer var13 = (Integer)(Result.isFailure-impl(var18) ? null : var18);
             if (var13 != null) {
                int it = var13.intValue();
-               int $i$a$-let-ProjectileProfiles$readSpawnData$snapshot$2 = 0;
+               int $i$a$_let_ProjectileProfiles$readSpawnData$snapshot$2 = 0;
                ResolvedProjectileProfile var16 = ProjectileProfileTable.received(it);
                if (var16 != null) {
-                  $i$a$-let-ProjectileProfiles$readSpawnData$snapshot$2 = 0;
+                  $i$a$_let_ProjectileProfiles$readSpawnData$snapshot$2 = 0;
                   var25 = id == null || Intrinsics.areEqual(var16.getId(), id) ? var16 : null;
                   break label94;
                }
@@ -1006,7 +1006,7 @@ public final class ProjectileProfiles {
 
             Object var19;
             try {
-               int $i$a$-runCatching-ProjectileProfiles$readSpawnData$1 = 0;
+               int $i$a$_runCatching_ProjectileProfiles$readSpawnData$1 = 0;
                var19 = Result.constructor-impl(buffer.readVarLong());
             } catch (Throwable var10) {
                var19 = Result.constructor-impl(ResultKt.createFailure(var10));
@@ -1015,7 +1015,7 @@ public final class ProjectileProfiles {
             Long var14 = (Long)(Result.isFailure-impl(var19) ? null : var19);
             if (var14 != null) {
                long sequence = var14.longValue();
-               int $i$a$-let-ProjectileProfiles$readSpawnData$2 = 0;
+               int $i$a$_let_ProjectileProfiles$readSpawnData$2 = 0;
                SequencedProjectile var9 = projectile instanceof SequencedProjectile ? (SequencedProjectile)projectile : null;
                if (var9 != null) {
                   var9.setProjectileShotSequence(RangesKt.coerceAtLeast(sequence, 0L));
@@ -1032,14 +1032,14 @@ public final class ProjectileProfiles {
       ResourceLocation var10000 = projectile.getProjectileProfileId();
       if (var10000 != null) {
          ResourceLocation it = var10000;
-         int $i$a$-let-ProjectileProfiles$writeAdditionalSaveData$1 = 0;
+         int $i$a$_let_ProjectileProfiles$writeAdditionalSaveData$1 = 0;
          compound.putString("SBWProjectileProfile", it.toString());
       }
 
       ResolvedProjectileProfile var8 = projectile.getResolvedProjectileProfile();
       if (var8 != null) {
          ResolvedProjectileProfile it = var8;
-         int $i$a$-let-ProjectileProfiles$writeAdditionalSaveData$2 = 0;
+         int $i$a$_let_ProjectileProfiles$writeAdditionalSaveData$2 = 0;
          compound.put("SBWProjectileProfileSnapshot", (Tag)INSTANCE.encodeSnapshot(it));
       }
 
@@ -1057,11 +1057,11 @@ public final class ProjectileProfiles {
       Intrinsics.checkNotNullParameter(compound, "compound");
       boolean hasLegacyId = compound.contains("SBWProjectileProfile", 8);
       String sequenced = compound.getString("SBWProjectileProfile");
-      int $i$a$-takeIf-ProjectileProfiles$readAdditionalSaveData$id$1 = 0;
+      int $i$a$_takeIf_ProjectileProfiles$readAdditionalSaveData$id$1 = 0;
       String snapshot = hasLegacyId ? sequenced : null;
       ResourceLocation var10000;
       if (snapshot != null) {
-         $i$a$-takeIf-ProjectileProfiles$readAdditionalSaveData$id$1 = 0;
+         $i$a$_takeIf_ProjectileProfiles$readAdditionalSaveData$id$1 = 0;
          var10000 = ResourceLocation.tryParse(snapshot);
       } else {
          var10000 = null;
@@ -1114,90 +1114,90 @@ public final class ProjectileProfiles {
 
    private final CompoundTag encodeSnapshot(ResolvedProjectileProfile profile) {
       CompoundTag var2 = new CompoundTag();
-      int $i$a$-apply-ProjectileProfiles$encodeSnapshot$1 = 0;
+      int $i$a$_apply_ProjectileProfiles$encodeSnapshot$1 = 0;
       var2.putInt("Version", 1);
       var2.putString("Id", profile.getId().toString());
       ProjectileCombatDescriptor var10000 = profile.getCombat();
       if (var10000 != null) {
          ProjectileCombatDescriptor combat = var10000;
-         int $i$a$-let-ProjectileProfiles$encodeSnapshot$1$1 = 0;
+         int $i$a$_let_ProjectileProfiles$encodeSnapshot$1$1 = 0;
          CompoundTag var7 = new CompoundTag();
          String var9 = "Combat";
-         int $i$a$-apply-ProjectileProfiles$encodeSnapshot$1$1$1 = 0;
+         int $i$a$_apply_ProjectileProfiles$encodeSnapshot$1$1$1 = 0;
          var7.putString("ProfileId", combat.getProfileId().toString());
          ResourceLocation var68 = combat.getWeaponId();
          if (var68 != null) {
             ResourceLocation it = var68;
-            int $i$a$-let-ProjectileProfiles$encodeSnapshot$1$1$1$1 = 0;
+            int $i$a$_let_ProjectileProfiles$encodeSnapshot$1$1$1$1 = 0;
             var7.putString("WeaponId", it.toString());
          }
 
          ResourceLocation var69 = combat.getRoundId();
          if (var69 != null) {
             ResourceLocation it = var69;
-            int $i$a$-let-ProjectileProfiles$encodeSnapshot$1$1$1$2 = 0;
+            int $i$a$_let_ProjectileProfiles$encodeSnapshot$1$1$1$2 = 0;
             var7.putString("RoundId", it.toString());
          }
 
          ResourceLocation var70 = combat.getMunitionType();
          if (var70 != null) {
             ResourceLocation it = var70;
-            int $i$a$-let-ProjectileProfiles$encodeSnapshot$1$1$1$3 = 0;
+            int $i$a$_let_ProjectileProfiles$encodeSnapshot$1$1$1$3 = 0;
             var7.putString("MunitionType", it.toString());
          }
 
          ResourceLocation var71 = combat.getDamageType();
          if (var71 != null) {
             ResourceLocation it = var71;
-            int $i$a$-let-ProjectileProfiles$encodeSnapshot$1$1$1$4 = 0;
+            int $i$a$_let_ProjectileProfiles$encodeSnapshot$1$1$1$4 = 0;
             var7.putString("DamageType", it.toString());
          }
 
          Double var72 = combat.getCaliberMm();
          if (var72 != null) {
             double it = var72.doubleValue();
-            int $i$a$-let-ProjectileProfiles$encodeSnapshot$1$1$1$5 = 0;
+            int $i$a$_let_ProjectileProfiles$encodeSnapshot$1$1$1$5 = 0;
             var7.putDouble("CaliberMm", it);
          }
 
          Double var73 = combat.getDiameterMm();
          if (var73 != null) {
             double it = var73.doubleValue();
-            int $i$a$-let-ProjectileProfiles$encodeSnapshot$1$1$1$6 = 0;
+            int $i$a$_let_ProjectileProfiles$encodeSnapshot$1$1$1$6 = 0;
             var7.putDouble("DiameterMm", it);
          }
 
          ProjectileHullDamageClass var74 = combat.getHullDamageClass();
          if (var74 != null) {
             ProjectileHullDamageClass it = var74;
-            int $i$a$-let-ProjectileProfiles$encodeSnapshot$1$1$1$7 = 0;
+            int $i$a$_let_ProjectileProfiles$encodeSnapshot$1$1$1$7 = 0;
             var7.putString("HullDamageClass", it.name());
          }
 
          int it = combat.getHullDamage();
-         int $i$a$-let-ProjectileProfiles$encodeSnapshot$1$1$1$8 = 0;
+         int $i$a$_let_ProjectileProfiles$encodeSnapshot$1$1$1$8 = 0;
          var7.putInt("HullDamage", it);
          it = combat.getModuleDamage();
-         $i$a$-let-ProjectileProfiles$encodeSnapshot$1$1$1$8 = 0;
+         $i$a$_let_ProjectileProfiles$encodeSnapshot$1$1$1$8 = 0;
          var7.putInt("ModuleDamage", it);
          Double var75 = combat.getPenetrationMm();
          if (var75 != null) {
             double itx = var75.doubleValue();
-            int $i$a$-let-ProjectileProfiles$encodeSnapshot$1$1$1$10 = 0;
+            int $i$a$_let_ProjectileProfiles$encodeSnapshot$1$1$1$10 = 0;
             var7.putDouble("PenetrationMm", itx);
          }
 
          PenetrationCurve var76 = combat.getPenetrationCurve();
          if (var76 != null) {
             PenetrationCurve var41 = var76;
-            int $i$a$-takeIf-ProjectileProfiles$encodeSnapshot$1$1$1$11 = 0;
+            int $i$a$_takeIf_ProjectileProfiles$encodeSnapshot$1$1$1$11 = 0;
             PenetrationCurve var77 = var41.isValid() ? var41 : null;
             if (var77 != null) {
                PenetrationCurve curve = var77;
-               $i$a$-takeIf-ProjectileProfiles$encodeSnapshot$1$1$1$11 = 0;
+               $i$a$_takeIf_ProjectileProfiles$encodeSnapshot$1$1$1$11 = 0;
                CompoundTag $this$encodeSnapshot_u24lambda_u2453_u24lambda_u2447_u24lambda_u2446_u24lambda_u2445_u24lambda_u2444 = new CompoundTag();
                String var19 = "PenetrationCurve";
-               int $i$a$-apply-ProjectileProfiles$encodeSnapshot$1$1$1$12$1 = 0;
+               int $i$a$_apply_ProjectileProfiles$encodeSnapshot$1$1$1$12$1 = 0;
                $this$encodeSnapshot_u24lambda_u2453_u24lambda_u2447_u24lambda_u2446_u24lambda_u2445_u24lambda_u2444.put(
                   "DistancesMetres", (Tag)INSTANCE.doubleListTag(curve.getDistancesMetres())
                );
@@ -1212,14 +1212,14 @@ public final class ProjectileProfiles {
          RicochetCurve var78 = combat.getRicochetCurve();
          if (var78 != null) {
             RicochetCurve var42 = var78;
-            int $i$a$-takeIf-ProjectileProfiles$encodeSnapshot$1$1$1$13 = 0;
+            int $i$a$_takeIf_ProjectileProfiles$encodeSnapshot$1$1$1$13 = 0;
             RicochetCurve var79 = var42.isValid() ? var42 : null;
             if (var79 != null) {
                RicochetCurve curve = var79;
-               $i$a$-takeIf-ProjectileProfiles$encodeSnapshot$1$1$1$13 = 0;
+               $i$a$_takeIf_ProjectileProfiles$encodeSnapshot$1$1$1$13 = 0;
                CompoundTag var63 = new CompoundTag();
                String var64 = "RicochetCurve";
-               int $i$a$-apply-ProjectileProfiles$encodeSnapshot$1$1$1$14$1 = 0;
+               int $i$a$_apply_ProjectileProfiles$encodeSnapshot$1$1$1$14$1 = 0;
                var63.put("IncidenceAnglesDegrees", (Tag)INSTANCE.doubleListTag(curve.getIncidenceAnglesDegrees()));
                var63.put("Probability", (Tag)INSTANCE.doubleListTag(curve.getProbability()));
                Unit var67 = Unit.INSTANCE;
@@ -1231,10 +1231,10 @@ public final class ProjectileProfiles {
          ProjectileHeAspect var80 = combat.getHeAspect();
          if (var80 != null) {
             ProjectileHeAspect aspect = var80;
-            $i$a$-let-ProjectileProfiles$encodeSnapshot$1$1$1$8 = 0;
+            $i$a$_let_ProjectileProfiles$encodeSnapshot$1$1$1$8 = 0;
             CompoundTag var62 = new CompoundTag();
             String $this$encodeSnapshot_u24lambda_u2453_u24lambda_u2447_u24lambda_u2446_u24lambda_u2443_u24lambda_u2442 = "HeAspect";
-            int $i$a$-apply-ProjectileProfiles$encodeSnapshot$1$1$1$15$1 = 0;
+            int $i$a$_apply_ProjectileProfiles$encodeSnapshot$1$1$1$15$1 = 0;
             var62.putDouble("PenetrationMm", aspect.getPenetrationMm());
             var62.putInt("HullDamage", aspect.getHullDamage());
             var62.putInt("ModuleDamage", aspect.getModuleDamage());
@@ -1249,14 +1249,14 @@ public final class ProjectileProfiles {
       ResourceLocation var81 = profile.getVisualProfileId();
       if (var81 != null) {
          ResourceLocation itx = var81;
-         int $i$a$-let-ProjectileProfiles$encodeSnapshot$1$2 = 0;
+         int $i$a$_let_ProjectileProfiles$encodeSnapshot$1$2 = 0;
          var2.putString("VisualProfileId", itx.toString());
       }
 
       ResourceLocation var82 = profile.getImpactVisualProfileId();
       if (var82 != null) {
          ResourceLocation itx = var82;
-         int $i$a$-let-ProjectileProfiles$encodeSnapshot$1$3 = 0;
+         int $i$a$_let_ProjectileProfiles$encodeSnapshot$1$3 = 0;
          var2.putString("ImpactVisualProfileId", itx.toString());
       }
 
@@ -1264,10 +1264,10 @@ public final class ProjectileProfiles {
       ResolvedProjectileCollision var83 = profile.getCollision();
       if (var83 != null) {
          ResolvedProjectileCollision collision = var83;
-         int $i$a$-let-ProjectileProfiles$encodeSnapshot$1$4 = 0;
+         int $i$a$_let_ProjectileProfiles$encodeSnapshot$1$4 = 0;
          CompoundTag var32 = new CompoundTag();
          String var33 = "Collision";
-         int $i$a$-apply-ProjectileProfiles$encodeSnapshot$1$4$1 = 0;
+         int $i$a$_apply_ProjectileProfiles$encodeSnapshot$1$4$1 = 0;
          var32.putFloat("Width", collision.getWidth());
          var32.putFloat("Height", collision.getHeight());
          Unit var44 = Unit.INSTANCE;
@@ -1280,7 +1280,7 @@ public final class ProjectileProfiles {
       GuidedPropulsionProfile var84 = profile.getGuidedPropulsion();
       if (var84 != null) {
          GuidedPropulsionProfile propulsion = var84;
-         int $i$a$-let-ProjectileProfiles$encodeSnapshot$1$5 = 0;
+         int $i$a$_let_ProjectileProfiles$encodeSnapshot$1$5 = 0;
          var2.put("GuidedPropulsion", (Tag)propulsion.toTag());
       }
 
@@ -1318,7 +1318,7 @@ public final class ProjectileProfiles {
                         if (var15 < var16) {
                            Object element$iv$iv = $this$firstOrNull$iv$iv[var15];
                            Enum it$iv = (Enum)element$iv$iv;
-                           int $i$a$-firstOrNull-ProjectileProfiles$readRequiredEnum$1$iv = 0;
+                           int $i$a$_firstOrNull_ProjectileProfiles$readRequiredEnum$1$iv = 0;
                            if (!Intrinsics.areEqual(it$iv.name(), name$iv)) {
                               var15++;
                               continue;
@@ -1375,7 +1375,7 @@ public final class ProjectileProfiles {
 
                      Double var74 = var88;
                      double it = var74.doubleValue();
-                     int $i$a$-takeIf-ProjectileProfiles$decodeSnapshot$combat$heAspect$1 = 0;
+                     int $i$a$_takeIf_ProjectileProfiles$decodeSnapshot$combat$heAspect$1 = 0;
                      Double var89 = it >= 0.0 ? var74 : null;
                      if ((it >= 0.0 ? var74 : null) == null) {
                         return null;
@@ -1453,7 +1453,7 @@ public final class ProjectileProfiles {
                int luminance = tag.contains("Luminance", 3) ? RangesKt.coerceIn(tag.getInt("Luminance"), 0, 15) : 0;
                Float var50 = tag.getFloat("RenderScale");
                float itx = var50.floatValue();
-               int $i$a$-takeIf-ProjectileProfiles$decodeSnapshot$renderScale$1 = 0;
+               int $i$a$_takeIf_ProjectileProfiles$decodeSnapshot$renderScale$1 = 0;
                boolean var94 = tag.contains("RenderScale", 5) && !Float.isInfinite(itx) && !Float.isNaN(itx) && itx > 0.0F;
                float renderScalex = (var94 ? var50 : null) != null ? var94 ? var50 : null : 1.0F;
                ResourceLocation var101 = this.readResourceLocation(tag, "VisualProfileId");
@@ -1462,7 +1462,7 @@ public final class ProjectileProfiles {
                Enum var55 = MotionSyncPolicy.INHERIT;
                ResourceLocation var24 = var10003;
                ResourceLocation var23 = var101;
-               $i$a$-takeIf-ProjectileProfiles$decodeSnapshot$renderScale$1 = 0;
+               $i$a$_takeIf_ProjectileProfiles$decodeSnapshot$renderScale$1 = 0;
                Enum var95;
                if (!tag.contains(var51, 8)) {
                   var95 = var55;
@@ -1481,7 +1481,7 @@ public final class ProjectileProfiles {
 
                      Object element$iv$iv = $this$firstOrNull$iv$iv[var70];
                      Enum it$iv = (Enum)element$iv$iv;
-                     int $i$a$-firstOrNull-ProjectileProfiles$readEnum$1$iv = 0;
+                     int $i$a$_firstOrNull_ProjectileProfiles$readEnum$1$iv = 0;
                      if (Intrinsics.areEqual(it$iv.name(), name$iv)) {
                         var10000 = (ResourceLocation)element$iv$iv;
                         break;
@@ -1501,7 +1501,7 @@ public final class ProjectileProfiles {
                String var52 = "TrailMode";
                Enum var56 = ProjectileTrailMode.DEFAULT;
                MotionSyncPolicy var82 = var10004;
-               $i$a$-takeIf-ProjectileProfiles$decodeSnapshot$renderScale$1 = 0;
+               $i$a$_takeIf_ProjectileProfiles$decodeSnapshot$renderScale$1 = 0;
                Enum var97;
                if (!tag.contains(var52, 8)) {
                   var97 = var56;
@@ -1520,7 +1520,7 @@ public final class ProjectileProfiles {
 
                      Object element$iv$iv = $this$firstOrNull$iv$iv[var71];
                      Enum it$iv = (Enum)element$iv$iv;
-                     int $i$a$-firstOrNull-ProjectileProfiles$readEnum$1$iv = 0;
+                     int $i$a$_firstOrNull_ProjectileProfiles$readEnum$1$iv = 0;
                      if (Intrinsics.areEqual(it$iv.name(), name$iv)) {
                         var10000 = (ResourceLocation)element$iv$iv;
                         break;
@@ -1559,7 +1559,7 @@ public final class ProjectileProfiles {
       } else {
          Double var3 = tag.getDouble(key);
          double it = var3.doubleValue();
-         int $i$a$-takeIf-ProjectileProfiles$readFiniteDouble$1 = 0;
+         int $i$a$_takeIf_ProjectileProfiles$readFiniteDouble$1 = 0;
          return !Double.isInfinite(it) && !Double.isNaN(it) ? var3 : null;
       }
    }
@@ -1570,7 +1570,7 @@ public final class ProjectileProfiles {
       } else {
          Integer var3 = tag.getInt(key);
          int it = var3.intValue();
-         int $i$a$-takeIf-ProjectileProfiles$readNonNegativeInt$1 = 0;
+         int $i$a$_takeIf_ProjectileProfiles$readNonNegativeInt$1 = 0;
          return it >= 0 ? var3 : null;
       }
    }
@@ -1595,7 +1595,7 @@ public final class ProjectileProfiles {
                   return null;
                } else {
                   PenetrationCurve var5 = new PenetrationCurve(distances, penetration);
-                  int $i$a$-takeIf-ProjectileProfiles$readPenetrationCurve$1 = 0;
+                  int $i$a$_takeIf_ProjectileProfiles$readPenetrationCurve$1 = 0;
                   return var5.isValid() ? var5 : null;
                }
             }
@@ -1623,7 +1623,7 @@ public final class ProjectileProfiles {
                   return null;
                } else {
                   RicochetCurve var5 = new RicochetCurve(angles, probability);
-                  int $i$a$-takeIf-ProjectileProfiles$readRicochetCurve$1 = 0;
+                  int $i$a$_takeIf_ProjectileProfiles$readRicochetCurve$1 = 0;
                   return var5.isValid() ? var5 : null;
                }
             }
@@ -1645,13 +1645,13 @@ public final class ProjectileProfiles {
    private final ListTag doubleListTag(List<Double> values) {
       ListTag var2 = new ListTag();
       ListTag list = var2;
-      int $i$a$-also-ProjectileProfiles$doubleListTag$1 = 0;
+      int $i$a$_also_ProjectileProfiles$doubleListTag$1 = 0;
       Iterable $this$forEach$iv = values;
       int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          double it = ((Number)element$iv).doubleValue();
-         int $i$a$-forEach-ProjectileProfiles$doubleListTag$1$1 = 0;
+         int $i$a$_forEach_ProjectileProfiles$doubleListTag$1$1 = 0;
          list.add(DoubleTag.valueOf(it));
       }
 
@@ -1713,7 +1713,7 @@ public final class ProjectileProfiles {
 
             Object element$iv = $this$firstOrNull$iv[var8];
             Enum it = (Enum)element$iv;
-            int $i$a$-firstOrNull-ProjectileProfiles$readEnum$1 = 0;
+            int $i$a$_firstOrNull_ProjectileProfiles$readEnum$1 = 0;
             if (Intrinsics.areEqual(it.name(), name)) {
                var10000 = element$iv;
                break;
@@ -1748,7 +1748,7 @@ public final class ProjectileProfiles {
 
             Object element$iv = $this$firstOrNull$iv[var7];
             Enum it = (Enum)element$iv;
-            int $i$a$-firstOrNull-ProjectileProfiles$readRequiredEnum$1 = 0;
+            int $i$a$_firstOrNull_ProjectileProfiles$readRequiredEnum$1 = 0;
             if (Intrinsics.areEqual(it.name(), name)) {
                var10000 = element$iv;
                break;
@@ -1770,7 +1770,7 @@ public final class ProjectileProfiles {
          ProjectileProfiles $this$readExtensions_u24lambda_u2464;
          try {
             $this$readExtensions_u24lambda_u2464 = var3;
-            int $i$a$-runCatching-ProjectileProfiles$readExtensions$1 = 0;
+            int $i$a$_runCatching_ProjectileProfiles$readExtensions$1 = 0;
             $this$readExtensions_u24lambda_u2464 = (ProjectileProfiles)Result.constructor-impl(JsonParser.parseString(tag.getString("Extensions")));
          } catch (Throwable var7) {
             $this$readExtensions_u24lambda_u2464 = (ProjectileProfiles)Result.constructor-impl(ResultKt.createFailure(var7));
@@ -1778,7 +1778,7 @@ public final class ProjectileProfiles {
 
          JsonElement var2 = (JsonElement)(Result.isFailure-impl($this$readExtensions_u24lambda_u2464) ? null : $this$readExtensions_u24lambda_u2464);
          if (var2 != null) {
-            int $i$a$-takeIf-ProjectileProfiles$readExtensions$2 = 0;
+            int $i$a$_takeIf_ProjectileProfiles$readExtensions$2 = 0;
             JsonElement var8 = var2.isJsonObject() ? var2 : null;
             if (var8 != null) {
                $this$readExtensions_u24lambda_u2464 = var8.getAsJsonObject();

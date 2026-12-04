@@ -147,7 +147,7 @@ public final class VehicleReloadSounds {
       Intrinsics.checkNotNullParameter($vehicle, "$vehicle");
       Intrinsics.checkNotNullParameter($sound, "$sound");
       VehicleReloadSounds.ReloadSound var3 = new VehicleReloadSounds.ReloadSound($message, $vehicle);
-      int $i$a$-also-VehicleReloadSounds$handle$started$1$1 = 0;
+      int $i$a$_also_VehicleReloadSounds$handle$started$1$1 = 0;
       $sound.element = var3;
       return var3;
    }

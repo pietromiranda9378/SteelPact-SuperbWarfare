@@ -114,13 +114,13 @@ public final class HelicopterWtCamera {
       FixedWingPilotIntent var10000 = FixedWingMouseAimInput.suiteAim(player, vehicle);
       if (var10000 != null) {
          FixedWingPilotIntent it = var10000;
-         int $i$a$-let-HelicopterWtCamera$aimDirection$1 = 0;
+         int $i$a$_let_HelicopterWtCamera$aimDirection$1 = 0;
          return new Vec3(it.getDirectionX(), it.getDirectionY(), it.getDirectionZ());
       } else {
          FixedWingPilotIntentClientStream.View var8 = FixedWingPilotIntentClient.activeView(player);
          if (var8 != null) {
             FixedWingPilotIntentClientStream.View sent = var8;
-            int $i$a$-let-HelicopterWtCamera$aimDirection$2 = 0;
+            int $i$a$_let_HelicopterWtCamera$aimDirection$2 = 0;
             HelicopterWtAim.Direction aim = HelicopterWtAim.clamp(sent.getDirectionX(), sent.getDirectionY(), sent.getDirectionZ());
             if (aim != null) {
                return new Vec3(aim.getX(), aim.getY(), aim.getZ());
@@ -155,7 +155,7 @@ public final class HelicopterWtCamera {
    @Nullable
    public final Vec2 rotation$superbwarfare(@NotNull VehicleCameraRequest request) {
       Intrinsics.checkNotNullParameter(request, "request");
-      int $i$a$-with-HelicopterWtCamera$rotation$1 = 0;
+      int $i$a$_with_HelicopterWtCamera$rotation$1 = 0;
       HelicopterWtPilotView shown = pilotView(request.getPlayer(), request.getVehicle());
       if (shown != null && !INSTANCE.sensorView(request.getVehicle())) {
          Vec3 aim = aimDirection(request.getPlayer(), request.getVehicle(), request.getPartialTicks());
@@ -172,7 +172,7 @@ public final class HelicopterWtCamera {
    @Nullable
    public final Vec3 position$superbwarfare(@NotNull VehicleCameraRequest request) {
       Intrinsics.checkNotNullParameter(request, "request");
-      int $i$a$-with-HelicopterWtCamera$position$1 = 0;
+      int $i$a$_with_HelicopterWtCamera$position$1 = 0;
       HelicopterWtSuite var10000 = HelicopterWtSuites.of(request.getVehicle());
       if (var10000 != null) {
          HelicopterWtViewData var17 = var10000.wtViewData();
@@ -185,7 +185,7 @@ public final class HelicopterWtCamera {
             Vec3 var18 = INSTANCE.gunnerSight(request.getPlayer(), request.getVehicle(), data, request.getFirstPerson(), request.getPartialTicks());
             if (var18 != null) {
                Vec3 it = var18;
-               int $i$a$-let-HelicopterWtCamera$position$1$1 = 0;
+               int $i$a$_let_HelicopterWtCamera$position$1$1 = 0;
                return it;
             }
 

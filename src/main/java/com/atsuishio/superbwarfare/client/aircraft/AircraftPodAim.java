@@ -78,7 +78,7 @@ public final class AircraftPodAim {
       public final Vec2 legacyAxes(int mask, double sensitivity) {
          Double pitch = sensitivity;
          double it = pitch.doubleValue();
-         int $i$a$-takeIf-AircraftPodAim$Companion$legacyAxes$scale$1 = 0;
+         int $i$a$_takeIf_AircraftPodAim$Companion$legacyAxes$scale$1 = 0;
          Double var10000 = !Double.isInfinite(it) && !Double.isNaN(it) ? pitch : null;
          double scale = var10000 != null ? RangesKt.coerceIn(var10000, 0.0, 2.0) : 0.0;
          int roll = ((mask & 8) != 0 ? 1 : 0) - ((mask & 4) != 0 ? 1 : 0);

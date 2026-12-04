@@ -34,7 +34,7 @@ public final class VehicleSettingsScreenLayout {
          var10000 = null;
       } else {
          VehicleSettingsMenuLayout.Box levels = place$box(left, y, 310);
-         int $i$a$-also-VehicleSettingsScreenLayout$place$action$1 = 0;
+         int $i$a$_also_VehicleSettingsScreenLayout$place$action$1 = 0;
          y += 28;
          var10000 = levels;
       }
@@ -46,7 +46,7 @@ public final class VehicleSettingsScreenLayout {
          int var17 = VehicleSettingsCategory.getEntries().size();
 
          for (int var12 = 0; var12 < var17; var12++) {
-            int $i$a$-repeat-VehicleSettingsScreenLayout$place$1 = 0;
+            int $i$a$_repeat_VehicleSettingsScreenLayout$place$1 = 0;
             levels.add(TuplesKt.to(place$box(left, y, 150), place$box(right, y, 150)));
             y += 24;
          }
@@ -129,7 +129,7 @@ public final class VehicleSettingsScreenLayout {
 
          for (Object element$iv$iv : var12) {
             Pair it = (Pair)element$iv$iv;
-            int $i$a$-flatMap-VehicleSettingsScreenLayout$Layout$all$1 = 0;
+            int $i$a$_flatMap_VehicleSettingsScreenLayout$Layout$all$1 = 0;
             VehicleSettingsMenuLayout.Box[] var10 = new VehicleSettingsMenuLayout.Box[]{
                (VehicleSettingsMenuLayout.Box)it.getFirst(), (VehicleSettingsMenuLayout.Box)it.getSecond()
             };

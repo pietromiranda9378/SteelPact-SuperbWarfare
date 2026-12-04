@@ -54,37 +54,37 @@ public final class FixedWingArcade {
       Intrinsics.checkNotNullParameter(f, "f");
       Double var1 = f.getAccelerationAssist();
       double it = var1.doubleValue();
-      int $i$a$-takeIf-FixedWingArcade$set$1 = 0;
+      int $i$a$_takeIf_FixedWingArcade$set$1 = 0;
       Double var10000 = !Double.isInfinite(it) && !Double.isNaN(it) ? var1 : null;
       accelerationAssist = var10000 != null ? RangesKt.coerceIn(var10000, 1.0, 6.0) : 1.0;
       var1 = f.getSpoolMultiplier();
       it = var1.doubleValue();
-      $i$a$-takeIf-FixedWingArcade$set$1 = 0;
+      $i$a$_takeIf_FixedWingArcade$set$1 = 0;
       var10000 = !Double.isInfinite(it) && !Double.isNaN(it) ? var1 : null;
       spoolMultiplier = var10000 != null ? RangesKt.coerceIn(var10000, 0.25, 6.0) : 1.0;
       var1 = f.getInducedDragScale();
       it = var1.doubleValue();
-      $i$a$-takeIf-FixedWingArcade$set$1 = 0;
+      $i$a$_takeIf_FixedWingArcade$set$1 = 0;
       var10000 = !Double.isInfinite(it) && !Double.isNaN(it) ? var1 : null;
       inducedDragScale = var10000 != null ? RangesKt.coerceIn(var10000, 0.2, 2.0) : 1.0;
       var1 = f.getTurnLoadAssist();
       it = var1.doubleValue();
-      $i$a$-takeIf-FixedWingArcade$set$1 = 0;
+      $i$a$_takeIf_FixedWingArcade$set$1 = 0;
       var10000 = !Double.isInfinite(it) && !Double.isNaN(it) ? var1 : null;
       turnLoadAssist = var10000 != null ? RangesKt.coerceIn(var10000, 1.0, 2.0) : 1.12;
       var1 = f.getControlResponseMultiplier();
       it = var1.doubleValue();
-      $i$a$-takeIf-FixedWingArcade$set$1 = 0;
+      $i$a$_takeIf_FixedWingArcade$set$1 = 0;
       var10000 = !Double.isInfinite(it) && !Double.isNaN(it) ? var1 : null;
       controlResponseMultiplier = var10000 != null ? RangesKt.coerceIn(var10000, 0.5, 3.0) : 1.0;
       var1 = f.getPitchRateMultiplier();
       it = var1.doubleValue();
-      $i$a$-takeIf-FixedWingArcade$set$1 = 0;
+      $i$a$_takeIf_FixedWingArcade$set$1 = 0;
       var10000 = !Double.isInfinite(it) && !Double.isNaN(it) ? var1 : null;
       pitchRateMultiplier = var10000 != null ? RangesKt.coerceIn(var10000, 0.5, 2.0) : 1.0;
       var1 = f.getRollRateMultiplier();
       it = var1.doubleValue();
-      $i$a$-takeIf-FixedWingArcade$set$1 = 0;
+      $i$a$_takeIf_FixedWingArcade$set$1 = 0;
       var10000 = !Double.isInfinite(it) && !Double.isNaN(it) ? var1 : null;
       rollRateMultiplier = var10000 != null ? RangesKt.coerceIn(var10000, 0.5, 2.0) : 1.0;
    }
@@ -105,7 +105,7 @@ public final class FixedWingArcade {
       Intrinsics.checkNotNullParameter(load, "load");
       Double var5 = storeWeightScale;
       double it = var5.doubleValue();
-      int $i$a$-takeIf-FixedWingArcade$storeEffect$k$1 = 0;
+      int $i$a$_takeIf_FixedWingArcade$storeEffect$k$1 = 0;
       Double var10000 = !Double.isInfinite(it) && !Double.isNaN(it) ? var5 : null;
       double k = var10000 != null ? RangesKt.coerceIn(var10000, 0.0, 1.0) : 1.0;
       return AircraftLoadoutLoad.INSTANCE
@@ -117,7 +117,7 @@ public final class FixedWingArcade {
       FixedWingArcade var0 = INSTANCE;
 
       try {
-         int $i$a$-runCatching-FixedWingArcade$sync$1 = 0;
+         int $i$a$_runCatching_FixedWingArcade$sync$1 = 0;
          VehicleConfig c = VehicleConfig.INSTANCE;
          Object var10000 = VehicleConfig.FLIGHT_STORE_WEIGHT_SCALE.get();
          Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");

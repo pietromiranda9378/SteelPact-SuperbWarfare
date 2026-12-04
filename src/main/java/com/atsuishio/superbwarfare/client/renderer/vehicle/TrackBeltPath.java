@@ -118,7 +118,7 @@ public final class TrackBeltPath {
                boolean var10000;
                label66: {
                   int it = ((Number)element$iv$iv).intValue();
-                  int $i$a$-filter-TrackBeltPath$Companion$fromWheels$usable$1 = 0;
+                  int $i$a$_filter_TrackBeltPath$Companion$fromWheels$usable$1 = 0;
                   float var16 = z[it];
                   if (!Float.isInfinite(var16) && !Float.isNaN(var16)) {
                      var16 = y[it];
@@ -245,7 +245,7 @@ public final class TrackBeltPath {
 
          for (Object element$iv$iv : $this$filter$iv) {
             int it = ((Number)element$iv$iv).intValue();
-            int $i$a$-filter-TrackBeltPath$Companion$hull$unique$1 = 0;
+            int $i$a$_filter_TrackBeltPath$Companion$hull$unique$1 = 0;
             if (seen.add(it)) {
                destination$iv$iv.add(element$iv$iv);
             }
@@ -263,13 +263,13 @@ public final class TrackBeltPath {
                var10000 = (List)minElem$iv;
             } else {
                int it = ((Number)minElem$iv).intValue();
-               int $i$a$-minByOrNull-TrackBeltPath$Companion$hull$front$1 = 0;
+               int $i$a$_minByOrNull_TrackBeltPath$Companion$hull$front$1 = 0;
                float minValue$iv = z[((Number)unique.get(it)).intValue()];
 
                do {
                   Object e$iv = iterator$iv.next();
                   int itx = ((Number)e$iv).intValue();
-                  int $i$a$-minByOrNull-TrackBeltPath$Companion$hull$front$1x = 0;
+                  int $i$a$_minByOrNull_TrackBeltPath$Companion$hull$front$1x = 0;
                   float v$iv = z[((Number)unique.get(itx)).intValue()];
                   if (Float.compare(minValue$iv, v$iv) > 0) {
                      minElem$iv = e$iv;

@@ -206,7 +206,7 @@ public class MortarShellEntity extends FastThrowableProjectile implements BasicG
             DamageHandlerKt.forceHurt(entity, ModDamageTypes.causeProjectileHitDamage(var10001, (Entity)this, owner), this.getDamageValue());
             if (this.type == MortarShellEntity.Type.WP) {
                if (owner != null) {
-                  int $i$a$-let-MortarShellEntity$onHitEntity$1 = 0;
+                  int $i$a$_let_MortarShellEntity$onHitEntity$1 = 0;
                   Vec3 var6 = result.getLocation();
                   Intrinsics.checkNotNullExpressionValue(var6, "getLocation(...)");
                   this.findNearEntity(var6, owner);
@@ -332,7 +332,7 @@ public class MortarShellEntity extends FastThrowableProjectile implements BasicG
          byte var3 = 31;
 
          for (int var4 = 0; var4 < var3; var4++) {
-            int $i$a$-repeat-MortarShellEntity$releaseWp$1 = 0;
+            int $i$a$_repeat_MortarShellEntity$releaseWp$1 = 0;
             WhitePhosphorusProjectileEntity whitePhosphorusProjectileEntity = new WhitePhosphorusProjectileEntity(shooter, level);
             whitePhosphorusProjectileEntity.setPos(this.position().x, this.position().y, this.position().z);
             whitePhosphorusProjectileEntity.shoot(

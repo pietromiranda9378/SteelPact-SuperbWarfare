@@ -39,7 +39,7 @@ public abstract non-sealed class ClientPacketPayload extends PacketPayload {
    private static final void handleInternal$lambda$3$lambda$2$lambda$1(PacketPayload $message, Supplier $context) {
       Intrinsics.checkNotNullParameter($message, "$message");
       Intrinsics.checkNotNullParameter($context, "$context");
-      int $i$a$-with-ClientPacketPayload$handleInternal$1$1$1$1 = 0;
+      int $i$a$_with_ClientPacketPayload$handleInternal$1$1$1$1 = 0;
       $message.handler($context);
    }
 

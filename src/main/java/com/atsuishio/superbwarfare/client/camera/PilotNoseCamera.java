@@ -49,7 +49,7 @@ public final class PilotNoseCamera {
       String var10000 = HelicopterWtGunnerLimits.invalid(yaw, pitch, bodyYaw, bodyPitch, bodyRoll);
       if (var10000 != null) {
          String it = var10000;
-         int $i$a$-let-PilotNoseCamera$limitLook$1 = 0;
+         int $i$a$_let_PilotNoseCamera$limitLook$1 = 0;
          report(
             vehicle,
             "nose:look:" + it,
@@ -81,7 +81,7 @@ public final class PilotNoseCamera {
          };
          String held = HelicopterWtFaultLog.notNumber(var8);
          if (held != null) {
-            int $i$a$-let-PilotNoseCamera$boundAim$1 = 0;
+            int $i$a$_let_PilotNoseCamera$boundAim$1 = 0;
             report(
                vehicle,
                "nose:aim:" + held,

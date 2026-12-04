@@ -27,7 +27,7 @@ public final class AircraftDesignationHud {
    public final AircraftDesignationHud.Geometry geometry(double guiScale) {
       Double var6 = guiScale;
       double it = var6.doubleValue();
-      int $i$a$-takeIf-AircraftDesignationHud$geometry$scale$1 = 0;
+      int $i$a$_takeIf_AircraftDesignationHud$geometry$scale$1 = 0;
       Double var10000 = !Double.isInfinite(it) && !Double.isNaN(it) && it >= 1.0 ? var6 : null;
       double scale = var10000 != null ? var10000 : 1.0;
       int frame = RangesKt.coerceAtLeast((int)(scale / 2.0), 1);
@@ -53,7 +53,7 @@ public final class AircraftDesignationHud {
             }
 
             Vec3 point = (Vec3)item$iv;
-            int $i$a$-forEachIndexed-AircraftDesignationHud$render$1 = 0;
+            int $i$a$_forEachIndexed_AircraftDesignationHud$render$1 = 0;
             Vec3 p = VectorToolKt.worldToScreen(point);
             double var20 = p.x;
             if (!Double.isInfinite(var20) && !Double.isNaN(var20)) {

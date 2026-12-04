@@ -24,7 +24,7 @@ public final class BaseHelicopterLevers {
 
    private final BaseHelicopterLevers.State state(VehicleEntity vehicle) {
       if (vehicle.level().isClientSide) {
-         int $i$a$-check-BaseHelicopterLevers$state$1 = 0;
+         int $i$a$_check_BaseHelicopterLevers$state$1 = 0;
          String var7 = "Base helicopter levers are server side";
          throw new IllegalStateException(var7.toString());
       } else {
@@ -33,7 +33,7 @@ public final class BaseHelicopterLevers {
          Object value$iv = $this$getOrPut$iv.get(vehicle);
          Object var10000;
          if (value$iv == null) {
-            int $i$a$-getOrPut-BaseHelicopterLevers$state$2 = 0;
+            int $i$a$_getOrPut_BaseHelicopterLevers$state$2 = 0;
             Object answer$iv = new BaseHelicopterLevers.State();
             $this$getOrPut$iv.put(vehicle, answer$iv);
             var10000 = answer$iv;

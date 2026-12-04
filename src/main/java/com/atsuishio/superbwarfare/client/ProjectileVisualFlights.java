@@ -48,7 +48,7 @@ public final class ProjectileVisualFlights {
          int var3 = Math.min(32, this.launches.size());
 
          for (int var4 = 0; var4 < var3; var4++) {
-            int $i$a$-repeat-ProjectileVisualFlights$reserveTransfer$1 = 0;
+            int $i$a$_repeat_ProjectileVisualFlights$reserveTransfer$1 = 0;
             UUID id = (UUID)CollectionsKt.first(this.launches);
             this.launches.remove(id);
             if ((Boolean)canYield.invoke(id)) {

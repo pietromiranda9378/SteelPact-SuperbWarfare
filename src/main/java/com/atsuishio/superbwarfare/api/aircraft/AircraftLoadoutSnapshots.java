@@ -57,13 +57,13 @@ public final class AircraftLoadoutSnapshots {
                var10000 = (String)minElem$iv;
             } else {
                String it = (String)minElem$iv;
-               int $i$a$-minByOrNull-AircraftLoadoutSnapshots$record$oldest$1 = 0;
+               int $i$a$_minByOrNull_AircraftLoadoutSnapshots$record$oldest$1 = 0;
                long minValue$iv = all.getCompound(it).getLong("Time");
 
                do {
                   Object e$iv = iterator$iv.next();
                   String itx = (String)e$iv;
-                  int $i$a$-minByOrNull-AircraftLoadoutSnapshots$record$oldest$1x = 0;
+                  int $i$a$_minByOrNull_AircraftLoadoutSnapshots$record$oldest$1x = 0;
                   long v$iv = all.getCompound(itx).getLong("Time");
                   if (minValue$iv > v$iv) {
                      minElem$iv = e$iv;
@@ -85,7 +85,7 @@ public final class AircraftLoadoutSnapshots {
       }
 
       CompoundTag var21 = new CompoundTag();
-      int $i$a$-also-AircraftLoadoutSnapshots$record$1 = 0;
+      int $i$a$_also_AircraftLoadoutSnapshots$record$1 = 0;
       var21.putString("Type", String.valueOf(ForgeRegistries.ENTITY_TYPES.getKey(vehicle.getType())));
       var21.putLong("Time", player.serverLevel().getGameTime());
       var21.put("Selections", (Tag)equipment.getCompound("Selections").copy());
@@ -99,7 +99,7 @@ public final class AircraftLoadoutSnapshots {
       Intrinsics.checkNotNullParameter(player, "player");
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       CompoundTag var3 = this.all(player).getCompound(vehicle.getUUID().toString());
-      int $i$a$-takeIf-AircraftLoadoutSnapshots$snapshot$1 = 0;
+      int $i$a$_takeIf_AircraftLoadoutSnapshots$snapshot$1 = 0;
       return !var3.isEmpty() ? var3 : null;
    }
 
@@ -110,13 +110,13 @@ public final class AircraftLoadoutSnapshots {
       String name = vehicle.getDisplayName().getString();
       CompoundTag var10000 = this.snapshot(player, vehicle);
       if (var10000 == null) {
-         int $i$a$-requireNotNull-AircraftLoadoutSnapshots$restore$saved$1 = 0;
+         int $i$a$_requireNotNull_AircraftLoadoutSnapshots$restore$saved$1 = 0;
          String var9 = "No saved loadout for this " + name + ": open the pylon menu (loadout editor) and close it once to save one.";
          throw new IllegalArgumentException(var9.toString());
       } else {
          CompoundTag saved = var10000;
          if (!Intrinsics.areEqual(saved.getString("Type"), String.valueOf(ForgeRegistries.ENTITY_TYPES.getKey(vehicle.getType())))) {
-            int $i$a$-require-AircraftLoadoutSnapshots$restore$1 = 0;
+            int $i$a$_require_AircraftLoadoutSnapshots$restore$1 = 0;
             String var7 = "The saved loadout belongs to another aircraft type.";
             throw new IllegalArgumentException(var7.toString());
          } else {

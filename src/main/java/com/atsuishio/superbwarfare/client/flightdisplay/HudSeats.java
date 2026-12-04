@@ -67,7 +67,7 @@ public final class HudSeats {
          label24: {
             for (Object element$iv : $this$firstOrNull$iv) {
                DefaultVehicleResource.HeadUpDisplayResource it = (DefaultVehicleResource.HeadUpDisplayResource)element$iv;
-               int $i$a$-firstOrNull-HudSeats$liveFor$1 = 0;
+               int $i$a$_firstOrNull_HudSeats$liveFor$1 = 0;
                if (it.seat == seat) {
                   var8 = element$iv;
                   break label24;

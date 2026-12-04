@@ -126,7 +126,7 @@ public final class FarFlightPauseReport {
          Integer var9 = var10002;
          String var8 = "[SBW PROJECTILE] Far-flight pause moved {} client round(s) to the server's held state ({} back along their flight, max {} blocks: {}; {} inside the render distance); {} paused where they were{}";
          Logger var7 = var10000;
-         int $i$a$-ifEmpty-FarFlightPauseReport$log$1 = 0;
+         int $i$a$_ifEmpty_FarFlightPauseReport$log$1 = 0;
          String var12 = "none";
          var10000 = var7;
          var10001 = var8;

@@ -131,7 +131,7 @@ public final class AircraftArmamentRegistry {
 
       for (Object item$iv$iv : $this$map$iv) {
          JsonObject it = (JsonObject)item$iv$iv;
-         int $i$a$-map-AircraftArmamentRegistry$loadoutRules$1 = 0;
+         int $i$a$_map_AircraftArmamentRegistry$loadoutRules$1 = 0;
          destination$iv$iv.add(it.get("Id").getAsString());
       }
 
@@ -152,7 +152,7 @@ public final class AircraftArmamentRegistry {
 
          for (Object item$iv$iv : $this$map$iv) {
             JsonElement $this$map$ivx = (JsonElement)item$iv$iv;
-            int $i$a$-map-AircraftArmamentRegistry$validateNativePayloadBindings$declared$1 = 0;
+            int $i$a$_map_AircraftArmamentRegistry$validateNativePayloadBindings$declared$1 = 0;
             destination$iv$iv.add($this$map$ivx.getAsString());
          }
 
@@ -201,7 +201,7 @@ public final class AircraftArmamentRegistry {
                   }
 
                   if (!var41) {
-                     int $i$a$-require-AircraftArmamentRegistry$validateNativePayloadBindings$1 = 0;
+                     int $i$a$_require_AircraftArmamentRegistry$validateNativePayloadBindings$1 = 0;
                      String var29 = "Native payload models require a single external dynamic mount.";
                      throw new IllegalArgumentException(var29.toString());
                   }
@@ -230,7 +230,7 @@ public final class AircraftArmamentRegistry {
 
                      for (Object item$iv$iv : $this$map$iv) {
                         JsonElement it = (JsonElement)item$iv$iv;
-                        int $i$a$-map-AircraftArmamentRegistry$validateNativePayloadBindings$channels$1 = 0;
+                        int $i$a$_map_AircraftArmamentRegistry$validateNativePayloadBindings$channels$1 = 0;
                         destination$iv$iv.add(it.getAsString());
                      }
 
@@ -241,7 +241,7 @@ public final class AircraftArmamentRegistry {
 
                   List channels = var45;
                   if (channels.size() != 1 || !declared.contains(CollectionsKt.single(channels)) || !store.has("GunProfile")) {
-                     int $i$a$-require-AircraftArmamentRegistry$validateNativePayloadBindings$2 = 0;
+                     int $i$a$_require_AircraftArmamentRegistry$validateNativePayloadBindings$2 = 0;
                      String var33 = "Native payload " + id + " needs one declared suspended channel and its gun profile.";
                      throw new IllegalArgumentException(var33.toString());
                   }
@@ -260,7 +260,7 @@ public final class AircraftArmamentRegistry {
 
       for (Object var8 : var4) {
          JsonObject mount = (JsonObject)var8;
-         int $i$a$-sumOfDouble-AircraftArmamentRegistry$loadoutMassKg$1 = 0;
+         int $i$a$_sumOfDouble_AircraftArmamentRegistry$loadoutMassKg$1 = 0;
          JsonObject var10000 = (JsonObject)choices.get(mount.get("Id").getAsString());
          double var16;
          if (var10000 == null) {
@@ -299,7 +299,7 @@ public final class AircraftArmamentRegistry {
       if (var10000 != null) {
          Double mount = var10000.getAsDouble();
          double it = mount.doubleValue();
-         int $i$a$-takeIf-AircraftArmamentRegistry$validateLoadoutMass$defaultPylonLimit$1 = 0;
+         int $i$a$_takeIf_AircraftArmamentRegistry$validateLoadoutMass$defaultPylonLimit$1 = 0;
          var40 = !Double.isInfinite(it) && !Double.isNaN(it) && it > 0.0 ? mount : null;
       } else {
          var40 = null;
@@ -332,7 +332,7 @@ public final class AircraftArmamentRegistry {
                   if (var10000 != null) {
                      Double var20 = var10000.getAsDouble();
                      double it = var20.doubleValue();
-                     int $i$a$-takeIf-AircraftArmamentRegistry$validateLoadoutMass$pylonLimit$1 = 0;
+                     int $i$a$_takeIf_AircraftArmamentRegistry$validateLoadoutMass$pylonLimit$1 = 0;
                      var47 = !Double.isInfinite(it) && !Double.isNaN(it) && it > 0.0 ? var20 : null;
                      if (var47 != null) {
                         break label116;
@@ -377,7 +377,7 @@ public final class AircraftArmamentRegistry {
       if (var10000 != null) {
          Double var34 = var10000.getAsDouble();
          double it = var34.doubleValue();
-         int $i$a$-takeIf-AircraftArmamentRegistry$validateLoadoutMass$maxPayload$1 = 0;
+         int $i$a$_takeIf_AircraftArmamentRegistry$validateLoadoutMass$maxPayload$1 = 0;
          var52 = !Double.isInfinite(it) && !Double.isNaN(it) && it > 0.0 ? var34 : null;
       } else {
          var52 = null;
@@ -421,7 +421,7 @@ public final class AircraftArmamentRegistry {
       Intrinsics.checkNotNullParameter(store, "store");
       JsonElement var2 = store.get("OneSided");
       if (var2 != null) {
-         int $i$a$-takeIf-AircraftArmamentRegistry$oneSided$1 = 0;
+         int $i$a$_takeIf_AircraftArmamentRegistry$oneSided$1 = 0;
          JsonElement var3 = var2.isJsonPrimitive() && var2.getAsJsonPrimitive().isBoolean() ? var2 : null;
          if (var3 != null) {
             return var3.getAsBoolean();
@@ -433,7 +433,7 @@ public final class AircraftArmamentRegistry {
       if (var10001 != null) {
          JsonElement var7 = var10001;
          Iterable var10 = var10000;
-         int $i$a$-takeIf-AircraftArmamentRegistry$oneSided$2 = 0;
+         int $i$a$_takeIf_AircraftArmamentRegistry$oneSided$2 = 0;
          boolean var11 = var7.isJsonPrimitive();
          var10000 = var10;
          var10001 = var11 ? var7 : null;
@@ -477,7 +477,7 @@ public final class AircraftArmamentRegistry {
 
          for (Object element$iv : $this$forEach$iv) {
             JsonObject it = (JsonObject)element$iv;
-            int $i$a$-forEach-AircraftArmamentRegistry$installDiagnosticFixture$1 = 0;
+            int $i$a$_forEach_AircraftArmamentRegistry$installDiagnosticFixture$1 = 0;
             INSTANCE.validate(it, true);
          }
 
@@ -497,7 +497,7 @@ public final class AircraftArmamentRegistry {
       AircraftArmamentRegistry $this$vector_u24lambda_u2413;
       try {
          $this$vector_u24lambda_u2413 = var2;
-         int $i$a$-runCatching-AircraftArmamentRegistry$vector$1 = 0;
+         int $i$a$_runCatching_AircraftArmamentRegistry$vector$1 = 0;
          Intrinsics.checkNotNull(value);
          JsonArray a = value.getAsJsonArray();
          if (a.size() != 3) {
@@ -548,7 +548,7 @@ public final class AircraftArmamentRegistry {
 
       for (Object element$iv$iv : $this$flatMap$ivx) {
          String key = (String)element$iv$iv;
-         int $i$a$-flatMap-AircraftArmamentRegistry$mounts$1 = 0;
+         int $i$a$_flatMap_AircraftArmamentRegistry$mounts$1 = 0;
          JsonArray var10000 = definition.getAsJsonArray(key);
          List var23;
          if (var10000 == null) {
@@ -561,7 +561,7 @@ public final class AircraftArmamentRegistry {
 
             for (Object item$iv$iv : $this$map$iv) {
                JsonElement it = (JsonElement)item$iv$iv;
-               int $i$a$-map-AircraftArmamentRegistry$mounts$1$1 = 0;
+               int $i$a$_map_AircraftArmamentRegistry$mounts$1$1 = 0;
                destination$iv$ivx.add(it.getAsJsonObject());
             }
 
@@ -594,7 +594,7 @@ public final class AircraftArmamentRegistry {
             while (var6.hasNext()) {
                JsonElement other = (JsonElement)var6.next();
                if (selectedMounts.contains(other.getAsString())) {
-                  int $i$a$-require-AircraftArmamentRegistry$validateMountConflicts$1 = 0;
+                  int $i$a$_require_AircraftArmamentRegistry$validateMountConflicts$1 = 0;
                   String var9 = mount.get("Name").getAsString() + " and " + other.getAsString() + " cannot be fitted together.";
                   throw new IllegalArgumentException(var9.toString());
                }
@@ -626,7 +626,7 @@ public final class AircraftArmamentRegistry {
 
          for (Object item$iv$iv : $this$map$iv) {
             String key = (String)item$iv$iv;
-            int $i$a$-map-AircraftArmamentRegistry$mountPositions$1 = 0;
+            int $i$a$_map_AircraftArmamentRegistry$mountPositions$1 = 0;
             Vec3 var19 = INSTANCE.vector(mount.get(key));
             if (var19 == null) {
                String it = "Required value was null.";
@@ -634,7 +634,7 @@ public final class AircraftArmamentRegistry {
             }
 
             Vec3 var13 = var19;
-            int $i$a$-also-AircraftArmamentRegistry$mountPositions$1$1 = 0;
+            int $i$a$_also_AircraftArmamentRegistry$mountPositions$1$1 = 0;
             if (!(var13.length() <= 128.0)) {
                String var15 = "Failed requirement.";
                throw new IllegalArgumentException(var15.toString());
@@ -672,13 +672,13 @@ public final class AircraftArmamentRegistry {
    private final void requireTntEquivalent(JsonElement value) {
       if (value != null && !value.isJsonNull()) {
          if (!value.isJsonPrimitive() || !value.getAsJsonPrimitive().isNumber()) {
-            int $i$a$-require-AircraftArmamentRegistry$requireTntEquivalent$1 = 0;
+            int $i$a$_require_AircraftArmamentRegistry$requireTntEquivalent$1 = 0;
             String var6 = "TntEquivalentKg must be a number";
             throw new IllegalArgumentException(var6.toString());
          } else {
             double kg = value.getAsDouble();
             if (Double.isInfinite(kg) || Double.isNaN(kg) || (0.0 <= kg ? !(kg <= 100000.0) : true)) {
-               int $i$a$-require-AircraftArmamentRegistry$requireTntEquivalent$2 = 0;
+               int $i$a$_require_AircraftArmamentRegistry$requireTntEquivalent$2 = 0;
                String var7 = "TntEquivalentKg must be within 0..100000 kg";
                throw new IllegalArgumentException(var7.toString());
             }
@@ -741,7 +741,7 @@ public final class AircraftArmamentRegistry {
                } else {
                   JsonObject var50 = json.getAsJsonObject("CommandGuidance");
                   if (var50 != null) {
-                     int $i$a$-let-AircraftArmamentRegistry$validate$1 = 0;
+                     int $i$a$_let_AircraftArmamentRegistry$validate$1 = 0;
                      String[] var124 = new String[]{"MCLOS", "SACLOS", "TV"};
                      Iterable var614 = SetsKt.setOf(var124);
                      JsonElement var713 = var50.get("Mode");
@@ -763,7 +763,7 @@ public final class AircraftArmamentRegistry {
                   for (String key : CollectionsKt.listOf(var73)) {
                      JsonElement var85 = json.get(key);
                      if (var85 != null) {
-                        int $i$a$-let-AircraftArmamentRegistry$validate$2 = 0;
+                        int $i$a$_let_AircraftArmamentRegistry$validate$2 = 0;
                         if (var85.getAsString().length() > 128 || ResourceLocation.tryParse(var85.getAsString()) == null) {
                            String var200 = "Failed requirement.";
                            throw new IllegalArgumentException(var200.toString());
@@ -776,7 +776,7 @@ public final class AircraftArmamentRegistry {
                   JsonElement var52 = json.get("MissileId");
                   if (var52 != null) {
                      label2192: {
-                        int $i$a$-let-AircraftArmamentRegistry$validate$3 = 0;
+                        int $i$a$_let_AircraftArmamentRegistry$validate$3 = 0;
                         if (var52.isJsonPrimitive() && var52.getAsJsonPrimitive().isString() && var52.getAsString().length() <= 64) {
                            MissileMotorTable var617 = MissileMotorTable.INSTANCE;
                            String var714 = var52.getAsString();
@@ -791,13 +791,13 @@ public final class AircraftArmamentRegistry {
                      }
 
                      if (!var10000) {
-                        int $i$a$-require-AircraftArmamentRegistry$validate$3$1 = 0;
+                        int $i$a$_require_AircraftArmamentRegistry$validate$3$1 = 0;
                         String var128 = "MissileId must name a missile_motors entry";
                         throw new IllegalArgumentException(var128.toString());
                      }
 
                      if (!json.has("Guidance")) {
-                        int $i$a$-require-AircraftArmamentRegistry$validate$3$2 = 0;
+                        int $i$a$_require_AircraftArmamentRegistry$validate$3$2 = 0;
                         String var126 = "Only FFA-guided stores fly a missile motor";
                         throw new IllegalArgumentException(var126.toString());
                      }
@@ -807,7 +807,7 @@ public final class AircraftArmamentRegistry {
 
                   JsonElement var53 = json.get("Guidance");
                   if (var53 != null) {
-                     int $i$a$-let-AircraftArmamentRegistry$validate$4 = 0;
+                     int $i$a$_let_AircraftArmamentRegistry$validate$4 = 0;
                      String[] var129 = new String[]{"AIR_TO_AIR", "AIR_TO_GROUND", "ANTI_RADIATION", "CRUISE", "BOMB"};
                      Iterable var620 = SetsKt.setOf(var129);
                      JsonElement var715 = json.get("Category");
@@ -829,7 +829,7 @@ public final class AircraftArmamentRegistry {
                      } else {
                         label2176: {
                            JsonElement presentation = var622;
-                           int $i$a$-let-AircraftArmamentRegistry$validate$4$1 = 0;
+                           int $i$a$_let_AircraftArmamentRegistry$validate$4$1 = 0;
                            if (presentation.isJsonPrimitive() && presentation.getAsJsonPrimitive().isString()) {
                               String[] var307 = new String[]{"FIRE_AND_FORGET", "TV"};
                               if (SetsKt.setOf(var307).contains(presentation.getAsString()) && Intrinsics.areEqual(guidance.getMode(), "GROUND_INFRARED")) {
@@ -892,7 +892,7 @@ public final class AircraftArmamentRegistry {
                   JsonElement var54 = json.get("AirHitClass");
                   if (var54 != null) {
                      label2148: {
-                        int $i$a$-let-AircraftArmamentRegistry$validate$5 = 0;
+                        int $i$a$_let_AircraftArmamentRegistry$validate$5 = 0;
                         JsonElement var629 = json.get("Category");
                         if (Intrinsics.areEqual(var629 != null ? var629.getAsString() : null, "AIR_TO_AIR") && var54.isJsonPrimitive()) {
                            Object[] $this$map$iv = AircraftHitRules.MissileClass.values();
@@ -904,7 +904,7 @@ public final class AircraftArmamentRegistry {
 
                            for (int var332 = $this$map$iv.length; var308 < var332; var308++) {
                               Object item$iv$iv = ((Object[])var206)[var308];
-                              int $i$a$-map-AircraftArmamentRegistry$validate$5$1 = 0;
+                              int $i$a$_map_AircraftArmamentRegistry$validate$5$1 = 0;
                               destination$iv$iv.add(((AircraftHitRules.MissileClass)item$iv$iv).name());
                            }
 
@@ -918,7 +918,7 @@ public final class AircraftArmamentRegistry {
                      }
 
                      if (!var10000) {
-                        int $i$a$-require-AircraftArmamentRegistry$validate$5$2 = 0;
+                        int $i$a$_require_AircraftArmamentRegistry$validate$5$2 = 0;
                         String var178 = "AirHitClass is SHORT, MEDIUM or EXTREME";
                         throw new IllegalArgumentException(var178.toString());
                      }
@@ -929,10 +929,10 @@ public final class AircraftArmamentRegistry {
                   JsonObject var55 = json.getAsJsonObject("Flight");
                   if (var55 != null) {
                      JsonObject flight = var55;
-                     int $i$a$-let-AircraftArmamentRegistry$validate$6 = 0;
+                     int $i$a$_let_AircraftArmamentRegistry$validate$6 = 0;
                      JsonElement var633 = json.get("Category");
                      if (Intrinsics.areEqual(var633 != null ? var633.getAsString() : null, "BOMB")) {
-                        int $i$a$-require-AircraftArmamentRegistry$validate$6$1 = 0;
+                        int $i$a$_require_AircraftArmamentRegistry$validate$6$1 = 0;
                         String var165 = "Bombs cannot use powered missile flight";
                         throw new IllegalArgumentException(var165.toString());
                      }
@@ -957,7 +957,7 @@ public final class AircraftArmamentRegistry {
                      JsonElement var636 = var55.get("LifetimeTicks");
                      if (var636 != null) {
                         JsonElement it = var636;
-                        int $i$a$-let-AircraftArmamentRegistry$validate$6$2 = 0;
+                        int $i$a$_let_AircraftArmamentRegistry$validate$6$2 = 0;
                         if (!it.isJsonPrimitive() || !it.getAsJsonPrimitive().isNumber()) {
                            String var249 = "Failed requirement.";
                            throw new IllegalArgumentException(var249.toString());
@@ -985,7 +985,7 @@ public final class AircraftArmamentRegistry {
                         PhysicalRocketFlight.Configuration var640;
                         if (var639 != null) {
                            JsonElement itx = var639;
-                           int $i$a$-let-AircraftArmamentRegistry$validate$6$motor$1 = 0;
+                           int $i$a$_let_AircraftArmamentRegistry$validate$6$motor$1 = 0;
                            String[] var278 = new String[]{"AIR_TO_AIR", "AIR_TO_GROUND", "ANTI_RADIATION"};
                            Iterable var641 = SetsKt.setOf(var278);
                            JsonElement var717 = json.get("Category");
@@ -995,7 +995,7 @@ public final class AircraftArmamentRegistry {
                            }
 
                            if (var55.has("AccelerationPerTick")) {
-                              int $i$a$-require-AircraftArmamentRegistry$validate$6$motor$1$1 = 0;
+                              int $i$a$_require_AircraftArmamentRegistry$validate$6$motor$1$1 = 0;
                               String var350 = "Staged motors cannot use legacy constant acceleration.";
                               throw new IllegalArgumentException(var350.toString());
                            }
@@ -1055,14 +1055,14 @@ public final class AircraftArmamentRegistry {
                            }
 
                            if (!flight.has("MaxLoadFactorG")) {
-                              int $i$a$-require-AircraftArmamentRegistry$validate$6$3 = 0;
+                              int $i$a$_require_AircraftArmamentRegistry$validate$6$3 = 0;
                               String var234 = "Physical missiles require their body G limit.";
                               throw new IllegalArgumentException(var234.toString());
                            }
 
                            JsonElement var645 = flight.get("BodyTurnLimitScale");
                            if ((var645 != null ? var645.getAsDouble() : 1.0) != 1.0) {
-                              int $i$a$-require-AircraftArmamentRegistry$validate$6$4 = 0;
+                              int $i$a$_require_AircraftArmamentRegistry$validate$6$4 = 0;
                               String var232 = "Physical G limits cannot use an arcade turn scale.";
                               throw new IllegalArgumentException(var232.toString());
                            }
@@ -1076,7 +1076,7 @@ public final class AircraftArmamentRegistry {
                         JsonElement var646 = flight.get("ShapedVehicleBlast");
                         if (var646 != null) {
                            JsonElement itxx = var646;
-                           int $i$a$-let-AircraftArmamentRegistry$validate$6$5 = 0;
+                           int $i$a$_let_AircraftArmamentRegistry$validate$6$5 = 0;
                            HeavyWarheadBlastPolicy.Companion var647 = HeavyWarheadBlastPolicy.Companion;
                            JsonObject var719 = itxx.getAsJsonObject();
                            Intrinsics.checkNotNullExpressionValue(var719, "getAsJsonObject(...)");
@@ -1093,7 +1093,7 @@ public final class AircraftArmamentRegistry {
                            Object var650 = null;
                         } else {
                            double itxx = var649.getAsDouble();
-                           int $i$a$-let-AircraftArmamentRegistry$validate$6$6 = 0;
+                           int $i$a$_let_AircraftArmamentRegistry$validate$6$6 = 0;
                            if (Double.isInfinite(itxx) || Double.isNaN(itxx) || (0.1 <= itxx ? !(itxx <= 50.0) : true)) {
                               String var500 = "Failed requirement.";
                               throw new IllegalArgumentException(var500.toString());
@@ -1105,7 +1105,7 @@ public final class AircraftArmamentRegistry {
                            Object var652 = null;
                         } else {
                            double itxxx = var651.getAsDouble();
-                           int $i$a$-let-AircraftArmamentRegistry$validate$6$7 = 0;
+                           int $i$a$_let_AircraftArmamentRegistry$validate$6$7 = 0;
                            if (!flight.has("MaxLoadFactorG") || Double.isInfinite(itxxx) || Double.isNaN(itxxx) || (1.0 <= itxxx ? !(itxxx <= 3.0) : true)) {
                               String var501 = "Failed requirement.";
                               throw new IllegalArgumentException(var501.toString());
@@ -1128,7 +1128,7 @@ public final class AircraftArmamentRegistry {
                            JsonElement var655 = flight.get("Trajectory");
                            if (var655 != null) {
                               JsonElement itxxxx = var655;
-                              int $i$a$-let-AircraftArmamentRegistry$validate$6$8 = 0;
+                              int $i$a$_let_AircraftArmamentRegistry$validate$6$8 = 0;
                               if (!Intrinsics.areEqual(itxxxx.getAsString(), "BALLISTIC") || json.has("Guidance")) {
                                  String var469 = "Failed requirement.";
                                  throw new IllegalArgumentException(var469.toString());
@@ -1156,7 +1156,7 @@ public final class AircraftArmamentRegistry {
                   JsonElement var56 = json.get("MassKg");
                   if (var56 != null) {
                      label1997: {
-                        int $i$a$-let-AircraftArmamentRegistry$validate$7 = 0;
+                        int $i$a$_let_AircraftArmamentRegistry$validate$7 = 0;
                         double var134 = var56.getAsDouble();
                         if (!Double.isInfinite(var134) && !Double.isNaN(var134)) {
                            var134 = var56.getAsDouble();
@@ -1180,7 +1180,7 @@ public final class AircraftArmamentRegistry {
                   JsonElement var57 = json.get("SelectionMassKg");
                   if (var57 != null) {
                      label1989: {
-                        int $i$a$-let-AircraftArmamentRegistry$validate$8 = 0;
+                        int $i$a$_let_AircraftArmamentRegistry$validate$8 = 0;
                         if (var57.isJsonPrimitive() && var57.getAsJsonPrimitive().isNumber()) {
                            double var136 = var57.getAsDouble();
                            if (!Double.isInfinite(var136) && !Double.isNaN(var136)) {
@@ -1204,7 +1204,7 @@ public final class AircraftArmamentRegistry {
                      var10000 = var661 != null ? var661.getAsInt() : 1;
                      JsonElement var720 = json.get("FixedRackCount");
                      if (var10000 != (var720 != null ? var720.getAsInt() : 1)) {
-                        int $i$a$-require-AircraftArmamentRegistry$validate$8$1 = 0;
+                        int $i$a$_require_AircraftArmamentRegistry$validate$8$1 = 0;
                         String var212 = "SelectionMassKg describes one complete fixed option, not a selectable quantity.";
                         throw new IllegalArgumentException(var212.toString());
                      }
@@ -1215,7 +1215,7 @@ public final class AircraftArmamentRegistry {
                   this.requireTntEquivalent(json.get("TntEquivalentKg"));
                   JsonObject var58 = json.getAsJsonObject("Flight");
                   if (var58 != null) {
-                     int $i$a$-let-AircraftArmamentRegistry$validate$9 = 0;
+                     int $i$a$_let_AircraftArmamentRegistry$validate$9 = 0;
                      INSTANCE.requireTntEquivalent(var58.get("TntEquivalentKg"));
                   } else {
                      Object var664 = null;
@@ -1224,7 +1224,7 @@ public final class AircraftArmamentRegistry {
                   JsonObject var59 = json.getAsJsonObject("Bomb");
                   if (var59 != null) {
                      JsonObject bomb = var59;
-                     int $i$a$-let-AircraftArmamentRegistry$validate$10 = 0;
+                     int $i$a$_let_AircraftArmamentRegistry$validate$10 = 0;
                      JsonElement var666 = json.get("Category");
                      if (!Intrinsics.areEqual(var666 != null ? var666.getAsString() : null, "BOMB")) {
                         String var162 = "Failed requirement.";
@@ -1256,7 +1256,7 @@ public final class AircraftArmamentRegistry {
                      JsonElement var669 = var59.get("Retarder");
                      if (var669 != null) {
                         JsonElement raw = var669;
-                        int $i$a$-let-AircraftArmamentRegistry$validate$10$1 = 0;
+                        int $i$a$_let_AircraftArmamentRegistry$validate$10$1 = 0;
                         if (!raw.isJsonObject() || !Intrinsics.areEqual(var59.get("Mode").getAsString(), "DUMB")) {
                            String var284 = "Failed requirement.";
                            throw new IllegalArgumentException(var284.toString());
@@ -1269,7 +1269,7 @@ public final class AircraftArmamentRegistry {
 
                         JsonElement var670 = var59.get("DragMultiplier");
                         if (!Intrinsics.areEqual(var670 != null ? var670.getAsDouble() : null, 0.0)) {
-                           int $i$a$-require-AircraftArmamentRegistry$validate$10$1$1 = 0;
+                           int $i$a$_require_AircraftArmamentRegistry$validate$10$1$1 = 0;
                            String var282 = "SI retarder cannot stack legacy horizontal drag";
                            throw new IllegalArgumentException(var282.toString());
                         }
@@ -1302,7 +1302,7 @@ public final class AircraftArmamentRegistry {
                         JsonElement var673 = bomb.get(keyxx);
                         if (var673 != null) {
                            JsonElement itxx = var673;
-                           int $i$a$-let-AircraftArmamentRegistry$validate$10$2 = 0;
+                           int $i$a$_let_AircraftArmamentRegistry$validate$10$2 = 0;
                            double var410 = itxx.getAsDouble();
                            if (Double.isInfinite(var410) || Double.isNaN(var410) || !rangex.contains(itxx.getAsDouble())) {
                               String var444 = "Failed requirement.";
@@ -1316,7 +1316,7 @@ public final class AircraftArmamentRegistry {
                      JsonObject var675 = bomb.getAsJsonObject("Penetrator");
                      if (var675 != null) {
                         JsonObject penetrator = var675;
-                        int $i$a$-let-AircraftArmamentRegistry$validate$10$3 = 0;
+                        int $i$a$_let_AircraftArmamentRegistry$validate$10$3 = 0;
                         Set var676 = penetrator.entrySet();
                         Intrinsics.checkNotNullExpressionValue(var676, "entrySet(...)");
                         Iterable $this$map$iv = var676;
@@ -1326,7 +1326,7 @@ public final class AircraftArmamentRegistry {
 
                         for (Object item$iv$iv : $this$map$iv) {
                            Entry var482 = (Entry)item$iv$iv;
-                           int $i$a$-map-AircraftArmamentRegistry$validate$10$3$1 = 0;
+                           int $i$a$_map_AircraftArmamentRegistry$validate$10$3$1 = 0;
                            destination$iv$iv.add((String)var482.getKey());
                         }
 
@@ -1398,7 +1398,7 @@ public final class AircraftArmamentRegistry {
 
                         for (Object item$iv$iv : $this$map$iv) {
                            Entry var483 = (Entry)item$iv$iv;
-                           int $i$a$-map-AircraftArmamentRegistry$validate$10$keys$1 = 0;
+                           int $i$a$_map_AircraftArmamentRegistry$validate$10$keys$1 = 0;
                            destination$iv$iv.add((String)var483.getKey());
                         }
 
@@ -1421,7 +1421,7 @@ public final class AircraftArmamentRegistry {
 
                                     destination$iv$iv = (Collection)var337.next();
                                     String itxx = (String)destination$iv$iv;
-                                    int $i$a$-all-AircraftArmamentRegistry$validate$10$4 = 0;
+                                    int $i$a$_all_AircraftArmamentRegistry$validate$10$4 = 0;
                                     if (!required.contains(itxx) && !optional.contains(itxx)) {
                                        var683 = false;
                                        break;
@@ -1483,7 +1483,7 @@ public final class AircraftArmamentRegistry {
                            JsonElement var687 = cluster.get(keyxx);
                            if (var687 != null) {
                               JsonElement itxx = var687;
-                              int $i$a$-let-AircraftArmamentRegistry$validate$10$5 = 0;
+                              int $i$a$_let_AircraftArmamentRegistry$validate$10$5 = 0;
                               if (ResourceLocation.tryParse(itxx.getAsString()) == null) {
                                  String var484 = "Failed requirement.";
                                  throw new IllegalArgumentException(var484.toString());
@@ -1571,7 +1571,7 @@ public final class AircraftArmamentRegistry {
 
                   JsonElement var60 = json.get("Capacity");
                   if (var60 != null) {
-                     int $i$a$-let-AircraftArmamentRegistry$validate$11 = 0;
+                     int $i$a$_let_AircraftArmamentRegistry$validate$11 = 0;
                      int var142 = var60.getAsInt();
                      if (1 <= var142 ? var142 >= 10001 : true) {
                         String var186 = "Failed requirement.";
@@ -1583,7 +1583,7 @@ public final class AircraftArmamentRegistry {
 
                   JsonElement var61 = json.get("MaxPerPylon");
                   if (var61 != null) {
-                     int $i$a$-let-AircraftArmamentRegistry$validate$12 = 0;
+                     int $i$a$_let_AircraftArmamentRegistry$validate$12 = 0;
                      int var143 = var61.getAsBigDecimal().intValueExact();
                      if (1 <= var143 ? var143 >= 13 : true) {
                         String var187 = "Failed requirement.";
@@ -1595,7 +1595,7 @@ public final class AircraftArmamentRegistry {
 
                   JsonElement var62 = json.get("FixedRackCount");
                   if (var62 != null) {
-                     int $i$a$-let-AircraftArmamentRegistry$validate$13 = 0;
+                     int $i$a$_let_AircraftArmamentRegistry$validate$13 = 0;
                      int copies = var62.getAsBigDecimal().intValueExact();
                      JsonElement var692 = json.get("Category");
                      String category = var692 != null ? var692.getAsString() : null;
@@ -1629,7 +1629,7 @@ public final class AircraftArmamentRegistry {
 
                   JsonElement var63 = json.get("RackSpacing");
                   if (var63 != null) {
-                     int $i$a$-let-AircraftArmamentRegistry$validate$14 = 0;
+                     int $i$a$_let_AircraftArmamentRegistry$validate$14 = 0;
                      Vec3 var696 = INSTANCE.vector(var63);
                      if (var696 == null) {
                         String var146 = "Required value was null.";
@@ -1663,7 +1663,7 @@ public final class AircraftArmamentRegistry {
 
                   JsonElement var64 = json.get("RackColumns");
                   if (var64 != null) {
-                     int $i$a$-let-AircraftArmamentRegistry$validate$15 = 0;
+                     int $i$a$_let_AircraftArmamentRegistry$validate$15 = 0;
                      if (!json.has("FixedRackCount")) {
                         String var149 = "Failed requirement.";
                         throw new IllegalArgumentException(var149.toString());
@@ -1682,7 +1682,7 @@ public final class AircraftArmamentRegistry {
                   JsonElement var65 = json.get("RackMassKg");
                   if (var65 != null) {
                      label1736: {
-                        int $i$a$-let-AircraftArmamentRegistry$validate$16 = 0;
+                        int $i$a$_let_AircraftArmamentRegistry$validate$16 = 0;
                         if (json.has("FixedRackCount")) {
                            double var150 = var65.getAsDouble();
                            if (!Double.isInfinite(var150) && !Double.isNaN(var150)) {
@@ -1708,7 +1708,7 @@ public final class AircraftArmamentRegistry {
                   JsonElement var66 = json.get("Scale");
                   if (var66 != null) {
                      label1717: {
-                        int $i$a$-let-AircraftArmamentRegistry$validate$17 = 0;
+                        int $i$a$_let_AircraftArmamentRegistry$validate$17 = 0;
                         double var152 = var66.getAsDouble();
                         if (!Double.isInfinite(var152) && !Double.isNaN(var152)) {
                            var152 = var66.getAsDouble();
@@ -1732,7 +1732,7 @@ public final class AircraftArmamentRegistry {
                   JsonElement var67 = json.get("OneSided");
                   if (var67 != null) {
                      label1709: {
-                        int $i$a$-let-AircraftArmamentRegistry$validate$18 = 0;
+                        int $i$a$_let_AircraftArmamentRegistry$validate$18 = 0;
                         if (var67.isJsonPrimitive() && var67.getAsJsonPrimitive().isBoolean()) {
                            Iterable var704 = ONE_SIDED_ALLOWED;
                            JsonElement var724 = json.get("Category");
@@ -1746,7 +1746,7 @@ public final class AircraftArmamentRegistry {
                      }
 
                      if (!var705) {
-                        int $i$a$-require-AircraftArmamentRegistry$validate$18$1 = 0;
+                        int $i$a$_require_AircraftArmamentRegistry$validate$18$1 = 0;
                         String var155 = "OneSided is a boolean on a sensor, ECM or visual-only store";
                         throw new IllegalArgumentException(var155.toString());
                      }
@@ -1765,12 +1765,12 @@ public final class AircraftArmamentRegistry {
                   AircraftGunTurrets.INSTANCE.validateStore(json);
                   JsonElement var68 = json.get("ModelForward");
                   if (var68 != null) {
-                     int $i$a$-let-AircraftArmamentRegistry$validate$19 = 0;
+                     int $i$a$_let_AircraftArmamentRegistry$validate$19 = 0;
                      if (!json.has("Model")
                         || !var68.isJsonPrimitive()
                         || !var68.getAsJsonPrimitive().isString()
                         || !AircraftStoreModelForward.INSTANCE.getValues().contains(var68.getAsString())) {
-                        int $i$a$-require-AircraftArmamentRegistry$validate$19$1 = 0;
+                        int $i$a$_require_AircraftArmamentRegistry$validate$19$1 = 0;
                         String var157 = "ModelForward must be -Z or +Z for a modeled store";
                         throw new IllegalArgumentException(var157.toString());
                      }
@@ -1780,12 +1780,12 @@ public final class AircraftArmamentRegistry {
 
                   JsonElement var69 = json.get("LaunchOffset");
                   if (var69 != null) {
-                     int $i$a$-let-AircraftArmamentRegistry$validate$20 = 0;
+                     int $i$a$_let_AircraftArmamentRegistry$validate$20 = 0;
                      Vec3 var708 = INSTANCE.vector(var69);
                      boolean var709;
                      if (var708 != null) {
                         double length = var708.length();
-                        int $i$a$-let-AircraftArmamentRegistry$validate$20$1 = 0;
+                        int $i$a$_let_AircraftArmamentRegistry$validate$20$1 = 0;
                         var709 = length <= 8.0;
                      } else {
                         var709 = false;
@@ -1805,7 +1805,7 @@ public final class AircraftArmamentRegistry {
             validate$names(json, "SuspendedWeapons");
             JsonElement var41 = json.get("AllowUniversalStores");
             if (var41 != null) {
-               int $i$a$-let-AircraftArmamentRegistry$validate$21 = 0;
+               int $i$a$_let_AircraftArmamentRegistry$validate$21 = 0;
                if (!var41.isJsonPrimitive() || !var41.getAsJsonPrimitive().isBoolean()) {
                   String ids = "Failed requirement.";
                   throw new IllegalArgumentException(ids.toString());
@@ -1818,7 +1818,7 @@ public final class AircraftArmamentRegistry {
             JsonElement var42 = json.get("MaxPayloadKg");
             if (var42 != null) {
                label2626: {
-                  int $i$a$-let-AircraftArmamentRegistry$validate$22 = 0;
+                  int $i$a$_let_AircraftArmamentRegistry$validate$22 = 0;
                   double var116 = var42.getAsDouble();
                   if (!Double.isInfinite(var116) && !Double.isNaN(var116)) {
                      var116 = var42.getAsDouble();
@@ -1842,7 +1842,7 @@ public final class AircraftArmamentRegistry {
             JsonElement var43 = json.get("MaxPylonMassKg");
             if (var43 != null) {
                label2613: {
-                  int $i$a$-let-AircraftArmamentRegistry$validate$23 = 0;
+                  int $i$a$_let_AircraftArmamentRegistry$validate$23 = 0;
                   double var118 = var43.getAsDouble();
                   if (!Double.isInfinite(var118) && !Double.isNaN(var118)) {
                      var118 = var43.getAsDouble();
@@ -1865,7 +1865,7 @@ public final class AircraftArmamentRegistry {
 
             JsonElement var44 = json.get("MaxWeaponsPerPylon");
             if (var44 != null) {
-               int $i$a$-let-AircraftArmamentRegistry$validate$24 = 0;
+               int $i$a$_let_AircraftArmamentRegistry$validate$24 = 0;
                int var120 = var44.getAsBigDecimal().intValueExact();
                if (1 <= var120 ? var120 >= 13 : true) {
                   String singleIds = "Failed requirement.";
@@ -1909,7 +1909,7 @@ public final class AircraftArmamentRegistry {
 
                      Object element$iv = var121.next();
                      JsonElement itxx = (JsonElement)element$iv;
-                     int $i$a$-none-AircraftArmamentRegistry$validate$25 = 0;
+                     int $i$a$_none_AircraftArmamentRegistry$validate$25 = 0;
                      if (itxx.getAsJsonObject().has("Position")) {
                         var554 = false;
                         break;
@@ -1937,7 +1937,7 @@ public final class AircraftArmamentRegistry {
 
                         Object element$iv = var122.next();
                         JsonElement itxx = (JsonElement)element$iv;
-                        int $i$a$-all-AircraftArmamentRegistry$validate$26 = 0;
+                        int $i$a$_all_AircraftArmamentRegistry$validate$26 = 0;
                         if (!itxx.getAsJsonObject().has("Position")) {
                            var554 = false;
                            break;
@@ -1991,7 +1991,7 @@ public final class AircraftArmamentRegistry {
                         if (var265 == null) {
                            Object var559 = null;
                         } else {
-                           int $i$a$-let-AircraftArmamentRegistry$validate$27 = 0;
+                           int $i$a$_let_AircraftArmamentRegistry$validate$27 = 0;
                            if (!var265.isJsonPrimitive() || !var265.getAsJsonPrimitive().isBoolean() || !pair.has("Position")) {
                               String var384 = "Failed requirement.";
                               throw new IllegalArgumentException(var384.toString());
@@ -2018,7 +2018,7 @@ public final class AircraftArmamentRegistry {
                            Object var561 = null;
                         } else {
                            label2439: {
-                              int $i$a$-let-AircraftArmamentRegistry$validate$28 = 0;
+                              int $i$a$_let_AircraftArmamentRegistry$validate$28 = 0;
                               if (pair.has("Left") && var266.isJsonPrimitive() && var266.getAsJsonPrimitive().isString()) {
                                  String[] var385 = new String[]{"Left", "Right"};
                                  if (SetsKt.setOf(var385).contains(var266.getAsString())) {
@@ -2031,7 +2031,7 @@ public final class AircraftArmamentRegistry {
                            }
 
                            if (!var554) {
-                              int $i$a$-require-AircraftArmamentRegistry$validate$28$1 = 0;
+                              int $i$a$_require_AircraftArmamentRegistry$validate$28$1 = 0;
                               String var412 = "OneSidedPosition is Left or Right on a paired mount";
                               throw new IllegalArgumentException(var412.toString());
                            }
@@ -2042,7 +2042,7 @@ public final class AircraftArmamentRegistry {
                            Object var564 = null;
                         } else {
                            label2452: {
-                              int $i$a$-let-AircraftArmamentRegistry$validate$29 = 0;
+                              int $i$a$_let_AircraftArmamentRegistry$validate$29 = 0;
                               if (pair.has("Position")) {
                                  JsonElement var562 = pair.get("Internal");
                                  if ((var562 != null ? !var562.getAsBoolean() : true)
@@ -2058,7 +2058,7 @@ public final class AircraftArmamentRegistry {
                            }
 
                            if (!var554) {
-                              int $i$a$-require-AircraftArmamentRegistry$validate$29$1 = 0;
+                              int $i$a$_require_AircraftArmamentRegistry$validate$29$1 = 0;
                               String var387 = "Mirror names another external single mount";
                               throw new IllegalArgumentException(var387.toString());
                            }
@@ -2068,9 +2068,9 @@ public final class AircraftArmamentRegistry {
                         if (var268 == null) {
                            Object var565 = null;
                         } else {
-                           int $i$a$-let-AircraftArmamentRegistry$validate$30 = 0;
+                           int $i$a$_let_AircraftArmamentRegistry$validate$30 = 0;
                            if (!var268.isJsonPrimitive() || !var268.getAsJsonPrimitive().isBoolean()) {
-                              int $i$a$-require-AircraftArmamentRegistry$validate$30$1 = 0;
+                              int $i$a$_require_AircraftArmamentRegistry$validate$30$1 = 0;
                               String var389 = "RequiresRetractedGear must be true or false";
                               throw new IllegalArgumentException(var389.toString());
                            }
@@ -2080,7 +2080,7 @@ public final class AircraftArmamentRegistry {
                         if (var269 == null) {
                            Object var568 = null;
                         } else {
-                           int $i$a$-let-AircraftArmamentRegistry$validate$31 = 0;
+                           int $i$a$_let_AircraftArmamentRegistry$validate$31 = 0;
                            if (!var269.isJsonPrimitive() || !var269.getAsJsonPrimitive().isBoolean()) {
                               String var391 = "Failed requirement.";
                               throw new IllegalArgumentException(var391.toString());
@@ -2106,7 +2106,7 @@ public final class AircraftArmamentRegistry {
 
                         JsonElement var270 = pair.get("MaxWeaponsPerPylon");
                         if (var270 != null) {
-                           int $i$a$-let-AircraftArmamentRegistry$validate$32 = 0;
+                           int $i$a$_let_AircraftArmamentRegistry$validate$32 = 0;
                            int var392 = var270.getAsBigDecimal().intValueExact();
                            if (1 <= var392 ? var392 >= 13 : true) {
                               String var413 = "Failed requirement.";
@@ -2121,7 +2121,7 @@ public final class AircraftArmamentRegistry {
                            Object var571 = null;
                         } else {
                            label2488: {
-                              int $i$a$-let-AircraftArmamentRegistry$validate$33 = 0;
+                              int $i$a$_let_AircraftArmamentRegistry$validate$33 = 0;
                               double var393 = var271.getAsDouble();
                               if (!Double.isInfinite(var393) && !Double.isNaN(var393)) {
                                  var393 = var271.getAsDouble();
@@ -2164,7 +2164,7 @@ public final class AircraftArmamentRegistry {
 
                                     Object element$iv = var358.next();
                                     JsonElement itxx = (JsonElement)element$iv;
-                                    int $i$a$-all-AircraftArmamentRegistry$validate$34 = 0;
+                                    int $i$a$_all_AircraftArmamentRegistry$validate$34 = 0;
                                     if (itxx.getAsString().length() > 128 || ResourceLocation.tryParse(itxx.getAsString()) == null) {
                                        var554 = false;
                                        break;
@@ -2189,7 +2189,7 @@ public final class AircraftArmamentRegistry {
 
                         JsonElement var298 = pair.get("WeaponId");
                         if (var298 != null) {
-                           int $i$a$-let-AircraftArmamentRegistry$validate$35 = 0;
+                           int $i$a$_let_AircraftArmamentRegistry$validate$35 = 0;
                            int var415 = var298.getAsString().length();
                            if (1 <= var415 ? var415 >= 129 : true) {
                               String var429 = "Failed requirement.";
@@ -2201,7 +2201,7 @@ public final class AircraftArmamentRegistry {
 
                         JsonElement var299 = pair.get("WeaponChannel");
                         if (var299 != null) {
-                           int $i$a$-let-AircraftArmamentRegistry$validate$36 = 0;
+                           int $i$a$_let_AircraftArmamentRegistry$validate$36 = 0;
                            String var576 = var299.getAsString();
                            JsonElement var10001 = pair.get("WeaponId");
                            if (!Intrinsics.areEqual(var576, var10001 != null ? var10001.getAsString() : null)) {
@@ -2214,7 +2214,7 @@ public final class AircraftArmamentRegistry {
 
                         JsonObject var300 = pair.getAsJsonObject("NativeWeaponIds");
                         if (var300 != null) {
-                           int $i$a$-let-AircraftArmamentRegistry$validate$37 = 0;
+                           int $i$a$_let_AircraftArmamentRegistry$validate$37 = 0;
                            if (var300.size() > 256) {
                               String var418 = "Failed requirement.";
                               throw new IllegalArgumentException(var418.toString());
@@ -2237,7 +2237,7 @@ public final class AircraftArmamentRegistry {
 
                                  for (Object item$iv$iv : $this$map$iv) {
                                     JsonElement element$iv = (JsonElement)item$iv$iv;
-                                    int $i$a$-map-AircraftArmamentRegistry$validate$37$names$1 = 0;
+                                    int $i$a$_map_AircraftArmamentRegistry$validate$37$names$1 = 0;
                                     destination$iv$iv.add(element$iv.getAsString());
                                  }
 
@@ -2260,7 +2260,7 @@ public final class AircraftArmamentRegistry {
 
                                     Object element$iv = itxx.next();
                                     JsonElement itxxx = (JsonElement)element$iv;
-                                    int $i$a$-any-AircraftArmamentRegistry$validate$37$1 = 0;
+                                    int $i$a$_any_AircraftArmamentRegistry$validate$37$1 = 0;
                                     if (Intrinsics.areEqual(itxxx.getAsString(), storeId)) {
                                        var554 = true;
                                        break;
@@ -2311,7 +2311,7 @@ public final class AircraftArmamentRegistry {
 
                                           Object element$iv = var519.next();
                                           JsonElement itxx = (JsonElement)element$iv;
-                                          int $i$a$-any-AircraftArmamentRegistry$validate$37$2 = 0;
+                                          int $i$a$_any_AircraftArmamentRegistry$validate$37$2 = 0;
                                           if (Intrinsics.areEqual(itxx.getAsString(), name)) {
                                              var554 = true;
                                              break;
@@ -2339,7 +2339,7 @@ public final class AircraftArmamentRegistry {
                            Object var588 = null;
                         } else {
                            label2385: {
-                              int $i$a$-let-AircraftArmamentRegistry$validate$38 = 0;
+                              int $i$a$_let_AircraftArmamentRegistry$validate$38 = 0;
                               if (var238.size() <= 31) {
                                  Iterable $this$map$iv = (Iterable)var238;
                                  int $i$f$map = 0;
@@ -2348,7 +2348,7 @@ public final class AircraftArmamentRegistry {
 
                                  for (Object item$iv$iv : $this$map$iv) {
                                     JsonElement var488 = (JsonElement)item$iv$iv;
-                                    int $i$a$-map-AircraftArmamentRegistry$validate$38$1 = 0;
+                                    int $i$a$_map_AircraftArmamentRegistry$validate$38$1 = 0;
                                     destination$iv$iv.add(var488.getAsString());
                                  }
 
@@ -2381,7 +2381,7 @@ public final class AircraftArmamentRegistry {
 
                                  Object element$iv = var419.next();
                                  JsonElement itxx = (JsonElement)element$iv;
-                                 int $i$a$-all-AircraftArmamentRegistry$validate$38$2 = 0;
+                                 int $i$a$_all_AircraftArmamentRegistry$validate$38$2 = 0;
                                  if (!ids.contains(itxx.getAsString()) || Intrinsics.areEqual(itxx.getAsString(), mount.get("Id").getAsString())) {
                                     var554 = false;
                                     break;
@@ -2403,7 +2403,7 @@ public final class AircraftArmamentRegistry {
 
                      for (Object element$iv$iv : $this$filter$iv) {
                         JsonObject itxx = (JsonObject)element$iv$iv;
-                        int $i$a$-filter-AircraftArmamentRegistry$validate$singleIds$1 = 0;
+                        int $i$a$_filter_AircraftArmamentRegistry$validate$singleIds$1 = 0;
                         if (itxx.has("Position")) {
                            destination$iv$iv.add(element$iv$iv);
                         }
@@ -2416,7 +2416,7 @@ public final class AircraftArmamentRegistry {
 
                      for (Object item$iv$iv : $this$filter$iv) {
                         JsonObject var421 = (JsonObject)item$iv$iv;
-                        int $i$a$-map-AircraftArmamentRegistry$validate$singleIds$2 = 0;
+                        int $i$a$_map_AircraftArmamentRegistry$validate$singleIds$2 = 0;
                         String var37 = var421.get("Id").getAsString();
                         destination$iv$iv.add(var37);
                      }
@@ -2426,9 +2426,9 @@ public final class AircraftArmamentRegistry {
                      for (JsonObject mountx : this.mounts(json)) {
                         JsonElement var273 = mountx.get("Mirror");
                         if (var273 != null) {
-                           int $i$a$-let-AircraftArmamentRegistry$validate$39 = 0;
+                           int $i$a$_let_AircraftArmamentRegistry$validate$39 = 0;
                            if (!singleIds.contains(var273.getAsString())) {
-                              int $i$a$-require-AircraftArmamentRegistry$validate$39$1 = 0;
+                              int $i$a$_require_AircraftArmamentRegistry$validate$39$1 = 0;
                               String var406 = "Mirror names an unknown single mount";
                               throw new IllegalArgumentException(var406.toString());
                            }
@@ -2446,7 +2446,7 @@ public final class AircraftArmamentRegistry {
 
                      for (Object element$iv$ivx : $this$associate$iv) {
                         JsonObject mountxx = (JsonObject)element$iv$ivx;
-                        int $i$a$-associate-AircraftArmamentRegistry$validate$allowedByMount$1 = 0;
+                        int $i$a$_associate_AircraftArmamentRegistry$validate$allowedByMount$1 = 0;
                         String var590 = mountxx.get("Id").getAsString();
                         JsonArray var711 = mountxx.getAsJsonArray("AllowedStores");
                         if (var711 == null) {
@@ -2461,7 +2461,7 @@ public final class AircraftArmamentRegistry {
 
                         for (Object item$iv$iv : var489) {
                            JsonElement var539 = (JsonElement)item$iv$iv;
-                           int $i$a$-map-AircraftArmamentRegistry$validate$allowedByMount$1$1 = 0;
+                           int $i$a$_map_AircraftArmamentRegistry$validate$allowedByMount$1$1 = 0;
                            destination$iv$ivxx.add(var539.getAsString());
                         }
 
@@ -2502,7 +2502,7 @@ public final class AircraftArmamentRegistry {
 
                               for (Object item$iv$iv : var490) {
                                  JsonElement var540 = (JsonElement)item$iv$iv;
-                                 int $i$a$-map-AircraftArmamentRegistry$validate$40$conditions$1 = 0;
+                                 int $i$a$_map_AircraftArmamentRegistry$validate$40$conditions$1 = 0;
                                  destination$iv$ivxx.add(var540.getAsJsonObject());
                               }
 
@@ -2524,7 +2524,7 @@ public final class AircraftArmamentRegistry {
 
                                        Object element$iv = var528.next();
                                        JsonElement itxx = (JsonElement)element$iv;
-                                       int $i$a$-all-AircraftArmamentRegistry$validate$40$1 = 0;
+                                       int $i$a$_all_AircraftArmamentRegistry$validate$40$1 = 0;
                                        if (!((Set)MapsKt.getValue(allowedByMount, condition.get("Mount").getAsString())).contains(itxx.getAsString())) {
                                           var554 = false;
                                           break;
@@ -2533,7 +2533,7 @@ public final class AircraftArmamentRegistry {
                                  }
 
                                  if (!var554) {
-                                    int $i$a$-require-AircraftArmamentRegistry$validate$40$2 = 0;
+                                    int $i$a$_require_AircraftArmamentRegistry$validate$40$2 = 0;
                                     String var524 = "Loadout rule references a store not allowed at its station.";
                                     throw new IllegalArgumentException(var524.toString());
                                  }
@@ -2556,7 +2556,7 @@ public final class AircraftArmamentRegistry {
                         JsonElement var598 = var244.get("Range");
                         if (var598 != null) {
                            JsonElement itxx = var598;
-                           int $i$a$-let-AircraftArmamentRegistry$validate$41$1 = 0;
+                           int $i$a$_let_AircraftArmamentRegistry$validate$41$1 = 0;
                            double n = itxx.getAsDouble();
                            if (Double.isInfinite(n) || Double.isNaN(n) || n != Math.floor(n) || (16.0 <= n ? !(n <= 5000.0) : true)) {
                               String var492 = "Failed requirement.";
@@ -2575,7 +2575,7 @@ public final class AircraftArmamentRegistry {
                         Vec3 var601 = INSTANCE.vector(var245.get("Position"));
                         if (var601 != null) {
                            double itxx = var601.length();
-                           int $i$a$-let-AircraftArmamentRegistry$validate$42$1 = 0;
+                           int $i$a$_let_AircraftArmamentRegistry$validate$42$1 = 0;
                            var554 = itxx <= 128.0;
                         } else {
                            var554 = false;
@@ -2629,7 +2629,7 @@ public final class AircraftArmamentRegistry {
                         } else {
                            label2243: {
                               JsonElement itxx = var606;
-                              int $i$a$-let-AircraftArmamentRegistry$validate$42$2 = 0;
+                              int $i$a$_let_AircraftArmamentRegistry$validate$42$2 = 0;
                               double var369 = itxx.getAsDouble();
                               if (!Double.isInfinite(var369) && !Double.isNaN(var369)) {
                                  double var370 = itxx.getAsDouble();
@@ -2652,7 +2652,7 @@ public final class AircraftArmamentRegistry {
                         if (var609 != null) {
                            label2229: {
                               JsonElement itxx = var609;
-                              int $i$a$-let-AircraftArmamentRegistry$validate$42$3 = 0;
+                              int $i$a$_let_AircraftArmamentRegistry$validate$42$3 = 0;
                               double var371 = itxx.getAsDouble();
                               if (!Double.isInfinite(var371) && !Double.isNaN(var371)) {
                                  double var372 = itxx.getAsDouble();
@@ -2716,7 +2716,7 @@ public final class AircraftArmamentRegistry {
                label54: {
                   for (Object element$iv : $this$all$iv) {
                      JsonElement it = (JsonElement)element$iv;
-                     int $i$a$-all-AircraftArmamentRegistry$validate$names$1 = 0;
+                     int $i$a$_all_AircraftArmamentRegistry$validate$names$1 = 0;
                      int var9 = it.getAsString().length();
                      if (1 <= var9 ? var9 >= 129 : true) {
                         var11 = false;
@@ -2808,12 +2808,12 @@ public final class AircraftArmamentRegistry {
 
                   for (Object element$iv$iv$iv : $this$associateByTo$iv$iv$iv) {
                      Entry list$iv$iv = (Entry)element$iv$iv$iv;
-                     int $i$a$-mapKeys-AircraftArmamentRegistry$Listener$apply$1 = 0;
+                     int $i$a$_mapKeys_AircraftArmamentRegistry$Listener$apply$1 = 0;
                      String var72 = ((ResourceLocation)list$iv$iv.getKey()).toString();
                      Intrinsics.checkNotNullExpressionValue(var72, "toString(...)");
                      Entry $this$map$iv = (Entry)element$iv$iv$iv;
                      String $i$f$map = var72;
-                     int $i$a$-associateByTo-MapsKt__MapsKt$mapKeysTo$1$iv$iv = 0;
+                     int $i$a$_associateByTo_MapsKt__MapsKt$mapKeysTo$1$iv$iv = 0;
                      list$iv$iv = (Entry)$this$map$iv.getValue();
                      destination$iv$iv.put($i$f$map, list$iv$iv);
                   }
@@ -2827,7 +2827,7 @@ public final class AircraftArmamentRegistry {
                         AircraftStoreAttachment.RackAdapter adapter = (AircraftStoreAttachment.RackAdapter)var43.getValue();
                         Object var73 = AircraftArmamentRegistry.INSTANCE.getStores().get(new ResourceLocation(storeId));
                         if (var73 == null) {
-                           int $i$a$-requireNotNull-AircraftArmamentRegistry$Listener$apply$store$1 = 0;
+                           int $i$a$_requireNotNull_AircraftArmamentRegistry$Listener$apply$store$1 = 0;
                            String var61 = "Rack adapter store is missing: " + storeId;
                            throw new IllegalArgumentException(var61.toString());
                         }
@@ -2836,7 +2836,7 @@ public final class AircraftArmamentRegistry {
                         int var74 = adapter.getStations().size();
                         JsonElement var10001 = store.get("FixedRackCount");
                         if (var74 != (var10001 != null ? var10001.getAsInt() : 1)) {
-                           int $i$a$-require-AircraftArmamentRegistry$Listener$apply$3 = 0;
+                           int $i$a$_require_AircraftArmamentRegistry$Listener$apply$3 = 0;
                            String var59 = "Rack adapter station count does not match " + storeId + ".";
                            throw new IllegalArgumentException(var59.toString());
                         }
@@ -2851,7 +2851,7 @@ public final class AircraftArmamentRegistry {
 
                   for (Object element$iv$iv : $this$flatMap$iv) {
                      JsonObject mount = (JsonObject)element$iv$iv;
-                     int $i$a$-flatMap-AircraftArmamentRegistry$Listener$apply$used$1 = 0;
+                     int $i$a$_flatMap_AircraftArmamentRegistry$Listener$apply$used$1 = 0;
                      JsonArray var75 = mount.getAsJsonArray("AllowedStores");
                      List var76;
                      if (var75 == null) {
@@ -2864,7 +2864,7 @@ public final class AircraftArmamentRegistry {
 
                         for (Object item$iv$iv : $this$map$iv) {
                            JsonElement it = (JsonElement)item$iv$iv;
-                           int $i$a$-map-AircraftArmamentRegistry$Listener$apply$used$1$1 = 0;
+                           int $i$a$_map_AircraftArmamentRegistry$Listener$apply$used$1$1 = 0;
                            destination$iv$ivx.add(it.getAsString());
                         }
 
@@ -2884,7 +2884,7 @@ public final class AircraftArmamentRegistry {
                   for (Object var52 : $this$flatMap$iv) {
                      label86: {
                         String var55 = (String)var52;
-                        int $i$a$-sumOfInt-AircraftArmamentRegistry$Listener$apply$4 = 0;
+                        int $i$a$_sumOfInt_AircraftArmamentRegistry$Listener$apply$4 = 0;
                         JsonObject var78 = AircraftArmamentRegistry.INSTANCE.getStores().get(ResourceLocation.tryParse(var55));
                         if (var78 != null) {
                            String var79 = var78.toString();
@@ -2902,7 +2902,7 @@ public final class AircraftArmamentRegistry {
                   }
 
                   if (var70 + var45 > 524288) {
-                     int $i$a$-require-AircraftArmamentRegistry$Listener$apply$5 = 0;
+                     int $i$a$_require_AircraftArmamentRegistry$Listener$apply$5 = 0;
                      String var47 = "Aircraft catalogue exceeds snapshot budget";
                      throw new IllegalArgumentException(var47.toString());
                   }
@@ -2931,7 +2931,7 @@ public final class AircraftArmamentRegistry {
          if (var10000 != null) {
             ResourceLocation var1 = var10000;
             Map var2 = AircraftArmamentRegistry.INSTANCE.getStores();
-            int $i$a$-let-AircraftArmamentRegistry$Listener$apply$2$1 = 0;
+            int $i$a$_let_AircraftArmamentRegistry$Listener$apply$2$1 = 0;
             var5 = (JsonObject)var2.get(var1);
          } else {
             var5 = null;

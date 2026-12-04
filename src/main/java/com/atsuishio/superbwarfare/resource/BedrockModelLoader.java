@@ -141,7 +141,7 @@ public final class BedrockModelLoader {
             Object var7;
             try {
                InputStreamReader reader = var3;
-               int $i$a$-use-BedrockModelLoader$COMMON_LOADER$1$load$1 = 0;
+               int $i$a$_use_BedrockModelLoader$COMMON_LOADER$1$load$1 = 0;
                var7 = GsonUtil.CLIENT_GSON.fromJson(reader, clazz);
             } catch (Throwable var11) {
                e = var11;
@@ -404,13 +404,13 @@ public final class BedrockModelLoader {
    public final void onRegisterBedrockModels(@NotNull RegisterBedrockModelEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       RegisterBedrockModelEvent $this$onRegisterBedrockModels_u24lambda_u243 = event;
-      int $i$a$-with-BedrockModelLoader$onRegisterBedrockModels$1 = 0;
+      int $i$a$_with_BedrockModelLoader$onRegisterBedrockModels$1 = 0;
       Iterable $this$forEach$iv = COMMON_MODELS;
       int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          ResourceLocation it = (ResourceLocation)element$iv;
-         int $i$a$-forEach-BedrockModelLoader$onRegisterBedrockModels$1$1 = 0;
+         int $i$a$_forEach_BedrockModelLoader$onRegisterBedrockModels$1$1 = 0;
          $this$onRegisterBedrockModels_u24lambda_u243.register(it, COMMON_LOADER);
       }
 
@@ -418,7 +418,7 @@ public final class BedrockModelLoader {
       $i$f$forEach = 0;
 
       for (Entry element$iv : $this$forEach$ivx.entrySet()) {
-         int $i$a$-forEach-BedrockModelLoader$onRegisterBedrockModels$1$2 = 0;
+         int $i$a$_forEach_BedrockModelLoader$onRegisterBedrockModels$1$2 = 0;
          $this$onRegisterBedrockModels_u24lambda_u243.register((ResourceLocation)element$iv.getKey(), COMMON_LOADER);
       }
 
@@ -427,7 +427,7 @@ public final class BedrockModelLoader {
 
       for (Object element$iv : $this$forEach$iv) {
          ResourceLocation it = (ResourceLocation)element$iv;
-         int $i$a$-forEach-BedrockModelLoader$onRegisterBedrockModels$1$3 = 0;
+         int $i$a$_forEach_BedrockModelLoader$onRegisterBedrockModels$1$3 = 0;
          $this$onRegisterBedrockModels_u24lambda_u243.register(it, COMMON_LOADER, BedrockArmorModel::new);
       }
    }
@@ -436,12 +436,12 @@ public final class BedrockModelLoader {
    public final void onRegisterBedrockAnimations(@NotNull RegisterBedrockAnimationEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       RegisterBedrockAnimationEvent $this$onRegisterBedrockAnimations_u24lambda_u245 = event;
-      int $i$a$-with-BedrockModelLoader$onRegisterBedrockAnimations$1 = 0;
+      int $i$a$_with_BedrockModelLoader$onRegisterBedrockAnimations$1 = 0;
       Map $this$forEach$iv = COMMON_MODELS_AND_ANIMATIONS;
       int $i$f$forEach = 0;
 
       for (Entry element$iv : $this$forEach$iv.entrySet()) {
-         int $i$a$-forEach-BedrockModelLoader$onRegisterBedrockAnimations$1$1 = 0;
+         int $i$a$_forEach_BedrockModelLoader$onRegisterBedrockAnimations$1$1 = 0;
          $this$onRegisterBedrockAnimations_u24lambda_u245.register(
             (ResourceLocation)element$iv.getValue(), (ResourceLocation)element$iv.getKey(), COMMON_LOADER
          );
@@ -481,7 +481,7 @@ public final class BedrockModelLoader {
 
       for (Object element$iv : $this$forEach$iv) {
          ResourceLocation path = (ResourceLocation)element$iv;
-         int $i$a$-forEach-BedrockModelLoader$onModelLoaded$1$1 = 0;
+         int $i$a$_forEach_BedrockModelLoader$onModelLoaded$1$1 = 0;
          Object var7 = it.get(path);
          BedrockArmorModel var10000 = var7 instanceof BedrockArmorModel ? (BedrockArmorModel)var7 : null;
          if ((var7 instanceof BedrockArmorModel ? (BedrockArmorModel)var7 : null) != null) {

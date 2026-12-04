@@ -276,7 +276,7 @@ public final class AircraftMountSweep {
 
                for (Object item$iv$iv : $this$map$iv) {
                   JsonElement entry = (JsonElement)item$iv$iv;
-                  int $i$a$-map-AircraftMountSweep$Companion$decode$1 = 0;
+                  int $i$a$_map_AircraftMountSweep$Companion$decode$1 = 0;
                   JsonObject frame = entry.getAsJsonObject();
                   Vec3 var65 = AircraftArmamentRegistry.INSTANCE.vector(frame.get("Pivot"));
                   if (var65 == null) {
@@ -336,7 +336,7 @@ public final class AircraftMountSweep {
 
                   for (Object item$iv$ivx : $this$map$ivx) {
                      JsonElement b = (JsonElement)item$iv$ivx;
-                     int $i$a$-map-AircraftMountSweep$Companion$decode$1$points$1 = 0;
+                     int $i$a$_map_AircraftMountSweep$Companion$decode$1$points$1 = 0;
                      JsonArray point = b.getAsJsonArray();
                      if (point.size() != 2) {
                         String var35 = "Failed requirement.";
@@ -381,7 +381,7 @@ public final class AircraftMountSweep {
 
                         destination$iv$ivx = (Collection)$this$mapTo$iv$iv.next();
                         Pair var60 = (Pair)destination$iv$ivx;
-                        int $i$a$-all-AircraftMountSweep$Companion$decode$1$1 = 0;
+                        int $i$a$_all_AircraftMountSweep$Companion$decode$1$1 = 0;
                         Pair a = (Pair)var60.component1();
                         Pair bx = (Pair)var60.component2();
                         if (!(((Number)bx.getFirst()).doubleValue() > ((Number)a.getFirst()).doubleValue())

@@ -51,7 +51,7 @@ public final class AircraftEcmPods {
          JsonElement var10000 = store.get("Category");
          if (var10000 != null) {
             JsonElement var5 = var10000;
-            int $i$a$-takeIf-AircraftEcmPods$validateStore$category$1 = 0;
+            int $i$a$_takeIf_AircraftEcmPods$validateStore$category$1 = 0;
             JsonElement var26 = var5.isJsonPrimitive() && var5.getAsJsonPrimitive().isString() ? var5 : null;
             if (var26 != null) {
                var27 = var26.getAsString();
@@ -69,9 +69,9 @@ public final class AircraftEcmPods {
          JsonElement var28 = store.get(key);
          if (var28 != null) {
             JsonElement raw = var28;
-            int $i$a$-let-AircraftEcmPods$validateStore$1 = 0;
+            int $i$a$_let_AircraftEcmPods$validateStore$1 = 0;
             if (!CollectionsKt.contains(EXTRA_CM_CATEGORIES, category)) {
-               int $i$a$-require-AircraftEcmPods$validateStore$1$1 = 0;
+               int $i$a$_require_AircraftEcmPods$validateStore$1$1 = 0;
                String var25 = key + " is only supported on ECM_POD and AIR_TO_AIR stores.";
                throw new IllegalArgumentException(var25.toString());
             }
@@ -89,7 +89,7 @@ public final class AircraftEcmPods {
             }
 
             if (!var29) {
-               int $i$a$-require-AircraftEcmPods$validateStore$1$2 = 0;
+               int $i$a$_require_AircraftEcmPods$validateStore$1$2 = 0;
                String var23 = key + " must be an integer in 0..2000";
                throw new IllegalArgumentException(var23.toString());
             }
@@ -98,7 +98,7 @@ public final class AircraftEcmPods {
 
       if (Intrinsics.areEqual(category, "ECM_POD")) {
          if (!store.has("Model") || !store.has("Texture")) {
-            int $i$a$-require-AircraftEcmPods$validateStore$2 = 0;
+            int $i$a$_require_AircraftEcmPods$validateStore$2 = 0;
             String var18 = "An ECM pod needs its physical model.";
             throw new IllegalArgumentException(var18.toString());
          } else {
@@ -131,7 +131,7 @@ public final class AircraftEcmPods {
 
                   Object element$iv = var19.next();
                   String p0 = (String)element$iv;
-                  int $i$a$-none-AircraftEcmPods$validateStore$3 = 0;
+                  int $i$a$_none_AircraftEcmPods$validateStore$3 = 0;
                   if (store.has(p0)) {
                      var30 = false;
                      break;
@@ -140,7 +140,7 @@ public final class AircraftEcmPods {
             }
 
             if (!var30) {
-               int $i$a$-require-AircraftEcmPods$validateStore$4 = 0;
+               int $i$a$_require_AircraftEcmPods$validateStore$4 = 0;
                String var16 = "An ECM pod cannot supply a sensor, fuel or firing payload.";
                throw new IllegalArgumentException(var16.toString());
             }
@@ -166,7 +166,7 @@ public final class AircraftEcmPods {
       AircraftEcmPods $this$extraCartridges_u24lambda_u246;
       try {
          $this$extraCartridges_u24lambda_u246 = sharedPylons;
-         int $i$a$-runCatching-AircraftEcmPods$extraCartridges$shared$1 = 0;
+         int $i$a$_runCatching_AircraftEcmPods$extraCartridges$shared$1 = 0;
          $this$extraCartridges_u24lambda_u246 = (AircraftEcmPods)Result.constructor-impl(AircraftStoreAttachment.INSTANCE.sharedAdapters(definition));
       } catch (Throwable var32) {
          $this$extraCartridges_u24lambda_u246 = (AircraftEcmPods)Result.constructor-impl(ResultKt.createFailure(var32));
@@ -179,7 +179,7 @@ public final class AircraftEcmPods {
       AircraftEcmPods $this$extraCartridges_u24lambda_u247;
       try {
          $this$extraCartridges_u24lambda_u247 = $this$extraCartridges_u24lambda_u246;
-         int $i$a$-runCatching-AircraftEcmPods$extraCartridges$sharedPylons$1 = 0;
+         int $i$a$_runCatching_AircraftEcmPods$extraCartridges$sharedPylons$1 = 0;
          $this$extraCartridges_u24lambda_u247 = (AircraftEcmPods)Result.constructor-impl(AircraftStoreAttachment.INSTANCE.sharedPylonAdapters(definition));
       } catch (Throwable var31) {
          $this$extraCartridges_u24lambda_u247 = (AircraftEcmPods)Result.constructor-impl(ResultKt.createFailure(var31));
@@ -213,7 +213,7 @@ public final class AircraftEcmPods {
 
                      Object element$iv = perPosChaff.next();
                      JsonElement it = (JsonElement)element$iv;
-                     int $i$a$-none-AircraftEcmPods$extraCartridges$1 = 0;
+                     int $i$a$_none_AircraftEcmPods$extraCartridges$1 = 0;
                      if (Intrinsics.areEqual(it.getAsString(), id)) {
                         var67 = false;
                         break;
@@ -235,7 +235,7 @@ public final class AircraftEcmPods {
                      JsonElement var70 = fitted.get("Category");
                      if (var70 != null) {
                         JsonElement var48 = var70;
-                        int $i$a$-takeIf-AircraftEcmPods$extraCartridges$category$1 = 0;
+                        int $i$a$_takeIf_AircraftEcmPods$extraCartridges$category$1 = 0;
                         JsonElement var71 = var48.isJsonPrimitive() && var48.getAsJsonPrimitive().isString() ? var48 : null;
                         if (var71 != null) {
                            var10000 = var71.getAsString();
@@ -255,7 +255,7 @@ public final class AircraftEcmPods {
                         JsonElement var76 = fitted.get("ExtraFlares");
                         if (var76 != null) {
                            JsonElement var53 = var76;
-                           int $i$a$-takeIf-AircraftEcmPods$extraCartridges$2 = 0;
+                           int $i$a$_takeIf_AircraftEcmPods$extraCartridges$2 = 0;
                            boolean var28 = var53.isJsonPrimitive() && var53.getAsJsonPrimitive().isNumber();
                            var73 = perPosFlares;
                            JsonElement var77 = var28 ? var53 : null;
@@ -274,7 +274,7 @@ public final class AircraftEcmPods {
                         JsonElement var79 = fitted.get("ExtraChaff");
                         if (var79 != null) {
                            JsonElement var54 = var79;
-                           int $i$a$-takeIf-AircraftEcmPods$extraCartridges$3 = 0;
+                           int $i$a$_takeIf_AircraftEcmPods$extraCartridges$3 = 0;
                            boolean var65 = var54.isJsonPrimitive() && var54.getAsJsonPrimitive().isNumber();
                            var74 = perPosChaff;
                            JsonElement var80 = var65 ? var54 : null;
@@ -295,7 +295,7 @@ public final class AircraftEcmPods {
                   AircraftEcmPods $this$extraCartridges_u24lambda_u2412;
                   try {
                      $this$extraCartridges_u24lambda_u2412 = var50;
-                     int $i$a$-runCatching-AircraftEcmPods$extraCartridges$pylon$1 = 0;
+                     int $i$a$_runCatching_AircraftEcmPods$extraCartridges$pylon$1 = 0;
                      $this$extraCartridges_u24lambda_u2412 = (AircraftEcmPods)Result.constructor-impl(
                         AircraftStoreAttachment.INSTANCE.pylonAdapter(mount, sharedPylonsx, shared)
                      );
@@ -316,7 +316,7 @@ public final class AircraftEcmPods {
                   AircraftEcmPods $this$extraCartridges_u24lambda_u2413;
                   try {
                      $this$extraCartridges_u24lambda_u2413 = $this$extraCartridges_u24lambda_u2412;
-                     int $i$a$-runCatching-AircraftEcmPods$extraCartridges$adapter$1 = 0;
+                     int $i$a$_runCatching_AircraftEcmPods$extraCartridges$adapter$1 = 0;
                      $this$extraCartridges_u24lambda_u2413 = (AircraftEcmPods)Result.constructor-impl(
                         AircraftStoreAttachment.INSTANCE.adapter(mount, fitted, id, shared)
                      );
@@ -344,7 +344,7 @@ public final class AircraftEcmPods {
 
                         for (Object element$iv : $this$count$iv) {
                            int it = ((Number)element$iv).intValue();
-                           int $i$a$-count-AircraftEcmPods$extraCartridges$intact$1 = 0;
+                           int $i$a$_count_AircraftEcmPods$extraCartridges$intact$1 = 0;
                            if (!(Boolean)detached.invoke($this$extraCartridges_u24lambda_u2412.get(it))) {
                               if (++count$iv < 0) {
                                  CollectionsKt.throwCountOverflow();
@@ -404,7 +404,7 @@ public final class AircraftEcmPods {
 
                      Object element$iv = $i$f$count.next();
                      JsonElement it = (JsonElement)element$iv;
-                     int $i$a$-none-AircraftEcmPods$count$1 = 0;
+                     int $i$a$_none_AircraftEcmPods$count$1 = 0;
                      if (Intrinsics.areEqual(it.getAsString(), id)) {
                         var27 = false;
                         break;
@@ -431,7 +431,7 @@ public final class AircraftEcmPods {
 
                      for (Object element$iv : var21) {
                         int it = ((Number)element$iv).intValue();
-                        int $i$a$-count-AircraftEcmPods$count$2 = 0;
+                        int $i$a$_count_AircraftEcmPods$count$2 = 0;
                         if (!(Boolean)detached.invoke(positions.get(it))) {
                            if (++count$iv < 0) {
                               CollectionsKt.throwCountOverflow();

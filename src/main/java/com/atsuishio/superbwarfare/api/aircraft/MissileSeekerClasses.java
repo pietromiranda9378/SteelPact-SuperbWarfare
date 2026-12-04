@@ -72,7 +72,7 @@ public final class MissileSeekerClasses {
       MissileSeekerClasses $this$resolve_u24lambda_u240;
       try {
          $this$resolve_u24lambda_u240 = var2;
-         int $i$a$-runCatching-MissileSeekerClasses$resolve$1 = 0;
+         int $i$a$_runCatching_MissileSeekerClasses$resolve$1 = 0;
          $this$resolve_u24lambda_u240 = (MissileSeekerClasses)Result.constructor-impl(table.resolve(store));
       } catch (Throwable var5) {
          $this$resolve_u24lambda_u240 = (MissileSeekerClasses)Result.constructor-impl(ResultKt.createFailure(var5));
@@ -97,7 +97,7 @@ public final class MissileSeekerClasses {
                MissileMotorTable.Seeker var12 = motor.getSeeker();
                if (var12 != null) {
                   MissileMotorTable.Seeker var9 = var12;
-                  int $i$a$-takeIf-MissileSeekerClasses$writeTo$seeker$1 = 0;
+                  int $i$a$_takeIf_MissileSeekerClasses$writeTo$seeker$1 = 0;
                   var13 = Intrinsics.areEqual(var9.getKind(), "IR") == c.getInfrared() ? var9 : null;
                   break label44;
                }
@@ -183,7 +183,7 @@ public final class MissileSeekerClasses {
       } else {
          JsonElement element = var10000;
          if (!element.isJsonPrimitive() || !element.getAsJsonPrimitive().isNumber()) {
-            int $i$a$-require-MissileSeekerClasses$number$1 = 0;
+            int $i$a$_require_MissileSeekerClasses$number$1 = 0;
             String var7 = key + " must be a number";
             throw new IllegalArgumentException(var7.toString());
          } else {
@@ -199,7 +199,7 @@ public final class MissileSeekerClasses {
       } else {
          JsonElement element = var10000;
          if (!element.isJsonPrimitive() || !element.getAsJsonPrimitive().isBoolean()) {
-            int $i$a$-require-MissileSeekerClasses$flag$1 = 0;
+            int $i$a$_require_MissileSeekerClasses$flag$1 = 0;
             String var6 = key + " must be a boolean";
             throw new IllegalArgumentException(var6.toString());
          } else {
@@ -215,7 +215,7 @@ public final class MissileSeekerClasses {
       } else {
          JsonElement element = var10000;
          if (!element.isJsonPrimitive() || !element.getAsJsonPrimitive().isString()) {
-            int $i$a$-require-MissileSeekerClasses$text$1 = 0;
+            int $i$a$_require_MissileSeekerClasses$text$1 = 0;
             String var6 = key + " must be a string";
             throw new IllegalArgumentException(var6.toString());
          } else {
@@ -270,7 +270,7 @@ public final class MissileSeekerClasses {
          double var11 = var10003;
          double var9 = var10002;
          String var7 = var10000;
-         int $i$a$-let-MissileSeekerClasses$parseClass$1 = 0;
+         int $i$a$_let_MissileSeekerClasses$parseClass$1 = 0;
          double var26 = INSTANCE.number(json, "FovDegrees", 0.0);
          var10000 = var7;
          var10001 = infrared;
@@ -353,7 +353,7 @@ public final class MissileSeekerClasses {
       for (JsonObject file : files) {
          JsonElement var10000 = file.get("Schema");
          if (var10000 != null ? var10000.getAsInt() != 1 : true) {
-            int $i$a$-require-MissileSeekerClasses$parse$2 = 0;
+            int $i$a$_require_MissileSeekerClasses$parse$2 = 0;
             String var26 = "Schema must be 1";
             throw new IllegalArgumentException(var26.toString());
          }
@@ -367,7 +367,7 @@ public final class MissileSeekerClasses {
 
                for (Object element$iv : $this$forEach$iv) {
                   Entry var12 = (Entry)element$iv;
-                  int $i$a$-forEach-MissileSeekerClasses$parse$3 = 0;
+                  int $i$a$_forEach_MissileSeekerClasses$parse$3 = 0;
                   Intrinsics.checkNotNull(var12);
                   String id = (String)var12.getKey();
                   JsonElement value = (JsonElement)var12.getValue();
@@ -399,7 +399,7 @@ public final class MissileSeekerClasses {
 
                for (Object element$iv : $this$forEach$iv) {
                   Entry var31 = (Entry)element$iv;
-                  int $i$a$-forEach-MissileSeekerClasses$parse$4 = 0;
+                  int $i$a$_forEach_MissileSeekerClasses$parse$4 = 0;
                   Intrinsics.checkNotNull(var31);
                   String id = (String)var31.getKey();
                   JsonElement value = (JsonElement)var31.getValue();
@@ -413,7 +413,7 @@ public final class MissileSeekerClasses {
                      if (value.isJsonPrimitive()) {
                         Object var47 = classes.get(value.getAsString());
                         if (var47 == null) {
-                           int $i$a$-requireNotNull-MissileSeekerClasses$parse$4$1 = 0;
+                           int $i$a$_requireNotNull_MissileSeekerClasses$parse$4$1 = 0;
                            String var37 = "Unknown seeker class " + value.getAsString();
                            throw new IllegalArgumentException(var37.toString());
                         }
@@ -425,7 +425,7 @@ public final class MissileSeekerClasses {
                         JsonElement var49 = o.get("Class");
                         MissileSeekerClasses var50 = (MissileSeekerClasses)var20.get(var49 != null ? var49.getAsString() : null);
                         if (var50 == null) {
-                           int $i$a$-requireNotNull-MissileSeekerClasses$parse$4$base$1 = 0;
+                           int $i$a$_requireNotNull_MissileSeekerClasses$parse$4$base$1 = 0;
                            String var40 = "Unknown seeker class " + o.get("Class");
                            throw new IllegalArgumentException(var40.toString());
                         }
@@ -501,8 +501,8 @@ public final class MissileSeekerClasses {
          int $i$f$forEach = 0;
 
          for (Entry element$iv$iv$iv : input.entrySet()) {
-            int $i$a$-forEach-MapsKt___MapsKt$mapNotNullTo$1$iv$iv = 0;
-            int $i$a$-mapNotNull-MissileSeekerClasses$Listener$apply$files$1 = 0;
+            int $i$a$_forEach_MapsKt___MapsKt$mapNotNullTo$1$iv$iv = 0;
+            int $i$a$_mapNotNull_MissileSeekerClasses$Listener$apply$files$1 = 0;
             ResourceLocation id = (ResourceLocation)element$iv$iv$iv.getKey();
             JsonElement value = (JsonElement)element$iv$iv$iv.getValue();
             MissileSeekerClasses.Listener var20 = this;
@@ -510,14 +510,14 @@ public final class MissileSeekerClasses {
             MissileSeekerClasses.Listener $this$apply_u24lambda_u242_u24lambda_u240;
             try {
                $this$apply_u24lambda_u242_u24lambda_u240 = var20;
-               int $i$a$-runCatching-MissileSeekerClasses$Listener$apply$files$1$1 = 0;
+               int $i$a$_runCatching_MissileSeekerClasses$Listener$apply$files$1$1 = 0;
                $this$apply_u24lambda_u242_u24lambda_u240 = (MissileSeekerClasses.Listener)Result.constructor-impl(value.getAsJsonObject());
             } catch (Throwable var27) {
                $this$apply_u24lambda_u242_u24lambda_u240 = (MissileSeekerClasses.Listener)Result.constructor-impl(ResultKt.createFailure(var27));
             }
 
             if (Result.exceptionOrNull-impl($this$apply_u24lambda_u242_u24lambda_u240) != null) {
-               int $i$a$-onFailure-MissileSeekerClasses$Listener$apply$files$1$2 = 0;
+               int $i$a$_onFailure_MissileSeekerClasses$Listener$apply$files$1$2 = 0;
                Mod.LOGGER.error("Invalid countermeasure tolerance file {}", id);
             }
 
@@ -526,7 +526,7 @@ public final class MissileSeekerClasses {
             );
             if (var10000 != null) {
                Object it$iv$iv = var10000;
-               int $i$a$-let-MapsKt___MapsKt$mapNotNullTo$1$1$iv$iv = 0;
+               int $i$a$_let_MapsKt___MapsKt$mapNotNullTo$1$1$iv$iv = 0;
                destination$iv$iv.add(it$iv$iv);
             }
          }
@@ -536,7 +536,7 @@ public final class MissileSeekerClasses {
 
          try {
             MissileSeekerClasses.Listener $this$apply_u24lambda_u244 = $this$mapNotNull$iv;
-            int $i$a$-runCatching-MissileSeekerClasses$Listener$apply$1 = 0;
+            int $i$a$_runCatching_MissileSeekerClasses$Listener$apply$1 = 0;
             var29 = Result.constructor-impl(MissileSeekerClasses.INSTANCE.parse$superbwarfare(files, MissileSeekerClasses.Listener::apply$lambda$4$lambda$3));
          } catch (Throwable var26) {
             var29 = Result.constructor-impl(ResultKt.createFailure(var26));
@@ -545,7 +545,7 @@ public final class MissileSeekerClasses {
          Throwable var35 = Result.exceptionOrNull-impl(var29);
          if (var35 != null) {
             Throwable var31 = var35;
-            int $i$a$-onFailure-MissileSeekerClasses$Listener$apply$2 = 0;
+            int $i$a$_onFailure_MissileSeekerClasses$Listener$apply$2 = 0;
             Mod.LOGGER.error("Invalid countermeasure tolerance table: {}", var31.getMessage());
          }
 
@@ -635,7 +635,7 @@ public final class MissileSeekerClasses {
          this.antiRadiation = antiRadiation;
          this.groundInfrared = groundInfrared;
          if (StringsKt.isBlank(this.id) || this.id.length() > 16) {
-            int $i$a$-require-MissileSeekerClasses$SeekerClass$1 = 0;
+            int $i$a$_require_MissileSeekerClasses$SeekerClass$1 = 0;
             String var37 = "Seeker class id must be 1-16 characters";
             throw new IllegalArgumentException(var37.toString());
          } else {
@@ -649,18 +649,18 @@ public final class MissileSeekerClasses {
             _init_$check(this.suspensionSeconds, RangesKt.rangeTo(0.0, 10.0), "SuspensionSeconds");
             _init_$check(this.dopplerGateScale, RangesKt.rangeTo(0.1, 5.0), "DopplerGateScale");
             if (!MissileSeekerClasses.INSTANCE.getIRCCM_MODES().contains(this.irccmMode)) {
-               int $i$a$-require-MissileSeekerClasses$SeekerClass$2 = 0;
+               int $i$a$_require_MissileSeekerClasses$SeekerClass$2 = 0;
                String var35 = "Seeker IrccmMode invalid: " + this.irccmMode;
                throw new IllegalArgumentException(var35.toString());
             } else {
                if (this.fovDegrees != null) {
                   double it = this.fovDegrees.doubleValue();
-                  int $i$a$-let-MissileSeekerClasses$SeekerClass$3 = 0;
+                  int $i$a$_let_MissileSeekerClasses$SeekerClass$3 = 0;
                   _init_$check(it, RangesKt.rangeTo(0.05, 120.0), "FovDegrees");
                }
 
                if (this.infrared && !(this.threshold > 0.0)) {
-                  int $i$a$-require-MissileSeekerClasses$SeekerClass$4 = 0;
+                  int $i$a$_require_MissileSeekerClasses$SeekerClass$4 = 0;
                   String var33 = "An infrared class needs a threshold";
                   throw new IllegalArgumentException(var33.toString());
                }
@@ -1186,7 +1186,7 @@ public final class MissileSeekerClasses {
 
       private static final void _init_$check(double x, ClosedFloatingPointRange<Double> range, String name) {
          if (Double.isInfinite(x) || Double.isNaN(x) || !range.contains(x)) {
-            int $i$a$-require-MissileSeekerClasses$SeekerClass$check$1 = 0;
+            int $i$a$_require_MissileSeekerClasses$SeekerClass$check$1 = 0;
             String var6 = "Seeker " + name + " out of range: " + x;
             throw new IllegalArgumentException(var6.toString());
          }
@@ -1227,7 +1227,7 @@ public final class MissileSeekerClasses {
             String var25;
             label131: {
                $this$resolve_u24lambda_u240 = var4;
-               int $i$a$-runCatching-MissileSeekerClasses$Table$resolve$mode$1 = 0;
+               int $i$a$_runCatching_MissileSeekerClasses$Table$resolve$mode$1 = 0;
                JsonObject var10000 = store.getAsJsonObject("Guidance");
                if (var10000 != null) {
                   JsonElement var24 = var10000.get("Mode");
@@ -1254,13 +1254,13 @@ public final class MissileSeekerClasses {
                return null;
             } else {
                List var13 = CollectionsKt.createListBuilder();
-               int $i$a$-buildList-MissileSeekerClasses$Table$resolve$keys$1 = 0;
+               int $i$a$_buildList_MissileSeekerClasses$Table$resolve$keys$1 = 0;
                JsonElement var27 = store.get("MissileId");
                if (var27 != null) {
                   var26 = var27.getAsString();
                   if (var26 != null) {
                      String it = var26;
-                     int $i$a$-let-MissileSeekerClasses$Table$resolve$keys$1$1 = 0;
+                     int $i$a$_let_MissileSeekerClasses$Table$resolve$keys$1$1 = 0;
                      var13.add(MissileMotorTable.INSTANCE.normalize(it));
                   }
                }
@@ -1278,7 +1278,7 @@ public final class MissileSeekerClasses {
                   var26 = var29.getId();
                   if (var26 != null) {
                      String it = var26;
-                     int $i$a$-let-MissileSeekerClasses$Table$resolve$keys$1$2 = 0;
+                     int $i$a$_let_MissileSeekerClasses$Table$resolve$keys$1$2 = 0;
                      var13.add(MissileMotorTable.INSTANCE.normalize(it));
                   }
                }
@@ -1286,7 +1286,7 @@ public final class MissileSeekerClasses {
                var26 = AircraftMissileLauncher.INSTANCE.visualModel$superbwarfare(store);
                if (var26 != null) {
                   String it = var26;
-                  int $i$a$-let-MissileSeekerClasses$Table$resolve$keys$1$3 = 0;
+                  int $i$a$_let_MissileSeekerClasses$Table$resolve$keys$1$3 = 0;
                   var13.add(MissileMotorTable.INSTANCE.normalize(it));
                }
 
@@ -1300,7 +1300,7 @@ public final class MissileSeekerClasses {
                   }
 
                   String key = (String)$this$resolve_u24lambda_u240.next();
-                  int $i$a$-firstNotNullOfOrNull-MissileSeekerClasses$Table$resolve$1 = 0;
+                  int $i$a$_firstNotNullOfOrNull_MissileSeekerClasses$Table$resolve$1 = 0;
                   MissileSeekerClasses.SeekerClass var32 = this.missiles.get(key);
                   MissileSeekerClasses.SeekerClass var34;
                   if (var32 != null) {
@@ -1308,7 +1308,7 @@ public final class MissileSeekerClasses {
                      label105: {
                         label138: {
                            var23 = var32;
-                           int $i$a$-takeIf-MissileSeekerClasses$Table$resolve$1$1 = 0;
+                           int $i$a$_takeIf_MissileSeekerClasses$Table$resolve$1$1 = 0;
                            switch (mode.hashCode()) {
                               case -313061255:
                                  if (mode.equals("GROUND_INFRARED")) {

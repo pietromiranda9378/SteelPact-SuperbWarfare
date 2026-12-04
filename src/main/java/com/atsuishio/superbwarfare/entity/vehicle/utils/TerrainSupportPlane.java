@@ -39,7 +39,7 @@ public final class TerrainSupportPlane {
                throw new NoSuchElementException();
             } else {
                Pair var12 = (Pair)var11.next();
-               int $i$a$-maxOf-TerrainSupportPlane$groundBias$1 = 0;
+               int $i$a$_maxOf_TerrainSupportPlane$groundBias$1 = 0;
                Vec3 local = (Vec3)var12.component1();
                double ground = ((Number)var12.component2()).doubleValue();
                Vector3d point = transform.transformPosition(new Vector3d(local.x, local.y, local.z));
@@ -47,7 +47,7 @@ public final class TerrainSupportPlane {
 
                while (var11.hasNext()) {
                   Pair var27 = (Pair)var11.next();
-                  int $i$a$-maxOf-TerrainSupportPlane$groundBias$1x = 0;
+                  int $i$a$_maxOf_TerrainSupportPlane$groundBias$1x = 0;
                   Vec3 localx = (Vec3)var27.component1();
                   double groundx = ((Number)var27.component2()).doubleValue();
                   Vector3d pointx = transform.transformPosition(new Vector3d(localx.x, localx.y, localx.z));
@@ -82,7 +82,7 @@ public final class TerrainSupportPlane {
                label95: {
                   Object element$iv = y.next();
                   Vec3 it = (Vec3)element$iv;
-                  int $i$a$-any-TerrainSupportPlane$fit$1 = 0;
+                  int $i$a$_any_TerrainSupportPlane$fit$1 = 0;
                   double xx = it.x;
                   if (!Double.isInfinite(xx) && !Double.isNaN(xx)) {
                      xx = it.y;
@@ -111,7 +111,7 @@ public final class TerrainSupportPlane {
 
             for (Object var40 : var31) {
                Vec3 it = (Vec3)var40;
-               int $i$a$-sumOfDouble-TerrainSupportPlane$fit$x$1 = 0;
+               int $i$a$_sumOfDouble_TerrainSupportPlane$fit$x$1 = 0;
                double var28 = it.x;
                var33 += var28;
             }
@@ -122,7 +122,7 @@ public final class TerrainSupportPlane {
 
             for (Object var45 : var34) {
                Vec3 it = (Vec3)var45;
-               int $i$a$-sumOfDouble-TerrainSupportPlane$fit$y$1 = 0;
+               int $i$a$_sumOfDouble_TerrainSupportPlane$fit$y$1 = 0;
                double var52 = it.y;
                var37 += var52;
             }
@@ -133,7 +133,7 @@ public final class TerrainSupportPlane {
 
             for (Object var48 : var41) {
                Vec3 it = (Vec3)var48;
-               int $i$a$-sumOfDouble-TerrainSupportPlane$fit$z$1 = 0;
+               int $i$a$_sumOfDouble_TerrainSupportPlane$fit$z$1 = 0;
                double var53 = it.z;
                var44 += var53;
             }

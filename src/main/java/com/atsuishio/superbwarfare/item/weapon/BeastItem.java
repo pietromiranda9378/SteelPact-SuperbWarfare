@@ -189,7 +189,7 @@ public class BeastItem extends SwordItem {
 
                   for (Object element$iv : $this$forEach$iv) {
                      Player it = (Player)element$iv;
-                     int $i$a$-forEach-BeastItem$Companion$beastKill$1 = 0;
+                     int $i$a$_forEach_BeastItem$Companion$beastKill$1 = 0;
                      Object[] var10 = new Object[]{((ServerPlayer)target).getDisplayName(), attacker != null ? attacker.getDisplayName() : ""};
                      it.sendSystemMessage((Component)Component.translatable("death.attack.beast_gun", var10));
                   }
@@ -208,7 +208,7 @@ public class BeastItem extends SwordItem {
 
                   for (Object element$iv : $this$forEach$iv) {
                      Entity it = (Entity)element$iv;
-                     int $i$a$-forEach-BeastItem$Companion$beastKill$2 = 0;
+                     int $i$a$_forEach_BeastItem$Companion$beastKill$2 = 0;
                      it.stopRiding();
                   }
 

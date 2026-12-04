@@ -56,7 +56,7 @@ public final class VehicleWeaponTargetValidator {
 
    private final VehicleWeaponTarget validateEntity(VehicleEntity vehicle, VehicleWeaponSelection selection, SeekWeaponInfo seeker, UUID uuid) {
       if (uuid != null) {
-         int $i$a$-let-VehicleWeaponTargetValidator$validateEntity$target$1 = 0;
+         int $i$a$_let_VehicleWeaponTargetValidator$validateEntity$target$1 = 0;
          Level var10000 = vehicle.level();
          Intrinsics.checkNotNullExpressionValue(var10000, "level(...)");
          Entity var16 = EntityFindUtil.findEntity(var10000, uuid.toString());
@@ -66,7 +66,7 @@ public final class VehicleWeaponTargetValidator {
             Vec3 origin = this.seekOrigin(vehicle, (Entity)controller);
             Vec3 var14 = vehicle.getSeekVec((Entity)controller, 1.0F);
             if (var14 != null) {
-               int $i$a$-takeUnless-VehicleWeaponTargetValidator$validateEntity$direction$1 = 0;
+               int $i$a$_takeUnless_VehicleWeaponTargetValidator$validateEntity$direction$1 = 0;
                Vec3 var10 = !(var14.lengthSqr() <= 1.0E-12) ? var14 : null;
                if (var10 != null) {
                   Vec3 var15 = target.getBoundingBox().getCenter();
@@ -108,7 +108,7 @@ public final class VehicleWeaponTargetValidator {
          Vec3 origin = this.seekOrigin(vehicle, (Entity)controller);
          Vec3 hit = vehicle.getSeekVec((Entity)controller, 1.0F);
          if (hit != null) {
-            int $i$a$-takeUnless-VehicleWeaponTargetValidator$validatePosition$direction$1 = 0;
+            int $i$a$_takeUnless_VehicleWeaponTargetValidator$validatePosition$direction$1 = 0;
             Vec3 var9 = !(hit.lengthSqr() <= 1.0E-12) ? hit : null;
             if (var9 != null) {
                if (origin.distanceToSqr(position) > seeker.getSeekRange() * seeker.getSeekRange()) {

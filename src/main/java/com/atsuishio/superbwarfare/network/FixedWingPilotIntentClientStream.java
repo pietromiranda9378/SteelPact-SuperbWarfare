@@ -61,7 +61,7 @@ public final class FixedWingPilotIntentClientStream {
       FixedWingPilotIntentClientStream.View var10000;
       if (this.intent != null) {
          FixedWingPilotIntent it = this.intent;
-         int $i$a$-let-FixedWingPilotIntentClientStream$view$1 = 0;
+         int $i$a$_let_FixedWingPilotIntentClientStream$view$1 = 0;
          var10000 = new FixedWingPilotIntentClientStream.View(
             this.epoch,
             this.acceptedSequence,

@@ -69,14 +69,14 @@ public final class AircraftEntityCollisionService {
          int $i$f$forEach = 0;
 
          for (Object element$iv$iv$iv : $this$filterIsInstance$iv) {
-            int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+            int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
             VehicleEntity vehicle = (VehicleEntity)element$iv$iv$iv;
-            int $i$a$-mapNotNull-AircraftEntityCollisionService$tryCollide$aircraft$1 = 0;
+            int $i$a$_mapNotNull_AircraftEntityCollisionService$tryCollide$aircraft$1 = 0;
             AircraftCollisionSnapshot var10000 = vehicle.getAircraftCollisionSnapshot(1.0F);
             Pair var51;
             if (var10000 != null) {
                AircraftCollisionSnapshot it = var10000;
-               int $i$a$-let-AircraftEntityCollisionService$tryCollide$aircraft$1$1 = 0;
+               int $i$a$_let_AircraftEntityCollisionService$tryCollide$aircraft$1$1 = 0;
                var51 = TuplesKt.to(vehicle, it);
             } else {
                var51 = null;
@@ -84,7 +84,7 @@ public final class AircraftEntityCollisionService {
 
             if (var51 != null) {
                Object it$iv$iv = var51;
-               int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+               int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                destination$iv$iv.add(it$iv$iv);
             }
          }
@@ -100,7 +100,7 @@ public final class AircraftEntityCollisionService {
 
             for (Object element$iv$ivx : $this$flatMap$iv) {
                Pair it = (Pair)element$iv$ivx;
-               int $i$a$-flatMap-AircraftEntityCollisionService$tryCollide$parts$1 = 0;
+               int $i$a$_flatMap_AircraftEntityCollisionService$tryCollide$parts$1 = 0;
                Iterable list$iv$iv = ((AircraftCollisionSnapshot)it.getSecond()).activeObbs$superbwarfare();
                CollectionsKt.addAll(destination$iv$ivx, list$iv$iv);
             }
@@ -118,7 +118,7 @@ public final class AircraftEntityCollisionService {
                   label116: {
                      for (Object element$iv : $this$any$iv) {
                         Pair it = (Pair)element$iv;
-                        int $i$a$-any-AircraftEntityCollisionService$tryCollide$1 = 0;
+                        int $i$a$_any_AircraftEntityCollisionService$tryCollide$1 = 0;
                         if (it.getFirst() == other) {
                            var52 = true;
                            break label116;

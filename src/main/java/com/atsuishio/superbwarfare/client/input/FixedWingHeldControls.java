@@ -58,7 +58,7 @@ public final class FixedWingHeldControls<K> {
 
       while (var5.hasNext()) {
          int element$iv = ((IntIterator)var5).nextInt();
-         int $i$a$-fold-FixedWingHeldControls$mask$1 = 0;
+         int $i$a$_fold_FixedWingHeldControls$mask$1 = 0;
          accumulator$iv = this.pressed.containsKey(element$iv) ? accumulator$iv | 1 << element$iv : accumulator$iv;
       }
 
@@ -67,7 +67,7 @@ public final class FixedWingHeldControls<K> {
 
    public final boolean takeCenter() {
       boolean var1 = this.center != null;
-      int $i$a$-also-FixedWingHeldControls$takeCenter$1 = 0;
+      int $i$a$_also_FixedWingHeldControls$takeCenter$1 = 0;
       this.center = null;
       return var1;
    }

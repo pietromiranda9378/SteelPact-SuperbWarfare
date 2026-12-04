@@ -147,14 +147,14 @@ public final class AircraftClusterBomb {
          ResourceLocation var11 = config.getBombletProfile();
          if (var11 != null) {
             ResourceLocation it = var11;
-            int $i$a$-let-AircraftClusterBomb$configure$1 = 0;
+            int $i$a$_let_AircraftClusterBomb$configure$1 = 0;
             tag.putString("BombletProfile", it.toString());
          }
 
          ResourceLocation var12 = config.getSensorProjectileProfile();
          if (var12 != null) {
             ResourceLocation it = var12;
-            int $i$a$-let-AircraftClusterBomb$configure$2 = 0;
+            int $i$a$_let_AircraftClusterBomb$configure$2 = 0;
             tag.putString("SensorProjectileProfile", it.toString());
          }
 
@@ -242,7 +242,7 @@ public final class AircraftClusterBomb {
 
          while (var13.hasNext()) {
             int item$iv$iv = ((IntIterator)var13).nextInt();
-            int $i$a$-map-AircraftClusterBomb$spread$1 = 0;
+            int $i$a$_map_AircraftClusterBomb$spread$1 = 0;
             double radius = speed * Math.sqrt((item$iv$iv + 0.5) / count);
             double angle = phase + goldenAngle * item$iv$iv;
             destination$iv$iv.add(new Vec3(Math.cos(angle) * radius, -0.04, Math.sin(angle) * radius));
@@ -260,7 +260,7 @@ public final class AircraftClusterBomb {
          UUID var6 = (UUID)CollectionsKt.firstOrNull(var10000);
          if (var6 != null) {
             UUID p0 = var6;
-            int $i$a$-let-AircraftClusterBomb$engagementMap$1 = 0;
+            int $i$a$_let_AircraftClusterBomb$engagementMap$1 = 0;
             Map var7 = (Map)perLevel.remove(p0);
          }
       }
@@ -340,7 +340,7 @@ public final class AircraftClusterBomb {
                   UUID dropId = tag.hasUUID("ClusterDropId") ? tag.getUUID("ClusterDropId") : null;
                   Map var29;
                   if (dropId != null) {
-                     int $i$a$-let-AircraftClusterBomb$sensorTick$engagements$1 = 0;
+                     int $i$a$_let_AircraftClusterBomb$sensorTick$engagements$1 = 0;
                      var29 = INSTANCE.engagementMap(level, dropId);
                   } else {
                      var29 = null;
@@ -361,7 +361,7 @@ public final class AircraftClusterBomb {
                      if (aircraft.hasNext()) {
                         Object element$iv = aircraft.next();
                         VehicleEntity vehicle = (VehicleEntity)element$iv;
-                        int $i$a$-firstOrNull-AircraftClusterBomb$sensorTick$target$3 = 0;
+                        int $i$a$_firstOrNull_AircraftClusterBomb$sensorTick$target$3 = 0;
                         if (level.clip(
                                  new ClipContext(dispenser.position(), vehicle.getBoundingBox().getCenter(), Block.COLLIDER, Fluid.NONE, (Entity)dispenser)
                               )
@@ -405,7 +405,7 @@ public final class AircraftClusterBomb {
                      child.setDeltaMovement(this.skeetLeadDirection$superbwarfare(var10002, var10003, targetVel, 1.6).scale(1.6));
                      child.setLifeValue(30);
                      CompoundTag var27 = dispenser.getPersistentData();
-                     int $i$a$-takeIf-AircraftClusterBomb$sensorTick$aircraft$1 = 0;
+                     int $i$a$_takeIf_AircraftClusterBomb$sensorTick$aircraft$1 = 0;
                      CompoundTag var26 = var27.hasUUID("BvpBombAircraft") ? var27 : null;
                      if (var26 != null) {
                         UUID var28 = var26.getUUID("BvpBombAircraft");
@@ -462,7 +462,7 @@ public final class AircraftClusterBomb {
       AircraftClusterBomb $this$burst_u24lambda_u2416;
       try {
          $this$burst_u24lambda_u2416 = var3;
-         int $i$a$-runCatching-AircraftClusterBomb$burst$1 = 0;
+         int $i$a$_runCatching_AircraftClusterBomb$burst$1 = 0;
          new CustomExplosion.Builder((Entity)bomb).attacker(bomb.getOwner()).damage(0.0F).radius(0.0F).position(at).tntEquivalent(1.0).keepBlock().explode();
          $this$burst_u24lambda_u2416 = (AircraftClusterBomb)Result.constructor-impl(Unit.INSTANCE);
       } catch (Throwable var7) {
@@ -472,7 +472,7 @@ public final class AircraftClusterBomb {
       Throwable var10000 = Result.exceptionOrNull-impl($this$burst_u24lambda_u2416);
       if (var10000 != null) {
          $this$burst_u24lambda_u2416 = var10000;
-         int $i$a$-onFailure-AircraftClusterBomb$burst$2 = 0;
+         int $i$a$_onFailure_AircraftClusterBomb$burst$2 = 0;
          AircraftMunitionDebug.log((Entity)bomb, "cluster opening burst failed: " + $this$burst_u24lambda_u2416.getMessage());
       }
    }
@@ -512,7 +512,7 @@ public final class AircraftClusterBomb {
                   double var20 = var10002;
                   double var18 = var10001;
                   int var17 = var76;
-                  int $i$a$-ifBlank-AircraftClusterBomb$release$config$1 = 0;
+                  int $i$a$_ifBlank_AircraftClusterBomb$release$config$1 = 0;
                   String var25 = "HE";
                   var76 = var17;
                   var10001 = var18;
@@ -535,7 +535,7 @@ public final class AircraftClusterBomb {
                double var63 = var10002;
                double var61 = var10001;
                int var59 = var76;
-               int $i$a$-takeIf-AircraftClusterBomb$release$config$2 = 0;
+               int $i$a$_takeIf_AircraftClusterBomb$release$config$2 = 0;
                Intrinsics.checkNotNull(var48);
                boolean var26 = !StringsKt.isBlank(var48);
                int var77 = var59;
@@ -549,7 +549,7 @@ public final class AircraftClusterBomb {
                ResourceLocation var95;
                if ((var26 ? var48 : null) != null) {
                   String var52 = var10007;
-                  $i$a$-takeIf-AircraftClusterBomb$release$config$2 = 0;
+                  $i$a$_takeIf_AircraftClusterBomb$release$config$2 = 0;
                   ResourceLocation var73 = ResourceLocation.tryParse(var52);
                   var77 = var59;
                   var10001 = var61;
@@ -576,7 +576,7 @@ public final class AircraftClusterBomb {
                var63 = var10002;
                var61 = var10001;
                var59 = var77;
-               $i$a$-takeIf-AircraftClusterBomb$release$config$2 = 0;
+               $i$a$_takeIf_AircraftClusterBomb$release$config$2 = 0;
                Intrinsics.checkNotNull(var49);
                boolean var30 = !StringsKt.isBlank(var49);
                int var78 = var59;
@@ -593,7 +593,7 @@ public final class AircraftClusterBomb {
                ResourceLocation var99;
                if ((var30 ? var49 : null) != null) {
                   String var53 = var10010;
-                  $i$a$-takeIf-AircraftClusterBomb$release$config$2 = 0;
+                  $i$a$_takeIf_AircraftClusterBomb$release$config$2 = 0;
                   ResourceLocation var75 = ResourceLocation.tryParse(var53);
                   var78 = var59;
                   var10001 = var61;
@@ -716,7 +716,7 @@ public final class AircraftClusterBomb {
          String var4 = var10000.getAsString();
          if (var4 != null) {
             String it = var4;
-            int $i$a$-let-AircraftClusterBomb$configure$profile$1 = 0;
+            int $i$a$_let_AircraftClusterBomb$configure$profile$1 = 0;
             ResourceLocation var5 = ResourceLocation.tryParse(it);
             if (var5 == null) {
                throw new IllegalStateException(("Invalid cluster " + key).toString());

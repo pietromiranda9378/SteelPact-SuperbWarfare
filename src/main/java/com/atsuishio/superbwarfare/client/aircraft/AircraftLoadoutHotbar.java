@@ -48,7 +48,7 @@ public final class AircraftLoadoutHotbar {
 
       for (Object element$iv$iv : $this$filterNot$iv) {
          AircraftMountView it = (AircraftMountView)element$iv$iv;
-         int $i$a$-filterNot-AircraftLoadoutHotbar$externalStations$1 = 0;
+         int $i$a$_filterNot_AircraftLoadoutHotbar$externalStations$1 = 0;
          if (!it.getInternal()) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -61,7 +61,7 @@ public final class AircraftLoadoutHotbar {
 
       for (Object element$iv$ivx : $this$filterNot$iv) {
          AircraftMountView mount = (AircraftMountView)element$iv$ivx;
-         int $i$a$-flatMap-AircraftLoadoutHotbar$externalStations$2 = 0;
+         int $i$a$_flatMap_AircraftLoadoutHotbar$externalStations$2 = 0;
          Iterable $this$mapIndexed$iv = mount.getPositions();
          int $i$f$mapIndexed = 0;
          var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$mapIndexed$iv, 10));
@@ -75,7 +75,7 @@ public final class AircraftLoadoutHotbar {
             }
 
             Vec3 pos = (Vec3)item$iv$iv;
-            int $i$a$-mapIndexed-AircraftLoadoutHotbar$externalStations$2$1 = 0;
+            int $i$a$_mapIndexed_AircraftLoadoutHotbar$externalStations$2$1 = 0;
             destination$iv$ivx.add(new Triple(mount, var19, pos));
          }
 
@@ -100,7 +100,7 @@ public final class AircraftLoadoutHotbar {
          }
 
          Triple var45 = (Triple)item$iv$iv;
-         int $i$a$-mapIndexed-AircraftLoadoutHotbar$externalStations$7 = 0;
+         int $i$a$_mapIndexed_AircraftLoadoutHotbar$externalStations$7 = 0;
          AircraftMountView mount = (AircraftMountView)var45.component1();
          int posIndex = ((Number)var45.component2()).intValue();
          Vec3 pos = (Vec3)var45.component3();
@@ -120,7 +120,7 @@ public final class AircraftLoadoutHotbar {
 
       for (Object element$iv$iv : $this$filter$iv) {
          AircraftMountView it = (AircraftMountView)element$iv$iv;
-         int $i$a$-filter-AircraftLoadoutHotbar$internalStations$1 = 0;
+         int $i$a$_filter_AircraftLoadoutHotbar$internalStations$1 = 0;
          if (it.getInternal()) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -133,7 +133,7 @@ public final class AircraftLoadoutHotbar {
 
       for (Object element$iv$ivx : $this$filter$iv) {
          AircraftMountView mount = (AircraftMountView)element$iv$ivx;
-         int $i$a$-flatMap-AircraftLoadoutHotbar$internalStations$2 = 0;
+         int $i$a$_flatMap_AircraftLoadoutHotbar$internalStations$2 = 0;
          Iterable $this$mapIndexed$iv = mount.getPositions();
          int $i$f$mapIndexed = 0;
          var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$mapIndexed$iv, 10));
@@ -147,7 +147,7 @@ public final class AircraftLoadoutHotbar {
             }
 
             Vec3 pos = (Vec3)item$iv$iv;
-            int $i$a$-mapIndexed-AircraftLoadoutHotbar$internalStations$2$1 = 0;
+            int $i$a$_mapIndexed_AircraftLoadoutHotbar$internalStations$2$1 = 0;
             destination$iv$ivx.add(new Triple(mount, var19, pos));
          }
 
@@ -172,7 +172,7 @@ public final class AircraftLoadoutHotbar {
          }
 
          Triple var45 = (Triple)item$iv$iv;
-         int $i$a$-mapIndexed-AircraftLoadoutHotbar$internalStations$7 = 0;
+         int $i$a$_mapIndexed_AircraftLoadoutHotbar$internalStations$7 = 0;
          AircraftMountView mount = (AircraftMountView)var45.component1();
          int posIndex = ((Number)var45.component2()).intValue();
          Vec3 pos = (Vec3)var45.component3();
@@ -198,7 +198,7 @@ public final class AircraftLoadoutHotbar {
       int raw = var8;
       int max = state.maxCopies(mount, store);
       if (1 <= raw ? raw > max : true) {
-         int $i$a$-require-AircraftLoadoutHotbar$perPylonCopies$1 = 0;
+         int $i$a$_require_AircraftLoadoutHotbar$perPylonCopies$1 = 0;
          String var7 = "Copy count " + raw + " on " + mount.getName() + " is outside 1.." + max + " for " + store.getName();
          throw new IllegalArgumentException(var7.toString());
       } else {
@@ -242,13 +242,13 @@ public final class AircraftLoadoutHotbar {
       ResourceLocation var10000 = store.getAmmoItem();
       if (var10000 != null) {
          ResourceLocation it = var10000;
-         int $i$a$-let-AircraftLoadoutHotbar$resolveIconItem$1 = 0;
+         int $i$a$_let_AircraftLoadoutHotbar$resolveIconItem$1 = 0;
          return it;
       } else {
          var10000 = store.getItem();
          if (var10000 != null) {
             ResourceLocation it = var10000;
-            int $i$a$-let-AircraftLoadoutHotbar$resolveIconItem$2 = 0;
+            int $i$a$_let_AircraftLoadoutHotbar$resolveIconItem$2 = 0;
             return it;
          } else {
             return this.fallbackIconForCategory(store.getCategory(), store.getMassKg(), store.getName(), store.getId());
@@ -537,11 +537,11 @@ public final class AircraftLoadoutHotbar {
 
       for (Object item$iv$iv : $this$map$iv) {
          AircraftLoadoutHotbar.Station station = (AircraftLoadoutHotbar.Station)item$iv$iv;
-         int $i$a$-map-AircraftLoadoutHotbar$slots$1 = 0;
+         int $i$a$_map_AircraftLoadoutHotbar$slots$1 = 0;
          AircraftStoreView chosen = state.getStores().get(state.getSelections().get(station.getMount().getId()));
          AircraftStoreView var10000;
          if (chosen != null) {
-            int $i$a$-takeIf-AircraftLoadoutHotbar$slots$1$store$1 = 0;
+            int $i$a$_takeIf_AircraftLoadoutHotbar$slots$1$store$1 = 0;
             var10000 = station.getMount().storePositions(chosen).contains(station.getPositionIndex()) ? chosen : null;
          } else {
             var10000 = null;
@@ -553,7 +553,7 @@ public final class AircraftLoadoutHotbar {
          ResourceLocation var29;
          if (store != null) {
             AircraftLoadoutHotbar var18 = INSTANCE;
-            int $i$a$-let-AircraftLoadoutHotbar$slots$1$iconItem$1 = 0;
+            int $i$a$_let_AircraftLoadoutHotbar$slots$1$iconItem$1 = 0;
             var29 = var18.resolveIconItem(store);
          } else {
             var29 = null;
@@ -564,7 +564,7 @@ public final class AircraftLoadoutHotbar {
             iconItem = var29;
             if (store != null) {
                AircraftLoadoutHotbar var27 = INSTANCE;
-               int $i$a$-let-AircraftLoadoutHotbar$slots$1$short$1 = 0;
+               int $i$a$_let_AircraftLoadoutHotbar$slots$1$short$1 = 0;
                var30 = var27.shortType(store);
                if (var30 != null) {
                   break label53;
@@ -654,7 +654,7 @@ public final class AircraftLoadoutHotbar {
             label142: {
                for (Object element$iv : $this$any$iv) {
                   AircraftLoadoutHotbar.Slot it = (AircraftLoadoutHotbar.Slot)element$iv;
-                  int $i$a$-any-AircraftLoadoutHotbar$layout$hasDivider$1 = 0;
+                  int $i$a$_any_AircraftLoadoutHotbar$layout$hasDivider$1 = 0;
                   if (!it.getStation().getInternal()) {
                      var10000 = true;
                      break label142;
@@ -682,7 +682,7 @@ public final class AircraftLoadoutHotbar {
 
                      Object element$ivx = var27.next();
                      AircraftLoadoutHotbar.Slot it = (AircraftLoadoutHotbar.Slot)element$ivx;
-                     int $i$a$-any-AircraftLoadoutHotbar$layout$hasDivider$2 = 0;
+                     int $i$a$_any_AircraftLoadoutHotbar$layout$hasDivider$2 = 0;
                      if (it.getStation().getInternal()) {
                         var10000 = true;
                         break;
@@ -722,7 +722,7 @@ public final class AircraftLoadoutHotbar {
                label144: {
                   for (Object element$ivx : $this$any$ivx) {
                      AircraftLoadoutHotbar.Slot it = (AircraftLoadoutHotbar.Slot)element$ivx;
-                     int $i$a$-any-AircraftLoadoutHotbar$layout$pageHasDivider$1 = 0;
+                     int $i$a$_any_AircraftLoadoutHotbar$layout$pageHasDivider$1 = 0;
                      if (!it.getStation().getInternal()) {
                         var10000 = true;
                         break label144;
@@ -750,7 +750,7 @@ public final class AircraftLoadoutHotbar {
 
                         Object element$ivxx = var42.next();
                         AircraftLoadoutHotbar.Slot it = (AircraftLoadoutHotbar.Slot)element$ivxx;
-                        int $i$a$-any-AircraftLoadoutHotbar$layout$pageHasDivider$2 = 0;
+                        int $i$a$_any_AircraftLoadoutHotbar$layout$pageHasDivider$2 = 0;
                         if (it.getStation().getInternal()) {
                            var10000 = true;
                            break;

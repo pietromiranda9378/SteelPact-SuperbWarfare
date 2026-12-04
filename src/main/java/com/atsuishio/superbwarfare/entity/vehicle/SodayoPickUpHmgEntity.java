@@ -40,7 +40,7 @@ public final class SodayoPickUpHmgEntity extends GeoVehicleEntity {
       GeoAnimatable $this$buildControllers$iv = (GeoAnimatable)this;
       int $i$f$buildControllers = 0;
       ControllerBuilder var4 = new ControllerBuilder<>($this$buildControllers$iv, data);
-      int $i$a$-buildControllers-SodayoPickUpHmgEntity$registerControllers$1 = 0;
+      int $i$a$_buildControllers_SodayoPickUpHmgEntity$registerControllers$1 = 0;
       ControllerBuilder.invoke$default(var4, "machineGun", 0, SodayoPickUpHmgEntity::registerControllers$lambda$2$lambda$1, 1, null);
    }
 

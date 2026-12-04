@@ -49,7 +49,7 @@ public final class AircraftCruiseLauncher {
       AircraftCruiseLauncher $this$launch_u24lambda_u247;
       try {
          $this$launch_u24lambda_u247 = var6;
-         int $i$a$-runCatching-AircraftCruiseLauncher$launch$1 = 0;
+         int $i$a$_runCatching_AircraftCruiseLauncher$launch$1 = 0;
          JsonObject var10000 = store.getAsJsonObject("Flight");
          if (var10000 == null) {
             return false;
@@ -77,21 +77,21 @@ public final class AircraftCruiseLauncher {
          String var39 = AircraftMissileLauncher.INSTANCE.visualModel$superbwarfare(store);
          if (var39 != null) {
             String it = var39;
-            int $i$a$-let-AircraftCruiseLauncher$launch$1$1 = 0;
+            int $i$a$_let_AircraftCruiseLauncher$launch$1$1 = 0;
             profile.putString("VisualModel", it);
          }
 
          JsonElement var40 = flight.get("Trajectory");
          if (var40 != null) {
             JsonElement it = var40;
-            int $i$a$-let-AircraftCruiseLauncher$launch$1$2 = 0;
+            int $i$a$_let_AircraftCruiseLauncher$launch$1$2 = 0;
             profile.putString("Trajectory", it.getAsString());
          }
 
          JsonElement var41 = flight.get("LoftHeight");
          if (var41 != null) {
             JsonElement it = var41;
-            int $i$a$-let-AircraftCruiseLauncher$launch$1$3 = 0;
+            int $i$a$_let_AircraftCruiseLauncher$launch$1$3 = 0;
             profile.putDouble("LoftHeight", it.getAsDouble());
          }
 
@@ -107,7 +107,7 @@ public final class AircraftCruiseLauncher {
 
          BlockPos var42;
          if (gpsPoint != null) {
-            int $i$a$-let-AircraftCruiseLauncher$launch$1$gps$1 = 0;
+            int $i$a$_let_AircraftCruiseLauncher$launch$1$gps$1 = 0;
             var42 = BlockPos.containing((Position)gpsPoint);
          } else {
             var42 = null;
@@ -136,7 +136,7 @@ public final class AircraftCruiseLauncher {
          var44 = $this$launch_u24lambda_u247;
       } else {
          $this$launch_u24lambda_u247 = var44;
-         int $i$a$-getOrElse-AircraftCruiseLauncher$launch$2 = 0;
+         int $i$a$_getOrElse_AircraftCruiseLauncher$launch$2 = 0;
          if ($this$launch_u24lambda_u247 instanceof AircraftCruiseLauncher.OutOfReach) {
             throw new IllegalArgumentException($this$launch_u24lambda_u247.getMessage());
          }
@@ -163,7 +163,7 @@ public final class AircraftCruiseLauncher {
 
       Object $this$launchMethod_delegate_u24lambda_u241_u24lambda_u240;
       try {
-         int $i$a$-runCatching-AircraftCruiseLauncher$launchMethod$2$1 = 0;
+         int $i$a$_runCatching_AircraftCruiseLauncher$launchMethod$2$1 = 0;
          Class var10000 = Class.forName("dev.ballistics.AircraftCruiseHooks");
          Class[] var3 = new Class[]{Entity.class, Entity.class, Vec3.class, Vec3.class, BlockPos.class, CompoundTag.class};
          $this$launchMethod_delegate_u24lambda_u241_u24lambda_u240 = Result.constructor-impl(var10000.getMethod("launch", var3));

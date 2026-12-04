@@ -62,7 +62,7 @@ public final class VehicleGunAudioService {
             SoundInfo soundInfo = gunData.get(GunProp.SOUND_INFO);
             FireLoopInfo var28 = soundInfo.getFireLoop();
             if (var28 != null) {
-               int $i$a$-let-VehicleGunAudioService$play$1 = 0;
+               int $i$a$_let_VehicleGunAudioService$play$1 = 0;
                VehicleWeaponAudioDiagnostics.recordServer(
                   this.vehicle,
                   living,
@@ -73,12 +73,12 @@ public final class VehicleGunAudioService {
                   "fire_loop"
                );
                if (pos != null) {
-                  int $i$a$-let-VehicleGunAudioService$play$1$1 = 0;
+                  int $i$a$_let_VehicleGunAudioService$play$1$1 = 0;
                   Entity var10001 = this.vehicle;
                   Float var33 = soundInfo.volume;
                   float var34 = var33.floatValue();
                   Entity it = var10001;
-                  int $i$a$-takeIf-VehicleGunAudioService$play$1$1$1 = 0;
+                  int $i$a$_takeIf_VehicleGunAudioService$play$1$1$1 = 0;
                   boolean var38 = !Float.isInfinite(var34) && !Float.isNaN(var34) && var34 > 0.0F;
                   FireLoopFarCue.shot(serverLevel, it, var28, pos, (var38 ? var33 : null) != null ? var38 ? var33 : null : 1.0F, this.fireLoopFarCues);
                }
@@ -103,7 +103,7 @@ public final class VehicleGunAudioService {
                   soundsByLocation, this, living, gunData, fire3PVeryFar, (float)(soundRadius * soundInfo.getFire3PVeryFarGain()), "VEHICLE_FIRE_VERY_FAR"
                );
                if (pos != null) {
-                  int $i$a$-let-VehicleGunAudioService$play$2 = 0;
+                  int $i$a$_let_VehicleGunAudioService$play$2 = 0;
 
                   for (Object var41 : soundsByLocation.values()) {
                      SoundEvent sound;
@@ -149,7 +149,7 @@ public final class VehicleGunAudioService {
                   );
                   Float var37 = soundInfo.volume;
                   float var39 = var37.floatValue();
-                  int $i$a$-takeIf-VehicleGunAudioService$play$2$1 = 0;
+                  int $i$a$_takeIf_VehicleGunAudioService$play$2$1 = 0;
                   boolean var27 = !Float.isInfinite(var39) && !Float.isNaN(var39) && var39 > 0.0F;
                   float var10003 = (var27 ? var37 : null) != null ? var27 ? var37 : null : 1.0F;
                   Entity var10005 = this.vehicle;

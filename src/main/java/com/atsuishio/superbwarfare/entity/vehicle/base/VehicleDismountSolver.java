@@ -209,14 +209,14 @@ public final class VehicleDismountSolver {
          vehicleBox, grounded, floorSnapper, obbs, playerWidth, playerHeight, worldClear, checkVehicleBox, primaryCandidate
       );
       if (halfW != null) {
-         int $i$a$-let-VehicleDismountSolver$solveInternal$1 = 0;
+         int $i$a$_let_VehicleDismountSolver$solveInternal$1 = 0;
          return halfW;
       } else {
          halfW = solveInternal$tryCandidate(
             vehicleBox, grounded, floorSnapper, obbs, playerWidth, playerHeight, worldClear, checkVehicleBox, secondaryCandidate
          );
          if (halfW != null) {
-            int $i$a$-let-VehicleDismountSolver$solveInternal$2 = 0;
+            int $i$a$_let_VehicleDismountSolver$solveInternal$2 = 0;
             return halfW;
          } else {
             double halfWx = playerWidth * 0.5;
@@ -272,7 +272,7 @@ public final class VehicleDismountSolver {
                         vehicleBox, grounded, floorSnapper, obbs, playerWidth, playerHeight, worldClear, checkVehicleBox, probe
                      );
                      if (var65 != null) {
-                        int $i$a$-let-VehicleDismountSolver$solveInternal$3 = 0;
+                        int $i$a$_let_VehicleDismountSolver$solveInternal$3 = 0;
                         return var65;
                      }
                   }

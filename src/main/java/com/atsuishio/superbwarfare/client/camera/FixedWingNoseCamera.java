@@ -128,7 +128,7 @@ public final class FixedWingNoseCamera {
       AircraftTerrainContact contact = vehicle.computed().getAircraftTerrainContact();
       PilotNoseView.Point var10000;
       if (contact != null) {
-         int $i$a$-let-FixedWingNoseCamera$nosePoint$point$1 = 0;
+         int $i$a$_let_FixedWingNoseCamera$nosePoint$point$1 = 0;
          Iterable $this$map$iv = contact.getBodyParts();
          int $i$f$map = 0;
          var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
@@ -136,7 +136,7 @@ public final class FixedWingNoseCamera {
 
          for (Object item$iv$iv : $this$map$iv) {
             AircraftTerrainBox part = (AircraftTerrainBox)item$iv$iv;
-            int $i$a$-map-FixedWingNoseCamera$nosePoint$point$1$1 = 0;
+            int $i$a$_map_FixedWingNoseCamera$nosePoint$point$1$1 = 0;
             destination$iv$iv.add(
                new PilotNoseView.HullPart(
                   part.getMinimum().x,
@@ -173,7 +173,7 @@ public final class FixedWingNoseCamera {
    @Nullable
    public final Vec3 position$superbwarfare(@NotNull VehicleCameraRequest request) {
       Intrinsics.checkNotNullParameter(request, "request");
-      int $i$a$-with-FixedWingNoseCamera$position$1 = 0;
+      int $i$a$_with_FixedWingNoseCamera$position$1 = 0;
       if (request.getFirstPerson() && INSTANCE.noseShown(request.getPlayer(), request.getVehicle())) {
          PilotNoseView.Point var10000 = nosePoint(request.getVehicle());
          if (var10000 == null) {
@@ -191,7 +191,7 @@ public final class FixedWingNoseCamera {
    public final Vec2 limit$superbwarfare(@NotNull VehicleCameraRequest request, @NotNull Vec2 rotation) {
       Intrinsics.checkNotNullParameter(request, "request");
       Intrinsics.checkNotNullParameter(rotation, "rotation");
-      int $i$a$-with-FixedWingNoseCamera$limit$1 = 0;
+      int $i$a$_with_FixedWingNoseCamera$limit$1 = 0;
       return request.getFirstPerson() && INSTANCE.noseShown(request.getPlayer(), request.getVehicle())
          ? PilotNoseCamera.limitLook(request.getVehicle(), request.getPartialTicks(), rotation.x, rotation.y)
          : rotation;

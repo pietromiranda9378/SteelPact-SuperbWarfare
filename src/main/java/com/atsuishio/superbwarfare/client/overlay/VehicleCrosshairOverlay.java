@@ -635,10 +635,10 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                   shootPos = data.get(GunProp.SHOOT_POS);
                   String hudDirection = shootPos.getHudOriginAttachment();
                   if (hudDirection != null) {
-                     int $i$a$-takeIf-VehicleCrosshairOverlay$resolveFrameHudRay$origin$1 = 0;
+                     int $i$a$_takeIf_VehicleCrosshairOverlay$resolveFrameHudRay$origin$1 = 0;
                      String hudDirectionString = !StringsKt.isBlank(hudDirection) ? hudDirection : null;
                      if (hudDirectionString != null) {
-                        int $i$a$-let-VehicleCrosshairOverlay$resolveFrameHudRay$origin$2 = 0;
+                        int $i$a$_let_VehicleCrosshairOverlay$resolveFrameHudRay$origin$2 = 0;
                         Vec3 var10002 = Vec3.ZERO;
                         Intrinsics.checkNotNullExpressionValue(Vec3.ZERO, "ZERO");
                         Vec3 hudDirectionVec = attachments.point(hudDirectionString, var10002);
@@ -663,10 +663,10 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                   Vec3 hudDirectionVec = hudDirectionx != null ? hudDirectionx.getVec3() : null;
                   String var25 = shootPos.getHudDirectionAttachment();
                   if (var25 != null) {
-                     int $i$a$-takeIf-VehicleCrosshairOverlay$resolveFrameHudRay$direction$1 = 0;
+                     int $i$a$_takeIf_VehicleCrosshairOverlay$resolveFrameHudRay$direction$1 = 0;
                      String var29 = !StringsKt.isBlank(var25) ? var25 : null;
                      if (var29 != null) {
-                        int $i$a$-let-VehicleCrosshairOverlay$resolveFrameHudRay$direction$2 = 0;
+                        int $i$a$_let_VehicleCrosshairOverlay$resolveFrameHudRay$direction$2 = 0;
                         Vec3 var16 = attachments.direction(var29, new Vec3(0.0, 0.0, 1.0));
                         if (var16 != null) {
                            var34 = var16;
@@ -677,16 +677,16 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
 
                   if (hudDirectionx != null) {
                      if (hudDirectionString != null) {
-                        int $i$a$-takeIf-VehicleCrosshairOverlay$resolveFrameHudRay$direction$3 = 0;
+                        int $i$a$_takeIf_VehicleCrosshairOverlay$resolveFrameHudRay$direction$3 = 0;
                         String var31 = HUD_FRAME_DIRECTIONS.contains(hudDirectionString) ? hudDirectionString : null;
                         if (var31 != null) {
-                           $i$a$-takeIf-VehicleCrosshairOverlay$resolveFrameHudRay$direction$3 = 0;
+                           $i$a$_takeIf_VehicleCrosshairOverlay$resolveFrameHudRay$direction$3 = 0;
                            var34 = attachments.direction(var31, new Vec3(0.0, 0.0, 1.0));
                         } else {
                            var34 = null;
                         }
                      } else if (hudDirectionVec != null) {
-                        int $i$a$-let-VehicleCrosshairOverlay$resolveFrameHudRay$direction$5 = 0;
+                        int $i$a$_let_VehicleCrosshairOverlay$resolveFrameHudRay$direction$5 = 0;
                         var34 = attachments.direction(VehicleSeatEyeRule.INSTANCE.legacyFrameName(shootPos.getTransform()), hudDirectionVec);
                      } else {
                         var34 = null;
@@ -775,7 +775,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
 
       double magnification = var10000;
       if (Double.isInfinite(magnification) || Double.isNaN(magnification) || !(magnification > 0.0)) {
-         int $i$a$-check-VehicleCrosshairOverlay$sightZoomText$1 = 0;
+         int $i$a$_check_VehicleCrosshairOverlay$sightZoomText$1 = 0;
          String var10 = "sight magnification is " + magnification;
          throw new IllegalStateException(var10.toString());
       } else {
@@ -819,14 +819,14 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
    private final void drawThirdPersonCross(GuiGraphics guiGraphics, float x, float y) {
       Float gap = (float)Minecraft.getInstance().getWindow().getGuiScale();
       float it = gap.floatValue();
-      int $i$a$-takeIf-VehicleCrosshairOverlay$drawThirdPersonCross$scale$1 = 0;
+      int $i$a$_takeIf_VehicleCrosshairOverlay$drawThirdPersonCross$scale$1 = 0;
       Float var10000 = !Float.isInfinite(it) && !Float.isNaN(it) && it > 0.0F ? gap : null;
       float scale = var10000 != null ? var10000 : 1.0F;
       int core = RangesKt.coerceAtLeast(Math.round(scale * 0.56F), 1);
       int gapx = Math.round(scale * 4.0F);
       int reach = Math.round(scale * 10.5F);
-      $i$a$-takeIf-VehicleCrosshairOverlay$drawThirdPersonCross$scale$1 = -(core / 2);
-      int b = $i$a$-takeIf-VehicleCrosshairOverlay$drawThirdPersonCross$scale$1 + core;
+      $i$a$_takeIf_VehicleCrosshairOverlay$drawThirdPersonCross$scale$1 = -(core / 2);
+      int b = $i$a$_takeIf_VehicleCrosshairOverlay$drawThirdPersonCross$scale$1 + core;
       PoseStack pose = guiGraphics.pose();
       pose.pushPose();
       pose.translate(x, y, 0.0F);
@@ -836,10 +836,10 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
       for (Pair var18 : CollectionsKt.listOf(var12)) {
          int edge = ((Number)var18.component1()).intValue();
          int color = ((Number)var18.component2()).intValue();
-         guiGraphics.fill($i$a$-takeIf-VehicleCrosshairOverlay$drawThirdPersonCross$scale$1 - edge, -reach - edge, b + edge, -gapx + edge, color);
-         guiGraphics.fill($i$a$-takeIf-VehicleCrosshairOverlay$drawThirdPersonCross$scale$1 - edge, gapx - edge, b + edge, reach + edge, color);
-         guiGraphics.fill(-reach - edge, $i$a$-takeIf-VehicleCrosshairOverlay$drawThirdPersonCross$scale$1 - edge, -gapx + edge, b + edge, color);
-         guiGraphics.fill(gapx - edge, $i$a$-takeIf-VehicleCrosshairOverlay$drawThirdPersonCross$scale$1 - edge, reach + edge, b + edge, color);
+         guiGraphics.fill($i$a$_takeIf_VehicleCrosshairOverlay$drawThirdPersonCross$scale$1 - edge, -reach - edge, b + edge, -gapx + edge, color);
+         guiGraphics.fill($i$a$_takeIf_VehicleCrosshairOverlay$drawThirdPersonCross$scale$1 - edge, gapx - edge, b + edge, reach + edge, color);
+         guiGraphics.fill(-reach - edge, $i$a$_takeIf_VehicleCrosshairOverlay$drawThirdPersonCross$scale$1 - edge, -gapx + edge, b + edge, color);
+         guiGraphics.fill(gapx - edge, $i$a$_takeIf_VehicleCrosshairOverlay$drawThirdPersonCross$scale$1 - edge, reach + edge, b + edge, color);
       }
 
       pose.popPose();
@@ -1009,14 +1009,14 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
    private final void drawPodCross(RenderContext $this$drawPodCross, float x, float y, boolean laid) {
       Float gap = (float)Minecraft.getInstance().getWindow().getGuiScale();
       float it = gap.floatValue();
-      int $i$a$-takeIf-VehicleCrosshairOverlay$drawPodCross$scale$1 = 0;
+      int $i$a$_takeIf_VehicleCrosshairOverlay$drawPodCross$scale$1 = 0;
       Float var10000 = !Float.isInfinite(it) && !Float.isNaN(it) && it > 0.0F ? gap : null;
       float scale = var10000 != null ? var10000 : 1.0F;
       int core = RangesKt.coerceAtLeast(Math.round(scale * 0.7F), 1);
       int gapx = Math.round(scale * 2.5F);
       int reach = Math.round(scale * 9.0F);
-      $i$a$-takeIf-VehicleCrosshairOverlay$drawPodCross$scale$1 = -(core / 2);
-      int b = $i$a$-takeIf-VehicleCrosshairOverlay$drawPodCross$scale$1 + core;
+      $i$a$_takeIf_VehicleCrosshairOverlay$drawPodCross$scale$1 = -(core / 2);
+      int b = $i$a$_takeIf_VehicleCrosshairOverlay$drawPodCross$scale$1 + core;
       PoseStack pose = $this$drawPodCross.getGuiGraphics().pose();
       pose.pushPose();
       pose.translate(x, y, 0.0F);
@@ -1028,11 +1028,11 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
          int edge = ((Number)var20.component1()).intValue();
          int color = ((Number)var20.component2()).intValue();
          $this$drawPodCross.getGuiGraphics()
-            .fill($i$a$-takeIf-VehicleCrosshairOverlay$drawPodCross$scale$1 - edge, -reach - edge, b + edge, -gapx + edge, color);
-         $this$drawPodCross.getGuiGraphics().fill($i$a$-takeIf-VehicleCrosshairOverlay$drawPodCross$scale$1 - edge, gapx - edge, b + edge, reach + edge, color);
+            .fill($i$a$_takeIf_VehicleCrosshairOverlay$drawPodCross$scale$1 - edge, -reach - edge, b + edge, -gapx + edge, color);
+         $this$drawPodCross.getGuiGraphics().fill($i$a$_takeIf_VehicleCrosshairOverlay$drawPodCross$scale$1 - edge, gapx - edge, b + edge, reach + edge, color);
          $this$drawPodCross.getGuiGraphics()
-            .fill(-reach - edge, $i$a$-takeIf-VehicleCrosshairOverlay$drawPodCross$scale$1 - edge, -gapx + edge, b + edge, color);
-         $this$drawPodCross.getGuiGraphics().fill(gapx - edge, $i$a$-takeIf-VehicleCrosshairOverlay$drawPodCross$scale$1 - edge, reach + edge, b + edge, color);
+            .fill(-reach - edge, $i$a$_takeIf_VehicleCrosshairOverlay$drawPodCross$scale$1 - edge, -gapx + edge, b + edge, color);
+         $this$drawPodCross.getGuiGraphics().fill(gapx - edge, $i$a$_takeIf_VehicleCrosshairOverlay$drawPodCross$scale$1 - edge, reach + edge, b + edge, color);
       }
 
       pose.popPose();
@@ -1041,7 +1041,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
    private final void drawSightCentre(RenderContext $this$drawSightCentre, float x, float y) {
       Float near = (float)Minecraft.getInstance().getWindow().getGuiScale();
       float it = near.floatValue();
-      int $i$a$-takeIf-VehicleCrosshairOverlay$drawSightCentre$scale$1 = 0;
+      int $i$a$_takeIf_VehicleCrosshairOverlay$drawSightCentre$scale$1 = 0;
       Float var10000 = !Float.isInfinite(it) && !Float.isNaN(it) && it > 0.0F ? near : null;
       float scale = var10000 != null ? var10000 : 1.0F;
       PoseStack pose = $this$drawSightCentre.getGuiGraphics().pose();
@@ -1050,7 +1050,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
       pose.scale(1.0F / scale, 1.0F / scale, 1.0F);
       int nearx = Math.round(scale * 10.0F);
       int far = Math.round(scale * 14.0F);
-      $i$a$-takeIf-VehicleCrosshairOverlay$drawSightCentre$scale$1 = Math.max(1, Math.round(scale * 0.5F));
+      $i$a$_takeIf_VehicleCrosshairOverlay$drawSightCentre$scale$1 = Math.max(1, Math.round(scale * 0.5F));
       Pair[] var10 = new Pair[]{TuplesKt.to(1, 1881811498), TuplesKt.to(0, -1)};
 
       for (Pair var16 : CollectionsKt.listOf(var10)) {
@@ -1058,34 +1058,34 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
          int color = ((Number)var16.component2()).intValue();
          $this$drawSightCentre.getGuiGraphics()
             .fill(
-               -$i$a$-takeIf-VehicleCrosshairOverlay$drawSightCentre$scale$1 - edge,
+               -$i$a$_takeIf_VehicleCrosshairOverlay$drawSightCentre$scale$1 - edge,
                -far - edge,
-               $i$a$-takeIf-VehicleCrosshairOverlay$drawSightCentre$scale$1 + edge,
+               $i$a$_takeIf_VehicleCrosshairOverlay$drawSightCentre$scale$1 + edge,
                -nearx + edge,
                color
             );
          $this$drawSightCentre.getGuiGraphics()
             .fill(
-               -$i$a$-takeIf-VehicleCrosshairOverlay$drawSightCentre$scale$1 - edge,
+               -$i$a$_takeIf_VehicleCrosshairOverlay$drawSightCentre$scale$1 - edge,
                nearx - edge,
-               $i$a$-takeIf-VehicleCrosshairOverlay$drawSightCentre$scale$1 + edge,
+               $i$a$_takeIf_VehicleCrosshairOverlay$drawSightCentre$scale$1 + edge,
                far + edge,
                color
             );
          $this$drawSightCentre.getGuiGraphics()
             .fill(
                -far - edge,
-               -$i$a$-takeIf-VehicleCrosshairOverlay$drawSightCentre$scale$1 - edge,
+               -$i$a$_takeIf_VehicleCrosshairOverlay$drawSightCentre$scale$1 - edge,
                -nearx + edge,
-               $i$a$-takeIf-VehicleCrosshairOverlay$drawSightCentre$scale$1 + edge,
+               $i$a$_takeIf_VehicleCrosshairOverlay$drawSightCentre$scale$1 + edge,
                color
             );
          $this$drawSightCentre.getGuiGraphics()
             .fill(
                nearx - edge,
-               -$i$a$-takeIf-VehicleCrosshairOverlay$drawSightCentre$scale$1 - edge,
+               -$i$a$_takeIf_VehicleCrosshairOverlay$drawSightCentre$scale$1 - edge,
                far + edge,
-               $i$a$-takeIf-VehicleCrosshairOverlay$drawSightCentre$scale$1 + edge,
+               $i$a$_takeIf_VehicleCrosshairOverlay$drawSightCentre$scale$1 + edge,
                color
             );
       }
@@ -1125,7 +1125,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
             VehicleAimProfile aimProfile = entity.resolveVehicleAimProfile(seatIndex, weaponIndex);
             VehicleAimPresentationFrame var104;
             if (aimProfile != null) {
-               int $i$a$-let-VehicleCrosshairOverlay$resolveBarrelAim$frame$1 = 0;
+               int $i$a$_let_VehicleCrosshairOverlay$resolveBarrelAim$frame$1 = 0;
                var104 = entity.resolveAimPresentationFrame(aimProfile.getChannel(), seatIndex, weaponIndex, $this$resolveBarrelAim.getPartialTick());
             } else {
                var104 = null;
@@ -1145,7 +1145,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                   String var106 = entity.getGunName(seatIndex, weaponIndex);
                   if (var106 != null) {
                      String it = var106;
-                     int $i$a$-let-VehicleCrosshairOverlay$resolveBarrelAim$muzzle$1 = 0;
+                     int $i$a$_let_VehicleCrosshairOverlay$resolveBarrelAim$muzzle$1 = 0;
                      var105 = entity.resolveMuzzleFrame(it, $this$resolveBarrelAim.getPartialTick());
                   } else {
                      var105 = null;
@@ -1189,7 +1189,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                                  .frameSight(entity, (Player)$this$resolveBarrelAim.getPlayer(), $this$resolveBarrelAim.getPartialTick());
                            zero = VehicleGeometricZeroDistanceClient.activeFcsState((Player)$this$resolveBarrelAim.getPlayer());
                            if (zero != null) {
-                              int $i$a$-takeIf-VehicleCrosshairOverlay$resolveBarrelAim$zeroRange$1 = 0;
+                              int $i$a$_takeIf_VehicleCrosshairOverlay$resolveBarrelAim$zeroRange$1 = 0;
                               VehicleGeometricZeroDistanceClient.ActiveFcsView zeroElevation = zero.getStatus() == VehicleGeometricZeroWireStatus.SOLUTION
                                  ? zero
                                  : null;
@@ -1206,7 +1206,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                         label461: {
                            zeroRange = var107;
                            if (zero != null) {
-                              int $i$a$-takeIf-VehicleCrosshairOverlay$resolveBarrelAim$zeroElevation$1 = 0;
+                              int $i$a$_takeIf_VehicleCrosshairOverlay$resolveBarrelAim$zeroElevation$1 = 0;
                               VehicleGeometricZeroDistanceClient.ActiveFcsView impact = zero.getStatus() == VehicleGeometricZeroWireStatus.SOLUTION
                                  ? zero
                                  : null;
@@ -1229,11 +1229,11 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                            NominalShotSnapshot var110 = capture.getSnapshot();
                            if (var110 != null) {
                               NominalShotSnapshot aimPoint = var110;
-                              int $i$a$-takeIf-VehicleCrosshairOverlay$resolveBarrelAim$impact$1 = 0;
+                              int $i$a$_takeIf_VehicleCrosshairOverlay$resolveBarrelAim$impact$1 = 0;
                               NominalShotSnapshot var111 = aimPoint.getSelectedWeaponIndex() == weaponIndex ? aimPoint : null;
                               if (var111 != null) {
                                  NominalShotSnapshot shot = var111;
-                                 $i$a$-takeIf-VehicleCrosshairOverlay$resolveBarrelAim$impact$1 = 0;
+                                 $i$a$_takeIf_VehicleCrosshairOverlay$resolveBarrelAim$impact$1 = 0;
                                  var109 = VehicleRangeBallistics.INSTANCE.atRangePlane(shot, sight.getOrigin(), sight.getDirection(), zeroRange);
                                  break label454;
                               }
@@ -1259,7 +1259,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                            if (frame != null) {
                               Float var71 = frame.getLaidRangeBlocks();
                               float it = var71.floatValue();
-                              int $i$a$-takeIf-VehicleCrosshairOverlay$resolveBarrelAim$presentedLaidRange$1 = 0;
+                              int $i$a$_takeIf_VehicleCrosshairOverlay$resolveBarrelAim$presentedLaidRange$1 = 0;
                               Float var112 = !Float.isInfinite(it) && !Float.isNaN(it) && it > 0.0F ? var71 : null;
                               if (var112 != null) {
                                  var113 = (double)var112.floatValue();
@@ -1273,7 +1273,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                         Double presentedLaidRange = var113;
                         Vec3 var114;
                         if (sight != null) {
-                           int $i$a$-let-VehicleCrosshairOverlay$resolveBarrelAim$sightPoint$1 = 0;
+                           int $i$a$_let_VehicleCrosshairOverlay$resolveBarrelAim$sightPoint$1 = 0;
                            double range = zeroRange != null
                               ? resolveBarrelAim$laidRange(sight, turretMuzzle, entity, $this$resolveBarrelAim, zeroRange)
                               : (
@@ -1289,7 +1289,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                         label418: {
                            Vec3 sightPoint = var114;
                            if (sightPoint != null) {
-                              int $i$a$-let-VehicleCrosshairOverlay$resolveBarrelAim$aimPoint$1 = 0;
+                              int $i$a$_let_VehicleCrosshairOverlay$resolveBarrelAim$aimPoint$1 = 0;
                               VehicleSightConvergence var115 = VehicleSightConvergence.INSTANCE;
                               Intrinsics.checkNotNull(actualDirectionx);
                               var116 = var115.borePointNear(origin, actualDirectionx, sightPoint);
@@ -1318,7 +1318,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
 
                            VehicleAimLead.Lead var117;
                            if (sight != null) {
-                              int $i$a$-let-VehicleCrosshairOverlay$resolveBarrelAim$lead$1 = 0;
+                              int $i$a$_let_VehicleCrosshairOverlay$resolveBarrelAim$lead$1 = 0;
                               var117 = VehicleGunnerSightClient.INSTANCE
                                  .ledBore(entity, (Player)$this$resolveBarrelAim.getPlayer(), frame, sight, $this$resolveBarrelAim.getPartialTick());
                            } else {
@@ -1341,7 +1341,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                                  Vec3 var53 = var10002;
                                  Vec3 var52 = var10001;
                                  VehicleSightConvergence var51 = var119;
-                                 int $i$a$-let-VehicleCrosshairOverlay$resolveBarrelAim$ledScreen$1 = 0;
+                                 int $i$a$_let_VehicleCrosshairOverlay$resolveBarrelAim$ledScreen$1 = 0;
                                  double var57 = resolveBarrelAim$laidRange(sight, turretMuzzle, entity, $this$resolveBarrelAim, centerResidual);
                                  var119 = var51;
                                  var10001 = var52;
@@ -1357,13 +1357,13 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                               Intrinsics.checkNotNullExpressionValue(var10003, "add(...)");
                               Vec3 commandDirection = var119.borePointNear(var10001, var10002, var10003);
                               if (commandDirection != null) {
-                                 int $i$a$-takeIf-VehicleCrosshairOverlay$resolveBarrelAim$ledScreen$2 = 0;
+                                 int $i$a$_takeIf_VehicleCrosshairOverlay$resolveBarrelAim$ledScreen$2 = 0;
                                  Vec3 var80 = commandDirection.subtract(camera.getPosition()).dot(cameraLook.normalize()) > 0.0 ? commandDirection : null;
                                  if (var80 != null) {
                                     Vec3 cameraOrigin = VectorToolKt.worldToScreen(var80);
                                     if (cameraOrigin != null) {
                                        label379: {
-                                          int $i$a$-takeIf-VehicleCrosshairOverlay$resolveBarrelAim$ledScreen$3 = 0;
+                                          int $i$a$_takeIf_VehicleCrosshairOverlay$resolveBarrelAim$ledScreen$3 = 0;
                                           double var40 = cameraOrigin.x;
                                           if (!Double.isInfinite(var40) && !Double.isNaN(var40)) {
                                              var40 = cameraOrigin.y;
@@ -1403,7 +1403,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                               Vec3 var122 = $this$resolveBarrelAim.getPlayer().getViewVector($this$resolveBarrelAim.getPartialTick());
                               if (var122 != null) {
                                  Vec3 var83 = var122;
-                                 int $i$a$-takeIf-VehicleCrosshairOverlay$resolveBarrelAim$commandDirection$1 = 0;
+                                 int $i$a$_takeIf_VehicleCrosshairOverlay$resolveBarrelAim$commandDirection$1 = 0;
                                  Vec3 var123 = this.finiteDirection(var83) ? var83 : null;
                                  if (var123 != null) {
                                     var121 = var123.normalize();
@@ -1424,13 +1424,13 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                               Vec3 cameraOrigin = camera.getPosition();
                               Vec3 cameraDirection = cameraLook.normalize();
                               if (impact != null) {
-                                 int $i$a$-takeIf-VehicleCrosshairOverlay$resolveBarrelAim$impactProjection$1 = 0;
+                                 int $i$a$_takeIf_VehicleCrosshairOverlay$resolveBarrelAim$impactProjection$1 = 0;
                                  Vec3 var86 = impact.subtract(cameraOrigin).dot(cameraDirection) > 0.0 ? impact : null;
                                  if (var86 != null) {
                                     Vec3 var90 = VectorToolKt.worldToScreen(var86);
                                     if (var90 != null) {
                                        label343: {
-                                          int $i$a$-takeIf-VehicleCrosshairOverlay$resolveBarrelAim$impactProjection$2 = 0;
+                                          int $i$a$_takeIf_VehicleCrosshairOverlay$resolveBarrelAim$impactProjection$2 = 0;
                                           double reticleY = var90.x;
                                           if (!Double.isInfinite(reticleY) && !Double.isNaN(reticleY)) {
                                              reticleY = var90.y;
@@ -1465,7 +1465,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                            double var129;
                            if (ledScreen != null) {
                               double var99 = var126;
-                              int $i$a$-let-VehicleCrosshairOverlay$resolveBarrelAim$reticleX$1 = 0;
+                              int $i$a$_let_VehicleCrosshairOverlay$resolveBarrelAim$reticleX$1 = 0;
                               double var101 = ledScreen.x - projectedX;
                               var126 = var99;
                               var129 = var101;
@@ -1477,7 +1477,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                            double var127 = impactProjection != null ? impactProjection.y : projectedY;
                            if (ledScreen != null) {
                               double var100 = var127;
-                              int $i$a$-let-VehicleCrosshairOverlay$resolveBarrelAim$reticleY$1 = 0;
+                              int $i$a$_let_VehicleCrosshairOverlay$resolveBarrelAim$reticleY$1 = 0;
                               double var102 = ledScreen.y - projectedY;
                               var127 = var100;
                               var129 = var102;
@@ -1514,7 +1514,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                            } else {
                               var128 = zeroElevation;
                               if (zeroElevation == null) {
-                                 int $i$a$-checkNotNull-VehicleCrosshairOverlay$resolveBarrelAim$solutionElevation$1 = 0;
+                                 int $i$a$_checkNotNull_VehicleCrosshairOverlay$resolveBarrelAim$solutionElevation$1 = 0;
                                  String var98 = "fire-control impact point without an elevation offset (vehicle " + entity.getId() + " seat " + seatIndex + ")";
                                  throw new IllegalStateException(var98.toString());
                               }
@@ -1617,7 +1617,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
             (Player)$this$renderCcipIndicator.getPlayer(), $this$renderCcipIndicator.getPartialTick()
          );
          if (var10000 == null) {
-            int $i$a$-run-VehicleCrosshairOverlay$renderCcipIndicator$view$1 = 0;
+            int $i$a$_run_VehicleCrosshairOverlay$renderCcipIndicator$view$1 = 0;
             ccipScreenSmoother.reset();
          } else {
             VehicleCcipPresentation.View view = var10000;
@@ -1836,7 +1836,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
       ResourceLocation typeId = var10000;
       if (ClientEventHandler.zoomVehicle) {
          ResourceLocation base = new ResourceLocation(typeId.getNamespace(), "textures/overlay/vehicle/crosshair/" + typeId.getPath() + "_physical_zoom.png");
-         int $i$a$-takeIf-VehicleCrosshairOverlay$resolvePhysicalCrosshairTexture$zoomTexture$1 = 0;
+         int $i$a$_takeIf_VehicleCrosshairOverlay$resolvePhysicalCrosshairTexture$zoomTexture$1 = 0;
          VehicleCrosshairOverlay var10 = INSTANCE;
          Intrinsics.checkNotNull(manager);
          var10000 = var10.hasPhysicalCrosshairResource(manager, base) ? base : null;
@@ -1870,12 +1870,12 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
       Boolean present = physicalCrosshairResourceCache.get(key);
       if (present != null) {
          boolean it = present;
-         int $i$a$-let-VehicleCrosshairOverlay$hasPhysicalCrosshairResource$1 = 0;
+         int $i$a$_let_VehicleCrosshairOverlay$hasPhysicalCrosshairResource$1 = 0;
          return it;
       } else {
          if (physicalCrosshairResourceCache.size() >= 128) {
             Iterator $this$hasPhysicalCrosshairResource_u24lambda_u2434 = physicalCrosshairResourceCache.entrySet().iterator();
-            int $i$a$-run-VehicleCrosshairOverlay$hasPhysicalCrosshairResource$2 = 0;
+            int $i$a$_run_VehicleCrosshairOverlay$hasPhysicalCrosshairResource$2 = 0;
             if ($this$hasPhysicalCrosshairResource_u24lambda_u2434.hasNext()) {
                $this$hasPhysicalCrosshairResource_u24lambda_u2434.next();
                $this$hasPhysicalCrosshairResource_u24lambda_u2434.remove();

@@ -250,7 +250,7 @@ public abstract class FastThrowableProjectile
          String var5 = "Failed requirement.";
          throw new IllegalArgumentException(var5.toString());
       } else if (this.physicalRocketFlight != null) {
-         int $i$a$-require-FastThrowableProjectile$initializePhysicalRocketFlight$1 = 0;
+         int $i$a$_require_FastThrowableProjectile$initializePhysicalRocketFlight$1 = 0;
          String var4 = "Physical rocket motor already initialized";
          throw new IllegalArgumentException(var4.toString());
       } else {
@@ -269,7 +269,7 @@ public abstract class FastThrowableProjectile
          String var4 = "Failed requirement.";
          throw new IllegalArgumentException(var4.toString());
       } else if (this.rocketMotorFlight != null || this.physicalRocketFlight != null) {
-         int $i$a$-require-FastThrowableProjectile$initializeRocketMotorFlight$1 = 0;
+         int $i$a$_require_FastThrowableProjectile$initializeRocketMotorFlight$1 = 0;
          String var3 = "Rocket motor already initialized";
          throw new IllegalArgumentException(var3.toString());
       } else {
@@ -289,7 +289,7 @@ public abstract class FastThrowableProjectile
    private final double presentedSteps(float partialTick) {
       double presented = this.clientPresentedSteps(partialTick);
       if (Double.isNaN(presented)) {
-         int $i$a$-check-FastThrowableProjectile$presentedSteps$1 = 0;
+         int $i$a$_check_FastThrowableProjectile$presentedSteps$1 = 0;
          String var5 = "Client-flown round " + super.stringUUID + " has no presentation";
          throw new IllegalStateException(var5.toString());
       } else {
@@ -557,7 +557,7 @@ public abstract class FastThrowableProjectile
       int $i$f$readIfPresent = 0;
       boolean present$iv = compound.contains(key$iv);
       if (present$iv) {
-         int $i$a$-readIfPresent$default-FastThrowableProjectile$readAdditionalSaveData$1 = 0;
+         int $i$a$_readIfPresent$default_FastThrowableProjectile$readAdditionalSaveData$1 = 0;
          this.damageValue = compound.getFloat(key$iv);
       }
 
@@ -566,7 +566,7 @@ public abstract class FastThrowableProjectile
       $i$f$readIfPresent = 0;
       present$iv = compound.contains(key$iv);
       if (present$iv) {
-         int $i$a$-readIfPresent$default-FastThrowableProjectile$readAdditionalSaveData$2 = 0;
+         int $i$a$_readIfPresent$default_FastThrowableProjectile$readAdditionalSaveData$2 = 0;
          this.explosionDamageValue = compound.getFloat(key$iv);
       }
 
@@ -575,7 +575,7 @@ public abstract class FastThrowableProjectile
       $i$f$readIfPresent = 0;
       present$iv = compound.contains(key$iv);
       if (present$iv) {
-         int $i$a$-readIfPresent$default-FastThrowableProjectile$readAdditionalSaveData$3 = 0;
+         int $i$a$_readIfPresent$default_FastThrowableProjectile$readAdditionalSaveData$3 = 0;
          this.explosionRadiusValue = compound.getFloat(key$iv);
       }
 
@@ -584,7 +584,7 @@ public abstract class FastThrowableProjectile
       $i$f$readIfPresent = 0;
       present$iv = compound.contains(key$iv);
       if (present$iv) {
-         int $i$a$-readIfPresent$default-FastThrowableProjectile$readAdditionalSaveData$4 = 0;
+         int $i$a$_readIfPresent$default_FastThrowableProjectile$readAdditionalSaveData$4 = 0;
          this.durability = compound.getInt(key$iv);
       }
 
@@ -593,7 +593,7 @@ public abstract class FastThrowableProjectile
       $i$f$readIfPresent = 0;
       present$iv = compound.contains(key$iv);
       if (present$iv) {
-         int $i$a$-readIfPresent$default-FastThrowableProjectile$readAdditionalSaveData$5 = 0;
+         int $i$a$_readIfPresent$default_FastThrowableProjectile$readAdditionalSaveData$5 = 0;
          this.lifeValue = compound.getInt(key$iv);
       }
 
@@ -602,7 +602,7 @@ public abstract class FastThrowableProjectile
       $i$f$readIfPresent = 0;
       present$iv = compound.contains(key$iv);
       if (present$iv) {
-         int $i$a$-readIfPresent$default-FastThrowableProjectile$readAdditionalSaveData$6 = 0;
+         int $i$a$_readIfPresent$default_FastThrowableProjectile$readAdditionalSaveData$6 = 0;
          this.gravityValue = compound.getFloat(key$iv);
       }
 
@@ -611,7 +611,7 @@ public abstract class FastThrowableProjectile
       $i$f$readIfPresent = 0;
       present$iv = compound.contains(key$iv);
       if (present$iv) {
-         int $i$a$-readIfPresent$default-FastThrowableProjectile$readAdditionalSaveData$7 = 0;
+         int $i$a$_readIfPresent$default_FastThrowableProjectile$readAdditionalSaveData$7 = 0;
          this.firstHit = compound.getBoolean(key$iv);
       }
 
@@ -620,7 +620,7 @@ public abstract class FastThrowableProjectile
       $i$f$readIfPresent = 0;
       present$iv = compound.contains(key$iv);
       if (present$iv) {
-         int $i$a$-readIfPresent$default-FastThrowableProjectile$readAdditionalSaveData$8 = 0;
+         int $i$a$_readIfPresent$default_FastThrowableProjectile$readAdditionalSaveData$8 = 0;
          this.exploded = compound.getBoolean(key$iv);
       }
 
@@ -629,7 +629,7 @@ public abstract class FastThrowableProjectile
       $i$f$readIfPresent = 0;
       present$iv = compound.contains(key$iv);
       if (present$iv) {
-         int $i$a$-readIfPresent$default-FastThrowableProjectile$readAdditionalSaveData$9 = 0;
+         int $i$a$_readIfPresent$default_FastThrowableProjectile$readAdditionalSaveData$9 = 0;
          super.tickCount = RangesKt.coerceAtLeast(compound.getInt(key$iv), 0);
       }
 
@@ -705,13 +705,13 @@ public abstract class FastThrowableProjectile
       PresentationIdCodec.write(this._presentationId, compound);
       if (this.physicalRocketFlight != null) {
          PhysicalRocketFlight it = this.physicalRocketFlight;
-         int $i$a$-let-FastThrowableProjectile$addAdditionalSaveData$1 = 0;
+         int $i$a$_let_FastThrowableProjectile$addAdditionalSaveData$1 = 0;
          compound.put("SbwPhysicalRocketFlight", (Tag)it.toTag());
       }
 
       if (this.rocketMotorFlight != null) {
          RocketMotorFlight it = this.rocketMotorFlight;
-         int $i$a$-let-FastThrowableProjectile$addAdditionalSaveData$2 = 0;
+         int $i$a$_let_FastThrowableProjectile$addAdditionalSaveData$2 = 0;
          compound.put("SbwRocketMotorFlight", (Tag)it.toTag());
       }
    }
@@ -776,7 +776,7 @@ public abstract class FastThrowableProjectile
             ResolvedProjectileCollision var10001 = profile.getCollision();
             if (var10001 != null) {
                ResolvedProjectileCollision it = var10001;
-               int $i$a$-let-FastThrowableProjectile$applyProjectileProfile$1 = 0;
+               int $i$a$_let_FastThrowableProjectile$applyProjectileProfile$1 = 0;
                var6 = EntityDimensions.fixed(it.getWidth(), it.getHeight());
                var10000 = this;
                break label12;
@@ -805,18 +805,18 @@ public abstract class FastThrowableProjectile
    private final ClientFlightPresentation clientPresentation() {
       ClientFlightPresentation start = this.presentation;
       if (start != null) {
-         int $i$a$-let-FastThrowableProjectile$clientPresentation$1 = 0;
+         int $i$a$_let_FastThrowableProjectile$clientPresentation$1 = 0;
          return start;
       } else if (!this.level().isClientSide || !this.ballisticSpawned || !this.smoothsBallisticFlight()) {
          return null;
       } else if (this.spawnPosition == null) {
-         int $i$a$-checkNotNull-FastThrowableProjectile$clientPresentation$start$1 = 0;
+         int $i$a$_checkNotNull_FastThrowableProjectile$clientPresentation$start$1 = 0;
          String var6 = "Client-flown round " + super.stringUUID + " has spawn data but no spawn position";
          throw new IllegalStateException(var6.toString());
       } else {
          Vec3 startx = this.spawnPosition;
          ClientFlightPresentation var2 = new ClientFlightPresentation(this.spawnStep, startx);
-         int $i$a$-also-FastThrowableProjectile$clientPresentation$2 = 0;
+         int $i$a$_also_FastThrowableProjectile$clientPresentation$2 = 0;
          this.presentation = var2;
          return var2;
       }
@@ -825,7 +825,7 @@ public abstract class FastThrowableProjectile
    private final ClientFlightPresentation requirePresentation(String what) {
       ClientFlightPresentation var10000 = this.clientPresentation();
       if (var10000 == null) {
-         int $i$a$-checkNotNull-FastThrowableProjectile$requirePresentation$1 = 0;
+         int $i$a$_checkNotNull_FastThrowableProjectile$requirePresentation$1 = 0;
          String var3 = what + " for " + EntityType.getKey(this.getType()) + " " + super.stringUUID + ", which this client does not fly";
          throw new IllegalStateException(var3.toString());
       } else {
@@ -912,7 +912,7 @@ public abstract class FastThrowableProjectile
       } else {
          double factor = this.passVelocityFactor(body, stepStart, velocity);
          if (Double.isInfinite(factor) || Double.isNaN(factor) || !(factor > 0.0)) {
-            int $i$a$-require-FastThrowableProjectile$contactPassVelocityFactor$1 = 0;
+            int $i$a$_require_FastThrowableProjectile$contactPassVelocityFactor$1 = 0;
             String var9 = EntityType.getKey(this.getType()) + " pass velocity factor " + factor + " on " + EntityType.getKey(body.getType());
             throw new IllegalArgumentException(var9.toString());
          } else {
@@ -949,7 +949,7 @@ public abstract class FastThrowableProjectile
    public void acceptPredictedContact(int step, @NotNull Vec3 point) {
       Intrinsics.checkNotNullParameter(point, "point");
       if (!this.level().isClientSide) {
-         int $i$a$-check-FastThrowableProjectile$acceptPredictedContact$1 = 0;
+         int $i$a$_check_FastThrowableProjectile$acceptPredictedContact$1 = 0;
          String var4 = "Predicted contacts are presented on the client";
          throw new IllegalStateException(var4.toString());
       } else if (!this.isRemoved() && !this.clientImpact.getStopped() && !this.clientImpact.getPending()) {
@@ -970,7 +970,7 @@ public abstract class FastThrowableProjectile
    @Override
    public void withdrawPredictedContact(int step) {
       if (!this.level().isClientSide) {
-         int $i$a$-check-FastThrowableProjectile$withdrawPredictedContact$1 = 0;
+         int $i$a$_check_FastThrowableProjectile$withdrawPredictedContact$1 = 0;
          String var3 = "Predicted contacts are presented on the client";
          throw new IllegalStateException(var3.toString());
       } else if (!this.isRemoved()) {
@@ -1147,7 +1147,7 @@ public abstract class FastThrowableProjectile
    public Integer clientShooterId() {
       Integer var1 = this.clipShooterId;
       int it = var1.intValue();
-      int $i$a$-takeIf-FastThrowableProjectile$clientShooterId$1 = 0;
+      int $i$a$_takeIf_FastThrowableProjectile$clientShooterId$1 = 0;
       return it >= 0 ? var1 : null;
    }
 
@@ -1168,7 +1168,7 @@ public abstract class FastThrowableProjectile
    public Integer clientShooterRootVehicleId() {
       Integer var1 = this.clipShooterRootId;
       int it = var1.intValue();
-      int $i$a$-takeIf-FastThrowableProjectile$clientShooterRootVehicleId$1 = 0;
+      int $i$a$_takeIf_FastThrowableProjectile$clientShooterRootVehicleId$1 = 0;
       return it >= 0 ? var1 : null;
    }
 
@@ -1182,7 +1182,7 @@ public abstract class FastThrowableProjectile
    public void acceptImpactPoint(@NotNull Vec3 point, int step) {
       Intrinsics.checkNotNullParameter(point, "point");
       if (!this.level().isClientSide) {
-         int $i$a$-check-FastThrowableProjectile$acceptImpactPoint$1 = 0;
+         int $i$a$_check_FastThrowableProjectile$acceptImpactPoint$1 = 0;
          String var4 = "Impact points are presented on the client";
          throw new IllegalStateException(var4.toString());
       } else if (!this.isRemoved()) {
@@ -1215,7 +1215,7 @@ public abstract class FastThrowableProjectile
       Intrinsics.checkNotNullParameter(position, "position");
       Intrinsics.checkNotNullParameter(velocity, "velocity");
       if (!this.level().isClientSide) {
-         int $i$a$-check-FastThrowableProjectile$clientRebaseFlight$1 = 0;
+         int $i$a$_check_FastThrowableProjectile$clientRebaseFlight$1 = 0;
          String var6 = "Client-flown rounds are rebased on the client";
          throw new IllegalStateException(var6.toString());
       } else {
@@ -1239,7 +1239,7 @@ public abstract class FastThrowableProjectile
    @Override
    public void clientFarFlightPaused(boolean paused) {
       if (!this.level().isClientSide) {
-         int $i$a$-check-FastThrowableProjectile$clientFarFlightPaused$1 = 0;
+         int $i$a$_check_FastThrowableProjectile$clientFarFlightPaused$1 = 0;
          String var3 = "Far-flight pauses are presented on the client";
          throw new IllegalStateException(var3.toString());
       } else {
@@ -1253,7 +1253,7 @@ public abstract class FastThrowableProjectile
    @Override
    public boolean clientFarFlightPaused() {
       if (!this.level().isClientSide) {
-         int $i$a$-check-FastThrowableProjectile$clientFarFlightPaused$2 = 0;
+         int $i$a$_check_FastThrowableProjectile$clientFarFlightPaused$2 = 0;
          String var2 = "Far-flight pauses are presented on the client";
          throw new IllegalStateException(var2.toString());
       } else {
@@ -1293,7 +1293,7 @@ public abstract class FastThrowableProjectile
          Double var11 = ServerTimeEstimate.serverTime();
          if (var11 != null) {
             double it = var11.doubleValue();
-            int $i$a$-let-FastThrowableProjectile$tick$smoothed$1 = 0;
+            int $i$a$_let_FastThrowableProjectile$tick$smoothed$1 = 0;
             var11 = this.stallHold.serverStepAt(it, now);
          } else {
             var11 = null;
@@ -1403,7 +1403,7 @@ public abstract class FastThrowableProjectile
                if (!this.level().isClientSide && !this.isRemoved()) {
                   if (this.physicalRocketFlight != null) {
                      PhysicalRocketFlight it = this.physicalRocketFlight;
-                     int $i$a$-let-FastThrowableProjectile$stepOnce$1 = 0;
+                     int $i$a$_let_FastThrowableProjectile$stepOnce$1 = 0;
                      Vec3 var10002 = this.getDeltaMovement();
                      Intrinsics.checkNotNullExpressionValue(var10002, "getDeltaMovement(...)");
                      this.setDeltaMovement(it.advance(var10002));
@@ -1413,7 +1413,7 @@ public abstract class FastThrowableProjectile
                if (!this.isRemoved()) {
                   if (this.rocketMotorFlight != null) {
                      RocketMotorFlight it = this.rocketMotorFlight;
-                     int $i$a$-let-FastThrowableProjectile$stepOnce$2 = 0;
+                     int $i$a$_let_FastThrowableProjectile$stepOnce$2 = 0;
                      int var43 = super.tickCount;
                      Vec3 var10003 = this.getDeltaMovement();
                      Intrinsics.checkNotNullExpressionValue(var10003, "getDeltaMovement(...)");
@@ -1445,7 +1445,7 @@ public abstract class FastThrowableProjectile
                      Vec3 var35 = this.ballisticCorrection.next();
                      if (var35 != null) {
                         Vec3 it = var35;
-                        int $i$a$-let-FastThrowableProjectile$stepOnce$3 = 0;
+                        int $i$a$_let_FastThrowableProjectile$stepOnce$3 = 0;
                         this.setPos(this.getX() + it.x, this.getY() + it.y, this.getZ() + it.z);
                      }
 
@@ -1456,7 +1456,7 @@ public abstract class FastThrowableProjectile
                         ClientImpactClip.Contact touched = this.clientContact(stepStart, var44);
                         ClientImpactClip.Contact var36;
                         if (touched != null) {
-                           int $i$a$-takeUnless-FastThrowableProjectile$stepOnce$contact$1 = 0;
+                           int $i$a$_takeUnless_FastThrowableProjectile$stepOnce$contact$1 = 0;
                            var36 = !touched.passes ? touched : null;
                         } else {
                            var36 = null;
@@ -1618,7 +1618,7 @@ public abstract class FastThrowableProjectile
             : null;
          Entity var13;
          if (struck != null) {
-            int $i$a$-takeIf-FastThrowableProjectile$onHit$vehicle$1 = 0;
+            int $i$a$_takeIf_FastThrowableProjectile$onHit$vehicle$1 = 0;
             var13 = struck.getRootVehicle() instanceof VehicleEntity ? struck : null;
          } else {
             var13 = null;
@@ -1789,7 +1789,7 @@ public abstract class FastThrowableProjectile
                label112: {
                   ProjectileImpactContext context = var16;
                   if (context != null) {
-                     int $i$a$-let-FastThrowableProjectile$onHitResolved$resolution$1 = 0;
+                     int $i$a$_let_FastThrowableProjectile$onHitResolved$resolution$1 = 0;
                      var17 = ProjectileImpactResolver.resolve(context);
                      if (var17 != null) {
                         break label112;
@@ -1820,21 +1820,21 @@ public abstract class FastThrowableProjectile
                   Float var18 = resolution.getResidualDamage();
                   if (var18 != null) {
                      float it = var18.floatValue();
-                     int $i$a$-let-FastThrowableProjectile$onHitResolved$1 = 0;
+                     int $i$a$_let_FastThrowableProjectile$onHitResolved$1 = 0;
                      this.damageValue = it;
                   }
 
                   Float var19 = resolution.getResidualExplosionDamage();
                   if (var19 != null) {
                      float it = var19.floatValue();
-                     int $i$a$-let-FastThrowableProjectile$onHitResolved$2 = 0;
+                     int $i$a$_let_FastThrowableProjectile$onHitResolved$2 = 0;
                      this.explosionDamageValue = it;
                   }
 
                   Float var20 = resolution.getResidualExplosionRadius();
                   if (var20 != null) {
                      float it = var20.floatValue();
-                     int $i$a$-let-FastThrowableProjectile$onHitResolved$3 = 0;
+                     int $i$a$_let_FastThrowableProjectile$onHitResolved$3 = 0;
                      this.explosionRadiusValue = it;
                   }
 
@@ -2151,12 +2151,12 @@ public abstract class FastThrowableProjectile
    public boolean isMotorBurning() {
       PhysicalRocketFlight var1 = this.physicalRocketFlight;
       if (var1 != null) {
-         int $i$a$-let-FastThrowableProjectile$isMotorBurning$1 = 0;
+         int $i$a$_let_FastThrowableProjectile$isMotorBurning$1 = 0;
          return super.tickCount / 20.0 < var1.getConfiguration().getMotor().getBurnDurationSeconds();
       } else {
          RocketMotorFlight var4 = this.rocketMotorFlight;
          if (var4 != null) {
-            int $i$a$-let-FastThrowableProjectile$isMotorBurning$2 = 0;
+            int $i$a$_let_FastThrowableProjectile$isMotorBurning$2 = 0;
             return super.tickCount <= var4.getMotor().getBurnTicks();
          } else {
             return this.isFastMoving();
@@ -2187,7 +2187,7 @@ public abstract class FastThrowableProjectile
       Vec3 native = this.ballisticStep(velocity);
       if (this.rocketMotorFlight != null) {
          RocketMotorFlight var4 = this.rocketMotorFlight;
-         int $i$a$-takeIf-FastThrowableProjectile$ballisticStepAt$1 = 0;
+         int $i$a$_takeIf_FastThrowableProjectile$ballisticStepAt$1 = 0;
          RocketMotorFlight var10000 = tick >= 1 ? var4 : null;
          if ((tick >= 1 ? var4 : null) != null) {
             Vec3 var7 = var10000.step(tick, native);
@@ -2531,7 +2531,7 @@ public abstract class FastThrowableProjectile
                Vec3 var10001 = current$iv.add(direction$iv.scale(distance$iv));
                Intrinsics.checkNotNullExpressionValue(var10001, "add(...)");
                Vec3 pos = var10001;
-               int $i$a$-emitNativeTrail-FastThrowableProjectile$largeTrail$1 = 0;
+               int $i$a$_emitNativeTrail_FastThrowableProjectile$largeTrail$1 = 0;
                level$iv.addParticle((ParticleOptions)ParticleTypes.CAMPFIRE_COSY_SMOKE, pos.x, pos.y, pos.z, 0.0, 0.0, 0.0);
             }
          }
@@ -2554,7 +2554,7 @@ public abstract class FastThrowableProjectile
                Vec3 var10001 = current$iv.add(direction$iv.scale(distance$iv));
                Intrinsics.checkNotNullExpressionValue(var10001, "add(...)");
                Vec3 pos = var10001;
-               int $i$a$-emitNativeTrail-FastThrowableProjectile$mediumTrail$1 = 0;
+               int $i$a$_emitNativeTrail_FastThrowableProjectile$mediumTrail$1 = 0;
                float random = super.random.nextFloat();
                level$iv.addParticle(
                   new CustomCloudOption(0.6F, 0.58F, 0.57F, (int)(120 + 40 * random), 1.5F + 0.5F * random, 0.0F, false, false),
@@ -2586,7 +2586,7 @@ public abstract class FastThrowableProjectile
                Vec3 var10001 = current$iv.add(direction$iv.scale(distance$iv));
                Intrinsics.checkNotNullExpressionValue(var10001, "add(...)");
                Vec3 pos = var10001;
-               int $i$a$-emitNativeTrail-FastThrowableProjectile$smallTrail$1 = 0;
+               int $i$a$_emitNativeTrail_FastThrowableProjectile$smallTrail$1 = 0;
                float random = super.random.nextFloat();
                level$iv.addParticle((ParticleOptions)ParticleTypes.SMOKE, pos.x + 0.25F * random, pos.y + 0.25F * random, pos.z + 0.25F * random, 0.0, 0.0, 0.0);
             }

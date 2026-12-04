@@ -115,7 +115,7 @@ public final class AircraftDebrisMotion {
          var10000 = this;
          if (this.halfExtents != null) {
             Vec3 it = this.halfExtents;
-            int $i$a$-let-AircraftDebrisMotion$supports$1 = 0;
+            int $i$a$_let_AircraftDebrisMotion$supports$1 = 0;
             var10001 = Companion.samples(it, 2);
             var10000 = this;
             if (var10001 != null) {
@@ -134,7 +134,7 @@ public final class AircraftDebrisMotion {
          if (this.halfExtents != null) {
             Vec3 var23 = this.halfExtents;
             Collection var21 = var10001;
-            int $i$a$-let-AircraftDebrisMotion$sweepSamples$1 = 0;
+            int $i$a$_let_AircraftDebrisMotion$sweepSamples$1 = 0;
             List var22 = Companion.samples(var23, 3);
             var10000 = this;
             var10001 = var21;
@@ -323,9 +323,9 @@ public final class AircraftDebrisMotion {
       int $i$f$forEach = 0;
 
       for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-         int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+         int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
          Vec3 local = (Vec3)element$iv$iv$iv;
-         int $i$a$-mapNotNull-AircraftDebrisMotion$sweep$1 = 0;
+         int $i$a$_mapNotNull_AircraftDebrisMotion$sweep$1 = 0;
          Vec3 offset = offset$default(this, local, null, 2, null);
          Vec3 sampleFrom = from.add(offset);
          Vec3 sampleTo = to.add(offset);
@@ -334,7 +334,7 @@ public final class AircraftDebrisMotion {
          AircraftDebrisMotion.Contact var10000 = (AircraftDebrisMotion.Contact)cast.invoke(sampleFrom, sampleTo);
          if (var10000 != null) {
             AircraftDebrisMotion.Contact it = var10000;
-            int $i$a$-let-AircraftDebrisMotion$sweep$1$1 = 0;
+            int $i$a$_let_AircraftDebrisMotion$sweep$1$1 = 0;
             var10000 = new AircraftDebrisMotion.Contact;
             Vec3 var10002 = it.getPosition().subtract(offset);
             Intrinsics.checkNotNullExpressionValue(var10002, "subtract(...)");
@@ -351,7 +351,7 @@ public final class AircraftDebrisMotion {
 
          if (var10000 != null) {
             Object it$iv$iv = var10000;
-            int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+            int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
             destination$iv$iv.add(it$iv$iv);
          }
       }
@@ -368,13 +368,13 @@ public final class AircraftDebrisMotion {
             var36 = destination$iv$iv;
          } else {
             AircraftDebrisMotion.Contact it = (AircraftDebrisMotion.Contact)destination$iv$iv;
-            int $i$a$-minByOrNull-AircraftDebrisMotion$sweep$2 = 0;
+            int $i$a$_minByOrNull_AircraftDebrisMotion$sweep$2 = 0;
             double minValue$iv = it.fractionAlong(from, to);
 
             do {
                Object e$iv = iterator$iv.next();
                AircraftDebrisMotion.Contact itx = (AircraftDebrisMotion.Contact)e$iv;
-               int $i$a$-minByOrNull-AircraftDebrisMotion$sweep$2x = 0;
+               int $i$a$_minByOrNull_AircraftDebrisMotion$sweep$2x = 0;
                double v$iv = itx.fractionAlong(from, to);
                if (Double.compare(minValue$iv, v$iv) > 0) {
                   destination$iv$iv = (Collection)e$iv;
@@ -545,12 +545,12 @@ public final class AircraftDebrisMotion {
          }
 
          Vec3 it = (Vec3)var39.next();
-         int $i$a$-minOf-AircraftDebrisMotion$tick$before$1 = 0;
+         int $i$a$_minOf_AircraftDebrisMotion$tick$before$1 = 0;
          double var18 = offset$default(this, it, null, 2, null).y;
 
          while (var39.hasNext()) {
             Vec3 itx = (Vec3)var39.next();
-            int $i$a$-minOf-AircraftDebrisMotion$tick$before$1x = 0;
+            int $i$a$_minOf_AircraftDebrisMotion$tick$before$1x = 0;
             double var22 = offset$default(this, itx, null, 2, null).y;
             var18 = Math.min(var18, var22);
          }
@@ -565,12 +565,12 @@ public final class AircraftDebrisMotion {
          }
 
          it = (Vec3)var39.next();
-         $i$a$-minOf-AircraftDebrisMotion$tick$before$1 = 0;
+         $i$a$_minOf_AircraftDebrisMotion$tick$before$1 = 0;
          var18 = offset$default(this, it, null, 2, null).y;
 
          while (var39.hasNext()) {
             Vec3 itx = (Vec3)var39.next();
-            int $i$a$-minOf-AircraftDebrisMotion$tick$1 = 0;
+            int $i$a$_minOf_AircraftDebrisMotion$tick$1 = 0;
             double var48 = offset$default(this, itx, null, 2, null).y;
             var18 = Math.min(var18, var48);
          }
@@ -622,12 +622,12 @@ public final class AircraftDebrisMotion {
             throw new NoSuchElementException();
          } else {
             Vec3 it = (Vec3)top.next();
-            int $i$a$-minOf-AircraftDebrisMotion$stepRise$lowest$1 = 0;
+            int $i$a$_minOf_AircraftDebrisMotion$stepRise$lowest$1 = 0;
             double var11 = offset$default(this, it, null, 2, null).y;
 
             while (top.hasNext()) {
                Vec3 itx = (Vec3)top.next();
-               int $i$a$-minOf-AircraftDebrisMotion$stepRise$lowest$1x = 0;
+               int $i$a$_minOf_AircraftDebrisMotion$stepRise$lowest$1x = 0;
                double var15 = offset$default(this, itx, null, 2, null).y;
                var11 = Math.min(var11, var15);
             }
@@ -658,7 +658,7 @@ public final class AircraftDebrisMotion {
 
       for (Object item$iv$iv : $this$map$iv) {
          Vec3 patchX = (Vec3)item$iv$iv;
-         int $i$a$-map-AircraftDebrisMotion$restOnSupports$offsets$1 = 0;
+         int $i$a$_map_AircraftDebrisMotion$restOnSupports$offsets$1 = 0;
          destination$iv$iv.add(offset$default(this, patchX, null, 2, null));
       }
 
@@ -668,12 +668,12 @@ public final class AircraftDebrisMotion {
          throw new NoSuchElementException();
       } else {
          Vec3 it = (Vec3)var42.next();
-         int $i$a$-minOf-AircraftDebrisMotion$restOnSupports$low$1 = 0;
+         int $i$a$_minOf_AircraftDebrisMotion$restOnSupports$low$1 = 0;
          double var48 = it.y;
 
          while (var42.hasNext()) {
             Vec3 itx = (Vec3)var42.next();
-            int $i$a$-minOf-AircraftDebrisMotion$restOnSupports$low$1x = 0;
+            int $i$a$_minOf_AircraftDebrisMotion$restOnSupports$low$1x = 0;
             double itxx = itx.y;
             var48 = Math.min(var48, itxx);
          }
@@ -686,12 +686,12 @@ public final class AircraftDebrisMotion {
             throw new NoSuchElementException();
          } else {
             Vec3 itx = (Vec3)var47.next();
-            int $i$a$-maxOf-AircraftDebrisMotion$restOnSupports$top$1 = 0;
+            int $i$a$_maxOf_AircraftDebrisMotion$restOnSupports$top$1 = 0;
             double var54 = itx.y;
 
             while (var47.hasNext()) {
                Vec3 itxx = (Vec3)var47.next();
-               int $i$a$-maxOf-AircraftDebrisMotion$restOnSupports$top$1x = 0;
+               int $i$a$_maxOf_AircraftDebrisMotion$restOnSupports$top$1x = 0;
                double var15 = itxx.y;
                var54 = Math.max(var54, var15);
             }
@@ -731,12 +731,12 @@ public final class AircraftDebrisMotion {
                   throw new NoSuchElementException();
                } else {
                   Vec3 itxx = (Vec3)delta.next();
-                  int $i$a$-maxOf-AircraftDebrisMotion$restOnSupports$1 = 0;
+                  int $i$a$_maxOf_AircraftDebrisMotion$restOnSupports$1 = 0;
                   double axis = Math.hypot(itxx.x - centerX, itxx.z - centerZ);
 
                   while (delta.hasNext()) {
                      Vec3 itxxx = (Vec3)delta.next();
-                     int $i$a$-maxOf-AircraftDebrisMotion$restOnSupports$1x = 0;
+                     int $i$a$_maxOf_AircraftDebrisMotion$restOnSupports$1x = 0;
                      double $i$f$maxByOrThrow = Math.hypot(itxxx.x - centerX, itxxx.z - centerZ);
                      axis = Math.max(axis, $i$f$maxByOrThrow);
                   }
@@ -754,7 +754,7 @@ public final class AircraftDebrisMotion {
                         boolean var77;
                         if (this.lastLean != null) {
                            Vec3 itxxx = this.lastLean;
-                           int $i$a$-let-AircraftDebrisMotion$restOnSupports$2 = 0;
+                           int $i$a$_let_AircraftDebrisMotion$restOnSupports$2 = 0;
                            var77 = itxxx.dot(overhang.getLean()) < 0.0;
                         } else {
                            var77 = false;
@@ -800,13 +800,13 @@ public final class AircraftDebrisMotion {
                               var76 = maxElem$iv;
                            } else {
                               Vec3 itxxx = (Vec3)maxElem$iv;
-                              int $i$a$-maxByOrThrow-AircraftDebrisMotion$restOnSupports$pivot$1 = 0;
+                              int $i$a$_maxByOrThrow_AircraftDebrisMotion$restOnSupports$pivot$1 = 0;
                               double maxValue$iv = itxxx.x * fall.x + itxxx.z * fall.z;
 
                               do {
                                  Object e$iv = iterator$iv.next();
                                  Vec3 itxxxx = (Vec3)e$iv;
-                                 int $i$a$-maxByOrThrow-AircraftDebrisMotion$restOnSupports$pivot$1x = 0;
+                                 int $i$a$_maxByOrThrow_AircraftDebrisMotion$restOnSupports$pivot$1x = 0;
                                  double v$iv = itxxxx.x * fall.x + itxxxx.z * fall.z;
                                  if (Double.compare(maxValue$iv, v$iv) < 0) {
                                     maxElem$iv = e$iv;
@@ -857,7 +857,7 @@ public final class AircraftDebrisMotion {
       float before = (float)Math.acos(RangesKt.coerceIn(world.y, -1.0F, 1.0F));
       Quaternionf nudge = new Quaternionf().rotationAxis(rate * 0.05F, (float)axis.x, (float)axis.y, (float)axis.z);
       Vector3f it = new Quaternionf((Quaternionfc)nudge).mul((Quaternionfc)this.orientation).transform(new Vector3f((Vector3fc)local));
-      int $i$a$-let-AircraftDebrisMotion$topple$approaching$1 = 0;
+      int $i$a$_let_AircraftDebrisMotion$topple$approaching$1 = 0;
       boolean approaching = (float)Math.acos(RangesKt.coerceIn(Math.abs(it.y), 0.0F, 1.0F)) < before;
       if (ArraysKt.contains(this.rest.getAxes(), face) && approaching && before <= rate) {
          Quaternionf var10002 = new Quaternionf().rotationTo((Vector3fc)world, (Vector3fc)(new Vector3f(0.0F, 1.0F, 0.0F)));
@@ -887,7 +887,7 @@ public final class AircraftDebrisMotion {
 
       for (Object item$iv$iv : $this$map$iv) {
          Vec3 lift = (Vec3)item$iv$iv;
-         int $i$a$-map-AircraftDebrisMotion$depenetrate$offsets$1 = 0;
+         int $i$a$_map_AircraftDebrisMotion$depenetrate$offsets$1 = 0;
          destination$iv$iv.add(offset$default(this, lift, null, 2, null));
       }
 
@@ -897,12 +897,12 @@ public final class AircraftDebrisMotion {
          throw new NoSuchElementException();
       } else {
          Vec3 it = (Vec3)var22.next();
-         int $i$a$-minOf-AircraftDebrisMotion$depenetrate$low$1 = 0;
+         int $i$a$_minOf_AircraftDebrisMotion$depenetrate$low$1 = 0;
          double var27 = it.y;
 
          while (var22.hasNext()) {
             Vec3 itx = (Vec3)var22.next();
-            int $i$a$-minOf-AircraftDebrisMotion$depenetrate$low$1x = 0;
+            int $i$a$_minOf_AircraftDebrisMotion$depenetrate$low$1x = 0;
             double itxx = itx.y;
             var27 = Math.min(var27, itxx);
          }
@@ -913,24 +913,24 @@ public final class AircraftDebrisMotion {
             throw new NoSuchElementException();
          } else {
             Vec3 itx = (Vec3)var26.next();
-            int $i$a$-maxOf-AircraftDebrisMotion$depenetrate$high$1 = 0;
+            int $i$a$_maxOf_AircraftDebrisMotion$depenetrate$high$1 = 0;
             double var34 = itx.y;
 
             while (var26.hasNext()) {
                Vec3 itxx = (Vec3)var26.next();
-               int $i$a$-maxOf-AircraftDebrisMotion$depenetrate$high$1x = 0;
+               int $i$a$_maxOf_AircraftDebrisMotion$depenetrate$high$1x = 0;
                double o = itxx.y;
                var34 = Math.max(var34, o);
             }
 
             double high = var34;
             double limit = climb > 0 ? var34 - var27 + climb + 1.05 : 1.23;
-            $i$a$-maxOf-AircraftDebrisMotion$depenetrate$high$1 = 0;
+            $i$a$_maxOf_AircraftDebrisMotion$depenetrate$high$1 = 0;
             int var35 = offsets.size();
 
             double[] var36;
-            for (var36 = new double[var35]; $i$a$-maxOf-AircraftDebrisMotion$depenetrate$high$1 < var35; $i$a$-maxOf-AircraftDebrisMotion$depenetrate$high$1++) {
-               var36[$i$a$-maxOf-AircraftDebrisMotion$depenetrate$high$1] = Double.NaN;
+            for (var36 = new double[var35]; $i$a$_maxOf_AircraftDebrisMotion$depenetrate$high$1 < var35; $i$a$_maxOf_AircraftDebrisMotion$depenetrate$high$1++) {
+               var36[$i$a$_maxOf_AircraftDebrisMotion$depenetrate$high$1] = Double.NaN;
             }
 
             double[] heights = var36;
@@ -1019,7 +1019,7 @@ public final class AircraftDebrisMotion {
       private final List<Vec3> samples(Vec3 half, int nonZero) {
          List var3 = CollectionsKt.createListBuilder();
          List $this$samples_u24lambda_u240 = var3;
-         int $i$a$-buildList-AircraftDebrisMotion$Companion$samples$1 = 0;
+         int $i$a$_buildList_AircraftDebrisMotion$Companion$samples$1 = 0;
 
          for (int i = -1; i < 2; i++) {
             for (int j = -1; j < 2; j++) {
@@ -1100,11 +1100,11 @@ public final class AircraftDebrisMotion {
          Double delta = this.fraction;
          if (delta != null) {
             double it = delta.doubleValue();
-            int $i$a$-takeIf-AircraftDebrisMotion$Contact$fractionAlong$1 = 0;
+            int $i$a$_takeIf_AircraftDebrisMotion$Contact$fractionAlong$1 = 0;
             Double var4 = !Double.isInfinite(it) && !Double.isNaN(it) ? delta : null;
             if (var4 != null) {
                it = var4.doubleValue();
-               $i$a$-takeIf-AircraftDebrisMotion$Contact$fractionAlong$1 = 0;
+               $i$a$_takeIf_AircraftDebrisMotion$Contact$fractionAlong$1 = 0;
                return RangesKt.coerceIn(it, 0.0, 1.0);
             }
          }

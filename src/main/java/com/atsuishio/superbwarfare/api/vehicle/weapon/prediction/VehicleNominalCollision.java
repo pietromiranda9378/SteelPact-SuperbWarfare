@@ -284,7 +284,7 @@ public final class VehicleNominalCollision {
                VehicleNominalCollision.Advance advanced = advance$default(this, level, cursor, 0L, 4, null);
                VehicleNominalCollision.Query var8 = advanced.getResult();
                if (var8 != null) {
-                  int $i$a$-let-VehicleNominalCollision$query$1 = 0;
+                  int $i$a$_let_VehicleNominalCollision$query$1 = 0;
                   return var8;
                }
 
@@ -341,7 +341,7 @@ public final class VehicleNominalCollision {
 
             Vector3d distance = obb.clip(OBB.Companion.vec3ToVector3d(start), OBB.Companion.vec3ToVector3d(end)).orElse(null);
             if (distance != null) {
-               int $i$a$-let-VehicleNominalCollision$clip$hit$1 = 0;
+               int $i$a$_let_VehicleNominalCollision$clip$hit$1 = 0;
                Vec3 var13 = OBB.Companion.vector3dToVec3(distance);
                if (var13 != null) {
                   double distancex = start.distanceToSqr(var13);

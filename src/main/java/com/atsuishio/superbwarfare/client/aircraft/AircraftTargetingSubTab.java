@@ -240,7 +240,7 @@ public enum AircraftTargetingSubTab {
 
          for (Object item$iv : $this$mapTo$iv) {
             AircraftStoreView p0 = (AircraftStoreView)item$iv;
-            int $i$a$-mapTo-AircraftTargetingSubTab$Companion$present$schemes$1 = 0;
+            int $i$a$_mapTo_AircraftTargetingSubTab$Companion$present$schemes$1 = 0;
             destination$iv.add(this.of(p0));
          }
 
@@ -264,11 +264,11 @@ public enum AircraftTargetingSubTab {
             return AircraftTargetingSubTab.ALL;
          } else {
             if (fitted != null) {
-               int $i$a$-let-AircraftTargetingSubTab$Companion$choose$1 = 0;
+               int $i$a$_let_AircraftTargetingSubTab$Companion$choose$1 = 0;
                AircraftTargetingSubTab var10000 = this.of(fitted);
                if (var10000 != null) {
                   AircraftTargetingSubTab p0 = var10000;
-                  int $i$a$-takeIf-AircraftTargetingSubTab$Companion$choose$2 = 0;
+                  int $i$a$_takeIf_AircraftTargetingSubTab$Companion$choose$2 = 0;
                   var10000 = tabs.contains(p0) ? p0 : null;
                   if (var10000 != null) {
                      return var10000;

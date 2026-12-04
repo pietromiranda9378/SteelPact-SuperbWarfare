@@ -41,7 +41,7 @@ public final class LeadWindow<K> {
 
       if (var10000 != null) {
          LeadWindow.Group var3 = var10000;
-         int $i$a$-takeIf-LeadWindow$lead$1 = 0;
+         int $i$a$_takeIf_LeadWindow$lead$1 = 0;
          var10000 = var3.getLimit() == limit ? var3 : null;
       } else {
          var10000 = null;

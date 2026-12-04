@@ -55,7 +55,7 @@ public final class FixedWingSonicBoom {
 
          for (Object var9 : var6) {
             SonicParticleBurst variant = (SonicParticleBurst)var9;
-            int $i$a$-sumOfInt-FixedWingSonicBoom$emit$1 = 0;
+            int $i$a$_sumOfInt_FixedWingSonicBoom$emit$1 = 0;
             int var18 = Math.max(1, variant.getCount());
             player += var18;
          }

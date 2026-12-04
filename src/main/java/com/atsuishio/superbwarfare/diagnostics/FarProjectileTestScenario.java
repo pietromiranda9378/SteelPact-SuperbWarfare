@@ -206,7 +206,7 @@ public final class FarProjectileTestScenario {
       Intrinsics.checkNotNullParameter(event, "event");
       if (active != null) {
          FarProjectileTestScenario.Run it = active;
-         int $i$a$-let-FarProjectileTestScenario$stopping$1 = 0;
+         int $i$a$_let_FarProjectileTestScenario$stopping$1 = 0;
          it.finish("SERVER_STOPPING");
          it.cleanup(true);
       }
@@ -400,7 +400,7 @@ public final class FarProjectileTestScenario {
 
                   Object element$iv = var5.next();
                   Entity it = (Entity)element$iv;
-                  int $i$a$-none-FarProjectileTestScenario$Run$joined$1 = 0;
+                  int $i$a$_none_FarProjectileTestScenario$Run$joined$1 = 0;
                   if (Intrinsics.areEqual(it.getUUID(), entity.getUUID())) {
                      var10000 = false;
                      break;
@@ -430,7 +430,7 @@ public final class FarProjectileTestScenario {
          } else {
             VehicleEntity current = var10000;
             if (!current.getTags().contains("sbw_far_projectile_test")) {
-               int $i$a$-check-FarProjectileTestScenario$Run$resolveVehicle$1 = 0;
+               int $i$a$_check_FarProjectileTestScenario$Run$resolveVehicle$1 = 0;
                String var7 = "Owned " + role + " UUID lost fixture tag";
                throw new IllegalStateException(var7.toString());
             } else if (current.isRemoved()) {
@@ -475,7 +475,7 @@ public final class FarProjectileTestScenario {
 
       private final void put(BlockPos pos, BlockState state) {
          if (this.level.getBlockEntity(pos) != null) {
-            int $i$a$-check-FarProjectileTestScenario$Run$put$1 = 0;
+            int $i$a$_check_FarProjectileTestScenario$Run$put$1 = 0;
             String var5 = "Fixture refuses block entities at " + pos;
             throw new IllegalStateException(var5.toString());
          } else {
@@ -495,7 +495,7 @@ public final class FarProjectileTestScenario {
          var10000.sendSystemMessage((Component)Component.literal(var10001.startForEntities(var10002, SetsKt.setOf(this.player.getUUID()))));
          this.capture = EliteDiagnostics.isServerEnabled();
          if (!this.capture) {
-            int $i$a$-check-FarProjectileTestScenario$Run$prepare$1 = 0;
+            int $i$a$_check_FarProjectileTestScenario$Run$prepare$1 = 0;
             String var16 = "Diagnostic capture unavailable";
             throw new IllegalStateException(var16.toString());
          } else {
@@ -508,7 +508,7 @@ public final class FarProjectileTestScenario {
             }
 
             if (this.level.isPositionEntityTicking(new BlockPos(4104, 220, 6664))) {
-               int $i$a$-check-FarProjectileTestScenario$Run$prepare$2 = 0;
+               int $i$a$_check_FarProjectileTestScenario$Run$prepare$2 = 0;
                String var14 = "Target is in native simulation";
                throw new IllegalStateException(var14.toString());
             } else {
@@ -541,7 +541,7 @@ public final class FarProjectileTestScenario {
 
                VehicleEntity prototypex = this.vehicle(this.aircraft ? "berts_vehicle_pack:mig_19s" : "t_90a");
                if (this.aircraft && !prototypex.isFixedWingFlightVehicle()) {
-                  int $i$a$-check-FarProjectileTestScenario$Run$prepare$3 = 0;
+                  int $i$a$_check_FarProjectileTestScenario$Run$prepare$3 = 0;
                   String var22 = "Aircraft wake test requires the fixed-wing provider";
                   throw new IllegalStateException(var22.toString());
                } else {
@@ -549,7 +549,7 @@ public final class FarProjectileTestScenario {
                   prototypex.setNoGravity(true);
                   CompoundTag serializedx = new CompoundTag();
                   if (!prototypex.save(serializedx)) {
-                     int $i$a$-check-FarProjectileTestScenario$Run$prepare$4 = 0;
+                     int $i$a$_check_FarProjectileTestScenario$Run$prepare$4 = 0;
                      String var29 = "Cannot serialize target";
                      throw new IllegalStateException(var29.toString());
                   } else {
@@ -590,7 +590,7 @@ public final class FarProjectileTestScenario {
                         }
 
                         if (!this.level.addFreshEntity(var43)) {
-                           int $i$a$-check-FarProjectileTestScenario$Run$prepare$6 = 0;
+                           int $i$a$_check_FarProjectileTestScenario$Run$prepare$6 = 0;
                            String var27 = "Target rejected";
                            throw new IllegalStateException(var27.toString());
                         } else {
@@ -678,7 +678,7 @@ public final class FarProjectileTestScenario {
                            }
 
                            if (!this.level.addFreshEntity(var44)) {
-                              int $i$a$-check-FarProjectileTestScenario$Run$prepare$7 = 0;
+                              int $i$a$_check_FarProjectileTestScenario$Run$prepare$7 = 0;
                               String var25 = "Weapon rejected";
                               throw new IllegalStateException(var25.toString());
                            } else {
@@ -926,11 +926,11 @@ public final class FarProjectileTestScenario {
                   }
 
                   if (!var53) {
-                     int $i$a$-check-FarProjectileTestScenario$Run$tick$1 = 0;
+                     int $i$a$_check_FarProjectileTestScenario$Run$tick$1 = 0;
                      String var47 = "Cold target ticked before first shot";
                      throw new IllegalStateException(var47.toString());
                   } else if (nativeTicking) {
-                     int $i$a$-check-FarProjectileTestScenario$Run$tick$2 = 0;
+                     int $i$a$_check_FarProjectileTestScenario$Run$tick$2 = 0;
                      String var45 = "Cold target chunk entered native simulation before first shot";
                      throw new IllegalStateException(var45.toString());
                   } else if (full && entitiesLoaded && leased && current != null && currentWeapon != null && ready) {
@@ -966,7 +966,7 @@ public final class FarProjectileTestScenario {
 
                                     int element$iv = ((IntIterator)var15).nextInt();
                                     int dx = element$iv;
-                                    int $i$a$-all-FarProjectileTestScenario$Run$tick$originReady$1 = 0;
+                                    int $i$a$_all_FarProjectileTestScenario$Run$tick$originReady$1 = 0;
                                     Iterable $this$all$ivx = (Iterable)(new IntRange(-2, 2));
                                     int $i$f$allx = 0;
                                     boolean var55;
@@ -982,7 +982,7 @@ public final class FarProjectileTestScenario {
                                           }
 
                                           int element$ivx = ((IntIterator)var21).nextInt();
-                                          int $i$a$-all-FarProjectileTestScenario$Run$tick$originReady$1$1 = 0;
+                                          int $i$a$_all_FarProjectileTestScenario$Run$tick$originReady$1$1 = 0;
                                           int x = originx.x + dx;
                                           int z = originx.z + element$ivx;
                                           if (this.level.getChunkSource().getChunkNow(x, z) == null || !this.level.areEntitiesLoaded(ChunkPos.asLong(x, z))) {
@@ -1114,7 +1114,7 @@ public final class FarProjectileTestScenario {
 
                         Object element$ivx = var35.next();
                         Projectile it = (Projectile)element$ivx;
-                        int $i$a$-all-FarProjectileTestScenario$Run$tick$3 = 0;
+                        int $i$a$_all_FarProjectileTestScenario$Run$tick$3 = 0;
                         if (!it.isRemoved()) {
                            var10000 = false;
                            break;
@@ -1184,7 +1184,7 @@ public final class FarProjectileTestScenario {
          }
 
          if (!var44) {
-            int $i$a$-check-FarProjectileTestScenario$Run$fire$1 = 0;
+            int $i$a$_check_FarProjectileTestScenario$Run$fire$1 = 0;
             String var20 = "Cold target changed at first-shot boundary";
             throw new IllegalStateException(var20.toString());
          } else {
@@ -1202,7 +1202,7 @@ public final class FarProjectileTestScenario {
                if (belt.hasNext()) {
                   Object element$iv = belt.next();
                   OBB it = (OBB)element$iv;
-                  int $i$a$-firstOrNull-FarProjectileTestScenario$Run$fire$body$1 = 0;
+                  int $i$a$_firstOrNull_FarProjectileTestScenario$Run$fire$body$1 = 0;
                   if (it.part != OBB.Part.BODY) {
                      continue;
                   }
@@ -1363,7 +1363,7 @@ public final class FarProjectileTestScenario {
                      GunData data = var51;
                      ProjectileBeltResolution beltx = data.resolveProjectileBelt();
                      if (beltx.getStatus() == ProjectileBeltResolutionStatus.INVALID) {
-                        int $i$a$-check-FarProjectileTestScenario$Run$fire$4 = 0;
+                        int $i$a$_check_FarProjectileTestScenario$Run$fire$4 = 0;
                         String var32 = "Invalid authored belt: " + beltx.getFailure();
                         throw new IllegalStateException(var32.toString());
                      } else {
@@ -1511,7 +1511,7 @@ public final class FarProjectileTestScenario {
                            var14[13] = data.currentAvailableAmmo(var10005);
                            this.record("WEAPON_AFTER_SHOT", var14);
                            if (!result.isAccepted()) {
-                              int $i$a$-check-FarProjectileTestScenario$Run$fire$5 = 0;
+                              int $i$a$_check_FarProjectileTestScenario$Run$fire$5 = 0;
                               String var38 = "Native gun factory rejected: " + result.getReason();
                               throw new IllegalStateException(var38.toString());
                            } else {
@@ -1559,7 +1559,7 @@ public final class FarProjectileTestScenario {
                                     : null;
                                  this.record("SHOT", var39);
                                  if (!(shot.position().distanceToSqr(this.muzzle) < 0.0025) || !(shot.getDeltaMovement().normalize().dot(direction) > 0.999)) {
-                                    int $i$a$-check-FarProjectileTestScenario$Run$fire$6 = 0;
+                                    int $i$a$_check_FarProjectileTestScenario$Run$fire$6 = 0;
                                     String var41 = "Actual launch differs from planned native factory launch";
                                     throw new IllegalStateException(var41.toString());
                                  }
@@ -1573,7 +1573,7 @@ public final class FarProjectileTestScenario {
                               }
 
                               if (this.shots.size() != data.get(GunProp.PROJECTILE_AMOUNT).intValue()) {
-                                 int $i$a$-check-FarProjectileTestScenario$Run$fire$7 = 0;
+                                 int $i$a$_check_FarProjectileTestScenario$Run$fire$7 = 0;
                                  String var36 = "Factory count differs from authored projectile amount: " + this.shots.size();
                                  throw new IllegalStateException(var36.toString());
                               } else {
@@ -1600,14 +1600,14 @@ public final class FarProjectileTestScenario {
             double high = 0.0;
             high = 0.7;
             if (!(solveAim$arrival(speed, flat, range, this, gravity, low) < aim.y) || !(solveAim$arrival(speed, flat, range, this, gravity, high) > aim.y)) {
-               int $i$a$-check-FarProjectileTestScenario$Run$solveAim$1 = 0;
+               int $i$a$_check_FarProjectileTestScenario$Run$solveAim$1 = 0;
                String var21 = "Target outside bounded low trajectory";
                throw new IllegalStateException(var21.toString());
             } else {
                byte var9 = 40;
 
                for (int var10 = 0; var10 < var9; var10++) {
-                  int $i$a$-repeat-FarProjectileTestScenario$Run$solveAim$2 = 0;
+                  int $i$a$_repeat_FarProjectileTestScenario$Run$solveAim$2 = 0;
                   double mid = (low + high) / 2;
                   if (solveAim$arrival(speed, flat, range, this, gravity, mid) < aim.y) {
                      low = mid;
@@ -1667,7 +1667,7 @@ public final class FarProjectileTestScenario {
 
                for (Object e$iv : $this$distinctBy$iv) {
                   Entity it = (Entity)e$iv;
-                  int $i$a$-distinctBy-FarProjectileTestScenario$Run$finish$1 = 0;
+                  int $i$a$_distinctBy_FarProjectileTestScenario$Run$finish$1 = 0;
                   Object key$iv = it.getUUID();
                   if (set$iv.add(key$iv)) {
                      list$iv.add(e$iv);
@@ -1773,7 +1773,7 @@ public final class FarProjectileTestScenario {
 
                for (Object item$iv$iv : var26) {
                   Entity it = (Entity)item$iv$iv;
-                  int $i$a$-map-FarProjectileTestScenario$Run$cleanup$1 = 0;
+                  int $i$a$_map_FarProjectileTestScenario$Run$cleanup$1 = 0;
                   destination$iv$iv.add(it.getUUID());
                }
 
@@ -1816,7 +1816,7 @@ public final class FarProjectileTestScenario {
 
                   for (Object item$iv$iv : var26) {
                      Entity var38 = (Entity)item$iv$iv;
-                     int $i$a$-map-FarProjectileTestScenario$Run$cleanup$3 = 0;
+                     int $i$a$_map_FarProjectileTestScenario$Run$cleanup$3 = 0;
                      destination$iv$iv.add(var38.getUUID());
                   }
 
@@ -1875,7 +1875,7 @@ public final class FarProjectileTestScenario {
          short var12 = 2400;
 
          for (int var13 = 0; var13 < var12; var13++) {
-            int $i$a$-repeat-FarProjectileTestScenario$Run$solveAim$arrival$1 = 0;
+            int $i$a$_repeat_FarProjectileTestScenario$Run$solveAim$arrival$1 = 0;
             Vec3 next = position.add((Vec3)motion);
             if (next.horizontalDistance() >= range) {
                double t = (range - position.horizontalDistance()) / (next.horizontalDistance() - position.horizontalDistance());

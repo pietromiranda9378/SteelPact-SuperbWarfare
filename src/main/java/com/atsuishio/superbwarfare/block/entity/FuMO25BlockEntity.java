@@ -225,7 +225,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
 
             for (Object element$iv : $this$forEach$iv) {
                Entity it = (Entity)element$iv;
-               int $i$a$-forEach-FuMO25BlockEntity$setGlowEffect$1 = 0;
+               int $i$a$_forEach_FuMO25BlockEntity$setGlowEffect$1 = 0;
                if (it instanceof LivingEntity) {
                   ((LivingEntity)it).addEffect(new MobEffectInstance(MobEffects.GLOWING, 110, 0, true, false));
                }
@@ -260,7 +260,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
       tag.putInt("TickO", this.tickO);
       if (this.ownerUUID != null) {
          UUID it = this.ownerUUID;
-         int $i$a$-let-FuMO25BlockEntity$saveAdditional$2 = 0;
+         int $i$a$_let_FuMO25BlockEntity$saveAdditional$2 = 0;
          tag.putUUID("OwnerUUID", it);
       }
    }
@@ -313,7 +313,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
 
    public void handleUpdateTag(@Nullable CompoundTag tag) {
       if (tag != null) {
-         int $i$a$-let-FuMO25BlockEntity$handleUpdateTag$1 = 0;
+         int $i$a$_let_FuMO25BlockEntity$handleUpdateTag$1 = 0;
          this.load(tag);
       }
    }
@@ -480,7 +480,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
 
                for (Object element$iv : $this$forEach$iv) {
                   ServerPlayer it = (ServerPlayer)element$iv;
-                  int $i$a$-forEach-FuMO25BlockEntity$Companion$scanEntities$2 = 0;
+                  int $i$a$_forEach_FuMO25BlockEntity$Companion$scanEntities$2 = 0;
                   recipients++;
                   Intrinsics.checkNotNull(it);
                   Player var21 = (Player)it;

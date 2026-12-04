@@ -72,7 +72,7 @@ public final class NativeProjectileEventRecords implements KSerializer<List<? ex
          ArrayList var3 = new ArrayList(count);
 
          for (int var4 = 0; var4 < count; var4++) {
-            int $i$a$-List-NativeProjectileEventRecords$deserialize$1 = 0;
+            int $i$a$_List_NativeProjectileEventRecords$deserialize$1 = 0;
             int tag = decoder.decodeByte();
 
             var3.add(

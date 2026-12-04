@@ -64,7 +64,7 @@ public class Kh39Entity extends MissileProjectile implements BasicGeoProjectileE
             Entity var14 = SeekTool.seekDecoy((Entity)this, 32.0, 90.0);
             if (var14 != null) {
                Entity e = var14;
-               int $i$a$-let-Kh39Entity$tick$1 = 0;
+               int $i$a$_let_Kh39Entity$tick$1 = 0;
                this.setTargetUUID(e.getStringUUID());
                this.distracted = true;
             }

@@ -58,7 +58,7 @@ public enum GuidedPropulsionPhase {
             if (var4.hasNext()) {
                Object element$iv = var4.next();
                GuidedPropulsionPhase it = (GuidedPropulsionPhase)element$iv;
-               int $i$a$-firstOrNull-GuidedPropulsionPhase$Companion$fromCode$1 = 0;
+               int $i$a$_firstOrNull_GuidedPropulsionPhase$Companion$fromCode$1 = 0;
                if (it.getCode() != code) {
                   continue;
                }

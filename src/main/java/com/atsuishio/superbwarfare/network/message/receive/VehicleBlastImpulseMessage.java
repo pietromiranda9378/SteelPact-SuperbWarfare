@@ -117,7 +117,7 @@ public final class VehicleBlastImpulseMessage extends ClientPacketPayload {
 
             Object element$iv = var3.next();
             float it = ((Number)element$iv).floatValue();
-            int $i$a$-all-VehicleBlastImpulseMessage$valid$1 = 0;
+            int $i$a$_all_VehicleBlastImpulseMessage$valid$1 = 0;
             if (Float.isInfinite(it) || Float.isNaN(it) || (-64.0F <= it ? !(it <= 64.0F) : true)) {
                var10000 = false;
                break;

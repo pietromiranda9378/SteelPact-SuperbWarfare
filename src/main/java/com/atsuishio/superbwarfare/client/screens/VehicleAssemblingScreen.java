@@ -248,7 +248,7 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
 
       for (Object element$iv$iv : var14) {
          Renderable it = (Renderable)element$iv$iv;
-         int $i$a$-filter-VehicleAssemblingScreen$render$1 = 0;
+         int $i$a$_filter_VehicleAssemblingScreen$render$1 = 0;
          if (it instanceof RecipeButton || it instanceof CategoryButton) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -259,7 +259,7 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
 
       for (Object element$iv : var14) {
          Renderable it = (Renderable)element$iv;
-         int $i$a$-forEach-VehicleAssemblingScreen$render$2 = 0;
+         int $i$a$_forEach_VehicleAssemblingScreen$render$2 = 0;
          if (it instanceof RecipeButton) {
             ((RecipeButton)it).renderTooltips(guiGraphics, mouseX, mouseY);
          }
@@ -521,7 +521,7 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
 
             Object element$iv = var10.next();
             VehicleAssemblingScreen.IngredientArea it = (VehicleAssemblingScreen.IngredientArea)element$iv;
-            int $i$a$-firstOrNull-VehicleAssemblingScreen$mouseClicked$ingredientArea$1 = 0;
+            int $i$a$_firstOrNull_VehicleAssemblingScreen$mouseClicked$ingredientArea$1 = 0;
             if (it.contains(pMouseX, pMouseY)) {
                var10000 = (Ingredient)element$iv;
                break;
@@ -793,7 +793,7 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
 
                while (iterator$iv.hasPrevious()) {
                   String it = (String)iterator$iv.previous();
-                  int $i$a$-dropLastWhile-VehicleAssemblingScreen$renderContainerInfo$1 = 0;
+                  int $i$a$_dropLastWhile_VehicleAssemblingScreen$renderContainerInfo$1 = 0;
                   if (it.length() != 0) {
                      var44 = CollectionsKt.take($this$dropLastWhile$iv, iterator$iv.nextIndex() + 1);
                      break label95;
@@ -818,7 +818,7 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
 
                   while (iterator$iv.hasPrevious()) {
                      String it = (String)iterator$iv.previous();
-                     int $i$a$-dropLastWhile-VehicleAssemblingScreen$renderContainerInfo$info$1 = 0;
+                     int $i$a$_dropLastWhile_VehicleAssemblingScreen$renderContainerInfo$info$1 = 0;
                      if (it.length() != 0) {
                         var45 = CollectionsKt.take(var20, iterator$iv.nextIndex() + 1);
                         break label83;
@@ -845,7 +845,7 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
 
                   while (iterator$iv.hasPrevious()) {
                      String it = (String)iterator$iv.previous();
-                     int $i$a$-dropLastWhile-VehicleAssemblingScreen$renderContainerInfo$info$2 = 0;
+                     int $i$a$_dropLastWhile_VehicleAssemblingScreen$renderContainerInfo$info$2 = 0;
                      if (it.length() != 0) {
                         var47 = CollectionsKt.take(var23, iterator$iv.nextIndex() + 1);
                         break label72;

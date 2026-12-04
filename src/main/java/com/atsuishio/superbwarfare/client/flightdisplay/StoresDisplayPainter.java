@@ -156,7 +156,7 @@ public final class StoresDisplayPainter {
       $i$f$sortedBy = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$diagram_u24lambda_u241 = s$iv;
-      int $i$a$-shapes-StoresDisplayPainter$diagram$1 = 0;
+      int $i$a$_shapes_StoresDisplayPainter$diagram$1 = 0;
       double[][] x = s.getPlanform();
       int y = 0;
 
@@ -324,7 +324,7 @@ public final class StoresDisplayPainter {
 
          for (Object element$iv : $this$count$iv) {
             StoresDisplayState.Station it = (StoresDisplayState.Station)element$iv;
-            int $i$a$-count-StoresDisplayPainter$footer$loaded$1 = 0;
+            int $i$a$_count_StoresDisplayPainter$footer$loaded$1 = 0;
             if (it.getLoaded()) {
                if (++count$iv < 0) {
                   CollectionsKt.throwCountOverflow();
@@ -346,7 +346,7 @@ public final class StoresDisplayPainter {
          if (var26.hasNext()) {
             Object element$ivx = var26.next();
             StoresDisplayState.Station it = (StoresDisplayState.Station)element$ivx;
-            int $i$a$-firstOrNull-StoresDisplayPainter$footer$selected$1 = 0;
+            int $i$a$_firstOrNull_StoresDisplayPainter$footer$selected$1 = 0;
             if (!it.getSelected()) {
                continue;
             }
@@ -370,7 +370,7 @@ public final class StoresDisplayPainter {
             Integer var33 = s.getFlares();
             if (var33 != null) {
                int it = var33.intValue();
-               int $i$a$-let-StoresDisplayPainter$footer$fStr$1 = 0;
+               int $i$a$_let_StoresDisplayPainter$footer$fStr$1 = 0;
                var34 = it >= 255 ? "∞" : String.valueOf(it);
                if (var34 != null) {
                   break label85;
@@ -386,7 +386,7 @@ public final class StoresDisplayPainter {
             Integer var35 = s.getChaff();
             if (var35 != null) {
                int it = var35.intValue();
-               int $i$a$-let-StoresDisplayPainter$footer$cStr$1 = 0;
+               int $i$a$_let_StoresDisplayPainter$footer$cStr$1 = 0;
                var36 = it >= 255 ? "∞" : String.valueOf(it);
                if (var36 != null) {
                   break label79;

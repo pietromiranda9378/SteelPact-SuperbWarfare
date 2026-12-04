@@ -164,9 +164,9 @@ public class IffItem extends Item implements ICurioItem {
          int $i$f$forEach = 0;
 
          for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-            int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+            int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
             Entity itx = (Entity)element$iv$iv$iv;
-            int $i$a$-mapNotNull-IffItem$Companion$onIFFItemServerTick$1$1$list$1 = 0;
+            int $i$a$_mapNotNull_IffItem$Companion$onIFFItemServerTick$1$1$list$1 = 0;
             EntitySyncMessage.SyncedEntity var10000;
             if (!SeekTool.IS_FRIENDLY.test($player, itx)) {
                var10000 = null;
@@ -185,7 +185,7 @@ public class IffItem extends Item implements ICurioItem {
 
             if (var10000 != null) {
                Object it$iv$iv = var10000;
-               int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+               int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                destination$iv$iv.add(it$iv$iv);
             }
          }

@@ -43,7 +43,7 @@ public final class FixedWingReferenceHandling {
          FixedWingTakeoffHandling var10000 = reference.getTakeoffHandling();
          if (var10000 != null) {
             FixedWingTakeoffHandling it = var10000;
-            int $i$a$-let-FixedWingReferenceHandling$scale$1 = 0;
+            int $i$a$_let_FixedWingReferenceHandling$scale$1 = 0;
             var10000 = FixedWingTakeoffHandling.copy$default(it, it.getReferenceSpeedMps() * lengthScale, 0.0, 2, null);
          } else {
             var10000 = null;

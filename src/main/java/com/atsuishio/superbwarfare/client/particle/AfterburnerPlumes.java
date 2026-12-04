@@ -138,7 +138,7 @@ public final class AfterburnerPlumes {
             double var12 = 0.08;
             Double var15 = cavityDepth;
             double it = var15.doubleValue();
-            int $i$a$-takeIf-AfterburnerPlumes$chamberSpan$end$1 = 0;
+            int $i$a$_takeIf_AfterburnerPlumes$chamberSpan$end$1 = 0;
             Double var24 = !Double.isInfinite(it) && !Double.isNaN(it) && it > 0.0 ? var15 : null;
             double var14 = var24 != null ? var24 : r * 0.55;
             it = r * 0.85;
@@ -378,13 +378,13 @@ public final class AfterburnerPlumes {
          AfterburnerPlumes.Plume var10000 = plumes.get(key);
          if (var10000 == null) {
             AfterburnerPlumes $this$submit_u24lambda_u242 = INSTANCE;
-            int $i$a$-run-AfterburnerPlumes$submit$plume$1 = 0;
+            int $i$a$_run_AfterburnerPlumes$submit$plume$1 = 0;
             if (plumes.size() >= 128) {
                return;
             }
 
             AfterburnerPlumes.Plume var39 = new AfterburnerPlumes.Plume();
-            int $i$a$-also-AfterburnerPlumes$submit$plume$1$1 = 0;
+            int $i$a$_also_AfterburnerPlumes$submit$plume$1$1 = 0;
             Long thrust = key;
             plumes.put(thrust, var39);
             var10000 = var39;
@@ -1668,7 +1668,7 @@ public final class AfterburnerPlumes {
                   hgt = main.height;
                   if (copy != null) {
                      TextureTarget var80 = copy;
-                     int $i$a$-takeIf-AfterburnerPlumes$HeatHaze$render$target$1 = 0;
+                     int $i$a$_takeIf_AfterburnerPlumes$HeatHaze$render$target$1 = 0;
                      var98 = var80.width == w && var80.height == hgt ? var80 : null;
                      if ((var80.width == w && var80.height == hgt ? var80 : null) != null) {
                         break label93;
@@ -1676,7 +1676,7 @@ public final class AfterburnerPlumes {
                   }
 
                   AfterburnerPlumes.HeatHaze $this$render_u24lambda_u242 = this;
-                  int $i$a$-run-AfterburnerPlumes$HeatHaze$render$target$2 = 0;
+                  int $i$a$_run_AfterburnerPlumes$HeatHaze$render$target$2 = 0;
                   if (copy != null) {
                      copy.destroyBuffers();
                   } else {
@@ -1684,7 +1684,7 @@ public final class AfterburnerPlumes {
                   }
 
                   TextureTarget v = new TextureTarget(w, hgt, false, Minecraft.ON_OSX);
-                  int $i$a$-also-AfterburnerPlumes$HeatHaze$render$target$2$1 = 0;
+                  int $i$a$_also_AfterburnerPlumes$HeatHaze$render$target$2$1 = 0;
                   v.setFilterMode(9729);
                   copy = v;
                   var98 = v;

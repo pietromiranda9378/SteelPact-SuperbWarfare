@@ -1103,7 +1103,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
             for (Object element$iv : $this$forEach$iv) {
                String it = (String)element$iv;
-               int $i$a$-forEach-VehicleEntity$modifyGunData$1 = 0;
+               int $i$a$_forEach_VehicleEntity$modifyGunData$1 = 0;
                this.modifyGunData(it, consumer);
             }
          }
@@ -1992,7 +1992,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       Object var10001;
       if (var2.isEmpty()) {
          label14: {
-            int $i$a$-ifEmpty-VehicleEntity$initOBB$1 = 0;
+            int $i$a$_ifEmpty_VehicleEntity$initOBB$1 = 0;
             AircraftTerrainContact var5 = defaults.getAircraftTerrainContact();
             if (var5 != null) {
                var6 = var5.collisionObbs();
@@ -2070,7 +2070,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
             label93: {
                for (Object element$iv : $this$any$iv) {
                   DataValue it = (DataValue)element$iv;
-                  int $i$a$-any-VehicleEntity$onSyncedDataUpdated$1 = 0;
+                  int $i$a$_any_VehicleEntity$onSyncedDataUpdated$1 = 0;
                   if (it.id() == SYNCHED_GEAR_ROT.getId()) {
                      var10000 = true;
                      break label93;
@@ -2562,7 +2562,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       ArrayList var2 = new ArrayList(var1);
 
       for (int var3 = 0; var3 < var1; var3++) {
-         int $i$a$-MutableList-VehicleEntity$generatePassengersList$1 = 0;
+         int $i$a$_MutableList_VehicleEntity$generatePassengersList$1 = 0;
          var2.add(null);
       }
 
@@ -2599,7 +2599,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    protected void addPassenger(@NotNull Entity pPassenger) {
       Intrinsics.checkNotNullParameter(pPassenger, "pPassenger");
       if (pPassenger.getVehicle() != this) {
-         int $i$a$-check-VehicleEntity$addPassenger$1 = 0;
+         int $i$a$_check_VehicleEntity$addPassenger$1 = 0;
          String var4 = "Use x.startRiding(y), not y.addPassenger(x)";
          throw new IllegalStateException(var4.toString());
       } else {
@@ -2652,7 +2652,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    protected void removePassenger(@NotNull Entity pPassenger) {
       Intrinsics.checkNotNullParameter(pPassenger, "pPassenger");
       if (pPassenger.getVehicle() == this) {
-         int $i$a$-check-VehicleEntity$removePassenger$1 = 0;
+         int $i$a$_check_VehicleEntity$removePassenger$1 = 0;
          String var4 = "Use x.stopRiding(y), not y.removePassenger(x)";
          throw new IllegalStateException(var4.toString());
       } else {
@@ -2767,7 +2767,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
                      for (Object element$iv : $this$forEach$iv) {
                         ServerPlayer p = (ServerPlayer)element$iv;
-                        int $i$a$-forEach-VehicleEntity$changeSeat$3 = 0;
+                        int $i$a$_forEach_VehicleEntity$changeSeat$3 = 0;
                         Intrinsics.checkNotNull(p);
                         p.connection.send((Packet)(new ClientboundSetPassengersPacket(this)));
                      }
@@ -2815,7 +2815,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          VehicleChassisPresentation sample = this.resolveChassisPresentation(partialTicks);
          Double var3 = sample.getPresentationServerTick();
          double it = var3.doubleValue();
-         int $i$a$-takeIf-VehicleEntity$stampedFlightPresentationTime$1 = 0;
+         int $i$a$_takeIf_VehicleEntity$stampedFlightPresentationTime$1 = 0;
          return !Double.isInfinite(it) && !Double.isNaN(it) && sample.getMode() != VehicleChassisPresentation.Mode.LEGACY ? var3 : null;
       } else {
          return null;
@@ -2934,7 +2934,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
    protected void defineSynchedData() {
       SynchedEntityData $this$defineSynchedData_u24lambda_u2430 = super.entityData;
-      int $i$a$-with-VehicleEntity$defineSynchedData$1 = 0;
+      int $i$a$_with_VehicleEntity$defineSynchedData$1 = 0;
       $this$defineSynchedData_u24lambda_u2430.define(OVERRIDE, "");
       $this$defineSynchedData_u24lambda_u2430.define(HEALTH, this.getMaxHealth());
       $this$defineSynchedData_u24lambda_u2430.define(LAST_ATTACKER_UUID, "undefined");
@@ -2944,12 +2944,12 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       ArrayList var6 = new ArrayList(var3);
 
       for (int var7 = 0; var7 < var3; var7++) {
-         int $i$a$-List-VehicleEntity$defineSynchedData$1$1 = 0;
+         int $i$a$_List_VehicleEntity$defineSynchedData$1$1 = 0;
          byte var12 = 16;
          ArrayList var13 = new ArrayList(var12);
 
          for (int var14 = 0; var14 < var12; var14++) {
-            int $i$a$-List-VehicleEntity$defineSynchedData$1$1$1 = 0;
+            int $i$a$_List_VehicleEntity$defineSynchedData$1$1$1 = 0;
             var13.add(Short.valueOf((short)-1));
          }
 
@@ -3007,7 +3007,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       var6 = new ArrayList(var3);
 
       for (int var25 = 0; var25 < var3; var25++) {
-         int $i$a$-List-VehicleEntity$defineSynchedData$1$2 = 0;
+         int $i$a$_List_VehicleEntity$defineSynchedData$1$2 = 0;
          var6.add(0);
       }
 
@@ -3019,7 +3019,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       var6 = new ArrayList(var3);
 
       for (int var26 = 0; var26 < var3; var26++) {
-         int $i$a$-List-VehicleEntity$defineSynchedData$1$3 = 0;
+         int $i$a$_List_VehicleEntity$defineSynchedData$1$3 = 0;
          var6.add(-1);
       }
 
@@ -3196,7 +3196,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                }
 
                Entry element$iv = (Entry)var11.next();
-               int $i$a$-any-VehicleEntity$effectiveVehicleWeaponSpread$otherFiring$1 = 0;
+               int $i$a$_any_VehicleEntity$effectiveVehicleWeaponSpread$otherFiring$1 = 0;
                String otherName = (String)element$iv.getKey();
                GunData otherData = (GunData)element$iv.getValue();
                if (!Intrinsics.areEqual(otherName, weaponName)
@@ -3510,7 +3510,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                var10000 = this.getGunName(seatIndex, weaponIndex);
                if (var10000 != null) {
                   String weaponIdentity = var10000;
-                  int $i$a$-let-VehicleEntity$withdrawWeaponOnSelectionChange$1 = 0;
+                  int $i$a$_let_VehicleEntity$withdrawWeaponOnSelectionChange$1 = 0;
                   VehicleReloadAudio.cancel(this, weaponIdentity, "weapon_slot_changed");
                }
 
@@ -3546,7 +3546,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       Entity var10000 = this.getNthEntity(seatIndex);
       if (var10000 != null) {
          Entity it = var10000;
-         int $i$a$-let-VehicleEntity$notifyWeaponContextChanged$1 = 0;
+         int $i$a$_let_VehicleEntity$notifyWeaponContextChanged$1 = 0;
          this.vehicleAimController.onWeaponContextChanged(it, seatIndex, previousWeaponIndex, selectedWeaponIndex);
       }
    }
@@ -3566,7 +3566,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          ItemStack var10001 = ItemStack.of(tag);
          Intrinsics.checkNotNullExpressionValue(var10001, "of(...)");
          GunData secondaryWeaponTag = GunData.Companion.from$default(var10000, var10001, null, 2, null);
-         int $i$a$-also-VehicleEntity$readAdditionalSaveData$1 = 0;
+         int $i$a$_also_VehicleEntity$readAdditionalSaveData$1 = 0;
          secondaryWeaponTag.vehicleWeaponIdentity = key;
          newMap.put(key, secondaryWeaponTag);
       }
@@ -3602,7 +3602,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       this.setGearUp(compound.getBoolean("GearUp"));
       Float var28 = compound.getFloat("WingSweep");
       float var30 = var28.floatValue();
-      int $i$a$-takeIf-VehicleEntity$readAdditionalSaveData$2 = 0;
+      int $i$a$_takeIf_VehicleEntity$readAdditionalSaveData$2 = 0;
       boolean var26 = !Float.isInfinite(var30) && !Float.isNaN(var30) && (0.0F <= var30 ? var30 <= 1.0F : false);
       this.setSynchedWingSweep((var26 ? var28 : null) != null ? var26 ? var28 : null : 0.0F);
       this.setWingSweepSwept(compound.getBoolean("WingSweepSwept"));
@@ -3616,11 +3616,11 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       List list = new ArrayList();
       if (dogTagTag instanceof ListTag) {
          Iterable $this$forEach$iv = (Iterable)dogTagTag;
-         $i$a$-takeIf-VehicleEntity$readAdditionalSaveData$2 = 0;
+         $i$a$_takeIf_VehicleEntity$readAdditionalSaveData$2 = 0;
 
          for (Object element$iv : $this$forEach$iv) {
             Tag it = (Tag)element$iv;
-            int $i$a$-forEach-VehicleEntity$readAdditionalSaveData$3 = 0;
+            int $i$a$_forEach_VehicleEntity$readAdditionalSaveData$3 = 0;
             List sl = new ArrayList();
             if (it instanceof IntArrayTag) {
                int[] var67 = ((IntArrayTag)it).getAsIntArray();
@@ -3634,7 +3634,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
                for (int var20 = var13.length; var19 < var20; var19++) {
                   int item$iv$iv = $this$mapTo$iv$iv[var19];
-                  int $i$a$-map-VehicleEntity$readAdditionalSaveData$3$1 = 0;
+                  int $i$a$_map_VehicleEntity$readAdditionalSaveData$3$1 = 0;
                   destination$iv$iv.add((short)item$iv$iv);
                }
 
@@ -3652,17 +3652,17 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       this.setAircraftWreckStart(compound.contains("AircraftWreckStart") ? RangesKt.coerceAtLeast(compound.getLong("AircraftWreckStart"), -1L) : -1L);
       Float var34 = compound.getFloat("AircraftWreckMotionX");
       float var39 = var34.floatValue();
-      int $i$a$-takeIf-VehicleEntity$readAdditionalSaveData$4 = 0;
+      int $i$a$_takeIf_VehicleEntity$readAdditionalSaveData$4 = 0;
       var26 = !Float.isInfinite(var39) && !Float.isNaN(var39) && java.lang.Math.abs(var39) < 100.0F;
       this.setAircraftWreckMotionX((var26 ? var34 : null) != null ? var26 ? var34 : null : 0.0F);
       Float var35 = compound.getFloat("AircraftWreckMotionY");
       var39 = var35.floatValue();
-      $i$a$-takeIf-VehicleEntity$readAdditionalSaveData$4 = 0;
+      $i$a$_takeIf_VehicleEntity$readAdditionalSaveData$4 = 0;
       var26 = !Float.isInfinite(var39) && !Float.isNaN(var39) && java.lang.Math.abs(var39) < 100.0F;
       this.setAircraftWreckMotionY((var26 ? var35 : null) != null ? var26 ? var35 : null : 0.0F);
       Float var36 = compound.getFloat("AircraftWreckMotionZ");
       var39 = var36.floatValue();
-      $i$a$-takeIf-VehicleEntity$readAdditionalSaveData$4 = 0;
+      $i$a$_takeIf_VehicleEntity$readAdditionalSaveData$4 = 0;
       var26 = !Float.isInfinite(var39) && !Float.isNaN(var39) && java.lang.Math.abs(var39) < 100.0F;
       this.setAircraftWreckMotionZ((var26 ? var36 : null) != null ? var26 ? var36 : null : 0.0F);
       this.setAircraftWreckWings(compound.contains("AircraftWreckWings") ? RangesKt.coerceIn(compound.getInt("AircraftWreckWings"), -1, 3) : -1);
@@ -3679,7 +3679,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       ArrayList var47 = new ArrayList(var42);
 
       for (int var50 = 0; var50 < var42; var50++) {
-         int $i$a$-List-VehicleEntity$readAdditionalSaveData$7 = 0;
+         int $i$a$_List_VehicleEntity$readAdditionalSaveData$7 = 0;
          Intrinsics.checkNotNull(selected);
          Integer var63 = ArraysKt.getOrNull(selected, var50);
          var47.add(var63 != null ? var63 : -1);
@@ -3707,7 +3707,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       ArrayList var55 = new ArrayList(var52);
 
       for (int var57 = 0; var57 < var52; var57++) {
-         int $i$a$-List-VehicleEntity$readAdditionalSaveData$8 = 0;
+         int $i$a$_List_VehicleEntity$readAdditionalSaveData$8 = 0;
          Intrinsics.checkNotNull(secondary);
          Integer var65 = ArraysKt.getOrNull(secondary, var57);
          var55.add(var65 != null ? var65 : -1);
@@ -3744,7 +3744,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
       for (Object element$iv : $this$forEach$iv) {
          List it = (List)element$iv;
-         int $i$a$-forEach-VehicleEntity$addAdditionalSaveData$1 = 0;
+         int $i$a$_forEach_VehicleEntity$addAdditionalSaveData$1 = 0;
          short[] $this$map$iv = CollectionsKt.toShortArray(it);
          int $i$f$map = 0;
          short[] $this$mapTo$iv$iv = $this$map$iv;
@@ -3754,7 +3754,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
          for (int var17 = $this$map$iv.length; var16 < var17; var16++) {
             short item$iv$iv = $this$mapTo$iv$iv[var16];
-            int $i$a$-map-VehicleEntity$addAdditionalSaveData$1$1 = 0;
+            int $i$a$_map_VehicleEntity$addAdditionalSaveData$1$1 = 0;
             destination$iv$iv.add(Integer.valueOf(item$iv$iv));
          }
 
@@ -3894,7 +3894,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
             for (int var10 = var20.length; var9 < var10; var9++) {
                Object item$iv$iv = it[var9];
                short[] itx = (short[])item$iv$iv;
-               int $i$a$-map-VehicleEntity$interact$1 = 0;
+               int $i$a$_map_VehicleEntity$interact$1 = 0;
                destination$iv$iv.add(ArraysKt.toList(itx));
             }
 
@@ -3931,7 +3931,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
             } else {
                InteractionResult var16 = this.recoverVehicleItem(player);
                if (var16 != null) {
-                  int $i$a$-let-VehicleEntity$interact$2 = 0;
+                  int $i$a$_let_VehicleEntity$interact$2 = 0;
                   return var16;
                } else {
                   for (ItemStack item : this.getRetrieveItems()) {
@@ -4124,7 +4124,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
             for (Object item$iv$iv : holder) {
                ServerPlayer it = (ServerPlayer)item$iv$iv;
-               int $i$a$-map-VehicleEntity$sendHitFeedback$1 = 0;
+               int $i$a$_map_VehicleEntity$sendHitFeedback$1 = 0;
                destination$iv$iv.add(it.getGameProfile().getName());
             }
 
@@ -4427,7 +4427,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          int deltaZ = this.boundsBatch++;
 
          try {
-            int $i$a$-withBoundsBatch-VehicleEntity$tickPipelineLifecycleAfterVanilla$1 = 0;
+            int $i$a$_withBoundsBatch_VehicleEntity$tickPipelineLifecycleAfterVanilla$1 = 0;
             this.setYRot(VehicleFlightAttitude.INSTANCE.wrap(this.getYRot()));
             this.setXRot(VehicleFlightAttitude.INSTANCE.wrap(this.getXRot()));
             this.setZRot(VehicleFlightAttitude.INSTANCE.wrap(this.roll));
@@ -5023,14 +5023,14 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
       for (Object element$iv : $this$forEach$iv) {
          OBBInfo obbInfo = (OBBInfo)element$iv;
-         int $i$a$-forEach-VehicleEntity$updateOBB$1 = 0;
+         int $i$a$_forEach_VehicleEntity$updateOBB$1 = 0;
          Map obb = transforms;
          Object key$iv = obbInfo.getTransform();
          int $i$f$getOrPut = 0;
          Object value$iv = obb.get(key$iv);
          Object var10000;
          if (value$iv == null) {
-            int $i$a$-getOrPut-VehicleEntity$updateOBB$1$transform$1 = 0;
+            int $i$a$_getOrPut_VehicleEntity$updateOBB$1$transform$1 = 0;
             Object answer$iv = this.getTransformFromString(obbInfo.getTransform());
             obb.put(key$iv, answer$iv);
             var10000 = answer$iv;
@@ -5324,7 +5324,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       Intrinsics.checkNotNullParameter(level, "level");
 
       for (int var7 = 0; var7 < count; var7++) {
-         int $i$a$-repeat-VehicleEntity$addRandomParticle$1 = 0;
+         int $i$a$_repeat_VehicleEntity$addRandomParticle$1 = 0;
          float randomX = 2 * (super.random.nextFloat() - 0.5F);
          float randomY = 2 * (super.random.nextFloat() - 0.5F);
          float randomZ = 2 * (super.random.nextFloat() - 0.5F);
@@ -5349,7 +5349,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       Intrinsics.checkNotNullParameter(vec3, "vec3");
 
       for (int var7 = 0; var7 < count; var7++) {
-         int $i$a$-repeat-VehicleEntity$addRandomParticle$2 = 0;
+         int $i$a$_repeat_VehicleEntity$addRandomParticle$2 = 0;
          float randomX = 2 * (super.random.nextFloat() - 0.5F);
          float randomY = 2 * (super.random.nextFloat() - 0.5F);
          float randomZ = 2 * (super.random.nextFloat() - 0.5F);
@@ -5409,7 +5409,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
          for (Object element$iv : var7) {
             Entity obj = (Entity)element$iv;
-            int $i$a$-forEach-VehicleEntity$clearArrow$2 = 0;
+            int $i$a$_forEach_VehicleEntity$clearArrow$2 = 0;
             obj.discard();
          }
       }
@@ -5528,7 +5528,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       Vec3 pos = this.getTurretPos();
       Vector4d var10000;
       if (pos != null) {
-         int $i$a$-let-VehicleEntity$turretBurnEffectPos$worldPosition$1 = 0;
+         int $i$a$_let_VehicleEntity$turretBurnEffectPos$worldPosition$1 = 0;
          var10000 = this.transformPosition(this.getVehicleTransform(1.0F), pos.x, pos.y, pos.z);
       } else {
          var10000 = null;
@@ -5537,7 +5537,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       Vector4d worldPosition = var10000;
       Vec3 var6;
       if (worldPosition != null) {
-         int $i$a$-let-VehicleEntity$turretBurnEffectPos$1 = 0;
+         int $i$a$_let_VehicleEntity$turretBurnEffectPos$1 = 0;
          var6 = new Vec3(worldPosition.x, worldPosition.y, worldPosition.z);
       } else {
          var6 = null;
@@ -5572,7 +5572,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          Vec3 var10000 = this.airframePoint();
          if (var10000 != null) {
             Vec3 it = var10000;
-            int $i$a$-let-VehicleEntity$lowHealthSmokeOrigin$1 = 0;
+            int $i$a$_let_VehicleEntity$lowHealthSmokeOrigin$1 = 0;
             return it;
          }
       }
@@ -5800,7 +5800,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
                Object element$iv = var4.next();
                VehicleAimChannel it = (VehicleAimChannel)element$iv;
-               int $i$a$-any-VehicleEntity$streamsPilotTurretAim$1 = 0;
+               int $i$a$_any_VehicleEntity$streamsPilotTurretAim$1 = 0;
                if (this.aimProxyAvailable(it)) {
                   var10000 = true;
                   break;
@@ -5827,7 +5827,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
          while (this.getAcceptedHelicopterAtgmCameraRays().size() > 16) {
             Iterator iterator = this.getAcceptedHelicopterAtgmCameraRays().entrySet().iterator();
-            int $i$a$-let-VehicleEntity$acceptHelicopterAtgmCameraRay$1 = 0;
+            int $i$a$_let_VehicleEntity$acceptHelicopterAtgmCameraRay$1 = 0;
             if (iterator.hasNext()) {
                iterator.next();
                iterator.remove();
@@ -5850,7 +5850,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
             if (var5.hasNext()) {
                Object element$iv = var5.next();
                VehicleWeaponPairData it = (VehicleWeaponPairData)element$iv;
-               int $i$a$-firstOrNull-VehicleEntity$getVehicleWeaponPair$authored$1 = 0;
+               int $i$a$_firstOrNull_VehicleEntity$getVehicleWeaponPair$authored$1 = 0;
                if (it.getSeat() != seatIndex) {
                   continue;
                }
@@ -5869,7 +5869,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
             try {
                VehicleEntity $this$getVehicleWeaponPair_u24lambda_u2477 = var10;
-               int $i$a$-runCatching-VehicleEntity$getVehicleWeaponPair$1 = 0;
+               int $i$a$_runCatching_VehicleEntity$getVehicleWeaponPair$1 = 0;
                var11 = Result.constructor-impl(new VehicleWeaponPair(authored.getPrimary(), authored.getSecondary()));
             } catch (Throwable var9) {
                var11 = Result.constructor-impl(ResultKt.createFailure(var9));
@@ -5897,7 +5897,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          String var10001;
          if (secondaryIndex != null) {
             int it = secondaryIndex.intValue();
-            int $i$a$-let-VehicleEntity$getActiveVehicleWeaponPair$1 = 0;
+            int $i$a$_let_VehicleEntity$getActiveVehicleWeaponPair$1 = 0;
             var10001 = this.getGunName(seatIndex, it);
             var10000 = activeId;
          } else {
@@ -5930,7 +5930,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       Integer secondary = this.vehicleWeaponRuntime.resolvedSecondaryIndex(seatIndex, ordered, primary);
       String ids = CollectionsKt.joinToString$default(ordered, ",", null, null, 0, null, VehicleEntity::secondaryWeaponContextToken$lambda$79, 30, null);
       StringBuilder var6 = new StringBuilder();
-      int $i$a$-buildString-VehicleEntity$secondaryWeaponContextToken$1 = 0;
+      int $i$a$_buildString_VehicleEntity$secondaryWeaponContextToken$1 = 0;
       var6.append(super.uuid).append('|');
       var6.append(this.level().dimension().location()).append('|');
       var6.append(this.getId()).append('|').append(seatIndex).append('|');
@@ -5960,7 +5960,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
             int index = weapons.indexOf(weaponId);
             Integer var5 = index;
             int it = var5.intValue();
-            int $i$a$-takeIf-VehicleEntity$exactWeaponIndex$1 = 0;
+            int $i$a$_takeIf_VehicleEntity$exactWeaponIndex$1 = 0;
             return it >= 0 && this.getGunData(seatIndex, it) != null ? var5 : null;
          }
       }
@@ -6001,14 +6001,14 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       long key = (long)seatIndex << 32 | selectedWeaponIndex & 4294967295L;
       VehicleAimProfile var6 = this.getVehicleAimProfileCache().get(key);
       if (var6 != null) {
-         int $i$a$-let-VehicleEntity$resolveVehicleAimProfile$1 = 0;
+         int $i$a$_let_VehicleEntity$resolveVehicleAimProfile$1 = 0;
          return var6;
       } else if (this.getVehicleAimProfileCache().containsKey(key)) {
          return null;
       } else {
          VehicleAimProfileProvider var10 = this instanceof VehicleAimProfileProvider ? (VehicleAimProfileProvider)this : null;
          VehicleAimProfile authored = var10 != null ? var10.createVehicleAimProfile(seatIndex, selectedWeaponIndex) : null;
-         int $i$a$-let-VehicleEntity$resolveVehicleAimProfile$2 = 0;
+         int $i$a$_let_VehicleEntity$resolveVehicleAimProfile$2 = 0;
          VehicleAimProfile var10000 = authored;
          if (authored == null) {
             var10000 = !(this instanceof VehicleAimProfileProvider)
@@ -6026,7 +6026,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          }
 
          var6 = var10000;
-         $i$a$-let-VehicleEntity$resolveVehicleAimProfile$2 = 0;
+         $i$a$_let_VehicleEntity$resolveVehicleAimProfile$2 = 0;
          Long var9 = key;
          this.getVehicleAimProfileCache().put(var9, var6);
          return var6;
@@ -6052,7 +6052,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          } else {
             VehicleAimProfile origin = this.resolveVehicleAimProfile(seatIndex, this.getSelectedWeapon(seatIndex));
             if (origin != null) {
-               int $i$a$-takeIf-VehicleEntity$resolveVehicleAimCameraRay$profile$1 = 0;
+               int $i$a$_takeIf_VehicleEntity$resolveVehicleAimCameraRay$profile$1 = 0;
                VehicleAimProfile direction = origin.getChannel() == channel && origin.getDefaultMode() == VehicleAimMode.PLAYER_LOOK_AIM ? origin : null;
                if (direction != null) {
                   Vec3 var11 = this.resolveGunnerSightOrigin(controller, partialTicks, this.vehicleAimController.sightZoomed(controller));
@@ -6102,7 +6102,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
          Vec3 policy = this.sightEyePosition(partialTicks);
          if (policy != null) {
-            int $i$a$-let-VehicleEntity$resolveGunnerSightOrigin$1 = 0;
+            int $i$a$_let_VehicleEntity$resolveGunnerSightOrigin$1 = 0;
             return policy;
          }
       }
@@ -6278,7 +6278,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    public final VehicleAimMode getVehicleAimPresentationMode(int seatIndex, int selectedWeaponIndex) {
       VehicleAimSnapshot controller = this.getVehicleAimSnapshot(seatIndex, selectedWeaponIndex);
       if (controller != null) {
-         int $i$a$-let-VehicleEntity$getVehicleAimPresentationMode$1 = 0;
+         int $i$a$_let_VehicleEntity$getVehicleAimPresentationMode$1 = 0;
          return controller.getMode();
       } else if (seatIndex >= 0 && this.getSelectedWeapon(seatIndex) == selectedWeaponIndex) {
          Entity controllerx = this.getNthEntity(seatIndex);
@@ -6313,7 +6313,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
                for (Object element$iv : $this$forEach$iv) {
                   VehicleAimSnapshot snapshot = (VehicleAimSnapshot)element$iv;
-                  int $i$a$-forEach-VehicleEntity$publishVehicleAimSnapshots$1 = 0;
+                  int $i$a$_forEach_VehicleEntity$publishVehicleAimSnapshots$1 = 0;
                   NetworkTelemetry.INSTANCE
                      .recordAimPresentationTrace(
                         new AimPresentationTraceSample(
@@ -6421,7 +6421,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                String var19 = camera.getZoomEyeAttachment();
                if (var19 != null) {
                   String var6 = var19;
-                  int $i$a$-takeIf-VehicleEntity$sightEyePosition$anchor$1 = 0;
+                  int $i$a$_takeIf_VehicleEntity$sightEyePosition$anchor$1 = 0;
                   var20 = !StringsKt.isBlank(var6) ? var6 : null;
                   if (var20 != null) {
                      break label88;
@@ -6431,7 +6431,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                String var21 = camera.getEyeAttachment();
                if (var21 != null) {
                   String it = var21;
-                  int $i$a$-takeIf-VehicleEntity$sightEyePosition$anchor$2 = 0;
+                  int $i$a$_takeIf_VehicleEntity$sightEyePosition$anchor$2 = 0;
                   var20 = !StringsKt.isBlank(it) ? it : null;
                } else {
                   var20 = null;
@@ -6448,14 +6448,14 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
             if (anchor != null) {
                Vec3 world = this.getVehicleAttachmentSnapshot(partialTicks).point(anchor, offset);
                if (world != null) {
-                  int $i$a$-let-VehicleEntity$sightEyePosition$1 = 0;
+                  int $i$a$_let_VehicleEntity$sightEyePosition$1 = 0;
                   return world;
                }
             }
 
             Vector4d world = this.transformPosition(this.getTransformFromString(camera.getTransform(), partialTicks), offset.x, offset.y, offset.z);
             Vec3 var12 = new Vec3(world.x, world.y, world.z);
-            int $i$a$-takeIf-VehicleEntity$sightEyePosition$2 = 0;
+            int $i$a$_takeIf_VehicleEntity$sightEyePosition$2 = 0;
             double var15 = var12.x;
             if (!Double.isInfinite(var15) && !Double.isNaN(var15)) {
                var15 = var12.y;
@@ -6892,11 +6892,11 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       String var10000 = this.getGunName(seatIndex);
       if (var10000 != null) {
          String name = var10000;
-         int $i$a$-let-VehicleEntity$getShootPos$1 = 0;
+         int $i$a$_let_VehicleEntity$getShootPos$1 = 0;
          if (StringsKt.startsWith$default(name, "AircraftStore:", false, 2, null)) {
             Vec3 var8 = AircraftArmamentManager.activeLaunchPosition(this, name, ticks);
             if (var8 != null) {
-               int $i$a$-let-VehicleEntity$getShootPos$1$1 = 0;
+               int $i$a$_let_VehicleEntity$getShootPos$1$1 = 0;
                return var8;
             }
          }
@@ -6906,7 +6906,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       if (data != null) {
          Vec3 vec3 = this.attachmentPosition(data.firePositionAttachment(), ticks);
          if (vec3 != null) {
-            int $i$a$-let-VehicleEntity$getShootPos$2 = 0;
+            int $i$a$_let_VehicleEntity$getShootPos$2 = 0;
             return vec3;
          } else {
             vec3 = data.firePosition();
@@ -6928,7 +6928,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       if (StringsKt.startsWith$default(weaponName, "AircraftStore:", false, 2, null)) {
          Vec3 data = AircraftArmamentManager.activeLaunchPosition(this, weaponName, ticks);
          if (data != null) {
-            int $i$a$-let-VehicleEntity$getShootPos$3 = 0;
+            int $i$a$_let_VehicleEntity$getShootPos$3 = 0;
             return data;
          }
       }
@@ -6937,7 +6937,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       if (data != null) {
          Vec3 vec3 = this.attachmentPosition(data.firePositionAttachment(), ticks);
          if (vec3 != null) {
-            int $i$a$-let-VehicleEntity$getShootPos$4 = 0;
+            int $i$a$_let_VehicleEntity$getShootPos$4 = 0;
             return vec3;
          } else {
             vec3 = data.firePosition();
@@ -7041,11 +7041,11 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       String var10000 = this.getGunName(seatIndex);
       if (var10000 != null) {
          String name = var10000;
-         int $i$a$-let-VehicleEntity$getShootPosForHud$1 = 0;
+         int $i$a$_let_VehicleEntity$getShootPosForHud$1 = 0;
          if (StringsKt.startsWith$default(name, "AircraftStore:", false, 2, null)) {
             Vec3 var8 = AircraftArmamentManager.activeLaunchPosition(this, name, ticks);
             if (var8 != null) {
-               int $i$a$-let-VehicleEntity$getShootPosForHud$1$1 = 0;
+               int $i$a$_let_VehicleEntity$getShootPosForHud$1$1 = 0;
                return var8;
             }
          }
@@ -7055,7 +7055,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       if (data != null) {
          Vec3 vec3 = this.attachmentPosition(data.get(GunProp.SHOOT_POS).getHudOriginAttachment(), ticks);
          if (vec3 != null) {
-            int $i$a$-let-VehicleEntity$getShootPosForHud$2 = 0;
+            int $i$a$_let_VehicleEntity$getShootPosForHud$2 = 0;
             return vec3;
          } else {
             vec3 = data.firePositionForHud();
@@ -7083,7 +7083,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          GunData data = var10000;
          Vec3 stringOrVec3 = this.attachmentDirection(data.get(GunProp.SHOOT_POS).getHudDirectionAttachment(), partialTicks);
          if (stringOrVec3 != null) {
-            int $i$a$-let-VehicleEntity$getShootDirectionForHud$1 = 0;
+            int $i$a$_let_VehicleEntity$getShootDirectionForHud$1 = 0;
             return stringOrVec3;
          } else {
             StringOrVec3 stringOrVec3x = data.fireDirectionForHud();
@@ -7127,7 +7127,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       Vec3 var10000 = this.attachmentDirection(data != null ? data.fireDirectionAttachment() : null, partialTicks);
       if (var10000 != null) {
          Vec3 it = var10000;
-         int $i$a$-let-VehicleEntity$getShootVec$1 = 0;
+         int $i$a$_let_VehicleEntity$getShootVec$1 = 0;
          return it;
       } else {
          return VehicleVecUtils.INSTANCE.getShootVec(this, entity, partialTicks);
@@ -7141,7 +7141,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       Vec3 var10000 = this.attachmentDirection(data != null ? data.fireDirectionAttachment() : null, partialTicks);
       if (var10000 != null) {
          Vec3 it = var10000;
-         int $i$a$-let-VehicleEntity$getShootVec$2 = 0;
+         int $i$a$_let_VehicleEntity$getShootVec$2 = 0;
          return it;
       } else {
          return VehicleVecUtils.INSTANCE.getShootVec(this, weaponName, partialTicks);
@@ -7168,7 +7168,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       Vec3 var10000 = this.attachmentDirection(var6, partialTicks);
       if (var10000 != null) {
          Vec3 it = var10000;
-         int $i$a$-let-VehicleEntity$getViewVec$1 = 0;
+         int $i$a$_let_VehicleEntity$getViewVec$1 = 0;
          return it;
       } else {
          return VehicleVecUtils.INSTANCE.getViewVec(this, entity, partialTicks);
@@ -7195,7 +7195,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       Vec3 var10000 = this.attachmentPosition(var6, partialTicks);
       if (var10000 != null) {
          Vec3 it = var10000;
-         int $i$a$-let-VehicleEntity$getViewPos$1 = 0;
+         int $i$a$_let_VehicleEntity$getViewPos$1 = 0;
          return it;
       } else {
          return VehicleVecUtils.INSTANCE.getViewPos(this, entity, partialTicks);
@@ -7221,7 +7221,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       Vec3 var10000 = this.attachmentDirection(var6, partialTicks);
       if (var10000 != null) {
          Vec3 it = var10000;
-         int $i$a$-let-VehicleEntity$getSeekVec$1 = 0;
+         int $i$a$_let_VehicleEntity$getSeekVec$1 = 0;
          return it;
       } else {
          return VehicleVecUtils.INSTANCE.getSeekVec(this, entity, partialTicks);
@@ -7292,7 +7292,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
    private final Vec3 attachmentPosition(String name, float partialTicks) {
       if (name != null) {
-         int $i$a$-takeIf-VehicleEntity$attachmentPosition$frame$1 = 0;
+         int $i$a$_takeIf_VehicleEntity$attachmentPosition$frame$1 = 0;
          String var10000 = !StringsKt.isBlank(name) ? name : null;
          if (var10000 != null) {
             String frame = var10000;
@@ -7308,7 +7308,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
    private final Vec3 attachmentDirection(String name, float partialTicks) {
       if (name != null) {
-         int $i$a$-takeIf-VehicleEntity$attachmentDirection$frame$1 = 0;
+         int $i$a$_takeIf_VehicleEntity$attachmentDirection$frame$1 = 0;
          String var10000 = !StringsKt.isBlank(name) ? name : null;
          if (var10000 != null) {
             String frame = var10000;
@@ -7318,7 +7318,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
             }
 
             Vec3 direction = var9;
-            int $i$a$-takeIf-VehicleEntity$attachmentDirection$1 = 0;
+            int $i$a$_takeIf_VehicleEntity$attachmentDirection$1 = 0;
             Vec3 var10 = direction.lengthSqr() > 1.0E-12 ? direction : null;
             return var10 != null ? var10.normalize() : null;
          }
@@ -7574,7 +7574,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
             int var3 = ((Number)var10000).intValue();
 
             for (int var4 = 0; var4 < var3; var4++) {
-               int $i$a$-repeat-VehicleEntity$crashPassengers$1 = 0;
+               int $i$a$_repeat_VehicleEntity$crashPassengers$1 = 0;
                Entity tempAttacker = entity == this.getLastAttacker() ? null : this.getLastAttacker();
                ((LivingEntity)entity).invulnerableTime = 0;
                var10000 = (LivingEntity)entity;
@@ -7600,7 +7600,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
             int var3 = ((Number)var10000).intValue();
 
             for (int var4 = 0; var4 < var3; var4++) {
-               int $i$a$-repeat-VehicleEntity$explodePassengers$1 = 0;
+               int $i$a$_repeat_VehicleEntity$explodePassengers$1 = 0;
                Entity tempAttacker = entity == this.getLastAttacker() ? null : this.getLastAttacker();
                ((LivingEntity)entity).invulnerableTime = 0;
                var10000 = (LivingEntity)entity;
@@ -7961,7 +7961,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
    public final void applyVehicleFlightAttitude(float yaw, float pitch, float bodyRoll) {
       if (Float.isInfinite(yaw) || Float.isNaN(yaw) || Float.isInfinite(pitch) || Float.isNaN(pitch) || Float.isInfinite(bodyRoll) || Float.isNaN(bodyRoll)) {
-         int $i$a$-require-VehicleEntity$applyVehicleFlightAttitude$1 = 0;
+         int $i$a$_require_VehicleEntity$applyVehicleFlightAttitude$1 = 0;
          String var11 = "Flight attitude must be finite";
          throw new IllegalArgumentException(var11.toString());
       } else {
@@ -7975,7 +7975,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          int var6 = this.boundsBatch++;
 
          try {
-            int $i$a$-withBoundsBatch-VehicleEntity$applyVehicleFlightAttitude$2 = 0;
+            int $i$a$_withBoundsBatch_VehicleEntity$applyVehicleFlightAttitude$2 = 0;
             this.setYRot(yaw);
             this.setXRot(pitch);
             this.setZRot(bodyRoll);
@@ -8104,7 +8104,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                   if (engineDriving && !this.engineStart) {
                      Float var7 = info.getEngineSoundVolume();
                      float it = var7.floatValue();
-                     int $i$a$-takeIf-VehicleEntity$applyRotorCoupledHelicopterPresentation$gain$1 = 0;
+                     int $i$a$_takeIf_VehicleEntity$applyRotorCoupledHelicopterPresentation$gain$1 = 0;
                      Float var13 = !Float.isInfinite(it) && !Float.isNaN(it) && it >= 0.0F ? var7 : null;
                      float gainx = var13 != null ? var13 : 0.0F;
                      float startVolumex = RangesKt.coerceAtMost(gainx * 0.12F, 1.0F);
@@ -8269,12 +8269,12 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          label70: {
             JsonElement engineInfo = computed.getEngineInfo().get("EngineSoundVolume");
             if (engineInfo != null) {
-               int $i$a$-takeIf-VehicleEntity$getEngineSoundVolume$gain$1 = 0;
+               int $i$a$_takeIf_VehicleEntity$getEngineSoundVolume$gain$1 = 0;
                JsonElement var4 = engineInfo.isJsonPrimitive() && engineInfo.getAsJsonPrimitive().isNumber() ? engineInfo : null;
                if (var4 != null) {
                   Float var13 = var4.getAsFloat();
                   float it = var13.floatValue();
-                  int $i$a$-takeIf-VehicleEntity$getEngineSoundVolume$gain$2 = 0;
+                  int $i$a$_takeIf_VehicleEntity$getEngineSoundVolume$gain$2 = 0;
                   Float itx = !Float.isInfinite(it) && !Float.isNaN(it) && it >= 0.0F ? var13 : null;
                   if (itx != null) {
                      var10000 = itx;
@@ -8380,7 +8380,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       FarVehiclePresentation var10000 = FarVehicleCopies.frame(this);
       if (var10000 != null) {
          FarVehiclePresentation it = var10000;
-         int $i$a$-let-VehicleEntity$resolveChassisPresentation$1 = 0;
+         int $i$a$_let_VehicleEntity$resolveChassisPresentation$1 = 0;
          return it.getChassis();
       } else {
          return this.vehicleClientPresentationService.resolveChassisPresentation(partialTicks);
@@ -8470,7 +8470,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                int var17 = var10002;
                String var16 = "RESOLVED";
                NetworkTelemetry var15 = var68;
-               int $i$a$-takeIf-VehicleEntity$recordAimPresentationFrameTrace$1 = 0;
+               int $i$a$_takeIf_VehicleEntity$recordAimPresentationFrameTrace$1 = 0;
                boolean var25 = !Double.isInfinite(it) && !Double.isNaN(it);
                var68 = var15;
                var10001 = var16;
@@ -8508,7 +8508,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                int var58 = var10002;
                String var57 = var10001;
                NetworkTelemetry var56 = var68;
-               int $i$a$-takeIf-VehicleEntity$recordAimPresentationFrameTrace$2 = 0;
+               int $i$a$_takeIf_VehicleEntity$recordAimPresentationFrameTrace$2 = 0;
                boolean var27 = !Double.isInfinite(var54) && !Double.isNaN(var54);
                var68 = var56;
                var10001 = var57;
@@ -8592,7 +8592,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       if (NetworkTelemetry.INSTANCE.isEnabled() && this.getAimPresentationAdmissionReasons().get(key) != reason) {
          if (!this.getAimPresentationAdmissionReasons().containsKey(key) && this.getAimPresentationAdmissionReasons().size() >= 8) {
             Iterator $this$recordAimPresentationAdmission_u24lambda_u24140 = this.getAimPresentationAdmissionReasons().entrySet().iterator();
-            int $i$a$-run-VehicleEntity$recordAimPresentationAdmission$1 = 0;
+            int $i$a$_run_VehicleEntity$recordAimPresentationAdmission$1 = 0;
             if ($this$recordAimPresentationAdmission_u24lambda_u24140.hasNext()) {
                $this$recordAimPresentationAdmission_u24lambda_u24140.next();
                $this$recordAimPresentationAdmission_u24lambda_u24140.remove();
@@ -8626,7 +8626,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                String var64 = gunData.fireDirectionAttachment();
                if (var64 != null) {
                   String ageTicks = var64;
-                  int $i$a$-takeIf-VehicleEntity$reprojectAimPresentationContinuity$directionFrameName$1 = 0;
+                  int $i$a$_takeIf_VehicleEntity$reprojectAimPresentationContinuity$directionFrameName$1 = 0;
                   var65 = !StringsKt.isBlank(ageTicks) ? ageTicks : null;
                   if (var65 != null) {
                      break label279;
@@ -8649,7 +8649,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                   Vec3 presentedTurretYaw;
                   label265: {
                      presentedTurretYaw = previous.getAuthoritativeWorldDirection();
-                     int $i$a$-takeIf-VehicleEntity$reprojectAimPresentationContinuity$authoritativeDirection$1 = 0;
+                     int $i$a$_takeIf_VehicleEntity$reprojectAimPresentationContinuity$authoritativeDirection$1 = 0;
                      double presentedStationPitch = presentedTurretYaw.x;
                      if (!Double.isInfinite(presentedStationPitch) && !Double.isNaN(presentedStationPitch)) {
                         presentedStationPitch = presentedTurretYaw.y;
@@ -8692,7 +8692,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                            }
 
                            label234: {
-                              int $i$a$-takeIf-VehicleEntity$reprojectAimPresentationContinuity$turretWorldDirection$1 = 0;
+                              int $i$a$_takeIf_VehicleEntity$reprojectAimPresentationContinuity$turretWorldDirection$1 = 0;
                               double frameReference = var39.x;
                               if (!Double.isInfinite(frameReference) && !Double.isNaN(frameReference)) {
                                  frameReference = var39.y;
@@ -8751,7 +8751,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                            String var70 = gunData.firePositionAttachment();
                            if (var70 != null) {
                               String var46 = var70;
-                              int $i$a$-takeIf-VehicleEntity$reprojectAimPresentationContinuity$positionFrameName$1 = 0;
+                              int $i$a$_takeIf_VehicleEntity$reprojectAimPresentationContinuity$positionFrameName$1 = 0;
                               var71 = !StringsKt.isBlank(var46) ? var46 : null;
                               if (var71 != null) {
                                  break label208;
@@ -8772,7 +8772,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                         Vec3 muzzlePositionx = var72;
                         Vec3 effectPosition = presentedAttachments.direction(directionFrameName, new Vec3(0.0, 0.0, 1.0));
                         if (effectPosition != null) {
-                           int $i$a$-takeIf-VehicleEntity$reprojectAimPresentationContinuity$presentedDirection$1 = 0;
+                           int $i$a$_takeIf_VehicleEntity$reprojectAimPresentationContinuity$presentedDirection$1 = 0;
                            Vec3 effectDirection = effectPosition.lengthSqr() > 1.0E-12 ? effectPosition : null;
                            if (effectDirection != null) {
                               Vec3 var55 = effectDirection.normalize();
@@ -8784,10 +8784,10 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                                  label195: {
                                     String var50 = gunData.fireEffectAttachment();
                                     if (var50 != null) {
-                                       int $i$a$-takeIf-VehicleEntity$reprojectAimPresentationContinuity$effectPosition$1 = 0;
+                                       int $i$a$_takeIf_VehicleEntity$reprojectAimPresentationContinuity$effectPosition$1 = 0;
                                        String var56 = !StringsKt.isBlank(var50) ? var50 : null;
                                        if (var56 != null) {
-                                          int $i$a$-let-VehicleEntity$reprojectAimPresentationContinuity$effectPosition$2 = 0;
+                                          int $i$a$_let_VehicleEntity$reprojectAimPresentationContinuity$effectPosition$2 = 0;
                                           var10002 = Vec3.ZERO;
                                           Intrinsics.checkNotNullExpressionValue(Vec3.ZERO, "ZERO");
                                           Vec3 it = presentedAttachments.point(var56, var10002);
@@ -8805,13 +8805,13 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                                     effectPosition = var73;
                                     String var57 = gunData.fireEffectDirectionAttachment();
                                     if (var57 != null) {
-                                       int $i$a$-takeIf-VehicleEntity$reprojectAimPresentationContinuity$effectDirection$1 = 0;
+                                       int $i$a$_takeIf_VehicleEntity$reprojectAimPresentationContinuity$effectDirection$1 = 0;
                                        String var59 = !StringsKt.isBlank(var57) ? var57 : null;
                                        if (var59 != null) {
-                                          int $i$a$-let-VehicleEntity$reprojectAimPresentationContinuity$effectDirection$2 = 0;
+                                          int $i$a$_let_VehicleEntity$reprojectAimPresentationContinuity$effectDirection$2 = 0;
                                           Vec3 var60 = presentedAttachments.direction(var59, new Vec3(0.0, 0.0, 1.0));
                                           if (var60 != null) {
-                                             int $i$a$-takeIf-VehicleEntity$reprojectAimPresentationContinuity$effectDirection$3 = 0;
+                                             int $i$a$_takeIf_VehicleEntity$reprojectAimPresentationContinuity$effectDirection$3 = 0;
                                              Vec3 var61 = var60.lengthSqr() > 1.0E-12 ? var60 : null;
                                              if (var61 != null) {
                                                 Vec3 var63 = var61.normalize();
@@ -8969,7 +8969,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
             VehicleAimPresentationSample var92 = exactAim;
             if (exactAim == null) {
                VehicleEntity $this$buildAimPresentationFrame_u24lambda_u24151 = this;
-               int $i$a$-run-VehicleEntity$buildAimPresentationFrame$aim$1 = 0;
+               int $i$a$_run_VehicleEntity$buildAimPresentationFrame$aim$1 = 0;
                VehicleAimPresentationSample var93 = providerBacked && !local
                   ? $this$buildAimPresentationFrame_u24lambda_u24151.vehicleAimController
                      .resolveClientChannelPresentationAt$superbwarfare(channel, presentedChassis.getPresentationServerTick())
@@ -9096,11 +9096,11 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
                            Float sourceStationPitch = aim.getActualYaw();
                            float it = sourceStationPitch.floatValue();
-                           int $i$a$-takeIf-VehicleEntity$buildAimPresentationFrame$sourceStationYaw$1 = 0;
+                           int $i$a$_takeIf_VehicleEntity$buildAimPresentationFrame$sourceStationYaw$1 = 0;
                            Float sourceStationYaw = channel == VehicleAimChannel.PASSENGER_WEAPON ? sourceStationPitch : null;
                            Float var54 = aim.getActualPitch();
                            float itx = var54.floatValue();
-                           int $i$a$-takeIf-VehicleEntity$buildAimPresentationFrame$sourceStationPitch$1 = 0;
+                           int $i$a$_takeIf_VehicleEntity$buildAimPresentationFrame$sourceStationPitch$1 = 0;
                            sourceStationPitch = channel == VehicleAimChannel.PASSENGER_WEAPON ? var54 : null;
                            float sourceTurretYaw = hullStation ? 0.0F : sourceTurretAim.getActualYaw();
                            float sourceTurretPitch = hullStation ? 0.0F : sourceTurretAim.getActualPitch();
@@ -9124,7 +9124,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                                  var10000 = gunData.fireDirectionAttachment();
                                  if (var10000 != null) {
                                     String presentedTurretYaw = var10000;
-                                    int $i$a$-takeIf-VehicleEntity$buildAimPresentationFrame$directionFrameName$1 = 0;
+                                    int $i$a$_takeIf_VehicleEntity$buildAimPresentationFrame$directionFrameName$1 = 0;
                                     var10000 = !StringsKt.isBlank(presentedTurretYaw) ? presentedTurretYaw : null;
                                     if (var10000 != null) {
                                        break label446;
@@ -9162,7 +9162,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                                  : sourceAttachments.direction(directionFrameName, new Vec3(0.0, 0.0, 1.0));
                               if (var59 != null) {
                                  label427: {
-                                    int $i$a$-takeIf-VehicleEntity$buildAimPresentationFrame$authoritativeDirection$1 = 0;
+                                    int $i$a$_takeIf_VehicleEntity$buildAimPresentationFrame$authoritativeDirection$1 = 0;
                                     double presentedAttachments = var59.x;
                                     if (!Double.isInfinite(presentedAttachments) && !Double.isNaN(presentedAttachments)) {
                                        presentedAttachments = var59.y;
@@ -9267,7 +9267,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                                           var10000 = gunData.firePositionAttachment();
                                           if (var10000 != null) {
                                              String var74 = var10000;
-                                             int $i$a$-takeIf-VehicleEntity$buildAimPresentationFrame$positionFrameName$1 = 0;
+                                             int $i$a$_takeIf_VehicleEntity$buildAimPresentationFrame$positionFrameName$1 = 0;
                                              var10000 = !StringsKt.isBlank(var74) ? var74 : null;
                                              if (var10000 != null) {
                                                 break label384;
@@ -9288,7 +9288,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                                        Vec3 muzzlePositionx = var106;
                                        Vec3 effectPosition = presentedAttachments.direction(directionFrameName, new Vec3(0.0, 0.0, 1.0));
                                        if (effectPosition != null) {
-                                          int $i$a$-takeIf-VehicleEntity$buildAimPresentationFrame$presentedDirection$1 = 0;
+                                          int $i$a$_takeIf_VehicleEntity$buildAimPresentationFrame$presentedDirection$1 = 0;
                                           Vec3 effectDirection = effectPosition.lengthSqr() > 1.0E-12 ? effectPosition : null;
                                           if (effectDirection != null) {
                                              Vec3 var80 = effectDirection.normalize();
@@ -9300,10 +9300,10 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                                                 label371: {
                                                    String var78 = gunData.fireEffectAttachment();
                                                    if (var78 != null) {
-                                                      int $i$a$-takeIf-VehicleEntity$buildAimPresentationFrame$effectPosition$1 = 0;
+                                                      int $i$a$_takeIf_VehicleEntity$buildAimPresentationFrame$effectPosition$1 = 0;
                                                       String var81 = !StringsKt.isBlank(var78) ? var78 : null;
                                                       if (var81 != null) {
-                                                         int $i$a$-let-VehicleEntity$buildAimPresentationFrame$effectPosition$2 = 0;
+                                                         int $i$a$_let_VehicleEntity$buildAimPresentationFrame$effectPosition$2 = 0;
                                                          var10002 = Vec3.ZERO;
                                                          Intrinsics.checkNotNullExpressionValue(Vec3.ZERO, "ZERO");
                                                          Vec3 muzzle = presentedAttachments.point(var81, var10002);
@@ -9321,13 +9321,13 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                                                    effectPosition = var107;
                                                    String var82 = gunData.fireEffectDirectionAttachment();
                                                    if (var82 != null) {
-                                                      int $i$a$-takeIf-VehicleEntity$buildAimPresentationFrame$effectDirection$1 = 0;
+                                                      int $i$a$_takeIf_VehicleEntity$buildAimPresentationFrame$effectDirection$1 = 0;
                                                       String var84 = !StringsKt.isBlank(var82) ? var82 : null;
                                                       if (var84 != null) {
-                                                         int $i$a$-let-VehicleEntity$buildAimPresentationFrame$effectDirection$2 = 0;
+                                                         int $i$a$_let_VehicleEntity$buildAimPresentationFrame$effectDirection$2 = 0;
                                                          Vec3 var86 = presentedAttachments.direction(var84, new Vec3(0.0, 0.0, 1.0));
                                                          if (var86 != null) {
-                                                            int $i$a$-takeIf-VehicleEntity$buildAimPresentationFrame$effectDirection$3 = 0;
+                                                            int $i$a$_takeIf_VehicleEntity$buildAimPresentationFrame$effectDirection$3 = 0;
                                                             Vec3 var88 = var86.lengthSqr() > 1.0E-12 ? var86 : null;
                                                             if (var88 != null) {
                                                                Vec3 var90 = var88.normalize();
@@ -9472,7 +9472,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          if (weaponIndex >= 0) {
             VehicleAimProfile mode = this.resolveVehicleAimProfile(seatIndex, weaponIndex);
             if (mode != null) {
-               int $i$a$-takeIf-VehicleEntity$prepareClientAimPresentationContext$profile$1 = 0;
+               int $i$a$_takeIf_VehicleEntity$prepareClientAimPresentationContext$profile$1 = 0;
                VehicleAimProfile var6 = mode.getChannel() == channel ? mode : null;
                if (var6 != null) {
                   VehicleAimMode var11;
@@ -9575,13 +9575,13 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       if (this.hasStampedFlightBody()) {
          VehicleAttachmentSnapshot var2 = this.resolveStampedFlightAttachments(partialTicks);
          if (var2 != null) {
-            int $i$a$-let-VehicleEntity$getVehicleAttachmentSnapshot$1 = 0;
+            int $i$a$_let_VehicleEntity$getVehicleAttachmentSnapshot$1 = 0;
             return var2;
          }
 
          var2 = this.vehicleAttachmentResolver.resolveChassisPresentation(this, this.resolveChassisPresentation(partialTicks));
          if (var2 != null) {
-            int $i$a$-let-VehicleEntity$getVehicleAttachmentSnapshot$2 = 0;
+            int $i$a$_let_VehicleEntity$getVehicleAttachmentSnapshot$2 = 0;
             return var2;
          }
       }
@@ -9603,7 +9603,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                VehicleAimPresentationSample station = this.vehicleAimController
                   .resolveClientChannelPresentationAt$superbwarfare(VehicleAimChannel.TURRET, time);
                if (station != null) {
-                  int $i$a$-takeIf-VehicleEntity$resolveStampedFlightAttachments$turret$1 = 0;
+                  int $i$a$_takeIf_VehicleEntity$resolveStampedFlightAttachments$turret$1 = 0;
                   var11 = StampedFlightPresentation.INSTANCE.certifies(station, time) ? station : null;
                } else {
                   var11 = null;
@@ -9618,7 +9618,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                VehicleAimPresentationSample var6 = this.vehicleAimController
                   .resolveClientChannelPresentationAt$superbwarfare(VehicleAimChannel.PASSENGER_WEAPON, time);
                if (var6 != null) {
-                  int $i$a$-takeIf-VehicleEntity$resolveStampedFlightAttachments$station$1 = 0;
+                  int $i$a$_takeIf_VehicleEntity$resolveStampedFlightAttachments$station$1 = 0;
                   var12 = StampedFlightPresentation.INSTANCE.certifies(var6, time) ? var6 : null;
                } else {
                   var12 = null;
@@ -9650,7 +9650,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       VehicleAttachmentSnapshot var10000 = this.resolveStampedFlightAttachments(partialTicks);
       if (var10000 != null) {
          VehicleAttachmentSnapshot var3 = var10000;
-         int $i$a$-takeIf-VehicleEntity$resolveStampedFlightAttachments$1 = 0;
+         int $i$a$_takeIf_VehicleEntity$resolveStampedFlightAttachments$1 = 0;
          var10000 = var3.transform(requiredTransform) != null ? var3 : null;
       } else {
          var10000 = null;
@@ -9696,7 +9696,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       } else {
          VehicleAimPresentationFrame var3 = this.resolveAimPresentationFrame(controller, partialTicks);
          if (var3 != null) {
-            int $i$a$-takeIf-VehicleEntity$resolveCameraAttachmentSnapshot$1 = 0;
+            int $i$a$_takeIf_VehicleEntity$resolveCameraAttachmentSnapshot$1 = 0;
             VehicleAimPresentationFrame var4 = var3.getPresentationEpoch() == this.getAimPresentationEpoch() ? var3 : null;
             if (var4 != null) {
                VehicleAttachmentSnapshot var5 = var4.getAttachments();
@@ -9775,14 +9775,14 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          String var10000 = binding.getCameraAttachment();
          if (var10000 != null) {
             String muzzleInfo = var10000;
-            int $i$a$-takeIf-VehicleEntity$hasPassengerWeaponStation$camera$1 = 0;
+            int $i$a$_takeIf_VehicleEntity$hasPassengerWeaponStation$camera$1 = 0;
             var10000 = !StringsKt.isBlank(muzzleInfo) ? muzzleInfo : null;
             if (var10000 != null) {
                String camera = var10000;
                var10000 = binding.getMuzzleAttachment();
                if (var10000 != null) {
                   String cameraParented = var10000;
-                  int $i$a$-takeIf-VehicleEntity$hasPassengerWeaponStation$muzzle$1 = 0;
+                  int $i$a$_takeIf_VehicleEntity$hasPassengerWeaponStation$muzzle$1 = 0;
                   var10000 = !StringsKt.isBlank(cameraParented) ? cameraParented : null;
                   if (var10000 != null) {
                      String muzzle = var10000;
@@ -9823,7 +9823,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    public final String getPassengerWeaponStationWeaponId() {
       PassengerWeaponStationBinding var1 = this.computed().getPassengerWeaponStationBinding();
       if (var1 != null) {
-         int $i$a$-takeIf-VehicleEntity$passengerWeaponStationWeaponId$1 = 0;
+         int $i$a$_takeIf_VehicleEntity$passengerWeaponStationWeaponId$1 = 0;
          PassengerWeaponStationBinding var2 = var1.hasTypedIdentity() && this.hasPassengerWeaponStation() ? var1 : null;
          if (var2 != null) {
             return var2.getWeaponId();
@@ -9837,7 +9837,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    public final PassengerWeaponStationWeaponKind getPassengerWeaponStationWeaponKind() {
       PassengerWeaponStationBinding var1 = this.computed().getPassengerWeaponStationBinding();
       if (var1 != null) {
-         int $i$a$-takeIf-VehicleEntity$passengerWeaponStationWeaponKind$1 = 0;
+         int $i$a$_takeIf_VehicleEntity$passengerWeaponStationWeaponKind$1 = 0;
          PassengerWeaponStationBinding var2 = var1.hasTypedIdentity() && this.hasPassengerWeaponStation() ? var1 : null;
          if (var2 != null) {
             return var2.getWeaponKind();
@@ -9872,7 +9872,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    public final float getPassengerWeaponStationBaseYawDegrees() {
       PassengerWeaponStationBinding var1 = this.computed().getPassengerWeaponStationBinding();
       if (var1 != null) {
-         int $i$a$-takeIf-VehicleEntity$passengerWeaponStationBaseYawDegrees$1 = 0;
+         int $i$a$_takeIf_VehicleEntity$passengerWeaponStationBaseYawDegrees$1 = 0;
          PassengerWeaponStationBinding var2 = var1.hasTypedIdentity() && this.isHullParentedPassengerWeaponStation() ? var1 : null;
          if (var2 != null) {
             return var2.getBaseYawDegrees();
@@ -9961,7 +9961,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       } else {
          if (data.vehicleWeaponIdentity != null) {
             String var5 = data.vehicleWeaponIdentity;
-            int $i$a$-takeIf-VehicleEntity$isTankMountedHeavyMachineGun$identity$1 = 0;
+            int $i$a$_takeIf_VehicleEntity$isTankMountedHeavyMachineGun$identity$1 = 0;
             String var10000 = !StringsKt.isBlank(var5) ? var5 : null;
             if (var10000 != null) {
                String identity = var10000;
@@ -10465,7 +10465,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       boolean var9;
       if (var10000 != null) {
          double it = var10000.distanceToSqr(target);
-         int $i$a$-let-VehicleEntity$poseMatchesVanillaAbsolute$1 = 0;
+         int $i$a$_let_VehicleEntity$poseMatchesVanillaAbsolute$1 = 0;
          var9 = it < 1.0E-6;
       } else {
          var9 = false;
@@ -10805,7 +10805,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       VehicleSeatPoseSnapshot var10000 = this.resolveVehicleSeatPose(entity, partialTicks, false);
       if (var10000 != null) {
          VehicleSeatPoseSnapshot it = var10000;
-         int $i$a$-let-VehicleEntity$getCameraPos$1 = 0;
+         int $i$a$_let_VehicleEntity$getCameraPos$1 = 0;
          return it.getEyePosition();
       } else {
          return VehicleVecUtils.INSTANCE.getCameraPos(this, entity, partialTicks);
@@ -10820,7 +10820,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          Vec3 var5 = var10000.getDirection();
          if (var5 != null) {
             Vec3 it = var5;
-            int $i$a$-let-VehicleEntity$cameraDirection$1 = 0;
+            int $i$a$_let_VehicleEntity$cameraDirection$1 = 0;
             return it;
          }
       }
@@ -10834,7 +10834,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       VehicleSeatPoseSnapshot var10000 = this.resolveVehicleSeatPose(entity, partialTicks, true);
       if (var10000 != null) {
          VehicleSeatPoseSnapshot it = var10000;
-         int $i$a$-let-VehicleEntity$getZoomPos$1 = 0;
+         int $i$a$_let_VehicleEntity$getZoomPos$1 = 0;
          return it.getEyePosition();
       } else {
          return VehicleVecUtils.INSTANCE.getZoomPos(this, entity, partialTicks);
@@ -10849,7 +10849,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          Vec3 var5 = var10000.getDirection();
          if (var5 != null) {
             Vec3 it = var5;
-            int $i$a$-let-VehicleEntity$getZoomDirection$1 = 0;
+            int $i$a$_let_VehicleEntity$getZoomDirection$1 = 0;
             return it;
          }
       }
@@ -11096,7 +11096,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          CompoundTag var6 = this.armamentForVehicleItem();
          if (var6 != null) {
             CompoundTag it = var6;
-            int $i$a$-let-VehicleEntity$createVehicleItemState$1 = 0;
+            int $i$a$_let_VehicleEntity$createVehicleItemState$1 = 0;
             state.put("AircraftArmament", (Tag)it);
          }
 
@@ -11112,9 +11112,9 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       } else {
          CompoundTag tag = var10000;
          CompoundTag var2 = tag.copy();
-         int $i$a$-also-VehicleEntity$armamentForVehicleItem$1 = 0;
+         int $i$a$_also_VehicleEntity$armamentForVehicleItem$1 = 0;
          var2.remove("LastFire");
-         $i$a$-also-VehicleEntity$armamentForVehicleItem$1 = 0;
+         $i$a$_also_VehicleEntity$armamentForVehicleItem$1 = 0;
          return !var2.isEmpty() ? var2 : null;
       }
    }
@@ -11138,7 +11138,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                CompoundTag var9 = var4 instanceof CompoundTag ? (CompoundTag)var4 : null;
                if ((var4 instanceof CompoundTag ? (CompoundTag)var4 : null) != null) {
                   CompoundTag it = var9;
-                  int $i$a$-let-VehicleEntity$restoreVehicleItemState$1 = 0;
+                  int $i$a$_let_VehicleEntity$restoreVehicleItemState$1 = 0;
                   this.getPersistentData().put("BvpAircraftArmament", (Tag)it.copy());
                }
 
@@ -11211,7 +11211,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
                      Object element$iv = var5.next();
                      String it = (String)element$iv;
-                     int $i$a$-any-VehicleEntity$isValidVehicleItemState$1 = 0;
+                     int $i$a$_any_VehicleEntity$isValidVehicleItemState$1 = 0;
                      if (!Intrinsics.areEqual(it, "Schema")
                         && !Intrinsics.areEqual(it, "EntityType")
                         && !Intrinsics.areEqual(it, "AircraftArmament")
@@ -11380,7 +11380,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
                Object element$iv = var4.next();
                Tag entry = (Tag)element$iv;
-               int $i$a$-all-VehicleEntity$validVehicleItemDogTag$1 = 0;
+               int $i$a$_all_VehicleEntity$validVehicleItemDogTag$1 = 0;
                if (!(entry instanceof IntArrayTag) || ((IntArrayTag)entry).getAsIntArray().length > 16) {
                   var10000 = false;
                   break;
@@ -11396,7 +11396,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    public ItemStack getPickResult() {
       ItemStack var1 = VehicleItemLifecycleProviders.createFromEntity(this);
       if (var1 != null) {
-         int $i$a$-let-VehicleEntity$getPickResult$1 = 0;
+         int $i$a$_let_VehicleEntity$getPickResult$1 = 0;
          return var1;
       } else if (!this.getRetrieveItems().isEmpty()) {
          return (ItemStack)CollectionsKt.firstOrNull(this.getRetrieveItems());
@@ -11623,7 +11623,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    @Nullable
    public final Pair<Integer, Integer> getCountermeasureCartridges() {
       Integer it = (Integer)super.entityData.get(AIRCRAFT_COUNTERMEASURE_TIMERS);
-      int $i$a$-let-VehicleEntity$getCountermeasureCartridges$1 = 0;
+      int $i$a$_let_VehicleEntity$getCountermeasureCartridges$1 = 0;
       AircraftCountermeasureWire var10000 = AircraftCountermeasureWire.INSTANCE;
       Intrinsics.checkNotNull(it);
       return var10000.hasCounts(it)
@@ -11725,7 +11725,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       if (this.level().isClientSide) {
          AABB physical = FarVehicleCopies.INSTANCE.visualBounds(this);
          if (physical != null) {
-            int $i$a$-let-VehicleEntity$makeBoundingBox$1 = 0;
+            int $i$a$_let_VehicleEntity$makeBoundingBox$1 = 0;
             return physical;
          }
       }
@@ -11799,7 +11799,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                label144: {
                   for (Object element$iv : $this$any$iv) {
                      AircraftTerrainBox it = (AircraftTerrainBox)element$iv;
-                     int $i$a$-any-VehicleEntity$getAircraftCollisionSnapshot$snapshot$1 = 0;
+                     int $i$a$_any_VehicleEntity$getAircraftCollisionSnapshot$snapshot$1 = 0;
                      if (!Intrinsics.areEqual(it.getBone(), "hull")) {
                         var23 = true;
                         break label144;
@@ -13018,7 +13018,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
             label112:
             for (Object element$iv : $this$forEach$iv) {
                WreckageLootData.Pool pool = (WreckageLootData.Pool)element$iv;
-               int $i$a$-forEach-VehicleEntity$generateWreckageLoot$1 = 0;
+               int $i$a$_forEach_VehicleEntity$generateWreckageLoot$1 = 0;
                WreckageLootData.Pool.Type type = pool.getType();
                if (type != WreckageLootData.Pool.Type.TURRET_ONLY || turretEjected) {
                   List entries = pool.getEntries();
@@ -13051,13 +13051,13 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                      int var32 = pool.getRolls();
 
                      for (int var33 = 0; var33 < var32; var33++) {
-                        int $i$a$-repeat-VehicleEntity$generateWreckageLoot$1$1 = 0;
+                        int $i$a$_repeat_VehicleEntity$generateWreckageLoot$1$1 = 0;
                         Iterable $this$forEach$ivx = entries;
                         int $i$f$forEachx = 0;
 
                         for (Object element$ivx : $this$forEach$ivx) {
                            WreckageLootData.Entry entry = (WreckageLootData.Entry)element$ivx;
-                           int $i$a$-forEach-VehicleEntity$generateWreckageLoot$1$1$1 = 0;
+                           int $i$a$_forEach_VehicleEntity$generateWreckageLoot$1$1$1 = 0;
                            double random = Random.Default.nextDouble();
                            double var38;
                            if (type == WreckageLootData.Pool.Type.VEHICLE_ONLY) {
@@ -13370,7 +13370,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
             for (Object element$iv : $this$forEach$iv) {
                Entity it = (Entity)element$iv;
-               int $i$a$-forEach-VehicleEntity$sendHitFeedback$collect$1 = 0;
+               int $i$a$_forEach_VehicleEntity$sendHitFeedback$collect$1 = 0;
                sendHitFeedback$collect(players, it, depth + 1);
             }
          } else if (entity instanceof Projectile) {
@@ -13622,7 +13622,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Vec3 var4;
       if (pos != null) {
-         int $i$a$-let-VehicleEntity$getDismountLocationForIndex$solved$2$1 = 0;
+         int $i$a$_let_VehicleEntity$getDismountLocationForIndex$solved$2$1 = 0;
          Level var10000 = this$0.level();
          Intrinsics.checkNotNullExpressionValue(var10000, "level(...)");
          var4 = VehicleDismountSolver.snapToNearbyFloor$default((CollisionGetter)var10000, pos, 0.0, 4, null);
@@ -13644,7 +13644,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Vec3 var4;
       if (pos != null) {
-         int $i$a$-let-VehicleEntity$resolveStepOutLocation$2$1 = 0;
+         int $i$a$_let_VehicleEntity$resolveStepOutLocation$2$1 = 0;
          Level var10000 = this$0.level();
          Intrinsics.checkNotNullExpressionValue(var10000, "level(...)");
          var4 = VehicleDismountSolver.snapToNearbyFloor$default((CollisionGetter)var10000, pos, 0.0, 4, null);
@@ -13666,7 +13666,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Vec3 var4;
       if (pos != null) {
-         int $i$a$-let-VehicleEntity$dismount$solved$2$1 = 0;
+         int $i$a$_let_VehicleEntity$dismount$solved$2$1 = 0;
          Level var10000 = this$0.level();
          Intrinsics.checkNotNullExpressionValue(var10000, "level(...)");
          var4 = VehicleDismountSolver.snapToNearbyFloor$default((CollisionGetter)var10000, pos, 0.0, 4, null);

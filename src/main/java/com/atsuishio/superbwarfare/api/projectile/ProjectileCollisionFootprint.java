@@ -45,7 +45,7 @@ public final class ProjectileCollisionFootprint {
 
             Object element$iv = var4.next();
             double it = ((Number)element$iv).doubleValue();
-            int $i$a$-all-ProjectileCollisionFootprint$clipChunks$1 = 0;
+            int $i$a$_all_ProjectileCollisionFootprint$clipChunks$1 = 0;
             if (Double.isInfinite(it) || Double.isNaN(it)) {
                var10000 = false;
                break;
@@ -90,7 +90,7 @@ public final class ProjectileCollisionFootprint {
 
             Object element$iv = minZ.next();
             double it = ((Number)element$iv).doubleValue();
-            int $i$a$-all-ProjectileCollisionFootprint$entityColumns$1 = 0;
+            int $i$a$_all_ProjectileCollisionFootprint$entityColumns$1 = 0;
             if (Double.isInfinite(it) || Double.isNaN(it)) {
                var10000 = false;
                break;
@@ -118,7 +118,7 @@ public final class ProjectileCollisionFootprint {
 
                Object element$iv = var20.next();
                double it = ((Number)element$iv).doubleValue();
-               int $i$a$-all-ProjectileCollisionFootprint$entityColumns$2 = 0;
+               int $i$a$_all_ProjectileCollisionFootprint$entityColumns$2 = 0;
                if (!(it >= -3.3554432E7) || !(it < 3.3554432E7)) {
                   var10000 = false;
                   break;
@@ -136,13 +136,13 @@ public final class ProjectileCollisionFootprint {
             int maxZ = SectionPos.posToSectionCoord(query.maxZ + 2.0);
             long count = ((long)$i$f$all - minXx + 1L) * ((long)maxZ - minZ + 1L);
             if (count > 2147483647L) {
-               int $i$a$-require-ProjectileCollisionFootprint$entityColumns$3 = 0;
+               int $i$a$_require_ProjectileCollisionFootprint$entityColumns$3 = 0;
                String var29 = "Entity query column count cannot be represented by a JVM Set";
                throw new IllegalArgumentException(var29.toString());
             } else {
                LongLinkedOpenHashSet var27 = new LongLinkedOpenHashSet();
                LongLinkedOpenHashSet chunks = var27;
-               int $i$a$-also-ProjectileCollisionFootprint$entityColumns$4 = 0;
+               int $i$a$_also_ProjectileCollisionFootprint$entityColumns$4 = 0;
                int x = minXx;
                if (minXx <= $i$f$all) {
                   while (true) {

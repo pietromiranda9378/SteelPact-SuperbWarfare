@@ -25,7 +25,7 @@ public final class DataSyncMessageKt {
    public static final void clearPendingDataSyncs() {
       HashMap var0 = PENDING_CHUNK_SYNCS;
       synchronized (var0) {
-         int $i$a$-synchronized-DataSyncMessageKt$clearPendingDataSyncs$1 = 0;
+         int $i$a$_synchronized_DataSyncMessageKt$clearPendingDataSyncs$1 = 0;
          PENDING_CHUNK_SYNCS.clear();
          Unit var3 = Unit.INSTANCE;
       }
@@ -119,7 +119,7 @@ public final class DataSyncMessageKt {
             Map map = decodeDataSyncMap(path, data, jsonData);
             HashMap exception = PENDING_CHUNK_SYNCS;
             synchronized (exception) {
-               int $i$a$-synchronized-DataSyncMessageKt$applyDataSync$1 = 0;
+               int $i$a$_synchronized_DataSyncMessageKt$applyDataSync$1 = 0;
                PendingChunkSync var19 = PENDING_CHUNK_SYNCS.remove(path);
             }
 
@@ -146,7 +146,7 @@ public final class DataSyncMessageKt {
             } catch (Exception var13) {
                HashMap var8 = PENDING_CHUNK_SYNCS;
                synchronized (var8) {
-                  int $i$a$-synchronized-DataSyncMessageKt$applyDataSync$chunkMap$1 = 0;
+                  int $i$a$_synchronized_DataSyncMessageKt$applyDataSync$chunkMap$1 = 0;
                   PendingChunkSync var22 = PENDING_CHUNK_SYNCS.remove(chunk.getDirectory());
                }
 
@@ -157,7 +157,7 @@ public final class DataSyncMessageKt {
             HashMap var7 = PENDING_CHUNK_SYNCS;
             HashMap var21;
             synchronized (var7) {
-               int $i$a$-synchronized-DataSyncMessageKt$applyDataSync$completedMap$1 = 0;
+               int $i$a$_synchronized_DataSyncMessageKt$applyDataSync$completedMap$1 = 0;
                HashMap var25;
                if (chunk.getIndex() == 0) {
                   PendingChunkSync staged = new PendingChunkSync(chunk.getSyncId(), chunk.getTotal(), 1, new HashMap<>(chunkMap));

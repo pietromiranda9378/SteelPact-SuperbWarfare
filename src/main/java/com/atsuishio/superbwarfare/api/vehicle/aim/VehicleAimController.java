@@ -180,7 +180,7 @@ public final class VehicleAimController {
             VehicleAimProfile var10000 = this.resolveProfile(seatIndex, weaponIndex);
             if (var10000 != null) {
                VehicleAimProfile var5 = var10000;
-               int $i$a$-takeIf-VehicleAimController$profileFor$1 = 0;
+               int $i$a$_takeIf_VehicleAimController$profileFor$1 = 0;
                var10000 = var5.getChannel() == channel ? var5 : null;
             } else {
                var10000 = null;
@@ -234,14 +234,14 @@ public final class VehicleAimController {
                   VehicleAimSnapshot var17 = this.stow(channel);
                   if (var17 != null) {
                      VehicleAimSnapshot it = var17;
-                     int $i$a$-let-VehicleAimController$tickServer$1 = 0;
+                     int $i$a$_let_VehicleAimController$tickServer$1 = 0;
                      this.snapshots.put(channel, it);
                   }
                } else if (channel == VehicleAimChannel.TURRET && this.isTurretReloadStowed()) {
                   VehicleAimSnapshot var16 = this.slewToReloadStow();
                   if (var16 != null) {
                      VehicleAimSnapshot it = var16;
-                     int $i$a$-let-VehicleAimController$tickServer$2 = 0;
+                     int $i$a$_let_VehicleAimController$tickServer$2 = 0;
                      this.snapshots.put(channel, it);
                   }
                } else {
@@ -406,7 +406,7 @@ public final class VehicleAimController {
                   VehicleAimCameraRay ray = var19;
                   VehicleMuzzleFrame epoch = this.vehicle.resolveMuzzleFrame(context.getController(), 1.0F);
                   if (epoch != null) {
-                     int $i$a$-takeIf-VehicleAimController$beginFcsZero$muzzle$1 = 0;
+                     int $i$a$_takeIf_VehicleAimController$beginFcsZero$muzzle$1 = 0;
                      VehicleMuzzleFrame var10 = Intrinsics.areEqual(
                            epoch.getWeaponName(), this.vehicle.getGunName(context.getSeatIndex(), context.getWeaponIndex())
                         )
@@ -550,7 +550,7 @@ public final class VehicleAimController {
          VehicleAimSnapshot var10000 = this.snapshots.get(selectedProfile.getChannel());
          if (var10000 != null) {
             VehicleAimSnapshot var8 = var10000;
-            int $i$a$-takeIf-VehicleAimController$onWeaponContextChanged$previousSnapshot$1 = 0;
+            int $i$a$_takeIf_VehicleAimController$onWeaponContextChanged$previousSnapshot$1 = 0;
             var10000 = var8.getSeatIndex() == seatIndex && var8.getSelectedWeaponIndex() == previousWeaponIndex ? var8 : null;
          } else {
             var10000 = null;
@@ -590,7 +590,7 @@ public final class VehicleAimController {
 
                for (Object element$iv : $this$forEach$iv) {
                   VehicleAimSnapshot it = (VehicleAimSnapshot)element$iv;
-                  int $i$a$-forEach-VehicleAimController$consumeClient$1 = 0;
+                  int $i$a$_forEach_VehicleAimController$consumeClient$1 = 0;
                   recordClientAimTrace$default(this, "DECODED", it, "DECODED_PAYLOAD", 0, 8, null);
                }
 
@@ -602,7 +602,7 @@ public final class VehicleAimController {
 
                for (Object item$iv : var14) {
                   VehicleAimSnapshot var10 = (VehicleAimSnapshot)item$iv;
-                  int $i$a$-mapTo-VehicleAimController$consumeClient$activeChannels$1 = 0;
+                  int $i$a$_mapTo_VehicleAimController$consumeClient$activeChannels$1 = 0;
                   destination$iv.add(var10.getChannel());
                }
 
@@ -623,7 +623,7 @@ public final class VehicleAimController {
 
                      Object element$iv = var25.next();
                      VehicleAimSnapshot it = (VehicleAimSnapshot)element$iv;
-                     int $i$a$-none-VehicleAimController$consumeClient$2 = 0;
+                     int $i$a$_none_VehicleAimController$consumeClient$2 = 0;
                      if (this.clientPresentationTimeline.canAccept(it)) {
                         var43 = false;
                         break;
@@ -638,7 +638,7 @@ public final class VehicleAimController {
 
                   for (Object element$iv : $this$forEach$ivx) {
                      VehicleAimChannel channel = (VehicleAimChannel)element$iv;
-                     int $i$a$-forEach-VehicleAimController$consumeClient$4 = 0;
+                     int $i$a$_forEach_VehicleAimController$consumeClient$4 = 0;
                      if (!activeChannels.contains(channel)) {
                         this.snapshots.remove(channel);
                      }
@@ -649,7 +649,7 @@ public final class VehicleAimController {
 
                   for (Object element$ivx : $this$forEach$ivxx) {
                      VehicleAimSnapshot it = (VehicleAimSnapshot)element$ivx;
-                     int $i$a$-forEach-VehicleAimController$consumeClient$5 = 0;
+                     int $i$a$_forEach_VehicleAimController$consumeClient$5 = 0;
                      if (!this.clientPresentationTimeline.canAccept(it)) {
                         NetworkTelemetry.recordSystemWork$default(NetworkTelemetry.INSTANCE, "aim.snapshot.rejected", 0, 0, 0, 0, 0L, 62, null);
                         recordClientAimTrace$default(this, "REJECTED", it, "STALE_OR_REORDERED", 0, 8, null);
@@ -688,7 +688,7 @@ public final class VehicleAimController {
 
                   for (Object element$ivxx : $this$forEach$ivx) {
                      VehicleAimSnapshot it = (VehicleAimSnapshot)element$ivxx;
-                     int $i$a$-forEach-VehicleAimController$consumeClient$3 = 0;
+                     int $i$a$_forEach_VehicleAimController$consumeClient$3 = 0;
                      NetworkTelemetry.recordSystemWork$default(NetworkTelemetry.INSTANCE, "aim.snapshot.rejected", 0, 0, 0, 0, 0L, 62, null);
                      recordClientAimTrace$default(this, "REJECTED", it, "STALE_OR_REORDERED", 0, 8, null);
                   }
@@ -950,7 +950,7 @@ public final class VehicleAimController {
 
          Object element$iv = var5.next();
          VehicleAimSnapshot it = (VehicleAimSnapshot)element$iv;
-         int $i$a$-firstOrNull-VehicleAimController$snapshot$1 = 0;
+         int $i$a$_firstOrNull_VehicleAimController$snapshot$1 = 0;
          if (it.getSeatIndex() == seatIndex && it.getSelectedWeaponIndex() == weaponIndex) {
             var10000 = (Collection)element$iv;
             break;
@@ -1047,7 +1047,7 @@ public final class VehicleAimController {
          Matrix4d stationBase = stationLocal ? this.vehicle.getPassengerStationAimBase(1.0F) : null;
          VehicleAimMath.DirectionAngles var78;
          if (stationBase != null) {
-            int $i$a$-let-VehicleAimController$updateChannel$stationAngles$1 = 0;
+            int $i$a$_let_VehicleAimController$updateChannel$stationAngles$1 = 0;
             Intrinsics.checkNotNull(desired);
             var78 = VehiclePassengerStationFrame.angles(stationBase, desired);
          } else {
@@ -1083,11 +1083,11 @@ public final class VehicleAimController {
                Intrinsics.checkNotNull(desired);
                turretDesiredAngles = updateChannel$turretAngles(turretBase, desired);
                if (turretBase != null) {
-                  int $i$a$-takeIf-VehicleAimController$updateChannel$stabilizerResidual$1 = 0;
+                  int $i$a$_takeIf_VehicleAimController$updateChannel$stabilizerResidual$1 = 0;
                   VehicleTransformSnapshot var80 = stationAngles == null ? turretBase : null;
                   if ((stationAngles == null ? turretBase : null) != null) {
                      VehicleTransformSnapshot it = var80;
-                     int $i$a$-let-VehicleAimController$updateChannel$stabilizerResidual$2 = 0;
+                     int $i$a$_let_VehicleAimController$updateChannel$stabilizerResidual$2 = 0;
                      var81 = this.turretStabilizerResidual(controller, seatIndex, it, previousYaw, previousPitch);
                      if (var81 != null) {
                         break label319;
@@ -1096,12 +1096,12 @@ public final class VehicleAimController {
                }
 
                if (stationBase != null) {
-                  int $i$a$-takeIf-VehicleAimController$updateChannel$stabilizerResidual$3 = 0;
+                  int $i$a$_takeIf_VehicleAimController$updateChannel$stabilizerResidual$3 = 0;
                   Matrix4d pitchDelta = stationAngles != null && HelicopterTurretAim.gunner(this.vehicle.getVehicleType(), profile.getChannel(), seatIndex)
                      ? stationBase
                      : null;
                   if (pitchDelta != null) {
-                     $i$a$-takeIf-VehicleAimController$updateChannel$stabilizerResidual$3 = 0;
+                     $i$a$_takeIf_VehicleAimController$updateChannel$stabilizerResidual$3 = 0;
                      var81 = this.stationStabilizerResidual(controller, seatIndex, pitchDelta, previousYaw, previousPitch);
                      break label319;
                   }
@@ -1120,7 +1120,7 @@ public final class VehicleAimController {
             float var83;
             if (var82 != null) {
                VehicleAimMath.DirectionAngles it = var82;
-               int $i$a$-let-VehicleAimController$updateChannel$commandPitchDelta$1 = 0;
+               int $i$a$_let_VehicleAimController$updateChannel$commandPitchDelta$1 = 0;
                var83 = it.getPitch() - previousPitch;
             } else {
                var83 = (float)Mth.wrapDegrees(-VehicleVecUtils.getXRotFromVector(desired) + VehicleVecUtils.getXRotFromVector(currentVector));
@@ -1259,7 +1259,7 @@ public final class VehicleAimController {
       Intrinsics.checkNotNullExpressionValue(var10002, "getUUID(...)");
       VehicleAimController.StabilizerContext context = new VehicleAimController.StabilizerContext(var10002, seatIndex);
       VehicleTransformSnapshot spec = this.turretStabilizerBase;
-      int $i$a$-takeIf-VehicleAimController$turretStabilizerResidual$previousBase$1 = 0;
+      int $i$a$_takeIf_VehicleAimController$turretStabilizerResidual$previousBase$1 = 0;
       VehicleTransformSnapshot previousBase = Companion.stabilizerContinuous$superbwarfare(
             this.turretStabilizerTick, now, this.turretStabilizerContext, context
          )
@@ -1323,7 +1323,7 @@ public final class VehicleAimController {
       Intrinsics.checkNotNullExpressionValue(var10002, "getUUID(...)");
       VehicleAimController.StabilizerContext context = new VehicleAimController.StabilizerContext(var10002, seatIndex);
       Matrix4d spec = this.stationStabilizerBase;
-      int $i$a$-takeIf-VehicleAimController$stationStabilizerResidual$previousBase$1 = 0;
+      int $i$a$_takeIf_VehicleAimController$stationStabilizerResidual$previousBase$1 = 0;
       Matrix4d previousBase = Companion.stabilizerContinuous$superbwarfare(this.stationStabilizerTick, now, this.stationStabilizerContext, context)
          ? spec
          : null;
@@ -1466,7 +1466,7 @@ public final class VehicleAimController {
       VehicleAimController $this$gunStabilizerSimulationEnabled_u24lambda_u2431;
       try {
          $this$gunStabilizerSimulationEnabled_u24lambda_u2431 = var1;
-         int $i$a$-runCatching-VehicleAimController$gunStabilizerSimulationEnabled$1 = 0;
+         int $i$a$_runCatching_VehicleAimController$gunStabilizerSimulationEnabled$1 = 0;
          $this$gunStabilizerSimulationEnabled_u24lambda_u2431 = (VehicleAimController)Result.constructor-impl(
             (Boolean)VehicleConfig.GUN_STABILIZER_SIMULATION.get()
          );
@@ -1706,7 +1706,7 @@ public final class VehicleAimController {
             label222: {
                for (Object element$iv : $this$any$iv) {
                   Perk.Type it = (Perk.Type)element$iv;
-                  int $i$a$-any-VehicleAimController$buildFcsNominalSnapshot$1 = 0;
+                  int $i$a$_any_VehicleAimController$buildFcsNominalSnapshot$1 = 0;
                   if (!data.perk.getInstances(it).isEmpty()) {
                      var43 = true;
                      break label222;
@@ -1742,10 +1742,10 @@ public final class VehicleAimController {
                            if (var31 != null) {
                               String var33 = StringsKt.trim(var31).toString();
                               if (var33 != null) {
-                                 int $i$a$-takeIf-VehicleAimController$buildFcsNominalSnapshot$descriptorProfile$1 = 0;
+                                 int $i$a$_takeIf_VehicleAimController$buildFcsNominalSnapshot$descriptorProfile$1 = 0;
                                  String inheritedMotion = var33.length() > 0 ? var33 : null;
                                  if (inheritedMotion != null) {
-                                    $i$a$-takeIf-VehicleAimController$buildFcsNominalSnapshot$descriptorProfile$1 = 0;
+                                    $i$a$_takeIf_VehicleAimController$buildFcsNominalSnapshot$descriptorProfile$1 = 0;
                                     var47 = ResourceLocation.tryParse(inheritedMotion);
                                     if (var47 == null) {
                                        return null;
@@ -1762,7 +1762,7 @@ public final class VehicleAimController {
                         ResourceLocation projectileProfile = ProjectileFactoryKt.resolvedProfileId(data.get(GunProp.PROJECTILE));
                         ResourceLocation var48;
                         if (projectileProfile != null) {
-                           int $i$a$-takeIf-VehicleAimController$buildFcsNominalSnapshot$authoredProfile$1 = 0;
+                           int $i$a$_takeIf_VehicleAimController$buildFcsNominalSnapshot$authoredProfile$1 = 0;
                            var48 = ProjectileProfiles.resolve(projectileProfile) != null ? projectileProfile : null;
                         } else {
                            var48 = null;
@@ -1787,7 +1787,7 @@ public final class VehicleAimController {
                            } else {
                               RocketMotorFlight.Motor var50;
                               if (projectileProfile != null) {
-                                 int $i$a$-let-VehicleAimController$buildFcsNominalSnapshot$rocketMotor$1 = 0;
+                                 int $i$a$_let_VehicleAimController$buildFcsNominalSnapshot$rocketMotor$1 = 0;
                                  var50 = RocketMotorFlight.Companion.motorOf(ProjectileProfiles.resolve(projectileProfile));
                               } else {
                                  var50 = null;
@@ -1796,7 +1796,7 @@ public final class VehicleAimController {
                               RocketMotorFlight.Motor rocketMotor = var50;
                               RocketMotorFlight var51;
                               if (rocketMotor != null) {
-                                 int $i$a$-let-VehicleAimController$buildFcsNominalSnapshot$rocketFlight$1 = 0;
+                                 int $i$a$_let_VehicleAimController$buildFcsNominalSnapshot$rocketFlight$1 = 0;
                                  Vec3 var10005 = muzzle.getDirection().normalize();
                                  Intrinsics.checkNotNullExpressionValue(var10005, "normalize(...)");
                                  var51 = new RocketMotorFlight(rocketMotor, 0.0, 0.0, var10005);
@@ -1807,7 +1807,7 @@ public final class VehicleAimController {
                               RocketMotorFlight rocketFlight = var51;
                               double var52;
                               if (rocketMotor != null) {
-                                 int $i$a$-let-VehicleAimController$buildFcsNominalSnapshot$launchSpeed$1 = 0;
+                                 int $i$a$_let_VehicleAimController$buildFcsNominalSnapshot$launchSpeed$1 = 0;
                                  var52 = rocketMotor.getExitSpeedMetresPerSecond() * 0.32652 / 20.0;
                               } else {
                                  var52 = NominalProjectileMotion.launchSpeed(data, (Level)level, muzzle.getPosition());
@@ -1831,7 +1831,7 @@ public final class VehicleAimController {
                                     NominalOwnerKinematics var55;
                                     if (var54 != null) {
                                        double limit = var54.doubleValue();
-                                       int $i$a$-let-VehicleAimController$buildFcsNominalSnapshot$ownerKinematics$1 = 0;
+                                       int $i$a$_let_VehicleAimController$buildFcsNominalSnapshot$ownerKinematics$1 = 0;
                                        Vec3 ownerPosition = context.getController().position();
                                        Vec3 ownerMotion = context.getController().getRootVehicle().getDeltaMovement();
                                        Intrinsics.checkNotNull(ownerPosition);
@@ -2004,7 +2004,7 @@ public final class VehicleAimController {
          int var17 = var10002;
          UUID var16 = var10001;
          UUID var15 = var10000;
-         int $i$a$-takeIf-VehicleAimController$publishFcsResult$1 = 0;
+         int $i$a$_takeIf_VehicleAimController$publishFcsResult$1 = 0;
          boolean var29 = !Double.isInfinite(it) && !Double.isNaN(it) && it >= 0.0;
          var10000 = var15;
          var10001 = var16;
@@ -2035,7 +2035,7 @@ public final class VehicleAimController {
          int var54 = var10002;
          UUID var53 = var10001;
          UUID var52 = var10000;
-         int $i$a$-takeIf-VehicleAimController$publishFcsResult$2 = 0;
+         int $i$a$_takeIf_VehicleAimController$publishFcsResult$2 = 0;
          boolean var30 = !Double.isInfinite(var50) && !Double.isNaN(var50);
          var10000 = var52;
          var10001 = var53;
@@ -2068,7 +2068,7 @@ public final class VehicleAimController {
       VehicleFcsZeroState var9 = new VehicleFcsZeroState(
          var49, var48, var47, var46, var45, var43, var41, var39, var37, var36, var35, var34, sourceSequence, sourceServerTick
       );
-      int $i$a$-also-VehicleAimController$publishFcsResult$3 = 0;
+      int $i$a$_also_VehicleAimController$publishFcsResult$3 = 0;
       this.fcsZeroState = var9;
       return var9;
    }
@@ -2341,7 +2341,7 @@ public final class VehicleAimController {
             var20 = this.resolveProfile(seatIndex, weaponIndex);
             if (var20 != null) {
                VehicleAimProfile maxYaw = var20;
-               int $i$a$-takeIf-VehicleAimController$slewToReloadStow$profile$1 = 0;
+               int $i$a$_takeIf_VehicleAimController$slewToReloadStow$profile$1 = 0;
                var20 = maxYaw.getChannel() == VehicleAimChannel.TURRET ? maxYaw : null;
             } else {
                var20 = null;
@@ -2486,7 +2486,7 @@ public final class VehicleAimController {
                   float pitch = this.actualPitch(profile.getChannel());
                   VehicleAimSnapshot var18;
                   if (preservedPhysicalState != null) {
-                     int $i$a$-takeIf-VehicleAimController$writeContextTransitionBaseline$preserved$1 = 0;
+                     int $i$a$_takeIf_VehicleAimController$writeContextTransitionBaseline$preserved$1 = 0;
                      var18 = preservedPhysicalState.getChannel() == profile.getChannel() ? preservedPhysicalState : null;
                   } else {
                      var18 = null;
@@ -2501,7 +2501,7 @@ public final class VehicleAimController {
                   label59: {
                      VehicleAimSnapshot it = var19;
                      if (it != null) {
-                        int $i$a$-takeIf-VehicleAimController$writeContextTransitionBaseline$laidRangeBlocks$1 = 0;
+                        int $i$a$_takeIf_VehicleAimController$writeContextTransitionBaseline$laidRangeBlocks$1 = 0;
                         VehicleAimSnapshot var16 = it.getSeatIndex() == seatIndex ? it : null;
                         if (var16 != null) {
                            var20 = var16.getLaidRangeBlocks();
@@ -2699,7 +2699,7 @@ public final class VehicleAimController {
       VehicleAimProfile var3 = this.vehicle.resolveVehicleAimProfile(seatIndex, weaponIndex);
       VehicleAimProfile var10000;
       if (var3 != null) {
-         int $i$a$-takeIf-VehicleAimController$resolveProfile$1 = 0;
+         int $i$a$_takeIf_VehicleAimController$resolveProfile$1 = 0;
          var10000 = var3.getDirectionFrame() != VehicleAimDirectionFrame.PASSENGER_STATION_LOCAL
                || this.vehicle.isPassengerStationLocalAim(seatIndex, weaponIndex)
             ? var3
@@ -2807,7 +2807,7 @@ public final class VehicleAimController {
    private static final VehicleAimMath.DirectionAngles updateChannel$turretAngles(VehicleTransformSnapshot turretBase, Vec3 direction) {
       VehicleAimMath.DirectionAngles var10000;
       if (turretBase != null) {
-         int $i$a$-let-VehicleAimController$updateChannel$turretAngles$1 = 0;
+         int $i$a$_let_VehicleAimController$updateChannel$turretAngles$1 = 0;
          Vec3 local = turretBase.worldDirectionToLocal(direction);
          var10000 = VehicleAimMath.INSTANCE.directionAngles(local.x, local.y, local.z);
       } else {

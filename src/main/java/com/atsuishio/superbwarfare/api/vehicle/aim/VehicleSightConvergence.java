@@ -54,7 +54,7 @@ public final class VehicleSightConvergence {
          double var26;
          if (var25 != null) {
             Vec3 it = var25;
-            int $i$a$-let-VehicleSightConvergence$measure$nearestSqr$1 = 0;
+            int $i$a$_let_VehicleSightConvergence$measure$nearestSqr$1 = 0;
             var26 = origin.distanceToSqr(it);
          } else {
             var26 = Double.POSITIVE_INFINITY;
@@ -181,7 +181,7 @@ public final class VehicleSightConvergence {
             byte var6 = 24;
 
             for (int var7 = 0; var7 < var6; var7++) {
-               int $i$a$-repeat-VehicleSightConvergence$nearestLayableRange$1 = 0;
+               int $i$a$_repeat_VehicleSightConvergence$nearestLayableRange$1 = 0;
                double middle = 0.5 * (low + high);
                if ((Boolean)layable.invoke(middle)) {
                   high = middle;
@@ -206,7 +206,7 @@ public final class VehicleSightConvergence {
          VehicleSightConvergence.TurretSample var10000 = this.sampleTurret(vehicle, muzzle, partialTicks);
          if (var10000 == null) {
             VehicleSightConvergence $this$turretBoreThrough_u24lambda_u244 = this;
-            int $i$a$-run-VehicleSightConvergence$turretBoreThrough$sample$1 = 0;
+            int $i$a$_run_VehicleSightConvergence$turretBoreThrough$sample$1 = 0;
             if (vehicle.hasTurret() && vehicle.getBarrelPosition() != null) {
                return null;
             } else {

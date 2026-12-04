@@ -74,7 +74,7 @@ public final class VehicleLaserRangefinder {
                      var10000 = nominal.getProjectileProfile();
                      if (var10000 != null) {
                         String it = var10000;
-                        int $i$a$-let-VehicleLaserRangefinder$enabled$combat$1 = 0;
+                        int $i$a$_let_VehicleLaserRangefinder$enabled$combat$1 = 0;
                         DefaultProjectileProfile var14 = CustomData.PROJECTILE_PROFILE.get(it);
                         var13 = var14 != null ? var14.getCombat() : null;
                         break label53;
@@ -172,7 +172,7 @@ public final class VehicleLaserRangefinder {
          Vec3 var12 = (Vec3)var10000.getFirst();
          if (var12 != null) {
             Vec3 p0 = var12;
-            int $i$a$-let-VehicleLaserRangefinder$measure$1 = 0;
+            int $i$a$_let_VehicleLaserRangefinder$measure$1 = 0;
             return start.distanceTo(p0);
          }
       }
@@ -266,7 +266,7 @@ public final class VehicleLaserRangefinder {
             Vec3 var24 = (Vec3)entityHit.getFirst();
             if (var24 != null) {
                Vec3 p0 = var24;
-               int $i$a$-let-VehicleLaserRangefinder$measureReturnAsync$entityDistance$1 = 0;
+               int $i$a$_let_VehicleLaserRangefinder$measureReturnAsync$entityDistance$1 = 0;
                var25 = start.distanceTo(p0);
                break label35;
             }
@@ -288,7 +288,7 @@ public final class VehicleLaserRangefinder {
          Double var10002 = entityDistance;
          Double var10003;
          if (known != null) {
-            int $i$a$-let-VehicleLaserRangefinder$measureReturnAsync$1 = 0;
+            int $i$a$_let_VehicleLaserRangefinder$measureReturnAsync$1 = 0;
             Double var22 = start.distanceTo(known);
             var10000 = entityHit;
             var10001 = terrain;
@@ -325,7 +325,7 @@ public final class VehicleLaserRangefinder {
       Pair var10000 = this.nearestEntityHit(level, source, start, end, maximumSquared, known);
       if (var10000 == null) {
          if (known != null) {
-            int $i$a$-let-VehicleLaserRangefinder$nearestSurfaceHit$1 = 0;
+            int $i$a$_let_VehicleLaserRangefinder$nearestSurfaceHit$1 = 0;
             var10000 = TuplesKt.to(known, null);
          } else {
             var10000 = null;
@@ -339,7 +339,7 @@ public final class VehicleLaserRangefinder {
       Pair closest = null;
       double var10000;
       if (known != null) {
-         int $i$a$-let-VehicleLaserRangefinder$nearestEntityHit$distanceSquared$1 = 0;
+         int $i$a$_let_VehicleLaserRangefinder$nearestEntityHit$distanceSquared$1 = 0;
          var10000 = Math.min(maximumSquared, start.distanceToSqr(known));
       } else {
          var10000 = maximumSquared;
@@ -446,7 +446,7 @@ public final class VehicleLaserRangefinder {
       if (point == null) {
          return false;
       } else {
-         int $i$a$-let-VehicleLaserRangefinder$isNearer$distance$1 = 0;
+         int $i$a$_let_VehicleLaserRangefinder$isNearer$distance$1 = 0;
          double distance = start.distanceToSqr(point);
          return !Double.isInfinite(distance) && !Double.isNaN(distance) && distance >= 0.0 && distance < limitSquared;
       }
@@ -525,7 +525,7 @@ public final class VehicleLaserRangefinder {
             Object value$iv = $this$getOrPut$iv.get(key$iv);
             Object var10000;
             if (value$iv == null) {
-               int $i$a$-getOrPut-VehicleLaserRangefinder$measureReturnAsync$terrain$1$1 = 0;
+               int $i$a$_getOrPut_VehicleLaserRangefinder$measureReturnAsync$terrain$1$1 = 0;
                Object answer$iv = new ArrayList();
                $this$getOrPut$iv.put(key$iv, answer$iv);
                var10000 = (List)answer$iv;
@@ -560,13 +560,13 @@ public final class VehicleLaserRangefinder {
          VehicleEntity var16;
          label29: {
             double it = distance.doubleValue();
-            int $i$a$-let-VehicleLaserRangefinder$measureReturnAsync$resolve$1 = 0;
+            int $i$a$_let_VehicleLaserRangefinder$measureReturnAsync$resolve$1 = 0;
             var10000 = it;
             if (entityHit != null) {
                var16 = (VehicleEntity)entityHit.getSecond();
                if (var16 != null) {
                   VehicleEntity var7 = var16;
-                  int $i$a$-takeIf-VehicleLaserRangefinder$measureReturnAsync$resolve$1$1 = 0;
+                  int $i$a$_takeIf_VehicleLaserRangefinder$measureReturnAsync$resolve$1$1 = 0;
                   boolean var11 = terrain.getPoint() == null && entityDistance != null && it >= entityDistance - 1.0E-6;
                   var10000 = it;
                   var16 = var11 ? var7 : null;

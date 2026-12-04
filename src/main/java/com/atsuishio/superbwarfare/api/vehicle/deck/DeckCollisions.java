@@ -91,7 +91,7 @@ public final class DeckCollisions {
 
          for (Object item$iv$iv : $this$map$iv) {
             AABB it = (AABB)item$iv$iv;
-            int $i$a$-map-DeckCollisions$shapes$1 = 0;
+            int $i$a$_map_DeckCollisions$shapes$1 = 0;
             destination$iv$iv.add(Shapes.create(it));
          }
 
@@ -119,7 +119,7 @@ public final class DeckCollisions {
 
             Object element$iv = var5.next();
             AABB it = (AABB)element$iv;
-            int $i$a$-any-DeckCollisions$intersects$1 = 0;
+            int $i$a$_any_DeckCollisions$intersects$1 = 0;
             if (it.intersects(box)) {
                var10000 = true;
                break;
@@ -309,7 +309,7 @@ public final class DeckCollisions {
 
             for (Object element$iv : $this$filterTo$iv) {
                OBB it = (OBB)element$iv;
-               int $i$a$-filterTo-DeckCollisions$pickableObbs$1 = 0;
+               int $i$a$_filterTo_DeckCollisions$pickableObbs$1 = 0;
                if (it.center.y + it.extents().y > deck) {
                   destination$iv.add(element$iv);
                }
@@ -452,7 +452,7 @@ public final class DeckCollisions {
                      byte e = 16;
 
                      for (int ke = 0; ke < e; ke++) {
-                        int $i$a$-repeat-DeckCollisions$clip$1 = 0;
+                        int $i$a$_repeat_DeckCollisions$clip$1 = 0;
                         double mid = (lo + hi) * 0.5;
                         if (clip$inside(surface, pose, INSTANCE.lerp(from, to, mid)) >= 0) {
                            hi = mid;

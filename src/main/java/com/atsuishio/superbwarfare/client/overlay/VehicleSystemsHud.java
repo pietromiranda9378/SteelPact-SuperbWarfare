@@ -45,7 +45,7 @@ public final class VehicleSystemsHud {
                if (var7 != null) {
                   int it = ((Number)var7).intValue();
                   Integer var4 = var10000;
-                  int $i$a$-let-VehicleSystemsHud$ammo$1 = 0;
+                  int $i$a$_let_VehicleSystemsHud$ammo$1 = 0;
                   var7 = " / " + it;
                   var10000 = var4;
                   if (var7 != null) {
@@ -135,7 +135,7 @@ public final class VehicleSystemsHud {
 
                            Object element$iv = shown.next();
                            VehicleWeaponHudSystem it = (VehicleWeaponHudSystem)element$iv;
-                           int $i$a$-none-VehicleSystemsHud$ground$1 = 0;
+                           int $i$a$_none_VehicleSystemsHud$ground$1 = 0;
                            if (it.getSecondary()) {
                               var38 = false;
                               break;
@@ -245,7 +245,7 @@ public final class VehicleSystemsHud {
          if (throttle != null) {
             double it = throttle.doubleValue();
             String var32 = "THR";
-            int $i$a$-takeIf-VehicleSystemsHud$aircraft$1 = 0;
+            int $i$a$_takeIf_VehicleSystemsHud$aircraft$1 = 0;
             boolean var33 = !Double.isInfinite(it) && !Double.isNaN(it);
             var10000 = g;
             var10001 = font;
@@ -255,7 +255,7 @@ public final class VehicleSystemsHud {
             Double var10005 = var33 ? throttle : null;
             if ((var33 ? throttle : null) != null) {
                double itx = var10005.doubleValue();
-               int $i$a$-let-VehicleSystemsHud$aircraft$2 = 0;
+               int $i$a$_let_VehicleSystemsHud$aircraft$2 = 0;
                String var49 = (int)(itx * 100) + " %";
                var10000 = g;
                var10001 = font;
@@ -282,7 +282,7 @@ public final class VehicleSystemsHud {
          if (speed != null) {
             double var34 = speed.doubleValue();
             String var47 = "SPD";
-            int $i$a$-takeIf-VehicleSystemsHud$aircraft$3 = 0;
+            int $i$a$_takeIf_VehicleSystemsHud$aircraft$3 = 0;
             boolean var50 = !Double.isInfinite(var34) && !Double.isNaN(var34);
             var10000 = g;
             var10001 = font;
@@ -292,7 +292,7 @@ public final class VehicleSystemsHud {
             Double var66 = var50 ? speed : null;
             if ((var50 ? speed : null) != null) {
                double var35 = var66.doubleValue();
-               int $i$a$-let-VehicleSystemsHud$aircraft$4 = 0;
+               int $i$a$_let_VehicleSystemsHud$aircraft$4 = 0;
                String var51 = FormatTool.format0D$default(var35, null, 2, null);
                var10000 = g;
                var10001 = font;
@@ -315,7 +315,7 @@ public final class VehicleSystemsHud {
          Double var36 = altitude;
          double var38 = var36.doubleValue();
          String var48 = "ALT";
-         int $i$a$-takeIf-VehicleSystemsHud$aircraft$5 = 0;
+         int $i$a$_takeIf_VehicleSystemsHud$aircraft$5 = 0;
          boolean var52 = !Double.isInfinite(var38) && !Double.isNaN(var38);
          var10000 = g;
          var10001 = font;
@@ -325,7 +325,7 @@ public final class VehicleSystemsHud {
          Double var68 = var52 ? var36 : null;
          if ((var52 ? var36 : null) != null) {
             double var41 = var68.doubleValue();
-            int $i$a$-let-VehicleSystemsHud$aircraft$6 = 0;
+            int $i$a$_let_VehicleSystemsHud$aircraft$6 = 0;
             String var53 = FormatTool.format0D$default(var41, null, 2, null);
             var10000 = g;
             var10001 = font;
@@ -345,10 +345,10 @@ public final class VehicleSystemsHud {
       FixedWingSweepProfile var56 = v.fixedWingSweepProfile();
       if (var56 != null) {
          FixedWingSweepProfile profile = var56;
-         int $i$a$-let-VehicleSystemsHud$aircraft$7 = 0;
+         int $i$a$_let_VehicleSystemsHud$aircraft$7 = 0;
          Double var43 = (double)v.wingSweep(Minecraft.getInstance().getFrameTime());
          double it = var43.doubleValue();
-         int $i$a$-takeIf-VehicleSystemsHud$aircraft$7$sweep$1 = 0;
+         int $i$a$_takeIf_VehicleSystemsHud$aircraft$7$sweep$1 = 0;
          Double swept = !Double.isInfinite(it) && !Double.isNaN(it) ? var43 : null;
          double sweep = swept != null ? RangesKt.coerceIn(swept, 0.0, 1.0) : 0.0;
          boolean sweptx = v.isWingSweepSwept();

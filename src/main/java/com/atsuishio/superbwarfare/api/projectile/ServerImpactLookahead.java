@@ -149,7 +149,7 @@ public final class ServerImpactLookahead {
                ResourceLocation var15 = var10002;
                String var14 = "[SBW PROJECTILE] Predicted contact did not happen: {} {} step {} at ({}, {}, {}) {}: {}";
                Logger var13 = var33;
-               int $i$a$-let-ServerImpactLookahead$reportWrong$1 = 0;
+               int $i$a$_let_ServerImpactLookahead$reportWrong$1 = 0;
                ResourceLocation var21 = EntityType.getKey(it.getType());
                var33 = var13;
                var34 = var14;
@@ -354,7 +354,7 @@ public final class ServerImpactLookahead {
                double x1 = var10002;
                double z0 = var10001;
                double x0 = var25;
-               int $i$a$-absentHorizon$superbwarfare-ServerImpactLookahead$ordinaryHorizonAbsent$1 = 0;
+               int $i$a$_absentHorizon$superbwarfare_ServerImpactLookahead$ordinaryHorizonAbsent$1 = 0;
                var24 = ProjectileColumnResidency.definitelyAbsent(level, x0, z0, x1, z1);
             } else {
                var24 = false;
@@ -436,11 +436,11 @@ public final class ServerImpactLookahead {
       PassedBody passed = new PassedBody();
       Integer stepVelocity = ballistic.passedBodyExcludedOn(round.tickCount + 1);
       int it = stepVelocity.intValue();
-      int $i$a$-takeIf-ServerImpactLookahead$predictPaths$1 = 0;
+      int $i$a$_takeIf_ServerImpactLookahead$predictPaths$1 = 0;
       Integer var10000 = it >= 0 ? stepVelocity : null;
       if ((it >= 0 ? stepVelocity : null) != null) {
          it = var10000.intValue();
-         $i$a$-takeIf-ServerImpactLookahead$predictPaths$1 = 0;
+         $i$a$_takeIf_ServerImpactLookahead$predictPaths$1 = 0;
          passed.passed(it, round.tickCount);
       }
 
@@ -484,8 +484,8 @@ public final class ServerImpactLookahead {
                            int z$iv$iv = z0$iv$iv;
                            if (z0$iv$iv <= z1$iv$iv) {
                               while (true) {
-                                 int $i$a$-visit$superbwarfare-ProjectileClearTerrain$coverage$1$iv = 0;
-                                 int $i$a$-coverage$superbwarfare-ServerImpactLookahead$predictPaths$coverage$1 = 0;
+                                 int $i$a$_visit$superbwarfare_ProjectileClearTerrain$coverage$1$iv = 0;
+                                 int $i$a$_coverage$superbwarfare_ServerImpactLookahead$predictPaths$coverage$1 = 0;
                                  LevelChunk chunk$iv = INSTANCE.chunkAt(level, work, ChunkPos.asLong(x$iv$iv, z$iv$iv));
                                  ProjectileClearTerrain.Coverage var82;
                                  if (chunk$iv == null) {
@@ -587,7 +587,7 @@ public final class ServerImpactLookahead {
 
          Function1 candidatesOf = ServerImpactLookahead::predictPaths$lambda$16;
          ServerImpactLookahead $this$predictPaths_u24lambda_u2418 = this;
-         int $i$a$-run-ServerImpactLookahead$predictPaths$outcome$1 = 0;
+         int $i$a$_run_ServerImpactLookahead$predictPaths$outcome$1 = 0;
          ServerImpactLookahead.PathOutcome result = ServerImpactLookahead.PathOutcome.Companion.getCLEAR();
          int k = 1;
          int $i$f$visit$superbwarfarex = steps;
@@ -643,7 +643,7 @@ public final class ServerImpactLookahead {
 
          ServerImpactLookahead.Prediction pass = result.getPrediction();
          if (pass != null) {
-            int $i$a$-let-ServerImpactLookahead$predictPaths$3 = 0;
+            int $i$a$_let_ServerImpactLookahead$predictPaths$3 = 0;
             return pass;
          }
 
@@ -779,7 +779,7 @@ public final class ServerImpactLookahead {
          int $i$f$getOrPut = 0;
          Object value$iv = $this$getOrPut$iv.get($round);
          if (value$iv == null) {
-            int $i$a$-getOrPut-ServerImpactLookahead$predict$1$1$1$cache$1 = 0;
+            int $i$a$_getOrPut_ServerImpactLookahead$predict$1$1$1$cache$1 = 0;
             Object answer$iv = new BlockClipCache(ServerImpactLookahead::predict$lambda$10$lambda$9$lambda$8$lambda$4$lambda$3);
             $this$getOrPut$iv.put($round, answer$iv);
             var10000 = (BlockClipCache)answer$iv;
@@ -789,7 +789,7 @@ public final class ServerImpactLookahead {
 
          Object var12 = var10000;
          BlockClipCache it = (BlockClipCache)var12;
-         int $i$a$-also-ServerImpactLookahead$predict$1$1$1$cache$2 = 0;
+         int $i$a$_also_ServerImpactLookahead$predict$1$1$1$cache$2 = 0;
          $usedCache.element = it;
          var10000 = (BlockClipCache)var12;
       }
@@ -843,7 +843,7 @@ public final class ServerImpactLookahead {
       Function1 var10007;
       if ($blocks != null) {
          ServerImpactLookahead var12 = var10000;
-         int $i$a$-let-ServerImpactLookahead$predict$1$1 = 0;
+         int $i$a$_let_ServerImpactLookahead$predict$1$1 = 0;
          Function1 var19 = ServerImpactLookahead::predict$lambda$10$lambda$9$lambda$8;
          var10000 = var12;
          var10001 = $level;
@@ -909,7 +909,7 @@ public final class ServerImpactLookahead {
                }
 
                int element$iv = ((IntIterator)var7).nextInt();
-               int $i$a$-any-ServerImpactLookahead$loadedEntities$1$1 = 0;
+               int $i$a$_any_ServerImpactLookahead$loadedEntities$1$1 = 0;
                AABB var10000 = $sweeps[element$iv];
                Intrinsics.checkNotNull($sweeps[element$iv]);
                if (var10000.intersects(entity.getBoundingBox())) {

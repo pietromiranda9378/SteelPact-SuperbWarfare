@@ -34,7 +34,7 @@ public final class TextureBrightnessHandler {
       Pair key = TuplesKt.to(originalTextureLoc, Float.floatToIntBits(brightnessMultiplier));
       ResourceLocation resourceManager = BRIGHTENED_TEXTURES.get(key);
       if (resourceManager != null) {
-         int $i$a$-let-TextureBrightnessHandler$getBrightenedTexture$1 = 0;
+         int $i$a$_let_TextureBrightnessHandler$getBrightenedTexture$1 = 0;
          return resourceManager;
       } else {
          try {
@@ -46,14 +46,14 @@ public final class TextureBrightnessHandler {
             NativeImage var34;
             try {
                InputStream stream = newTextureLoc;
-               int $i$a$-use-TextureBrightnessHandler$getBrightenedTexture$brightenedImage$1 = 0;
+               int $i$a$_use_TextureBrightnessHandler$getBrightenedTexture$brightenedImage$1 = 0;
                var var11 = (AutoCloseable & NativeImage)NativeImage.read(stream);
                Throwable var12 = null;
 
                NativeImage original;
                try {
                   original = (NativeImage)var11;
-                  int $i$a$-use-TextureBrightnessHandler$getBrightenedTexture$brightenedImage$1$1 = 0;
+                  int $i$a$_use_TextureBrightnessHandler$getBrightenedTexture$brightenedImage$1$1 = 0;
                   TextureBrightnessHandler var10000 = INSTANCE;
                   Intrinsics.checkNotNull(original);
                   original = var10000.brightenImage(original, brightnessMultiplier);

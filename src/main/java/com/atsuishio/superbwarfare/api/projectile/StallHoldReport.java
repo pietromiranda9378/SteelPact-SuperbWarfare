@@ -97,7 +97,7 @@ public final class StallHoldReport {
 
          for (Object element$iv$iv : $this$filter$iv) {
             Entry it = (Entry)element$iv$iv;
-            int $i$a$-filter-StallHoldReport$tick$ended$1 = 0;
+            int $i$a$_filter_StallHoldReport$tick$ended$1 = 0;
             if (!seenThisTick.contains(it.getKey())) {
                destination$iv$iv.add(element$iv$iv);
             }

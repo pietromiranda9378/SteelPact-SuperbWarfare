@@ -149,7 +149,7 @@ public final class GunEventHandler {
 
          for (Object element$iv : $this$forEach$iv) {
             PerkInstance it = (PerkInstance)element$iv;
-            int $i$a$-forEach-GunEventHandler$tickPerk$1 = 0;
+            int $i$a$_forEach_GunEventHandler$tickPerk$1 = 0;
             it.perk().tick(data, it, shooter);
          }
       }

@@ -36,7 +36,7 @@ public final class IncendiaryBullet extends AmmoPerk {
       Intrinsics.checkNotNullParameter(modifier, "modifier");
       super.modifyProperty(modifier);
       GunProp.Companion $this$modifyProperty_u24lambda_u240 = GunProp.Companion;
-      int $i$a$-with-IncendiaryBullet$modifyProperty$1 = 0;
+      int $i$a$_with_IncendiaryBullet$modifyProperty$1 = 0;
       modifier.set(GunProp.VELOCITY, ((GunData)modifier.getData()).isShotgun() ? 4.5 : modifier.get(GunProp.VELOCITY).doubleValue());
    }
 

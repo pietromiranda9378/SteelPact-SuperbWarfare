@@ -39,7 +39,7 @@ public final class EliteDiagnosticsCommandKt {
    private static final int ELITE_DIAGNOSTICS_COMMAND$lambda$4(CommandContext it) {
       Object var2;
       try {
-         int $i$a$-runCatching-EliteDiagnosticsCommandKt$ELITE_DIAGNOSTICS_COMMAND$2$message$1 = 0;
+         int $i$a$_runCatching_EliteDiagnosticsCommandKt$ELITE_DIAGNOSTICS_COMMAND$2$message$1 = 0;
          EliteDiagnostics var10000 = EliteDiagnostics.INSTANCE;
          MinecraftServer var10001 = ((CommandSourceStack)it.getSource()).getServer();
          Intrinsics.checkNotNullExpressionValue(var10001, "getServer(...)");
@@ -53,7 +53,7 @@ public final class EliteDiagnosticsCommandKt {
          var7 = (Throwable)var2;
       } else {
          Throwable error = var7;
-         int $i$a$-getOrElse-EliteDiagnosticsCommandKt$ELITE_DIAGNOSTICS_COMMAND$2$message$2 = 0;
+         int $i$a$_getOrElse_EliteDiagnosticsCommandKt$ELITE_DIAGNOSTICS_COMMAND$2$message$2 = 0;
          var7 = "Elite diagnostics could not start: " + error.getMessage();
       }
 

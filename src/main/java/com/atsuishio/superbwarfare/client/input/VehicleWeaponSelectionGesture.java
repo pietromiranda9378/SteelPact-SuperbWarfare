@@ -76,7 +76,7 @@ public final class VehicleWeaponSelectionGesture {
       Float var10000;
       if (this.startedAt != null) {
          long it = this.startedAt.longValue();
-         int $i$a$-let-VehicleWeaponSelectionGesture$progress$1 = 0;
+         int $i$a$_let_VehicleWeaponSelectionGesture$progress$1 = 0;
          var10000 = (float)RangesKt.coerceIn((double)(nowNanos - it) / 400000000L, 0.0, 1.0);
       } else {
          var10000 = null;
@@ -124,7 +124,7 @@ public final class VehicleWeaponSelectionGesture {
       public final Float feedbackProgress(@Nullable Float fullHoldProgress) {
          if (fullHoldProgress != null) {
             float it = fullHoldProgress.floatValue();
-            int $i$a$-takeIf-VehicleWeaponSelectionGesture$Companion$feedbackProgress$progress$1 = 0;
+            int $i$a$_takeIf_VehicleWeaponSelectionGesture$Companion$feedbackProgress$progress$1 = 0;
             Float var10000 = !Float.isInfinite(it) && !Float.isNaN(it) && it >= 0.25F ? fullHoldProgress : null;
             if (var10000 != null) {
                float progress = var10000;

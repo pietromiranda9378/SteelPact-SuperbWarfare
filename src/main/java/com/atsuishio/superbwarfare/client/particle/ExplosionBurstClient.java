@@ -77,7 +77,7 @@ public final class ExplosionBurstClient {
 
                   Object element$iv = scale.next();
                   Entity it = (Entity)element$iv;
-                  int $i$a$-any-ExplosionBurstClient$spawn$1 = 0;
+                  int $i$a$_any_ExplosionBurstClient$spawn$1 = 0;
                   if (Intrinsics.areEqual(it.getStringUUID(), message.getVehicleUuid())) {
                      var13 = true;
                      break;
@@ -132,7 +132,7 @@ public final class ExplosionBurstClient {
       byte var4 = 2;
 
       for (int var5 = 0; var5 < var4; var5++) {
-         int $i$a$-repeat-ExplosionBurstClient$spawnLarge$1 = 0;
+         int $i$a$_repeat_ExplosionBurstClient$spawnLarge$1 = 0;
          ExplosionBurstClient var10000 = INSTANCE;
          ParticleOptions var12 = new CustomCloudOption(16777215, 25, 2.0F, 0.0F, false, false);
          var10003 = pos.add(0.0, 0.2, 0.0);
@@ -145,7 +145,7 @@ public final class ExplosionBurstClient {
       byte var4 = 4;
 
       for (int var5 = 0; var5 < var4; var5++) {
-         int $i$a$-repeat-ExplosionBurstClient$spawnHuge$1 = 0;
+         int $i$a$_repeat_ExplosionBurstClient$spawnHuge$1 = 0;
          ExplosionBurstClient var10000 = INSTANCE;
          ParticleOptions var10002 = new CustomCloudOption(16777215, 25, 4.0F, 0.0F, false, false);
          Vec3 var10003 = pos.add(0.0, 0.5, 0.0);
@@ -180,7 +180,7 @@ public final class ExplosionBurstClient {
       byte var4 = 5;
 
       for (int var5 = 0; var5 < var4; var5++) {
-         int $i$a$-repeat-ExplosionBurstClient$spawnGiant$1 = 0;
+         int $i$a$_repeat_ExplosionBurstClient$spawnGiant$1 = 0;
          ExplosionBurstClient var10000 = INSTANCE;
          ParticleOptions var11 = new CustomCloudOption(1.0F, 1.0F, 1.0F, 25, 4.0F, 0.0F, false, false);
          Vec3 var10003 = pos.add(0.0, 1.0, 0.0);
@@ -191,7 +191,7 @@ public final class ExplosionBurstClient {
       var4 = 24;
 
       for (int var9 = 0; var9 < var4; var9++) {
-         int $i$a$-repeat-ExplosionBurstClient$spawnGiant$2 = 0;
+         int $i$a$_repeat_ExplosionBurstClient$spawnGiant$2 = 0;
          Mod.Companion.queueClientWork(var9, ExplosionBurstClient::spawnGiant$lambda$5$lambda$4);
       }
    }
@@ -270,7 +270,7 @@ public final class ExplosionBurstClient {
          ThreadLocalRandom random = ThreadLocalRandom.current();
 
          for (int var14 = 0; var14 < count; var14++) {
-            int $i$a$-repeat-ExplosionBurstClient$spawnBatch$1 = 0;
+            int $i$a$_repeat_ExplosionBurstClient$spawnBatch$1 = 0;
             AircraftCombatParticles var10000 = AircraftCombatParticles.INSTANCE;
             Vec3 var10002 = center.add(random.nextGaussian() * xOffset, random.nextGaussian() * yOffset, random.nextGaussian() * zOffset);
             Intrinsics.checkNotNullExpressionValue(var10002, "add(...)");
@@ -291,7 +291,7 @@ public final class ExplosionBurstClient {
       double phase = phaseRandom.nextDouble() * Math.PI * 2;
 
       for (int var10 = 0; var10 < count; var10++) {
-         int $i$a$-repeat-ExplosionBurstClient$spawnRadial$1 = 0;
+         int $i$a$_repeat_ExplosionBurstClient$spawnRadial$1 = 0;
          double angle = phase + (Math.PI * 2) * var10 / count;
          AircraftCombatParticles.emit$default(
             AircraftCombatParticles.INSTANCE, particle, center, new Vec3(Math.cos(angle) * speed, 0.0, -Math.sin(angle) * speed), null, 8, null

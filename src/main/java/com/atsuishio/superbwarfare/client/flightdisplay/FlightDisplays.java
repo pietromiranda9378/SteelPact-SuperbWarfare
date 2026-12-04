@@ -205,12 +205,12 @@ public final class FlightDisplays {
 
             for (int it = $this$mapNotNull$iv.length; element$iv$iv < it; element$iv$iv++) {
                Object element$iv$iv$iv = $this$forEach$iv$iv$iv[element$iv$iv];
-               int $i$a$-forEach-ArraysKt___ArraysKt$mapNotNullTo$1$iv$iv = 0;
-               int $i$a$-mapNotNull-FlightDisplays$resolveDisplayPages$authored$1 = 0;
+               int $i$a$_forEach_ArraysKt___ArraysKt$mapNotNullTo$1$iv$iv = 0;
+               int $i$a$_mapNotNull_FlightDisplays$resolveDisplayPages$authored$1 = 0;
                DisplayPageKind var10000 = DisplayPageKind.Companion.parseOrNull((String)element$iv$iv$iv);
                if (var10000 != null) {
                   Object it$iv$iv = var10000;
-                  int $i$a$-let-ArraysKt___ArraysKt$mapNotNullTo$1$1$iv$iv = 0;
+                  int $i$a$_let_ArraysKt___ArraysKt$mapNotNullTo$1$1$iv$iv = 0;
                   destination$iv$iv.add(it$iv$iv);
                }
             }
@@ -222,7 +222,7 @@ public final class FlightDisplays {
 
             for (Object element$iv$ivx : $this$filter$iv) {
                DisplayPageKind itx = (DisplayPageKind)element$iv$ivx;
-               int $i$a$-filter-FlightDisplays$resolveDisplayPages$authored$2 = 0;
+               int $i$a$_filter_FlightDisplays$resolveDisplayPages$authored$2 = 0;
                if (!itx.getSensor()) {
                   destination$iv$ivx.add(element$iv$ivx);
                }
@@ -288,7 +288,7 @@ public final class FlightDisplays {
          int var10000;
          if (display.defaultPage != null) {
             String def = display.defaultPage;
-            int $i$a$-let-FlightDisplays$activePageKind$defaultIdx$1 = 0;
+            int $i$a$_let_FlightDisplays$activePageKind$defaultIdx$1 = 0;
             DisplayPageKind target = DisplayPageKind.Companion.parseOrNull(def);
             var10000 = target != null ? RangesKt.coerceAtLeast(pages.indexOf(target), 0) : 0;
          } else {
@@ -318,7 +318,7 @@ public final class FlightDisplays {
 
       for (Object element$iv$iv : $this$filter$iv) {
          int i = ((Number)element$iv$iv).intValue();
-         int $i$a$-filter-FlightDisplays$sideDisplayIndices$candidates$1 = 0;
+         int $i$a$_filter_FlightDisplays$sideDisplayIndices$candidates$1 = 0;
          DefaultVehicleResource.FlightDisplaysResource.Display d = displays[i];
          if (d.seat == seat && !StringsKt.equals(d.kind, "SENSOR", true)) {
             destination$iv$iv.add(element$iv$iv);
@@ -340,7 +340,7 @@ public final class FlightDisplays {
             double var34;
             label84: {
                int it = ((Number)element$iv$ivx).intValue();
-               int $i$a$-filter-FlightDisplays$sideDisplayIndices$left$1 = 0;
+               int $i$a$_filter_FlightDisplays$sideDisplayIndices$left$1 = 0;
                if (displays[it].center != null) {
                   Double var10000 = ArraysKt.getOrNull(displays[it].center, 0);
                   if (var10000 != null) {
@@ -367,7 +367,7 @@ public final class FlightDisplays {
             double var36;
             label74: {
                int it = ((Number)element$iv$ivx).intValue();
-               int $i$a$-filter-FlightDisplays$sideDisplayIndices$right$1 = 0;
+               int $i$a$_filter_FlightDisplays$sideDisplayIndices$right$1 = 0;
                if (displays[it].center != null) {
                   Double var35 = ArraysKt.getOrNull(displays[it].center, 0);
                   if (var35 != null) {
@@ -423,12 +423,12 @@ public final class FlightDisplays {
                   label29: {
                      if (d.defaultPage != null) {
                         String def = d.defaultPage;
-                        int $i$a$-let-FlightDisplays$cycleMfdSide$current$1 = 0;
+                        int $i$a$_let_FlightDisplays$cycleMfdSide$current$1 = 0;
                         DisplayPageKind var23 = DisplayPageKind.Companion.parseOrNull(def);
                         Integer var24;
                         if (var23 != null) {
                            DisplayPageKind it = var23;
-                           int $i$a$-let-FlightDisplays$cycleMfdSide$current$1$1 = 0;
+                           int $i$a$_let_FlightDisplays$cycleMfdSide$current$1$1 = 0;
                            var24 = RangesKt.coerceAtLeast(pages.indexOf(it), 0);
                         } else {
                            var24 = null;
@@ -472,7 +472,7 @@ public final class FlightDisplays {
          Double var10000 = this.activeRadarRangeOverride$superbwarfare();
          if (var10000 != null) {
             double it = var10000.doubleValue();
-            int $i$a$-let-FlightDisplays$cycleRadarSetting$rangeLabel$1 = 0;
+            int $i$a$_let_FlightDisplays$cycleRadarSetting$rangeLabel$1 = 0;
             var6 = MathKt.roundToInt(it) + "m";
             if (var6 != null) {
                break label20;
@@ -612,7 +612,7 @@ public final class FlightDisplays {
    private final FlightDisplays.StillSlot prepareStillSlot(FlightDisplays.RenderSpec spec) {
       FlightDisplays.StillSlot slot = stillSpecToSlot.get(spec);
       if (slot != null) {
-         int $i$a$-let-FlightDisplays$prepareStillSlot$1 = 0;
+         int $i$a$_let_FlightDisplays$prepareStillSlot$1 = 0;
          stillClock++;
          slot.setLastUsed(stillClock);
          return slot;
@@ -622,7 +622,7 @@ public final class FlightDisplays {
             int i = stillSlots.size();
             ResourceLocation loc = Mod.Companion.loc("dynamic/flight_display_still_slot_" + i);
             FlightDisplays.StillSlot var5 = new FlightDisplays.StillSlot(i, loc, this.create(loc), null, 0L, 24, null);
-            int $i$a$-also-FlightDisplays$prepareStillSlot$slot$1 = 0;
+            int $i$a$_also_FlightDisplays$prepareStillSlot$slot$1 = 0;
             stillSlots.add(var5);
             var10000 = var5;
          } else {
@@ -638,13 +638,13 @@ public final class FlightDisplays {
                var10000 = (FlightDisplays.StillSlot)minElem$iv;
             } else {
                FlightDisplays.StillSlot it = (FlightDisplays.StillSlot)minElem$iv;
-               int $i$a$-minByOrThrow-FlightDisplays$prepareStillSlot$slot$2 = 0;
+               int $i$a$_minByOrThrow_FlightDisplays$prepareStillSlot$slot$2 = 0;
                long minValue$iv = it.getLastUsed();
 
                do {
                   Object e$iv = iterator$iv.next();
                   FlightDisplays.StillSlot itx = (FlightDisplays.StillSlot)e$iv;
-                  int $i$a$-minByOrThrow-FlightDisplays$prepareStillSlot$slot$2x = 0;
+                  int $i$a$_minByOrThrow_FlightDisplays$prepareStillSlot$slot$2x = 0;
                   long v$iv = itx.getLastUsed();
                   if (minValue$iv > v$iv) {
                      minElem$iv = e$iv;
@@ -657,11 +657,11 @@ public final class FlightDisplays {
 
             Object var15 = var10000;
             FlightDisplays.StillSlot evicted = (FlightDisplays.StillSlot)var15;
-            int $i$a$-also-FlightDisplays$prepareStillSlot$slot$3 = 0;
+            int $i$a$_also_FlightDisplays$prepareStillSlot$slot$3 = 0;
             FlightDisplays.RenderSpec var28 = evicted.getSpec();
             if (var28 != null) {
                minElem$iv = var28;
-               int $i$a$-let-FlightDisplays$prepareStillSlot$slot$3$1 = 0;
+               int $i$a$_let_FlightDisplays$prepareStillSlot$slot$3$1 = 0;
                stillSpecToSlot.remove(minElem$iv);
             }
 
@@ -745,14 +745,14 @@ public final class FlightDisplays {
                      VehicleEntity var10000 = list instanceof VehicleEntity ? (VehicleEntity)list : null;
                      if ((list instanceof VehicleEntity ? (VehicleEntity)list : null) == null) {
                         FlightDisplays $this$onRenderTick_u24lambda_u2415 = this;
-                        int $i$a$-run-FlightDisplays$onRenderTick$vehicle$1 = 0;
+                        int $i$a$_run_FlightDisplays$onRenderTick$vehicle$1 = 0;
                         liveVehicleId = -1;
                      } else {
                         VehicleEntity vehicle = var10000;
                         DefaultVehicleResource.FlightDisplaysResource var74 = this.displays(vehicle);
                         if (var74 == null) {
                            FlightDisplays $this$onRenderTick_u24lambda_u2416 = this;
-                           int $i$a$-run-FlightDisplays$onRenderTick$resource$1 = 0;
+                           int $i$a$_run_FlightDisplays$onRenderTick$resource$1 = 0;
                            liveVehicleId = -1;
                         } else {
                            DefaultVehicleResource.FlightDisplaysResource resource = var74;
@@ -809,7 +809,7 @@ public final class FlightDisplays {
                                              label342: {
                                                 for (Object element$iv : $this$any$iv) {
                                                    FlightDisplays.RenderSpec it = (FlightDisplays.RenderSpec)element$iv;
-                                                   int $i$a$-any-FlightDisplays$onRenderTick$1 = 0;
+                                                   int $i$a$_any_FlightDisplays$onRenderTick$1 = 0;
                                                    if (it.getKind().getAirliner() != null) {
                                                       var78 = true;
                                                       break label342;
@@ -834,7 +834,7 @@ public final class FlightDisplays {
                                           label343: {
                                              for (Object element$ivx : $this$any$ivx) {
                                                 FlightDisplays.RenderSpec it = (FlightDisplays.RenderSpec)element$ivx;
-                                                int $i$a$-any-FlightDisplays$onRenderTick$needsBScope$1 = 0;
+                                                int $i$a$_any_FlightDisplays$onRenderTick$needsBScope$1 = 0;
                                                 if (it.getKind() == DisplayPageKind.RADAR) {
                                                    var79 = true;
                                                    break label343;
@@ -855,7 +855,7 @@ public final class FlightDisplays {
                                           label344: {
                                              for (Object element$ivxx : $this$any$ivxx) {
                                                 FlightDisplays.RenderSpec it = (FlightDisplays.RenderSpec)element$ivxx;
-                                                int $i$a$-any-FlightDisplays$onRenderTick$needsPpi$1 = 0;
+                                                int $i$a$_any_FlightDisplays$onRenderTick$needsPpi$1 = 0;
                                                 if (it.getKind() == DisplayPageKind.RADAR_PPI) {
                                                    var80 = true;
                                                    break label344;
@@ -891,7 +891,7 @@ public final class FlightDisplays {
 
                                              Object element$ivxxx = $i$f$anyxxxx.next();
                                              FlightDisplays.RenderSpec it = (FlightDisplays.RenderSpec)element$ivxxx;
-                                             int $i$a$-any-FlightDisplays$onRenderTick$stores$1 = 0;
+                                             int $i$a$_any_FlightDisplays$onRenderTick$stores$1 = 0;
                                              if (it.getKind().getUsesStores()) {
                                                 var81 = true;
                                                 break;
@@ -918,7 +918,7 @@ public final class FlightDisplays {
 
                                              Object element$ivxxx = var68.next();
                                              FlightDisplays.RenderSpec it = (FlightDisplays.RenderSpec)element$ivxxx;
-                                             int $i$a$-any-FlightDisplays$onRenderTick$rwr$1 = 0;
+                                             int $i$a$_any_FlightDisplays$onRenderTick$rwr$1 = 0;
                                              if (it.getKind().getUsesRwr()) {
                                                 var82 = true;
                                                 break;
@@ -1038,7 +1038,7 @@ public final class FlightDisplays {
                                        FlightDisplays.StillSlot var86 = stillSpecToSlot.get(spec);
                                        if (var86 != null) {
                                           FlightDisplays.StillSlot var80 = var86;
-                                          int $i$a$-also-FlightDisplays$render$1 = 0;
+                                          int $i$a$_also_FlightDisplays$render$1 = 0;
                                           stillClock++;
                                           var80.setLastUsed(stillClock);
                                           var84 = var80.getTexture();
@@ -1050,7 +1050,7 @@ public final class FlightDisplays {
                                           FlightDisplays.StillSlot var83 = stillSpecToSlot.get(spec);
                                           if (var83 != null) {
                                              FlightDisplays.StillSlot var33 = var83;
-                                             int $i$a$-also-FlightDisplays$render$2 = 0;
+                                             int $i$a$_also_FlightDisplays$render$2 = 0;
                                              stillClock++;
                                              var33.setLastUsed(stillClock);
                                              var84 = var33.getTexture();
@@ -1060,7 +1060,7 @@ public final class FlightDisplays {
                                           }
 
                                           FlightDisplays $this$render_u24lambda_u2424 = INSTANCE;
-                                          int $i$a$-run-FlightDisplays$render$3 = 0;
+                                          int $i$a$_run_FlightDisplays$render$3 = 0;
                                           stillRequested.add(spec);
                                           var84 = null;
                                        }
@@ -1262,7 +1262,7 @@ public final class FlightDisplays {
          return null;
       } else {
          DefaultVehicleResource.FlightDisplaysResource resource = var10000;
-         int $i$a$-takeIf-FlightDisplays$displays$1 = 0;
+         int $i$a$_takeIf_FlightDisplays$displays$1 = 0;
          return Intrinsics.areEqual(resource.frame, "VEHICLE_LOCAL_BLOCKS") ? resource : null;
       }
    }
@@ -1655,7 +1655,7 @@ public final class FlightDisplays {
                label52: {
                   element$iv$iv = thisCollection$iv[var7];
                   double[] it = (double[])element$iv$iv;
-                  int $i$a$-filter-FlightDisplays$planform$1 = 0;
+                  int $i$a$_filter_FlightDisplays$planform$1 = 0;
                   if (it.length >= 4) {
                      Intrinsics.checkNotNull(it);
                      double[] $this$all$iv = it;
@@ -1670,7 +1670,7 @@ public final class FlightDisplays {
                         }
 
                         double element$iv = $this$all$iv[var14];
-                        int $i$a$-all-FlightDisplays$planform$1$1 = 0;
+                        int $i$a$_all_FlightDisplays$planform$1$1 = 0;
                         if (Double.isInfinite(element$iv) || Double.isNaN(element$iv)) {
                            var10000 = false;
                            break;
@@ -2002,7 +2002,7 @@ public final class FlightDisplays {
          FlightDisplays.CrtMesh var10000 = this.crtCached;
          if (this.crtCached == null) {
             FlightDisplays.CrtMesh var1 = FlightDisplays.INSTANCE.buildCrtMesh(this.quad);
-            int $i$a$-also-FlightDisplays$CachedDisplayGeometry$crtMesh$1 = 0;
+            int $i$a$_also_FlightDisplays$CachedDisplayGeometry$crtMesh$1 = 0;
             this.crtCached = var1;
             var10000 = var1;
          }
@@ -2650,7 +2650,7 @@ public final class FlightDisplays {
                var10000 = this.vec(d.normal);
                if (var10000 != null) {
                   Vector3f var6 = var10000;
-                  int $i$a$-takeIf-FlightDisplays$Quad$Companion$of$n$1 = 0;
+                  int $i$a$_takeIf_FlightDisplays$Quad$Companion$of$n$1 = 0;
                   var10000 = var6.lengthSquared() > 1.0E-6F ? var6 : null;
                   if (var10000 != null) {
                      var10000 = var10000.normalize();
@@ -2663,7 +2663,7 @@ public final class FlightDisplays {
 
                         Vector3f u = var10000;
                         var6 = u.sub((Vector3fc)new Vector3f((Vector3fc)n).mul(u.dot((Vector3fc)n)));
-                        $i$a$-takeIf-FlightDisplays$Quad$Companion$of$n$1 = 0;
+                        $i$a$_takeIf_FlightDisplays$Quad$Companion$of$n$1 = 0;
                         var10000 = var6.lengthSquared() > 1.0E-6F ? var6 : null;
                         if (var10000 != null) {
                            var10000 = var10000.normalize();
@@ -2674,7 +2674,7 @@ public final class FlightDisplays {
                                     if (d.height != null) {
                                        Double var9 = d.height;
                                        double it = var9.doubleValue();
-                                       int $i$a$-takeIf-FlightDisplays$Quad$Companion$of$height$1 = 0;
+                                       int $i$a$_takeIf_FlightDisplays$Quad$Companion$of$height$1 = 0;
                                        Double var24 = !Double.isInfinite(it) && !Double.isNaN(it) ? var9 : null;
                                        if (var24 != null) {
                                           var25 = var24;
@@ -2714,7 +2714,7 @@ public final class FlightDisplays {
             if (a != null) {
                boolean var18;
                label47: {
-                  int $i$a$-takeIf-FlightDisplays$Quad$Companion$vec$1 = 0;
+                  int $i$a$_takeIf_FlightDisplays$Quad$Companion$vec$1 = 0;
                   if (a.length == 3) {
                      double[] $this$all$iv = a;
                      int $i$f$all = 0;
@@ -2728,7 +2728,7 @@ public final class FlightDisplays {
                         }
 
                         double element$iv = $this$all$iv[var8];
-                        int $i$a$-all-FlightDisplays$Quad$Companion$vec$1$1 = 0;
+                        int $i$a$_all_FlightDisplays$Quad$Companion$vec$1$1 = 0;
                         if (Double.isInfinite(element$iv) || Double.isNaN(element$iv)) {
                            var18 = false;
                            break;
@@ -2748,7 +2748,7 @@ public final class FlightDisplays {
 
                double[] var2 = var18 ? a : null;
                if (var2 != null) {
-                  int $i$a$-let-FlightDisplays$Quad$Companion$vec$2 = 0;
+                  int $i$a$_let_FlightDisplays$Quad$Companion$vec$2 = 0;
                   return new Vector3f(-((float)var2[0]), (float)var2[1], -((float)var2[2]));
                }
             }

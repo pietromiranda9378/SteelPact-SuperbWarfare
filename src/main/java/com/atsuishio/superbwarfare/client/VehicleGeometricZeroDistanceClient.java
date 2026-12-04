@@ -57,7 +57,7 @@ public final class VehicleGeometricZeroDistanceClient {
             VehicleGeometricZeroDistanceClient.Context var9 = INSTANCE.contextOf(player);
             if (var9 == null) {
                VehicleGeometricZeroDistanceClient $this$requestCycle_u24lambda_u240 = INSTANCE;
-               int $i$a$-run-VehicleGeometricZeroDistanceClient$requestCycle$context$1 = 0;
+               int $i$a$_run_VehicleGeometricZeroDistanceClient$requestCycle$context$1 = 0;
                $this$requestCycle_u24lambda_u240.resetContext();
                return false;
             } else {
@@ -161,7 +161,7 @@ public final class VehicleGeometricZeroDistanceClient {
                      boolean var10;
                      if (var9 != null) {
                         long it = var9.longValue();
-                        int $i$a$-let-VehicleGeometricZeroDistanceClient$activeFcsState$1 = 0;
+                        int $i$a$_let_VehicleGeometricZeroDistanceClient$activeFcsState$1 = 0;
                         var10 = view.getRequestSequence() < it;
                      } else {
                         var10 = false;
@@ -186,14 +186,14 @@ public final class VehicleGeometricZeroDistanceClient {
       ClientPacketListener var10000 = minecraft.getConnection();
       if (var10000 == null) {
          VehicleGeometricZeroDistanceClient $this$accept_u24lambda_u242 = INSTANCE;
-         int $i$a$-run-VehicleGeometricZeroDistanceClient$accept$connection$1 = 0;
+         int $i$a$_run_VehicleGeometricZeroDistanceClient$accept$connection$1 = 0;
          clear();
       } else {
          ClientPacketListener connection = var10000;
          INSTANCE.observeConnection(connection);
          if (minecraft.player == null) {
             VehicleGeometricZeroDistanceClient $this$accept_u24lambda_u243 = INSTANCE;
-            int $i$a$-run-VehicleGeometricZeroDistanceClient$accept$player$1 = 0;
+            int $i$a$_run_VehicleGeometricZeroDistanceClient$accept$player$1 = 0;
             $this$accept_u24lambda_u243.resetContext();
          } else {
             LocalPlayer player = minecraft.player;
@@ -288,7 +288,7 @@ public final class VehicleGeometricZeroDistanceClient {
       ClientPacketListener var10000 = minecraft.getConnection();
       if (var10000 == null) {
          VehicleGeometricZeroDistanceClient $this$currentContext_u24lambda_u244 = this;
-         int $i$a$-run-VehicleGeometricZeroDistanceClient$currentContext$connection$1 = 0;
+         int $i$a$_run_VehicleGeometricZeroDistanceClient$currentContext$connection$1 = 0;
          clear();
          return null;
       } else {
@@ -301,7 +301,7 @@ public final class VehicleGeometricZeroDistanceClient {
             VehicleGeometricZeroDistanceClient.Context var8 = this.contextOf(player);
             if (var8 == null) {
                VehicleGeometricZeroDistanceClient $this$currentContext_u24lambda_u245 = this;
-               int $i$a$-run-VehicleGeometricZeroDistanceClient$currentContext$1 = 0;
+               int $i$a$_run_VehicleGeometricZeroDistanceClient$currentContext$1 = 0;
                $this$currentContext_u24lambda_u245.resetContext();
                var8 = null;
             }
@@ -333,7 +333,7 @@ public final class VehicleGeometricZeroDistanceClient {
                int selectedWeaponIndexx = vehicle.getSelectedWeapon(seatIndex);
                VehicleAimProfile var6 = vehicle.getVehicleAimPresentationProfile((Entity)player, VehicleAimChannel.TURRET);
                if (var6 != null) {
-                  int $i$a$-takeIf-VehicleGeometricZeroDistanceClient$contextOf$profile$1 = 0;
+                  int $i$a$_takeIf_VehicleGeometricZeroDistanceClient$contextOf$profile$1 = 0;
                   VehicleAimProfile var7 = var6.getDefaultMode() == VehicleAimMode.PLAYER_LOOK_AIM ? var6 : null;
                   if (var7 != null) {
                      Level var10002 = vehicle.level();
@@ -381,7 +381,7 @@ public final class VehicleGeometricZeroDistanceClient {
       VehicleGeometricZeroDistanceClient.State previous = state;
       if (previous == null) {
          VehicleGeometricZeroDistanceClient.State var7 = this.freshState(context);
-         int $i$a$-also-VehicleGeometricZeroDistanceClient$ensureState$1 = 0;
+         int $i$a$_also_VehicleGeometricZeroDistanceClient$ensureState$1 = 0;
          state = var7;
          return var7;
       } else if (previous.getContext().getLevel() != context.getLevel()
@@ -391,7 +391,7 @@ public final class VehicleGeometricZeroDistanceClient {
          || !Intrinsics.areEqual(previous.getContext().getVehicleUuid(), context.getVehicleUuid())
          || previous.getContext().getSeatIndex() != context.getSeatIndex()) {
          VehicleGeometricZeroDistanceClient.State var6 = this.freshState(context);
-         int $i$a$-also-VehicleGeometricZeroDistanceClient$ensureState$2 = 0;
+         int $i$a$_also_VehicleGeometricZeroDistanceClient$ensureState$2 = 0;
          state = var6;
          return var6;
       } else if (this.compatible(previous.getContext().getProfile(), context.getProfile()) && previous.getContext().getHasFcs() == context.getHasFcs()) {
@@ -407,7 +407,7 @@ public final class VehicleGeometricZeroDistanceClient {
          return previous;
       } else {
          VehicleGeometricZeroDistanceClient.State var3 = this.freshState(context);
-         int $i$a$-also-VehicleGeometricZeroDistanceClient$ensureState$3 = 0;
+         int $i$a$_also_VehicleGeometricZeroDistanceClient$ensureState$3 = 0;
          state = var3;
          return var3;
       }

@@ -272,14 +272,14 @@ public final class VehicleLaserSavedTerrain {
       CompletableFuture var10000 = pending[index];
       if (pending[index] == null) {
          VehicleLaserSavedTerrain $this$trace_u24load_u24lambda_u245 = INSTANCE;
-         int $i$a$-run-VehicleLaserSavedTerrain$trace$load$1 = 0;
+         int $i$a$_run_VehicleLaserSavedTerrain$trace$load$1 = 0;
          Object var14 = ((Entry)chunks.get(index)).getKey();
          Intrinsics.checkNotNullExpressionValue(var14, "<get-key>(...)");
          ChunkPos chunkPos = (ChunkPos)var14;
          CompletableFuture var11 = chunkMap.read(chunkPos)
             .thenApplyAsync(VehicleLaserSavedTerrain::trace$load$lambda$5$lambda$2)
             .exceptionally(VehicleLaserSavedTerrain::trace$load$lambda$5$lambda$3);
-         int $i$a$-also-VehicleLaserSavedTerrain$trace$load$1$3 = 0;
+         int $i$a$_also_VehicleLaserSavedTerrain$trace$load$1$3 = 0;
          pending[index] = var11;
          var10000 = var11;
          Intrinsics.checkNotNullExpressionValue(var11, "run(...)");
@@ -312,7 +312,7 @@ public final class VehicleLaserSavedTerrain {
       $pending[$index] = null;
       Vec3 var17;
       if (view != null) {
-         int $i$a$-let-VehicleLaserSavedTerrain$trace$next$2$point$1 = 0;
+         int $i$a$_let_VehicleLaserSavedTerrain$trace$next$2$point$1 = 0;
          VehicleLaserSavedTerrain var10000 = INSTANCE;
          Object var10002 = ((Entry)$chunks.get($index)).getValue();
          Intrinsics.checkNotNullExpressionValue(var10002, "<get-value>(...)");
@@ -349,7 +349,7 @@ public final class VehicleLaserSavedTerrain {
       if (index == chunks.size()) {
          Double var18;
          if ($known != null) {
-            int $i$a$-let-VehicleLaserSavedTerrain$trace$next$1 = 0;
+            int $i$a$_let_VehicleLaserSavedTerrain$trace$next$1 = 0;
             var18 = $start.distanceTo($known);
          } else {
             var18 = null;

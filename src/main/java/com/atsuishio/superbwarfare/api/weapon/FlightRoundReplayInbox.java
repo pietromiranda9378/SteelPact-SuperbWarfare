@@ -44,7 +44,7 @@ public final class FlightRoundReplayInbox {
       Intrinsics.checkNotNullParameter(launch, "launch");
       FlightRoundReplayInbox.Entry replay = this.active.get(launch.getProjectileId());
       if (replay != null) {
-         int $i$a$-let-FlightRoundReplayInbox$launch$1 = 0;
+         int $i$a$_let_FlightRoundReplayInbox$launch$1 = 0;
          return replay.getReplay();
       } else {
          FlightRoundReplay replayx = new FlightRoundReplay(
@@ -60,7 +60,7 @@ public final class FlightRoundReplayInbox {
 
             for (Object element$iv : $this$forEach$iv) {
                FlightRoundStateMessage it = (FlightRoundStateMessage)element$iv;
-               int $i$a$-forEach-FlightRoundReplayInbox$launch$2 = 0;
+               int $i$a$_forEach_FlightRoundReplayInbox$launch$2 = 0;
                this.apply(entry, it);
             }
          }
@@ -74,7 +74,7 @@ public final class FlightRoundReplayInbox {
       Intrinsics.checkNotNullParameter(state, "state");
       FlightRoundReplayInbox.Entry list = this.active.get(state.getProjectileId());
       if (list != null) {
-         int $i$a$-let-FlightRoundReplayInbox$accept$1 = 0;
+         int $i$a$_let_FlightRoundReplayInbox$accept$1 = 0;
          this.apply(list, state);
       } else {
          Map $this$getOrPut$iv = this.pending;
@@ -83,7 +83,7 @@ public final class FlightRoundReplayInbox {
          Object value$iv = $this$getOrPut$iv.get(key$iv);
          Object var10000;
          if (value$iv == null) {
-            int $i$a$-getOrPut-FlightRoundReplayInbox$accept$list$1 = 0;
+            int $i$a$_getOrPut_FlightRoundReplayInbox$accept$list$1 = 0;
             Object answer$iv = new ArrayList();
             $this$getOrPut$iv.put(key$iv, answer$iv);
             var10000 = answer$iv;

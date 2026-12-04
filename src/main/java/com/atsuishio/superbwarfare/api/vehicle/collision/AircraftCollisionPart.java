@@ -68,7 +68,7 @@ public final class AircraftCollisionPart {
 
       while (it.hasNext()) {
          int item$iv$iv = ((IntIterator)it).nextInt();
-         int $i$a$-map-AircraftCollisionPart$worldVertices$1 = 0;
+         int $i$a$_map_AircraftCollisionPart$worldVertices$1 = 0;
          Vector3d local = new Vector3d(
             (item$iv$iv & 1) == 0 ? -this.halfExtents.x : this.halfExtents.x,
             (item$iv$iv & 2) == 0 ? -this.halfExtents.y : this.halfExtents.y,
@@ -87,12 +87,12 @@ public final class AircraftCollisionPart {
          throw new NoSuchElementException();
       } else {
          Vec3 itx = (Vec3)var50.next();
-         int $i$a$-minOf-AircraftCollisionPart$worldBounds$1 = 0;
+         int $i$a$_minOf_AircraftCollisionPart$worldBounds$1 = 0;
          double var67 = itx.x;
 
          while (var50.hasNext()) {
             Vec3 itxx = (Vec3)var50.next();
-            int $i$a$-minOf-AircraftCollisionPart$worldBounds$1x = 0;
+            int $i$a$_minOf_AircraftCollisionPart$worldBounds$1x = 0;
             double bits = itxx.x;
             var67 = Math.min(var67, bits);
          }
@@ -103,12 +103,12 @@ public final class AircraftCollisionPart {
             throw new NoSuchElementException();
          } else {
             Vec3 itxx = (Vec3)var51.next();
-            $i$a$-minOf-AircraftCollisionPart$worldBounds$1 = 0;
+            $i$a$_minOf_AircraftCollisionPart$worldBounds$1 = 0;
             double var68 = itxx.y;
 
             while (var51.hasNext()) {
                Vec3 itxxx = (Vec3)var51.next();
-               int $i$a$-minOf-AircraftCollisionPart$worldBounds$2 = 0;
+               int $i$a$_minOf_AircraftCollisionPart$worldBounds$2 = 0;
                double var85 = itxxx.y;
                var68 = Math.min(var68, var85);
             }
@@ -119,12 +119,12 @@ public final class AircraftCollisionPart {
                throw new NoSuchElementException();
             } else {
                Vec3 itxxx = (Vec3)var52.next();
-               $i$a$-minOf-AircraftCollisionPart$worldBounds$1 = 0;
+               $i$a$_minOf_AircraftCollisionPart$worldBounds$1 = 0;
                double var69 = itxxx.z;
 
                while (var52.hasNext()) {
                   Vec3 itxxxx = (Vec3)var52.next();
-                  int $i$a$-minOf-AircraftCollisionPart$worldBounds$3 = 0;
+                  int $i$a$_minOf_AircraftCollisionPart$worldBounds$3 = 0;
                   double var86 = itxxxx.z;
                   var69 = Math.min(var69, var86);
                }
@@ -135,12 +135,12 @@ public final class AircraftCollisionPart {
                   throw new NoSuchElementException();
                } else {
                   Vec3 itxxxx = (Vec3)var53.next();
-                  $i$a$-minOf-AircraftCollisionPart$worldBounds$1 = 0;
+                  $i$a$_minOf_AircraftCollisionPart$worldBounds$1 = 0;
                   double var70 = itxxxx.x;
 
                   while (var53.hasNext()) {
                      Vec3 itxxxxx = (Vec3)var53.next();
-                     int $i$a$-maxOf-AircraftCollisionPart$worldBounds$4 = 0;
+                     int $i$a$_maxOf_AircraftCollisionPart$worldBounds$4 = 0;
                      double var87 = itxxxxx.x;
                      var70 = Math.max(var70, var87);
                   }
@@ -151,12 +151,12 @@ public final class AircraftCollisionPart {
                      throw new NoSuchElementException();
                   } else {
                      Vec3 itxxxxx = (Vec3)var54.next();
-                     $i$a$-minOf-AircraftCollisionPart$worldBounds$1 = 0;
+                     $i$a$_minOf_AircraftCollisionPart$worldBounds$1 = 0;
                      double var71 = itxxxxx.y;
 
                      while (var54.hasNext()) {
                         Vec3 itxxxxxx = (Vec3)var54.next();
-                        int $i$a$-maxOf-AircraftCollisionPart$worldBounds$5 = 0;
+                        int $i$a$_maxOf_AircraftCollisionPart$worldBounds$5 = 0;
                         double var88 = itxxxxxx.y;
                         var71 = Math.max(var71, var88);
                      }
@@ -167,12 +167,12 @@ public final class AircraftCollisionPart {
                         throw new NoSuchElementException();
                      } else {
                         Vec3 itxxxxxx = (Vec3)var55.next();
-                        $i$a$-minOf-AircraftCollisionPart$worldBounds$1 = 0;
+                        $i$a$_minOf_AircraftCollisionPart$worldBounds$1 = 0;
                         double var72 = itxxxxxx.z;
 
                         while (var55.hasNext()) {
                            Vec3 itxxxxxxx = (Vec3)var55.next();
-                           int $i$a$-maxOf-AircraftCollisionPart$worldBounds$6 = 0;
+                           int $i$a$_maxOf_AircraftCollisionPart$worldBounds$6 = 0;
                            double var89 = itxxxxxxx.z;
                            var72 = Math.max(var72, var89);
                         }
@@ -241,7 +241,7 @@ public final class AircraftCollisionPart {
    @NotNull
    public final OBBInfo toTerrainInfo$superbwarfare() {
       OBBInfo var1 = new OBBInfo();
-      int $i$a$-apply-AircraftCollisionPart$toTerrainInfo$1 = 0;
+      int $i$a$_apply_AircraftCollisionPart$toTerrainInfo$1 = 0;
       var1.setSize(this.halfExtents);
       var1.setLandingGear(this.role == AircraftCollisionRole.LANDING_GEAR);
       var1.getOBB().center.set(this.center.x, this.center.y, this.center.z);

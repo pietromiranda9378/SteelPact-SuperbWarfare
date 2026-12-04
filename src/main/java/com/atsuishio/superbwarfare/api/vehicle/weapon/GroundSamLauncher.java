@@ -84,7 +84,7 @@ public final class GroundSamLauncher {
       GroundSamLauncher.Definition var4;
       if (var10000 != null) {
          ResourceLocation it = var10000;
-         int $i$a$-let-GroundSamLauncher$definition$1 = 0;
+         int $i$a$_let_GroundSamLauncher$definition$1 = 0;
          var4 = definitions.get(it);
       } else {
          var4 = null;
@@ -104,7 +104,7 @@ public final class GroundSamLauncher {
    private final JsonObject store(VehicleEntity vehicle, String weapon) {
       Object var6;
       if (weapon != null) {
-         int $i$a$-let-GroundSamLauncher$store$1 = 0;
+         int $i$a$_let_GroundSamLauncher$store$1 = 0;
          GroundSamLauncher.Definition var10000 = INSTANCE.definition(vehicle);
          if (var10000 != null) {
             Map var5 = var10000.getWeapons();
@@ -192,7 +192,7 @@ public final class GroundSamLauncher {
       GroundSamLauncher.Engagement var10000 = active.remove(player);
       if (var10000 != null) {
          GroundSamLauncher.Engagement it = var10000;
-         int $i$a$-let-GroundSamLauncher$release$1 = 0;
+         int $i$a$_let_GroundSamLauncher$release$1 = 0;
          AircraftMissileLauncher.INSTANCE.clear(it.getVehicle(), it.getChannel());
       }
 
@@ -269,7 +269,7 @@ public final class GroundSamLauncher {
       };
       if (tone != null) {
          label54: {
-            int $i$a$-let-GroundSamLauncher$hud$1 = 0;
+            int $i$a$_let_GroundSamLauncher$hud$1 = 0;
             JsonElement var23 = store.get(tone);
             if (var23 != null) {
                var24 = var23.getAsString();
@@ -285,7 +285,7 @@ public final class GroundSamLauncher {
          ResourceLocation var25 = ResourceLocation.tryParse(id);
          if (var25 != null) {
             ResourceLocation it = var25;
-            int $i$a$-let-GroundSamLauncher$hud$1$1 = 0;
+            int $i$a$_let_GroundSamLauncher$hud$1$1 = 0;
             player.playNotifySound(SoundEvent.createVariableRangeEvent(it), SoundSource.PLAYERS, 1.0F, 1.0F);
          }
       }
@@ -298,7 +298,7 @@ public final class GroundSamLauncher {
       ServerPlayer var10000 = var2 instanceof ServerPlayer ? (ServerPlayer)var2 : null;
       if ((var2 instanceof ServerPlayer ? (ServerPlayer)var2 : null) != null) {
          ServerPlayer p0 = var10000;
-         int $i$a$-let-GroundSamLauncher$loggedOut$1 = 0;
+         int $i$a$_let_GroundSamLauncher$loggedOut$1 = 0;
          this.release(p0);
       }
    }
@@ -315,7 +315,7 @@ public final class GroundSamLauncher {
       Intrinsics.checkNotNullParameter(obj, "obj");
       JsonElement var10000 = obj.get("Schema");
       if (var10000 != null ? var10000.getAsInt() != 1 : true) {
-         int $i$a$-require-GroundSamLauncher$parse$1 = 0;
+         int $i$a$_require_GroundSamLauncher$parse$1 = 0;
          String var14 = "Schema must be 1";
          throw new IllegalArgumentException(var14.toString());
       } else {
@@ -334,7 +334,7 @@ public final class GroundSamLauncher {
 
          Integer radar = var29;
          if (radar != null && !new IntRange(16, 4096).contains(radar)) {
-            int $i$a$-require-GroundSamLauncher$parse$2 = 0;
+            int $i$a$_require_GroundSamLauncher$parse$2 = 0;
             String var16 = "Radar.Range must be 16..4096";
             throw new IllegalArgumentException(var16.toString());
          } else {
@@ -353,7 +353,7 @@ public final class GroundSamLauncher {
                AircraftMissileLauncher var32 = AircraftMissileLauncher.INSTANCE;
                Intrinsics.checkNotNull(store);
                if (var32.guidance(store) == null) {
-                  int $i$a$-requireNotNull-GroundSamLauncher$parse$3 = 0;
+                  int $i$a$_requireNotNull_GroundSamLauncher$parse$3 = 0;
                   String var26 = name + " has no Guidance";
                   throw new IllegalArgumentException(var26.toString());
                }
@@ -362,7 +362,7 @@ public final class GroundSamLauncher {
                Set var33 = SetsKt.setOf(var9);
                JsonElement var10001 = store.get("WithoutLock");
                if (!var33.contains(var10001 != null ? var10001.getAsString() : null)) {
-                  int $i$a$-require-GroundSamLauncher$parse$4 = 0;
+                  int $i$a$_require_GroundSamLauncher$parse$4 = 0;
                   String var24 = name + " WithoutLock must be NATIVE or REFUSE";
                   throw new IllegalArgumentException(var24.toString());
                }
@@ -376,7 +376,7 @@ public final class GroundSamLauncher {
                GroundSamLauncher $this$parse_u24lambda_u249;
                try {
                   $this$parse_u24lambda_u249 = var19;
-                  int $i$a$-runCatching-GroundSamLauncher$parse$5 = 0;
+                  int $i$a$_runCatching_GroundSamLauncher$parse$5 = 0;
                   String var34 = store.get("AirHitClass").getAsString();
                   Intrinsics.checkNotNullExpressionValue(var34, "getAsString(...)");
                   $this$parse_u24lambda_u249 = (GroundSamLauncher)Result.constructor-impl(AircraftHitRules.MissileClass.valueOf(var34));
@@ -385,7 +385,7 @@ public final class GroundSamLauncher {
                }
 
                if ((Result.isFailure-impl($this$parse_u24lambda_u249) ? null : $this$parse_u24lambda_u249) == null) {
-                  int $i$a$-requireNotNull-GroundSamLauncher$parse$6 = 0;
+                  int $i$a$_requireNotNull_GroundSamLauncher$parse$6 = 0;
                   $this$parse_u24lambda_u249 = name
                      + " AirHitClass must be one of "
                      + ArraysKt.joinToString$default(AircraftHitRules.MissileClass.values(), null, null, null, 0, null, null, 63, null);
@@ -396,7 +396,7 @@ public final class GroundSamLauncher {
             }
 
             if (weapons.isEmpty() && radar == null) {
-               int $i$a$-require-GroundSamLauncher$parse$7 = 0;
+               int $i$a$_require_GroundSamLauncher$parse$7 = 0;
                String var18 = "No weapons";
                throw new IllegalArgumentException(var18.toString());
             } else {

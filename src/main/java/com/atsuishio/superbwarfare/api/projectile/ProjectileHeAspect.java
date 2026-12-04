@@ -14,11 +14,11 @@ public final class ProjectileHeAspect {
       this.moduleDamage = moduleDamage;
       double var5 = this.penetrationMm;
       if (Double.isInfinite(var5) || Double.isNaN(var5) || !(this.penetrationMm >= 0.0)) {
-         int $i$a$-require-ProjectileHeAspect$1 = 0;
+         int $i$a$_require_ProjectileHeAspect$1 = 0;
          String var9 = "HeAspect.PenetrationMm must be finite and non-negative";
          throw new IllegalArgumentException(var9.toString());
       } else if (this.hullDamage < 0 || this.moduleDamage < 0) {
-         int $i$a$-require-ProjectileHeAspect$2 = 0;
+         int $i$a$_require_ProjectileHeAspect$2 = 0;
          String var7 = "HeAspect damage must be non-negative";
          throw new IllegalArgumentException(var7.toString());
       }

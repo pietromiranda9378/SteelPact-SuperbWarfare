@@ -229,7 +229,7 @@ public final class AircraftArmamentManager {
          var4 = AircraftArmamentRegistry.INSTANCE.getAircraft().get(ForgeRegistries.ENTITY_TYPES.getKey(vehicle.getType()));
          if (var4 != null) {
             JsonObject it = var4;
-            int $i$a$-let-AircraftArmamentManager$definition$1 = 0;
+            int $i$a$_let_AircraftArmamentManager$definition$1 = 0;
             var4 = INSTANCE.fixedWing(vehicle) ? AircraftTargetingPods.INSTANCE.withUniversalStores(it, AircraftArmamentRegistry.INSTANCE.getStores()) : it;
          } else {
             var4 = null;
@@ -354,7 +354,7 @@ public final class AircraftArmamentManager {
                   var10000 = store.get("Category");
                   if (var10000 != null) {
                      JsonElement var12 = var10000;
-                     int $i$a$-takeIf-AircraftArmamentManager$selectJettisonMounts$category$1 = 0;
+                     int $i$a$_takeIf_AircraftArmamentManager$selectJettisonMounts$category$1 = 0;
                      var10000 = var12.isJsonPrimitive() && var12.getAsJsonPrimitive().isString() ? var12 : null;
                      if (var10000 != null) {
                         String var19 = var10000.getAsString();
@@ -409,7 +409,7 @@ public final class AircraftArmamentManager {
 
                for (Object element$iv$iv : $this$associate$iv) {
                   Entry it = (Entry)element$iv$iv;
-                  int $i$a$-associate-AircraftArmamentManager$jettisonStores$selMap$1 = 0;
+                  int $i$a$_associate_AircraftArmamentManager$jettisonStores$selMap$1 = 0;
                   Pair var29 = TuplesKt.to(it.getKey(), ((JsonElement)it.getValue()).getAsString());
                   destination$iv$iv.put(var29.getFirst(), var29.getSecond());
                }
@@ -515,7 +515,7 @@ public final class AircraftArmamentManager {
             AircraftWeaponGroups.Group var36;
             if (var35 != null) {
                AircraftWeaponGroups.Group cursor = var35;
-               int $i$a$-takeIf-AircraftArmamentManager$activeLaunchPosition$group$1 = 0;
+               int $i$a$_takeIf_AircraftArmamentManager$activeLaunchPosition$group$1 = 0;
                var36 = Intrinsics.areEqual(cursor.getRepresentative(), gunName) ? cursor : null;
             } else {
                var36 = null;
@@ -553,7 +553,7 @@ public final class AircraftArmamentManager {
                if (usedRaw.hasNext()) {
                   Object element$iv = usedRaw.next();
                   JsonObject it = (JsonObject)element$iv;
-                  int $i$a$-firstOrNull-AircraftArmamentManager$activeLaunchPosition$mountObj$1 = 0;
+                  int $i$a$_firstOrNull_AircraftArmamentManager$activeLaunchPosition$mountObj$1 = 0;
                   if (!Intrinsics.areEqual(it.get("Id").getAsString(), activeMountId)) {
                      continue;
                   }
@@ -628,7 +628,7 @@ public final class AircraftArmamentManager {
                      );
                      Vector4d world = vehicle.transformPosition(vehicle.getVehicleTransform(partialTick), local.x, local.y, local.z);
                      Vec3 var19 = new Vec3(world.x, world.y, world.z);
-                     int $i$a$-takeIf-AircraftArmamentManager$activeLaunchPosition$1 = 0;
+                     int $i$a$_takeIf_AircraftArmamentManager$activeLaunchPosition$1 = 0;
                      double var22 = var19.x;
                      if (!Double.isInfinite(var22) && !Double.isNaN(var22)) {
                         var22 = var19.y;
@@ -694,7 +694,7 @@ public final class AircraftArmamentManager {
             AircraftArmamentManager.SelectionMemo var14 = selectionMemo.get(vehicle);
             if (var14 != null) {
                AircraftArmamentManager.SelectionMemo memo = var14;
-               int $i$a$-let-AircraftArmamentManager$selection$1 = 0;
+               int $i$a$_let_AircraftArmamentManager$selection$1 = 0;
                if (memo.getTag() == nbt
                   && memo.getHash() == hash
                   && memo.getCatalogue() == AircraftArmamentRegistry.INSTANCE.getRevision()
@@ -705,7 +705,7 @@ public final class AircraftArmamentManager {
 
             Intrinsics.checkNotNull(nbt);
             JsonObject var6 = this.computeSelection(nbt, definition);
-            int $i$a$-also-AircraftArmamentManager$selection$2 = 0;
+            int $i$a$_also_AircraftArmamentManager$selection$2 = 0;
             selectionMemo.put(vehicle, new AircraftArmamentManager.SelectionMemo(nbt, hash, AircraftArmamentRegistry.INSTANCE.getRevision(), definition, var6));
             return var6;
          }
@@ -728,18 +728,18 @@ public final class AircraftArmamentManager {
       Map var24;
       label48: {
          if (definition != null) {
-            int $i$a$-let-AircraftArmamentManager$computeSelection$available$1 = 0;
+            int $i$a$_let_AircraftArmamentManager$computeSelection$available$1 = 0;
             List var10000 = this.mounts(definition);
             if (var10000 != null) {
                Iterable $this$associateBy$iv = var10000;
-               $i$a$-let-AircraftArmamentManager$computeSelection$available$1 = 0;
+               $i$a$_let_AircraftArmamentManager$computeSelection$available$1 = 0;
                int capacity$iv = RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault($this$associateBy$iv, 10)), 16);
                Map destination$iv$iv = new LinkedHashMap(capacity$iv);
                int $i$f$associateByTo = 0;
 
                for (Object element$iv$iv : $this$associateBy$iv) {
                   JsonObject it = (JsonObject)element$iv$iv;
-                  int $i$a$-associateBy-AircraftArmamentManager$computeSelection$available$2 = 0;
+                  int $i$a$_associateBy_AircraftArmamentManager$computeSelection$available$2 = 0;
                   destination$iv$iv.put(it.get("Id").getAsString(), element$iv$iv);
                }
 
@@ -795,7 +795,7 @@ public final class AircraftArmamentManager {
             JsonObject store = var6;
             JsonElement var7 = store.get("Category");
             String it = var7 != null ? var7.getAsString() : null;
-            int $i$a$-let-AircraftArmamentManager$guidedStoreWeapon$1 = 0;
+            int $i$a$_let_AircraftArmamentManager$guidedStoreWeapon$1 = 0;
             return Intrinsics.areEqual(it, "LASER_GUIDED")
                || Intrinsics.areEqual(it, "COMMAND_GUIDED")
                || store.has("Guidance")
@@ -818,7 +818,7 @@ public final class AircraftArmamentManager {
             JsonElement var7 = var6.get("CrewShared");
             if (var7 != null) {
                JsonElement var3 = var7;
-               int $i$a$-takeIf-AircraftArmamentManager$crewSharedStoreWeapon$1 = 0;
+               int $i$a$_takeIf_AircraftArmamentManager$crewSharedStoreWeapon$1 = 0;
                JsonElement var8 = var3.isJsonPrimitive() ? var3 : null;
                if (var8 != null) {
                   return var8.getAsBoolean();
@@ -894,7 +894,7 @@ public final class AircraftArmamentManager {
          List var31;
          if (var10000 != null) {
             JsonObject p0 = var10000;
-            int $i$a$-let-AircraftArmamentManager$antiRadiationReceiverAvailable$receivers$1 = 0;
+            int $i$a$_let_AircraftArmamentManager$antiRadiationReceiverAvailable$receivers$1 = 0;
             var31 = this.mounts(p0);
          } else {
             var31 = null;
@@ -911,9 +911,9 @@ public final class AircraftArmamentManager {
          int $i$f$forEach = 0;
 
          for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-            int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+            int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
             JsonObject mount = (JsonObject)element$iv$iv$iv;
-            int $i$a$-mapNotNull-AircraftArmamentManager$antiRadiationReceiverAvailable$receivers$2 = 0;
+            int $i$a$_mapNotNull_AircraftArmamentManager$antiRadiationReceiverAvailable$receivers$2 = 0;
             String key = mount.get("Id").getAsString();
             AircraftArmamentManager var32 = INSTANCE;
             Intrinsics.checkNotNull(key);
@@ -925,7 +925,7 @@ public final class AircraftArmamentManager {
                JsonElement var34 = store.get("Category");
                if (Intrinsics.areEqual(var34 != null ? var34.getAsString() : null, "ELECTRONIC_SUPPORT")
                   && INSTANCE.mountRemaining$superbwarfare(vehicle, key) > 0) {
-                  int $i$a$-takeIf-AircraftArmamentManager$antiRadiationReceiverAvailable$receivers$2$1 = 0;
+                  int $i$a$_takeIf_AircraftArmamentManager$antiRadiationReceiverAvailable$receivers$2$1 = 0;
                   var $this$any$iv = AircraftArmamentRegistry.INSTANCE.mountPositions(mount);
                   int $i$f$any = 0;
                   boolean var36;
@@ -935,7 +935,7 @@ public final class AircraftArmamentManager {
                      label91: {
                         for (Object element$iv : $this$any$iv) {
                            Vec3 point = (Vec3)element$iv;
-                           int $i$a$-any-AircraftArmamentManager$antiRadiationReceiverAvailable$receivers$2$1$1 = 0;
+                           int $i$a$_any_AircraftArmamentManager$antiRadiationReceiverAvailable$receivers$2$1$1 = 0;
                            if (!AircraftWreckBreakup.detachedAt(vehicle, point)) {
                               var36 = true;
                               break label91;
@@ -954,7 +954,7 @@ public final class AircraftArmamentManager {
 
             if (var10000 != null) {
                Object it$iv$iv = var10000;
-               int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+               int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                destination$iv$iv.add(it$iv$iv);
             }
          }
@@ -978,7 +978,7 @@ public final class AircraftArmamentManager {
             if (var8.hasNext()) {
                Object element$iv = var8.next();
                JsonObject it = (JsonObject)element$iv;
-               int $i$a$-firstOrNull-AircraftArmamentManager$rackCount$hardpoint$1 = 0;
+               int $i$a$_firstOrNull_AircraftArmamentManager$rackCount$hardpoint$1 = 0;
                if (!Intrinsics.areEqual(it.get("Id").getAsString(), mount)) {
                   continue;
                }
@@ -1036,11 +1036,11 @@ public final class AircraftArmamentManager {
       JsonObject var10000 = definition(vehicle);
       if (var10000 != null) {
          JsonObject p0 = var10000;
-         int $i$a$-let-AircraftArmamentManager$mountCapacity$pair$1 = 0;
+         int $i$a$_let_AircraftArmamentManager$mountCapacity$pair$1 = 0;
          List var13 = this.mounts(p0);
          if (var13 != null) {
             Iterable $this$firstOrNull$iv = var13;
-            $i$a$-let-AircraftArmamentManager$mountCapacity$pair$1 = 0;
+            $i$a$_let_AircraftArmamentManager$mountCapacity$pair$1 = 0;
             Iterator var7 = $this$firstOrNull$iv.iterator();
 
             while (true) {
@@ -1051,7 +1051,7 @@ public final class AircraftArmamentManager {
 
                Object element$iv = var7.next();
                JsonObject it = (JsonObject)element$iv;
-               int $i$a$-firstOrNull-AircraftArmamentManager$mountCapacity$pair$2 = 0;
+               int $i$a$_firstOrNull_AircraftArmamentManager$mountCapacity$pair$2 = 0;
                if (Intrinsics.areEqual(it.get("Id").getAsString(), mount)) {
                   var10000 = (JsonObject)element$iv;
                   break;
@@ -1117,11 +1117,11 @@ public final class AircraftArmamentManager {
          JsonObject var10000 = definition(vehicle);
          if (var10000 != null) {
             JsonObject p0 = var10000;
-            int $i$a$-let-AircraftArmamentManager$mountLost$pair$1 = 0;
+            int $i$a$_let_AircraftArmamentManager$mountLost$pair$1 = 0;
             List var18 = this.mounts(p0);
             if (var18 != null) {
                Iterable $this$firstOrNull$iv = var18;
-               $i$a$-let-AircraftArmamentManager$mountLost$pair$1 = 0;
+               $i$a$_let_AircraftArmamentManager$mountLost$pair$1 = 0;
                Iterator var9 = $this$firstOrNull$iv.iterator();
 
                while (true) {
@@ -1132,7 +1132,7 @@ public final class AircraftArmamentManager {
 
                   Object element$iv = var9.next();
                   JsonObject it = (JsonObject)element$iv;
-                  int $i$a$-firstOrNull-AircraftArmamentManager$mountLost$pair$2 = 0;
+                  int $i$a$_firstOrNull_AircraftArmamentManager$mountLost$pair$2 = 0;
                   if (Intrinsics.areEqual(it.get("Id").getAsString(), mount)) {
                      var10000 = (JsonObject)element$iv;
                      break;
@@ -1158,7 +1158,7 @@ public final class AircraftArmamentManager {
 
                         p0 = (JsonObject)var6.next();
                         Vec3 it = (Vec3)p0;
-                        int $i$a$-all-AircraftArmamentManager$mountLost$1 = 0;
+                        int $i$a$_all_AircraftArmamentManager$mountLost$1 = 0;
                         if (!AircraftDamageSections.onBrokenSection(vehicle, it)) {
                            var21 = false;
                            break;
@@ -1212,7 +1212,7 @@ public final class AircraftArmamentManager {
 
                   Object element$iv = var6.next();
                   Vec3 it = (Vec3)element$iv;
-                  int $i$a$-all-AircraftArmamentManager$channelLost$1 = 0;
+                  int $i$a$_all_AircraftArmamentManager$channelLost$1 = 0;
                   if (!AircraftDamageSections.onBrokenSection(vehicle, it)) {
                      var13 = false;
                      break;
@@ -1273,9 +1273,9 @@ public final class AircraftArmamentManager {
 
          for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
             label29: {
-               int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+               int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                JsonObject pair = (JsonObject)element$iv$iv$iv;
-               int $i$a$-mapNotNull-AircraftArmamentManager$fittedRacks$1 = 0;
+               int $i$a$_mapNotNull_AircraftArmamentManager$fittedRacks$1 = 0;
                String key = pair.get("Id").getAsString();
                JsonElement var26 = chosen.get(key);
                if (var26 != null) {
@@ -1304,7 +1304,7 @@ public final class AircraftArmamentManager {
 
             if (var28 != null) {
                Object it$iv$iv = var28;
-               int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+               int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                destination$iv$iv.add(it$iv$iv);
             }
          }
@@ -1324,7 +1324,7 @@ public final class AircraftArmamentManager {
 
       for (Object element$iv$iv : $this$associateBy$iv) {
          JsonObject element$iv$ivx = (JsonObject)element$iv$iv;
-         int $i$a$-associateBy-AircraftArmamentManager$plannedRacks$available$1 = 0;
+         int $i$a$_associateBy_AircraftArmamentManager$plannedRacks$available$1 = 0;
          destination$iv$iv.put(element$iv$ivx.get("Id").getAsString(), element$iv$iv);
       }
 
@@ -1344,7 +1344,7 @@ public final class AircraftArmamentManager {
          Map var28 = result$iv;
          String var27 = (String)element$iv$iv;
          Map var17 = var28;
-         int $i$a$-associateWith-AircraftArmamentManager$plannedRacks$1 = 0;
+         int $i$a$_associateWith_AircraftArmamentManager$plannedRacks$1 = 0;
          String id = chosen.getString(var27);
          JsonObject store = (JsonObject)MapsKt.getValue(AircraftArmamentRegistry.INSTANCE.getStores(), new ResourceLocation(id));
          Intrinsics.checkNotNull(id);
@@ -1387,11 +1387,11 @@ public final class AircraftArmamentManager {
       ResourceLocation key = ResourceLocation.tryParse(id);
       if (key != null) {
          IForgeRegistry $this$filterTo$iv$iv = ForgeRegistries.ITEMS;
-         int $i$a$-takeIf-AircraftArmamentManager$ammoName$item$1 = 0;
+         int $i$a$_takeIf_AircraftArmamentManager$ammoName$item$1 = 0;
          ResourceLocation $this$filter$iv = $this$filterTo$iv$iv.containsKey(key) ? key : null;
          if ($this$filter$iv != null) {
             IForgeRegistry destination$iv$iv = ForgeRegistries.ITEMS;
-            int $i$a$-let-AircraftArmamentManager$ammoName$item$2 = 0;
+            int $i$a$_let_AircraftArmamentManager$ammoName$item$2 = 0;
             Item $i$f$filter = (Item)destination$iv$iv.getValue($this$filter$iv);
             if ($i$f$filter != null) {
                String var13 = $i$f$filter.getDescriptionId();
@@ -1405,11 +1405,11 @@ public final class AircraftArmamentManager {
                   Iterable $this$filter$ivx = StringsKt.split$default(var20, var14, false, 0, 6, null);
                   int $i$f$filterx = 0;
                   var destination$iv$ivx = new ArrayList();
-                  $i$a$-takeIf-AircraftArmamentManager$ammoName$item$1 = 0;
+                  $i$a$_takeIf_AircraftArmamentManager$ammoName$item$1 = 0;
 
                   for (Object element$iv$iv : $this$filter$ivx) {
                      String it = (String)element$iv$iv;
-                     int $i$a$-filter-AircraftArmamentManager$ammoName$1 = 0;
+                     int $i$a$_filter_AircraftArmamentManager$ammoName$1 = 0;
                      if (it.length() > 0) {
                         destination$iv$ivx.add(element$iv$iv);
                      }
@@ -1442,14 +1442,14 @@ public final class AircraftArmamentManager {
                ResourceLocation var9 = ResourceLocation.tryParse(id);
                if (var9 != null) {
                   IForgeRegistry var12 = ForgeRegistries.ITEMS;
-                  int $i$a$-takeIf-AircraftArmamentManager$settle$item$1 = 0;
+                  int $i$a$_takeIf_AircraftArmamentManager$settle$item$1 = 0;
                   ResourceLocation var10 = var12.containsKey(var9) ? var9 : null;
                   if (var10 != null) {
                      IForgeRegistry it = ForgeRegistries.ITEMS;
-                     int $i$a$-let-AircraftArmamentManager$settle$item$2 = 0;
+                     int $i$a$_let_AircraftArmamentManager$settle$item$2 = 0;
                      Item var11 = (Item)it.getValue(var10);
                      if (var11 != null) {
-                        $i$a$-takeIf-AircraftArmamentManager$settle$item$1 = 0;
+                        $i$a$_takeIf_AircraftArmamentManager$settle$item$1 = 0;
                         var10000 = !Intrinsics.areEqual(var11, Items.AIR) ? var11 : null;
                         break label47;
                      }
@@ -1462,7 +1462,7 @@ public final class AircraftArmamentManager {
             Item item = var10000;
             if (item == null) {
                if (delta >= 0) {
-                  int $i$a$-require-AircraftArmamentManager$settle$1 = 0;
+                  int $i$a$_require_AircraftArmamentManager$settle$1 = 0;
                   String var19 = "Unknown store ammunition: " + id;
                   throw new IllegalArgumentException(var19.toString());
                }
@@ -1484,7 +1484,7 @@ public final class AircraftArmamentManager {
       Intrinsics.checkNotNullParameter(pair, "pair");
       JsonElement var14;
       if (storeId != null) {
-         int $i$a$-let-AircraftArmamentManager$nativeWeapons$mapped$1 = 0;
+         int $i$a$_let_AircraftArmamentManager$nativeWeapons$mapped$1 = 0;
          JsonObject var10000 = pair.getAsJsonObject("NativeWeaponIds");
          var14 = var10000 != null ? var10000.get(storeId) : null;
       } else {
@@ -1503,7 +1503,7 @@ public final class AircraftArmamentManager {
 
          for (Object item$iv$iv : $this$map$iv) {
             JsonElement it = (JsonElement)item$iv$iv;
-            int $i$a$-map-AircraftArmamentManager$nativeWeapons$1 = 0;
+            int $i$a$_map_AircraftArmamentManager$nativeWeapons$1 = 0;
             destination$iv$iv.add(it.getAsString());
          }
 
@@ -1579,9 +1579,9 @@ public final class AircraftArmamentManager {
 
             for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
                label82: {
-                  int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+                  int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                   JsonObject mount = (JsonObject)element$iv$iv$iv;
-                  int $i$a$-mapNotNull-AircraftArmamentManager$fittedGroups$fitted$1 = 0;
+                  int $i$a$_mapNotNull_AircraftArmamentManager$fittedGroups$fitted$1 = 0;
                   String key = mount.get("Id").getAsString();
                   JsonElement var37 = chosen.get(key);
                   if (var37 != null) {
@@ -1626,7 +1626,7 @@ public final class AircraftArmamentManager {
 
                if (var39 != null) {
                   Object it$iv$iv = var39;
-                  int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+                  int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                   destination$iv$iv.add(it$iv$iv);
                }
             }
@@ -1658,7 +1658,7 @@ public final class AircraftArmamentManager {
 
          Object element$iv = var5.next();
          AircraftWeaponGroups.Group it = (AircraftWeaponGroups.Group)element$iv;
-         int $i$a$-firstOrNull-AircraftArmamentManager$groupFor$1 = 0;
+         int $i$a$_firstOrNull_AircraftArmamentManager$groupFor$1 = 0;
          if (Intrinsics.areEqual(weapon, it.getRepresentative()) || it.getMembers().contains(weapon)) {
             var10000 = element$iv;
             break;
@@ -1682,7 +1682,7 @@ public final class AircraftArmamentManager {
          if (var4.hasNext()) {
             Object element$iv = var4.next();
             AircraftWeaponGroups.Group it = (AircraftWeaponGroups.Group)element$iv;
-            int $i$a$-firstOrNull-AircraftArmamentManager$groupMembers$1 = 0;
+            int $i$a$_firstOrNull_AircraftArmamentManager$groupMembers$1 = 0;
             if (!Intrinsics.areEqual(it.getRepresentative(), representative)) {
                continue;
             }
@@ -1709,7 +1709,7 @@ public final class AircraftArmamentManager {
 
       for (Object element$iv$iv : $this$map$iv) {
          AircraftWeaponGroups.Group it = (AircraftWeaponGroups.Group)element$iv$iv;
-         int $i$a$-filter-AircraftArmamentManager$gunPodAliases$1 = 0;
+         int $i$a$_filter_AircraftArmamentManager$gunPodAliases$1 = 0;
          if (Intrinsics.areEqual(it.getCategory(), "GUN_POD") && (seat == 0 || !it.getMembers().isEmpty() && native.containsAll(it.getMembers()))) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -1722,7 +1722,7 @@ public final class AircraftArmamentManager {
 
       for (Object item$iv$iv : $this$map$iv) {
          AircraftWeaponGroups.Group var20 = (AircraftWeaponGroups.Group)item$iv$iv;
-         int $i$a$-map-AircraftArmamentManager$gunPodAliases$2 = 0;
+         int $i$a$_map_AircraftArmamentManager$gunPodAliases$2 = 0;
          destination$iv$iv.add(var20.getRepresentative());
       }
 
@@ -1752,10 +1752,10 @@ public final class AircraftArmamentManager {
          if (!equippedOnly) {
             AircraftArmamentManager.PodChannelMemo $this$flatMap$iv = podChannelMemo.get(def);
             if ($this$flatMap$iv != null) {
-               int $i$a$-takeIf-AircraftArmamentManager$gunPodChannels$1 = 0;
+               int $i$a$_takeIf_AircraftArmamentManager$gunPodChannels$1 = 0;
                AircraftArmamentManager.PodChannelMemo it = $this$flatMap$iv.getStores() == source ? $this$flatMap$iv : null;
                if (it != null) {
-                  $i$a$-takeIf-AircraftArmamentManager$gunPodChannels$1 = 0;
+                  $i$a$_takeIf_AircraftArmamentManager$gunPodChannels$1 = 0;
                   return it.getChannels();
                }
             }
@@ -1768,7 +1768,7 @@ public final class AircraftArmamentManager {
 
          for (Object element$iv$iv : $this$flatMap$iv) {
             JsonObject mount = (JsonObject)element$iv$iv;
-            int $i$a$-flatMap-AircraftArmamentManager$gunPodChannels$3 = 0;
+            int $i$a$_flatMap_AircraftArmamentManager$gunPodChannels$3 = 0;
             List var54;
             if (equippedOnly) {
                label90: {
@@ -1796,7 +1796,7 @@ public final class AircraftArmamentManager {
 
                   for (Object item$iv$iv : $this$map$iv) {
                      JsonElement store = (JsonElement)item$iv$iv;
-                     int $i$a$-map-AircraftArmamentManager$gunPodChannels$3$ids$1 = 0;
+                     int $i$a$_map_AircraftArmamentManager$gunPodChannels$3$ids$1 = 0;
                      destination$iv$ivx.add(store.getAsString());
                   }
 
@@ -1813,7 +1813,7 @@ public final class AircraftArmamentManager {
             for (Object element$iv$ivx : $this$filter$iv) {
                label109: {
                   String id = (String)element$iv$ivx;
-                  int $i$a$-filter-AircraftArmamentManager$gunPodChannels$3$1 = 0;
+                  int $i$a$_filter_AircraftArmamentManager$gunPodChannels$3$1 = 0;
                   JsonObject store = vehicle.level().isClientSide
                      ? (clientStores != null ? clientStores.getAsJsonObject(id) : null)
                      : AircraftArmamentRegistry.INSTANCE.getStores().get(ResourceLocation.tryParse(id));
@@ -1840,7 +1840,7 @@ public final class AircraftArmamentManager {
 
             for (Object element$iv$ivx : $this$filter$iv) {
                String it = (String)element$iv$ivx;
-               int $i$a$-flatMap-AircraftArmamentManager$gunPodChannels$3$2 = 0;
+               int $i$a$_flatMap_AircraftArmamentManager$gunPodChannels$3$2 = 0;
                Iterable list$iv$iv = INSTANCE.nativeWeapons$superbwarfare(mount, it);
                CollectionsKt.addAll(destination$iv$ivx, list$iv$iv);
             }
@@ -1850,7 +1850,7 @@ public final class AircraftArmamentManager {
          }
 
          List var31 = CollectionsKt.distinct((Iterable & List)destination$iv$iv);
-         int $i$a$-also-AircraftArmamentManager$gunPodChannels$4 = 0;
+         int $i$a$_also_AircraftArmamentManager$gunPodChannels$4 = 0;
          if (!equippedOnly) {
             podChannelMemo.put(def, new AircraftArmamentManager.PodChannelMemo(source, var31));
          }
@@ -1876,7 +1876,7 @@ public final class AircraftArmamentManager {
          for (Object element$iv$iv : $this$flatMap$iv) {
             label48: {
                JsonObject mount = (JsonObject)element$iv$iv;
-               int $i$a$-flatMap-AircraftArmamentManager$rocketPodChannels$1 = 0;
+               int $i$a$_flatMap_AircraftArmamentManager$rocketPodChannels$1 = 0;
                JsonElement var16 = chosen.get(mount.get("Id").getAsString());
                if (var16 != null) {
                   String var17 = var16.getAsString();
@@ -1962,7 +1962,7 @@ public final class AircraftArmamentManager {
          if (ammo.hasNext()) {
             Object element$iv = ammo.next();
             AircraftWeaponGroups.Group it = (AircraftWeaponGroups.Group)element$iv;
-            int $i$a$-firstOrNull-AircraftArmamentManager$weaponPresentation$group$1 = 0;
+            int $i$a$_firstOrNull_AircraftArmamentManager$weaponPresentation$group$1 = 0;
             if (!Intrinsics.areEqual(it.getRepresentative(), weaponId)) {
                continue;
             }
@@ -2066,7 +2066,7 @@ public final class AircraftArmamentManager {
 
                      for (Object element$iv$iv : $this$filterNot$iv) {
                         String it = (String)element$iv$iv;
-                        int $i$a$-filterNot-AircraftArmamentManager$weaponPresentation$ammo$1 = 0;
+                        int $i$a$_filterNot_AircraftArmamentManager$weaponPresentation$ammo$1 = 0;
                         if (!INSTANCE.channelLost(vehicle, it)) {
                            destination$iv$iv.add(element$iv$iv);
                         }
@@ -2077,7 +2077,7 @@ public final class AircraftArmamentManager {
 
                      for (Object var35 : $this$filterNot$iv) {
                         String var39 = (String)var35;
-                        int $i$a$-sumOfInt-AircraftArmamentManager$weaponPresentation$ammo$2 = 0;
+                        int $i$a$_sumOfInt_AircraftArmamentManager$weaponPresentation$ammo$2 = 0;
                         GunData var56 = vehicle.getGunDataMap().get(var39);
                         int var17 = var56 != null && var56.ammo != null ? var56.ammo.get() : 0;
                         $i$f$filterNot += var17;
@@ -2090,7 +2090,7 @@ public final class AircraftArmamentManager {
 
                      for (Object var36 : var24) {
                         String var40 = (String)var36;
-                        int $i$a$-sumOfInt-AircraftArmamentManager$weaponPresentation$ammo$3 = 0;
+                        int $i$a$_sumOfInt_AircraftArmamentManager$weaponPresentation$ammo$3 = 0;
                         int var49 = INSTANCE.mountRemaining$superbwarfare(vehicle, var40);
                         var28 += var49;
                      }
@@ -2106,7 +2106,7 @@ public final class AircraftArmamentManager {
 
                      for (Object var41 : var29) {
                         String var45 = (String)var41;
-                        int $i$a$-sumOfInt-AircraftArmamentManager$weaponPresentation$capacity$1 = 0;
+                        int $i$a$_sumOfInt_AircraftArmamentManager$weaponPresentation$capacity$1 = 0;
                         GunData var60 = vehicle.getGunDataMap().get(var45);
                         int var50 = var60 != null ? var60.get(GunProp.MAGAZINE).intValue() : 0;
                         var33 += var50;
@@ -2119,7 +2119,7 @@ public final class AircraftArmamentManager {
 
                      for (Object var42 : var30) {
                         String var46 = (String)var42;
-                        int $i$a$-sumOfInt-AircraftArmamentManager$weaponPresentation$capacity$2 = 0;
+                        int $i$a$_sumOfInt_AircraftArmamentManager$weaponPresentation$capacity$2 = 0;
                         int var51 = INSTANCE.mountCapacity$superbwarfare(vehicle, var46);
                         var34 += var51;
                      }
@@ -2155,7 +2155,7 @@ public final class AircraftArmamentManager {
          if (var5.hasNext()) {
             Object element$iv = var5.next();
             AircraftWeaponGroups.Group it = (AircraftWeaponGroups.Group)element$iv;
-            int $i$a$-firstOrNull-AircraftArmamentManager$storeForWeapon$group$1 = 0;
+            int $i$a$_firstOrNull_AircraftArmamentManager$storeForWeapon$group$1 = 0;
             if (!Intrinsics.areEqual(it.getRepresentative(), weaponId)) {
                continue;
             }
@@ -2202,7 +2202,7 @@ public final class AircraftArmamentManager {
 
             for (Object item$iv$iv : $this$map$iv) {
                JsonElement it = (JsonElement)item$iv$iv;
-               int $i$a$-map-AircraftArmamentManager$selectGuns$builtIn$1 = 0;
+               int $i$a$_map_AircraftArmamentManager$selectGuns$builtIn$1 = 0;
                destination$iv$iv.add(it.getAsString());
             }
 
@@ -2225,7 +2225,7 @@ public final class AircraftArmamentManager {
 
                      Object item$iv = var19.next();
                      String it = (String)item$iv;
-                     int $i$a$-indexOfFirst-AircraftArmamentManager$selectGuns$index$1 = 0;
+                     int $i$a$_indexOfFirst_AircraftArmamentManager$selectGuns$index$1 = 0;
                      if (builtIn.contains(it) && vehicle.getGunData(it) != null) {
                         var24 = index$iv;
                         break;
@@ -2276,7 +2276,7 @@ public final class AircraftArmamentManager {
             AircraftWeaponGroups.Group var23;
             if (var22 != null) {
                AircraftWeaponGroups.Group cursors = var22;
-               int $i$a$-takeIf-AircraftArmamentManager$tryFireStore$group$1 = 0;
+               int $i$a$_takeIf_AircraftArmamentManager$tryFireStore$group$1 = 0;
                var23 = Intrinsics.areEqual(cursors.getRepresentative(), weaponId) ? cursors : null;
             } else {
                var23 = null;
@@ -2304,7 +2304,7 @@ public final class AircraftArmamentManager {
                   AircraftArmamentManager var25 = INSTANCE;
                   JsonObject var12 = new JsonObject();
                   AircraftArmamentManager var15 = var25;
-                  int $i$a$-apply-AircraftArmamentManager$tryFireStore$1 = 0;
+                  int $i$a$_apply_AircraftArmamentManager$tryFireStore$1 = 0;
                   var12.addProperty("Pair", mount);
                   Unit var18 = Unit.INSTANCE;
                   var15.fire(player, vehicle, var12);
@@ -2346,7 +2346,7 @@ public final class AircraftArmamentManager {
 
                Object element$iv = var5.next();
                JsonElement it = (JsonElement)element$iv;
-               int $i$a$-any-AircraftArmamentManager$allowed$1 = 0;
+               int $i$a$_any_AircraftArmamentManager$allowed$1 = 0;
                if (Intrinsics.areEqual(it.getAsString(), id)) {
                   var9 = true;
                   break;
@@ -2390,7 +2390,7 @@ public final class AircraftArmamentManager {
 
                   Object element$iv = var42.next();
                   String it = (String)element$iv;
-                  int $i$a$-any-AircraftArmamentManager$allowsWeapon$1 = 0;
+                  int $i$a$_any_AircraftArmamentManager$allowsWeapon$1 = 0;
                   if (AircraftStoreWeapons.INSTANCE.available(vehicle, it)) {
                      var94 = true;
                      break;
@@ -2425,7 +2425,7 @@ public final class AircraftArmamentManager {
 
                      Object element$ivx = element$iv.next();
                      JsonElement it = (JsonElement)element$ivx;
-                     int $i$a$-none-AircraftArmamentManager$allowsWeapon$2 = 0;
+                     int $i$a$_none_AircraftArmamentManager$allowsWeapon$2 = 0;
                      if (Intrinsics.areEqual(it.getAsString(), weaponName)) {
                         var69 = false;
                         break;
@@ -2451,7 +2451,7 @@ public final class AircraftArmamentManager {
                   for (Object element$iv : $this$any$iv) {
                      label251: {
                         JsonObject pair = (JsonObject)element$iv;
-                        int $i$a$-any-AircraftArmamentManager$allowsWeapon$3 = 0;
+                        int $i$a$_any_AircraftArmamentManager$allowsWeapon$3 = 0;
                         AircraftArmamentManager var71 = INSTANCE;
                         JsonElement var10002 = chosen.get(pair.get("Id").getAsString());
                         if (var71.nativeWeapons$superbwarfare(pair, var10002 != null ? var10002.getAsString() : null).contains(weaponName)) {
@@ -2471,7 +2471,7 @@ public final class AircraftArmamentManager {
 
                                  Object element$ivx = var12.next();
                                  Vec3 it = (Vec3)element$ivx;
-                                 int $i$a$-none-AircraftArmamentManager$allowsWeapon$3$1 = 0;
+                                 int $i$a$_none_AircraftArmamentManager$allowsWeapon$3$1 = 0;
                                  if (AircraftWreckBreakup.detachedAt(vehicle, it)) {
                                     var72 = false;
                                     break;
@@ -2487,7 +2487,7 @@ public final class AircraftArmamentManager {
                                     if (var74 != null) {
                                        String id;
                                        id = var74;
-                                       int $i$a$-let-AircraftArmamentManager$allowsWeapon$3$2 = 0;
+                                       int $i$a$_let_AircraftArmamentManager$allowsWeapon$3$2 = 0;
                                        label233:
                                        if (vehicle.level().isClientSide) {
                                           UUID var76 = vehicle.getUUID();
@@ -2527,7 +2527,7 @@ public final class AircraftArmamentManager {
 
                                                    Object element$ivx = var20.next();
                                                    JsonElement it = (JsonElement)element$ivx;
-                                                   int $i$a$-any-AircraftArmamentManager$allowsWeapon$3$2$compatible$1 = 0;
+                                                   int $i$a$_any_AircraftArmamentManager$allowsWeapon$3$2$compatible$1 = 0;
                                                    if (Intrinsics.areEqual(it.getAsString(), id)) {
                                                       var79 = true;
                                                       break;
@@ -2561,17 +2561,17 @@ public final class AircraftArmamentManager {
                                        label209: {
                                           gunProfile = var82;
                                           if (gunProfile != null) {
-                                             int $i$a$-let-AircraftArmamentManager$allowsWeapon$3$2$expectedProjectiles$1 = 0;
+                                             int $i$a$_let_AircraftArmamentManager$allowsWeapon$3$2$expectedProjectiles$1 = 0;
                                              DefaultGunData var56 = CustomData.GUN_DATA.get(gunProfile);
                                              if (var56 != null) {
-                                                int $i$a$-let-AircraftArmamentManager$allowsWeapon$3$2$expectedProjectiles$2 = 0;
+                                                int $i$a$_let_AircraftArmamentManager$allowsWeapon$3$2$expectedProjectiles$2 = 0;
                                                 Set var24 = SetsKt.createSetBuilder();
                                                 Set $this$allowsWeapon_u24lambda_u2493_u24lambda_u2492_u24lambda_u2491_u24lambda_u2490 = var24;
-                                                int $i$a$-buildSet-AircraftArmamentManager$allowsWeapon$3$2$expectedProjectiles$2$1 = 0;
+                                                int $i$a$_buildSet_AircraftArmamentManager$allowsWeapon$3$2$expectedProjectiles$2$1 = 0;
                                                 ResourceLocation var83 = ProjectileFactoryKt.resolvedProfileId(var56.projectile.value);
                                                 if (var83 != null) {
                                                    ResourceLocation p0 = var83;
-                                                   int $i$a$-let-AircraftArmamentManager$allowsWeapon$3$2$expectedProjectiles$2$1$1 = 0;
+                                                   int $i$a$_let_AircraftArmamentManager$allowsWeapon$3$2$expectedProjectiles$2$1$1 = 0;
                                                    var24.add(p0);
                                                 }
 
@@ -2583,7 +2583,7 @@ public final class AircraftArmamentManager {
                                                          ResourceLocation var86 = ProjectileFactoryKt.resolvedProfileId(var85);
                                                          if (var86 != null) {
                                                             ResourceLocation p0 = var86;
-                                                            int $i$a$-let-AircraftArmamentManager$allowsWeapon$3$2$expectedProjectiles$2$1$2 = 0;
+                                                            int $i$a$_let_AircraftArmamentManager$allowsWeapon$3$2$expectedProjectiles$2$1$2 = 0;
                                                             $this$allowsWeapon_u24lambda_u2493_u24lambda_u2492_u24lambda_u2491_u24lambda_u2490.add(p0);
                                                          }
                                                       }
@@ -2597,10 +2597,10 @@ public final class AircraftArmamentManager {
                                                          if (var33 != null) {
                                                             String var34 = var33.getAsString();
                                                             if (var34 != null) {
-                                                               int $i$a$-let-AircraftArmamentManager$allowsWeapon$3$2$expectedProjectiles$2$1$3 = 0;
+                                                               int $i$a$_let_AircraftArmamentManager$allowsWeapon$3$2$expectedProjectiles$2$1$3 = 0;
                                                                ResourceLocation var66 = ResourceLocation.tryParse(var34);
                                                                if (var66 != null) {
-                                                                  $i$a$-let-AircraftArmamentManager$allowsWeapon$3$2$expectedProjectiles$2$1$3 = 0;
+                                                                  $i$a$_let_AircraftArmamentManager$allowsWeapon$3$2$expectedProjectiles$2$1$3 = 0;
                                                                   $this$allowsWeapon_u24lambda_u2493_u24lambda_u2492_u24lambda_u2491_u24lambda_u2490.add(var66);
                                                                }
                                                             }
@@ -2735,7 +2735,7 @@ public final class AircraftArmamentManager {
 
    private final JsonObject base(VehicleEntity vehicle) {
       JsonObject var2 = new JsonObject();
-      int $i$a$-also-AircraftArmamentManager$base$1 = 0;
+      int $i$a$_also_AircraftArmamentManager$base$1 = 0;
       var2.addProperty("Vehicle", vehicle.getUUID().toString());
       var2.addProperty("EntityId", vehicle.getId());
       var2.addProperty("Dimension", vehicle.level().dimension().location().toString());
@@ -2744,7 +2744,7 @@ public final class AircraftArmamentManager {
 
    private final JsonArray pointJson(Vec3 p) {
       JsonArray var2 = new JsonArray();
-      int $i$a$-also-AircraftArmamentManager$pointJson$1 = 0;
+      int $i$a$_also_AircraftArmamentManager$pointJson$1 = 0;
       var2.add(p.x);
       var2.add(p.y);
       var2.add(p.z);
@@ -2790,7 +2790,7 @@ public final class AircraftArmamentManager {
       label89: {
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");
          var1 = INSTANCE.base(vehicle);
-         int $i$a$-also-AircraftArmamentManager$snapshot$1 = 0;
+         int $i$a$_also_AircraftArmamentManager$snapshot$1 = 0;
          var1.addProperty("Revision", INSTANCE.equipment(vehicle).getLong("Revision"));
          var1.addProperty("CatalogueRevision", AircraftArmamentRegistry.INSTANCE.getRevision());
          var1.add("Selections", (JsonElement)INSTANCE.selection(vehicle).deepCopy());
@@ -2807,12 +2807,12 @@ public final class AircraftArmamentManager {
 
       JsonObject used = var56;
       String var6 = "Definition";
-      int $i$a$-also-AircraftArmamentManager$snapshot$1$1 = 0;
+      int $i$a$_also_AircraftArmamentManager$snapshot$1$1 = 0;
       if (!used.has("Pod")) {
          JsonObject var10000 = pod(vehicle);
          if (var10000 != null) {
             JsonObject it = var10000;
-            int $i$a$-let-AircraftArmamentManager$snapshot$1$1$1 = 0;
+            int $i$a$_let_AircraftArmamentManager$snapshot$1$1$1 = 0;
             used.add("Pod", (JsonElement)it);
          }
       }
@@ -2822,7 +2822,7 @@ public final class AircraftArmamentManager {
       used = new JsonObject();
       JsonObject stores = used;
       var6 = "Counts";
-      $i$a$-also-AircraftArmamentManager$snapshot$1$1 = 0;
+      $i$a$_also_AircraftArmamentManager$snapshot$1$1 = 0;
 
       for (Entry var37 : INSTANCE.selection(vehicle).entrySet()) {
          Intrinsics.checkNotNull(var37);
@@ -2838,17 +2838,17 @@ public final class AircraftArmamentManager {
       stores = new JsonObject();
       JsonObject var34 = stores;
       var6 = "Fired";
-      int $i$a$-also-AircraftArmamentManager$snapshot$1$3 = 0;
+      int $i$a$_also_AircraftArmamentManager$snapshot$1$3 = 0;
       JsonObject var51 = definition(vehicle);
       if (var51 != null) {
          JsonObject def = var51;
-         int $i$a$-let-AircraftArmamentManager$snapshot$1$3$1 = 0;
+         int $i$a$_let_AircraftArmamentManager$snapshot$1$3$1 = 0;
          Iterable $this$forEach$iv = INSTANCE.mounts(def);
          int $i$f$forEach = 0;
 
          for (Object element$iv : $this$forEach$iv) {
             JsonObject mount = (JsonObject)element$iv;
-            int $i$a$-forEach-AircraftArmamentManager$snapshot$1$3$1$1 = 0;
+            int $i$a$_forEach_AircraftArmamentManager$snapshot$1$3$1$1 = 0;
             String key = mount.get("Id").getAsString();
             if (usedx.contains(key)) {
                var34.addProperty(key, RangesKt.coerceIn(usedx.getInt(key), 0, 20000));
@@ -2862,13 +2862,13 @@ public final class AircraftArmamentManager {
       var51 = definition(vehicle);
       if (var51 != null) {
          JsonObject def = var51;
-         int $i$a$-let-AircraftArmamentManager$snapshot$1$4 = 0;
+         int $i$a$_let_AircraftArmamentManager$snapshot$1$4 = 0;
          Iterable $this$forEach$iv = INSTANCE.mounts(def);
          int $i$f$forEach = 0;
 
          for (Object element$ivx : $this$forEach$iv) {
             JsonObject pair = (JsonObject)element$ivx;
-            int $i$a$-forEach-AircraftArmamentManager$snapshot$1$4$1 = 0;
+            int $i$a$_forEach_AircraftArmamentManager$snapshot$1$4$1 = 0;
             JsonArray var53 = pair.getAsJsonArray("AllowedStores");
             if (var53 != null) {
                Iterable $this$forEach$ivx = (Iterable)var53;
@@ -2876,11 +2876,11 @@ public final class AircraftArmamentManager {
 
                for (Object element$ivxx : $this$forEach$ivx) {
                   JsonElement id = (JsonElement)element$ivxx;
-                  int $i$a$-forEach-AircraftArmamentManager$snapshot$1$4$1$1 = 0;
+                  int $i$a$_forEach_AircraftArmamentManager$snapshot$1$4$1$1 = 0;
                   var51 = AircraftArmamentRegistry.INSTANCE.getStores().get(ResourceLocation.tryParse(id.getAsString()));
                   if (var51 != null) {
                      JsonObject it = var51;
-                     int $i$a$-let-AircraftArmamentManager$snapshot$1$4$1$1$1 = 0;
+                     int $i$a$_let_AircraftArmamentManager$snapshot$1$4$1$1$1 = 0;
                      stores.add(id.getAsString(), (JsonElement)it.deepCopy());
                   }
                }
@@ -2915,7 +2915,7 @@ public final class AircraftArmamentManager {
       ServerLevel level = p instanceof ServerLevel ? (ServerLevel)p : null;
       AircraftDesignationData.Point var25;
       if (level != null) {
-         int $i$a$-let-AircraftArmamentManager$addDesignation$p$1 = 0;
+         int $i$a$_let_AircraftArmamentManager$addDesignation$p$1 = 0;
          AircraftDesignationData var10000 = AircraftDesignationData.Companion.get(level);
          UUID var10001 = vehicle.getUUID();
          Intrinsics.checkNotNullExpressionValue(var10001, "getUUID(...)");
@@ -2930,7 +2930,7 @@ public final class AircraftArmamentManager {
             Vec3 var26 = p.getPosition();
             if (var26 != null) {
                Vec3 it = var26;
-               int $i$a$-let-AircraftArmamentManager$addDesignation$1 = 0;
+               int $i$a$_let_AircraftArmamentManager$addDesignation$1 = 0;
                out.add("Point", (JsonElement)INSTANCE.pointJson(it));
                break label61;
             }
@@ -2944,17 +2944,17 @@ public final class AircraftArmamentManager {
          JsonArray var5 = new JsonArray();
          JsonArray marks = var5;
          String var19 = "Marks";
-         int $i$a$-also-AircraftArmamentManager$addDesignation$2 = 0;
+         int $i$a$_also_AircraftArmamentManager$addDesignation$2 = 0;
 
          for (AircraftDesignationData.Mark mark : p.getMarks()) {
             JsonObject var10 = new JsonObject();
-            int $i$a$-also-AircraftArmamentManager$addDesignation$2$1 = 0;
+            int $i$a$_also_AircraftArmamentManager$addDesignation$2$1 = 0;
             var10.add("P", (JsonElement)INSTANCE.pointJson(mark.getPosition()));
             UUID var27 = mark.getTarget();
             Entity var28;
             if (var27 != null) {
                UUID it = var27;
-               int $i$a$-let-AircraftArmamentManager$addDesignation$2$1$painted$1 = 0;
+               int $i$a$_let_AircraftArmamentManager$addDesignation$2$1$painted$1 = 0;
                var28 = level.getEntity(it);
             } else {
                var28 = null;
@@ -3040,20 +3040,20 @@ public final class AircraftArmamentManager {
          JsonObject var10000 = definition(lease.getVehicle());
          if (var10000 != null) {
             JsonObject p0 = var10000;
-            int $i$a$-let-AircraftArmamentManager$reply$available$1 = 0;
+            int $i$a$_let_AircraftArmamentManager$reply$available$1 = 0;
             List var71 = this.mounts(p0);
             if (var71 != null) {
                Iterable $this$associateBy$iv = var71;
                int $i$f$associateBy = 0;
-               $i$a$-let-AircraftArmamentManager$reply$available$1 = RangesKt.coerceAtLeast(
+               $i$a$_let_AircraftArmamentManager$reply$available$1 = RangesKt.coerceAtLeast(
                   MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault($this$associateBy$iv, 10)), 16
                );
-               Map destination$iv$iv = new LinkedHashMap($i$a$-let-AircraftArmamentManager$reply$available$1);
+               Map destination$iv$iv = new LinkedHashMap($i$a$_let_AircraftArmamentManager$reply$available$1);
                int $i$f$associateByTo = 0;
 
                for (Object element$iv$iv : $this$associateBy$iv) {
                   JsonObject choices = (JsonObject)element$iv$iv;
-                  int $i$a$-associateBy-AircraftArmamentManager$reply$available$2 = 0;
+                  int $i$a$_associateBy_AircraftArmamentManager$reply$available$2 = 0;
                   destination$iv$iv.put(choices.get("Id").getAsString(), element$iv$iv);
                }
 
@@ -3077,7 +3077,7 @@ public final class AircraftArmamentManager {
          CompoundTag choices = preset.contains("Selections", 10) ? preset.getCompound("Selections") : preset;
          JsonObject costs = new JsonObject();
          JsonObject var54 = costs;
-         int $i$a$-also-AircraftArmamentManager$reply$1 = 0;
+         int $i$a$_also_AircraftArmamentManager$reply$1 = 0;
 
          for (String pair : choices.getAllKeys()) {
             JsonObject mount = (JsonObject)available.get(pair);
@@ -3109,7 +3109,7 @@ public final class AircraftArmamentManager {
       JsonObject var46 = new JsonObject();
       JsonObject var50 = var46;
       String var38 = "Paid";
-      int $i$a$-also-AircraftArmamentManager$reply$2 = 0;
+      int $i$a$_also_AircraftArmamentManager$reply$2 = 0;
 
       for (String key : paid.getAllKeys()) {
          if (available.containsKey(key)) {
@@ -3124,7 +3124,7 @@ public final class AircraftArmamentManager {
          var50 = new JsonObject();
          JsonObject var53 = var50;
          var38 = "PresetCosts";
-         int $i$a$-also-AircraftArmamentManager$reply$3 = 0;
+         int $i$a$_also_AircraftArmamentManager$reply$3 = 0;
          Iterator var59 = nbt.getAllKeys().iterator();
 
          label77:
@@ -3157,12 +3157,12 @@ public final class AircraftArmamentManager {
 
             JsonObject var67 = new JsonObject();
             JsonObject j = var67;
-            int $i$a$-also-AircraftArmamentManager$reply$3$1 = 0;
+            int $i$a$_also_AircraftArmamentManager$reply$3$1 = 0;
             Map $this$forEach$iv = var22.getNet();
             int $i$f$forEach = 0;
 
             for (Entry element$iv : $this$forEach$iv.entrySet()) {
-               int $i$a$-forEach-AircraftArmamentManager$reply$3$1$1 = 0;
+               int $i$a$_forEach_AircraftArmamentManager$reply$3$1$1 = 0;
                String ammo = (String)element$iv.getKey();
                int delta = ((Number)element$iv.getValue()).intValue();
                j.addProperty(ammo, delta);
@@ -3199,7 +3199,7 @@ public final class AircraftArmamentManager {
       CompoundTag n = stored.contains("Selections", 10) ? stored.getCompound("Selections") : stored;
       JsonObject counts = new JsonObject();
       JsonObject j = counts;
-      int $i$a$-also-AircraftArmamentManager$presetRequest$choices$1 = 0;
+      int $i$a$_also_AircraftArmamentManager$presetRequest$choices$1 = 0;
 
       for (String k : n.getAllKeys()) {
          j.addProperty(k, n.getString(k));
@@ -3207,7 +3207,7 @@ public final class AircraftArmamentManager {
 
       j = new JsonObject();
       JsonObject jx = j;
-      int $i$a$-also-AircraftArmamentManager$presetRequest$counts$1 = 0;
+      int $i$a$_also_AircraftArmamentManager$presetRequest$counts$1 = 0;
       CompoundTag c = stored.getCompound("Counts");
 
       for (String k : c.getAllKeys()) {
@@ -3250,7 +3250,7 @@ public final class AircraftArmamentManager {
    private final Set<ServerPlayer> recipients(VehicleEntity vehicle) {
       Set $this$filterTo$iv = SetsKt.createSetBuilder();
       Set $this$recipients_u24lambda_u24122 = $this$filterTo$iv;
-      int $i$a$-buildSet-AircraftArmamentManager$recipients$1 = 0;
+      int $i$a$_buildSet_AircraftArmamentManager$recipients$1 = 0;
       Set var10001 = watchers.get(vehicle);
       $this$filterTo$iv.addAll(var10001 != null ? var10001 : SetsKt.emptySet());
       ImmutableList var10000 = vehicle.passengers;
@@ -3271,7 +3271,7 @@ public final class AircraftArmamentManager {
 
       for (Object element$iv : $this$filterIsInstance$iv) {
          ServerPlayer p0 = (ServerPlayer)element$iv;
-         int $i$a$-forEach-AircraftArmamentManager$recipients$1$1 = 0;
+         int $i$a$_forEach_AircraftArmamentManager$recipients$1$1 = 0;
          $this$recipients_u24lambda_u24122.add(p0);
       }
 
@@ -3285,7 +3285,7 @@ public final class AircraftArmamentManager {
 
             for (Object element$iv : $this$filterTo$ivx) {
                ServerPlayer it = (ServerPlayer)element$iv;
-               int $i$a$-filterTo-AircraftArmamentManager$recipients$1$2 = 0;
+               int $i$a$_filterTo_AircraftArmamentManager$recipients$1$2 = 0;
                FarTerrainServer var33 = FarTerrainServer.INSTANCE;
                Intrinsics.checkNotNull(it);
                if (var33.selected(it, vehicle)) {
@@ -3297,11 +3297,11 @@ public final class AircraftArmamentManager {
 
       Iterable var13 = SetsKt.build($this$filterTo$iv);
       var var14 = new LinkedHashSet();
-      $i$a$-buildSet-AircraftArmamentManager$recipients$1 = 0;
+      $i$a$_buildSet_AircraftArmamentManager$recipients$1 = 0;
 
       for (Object element$ivx : var13) {
          ServerPlayer it = (ServerPlayer)element$ivx;
-         int $i$a$-filterTo-AircraftArmamentManager$recipients$2 = 0;
+         int $i$a$_filterTo_AircraftArmamentManager$recipients$2 = 0;
          if (it.level() == vehicle.level() && it.connection.connection.isConnected()) {
             var14.add(element$ivx);
          }
@@ -3325,7 +3325,7 @@ public final class AircraftArmamentManager {
          Object value$iv = $this$getOrPut$iv.get(player);
          Object var10000;
          if (value$iv == null) {
-            int $i$a$-getOrPut-AircraftArmamentManager$publishFarIfChanged$sent$1 = 0;
+            int $i$a$_getOrPut_AircraftArmamentManager$publishFarIfChanged$sent$1 = 0;
             Object answer$iv = new LinkedHashMap();
             $this$getOrPut$iv.put(player, answer$iv);
             var10000 = answer$iv;
@@ -3426,7 +3426,7 @@ public final class AircraftArmamentManager {
 
             Object element$iv = var5.next();
             int it = ((Number)element$iv).intValue();
-            int $i$a$-any-AircraftArmamentManager$operator$1 = 0;
+            int $i$a$_any_AircraftArmamentManager$operator$1 = 0;
             if (INSTANCE.seated(player, vehicle, it)) {
                var10000 = true;
                break;
@@ -3479,7 +3479,7 @@ public final class AircraftArmamentManager {
             VehicleEntity var67 = now instanceof VehicleEntity ? (VehicleEntity)now : null;
             if ((now instanceof VehicleEntity ? (VehicleEntity)now : null) == null) {
                AircraftArmamentManager $this$handle_u24lambda_u24126 = INSTANCE;
-               int $i$a$-run-AircraftArmamentManager$handle$vehicle$1 = 0;
+               int $i$a$_run_AircraftArmamentManager$handle$vehicle$1 = 0;
                $this$handle_u24lambda_u24126.logDroppedRequest(player, request.getOperation(), "unknown vehicle " + request.getVehicle());
             } else {
                VehicleEntity vehicle = var67;
@@ -3671,7 +3671,7 @@ public final class AircraftArmamentManager {
                                  AircraftArmamentManager.PendingHold var79 = lease.getHold();
                                  if (var79 != null) {
                                     AircraftArmamentManager.PendingHold var58 = var79;
-                                    int $i$a$-takeIf-AircraftArmamentManager$handle$hold$1 = 0;
+                                    int $i$a$_takeIf_AircraftArmamentManager$handle$hold$1 = 0;
                                     JsonElement var65 = body.get("Hold");
                                     AircraftArmamentManager.PendingHold var80 = (var65 != null ? var58.getId() == var65.getAsLong() : false)
                                           && now - var58.getTick() <= 200L
@@ -3684,7 +3684,7 @@ public final class AircraftArmamentManager {
                                           String var88 = var87.getAsString();
                                           if (var88 != null) {
                                              String var61 = var88;
-                                             int $i$a$-takeIf-AircraftArmamentManager$handle$6 = 0;
+                                             int $i$a$_takeIf_AircraftArmamentManager$handle$6 = 0;
                                              boolean var21 = Intrinsics.areEqual(var61, "Primary") || Intrinsics.areEqual(var61, "Add");
                                              String var89 = var21 ? var61 : null;
                                              if ((var21 ? var61 : null) != null) {
@@ -3703,7 +3703,7 @@ public final class AircraftArmamentManager {
                               case -583128060:
                                  if (e.equals("JETTISON")) {
                                     if (!INSTANCE.pilot(player, vehicle)) {
-                                       int $i$a$-require-AircraftArmamentManager$handle$10 = 0;
+                                       int $i$a$_require_AircraftArmamentManager$handle$10 = 0;
                                        String var46 = "Only the pilot can jettison stores.";
                                        throw new IllegalArgumentException(var46.toString());
                                     }
@@ -3720,7 +3720,7 @@ public final class AircraftArmamentManager {
                                  if (e.equals("POD")) {
                                     boolean active = body.get("Active").getAsBoolean();
                                     if (active && pod(vehicle) == null) {
-                                       int $i$a$-require-AircraftArmamentManager$handle$4 = 0;
+                                       int $i$a$_require_AircraftArmamentManager$handle$4 = 0;
                                        String var51 = "No targeting pod: fit one on a pylon.";
                                        throw new IllegalArgumentException(var51.toString());
                                     }
@@ -3737,7 +3737,7 @@ public final class AircraftArmamentManager {
                               case 2158134:
                                  if (e.equals("FIRE")) {
                                     if (vehicle.usesGroundVehicleWeaponScheme()) {
-                                       int $i$a$-require-AircraftArmamentManager$handle$9 = 0;
+                                       int $i$a$_require_AircraftArmamentManager$handle$9 = 0;
                                        String var44 = "Use the selected vehicle weapon slot to fire.";
                                        throw new IllegalArgumentException(var44.toString());
                                     }
@@ -3751,7 +3751,7 @@ public final class AircraftArmamentManager {
                                     String name = INSTANCE.presetName(body);
                                     CompoundTag saved = INSTANCE.presets(player, vehicle);
                                     if (!saved.contains(name, 10)) {
-                                       int $i$a$-require-AircraftArmamentManager$handle$3 = 0;
+                                       int $i$a$_require_AircraftArmamentManager$handle$3 = 0;
                                        String var57 = "Preset not found.";
                                        throw new IllegalArgumentException(var57.toString());
                                     }
@@ -3763,7 +3763,7 @@ public final class AircraftArmamentManager {
                                     JsonObject choices = (JsonObject)var47.component1();
                                     JsonObject counts = (JsonObject)var47.component2();
                                     JsonObject var17 = new JsonObject();
-                                    int $i$a$-also-AircraftArmamentManager$handle$applyBody$1 = 0;
+                                    int $i$a$_also_AircraftArmamentManager$handle$applyBody$1 = 0;
                                     var17.addProperty("Revision", INSTANCE.equipment(vehicle).getLong("Revision"));
                                     var17.add("Selections", (JsonElement)choices);
                                     var17.add("Counts", (JsonElement)counts);
@@ -3796,7 +3796,7 @@ public final class AircraftArmamentManager {
                                        && !AircraftSightPolicy.mayEnter(
                                           seat, vehicle.sightSeatIndex(), AircraftMissileLaunchers.weaponSeats(definition(vehicle))
                                        )) {
-                                       int $i$a$-require-AircraftArmamentManager$handle$5 = 0;
+                                       int $i$a$_require_AircraftArmamentManager$handle$5 = 0;
                                        String var54 = "No targeting sight at this seat.";
                                        throw new IllegalArgumentException(var54.toString());
                                     }
@@ -3829,7 +3829,7 @@ public final class AircraftArmamentManager {
                                     }
 
                                     if (!var76) {
-                                       int $i$a$-require-AircraftArmamentManager$handle$7 = 0;
+                                       int $i$a$_require_AircraftArmamentManager$handle$7 = 0;
                                        String var40 = "Activate the targeting pod first.";
                                        throw new IllegalArgumentException(var40.toString());
                                     }
@@ -3845,7 +3845,7 @@ public final class AircraftArmamentManager {
                                     );
                                     CompoundTag savedx = INSTANCE.presets(player, vehicle);
                                     if (!savedx.contains(namex) && savedx.getAllKeys().size() >= 16) {
-                                       int $i$a$-require-AircraftArmamentManager$handle$1 = 0;
+                                       int $i$a$_require_AircraftArmamentManager$handle$1 = 0;
                                        String var59 = "Preset limit reached (16).";
                                        throw new IllegalArgumentException(var59.toString());
                                     }
@@ -3853,7 +3853,7 @@ public final class AircraftArmamentManager {
                                     CompoundTag proposed = savedx.copy();
                                     proposed.put(namex, (Tag)choices);
                                     if (proposed.toString().length() > 8192) {
-                                       int $i$a$-require-AircraftArmamentManager$handle$2 = 0;
+                                       int $i$a$_require_AircraftArmamentManager$handle$2 = 0;
                                        String var62 = "Preset storage is full; delete an unused preset.";
                                        throw new IllegalArgumentException(var62.toString());
                                     }
@@ -3902,7 +3902,7 @@ public final class AircraftArmamentManager {
                                     UUID var83 = vehicle.getUUID();
                                     Intrinsics.checkNotNullExpressionValue(var83, "getUUID(...)");
                                     if (!AircraftDesignationData.put$default(var72, var83, null, null, 4, null)) {
-                                       int $i$a$-require-AircraftArmamentManager$handle$8 = 0;
+                                       int $i$a$_require_AircraftArmamentManager$handle$8 = 0;
                                        String var37 = "Designation storage is full.";
                                        throw new IllegalArgumentException(var37.toString());
                                     }
@@ -3984,7 +3984,7 @@ public final class AircraftArmamentManager {
                }
 
                char element$iv = $this$none$ivx.charAt(var5);
-               int $i$a$-none-AircraftArmamentManager$presetName$1 = 0;
+               int $i$a$_none_AircraftArmamentManager$presetName$1 = 0;
                if (Character.isISOControl(element$iv)) {
                   var14 = false;
                   break;
@@ -4003,7 +4003,7 @@ public final class AircraftArmamentManager {
       }
 
       if (!var15) {
-         int $i$a$-require-AircraftArmamentManager$presetName$2 = 0;
+         int $i$a$_require_AircraftArmamentManager$presetName$2 = 0;
          String var11 = "Use a preset name of 1-32 characters.";
          throw new IllegalArgumentException(var11.toString());
       } else {
@@ -4013,7 +4013,7 @@ public final class AircraftArmamentManager {
 
    private final CompoundTag validateSelections(VehicleEntity vehicle, JsonObject choices, JsonObject rawCounts, boolean savedPreset) {
       if (choices == null || choices.size() > 32) {
-         int $i$a$-require-AircraftArmamentManager$validateSelections$1 = 0;
+         int $i$a$_require_AircraftArmamentManager$validateSelections$1 = 0;
          String var39 = "Invalid loadout.";
          throw new IllegalArgumentException(var39.toString());
       } else {
@@ -4027,7 +4027,7 @@ public final class AircraftArmamentManager {
 
          for (Object element$iv$iv : $this$associateBy$iv) {
             JsonObject massErrors = (JsonObject)element$iv$iv;
-            int $i$a$-associateBy-AircraftArmamentManager$validateSelections$available$1 = 0;
+            int $i$a$_associateBy_AircraftArmamentManager$validateSelections$available$1 = 0;
             destination$iv$iv.put(massErrors.get("Id").getAsString(), element$iv$iv);
          }
 
@@ -4044,7 +4044,7 @@ public final class AircraftArmamentManager {
             JsonElement entry = (JsonElement)currentlySelected.getValue();
             JsonObject pair = (JsonObject)available.get(key);
             if (pair == null) {
-               int $i$a$-require-AircraftArmamentManager$validateSelections$2 = 0;
+               int $i$a$_require_AircraftArmamentManager$validateSelections$2 = 0;
                String var68 = "Unknown hardpoint: " + key;
                throw new IllegalArgumentException(var68.toString());
             }
@@ -4052,14 +4052,14 @@ public final class AircraftArmamentManager {
             String id = entry.getAsString();
             Intrinsics.checkNotNull(id);
             if (id.length() <= 0 && turrets.contains(key)) {
-               int $i$a$-require-AircraftArmamentManager$validateSelections$3 = 0;
+               int $i$a$_require_AircraftArmamentManager$validateSelections$3 = 0;
                String var81 = pair.get("Name").getAsString() + " always carries one of its fits.";
                throw new IllegalArgumentException(var81.toString());
             }
 
             if (id.length() != 0) {
                if (!this.allowed(pair, id)) {
-                  int $i$a$-require-AircraftArmamentManager$validateSelections$4 = 0;
+                  int $i$a$_require_AircraftArmamentManager$validateSelections$4 = 0;
                   String var79 = "Store is not approved for " + key + ".";
                   throw new IllegalArgumentException(var79.toString());
                }
@@ -4106,7 +4106,7 @@ public final class AircraftArmamentManager {
 
                      Object element$iv = var62.next();
                      Entry it = (Entry)element$iv;
-                     int $i$a$-all-AircraftArmamentManager$validateSelections$6 = 0;
+                     int $i$a$_all_AircraftArmamentManager$validateSelections$6 = 0;
                      if (!nbt.getAllKeys().contains(it.getKey())) {
                         var133 = false;
                         break;
@@ -4124,7 +4124,7 @@ public final class AircraftArmamentManager {
          }
 
          if (!var134) {
-            int $i$a$-require-AircraftArmamentManager$validateSelections$7 = 0;
+            int $i$a$_require_AircraftArmamentManager$validateSelections$7 = 0;
             String var60 = "Count without equipped store.";
             throw new IllegalArgumentException(var60.toString());
          } else {
@@ -4138,9 +4138,9 @@ public final class AircraftArmamentManager {
                      JsonElement var136 = rawCounts.get(keyxx);
                      if (var136 != null) {
                         JsonElement it = var136;
-                        int $i$a$-let-AircraftArmamentManager$validateSelections$requestedCount$1 = 0;
+                        int $i$a$_let_AircraftArmamentManager$validateSelections$requestedCount$1 = 0;
                         if (!it.isJsonPrimitive() || !it.getAsJsonPrimitive().isNumber()) {
-                           int $i$a$-require-AircraftArmamentManager$validateSelections$requestedCount$1$1 = 0;
+                           int $i$a$_require_AircraftArmamentManager$validateSelections$requestedCount$1$1 = 0;
                            String var107 = "Invalid rack quantity.";
                            throw new IllegalArgumentException(var107.toString());
                         }
@@ -4159,9 +4159,9 @@ public final class AircraftArmamentManager {
                int var139;
                if (savedPreset) {
                   int var93 = requestedCount != null ? requestedCount : (authoredCount != null ? authoredCount : 1);
-                  int $i$a$-also-AircraftArmamentManager$validateSelections$count$1 = 0;
+                  int $i$a$_also_AircraftArmamentManager$validateSelections$count$1 = 0;
                   if (authoredCount != null && var93 != authoredCount) {
-                     int $i$a$-require-AircraftArmamentManager$validateSelections$count$1$1 = 0;
+                     int $i$a$_require_AircraftArmamentManager$validateSelections$count$1$1 = 0;
                      String var112 = "Saved rack no longer matches its fixed store.";
                      throw new IllegalArgumentException(var112.toString());
                   }
@@ -4196,7 +4196,7 @@ public final class AircraftArmamentManager {
 
                int count = var139;
                if (1 <= count ? count > AircraftPylonRacks.INSTANCE.maxCopies(definition, (JsonObject)MapsKt.getValue(available, keyxx), store) : true) {
-                  int $i$a$-require-AircraftArmamentManager$validateSelections$8 = 0;
+                  int $i$a$_require_AircraftArmamentManager$validateSelections$8 = 0;
                   String var99 = "Rack limit exceeded on " + keyxx + ".";
                   throw new IllegalArgumentException(var99.toString());
                }
@@ -4205,7 +4205,7 @@ public final class AircraftArmamentManager {
             }
 
             CompoundTag var57 = new CompoundTag();
-            int $i$a$-also-AircraftArmamentManager$validateSelections$validated$1 = 0;
+            int $i$a$_also_AircraftArmamentManager$validateSelections$validated$1 = 0;
             var57.put("Selections", (Tag)nbt);
             var57.put("Counts", (Tag)counts);
             if (available.isEmpty()) {
@@ -4214,7 +4214,7 @@ public final class AircraftArmamentManager {
                Set var141 = nbt.getAllKeys();
                Intrinsics.checkNotNullExpressionValue(var141, "getAllKeys(...)");
                Iterable $this$associateWith$iv = var141;
-               $i$a$-also-AircraftArmamentManager$validateSelections$validated$1 = 0;
+               $i$a$_also_AircraftArmamentManager$validateSelections$validated$1 = 0;
                LinkedHashMap result$iv = new LinkedHashMap(
                   RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault($this$associateWith$iv, 10)), 16)
                );
@@ -4224,7 +4224,7 @@ public final class AircraftArmamentManager {
                   Map var142 = result$iv;
                   String var113 = (String)element$iv$iv;
                   Map var32 = var142;
-                  int $i$a$-associateWith-AircraftArmamentManager$validateSelections$selected$1 = 0;
+                  int $i$a$_associateWith_AircraftArmamentManager$validateSelections$selected$1 = 0;
                   var10000 = AircraftArmamentRegistry.INSTANCE.getStores().get(new ResourceLocation(nbt.getString(var113)));
                   Intrinsics.checkNotNull(var10000);
                   JsonObject var34 = (JsonObject)var10000;
@@ -4233,7 +4233,7 @@ public final class AircraftArmamentManager {
 
                Map selected = result$iv;
                $this$associateWith$iv = selected.values();
-               $i$a$-also-AircraftArmamentManager$validateSelections$validated$1 = 0;
+               $i$a$_also_AircraftArmamentManager$validateSelections$validated$1 = 0;
                boolean var147;
                if ($this$associateWith$iv instanceof Collection && ((Collection)$this$associateWith$iv).isEmpty()) {
                   var147 = true;
@@ -4249,7 +4249,7 @@ public final class AircraftArmamentManager {
                      label230: {
                         Object element$iv = var85.next();
                         JsonObject it = (JsonObject)element$iv;
-                        int $i$a$-all-AircraftArmamentManager$validateSelections$9 = 0;
+                        int $i$a$_all_AircraftArmamentManager$validateSelections$9 = 0;
                         if (!AircraftGunTurrets.isTurret(it)) {
                            JsonElement var144 = it.get("MassKg");
                            boolean var145;
@@ -4257,7 +4257,7 @@ public final class AircraftArmamentManager {
                               var145 = false;
                            } else {
                               double mass = var144.getAsDouble();
-                              int $i$a$-let-AircraftArmamentManager$validateSelections$9$1 = 0;
+                              int $i$a$_let_AircraftArmamentManager$validateSelections$9$1 = 0;
                               var145 = mass > 0.0 && !Double.isInfinite(mass) && !Double.isNaN(mass);
                            }
 
@@ -4278,7 +4278,7 @@ public final class AircraftArmamentManager {
                }
 
                if (!var147) {
-                  $i$a$-also-AircraftArmamentManager$validateSelections$validated$1 = 0;
+                  $i$a$_also_AircraftArmamentManager$validateSelections$validated$1 = 0;
                   String var77 = "Store mass is not authored.";
                   throw new IllegalArgumentException(var77.toString());
                } else {
@@ -4295,7 +4295,7 @@ public final class AircraftArmamentManager {
                      Map var149 = result$ivx;
                      String var118 = (String)element$iv$iv;
                      Map var125 = var149;
-                     int $i$a$-associateWith-AircraftArmamentManager$validateSelections$countsMap$1 = 0;
+                     int $i$a$_associateWith_AircraftArmamentManager$validateSelections$countsMap$1 = 0;
                      Integer var128 = counts.getInt(var118);
                      var125.put(element$iv$iv, var128);
                   }
@@ -4317,7 +4317,7 @@ public final class AircraftArmamentManager {
                      Map var151 = result$ivxx;
                      String p0 = (String)element$iv$iv;
                      Map var33 = var151;
-                     int $i$a$-associateWith-AircraftArmamentManager$validateSelections$ruleErrors$1 = 0;
+                     int $i$a$_associateWith_AircraftArmamentManager$validateSelections$ruleErrors$1 = 0;
                      String var35 = nbt.getString(p0);
                      var33.put(element$iv$iv, var35);
                   }
@@ -4331,11 +4331,11 @@ public final class AircraftArmamentManager {
 
                   for (Object element$iv$iv$iv : $this$associateByTo$iv$iv$iv) {
                      Entry it$iv$iv = (Entry)element$iv$iv$iv;
-                     int $i$a$-associateByTo-MapsKt__MapsKt$mapValuesTo$1$iv$iv = 0;
+                     int $i$a$_associateByTo_MapsKt__MapsKt$mapValuesTo$1$iv$iv = 0;
                      var10001 = (JsonObject)it$iv$iv.getKey();
                      Entry var28 = (Entry)element$iv$iv$iv;
                      Object var129 = var10001;
-                     int $i$a$-mapValues-AircraftArmamentManager$validateSelections$ruleErrors$2 = 0;
+                     int $i$a$_mapValues_AircraftArmamentManager$validateSelections$ruleErrors$2 = 0;
                      String keyxx = (String)var28.getKey();
                      JsonObject storex = (JsonObject)var28.getValue();
                      Double var36 = AircraftArmamentRegistry.INSTANCE.selectionMassKg(storex, counts.getInt(keyxx))
@@ -4371,14 +4371,14 @@ public final class AircraftArmamentManager {
 
    private final AircraftLoadoutCost.Plan apply(ServerPlayer player, VehicleEntity vehicle, JsonObject body, boolean savedPreset) {
       if (!AircraftLoadoutAccess.canRefit(vehicle)) {
-         int $i$a$-require-AircraftArmamentManager$apply$1 = 0;
+         int $i$a$_require_AircraftArmamentManager$apply$1 = 0;
          String var20 = "Stop the aircraft on the ground before fitting weapons.";
          throw new IllegalArgumentException(var20.toString());
       } else {
          CompoundTag state = this.equipment(vehicle);
          JsonElement var10000 = body.get("Revision");
          if (var10000 != null ? var10000.getAsLong() != state.getLong("Revision") : true) {
-            int $i$a$-require-AircraftArmamentManager$apply$2 = 0;
+            int $i$a$_require_AircraftArmamentManager$apply$2 = 0;
             String var22 = "Loadout changed; reopen the editor.";
             throw new IllegalArgumentException(var22.toString());
          } else {
@@ -4391,17 +4391,17 @@ public final class AircraftArmamentManager {
             CompoundTag var8 = new CompoundTag();
             CompoundTag paid = var8;
             String var17 = "Paid";
-            int $i$a$-also-AircraftArmamentManager$apply$3 = 0;
+            int $i$a$_also_AircraftArmamentManager$apply$3 = 0;
 
             for (String key : choices.getCompound("Selections").getAllKeys()) {
                Intrinsics.checkNotNull(key);
                Integer var13 = plan.paid(key);
                int it = var13.intValue();
-               int $i$a$-takeIf-AircraftArmamentManager$apply$3$1 = 0;
+               int $i$a$_takeIf_AircraftArmamentManager$apply$3$1 = 0;
                Integer var25 = it > 0 ? var13 : null;
                if ((it > 0 ? var13 : null) != null) {
                   it = var25.intValue();
-                  $i$a$-takeIf-AircraftArmamentManager$apply$3$1 = 0;
+                  $i$a$_takeIf_AircraftArmamentManager$apply$3$1 = 0;
                   paid.putInt(key, it);
                }
             }
@@ -4455,7 +4455,7 @@ public final class AircraftArmamentManager {
 
                Object $this$equipDefaultPreset_u24lambda_u24168;
                try {
-                  int $i$a$-runCatching-AircraftArmamentManager$equipDefaultPreset$1 = 0;
+                  int $i$a$_runCatching_AircraftArmamentManager$equipDefaultPreset$1 = 0;
                   CompoundTag var10002 = preset.getCompound("Selections");
                   Intrinsics.checkNotNullExpressionValue(var10002, "getCompound(...)");
                   CompoundTag var10003 = preset.getCompound("Counts");
@@ -4503,13 +4503,13 @@ public final class AircraftArmamentManager {
       Intrinsics.checkNotNullParameter(selections, "selections");
       Intrinsics.checkNotNullParameter(counts, "counts");
       if (definition(vehicle) == null) {
-         int $i$a$-requireNotNull-AircraftArmamentManager$adminRestore$1 = 0;
+         int $i$a$_requireNotNull_AircraftArmamentManager$adminRestore$1 = 0;
          String var12 = "This vehicle has no pylons.";
          throw new IllegalArgumentException(var12.toString());
       } else {
          JsonObject rackCounts = new JsonObject();
          JsonObject j = rackCounts;
-         int $i$a$-also-AircraftArmamentManager$adminRestore$choices$1 = 0;
+         int $i$a$_also_AircraftArmamentManager$adminRestore$choices$1 = 0;
 
          for (String k : selections.getAllKeys()) {
             j.addProperty(k, selections.getString(k));
@@ -4517,7 +4517,7 @@ public final class AircraftArmamentManager {
 
          j = new JsonObject();
          JsonObject jx = j;
-         int $i$a$-also-AircraftArmamentManager$adminRestore$rackCounts$1 = 0;
+         int $i$a$_also_AircraftArmamentManager$adminRestore$rackCounts$1 = 0;
 
          for (String k : counts.getAllKeys()) {
             if (selections.contains(k)) {
@@ -4551,7 +4551,7 @@ public final class AircraftArmamentManager {
 
    private final void fire(ServerPlayer player, VehicleEntity vehicle, JsonObject body) {
       if (!vehicle.isVehicleActionFireAllowed()) {
-         int $i$a$-require-AircraftArmamentManager$fire$1 = 0;
+         int $i$a$_require_AircraftArmamentManager$fire$1 = 0;
          String var35 = "Weapon systems cannot fire now.";
          throw new IllegalArgumentException(var35.toString());
       } else {
@@ -4566,7 +4566,7 @@ public final class AircraftArmamentManager {
             if (category.hasNext()) {
                Object element$iv = category.next();
                JsonObject it = (JsonObject)element$iv;
-               int $i$a$-firstOrNull-AircraftArmamentManager$fire$pair$1 = 0;
+               int $i$a$_firstOrNull_AircraftArmamentManager$fire$pair$1 = 0;
                var10000 = it.get("Id").getAsString();
                JsonElement var84 = body.get("Pair");
                if (!Intrinsics.areEqual(var10000, var84 != null ? var84.getAsString() : null)) {
@@ -4590,7 +4590,7 @@ public final class AircraftArmamentManager {
             var10000 = this.selection(vehicle).get(pair.get("Id").getAsString());
             String id = var10000 != null ? var10000.getAsString() : null;
             if (id == null || !this.allowed(pair, id)) {
-               int $i$a$-require-AircraftArmamentManager$fire$3 = 0;
+               int $i$a$_require_AircraftArmamentManager$fire$3 = 0;
                String var41 = "No store equipped.";
                throw new IllegalArgumentException(var41.toString());
             } else {
@@ -4603,7 +4603,7 @@ public final class AircraftArmamentManager {
                boolean bomb = Intrinsics.areEqual(categoryx, "BOMB") && store.has("Bomb");
                boolean cruise = Intrinsics.areEqual(categoryx, "CRUISE") && store.has("Flight");
                if (Intrinsics.areEqual(categoryx, "TARGETING_POD")) {
-                  int $i$a$-require-AircraftArmamentManager$fire$4 = 0;
+                  int $i$a$_require_AircraftArmamentManager$fire$4 = 0;
                   String var54 = "A targeting pod is a sensor, not a weapon.";
                   throw new IllegalArgumentException(var54.toString());
                } else {
@@ -4621,13 +4621,13 @@ public final class AircraftArmamentManager {
                   }
 
                   if (!var78) {
-                     int $i$a$-require-AircraftArmamentManager$fire$5 = 0;
+                     int $i$a$_require_AircraftArmamentManager$fire$5 = 0;
                      String var52 = "This store has no firing function.";
                      throw new IllegalArgumentException(var52.toString());
                   } else if (!VehicleWeaponRuntimeKt.permitsLandingGearShot(
                      AircraftMountGearInterlock.INSTANCE.required(pair), vehicle.getGearUp(), vehicle.getSynchedGearRot()
                   )) {
-                     int $i$a$-require-AircraftArmamentManager$fire$6 = 0;
+                     int $i$a$_require_AircraftArmamentManager$fire$6 = 0;
                      String var50 = "Retract the landing gear to release from " + pair.get("Name").getAsString() + ".";
                      throw new IllegalArgumentException(var50.toString());
                   } else {
@@ -4644,7 +4644,7 @@ public final class AircraftArmamentManager {
                         if (var10002 != null) {
                            int key = var10002.intValue();
                            byte var31 = 1;
-                           int $i$a$-let-AircraftArmamentManager$fire$equipped$1 = 0;
+                           int $i$a$_let_AircraftArmamentManager$fire$equipped$1 = 0;
                            String var32 = vehicle.getGunName(seat, key);
                            var79 = selectedGroup;
                            var85 = var31;
@@ -4670,7 +4670,7 @@ public final class AircraftArmamentManager {
 
                         String selectedGroupx = var81;
                         if (!equipped.contains(selectedGroupx)) {
-                           int $i$a$-require-AircraftArmamentManager$fire$9 = 0;
+                           int $i$a$_require_AircraftArmamentManager$fire$9 = 0;
                            String var62 = "Select this store in a weapon slot first.";
                            throw new IllegalArgumentException(var62.toString());
                         } else {
@@ -4678,13 +4678,13 @@ public final class AircraftArmamentManager {
                               int lock = AircraftMissileLauncher.INSTANCE
                                  .update(vehicle, player, selectedGroupx, store, this.helmetLine(vehicle, player, selectedGroupx, store));
                               if (lock < 0) {
-                                 int $i$a$-require-AircraftArmamentManager$fire$10 = 0;
+                                 int $i$a$_require_AircraftArmamentManager$fire$10 = 0;
                                  String var67 = "Compatible Fire From Above missile support is unavailable.";
                                  throw new IllegalArgumentException(var67.toString());
                               }
 
                               if (lock != 2) {
-                                 int $i$a$-require-AircraftArmamentManager$fire$11 = 0;
+                                 int $i$a$_require_AircraftArmamentManager$fire$11 = 0;
                                  String var65 = "Hold the target in the seeker cone until locked.";
                                  throw new IllegalArgumentException(var65.toString());
                               }
@@ -4719,14 +4719,14 @@ public final class AircraftArmamentManager {
                            }
 
                            if (!var82) {
-                              int $i$a$-require-AircraftArmamentManager$fire$12 = 0;
+                              int $i$a$_require_AircraftArmamentManager$fire$12 = 0;
                               String var70 = "Hardpoint is empty; refit on the ground.";
                               throw new IllegalArgumentException(var70.toString());
                            } else {
                               CompoundTag times = state.getCompound("LastFire");
                               long now = player.serverLevel().getGameTime();
                               if (times.contains(key) && now - times.getLong(key) < 2L) {
-                                 int $i$a$-require-AircraftArmamentManager$fire$13 = 0;
+                                 int $i$a$_require_AircraftArmamentManager$fire$13 = 0;
                                  String var72 = "Launcher is cycling.";
                                  throw new IllegalArgumentException(var72.toString());
                               } else {
@@ -4738,14 +4738,14 @@ public final class AircraftArmamentManager {
                                     ? AircraftMountSweep.Companion.positionAtFraction(pair, posIndex, neutralMount, vehicle.getSynchedWingSweep())
                                     : AircraftMountSweep.Companion.position(pair, posIndex, neutralMount, vehicle.getDeltaMovement().length());
                                  if (AircraftWreckBreakup.detachedAt(vehicle, mount)) {
-                                    int $i$a$-require-AircraftArmamentManager$fire$14 = 0;
+                                    int $i$a$_require_AircraftArmamentManager$fire$14 = 0;
                                     String var73 = "This weapon station was detached with the wing.";
                                     throw new IllegalArgumentException(var73.toString());
                                  } else {
                                     Vec3 offset = AircraftPylonRacks.INSTANCE.launchOffset(pair, store, this.rackCount(vehicle, key), used, id);
                                     if (!AircraftSensorTelemetry.INSTANCE
                                        .launch(vehicle, player, selectedGroupx, store, AircraftArmamentManager::fire$lambda$189)) {
-                                       int $i$a$-require-AircraftArmamentManager$fire$16 = 0;
+                                       int $i$a$_require_AircraftArmamentManager$fire$16 = 0;
                                        String var74 = "Munition release failed or launch conditions changed.";
                                        throw new IllegalArgumentException(var74.toString());
                                     } else {
@@ -4760,11 +4760,11 @@ public final class AircraftArmamentManager {
                            }
                         }
                      } else if (weapon == null) {
-                        int $i$a$-require-AircraftArmamentManager$fire$7 = 0;
+                        int $i$a$_require_AircraftArmamentManager$fire$7 = 0;
                         String var57 = "This store has no firing implementation yet.";
                         throw new IllegalArgumentException(var57.toString());
                      } else if (!vehicle.vehicleShootResult((LivingEntity)player, weapon).isAccepted()) {
-                        int $i$a$-require-AircraftArmamentManager$fire$8 = 0;
+                        int $i$a$_require_AircraftArmamentManager$fire$8 = 0;
                         String var55 = "Weapon cannot fire now.";
                         throw new IllegalArgumentException(var55.toString());
                      }
@@ -4778,7 +4778,7 @@ public final class AircraftArmamentManager {
    private final void designateAsync(ServerPlayer player, VehicleEntity vehicle, AircraftArmamentManager.Lease lease, JsonObject body, boolean stabilizeOnly) {
       if (!stabilizeOnly || !lease.getStabilizing()) {
          if (!stabilizeOnly && lease.getDesignating()) {
-            int $i$a$-require-AircraftArmamentManager$designateAsync$1 = 0;
+            int $i$a$_require_AircraftArmamentManager$designateAsync$1 = 0;
             String var30 = "Laser is measuring terrain; please wait.";
             throw new IllegalArgumentException(var30.toString());
          } else {
@@ -4786,7 +4786,7 @@ public final class AircraftArmamentManager {
             if (stabilizeOnly) {
                JsonElement var10000 = body.get("StabilizeRequest");
                if (var10000 == null) {
-                  int $i$a$-requireNotNull-AircraftArmamentManager$designateAsync$stabilizeRequest$1 = 0;
+                  int $i$a$_requireNotNull_AircraftArmamentManager$designateAsync$stabilizeRequest$1 = 0;
                   String var31 = "Missing stabilization request.";
                   throw new IllegalArgumentException(var31.toString());
                }
@@ -4805,7 +4805,7 @@ public final class AircraftArmamentManager {
             double range = 0.0;
             if (podMode) {
                if (!lease.getPod()) {
-                  int $i$a$-require-AircraftArmamentManager$designateAsync$2 = 0;
+                  int $i$a$_require_AircraftArmamentManager$designateAsync$2 = 0;
                   String var39 = "Activate the targeting pod first.";
                   throw new IllegalArgumentException(var39.toString());
                }
@@ -4824,7 +4824,7 @@ public final class AircraftArmamentManager {
                Vec3 raw = var69;
                double clientOrigin = raw.lengthSqr();
                if (0.99 <= clientOrigin ? !(clientOrigin <= 1.01) : true) {
-                  int $i$a$-require-AircraftArmamentManager$designateAsync$3 = 0;
+                  int $i$a$_require_AircraftArmamentManager$designateAsync$3 = 0;
                   String var46 = "Invalid pod direction.";
                   throw new IllegalArgumentException(var46.toString());
                }
@@ -4846,7 +4846,7 @@ public final class AircraftArmamentManager {
                }
 
                if (!var70) {
-                  int $i$a$-require-AircraftArmamentManager$designateAsync$4 = 0;
+                  int $i$a$_require_AircraftArmamentManager$designateAsync$4 = 0;
                   String var61 = "Target is outside pod limits.";
                   throw new IllegalArgumentException(var61.toString());
                }
@@ -4878,7 +4878,7 @@ public final class AircraftArmamentManager {
                   Vec3 view = (var75 != null ? var75.getAsBoolean() : false) ? AircraftArmamentRegistry.INSTANCE.vector(body.get("Direction")) : null;
                   if (view != null) {
                      label325: {
-                        int $i$a$-takeIf-AircraftArmamentManager$designateAsync$5 = 0;
+                        int $i$a$_takeIf_AircraftArmamentManager$designateAsync$5 = 0;
                         double level = view.x;
                         if (!Double.isInfinite(level) && !Double.isNaN(level)) {
                            level = view.y;
@@ -4933,7 +4933,7 @@ public final class AircraftArmamentManager {
                double slack = 6.0 + vehicle.getDeltaMovement().length() * 3.0;
                if (clientOriginx != null) {
                   label277: {
-                     int $i$a$-takeIf-AircraftArmamentManager$designateAsync$origin$1 = 0;
+                     int $i$a$_takeIf_AircraftArmamentManager$designateAsync$origin$1 = 0;
                      double equipmentRevision = clientOriginx.x;
                      if (!Double.isInfinite(equipmentRevision) && !Double.isNaN(equipmentRevision)) {
                         equipmentRevision = clientOriginx.y;
@@ -4995,7 +4995,7 @@ public final class AircraftArmamentManager {
                   JsonElement var84 = body.get("Hold");
                   if (var84 != null) {
                      long it = var84.getAsLong();
-                     int $i$a$-let-AircraftArmamentManager$designateAsync$hold$1 = 0;
+                     int $i$a$_let_AircraftArmamentManager$designateAsync$hold$1 = 0;
                      var83 = new AircraftArmamentManager.PendingHold(it, level.getGameTime());
                   } else {
                      var83 = null;
@@ -5081,7 +5081,7 @@ public final class AircraftArmamentManager {
                VehicleEntity var18;
                if (var17 != null) {
                   VehicleEntity number = var17;
-                  int $i$a$-takeIf-AircraftArmamentManager$settleHold$painted$1 = 0;
+                  int $i$a$_takeIf_AircraftArmamentManager$settleHold$painted$1 = 0;
                   var18 = !number.isRemoved() && number.isAlive() && number.level() == player.level() ? number : null;
                } else {
                   var18 = null;
@@ -5203,11 +5203,11 @@ public final class AircraftArmamentManager {
                tag = missile.getPersistentData();
                designatorId = tag.hasUUID("BvpLaserAircraft") ? tag.getUUID("BvpLaserAircraft") : null;
                if (designatorId != null) {
-                  int $i$a$-let-AircraftArmamentManager$laserDesignation$designator$1 = 0;
+                  int $i$a$_let_AircraftArmamentManager$laserDesignation$designator$1 = 0;
                   Entity paintedTarget = level.getEntity(designatorId);
                   VehicleEntity entry = paintedTarget instanceof VehicleEntity ? (VehicleEntity)paintedTarget : null;
                   if (entry != null) {
-                     $i$a$-let-AircraftArmamentManager$laserDesignation$designator$1 = 0;
+                     $i$a$_let_AircraftArmamentManager$laserDesignation$designator$1 = 0;
                      var28 = !entry.isRemoved() && entry.isAlive() && !entry.isWreck() ? entry : null;
                      break label109;
                   }
@@ -5219,7 +5219,7 @@ public final class AircraftArmamentManager {
             VehicleEntity designator = var28;
             AircraftDesignationData.Point var29;
             if (designatorId != null) {
-               int $i$a$-let-AircraftArmamentManager$laserDesignation$entry$1 = 0;
+               int $i$a$_let_AircraftArmamentManager$laserDesignation$entry$1 = 0;
                var29 = AircraftDesignationData.Companion.get(level).get(designatorId);
             } else {
                var29 = null;
@@ -5241,7 +5241,7 @@ public final class AircraftArmamentManager {
 
                   Object element$iv = it.next();
                   AircraftDesignationData.Mark itx = (AircraftDesignationData.Mark)element$iv;
-                  int $i$a$-firstOrNull-AircraftArmamentManager$laserDesignation$paintedId$1 = 0;
+                  int $i$a$_firstOrNull_AircraftArmamentManager$laserDesignation$paintedId$1 = 0;
                   if (itx.getId() == pointId && pointId != 0L) {
                      var10000 = (Vec3)element$iv;
                      break;
@@ -5264,11 +5264,11 @@ public final class AircraftArmamentManager {
             label77: {
                UUID paintedId = var32;
                if (paintedId != null) {
-                  int $i$a$-let-AircraftArmamentManager$laserDesignation$paintedTarget$1 = 0;
+                  int $i$a$_let_AircraftArmamentManager$laserDesignation$paintedTarget$1 = 0;
                   Entity var26 = level.getEntity(paintedId);
                   VehicleEntity var23 = var26 instanceof VehicleEntity ? (VehicleEntity)var26 : null;
                   if (var23 != null) {
-                     $i$a$-let-AircraftArmamentManager$laserDesignation$paintedTarget$1 = 0;
+                     $i$a$_let_AircraftArmamentManager$laserDesignation$paintedTarget$1 = 0;
                      var33 = !var23.isRemoved() && var23.isAlive() && !var23.isWreck() ? var23 : null;
                      break label77;
                   }
@@ -5313,7 +5313,7 @@ public final class AircraftArmamentManager {
                   } else {
                      CompoundTag var5 = new CompoundTag();
                      String var9 = "BvpLaserLastPoint";
-                     int $i$a$-also-AircraftArmamentManager$laserTarget$1 = 0;
+                     int $i$a$_also_AircraftArmamentManager$laserTarget$1 = 0;
                      var5.putDouble("X", live.x);
                      var5.putDouble("Y", live.y);
                      var5.putDouble("Z", live.z);
@@ -5336,7 +5336,7 @@ public final class AircraftArmamentManager {
       VehicleEntity vehicle = lease.getVehicle();
       Integer active = vehicle.getSeatIndex((Entity)player);
       int it = active.intValue();
-      int $i$a$-takeIf-AircraftArmamentManager$updateSeeker$seat$1 = 0;
+      int $i$a$_takeIf_AircraftArmamentManager$updateSeeker$seat$1 = 0;
       int seat = (it >= 0 ? active : null) != null ? it >= 0 ? active : null : 0;
       String[] var37 = new String[]{vehicle.getGunName(seat), null};
       String[] var10000 = var37;
@@ -5346,7 +5346,7 @@ public final class AircraftArmamentManager {
       if (var10002 != null) {
          int displayChannel = var10002.intValue();
          byte var33 = 1;
-         int $i$a$-let-AircraftArmamentManager$updateSeeker$equipped$1 = 0;
+         int $i$a$_let_AircraftArmamentManager$updateSeeker$equipped$1 = 0;
          String var34 = vehicle.getGunName(seat, displayChannel);
          var10000 = var37;
          var10001 = var33;
@@ -5358,15 +5358,15 @@ public final class AircraftArmamentManager {
       var10000[var10001] = var126;
       List equipped = CollectionsKt.distinct(CollectionsKt.listOfNotNull(var37));
       Iterable $this$mapNotNull$iv = equipped;
-      $i$a$-takeIf-AircraftArmamentManager$updateSeeker$seat$1 = 0;
+      $i$a$_takeIf_AircraftArmamentManager$updateSeeker$seat$1 = 0;
       var destination$iv$iv = new ArrayList();
       int $i$f$mapNotNullTo = 0;
       int $i$f$forEach = 0;
 
       for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-         int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+         int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
          String weapon = (String)element$iv$iv$iv;
-         int $i$a$-mapNotNull-AircraftArmamentManager$updateSeeker$active$1 = 0;
+         int $i$a$_mapNotNull_AircraftArmamentManager$updateSeeker$active$1 = 0;
          String var114 = AircraftStoreWeapons.INSTANCE.mountId(weapon);
          Pair var120;
          if (var114 == null) {
@@ -5384,7 +5384,7 @@ public final class AircraftArmamentManager {
                      AircraftWeaponGroups.Group var116 = INSTANCE.groupFor$superbwarfare(vehicle, weapon);
                      if (var116 != null) {
                         AircraftWeaponGroups.Group var23 = var116;
-                        int $i$a$-takeIf-AircraftArmamentManager$updateSeeker$active$1$members$1 = 0;
+                        int $i$a$_takeIf_AircraftArmamentManager$updateSeeker$active$1$members$1 = 0;
                         AircraftWeaponGroups.Group var117 = Intrinsics.areEqual(var23.getRepresentative(), weapon) ? var23 : null;
                         if (var117 != null) {
                            var118 = var117.getMounts();
@@ -5408,7 +5408,7 @@ public final class AircraftArmamentManager {
                         label343: {
                            for (Object element$iv : $this$none$iv) {
                               String itx = (String)element$iv;
-                              int $i$a$-none-AircraftArmamentManager$updateSeeker$active$1$1 = 0;
+                              int $i$a$_none_AircraftArmamentManager$updateSeeker$active$1$1 = 0;
                               if (INSTANCE.mountRemaining$superbwarfare(vehicle, itx) > 0) {
                                  var119 = false;
                                  break label343;
@@ -5432,7 +5432,7 @@ public final class AircraftArmamentManager {
 
          if (var120 != null) {
             Object it$iv$iv = var120;
-            int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+            int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
             destination$iv$iv.add(it$iv$iv);
          }
       }
@@ -5445,7 +5445,7 @@ public final class AircraftArmamentManager {
 
       for (Object item$iv$iv : $this$map$iv) {
          Pair var82 = (Pair)item$iv$iv;
-         int $i$a$-map-AircraftArmamentManager$updateSeeker$channels$1 = 0;
+         int $i$a$_map_AircraftArmamentManager$updateSeeker$channels$1 = 0;
          destination$iv$ivx.add((String)var82.getFirst());
       }
 
@@ -5457,7 +5457,7 @@ public final class AircraftArmamentManager {
 
       for (Object element$iv$iv : $this$filter$iv) {
          String itx = (String)element$iv$iv;
-         int $i$a$-filter-AircraftArmamentManager$updateSeeker$1 = 0;
+         int $i$a$_filter_AircraftArmamentManager$updateSeeker$1 = 0;
          if (!INSTANCE.seekingElsewhere(vehicle, player, itx)) {
             destination$iv$ivxx.add(element$iv$iv);
          }
@@ -5486,7 +5486,7 @@ public final class AircraftArmamentManager {
          String var133;
          label254: {
             Pair var89 = (Pair)item$iv$iv;
-            int $i$a$-map-AircraftArmamentManager$updateSeeker$displayChannel$1 = 0;
+            int $i$a$_map_AircraftArmamentManager$updateSeeker$displayChannel$1 = 0;
             weaponx = (String)var89.component1();
             storex = (JsonObject)var89.component2();
             var121 = new AircraftSeekerDisplayPolicy.Channel;
@@ -5541,7 +5541,7 @@ public final class AircraftArmamentManager {
          String weaponxx = (String)var65.component1();
          JsonObject storexx = (JsonObject)var65.component2();
          int itx = this.lockDriverSeat(vehicle, weaponxx);
-         int $i$a$-let-AircraftArmamentManager$updateSeeker$status$1 = 0;
+         int $i$a$_let_AircraftArmamentManager$updateSeeker$status$1 = 0;
          int status = itx < 0 || itx == seat
             ? AircraftMissileLauncher.INSTANCE.update(vehicle, player, weaponxx, storexx, this.helmetLine(vehicle, player, weaponxx, storexx))
             : this.sharedLockStatus(AircraftMissileLauncher.INSTANCE.state(vehicle, weaponxx));
@@ -5552,7 +5552,7 @@ public final class AircraftArmamentManager {
             AircraftArmamentManager $this$updateSeeker_u24lambda_u24223;
             try {
                $this$updateSeeker_u24lambda_u24223 = var99;
-               int $i$a$-runCatching-AircraftArmamentManager$updateSeeker$tuning$1 = 0;
+               int $i$a$_runCatching_AircraftArmamentManager$updateSeeker$tuning$1 = 0;
                $this$updateSeeker_u24lambda_u24223 = (AircraftArmamentManager)Result.constructor-impl(AircraftMissileLauncher.INSTANCE.guidance(storexx));
             } catch (Throwable var36) {
                $this$updateSeeker_u24lambda_u24223 = (AircraftArmamentManager)Result.constructor-impl(ResultKt.createFailure(var36));
@@ -5563,7 +5563,7 @@ public final class AircraftArmamentManager {
                   Result.isFailure-impl($this$updateSeeker_u24lambda_u24223) ? null : $this$updateSeeker_u24lambda_u24223
                );
                var100 = new JsonObject();
-               int $i$a$-apply-AircraftArmamentManager$updateSeeker$3 = 0;
+               int $i$a$_apply_AircraftArmamentManager$updateSeeker$3 = 0;
                var100.addProperty("WeaponId", weaponxx);
                var100.addProperty("Category", displayChannel.getCategory());
                if (tuning != null) {
@@ -5591,7 +5591,7 @@ public final class AircraftArmamentManager {
             Double var122 = AircraftMissileLauncher.INSTANCE.seekerFovDegrees(storexx);
             if (var122 != null) {
                double itxx = var122.doubleValue();
-               int $i$a$-let-AircraftArmamentManager$updateSeeker$3$1 = 0;
+               int $i$a$_let_AircraftArmamentManager$updateSeeker$3$1 = 0;
                var100.addProperty("FovDegrees", itxx);
             } else {
                var10000 = null;
@@ -5639,7 +5639,7 @@ public final class AircraftArmamentManager {
 
          Object var92;
          try {
-            int $i$a$-runCatching-AircraftArmamentManager$updateSeeker$4$tuning$1 = 0;
+            int $i$a$_runCatching_AircraftArmamentManager$updateSeeker$4$tuning$1 = 0;
             var92 = Result.constructor-impl(AircraftMissileLauncher.INSTANCE.guidance(storexx));
          } catch (Throwable var35) {
             var92 = Result.constructor-impl(ResultKt.createFailure(var35));
@@ -5649,7 +5649,7 @@ public final class AircraftArmamentManager {
          if (var124 != null) {
             AircraftMissileLauncher.Guidance tuning = var124;
             JsonObject var105 = new JsonObject();
-            int $i$a$-apply-AircraftArmamentManager$updateSeeker$4$1 = 0;
+            int $i$a$_apply_AircraftArmamentManager$updateSeeker$4$1 = 0;
             Double var132 = AircraftMissileLauncher.INSTANCE.seekerLockCone(storexx);
             var105.addProperty("Cone", var132 != null ? var132 : tuning.getCone());
             var105.addProperty("Range", tuning.getRange());
@@ -5702,7 +5702,7 @@ public final class AircraftArmamentManager {
             }
 
             Entry element$iv = (Entry)var6.next();
-            int $i$a$-any-AircraftArmamentManager$seekingElsewhere$1 = 0;
+            int $i$a$_any_AircraftArmamentManager$seekingElsewhere$1 = 0;
             ServerPlayer other = (ServerPlayer)element$iv.getKey();
             AircraftArmamentManager.Lease lease = (AircraftArmamentManager.Lease)element$iv.getValue();
             if (other != player
@@ -5735,7 +5735,7 @@ public final class AircraftArmamentManager {
                label40: {
                   element$iv = var6.next();
                   int seat = ((Number)element$iv).intValue();
-                  int $i$a$-firstOrNull-AircraftArmamentManager$lockDriverSeat$1 = 0;
+                  int $i$a$_firstOrNull_AircraftArmamentManager$lockDriverSeat$1 = 0;
                   Entity var10 = vehicle.getNthEntity(seat);
                   ServerPlayer occupant = var10 instanceof ServerPlayer ? (ServerPlayer)var10 : null;
                   if (occupant != null && occupant.isAlive()) {
@@ -5746,7 +5746,7 @@ public final class AircraftArmamentManager {
                      var10000 = vehicle.getSecondaryWeaponIndex(seat);
                      if (var10000 != null) {
                         int it = ((Number)var10000).intValue();
-                        int $i$a$-let-AircraftArmamentManager$lockDriverSeat$1$1 = 0;
+                        int $i$a$_let_AircraftArmamentManager$lockDriverSeat$1$1 = 0;
                         var10000 = vehicle.getGunName(seat, it);
                      } else {
                         var10000 = null;
@@ -5796,7 +5796,7 @@ public final class AircraftArmamentManager {
                AircraftArmamentManager $this$helmetReport_u24lambda_u24233;
                try {
                   $this$helmetReport_u24lambda_u24233 = var16;
-                  int $i$a$-runCatching-AircraftArmamentManager$helmetReport$direction$1 = 0;
+                  int $i$a$_runCatching_AircraftArmamentManager$helmetReport$direction$1 = 0;
                   $this$helmetReport_u24lambda_u24233 = (AircraftArmamentManager)Result.constructor-impl(
                      AircraftArmamentRegistry.INSTANCE.vector(body.get("Direction"))
                   );
@@ -5808,7 +5808,7 @@ public final class AircraftArmamentManager {
                Vec3 var22;
                if (var9 != null) {
                   label82: {
-                     int $i$a$-takeIf-AircraftArmamentManager$helmetReport$direction$2 = 0;
+                     int $i$a$_takeIf_AircraftArmamentManager$helmetReport$direction$2 = 0;
                      double var13 = var9.x;
                      if (!Double.isInfinite(var13) && !Double.isNaN(var13)) {
                         var13 = var9.y;
@@ -5860,7 +5860,7 @@ public final class AircraftArmamentManager {
                Entity var13 = level.getEntity(state.getUUID("TargetUUID"));
                if (var13 != null) {
                   Entity var8 = var13;
-                  int $i$a$-takeIf-AircraftArmamentManager$heldTargetDirection$centre$1 = 0;
+                  int $i$a$_takeIf_AircraftArmamentManager$heldTargetDirection$centre$1 = 0;
                   Entity var14 = var8.isAlive() ? var8 : null;
                   if (var14 != null) {
                      AABB var15 = var14.getBoundingBox();
@@ -5878,7 +5878,7 @@ public final class AircraftArmamentManager {
 
             Vec3 centre = var16;
             Vec3 var11 = centre.subtract(vehicle.getBoundingBox().getCenter());
-            int $i$a$-takeIf-AircraftArmamentManager$heldTargetDirection$1 = 0;
+            int $i$a$_takeIf_AircraftArmamentManager$heldTargetDirection$1 = 0;
             return var11.lengthSqr() > 1.0E-6 ? var11 : null;
          }
       }
@@ -5893,7 +5893,7 @@ public final class AircraftArmamentManager {
          AircraftArmamentManager $this$helmetLine_u24lambda_u24237;
          try {
             $this$helmetLine_u24lambda_u24237 = local;
-            int $i$a$-runCatching-AircraftArmamentManager$helmetLine$cone$1 = 0;
+            int $i$a$_runCatching_AircraftArmamentManager$helmetLine$cone$1 = 0;
             AircraftMissileLauncher.Guidance var23 = AircraftMissileLauncher.INSTANCE.guidance(store);
             $this$helmetLine_u24lambda_u24237 = (AircraftArmamentManager)Result.constructor-impl(var23 != null ? var23.getCone() : null);
          } catch (Throwable var16) {
@@ -5907,7 +5907,7 @@ public final class AircraftArmamentManager {
             AircraftArmamentManager.Lease var26;
             if (var25 != null) {
                $this$helmetLine_u24lambda_u24237 = var25;
-               int $i$a$-takeIf-AircraftArmamentManager$helmetLine$lease$1 = 0;
+               int $i$a$_takeIf_AircraftArmamentManager$helmetLine$lease$1 = 0;
                var26 = $this$helmetLine_u24lambda_u24237.getVehicle() == vehicle ? $this$helmetLine_u24lambda_u24237 : null;
             } else {
                var26 = null;
@@ -5919,7 +5919,7 @@ public final class AircraftArmamentManager {
                   Vec3 var27 = lease.getHelmet();
                   if (var27 != null) {
                      Vec3 var21 = var27;
-                     int $i$a$-takeIf-AircraftArmamentManager$helmetLine$local$1 = 0;
+                     int $i$a$_takeIf_AircraftArmamentManager$helmetLine$local$1 = 0;
                      var28 = player.serverLevel().getGameTime() - lease.getHelmetTick() <= 10L ? var21 : null;
                      break label61;
                   }
@@ -5931,7 +5931,7 @@ public final class AircraftArmamentManager {
             Vec3 localx = var28;
             Vec3 var29;
             if (localx != null) {
-               int $i$a$-let-AircraftArmamentManager$helmetLine$view$1 = 0;
+               int $i$a$_let_AircraftArmamentManager$helmetLine$view$1 = 0;
                Vector3d d = vehicle.getVehicleTransform(1.0F).transformDirection(new Vector3d(localx.x, localx.y, localx.z)).normalize();
                var29 = new Vec3(d.x, d.y, d.z);
             } else {
@@ -5958,7 +5958,7 @@ public final class AircraftArmamentManager {
          } else {
             Vec3 toTarget = var10;
             Vec3 var7 = toTarget.normalize();
-            int $i$a$-takeIf-AircraftArmamentManager$helmetLaunchForward$1 = 0;
+            int $i$a$_takeIf_AircraftArmamentManager$helmetLaunchForward$1 = 0;
             Vec3 var11 = INSTANCE.nose(vehicle);
             Intrinsics.checkNotNull(var7);
             return AircraftHelmetSight.angleDegrees(var11, var7) <= limit ? var7 : null;
@@ -5990,7 +5990,7 @@ public final class AircraftArmamentManager {
             }
 
             Entry element$iv = (Entry)$this$filterTo$iv$iv.next();
-            int $i$a$-any-AircraftArmamentManager$releaseSeekers$shared$1 = 0;
+            int $i$a$_any_AircraftArmamentManager$releaseSeekers$shared$1 = 0;
             ServerPlayer other = (ServerPlayer)element$iv.getKey();
             AircraftArmamentManager.Lease l = (AircraftArmamentManager.Lease)element$iv.getValue();
             if (other != player && l.getVehicle() == lease.getVehicle()) {
@@ -6011,7 +6011,7 @@ public final class AircraftArmamentManager {
 
          for (Object element$iv$iv : $this$filter$iv) {
             String it = (String)element$iv$iv;
-            int $i$a$-filter-AircraftArmamentManager$releaseSeekers$1 = 0;
+            int $i$a$_filter_AircraftArmamentManager$releaseSeekers$1 = 0;
             if (!INSTANCE.seekingElsewhere(lease.getVehicle(), player, it)) {
                destination$iv$iv.add(element$iv$iv);
             }
@@ -6022,7 +6022,7 @@ public final class AircraftArmamentManager {
 
          for (Object element$iv : var14) {
             String it = (String)element$iv;
-            int $i$a$-forEach-AircraftArmamentManager$releaseSeekers$2 = 0;
+            int $i$a$_forEach_AircraftArmamentManager$releaseSeekers$2 = 0;
             AircraftMissileLauncher.INSTANCE.clear(lease.getVehicle(), it);
          }
       }
@@ -6075,7 +6075,7 @@ public final class AircraftArmamentManager {
                AircraftArmamentManager.Lease var12 = leases.get(player);
                if (var12 != null) {
                   AircraftArmamentManager.Lease it = var12;
-                  int $i$a$-let-AircraftArmamentManager$tick$1 = 0;
+                  int $i$a$_let_AircraftArmamentManager$tick$1 = 0;
                   INSTANCE.releaseSeekers(player, it);
                }
 
@@ -6089,7 +6089,7 @@ public final class AircraftArmamentManager {
                   }
                } else {
                   if (oldx != null) {
-                     int $i$a$-let-AircraftArmamentManager$tick$2 = 0;
+                     int $i$a$_let_AircraftArmamentManager$tick$2 = 0;
                      INSTANCE.releaseSeekers(player, oldx);
                   }
 
@@ -6132,11 +6132,11 @@ public final class AircraftArmamentManager {
       ServerPlayer var10000 = var2 instanceof ServerPlayer ? (ServerPlayer)var2 : null;
       if ((var2 instanceof ServerPlayer ? (ServerPlayer)var2 : null) != null) {
          ServerPlayer player = var10000;
-         int $i$a$-let-AircraftArmamentManager$mounted$1 = 0;
+         int $i$a$_let_AircraftArmamentManager$mounted$1 = 0;
          AircraftArmamentManager.Lease var7 = leases.get(player);
          if (var7 != null) {
             AircraftArmamentManager.Lease it = var7;
-            int $i$a$-let-AircraftArmamentManager$mounted$1$1 = 0;
+            int $i$a$_let_AircraftArmamentManager$mounted$1$1 = 0;
             INSTANCE.releaseSeekers(player, it);
          }
 
@@ -6160,7 +6160,7 @@ public final class AircraftArmamentManager {
                int $i$f$getOrPut = 0;
                Object value$iv = $this$getOrPut$iv.get(vehicle);
                if (value$iv == null) {
-                  int $i$a$-getOrPut-AircraftArmamentManager$tracking$1 = 0;
+                  int $i$a$_getOrPut_AircraftArmamentManager$tracking$1 = 0;
                   Object answer$iv = new LinkedHashSet();
                   $this$getOrPut$iv.put(vehicle, answer$iv);
                   var10000 = (VehicleEntity)answer$iv;
@@ -6179,7 +6179,7 @@ public final class AircraftArmamentManager {
                int $i$f$getOrPutx = 0;
                Object value$ivx = value$iv.get(player);
                if (value$ivx == null) {
-                  int $i$a$-getOrPut-AircraftArmamentManager$tracking$sent$1 = 0;
+                  int $i$a$_getOrPut_AircraftArmamentManager$tracking$sent$1 = 0;
                   Object answer$iv = new LinkedHashMap();
                   value$iv.put(player, answer$iv);
                   var10000 = (VehicleEntity)answer$iv;
@@ -6231,7 +6231,7 @@ public final class AircraftArmamentManager {
          AircraftArmamentManager.Lease var12 = leases.get(player);
          if (var12 != null) {
             AircraftArmamentManager.Lease it = var12;
-            int $i$a$-let-AircraftArmamentManager$logout$1 = 0;
+            int $i$a$_let_AircraftArmamentManager$logout$1 = 0;
             INSTANCE.releaseSeekers(player, it);
          }
 
@@ -6245,7 +6245,7 @@ public final class AircraftArmamentManager {
 
          for (Object element$iv : $this$forEach$iv) {
             Set it = (Set)element$iv;
-            int $i$a$-forEach-AircraftArmamentManager$logout$2 = 0;
+            int $i$a$_forEach_AircraftArmamentManager$logout$2 = 0;
             it.remove(player);
          }
       }
@@ -6258,7 +6258,7 @@ public final class AircraftArmamentManager {
       ServerPlayer var10000 = var2 instanceof ServerPlayer ? (ServerPlayer)var2 : null;
       if ((var2 instanceof ServerPlayer ? (ServerPlayer)var2 : null) != null) {
          ServerPlayer it = var10000;
-         int $i$a$-let-AircraftArmamentManager$dimensionChanged$1 = 0;
+         int $i$a$_let_AircraftArmamentManager$dimensionChanged$1 = 0;
          LinkedHashMap var5 = farReceipts.remove(it);
       }
    }
@@ -6281,7 +6281,7 @@ public final class AircraftArmamentManager {
 
       for (Object element$iv : $this$forEach$iv) {
          AircraftArmamentManager.Lease it = (AircraftArmamentManager.Lease)element$iv;
-         int $i$a$-forEach-AircraftArmamentManager$stopped$1 = 0;
+         int $i$a$_forEach_AircraftArmamentManager$stopped$1 = 0;
          AircraftMissileLauncher.INSTANCE.clear(it.getVehicle());
       }
 
@@ -6397,7 +6397,7 @@ public final class AircraftArmamentManager {
       String var7;
       if (it.length() > 0) {
          char p0 = it.charAt(0);
-         int $i$a$-replaceFirstCharWithChar-AircraftArmamentManager$ammoName$2$1 = 0;
+         int $i$a$_replaceFirstCharWithChar_AircraftArmamentManager$ammoName$2$1 = 0;
          p0 = Character.toUpperCase(p0);
          byte var4 = 1;
          var7 = it.substring(var4);
@@ -6518,7 +6518,7 @@ public final class AircraftArmamentManager {
                Vec3 pointx = $origin.add($direction.scale($distance));
                if ($stabilizeOnly) {
                   JsonObject var30 = INSTANCE.base($vehicle);
-                  int $i$a$-also-AircraftArmamentManager$designateAsync$6$1$1 = 0;
+                  int $i$a$_also_AircraftArmamentManager$designateAsync$6$1$1 = 0;
                   AircraftArmamentManager var10002 = INSTANCE;
                   Intrinsics.checkNotNull(pointx);
                   var30.add("StabilizePoint", (JsonElement)var10002.pointJson(pointx));
@@ -6533,7 +6533,7 @@ public final class AircraftArmamentManager {
                      var32 = $laser.getVehicle();
                      if (var32 != null) {
                         VehicleEntity var25 = var32;
-                        int $i$a$-takeIf-AircraftArmamentManager$designateAsync$6$1$painted$1 = 0;
+                        int $i$a$_takeIf_AircraftArmamentManager$designateAsync$6$1$painted$1 = 0;
                         var32 = !var25.isRemoved() && var25.isAlive() && var25.level() == $level ? var25 : null;
                         break label85;
                      }

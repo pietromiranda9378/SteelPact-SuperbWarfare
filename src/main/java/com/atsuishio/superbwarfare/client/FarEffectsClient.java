@@ -327,7 +327,7 @@ public final class FarEffectsClient {
                      Object value$iv = $this$getOrPut$iv.get(type);
                      Object var22;
                      if (value$iv == null) {
-                        int $i$a$-getOrPut-FarEffectsClient$collect$bucket$1 = 0;
+                        int $i$a$_getOrPut_FarEffectsClient$collect$bucket$1 = 0;
                         Object answer$iv = new ArrayList();
                         $this$getOrPut$iv.put(type, answer$iv);
                         var22 = answer$iv;
@@ -372,7 +372,7 @@ public final class FarEffectsClient {
                List var10000 = (List)projectiles;
                if ((List)projectiles == null) {
                   ArrayList var8 = new ArrayList();
-                  int $i$a$-also-FarEffectsClient$frame$1 = 0;
+                  int $i$a$_also_FarEffectsClient$frame$1 = 0;
                   projectiles = var8;
                   var10000 = var8;
                }
@@ -386,13 +386,13 @@ public final class FarEffectsClient {
             var19 = (List)projectiles;
             if ((List)projectiles != null) {
                List found = var19;
-               int $i$a$-let-FarEffectsClient$frame$drawn$1 = 0;
+               int $i$a$_let_FarEffectsClient$frame$drawn$1 = 0;
                if (found.size() > 512) {
                   Iterable $this$sortedBy$iv = found;
                   int $i$f$sortedBy = 0;
                   var19 = CollectionsKt.take(CollectionsKt.sortedWith($this$sortedBy$iv, new FarEffectsClient$frame$lambda$10$$inlined$sortedBy$1(origin)), 512);
                } else {
-                  int $i$a$-also-FarEffectsClient$frame$drawn$1$2 = 0;
+                  int $i$a$_also_FarEffectsClient$frame$drawn$1$2 = 0;
                   int $i$f$sortBy = 0;
                   if (found.size() > 1) {
                      CollectionsKt.sortWith(found, new FarEffectsClient$frame$lambda$10$lambda$9$$inlined$sortBy$1(origin));

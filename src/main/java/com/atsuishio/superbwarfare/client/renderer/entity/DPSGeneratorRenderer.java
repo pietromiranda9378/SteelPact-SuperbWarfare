@@ -113,7 +113,7 @@ public final class DPSGeneratorRenderer extends EntityRenderer<DPSGeneratorEntit
 
       while (var5.hasNext()) {
          int item$iv$iv = ((IntIterator)var5).nextInt();
-         int $i$a$-map-DPSGeneratorRenderer$Companion$TEXTURES$1 = 0;
+         int $i$a$_map_DPSGeneratorRenderer$Companion$TEXTURES$1 = 0;
          destination$iv$iv.add(Mod.Companion.loc("textures/bedrock/entity/dps_generator_tier_" + item$iv$iv + ".png"));
       }
 

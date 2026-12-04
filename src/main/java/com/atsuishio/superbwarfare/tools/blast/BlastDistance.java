@@ -29,11 +29,11 @@ public final class BlastDistance {
       Double best = AircraftDamageSections.distanceTo(vehicle, point);
       if (best != null) {
          double it = best.doubleValue();
-         int $i$a$-takeIf-BlastDistance$toVehicle$1 = 0;
+         int $i$a$_takeIf_BlastDistance$toVehicle$1 = 0;
          Double var3 = !Double.isInfinite(it) && !Double.isNaN(it) ? best : null;
          if (var3 != null) {
             it = var3.doubleValue();
-            $i$a$-takeIf-BlastDistance$toVehicle$1 = 0;
+            $i$a$_takeIf_BlastDistance$toVehicle$1 = 0;
             return it;
          }
       }
@@ -46,7 +46,7 @@ public final class BlastDistance {
 
          Object var15;
          try {
-            int $i$a$-runCatching-BlastDistance$toVehicle$boxes$1 = 0;
+            int $i$a$_runCatching_BlastDistance$toVehicle$boxes$1 = 0;
             var15 = Result.constructor-impl(vehicle.getOBBs());
          } catch (Throwable var10) {
             var15 = Result.constructor-impl(ResultKt.createFailure(var10));

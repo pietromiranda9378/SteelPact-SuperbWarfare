@@ -254,7 +254,7 @@ public final class VehicleReticles {
 
       for (Object element$iv$iv : $this$filter$iv) {
          VehicleReticles.ArmedVehicle it = (VehicleReticles.ArmedVehicle)element$iv$iv;
-         int $i$a$-filter-VehicleReticles$coverageProblems$inScope$1 = 0;
+         int $i$a$_filter_VehicleReticles$coverageProblems$inScope$1 = 0;
          if (MANAGED_NAMESPACES.contains(StringsKt.substringBefore$default(it.getId(), ':', null, 2, null))
             && (Boolean)registered.invoke(it.getId())
             && !FLIGHT_HUD_TYPES.contains(it.getType())) {
@@ -270,7 +270,7 @@ public final class VehicleReticles {
 
       for (Object element$iv$ivx : $this$filter$iv) {
          VehicleReticles.ArmedVehicle var44 = (VehicleReticles.ArmedVehicle)element$iv$ivx;
-         int $i$a$-associateBy-VehicleReticles$coverageProblems$inScope$2 = 0;
+         int $i$a$_associateBy_VehicleReticles$coverageProblems$inScope$2 = 0;
          destination$iv$ivx.put(var44.getId(), element$iv$ivx);
       }
 
@@ -344,7 +344,7 @@ public final class VehicleReticles {
       int $i$f$mapTo = 0;
 
       for (Entry item$iv$iv : map.entrySet()) {
-         int $i$a$-map-VehicleReticles$armedVehicles$1 = 0;
+         int $i$a$_map_VehicleReticles$armedVehicles$1 = 0;
          String id = (String)item$iv$iv.getKey();
          Object data = item$iv$iv.getValue();
          DefaultVehicleData var10000 = data instanceof DefaultVehicleData ? (DefaultVehicleData)data : null;
@@ -376,7 +376,7 @@ public final class VehicleReticles {
 
          for (Object item$iv$ivx : $this$map$iv) {
             SeatInfo it = (SeatInfo)item$iv$ivx;
-            int $i$a$-map-VehicleReticles$armedVehicles$1$1 = 0;
+            int $i$a$_map_VehicleReticles$armedVehicles$1$1 = 0;
             destination$iv$ivx.add(CollectionsKt.toList(it.weapons()));
          }
 
@@ -427,7 +427,7 @@ public final class VehicleReticles {
       List var4 = INSTANCE.loadedVehicleData();
       if (var4 != null) {
          List it = var4;
-         int $i$a$-let-VehicleReticles$register$1$1 = 0;
+         int $i$a$_let_VehicleReticles$register$1$1 = 0;
          INSTANCE.checkCoverage(state, it, (Function1<? super String, Boolean>)(new Function1<String, Boolean>(INSTANCE) {
             public final Boolean invoke(String p0) {
                Intrinsics.checkNotNullParameter(p0, "p0");
@@ -464,7 +464,7 @@ public final class VehicleReticles {
       VehicleReticleFamily var10;
       try {
          Reader p0 = var1;
-         int $i$a$-use-VehicleReticles$load$family$1$1 = 0;
+         int $i$a$_use_VehicleReticles$load$family$1$1 = 0;
          var10 = var2.parseFamily(p0);
       } catch (Throwable var8) {
          var3 = var8;
@@ -484,7 +484,7 @@ public final class VehicleReticles {
       List var10;
       try {
          BufferedReader it = var2;
-         int $i$a$-use-VehicleReticles$load$entries$1$1 = 0;
+         int $i$a$_use_VehicleReticles$load$entries$1$1 = 0;
          VehicleReticleSpec var10000 = VehicleReticleSpec.INSTANCE;
          Intrinsics.checkNotNull(it);
          Reader var10001 = it;

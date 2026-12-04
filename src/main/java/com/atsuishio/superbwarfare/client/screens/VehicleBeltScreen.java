@@ -76,7 +76,7 @@ public final class VehicleBeltScreen extends Screen {
 
                   Object item$iv = index$ivx.next();
                   VehicleBeltSelection.Belt it = (VehicleBeltSelection.Belt)item$iv;
-                  int $i$a$-indexOfFirst-VehicleBeltScreen$init$primary$1 = 0;
+                  int $i$a$_indexOfFirst_VehicleBeltScreen$init$primary$1 = 0;
                   if (it.getIndex() == data.selectedAmmoType.get()) {
                      var29 = index$iv;
                      break;
@@ -98,7 +98,7 @@ public final class VehicleBeltScreen extends Screen {
 
                   Object item$iv = var24.next();
                   VehicleBeltSelection.Belt it = (VehicleBeltSelection.Belt)item$iv;
-                  int $i$a$-indexOfFirst-VehicleBeltScreen$init$secondary$1 = 0;
+                  int $i$a$_indexOfFirst_VehicleBeltScreen$init$secondary$1 = 0;
                   if (it.getIndex() == VehicleBeltSelection.secondary(data)) {
                      var30 = index$ivxx;
                      break;
@@ -113,7 +113,7 @@ public final class VehicleBeltScreen extends Screen {
                   String var31 = data.getDefault().getName();
                   if (var31 != null) {
                      String var25 = var31;
-                     int $i$a$-takeIf-VehicleBeltScreen$init$key$1 = 0;
+                     int $i$a$_takeIf_VehicleBeltScreen$init$key$1 = 0;
                      var32 = !StringsKt.isBlank(var25) ? var25 : null;
                      if (var32 != null) {
                         break label83;
@@ -214,7 +214,7 @@ public final class VehicleBeltScreen extends Screen {
                label88: {
                   for (Object element$iv : $this$any$iv) {
                      VehicleBeltScreen.Row it = (VehicleBeltScreen.Row)element$iv;
-                     int $i$a$-any-VehicleBeltScreen$apply$1 = 0;
+                     int $i$a$_any_VehicleBeltScreen$apply$1 = 0;
                      if (!this.vehicle.getWeaponIds(this.seat).contains(it.getWeapon())) {
                         var10000 = true;
                         break label88;
@@ -315,7 +315,7 @@ public final class VehicleBeltScreen extends Screen {
                if (var18 != null) {
                   String p0 = var18;
                   Font var16 = var10001;
-                  int $i$a$-let-VehicleBeltScreen$render$1 = 0;
+                  int $i$a$_let_VehicleBeltScreen$render$1 = 0;
                   String var17 = this.display(p0);
                   var10000 = graphics;
                   var10001 = var16;
@@ -360,7 +360,7 @@ public final class VehicleBeltScreen extends Screen {
 
       for (Object item$iv$iv : $this$map$iv) {
          VehicleBeltSelection.BeltRound it = (VehicleBeltSelection.BeltRound)item$iv$iv;
-         int $i$a$-map-VehicleBeltScreen$sequence$1 = 0;
+         int $i$a$_map_VehicleBeltScreen$sequence$1 = 0;
          destination$iv$iv.add(VehicleBeltSelection.BeltRound.copy$default(it, 0, this.display(it.getLabel()), null, 5, null));
       }
 

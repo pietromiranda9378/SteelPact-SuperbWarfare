@@ -162,13 +162,13 @@ public final class VehicleShotPredictionService {
          Vec3 var10000;
          if (flightStrategy != null) {
             VehicleFlightInstrumentSnapshot var9 = vehicle.getVehicleFlightInstrumentSnapshot(1.0F);
-            int $i$a$-takeIf-VehicleShotPredictionService$captureClientNominalSnapshotIfFiredNow$flightMotion$1 = 0;
+            int $i$a$_takeIf_VehicleShotPredictionService$captureClientNominalSnapshotIfFiredNow$flightMotion$1 = 0;
             VehicleFlightInstrumentSnapshot muzzle = var9.getSequence() != 0 && INSTANCE.valid(var9.getMotion()) ? var9 : null;
             var10000 = muzzle != null ? muzzle.getMotion() : null;
          } else {
             Vec3 var12 = vehicle.getDeltaMovement();
             VehicleShotPredictionService var14 = INSTANCE;
-            int $i$a$-takeIf-VehicleShotPredictionService$captureClientNominalSnapshotIfFiredNow$flightMotion$2 = 0;
+            int $i$a$_takeIf_VehicleShotPredictionService$captureClientNominalSnapshotIfFiredNow$flightMotion$2 = 0;
             var10000 = var14.valid(var12) ? var12 : null;
          }
 
@@ -197,7 +197,7 @@ public final class VehicleShotPredictionService {
       NominalShotSnapshot var10000 = capture.getSnapshot();
       if (var10000 == null) {
          VehicleShotPredictionService $this$predictClientSampledIfFiredNow_u24lambda_u241 = INSTANCE;
-         int $i$a$-run-VehicleShotPredictionService$predictClientSampledIfFiredNow$snapshot$1 = 0;
+         int $i$a$_run_VehicleShotPredictionService$predictClientSampledIfFiredNow$snapshot$1 = 0;
          ClientNominalCollisionResultCache.INSTANCE.invalidate();
          return new NominalShotResult(capture.getStatus(), null, null, null, 0.0, 0, capture.getDiagnostic(), 62, null);
       } else {
@@ -205,7 +205,7 @@ public final class VehicleShotPredictionService {
          GunData var15 = vehicle.getGunData(snapshot.getSeatIndex(), snapshot.getSelectedWeaponIndex());
          if (var15 == null) {
             VehicleShotPredictionService $this$predictClientSampledIfFiredNow_u24lambda_u242 = INSTANCE;
-            int $i$a$-run-VehicleShotPredictionService$predictClientSampledIfFiredNow$gunData$1 = 0;
+            int $i$a$_run_VehicleShotPredictionService$predictClientSampledIfFiredNow$gunData$1 = 0;
             ClientNominalCollisionResultCache.INSTANCE.invalidate();
             return new NominalShotResult(NominalShotStatus.INVALID_CONTEXT, null, null, null, 0.0, 0, NominalShotDiagnostic.GUN_DATA_UNAVAILABLE, 62, null);
          } else {
@@ -217,13 +217,13 @@ public final class VehicleShotPredictionService {
             NominalShotResult var17 = var16.lookup(var10001, snapshot, gunState);
             if (var17 != null) {
                NominalShotResult it = var17;
-               int $i$a$-let-VehicleShotPredictionService$predictClientSampledIfFiredNow$1 = 0;
+               int $i$a$_let_VehicleShotPredictionService$predictClientSampledIfFiredNow$1 = 0;
                return it;
             } else {
                var10001 = vehicle.level();
                Intrinsics.checkNotNullExpressionValue(var10001, "level(...)");
                NominalShotResult $this$predictClientSampledIfFiredNow_u24lambda_u241 = predictFirstBlock(snapshot, var10001);
-               int $i$a$-also-VehicleShotPredictionService$predictClientSampledIfFiredNow$2 = 0;
+               int $i$a$_also_VehicleShotPredictionService$predictClientSampledIfFiredNow$2 = 0;
                ClientNominalCollisionResultCache var18 = ClientNominalCollisionResultCache.INSTANCE;
                var10001 = vehicle.level();
                Intrinsics.checkNotNullExpressionValue(var10001, "level(...)");
@@ -246,7 +246,7 @@ public final class VehicleShotPredictionService {
             var6 = false;
          } else {
             NominalOwnerKinematics it = var10000;
-            int $i$a$-let-VehicleShotPredictionService$predictFirstBlock$1 = 0;
+            int $i$a$_let_VehicleShotPredictionService$predictFirstBlock$1 = 0;
             var6 = !INSTANCE.valid(it.getPosition()) || !INSTANCE.valid(it.getMotionPerTick());
          }
 
@@ -361,7 +361,7 @@ public final class VehicleShotPredictionService {
                      label193: {
                         for (Object element$iv : $this$any$iv) {
                            Perk.Type it = (Perk.Type)element$iv;
-                           int $i$a$-any-VehicleShotPredictionService$captureSelected$1 = 0;
+                           int $i$a$_any_VehicleShotPredictionService$captureSelected$1 = 0;
                            if (!data.perk.getInstances(it).isEmpty()) {
                               var42 = true;
                               break label193;
@@ -423,7 +423,7 @@ public final class VehicleShotPredictionService {
                                     RocketMotorFlight.Motor var48;
                                     if (var47 != null) {
                                        ResourceLocation it = var47;
-                                       int $i$a$-let-VehicleShotPredictionService$captureSelected$rocketMotor$1 = 0;
+                                       int $i$a$_let_VehicleShotPredictionService$captureSelected$rocketMotor$1 = 0;
                                        var48 = RocketMotorFlight.Companion.motorOf(ProjectileProfiles.resolve(it));
                                     } else {
                                        var48 = null;
@@ -432,7 +432,7 @@ public final class VehicleShotPredictionService {
                                     RocketMotorFlight.Motor rocketMotor = var48;
                                     RocketMotorFlight var49;
                                     if (rocketMotor != null) {
-                                       int $i$a$-let-VehicleShotPredictionService$captureSelected$rocketFlight$1 = 0;
+                                       int $i$a$_let_VehicleShotPredictionService$captureSelected$rocketFlight$1 = 0;
                                        Vec3 var10005 = muzzle.getDirection().normalize();
                                        Intrinsics.checkNotNullExpressionValue(var10005, "normalize(...)");
                                        var49 = new RocketMotorFlight(rocketMotor, 0.0, 0.0, var10005);
@@ -443,7 +443,7 @@ public final class VehicleShotPredictionService {
                                     RocketMotorFlight rocketFlight = var49;
                                     double var50;
                                     if (rocketMotor != null) {
-                                       int $i$a$-let-VehicleShotPredictionService$captureSelected$launchSpeed$1 = 0;
+                                       int $i$a$_let_VehicleShotPredictionService$captureSelected$launchSpeed$1 = 0;
                                        var50 = rocketMotor.getExitSpeedMetresPerSecond() * 0.32652 / 20.0;
                                     } else {
                                        Level var10001 = vehicle.level();
@@ -474,7 +474,7 @@ public final class VehicleShotPredictionService {
                                           NominalOwnerKinematics var54;
                                           if (var51 != null) {
                                              double limit = var51.doubleValue();
-                                             int $i$a$-let-VehicleShotPredictionService$captureSelected$ownerKinematics$1 = 0;
+                                             int $i$a$_let_VehicleShotPredictionService$captureSelected$ownerKinematics$1 = 0;
                                              Vec3 ownerPosition = controller.position();
                                              Vec3 ownerMotion = controller.getRootVehicle().getDeltaMovement();
                                              VehicleShotPredictionService var52 = INSTANCE;
@@ -604,7 +604,7 @@ public final class VehicleShotPredictionService {
                      String var15 = StringsKt.trim(var14).toString();
                      if (var15 != null) {
                         String profile = var15;
-                        int $i$a$-takeIf-VehicleShotPredictionService$resolveClientBallistics$rawProfile$1 = 0;
+                        int $i$a$_takeIf_VehicleShotPredictionService$resolveClientBallistics$rawProfile$1 = 0;
                         var16 = profile.length() > 0 ? profile : null;
                         break label56;
                      }
@@ -628,7 +628,7 @@ public final class VehicleShotPredictionService {
                ResourceLocation profile = ProjectileFactoryKt.resolvedProfileId(data.get(GunProp.PROJECTILE));
                ResourceLocation var18;
                if (profile != null) {
-                  int $i$a$-takeIf-VehicleShotPredictionService$resolveClientBallistics$authoredProfile$1 = 0;
+                  int $i$a$_takeIf_VehicleShotPredictionService$resolveClientBallistics$authoredProfile$1 = 0;
                   var18 = ProjectileProfiles.resolve(profile) != null ? profile : null;
                } else {
                   var18 = null;

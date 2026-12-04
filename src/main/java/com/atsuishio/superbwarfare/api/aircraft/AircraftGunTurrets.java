@@ -44,7 +44,7 @@ public final class AircraftGunTurrets {
          JsonElement var10000 = store.get("Category");
          if (var10000 != null) {
             JsonElement var1 = var10000;
-            int $i$a$-takeIf-AircraftGunTurrets$isTurret$1 = 0;
+            int $i$a$_takeIf_AircraftGunTurrets$isTurret$1 = 0;
             var10000 = var1.isJsonPrimitive() ? var1 : null;
             if (var10000 != null) {
                return Intrinsics.areEqual(var10000.getAsString(), "GUN_TURRET");
@@ -62,7 +62,7 @@ public final class AircraftGunTurrets {
          Intrinsics.checkNotNullExpressionValue(var10000, "keySet(...)");
          Set extra = SetsKt.minus(var10000, STORE_KEYS);
          if (!extra.isEmpty()) {
-            int $i$a$-require-AircraftGunTurrets$validateStore$1 = 0;
+            int $i$a$_require_AircraftGunTurrets$validateStore$1 = 0;
             String var6 = "A GUN_TURRET fit is part of the airframe and carries no " + extra + ".";
             throw new IllegalArgumentException(var6.toString());
          } else {
@@ -80,7 +80,7 @@ public final class AircraftGunTurrets {
             }
 
             if (!var9) {
-               int $i$a$-require-AircraftGunTurrets$validateStore$2 = 0;
+               int $i$a$_require_AircraftGunTurrets$validateStore$2 = 0;
                String var4 = "A GUN_TURRET fit is one turret: Capacity and MaxPerPylon are 1.";
                throw new IllegalArgumentException(var4.toString());
             }
@@ -97,7 +97,7 @@ public final class AircraftGunTurrets {
       } else {
          JsonElement raw = var10000;
          if (!raw.isJsonObject() || raw.getAsJsonObject().size() > 16) {
-            int $i$a$-require-AircraftGunTurrets$defaults$1 = 0;
+            int $i$a$_require_AircraftGunTurrets$defaults$1 = 0;
             String var18 = "DefaultSelections is an object of at most 16 stations.";
             throw new IllegalArgumentException(var18.toString());
          } else {
@@ -111,7 +111,7 @@ public final class AircraftGunTurrets {
 
             for (Object element$iv$iv : $this$associate$iv) {
                Entry var12 = (Entry)element$iv$iv;
-               int $i$a$-associate-AircraftGunTurrets$defaults$2 = 0;
+               int $i$a$_associate_AircraftGunTurrets$defaults$2 = 0;
                Intrinsics.checkNotNull(var12);
                String station = (String)var12.getKey();
                JsonElement fit = (JsonElement)var12.getValue();
@@ -119,7 +119,7 @@ public final class AircraftGunTurrets {
                   || !fit.getAsJsonPrimitive().isString()
                   || fit.getAsString().length() > 128
                   || ResourceLocation.tryParse(fit.getAsString()) == null) {
-                  int $i$a$-require-AircraftGunTurrets$defaults$2$1 = 0;
+                  int $i$a$_require_AircraftGunTurrets$defaults$2$1 = 0;
                   String var20 = "DefaultSelections." + station + " is a store id.";
                   throw new IllegalArgumentException(var20.toString());
                }
@@ -144,7 +144,7 @@ public final class AircraftGunTurrets {
 
       for (Object element$iv$iv : $this$associateBy$iv) {
          JsonObject var12 = (JsonObject)element$iv$iv;
-         int $i$a$-associateBy-AircraftGunTurrets$validateArmament$mounts$1 = 0;
+         int $i$a$_associateBy_AircraftGunTurrets$validateArmament$mounts$1 = 0;
          destination$iv$iv.put(var12.get("Id").getAsString(), element$iv$iv);
       }
 
@@ -166,7 +166,7 @@ public final class AircraftGunTurrets {
 
          for (Object item$iv$iv : $this$map$iv) {
             JsonElement element$iv$iv = (JsonElement)item$iv$iv;
-            int $i$a$-map-AircraftGunTurrets$validateArmament$allowed$1 = 0;
+            int $i$a$_map_AircraftGunTurrets$validateArmament$allowed$1 = 0;
             destination$iv$ivx.add(element$iv$iv.getAsString());
          }
 
@@ -178,7 +178,7 @@ public final class AircraftGunTurrets {
 
          for (Object element$iv$iv : $this$filter$iv) {
             String it = (String)element$iv$iv;
-            int $i$a$-filter-AircraftGunTurrets$validateArmament$fits$1 = 0;
+            int $i$a$_filter_AircraftGunTurrets$validateArmament$fits$1 = 0;
             Intrinsics.checkNotNull(it);
             if (isTurret((JsonObject)stores.invoke(it))) {
                destination$iv$ivxx.add(element$iv$iv);
@@ -226,7 +226,7 @@ public final class AircraftGunTurrets {
 
       Map defaults = this.defaults(definition);
       if (!Intrinsics.areEqual(defaults.keySet(), stations)) {
-         int $i$a$-require-AircraftGunTurrets$validateArmament$4 = 0;
+         int $i$a$_require_AircraftGunTurrets$validateArmament$4 = 0;
          String var28 = "DefaultSelections must name exactly the turret stations " + stations + ", not " + defaults.keySet() + ".";
          throw new IllegalArgumentException(var28.toString());
       } else {
@@ -251,7 +251,7 @@ public final class AircraftGunTurrets {
 
                   Object element$iv = var48.next();
                   JsonElement it = (JsonElement)element$iv;
-                  int $i$a$-any-AircraftGunTurrets$validateArmament$5 = 0;
+                  int $i$a$_any_AircraftGunTurrets$validateArmament$5 = 0;
                   if (Intrinsics.areEqual(it.getAsString(), fitx)) {
                      var64 = true;
                      break;

@@ -190,7 +190,7 @@ public final class VehicleOpticalZoomController {
       double remembered = var10000 != null ? var10000 : profile.getDefaultMagnification();
       Double var8 = remembered;
       double it = var8.doubleValue();
-      int $i$a$-takeIf-VehicleOpticalZoomController$selected$finite$1 = 0;
+      int $i$a$_takeIf_VehicleOpticalZoomController$selected$finite$1 = 0;
       var10000 = !Double.isInfinite(it) && !Double.isNaN(it) ? var8 : null;
       double finite = var10000 != null ? var10000 : profile.getDefaultMagnification();
       double clamped = RangesKt.coerceIn(finite, bounds.getMin(), bounds.getMax());
@@ -307,7 +307,7 @@ public final class VehicleOpticalZoomController {
       VehicleOpticalZoomController $this$authoredGroundBounds_u24lambda_u243;
       try {
          $this$authoredGroundBounds_u24lambda_u243 = var5;
-         int $i$a$-runCatching-VehicleOpticalZoomController$authoredGroundBounds$range$1 = 0;
+         int $i$a$_runCatching_VehicleOpticalZoomController$authoredGroundBounds$range$1 = 0;
          $this$authoredGroundBounds_u24lambda_u243 = (VehicleOpticalZoomController)Result.constructor-impl(vehicle.computed().getOpticalZoomRange());
       } catch (Throwable var10) {
          $this$authoredGroundBounds_u24lambda_u243 = (VehicleOpticalZoomController)Result.constructor-impl(ResultKt.createFailure(var10));
@@ -329,13 +329,13 @@ public final class VehicleOpticalZoomController {
    static {
       EnumMap var0 = new EnumMap<>(VehicleOpticalZoomProfile.class);
       EnumMap $this$magnifications_u24lambda_u241 = var0;
-      int $i$a$-apply-VehicleOpticalZoomController$magnifications$1 = 0;
+      int $i$a$_apply_VehicleOpticalZoomController$magnifications$1 = 0;
       Iterable $this$forEach$iv = (Iterable)VehicleOpticalZoomProfile.getEntries();
       int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          VehicleOpticalZoomProfile it = (VehicleOpticalZoomProfile)element$iv;
-         int $i$a$-forEach-VehicleOpticalZoomController$magnifications$1$1 = 0;
+         int $i$a$_forEach_VehicleOpticalZoomController$magnifications$1$1 = 0;
          $this$magnifications_u24lambda_u241.put(it, it.getDefaultMagnification());
       }
 

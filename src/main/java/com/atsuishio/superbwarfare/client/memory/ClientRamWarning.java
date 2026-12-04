@@ -105,7 +105,7 @@ public final class ClientRamWarning {
       ClientRamWarning.Attempt attempt = new ClientRamWarning.Attempt();
       Minecraft mc = Minecraft.getInstance();
       Thread var4 = new Thread(ClientRamWarning::restart$lambda$9, "BVP memory restart preparation");
-      int $i$a$-apply-ClientRamWarning$restart$2 = 0;
+      int $i$a$_apply_ClientRamWarning$restart$2 = 0;
       var4.setDaemon(true);
       var4.start();
       return attempt;
@@ -128,7 +128,7 @@ public final class ClientRamWarning {
          var10000 = pointer.toLowerCase(var13);
          Intrinsics.checkNotNullExpressionValue(var10000, "toLowerCase(...)");
          if (!StringsKt.contains$default(var10000, "win", false, 2, null)) {
-            int $i$a$-check-ClientRamWarning$currentCommand$1 = 0;
+            int $i$a$_check_ClientRamWarning$currentCommand$1 = 0;
             String var10 = "Original Java arguments are unavailable";
             throw new IllegalStateException(var10.toString());
          } else {
@@ -140,13 +140,13 @@ public final class ClientRamWarning {
                List command = JavaRestartArguments.parseWindowsCommandLine(pointerx.getWideString(0L));
                Intrinsics.checkNotNull(command);
                if (command.isEmpty()) {
-                  int $i$a$-check-ClientRamWarning$currentCommand$2 = 0;
+                  int $i$a$_check_ClientRamWarning$currentCommand$2 = 0;
                   String var11 = "Original Java arguments are unavailable";
                   throw new IllegalStateException(var11.toString());
                } else {
                   String expected = info.command().orElseThrow(ClientRamWarning::currentCommand$lambda$13);
                   if (!Files.isSameFile(Path.of((String)CollectionsKt.first(command)), Path.of(expected))) {
-                     int $i$a$-check-ClientRamWarning$currentCommand$3 = 0;
+                     int $i$a$_check_ClientRamWarning$currentCommand$3 = 0;
                      String var12 = "Original Java executable did not match";
                      throw new IllegalStateException(var12.toString());
                   } else {
@@ -172,7 +172,7 @@ public final class ClientRamWarning {
          Serializable[] var3 = new Serializable[]{buffer.length, buffer};
          int count = var11.invokeInt(var3);
          if (1 <= count ? count >= buffer.length : true) {
-            int $i$a$-check-ClientRamWarning$currentDirectory$1 = 0;
+            int $i$a$_check_ClientRamWarning$currentDirectory$1 = 0;
             String var7 = "Current game directory is unavailable";
             throw new IllegalStateException(var7.toString());
          } else {
@@ -206,7 +206,7 @@ public final class ClientRamWarning {
 
       for (Object element$iv$iv : $this$flatMap$iv) {
          Class it = (Class)element$iv$iv;
-         int $i$a$-flatMap-ClientRamWarning$helperClasspath$1 = 0;
+         int $i$a$_flatMap_ClientRamWarning$helperClasspath$1 = 0;
          Collection var10000 = CollectionsKt.listOf(it);
          Class[] var10001 = it.getDeclaredClasses();
          Intrinsics.checkNotNullExpressionValue(var10001, "getDeclaredClasses(...)");
@@ -225,9 +225,9 @@ public final class ClientRamWarning {
 
          try {
             InputStream input = (InputStream)destination$iv$iv;
-            int $i$a$-use-ClientRamWarning$helperClasspath$2 = 0;
+            int $i$a$_use_ClientRamWarning$helperClasspath$2 = 0;
             if (input == null) {
-               int $i$a$-check-ClientRamWarning$helperClasspath$2$1 = 0;
+               int $i$a$_check_ClientRamWarning$helperClasspath$2$1 = 0;
                String var29 = "Restart helper class is unavailable";
                throw new IllegalStateException(var29.toString());
             }
@@ -266,7 +266,7 @@ public final class ClientRamWarning {
 
             Object element$iv = $this$mapTo$iv$iv.next();
             String it = (String)element$iv;
-            int $i$a$-firstOrNull-ClientRamWarning$preserveNatives$prefix$1 = 0;
+            int $i$a$_firstOrNull_ClientRamWarning$preserveNatives$prefix$1 = 0;
             if (StringsKt.startsWith$default((String)command.get(index), it, false, 2, null)) {
                var10000 = element$iv;
                break;
@@ -287,7 +287,7 @@ public final class ClientRamWarning {
 
             for (Object item$iv$iv : $this$map$ivx) {
                String value = (String)item$iv$iv;
-               int $i$a$-map-ClientRamWarning$preserveNatives$paths$1 = 0;
+               int $i$a$_map_ClientRamWarning$preserveNatives$paths$1 = 0;
                Path source = directory.resolve(value).toAbsolutePath().normalize();
                if (!Files.isDirectory(source)) {
                   var10000 = value;
@@ -295,7 +295,7 @@ public final class ClientRamWarning {
                   var10000 = (Path)copied.get(source);
                   if (var10000 != null) {
                      Path it = (Path)var10000;
-                     int $i$a$-let-ClientRamWarning$preserveNatives$paths$1$1 = 0;
+                     int $i$a$_let_ClientRamWarning$preserveNatives$paths$1$1 = 0;
                      var10000 = it.toString();
                   } else {
                      var target = Files.walk(source, 4);
@@ -304,7 +304,7 @@ public final class ClientRamWarning {
                      List var49;
                      try {
                         Stream stream = (Stream)target;
-                        int $i$a$-use-ClientRamWarning$preserveNatives$paths$1$files$1 = 0;
+                        int $i$a$_use_ClientRamWarning$preserveNatives$paths$1$files$1 = 0;
                         var49 = stream.filter(ClientRamWarning::preserveNatives$lambda$31$lambda$24$lambda$23).limit(257L).toList();
                      } catch (Throwable var35) {
                         var20 = var35;
@@ -330,14 +330,14 @@ public final class ClientRamWarning {
 
                            Object element$iv = var50.next();
                            Path it = (Path)element$iv;
-                           int $i$a$-none-ClientRamWarning$preserveNatives$paths$1$2 = 0;
+                           int $i$a$_none_ClientRamWarning$preserveNatives$paths$1$2 = 0;
                            String var27 = it.getFileName().toString();
                            var10000 = Locale.ROOT;
                            Intrinsics.checkNotNullExpressionValue(Locale.ROOT, "ROOT");
                            var10000 = var27.toLowerCase((Locale)var10000);
                            Intrinsics.checkNotNullExpressionValue(var10000, "toLowerCase(...)");
                            String name = (String)var10000;
-                           int $i$a$-let-ClientRamWarning$preserveNatives$paths$1$2$1 = 0;
+                           int $i$a$_let_ClientRamWarning$preserveNatives$paths$1$2$1 = 0;
                            if (StringsKt.contains$default(name, "lwjgl", false, 2, null)
                               || StringsKt.contains$default(name, "glfw", false, 2, null)
                               || StringsKt.contains$default(name, "openal", false, 2, null)) {
@@ -351,7 +351,7 @@ public final class ClientRamWarning {
                         var10000 = value;
                      } else {
                         if (var49.size() > 256) {
-                           int $i$a$-check-ClientRamWarning$preserveNatives$paths$1$3 = 0;
+                           int $i$a$_check_ClientRamWarning$preserveNatives$paths$1$3 = 0;
                            String var47 = "Native library set is too large";
                            throw new IllegalStateException(var47.toString());
                         }
@@ -360,21 +360,21 @@ public final class ClientRamWarning {
 
                         for (Path file : var49) {
                            if (++count > 256) {
-                              int $i$a$-check-ClientRamWarning$preserveNatives$paths$1$4 = 0;
+                              int $i$a$_check_ClientRamWarning$preserveNatives$paths$1$4 = 0;
                               String var60 = "Native library set is too large";
                               throw new IllegalStateException(var60.toString());
                            }
 
                            total += Files.size(file);
                            if (total > 268435456L) {
-                              int $i$a$-check-ClientRamWarning$preserveNatives$paths$1$5 = 0;
+                              int $i$a$_check_ClientRamWarning$preserveNatives$paths$1$5 = 0;
                               String var58 = "Native library set is too large";
                               throw new IllegalStateException(var58.toString());
                            }
 
                            Path destination = targetx.resolve(source.relativize(file)).normalize();
                            if (!destination.startsWith(root)) {
-                              int $i$a$-check-ClientRamWarning$preserveNatives$paths$1$6 = 0;
+                              int $i$a$_check_ClientRamWarning$preserveNatives$paths$1$6 = 0;
                               String var62 = "Invalid native library path";
                               throw new IllegalStateException(var62.toString());
                            }
@@ -458,14 +458,14 @@ public final class ClientRamWarning {
                   int helper = false;
 
                   for (Object element$iv$iv$iv : environment) {
-                     int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+                     int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                      String name = (String)element$iv$iv$iv;
-                     int $i$a$-mapNotNull-ClientRamWarning$restart$1$javaEnvironment$1 = 0;
+                     int $i$a$_mapNotNull_ClientRamWarning$restart$1$javaEnvironment$1 = 0;
                      String var78 = System.getenv(name);
                      Pair var79;
                      if (var78 != null) {
                         String it = var78;
-                        int $i$a$-let-ClientRamWarning$restart$1$javaEnvironment$1$1 = 0;
+                        int $i$a$_let_ClientRamWarning$restart$1$javaEnvironment$1$1 = 0;
                         var79 = TuplesKt.to(name, it);
                      } else {
                         var79 = null;
@@ -473,7 +473,7 @@ public final class ClientRamWarning {
 
                      if (var79 != null) {
                         Object it$iv$iv = var79;
-                        int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+                        int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                         java.add(it$iv$iv);
                      }
                   }
@@ -501,7 +501,7 @@ public final class ClientRamWarning {
                   String[] var44 = new String[]{"bin", windows ? "javaw.exe" : "java"};
                   Path javax = Path.of(var85, var44);
                   if (!Files.isRegularFile(javax)) {
-                     int $i$a$-check-ClientRamWarning$restart$1$1 = 0;
+                     int $i$a$_check_ClientRamWarning$restart$1$1 = 0;
                      String var48 = "Java helper is unavailable";
                      throw new IllegalStateException(var48.toString());
                   }
@@ -526,7 +526,7 @@ public final class ClientRamWarning {
 
                   for (Object element$iv : var49) {
                      String p0 = (String)element$iv;
-                     int $i$a$-forEach-ClientRamWarning$restart$1$2 = 0;
+                     int $i$a$_forEach_ClientRamWarning$restart$1$2 = 0;
                      var51.remove(p0);
                   }
 
@@ -542,7 +542,7 @@ public final class ClientRamWarning {
 
                   try {
                      DataOutputStream it = var52;
-                     int $i$a$-use-ClientRamWarning$restart$1$3 = 0;
+                     int $i$a$_use_ClientRamWarning$restart$1$3 = 0;
                      ((RamRestartPlan)plan).write(it);
                      Unit var58 = Unit.INSTANCE;
                   } catch (Throwable var36) {
@@ -555,7 +555,7 @@ public final class ClientRamWarning {
                   Integer acknowledgement = CompletableFuture.supplyAsync(ClientRamWarning::restart$lambda$9$lambda$4).get(10L, TimeUnit.SECONDS);
                   $i$f$forEach = 1112952914;
                   if (acknowledgement == null || acknowledgement != $i$f$forEach) {
-                     int $i$a$-check-ClientRamWarning$restart$1$4 = 0;
+                     int $i$a$_check_ClientRamWarning$restart$1$4 = 0;
                      String var60 = "Restart helper did not acknowledge";
                      throw new IllegalStateException(var60.toString());
                   }
@@ -652,7 +652,7 @@ public final class ClientRamWarning {
          String var5 = var4.toLowerCase(var10000);
          Intrinsics.checkNotNullExpressionValue(var5, "toLowerCase(...)");
          String it = var5;
-         int $i$a$-let-ClientRamWarning$preserveNatives$paths$1$files$1$1$1 = 0;
+         int $i$a$_let_ClientRamWarning$preserveNatives$paths$1$files$1$1$1 = 0;
          if (StringsKt.endsWith$default(it, ".dll", false, 2, null)
             || StringsKt.endsWith$default(it, ".so", false, 2, null)
             || StringsKt.endsWith$default(it, ".dylib", false, 2, null)
@@ -714,7 +714,7 @@ public final class ClientRamWarning {
             this.cancelled.set(true);
             if (this.helper != null) {
                Process process = this.helper;
-               int $i$a$-let-ClientRamWarning$Attempt$cancel$1 = 0;
+               int $i$a$_let_ClientRamWarning$Attempt$cancel$1 = 0;
                process.destroy();
                process.onExit().thenRun(ClientRamWarning.Attempt::cancel$lambda$1$lambda$0);
             }

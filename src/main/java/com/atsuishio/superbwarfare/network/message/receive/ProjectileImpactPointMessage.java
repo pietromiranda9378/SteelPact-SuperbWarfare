@@ -102,7 +102,7 @@ public final class ProjectileImpactPointMessage extends ClientPacketPayload {
    public void handler(@NotNull Supplier<Context> $this$handler) {
       Intrinsics.checkNotNullParameter($this$handler, "<this>");
       if (!this.valid()) {
-         int $i$a$-check-ProjectileImpactPointMessage$handler$1 = 0;
+         int $i$a$_check_ProjectileImpactPointMessage$handler$1 = 0;
          String var8 = "Invalid projectile impact point for entity " + this.id + ": (" + this.x + ", " + this.y + ", " + this.z + ") step " + this.step;
          throw new IllegalStateException(var8.toString());
       } else {
@@ -127,7 +127,7 @@ public final class ProjectileImpactPointMessage extends ClientPacketPayload {
                label31: {
                   var9 = this;
                   if (entity != null) {
-                     int $i$a$-let-ProjectileImpactPointMessage$handler$2 = 0;
+                     int $i$a$_let_ProjectileImpactPointMessage$handler$2 = 0;
                      var10001 = entity.getType() + " (not a client-flown ballistic round)";
                      var9 = this;
                      if (var10001 != null) {

@@ -59,7 +59,7 @@ public final class AircraftManualCommand {
                      label59: {
                         Object element$iv = var11.next();
                         JsonObject mount = (JsonObject)element$iv;
-                        int $i$a$-any-AircraftManualCommand$accept$1 = 0;
+                        int $i$a$_any_AircraftManualCommand$accept$1 = 0;
                         AircraftArmamentManager var23 = AircraftArmamentManager.INSTANCE;
                         String var10002 = mount.get("Id").getAsString();
                         Intrinsics.checkNotNullExpressionValue(var10002, "getAsString(...)");

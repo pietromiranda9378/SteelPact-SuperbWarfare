@@ -46,7 +46,7 @@ public final class AircraftCollisionSnapshot {
 
       for (Object element$iv$iv : $this$reduce$iv) {
          AircraftCollisionPart it = (AircraftCollisionPart)element$iv$iv;
-         int $i$a$-filter-AircraftCollisionSnapshot$queryBounds$1 = 0;
+         int $i$a$_filter_AircraftCollisionSnapshot$queryBounds$1 = 0;
          if (it.getActive()) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -59,7 +59,7 @@ public final class AircraftCollisionSnapshot {
 
       for (Object item$iv$iv : $this$reduce$iv) {
          AircraftCollisionPart var25 = (AircraftCollisionPart)item$iv$iv;
-         int $i$a$-map-AircraftCollisionSnapshot$queryBounds$2 = 0;
+         int $i$a$_map_AircraftCollisionSnapshot$queryBounds$2 = 0;
          destination$iv$iv.add(var25.getWorldBounds());
       }
 
@@ -74,7 +74,7 @@ public final class AircraftCollisionSnapshot {
          while (iterator$iv.hasNext()) {
             AABB var20 = (AABB)iterator$iv.next();
             AABB p0 = (AABB)destination$iv$iv;
-            int $i$a$-reduce-AircraftCollisionSnapshot$queryBounds$3 = 0;
+            int $i$a$_reduce_AircraftCollisionSnapshot$queryBounds$3 = 0;
             destination$iv$iv = p0.minmax(var20);
          }
 
@@ -101,7 +101,7 @@ public final class AircraftCollisionSnapshot {
 
       for (Object element$iv$iv : $this$filter$iv) {
          AircraftCollisionPart it = (AircraftCollisionPart)element$iv$iv;
-         int $i$a$-filter-AircraftCollisionSnapshot$activeObbs$1 = 0;
+         int $i$a$_filter_AircraftCollisionSnapshot$activeObbs$1 = 0;
          if (it.getActive()) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -114,7 +114,7 @@ public final class AircraftCollisionSnapshot {
 
       for (Object item$iv$iv : $this$filter$iv) {
          AircraftCollisionPart var17 = (AircraftCollisionPart)item$iv$iv;
-         int $i$a$-map-AircraftCollisionSnapshot$activeObbs$2 = 0;
+         int $i$a$_map_AircraftCollisionSnapshot$activeObbs$2 = 0;
          destination$iv$iv.add(var17.toObb$superbwarfare());
       }
 
@@ -130,7 +130,7 @@ public final class AircraftCollisionSnapshot {
 
       for (Object element$iv$iv : $this$filter$iv) {
          AircraftCollisionPart it = (AircraftCollisionPart)element$iv$iv;
-         int $i$a$-filter-AircraftCollisionSnapshot$terrainInfos$1 = 0;
+         int $i$a$_filter_AircraftCollisionSnapshot$terrainInfos$1 = 0;
          if (it.getActive()) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -143,7 +143,7 @@ public final class AircraftCollisionSnapshot {
 
       for (Object item$iv$iv : $this$filter$iv) {
          AircraftCollisionPart var17 = (AircraftCollisionPart)item$iv$iv;
-         int $i$a$-map-AircraftCollisionSnapshot$terrainInfos$2 = 0;
+         int $i$a$_map_AircraftCollisionSnapshot$terrainInfos$2 = 0;
          destination$iv$iv.add(var17.toTerrainInfo$superbwarfare());
       }
 
@@ -168,13 +168,13 @@ public final class AircraftCollisionSnapshot {
             var10000 = minElem$iv;
          } else {
             Vec3 it = (Vec3)minElem$iv;
-            int $i$a$-minByOrNull-AircraftCollisionSnapshot$clip$3 = 0;
+            int $i$a$_minByOrNull_AircraftCollisionSnapshot$clip$3 = 0;
             double minValue$iv = start.distanceToSqr(it);
 
             do {
                Object e$iv = iterator$iv.next();
                Vec3 itx = (Vec3)e$iv;
-               int $i$a$-minByOrNull-AircraftCollisionSnapshot$clip$3x = 0;
+               int $i$a$_minByOrNull_AircraftCollisionSnapshot$clip$3x = 0;
                double v$iv = start.distanceToSqr(itx);
                if (Double.compare(minValue$iv, v$iv) > 0) {
                   minElem$iv = e$iv;
@@ -346,7 +346,7 @@ public final class AircraftCollisionSnapshot {
 
                for (Object item$iv$iv : $this$map$iv) {
                   AircraftTerrainBox item$iv$ivx = (AircraftTerrainBox)item$iv$iv;
-                  int $i$a$-map-AircraftCollisionSnapshot$Companion$create$bodies$1 = 0;
+                  int $i$a$_map_AircraftCollisionSnapshot$Companion$create$bodies$1 = 0;
                   int side = item$iv$ivx.getWingSide() >= 0
                      ? item$iv$ivx.getWingSide()
                      : (item$iv$ivx.getMinimum().x >= 0.0 ? 1 : (item$iv$ivx.getMaximum().x <= 0.0 ? 2 : 0));
@@ -374,7 +374,7 @@ public final class AircraftCollisionSnapshot {
 
                   for (Object item$iv$iv : $this$map$ivx) {
                      AircraftWheelContact var39 = (AircraftWheelContact)item$iv$iv;
-                     int $i$a$-map-AircraftCollisionSnapshot$Companion$create$gear$1 = 0;
+                     int $i$a$_map_AircraftCollisionSnapshot$Companion$create$gear$1 = 0;
                      AircraftTerrainBox var10000 = var39.getBounds();
                      Intrinsics.checkNotNull(var10000);
                      destination$iv$ivx.add(var10000);
@@ -395,7 +395,7 @@ public final class AircraftCollisionSnapshot {
 
                for (Object item$iv$iv : var29) {
                   AircraftTerrainBox var40 = (AircraftTerrainBox)item$iv$iv;
-                  int $i$a$-map-AircraftCollisionSnapshot$Companion$create$1 = 0;
+                  int $i$a$_map_AircraftCollisionSnapshot$Companion$create$1 = 0;
                   destination$iv$ivx.add(
                      create$part$default(
                         frame, bonePose, orientation, AircraftCollisionRole.LANDING_GEAR, var40, definition.gearDeployed(gearFraction), 0, false, 192, null
@@ -527,7 +527,7 @@ public final class AircraftCollisionSnapshot {
          } else {
             var10000 = new Matrix4d((Matrix4dc)$frame);
             if ($bonePose == null) {
-               int $i$a$-requireNotNull-AircraftCollisionSnapshot$Companion$create$part$partFrame$1 = 0;
+               int $i$a$_requireNotNull_AircraftCollisionSnapshot$Companion$create$part$partFrame$1 = 0;
                String var14 = "Missing physical bone pose: " + source.getBone();
                throw new IllegalArgumentException(var14.toString());
             }

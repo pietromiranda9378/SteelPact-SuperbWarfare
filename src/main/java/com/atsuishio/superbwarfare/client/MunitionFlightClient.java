@@ -39,7 +39,7 @@ public final class MunitionFlightClient {
          Object value$iv = $this$getOrPut$iv.get(entity);
          Object var10000;
          if (value$iv == null) {
-            int $i$a$-getOrPut-MunitionFlightClient$accept$1 = 0;
+            int $i$a$_getOrPut_MunitionFlightClient$accept$1 = 0;
             Object answer$iv = new MunitionFlightPlayback();
             $this$getOrPut$iv.put(entity, answer$iv);
             var10000 = answer$iv;
@@ -110,7 +110,7 @@ public final class MunitionFlightClient {
          if ((var2 instanceof FastThrowableProjectile ? (FastThrowableProjectile)var2 : null) != null) {
             FastThrowableProjectile var6 = var10000;
             WeakHashMap var3 = flights;
-            int $i$a$-let-MunitionFlightClient$left$1 = 0;
+            int $i$a$_let_MunitionFlightClient$left$1 = 0;
             MunitionFlightPlayback var7 = (MunitionFlightPlayback)var3.remove(var6);
          }
       }

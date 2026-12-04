@@ -58,7 +58,7 @@ public final class AircraftLoadoutFraming {
 
       while (var7.hasNext()) {
          int item$iv$iv = ((IntIterator)var7).nextInt();
-         int $i$a$-map-AircraftLoadoutFraming$boxCorners$1 = 0;
+         int $i$a$_map_AircraftLoadoutFraming$boxCorners$1 = 0;
          destination$iv$iv.add(
             new Vec3(
                (item$iv$iv & 1) == 0 ? box.getMin().x : box.getMax().x,
@@ -92,7 +92,7 @@ public final class AircraftLoadoutFraming {
 
          for (Object element$iv$iv : $this$flatMap$iv) {
             AircraftLoadoutFraming.LocalBox p0 = (AircraftLoadoutFraming.LocalBox)element$iv$iv;
-            int $i$a$-flatMap-AircraftLoadoutFraming$wingTarget$allPoints$1 = 0;
+            int $i$a$_flatMap_AircraftLoadoutFraming$wingTarget$allPoints$1 = 0;
             Iterable list$iv$iv = this.boxCorners(p0);
             CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
          }
@@ -122,7 +122,7 @@ public final class AircraftLoadoutFraming {
 
          for (Object element$iv$iv : $this$filter$iv) {
             Vec3 it = (Vec3)element$iv$iv;
-            int $i$a$-filter-AircraftLoadoutFraming$wingTarget$wingMounts$1 = 0;
+            int $i$a$_filter_AircraftLoadoutFraming$wingTarget$wingMounts$1 = 0;
             if (it.x * sideSign > 0.15) {
                destination$iv$iv.add(element$iv$iv);
             }
@@ -136,7 +136,7 @@ public final class AircraftLoadoutFraming {
 
          for (Object element$iv$ivx : $this$filter$ivx) {
             Vec3 it = (Vec3)element$iv$ivx;
-            int $i$a$-filter-AircraftLoadoutFraming$wingTarget$centerlineMounts$1 = 0;
+            int $i$a$_filter_AircraftLoadoutFraming$wingTarget$centerlineMounts$1 = 0;
             if (Math.abs(it.x) <= 0.15) {
                destination$iv$ivx.add(element$iv$ivx);
             }
@@ -150,7 +150,7 @@ public final class AircraftLoadoutFraming {
 
          for (Object element$iv$ivxx : $this$filter$ivxx) {
             AircraftLoadoutFraming.LocalBox it = (AircraftLoadoutFraming.LocalBox)element$iv$ivxx;
-            int $i$a$-filter-AircraftLoadoutFraming$wingTarget$explicitWingBoxes$1 = 0;
+            int $i$a$_filter_AircraftLoadoutFraming$wingTarget$explicitWingBoxes$1 = 0;
             if (it.getWingSide() == targetWingSide) {
                destination$iv$ivxx.add(element$iv$ivxx);
             }
@@ -168,7 +168,7 @@ public final class AircraftLoadoutFraming {
 
             for (Object element$iv$ivxxx : $this$filter$ivxxx) {
                AircraftLoadoutFraming.LocalBox it = (AircraftLoadoutFraming.LocalBox)element$iv$ivxxx;
-               int $i$a$-filter-AircraftLoadoutFraming$wingTarget$sideBoxes$1$1 = 0;
+               int $i$a$_filter_AircraftLoadoutFraming$wingTarget$sideBoxes$1$1 = 0;
                if ((it.getMin().x + it.getMax().x) * 0.5 * sideSign > 0.15) {
                   destination$iv$ivxxx.add(element$iv$ivxxx);
                }
@@ -190,13 +190,13 @@ public final class AircraftLoadoutFraming {
             int $i$f$forEach = 0;
 
             for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-               int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+               int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                AircraftLoadoutFraming.LocalBox box = (AircraftLoadoutFraming.LocalBox)element$iv$iv$iv;
-               int $i$a$-mapNotNull-AircraftLoadoutFraming$wingTarget$wingBoxes$1$1 = 0;
+               int $i$a$_mapNotNull_AircraftLoadoutFraming$wingTarget$wingBoxes$1$1 = 0;
                var10000 = INSTANCE.clampBoxToSide(box, sideSign, targetWingSide);
                if (var10000 != null) {
                   Object it$iv$iv = var10000;
-                  int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+                  int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                   destination$iv$ivxxx.add(it$iv$iv);
                }
             }
@@ -214,7 +214,7 @@ public final class AircraftLoadoutFraming {
 
          for (Object element$iv$ivxxxx : $this$flatMap$iv) {
             AircraftLoadoutFraming.LocalBox p0 = (AircraftLoadoutFraming.LocalBox)element$iv$ivxxxx;
-            int $i$a$-flatMap-AircraftLoadoutFraming$wingTarget$wingBoxCorners$1 = 0;
+            int $i$a$_flatMap_AircraftLoadoutFraming$wingTarget$wingBoxCorners$1 = 0;
             Iterable list$iv$iv = this.boxCorners(p0);
             CollectionsKt.addAll(destination$iv$ivxxx, list$iv$iv);
          }
@@ -226,7 +226,7 @@ public final class AircraftLoadoutFraming {
          Vec3 localCenter = !centerRef.isEmpty() ? this.boundingMidpoint(centerRef) : fuselageCenter.add(sideSign * 2.5, 0.0, 0.0);
          destination$iv$ivxxx = CollectionsKt.createListBuilder();
          List $this$wingTarget_u24lambda_u2410 = destination$iv$ivxxx;
-         int $i$a$-buildList-AircraftLoadoutFraming$wingTarget$framingPoints$1 = 0;
+         int $i$a$_buildList_AircraftLoadoutFraming$wingTarget$framingPoints$1 = 0;
          destination$iv$ivxxx.addAll(wingMounts);
 
          for (Vec3 m : wingMounts) {
@@ -455,7 +455,7 @@ public final class AircraftLoadoutFraming {
             byte var19 = 24;
 
             for (int var20 = 0; var20 < var19; var20++) {
-               int $i$a$-repeat-AircraftLoadoutFraming$fitFromGround$1 = 0;
+               int $i$a$_repeat_AircraftLoadoutFraming$fitFromGround$1 = 0;
                AircraftLoadoutFraming.Fit middle = fitFromGround$at(
                   center,
                   points,

@@ -173,7 +173,7 @@ public final class VehicleAudioController {
                         VehicleAudioController.State var34 = states.get(vehicle.getUUID());
                         if (var34 != null) {
                            VehicleAudioController.State var29 = var34;
-                           int $i$a$-takeIf-VehicleAudioController$tick$state$1 = 0;
+                           int $i$a$_takeIf_VehicleAudioController$tick$state$1 = 0;
                            var35 = var29.getVehicle() == vehicle && var29.getProfile() == profile ? var29 : null;
                            if (var35 != null) {
                               break label126;
@@ -181,11 +181,11 @@ public final class VehicleAudioController {
                         }
 
                         VehicleAudioController.State var30 = new VehicleAudioController.State(vehicle, profile);
-                        int $i$a$-also-VehicleAudioController$tick$state$2 = 0;
+                        int $i$a$_also_VehicleAudioController$tick$state$2 = 0;
                         VehicleAudioController.State var36 = states.remove(vehicle.getUUID());
                         if (var36 != null) {
                            VehicleAudioController.State it = var36;
-                           int $i$a$-let-VehicleAudioController$tick$state$2$1 = 0;
+                           int $i$a$_let_VehicleAudioController$tick$state$2$1 = 0;
                            VehicleAudioController var37 = INSTANCE;
                            Intrinsics.checkNotNull(mc);
                            var37.release(mc, it, true);
@@ -383,16 +383,16 @@ public final class VehicleAudioController {
       state.setSy(sy);
       state.setSz(sz);
       double it = sx - camera.x;
-      int $i$a$-let-VehicleAudioController$update$cameraDistance$1 = 0;
+      int $i$a$_let_VehicleAudioController$update$cameraDistance$1 = 0;
       double var10000 = it * it;
       it = sy - camera.y;
       double var52 = var10000;
-      $i$a$-let-VehicleAudioController$update$cameraDistance$1 = 0;
+      $i$a$_let_VehicleAudioController$update$cameraDistance$1 = 0;
       double var54 = it * it;
       var10000 = var52 + var54;
       it = sz - camera.z;
       var52 = var10000;
-      $i$a$-let-VehicleAudioController$update$cameraDistance$1 = 0;
+      $i$a$_let_VehicleAudioController$update$cameraDistance$1 = 0;
       var54 = it * it;
       double cameraDistance = Math.sqrt(var52 + var54);
       double distance = firstPersonCockpit ? 0.0 : cameraDistance;
@@ -402,7 +402,7 @@ public final class VehicleAudioController {
       boolean isJet = vehicle.isFixedWingFlightVehicle() && (profile.getAfterburner() != null || profile.getBoost() != null);
       VehicleAudioController.JetAspectGains jetAspect = isJet && !firstPersonCockpit ? jetAspectGains(this.aspectCosine(vehicle, sx, sy, sz, camera)) : null;
       if (engine != null) {
-         int $i$a$-let-VehicleAudioController$update$1 = 0;
+         int $i$a$_let_VehicleAudioController$update$1 = 0;
          float cockpitGain = engine.getInteriorVolume() > 0.0F ? RangesKt.coerceIn(engine.getInteriorVolume(), 0.42F, 0.48F) : 0.0F;
          float gain = firstPersonCockpit ? cockpitGain : (float)(SpatialAudioPlayer.gainAt(distance, engine.getRange()) * engine.getVolume());
          if (!state.getKnown()) {
@@ -417,7 +417,7 @@ public final class VehicleAudioController {
             ResourceLocation var117 = engine.getStart();
             if (var117 != null) {
                ResourceLocation itx = var117;
-               int $i$a$-let-VehicleAudioController$update$1$1 = 0;
+               int $i$a$_let_VehicleAudioController$update$1$1 = 0;
                oneShot$default(INSTANCE, mc, itx, vehicle, gain, lag, 0.0F, null, crew, sx, sy, sz, 96, null);
             } else {
                Object var118 = null;
@@ -432,7 +432,7 @@ public final class VehicleAudioController {
             ResourceLocation var115 = engine.getStop();
             if (var115 != null) {
                ResourceLocation itx = var115;
-               int $i$a$-let-VehicleAudioController$update$1$2 = 0;
+               int $i$a$_let_VehicleAudioController$update$1$2 = 0;
                oneShot$default(INSTANCE, mc, itx, vehicle, gain, lag, 0.0F, null, crew, sx, sy, sz, 96, null);
             } else {
                Object var116 = null;
@@ -483,14 +483,14 @@ public final class VehicleAudioController {
             VehicleAudioProfiles.Layer var119 = profile.getAfterburner();
             if (var119 != null) {
                VehicleAudioProfiles.Layer ab = var119;
-               int $i$a$-let-VehicleAudioController$update$1$3 = 0;
+               int $i$a$_let_VehicleAudioController$update$1$3 = 0;
                state.setBurnerLevel(stepBurnerLevel(state.getBurnerLevel(), burnerNow && state.getRunning()));
                if (state.getRunning() && ignitionDue(burnerNow, state.getBurnerHeard(), now, state.getIgnitionQuietUntil())) {
                   state.setIgnitionQuietUntil(now + 25L);
                   ResourceLocation var120 = ab.getStart();
                   if (var120 != null) {
                      ResourceLocation itx = var120;
-                     int $i$a$-let-VehicleAudioController$update$1$3$1 = 0;
+                     int $i$a$_let_VehicleAudioController$update$1$3$1 = 0;
                      float startGain = firstPersonCockpit
                         ? cockpitGain * 1.05F
                         : RangesKt.coerceAtMost(
@@ -511,7 +511,7 @@ public final class VehicleAudioController {
             ResourceLocation var123 = engine.getIdle();
             if (var123 != null) {
                ResourceLocation sound = var123;
-               int $i$a$-let-VehicleAudioController$update$1$4 = 0;
+               int $i$a$_let_VehicleAudioController$update$1$4 = 0;
                float idleShare = hasDrive ? Mth.lerp(rpm, 1.0F, 0.35F) : 1.0F;
                float duck = 1.0F - 0.62F * state.getBurnerLevel();
                float dryTrim = isJet && profile.getAfterburner() != null ? 0.8F : 1.0F;
@@ -534,7 +534,7 @@ public final class VehicleAudioController {
             ResourceLocation var125 = engine.getDrive();
             if (var125 != null) {
                ResourceLocation sound = var125;
-               int $i$a$-let-VehicleAudioController$update$1$5 = 0;
+               int $i$a$_let_VehicleAudioController$update$1$5 = 0;
                state.setDrive(
                   INSTANCE.layer(
                      mc,
@@ -552,7 +552,7 @@ public final class VehicleAudioController {
             VehicleAudioProfiles.Layer var127 = profile.getBoost();
             if (var127 != null) {
                VehicleAudioProfiles.Layer b = var127;
-               int $i$a$-let-VehicleAudioController$update$1$6 = 0;
+               int $i$a$_let_VehicleAudioController$update$1$6 = 0;
                boolean lit = profile.getAfterburner() == null && INSTANCE.afterburner(vehicle);
                float wanted = Math.max(lit ? 1.0F : 0.0F, INSTANCE.smoothstep(b.getFrom(), 1.0F, rpm));
                state.setBoostLevel(state.getBoostLevel() + (wanted - state.getBoostLevel()) * 0.08F);
@@ -577,7 +577,7 @@ public final class VehicleAudioController {
             VehicleAudioProfiles.Layer var129 = profile.getAfterburner();
             if (var129 != null) {
                VehicleAudioProfiles.Layer ab = var129;
-               int $i$a$-let-VehicleAudioController$update$1$7 = 0;
+               int $i$a$_let_VehicleAudioController$update$1$7 = 0;
                float base = firstPersonCockpit
                   ? cockpitGain * 0.92F
                   : (float)SpatialAudioPlayer.gainAt(distance, ab.getRange()) * (jetAspect != null ? jetAspect.getAfterburnerGain() : 1.0F) * 1.3F;
@@ -598,7 +598,7 @@ public final class VehicleAudioController {
             VehicleAudioProfiles.Layer var131 = profile.getAfterburnerBody();
             if (var131 != null) {
                VehicleAudioProfiles.Layer body = var131;
-               int $i$a$-let-VehicleAudioController$update$1$8 = 0;
+               int $i$a$_let_VehicleAudioController$update$1$8 = 0;
                float base = firstPersonCockpit
                   ? cockpitGain * 1.15F
                   : (float)SpatialAudioPlayer.gainAt(distance, body.getRange()) * (jetAspect != null ? jetAspect.getAfterburnerGain() : 1.0F) * 1.3F;
@@ -617,7 +617,7 @@ public final class VehicleAudioController {
             }
 
             if (far != null) {
-               int $i$a$-let-VehicleAudioController$update$1$9 = 0;
+               int $i$a$_let_VehicleAudioController$update$1$9 = 0;
                state.setDistant(
                   INSTANCE.layer(
                      mc,
@@ -635,7 +635,7 @@ public final class VehicleAudioController {
             VehicleAudioProfiles.Layer var134 = profile.getRotor();
             if (var134 != null) {
                VehicleAudioProfiles.Layer r = var134;
-               int $i$a$-let-VehicleAudioController$update$1$10 = 0;
+               int $i$a$_let_VehicleAudioController$update$1$10 = 0;
                float base = firstPersonCockpit ? cockpitGain : (float)SpatialAudioPlayer.gainAt(distance, r.getRange());
                state.setRotor(
                   INSTANCE.layer(mc, state, state.getRotor(), r.getLoop(), base * INSTANCE.lerp(rpm, r.getVolume()) * intro, INSTANCE.lerp(rpm, r.getPitch()))
@@ -647,7 +647,7 @@ public final class VehicleAudioController {
             VehicleAudioProfiles.Layer var136 = profile.getInterior();
             if (var136 != null) {
                VehicleAudioProfiles.Layer i = var136;
-               int $i$a$-let-VehicleAudioController$update$1$11 = 0;
+               int $i$a$_let_VehicleAudioController$update$1$11 = 0;
                state.setInterior(
                   INSTANCE.layer(
                      mc,
@@ -673,7 +673,7 @@ public final class VehicleAudioController {
       VehicleAudioProfiles.Tracks var139 = profile.getTracks();
       if (var139 != null) {
          VehicleAudioProfiles.Tracks tracks = var139;
-         int $i$a$-let-VehicleAudioController$update$2 = 0;
+         int $i$a$_let_VehicleAudioController$update$2 = 0;
          float speed = (float)vehicle.getDeltaMovement().horizontalDistance();
          float norm = RangesKt.coerceIn(speed / tracks.getFullSpeed(), 0.0F, 1.0F);
          if (norm > 0.03F && !vehicle.isWreck()) {
@@ -681,7 +681,7 @@ public final class VehicleAudioController {
             VehicleAudioController.Voice var142 = INSTANCE.alive(state.getTracks());
             if (var142 == null) {
                VehicleAudioController.Voice var77 = INSTANCE.loop(mc, tracks.getLoop(), state);
-               int $i$a$-also-VehicleAudioController$update$2$v$1 = 0;
+               int $i$a$_also_VehicleAudioController$update$2$v$1 = 0;
                state.setTracks(var77);
                var142 = var77;
             }
@@ -705,7 +705,7 @@ public final class VehicleAudioController {
       VehicleAudioProfiles.Turret var144 = profile.getTurret();
       if (var144 != null) {
          VehicleAudioProfiles.Turret turret = var144;
-         int $i$a$-let-VehicleAudioController$update$3 = 0;
+         int $i$a$_let_VehicleAudioController$update$3 = 0;
          float rate = Math.max(
             Math.abs(Mth.wrapDegrees(vehicle.getTurretYRot() - state.getLastYaw())), Math.abs(vehicle.getTurretXRot() - state.getLastPitch())
          );
@@ -720,7 +720,7 @@ public final class VehicleAudioController {
                ResourceLocation var149 = turret.getStart();
                if (var149 != null) {
                   ResourceLocation itx = var149;
-                  int $i$a$-let-VehicleAudioController$update$3$1 = 0;
+                  int $i$a$_let_VehicleAudioController$update$3$1 = 0;
                   oneShot$default(INSTANCE, mc, itx, vehicle, gainx, lag, 0.0F, null, crew, sx, sy, sz, 96, null);
                } else {
                   Object var150 = null;
@@ -749,7 +749,7 @@ public final class VehicleAudioController {
                ResourceLocation var147 = turret.getStop();
                if (var147 != null) {
                   ResourceLocation itx = var147;
-                  int $i$a$-let-VehicleAudioController$update$3$2 = 0;
+                  int $i$a$_let_VehicleAudioController$update$3$2 = 0;
                   oneShot$default(INSTANCE, mc, itx, vehicle, gainx, lag, 0.0F, null, crew, sx, sy, sz, 96, null);
                } else {
                   Object var148 = null;
@@ -790,7 +790,7 @@ public final class VehicleAudioController {
    private final VehicleAudioController.Voice alive(VehicleAudioController.Voice $this$alive) {
       VehicleAudioController.Voice var10000;
       if ($this$alive != null) {
-         int $i$a$-takeIf-VehicleAudioController$alive$1 = 0;
+         int $i$a$_takeIf_VehicleAudioController$alive$1 = 0;
          var10000 = !$this$alive.isStopped() && !$this$alive.getReleasing() ? $this$alive : null;
       } else {
          var10000 = null;
@@ -826,7 +826,7 @@ public final class VehicleAudioController {
       SoundEvent var10002 = SoundEvent.createVariableRangeEvent(sound);
       Intrinsics.checkNotNullExpressionValue(var10002, "createVariableRangeEvent(...)");
       VehicleAudioController.Voice var4 = new VehicleAudioController.Voice(var10002, state.getVehicle(), true, 0.0F, false, null, 32, null);
-      int $i$a$-also-VehicleAudioController$loop$1 = 0;
+      int $i$a$_also_VehicleAudioController$loop$1 = 0;
       var4.place(state.getSx(), state.getSy(), state.getSz());
       var4.snap();
       mc.getSoundManager().play((SoundInstance)var4);
@@ -920,7 +920,7 @@ public final class VehicleAudioController {
          VehicleAudioProfiles.Layer var10000 = profile.getAirflow();
          if (var10000 != null) {
             VehicleAudioProfiles.Layer a = var10000;
-            int $i$a$-let-VehicleAudioController$whoosh$1 = 0;
+            int $i$a$_let_VehicleAudioController$whoosh$1 = 0;
             float norm = a.getFullSpeed() > 0.0F ? INSTANCE.smoothstep(0.06F, 1.0F, speed / a.getFullSpeed()) : 0.0F;
             float var59;
             if (crew) {

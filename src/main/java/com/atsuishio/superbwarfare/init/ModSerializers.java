@@ -56,7 +56,7 @@ public final class ModSerializers {
    private final int readBoundedSize(FriendlyByteBuf buf, int maximum, String label) {
       int size = buf.readVarInt();
       if (0 <= size ? size > maximum : true) {
-         int $i$a$-require-ModSerializers$readBoundedSize$1 = 0;
+         int $i$a$_require_ModSerializers$readBoundedSize$1 = 0;
          String var6 = label + " size " + size + " exceeds " + maximum;
          throw new IllegalArgumentException(var6.toString());
       } else {
@@ -66,7 +66,7 @@ public final class ModSerializers {
 
    private static final void INT_LIST_SERIALIZER$lambda$4$lambda$1(FriendlyByteBuf buf, List list) {
       if (list.size() > 4096) {
-         int $i$a$-require-ModSerializers$INT_LIST_SERIALIZER$1$1$1 = 0;
+         int $i$a$_require_ModSerializers$INT_LIST_SERIALIZER$1$1$1 = 0;
          String var6 = "Integer entity-data list is too large";
          throw new IllegalArgumentException(var6.toString());
       } else {
@@ -90,7 +90,7 @@ public final class ModSerializers {
       ArrayList list = new ArrayList(length);
 
       for (int var3 = 0; var3 < length; var3++) {
-         int $i$a$-repeat-ModSerializers$INT_LIST_SERIALIZER$1$2$1 = 0;
+         int $i$a$_repeat_ModSerializers$INT_LIST_SERIALIZER$1$2$1 = 0;
          list.add(buf.readVarInt());
       }
 
@@ -103,7 +103,7 @@ public final class ModSerializers {
 
    private static final void FLOAT_LIST_SERIALIZER$lambda$11$lambda$7(FriendlyByteBuf buf, List list) {
       if (list.size() > 4096) {
-         int $i$a$-require-ModSerializers$FLOAT_LIST_SERIALIZER$1$1$1 = 0;
+         int $i$a$_require_ModSerializers$FLOAT_LIST_SERIALIZER$1$1$1 = 0;
          String var8 = "Float entity-data list is too large";
          throw new IllegalArgumentException(var8.toString());
       } else {
@@ -114,7 +114,7 @@ public final class ModSerializers {
          while (var3.hasNext()) {
             float v = ((Number)var3.next()).floatValue();
             if (Float.isInfinite(v) || Float.isNaN(v)) {
-               int $i$a$-require-ModSerializers$FLOAT_LIST_SERIALIZER$1$1$2 = 0;
+               int $i$a$_require_ModSerializers$FLOAT_LIST_SERIALIZER$1$1$2 = 0;
                String var9 = "Non-finite float entity data";
                throw new IllegalArgumentException(var9.toString());
             }
@@ -133,10 +133,10 @@ public final class ModSerializers {
       ArrayList list = new ArrayList(length);
 
       for (int var3 = 0; var3 < length; var3++) {
-         int $i$a$-repeat-ModSerializers$FLOAT_LIST_SERIALIZER$1$2$1 = 0;
+         int $i$a$_repeat_ModSerializers$FLOAT_LIST_SERIALIZER$1$2$1 = 0;
          float value = buf.readFloat();
          if (Float.isInfinite(value) || Float.isNaN(value)) {
-            int $i$a$-require-ModSerializers$FLOAT_LIST_SERIALIZER$1$2$1$1 = 0;
+            int $i$a$_require_ModSerializers$FLOAT_LIST_SERIALIZER$1$2$1$1 = 0;
             String var9 = "Non-finite float entity data";
             throw new IllegalArgumentException(var9.toString());
          }
@@ -153,7 +153,7 @@ public final class ModSerializers {
 
    private static final void VEHICLE_GUN_DATA_MAP_SERIALIZER$lambda$17$lambda$14(FriendlyByteBuf buf, Map map) {
       if (map.size() > 64) {
-         int $i$a$-require-ModSerializers$VEHICLE_GUN_DATA_MAP_SERIALIZER$1$1$1 = 0;
+         int $i$a$_require_ModSerializers$VEHICLE_GUN_DATA_MAP_SERIALIZER$1$1$1 = 0;
          String var8 = "Vehicle gun-data map is too large";
          throw new IllegalArgumentException(var8.toString());
       } else {
@@ -165,7 +165,7 @@ public final class ModSerializers {
             int tagStart = buf.writerIndex();
             buf.writeNbt(((GunData)kv.getValue()).stack.getShareTag());
             if (buf.writerIndex() - tagStart > 262144) {
-               int $i$a$-require-ModSerializers$VEHICLE_GUN_DATA_MAP_SERIALIZER$1$1$2 = 0;
+               int $i$a$_require_ModSerializers$VEHICLE_GUN_DATA_MAP_SERIALIZER$1$1$2 = 0;
                String var9 = "Vehicle gun-data NBT exceeds 262144 bytes";
                throw new IllegalArgumentException(var9.toString());
             }
@@ -182,7 +182,7 @@ public final class ModSerializers {
       LinkedHashMap map = new LinkedHashMap(length);
 
       for (int var3 = 0; var3 < length; var3++) {
-         int $i$a$-repeat-ModSerializers$VEHICLE_GUN_DATA_MAP_SERIALIZER$1$2$1 = 0;
+         int $i$a$_repeat_ModSerializers$VEHICLE_GUN_DATA_MAP_SERIALIZER$1$2$1 = 0;
          String weaponName = buf.readUtf(128);
          CompoundTag tag = buf.readNbt(new NbtAccounter(262144L));
          ItemStack gunItemStack = new ItemStack((ItemLike)ModItems.VEHICLE_GUN.get());
@@ -201,7 +201,7 @@ public final class ModSerializers {
 
    private static final void SHORT_LIST_LIST_SERIALIZER$lambda$25$lambda$21(FriendlyByteBuf buf, List list) {
       if (list.size() > 512) {
-         int $i$a$-require-ModSerializers$SHORT_LIST_LIST_SERIALIZER$1$1$1 = 0;
+         int $i$a$_require_ModSerializers$SHORT_LIST_LIST_SERIALIZER$1$1$1 = 0;
          String var12 = "Nested short entity-data list is too large";
          throw new IllegalArgumentException(var12.toString());
       } else {
@@ -210,7 +210,7 @@ public final class ModSerializers {
 
          for (List sl : list) {
             if (sl.size() > 512) {
-               int $i$a$-require-ModSerializers$SHORT_LIST_LIST_SERIALIZER$1$1$2 = 0;
+               int $i$a$_require_ModSerializers$SHORT_LIST_LIST_SERIALIZER$1$1$2 = 0;
                String var14 = "Nested short entity-data row is too large";
                throw new IllegalArgumentException(var14.toString());
             }
@@ -221,7 +221,7 @@ public final class ModSerializers {
 
             for (Object element$iv : $this$forEach$iv) {
                short it = ((Number)element$iv).shortValue();
-               int $i$a$-forEach-ModSerializers$SHORT_LIST_LIST_SERIALIZER$1$1$3 = 0;
+               int $i$a$_forEach_ModSerializers$SHORT_LIST_LIST_SERIALIZER$1$1$3 = 0;
                buf.writeShort(it);
             }
          }
@@ -237,12 +237,12 @@ public final class ModSerializers {
       ArrayList list = new ArrayList(size);
 
       for (int var3 = 0; var3 < size; var3++) {
-         int $i$a$-repeat-ModSerializers$SHORT_LIST_LIST_SERIALIZER$1$2$1 = 0;
+         int $i$a$_repeat_ModSerializers$SHORT_LIST_LIST_SERIALIZER$1$2$1 = 0;
          int slSize = INSTANCE.readBoundedSize(buf, 512, "nested short entity-data row");
          ArrayList sl = new ArrayList(slSize);
 
          for (int var8 = 0; var8 < slSize; var8++) {
-            int $i$a$-repeat-ModSerializers$SHORT_LIST_LIST_SERIALIZER$1$2$1$1 = 0;
+            int $i$a$_repeat_ModSerializers$SHORT_LIST_LIST_SERIALIZER$1$2$1$1 = 0;
             sl.add(buf.readShort());
          }
 

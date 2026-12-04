@@ -135,7 +135,7 @@ public enum AircraftLoadoutTab {
 
          for (Object item$iv : $this$mapTo$iv) {
             AircraftStoreView p0 = (AircraftStoreView)item$iv;
-            int $i$a$-mapTo-AircraftLoadoutTab$Companion$present$1 = 0;
+            int $i$a$_mapTo_AircraftLoadoutTab$Companion$present$1 = 0;
             destination$iv.add(this.of(p0));
          }
 
@@ -149,7 +149,7 @@ public enum AircraftLoadoutTab {
          Intrinsics.checkNotNullParameter(options, "options");
          List tabs = this.present(options);
          if (requested != null) {
-            int $i$a$-takeIf-AircraftLoadoutTab$Companion$choose$1 = 0;
+            int $i$a$_takeIf_AircraftLoadoutTab$Companion$choose$1 = 0;
             AircraftLoadoutTab var10000 = tabs.contains(requested) ? requested : null;
             if (var10000 != null) {
                return var10000;
@@ -159,11 +159,11 @@ public enum AircraftLoadoutTab {
          AircraftLoadoutTab var13;
          label25: {
             if (fitted != null) {
-               int $i$a$-let-AircraftLoadoutTab$Companion$choose$2 = 0;
+               int $i$a$_let_AircraftLoadoutTab$Companion$choose$2 = 0;
                var13 = this.of(fitted);
                if (var13 != null) {
                   AircraftLoadoutTab var10 = var13;
-                  $i$a$-let-AircraftLoadoutTab$Companion$choose$2 = 0;
+                  $i$a$_let_AircraftLoadoutTab$Companion$choose$2 = 0;
                   var13 = tabs.contains(var10) ? var10 : null;
                   break label25;
                }

@@ -464,7 +464,7 @@ public class TurretWreckEntity extends Entity {
          ResourceLocation var10000 = ResourceLocation.tryParse(this.getCrushPolicyId());
          if (var10000 != null) {
             ResourceLocation policyId = var10000;
-            int $i$a$-let-TurretWreckEntity$baseTick$1 = 0;
+            int $i$a$_let_TurretWreckEntity$baseTick$1 = 0;
             VehicleDestructionContexts.applyCrushPolicy(this, policyId);
          }
       }
@@ -483,7 +483,7 @@ public class TurretWreckEntity extends Entity {
 
             for (Object element$iv : $this$forEach$iv) {
                WreckageLootData.Pool pool = (WreckageLootData.Pool)element$iv;
-               int $i$a$-forEach-TurretWreckEntity$generateWreckageLoot$1 = 0;
+               int $i$a$_forEach_TurretWreckEntity$generateWreckageLoot$1 = 0;
                WreckageLootData.Pool.Type type = pool.getType();
                if (type != WreckageLootData.Pool.Type.VEHICLE_ONLY && type != WreckageLootData.Pool.Type.COMPLETE) {
                   List entries = pool.getEntries();
@@ -516,13 +516,13 @@ public class TurretWreckEntity extends Entity {
                      int var30 = pool.getRolls();
 
                      for (int var31 = 0; var31 < var30; var31++) {
-                        int $i$a$-repeat-TurretWreckEntity$generateWreckageLoot$1$1 = 0;
+                        int $i$a$_repeat_TurretWreckEntity$generateWreckageLoot$1$1 = 0;
                         Iterable $this$forEach$ivx = entries;
                         int $i$f$forEachx = 0;
 
                         for (Object element$ivx : $this$forEach$ivx) {
                            WreckageLootData.Entry entry = (WreckageLootData.Entry)element$ivx;
-                           int $i$a$-forEach-TurretWreckEntity$generateWreckageLoot$1$1$1 = 0;
+                           int $i$a$_forEach_TurretWreckEntity$generateWreckageLoot$1$1$1 = 0;
                            double random = Random.Default.nextDouble();
                            double var36;
                            if (type == WreckageLootData.Pool.Type.DEFAULT) {
@@ -563,7 +563,7 @@ public class TurretWreckEntity extends Entity {
       Intrinsics.checkNotNullParameter(level, "level");
 
       for (int var7 = 0; var7 < count; var7++) {
-         int $i$a$-repeat-TurretWreckEntity$addRandomParticle$1 = 0;
+         int $i$a$_repeat_TurretWreckEntity$addRandomParticle$1 = 0;
          float randomX = 2 * (super.random.nextFloat() - 0.5F);
          float randomY = 2 * (super.random.nextFloat() - 0.5F);
          float randomZ = 2 * (super.random.nextFloat() - 0.5F);
@@ -732,7 +732,7 @@ public class TurretWreckEntity extends Entity {
          for (Object element$iv$iv : var19) {
             boolean var29;
             Entity entity = (Entity)element$iv$iv;
-            int $i$a$-filter-TurretWreckEntity$crushEntities$2 = 0;
+            int $i$a$_filter_TurretWreckEntity$crushEntities$2 = 0;
             label80:
             if (entity.isAlive()) {
                ResourceLocation var10000 = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());

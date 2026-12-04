@@ -54,7 +54,7 @@ public final class VehicleShellTypeHud {
                String var44;
                if (var43 != null) {
                   String it = var43;
-                  int $i$a$-let-VehicleShellTypeHud$render$type$1 = 0;
+                  int $i$a$_let_VehicleShellTypeHud$render$type$1 = 0;
                   var44 = Component.translatable(it).getString();
                } else {
                   var44 = null;
@@ -66,7 +66,7 @@ public final class VehicleShellTypeHud {
                String designation = var45.separateDesignation(var10001 != null ? var10001.getString() : null, type);
                String[] var30 = new String[]{type, designation};
                String var31 = CollectionsKt.joinToString$default(CollectionsKt.listOfNotNull(var30), " | ", null, null, 0, null, null, 62, null);
-               int $i$a$-takeIf-VehicleShellTypeHud$render$text$1 = 0;
+               int $i$a$_takeIf_VehicleShellTypeHud$render$text$1 = 0;
                String var46 = !StringsKt.isBlank(var31) ? var31 : null;
                if (var46 != null) {
                   String text;
@@ -90,7 +90,7 @@ public final class VehicleShellTypeHud {
                   GroundHudLayout layout = new GroundHudLayout(width, height, count);
                   Integer var50 = this.labelTop$superbwarfare(amberLineY, 0, layout.getFirstRowTop() - 23, height, font.lineHeight);
                   if (var50 != null) {
-                     $i$a$-takeIf-VehicleShellTypeHud$render$text$1 = var50;
+                     $i$a$_takeIf_VehicleShellTypeHud$render$text$1 = var50;
                      int available = layout.getShellWidth();
                      String first = font.plainSubstrByWidth(text, available);
                      String var51 = text.substring(first.length());
@@ -112,15 +112,15 @@ public final class VehicleShellTypeHud {
                         throw new NoSuchElementException();
                      } else {
                         String it = (String)left.next();
-                        int $i$a$-maxOf-VehicleShellTypeHud$render$textWidth$1 = 0;
+                        int $i$a$_maxOf_VehicleShellTypeHud$render$textWidth$1 = 0;
                         int var36 = font.width(it);
 
                         while (left.hasNext()) {
                            String itx = (String)left.next();
-                           int $i$a$-maxOf-VehicleShellTypeHud$render$textWidth$1x = 0;
-                           $i$a$-maxOf-VehicleShellTypeHud$render$textWidth$1 = font.width(itx);
-                           if (var36 < $i$a$-maxOf-VehicleShellTypeHud$render$textWidth$1) {
-                              var36 = $i$a$-maxOf-VehicleShellTypeHud$render$textWidth$1;
+                           int $i$a$_maxOf_VehicleShellTypeHud$render$textWidth$1x = 0;
+                           $i$a$_maxOf_VehicleShellTypeHud$render$textWidth$1 = font.width(itx);
+                           if (var36 < $i$a$_maxOf_VehicleShellTypeHud$render$textWidth$1) {
+                              var36 = $i$a$_maxOf_VehicleShellTypeHud$render$textWidth$1;
                            }
                         }
 
@@ -130,22 +130,22 @@ public final class VehicleShellTypeHud {
                         graphics.fill(leftx, amberLineY, right, amberLineY + 1, -21184);
                         graphics.fill(
                            leftx - 2,
-                           $i$a$-takeIf-VehicleShellTypeHud$render$text$1 - 2,
+                           $i$a$_takeIf_VehicleShellTypeHud$render$text$1 - 2,
                            right + 2,
-                           $i$a$-takeIf-VehicleShellTypeHud$render$text$1 + lines.size() * font.lineHeight + 1,
+                           $i$a$_takeIf_VehicleShellTypeHud$render$text$1 + lines.size() * font.lineHeight + 1,
                            -1876940234
                         );
                         Iterator var37 = lines.iterator();
-                        $i$a$-maxOf-VehicleShellTypeHud$render$textWidth$1 = 0;
+                        $i$a$_maxOf_VehicleShellTypeHud$render$textWidth$1 = 0;
 
                         while (var37.hasNext()) {
-                           int row = $i$a$-maxOf-VehicleShellTypeHud$render$textWidth$1++;
+                           int row = $i$a$_maxOf_VehicleShellTypeHud$render$textWidth$1++;
                            String line = (String)var37.next();
                            graphics.drawString(
                               font,
                               line,
                               leftx + (textWidth - font.width(line)) / 2,
-                              $i$a$-takeIf-VehicleShellTypeHud$render$text$1 + row * font.lineHeight,
+                              $i$a$_takeIf_VehicleShellTypeHud$render$text$1 + row * font.lineHeight,
                               -920329,
                               true
                            );
@@ -214,7 +214,7 @@ public final class VehicleShellTypeHud {
       int top = lineY + 4;
       Integer var7 = top;
       int it = var7.intValue();
-      int $i$a$-takeIf-VehicleShellTypeHud$labelTop$1 = 0;
+      int $i$a$_takeIf_VehicleShellTypeHud$labelTop$1 = 0;
       return fontHeight > 0 && it >= zoneTop && it + fontHeight <= Math.min(zoneBottom, screenHeight - 24) ? var7 : null;
    }
 

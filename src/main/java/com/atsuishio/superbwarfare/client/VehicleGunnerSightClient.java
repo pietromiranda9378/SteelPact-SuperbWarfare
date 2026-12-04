@@ -82,7 +82,7 @@ public final class VehicleGunnerSightClient {
       Vec3 var7;
       if (var10000 != null) {
          VehicleGunnerSightClient.DesiredAim it = var10000;
-         int $i$a$-let-VehicleGunnerSightClient$desiredBore$1 = 0;
+         int $i$a$_let_VehicleGunnerSightClient$desiredBore$1 = 0;
          var7 = INSTANCE.layBore(vehicle, muzzle, it.getPoint(), it.getFallback());
       } else {
          var7 = null;
@@ -97,7 +97,7 @@ public final class VehicleGunnerSightClient {
       VehicleGeometricZeroDistanceClient.ActiveFcsView lasedRange = VehicleGeometricZeroDistanceClient.activeFcsState(player);
       VehicleGeometricZeroDistanceClient.ActiveFcsView var10000;
       if (lasedRange != null) {
-         int $i$a$-takeIf-VehicleGunnerSightClient$desiredAim$fcs$1 = 0;
+         int $i$a$_takeIf_VehicleGunnerSightClient$desiredAim$fcs$1 = 0;
          var10000 = lasedRange.getStatus() == VehicleGeometricZeroWireStatus.SOLUTION ? lasedRange : null;
       } else {
          var10000 = null;
@@ -111,7 +111,7 @@ public final class VehicleGunnerSightClient {
             if (var24 != null) {
                Double range = var24;
                double it = range.doubleValue();
-               int $i$a$-takeIf-VehicleGunnerSightClient$desiredAim$lasedRange$1 = 0;
+               int $i$a$_takeIf_VehicleGunnerSightClient$desiredAim$lasedRange$1 = 0;
                var25 = !Double.isInfinite(it) && !Double.isNaN(it) && it > 0.0 ? range : null;
                break label76;
             }
@@ -127,7 +127,7 @@ public final class VehicleGunnerSightClient {
             if (var26 != null) {
                Double var20 = var26;
                double it = var20.doubleValue();
-               int $i$a$-takeIf-VehicleGunnerSightClient$desiredAim$elevation$1 = 0;
+               int $i$a$_takeIf_VehicleGunnerSightClient$desiredAim$elevation$1 = 0;
                var27 = !Double.isInfinite(it) && !Double.isNaN(it) ? var20 : null;
                break label61;
             }
@@ -381,7 +381,7 @@ public final class VehicleGunnerSightClient {
       label73: {
          if (leadHistory != null) {
             VehicleGunnerSightClient.LeadHistory commands = leadHistory;
-            int $i$a$-takeIf-VehicleGunnerSightClient$recentCommands$history$1 = 0;
+            int $i$a$_takeIf_VehicleGunnerSightClient$recentCommands$history$1 = 0;
             var10000 = commands.getVehicleId() == vehicle.getId()
                   && commands.getSeatIndex() == seatIndex
                   && commands.getWeaponIndex() == weaponIndex
@@ -394,7 +394,7 @@ public final class VehicleGunnerSightClient {
          }
 
          VehicleGunnerSightClient.LeadHistory var19 = new VehicleGunnerSightClient.LeadHistory(vehicle.getId(), seatIndex, weaponIndex);
-         int $i$a$-also-VehicleGunnerSightClient$recentCommands$history$2 = 0;
+         int $i$a$_also_VehicleGunnerSightClient$recentCommands$history$2 = 0;
          leadHistory = var19;
          var10000 = var19;
       }

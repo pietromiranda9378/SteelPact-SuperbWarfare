@@ -314,7 +314,7 @@ public final class ClientMouseHandler {
                VehicleEntity vehicle = hover instanceof VehicleEntity ? (VehicleEntity)hover : null;
                boolean var10;
                if (vehicle != null) {
-                  int $i$a$-let-ClientMouseHandler$handleClientTick$hover$1 = 0;
+                  int $i$a$_let_ClientMouseHandler$handleClientTick$hover$1 = 0;
                   var10 = vehicle.getVehicleType() == VehicleType.HELICOPTER && vehicle.getHoverMode();
                } else {
                   var10 = false;
@@ -440,7 +440,7 @@ public final class ClientMouseHandler {
                   Double data = AircraftArmamentClient.sightMagnification((VehicleEntity)vehicle);
                   if (data != null) {
                      double it = data.doubleValue();
-                     int $i$a$-let-ClientMouseHandler$changeSensitivity$1 = 0;
+                     int $i$a$_let_ClientMouseHandler$changeSensitivity$1 = 0;
                      return original / Math.sqrt(RangesKt.coerceAtLeast(it, 1.0));
                   }
                }

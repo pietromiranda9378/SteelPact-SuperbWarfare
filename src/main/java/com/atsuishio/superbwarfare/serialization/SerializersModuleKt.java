@@ -39,7 +39,7 @@ public final class SerializersModuleKt {
    static {
       int $i$f$SerializersModule = 0;
       SerializersModuleBuilder builder$iv = new SerializersModuleBuilder();
-      int $i$a$-SerializersModule-SerializersModuleKt$serializersModule$1 = 0;
+      int $i$a$_SerializersModule_SerializersModuleKt$serializersModule$1 = 0;
       KSerializer serializer$iv = BlockPosSerializer.INSTANCE;
       int $i$f$contextual = 0;
       builder$iv.contextual(Reflection.getOrCreateKotlinClass(BlockPos.class), serializer$iv);

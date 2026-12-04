@@ -38,7 +38,7 @@ public final class AircraftSeekerSounds {
          AircraftSeekerSounds.GrowlSound currentGrowl = playingGrowl;
          if (currentGrowl == null || currentGrowl.getCancelled() || currentGrowl.isStopped()) {
             AircraftSeekerSounds.GrowlSound it = new AircraftSeekerSounds.GrowlSound();
-            int $i$a$-also-AircraftSeekerSounds$update$1 = 0;
+            int $i$a$_also_AircraftSeekerSounds$update$1 = 0;
             mc.getSoundManager().play((SoundInstance)it);
             playingGrowl = it;
          }
@@ -68,7 +68,7 @@ public final class AircraftSeekerSounds {
             }
 
             AircraftSeekerSounds.ToneSound var11 = new AircraftSeekerSounds.ToneSound(false, true);
-            int $i$a$-also-AircraftSeekerSounds$update$2 = 0;
+            int $i$a$_also_AircraftSeekerSounds$update$2 = 0;
             mc.getSoundManager().play((SoundInstance)var11);
             playingLock = var11;
          }
@@ -80,7 +80,7 @@ public final class AircraftSeekerSounds {
          AircraftSeekerSounds.ToneSound var10 = new AircraftSeekerSounds.ToneSound(
             Intrinsics.areEqual(seek != null ? seek.getGuidanceMode() : null, "ANTI_RADIATION"), false
          );
-         int $i$a$-also-AircraftSeekerSounds$update$3 = 0;
+         int $i$a$_also_AircraftSeekerSounds$update$3 = 0;
          mc.getSoundManager().play((SoundInstance)var10);
          playingLock = var10;
       }

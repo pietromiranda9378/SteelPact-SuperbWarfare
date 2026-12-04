@@ -21,7 +21,7 @@ public final class GuiGraphicsHudCanvas implements HudCanvas {
       DisplayDraw.Shapes var10000 = this.batch;
       if (this.batch == null) {
          DisplayDraw.Shapes var1 = new DisplayDraw.Shapes(this.g);
-         int $i$a$-also-GuiGraphicsHudCanvas$shapes$1 = 0;
+         int $i$a$_also_GuiGraphicsHudCanvas$shapes$1 = 0;
          this.batch = var1;
          var10000 = var1;
       }

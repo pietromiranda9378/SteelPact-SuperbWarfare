@@ -30,7 +30,7 @@ public final class FireLoopChannelState {
       int $i$f$mapTo = 0;
 
       for (Entry item$iv$iv : holdTicks.entrySet()) {
-         int $i$a$-map-FireLoopChannelState$latches$1 = 0;
+         int $i$a$_map_FireLoopChannelState$latches$1 = 0;
          String name = (String)item$iv$iv.getKey();
          int hold = ((Number)item$iv$iv.getValue()).intValue();
          destination$iv$iv.add(TuplesKt.to(name, new FireLoopLatch(hold)));
@@ -86,13 +86,13 @@ public final class FireLoopChannelState {
 
          for (Object element$iv$iv : weapons) {
             Triple it = (Triple)element$iv$iv;
-            int $i$a$-groupBy-FireLoopChannelState$Companion$channels$1 = 0;
+            int $i$a$_groupBy_FireLoopChannelState$Companion$channels$1 = 0;
             Object key$iv$iv = new FireLoopChannel<>(((Number)it.getSecond()).intValue(), it.getThird());
             int $i$f$getOrPut = 0;
             Object value$iv$iv$iv = destination$iv$iv.get(key$iv$iv);
             Object var10000;
             if (value$iv$iv$iv == null) {
-               int $i$a$-getOrPut-CollectionsKt___CollectionsKt$groupByTo$list$2$iv$iv = 0;
+               int $i$a$_getOrPut_CollectionsKt___CollectionsKt$groupByTo$list$2$iv$iv = 0;
                Object answer$iv$iv$iv = new ArrayList();
                destination$iv$iv.put(key$iv$iv, answer$iv$iv$iv);
                var10000 = answer$iv$iv$iv;
@@ -102,7 +102,7 @@ public final class FireLoopChannelState {
 
             List list$iv$iv = (List)var10000;
             Triple var19 = (Triple)element$iv$iv;
-            int $i$a$-groupBy-FireLoopChannelState$Companion$channels$2 = 0;
+            int $i$a$_groupBy_FireLoopChannelState$Companion$channels$2 = 0;
             list$iv$iv.add((String)var19.getFirst());
          }
 

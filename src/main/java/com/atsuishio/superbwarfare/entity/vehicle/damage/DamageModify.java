@@ -670,7 +670,7 @@ public final class DamageModify implements DeserializeFromString {
       public DamageModify fromString(@NotNull String value) {
          Intrinsics.checkNotNullParameter(value, "value");
          DamageModify var2 = new DamageModify();
-         int $i$a$-apply-DamageModify$DamageModifyInstanceBuilder$fromString$1 = 0;
+         int $i$a$_apply_DamageModify$DamageModifyInstanceBuilder$fromString$1 = 0;
          Matcher var10000 = DamageModify.MODIFY_PATTERN.matcher(StringsKt.trim(value).toString());
          Intrinsics.checkNotNullExpressionValue(var10000, "matcher(...)");
          Matcher matcher = var10000;

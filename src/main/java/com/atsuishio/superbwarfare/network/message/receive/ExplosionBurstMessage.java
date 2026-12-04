@@ -428,7 +428,7 @@ public final class ExplosionBurstMessage extends ClientPacketPayload {
 
             for (Object element$iv$iv : $this$filter$iv) {
                ServerPlayer it = (ServerPlayer)element$iv$iv;
-               int $i$a$-filter-ExplosionBurstMessage$Companion$sendFarDeath$1 = 0;
+               int $i$a$_filter_ExplosionBurstMessage$Companion$sendFarDeath$1 = 0;
                FarTerrainServer var20 = FarTerrainServer.INSTANCE;
                Intrinsics.checkNotNull(it);
                if (var20.selected(it, vehicle)) {
@@ -441,7 +441,7 @@ public final class ExplosionBurstMessage extends ClientPacketPayload {
 
             for (Object element$iv : var14) {
                ServerPlayer it = (ServerPlayer)element$iv;
-               int $i$a$-forEach-ExplosionBurstMessage$Companion$sendFarDeath$2 = 0;
+               int $i$a$_forEach_ExplosionBurstMessage$Companion$sendFarDeath$2 = 0;
                Intrinsics.checkNotNull(it);
                MinecraftUtil.sendPacketTo((Player)it, message);
             }

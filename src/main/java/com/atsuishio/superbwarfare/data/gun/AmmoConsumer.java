@@ -576,7 +576,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
          while (startIndex$iv$iv <= endIndex$iv$iv) {
             int index$iv$iv = !startFound$iv$iv ? startIndex$iv$iv : endIndex$iv$iv;
             char it = $this$trim$iv$iv.charAt(index$iv$iv);
-            int $i$a$-trim-AmmoConsumer$init$matcher$1 = 0;
+            int $i$a$_trim_AmmoConsumer$init$matcher$1 = 0;
             boolean match$iv$iv = Intrinsics.compare(it, 32) <= 0;
             if (!startFound$iv$iv) {
                if (!match$iv$iv) {
@@ -612,7 +612,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
             while (startIndex$iv$iv <= endIndex$iv$iv) {
                int index$iv$iv = !startFound$iv$iv ? startIndex$iv$iv : endIndex$iv$iv;
                char it = $this$trim$iv$iv.charAt(index$iv$iv);
-               int $i$a$-trim-AmmoConsumer$init$numStr$1 = 0;
+               int $i$a$_trim_AmmoConsumer$init$numStr$1 = 0;
                boolean match$iv$iv = Intrinsics.compare(it, 32) <= 0;
                if (!startFound$iv$iv) {
                   if (!match$iv$iv) {
@@ -746,7 +746,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
                Item var41;
                if (physicalId != null) {
                   IForgeRegistry var33 = ForgeRegistries.ITEMS;
-                  int $i$a$-let-AmmoConsumer$init$physicalItem$1 = 0;
+                  int $i$a$_let_AmmoConsumer$init$physicalItem$1 = 0;
                   var41 = (Item)var33.getValue(physicalId);
                } else {
                   var41 = null;
@@ -1195,7 +1195,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
       public AmmoConsumer fromString(@NotNull String value) {
          Intrinsics.checkNotNullParameter(value, "value");
          AmmoConsumer var2 = new AmmoConsumer();
-         int $i$a$-apply-AmmoConsumer$AmmoConsumerInstanceBuilder$fromString$1 = 0;
+         int $i$a$_apply_AmmoConsumer$AmmoConsumerInstanceBuilder$fromString$1 = 0;
          var2.setAmmo(value);
          var2.init();
          return var2;

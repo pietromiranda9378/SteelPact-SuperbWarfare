@@ -81,7 +81,7 @@ public final class VehicleWeaponSelectionInput {
 
             Object element$iv = $this$any$iv[var4];
             KeyMapping it = (KeyMapping)element$iv;
-            int $i$a$-any-VehicleWeaponSelectionInput$handleInput$1 = 0;
+            int $i$a$_any_VehicleWeaponSelectionInput$handleInput$1 = 0;
             if (it.isActiveAndMatches(input)) {
                var9 = true;
                break;

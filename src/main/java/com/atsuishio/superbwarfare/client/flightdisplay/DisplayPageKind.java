@@ -142,7 +142,7 @@ public enum DisplayPageKind {
 
       for (Object element$iv$iv : $this$associateBy$iv) {
          DisplayPageKind it = (DisplayPageKind)element$iv$iv;
-         int $i$a$-associateBy-DisplayPageKind$Companion$BY_NAME$1 = 0;
+         int $i$a$_associateBy_DisplayPageKind$Companion$BY_NAME$1 = 0;
          destination$iv$iv.put(it.name(), element$iv$iv);
       }
 
@@ -164,7 +164,7 @@ public enum DisplayPageKind {
                if (var10000 != null) {
                   String var2 = var10000;
                   Map var3 = DisplayPageKind.BY_NAME;
-                  int $i$a$-let-DisplayPageKind$Companion$of$1 = 0;
+                  int $i$a$_let_DisplayPageKind$Companion$of$1 = 0;
                   DisplayPageKind var7 = (DisplayPageKind)var3.get(var2);
                   if (var7 != null) {
                      return var7;
@@ -187,7 +187,7 @@ public enum DisplayPageKind {
                if (var10000 != null) {
                   String var2 = var10000;
                   Map var3 = DisplayPageKind.BY_NAME;
-                  int $i$a$-let-DisplayPageKind$Companion$parseOrNull$1 = 0;
+                  int $i$a$_let_DisplayPageKind$Companion$parseOrNull$1 = 0;
                   return (DisplayPageKind)var3.get(var2);
                }
             }

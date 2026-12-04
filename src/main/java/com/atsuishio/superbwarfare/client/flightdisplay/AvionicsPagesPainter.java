@@ -100,7 +100,7 @@ public final class AvionicsPagesPainter {
       RwrDisplayState.Threat primary = (RwrDisplayState.Threat)CollectionsKt.firstOrNull(r.getThreats());
       int var10000;
       if (primary != null) {
-         int $i$a$-let-AvionicsPagesPainter$paintSpo15Gauge$primarySector$1 = 0;
+         int $i$a$_let_AvionicsPagesPainter$paintSpo15Gauge$primarySector$1 = 0;
          var10000 = spo15SectorIndex$superbwarfare(primary.getBearing());
       } else {
          var10000 = -1;
@@ -118,7 +118,7 @@ public final class AvionicsPagesPainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$paintSpo15Gauge_u24lambda_u247 = s$iv;
-      int $i$a$-shapes-AvionicsPagesPainter$paintSpo15Gauge$1 = 0;
+      int $i$a$_shapes_AvionicsPagesPainter$paintSpo15Gauge$1 = 0;
       s$iv.disc(cx, cy, radius, 0.0F, bg, 48);
       s$iv.disc(cx, cy, radius - 3.0F * scale, radius - 5.5F * scale, -13614018, 48);
       float arcR = radius * 0.78F;
@@ -165,7 +165,7 @@ public final class AvionicsPagesPainter {
 
             Object element$iv = var55.next();
             RwrDisplayState.Threat it = (RwrDisplayState.Threat)element$iv;
-            int $i$a$-any-AvionicsPagesPainter$paintSpo15Gauge$1$hasAir$1 = 0;
+            int $i$a$_any_AvionicsPagesPainter$paintSpo15Gauge$1$hasAir$1 = 0;
             if (it.getType() == RwrDisplayState.Type.AIR || it.getType() == RwrDisplayState.Type.MISSILE) {
                var101 = true;
                break;
@@ -182,7 +182,7 @@ public final class AvionicsPagesPainter {
          label364: {
             for (Object element$iv : $this$any$ivx) {
                RwrDisplayState.Threat it = (RwrDisplayState.Threat)element$iv;
-               int $i$a$-any-AvionicsPagesPainter$paintSpo15Gauge$1$hasGround$1 = 0;
+               int $i$a$_any_AvionicsPagesPainter$paintSpo15Gauge$1$hasGround$1 = 0;
                if (it.getType() == RwrDisplayState.Type.GROUND) {
                   var101 = true;
                   break label364;
@@ -208,7 +208,7 @@ public final class AvionicsPagesPainter {
          label367: {
             for (Object element$ivx : var65) {
                RwrDisplayState.Threat it = (RwrDisplayState.Threat)element$ivx;
-               int $i$a$-any-AvionicsPagesPainter$paintSpo15Gauge$1$litTypes$1 = 0;
+               int $i$a$_any_AvionicsPagesPainter$paintSpo15Gauge$1$litTypes$1 = 0;
                if (it.getType() == RwrDisplayState.Type.AIR) {
                   var101 = true;
                   break label367;
@@ -237,7 +237,7 @@ public final class AvionicsPagesPainter {
 
             Object element$ivxx = var79.next();
             RwrDisplayState.Threat it = (RwrDisplayState.Threat)element$ivxx;
-            int $i$a$-any-AvionicsPagesPainter$paintSpo15Gauge$1$litTypes$2 = 0;
+            int $i$a$_any_AvionicsPagesPainter$paintSpo15Gauge$1$litTypes$2 = 0;
             if (it.getType() == RwrDisplayState.Type.GROUND && it.getTracking()) {
                var101 = true;
                break;
@@ -263,7 +263,7 @@ public final class AvionicsPagesPainter {
 
             Object element$ivxx = var80.next();
             RwrDisplayState.Threat it = (RwrDisplayState.Threat)element$ivxx;
-            int $i$a$-any-AvionicsPagesPainter$paintSpo15Gauge$1$litTypes$3 = 0;
+            int $i$a$_any_AvionicsPagesPainter$paintSpo15Gauge$1$litTypes$3 = 0;
             if (it.getType() == RwrDisplayState.Type.GROUND && !it.getTracking()) {
                var101 = true;
                break;
@@ -282,7 +282,7 @@ public final class AvionicsPagesPainter {
          label372: {
             for (Object element$ivxx : var65) {
                RwrDisplayState.Threat it = (RwrDisplayState.Threat)element$ivxx;
-               int $i$a$-any-AvionicsPagesPainter$paintSpo15Gauge$1$litTypes$4 = 0;
+               int $i$a$_any_AvionicsPagesPainter$paintSpo15Gauge$1$litTypes$4 = 0;
                if (it.getType() == RwrDisplayState.Type.MISSILE) {
                   var101 = true;
                   break label372;
@@ -353,7 +353,7 @@ public final class AvionicsPagesPainter {
          Integer var10000 = r.getFlares();
          if (var10000 != null) {
             int it = var10000.intValue();
-            int $i$a$-let-AvionicsPagesPainter$paintSpo15Mfd$fStr$1 = 0;
+            int $i$a$_let_AvionicsPagesPainter$paintSpo15Mfd$fStr$1 = 0;
             var22 = it >= 255 ? "∞" : String.valueOf(it);
             if (var22 != null) {
                break label55;
@@ -368,7 +368,7 @@ public final class AvionicsPagesPainter {
          Integer var23 = r.getChaff();
          if (var23 != null) {
             int it = var23.intValue();
-            int $i$a$-let-AvionicsPagesPainter$paintSpo15Mfd$cStr$1 = 0;
+            int $i$a$_let_AvionicsPagesPainter$paintSpo15Mfd$cStr$1 = 0;
             var22 = it >= 255 ? "∞" : String.valueOf(it);
             if (var22 != null) {
                break label49;
@@ -434,7 +434,7 @@ public final class AvionicsPagesPainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$paintWesternRwrMfd_u24lambda_u2410 = s$iv;
-      int $i$a$-shapes-AvionicsPagesPainter$paintWesternRwrMfd$1 = 0;
+      int $i$a$_shapes_AvionicsPagesPainter$paintWesternRwrMfd$1 = 0;
       s$iv.disc(cx, cy, outer + 4.0F, 0.0F, p.getBlack(), 64);
       s$iv.disc(cx, cy, outer, outer - 2.5F, p.getFrame(), 64);
       s$iv.disc(cx, cy, outer * 0.64F, outer * 0.64F - 2.0F, p.getDim(), 64);
@@ -527,11 +527,11 @@ public final class AvionicsPagesPainter {
       label148: {
          Integer var58 = r.getFlares();
          if (var58 != null) {
-            $i$a$-shapes-AvionicsPagesPainter$paintWesternRwrMfd$1 = var58.intValue();
-            int $i$a$-let-AvionicsPagesPainter$paintWesternRwrMfd$fStr$1 = 0;
-            var59 = $i$a$-shapes-AvionicsPagesPainter$paintWesternRwrMfd$1 >= 255
+            $i$a$_shapes_AvionicsPagesPainter$paintWesternRwrMfd$1 = var58.intValue();
+            int $i$a$_let_AvionicsPagesPainter$paintWesternRwrMfd$fStr$1 = 0;
+            var59 = $i$a$_shapes_AvionicsPagesPainter$paintWesternRwrMfd$1 >= 255
                ? "∞"
-               : String.valueOf($i$a$-shapes-AvionicsPagesPainter$paintWesternRwrMfd$1);
+               : String.valueOf($i$a$_shapes_AvionicsPagesPainter$paintWesternRwrMfd$1);
             if (var59 != null) {
                break label148;
             }
@@ -564,7 +564,7 @@ public final class AvionicsPagesPainter {
       Object var10002;
       if (StringsKt.isBlank(var43)) {
          DisplayDraw var28 = var62;
-         int $i$a$-ifBlank-AvionicsPagesPainter$paintWesternRwrMfd$2 = 0;
+         int $i$a$_ifBlank_AvionicsPagesPainter$paintWesternRwrMfd$2 = 0;
          String var30 = "1x";
          var62 = var28;
          var10001 = g;
@@ -600,7 +600,7 @@ public final class AvionicsPagesPainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$paintHeliPfd_u24lambda_u2414 = s$iv;
-      int $i$a$-shapes-AvionicsPagesPainter$paintHeliPfd$1 = 0;
+      int $i$a$_shapes_AvionicsPagesPainter$paintHeliPfd$1 = 0;
       s$iv.rect(-500.0F, -1200.0F, 500.0F, 0.0F, p.getSky());
       s$iv.rect(-500.0F, 0.0F, 500.0F, 1200.0F, p.getGround());
       s$iv.rect(-500.0F, -2.0F, 500.0F, 2.0F, p.getWhite());
@@ -625,7 +625,7 @@ public final class AvionicsPagesPainter {
       DisplayDraw this_$ivx = DisplayDraw.INSTANCE;
       int $i$f$shapesx = 0;
       DisplayDraw.Shapes s$ivx = new DisplayDraw.Shapes(g);
-      int $i$a$-shapes-AvionicsPagesPainter$paintHeliPfd$2 = 0;
+      int $i$a$_shapes_AvionicsPagesPainter$paintHeliPfd$2 = 0;
       s$ivx.outline(cx - 22.0F, cy - 22.0F, cx + 22.0F, cy + 22.0F, 1.8F, p.getDim());
       s$ivx.line(cx, cy, vecX, vecYx, 3.2F, p.getGreen());
       s$ivx.disc(vecX, vecYx, 7.0F, 0.0F, p.getGreen(), 16);
@@ -655,7 +655,7 @@ public final class AvionicsPagesPainter {
       DisplayDraw this_$ivxx = DisplayDraw.INSTANCE;
       int $i$f$shapesxx = 0;
       DisplayDraw.Shapes s$ivxx = new DisplayDraw.Shapes(g);
-      int $i$a$-shapes-AvionicsPagesPainter$paintHeliPfd$3 = 0;
+      int $i$a$_shapes_AvionicsPagesPainter$paintHeliPfd$3 = 0;
       s$ivxx.outline(adiL, adiT, adiR, adiB, 2.0F, p.getFrame());
       s$ivxx.rect(tqLx, tqT, tqR, tqB, p.getTapeDark());
       s$ivxx.rect(tqLx + 6.0F, fillTop, tqR - 6.0F, tqB, tqColor);
@@ -686,7 +686,7 @@ public final class AvionicsPagesPainter {
       DisplayDraw.INSTANCE.text(g, $i$f$shapesxx + theme.getAltUnit(), (raL + raR) / 2.0F, 392.0F, 1.55F, p.getWhite(), DisplayDraw.Align.CENTER);
       int spd = MathKt.roundToInt(theme.formatSpeed(s.getSpeedKmh()));
       int it = MathKt.roundToInt(s.getHeading()) % 360;
-      int $i$a$-let-AvionicsPagesPainter$paintHeliPfd$hdg$1 = 0;
+      int $i$a$_let_AvionicsPagesPainter$paintHeliPfd$hdg$1 = 0;
       int hdg = it == 0 ? 360 : it;
       DisplayDraw.INSTANCE
          .text(g, (theme.getCyrillic() ? "СКР" : "IAS") + " " + spd + " " + theme.getSpeedUnit(), 26.0F, 464.0F, 1.55F, p.getWhite(), DisplayDraw.Align.LEFT);
@@ -793,7 +793,7 @@ public final class AvionicsPagesPainter {
       DisplayDraw this_$iv = DisplayDraw.INSTANCE;
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
-      int $i$a$-shapes-AvionicsPagesPainter$paintEngine$1 = 0;
+      int $i$a$_shapes_AvionicsPagesPainter$paintEngine$1 = 0;
       s$iv.rect(48.0F, 384.0F, 464.0F, 434.0F, p.getBlack());
       s$iv.outline(48.0F, 384.0F, 464.0F, 434.0F, 2.0F, abCol);
       s$iv.draw();
@@ -801,17 +801,17 @@ public final class AvionicsPagesPainter {
       var33 = s.getWingSweepDegrees();
       if (var33 != null) {
          double deg = var33.doubleValue();
-         int $i$a$-let-AvionicsPagesPainter$paintEngine$2 = 0;
+         int $i$a$_let_AvionicsPagesPainter$paintEngine$2 = 0;
          String swText = theme.getCyrillic() ? "СТРЕЛОВИДНОСТЬ: " + MathKt.roundToInt(deg) + "°" : "WING SWEEP: " + MathKt.roundToInt(deg) + "°";
          DisplayDraw.INSTANCE.text(g, swText, 256.0F, 466.0F, 1.6F, p.getCyan(), DisplayDraw.Align.CENTER);
       } else {
          AvionicsPagesPainter $this$paintEngine_u24lambda_u2422 = this;
-         $i$a$-shapes-AvionicsPagesPainter$paintEngine$1 = 0;
+         $i$a$_shapes_AvionicsPagesPainter$paintEngine$1 = 0;
          var33 = s.getGear();
          String var36;
          if (var33 != null) {
             double it = var33.doubleValue();
-            int $i$a$-let-AvionicsPagesPainter$paintEngine$3$gearText$1 = 0;
+            int $i$a$_let_AvionicsPagesPainter$paintEngine$3$gearText$1 = 0;
             boolean dn = it > 0.85;
             var36 = theme.getCyrillic() ? (dn ? "ШАССИ ВЫП" : "ШАССИ УБР") : (dn ? "GEAR DOWN" : "GEAR UP");
          } else {
@@ -910,7 +910,7 @@ public final class AvionicsPagesPainter {
       DisplayDraw this_$iv = DisplayDraw.INSTANCE;
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
-      int $i$a$-shapes-AvionicsPagesPainter$paintRotor$1 = 0;
+      int $i$a$_shapes_AvionicsPagesPainter$paintRotor$1 = 0;
       s$iv.rect(34.0F, 382.0F, 478.0F, 434.0F, p.getBlack());
       s$iv.outline(34.0F, 382.0F, 478.0F, 434.0F, 2.0F, mgbCol);
       s$iv.draw();
@@ -943,7 +943,7 @@ public final class AvionicsPagesPainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$paintHsi_u24lambda_u2426 = s$iv;
-      int $i$a$-shapes-AvionicsPagesPainter$paintHsi$1 = 0;
+      int $i$a$_shapes_AvionicsPagesPainter$paintHsi$1 = 0;
       s$iv.disc(cx, cy, rad + 2.0F, 0.0F, p.getBlack(), 64);
       s$iv.disc(cx, cy, rad, rad - 2.0F, p.getFrame(), 64);
       s$iv.disc(cx, cy, rad * 0.5F, rad * 0.5F - 1.5F, p.getDim(), 48);
@@ -999,7 +999,7 @@ public final class AvionicsPagesPainter {
       }
 
       int it = MathKt.roundToInt(hdg) % 360;
-      int $i$a$-let-AvionicsPagesPainter$paintHsi$hInt$1 = 0;
+      int $i$a$_let_AvionicsPagesPainter$paintHsi$hInt$1 = 0;
       int hInt = it == 0 ? 360 : it;
       DisplayDraw var50 = DisplayDraw.INSTANCE;
       String var29 = "%03d";
@@ -1013,7 +1013,7 @@ public final class AvionicsPagesPainter {
       var10000 = s.getRadarAltitude();
       if (var10000 != null) {
          double ra = var10000.doubleValue();
-         int $i$a$-let-AvionicsPagesPainter$paintHsi$2 = 0;
+         int $i$a$_let_AvionicsPagesPainter$paintHsi$2 = 0;
          int raltShown = MathKt.roundToInt(theme.formatRadarAlt(ra));
          DisplayDraw.INSTANCE.text(g, (theme.getCyrillic() ? "РВ" : "RALT") + " " + raltShown, 490.0F, 36.0F, 1.6F, p.getCyan(), DisplayDraw.Align.RIGHT);
       }
@@ -1049,7 +1049,7 @@ public final class AvionicsPagesPainter {
       DisplayDraw this_$iv = DisplayDraw.INSTANCE;
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes($g);
-      int $i$a$-shapes-AvionicsPagesPainter$paintEngine$bar$1 = 0;
+      int $i$a$_shapes_AvionicsPagesPainter$paintEngine$bar$1 = 0;
       s$iv.rect(x, y, x + w, y + h, $p.getTapeDark());
       s$iv.rect(x + 4.0F, y + h - fillH, x + w - 4.0F, y + h, col);
       s$iv.outline(x, y, x + w, y + h, 2.0F, $p.getFrame());
@@ -1065,7 +1065,7 @@ public final class AvionicsPagesPainter {
       DisplayDraw this_$iv = DisplayDraw.INSTANCE;
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes($g);
-      int $i$a$-shapes-AvionicsPagesPainter$paintRotor$bar$1 = 0;
+      int $i$a$_shapes_AvionicsPagesPainter$paintRotor$bar$1 = 0;
       s$iv.rect(x, y, x + w, y + h, $p.getTapeDark());
       s$iv.rect(x + 4.0F, y + h - fillH, x + w - 4.0F, y + h, col);
       s$iv.outline(x, y, x + w, y + h, 2.0F, $p.getFrame());

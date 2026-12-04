@@ -140,7 +140,7 @@ public final class FixedWingDynamicCamera {
       LocalPlayer var10000;
       if (mc.player != null) {
          LocalPlayer seat = mc.player;
-         int $i$a$-takeIf-FixedWingDynamicCamera$reset$player$1 = 0;
+         int $i$a$_takeIf_FixedWingDynamicCamera$reset$player$1 = 0;
          var10000 = seat.isAlive() && !seat.isSpectator() ? seat : null;
       } else {
          var10000 = null;
@@ -152,7 +152,7 @@ public final class FixedWingDynamicCamera {
       VehicleEntity var11;
       if ((it instanceof VehicleEntity ? (VehicleEntity)it : null) != null) {
          VehicleEntity var9 = var10;
-         int $i$a$-takeUnless-FixedWingDynamicCamera$reset$mounted$1 = 0;
+         int $i$a$_takeUnless_FixedWingDynamicCamera$reset$mounted$1 = 0;
          var11 = !var9.isRemoved() && !var9.isWreck() ? var9 : null;
       } else {
          var11 = null;

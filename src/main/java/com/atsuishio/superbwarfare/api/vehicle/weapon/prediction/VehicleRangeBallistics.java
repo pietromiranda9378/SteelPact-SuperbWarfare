@@ -130,7 +130,7 @@ public final class VehicleRangeBallistics {
       byte var9 = 36;
 
       for (int var10 = 0; var10 < var9; var10++) {
-         int $i$a$-repeat-VehicleRangeBallistics$solveRocket$1 = 0;
+         int $i$a$_repeat_VehicleRangeBallistics$solveRocket$1 = 0;
          Intrinsics.checkNotNullExpressionValue(direction, "element");
          if (!(Boolean)allowed.invoke(direction)) {
             return null;
@@ -174,7 +174,7 @@ public final class VehicleRangeBallistics {
             byte var31 = 0;
             byte var32 = 0;
             Object var33 = null;
-            int $i$a$-let-VehicleRangeBallistics$solveRocket$1$shot$1 = 0;
+            int $i$a$_let_VehicleRangeBallistics$solveRocket$1$shot$1 = 0;
             RocketMotorFlight var36 = new RocketMotorFlight(point.getMotor(), 0.0, 0.0, (Vec3)direction);
             var10000 = snapshot;
             var10001 = var33;
@@ -378,7 +378,7 @@ public final class VehicleRangeBallistics {
                         var10 = false;
                      } else {
                         NominalProjectileModels.Model it = var10000;
-                        int $i$a$-let-VehicleRangeBallistics$valid$1 = 0;
+                        int $i$a$_let_VehicleRangeBallistics$valid$1 = 0;
                         var10 = it.getMotion() == s.getMotionModel() && it.getCollision() == s.getCollisionModel();
                      }
 

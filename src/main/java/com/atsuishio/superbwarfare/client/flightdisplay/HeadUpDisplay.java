@@ -135,7 +135,7 @@ public final class HeadUpDisplay {
       stills.clear();
       if (live != null) {
          RenderTarget it = live;
-         int $i$a$-let-HeadUpDisplay$resetResources$1 = 0;
+         int $i$a$_let_HeadUpDisplay$resetResources$1 = 0;
          INSTANCE.disposeTarget(TuplesKt.to(it, LIVE_TEXTURE));
       }
 
@@ -226,7 +226,7 @@ public final class HeadUpDisplay {
             VehicleEntity var31 = rx instanceof VehicleEntity ? (VehicleEntity)rx : null;
             if ((rx instanceof VehicleEntity ? (VehicleEntity)rx : null) == null) {
                HeadUpDisplay $this$renderTick_u24lambda_u243 = this;
-               int $i$a$-run-HeadUpDisplay$renderTick$vehicle$1 = 0;
+               int $i$a$_run_HeadUpDisplay$renderTick$vehicle$1 = 0;
                liveVehicleId = -1;
                return;
             }
@@ -236,7 +236,7 @@ public final class HeadUpDisplay {
             DefaultVehicleResource.HeadUpDisplayResource var32 = HudSeats.liveFor(seat, this.resources(vehicle));
             if (var32 == null) {
                HeadUpDisplay $this$renderTick_u24lambda_u244 = this;
-               int $i$a$-run-HeadUpDisplay$renderTick$r$1 = 0;
+               int $i$a$_run_HeadUpDisplay$renderTick$r$1 = 0;
                liveVehicleId = -1;
                return;
             }
@@ -250,7 +250,7 @@ public final class HeadUpDisplay {
             HeadUpDisplay.Combiner var33 = this.liveCombiner(vehicle, rxx);
             if (var33 == null) {
                HeadUpDisplay $this$renderTick_u24lambda_u245 = this;
-               int $i$a$-run-HeadUpDisplay$renderTick$c$1 = 0;
+               int $i$a$_run_HeadUpDisplay$renderTick$c$1 = 0;
                liveVehicleId = -1;
                return;
             }
@@ -288,7 +288,7 @@ public final class HeadUpDisplay {
             RenderTarget var36 = live;
             if (live == null) {
                RenderTarget cx = this.createPixels(LIVE_TEXTURE, raster.getTargetSize());
-               int $i$a$-also-HeadUpDisplay$renderTick$target$1 = 0;
+               int $i$a$_also_HeadUpDisplay$renderTick$target$1 = 0;
                live = cx;
                var36 = cx;
             }
@@ -398,7 +398,7 @@ public final class HeadUpDisplay {
       }
 
       HeadUpDisplay $this$render_u24lambda_u247 = this;
-      int $i$a$-run-HeadUpDisplay$render$texture$1 = 0;
+      int $i$a$_run_HeadUpDisplay$render$texture$1 = 0;
       stillRequested.add(r);
    }
 
@@ -430,7 +430,7 @@ public final class HeadUpDisplay {
                for (int var16 = order.length; var15 < var16; var15++) {
                   int k = order[var15];
                   int[] it = corners[k];
-                  int $i$a$-let-HeadUpDisplay$emit$1 = 0;
+                  int $i$a$_let_HeadUpDisplay$emit$1 = 0;
                   Pair var18 = TuplesKt.to(it[0], it[1]);
                   int a = ((Number)var18.component1()).intValue();
                   int b = ((Number)var18.component2()).intValue();
@@ -489,7 +489,7 @@ public final class HeadUpDisplay {
          var10000 = this.vec(r.normal);
          if (var10000 != null) {
             Vector3d right = var10000;
-            int $i$a$-takeIf-HeadUpDisplay$fit$n$1 = 0;
+            int $i$a$_takeIf_HeadUpDisplay$fit$n$1 = 0;
             var10000 = right.lengthSquared() > 1.0E-9 ? right : null;
             if (var10000 != null) {
                var10000 = var10000.normalize();
@@ -502,7 +502,7 @@ public final class HeadUpDisplay {
 
                   Vector3d u0 = var10000;
                   Vector3d local = new Vector3d((Vector3dc)u0).sub((Vector3dc)new Vector3d((Vector3dc)n).mul(u0.dot((Vector3dc)n)));
-                  int $i$a$-takeIf-HeadUpDisplay$fit$up$1 = 0;
+                  int $i$a$_takeIf_HeadUpDisplay$fit$up$1 = 0;
                   var10000 = local.lengthSquared() > 1.0E-9 ? local : null;
                   if (var10000 != null) {
                      var10000 = var10000.normalize();
@@ -510,10 +510,10 @@ public final class HeadUpDisplay {
                         Vector3d up = var10000;
                         if (r.width > 0.01 && r.width < 1.0 && r.height > 0.01 && r.height < 1.0) {
                            right = new Vector3d((Vector3dc)up).cross((Vector3dc)n).normalize();
-                           $i$a$-takeIf-HeadUpDisplay$fit$n$1 = 0;
+                           $i$a$_takeIf_HeadUpDisplay$fit$n$1 = 0;
 
-                           for (var44 = new Vector3d[9][]; $i$a$-takeIf-HeadUpDisplay$fit$n$1 < 9; $i$a$-takeIf-HeadUpDisplay$fit$n$1++) {
-                              int azMin = $i$a$-takeIf-HeadUpDisplay$fit$n$1;
+                           for (var44 = new Vector3d[9][]; $i$a$_takeIf_HeadUpDisplay$fit$n$1 < 9; $i$a$_takeIf_HeadUpDisplay$fit$n$1++) {
+                              int azMin = $i$a$_takeIf_HeadUpDisplay$fit$n$1;
                               int var13 = 0;
 
                               Vector3d[] azMax;
@@ -523,15 +523,15 @@ public final class HeadUpDisplay {
                                     .add((Vector3dc)new Vector3d((Vector3dc)up).mul(((double)var13 / 8 - 0.5) * r.height));
                               }
 
-                              var44[$i$a$-takeIf-HeadUpDisplay$fit$n$1] = azMax;
+                              var44[$i$a$_takeIf_HeadUpDisplay$fit$n$1] = azMax;
                            }
 
                            Vector3d[][] localx = var44;
-                           $i$a$-takeIf-HeadUpDisplay$fit$up$1 = 0;
+                           $i$a$_takeIf_HeadUpDisplay$fit$up$1 = 0;
 
                            double[][][] var47;
-                           for (var47 = new double[9][][]; $i$a$-takeIf-HeadUpDisplay$fit$up$1 < 9; $i$a$-takeIf-HeadUpDisplay$fit$up$1++) {
-                              int var49 = $i$a$-takeIf-HeadUpDisplay$fit$up$1;
+                           for (var47 = new double[9][][]; $i$a$_takeIf_HeadUpDisplay$fit$up$1 < 9; $i$a$_takeIf_HeadUpDisplay$fit$up$1++) {
+                              int var49 = $i$a$_takeIf_HeadUpDisplay$fit$up$1;
                               int var50 = 0;
 
                               double[][] var15;
@@ -547,7 +547,7 @@ public final class HeadUpDisplay {
                                  var15[var50] = elMax;
                               }
 
-                              var47[$i$a$-takeIf-HeadUpDisplay$fit$up$1] = var15;
+                              var47[$i$a$_takeIf_HeadUpDisplay$fit$up$1] = var15;
                            }
 
                            double[][][] angles = var47;
@@ -558,12 +558,12 @@ public final class HeadUpDisplay {
                            }
 
                            double[] it = (double[])var52.next();
-                           int $i$a$-minOf-HeadUpDisplay$fit$azMin$1 = 0;
+                           int $i$a$_minOf_HeadUpDisplay$fit$azMin$1 = 0;
                            double var56 = it[0];
 
                            while (var52.hasNext()) {
                               double[] itx = (double[])var52.next();
-                              int $i$a$-minOf-HeadUpDisplay$fit$azMin$1x = 0;
+                              int $i$a$_minOf_HeadUpDisplay$fit$azMin$1x = 0;
                               double azC = itx[0];
                               var56 = Math.min(var56, azC);
                            }
@@ -574,12 +574,12 @@ public final class HeadUpDisplay {
                            }
 
                            double[] itx = (double[])var55.next();
-                           int $i$a$-maxOf-HeadUpDisplay$fit$azMax$1 = 0;
+                           int $i$a$_maxOf_HeadUpDisplay$fit$azMax$1 = 0;
                            double field = itx[0];
 
                            while (var55.hasNext()) {
                               double[] itxx = (double[])var55.next();
-                              int $i$a$-maxOf-HeadUpDisplay$fit$azMax$1x = 0;
+                              int $i$a$_maxOf_HeadUpDisplay$fit$azMax$1x = 0;
                               double elC = itxx[0];
                               field = Math.max(field, elC);
                            }
@@ -590,12 +590,12 @@ public final class HeadUpDisplay {
                            }
 
                            double[] itxx = (double[])var59.next();
-                           int $i$a$-minOf-HeadUpDisplay$fit$elMin$1 = 0;
+                           int $i$a$_minOf_HeadUpDisplay$fit$elMin$1 = 0;
                            double var66 = itxx[1];
 
                            while (var59.hasNext()) {
                               double[] itxxx = (double[])var59.next();
-                              int $i$a$-minOf-HeadUpDisplay$fit$elMin$1x = 0;
+                              int $i$a$_minOf_HeadUpDisplay$fit$elMin$1x = 0;
                               double size = itxxx[1];
                               var66 = Math.min(var66, size);
                            }
@@ -606,12 +606,12 @@ public final class HeadUpDisplay {
                            }
 
                            double[] itxxx = (double[])var64.next();
-                           int $i$a$-maxOf-HeadUpDisplay$fit$elMax$1 = 0;
+                           int $i$a$_maxOf_HeadUpDisplay$fit$elMax$1 = 0;
                            double elC = itxxx[1];
 
                            while (var64.hasNext()) {
                               double[] itxxxx = (double[])var64.next();
-                              int $i$a$-maxOf-HeadUpDisplay$fit$elMax$1x = 0;
+                              int $i$a$_maxOf_HeadUpDisplay$fit$elMax$1x = 0;
                               double px = itxxxx[1];
                               elC = Math.max(elC, px);
                            }
@@ -765,7 +765,7 @@ public final class HeadUpDisplay {
       if (a != null) {
          boolean var17;
          label47: {
-            int $i$a$-takeIf-HeadUpDisplay$vec$1 = 0;
+            int $i$a$_takeIf_HeadUpDisplay$vec$1 = 0;
             if (a.length == 3) {
                double[] $this$all$iv = a;
                int $i$f$all = 0;
@@ -779,7 +779,7 @@ public final class HeadUpDisplay {
                   }
 
                   double element$iv = $this$all$iv[var7];
-                  int $i$a$-all-HeadUpDisplay$vec$1$1 = 0;
+                  int $i$a$_all_HeadUpDisplay$vec$1$1 = 0;
                   if (Double.isInfinite(element$iv) || Double.isNaN(element$iv)) {
                      var17 = false;
                      break;
@@ -800,7 +800,7 @@ public final class HeadUpDisplay {
          double[] var18 = var17 ? a : null;
          if ((var17 ? a : null) != null) {
             double[] it = var18;
-            int $i$a$-let-HeadUpDisplay$vec$2 = 0;
+            int $i$a$_let_HeadUpDisplay$vec$2 = 0;
             return new Vector3d(it[0], it[1], it[2]);
          }
       }
@@ -873,10 +873,10 @@ public final class HeadUpDisplay {
             graphics = new GuiGraphics(mc, buffers);
             f = c.getFrame();
             if (raster != null) {
-               int $i$a$-let-HeadUpDisplay$paint$guiPixelTexels$1 = 0;
+               int $i$a$_let_HeadUpDisplay$paint$guiPixelTexels$1 = 0;
                Float gunsight = (float)(mc.getWindow().getGuiScale() / raster.getScreenPixelsPerTexel());
                float it = gunsight.floatValue();
-               int $i$a$-takeIf-HeadUpDisplay$paint$guiPixelTexels$2 = 0;
+               int $i$a$_takeIf_HeadUpDisplay$paint$guiPixelTexels$2 = 0;
                Float var10000 = !Float.isInfinite(it) && !Float.isNaN(it) && it > 0.0F ? gunsight : null;
                if (var10000 != null) {
                   var30 = var10000;

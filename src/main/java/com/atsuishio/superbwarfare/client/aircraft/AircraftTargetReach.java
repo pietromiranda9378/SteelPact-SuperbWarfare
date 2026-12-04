@@ -64,7 +64,7 @@ public final class AircraftTargetReach {
          AircraftTargetReach var0 = INSTANCE;
 
          try {
-            int $i$a$-runCatching-AircraftTargetReach$install$1 = 0;
+            int $i$a$_runCatching_AircraftTargetReach$install$1 = 0;
             Class var10000 = Class.forName("dev.ballistics.client.VehicleRadarDisplay");
             Class[] var3 = new Class[]{BiFunction.class};
             Method var7 = var10000.getMethod("setMarkerNote", var3);

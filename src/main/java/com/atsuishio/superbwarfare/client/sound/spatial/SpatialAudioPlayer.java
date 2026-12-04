@@ -107,7 +107,7 @@ public final class SpatialAudioPlayer {
                }
 
                int element$iv = $this$firstOrNull$iv[var8];
-               int $i$a$-firstOrNull-SpatialAudioPlayer$remap$target$1 = 0;
+               int $i$a$_firstOrNull_SpatialAudioPlayer$remap$target$1 = 0;
                if (present[element$iv]) {
                   var18 = element$iv;
                   break;
@@ -158,7 +158,7 @@ public final class SpatialAudioPlayer {
             if (0 <= camera ? camera < mix.size() : false) {
                var10000 = mix.get(camera);
             } else {
-               int $i$a$-getOrElse-SpatialAudioPlayer$handle$category$1 = 0;
+               int $i$a$_getOrElse_SpatialAudioPlayer$handle$category$1 = 0;
                var10000 = SpatialAudio.Category.WEAPON;
             }
 
@@ -166,7 +166,7 @@ public final class SpatialAudioPlayer {
             if (category == SpatialAudio.Category.WEAPON) {
                VehicleSettingsCategory var27 = VehicleSettingsCategory.Companion.fromWire(message.getVehicleCategory());
                if (var27 != null) {
-                  int $i$a$-let-SpatialAudioPlayer$handle$mix$1 = 0;
+                  int $i$a$_let_SpatialAudioPlayer$handle$mix$1 = 0;
                   var10000 = VehicleAudioMix.firing(var27);
                } else {
                   var10000 = null;
@@ -195,7 +195,7 @@ public final class SpatialAudioPlayer {
 
                      double[] weightsx = remap(var25, delay);
                      if (source != null) {
-                        int $i$a$-let-SpatialAudioPlayer$handle$velocity$1 = 0;
+                        int $i$a$_let_SpatialAudioPlayer$handle$velocity$1 = 0;
                         var10000 = SpatialDoppler.entityVelocity(source);
                      } else {
                         var10000 = null;
@@ -220,7 +220,7 @@ public final class SpatialAudioPlayer {
                                        )
                                     );
                               } else {
-                                 int $i$a$-queueClientWorkIfDelayed-SpatialAudioPlayer$handle$1 = 0;
+                                 int $i$a$_queueClientWorkIfDelayed_SpatialAudioPlayer$handle$1 = 0;
                                  if (Minecraft.getInstance().level == level) {
                                     access$play(INSTANCE, category, sound, pos, volume, message.getPitch(), velocityx, false, message, mixx);
                                  }
@@ -310,13 +310,13 @@ public final class SpatialAudioPlayer {
                      var34 = minElem$iv;
                   } else {
                      SpatialAudioPlayer.OneShot it = (SpatialAudioPlayer.OneShot)minElem$iv;
-                     int $i$a$-minByOrNull-SpatialAudioPlayer$play$weakest$1 = 0;
+                     int $i$a$_minByOrNull_SpatialAudioPlayer$play$weakest$1 = 0;
                      double minValue$iv = it.weight(nanos);
 
                      do {
                         Object e$iv = iterator$iv.next();
                         SpatialAudioPlayer.OneShot itx = (SpatialAudioPlayer.OneShot)e$iv;
-                        int $i$a$-minByOrNull-SpatialAudioPlayer$play$weakest$1x = 0;
+                        int $i$a$_minByOrNull_SpatialAudioPlayer$play$weakest$1x = 0;
                         double v$iv = itx.weight(nanos);
                         if (Double.compare(minValue$iv, v$iv) > 0) {
                            minElem$iv = e$iv;

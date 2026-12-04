@@ -67,7 +67,7 @@ public final class ProjectileObbTargets {
       } else {
          ProjectileObbTargets.State state = var10000;
          synchronized (state) {
-            int $i$a$-synchronized-ProjectileObbTargets$candidates$1 = 0;
+            int $i$a$_synchronized_ProjectileObbTargets$candidates$1 = 0;
             Set var8 = state.getSpatial().getOrder$superbwarfare().keySet();
             Intrinsics.checkNotNullExpressionValue(var8, "<get-keys>(...)");
             Collection $this$toTypedArray$iv = var8;
@@ -89,7 +89,7 @@ public final class ProjectileObbTargets {
       } else {
          ProjectileObbTargets.State state = var10000;
          synchronized (state) {
-            int $i$a$-synchronized-ProjectileObbTargets$candidates$2 = 0;
+            int $i$a$_synchronized_ProjectileObbTargets$candidates$2 = 0;
             return state.getSpatial().query(bounds, ProjectileObbTargets::candidates$lambda$2$lambda$1);
          }
       }
@@ -109,7 +109,7 @@ public final class ProjectileObbTargets {
          } else {
             ProjectileObbTargets.State state = var10000;
             synchronized (state) {
-               int $i$a$-synchronized-ProjectileObbTargets$mayHaveProjectileCandidates$1 = 0;
+               int $i$a$_synchronized_ProjectileObbTargets$mayHaveProjectileCandidates$1 = 0;
                return state.getSpatial().mayHave(bounds, ProjectileObbTargets::mayHaveProjectileCandidates$lambda$4$lambda$3);
             }
          }
@@ -137,7 +137,7 @@ public final class ProjectileObbTargets {
          Intrinsics.checkNotNullExpressionValue(var10000, "computeIfAbsent(...)");
          ProjectileObbTargets.State state = (ProjectileObbTargets.State)var10000;
          synchronized (state) {
-            int $i$a$-synchronized-ProjectileObbTargets$tracked$1 = 0;
+            int $i$a$_synchronized_ProjectileObbTargets$tracked$1 = 0;
             if (!state.getOwners().containsKey(entity)) {
                ProjectileObbTargets.Target target = new ProjectileObbTargets.Target(entity);
                state.getOwners().put(entity, target);
@@ -160,7 +160,7 @@ public final class ProjectileObbTargets {
          ProjectileObbTargets.State state = var10000;
          if (publishesAuthoredBoxes.get(vehicle.getClass())) {
             synchronized (state) {
-               int $i$a$-synchronized-ProjectileObbTargets$updated$1 = 0;
+               int $i$a$_synchronized_ProjectileObbTargets$updated$1 = 0;
                ProjectileObbTargets.Target var9 = state.getOwners().get(vehicle);
                if (var9 != null) {
                   ProjectileObbTargets.Target target = var9;
@@ -188,7 +188,7 @@ public final class ProjectileObbTargets {
 
          for (Object source$iv : boxes) {
             OBBInfo it = (OBBInfo)source$iv;
-            int $i$a$-boundsOf$superbwarfare-ProjectileObbTargets$publish$bounds$1 = 0;
+            int $i$a$_boundsOf$superbwarfare_ProjectileObbTargets$publish$bounds$1 = 0;
             OBB box$iv = it.getOBB();
             double r$iv = box$iv.extents().length();
             Vector3d p$iv = box$iv.center;
@@ -234,7 +234,7 @@ public final class ProjectileObbTargets {
       if (var10000 != null) {
          ProjectileObbTargets.State state = var10000;
          synchronized (state) {
-            int $i$a$-synchronized-ProjectileObbTargets$left$1 = 0;
+            int $i$a$_synchronized_ProjectileObbTargets$left$1 = 0;
             ProjectileObbTargets.Target var9 = state.getOwners().remove(event.getEntity());
             if (var9 != null) {
                ProjectileObbTargets.Target target = var9;
@@ -406,7 +406,7 @@ public final class ProjectileObbTargets {
 
                Object element$iv = var4.next();
                OBB it = (OBB)element$iv;
-               int $i$a$-any-ProjectileObbTargets$Target$mayOverlap$1 = 0;
+               int $i$a$_any_ProjectileObbTargets$Target$mayOverlap$1 = 0;
                if (this.overlaps(it, bounds)) {
                   var8 = true;
                   break;
@@ -437,7 +437,7 @@ public final class ProjectileObbTargets {
 
                Object element$iv = var4.next();
                OBB it = (OBB)element$iv;
-               int $i$a$-any-ProjectileObbTargets$Target$collides$1 = 0;
+               int $i$a$_any_ProjectileObbTargets$Target$collides$1 = 0;
                if (this.overlaps(it, bounds) && OBB.Companion.isColliding(it, bounds)) {
                   var8 = true;
                   break;

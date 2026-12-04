@@ -35,7 +35,7 @@ public final class DepletionReload {
 
       for (Object element$iv$iv : $this$filter$iv) {
          List it = (List)element$iv$iv;
-         int $i$a$-filter-DepletionReload$seconds$pts$1 = 0;
+         int $i$a$_filter_DepletionReload$seconds$pts$1 = 0;
          if (it.size() >= 2) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -48,7 +48,7 @@ public final class DepletionReload {
 
       for (Object item$iv$iv : $this$filter$iv) {
          List var31 = (List)item$iv$iv;
-         int $i$a$-map-DepletionReload$seconds$pts$2 = 0;
+         int $i$a$_map_DepletionReload$seconds$pts$2 = 0;
          destination$iv$iv.add(TuplesKt.to(var31.get(0), var31.get(1)));
       }
 

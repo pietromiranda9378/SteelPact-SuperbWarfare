@@ -103,7 +103,7 @@ public class SwarmDroneEntity extends MissileProjectile implements BasicGeoProje
             Entity var18 = SeekTool.seekDecoy((Entity)this, 32.0, 90.0);
             if (var18 != null) {
                Entity it = var18;
-               int $i$a$-let-SwarmDroneEntity$tick$1 = 0;
+               int $i$a$_let_SwarmDroneEntity$tick$1 = 0;
                super.entityData.set(MissileProjectile.TARGET_UUID, it.getStringUUID());
                this.distracted = true;
             }

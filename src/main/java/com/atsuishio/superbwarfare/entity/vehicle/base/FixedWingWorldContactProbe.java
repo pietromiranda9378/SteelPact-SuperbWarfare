@@ -96,7 +96,7 @@ public final class FixedWingWorldContactProbe {
 
                      Object element$iv = sectionVisits.next();
                      OBBInfo it = (OBBInfo)element$iv;
-                     int $i$a$-none-FixedWingWorldContactProbe$sample$1 = 0;
+                     int $i$a$_none_FixedWingWorldContactProbe$sample$1 = 0;
                      if (it.getLandingGear()) {
                         var100 = false;
                         break;
@@ -240,7 +240,7 @@ public final class FixedWingWorldContactProbe {
                                                                            Object var104 = countedFull;
                                                                            if (countedFull == null) {
                                                                               LongOpenHashSet var91 = new LongOpenHashSet();
-                                                                              int $i$a$-also-FixedWingWorldContactProbe$sample$2 = 0;
+                                                                              int $i$a$_also_FixedWingWorldContactProbe$sample$2 = 0;
                                                                               countedFull = var91;
                                                                               var104 = var91;
                                                                            }
@@ -266,7 +266,7 @@ public final class FixedWingWorldContactProbe {
                                                                               var10000 = (ServerLevel)partialShapes;
                                                                               if (partialShapes == null) {
                                                                                  Long2ObjectOpenHashMap var95 = new Long2ObjectOpenHashMap();
-                                                                                 int $i$a$-also-FixedWingWorldContactProbe$sample$3 = 0;
+                                                                                 int $i$a$_also_FixedWingWorldContactProbe$sample$3 = 0;
                                                                                  partialShapes = var95;
                                                                                  var10000 = var95;
                                                                               }

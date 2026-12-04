@@ -212,7 +212,7 @@ public final class CockpitHudPainter {
       Double var10000 = s.getMach();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintUsEarly$1 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUsEarly$1 = 0;
          Locale var33 = Locale.ROOT;
          String var34 = "M%.2f";
          Object[] var35 = new Object[]{it};
@@ -225,7 +225,7 @@ public final class CockpitHudPainter {
       var10000 = s.getLiftG();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintUsEarly$2 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUsEarly$2 = 0;
          Locale var48 = Locale.ROOT;
          String var52 = "G%.1f";
          Object[] var56 = new Object[]{it};
@@ -238,7 +238,7 @@ public final class CockpitHudPainter {
       var10000 = s.getAngleOfAttack();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintUsEarly$3 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUsEarly$3 = 0;
          Locale var49 = Locale.ROOT;
          String var53 = "A%.1f";
          Object[] var57 = new Object[]{it};
@@ -259,7 +259,7 @@ public final class CockpitHudPainter {
       var10000 = s.getWingSweepDegrees();
       if (var10000 != null) {
          double itx = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintUsEarly$4 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUsEarly$4 = 0;
          Locale var54 = Locale.ROOT;
          String var58 = "SWP %d";
          Object[] var36 = new Object[]{MathKt.roundToInt(itx)};
@@ -272,7 +272,7 @@ public final class CockpitHudPainter {
       var10000 = s.getThrottle();
       if (var10000 != null) {
          double itx = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintUsEarly$5 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUsEarly$5 = 0;
          Locale var55 = Locale.ROOT;
          String var59 = "THR %d";
          Object[] var60 = new Object[]{MathKt.roundToInt(itx * 100)};
@@ -330,7 +330,7 @@ public final class CockpitHudPainter {
       Double var10000 = s.getMach();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintUsLegacy$1 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUsLegacy$1 = 0;
          Locale var34 = Locale.ROOT;
          String var35 = "M %.2f";
          Object[] var36 = new Object[]{it};
@@ -343,7 +343,7 @@ public final class CockpitHudPainter {
       var10000 = s.getLiftG();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintUsLegacy$2 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUsLegacy$2 = 0;
          Locale var52 = Locale.ROOT;
          String var55 = "%.1f G";
          Object[] var59 = new Object[]{it};
@@ -356,7 +356,7 @@ public final class CockpitHudPainter {
       var10000 = s.getAngleOfAttack();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintUsLegacy$3 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUsLegacy$3 = 0;
          Locale var53 = Locale.ROOT;
          String var56 = "AOA %.1f";
          Object[] var60 = new Object[]{it};
@@ -369,7 +369,7 @@ public final class CockpitHudPainter {
       String var64 = this.ammoLabel(s);
       if (var64 != null) {
          String it = var64;
-         int $i$a$-let-CockpitHudPainter$paintUsLegacy$4 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUsLegacy$4 = 0;
          c.text("GUN " + it, lx, ly, 1.3F * ts, col, DisplayDraw.Align.LEFT);
       }
 
@@ -378,7 +378,7 @@ public final class CockpitHudPainter {
       var10000 = s.getRadarAltitude();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintUsLegacy$5 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUsLegacy$5 = 0;
          Locale var57 = Locale.ROOT;
          String var61 = "R %d";
          Object[] var37 = new Object[]{MathKt.roundToInt(it * 10.0)};
@@ -402,7 +402,7 @@ public final class CockpitHudPainter {
          var10000 = s.getThrottle();
          if (var10000 != null) {
             double it = var10000.doubleValue();
-            int $i$a$-let-CockpitHudPainter$paintUsLegacy$thrStr$1 = 0;
+            int $i$a$_let_CockpitHudPainter$paintUsLegacy$thrStr$1 = 0;
             var66 = "THR " + MathKt.roundToInt(it * 100);
          } else {
             var66 = null;
@@ -411,7 +411,7 @@ public final class CockpitHudPainter {
 
       String thrStr = var66;
       if (thrStr != null) {
-         int $i$a$-let-CockpitHudPainter$paintUsLegacy$6 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUsLegacy$6 = 0;
          c.text(thrStr, rx, ry, 1.3F * ts, col, DisplayDraw.Align.RIGHT);
       }
 
@@ -488,7 +488,7 @@ public final class CockpitHudPainter {
       Double var74 = s.getAngleOfAttack();
       if (var74 != null) {
          double it = var74.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintUsNavy$1 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUsNavy$1 = 0;
          Locale var34 = Locale.ROOT;
          String var35 = "α %.1f";
          Object[] var36 = new Object[]{it};
@@ -501,7 +501,7 @@ public final class CockpitHudPainter {
       Double var75 = s.getMach();
       if (var75 != null) {
          double it = var75.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintUsNavy$2 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUsNavy$2 = 0;
          Locale var57 = Locale.ROOT;
          String var62 = "M %.2f";
          Object[] var66 = new Object[]{it};
@@ -514,7 +514,7 @@ public final class CockpitHudPainter {
       Double var76 = s.getLiftG();
       if (var76 != null) {
          double it = var76.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintUsNavy$3 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUsNavy$3 = 0;
          Locale var58 = Locale.ROOT;
          String var63 = "G %.1f";
          Object[] var67 = new Object[]{it};
@@ -527,7 +527,7 @@ public final class CockpitHudPainter {
       String var77 = this.ammoLabel(s);
       if (var77 != null) {
          String it = var77;
-         int $i$a$-let-CockpitHudPainter$paintUsNavy$4 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUsNavy$4 = 0;
          c.text("GUN " + it, lx, ly, 1.35F * ts, col, DisplayDraw.Align.LEFT);
       }
 
@@ -536,7 +536,7 @@ public final class CockpitHudPainter {
       Double var78 = s.getRadarAltitude();
       if (var78 != null) {
          double it = var78.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintUsNavy$5 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUsNavy$5 = 0;
          Locale var64 = Locale.ROOT;
          String var68 = "%d R";
          Object[] var37 = new Object[]{MathKt.roundToInt(it * 10.0)};
@@ -556,7 +556,7 @@ public final class CockpitHudPainter {
       Double var79 = s.getWingSweepDegrees();
       if (var79 != null) {
          double it = var79.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintUsNavy$6 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUsNavy$6 = 0;
          Locale var65 = Locale.ROOT;
          String var69 = "SWP %d°";
          Object[] var70 = new Object[]{MathKt.roundToInt(it)};
@@ -572,7 +572,7 @@ public final class CockpitHudPainter {
          Double var80 = s.getThrottle();
          if (var80 != null) {
             double it = var80.doubleValue();
-            int $i$a$-let-CockpitHudPainter$paintUsNavy$7 = 0;
+            int $i$a$_let_CockpitHudPainter$paintUsNavy$7 = 0;
             c.text("THR " + MathKt.roundToInt(it * 100), rx, ry, 1.35F * ts, col, DisplayDraw.Align.RIGHT);
          }
       }
@@ -631,7 +631,7 @@ public final class CockpitHudPainter {
       var10000 = s.getMach();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintUs5thGen$1 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUs5thGen$1 = 0;
          Locale var36 = Locale.ROOT;
          String var37 = "M %.2f";
          Object[] var38 = new Object[]{it};
@@ -644,7 +644,7 @@ public final class CockpitHudPainter {
       var10000 = s.getLiftG();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintUs5thGen$2 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUs5thGen$2 = 0;
          Locale var49 = Locale.ROOT;
          String var52 = "%.1fG";
          Object[] var55 = new Object[]{it};
@@ -657,7 +657,7 @@ public final class CockpitHudPainter {
       var10000 = s.getAngleOfAttack();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintUs5thGen$3 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUs5thGen$3 = 0;
          Locale var50 = Locale.ROOT;
          String var53 = "α %.1f";
          Object[] var56 = new Object[]{it};
@@ -671,7 +671,7 @@ public final class CockpitHudPainter {
       var10000 = s.getRadarAltitude();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintUs5thGen$4 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUs5thGen$4 = 0;
          Locale var54 = Locale.ROOT;
          String var57 = "R %d";
          Object[] var39 = new Object[]{MathKt.roundToInt(it * 10.0)};
@@ -694,7 +694,7 @@ public final class CockpitHudPainter {
       String var62 = this.ammoLabel(s);
       if (var62 != null) {
          String it = var62;
-         int $i$a$-let-CockpitHudPainter$paintUs5thGen$5 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUs5thGen$5 = 0;
          c.text("M61 " + it, rx, ry, 1.3F * ts, col, DisplayDraw.Align.RIGHT);
       }
 
@@ -760,7 +760,7 @@ public final class CockpitHudPainter {
       Double var10000 = s.getMach();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintUkEuro$1 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUkEuro$1 = 0;
          Locale var33 = Locale.ROOT;
          String var34 = "M %.2f";
          Object[] var35 = new Object[]{it};
@@ -773,7 +773,7 @@ public final class CockpitHudPainter {
       var10000 = s.getLiftG();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintUkEuro$2 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUkEuro$2 = 0;
          Locale var44 = Locale.ROOT;
          String var48 = "G %.1f";
          Object[] var52 = new Object[]{it};
@@ -786,7 +786,7 @@ public final class CockpitHudPainter {
       var10000 = s.getAngleOfAttack();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintUkEuro$3 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUkEuro$3 = 0;
          Locale var45 = Locale.ROOT;
          String var49 = "α %.1f";
          Object[] var53 = new Object[]{it};
@@ -800,7 +800,7 @@ public final class CockpitHudPainter {
       var10000 = s.getRadarAltitude();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintUkEuro$4 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUkEuro$4 = 0;
          Locale var50 = Locale.ROOT;
          String var54 = "RAD %d";
          Object[] var36 = new Object[]{MathKt.roundToInt(it * 10.0)};
@@ -813,7 +813,7 @@ public final class CockpitHudPainter {
       var10000 = s.getWingSweepDegrees();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintUkEuro$5 = 0;
+         int $i$a$_let_CockpitHudPainter$paintUkEuro$5 = 0;
          Locale var51 = Locale.ROOT;
          String var55 = "SWP %d°";
          Object[] var56 = new Object[]{MathKt.roundToInt(it)};
@@ -878,7 +878,7 @@ public final class CockpitHudPainter {
       var10000 = s.getMach();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintFrench$1 = 0;
+         int $i$a$_let_CockpitHudPainter$paintFrench$1 = 0;
          Locale var33 = Locale.ROOT;
          String itx = "%.2f";
          Object[] var35 = new Object[]{it};
@@ -891,7 +891,7 @@ public final class CockpitHudPainter {
       var10000 = s.getRadarAltitude();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintFrench$2 = 0;
+         int $i$a$_let_CockpitHudPainter$paintFrench$2 = 0;
          Locale var43 = Locale.ROOT;
          String var44 = "%d H";
          Object[] var48 = new Object[]{MathKt.roundToInt(it * 10.0)};
@@ -907,7 +907,7 @@ public final class CockpitHudPainter {
       var10000 = s.getAngleOfAttack();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintFrench$3 = 0;
+         int $i$a$_let_CockpitHudPainter$paintFrench$3 = 0;
          Locale var37 = Locale.ROOT;
          String var38 = "α %.1f";
          Object[] var39 = new Object[]{it};
@@ -919,7 +919,7 @@ public final class CockpitHudPainter {
       var10000 = s.getLiftG();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintFrench$4 = 0;
+         int $i$a$_let_CockpitHudPainter$paintFrench$4 = 0;
          Locale var51 = Locale.ROOT;
          String var52 = "%.1fG";
          Object[] var53 = new Object[]{it};
@@ -931,7 +931,7 @@ public final class CockpitHudPainter {
       String var58 = this.ammoLabel(s);
       if (var58 != null) {
          String it = var58;
-         int $i$a$-let-CockpitHudPainter$paintFrench$5 = 0;
+         int $i$a$_let_CockpitHudPainter$paintFrench$5 = 0;
          c.text("CAN " + it, rx, botY - line, 1.35F * ts, col, DisplayDraw.Align.RIGHT);
       }
 
@@ -1003,7 +1003,7 @@ public final class CockpitHudPainter {
       Double var10000 = s.getMach();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintSwedish$1 = 0;
+         int $i$a$_let_CockpitHudPainter$paintSwedish$1 = 0;
          Locale var36 = Locale.ROOT;
          String var37 = "M%.2f";
          Object[] var38 = new Object[]{it};
@@ -1016,7 +1016,7 @@ public final class CockpitHudPainter {
       var10000 = s.getLiftG();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintSwedish$2 = 0;
+         int $i$a$_let_CockpitHudPainter$paintSwedish$2 = 0;
          Locale var47 = Locale.ROOT;
          String var49 = "G%.1f";
          Object[] var51 = new Object[]{it};
@@ -1029,7 +1029,7 @@ public final class CockpitHudPainter {
       var10000 = s.getAngleOfAttack();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintSwedish$3 = 0;
+         int $i$a$_let_CockpitHudPainter$paintSwedish$3 = 0;
          Locale var48 = Locale.ROOT;
          String var50 = "α%.1f";
          Object[] var52 = new Object[]{it};
@@ -1083,7 +1083,7 @@ public final class CockpitHudPainter {
       Double var10000 = s.getMach();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintRuIls31$1 = 0;
+         int $i$a$_let_CockpitHudPainter$paintRuIls31$1 = 0;
          Locale horSpan = Locale.ROOT;
          String gap = "M %.2f";
          Object[] pitchOff = new Object[]{it};
@@ -1147,7 +1147,7 @@ public final class CockpitHudPainter {
       var10000 = s.getAngleOfAttack();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintRuIls31$2 = 0;
+         int $i$a$_let_CockpitHudPainter$paintRuIls31$2 = 0;
          Locale var58 = Locale.ROOT;
          String var59 = "УА %.0f";
          Object[] var60 = new Object[]{it};
@@ -1161,7 +1161,7 @@ public final class CockpitHudPainter {
       var10000 = s.getLiftG();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintRuIls31$3 = 0;
+         int $i$a$_let_CockpitHudPainter$paintRuIls31$3 = 0;
          Locale var80 = Locale.ROOT;
          String var83 = "ny %.1f";
          Object[] var86 = new Object[]{it};
@@ -1185,7 +1185,7 @@ public final class CockpitHudPainter {
       var10000 = s.getRadarAltitude();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintRuIls31$4 = 0;
+         int $i$a$_let_CockpitHudPainter$paintRuIls31$4 = 0;
          if (it < 150.0) {
             Locale var84 = Locale.ROOT;
             String var87 = "РВ %d";
@@ -1201,7 +1201,7 @@ public final class CockpitHudPainter {
       var10000 = s.getWingSweepDegrees();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintRuIls31$5 = 0;
+         int $i$a$_let_CockpitHudPainter$paintRuIls31$5 = 0;
          Locale var85 = Locale.ROOT;
          String var88 = "КР %d°";
          Object[] var89 = new Object[]{MathKt.roundToInt(it)};
@@ -1215,7 +1215,7 @@ public final class CockpitHudPainter {
       String var102 = this.ammoLabel(s);
       if (var102 != null) {
          String it = var102;
-         int $i$a$-let-CockpitHudPainter$paintRuIls31$6 = 0;
+         int $i$a$_let_CockpitHudPainter$paintRuIls31$6 = 0;
          c.text("БП " + it, r - w * 0.06F, botY, 1.3F * ts, col, DisplayDraw.Align.RIGHT);
       } else {
          var10000 = null;
@@ -1266,7 +1266,7 @@ public final class CockpitHudPainter {
       Double var10000 = s.getMach();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintRuIksh$1 = 0;
+         int $i$a$_let_CockpitHudPainter$paintRuIksh$1 = 0;
          Locale var32 = Locale.ROOT;
          String var33 = "M %.2f";
          Object[] var34 = new Object[]{it};
@@ -1278,7 +1278,7 @@ public final class CockpitHudPainter {
       var10000 = s.getAngleOfAttack();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintRuIksh$2 = 0;
+         int $i$a$_let_CockpitHudPainter$paintRuIksh$2 = 0;
          Locale var42 = Locale.ROOT;
          String var45 = "УА %.1f";
          Object[] var48 = new Object[]{it};
@@ -1290,7 +1290,7 @@ public final class CockpitHudPainter {
       var10000 = s.getLiftG();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintRuIksh$3 = 0;
+         int $i$a$_let_CockpitHudPainter$paintRuIksh$3 = 0;
          Locale var43 = Locale.ROOT;
          String var46 = "ny %.1f";
          Object[] var49 = new Object[]{it};
@@ -1311,7 +1311,7 @@ public final class CockpitHudPainter {
       var10000 = s.getRadarAltitude();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintRuIksh$4 = 0;
+         int $i$a$_let_CockpitHudPainter$paintRuIksh$4 = 0;
          Locale var44 = Locale.ROOT;
          String var47 = "РВ %d";
          Object[] var50 = new Object[]{MathKt.roundToInt(it * 10.0)};
@@ -1323,7 +1323,7 @@ public final class CockpitHudPainter {
       String var54 = this.ammoLabel(s);
       if (var54 != null) {
          String it = var54;
-         int $i$a$-let-CockpitHudPainter$paintRuIksh$5 = 0;
+         int $i$a$_let_CockpitHudPainter$paintRuIksh$5 = 0;
          c.text("БП " + it, rx, botY, 1.3F * ts, col, DisplayDraw.Align.RIGHT);
       }
 
@@ -1376,7 +1376,7 @@ public final class CockpitHudPainter {
       Double var10000 = s.getMach();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintCnModern$1 = 0;
+         int $i$a$_let_CockpitHudPainter$paintCnModern$1 = 0;
          Locale var33 = Locale.ROOT;
          String var34 = "M %.2f";
          Object[] var35 = new Object[]{it};
@@ -1389,7 +1389,7 @@ public final class CockpitHudPainter {
       var10000 = s.getLiftG();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintCnModern$2 = 0;
+         int $i$a$_let_CockpitHudPainter$paintCnModern$2 = 0;
          Locale var46 = Locale.ROOT;
          String var49 = "G %.1f";
          Object[] var52 = new Object[]{it};
@@ -1402,7 +1402,7 @@ public final class CockpitHudPainter {
       var10000 = s.getAngleOfAttack();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintCnModern$3 = 0;
+         int $i$a$_let_CockpitHudPainter$paintCnModern$3 = 0;
          Locale var47 = Locale.ROOT;
          String var50 = "α %.1f";
          Object[] var53 = new Object[]{it};
@@ -1416,7 +1416,7 @@ public final class CockpitHudPainter {
       var10000 = s.getRadarAltitude();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-CockpitHudPainter$paintCnModern$4 = 0;
+         int $i$a$_let_CockpitHudPainter$paintCnModern$4 = 0;
          Locale var51 = Locale.ROOT;
          String var54 = "R %d";
          Object[] var36 = new Object[]{MathKt.roundToInt(it * 10.0)};
@@ -1439,7 +1439,7 @@ public final class CockpitHudPainter {
       String var58 = this.ammoLabel(s);
       if (var58 != null) {
          String it = var58;
-         int $i$a$-let-CockpitHudPainter$paintCnModern$5 = 0;
+         int $i$a$_let_CockpitHudPainter$paintCnModern$5 = 0;
          c.text("GUN " + it, rx, ry, 1.3F * ts, col, DisplayDraw.Align.RIGHT);
       }
 
@@ -2046,7 +2046,7 @@ public final class CockpitHudPainter {
          Double var10000 = target.getRangeMeters();
          if (var10000 != null) {
             double it = var10000.doubleValue();
-            int $i$a$-let-CockpitHudPainter$targetCue$1 = 0;
+            int $i$a$_let_CockpitHudPainter$targetCue$1 = 0;
             double km = it / 1000.0;
             String var24;
             if (km >= 1.0) {
@@ -2089,7 +2089,7 @@ public final class CockpitHudPainter {
       if (var10000 != null) {
          Integer var2 = var10000;
          int it = var2.intValue();
-         int $i$a$-takeIf-CockpitHudPainter$ammoLabel$1 = 0;
+         int $i$a$_takeIf_CockpitHudPainter$ammoLabel$1 = 0;
          var10000 = it >= 0 && it != Integer.MAX_VALUE ? var2 : null;
          if ((it >= 0 && it != Integer.MAX_VALUE ? var2 : null) != null) {
             return var10000.toString();

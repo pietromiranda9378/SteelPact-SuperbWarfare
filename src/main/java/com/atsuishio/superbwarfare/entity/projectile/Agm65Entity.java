@@ -64,7 +64,7 @@ public class Agm65Entity extends MissileProjectile implements BasicGeoProjectile
             Entity var14 = SeekTool.seekDecoy((Entity)this, 32.0, 90.0);
             if (var14 != null) {
                Entity e = var14;
-               int $i$a$-let-Agm65Entity$tick$1 = 0;
+               int $i$a$_let_Agm65Entity$tick$1 = 0;
                this.setTargetUUID(e.getStringUUID());
                this.distracted = true;
             }

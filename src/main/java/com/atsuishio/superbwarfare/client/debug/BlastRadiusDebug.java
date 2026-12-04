@@ -102,7 +102,7 @@ public final class BlastRadiusDebug {
             enabled = false;
             ArrayList var7 = blasts;
             synchronized (var7) {
-               int $i$a$-synchronized-BlastRadiusDebug$toggle$1 = 0;
+               int $i$a$_synchronized_BlastRadiusDebug$toggle$1 = 0;
                blasts.clear();
                Unit var10 = Unit.INSTANCE;
             }
@@ -122,7 +122,7 @@ public final class BlastRadiusDebug {
       if (!on) {
          ArrayList var3 = blasts;
          synchronized (var3) {
-            int $i$a$-synchronized-BlastRadiusDebug$toggle$2 = 0;
+            int $i$a$_synchronized_BlastRadiusDebug$toggle$2 = 0;
             blasts.clear();
             Unit var8 = Unit.INSTANCE;
          }
@@ -151,7 +151,7 @@ public final class BlastRadiusDebug {
             enabled = false;
             ArrayList var16 = blasts;
             synchronized (var16) {
-               int $i$a$-synchronized-BlastRadiusDebug$record$1 = 0;
+               int $i$a$_synchronized_BlastRadiusDebug$record$1 = 0;
                blasts.clear();
                Unit var18 = Unit.INSTANCE;
             }
@@ -162,7 +162,7 @@ public final class BlastRadiusDebug {
             double kg = BlastModel.chargeForRadius(fireballRadius, p.getFireballK());
             ArrayList var11 = blasts;
             synchronized (var11) {
-               int $i$a$-synchronized-BlastRadiusDebug$record$2 = 0;
+               int $i$a$_synchronized_BlastRadiusDebug$record$2 = 0;
                boolean var19 = blasts.add(new BlastRadiusDebug.Blast(position, fireballRadius, severe, level.getGameTime() + 160));
             }
 
@@ -191,7 +191,7 @@ public final class BlastRadiusDebug {
             enabled = false;
             ArrayList var15 = blasts;
             synchronized (var15) {
-               int $i$a$-synchronized-BlastRadiusDebug$onRender$1 = 0;
+               int $i$a$_synchronized_BlastRadiusDebug$onRender$1 = 0;
                blasts.clear();
                Unit var16 = Unit.INSTANCE;
             }
@@ -201,7 +201,7 @@ public final class BlastRadiusDebug {
             ArrayList pose = blasts;
             List var10000;
             synchronized (pose) {
-               int $i$a$-synchronized-BlastRadiusDebug$onRender$list$1 = 0;
+               int $i$a$_synchronized_BlastRadiusDebug$onRender$list$1 = 0;
                blasts.removeIf(BlastRadiusDebug::onRender$lambda$11$lambda$10);
                List var18 = CollectionsKt.toList(blasts);
                var10000 = var18;

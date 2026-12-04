@@ -20,7 +20,7 @@ public final class ProjectilePresentationPatch {
       this.extensionData = extensions.deepCopy();
       float var4 = this.renderScale;
       if (Float.isInfinite(var4) || Float.isNaN(var4) || !(this.renderScale > 0.0F)) {
-         int $i$a$-require-ProjectilePresentationPatch$1 = 0;
+         int $i$a$_require_ProjectilePresentationPatch$1 = 0;
          String var6 = "Render scale must be finite and positive";
          throw new IllegalArgumentException(var6.toString());
       }

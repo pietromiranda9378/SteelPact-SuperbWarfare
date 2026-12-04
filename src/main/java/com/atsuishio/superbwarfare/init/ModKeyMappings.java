@@ -449,7 +449,7 @@ public final class ModKeyMappings {
 
       for (Object element$iv : $this$forEach$iv) {
          KeyMapping it = (KeyMapping)element$iv;
-         int $i$a$-forEach-ModKeyMappings$registerKeyMappings$1 = 0;
+         int $i$a$_forEach_ModKeyMappings$registerKeyMappings$1 = 0;
          event.register(it);
       }
    }

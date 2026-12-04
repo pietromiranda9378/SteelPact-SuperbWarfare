@@ -194,9 +194,9 @@ public final class FarVehicleRenderer {
                      int $i$f$forEach = 0;
 
                      for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-                        int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+                        int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                         FarVehicleStore.Entry entry = (FarVehicleStore.Entry)element$iv$iv$iv;
-                        int $i$a$-mapNotNull-FarVehicleRenderer$render$resolved$1 = 0;
+                        int $i$a$_mapNotNull_FarVehicleRenderer$render$resolved$1 = 0;
 
                         Triple vehicle;
                         try {
@@ -204,11 +204,11 @@ public final class FarVehicleRenderer {
                               VehicleEntity var97 = FarVehicleClient.INSTANCE.resolve(entry, event.getPartialTick());
                               if (var97 != null) {
                                  VehicleEntity $i$f$filter = var97;
-                                 int $i$a$-takeIf-FarVehicleRenderer$render$resolved$1$1 = 0;
+                                 int $i$a$_takeIf_FarVehicleRenderer$render$resolved$1$1 = 0;
                                  VehicleEntity var98 = !drawn.contains($i$f$filter) ? $i$f$filter : null;
                                  if (var98 != null) {
                                     VehicleEntity it = var98;
-                                    $i$a$-takeIf-FarVehicleRenderer$render$resolved$1$1 = 0;
+                                    $i$a$_takeIf_FarVehicleRenderer$render$resolved$1$1 = 0;
                                     var99 = new Triple(entry, it, FarVehicleClient.INSTANCE.renderBounds(it, event.getPartialTick()));
                                     break label624;
                                  }
@@ -225,7 +225,7 @@ public final class FarVehicleRenderer {
                         }
 
                         if (vehicle != null) {
-                           int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+                           int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                            destination$iv$iv.add(vehicle);
                         }
                      }
@@ -262,7 +262,7 @@ public final class FarVehicleRenderer {
 
                         for (Object element$iv$iv : $this$filter$iv) {
                            Triple var94 = (Triple)element$iv$iv;
-                           int $i$a$-filter-FarVehicleRenderer$render$visible$1 = 0;
+                           int $i$a$_filter_FarVehicleRenderer$render$visible$1 = 0;
                            FarVehicleStore.Entry entry = (FarVehicleStore.Entry)var94.component1();
                            VehicleEntity vehiclex = (VehicleEntity)var94.component2();
                            AABB bounds = (AABB)var94.component3();

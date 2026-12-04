@@ -53,7 +53,7 @@ public final class HelicopterDirectorSpring {
                result = from;
 
                for (int var17 = 0; var17 < steps; var17++) {
-                  int $i$a$-repeat-HelicopterDirectorSpring$rotate$1 = 0;
+                  int $i$a$_repeat_HelicopterDirectorSpring$rotate$1 = 0;
                   FixedWingPilotIntent var10000 = FixedWingMouseAimMath.INSTANCE
                      .rotate((FixedWingPilotIntent)result, input, dx * scale / steps, dy * scale / steps, sensitivity, inverted);
                   if (var10000 == null) {
@@ -129,7 +129,7 @@ public final class HelicopterDirectorSpring {
             byte var13 = 32;
 
             for (int var14 = 0; var14 < var13; var14++) {
-               int $i$a$-repeat-HelicopterDirectorSpring$resistAxis$1 = 0;
+               int $i$a$_repeat_HelicopterDirectorSpring$resistAxis$1 = 0;
                double mid = (low + high) * 0.5;
                if (INSTANCE.extension(mid, limit) < wanted) {
                   low = mid;

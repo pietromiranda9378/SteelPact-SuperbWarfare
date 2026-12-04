@@ -156,7 +156,7 @@ public final class EliteVehicleDiagnostics {
 
             for (Object item$iv$iv : var21) {
                Entity it = (Entity)item$iv$iv;
-               int $i$a$-map-EliteVehicleDiagnostics$vehicle$1 = 0;
+               int $i$a$_map_EliteVehicleDiagnostics$vehicle$1 = 0;
                destination$iv$iv.add(it.getUUID());
             }
 

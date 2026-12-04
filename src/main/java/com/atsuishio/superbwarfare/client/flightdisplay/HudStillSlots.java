@@ -51,7 +51,7 @@ public final class HudStillSlots<K, V> {
 
          for (Object element$iv : $this$forEach$iv) {
             HudStillSlots.Entry it = (HudStillSlots.Entry)element$iv;
-            int $i$a$-forEach-HudStillSlots$beginFrame$1 = 0;
+            int $i$a$_forEach_HudStillSlots$beginFrame$1 = 0;
             it.setLeased(false);
          }
       }
@@ -73,7 +73,7 @@ public final class HudStillSlots<K, V> {
          if (var4.hasNext()) {
             Object element$iv = var4.next();
             HudStillSlots.Entry it = (HudStillSlots.Entry)element$iv;
-            int $i$a$-firstOrNull-HudStillSlots$lease$1 = 0;
+            int $i$a$_firstOrNull_HudStillSlots$lease$1 = 0;
             if (it.getKey() != key) {
                continue;
             }
@@ -89,7 +89,7 @@ public final class HudStillSlots<K, V> {
       var10000 = (HudStillSlots.Entry)var10000;
       if ((HudStillSlots.Entry)var10000 != null) {
          HudStillSlots.Entry it = (HudStillSlots.Entry)var10000;
-         int $i$a$-let-HudStillSlots$lease$2 = 0;
+         int $i$a$_let_HudStillSlots$lease$2 = 0;
          it.setLeased(true);
          this.clock++;
          it.setUsed(this.clock);
@@ -105,13 +105,13 @@ public final class HudStillSlots<K, V> {
    public final V prepare(@NotNull K key) {
       Intrinsics.checkNotNullParameter(key, "key");
       if (!this.preparing) {
-         int $i$a$-check-HudStillSlots$prepare$1 = 0;
+         int $i$a$_check_HudStillSlots$prepare$1 = 0;
          String var19 = "HUD target mutation outside frame preparation";
          throw new IllegalStateException(var19.toString());
       } else {
          Object slot = this.lease((K)key);
          if (slot != null) {
-            int $i$a$-let-HudStillSlots$prepare$2 = 0;
+            int $i$a$_let_HudStillSlots$prepare$2 = 0;
             return (V)slot;
          } else {
             Iterable $this$firstOrNull$iv = (Iterable)RangesKt.until(0, this.capacity);
@@ -123,7 +123,7 @@ public final class HudStillSlots<K, V> {
                if (var6.hasNext()) {
                   Object element$iv = var6.next();
                   int it = ((Number)element$iv).intValue();
-                  int $i$a$-firstOrNull-HudStillSlots$prepare$slot$1 = 0;
+                  int $i$a$_firstOrNull_HudStillSlots$prepare$slot$1 = 0;
                   Integer minValue$iv = it;
                   if (this.slots.containsKey(minValue$iv)) {
                      continue;
@@ -149,7 +149,7 @@ public final class HudStillSlots<K, V> {
 
                for (Object element$iv$iv : $this$filter$iv) {
                   Map.Entry it = (Map.Entry)element$iv$iv;
-                  int $i$a$-filter-HudStillSlots$prepare$slot$2 = 0;
+                  int $i$a$_filter_HudStillSlots$prepare$slot$2 = 0;
                   if (!((HudStillSlots.Entry)it.getValue()).getLeased()) {
                      destination$iv$iv.add(element$iv$iv);
                   }
@@ -167,13 +167,13 @@ public final class HudStillSlots<K, V> {
                      var41 = destination$iv$iv;
                   } else {
                      Map.Entry it = (Map.Entry)destination$iv$iv;
-                     int $i$a$-minByOrNull-HudStillSlots$prepare$slot$3 = 0;
+                     int $i$a$_minByOrNull_HudStillSlots$prepare$slot$3 = 0;
                      long minValue$iv = ((HudStillSlots.Entry)it.getValue()).getUsed();
 
                      do {
                         Object e$iv = iterator$iv.next();
                         Map.Entry itx = (Map.Entry)e$iv;
-                        int $i$a$-minByOrNull-HudStillSlots$prepare$slot$3x = 0;
+                        int $i$a$_minByOrNull_HudStillSlots$prepare$slot$3x = 0;
                         long v$iv = ((HudStillSlots.Entry)itx.getValue()).getUsed();
                         if (minValue$iv > v$iv) {
                            destination$iv$iv = (Collection)e$iv;
@@ -197,7 +197,7 @@ public final class HudStillSlots<K, V> {
             HudStillSlots.Entry var43 = this.slots.remove(slotx);
             if (var43 != null) {
                HudStillSlots.Entry it = var43;
-               int $i$a$-let-HudStillSlots$prepare$3 = 0;
+               int $i$a$_let_HudStillSlots$prepare$3 = 0;
                this.dispose.invoke(it.getValue());
             }
 
@@ -219,7 +219,7 @@ public final class HudStillSlots<K, V> {
 
       for (Object item$iv$iv : $this$map$iv) {
          HudStillSlots.Entry it = (HudStillSlots.Entry)item$iv$iv;
-         int $i$a$-map-HudStillSlots$clear$old$1 = 0;
+         int $i$a$_map_HudStillSlots$clear$old$1 = 0;
          destination$iv$iv.add(it.getValue());
       }
 

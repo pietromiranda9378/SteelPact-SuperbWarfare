@@ -499,7 +499,7 @@ public final class RadarDisplayState {
          RadarDisplayState.Companion $this$sample_u24lambda_u240;
          try {
             $this$sample_u24lambda_u240 = hasRadarDef;
-            int $i$a$-runCatching-RadarDisplayState$Companion$sample$radar$1 = 0;
+            int $i$a$_runCatching_RadarDisplayState$Companion$sample$radar$1 = 0;
             JsonObject var10000 = AircraftArmamentManager.definition(vehicle);
             $this$sample_u24lambda_u240 = (RadarDisplayState.Companion)Result.constructor-impl(var10000 != null ? var10000.getAsJsonObject("Radar") : null);
          } catch (Throwable var83) {
@@ -527,7 +527,7 @@ public final class RadarDisplayState {
          RadarDisplayState.Companion $this$sample_u24lambda_u241;
          try {
             $this$sample_u24lambda_u241 = var87;
-            int $i$a$-runCatching-RadarDisplayState$Companion$sample$radarOffFlag$1 = 0;
+            int $i$a$_runCatching_RadarDisplayState$Companion$sample$radarOffFlag$1 = 0;
             $this$sample_u24lambda_u241 = (RadarDisplayState.Companion)Result.constructor-impl(vehicle.getPersistentData().getBoolean("FfaRadarOff"));
          } catch (Throwable var82) {
             $this$sample_u24lambda_u241 = (RadarDisplayState.Companion)Result.constructor-impl(ResultKt.createFailure(var82));
@@ -542,7 +542,7 @@ public final class RadarDisplayState {
                if (var138 != null) {
                   Double heading = var138.getAsDouble();
                   double it = heading.doubleValue();
-                  int $i$a$-takeIf-RadarDisplayState$Companion$sample$range$1 = 0;
+                  int $i$a$_takeIf_RadarDisplayState$Companion$sample$range$1 = 0;
                   Double var139 = it > 0.0 && !Double.isInfinite(it) && !Double.isNaN(it) ? heading : null;
                   if (var139 != null) {
                      var140 = var139;
@@ -567,7 +567,7 @@ public final class RadarDisplayState {
             }
 
             double element$iv = $this$firstOrNull$iv[var95];
-            int $i$a$-firstOrNull-RadarDisplayState$Companion$sample$maxScale$1 = 0;
+            int $i$a$_firstOrNull_RadarDisplayState$Companion$sample$maxScale$1 = 0;
             if (element$iv >= range) {
                var141 = element$iv;
                break;
@@ -579,7 +579,7 @@ public final class RadarDisplayState {
          double maxScale = var141 != null ? var141 : ArraysKt.last(RadarDisplayState.SCALES);
          Float var96 = vehicle.getResolvedChassisYaw(partialTick);
          float it = var96.floatValue();
-         int $i$a$-takeIf-RadarDisplayState$Companion$sample$yaw$1 = 0;
+         int $i$a$_takeIf_RadarDisplayState$Companion$sample$yaw$1 = 0;
          Float var142 = !Float.isInfinite(it) && !Float.isNaN(it) ? var96 : null;
          double yaw = var142 != null ? var142.floatValue() : Mth.rotLerp(partialTick, vehicle.yRotO, vehicle.getYRot());
          double heading = Mth.positiveModulo(yaw + 180.0, 360.0);
@@ -629,7 +629,7 @@ public final class RadarDisplayState {
                seen.add(vehicle.getUUID().toString());
                self = Minecraft.getInstance().player;
                if (self != null) {
-                  int $i$a$-takeIf-RadarDisplayState$Companion$sample$selfCrew$1 = 0;
+                  int $i$a$_takeIf_RadarDisplayState$Companion$sample$selfCrew$1 = 0;
                   LocalPlayer var147 = self.getVehicle() == vehicle ? self : null;
                   if (var147 != null) {
                      var148 = (Entity)var147;
@@ -745,12 +745,12 @@ public final class RadarDisplayState {
                   var152 = null;
                } else {
                   RadarDisplayState.Contact itx = (RadarDisplayState.Contact)$i$f$filterTo.next();
-                  int $i$a$-maxOfOrNull-RadarDisplayState$Companion$sample$scale$farthest$1 = 0;
+                  int $i$a$_maxOfOrNull_RadarDisplayState$Companion$sample$scale$farthest$1 = 0;
                   double var126 = itx.getRange();
 
                   while ($i$f$filterTo.hasNext()) {
                      RadarDisplayState.Contact itxx = (RadarDisplayState.Contact)$i$f$filterTo.next();
-                     int $i$a$-maxOfOrNull-RadarDisplayState$Companion$sample$scale$farthest$1x = 0;
+                     int $i$a$_maxOfOrNull_RadarDisplayState$Companion$sample$scale$farthest$1x = 0;
                      double var133 = itxx.getRange();
                      var126 = Math.max(var126, var133);
                   }
@@ -771,7 +771,7 @@ public final class RadarDisplayState {
                   }
 
                   double element$iv = $this$firstOrNull$ivx[var121];
-                  int $i$a$-firstOrNull-RadarDisplayState$Companion$sample$scale$1 = 0;
+                  int $i$a$_firstOrNull_RadarDisplayState$Companion$sample$scale$1 = 0;
                   if (element$iv >= Math.max(250.0, farthest * 1.3) && element$iv <= maxScale) {
                      var153 = element$iv;
                      break;
@@ -791,7 +791,7 @@ public final class RadarDisplayState {
 
             for (Object element$iv$iv : var111) {
                RadarDisplayState.Contact itx = (RadarDisplayState.Contact)element$iv$iv;
-               int $i$a$-filter-RadarDisplayState$Companion$sample$1 = 0;
+               int $i$a$_filter_RadarDisplayState$Companion$sample$1 = 0;
                if (itx.getRange() <= scale) {
                   destination$iv$iv.add(element$iv$iv);
                }
@@ -852,7 +852,7 @@ public final class RadarDisplayState {
 
                         Object element$iv = var6.next();
                         Entity it = (Entity)element$iv;
-                        int $i$a$-any-RadarDisplayState$Companion$isFriendly$1 = 0;
+                        int $i$a$_any_RadarDisplayState$Companion$isFriendly$1 = 0;
                         if (it.isAlliedTo(selfCrew)) {
                            var10 = true;
                            break;

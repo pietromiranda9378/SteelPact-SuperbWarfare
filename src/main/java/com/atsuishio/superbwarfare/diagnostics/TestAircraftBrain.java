@@ -165,7 +165,7 @@ public final class TestAircraftBrain {
 
       for (Object element$iv$iv : $this$filter$iv) {
          TestAircraftBrain.Maneuver it = (TestAircraftBrain.Maneuver)element$iv$iv;
-         int $i$a$-filter-TestAircraftBrain$pick$options$1 = 0;
+         int $i$a$_filter_TestAircraftBrain$pick$options$1 = 0;
          if (it != this.maneuver) {
             destination$iv$iv.add(element$iv$iv);
          }

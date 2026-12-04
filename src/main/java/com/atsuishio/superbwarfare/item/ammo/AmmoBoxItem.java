@@ -85,7 +85,7 @@ public class AmmoBoxItem extends Item {
                   label68: {
                      for (Object element$iv : $this$all$ivx) {
                         Ammo it = (Ammo)element$iv;
-                        int $i$a$-all-AmmoBoxItem$use$1 = 0;
+                        int $i$a$_all_AmmoBoxItem$use$1 = 0;
                         if (it.get(stack) > 0) {
                            var10000 = false;
                            break label68;

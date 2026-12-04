@@ -175,7 +175,7 @@ public class DPSGeneratorEntity extends LivingEntity {
    protected void defineSynchedData() {
       super.defineSynchedData();
       SynchedEntityData $this$defineSynchedData_u24lambda_u241 = super.entityData;
-      int $i$a$-with-DPSGeneratorEntity$defineSynchedData$1 = 0;
+      int $i$a$_with_DPSGeneratorEntity$defineSynchedData$1 = 0;
       $this$defineSynchedData_u24lambda_u241.define(DOWN_TIME, 0);
       $this$defineSynchedData_u24lambda_u241.define(ENERGY, 0);
       $this$defineSynchedData_u24lambda_u241.define(LEVEL, 0);

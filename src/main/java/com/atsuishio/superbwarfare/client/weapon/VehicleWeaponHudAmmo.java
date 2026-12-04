@@ -110,12 +110,12 @@ public final class VehicleWeaponHudAmmo {
          boolean infinite = infiniteConsumer || reserve == Integer.MAX_VALUE;
          Integer var6 = loaded;
          int it = var6.intValue();
-         int $i$a$-takeIf-VehicleWeaponHudAmmo$Companion$from$1 = 0;
+         int $i$a$_takeIf_VehicleWeaponHudAmmo$Companion$from$1 = 0;
          Integer var10000 = magazineSize > 0 && it >= 0 ? var6 : null;
          var6 = reserve;
          it = var6.intValue();
          Integer var9 = var10000;
-         $i$a$-takeIf-VehicleWeaponHudAmmo$Companion$from$1 = 0;
+         $i$a$_takeIf_VehicleWeaponHudAmmo$Companion$from$1 = 0;
          boolean var10 = !infinite && it >= 0;
          Integer var12 = var10 ? var6 : null;
          return new VehicleWeaponHudAmmo(var9, var12, infinite);
@@ -143,7 +143,7 @@ public final class VehicleWeaponHudAmmo {
 
                   Object element$iv = $this$mapNotNullTo$iv$iv.next();
                   VehicleWeaponHudAmmo it = (VehicleWeaponHudAmmo)element$iv;
-                  int $i$a$-any-VehicleWeaponHudAmmo$Companion$combined$infinite$1 = 0;
+                  int $i$a$_any_VehicleWeaponHudAmmo$Companion$combined$infinite$1 = 0;
                   if (it.getInfinite()) {
                      var10000 = true;
                      break;
@@ -159,19 +159,19 @@ public final class VehicleWeaponHudAmmo {
             int $i$f$forEach = 0;
 
             for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-               int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+               int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                VehicleWeaponHudAmmo it = (VehicleWeaponHudAmmo)element$iv$iv$iv;
-               int $i$a$-mapNotNull-VehicleWeaponHudAmmo$Companion$combined$1 = 0;
+               int $i$a$_mapNotNull_VehicleWeaponHudAmmo$Companion$combined$1 = 0;
                Integer var39 = it.getLoaded();
                if (var39 != null) {
                   Object it$iv$iv = var39;
-                  int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+                  int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                   destination$iv$iv.add(it$iv$iv);
                }
             }
 
             List var25 = (List)destination$iv$iv;
-            int $i$a$-takeIf-VehicleWeaponHudAmmo$Companion$combined$2 = 0;
+            int $i$a$_takeIf_VehicleWeaponHudAmmo$Companion$combined$2 = 0;
             List var40 = Boolean.valueOf(!var25.isEmpty()) ? var25 : null;
             Integer var41 = var40 != null ? CollectionsKt.sumOfInt(var40) : null;
             Integer var10001;
@@ -186,13 +186,13 @@ public final class VehicleWeaponHudAmmo {
                int $i$f$forEachx = 0;
 
                for (Object element$iv$iv$ivx : $this$any$iv) {
-                  int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+                  int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                   VehicleWeaponHudAmmo it = (VehicleWeaponHudAmmo)element$iv$iv$ivx;
-                  int $i$a$-mapNotNull-VehicleWeaponHudAmmo$Companion$combined$3 = 0;
+                  int $i$a$_mapNotNull_VehicleWeaponHudAmmo$Companion$combined$3 = 0;
                   Integer var42 = it.getReserve();
                   if (var42 != null) {
                      Object it$iv$iv = var42;
-                     int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+                     int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                      destination$iv$ivx.add(it$iv$iv);
                   }
                }

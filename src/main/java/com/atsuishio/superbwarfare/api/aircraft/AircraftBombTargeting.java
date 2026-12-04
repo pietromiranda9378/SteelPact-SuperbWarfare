@@ -110,7 +110,7 @@ public final class AircraftBombTargeting {
          ArrayList var4 = new ArrayList(size);
 
          for (int var5 = 0; var5 < size; var5++) {
-            int $i$a$-List-AircraftBombTargeting$gpsSlots$1 = 0;
+            int $i$a$_List_AircraftBombTargeting$gpsSlots$1 = 0;
             var4.add((BlockPos)CollectionsKt.getOrNull(stored, var5));
          }
 
@@ -188,7 +188,7 @@ public final class AircraftBombTargeting {
 
             Object item$iv = var8.next();
             BlockPos it = (BlockPos)item$iv;
-            int $i$a$-indexOfFirst-AircraftBombTargeting$setGpsTarget$free$1 = 0;
+            int $i$a$_indexOfFirst_AircraftBombTargeting$setGpsTarget$free$1 = 0;
             if (it == null) {
                var12 = index$iv;
                break;
@@ -257,7 +257,7 @@ public final class AircraftBombTargeting {
          if (var3.hasNext()) {
             Object element$iv = var3.next();
             BlockPos it = (BlockPos)element$iv;
-            int $i$a$-firstOrNull-AircraftBombTargeting$gpsTarget$1 = 0;
+            int $i$a$_firstOrNull_AircraftBombTargeting$gpsTarget$1 = 0;
             if (it == null) {
                continue;
             }
@@ -290,15 +290,15 @@ public final class AircraftBombTargeting {
 
          label51: {
             BlockPos pos = (BlockPos)var5.next();
-            int $i$a$-firstNotNullOfOrNull-AircraftBombTargeting$gpsTargetWithin$1 = 0;
+            int $i$a$_firstNotNullOfOrNull_AircraftBombTargeting$gpsTargetWithin$1 = 0;
             if (pos != null) {
-               int $i$a$-takeIf-AircraftBombTargeting$gpsTargetWithin$1$1 = 0;
+               int $i$a$_takeIf_AircraftBombTargeting$gpsTargetWithin$1$1 = 0;
                BlockPos var10000 = pos.getY() >= level.getMinBuildHeight() && pos.getY() < level.getMaxBuildHeight() ? pos : null;
                if (var10000 != null) {
                   var15 = var10000.getCenter();
                   if (var15 != null) {
                      Vec3 it = var15;
-                     int $i$a$-takeIf-AircraftBombTargeting$gpsTargetWithin$1$2 = 0;
+                     int $i$a$_takeIf_AircraftBombTargeting$gpsTargetWithin$1$2 = 0;
                      var15 = Math.abs(it.x) <= 2.99999E7 && Math.abs(it.z) <= 2.99999E7 && it.subtract(origin).horizontalDistance() <= range + 1.0 ? it : null;
                      break label51;
                   }
@@ -343,7 +343,7 @@ public final class AircraftBombTargeting {
 
          Object element$iv = var4.next();
          int it = ((Number)element$iv).intValue();
-         int $i$a$-firstOrNull-AircraftBombTargeting$usedWaypoint$1 = 0;
+         int $i$a$_firstOrNull_AircraftBombTargeting$usedWaypoint$1 = 0;
          if (before.get(it) != null && !Intrinsics.areEqual(before.get(it), CollectionsKt.getOrNull(after, it))) {
             var10000 = (Vec3)element$iv;
             break;
@@ -353,7 +353,7 @@ public final class AircraftBombTargeting {
       var10000 = (Integer)var10000;
       if ((Integer)var10000 != null) {
          $i$f$firstOrNull = ((Number)var10000).intValue();
-         int $i$a$-let-AircraftBombTargeting$usedWaypoint$2 = 0;
+         int $i$a$_let_AircraftBombTargeting$usedWaypoint$2 = 0;
          BlockPos var11 = (BlockPos)before.get($i$f$firstOrNull);
          var10000 = var11 != null ? var11.getCenter() : null;
       } else {
@@ -381,7 +381,7 @@ public final class AircraftBombTargeting {
 
             Object item$iv = var7.next();
             BlockPos it = (BlockPos)item$iv;
-            int $i$a$-indexOfFirst-AircraftBombTargeting$consumeGpsTarget$index$1 = 0;
+            int $i$a$_indexOfFirst_AircraftBombTargeting$consumeGpsTarget$index$1 = 0;
             if (it != null && Intrinsics.areEqual(it.getCenter(), used)) {
                var10000 = index$iv;
                break;
@@ -431,7 +431,7 @@ public final class AircraftBombTargeting {
          ArrayList var4 = new ArrayList(var3);
 
          for (int var5 = 0; var5 < var3; var5++) {
-            int $i$a$-List-AircraftBombTargeting$readList$1 = 0;
+            int $i$a$_List_AircraftBombTargeting$readList$1 = 0;
             CompoundTag entry = list.getCompound(var5);
             var4.add(entry.contains("Pos", 4) ? BlockPos.of(entry.getLong("Pos")) : null);
          }
@@ -450,7 +450,7 @@ public final class AircraftBombTargeting {
 
             while (iterator$iv.hasPrevious()) {
                BlockPos it = (BlockPos)iterator$iv.previous();
-               int $i$a$-dropLastWhile-AircraftBombTargeting$write$trimmed$1 = 0;
+               int $i$a$_dropLastWhile_AircraftBombTargeting$write$trimmed$1 = 0;
                if (it != null) {
                   var10000 = CollectionsKt.take($this$dropLastWhile$iv, iterator$iv.nextIndex() + 1);
                   break label39;
@@ -469,7 +469,7 @@ public final class AircraftBombTargeting {
 
          for (BlockPos pos : trimmed) {
             CompoundTag var14 = new CompoundTag();
-            int $i$a$-also-AircraftBombTargeting$write$1 = 0;
+            int $i$a$_also_AircraftBombTargeting$write$1 = 0;
             if (pos != null) {
                var14.putLong("Pos", pos.asLong());
             }

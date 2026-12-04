@@ -85,7 +85,7 @@ public final class RamWarningScreen extends Screen {
 
       for (Object element$iv : $this$forEach$ivx) {
          Button it = (Button)element$iv;
-         int $i$a$-forEach-RamWarningScreen$init$4 = 0;
+         int $i$a$_forEach_RamWarningScreen$init$4 = 0;
          it.active = !this.busy;
       }
    }
@@ -102,7 +102,7 @@ public final class RamWarningScreen extends Screen {
 
       for (Object element$iv : $this$forEach$iv) {
          Button it = (Button)element$iv;
-         int $i$a$-forEach-RamWarningScreen$failed$1 = 0;
+         int $i$a$_forEach_RamWarningScreen$failed$1 = 0;
          it.active = true;
       }
 
@@ -130,7 +130,7 @@ public final class RamWarningScreen extends Screen {
       this.message.renderCentered(graphics, super.width / 2, 43, 11, 16777215);
       if (this.status != null) {
          String it = this.status;
-         int $i$a$-let-RamWarningScreen$render$1 = 0;
+         int $i$a$_let_RamWarningScreen$render$1 = 0;
          graphics.drawCenteredString(
             super.font, super.font.plainSubstrByWidth(it, super.width - 24), super.width / 2, RangesKt.coerceAtLeast(super.height - 95, 96), 16764006
          );
@@ -157,7 +157,7 @@ public final class RamWarningScreen extends Screen {
 
       for (Object element$iv : $this$forEach$iv) {
          Button itx = (Button)element$iv;
-         int $i$a$-forEach-RamWarningScreen$init$2$1 = 0;
+         int $i$a$_forEach_RamWarningScreen$init$2$1 = 0;
          itx.active = false;
       }
 

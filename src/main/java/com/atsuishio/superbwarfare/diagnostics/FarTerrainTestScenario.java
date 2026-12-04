@@ -221,7 +221,7 @@ public final class FarTerrainTestScenario {
 
                      for (Object element$iv : $this$forEach$iv) {
                         Pair distance = (Pair)element$iv;
-                        int $i$a$-forEach-FarTerrainTestScenario$run$1 = 0;
+                        int $i$a$_forEach_FarTerrainTestScenario$run$1 = 0;
                         int distancex = ((Number)distance.component2()).intValue();
                         level.getChunk(256, 4096 + distancex >> 4);
                      }
@@ -242,7 +242,7 @@ public final class FarTerrainTestScenario {
 
                            Object element$iv = var34.next();
                            Pair var46 = (Pair)element$iv;
-                           int $i$a$-any-FarTerrainTestScenario$run$2 = 0;
+                           int $i$a$_any_FarTerrainTestScenario$run$2 = 0;
                            UUID id = (UUID)var46.component1();
                            if (id != null && level.getEntity(id) == null && FarVehicleIndex.Companion.get(level).getPositions().containsKey(id)) {
                               var10000 = true;
@@ -265,11 +265,11 @@ public final class FarTerrainTestScenario {
                         int distance = ((Number)var30.component2()).intValue();
                         level.getChunk(256, 4096 + distance >> 4);
                         if (id != null) {
-                           int $i$a$-let-FarTerrainTestScenario$run$3 = 0;
+                           int $i$a$_let_FarTerrainTestScenario$run$3 = 0;
                            Entity var58 = level.getEntity(id);
                            if (var58 != null) {
                               Entity var54 = var58;
-                              int $i$a$-takeIf-FarTerrainTestScenario$run$4 = 0;
+                              int $i$a$_takeIf_FarTerrainTestScenario$run$4 = 0;
                               Entity var59 = var54.getTags().contains("sbw_far_test") ? var54 : null;
                               if (var59 != null) {
                                  var59.discard();
@@ -309,7 +309,7 @@ public final class FarTerrainTestScenario {
          VehicleEntity var61;
          if (var60 != null) {
             UUID it = var60;
-            int $i$a$-let-FarTerrainTestScenario$run$near$1 = 0;
+            int $i$a$_let_FarTerrainTestScenario$run$near$1 = 0;
             Entity var42 = level.getEntity(it);
             var61 = var42 instanceof VehicleEntity ? (VehicleEntity)var42 : null;
          } else {
@@ -321,7 +321,7 @@ public final class FarTerrainTestScenario {
          VehicleEntity var63;
          if (var60 != null) {
             UUID it = var60;
-            int $i$a$-let-FarTerrainTestScenario$run$outside$1 = 0;
+            int $i$a$_let_FarTerrainTestScenario$run$outside$1 = 0;
             Entity var48 = level.getEntity(it);
             var63 = var48 instanceof VehicleEntity ? (VehicleEntity)var48 : null;
          } else {
@@ -336,7 +336,7 @@ public final class FarTerrainTestScenario {
          if (near != null) {
             boolean var22 = var10002;
             UUID var21 = var10001;
-            int $i$a$-let-FarTerrainTestScenario$run$status$1 = 0;
+            int $i$a$_let_FarTerrainTestScenario$run$status$1 = 0;
             Boolean var23 = FarTerrainServer.INSTANCE.ready(player, near);
             var64 = operation;
             var10001 = var21;
@@ -518,13 +518,13 @@ public final class FarTerrainTestScenario {
          Intrinsics.checkNotNullParameter(tag, "tag");
          if (this.near != null) {
             UUID it = this.near;
-            int $i$a$-let-FarTerrainTestScenario$Fixture$save$1 = 0;
+            int $i$a$_let_FarTerrainTestScenario$Fixture$save$1 = 0;
             tag.putUUID("Near", it);
          }
 
          if (this.outside != null) {
             UUID it = this.outside;
-            int $i$a$-let-FarTerrainTestScenario$Fixture$save$2 = 0;
+            int $i$a$_let_FarTerrainTestScenario$Fixture$save$2 = 0;
             tag.putUUID("Outside", it);
          }
 
@@ -539,7 +539,7 @@ public final class FarTerrainTestScenario {
          public final FarTerrainTestScenario.Fixture load(@NotNull CompoundTag tag) {
             Intrinsics.checkNotNullParameter(tag, "tag");
             FarTerrainTestScenario.Fixture var2 = new FarTerrainTestScenario.Fixture();
-            int $i$a$-also-FarTerrainTestScenario$Fixture$Companion$load$1 = 0;
+            int $i$a$_also_FarTerrainTestScenario$Fixture$Companion$load$1 = 0;
             if (tag.hasUUID("Near")) {
                var2.setNear(tag.getUUID("Near"));
             }

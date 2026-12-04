@@ -350,7 +350,7 @@ public final class FixedWingMouseAimMath {
                FixedWingMouseAimMath.Projection var13 = INSTANCE.projectDirection(x, y, z, $modelView, $projection);
                if (var13 != null) {
                   FixedWingMouseAimMath.Projection it = var13;
-                  int $i$a$-let-FixedWingMouseAimMath$screenAxisError$coordinate$1 = 0;
+                  int $i$a$_let_FixedWingMouseAimMath$screenAxisError$coordinate$1 = 0;
                   var10000 = $vertical ? it.getVertical() : it.getHorizontal();
                } else {
                   var10000 = null;

@@ -333,7 +333,7 @@ public final class FireModeInfo implements DeserializeFromString, PropertyModifi
       public FireModeInfo fromString(@NotNull String value) {
          Intrinsics.checkNotNullParameter(value, "value");
          FireModeInfo var2 = new FireModeInfo();
-         int $i$a$-apply-FireModeInfo$FireModeInfoInstanceBuilder$fromString$1 = 0;
+         int $i$a$_apply_FireModeInfo$FireModeInfoInstanceBuilder$fromString$1 = 0;
          var2.mode = FireMode.Companion.tryParse(value);
          var2.name = value;
          return var2;

@@ -79,7 +79,7 @@ public final class AircraftWreckBreakup {
 
                      Object element$iv = var11.next();
                      AircraftSurfaceModuleInfo it = (AircraftSurfaceModuleInfo)element$iv;
-                     int $i$a$-firstOrNull-AircraftWreckBreakup$detachedAt$boxes$1 = 0;
+                     int $i$a$_firstOrNull_AircraftWreckBreakup$detachedAt$boxes$1 = 0;
                      if (Intrinsics.areEqual(it.getId(), id)) {
                         var10000 = (AircraftSurfaceModuleInfo)element$iv;
                         break;
@@ -100,12 +100,12 @@ public final class AircraftWreckBreakup {
                            }
 
                            AircraftSurfaceBox it = (AircraftSurfaceBox)var24.next();
-                           int $i$a$-minOf-AircraftWreckBreakup$detachedAt$1 = 0;
+                           int $i$a$_minOf_AircraftWreckBreakup$detachedAt$1 = 0;
                            double var30 = it.getMin().x;
 
                            while (var24.hasNext()) {
                               AircraftSurfaceBox itx = (AircraftSurfaceBox)var24.next();
-                              int $i$a$-minOf-AircraftWreckBreakup$detachedAt$1x = 0;
+                              int $i$a$_minOf_AircraftWreckBreakup$detachedAt$1x = 0;
                               double var16 = itx.getMin().x;
                               var30 = Math.min(var30, var16);
                            }
@@ -119,12 +119,12 @@ public final class AircraftWreckBreakup {
                               }
 
                               AircraftSurfaceBox itx = (AircraftSurfaceBox)var25.next();
-                              int $i$a$-maxOf-AircraftWreckBreakup$detachedAt$2 = 0;
+                              int $i$a$_maxOf_AircraftWreckBreakup$detachedAt$2 = 0;
                               var30 = itx.getMax().x;
 
                               while (var25.hasNext()) {
                                  AircraftSurfaceBox itxx = (AircraftSurfaceBox)var25.next();
-                                 int $i$a$-maxOf-AircraftWreckBreakup$detachedAt$2x = 0;
+                                 int $i$a$_maxOf_AircraftWreckBreakup$detachedAt$2x = 0;
                                  double var35 = itxx.getMax().x;
                                  var30 = Math.max(var30, var35);
                               }
@@ -321,7 +321,7 @@ public final class AircraftWreckBreakup {
                               if ($i$f$none.hasNext()) {
                                  Object element$iv = $i$f$none.next();
                                  AircraftDamageSurface it = (AircraftDamageSurface)element$iv;
-                                 int $i$a$-firstOrNull-AircraftWreckBreakup$syncRepairedWings$surface$1 = 0;
+                                 int $i$a$_firstOrNull_AircraftWreckBreakup$syncRepairedWings$surface$1 = 0;
                                  if (!Intrinsics.areEqual(it.getId(), name)) {
                                     continue;
                                  }
@@ -360,7 +360,7 @@ public final class AircraftWreckBreakup {
                            }
 
                            int element$iv = ((IntIterator)var21).nextInt();
-                           int $i$a$-none-AircraftWreckBreakup$syncRepairedWings$rootIntact$1 = 0;
+                           int $i$a$_none_AircraftWreckBreakup$syncRepairedWings$rootIntact$1 = 0;
                            if (AircraftDamageSections.gone(vehicle, AircraftDamageSections.moduleId(name, element$iv))) {
                               var25 = false;
                               break;
@@ -414,7 +414,7 @@ public final class AircraftWreckBreakup {
 
                Object element$iv = var4.next();
                AircraftSurfaceModuleInfo it = (AircraftSurfaceModuleInfo)element$iv;
-               int $i$a$-any-AircraftWreckBreakup$supported$1 = 0;
+               int $i$a$_any_AircraftWreckBreakup$supported$1 = 0;
                if (Intrinsics.areEqual(it.getId(), "superbwarfare:wing_left")) {
                   var10000 = true;
                   break;
@@ -438,7 +438,7 @@ public final class AircraftWreckBreakup {
 
                   Object element$iv = var10.next();
                   AircraftSurfaceModuleInfo it = (AircraftSurfaceModuleInfo)element$iv;
-                  int $i$a$-any-AircraftWreckBreakup$supported$2 = 0;
+                  int $i$a$_any_AircraftWreckBreakup$supported$2 = 0;
                   if (Intrinsics.areEqual(it.getId(), "superbwarfare:wing_right")) {
                      var10000 = true;
                      break;
@@ -462,7 +462,7 @@ public final class AircraftWreckBreakup {
       if (INSTANCE.supported(vehicle)) {
          Integer var1 = vehicle.getAircraftWreckWings();
          int it = var1.intValue();
-         int $i$a$-takeIf-AircraftWreckBreakup$mask$1 = 0;
+         int $i$a$_takeIf_AircraftWreckBreakup$mask$1 = 0;
          Integer var10000 = it >= 0 ? var1 : null;
          if ((it >= 0 ? var1 : null) != null) {
             var4 = var10000;

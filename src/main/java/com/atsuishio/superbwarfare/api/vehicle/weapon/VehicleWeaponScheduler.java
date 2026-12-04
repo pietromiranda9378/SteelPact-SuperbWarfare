@@ -168,7 +168,7 @@ public final class VehicleWeaponScheduler {
 
    private final void releaseIntentEdge(LivingEntity controller, VehicleWeaponSelection selection, VehicleWeaponSlot slot) {
       if (selection != null) {
-         int $i$a$-let-VehicleWeaponScheduler$releaseIntentEdge$1 = 0;
+         int $i$a$_let_VehicleWeaponScheduler$releaseIntentEdge$1 = 0;
          this.releaseUnlessHeld(Companion.physicalWeapon$superbwarfare(this.scheduleKey(selection)));
       }
 
@@ -226,7 +226,7 @@ public final class VehicleWeaponScheduler {
 
                   Object element$iv = $this$forEach$iv.next();
                   VehicleWeaponScheduler.RuntimeState it = (VehicleWeaponScheduler.RuntimeState)element$iv;
-                  int $i$a$-all-VehicleWeaponScheduler$tick$2 = 0;
+                  int $i$a$_all_VehicleWeaponScheduler$tick$2 = 0;
                   if (!it.isStableIdle()) {
                      var38 = false;
                      break;
@@ -251,7 +251,7 @@ public final class VehicleWeaponScheduler {
 
          for (Object item$iv : var17) {
             VehicleWeaponScheduler.ScheduleKey var9 = (VehicleWeaponScheduler.ScheduleKey)item$iv;
-            int $i$a$-mapTo-VehicleWeaponScheduler$tick$held$1 = 0;
+            int $i$a$_mapTo_VehicleWeaponScheduler$tick$held$1 = 0;
             VehicleWeaponScheduler.Companion var40 = Companion;
             Intrinsics.checkNotNull(var9);
             destination$iv.add(var40.physicalWeapon$superbwarfare(var9));
@@ -262,7 +262,7 @@ public final class VehicleWeaponScheduler {
          int $i$f$forEach = 0;
 
          for (Entry element$iv : $this$forEach$iv.entrySet()) {
-            int $i$a$-forEach-VehicleWeaponScheduler$tick$3 = 0;
+            int $i$a$_forEach_VehicleWeaponScheduler$tick$3 = 0;
             String weapon = (String)element$iv.getKey();
             VehicleWeaponScheduler.RuntimeState state = (VehicleWeaponScheduler.RuntimeState)element$iv.getValue();
             state.tick(tick, held.contains(weapon));
@@ -273,7 +273,7 @@ public final class VehicleWeaponScheduler {
          $i$f$mapTo = 0;
 
          for (Entry element$iv : $this$forEach$ivx.entrySet()) {
-            int $i$a$-forEach-VehicleWeaponScheduler$tick$4 = 0;
+            int $i$a$_forEach_VehicleWeaponScheduler$tick$4 = 0;
             VehicleWeaponScheduler.ScheduleKey key = (VehicleWeaponScheduler.ScheduleKey)element$iv.getKey();
             VehicleWeaponScheduler.ActiveTrigger trigger = (VehicleWeaponScheduler.ActiveTrigger)element$iv.getValue();
             if (Companion.admitsSharedAttempt$superbwarfare(fired, key)) {
@@ -441,7 +441,7 @@ public final class VehicleWeaponScheduler {
          int var6 = trigger.getResolved().getProfile().getMaxCatchUpEvents();
 
          for (int var7 = 0; var7 < var6; var7++) {
-            int $i$a$-repeat-VehicleWeaponScheduler$processTrigger$1 = 0;
+            int $i$a$_repeat_VehicleWeaponScheduler$processTrigger$1 = 0;
             if (!state.canAttempt()) {
                fired.add(Companion.physicalWeapon$superbwarfare(key));
                return;
@@ -510,7 +510,7 @@ public final class VehicleWeaponScheduler {
       Intrinsics.checkNotNullParameter(weapon, "weapon");
       ResolvedVehicleWeaponSchedule var2 = this.executingSchedule;
       if (var2 != null) {
-         int $i$a$-takeIf-VehicleWeaponScheduler$executingEventRpm$1 = 0;
+         int $i$a$_takeIf_VehicleWeaponScheduler$executingEventRpm$1 = 0;
          ResolvedVehicleWeaponSchedule var3 = Intrinsics.areEqual(var2.getSelection().getWeaponName(), weapon) ? var2 : null;
          if (var3 != null) {
             VehicleWeaponScheduleProfile var4 = var3.getProfile();
@@ -576,7 +576,7 @@ public final class VehicleWeaponScheduler {
 
          Object element$iv = var6.next();
          VehicleWeaponScheduleSnapshot it = (VehicleWeaponScheduleSnapshot)element$iv;
-         int $i$a$-firstOrNull-VehicleWeaponScheduler$clientSnapshot$1 = 0;
+         int $i$a$_firstOrNull_VehicleWeaponScheduler$clientSnapshot$1 = 0;
          if (it.getSeatIndex() == seatIndex && it.getWeaponIndex() == weaponIndex) {
             var10000 = element$iv;
             break;
@@ -626,7 +626,7 @@ public final class VehicleWeaponScheduler {
          ArrayList var3 = new ArrayList(payload);
 
          for (int weapon = 0; weapon < payload; weapon++) {
-            int $i$a$-List-VehicleWeaponScheduler$syncSnapshots$lists$1 = 0;
+            int $i$a$_List_VehicleWeaponScheduler$syncSnapshots$lists$1 = 0;
             var3.add(this.vehicle.getWeaponIds(weapon));
          }
 
@@ -696,7 +696,7 @@ public final class VehicleWeaponScheduler {
       Integer var4;
       if (var10000 != null) {
          LivingEntity it = var10000;
-         int $i$a$-let-VehicleWeaponScheduler$triggerIntents$1$1 = 0;
+         int $i$a$_let_VehicleWeaponScheduler$triggerIntents$1$1 = 0;
          var4 = this$0.vehicle.getSeatIndex((Entity)it);
       } else {
          var4 = null;
@@ -713,7 +713,7 @@ public final class VehicleWeaponScheduler {
       ResolvedVehicleWeaponSchedule var5;
       if (var10000 != null) {
          LivingEntity controller = var10000;
-         int $i$a$-let-VehicleWeaponScheduler$triggerIntents$2$1 = 0;
+         int $i$a$_let_VehicleWeaponScheduler$triggerIntents$2$1 = 0;
          switch (slot) {
             case PRIMARY:
                var5 = VehicleWeaponScheduleProviders.INSTANCE.resolve$superbwarfare(this$0.vehicle, controller);
@@ -754,7 +754,7 @@ public final class VehicleWeaponScheduler {
 
                Object element$iv = var5.next();
                ResolvedVehicleWeaponSchedule it = (ResolvedVehicleWeaponSchedule)element$iv;
-               int $i$a$-any-VehicleWeaponScheduler$releaseUnlessHeld$stillHeld$1$1 = 0;
+               int $i$a$_any_VehicleWeaponScheduler$releaseUnlessHeld$stillHeld$1$1 = 0;
                if (Intrinsics.areEqual(it.getSelection().getWeaponName(), $weapon)) {
                   var9 = true;
                   break;
@@ -818,7 +818,7 @@ public final class VehicleWeaponScheduler {
 
                Object element$iv = var7.next();
                ResolvedVehicleWeaponSchedule it = (ResolvedVehicleWeaponSchedule)element$iv;
-               int $i$a$-any-VehicleWeaponScheduler$holdsCurrentWeapon$1$1 = 0;
+               int $i$a$_any_VehicleWeaponScheduler$holdsCurrentWeapon$1$1 = 0;
                if (it.getSelection().getSeatIndex() == $seatIndex
                   && it.getSelection().getWeaponIndex() == $weaponIndex
                   && Intrinsics.areEqual(it.getSelection().getWeaponName(), $name)) {
@@ -862,7 +862,7 @@ public final class VehicleWeaponScheduler {
 
                Object element$iv = var6.next();
                ResolvedVehicleWeaponSchedule it = (ResolvedVehicleWeaponSchedule)element$iv;
-               int $i$a$-any-VehicleWeaponScheduler$isWeaponTriggerActive$1$1 = 0;
+               int $i$a$_any_VehicleWeaponScheduler$isWeaponTriggerActive$1$1 = 0;
                if (Intrinsics.areEqual(Companion.physicalWeapon$superbwarfare(this$0.scheduleKey(it.getSelection())), $weaponName)) {
                   var10 = true;
                   break;
@@ -1369,7 +1369,7 @@ public final class VehicleWeaponScheduler {
             int var3 = this.profile.getRoundsPerEvent();
 
             for (int var4 = 0; var4 < var3; var4++) {
-               int $i$a$-repeat-VehicleWeaponScheduler$RuntimeState$recordProjectileHeat$1 = 0;
+               int $i$a$_repeat_VehicleWeaponScheduler$RuntimeState$recordProjectileHeat$1 = 0;
                this.recentProjectileTicks.addLast(tick);
             }
 

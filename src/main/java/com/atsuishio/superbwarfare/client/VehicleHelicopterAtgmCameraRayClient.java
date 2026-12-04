@@ -48,9 +48,9 @@ public final class VehicleHelicopterAtgmCameraRayClient {
       VehicleEntity vehicle = current instanceof VehicleEntity ? (VehicleEntity)current : null;
       VehicleHelicopterAtgmCameraRayClient.Context var10000;
       if (player != null) {
-         int $i$a$-let-VehicleHelicopterAtgmCameraRayClient$tickClientEnd$current$1 = 0;
+         int $i$a$_let_VehicleHelicopterAtgmCameraRayClient$tickClientEnd$current$1 = 0;
          if (vehicle != null) {
-            int $i$a$-let-VehicleHelicopterAtgmCameraRayClient$tickClientEnd$current$1$1 = 0;
+            int $i$a$_let_VehicleHelicopterAtgmCameraRayClient$tickClientEnd$current$1$1 = 0;
             var10000 = INSTANCE.contextOf((Player)player, vehicle);
          } else {
             var10000 = null;
@@ -80,7 +80,7 @@ public final class VehicleHelicopterAtgmCameraRayClient {
          } else {
             if (pending != null) {
                VehicleHelicopterAtgmCameraRayClient.PendingSample v = pending;
-               int $i$a$-takeIf-VehicleHelicopterAtgmCameraRayClient$tickClientEnd$sample$1 = 0;
+               int $i$a$_takeIf_VehicleHelicopterAtgmCameraRayClient$tickClientEnd$sample$1 = 0;
                VehicleHelicopterAtgmCameraRayClient.PendingSample var14 = Intrinsics.areEqual(v.getContext(), currentx) ? v : null;
                if (var14 != null) {
                   VehicleHelicopterAtgmCameraRayClient.PendingSample sample = var14;
@@ -105,7 +105,7 @@ public final class VehicleHelicopterAtgmCameraRayClient {
             }
 
             VehicleHelicopterAtgmCameraRayClient $this$tickClientEnd_u24lambda_u243 = INSTANCE;
-            int $i$a$-run-VehicleHelicopterAtgmCameraRayClient$tickClientEnd$sample$2 = 0;
+            int $i$a$_run_VehicleHelicopterAtgmCameraRayClient$tickClientEnd$sample$2 = 0;
             pending = null;
          }
       } else {
@@ -211,11 +211,11 @@ public final class VehicleHelicopterAtgmCameraRayClient {
          } else {
             for (Object element$iv : $this$any$iv) {
                String weaponName = (String)element$iv;
-               int $i$a$-any-VehicleHelicopterAtgmCameraRayClient$hasAtgmCapableSeat$1 = 0;
+               int $i$a$_any_VehicleHelicopterAtgmCameraRayClient$hasAtgmCapableSeat$1 = 0;
                GunData var10000 = vehicle.getGunData(weaponName);
                if (var10000 != null) {
                   GunData it = var10000;
-                  int $i$a$-let-VehicleHelicopterAtgmCameraRayClient$hasAtgmCapableSeat$1$1 = 0;
+                  int $i$a$_let_VehicleHelicopterAtgmCameraRayClient$hasAtgmCapableSeat$1$1 = 0;
                   var12 = VehicleWeaponGuidance.isAtgm(it);
                } else {
                   var12 = false;

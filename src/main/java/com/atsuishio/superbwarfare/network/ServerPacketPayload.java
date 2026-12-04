@@ -73,7 +73,7 @@ public abstract non-sealed class ServerPacketPayload extends PacketPayload {
       long startedAt = System.nanoTime();
 
       try {
-         int $i$a$-with-ServerPacketPayload$handleInternal$1$1 = 0;
+         int $i$a$_with_ServerPacketPayload$handleInternal$1$1 = 0;
          $message.handler($context);
       } catch (Throwable var11) {
          PacketFailureLog.INSTANCE.report("server", $message, var11);

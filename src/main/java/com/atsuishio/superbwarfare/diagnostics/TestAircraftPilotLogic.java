@@ -175,7 +175,7 @@ public final class TestAircraftPilotLogic {
          var37 = var10000;
       } else {
          TestAircraftPilotLogic $this$steer_u24lambda_u240 = this;
-         int $i$a$-run-TestAircraftPilotLogic$steer$gammaTarget$1 = 0;
+         int $i$a$_run_TestAircraftPilotLogic$steer$gammaTarget$1 = 0;
          double climbRate = RangesKt.coerceIn(0.35 * (goal.getAltitude() - s.getY()), -0.35 * speed, 0.5 * speed);
          var37 = Math.toDegrees(Math.asin(RangesKt.coerceIn(climbRate / speed, -0.95, 0.95)));
       }
@@ -1038,7 +1038,7 @@ public final class TestAircraftPilotLogic {
 
                Object element$iv = var3.next();
                double p0 = ((Number)element$iv).doubleValue();
-               int $i$a$-all-TestAircraftPilotLogic$Sensors$finite$1 = 0;
+               int $i$a$_all_TestAircraftPilotLogic$Sensors$finite$1 = 0;
                if (Double.isInfinite(p0) || Double.isNaN(p0)) {
                   var10000 = false;
                   break;

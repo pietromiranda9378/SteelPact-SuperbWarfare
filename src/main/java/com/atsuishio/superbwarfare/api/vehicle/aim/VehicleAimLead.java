@@ -283,7 +283,7 @@ public final class VehicleAimLead {
          double live = this.liveRangeBlocks;
          if (laidRangeBlocks != null) {
             double it = laidRangeBlocks.doubleValue();
-            int $i$a$-takeIf-VehicleAimLead$Lead$pairedRange$laid$1 = 0;
+            int $i$a$_takeIf_VehicleAimLead$Lead$pairedRange$laid$1 = 0;
             Double var10000 = !Double.isInfinite(it) && !Double.isNaN(it) && it > 0.0 ? laidRangeBlocks : null;
             if (var10000 != null) {
                double laid = var10000;

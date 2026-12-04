@@ -31,7 +31,7 @@ public final class Desperado extends Perk {
          CompoundTag tag = var10000;
          if (tag.getInt("DesperadoTimePost") > 0) {
             GunProp.Companion $this$modifyProperty_u24lambda_u240 = GunProp.Companion;
-            int $i$a$-with-Desperado$modifyProperty$1 = 0;
+            int $i$a$_with_Desperado$modifyProperty$1 = 0;
             modifier.set(GunProp.RPM, (int)(modifier.get(GunProp.RPM).doubleValue() * (1.285 + 0.015 * ((GunData)modifier.getData()).perk.getLevel(INSTANCE))));
          }
       }

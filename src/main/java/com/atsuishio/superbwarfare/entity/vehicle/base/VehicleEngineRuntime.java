@@ -63,7 +63,7 @@ public final class VehicleEngineRuntime {
                   default -> null;
                };
                if (serializerx != null) {
-                  int $i$a$-let-VehicleEngineRuntime$bind$1 = 0;
+                  int $i$a$_let_VehicleEngineRuntime$bind$1 = 0;
                   var15 = (EngineInfo)DataLoader.INSTANCE
                      .getJSON()
                      .decodeFromJsonElement((DeserializationStrategy)serializerx, JsonUtil.toKxJson((JsonElement)source));

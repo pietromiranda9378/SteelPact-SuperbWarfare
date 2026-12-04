@@ -48,7 +48,7 @@ public final class VehicleWeaponScheduleProviders {
          boolean atgm = VehicleWeaponScheduleProviders.INSTANCE.isAtgm(selection);
          Object repeatWhileHeld = selection.getGunData().get(GunProp.RPM);
          int it = ((Number)repeatWhileHeld).intValue();
-         int $i$a$-takeIf-VehicleWeaponScheduleProviders$nativeProvider$1$resolve$eventRpm$1 = 0;
+         int $i$a$_takeIf_VehicleWeaponScheduleProviders$nativeProvider$1$resolve$eventRpm$1 = 0;
          int eventRpm = (Integer)(it > 0 ? repeatWhileHeld : null) != null ? (Integer)(it > 0 ? repeatWhileHeld : null) : (atgm ? 40 : 240);
          int projectiles = RangesKt.coerceAtLeast(selection.getGunData().get(GunProp.PROJECTILE_AMOUNT).intValue(), 1);
          boolean repeatWhileHeldx = GunData.selectedFireModeInfo$default(selection.getGunData(), null, 1, null).mode != FireMode.SEMI;
@@ -220,7 +220,7 @@ public final class VehicleWeaponScheduleProviders {
       int var10 = var25 != null ? var25 : 2;
       int rocketRpm = Math.max(adjusted, var10);
       VehicleWeaponHeatPolicy var20 = cadence.getHeatPolicy();
-      int $i$a$-takeIf-VehicleWeaponScheduleProviders$applyCadencePolicy$resolved$1 = 0;
+      int $i$a$_takeIf_VehicleWeaponScheduleProviders$applyCadencePolicy$resolved$1 = 0;
       VehicleWeaponHeatPolicy var16 = selection.getGunData().get(GunProp.OVERHEAT_ENABLED) ? var20 : null;
       VehicleWeaponScheduleProfile resolved = VehicleWeaponScheduleProfile.copy$default(
          cadence, null, 0, 0, 0, 0, var16, false, false, 0, rocketRpm, 0.0F, 0.0F, 0.0F, false, 0, 0, 64991, null

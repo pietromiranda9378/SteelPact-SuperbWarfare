@@ -55,7 +55,7 @@ public final class FarVehicleHandoff {
             FarVehicleHandoff.State var10000 = this.states.get(id);
             if (var10000 != null) {
                FarVehicleHandoff.State yawOffset = var10000;
-               int $i$a$-takeIf-FarVehicleHandoff$sample$old$1 = 0;
+               int $i$a$_takeIf_FarVehicleHandoff$sample$old$1 = 0;
                var10000 = Intrinsics.areEqual(yawOffset.getIdentity(), identity)
                      && tick >= yawOffset.getTick()
                      && tick - yawOffset.getTick() <= 2.0
@@ -139,7 +139,7 @@ public final class FarVehicleHandoff {
             Vec3 var41;
             if (old != null && dt > 1.0E-6) {
                Vec3 it = anchor.subtract(old.getAnchor()).scale(1.0 / dt);
-               int $i$a$-let-FarVehicleHandoff$sample$velocity$1 = 0;
+               int $i$a$_let_FarVehicleHandoff$sample$velocity$1 = 0;
                var41 = it.lengthSqr() <= 64.0 ? it : Vec3.ZERO;
             } else {
                label202: {
@@ -158,7 +158,7 @@ public final class FarVehicleHandoff {
             FarVehicleHandoff.ClockOverlap var43;
             if (overlap != null) {
                label118: {
-                  int $i$a$-takeIf-FarVehicleHandoff$sample$admittedOverlap$1 = 0;
+                  int $i$a$_takeIf_FarVehicleHandoff$sample$admittedOverlap$1 = 0;
                   if (!copy && input.getMode() == VehicleChassisPresentation.Mode.LEGACY && this.finite(overlap.getFarAnchor())) {
                      float var26 = overlap.getFarYaw();
                      if (!Float.isInfinite(var26)

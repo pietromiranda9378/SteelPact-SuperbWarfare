@@ -121,7 +121,7 @@ public final class CockpitGauges {
                RenderTarget var10000 = atlas;
                if (atlas == null) {
                   RenderTarget gauges = this.create();
-                  int $i$a$-also-CockpitGauges$renderTick$target$1 = 0;
+                  int $i$a$_also_CockpitGauges$renderTick$target$1 = 0;
                   atlas = gauges;
                   var10000 = gauges;
                }
@@ -145,14 +145,14 @@ public final class CockpitGauges {
             VehicleEntity var48 = seat instanceof VehicleEntity ? (VehicleEntity)seat : null;
             if ((seat instanceof VehicleEntity ? (VehicleEntity)seat : null) == null) {
                CockpitGauges $this$renderTick_u24lambda_u245 = this;
-               int $i$a$-run-CockpitGauges$renderTick$vehicle$1 = 0;
+               int $i$a$_run_CockpitGauges$renderTick$vehicle$1 = 0;
                liveVehicleId = -1;
             } else {
                VehicleEntity vehicle = var48;
                DefaultVehicleResource.CockpitGaugesResource.Gauge[] var49 = this.gauges(vehicle);
                if (var49 == null) {
                   CockpitGauges $this$renderTick_u24lambda_u246 = this;
-                  int $i$a$-run-CockpitGauges$renderTick$gauges$1 = 0;
+                  int $i$a$_run_CockpitGauges$renderTick$gauges$1 = 0;
                   liveVehicleId = -1;
                } else {
                   DefaultVehicleResource.CockpitGaugesResource.Gauge[] gauges = var49;
@@ -166,7 +166,7 @@ public final class CockpitGauges {
 
                      for (int element$iv$iv = gauges.length; $this$forEach$iv$iv$iv < element$iv$iv; $this$forEach$iv$iv$iv++) {
                         Object element$iv$ivx = state[$this$forEach$iv$iv$iv];
-                        int $i$a$-filter-CockpitGauges$renderTick$kinds$1 = 0;
+                        int $i$a$_filter_CockpitGauges$renderTick$kinds$1 = 0;
                         if (((DefaultVehicleResource.CockpitGaugesResource.Gauge)element$iv$ivx).seat == seatx) {
                            destination$iv$iv.add(element$iv$ivx);
                         }
@@ -179,13 +179,13 @@ public final class CockpitGauges {
                      int $i$f$forEach = 0;
 
                      for (Object element$iv$iv$iv : now) {
-                        int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+                        int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                         DefaultVehicleResource.CockpitGaugesResource.Gauge it = (DefaultVehicleResource.CockpitGaugesResource.Gauge)element$iv$iv$iv;
-                        int $i$a$-mapNotNull-CockpitGauges$renderTick$kinds$2 = 0;
+                        int $i$a$_mapNotNull_CockpitGauges$renderTick$kinds$2 = 0;
                         GaugePainter.Kind var50 = GaugePainter.Kind.Companion.of(it.kind);
                         if (var50 != null) {
                            Object it$iv$iv = var50;
-                           int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+                           int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                            destination$iv$iv.add(it$iv$iv);
                         }
                      }
@@ -197,7 +197,7 @@ public final class CockpitGauges {
 
                      for (Object element$iv$ivx : now) {
                         GaugePainter.Kind it = (GaugePainter.Kind)element$iv$ivx;
-                        int $i$a$-filter-CockpitGauges$renderTick$kinds$3 = 0;
+                        int $i$a$_filter_CockpitGauges$renderTick$kinds$3 = 0;
                         if (it.getLive()) {
                            destination$iv$iv.add(element$iv$ivx);
                         }
@@ -265,7 +265,7 @@ public final class CockpitGauges {
             DefaultVehicleResource.CockpitGaugesResource.Gauge[] var6;
             if (resource.gauges != null) {
                DefaultVehicleResource.CockpitGaugesResource.Gauge[] var3 = resource.gauges;
-               int $i$a$-takeIf-CockpitGauges$gauges$1 = 0;
+               int $i$a$_takeIf_CockpitGauges$gauges$1 = 0;
                var6 = var3.length != 0 ? var3 : null;
             } else {
                var6 = null;
@@ -526,7 +526,7 @@ public final class CockpitGauges {
             g.pose().pushPose();
             g.pose().translate(x$iv, y$iv, 0.0F);
             g.fill(0, 0, 256, 256, -16777216);
-            int $i$a$-cell-CockpitGauges$renderTick$1$1 = 0;
+            int $i$a$_cell_CockpitGauges$renderTick$1$1 = 0;
             GaugePainter.paint$default(GaugePainter.INSTANCE, g, kind, FlightDisplayState.STILL, null, style, 8, null);
             g.flush();
             g.pose().popPose();
@@ -555,7 +555,7 @@ public final class CockpitGauges {
          g.pose().pushPose();
          g.pose().translate(x$iv, y$iv, 0.0F);
          g.fill(0, 0, 256, 256, -16777216);
-         int $i$a$-cell-CockpitGauges$renderTick$2$1 = 0;
+         int $i$a$_cell_CockpitGauges$renderTick$2$1 = 0;
          GaugePainter.INSTANCE.paint(g, kind, $state, $rwr, style);
          g.flush();
          g.pose().popPose();
@@ -584,7 +584,7 @@ public final class CockpitGauges {
 
       for (int var6 = $this$filter$iv.length; var5 < var6; var5++) {
          Object element$iv$iv = ((Object[])$this$filterTo$iv$iv)[var5];
-         int $i$a$-filter-CockpitGauges$LIVE$1 = 0;
+         int $i$a$_filter_CockpitGauges$LIVE$1 = 0;
          if (((GaugePainter.Kind)element$iv$iv).getLive()) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -678,7 +678,7 @@ public final class CockpitGauges {
                var10000 = this.vec(d.normal);
                if (var10000 != null) {
                   Vector3f var6 = var10000;
-                  int $i$a$-takeIf-CockpitGauges$Dial$Companion$of$n$1 = 0;
+                  int $i$a$_takeIf_CockpitGauges$Dial$Companion$of$n$1 = 0;
                   var10000 = var6.lengthSquared() > 1.0E-6F ? var6 : null;
                   if (var10000 != null) {
                      var10000 = var10000.normalize();
@@ -691,7 +691,7 @@ public final class CockpitGauges {
 
                         Vector3f u = var10000;
                         var6 = u.sub((Vector3fc)new Vector3f((Vector3fc)n).mul(u.dot((Vector3fc)n)));
-                        $i$a$-takeIf-CockpitGauges$Dial$Companion$of$n$1 = 0;
+                        $i$a$_takeIf_CockpitGauges$Dial$Companion$of$n$1 = 0;
                         var10000 = var6.lengthSquared() > 1.0E-6F ? var6 : null;
                         if (var10000 != null) {
                            var10000 = var10000.normalize();
@@ -720,7 +720,7 @@ public final class CockpitGauges {
             if (a != null) {
                boolean var18;
                label47: {
-                  int $i$a$-takeIf-CockpitGauges$Dial$Companion$vec$1 = 0;
+                  int $i$a$_takeIf_CockpitGauges$Dial$Companion$vec$1 = 0;
                   if (a.length == 3) {
                      double[] $this$all$iv = a;
                      int $i$f$all = 0;
@@ -734,7 +734,7 @@ public final class CockpitGauges {
                         }
 
                         double element$iv = $this$all$iv[var8];
-                        int $i$a$-all-CockpitGauges$Dial$Companion$vec$1$1 = 0;
+                        int $i$a$_all_CockpitGauges$Dial$Companion$vec$1$1 = 0;
                         if (Double.isInfinite(element$iv) || Double.isNaN(element$iv)) {
                            var18 = false;
                            break;
@@ -754,7 +754,7 @@ public final class CockpitGauges {
 
                double[] var2 = var18 ? a : null;
                if (var2 != null) {
-                  int $i$a$-let-CockpitGauges$Dial$Companion$vec$2 = 0;
+                  int $i$a$_let_CockpitGauges$Dial$Companion$vec$2 = 0;
                   return new Vector3f(-((float)var2[0]), (float)var2[1], -((float)var2[2]));
                }
             }

@@ -51,7 +51,7 @@ public final class AircraftRocketPodOrder {
 
          while (var12.hasNext()) {
             int item$iv$iv = ((IntIterator)var12).nextInt();
-            int $i$a$-map-AircraftRocketPodOrder$ordered$rotated$1 = 0;
+            int $i$a$_map_AircraftRocketPodOrder$ordered$rotated$1 = 0;
             destination$iv$iv.add((AircraftRocketPodOrder.Candidate)candidates.get((start + item$iv$iv) % candidates.size()));
          }
 
@@ -63,7 +63,7 @@ public final class AircraftRocketPodOrder {
 
          for (Object element$iv$iv : $this$map$iv) {
             AircraftRocketPodOrder.Candidate it = (AircraftRocketPodOrder.Candidate)element$iv$iv;
-            int $i$a$-filter-AircraftRocketPodOrder$ordered$1 = 0;
+            int $i$a$_filter_AircraftRocketPodOrder$ordered$1 = 0;
             if (it.getSide() == preferred) {
                destination$iv$iv.add(element$iv$iv);
             }
@@ -78,7 +78,7 @@ public final class AircraftRocketPodOrder {
 
          for (Object element$iv$ivx : $this$map$iv) {
             AircraftRocketPodOrder.Candidate it = (AircraftRocketPodOrder.Candidate)element$iv$ivx;
-            int $i$a$-filter-AircraftRocketPodOrder$ordered$2 = 0;
+            int $i$a$_filter_AircraftRocketPodOrder$ordered$2 = 0;
             if (it.getSide() != preferred) {
                destination$iv$iv.add(element$iv$ivx);
             }
@@ -114,7 +114,7 @@ public final class AircraftRocketPodOrder {
       Intrinsics.checkNotNullParameter(trigger, "trigger");
       AircraftWeaponGroups.Group channels = AircraftArmamentManager.INSTANCE.groupFor$superbwarfare(vehicle, trigger);
       if (channels != null) {
-         int $i$a$-takeIf-AircraftRocketPodOrder$candidates$group$1 = 0;
+         int $i$a$_takeIf_AircraftRocketPodOrder$candidates$group$1 = 0;
          AircraftWeaponGroups.Group ready = Intrinsics.areEqual(channels.getCategory(), "ROCKET_POD") ? channels : null;
          if (ready != null) {
             List channelsx = ready.getMembers();
@@ -125,9 +125,9 @@ public final class AircraftRocketPodOrder {
             boolean $i$f$forEach = false;
 
             for (Object element$iv$iv$iv : tag) {
-               int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+               int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                String name = (String)element$iv$iv$iv;
-               int $i$a$-mapNotNull-AircraftRocketPodOrder$candidates$ready$1 = 0;
+               int $i$a$_mapNotNull_AircraftRocketPodOrder$candidates$ready$1 = 0;
                GunData var10000 = vehicle.getGunData(name);
                AircraftRocketPodOrder.Candidate var27;
                if (var10000 == null) {
@@ -141,7 +141,7 @@ public final class AircraftRocketPodOrder {
 
                if (var27 != null) {
                   Object it$iv$iv = var27;
-                  int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+                  int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                   destination$iv$iv.add(it$iv$iv);
                }
             }
@@ -165,7 +165,7 @@ public final class AircraftRocketPodOrder {
       Intrinsics.checkNotNullParameter(side, "side");
       AircraftWeaponGroups.Group channels = AircraftArmamentManager.INSTANCE.groupFor$superbwarfare(vehicle, channel);
       if (channels != null) {
-         int $i$a$-takeIf-AircraftRocketPodOrder$accepted$group$1 = 0;
+         int $i$a$_takeIf_AircraftRocketPodOrder$accepted$group$1 = 0;
          AircraftWeaponGroups.Group index = Intrinsics.areEqual(channels.getCategory(), "ROCKET_POD") ? channels : null;
          if (index != null) {
             List channelsx = index.getMembers();

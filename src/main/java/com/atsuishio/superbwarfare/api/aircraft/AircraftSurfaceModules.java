@@ -102,7 +102,7 @@ public final class AircraftSurfaceModules {
 
          for (Object element$iv$iv : $this$filterNot$iv) {
             AircraftSurfaceModuleInfo it = (AircraftSurfaceModuleInfo)element$iv$iv;
-            int $i$a$-filterNot-AircraftSurfaceModules$presentModules$1 = 0;
+            int $i$a$_filterNot_AircraftSurfaceModules$presentModules$1 = 0;
             if ((!Intrinsics.areEqual(it.getId(), WING_LEFT.toString()) || (detached & 1) == 0)
                && (!Intrinsics.areEqual(it.getId(), WING_RIGHT.toString()) || (detached & 2) == 0)) {
                destination$iv$iv.add(element$iv$iv);
@@ -156,7 +156,7 @@ public final class AircraftSurfaceModules {
          if (point.hasNext()) {
             Object element$iv = point.next();
             AircraftSurfaceModuleInfo it = (AircraftSurfaceModuleInfo)element$iv;
-            int $i$a$-firstOrNull-AircraftSurfaceModules$smokePosition$entry$1 = 0;
+            int $i$a$_firstOrNull_AircraftSurfaceModules$smokePosition$entry$1 = 0;
             if (!Intrinsics.areEqual(it.getId(), id.toString())) {
                continue;
             }
@@ -185,13 +185,13 @@ public final class AircraftSurfaceModules {
                var10000 = maxElem$iv;
             } else {
                AircraftSurfaceBox it = (AircraftSurfaceBox)maxElem$iv;
-               int $i$a$-maxByOrNull-AircraftSurfaceModules$smokePosition$box$1 = 0;
+               int $i$a$_maxByOrNull_AircraftSurfaceModules$smokePosition$box$1 = 0;
                double maxValue$iv = (it.getMax().x - it.getMin().x) * (it.getMax().y - it.getMin().y) * (it.getMax().z - it.getMin().z);
 
                do {
                   Object e$iv = iterator$iv.next();
                   AircraftSurfaceBox itx = (AircraftSurfaceBox)e$iv;
-                  int $i$a$-maxByOrNull-AircraftSurfaceModules$smokePosition$box$1x = 0;
+                  int $i$a$_maxByOrNull_AircraftSurfaceModules$smokePosition$box$1x = 0;
                   double v$iv = (itx.getMax().x - itx.getMin().x) * (itx.getMax().y - itx.getMin().y) * (itx.getMax().z - itx.getMin().z);
                   if (Double.compare(maxValue$iv, v$iv) < 0) {
                      maxElem$iv = e$iv;
@@ -233,7 +233,7 @@ public final class AircraftSurfaceModules {
             if ($i$f$maxByOrNull.hasNext()) {
                Object element$iv = $i$f$maxByOrNull.next();
                AircraftSurfaceModuleInfo it = (AircraftSurfaceModuleInfo)element$iv;
-               int $i$a$-firstOrNull-AircraftSurfaceModules$smokeEmissionPosition$entry$1 = 0;
+               int $i$a$_firstOrNull_AircraftSurfaceModules$smokeEmissionPosition$entry$1 = 0;
                if (!Intrinsics.areEqual(it.getId(), id.toString())) {
                   continue;
                }
@@ -262,13 +262,13 @@ public final class AircraftSurfaceModules {
                   var10000 = maxElem$iv;
                } else {
                   AircraftSurfaceBox it = (AircraftSurfaceBox)maxElem$iv;
-                  int $i$a$-maxByOrNull-AircraftSurfaceModules$smokeEmissionPosition$box$1 = 0;
+                  int $i$a$_maxByOrNull_AircraftSurfaceModules$smokeEmissionPosition$box$1 = 0;
                   double maxValue$iv = Math.abs((it.getMin().x + it.getMax().x) * 0.5);
 
                   do {
                      Object e$iv = iterator$iv.next();
                      AircraftSurfaceBox itx = (AircraftSurfaceBox)e$iv;
-                     int $i$a$-maxByOrNull-AircraftSurfaceModules$smokeEmissionPosition$box$1x = 0;
+                     int $i$a$_maxByOrNull_AircraftSurfaceModules$smokeEmissionPosition$box$1x = 0;
                      double v$iv = Math.abs((itx.getMin().x + itx.getMax().x) * 0.5);
                      if (Double.compare(maxValue$iv, v$iv) < 0) {
                         maxElem$iv = e$iv;
@@ -311,7 +311,7 @@ public final class AircraftSurfaceModules {
             if ($i$f$minByOrNull.hasNext()) {
                Object element$iv = $i$f$minByOrNull.next();
                AircraftSurfaceModuleInfo it = (AircraftSurfaceModuleInfo)element$iv;
-               int $i$a$-firstOrNull-AircraftSurfaceModules$wreckFirePosition$entry$1 = 0;
+               int $i$a$_firstOrNull_AircraftSurfaceModules$wreckFirePosition$entry$1 = 0;
                if (!Intrinsics.areEqual(it.getId(), id.toString())) {
                   continue;
                }
@@ -340,13 +340,13 @@ public final class AircraftSurfaceModules {
                   var10000 = minElem$iv;
                } else {
                   AircraftSurfaceBox it = (AircraftSurfaceBox)minElem$iv;
-                  int $i$a$-minByOrNull-AircraftSurfaceModules$wreckFirePosition$box$1 = 0;
+                  int $i$a$_minByOrNull_AircraftSurfaceModules$wreckFirePosition$box$1 = 0;
                   double minValue$iv = Math.abs((it.getMin().x + it.getMax().x) * 0.5);
 
                   do {
                      Object e$iv = iterator$iv.next();
                      AircraftSurfaceBox itx = (AircraftSurfaceBox)e$iv;
-                     int $i$a$-minByOrNull-AircraftSurfaceModules$wreckFirePosition$box$1x = 0;
+                     int $i$a$_minByOrNull_AircraftSurfaceModules$wreckFirePosition$box$1x = 0;
                      double v$iv = Math.abs((itx.getMin().x + itx.getMax().x) * 0.5);
                      if (Double.compare(minValue$iv, v$iv) > 0) {
                         minElem$iv = e$iv;
@@ -383,7 +383,7 @@ public final class AircraftSurfaceModules {
       } else {
          VehicleModuleDefinition entry = AircraftDamageSections.definition(vehicle, id);
          if (entry != null) {
-            int $i$a$-let-AircraftSurfaceModules$definition$1 = 0;
+            int $i$a$_let_AircraftSurfaceModules$definition$1 = 0;
             return entry;
          } else {
             Iterable $this$firstOrNull$iv = vehicle.computed().getAircraftSurfaceModules();
@@ -395,7 +395,7 @@ public final class AircraftSurfaceModules {
                if (var5.hasNext()) {
                   Object element$iv = var5.next();
                   AircraftSurfaceModuleInfo it = (AircraftSurfaceModuleInfo)element$iv;
-                  int $i$a$-firstOrNull-AircraftSurfaceModules$definition$entry$1 = 0;
+                  int $i$a$_firstOrNull_AircraftSurfaceModules$definition$entry$1 = 0;
                   if (!Intrinsics.areEqual(it.getId(), id.toString())) {
                      continue;
                   }
@@ -433,7 +433,7 @@ public final class AircraftSurfaceModules {
 
          for (Object item$iv$iv : $this$map$iv) {
             AircraftSurfaceModuleInfo element$iv = (AircraftSurfaceModuleInfo)item$iv$iv;
-            int $i$a$-map-AircraftSurfaceModules$validate$1 = 0;
+            int $i$a$_map_AircraftSurfaceModules$validate$1 = 0;
             destination$iv$iv.add(element$iv.getId());
          }
 
@@ -491,7 +491,7 @@ public final class AircraftSurfaceModules {
                         label441: {
                            for (Object element$iv : $this$all$iv) {
                               double it = ((Number)element$iv).doubleValue();
-                              int $i$a$-all-AircraftSurfaceModules$validate$2 = 0;
+                              int $i$a$_all_AircraftSurfaceModules$validate$2 = 0;
                               if (!(Math.abs(it) <= 1.0)) {
                                  var10000 = false;
                                  break label441;
@@ -560,7 +560,7 @@ public final class AircraftSurfaceModules {
                               label373: {
                                  Object element$ivx = var60.next();
                                  List it = (List)element$ivx;
-                                 int $i$a$-all-AircraftSurfaceModules$validate$3 = 0;
+                                 int $i$a$_all_AircraftSurfaceModules$validate$3 = 0;
                                  if (it.size() == 2) {
                                     var $this$all$ivxx = it;
                                     int $i$f$allxx = 0;
@@ -577,7 +577,7 @@ public final class AircraftSurfaceModules {
 
                                           Object element$ivxx = var13.next();
                                           double p0 = ((Number)element$ivxx).doubleValue();
-                                          int $i$a$-all-AircraftSurfaceModules$validate$3$1 = 0;
+                                          int $i$a$_all_AircraftSurfaceModules$validate$3$1 = 0;
                                           if (Double.isInfinite(p0) || Double.isNaN(p0)) {
                                              var10000 = false;
                                              break;
@@ -613,7 +613,7 @@ public final class AircraftSurfaceModules {
                               label449: {
                                  for (Object element$ivx : $this$all$ivxxx) {
                                     Pair var70 = (Pair)element$ivx;
-                                    int $i$a$-all-AircraftSurfaceModules$validate$4 = 0;
+                                    int $i$a$_all_AircraftSurfaceModules$validate$4 = 0;
                                     List a = (List)var70.component1();
                                     List b = (List)var70.component2();
                                     if (!(((Number)b.get(0)).doubleValue() > ((Number)a.get(0)).doubleValue())) {
@@ -761,7 +761,7 @@ public final class AircraftSurfaceModules {
          WeakHashMap var6 = discoveryRadii;
          Double var39;
          synchronized (var6) {
-            int $i$a$-synchronized-AircraftSurfaceModules$discoveryBounds$radius$1 = 0;
+            int $i$a$_synchronized_AircraftSurfaceModules$discoveryBounds$radius$1 = 0;
             Map $this$getOrPut$iv = discoveryRadii;
             int $i$f$getOrPut = 0;
             Object value$iv = $this$getOrPut$iv.get(data);
@@ -769,7 +769,7 @@ public final class AircraftSurfaceModules {
             if (value$iv != null) {
                var56 = (Double)value$iv;
             } else {
-               int $i$a$-getOrPut-AircraftSurfaceModules$discoveryBounds$radius$1$1 = 0;
+               int $i$a$_getOrPut_AircraftSurfaceModules$discoveryBounds$radius$1$1 = 0;
                Iterable $this$flatMap$iv = data.getAircraftSurfaceModules();
                int $i$f$flatMap = 0;
                var destination$iv$iv = new ArrayList();
@@ -777,7 +777,7 @@ public final class AircraftSurfaceModules {
 
                for (Object element$iv$iv : $this$flatMap$iv) {
                   AircraftSurfaceModuleInfo it = (AircraftSurfaceModuleInfo)element$iv$iv;
-                  int $i$a$-flatMap-AircraftSurfaceModules$discoveryBounds$radius$1$1$surfaces$1 = 0;
+                  int $i$a$_flatMap_AircraftSurfaceModules$discoveryBounds$radius$1$1$surfaces$1 = 0;
                   Iterable list$iv$iv = it.getHitboxes();
                   CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
                }
@@ -787,7 +787,7 @@ public final class AircraftSurfaceModules {
                   var56 = null;
                } else {
                   AircraftSurfaceBox box = (AircraftSurfaceBox)var40.next();
-                  int $i$a$-maxOfOrNull-AircraftSurfaceModules$discoveryBounds$radius$1$1$surfaces$2 = 0;
+                  int $i$a$_maxOfOrNull_AircraftSurfaceModules$discoveryBounds$radius$1$1$surfaces$2 = 0;
                   double r = Math.sqrt(
                      Math.max(box.getMin().x * box.getMin().x, box.getMax().x * box.getMax().x)
                         + Math.max(box.getMin().y * box.getMin().y, box.getMax().y * box.getMax().y)
@@ -811,7 +811,7 @@ public final class AircraftSurfaceModules {
 
                   while (var40.hasNext()) {
                      AircraftSurfaceBox boxx = (AircraftSurfaceBox)var40.next();
-                     int $i$a$-maxOfOrNull-AircraftSurfaceModules$discoveryBounds$radius$1$1$surfaces$2x = 0;
+                     int $i$a$_maxOfOrNull_AircraftSurfaceModules$discoveryBounds$radius$1$1$surfaces$2x = 0;
                      double rx = Math.sqrt(
                         Math.max(boxx.getMin().x * boxx.getMin().x, boxx.getMax().x * boxx.getMax().x)
                            + Math.max(boxx.getMin().y * boxx.getMin().y, boxx.getMax().y * boxx.getMax().y)
@@ -843,12 +843,12 @@ public final class AircraftSurfaceModules {
                   var56 = null;
                } else {
                   OBBInfo it = (OBBInfo)var41.next();
-                  int $i$a$-maxOfOrNull-AircraftSurfaceModules$discoveryBounds$radius$1$1$1 = 0;
+                  int $i$a$_maxOfOrNull_AircraftSurfaceModules$discoveryBounds$radius$1$1$1 = 0;
                   double var52 = it.getPosition().length() + it.getSize().length();
 
                   while (var41.hasNext()) {
                      OBBInfo itx = (OBBInfo)var41.next();
-                     int $i$a$-maxOfOrNull-AircraftSurfaceModules$discoveryBounds$radius$1$1$1x = 0;
+                     int $i$a$_maxOfOrNull_AircraftSurfaceModules$discoveryBounds$radius$1$1$1x = 0;
                      double var33 = itx.getPosition().length() + itx.getSize().length();
                      var52 = Math.max(var52, var33);
                   }
@@ -965,7 +965,7 @@ public final class AircraftSurfaceModules {
                Object value$iv = from.get(key$iv);
                Object var10000;
                if (value$iv == null) {
-                  int $i$a$-getOrPut-AircraftSurfaceModules$nearestContact$2 = 0;
+                  int $i$a$_getOrPut_AircraftSurfaceModules$nearestContact$2 = 0;
                   Matrix4d inverse = (Matrix4d)inversePose.invoke(box.getBone());
                   Object answer$iv = TuplesKt.to(nearestContact$lambda$27$local$26(inverse, start), nearestContact$lambda$27$local$26(inverse, end));
                   from.put(key$iv, answer$iv);
@@ -998,7 +998,7 @@ public final class AircraftSurfaceModules {
 
          AircraftSurfaceModules.SurfaceContact var29;
          if (nearest != null) {
-            int $i$a$-let-AircraftSurfaceModules$nearestContact$3 = 0;
+            int $i$a$_let_AircraftSurfaceModules$nearestContact$3 = 0;
             var29 = new AircraftSurfaceModules.SurfaceContact(
                nearest, start.distanceToSqr(end) > 1.0E-16 ? Math.sqrt(distance / start.distanceToSqr(end)) : 0.0
             );
@@ -1113,7 +1113,7 @@ public final class AircraftSurfaceModules {
          ResourceLocation id = INSTANCE.contactModule(vehicle, start, hit, incoming);
          Float var17;
          if (id != null) {
-            int $i$a$-let-AircraftSurfaceModules$applyAcceptedHit$before$1 = 0;
+            int $i$a$_let_AircraftSurfaceModules$applyAcceptedHit$before$1 = 0;
             VehicleModuleState var10000 = state(vehicle, id);
             var17 = var10000 != null ? var10000.getHealth() : null;
          } else {
@@ -1140,7 +1140,7 @@ public final class AircraftSurfaceModules {
                String var13 = "CONTACT";
                String var12 = "aircraft_surface";
                Entity var11 = var19;
-               int $i$a$-let-AircraftSurfaceModules$applyAcceptedHit$1 = 0;
+               int $i$a$_let_AircraftSurfaceModules$applyAcceptedHit$1 = 0;
                VehicleModuleState var20 = state(vehicle, id);
                Float var16 = var20 != null ? var20.getHealth() : null;
                var19 = var11;
@@ -1278,7 +1278,7 @@ public final class AircraftSurfaceModules {
 
          for (Object element$iv$iv : $this$flatMap$iv) {
             AircraftSurfaceModuleInfo it = (AircraftSurfaceModuleInfo)element$iv$iv;
-            int $i$a$-flatMap-AircraftSurfaceModules$debugHitboxes$1 = 0;
+            int $i$a$_flatMap_AircraftSurfaceModules$debugHitboxes$1 = 0;
             Iterable list$iv$iv = it.getHitboxes();
             CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
          }
@@ -1290,7 +1290,7 @@ public final class AircraftSurfaceModules {
 
          for (Object item$iv$iv : $this$flatMap$iv) {
             AircraftSurfaceBox var25 = (AircraftSurfaceBox)item$iv$iv;
-            int $i$a$-map-AircraftSurfaceModules$debugHitboxes$2 = 0;
+            int $i$a$_map_AircraftSurfaceModules$debugHitboxes$2 = 0;
             Matrix4d transform = new Matrix4d((Matrix4dc)frame).mul((Matrix4dc)poses.invoke(var25.getBone()));
             Vec3 center = var25.getMin().add(var25.getMax()).scale(0.5);
             Vec3 half = var25.getMax().subtract(var25.getMin()).scale(0.5);
@@ -1398,7 +1398,7 @@ public final class AircraftSurfaceModules {
       Object value$iv = $this$getOrPut$iv.get(bone);
       Object var19;
       if (value$iv == null) {
-         int $i$a$-getOrPut-AircraftSurfaceModules$boneMatrices$matrix$1 = 0;
+         int $i$a$_getOrPut_AircraftSurfaceModules$boneMatrices$matrix$1 = 0;
          var19 = data.getAircraftSurfaceTransforms().get(bone);
          if (var19 == null) {
             String var16 = "Required value was null.";
@@ -1467,7 +1467,7 @@ public final class AircraftSurfaceModules {
       Object value$iv = $this$getOrPut$iv.get(bone);
       Object var8;
       if (value$iv == null) {
-         int $i$a$-getOrPut-AircraftSurfaceModules$contactModule$1$1 = 0;
+         int $i$a$_getOrPut_AircraftSurfaceModules$contactModule$1$1 = 0;
          var8 = ((Matrix4d)$matrix.invoke(bone)).invert(new Matrix4d());
          Intrinsics.checkNotNullExpressionValue(var8, "invert(...)");
          Object answer$iv = var8;
@@ -1491,7 +1491,7 @@ public final class AircraftSurfaceModules {
 
       for (Object element$iv$iv : $this$associate$ivx) {
          ResourceLocation it = (ResourceLocation)element$iv$iv;
-         int $i$a$-associate-AircraftSurfaceModules$fractions$1 = 0;
+         int $i$a$_associate_AircraftSurfaceModules$fractions$1 = 0;
          Pair var12 = TuplesKt.to(it.toString(), !Intrinsics.areEqual(it, WING_LEFT) && !Intrinsics.areEqual(it, WING_RIGHT) ? 0.15 : 0.4);
          destination$iv$iv.put(var12.getFirst(), var12.getSecond());
       }

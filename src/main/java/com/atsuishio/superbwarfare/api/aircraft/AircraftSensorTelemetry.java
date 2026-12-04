@@ -82,7 +82,7 @@ public final class AircraftSensorTelemetry {
          String mode = var34;
          CompoundTag lock = CollectionsKt.contains(AUTONOMOUS, mode) ? AircraftMissileLauncher.INSTANCE.state(vehicle, channel) : null;
          if (lock != null) {
-            int $i$a$-takeIf-AircraftSensorTelemetry$launch$target$1 = 0;
+            int $i$a$_takeIf_AircraftSensorTelemetry$launch$target$1 = 0;
             CompoundTag var35 = lock.hasUUID("TargetUUID") ? lock : null;
             if (var35 != null) {
                var36 = var35.getUUID("TargetUUID");
@@ -133,7 +133,7 @@ public final class AircraftSensorTelemetry {
 
                Object element$iv = var19.next();
                Entity it = (Entity)element$iv;
-               int $i$a$-firstOrNull-AircraftSensorTelemetry$launch$missile$1 = 0;
+               int $i$a$_firstOrNull_AircraftSensorTelemetry$launch$missile$1 = 0;
                if (it instanceof Projectile && ((Projectile)it).isAlive()) {
                   var34 = (String)element$iv;
                   break;
@@ -150,7 +150,7 @@ public final class AircraftSensorTelemetry {
                   if (var19.hasNext()) {
                      Object element$iv = var19.next();
                      Entity it = (Entity)element$iv;
-                     int $i$a$-firstOrNull-AircraftSensorTelemetry$launch$missile$2 = 0;
+                     int $i$a$_firstOrNull_AircraftSensorTelemetry$launch$missile$2 = 0;
                      if (!it.isAlive()) {
                         continue;
                      }
@@ -207,11 +207,11 @@ public final class AircraftSensorTelemetry {
          UUID var10000 = track.getTarget();
          if (var10000 != null) {
             UUID p0 = var10000;
-            int $i$a$-let-AircraftSensorTelemetry$send$target$1 = 0;
+            int $i$a$_let_AircraftSensorTelemetry$send$target$1 = 0;
             Entity var22 = level.getEntity(p0);
             if (var22 != null) {
                Entity var19 = var22;
-               int $i$a$-takeIf-AircraftSensorTelemetry$send$target$2 = 0;
+               int $i$a$_takeIf_AircraftSensorTelemetry$send$target$2 = 0;
                Entity var23 = var19.isAlive() && !var19.isRemoved() ? var19 : null;
                if (var23 != null) {
                   AABB var24 = var23.getBoundingBox();
@@ -235,13 +235,13 @@ public final class AircraftSensorTelemetry {
       ServerPlayer var26 = track.getOperator();
       JsonObject var20 = new JsonObject();
       ServerPlayer var18 = var26;
-      int $i$a$-apply-AircraftSensorTelemetry$send$1 = 0;
+      int $i$a$_apply_AircraftSensorTelemetry$send$1 = 0;
       var20.addProperty("Vehicle", track.getAircraft().getUUID().toString());
       var20.addProperty("EntityId", track.getAircraft().getId());
       var20.addProperty("Dimension", level.dimension().location().toString());
       JsonObject var11 = new JsonObject();
       String var13 = "SensorFeed";
-      int $i$a$-apply-AircraftSensorTelemetry$send$1$1 = 0;
+      int $i$a$_apply_AircraftSensorTelemetry$send$1$1 = 0;
       var11.addProperty("Sequence", track.getSequence());
       var11.addProperty("Tick", level.getGameTime());
       var11.addProperty("Active", visible);
@@ -267,7 +267,7 @@ public final class AircraftSensorTelemetry {
 
    private final JsonArray vector(Vec3 v) {
       JsonArray var2 = new JsonArray();
-      int $i$a$-apply-AircraftSensorTelemetry$vector$1 = 0;
+      int $i$a$_apply_AircraftSensorTelemetry$vector$1 = 0;
       var2.add(v.x);
       var2.add(v.y);
       var2.add(v.z);

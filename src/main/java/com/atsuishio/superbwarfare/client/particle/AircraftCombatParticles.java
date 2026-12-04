@@ -52,7 +52,7 @@ public final class AircraftCombatParticles {
             int $i$f$getOrPut = 0;
             Object value$iv = $this$getOrPut$iv.get(key$iv);
             if (value$iv == null) {
-               int $i$a$-getOrPut-AircraftCombatParticles$emit$method$1 = 0;
+               int $i$a$_getOrPut_AircraftCombatParticles$emit$method$1 = 0;
 
                Method var12;
                try {
@@ -126,7 +126,7 @@ public final class AircraftCombatParticles {
             speed = velocity.horizontalDistance();
             intensity = RangesKt.coerceIn((speed - 0.02) / 0.8, 0.0, 1.0);
             if (previous != null) {
-               int $i$a$-takeIf-AircraftCombatParticles$scrape$start$1 = 0;
+               int $i$a$_takeIf_AircraftCombatParticles$scrape$start$1 = 0;
                var10000 = previous.distanceToSqr(contact) < 64.0 ? previous : null;
                if (var10000 != null) {
                   break label59;
@@ -161,7 +161,7 @@ public final class AircraftCombatParticles {
          segment = RangesKt.coerceAtMost(intensity > 0.15 ? 2 : 1, budget - used);
 
          for (int var26 = 0; var26 < segment; var26++) {
-            int $i$a$-repeat-AircraftCombatParticles$scrape$1 = 0;
+            int $i$a$_repeat_AircraftCombatParticles$scrape$1 = 0;
             Vec3 thrown = backward.scale(0.1 + (0.08 + 0.3 * intensity) * random.nextDouble())
                .add(lateral.scale((random.nextDouble() - 0.5) * 0.16))
                .add(0.0, 0.08 + (0.1 + 0.2 * intensity) * random.nextDouble(), 0.0);
@@ -214,7 +214,7 @@ public final class AircraftCombatParticles {
          int var9 = breakup ? 16 : 8;
 
          for (int var10 = 0; var10 < var9; var10++) {
-            int $i$a$-repeat-AircraftCombatParticles$burst$1 = 0;
+            int $i$a$_repeat_AircraftCombatParticles$burst$1 = 0;
             Vec3 offset = new Vec3(random.nextGaussian(), random.nextGaussian(), random.nextGaussian()).scale(radius * 0.55);
             AircraftCombatParticles var18 = INSTANCE;
             Vec3 var10002 = message.getPosition().add(offset);
@@ -229,7 +229,7 @@ public final class AircraftCombatParticles {
          var9 = breakup ? 20 : 12;
 
          for (int var15 = 0; var15 < var9; var15++) {
-            int $i$a$-repeat-AircraftCombatParticles$burst$2 = 0;
+            int $i$a$_repeat_AircraftCombatParticles$burst$2 = 0;
             Vec3 offset = new Vec3(random.nextGaussian(), random.nextGaussian(), random.nextGaussian()).scale(radius);
             AircraftCombatParticles var20 = INSTANCE;
             Vec3 var21 = message.getPosition().add(offset);

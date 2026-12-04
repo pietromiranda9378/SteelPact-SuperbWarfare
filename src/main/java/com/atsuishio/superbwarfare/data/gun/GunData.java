@@ -212,7 +212,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
 
    private GunData(ItemStack stack, Function0<DefaultGunData> initialDefaultDataSupplier) {
       if (!(stack.getItem() instanceof GunItem)) {
-         int $i$a$-require-GunData$1 = 0;
+         int $i$a$_require_GunData$1 = 0;
          String var9 = "stack is not GunItem!";
          throw new IllegalArgumentException(var9.toString());
       } else {
@@ -269,7 +269,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
          GunData var12 = copySource.get();
          if (var12 != null) {
             GunData source = var12;
-            int $i$a$-let-GunData$3 = 0;
+            int $i$a$_let_GunData$3 = 0;
             this.pmc = source.pmc != null ? source.pmc.copyFor(this) : null;
             this.vehiclePropertyKey = source.vehiclePropertyKey;
             this.resolvedDataRevision = source.resolvedDataRevision;
@@ -508,7 +508,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
                GunData.ProjectileBeltAmmoResolution var36;
                if (var35 != null) {
                   String ammoIdentity = var35;
-                  int $i$a$-let-GunData$resolveProjectileBelt$ammoResolution$1 = 0;
+                  int $i$a$_let_GunData$resolveProjectileBelt$ammoResolution$1 = 0;
                   var36 = this.copyForProjectileBeltAmmo(ammoIdentity);
                } else {
                   var36 = null;
@@ -524,7 +524,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
                   if (StringsKt.isBlank(var29)) {
                      Object var11 = null;
                      ProjectileBeltResolutionStatus var32 = var39;
-                     int $i$a$-ifBlank-GunData$resolveProjectileBelt$1 = 0;
+                     int $i$a$_ifBlank_GunData$resolveProjectileBelt$1 = 0;
                      Object var33 = null;
                      var39 = var32;
                      var40 = round;
@@ -565,7 +565,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
                   CharSequence var10003;
                   if (StringsKt.isBlank(var6)) {
                      ProjectileBeltResolutionStatus var9 = var38;
-                     int $i$a$-ifBlank-GunData$resolveProjectileBelt$2 = 0;
+                     int $i$a$_ifBlank_GunData$resolveProjectileBelt$2 = 0;
                      Object var12 = null;
                      var38 = var9;
                      var10001 = round;
@@ -660,7 +660,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
 
                      if (targetIsComponent) {
                         GunData var25 = this.copy();
-                        int $i$a$-also-GunData$copyForProjectileBeltAmmo$resolved$1 = 0;
+                        int $i$a$_also_GunData$copyForProjectileBeltAmmo$resolved$1 = 0;
                         var25.projectileBeltComponentOverride = (AmmoConsumer)target;
                         var25.pmc = null;
                         var25.resolvedDataRevision = -1;
@@ -673,7 +673,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
                      }
 
                      GunData var24 = this.copy();
-                     int $i$a$-also-GunData$copyForProjectileBeltAmmo$1 = 0;
+                     int $i$a$_also_GunData$copyForProjectileBeltAmmo$1 = 0;
                      var24.selectedAmmoType.set(targetIndex);
                      Object var16 = null;
                      byte var17 = 2;
@@ -688,7 +688,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
                   }
 
                   String var12 = var30;
-                  int $i$a$-takeIf-GunData$copyForProjectileBeltAmmo$identity$2 = 0;
+                  int $i$a$_takeIf_GunData$copyForProjectileBeltAmmo$identity$2 = 0;
                   var30 = !StringsKt.isBlank(var12) ? var12 : null;
                   if (var30 == null) {
                      break;
@@ -719,7 +719,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
             }
 
             String it = var10000;
-            int $i$a$-takeIf-GunData$copyForProjectileBeltAmmo$identity$1 = 0;
+            int $i$a$_takeIf_GunData$copyForProjectileBeltAmmo$identity$1 = 0;
             var10000 = !StringsKt.isBlank(it) ? it : null;
             if (var10000 == null) {
                break;
@@ -1028,11 +1028,11 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
             int remainder$iv = remaining % loadAmount$iv;
             if (remainder$iv == 0) {
                int excessRounds$iv = remaining / loadAmount$iv;
-               int $i$a$-consumeSourceAmmo-GunData$consumeBackupAmmo$1 = 0;
+               int $i$a$_consumeSourceAmmo_GunData$consumeBackupAmmo$1 = 0;
                consumer$iv.consume(this, entity, excessRounds$iv);
             } else {
                int excessRounds$iv = remaining / loadAmount$iv + 1;
-               int $i$a$-consumeSourceAmmo-GunData$consumeBackupAmmo$1 = 0;
+               int $i$a$_consumeSourceAmmo_GunData$consumeBackupAmmo$1 = 0;
                int consumed$iv = consumer$iv.consume(this, entity, excessRounds$iv);
                excessRounds$iv = consumed$iv * loadAmount$iv - remaining;
                if (excessRounds$iv >= 0) {
@@ -1053,11 +1053,11 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
             int remainder$iv = remaining % loadAmount$iv;
             if (remainder$iv == 0) {
                int excessRounds$iv = remaining / loadAmount$iv;
-               int $i$a$-consumeSourceAmmo-GunData$consumeBackupAmmo$2 = 0;
+               int $i$a$_consumeSourceAmmo_GunData$consumeBackupAmmo$2 = 0;
                consumer$iv.consume(this, handler, excessRounds$iv);
             } else {
                int excessRounds$iv = remaining / loadAmount$iv + 1;
-               int $i$a$-consumeSourceAmmo-GunData$consumeBackupAmmo$2 = 0;
+               int $i$a$_consumeSourceAmmo_GunData$consumeBackupAmmo$2 = 0;
                int consumed$iv = consumer$iv.consume(this, handler, excessRounds$iv);
                excessRounds$iv = consumed$iv * loadAmount$iv - remaining;
                if (excessRounds$iv >= 0) {
@@ -1197,7 +1197,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
       if (itemAmount$iv <= 0) {
          long var10000 = 0L;
       } else {
-         int $i$a$-withdrawRepresentableAmmo-GunData$withdrawAmmo$1 = 0;
+         int $i$a$_withdrawRepresentableAmmo_GunData$withdrawAmmo$1 = 0;
          int returnedItems$iv = RangesKt.coerceIn(consumer$iv.withdraw(handler, itemAmount$iv), 0, itemAmount$iv);
          long returnedRounds$iv = (long)returnedItems$iv * loadAmount$iv;
          this.removeStoredAmmoRounds(returnedRounds$iv);
@@ -1216,7 +1216,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
       if (itemAmount$iv <= 0) {
          var10000 = 0L;
       } else {
-         int $i$a$-withdrawRepresentableAmmo-GunData$withdrawAmmoRounds$1 = 0;
+         int $i$a$_withdrawRepresentableAmmo_GunData$withdrawAmmoRounds$1 = 0;
          int returnedItems$iv = RangesKt.coerceIn(consumer$iv.withdraw(ammoSupplier, itemAmount$iv), 0, itemAmount$iv);
          long returnedRounds$iv = (long)returnedItems$iv * loadAmount$iv;
          this.removeStoredAmmoRounds(returnedRounds$iv);
@@ -1237,7 +1237,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
       if (itemAmount$iv <= 0) {
          var10000 = 0L;
       } else {
-         int $i$a$-withdrawRepresentableAmmo-GunData$withdrawAmmoWithResult$1 = 0;
+         int $i$a$_withdrawRepresentableAmmo_GunData$withdrawAmmoWithResult$1 = 0;
          int returnedItems$iv = RangesKt.coerceIn(consumer$iv.withdraw(ammoSupplier, itemAmount$iv), 0, itemAmount$iv);
          long returnedRounds$iv = (long)returnedItems$iv * loadAmount$iv;
          this.removeStoredAmmoRounds(returnedRounds$iv);
@@ -1310,12 +1310,12 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
             var10000 = null;
          } else {
             PerkInstance it = (PerkInstance)var5.next();
-            int $i$a$-minOfOrNull-GunData$damageReduceRate$1 = 0;
+            int $i$a$_minOfOrNull_GunData$damageReduceRate$1 = 0;
             double var8 = it.perk().getModifiedDamageReduceRate(this.getRawDamageReduce());
 
             while (var5.hasNext()) {
                PerkInstance itx = (PerkInstance)var5.next();
-               int $i$a$-minOfOrNull-GunData$damageReduceRate$1x = 0;
+               int $i$a$_minOfOrNull_GunData$damageReduceRate$1x = 0;
                double var12 = itx.perk().getModifiedDamageReduceRate(this.getRawDamageReduce());
                var8 = Math.min(var8, var12);
             }
@@ -1345,12 +1345,12 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
             var10000 = null;
          } else {
             PerkInstance it = (PerkInstance)var5.next();
-            int $i$a$-minOfOrNull-GunData$damageReduceMinDistance$1 = 0;
+            int $i$a$_minOfOrNull_GunData$damageReduceMinDistance$1 = 0;
             double var8 = it.perk().getModifiedDamageReduceMinDistance(this.getRawDamageReduce());
 
             while (var5.hasNext()) {
                PerkInstance itx = (PerkInstance)var5.next();
-               int $i$a$-minOfOrNull-GunData$damageReduceMinDistance$1x = 0;
+               int $i$a$_minOfOrNull_GunData$damageReduceMinDistance$1x = 0;
                double var12 = itx.perk().getModifiedDamageReduceMinDistance(this.getRawDamageReduce());
                var8 = Math.min(var8, var12);
             }
@@ -1399,14 +1399,14 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
    @Nullable
    public final String firePositionAttachment() {
       ShootPos it = this.get(GunProp.SHOOT_POS);
-      int $i$a$-let-GunData$firePositionAttachment$1 = 0;
+      int $i$a$_let_GunData$firePositionAttachment$1 = 0;
       return this.positionAttachment(it, it.getMuzzleAttachments());
    }
 
    @Nullable
    public final Integer firePositionSlot() {
       ShootPos it = this.get(GunProp.SHOOT_POS);
-      int $i$a$-let-GunData$firePositionSlot$1 = 0;
+      int $i$a$_let_GunData$firePositionSlot$1 = 0;
       return this.selectedMuzzleIndex(it.getPositions().size(), it.getBoundUpWithAmmoAmount());
    }
 
@@ -1424,28 +1424,28 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
    @Nullable
    public final String fireDirectionAttachment() {
       ShootPos it = this.get(GunProp.SHOOT_POS);
-      int $i$a$-let-GunData$fireDirectionAttachment$1 = 0;
+      int $i$a$_let_GunData$fireDirectionAttachment$1 = 0;
       return this.directionAttachment(it, it.getMuzzleDirectionAttachments());
    }
 
    @Nullable
    public final Integer fireDirectionSlot() {
       ShootPos it = this.get(GunProp.SHOOT_POS);
-      int $i$a$-let-GunData$fireDirectionSlot$1 = 0;
+      int $i$a$_let_GunData$fireDirectionSlot$1 = 0;
       return this.selectedMuzzleIndex(it.getDirections().size(), false);
    }
 
    @Nullable
    public final String fireEffectAttachment() {
       ShootPos it = this.get(GunProp.SHOOT_POS);
-      int $i$a$-let-GunData$fireEffectAttachment$1 = 0;
+      int $i$a$_let_GunData$fireEffectAttachment$1 = 0;
       return this.positionAttachment(it, it.getEffectAttachments());
    }
 
    @Nullable
    public final String fireEffectDirectionAttachment() {
       ShootPos it = this.get(GunProp.SHOOT_POS);
-      int $i$a$-let-GunData$fireEffectDirectionAttachment$1 = 0;
+      int $i$a$_let_GunData$fireEffectDirectionAttachment$1 = 0;
       return this.directionAttachment(it, it.getEffectDirectionAttachments());
    }
 
@@ -1527,7 +1527,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
    public final GunData copy() {
       GunData it = this;
       ThreadLocal var4 = copySource;
-      int $i$a$-takeIf-GunData$copy$1 = 0;
+      int $i$a$_takeIf_GunData$copy$1 = 0;
       boolean var5 = this.projectileBeltComponentOverride == null && this.propertyCacheValid();
       var4.set(var5 ? this : null);
 
@@ -1537,7 +1537,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
          ItemStack var10001 = this.stack.copy();
          Intrinsics.checkNotNullExpressionValue(var10001, "copy(...)");
          var8 = var10000.from(var10001, this.defaultDataSupplier);
-         $i$a$-takeIf-GunData$copy$1 = 0;
+         $i$a$_takeIf_GunData$copy$1 = 0;
          var8.vehicleWeaponIdentity = this.vehicleWeaponIdentity;
          var8 = var8;
       } finally {
@@ -1564,7 +1564,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
       if (var10001 != null) {
          CompoundTag var1 = var10001;
          int var4 = var10000;
-         int $i$a$-takeUnless-GunData$hashCode$1 = 0;
+         int $i$a$_takeUnless_GunData$hashCode$1 = 0;
          boolean var5 = var1.isEmpty();
          var10000 = var4;
          var10001 = !var5 ? var1 : null;
@@ -1693,7 +1693,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
          Intrinsics.checkNotNullParameter(stack, "stack");
          GunData var10000;
          if (defaultDataSupplier != null) {
-            int $i$a$-let-GunData$Companion$from$1 = 0;
+            int $i$a$_let_GunData$Companion$from$1 = 0;
             var10000 = new GunData(stack, defaultDataSupplier, null);
          } else {
             Object var5 = GunData.DATA_CACHE.getUnchecked(stack);
@@ -1721,7 +1721,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
          GunData var10001;
          if (seed != null) {
             ThreadLocal var7 = var10000;
-            int $i$a$-takeIf-GunData$Companion$fromSeeded$1 = 0;
+            int $i$a$_takeIf_GunData$Companion$fromSeeded$1 = 0;
             boolean var8 = seed.projectileBeltComponentOverride == null && seed.propertyCacheValid() && seed.getDefault() == defaultDataSupplier.invoke();
             var10000 = var7;
             var10001 = var8 ? seed : null;

@@ -26,7 +26,7 @@ public final class HEBullet extends AmmoPerk {
       Intrinsics.checkNotNullParameter(modifier, "modifier");
       super.modifyProperty(modifier);
       GunProp.Companion $this$modifyProperty_u24lambda_u240 = GunProp.Companion;
-      int $i$a$-with-HEBullet$modifyProperty$1 = 0;
+      int $i$a$_with_HEBullet$modifyProperty$1 = 0;
       modifier.set(
          GunProp.EXPLOSION_DAMAGE, 0.9 * modifier.get(GunProp.DAMAGE).doubleValue() * 2 * (1 + 0.1 * ((GunData)modifier.getData()).perk.getLevel(INSTANCE))
       );

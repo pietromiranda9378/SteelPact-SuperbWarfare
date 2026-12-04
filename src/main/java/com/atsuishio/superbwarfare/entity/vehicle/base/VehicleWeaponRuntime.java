@@ -181,11 +181,11 @@ public final class VehicleWeaponRuntime {
             } else if (!serverAuthority$iv) {
                var29 = ShotResult.Companion.rejected(ShotRejectionReason.NOT_SERVER_AUTHORITY, weaponName);
             } else {
-               int $i$a$-execute-VehicleWeaponRuntime$fireInternal$1 = 0;
+               int $i$a$_execute_VehicleWeaponRuntime$fireInternal$1 = 0;
                if (!this.vehicle.isVehicleActionFireAllowed() || weaponName == null && !(Boolean)permitsSelectedAttempt.invoke()) {
                   var29 = ShotResult.Companion.rejected(ShotRejectionReason.ACTION_BLOCKED, weaponName);
                } else {
-                  $i$a$-execute-VehicleWeaponRuntime$fireInternal$1 = 0;
+                  $i$a$_execute_VehicleWeaponRuntime$fireInternal$1 = 0;
                   var10000 = weaponName;
                   if (weaponName == null) {
                      var10000 = this.vehicle.getGunName(this.vehicle.getSeatIndex((Entity)living));
@@ -199,13 +199,13 @@ public final class VehicleWeaponRuntime {
                      var29 = ShotResult.Companion.rejected(ShotRejectionReason.NO_WEAPON, weaponName);
                   } else {
                      Object context$iv = var31;
-                     int $i$a$-execute-VehicleWeaponRuntime$fireInternal$3 = 0;
+                     int $i$a$_execute_VehicleWeaponRuntime$fireInternal$3 = 0;
                      ObjectRef result = new ObjectRef();
                      result.element = ShotResult.Companion.rejected(ShotRejectionReason.CANNOT_SHOOT, ((VehicleMuzzleFrame)context$iv).getWeaponName());
                      this.vehicle.modifyGunData(((VehicleMuzzleFrame)context$iv).getWeaponName(), VehicleWeaponRuntime::fireInternal$lambda$3$lambda$2);
                      ShotResult result$iv = (ShotResult)result.element;
                      if (result$iv.isAccepted()) {
-                        int $i$a$-execute-VehicleWeaponRuntime$fireInternal$4 = 0;
+                        int $i$a$_execute_VehicleWeaponRuntime$fireInternal$4 = 0;
                         this.vehicle
                            .afterShoot(
                               this.vehicle.getGunData(((VehicleMuzzleFrame)context$iv).getWeaponName()), ((VehicleMuzzleFrame)context$iv).getDirection()
@@ -480,7 +480,7 @@ public final class VehicleWeaponRuntime {
          Pair var10000 = this.clientSelection[seatIndex];
          if (this.clientSelection[seatIndex] != null) {
             Pair var7 = var10000;
-            int $i$a$-let-VehicleWeaponRuntime$validWeaponIndices$1 = 0;
+            int $i$a$_let_VehicleWeaponRuntime$validWeaponIndices$1 = 0;
             long at = ((Number)var7.component1()).longValue();
             List indices = (List)var7.component2();
             if (at == time) {
@@ -489,7 +489,7 @@ public final class VehicleWeaponRuntime {
          }
 
          List var5 = this.validWeaponIndicesUncached(seatIndex);
-         int $i$a$-also-VehicleWeaponRuntime$validWeaponIndices$2 = 0;
+         int $i$a$_also_VehicleWeaponRuntime$validWeaponIndices$2 = 0;
          this.clientSelection[seatIndex] = TuplesKt.to(time, var5);
          return var5;
       } else {
@@ -519,7 +519,7 @@ public final class VehicleWeaponRuntime {
             int $i$f$mapTo = 0;
 
             for (Entry item$iv$iv : liveAmmo.entrySet()) {
-               int $i$a$-map-VehicleWeaponRuntime$validWeaponIndicesUncached$ammo$1 = 0;
+               int $i$a$_map_VehicleWeaponRuntime$validWeaponIndicesUncached$ammo$1 = 0;
                String id = (String)item$iv$iv.getKey();
                GunData gun = (GunData)item$iv$iv.getValue();
                destination$iv$iv.add(TuplesKt.to(id, gun.ammo.get()));
@@ -539,7 +539,7 @@ public final class VehicleWeaponRuntime {
 
          for (Object element$iv$iv : $this$filter$iv) {
             int index = ((Number)element$iv$iv).intValue();
-            int $i$a$-filter-VehicleWeaponRuntime$validWeaponIndicesUncached$indices$1 = 0;
+            int $i$a$_filter_VehicleWeaponRuntime$validWeaponIndicesUncached$indices$1 = 0;
             String name = (String)CollectionsKt.getOrNull(weapons, index);
             CharSequence var21 = name;
             if (var21 != null
@@ -570,7 +570,7 @@ public final class VehicleWeaponRuntime {
          Integer persisted = (Integer)CollectionsKt.getOrNull(this.vehicle.getSelectedWeapon(), seatIndex);
          if (persisted != null) {
             int it = persisted.intValue();
-            int $i$a$-takeIf-VehicleWeaponRuntime$resolvedPrimaryIndex$1 = 0;
+            int $i$a$_takeIf_VehicleWeaponRuntime$resolvedPrimaryIndex$1 = 0;
             Integer var10000 = ordered.contains(it) ? persisted : null;
             if (var10000 != null) {
                return var10000;
@@ -588,7 +588,7 @@ public final class VehicleWeaponRuntime {
          Integer persisted = (Integer)CollectionsKt.getOrNull(this.vehicle.getSecondaryWeapon(), seatIndex);
          if (persisted != null) {
             int it = persisted.intValue();
-            int $i$a$-takeIf-VehicleWeaponRuntime$resolvedSecondaryIndex$1 = 0;
+            int $i$a$_takeIf_VehicleWeaponRuntime$resolvedSecondaryIndex$1 = 0;
             Integer var10000 = ordered.contains(it) && it != primaryIndex ? persisted : null;
             if (var10000 != null) {
                return var10000;
@@ -600,7 +600,7 @@ public final class VehicleWeaponRuntime {
 
          for (Object element$iv : $this$firstOrNull$iv) {
             int it = ((Number)element$iv).intValue();
-            int $i$a$-firstOrNull-VehicleWeaponRuntime$resolvedSecondaryIndex$2 = 0;
+            int $i$a$_firstOrNull_VehicleWeaponRuntime$resolvedSecondaryIndex$2 = 0;
             if (it != primaryIndex) {
                return (Integer)element$iv;
             }
@@ -635,7 +635,7 @@ public final class VehicleWeaponRuntime {
 
                   Object element$iv = var5.next();
                   Entity it = (Entity)element$iv;
-                  int $i$a$-none-VehicleWeaponRuntime$selectedWeaponIndex$1 = 0;
+                  int $i$a$_none_VehicleWeaponRuntime$selectedWeaponIndex$1 = 0;
                   if (it instanceof Player && ((Player)it).isLocalPlayer()) {
                      var11 = false;
                      break;
@@ -677,11 +677,11 @@ public final class VehicleWeaponRuntime {
                   if (oldSecondary != null && targetWeaponIndex == oldSecondary) {
                      Integer var9 = oldPrimary;
                      int it = var9.intValue();
-                     int $i$a$-takeIf-VehicleWeaponRuntime$setWeaponSlotIndex$1 = 0;
+                     int $i$a$_takeIf_VehicleWeaponRuntime$setWeaponSlotIndex$1 = 0;
                      var10000 = it >= 0 ? var9 : null;
                   } else if (oldSecondary != null) {
                      int it = oldSecondary.intValue();
-                     int $i$a$-takeIf-VehicleWeaponRuntime$setWeaponSlotIndex$2 = 0;
+                     int $i$a$_takeIf_VehicleWeaponRuntime$setWeaponSlotIndex$2 = 0;
                      var10000 = it != targetWeaponIndex ? oldSecondary : null;
                   } else {
                      var10000 = null;
@@ -729,7 +729,7 @@ public final class VehicleWeaponRuntime {
 
          for (Object element$iv$iv : $this$filter$iv) {
             int it = ((Number)element$iv$iv).intValue();
-            int $i$a$-filter-VehicleWeaponRuntime$cycleWeaponSlot$candidates$1 = 0;
+            int $i$a$_filter_VehicleWeaponRuntime$cycleWeaponSlot$candidates$1 = 0;
             if (blocked == null || it != blocked) {
                destination$iv$iv.add(element$iv$iv);
             }
@@ -772,7 +772,7 @@ public final class VehicleWeaponRuntime {
       ArrayList next = new ArrayList(old);
 
       for (int oldPrimary = 0; oldPrimary < old; oldPrimary++) {
-         int $i$a$-List-VehicleWeaponRuntime$applyWeaponSlotState$valid$1 = 0;
+         int $i$a$_List_VehicleWeaponRuntime$applyWeaponSlotState$valid$1 = 0;
          next.add(this.validWeaponIndices(oldPrimary));
       }
 
@@ -789,12 +789,12 @@ public final class VehicleWeaponRuntime {
             int oldPrimary = oldx.getPrimary().get(seatIndex).intValue();
             LinkedHashSet $this$forEach$iv = oldx.getSecondary().get(seatIndex);
             int it = ((Number)$this$forEach$iv).intValue();
-            int $i$a$-takeIf-VehicleWeaponRuntime$applyWeaponSlotState$oldSecondary$1 = 0;
+            int $i$a$_takeIf_VehicleWeaponRuntime$applyWeaponSlotState$oldSecondary$1 = 0;
             Integer oldSecondary = (Integer)(it >= 0 ? $this$forEach$iv : null);
             this.vehicle.setSelectedWeapon(nextx.getPrimary());
             this.vehicle.setSecondaryWeapon(nextx.getSecondary());
             $this$forEach$iv = new LinkedHashSet();
-            $i$a$-takeIf-VehicleWeaponRuntime$applyWeaponSlotState$oldSecondary$1 = 0;
+            $i$a$_takeIf_VehicleWeaponRuntime$applyWeaponSlotState$oldSecondary$1 = 0;
             if (oldPrimary != primaryIndex) {
                $this$forEach$iv.add(oldPrimary);
             }
@@ -810,7 +810,7 @@ public final class VehicleWeaponRuntime {
 
             for (Object element$iv$iv : var23) {
                int itx = ((Number)element$iv$iv).intValue();
-               int $i$a$-filter-VehicleWeaponRuntime$applyWeaponSlotState$2 = 0;
+               int $i$a$_filter_VehicleWeaponRuntime$applyWeaponSlotState$2 = 0;
                if (itx >= 0) {
                   destination$iv$iv.add(element$iv$iv);
                }
@@ -821,7 +821,7 @@ public final class VehicleWeaponRuntime {
 
             for (Object element$iv : var24) {
                $i$f$filterTo = ((Number)element$iv).intValue();
-               int $i$a$-forEach-VehicleWeaponRuntime$applyWeaponSlotState$3 = 0;
+               int $i$a$_forEach_VehicleWeaponRuntime$applyWeaponSlotState$3 = 0;
                this.vehicle.withdrawWeaponOnSelectionChange$superbwarfare(seatIndex, $i$f$filterTo);
             }
 
@@ -845,7 +845,7 @@ public final class VehicleWeaponRuntime {
             ArrayList seat = new ArrayList(next);
 
             for (int var8 = 0; var8 < next; var8++) {
-               int $i$a$-List-VehicleWeaponRuntime$normalizePersistedWeaponSlots$valid$1 = 0;
+               int $i$a$_List_VehicleWeaponRuntime$normalizePersistedWeaponSlots$valid$1 = 0;
                seat.add(this.validWeaponIndices(var8));
             }
 

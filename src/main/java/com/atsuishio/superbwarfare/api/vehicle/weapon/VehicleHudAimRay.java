@@ -35,7 +35,7 @@ public final class VehicleHudAimRay {
       }
 
       if (!var10000) {
-         int $i$a$-require-VehicleHudAimRay$1 = 0;
+         int $i$a$_require_VehicleHudAimRay$1 = 0;
          String var14 = "HUD aim origin must be finite";
          throw new IllegalArgumentException(var14.toString());
       } else {
@@ -56,11 +56,11 @@ public final class VehicleHudAimRay {
          }
 
          if (!var10000) {
-            int $i$a$-require-VehicleHudAimRay$2 = 0;
+            int $i$a$_require_VehicleHudAimRay$2 = 0;
             String var12 = "HUD aim direction must be finite";
             throw new IllegalArgumentException(var12.toString());
          } else if (!(this.direction.lengthSqr() > 1.0E-12)) {
-            int $i$a$-require-VehicleHudAimRay$3 = 0;
+            int $i$a$_require_VehicleHudAimRay$3 = 0;
             String var10 = "HUD aim direction must be non-zero";
             throw new IllegalArgumentException(var10.toString());
          }

@@ -102,7 +102,7 @@ public final class ServerTimeFilter {
 
          double slope = sxy / sxx;
          if (Double.isInfinite(slope) || Double.isNaN(slope) || !(slope > 0.0)) {
-            int $i$a$-check-ServerTimeFilter$fitRate$1 = 0;
+            int $i$a$_check_ServerTimeFilter$fitRate$1 = 0;
             String var29 = "Server clock rate fit gave " + slope + " over " + n + " clocks";
             throw new IllegalStateException(var29.toString());
          } else {

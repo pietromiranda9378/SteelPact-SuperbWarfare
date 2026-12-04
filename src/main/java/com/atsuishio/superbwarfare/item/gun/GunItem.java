@@ -152,7 +152,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
    public void modifyProperty(@NotNull PMC<GunData, DefaultGunData> modifier) {
       Intrinsics.checkNotNullParameter(modifier, "modifier");
       GunProp.Companion $this$modifyProperty_u24lambda_u241 = GunProp.Companion;
-      int $i$a$-with-GunItem$modifyProperty$1 = 0;
+      int $i$a$_with_GunItem$modifyProperty$1 = 0;
       GunData data = (GunData)modifier.getData();
       GunProp var5 = GunProp.DAMAGE;
       modifier.set(var5, modifier.get(var5).doubleValue() + this.getCustomDamage(data));
@@ -690,7 +690,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
 
          int var31;
          try {
-            int $i$a$-withProjectileCollector-GunItem$shootWithResult$successfulProjectiles$1 = 0;
+            int $i$a$_withProjectileCollector_GunItem$shootWithResult$successfulProjectiles$1 = 0;
             int count = 0;
 
             for (int index = 0; index < projectileAmount; index++) {
@@ -699,7 +699,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
                int $i$f$withProjectileShotSequence = 0;
                boolean var44;
                if (sequence$iv <= 0L) {
-                  int $i$a$-withProjectileShotSequence-GunItem$shootWithResult$successfulProjectiles$1$spawned$1 = 0;
+                  int $i$a$_withProjectileShotSequence_GunItem$shootWithResult$successfulProjectiles$1$spawned$1 = 0;
                   var44 = AircraftRoundConsolidation.INSTANCE.<Boolean>withLaunchWeight(roundWeight, GunItem::shootWithResult$lambda$17$lambda$16$lambda$15);
                } else {
                   Long previous$iv = (Long)GunItemKt.access$getActiveProjectileShotSequence$p().get();
@@ -707,7 +707,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
 
                   boolean var28;
                   try {
-                     int $i$a$-withProjectileShotSequence-GunItem$shootWithResult$successfulProjectiles$1$spawned$1 = 0;
+                     int $i$a$_withProjectileShotSequence_GunItem$shootWithResult$successfulProjectiles$1$spawned$1 = 0;
                      var28 = AircraftRoundConsolidation.INSTANCE.<Boolean>withLaunchWeight(roundWeight, GunItem::shootWithResult$lambda$17$lambda$16$lambda$15);
                   } finally {
                      if (previous$iv == null) {
@@ -826,7 +826,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
                Entity var18 = var10000.getVehicle();
                if (var18 != null) {
                   Entity vehicle = var18;
-                  int $i$a$-let-GunItem$playFireSounds$1 = 0;
+                  int $i$a$_let_GunItem$playFireSounds$1 = 0;
                   if (vehicle instanceof VehicleEntity) {
                      VehicleWeaponAudioDiagnostics.recordServer(
                         (VehicleEntity)vehicle,
@@ -851,7 +851,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
                Entity var20 = var19.getVehicle();
                if (var20 != null) {
                   Entity vehicle = var20;
-                  int $i$a$-let-GunItem$playFireSounds$2 = 0;
+                  int $i$a$_let_GunItem$playFireSounds$2 = 0;
                   if (vehicle instanceof VehicleEntity) {
                      VehicleWeaponAudioDiagnostics.recordServer(
                         (VehicleEntity)vehicle,
@@ -876,7 +876,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
                Entity var22 = var21.getVehicle();
                if (var22 != null) {
                   Entity vehicle = var22;
-                  int $i$a$-let-GunItem$playFireSounds$3 = 0;
+                  int $i$a$_let_GunItem$playFireSounds$3 = 0;
                   if (vehicle instanceof VehicleEntity) {
                      VehicleWeaponAudioDiagnostics.recordServer(
                         (VehicleEntity)vehicle,
@@ -954,7 +954,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
          Boolean prepared = GroundSamLauncher.tryLaunch(parameters);
          if (prepared != null) {
             boolean it = prepared;
-            int $i$a$-let-GunItem$shootBullet$1 = 0;
+            int $i$a$_let_GunItem$shootBullet$1 = 0;
             return it;
          } else {
             PreparedProjectile var9 = ProjectileFactory.INSTANCE.prepare$superbwarfare(parameters);

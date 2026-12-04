@@ -161,7 +161,7 @@ public final class MeleeAttackMessage extends ServerPacketPayload {
          }
 
          Entity target = (Entity)item$iv;
-         int $i$a$-forEachIndexed-MeleeAttackMessage$attack$1 = 0;
+         int $i$a$_forEachIndexed_MeleeAttackMessage$attack$1 = 0;
          if (ForgeHooks.onPlayerAttackTarget(attacker, target) && target.isAttackable() && !target.skipAttackInteraction((Entity)attacker)) {
             double damage = attacker.getAttributeValue(Attributes.ATTACK_DAMAGE) * Math.max((10.0 - var9) / 10.0, 0.1);
             if (!(damage <= 0.0)) {

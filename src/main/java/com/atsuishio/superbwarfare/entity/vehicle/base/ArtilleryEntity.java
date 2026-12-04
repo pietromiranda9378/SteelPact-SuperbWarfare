@@ -88,7 +88,7 @@ public class ArtilleryEntity extends GeoVehicleEntity {
       ArrayList var4 = new ArrayList(var3);
 
       for (int var5 = 0; var5 < var3; var5++) {
-         int $i$a$-List-ArtilleryEntity$1 = 0;
+         int $i$a$_List_ArtilleryEntity$1 = 0;
          var4.add(0);
       }
 
@@ -232,7 +232,7 @@ public class ArtilleryEntity extends GeoVehicleEntity {
    protected void defineSynchedData() {
       super.defineSynchedData();
       SynchedEntityData $this$defineSynchedData_u24lambda_u242 = super.entityData;
-      int $i$a$-with-ArtilleryEntity$defineSynchedData$1 = 0;
+      int $i$a$_with_ArtilleryEntity$defineSynchedData$1 = 0;
       $this$defineSynchedData_u24lambda_u242.define(SHOOT_VEC, this.getForward().toVector3f());
       $this$defineSynchedData_u24lambda_u242.define(DEPRESSED, false);
       $this$defineSynchedData_u24lambda_u242.define(TARGET_POS, new BlockPos(0, 0, 0));
@@ -242,7 +242,7 @@ public class ArtilleryEntity extends GeoVehicleEntity {
       ArrayList var6 = new ArrayList(var3);
 
       for (int var7 = 0; var7 < var3; var7++) {
-         int $i$a$-List-ArtilleryEntity$defineSynchedData$1$1 = 0;
+         int $i$a$_List_ArtilleryEntity$defineSynchedData$1$1 = 0;
          var6.add(0);
       }
 
@@ -329,7 +329,7 @@ public class ArtilleryEntity extends GeoVehicleEntity {
             float anglex = -((float)VehicleVecUtils.getXRotFromVector(launchVector));
             Float var22;
             if (launchVector2 != null) {
-               int $i$a$-let-ArtilleryEntity$setTarget$angle2$1 = 0;
+               int $i$a$_let_ArtilleryEntity$setTarget$angle2$1 = 0;
                var22 = (float)VehicleVecUtils.getXRotFromVector(launchVector2);
             } else {
                var22 = null;
@@ -364,7 +364,7 @@ public class ArtilleryEntity extends GeoVehicleEntity {
                Vector3f var23 = launchVector.toVector3f();
                if (var23 != null) {
                   Vector3f it = var23;
-                  int $i$a$-let-ArtilleryEntity$setTarget$1 = 0;
+                  int $i$a$_let_ArtilleryEntity$setTarget$1 = 0;
                   this.setShootVec(it);
                }
             }

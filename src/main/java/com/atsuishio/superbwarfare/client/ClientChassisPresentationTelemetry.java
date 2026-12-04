@@ -48,7 +48,7 @@ public final class ClientChassisPresentationTelemetry {
             Vec3 var14;
             if (var13 != null) {
                OBBInfo info = var13;
-               int $i$a$-let-ClientChassisPresentationTelemetry$recordRender$obbOrigin$1 = 0;
+               int $i$a$_let_ClientChassisPresentationTelemetry$recordRender$obbOrigin$1 = 0;
                Matrix4d transform = vehicle.getTransformFromString(info.getTransform(), partialTick);
                Vector4d v = vehicle.transformPosition(transform, info.getPosition().x, info.getPosition().y, info.getPosition().z);
                var14 = new Vec3(v.x, v.y, v.z);

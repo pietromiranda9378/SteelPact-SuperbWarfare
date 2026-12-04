@@ -84,10 +84,10 @@ public final class AircraftModuleHud {
             int $i$f$getOrPut = 0;
             Object value$iv = raster.get(key$iv);
             if (value$iv == null) {
-               int $i$a$-getOrPut-AircraftModuleHud$render$entry$1 = 0;
+               int $i$a$_getOrPut_AircraftModuleHud$render$entry$1 = 0;
                if (cache.size() >= 8) {
                   Iterator it = cache.entrySet().iterator();
-                  int $i$a$-let-AircraftModuleHud$render$entry$1$1 = 0;
+                  int $i$a$_let_AircraftModuleHud$render$entry$1$1 = 0;
                   var10000 = (AircraftDamageLayout)it.next();
                   Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
                   Map.Entry e = (Map.Entry)var10000;
@@ -119,7 +119,7 @@ public final class AircraftModuleHud {
 
                for (Object item$iv$iv : $this$map$iv) {
                   ResourceLocation var50 = (ResourceLocation)item$iv$iv;
-                  int $i$a$-map-AircraftModuleHud$render$fractions$1 = 0;
+                  int $i$a$_map_AircraftModuleHud$render$fractions$1 = 0;
                   destination$iv$iv.add(INSTANCE.moduleFraction(vehicle, var50));
                }
 
@@ -132,7 +132,7 @@ public final class AircraftModuleHud {
 
                while (var47.hasNext()) {
                   int item$iv$iv = ((IntIterator)var47).nextInt();
-                  int $i$a$-map-AircraftModuleHud$render$engines$1 = 0;
+                  int $i$a$_map_AircraftModuleHud$render$engines$1 = 0;
                   destination$iv$ivx.add(AircraftDamageSections.fraction(vehicle, AircraftDamageSections.moduleId("engine", item$iv$iv)));
                }
 
@@ -144,7 +144,7 @@ public final class AircraftModuleHud {
 
                for (Object element$iv : var35) {
                   double var58 = ((Number)element$iv).doubleValue();
-                  int $i$a$-fold-AircraftModuleHud$render$key$1 = 0;
+                  int $i$a$_fold_AircraftModuleHud$render$key$1 = 0;
                   accumulator$iv = accumulator$iv * 31 + (long)(var58 * 32);
                }
 
@@ -212,7 +212,7 @@ public final class AircraftModuleHud {
 
       for (Object element$iv$iv : $this$filter$iv) {
          AircraftDamageSurface it = (AircraftDamageSurface)element$iv$iv;
-         int $i$a$-filter-AircraftModuleHud$drawRudders$rudders$1 = 0;
+         int $i$a$_filter_AircraftModuleHud$drawRudders$rudders$1 = 0;
          if (Intrinsics.areEqual(it.getKind(), "RUDDER")) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -245,7 +245,7 @@ public final class AircraftModuleHud {
       ResourceLocation var10000 = entry.getLocation();
       if (var10000 != null) {
          ResourceLocation it = var10000;
-         int $i$a$-let-AircraftModuleHud$close$1 = 0;
+         int $i$a$_let_AircraftModuleHud$close$1 = 0;
          Minecraft.getInstance().textureManager.release(it);
       }
    }
@@ -316,7 +316,7 @@ public final class AircraftModuleHud {
       int[] full;
       for (full = new int[589824]; colours < 589824; colours++) {
          int a = raster.getLabels()[colours];
-         int $i$a$-let-AircraftModuleHud$paint$live$1$1 = 0;
+         int $i$a$_let_AircraftModuleHud$paint$live$1$1 = 0;
          int var32 = a != -1 && !(((Number)fractions.get(a)).doubleValue() <= 0.0) ? a : -1;
          full[colours] = var32;
       }
@@ -359,7 +359,7 @@ public final class AircraftModuleHud {
          if (0 <= index ? index < engines.size() : false) {
             var10001 = engines.get(index);
          } else {
-            int $i$a$-getOrElse-AircraftModuleHud$paint$colour$1 = 0;
+            int $i$a$_getOrElse_AircraftModuleHud$paint$colour$1 = 0;
             var10001 = 1.0;
             var10000 = this;
          }
@@ -455,7 +455,7 @@ public final class AircraftModuleHud {
                      label125: {
                         for (Object element$iv : $this$any$iv) {
                            Pair var29 = (Pair)element$iv;
-                           int $i$a$-any-AircraftModuleHud$cuts$2 = 0;
+                           int $i$a$_any_AircraftModuleHud$cuts$2 = 0;
                            double a = ((Number)var29.component1()).doubleValue();
                            double b = ((Number)var29.component2()).doubleValue();
                            if (b >= a) {
@@ -511,7 +511,7 @@ public final class AircraftModuleHud {
                if (root.hasNext()) {
                   Object element$ivx = root.next();
                   Pair a = (Pair)element$ivx;
-                  int $i$a$-any-AircraftModuleHud$cuts$1 = 0;
+                  int $i$a$_any_AircraftModuleHud$cuts$1 = 0;
                   double ax = ((Number)a.component1()).doubleValue();
                   double b = ((Number)a.component2()).doubleValue();
                   if (!(b <= ax)) {
@@ -548,7 +548,7 @@ public final class AircraftModuleHud {
 
       for (Object item$iv$iv : $this$map$iv) {
          JsonElement name = (JsonElement)item$iv$iv;
-         int $i$a$-map-AircraftModuleHud$build$bones$1 = 0;
+         int $i$a$_map_AircraftModuleHud$build$bones$1 = 0;
          destination$iv$iv.add(name.getAsJsonObject());
       }
 
@@ -560,7 +560,7 @@ public final class AircraftModuleHud {
 
       for (Object element$iv$iv : $this$map$iv) {
          JsonObject var76 = (JsonObject)element$iv$iv;
-         int $i$a$-associateBy-AircraftModuleHud$build$bones$2 = 0;
+         int $i$a$_associateBy_AircraftModuleHud$build$bones$2 = 0;
          destination$iv$ivx.put(var76.get("name").getAsString(), element$iv$iv);
       }
 
@@ -614,7 +614,7 @@ public final class AircraftModuleHud {
                   String var127 = var126.getAsString();
                   if (var127 != null) {
                      String it = var127;
-                     int $i$a$-let-AircraftModuleHud$build$1 = 0;
+                     int $i$a$_let_AircraftModuleHud$build$1 = 0;
                      var128 = (JsonObject)bones.get(it);
                      break label151;
                   }
@@ -642,7 +642,7 @@ public final class AircraftModuleHud {
 
                Object element$iv = var77.next();
                String it = (String)element$iv;
-               int $i$a$-any-AircraftModuleHud$build$2 = 0;
+               int $i$a$_any_AircraftModuleHud$build$2 = 0;
                if (StringsKt.contains$default(var65, it, false, 2, null)) {
                   var129 = true;
                   break;
@@ -660,12 +660,12 @@ public final class AircraftModuleHud {
                   Intrinsics.checkNotNull(name);
                   MatchResult var82 = Regex.find$default(var131, name, 0, 2, null);
                   if (var82 != null) {
-                     int $i$a$-let-AircraftModuleHud$build$id$1 = 0;
+                     int $i$a$_let_AircraftModuleHud$build$id$1 = 0;
                      ResourceLocation var85 = AircraftDamageSections.moduleId(
                         (String)var82.getGroupValues().get(1), Integer.parseInt((String)var82.getGroupValues().get(2))
                      );
                      if (var85 != null) {
-                        int $i$a$-takeIf-AircraftModuleHud$build$id$2 = 0;
+                        int $i$a$_takeIf_AircraftModuleHud$build$id$2 = 0;
                         String var132 = var85.getPath();
                         Intrinsics.checkNotNullExpressionValue(var132, "getPath(...)");
                         ResourceLocation var89 = !StringsKt.startsWith$default(var132, "sec_fuselage_", false, 2, null) ? var85 : null;
@@ -697,7 +697,7 @@ public final class AircraftModuleHud {
 
                   for (Object item$iv$iv : $this$map$ivx) {
                      JsonElement x = (JsonElement)item$iv$iv;
-                     int $i$a$-map-AircraftModuleHud$build$corners$1 = 0;
+                     int $i$a$_map_AircraftModuleHud$build$corners$1 = 0;
                      destination$iv$ivxx.add(positions.get(x.getAsJsonArray().get(0).getAsInt()).getAsJsonArray());
                   }
 
@@ -726,7 +726,7 @@ public final class AircraftModuleHud {
 
                      for (Object var123 : var114) {
                         JsonArray sx = (JsonArray)var123;
-                        int $i$a$-sumOfDouble-AircraftModuleHud$build$5 = 0;
+                        int $i$a$_sumOfDouble_AircraftModuleHud$build$5 = 0;
                         double var41 = sx.get(1).getAsDouble();
                         var118 += var41;
                      }
@@ -867,7 +867,7 @@ public final class AircraftModuleHud {
 
             while ($i$f$mapTox.hasNext()) {
                int item$iv$iv = ((IntIterator)$i$f$mapTox).nextInt();
-               int $i$a$-map-AircraftModuleHud$straighten$own$1 = 0;
+               int $i$a$_map_AircraftModuleHud$straighten$own$1 = 0;
                destination$iv$iv.add(raster.getModules().indexOf(AircraftDamageSections.moduleId(surface.getId(), item$iv$iv)));
             }
 
@@ -878,7 +878,7 @@ public final class AircraftModuleHud {
 
             for (Object element$iv$iv : $this$map$iv) {
                int it = ((Number)element$iv$iv).intValue();
-               int $i$a$-filter-AircraftModuleHud$straighten$own$2 = 0;
+               int $i$a$_filter_AircraftModuleHud$straighten$own$2 = 0;
                if (it >= 0) {
                   destination$iv$iv.add(element$iv$iv);
                }
@@ -894,7 +894,7 @@ public final class AircraftModuleHud {
 
                while (var34.hasNext()) {
                   int item$iv$iv = ((IntIterator)var34).nextInt();
-                  int $i$a$-map-AircraftModuleHud$straighten$relabel$1 = 0;
+                  int $i$a$_map_AircraftModuleHud$straighten$relabel$1 = 0;
                   destination$iv$ivx.add(((Number)label.invoke(AircraftDamageSections.moduleId(surface.getId(), item$iv$iv))).intValue());
                }
 
@@ -928,7 +928,7 @@ public final class AircraftModuleHud {
          AircraftModuleHud.Raster var16;
          try {
             InputStream it = var15;
-            int $i$a$-use-AircraftModuleHud$render$entry$1$2$1 = 0;
+            int $i$a$_use_AircraftModuleHud$render$entry$1$2$1 = 0;
             AircraftModuleHud var10000 = INSTANCE;
             byte[] var10001 = it.readAllBytes();
             Intrinsics.checkNotNullExpressionValue(var10001, "readAllBytes(...)");
@@ -955,20 +955,20 @@ public final class AircraftModuleHud {
 
    private static final double cuts$inner(List<AircraftTerrainBox> boxes, int i) {
       AircraftTerrainBox it = (AircraftTerrainBox)boxes.get(i);
-      int $i$a$-let-AircraftModuleHud$cuts$inner$1 = 0;
+      int $i$a$_let_AircraftModuleHud$cuts$inner$1 = 0;
       return it.getMinimum().x * it.getMaximum().x <= 0.0 ? 0.0 : Math.min(Math.abs(it.getMinimum().x), Math.abs(it.getMaximum().x));
    }
 
    private static final double cuts$outer(List<AircraftTerrainBox> boxes, int i) {
       AircraftTerrainBox it = (AircraftTerrainBox)boxes.get(i);
-      int $i$a$-let-AircraftModuleHud$cuts$outer$1 = 0;
+      int $i$a$_let_AircraftModuleHud$cuts$outer$1 = 0;
       return Math.max(Math.abs(it.getMinimum().x), Math.abs(it.getMaximum().x));
    }
 
    private static final int build$label(ArrayList<ResourceLocation> modules, ResourceLocation id) {
       Integer var2 = modules.indexOf(id);
       int it = var2.intValue();
-      int $i$a$-takeIf-AircraftModuleHud$build$label$1 = 0;
+      int $i$a$_takeIf_AircraftModuleHud$build$label$1 = 0;
       Integer var10000 = it >= 0 ? var2 : null;
       int var8;
       if ((it >= 0 ? var2 : null) != null) {
@@ -976,7 +976,7 @@ public final class AircraftModuleHud {
       } else {
          var2 = modules.size();
          it = var2.intValue();
-         $i$a$-takeIf-AircraftModuleHud$build$label$1 = 0;
+         $i$a$_takeIf_AircraftModuleHud$build$label$1 = 0;
          modules.add(id);
          var8 = var2.intValue();
       }

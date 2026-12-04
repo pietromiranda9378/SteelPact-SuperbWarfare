@@ -32,7 +32,7 @@ public final class VehicleRenderBackends {
       Intrinsics.checkNotNullParameter(provider, "provider");
       VehicleRenderBackends var2 = INSTANCE;
       synchronized (var2) {
-         int $i$a$-synchronized-VehicleRenderBackends$register$1 = 0;
+         int $i$a$_synchronized_VehicleRenderBackends$register$1 = 0;
          providers.register(id, provider);
          int var4 = generation++;
       }
@@ -44,7 +44,7 @@ public final class VehicleRenderBackends {
       Intrinsics.checkNotNullParameter(id, "id");
       VehicleRenderBackends var1 = INSTANCE;
       synchronized (var1) {
-         int $i$a$-synchronized-VehicleRenderBackends$unregister$1 = 0;
+         int $i$a$_synchronized_VehicleRenderBackends$unregister$1 = 0;
          boolean removed = providers.unregister(id);
          if (removed) {
             int var4 = generation++;
@@ -73,7 +73,7 @@ public final class VehicleRenderBackends {
    // $VF: Extended synchronized range to monitorexit
    private final void invalidateInstances() {
       synchronized (this) {
-         int $i$a$-synchronized-VehicleRenderBackends$invalidateInstances$1 = 0;
+         int $i$a$_synchronized_VehicleRenderBackends$invalidateInstances$1 = 0;
          int var3 = generation++;
       }
    }

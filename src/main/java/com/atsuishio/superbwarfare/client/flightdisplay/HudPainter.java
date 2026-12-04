@@ -57,7 +57,7 @@ public final class HudPainter {
       Double var10000 = s.getMach();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-HudPainter$paint$1 = 0;
+         int $i$a$_let_HudPainter$paint$1 = 0;
          HudPainter var45 = INSTANCE;
          Locale var19 = Locale.ROOT;
          String var20 = "M %.2f";
@@ -71,7 +71,7 @@ public final class HudPainter {
       var10000 = s.getLiftG();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-HudPainter$paint$2 = 0;
+         int $i$a$_let_HudPainter$paint$2 = 0;
          HudPainter var47 = INSTANCE;
          Locale var32 = Locale.ROOT;
          String var36 = "G %.1f";
@@ -85,7 +85,7 @@ public final class HudPainter {
       var10000 = s.getAngleOfAttack();
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-HudPainter$paint$3 = 0;
+         int $i$a$_let_HudPainter$paint$3 = 0;
          HudPainter var49 = INSTANCE;
          Locale var33 = Locale.ROOT;
          String var37 = "α %.1f";
@@ -105,7 +105,7 @@ public final class HudPainter {
       var10000 = s.getThrottle();
       if (var10000 != null) {
          double itx = var10000.doubleValue();
-         int $i$a$-let-HudPainter$paint$4 = 0;
+         int $i$a$_let_HudPainter$paint$4 = 0;
          HudPainter var51 = INSTANCE;
          Locale var38 = Locale.ROOT;
          String var42 = "THR %d";
@@ -118,7 +118,7 @@ public final class HudPainter {
       var10000 = s.getWingSweepDegrees();
       if (var10000 != null) {
          double itx = var10000.doubleValue();
-         int $i$a$-let-HudPainter$paint$5 = 0;
+         int $i$a$_let_HudPainter$paint$5 = 0;
          HudPainter var53 = INSTANCE;
          Locale var39 = Locale.ROOT;
          String var43 = "SWP %d°";
@@ -155,7 +155,7 @@ public final class HudPainter {
       DisplayDraw this_$iv = DisplayDraw.INSTANCE;
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
-      int $i$a$-shapes-HudPainter$boresightPoint$1 = 0;
+      int $i$a$_shapes_HudPainter$boresightPoint$1 = 0;
       Pair var10 = INSTANCE.pointRing$superbwarfare(stroke);
       float radius = ((Number)var10.component1()).floatValue();
       float inner = ((Number)var10.component2()).floatValue();
@@ -188,7 +188,7 @@ public final class HudPainter {
          DisplayDraw this_$iv = DisplayDraw.INSTANCE;
          int $i$f$shapes = 0;
          DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
-         int $i$a$-shapes-HudPainter$horizonLine$1 = 0;
+         int $i$a$_shapes_HudPainter$horizonLine$1 = 0;
          float[] a = horizonLine$at(f, cr, sr, -horizon, y);
          float[] b = horizonLine$at(f, cr, sr, -gap, y);
          float[] c = horizonLine$at(f, cr, sr, gap, y);
@@ -218,7 +218,7 @@ public final class HudPainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$tape_u24lambda_u247 = s$iv;
-      int $i$a$-shapes-HudPainter$tape$1 = 0;
+      int $i$a$_shapes_HudPainter$tape$1 = 0;
 
       for (double v = Math.floor((value - span / pxPerUnit) / step) * step; v <= value + span / pxPerUnit; v += step) {
          float ty = y - (float)((v - value) * pxPerUnit);
@@ -243,7 +243,7 @@ public final class HudPainter {
       DisplayDraw this_$ivx = DisplayDraw.INSTANCE;
       int $i$f$shapesx = 0;
       DisplayDraw.Shapes s$ivx = new DisplayDraw.Shapes(g);
-      int $i$a$-shapes-HudPainter$tape$2 = 0;
+      int $i$a$_shapes_HudPainter$tape$2 = 0;
       float x0 = rightSide ? bx : bx - bw;
       float x1 = rightSide ? bx + bw : bx;
       s$ivx.line(x0, y - 13.0F, x1, y - 13.0F, stroke.width(2.0F), color);

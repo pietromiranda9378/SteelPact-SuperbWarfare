@@ -107,7 +107,7 @@ public final class AircraftArmamentNetwork {
          JsonElement var10000 = payload.get("Vehicle");
          if (var10000 != null) {
             JsonElement current = var10000;
-            int $i$a$-takeIf-AircraftArmamentNetwork$receive$rawVehicle$1 = 0;
+            int $i$a$_takeIf_AircraftArmamentNetwork$receive$rawVehicle$1 = 0;
             JsonElement var18 = current.isJsonPrimitive() && current.getAsJsonPrimitive().isString() ? current : null;
             if (var18 != null) {
                var19 = var18.getAsString();
@@ -150,7 +150,7 @@ public final class AircraftArmamentNetwork {
                JsonElement var22 = payload.get("Dimension");
                if (var22 != null) {
                   JsonElement var9 = var22;
-                  int $i$a$-takeIf-AircraftArmamentNetwork$receive$replyDim$1 = 0;
+                  int $i$a$_takeIf_AircraftArmamentNetwork$receive$replyDim$1 = 0;
                   JsonElement var23 = var9.isJsonPrimitive() && var9.getAsJsonPrimitive().isString() ? var9 : null;
                   if (var23 != null) {
                      var19 = var23.getAsString();
@@ -173,7 +173,7 @@ public final class AircraftArmamentNetwork {
                JsonElement var26 = payload.get("Epoch");
                if (var26 != null) {
                   JsonElement it = var26;
-                  int $i$a$-let-AircraftArmamentNetwork$receive$1 = 0;
+                  int $i$a$_let_AircraftArmamentNetwork$receive$1 = 0;
                   epochs.put(minecraft, it.getAsLong());
                }
 
@@ -191,7 +191,7 @@ public final class AircraftArmamentNetwork {
       Intrinsics.checkNotNullExpressionValue(var10000, "toString(...)");
       String text = var10000;
       if (text.length() > 786432) {
-         int $i$a$-require-AircraftArmamentNetwork$send$1 = 0;
+         int $i$a$_require_AircraftArmamentNetwork$send$1 = 0;
          String var4 = "Aircraft snapshot exceeds schema limit";
          throw new IllegalArgumentException(var4.toString());
       } else {
@@ -236,7 +236,7 @@ public final class AircraftArmamentNetwork {
          AircraftArmamentNetwork $this$parseRequest_u24lambda_u244x;
          try {
             $this$parseRequest_u24lambda_u244x = var10;
-            int $i$a$-runCatching-AircraftArmamentNetwork$parseRequest$1 = 0;
+            int $i$a$_runCatching_AircraftArmamentNetwork$parseRequest$1 = 0;
             $this$parseRequest_u24lambda_u244x = (AircraftArmamentNetwork)Result.constructor-impl(JsonParser.parseString(text).getAsJsonObject());
          } catch (Throwable var9) {
             $this$parseRequest_u24lambda_u244x = (AircraftArmamentNetwork)Result.constructor-impl(ResultKt.createFailure(var9));

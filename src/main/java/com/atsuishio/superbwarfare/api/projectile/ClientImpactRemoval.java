@@ -115,7 +115,7 @@ public final class ClientImpactRemoval {
                Vec3 var9 = ((SmoothedBallisticProjectile)entity).clientImpactPoint();
                if (var9 == null) {
                   ClientImpactRemoval $this$defer_u24lambda_u242 = INSTANCE;
-                  int $i$a$-run-ClientImpactRemoval$defer$point$1 = 0;
+                  int $i$a$_run_ClientImpactRemoval$defer$point$1 = 0;
                   Mod.LOGGER.error("[SBW PROJECTILE] Round {} has a confirmed impact without a point; allowing immediate removal", entity.getUUID());
                   return false;
                } else {
@@ -435,7 +435,7 @@ public final class ClientImpactRemoval {
          public Long latest() {
             Long var1 = ClientServerClock.getLatest();
             long it = var1.longValue();
-            int $i$a$-takeIf-ClientImpactRemoval$2$latest$1 = 0;
+            int $i$a$_takeIf_ClientImpactRemoval$2$latest$1 = 0;
             return ClientServerClock.getReceived() > 0L ? var1 : null;
          }
 

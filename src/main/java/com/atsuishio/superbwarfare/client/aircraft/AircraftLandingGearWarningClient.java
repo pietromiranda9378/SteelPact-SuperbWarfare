@@ -53,7 +53,7 @@ public final class AircraftLandingGearWarningClient {
                label96: {
                   var6 = var10000;
                   VehicleEntity it = var6;
-                  int $i$a$-takeIf-AircraftLandingGearWarningClient$tick$current$1 = 0;
+                  int $i$a$_takeIf_AircraftLandingGearWarningClient$tick$current$1 = 0;
                   if (player.isAlive()
                      && !player.isSpectator()
                      && var6.isAlive()
@@ -72,7 +72,7 @@ public final class AircraftLandingGearWarningClient {
                         label111: {
                            for (Object element$iv : $this$any$iv) {
                               String id = (String)element$iv;
-                              int $i$a$-any-AircraftLandingGearWarningClient$tick$current$1$1 = 0;
+                              int $i$a$_any_AircraftLandingGearWarningClient$tick$current$1$1 = 0;
                               GunData var18 = it.getGunData(id);
                               if (var18 != null ? var18.get(GunProp.REQUIRES_RETRACTED_LANDING_GEAR) : false) {
                                  var19 = true;

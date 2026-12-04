@@ -120,7 +120,7 @@ public final class VehicleFlightController {
                if (var8 != null) {
                   FixedWingControlSurfaceSnapshot var9 = var8.controlSurfaceSnapshot();
                   if (var9 != null) {
-                     int $i$a$-takeIf-VehicleFlightController$apply$controlSurfaces$1 = 0;
+                     int $i$a$_takeIf_VehicleFlightController$apply$controlSurfaces$1 = 0;
                      var10000 = var9.getServerTick() == serverTick ? var9 : null;
                      break label50;
                   }
@@ -173,7 +173,7 @@ public final class VehicleFlightController {
                   FixedWingControlSurfaceSnapshot var18 = var10000.controlSurfaceSnapshot();
                   if (var18 != null) {
                      FixedWingControlSurfaceSnapshot var8 = var18;
-                     int $i$a$-takeIf-VehicleFlightController$acceptGroundContactPitch$surfaces$1 = 0;
+                     int $i$a$_takeIf_VehicleFlightController$acceptGroundContactPitch$surfaces$1 = 0;
                      var19 = var8.getServerTick() == serverTick ? var8 : null;
                      break label49;
                   }
@@ -189,7 +189,7 @@ public final class VehicleFlightController {
             Intrinsics.checkNotNullExpressionValue(var10001, "getDeltaMovement(...)");
             Vec3 var15 = var10001;
             Double var16 = this.current.getFixedWingSignedLiftG();
-            int $i$a$-takeIf-VehicleFlightController$acceptGroundContactPitch$1 = 0;
+            int $i$a$_takeIf_VehicleFlightController$acceptGroundContactPitch$1 = 0;
             boolean var14 = surfaces != null;
             Double it = var14 ? var16 : null;
             this.current = VehicleFlightInstrumentSnapshot.copy$default(
@@ -260,7 +260,7 @@ public final class VehicleFlightController {
          if (var10000 != null) {
             Double var4 = var10000;
             double it = var4.doubleValue();
-            int $i$a$-takeIf-VehicleFlightController$hasPublishableChange$nextFixedWingSignedLiftG$1 = 0;
+            int $i$a$_takeIf_VehicleFlightController$hasPublishableChange$nextFixedWingSignedLiftG$1 = 0;
             var10000 = controlSurfaces != null ? var4 : null;
          } else {
             var10000 = null;

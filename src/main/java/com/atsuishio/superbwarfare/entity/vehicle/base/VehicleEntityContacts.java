@@ -38,7 +38,7 @@ public final class VehicleEntityContacts {
       if (entity instanceof VehicleEntity) {
          AircraftCollisionSnapshot bounds = ((VehicleEntity)entity).getAircraftCollisionSnapshot(1.0F);
          if (bounds != null) {
-            int $i$a$-let-VehicleEntityContacts$parts$1 = 0;
+            int $i$a$_let_VehicleEntityContacts$parts$1 = 0;
             Iterable $this$filter$iv = bounds.getParts();
             int $i$f$filter = 0;
             var destination$iv$iv = new ArrayList();
@@ -46,7 +46,7 @@ public final class VehicleEntityContacts {
 
             for (Object element$iv$iv : $this$filter$iv) {
                AircraftCollisionPart it = (AircraftCollisionPart)element$iv$iv;
-               int $i$a$-filter-VehicleEntityContacts$parts$1$1 = 0;
+               int $i$a$_filter_VehicleEntityContacts$parts$1$1 = 0;
                if (it.getActive()) {
                   destination$iv$iv.add(element$iv$iv);
                }
@@ -59,7 +59,7 @@ public final class VehicleEntityContacts {
 
             for (Object item$iv$iv : $this$filter$iv) {
                AircraftCollisionPart var30 = (AircraftCollisionPart)item$iv$iv;
-               int $i$a$-map-VehicleEntityContacts$parts$1$2 = 0;
+               int $i$a$_map_VehicleEntityContacts$parts$1$2 = 0;
                destination$iv$iv.add(
                   new VehicleEntityContacts.Part(
                      var30.toObb$superbwarfare(),
@@ -83,7 +83,7 @@ public final class VehicleEntityContacts {
 
          for (Object item$iv$iv : $this$map$iv) {
             OBB it = (OBB)item$iv$iv;
-            int $i$a$-map-VehicleEntityContacts$parts$2 = 0;
+            int $i$a$_map_VehicleEntityContacts$parts$2 = 0;
             destination$iv$iv.add(new VehicleEntityContacts.Part(it, true, null, 4, null));
          }
 

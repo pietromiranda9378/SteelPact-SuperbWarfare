@@ -137,7 +137,7 @@ public final class PerfProbe {
                      PerfProbe $this$onClientTick_u24lambda_u240;
                      try {
                         $this$onClientTick_u24lambda_u240 = label;
-                        int $i$a$-runCatching-PerfProbe$onClientTick$parts$1 = 0;
+                        int $i$a$_runCatching_PerfProbe$onClientTick$parts$1 = 0;
                         CharSequence batch = StringsKt.trim(FilesKt.readText$default(file, null, 1, null)).toString();
                         Regex $this$none$iv = new Regex("\\s+");
                         byte $i$f$none = 0;
@@ -152,7 +152,7 @@ public final class PerfProbe {
                      String var10000 = (String)CollectionsKt.getOrNull(parts, 0);
                      if (var10000 != null) {
                         String var23 = var10000;
-                        int $i$a$-takeIf-PerfProbe$onClientTick$label$1 = 0;
+                        int $i$a$_takeIf_PerfProbe$onClientTick$label$1 = 0;
                         CharSequence var12 = var23;
                         var10000 = new Regex("[A-Za-z0-9_-]{1,60}").matches(var12) ? var23 : null;
                         if (var10000 != null) {
@@ -172,7 +172,7 @@ public final class PerfProbe {
 
                            double seconds = var63;
                            var $this$none$iv = parts;
-                           $i$a$-takeIf-PerfProbe$onClientTick$label$1 = 0;
+                           $i$a$_takeIf_PerfProbe$onClientTick$label$1 = 0;
                            boolean var64;
                            if ($this$none$iv instanceof Collection && ((Collection)$this$none$iv).isEmpty()) {
                               var64 = true;
@@ -187,7 +187,7 @@ public final class PerfProbe {
 
                                  Object element$iv = var39.next();
                                  String it = (String)element$iv;
-                                 int $i$a$-none-PerfProbe$onClientTick$batch$1 = 0;
+                                 int $i$a$_none_PerfProbe$onClientTick$batch$1 = 0;
                                  if (Intrinsics.areEqual(it, "batch=off")) {
                                     var64 = false;
                                     break;
@@ -197,7 +197,7 @@ public final class PerfProbe {
 
                            boolean batch = var64;
                            $this$none$iv = parts;
-                           $i$a$-takeIf-PerfProbe$onClientTick$label$1 = 0;
+                           $i$a$_takeIf_PerfProbe$onClientTick$label$1 = 0;
                            boolean var65;
                            if ($this$none$iv instanceof Collection && ((Collection)$this$none$iv).isEmpty()) {
                               var65 = true;
@@ -212,7 +212,7 @@ public final class PerfProbe {
 
                                  Object element$iv = var40.next();
                                  String it = (String)element$iv;
-                                 int $i$a$-none-PerfProbe$onClientTick$1 = 0;
+                                 int $i$a$_none_PerfProbe$onClientTick$1 = 0;
                                  if (Intrinsics.areEqual(it, "fx=off")) {
                                     var65 = false;
                                     break;
@@ -223,7 +223,7 @@ public final class PerfProbe {
                            FxLights.setEnabled(var65);
                            fxNanos0 = FxLights.getRenderNanos();
                            $this$none$iv = parts;
-                           $i$a$-takeIf-PerfProbe$onClientTick$label$1 = 0;
+                           $i$a$_takeIf_PerfProbe$onClientTick$label$1 = 0;
                            boolean var66;
                            if ($this$none$iv instanceof Collection && ((Collection)$this$none$iv).isEmpty()) {
                               var66 = false;
@@ -238,7 +238,7 @@ public final class PerfProbe {
 
                                  Object element$iv = var41.next();
                                  String it = (String)element$iv;
-                                 int $i$a$-any-PerfProbe$onClientTick$2 = 0;
+                                 int $i$a$_any_PerfProbe$onClientTick$2 = 0;
                                  if (Intrinsics.areEqual(it, "particles=off")) {
                                     var66 = true;
                                     break;
@@ -248,7 +248,7 @@ public final class PerfProbe {
 
                            ParticleProbe.hideParticles = var66;
                            $this$none$iv = parts;
-                           $i$a$-takeIf-PerfProbe$onClientTick$label$1 = 0;
+                           $i$a$_takeIf_PerfProbe$onClientTick$label$1 = 0;
                            boolean var67;
                            if ($this$none$iv instanceof Collection && ((Collection)$this$none$iv).isEmpty()) {
                               var67 = false;
@@ -263,7 +263,7 @@ public final class PerfProbe {
 
                                  Object element$iv = var42.next();
                                  String it = (String)element$iv;
-                                 int $i$a$-any-PerfProbe$onClientTick$3 = 0;
+                                 int $i$a$_any_PerfProbe$onClientTick$3 = 0;
                                  if (Intrinsics.areEqual(it, "blasts=off")) {
                                     var67 = true;
                                     break;
@@ -274,7 +274,7 @@ public final class PerfProbe {
                            ParticleProbe.hideBlasts = var67;
                            ParticleProbe.INSTANCE.start();
                            $this$none$iv = parts;
-                           $i$a$-takeIf-PerfProbe$onClientTick$label$1 = 0;
+                           $i$a$_takeIf_PerfProbe$onClientTick$label$1 = 0;
                            boolean var68;
                            if ($this$none$iv instanceof Collection && ((Collection)$this$none$iv).isEmpty()) {
                               var68 = false;
@@ -289,7 +289,7 @@ public final class PerfProbe {
 
                                  Object element$iv = var43.next();
                                  String it = (String)element$iv;
-                                 int $i$a$-any-PerfProbe$onClientTick$4 = 0;
+                                 int $i$a$_any_PerfProbe$onClientTick$4 = 0;
                                  if (Intrinsics.areEqual(it, "mcprof=on")) {
                                     var68 = true;
                                     break;
@@ -322,7 +322,7 @@ public final class PerfProbe {
 
                            var69.start(var72);
                            $this$none$iv = parts;
-                           $i$a$-takeIf-PerfProbe$onClientTick$label$1 = 0;
+                           $i$a$_takeIf_PerfProbe$onClientTick$label$1 = 0;
                            boolean var70;
                            if ($this$none$iv instanceof Collection && ((Collection)$this$none$iv).isEmpty()) {
                               var70 = true;
@@ -337,7 +337,7 @@ public final class PerfProbe {
 
                                  Object element$iv = var44.next();
                                  String it = (String)element$iv;
-                                 int $i$a$-none-PerfProbe$onClientTick$5 = 0;
+                                 int $i$a$_none_PerfProbe$onClientTick$5 = 0;
                                  if (Intrinsics.areEqual(it, "farcull=off")) {
                                     var70 = false;
                                     break;
@@ -374,12 +374,12 @@ public final class PerfProbe {
       String[] frames = new String[2];
       String totalMs = "particles";
       byte var25 = 0;
-      int $i$a$-takeIf-PerfProbe$finish$hidden$1 = 0;
+      int $i$a$_takeIf_PerfProbe$finish$hidden$1 = 0;
       boolean var26 = ParticleProbe.hideParticles;
       frames[var25] = var26 ? totalMs : null;
       totalMs = "blasts";
       var25 = 1;
-      $i$a$-takeIf-PerfProbe$finish$hidden$1 = 0;
+      $i$a$_takeIf_PerfProbe$finish$hidden$1 = 0;
       var26 = ParticleProbe.hideBlasts;
       frames[var25] = var26 ? totalMs : null;
       List hidden = CollectionsKt.listOfNotNull(frames);
@@ -389,7 +389,7 @@ public final class PerfProbe {
       float[] var10000 = Arrays.copyOf(active.getFrames(), active.getCount());
       Intrinsics.checkNotNullExpressionValue(var10000, "copyOf(...)");
       float[] var33 = var10000;
-      $i$a$-takeIf-PerfProbe$finish$hidden$1 = 0;
+      $i$a$_takeIf_PerfProbe$finish$hidden$1 = 0;
       ArraysKt.sort(var33);
       double totalMsx = ArraysKt.sum(var33);
       Pair[] failure = new Pair[29];
@@ -418,11 +418,11 @@ public final class PerfProbe {
       var25 = 9;
       int $i$f$count = 0;
       int count$iv = 0;
-      int $i$a$-let-PerfProbe$finish$report$3 = 0;
+      int $i$a$_let_PerfProbe$finish$report$3 = 0;
 
-      for (int var20 = var33.length; $i$a$-let-PerfProbe$finish$report$3 < var20; $i$a$-let-PerfProbe$finish$report$3++) {
-         float element$iv = var39[$i$a$-let-PerfProbe$finish$report$3];
-         int $i$a$-count-PerfProbe$finish$report$1 = 0;
+      for (int var20 = var33.length; $i$a$_let_PerfProbe$finish$report$3 < var20; $i$a$_let_PerfProbe$finish$report$3++) {
+         float element$iv = var39[$i$a$_let_PerfProbe$finish$report$3];
+         int $i$a$_count_PerfProbe$finish$report$1 = 0;
          if (element$iv > 16.7F) {
             count$iv++;
          }
@@ -434,11 +434,11 @@ public final class PerfProbe {
       var25 = 10;
       $i$f$count = 0;
       count$iv = 0;
-      $i$a$-let-PerfProbe$finish$report$3 = 0;
+      $i$a$_let_PerfProbe$finish$report$3 = 0;
 
-      for (int var64 = var33.length; $i$a$-let-PerfProbe$finish$report$3 < var64; $i$a$-let-PerfProbe$finish$report$3++) {
-         float element$iv = var40[$i$a$-let-PerfProbe$finish$report$3];
-         int $i$a$-count-PerfProbe$finish$report$2 = 0;
+      for (int var64 = var33.length; $i$a$_let_PerfProbe$finish$report$3 < var64; $i$a$_let_PerfProbe$finish$report$3++) {
+         float element$iv = var40[$i$a$_let_PerfProbe$finish$report$3];
+         int $i$a$_count_PerfProbe$finish$report$2 = 0;
          if (element$iv > 33.3F) {
             count$iv++;
          }
@@ -476,7 +476,7 @@ public final class PerfProbe {
       long var51 = this.allocatedBytes() - active.getAllocated0();
       String var77 = "renderThreadAllocatedMBPerSecond";
       var25 = 15;
-      $i$a$-let-PerfProbe$finish$report$3 = 0;
+      $i$a$_let_PerfProbe$finish$report$3 = 0;
       Double var27 = active.getAllocated0() >= 0L && var51 >= 0L ? var51 / 1048576.0 / wallSeconds : null;
       failure[var25] = TuplesKt.to(var77, var27);
       $this$count$iv = new Pair[]{
@@ -616,7 +616,7 @@ public final class PerfProbe {
 
       for (Object var5 : var1) {
          GarbageCollectorMXBean it = (GarbageCollectorMXBean)var5;
-         int $i$a$-sumOfLong-PerfProbe$gcCount$1 = 0;
+         int $i$a$_sumOfLong_PerfProbe$gcCount$1 = 0;
          long var10 = RangesKt.coerceAtLeast(it.getCollectionCount(), 0L);
          var2 += var10;
       }
@@ -632,7 +632,7 @@ public final class PerfProbe {
 
       for (Object var5 : var1) {
          GarbageCollectorMXBean it = (GarbageCollectorMXBean)var5;
-         int $i$a$-sumOfLong-PerfProbe$gcMillis$1 = 0;
+         int $i$a$_sumOfLong_PerfProbe$gcMillis$1 = 0;
          long var10 = RangesKt.coerceAtLeast(it.getCollectionTime(), 0L);
          var2 += var10;
       }
@@ -646,7 +646,7 @@ public final class PerfProbe {
       PerfProbe $this$allocatedBytes_u24lambda_u2424;
       try {
          $this$allocatedBytes_u24lambda_u2424 = var1;
-         int $i$a$-runCatching-PerfProbe$allocatedBytes$1 = 0;
+         int $i$a$_runCatching_PerfProbe$allocatedBytes$1 = 0;
          ThreadMXBean var10000 = ManagementFactory.getThreadMXBean();
          Intrinsics.checkNotNull(var10000, "null cannot be cast to non-null type com.sun.management.ThreadMXBean");
          com.sun.management.ThreadMXBean bean = (com.sun.management.ThreadMXBean)var10000;
@@ -702,7 +702,7 @@ public final class PerfProbe {
 
          for (Object element$iv$iv : $this$sortedByDescending$iv) {
             Entry it = (Entry)element$iv$iv;
-            int $i$a$-associate-PerfProbe$entityTypes$3 = 0;
+            int $i$a$_associate_PerfProbe$entityTypes$3 = 0;
             Pair var18 = TuplesKt.to(it.getKey(), it.getValue());
             destination$iv$iv.put(var18.getFirst(), var18.getSecond());
          }
@@ -758,7 +758,7 @@ public final class PerfProbe {
 
       for (Object item$iv$iv : $this$map$iv) {
          int destination$iv$ivx = ((Number)item$iv$iv).intValue();
-         int $i$a$-map-PerfProbe$frameBreakdown$band$out$1 = 0;
+         int $i$a$_map_PerfProbe$frameBreakdown$band$out$1 = 0;
          destination$iv$iv.add((double)$active.getFrames()[destination$iv$ivx]);
       }
 
@@ -775,7 +775,7 @@ public final class PerfProbe {
 
          for (Object item$iv$iv : $this$map$ivx) {
             int it = ((Number)item$iv$iv).intValue();
-            int $i$a$-map-PerfProbe$frameBreakdown$band$mean$1 = 0;
+            int $i$a$_map_PerfProbe$frameBreakdown$band$mean$1 = 0;
             destination$iv$ivx.add((double)$active.getPhases()[it * 8 + k]);
          }
 

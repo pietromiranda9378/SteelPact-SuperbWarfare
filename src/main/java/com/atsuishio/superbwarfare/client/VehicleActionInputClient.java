@@ -45,7 +45,7 @@ public final class VehicleActionInputClient {
 
       for (Entry entry$iv : $this$filterValues$iv.entrySet()) {
          VehicleActionInputClient.ContextState it = (VehicleActionInputClient.ContextState)entry$iv.getValue();
-         int $i$a$-filterValues-VehicleActionInputClient$sync$stale$1 = 0;
+         int $i$a$_filterValues_VehicleActionInputClient$sync$stale$1 = 0;
          if (it.getContext().getLevelIdentity() != levelIdentity
             || !Intrinsics.areEqual(it.getContext().getDimension(), vehicle.level().dimension().location().toString())
             || it.getContext().getVehicleId() != vehicle.getId()
@@ -94,7 +94,7 @@ public final class VehicleActionInputClient {
       Object value$iv = $this$getOrPut$iv.get(actionId);
       Object var10000;
       if (value$iv == null) {
-         int $i$a$-getOrPut-VehicleActionInputClient$sync$state$1 = 0;
+         int $i$a$_getOrPut_VehicleActionInputClient$sync$state$1 = 0;
          Object answer$iv = new VehicleActionInputClient.ContextState(nextContext, false);
          $this$getOrPut$iv.put(actionId, answer$iv);
          var10000 = answer$iv;

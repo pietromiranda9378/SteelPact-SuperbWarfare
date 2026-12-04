@@ -99,7 +99,7 @@ public final class SpatialDoppler {
       Entity var10000 = AircraftTvClient.viewedMunition();
       if (var10000 != null) {
          Entity it = var10000;
-         int $i$a$-let-SpatialDoppler$listenerVelocity$1 = 0;
+         int $i$a$_let_SpatialDoppler$listenerVelocity$1 = 0;
          return entityVelocity(it);
       } else {
          var10000 = Minecraft.getInstance().cameraEntity;

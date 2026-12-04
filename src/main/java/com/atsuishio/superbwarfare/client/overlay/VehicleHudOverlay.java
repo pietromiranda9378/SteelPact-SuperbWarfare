@@ -159,7 +159,7 @@ public final class VehicleHudOverlay extends CommonOverlay {
                   );
                }
 
-               int $i$a$-run-VehicleHudOverlay$render$2 = 0;
+               int $i$a$_run_VehicleHudOverlay$render$2 = 0;
                float health = ((VehicleEntity)entity).getHealth();
                float maxHealth = ((VehicleEntity)entity).getMaxHealth();
                RenderHelper.preciseBlit(
@@ -244,7 +244,7 @@ public final class VehicleHudOverlay extends CommonOverlay {
 
                   Double var12 = var19;
                   double it = var12.doubleValue();
-                  int $i$a$-takeIf-VehicleHudOverlay$renderGroundZero$text$distance$1 = 0;
+                  int $i$a$_takeIf_VehicleHudOverlay$renderGroundZero$text$distance$1 = 0;
                   Double var20 = !Double.isInfinite(it) && !Double.isNaN(it) && it >= 0.0 ? var12 : null;
                   if (var20 == null) {
                      return;
@@ -451,10 +451,10 @@ public final class VehicleHudOverlay extends CommonOverlay {
                return this.displayKpvtBeltLabel(belt);
             default:
                String resourceId = belt.getName();
-               int $i$a$-takeIf-VehicleHudOverlay$displayAmmoName$1 = 0;
+               int $i$a$_takeIf_VehicleHudOverlay$displayAmmoName$1 = 0;
                String consumer = !StringsKt.isBlank(resourceId) ? resourceId : null;
                if (consumer != null) {
-                  $i$a$-takeIf-VehicleHudOverlay$displayAmmoName$1 = 0;
+                  $i$a$_takeIf_VehicleHudOverlay$displayAmmoName$1 = 0;
                   return INSTANCE.sanitizeDisplayText(INSTANCE.stripDisplayCountSuffix(consumer));
                }
          }
@@ -493,7 +493,7 @@ public final class VehicleHudOverlay extends CommonOverlay {
             && !this.isGenericDescriptor(display)) {
             Intrinsics.checkNotNull(display);
             String var9 = this.sanitizeDisplayText(this.stripDisplayCountSuffix(display));
-            int $i$a$-takeIf-VehicleHudOverlay$displayAmmoName$3 = 0;
+            int $i$a$_takeIf_VehicleHudOverlay$displayAmmoName$3 = 0;
             var10000 = !StringsKt.isBlank(var9) ? var9 : null;
             if (var10000 == null) {
                var10000 = "";
@@ -514,7 +514,7 @@ public final class VehicleHudOverlay extends CommonOverlay {
          var7 = data.getDefault().getName();
          if (var7 != null) {
             String var4 = var7;
-            int $i$a$-takeIf-VehicleHudOverlay$displayWeaponName$key$1 = 0;
+            int $i$a$_takeIf_VehicleHudOverlay$displayWeaponName$key$1 = 0;
             var7 = !StringsKt.isBlank(var4) ? var4 : null;
             if (var7 != null) {
                break label44;
@@ -554,13 +554,13 @@ public final class VehicleHudOverlay extends CommonOverlay {
       String var10000;
       label38: {
          String var4 = belt.getName();
-         int $i$a$-takeIf-VehicleHudOverlay$displayKpvtBeltLabel$authored$1 = 0;
+         int $i$a$_takeIf_VehicleHudOverlay$displayKpvtBeltLabel$authored$1 = 0;
          String var3 = !StringsKt.isBlank(var4) ? var4 : null;
          if (var3 != null) {
-            int $i$a$-let-VehicleHudOverlay$displayKpvtBeltLabel$authored$2 = 0;
+            int $i$a$_let_VehicleHudOverlay$displayKpvtBeltLabel$authored$2 = 0;
             var4 = INSTANCE.sanitizeDisplayText(INSTANCE.stripDisplayCountSuffix(var3));
             if (var4 != null) {
-               int $i$a$-takeIf-VehicleHudOverlay$displayKpvtBeltLabel$authored$3 = 0;
+               int $i$a$_takeIf_VehicleHudOverlay$displayKpvtBeltLabel$authored$3 = 0;
                String it = !StringsKt.isBlank(var4) ? var4 : null;
                if (it != null) {
                   var10000 = it;
@@ -690,12 +690,12 @@ public final class VehicleHudOverlay extends CommonOverlay {
 
    private final String displayWeaponLine(GunData data) {
       String platform = this.displayWeaponName(data);
-      int $i$a$-let-VehicleHudOverlay$displayWeaponLine$1 = 0;
+      int $i$a$_let_VehicleHudOverlay$displayWeaponLine$1 = 0;
       String var4 = INSTANCE.displayAmmoName(data);
-      int $i$a$-takeIf-VehicleHudOverlay$displayWeaponLine$1$1 = 0;
+      int $i$a$_takeIf_VehicleHudOverlay$displayWeaponLine$1$1 = 0;
       String var7 = !StringsKt.isBlank(var4) && !StringsKt.equals(var4, platform, true) ? var4 : null;
       if (var7 != null) {
-         int $i$a$-let-VehicleHudOverlay$displayWeaponLine$1$2 = 0;
+         int $i$a$_let_VehicleHudOverlay$displayWeaponLine$1$2 = 0;
          var4 = platform + " · " + var7;
          if (var4 != null) {
             return var4;

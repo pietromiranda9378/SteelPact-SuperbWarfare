@@ -112,7 +112,7 @@ public final class SonicBoomMessage extends ClientPacketPayload {
                      label107: {
                         for (Object element$iv : $this$any$ivx) {
                            SonicParticleBurst it = (SonicParticleBurst)element$iv;
-                           int $i$a$-any-SonicBoomMessage$handler$1 = 0;
+                           int $i$a$_any_SonicBoomMessage$handler$1 = 0;
                            if (!it.valid(this.position)) {
                               var10000 = true;
                               break label107;
@@ -132,7 +132,7 @@ public final class SonicBoomMessage extends ClientPacketPayload {
 
                   for (Object var16 : var13) {
                      SonicParticleBurst var17 = (SonicParticleBurst)var16;
-                     int $i$a$-sumOfInt-SonicBoomMessage$handler$2 = 0;
+                     int $i$a$_sumOfInt_SonicBoomMessage$handler$2 = 0;
                      int var9 = Math.max(1, var17.getCount());
                      $i$f$any += var9;
                   }

@@ -96,7 +96,7 @@ public final class VehicleCollisionResponseService {
                               var10000 = (Long)own;
                               if (own == null) {
                                  List relative = VehicleEntityContacts.INSTANCE.parts(this.vehicle);
-                                 int $i$a$-also-VehicleCollisionResponseService$tick$ownParts$1 = 0;
+                                 int $i$a$_also_VehicleCollisionResponseService$tick$ownParts$1 = 0;
                                  own = relative;
                                  var10000 = relative;
                               }

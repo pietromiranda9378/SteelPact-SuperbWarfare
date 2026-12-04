@@ -101,7 +101,7 @@ public final class CanopyGlass {
          label33: {
             for (int var6 = t.length; var5 < var6; var5++) {
                int element$iv = $this$all$iv[var5];
-               int $i$a$-all-CanopyGlass$tintOf$1 = 0;
+               int $i$a$_all_CanopyGlass$tintOf$1 = 0;
                if (0 <= element$iv ? element$iv >= 256 : true) {
                   var10000 = false;
                   break label33;
@@ -131,7 +131,7 @@ public final class CanopyGlass {
             case 1 -> {
                if (resource.triangles != null) {
                   double[] var6 = resource.triangles;
-                  int $i$a$-takeIf-CanopyGlass$buildMesh$local$1 = 0;
+                  int $i$a$_takeIf_CanopyGlass$buildMesh$local$1 = 0;
                   yield var6.length >= 9 && var6.length % 9 == 0 ? var6 : null;
                } else {
                   yield null;
@@ -158,7 +158,7 @@ public final class CanopyGlass {
                }
 
                double element$iv = $this$all$iv[var5];
-               int $i$a$-all-CanopyGlass$buildMesh$1 = 0;
+               int $i$a$_all_CanopyGlass$buildMesh$1 = 0;
                if (Double.isInfinite(element$iv) || Double.isNaN(element$iv)) {
                   var19 = false;
                   break;
@@ -187,7 +187,7 @@ public final class CanopyGlass {
    private final double[] dome(DefaultVehicleResource.CanopyGlassResource r) {
       if (r.apex != null) {
          double[] out = r.apex;
-         int $i$a$-takeIf-CanopyGlass$dome$apex$1 = 0;
+         int $i$a$_takeIf_CanopyGlass$dome$apex$1 = 0;
          double[] var10000 = out.length == 3 ? out : null;
          if ((out.length == 3 ? out : null) != null) {
             double[] apex = var10000;
@@ -200,13 +200,13 @@ public final class CanopyGlass {
             if (n >= 1 && ((Object[])spokes).length >= 3) {
                Object[] $this$any$iv = (Object[])spokes;
                int $i$f$any = 0;
-               $i$a$-takeIf-CanopyGlass$dome$apex$1 = 0;
+               $i$a$_takeIf_CanopyGlass$dome$apex$1 = 0;
 
                label59: {
-                  for (int j = $this$any$iv.length; $i$a$-takeIf-CanopyGlass$dome$apex$1 < j; $i$a$-takeIf-CanopyGlass$dome$apex$1++) {
-                     Object element$iv = $this$any$iv[$i$a$-takeIf-CanopyGlass$dome$apex$1];
+                  for (int j = $this$any$iv.length; $i$a$_takeIf_CanopyGlass$dome$apex$1 < j; $i$a$_takeIf_CanopyGlass$dome$apex$1++) {
+                     Object element$iv = $this$any$iv[$i$a$_takeIf_CanopyGlass$dome$apex$1];
                      double[] it = (double[])element$iv;
-                     int $i$a$-any-CanopyGlass$dome$1 = 0;
+                     int $i$a$_any_CanopyGlass$dome$1 = 0;
                      if (it.length != n * 3) {
                         var20 = true;
                         break label59;
@@ -258,7 +258,7 @@ public final class CanopyGlass {
       while (var8.hasNext()) {
          int item$iv$iv = ((IntIterator)var8).nextInt();
          int corner = item$iv$iv;
-         int $i$a$-map-CanopyGlass$triangleKey$1 = 0;
+         int $i$a$_map_CanopyGlass$triangleKey$1 = 0;
          Iterable $this$map$ivx = (Iterable)(new IntRange(0, 2));
          int $i$f$mapx = 0;
          var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivx, 10));
@@ -267,7 +267,7 @@ public final class CanopyGlass {
 
          while (var17.hasNext()) {
             int item$iv$ivx = ((IntIterator)var17).nextInt();
-            int $i$a$-map-CanopyGlass$triangleKey$1$1 = 0;
+            int $i$a$_map_CanopyGlass$triangleKey$1$1 = 0;
             float value = p[offset + corner * 3 + item$iv$ivx];
             destination$iv$ivx.add(value == 0.0F ? 0 : Float.floatToRawIntBits(value));
          }
@@ -333,7 +333,7 @@ public final class CanopyGlass {
                Object value$iv = $this$getOrPut$iv.get(key$iv);
                Object var10000;
                if (value$iv == null) {
-                  int $i$a$-getOrPut-CanopyGlass$smoothNormals$1 = 0;
+                  int $i$a$_getOrPut_CanopyGlass$smoothNormals$1 = 0;
                   Object answer$iv = new Vector3f();
                   $this$getOrPut$iv.put(key$iv, answer$iv);
                   var10000 = answer$iv;

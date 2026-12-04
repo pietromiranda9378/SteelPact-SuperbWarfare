@@ -75,7 +75,7 @@ public final class AircraftBombLauncher {
                      Entity var48 = level.getEntity(lock.getUUID("TargetUUID"));
                      if (var48 != null) {
                         Entity entity = var48;
-                        int $i$a$-takeIf-AircraftBombLauncher$launch$target$1 = 0;
+                        int $i$a$_takeIf_AircraftBombLauncher$launch$target$1 = 0;
                         var47 = entity.isAlive() && !entity.isRemoved() ? entity : null;
                      } else {
                         var47 = null;
@@ -91,7 +91,7 @@ public final class AircraftBombLauncher {
                JsonObject var49 = config.getAsJsonObject("Cluster");
                if (var49 != null) {
                   JsonObject cluster = var49;
-                  int $i$a$-let-AircraftBombLauncher$launch$1 = 0;
+                  int $i$a$_let_AircraftBombLauncher$launch$1 = 0;
                   JsonElement var50 = cluster.get("Mode");
                   String var31 = var50 != null ? var50.getAsString() : null;
                   String profileKey = Intrinsics.areEqual(var31, "HEAT")
@@ -195,7 +195,7 @@ public final class AircraftBombLauncher {
                                        Intrinsics.checkNotNullExpressionValue(var67, "getPersistentData(...)");
                                        var60.store(var67, config);
                                        if (tv != null) {
-                                          int $i$a$-let-AircraftBombLauncher$launch$2 = 0;
+                                          int $i$a$_let_AircraftBombLauncher$launch$2 = 0;
                                           entity.configureRetarder(tv);
                                        }
 
@@ -205,14 +205,14 @@ public final class AircraftBombLauncher {
                                        JsonObject var62 = config.getAsJsonObject("Cluster");
                                        if (var62 != null) {
                                           JsonObject it = var62;
-                                          int $i$a$-let-AircraftBombLauncher$launch$3 = 0;
+                                          int $i$a$_let_AircraftBombLauncher$launch$3 = 0;
                                           AircraftClusterBomb.configure(entity, it);
                                        }
 
                                        JsonObject var63 = config.getAsJsonObject("Penetrator");
                                        if (var63 != null) {
                                           JsonObject it = var63;
-                                          int $i$a$-let-AircraftBombLauncher$launch$4 = 0;
+                                          int $i$a$_let_AircraftBombLauncher$launch$4 = 0;
                                           AircraftBombPenetrator.INSTANCE.configure(entity, it);
                                        }
 
@@ -221,7 +221,7 @@ public final class AircraftBombLauncher {
                                           String var65 = var64.getAsString();
                                           if (var65 != null) {
                                              String it = var65;
-                                             int $i$a$-let-AircraftBombLauncher$launch$5 = 0;
+                                             int $i$a$_let_AircraftBombLauncher$launch$5 = 0;
                                              ProjectileProfiles.assign((Entity)entity, new ResourceLocation(it));
                                           }
                                        }

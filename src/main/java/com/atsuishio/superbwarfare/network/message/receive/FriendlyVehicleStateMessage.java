@@ -75,7 +75,7 @@ public final class FriendlyVehicleStateMessage extends ClientPacketPayload {
             label41: {
                for (Object element$iv : $this$any$iv) {
                   String it = (String)element$iv;
-                  int $i$a$-any-FriendlyVehicleStateMessage$handler$1 = 0;
+                  int $i$a$_any_FriendlyVehicleStateMessage$handler$1 = 0;
                   if (it.length() != 36) {
                      var10000 = true;
                      break label41;

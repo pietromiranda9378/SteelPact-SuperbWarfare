@@ -55,7 +55,7 @@ public final class VehiclePassengerCamera {
       } else {
          if (priorView != null) {
             CameraType it = priorView;
-            int $i$a$-let-VehiclePassengerCamera$enforce$1 = 0;
+            int $i$a$_let_VehiclePassengerCamera$enforce$1 = 0;
             mc.options.setCameraType(it);
          }
 

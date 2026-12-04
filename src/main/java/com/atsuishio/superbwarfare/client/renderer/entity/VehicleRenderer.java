@@ -95,7 +95,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
       Integer var4 = FarTerrainClient.lightOverride(LightLayer.SKY, pos);
       if (var4 != null) {
          int it = var4.intValue();
-         int $i$a$-let-VehicleRenderer$getSkyLightLevel$1 = 0;
+         int $i$a$_let_VehicleRenderer$getSkyLightLevel$1 = 0;
          return it;
       } else {
          Integer var10000 = VehicleLightSampling.INSTANCE
@@ -120,7 +120,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
          Integer var4 = FarTerrainClient.lightOverride(LightLayer.BLOCK, pos);
          if (var4 != null) {
             int it = var4.intValue();
-            int $i$a$-let-VehicleRenderer$getBlockLightLevel$1 = 0;
+            int $i$a$_let_VehicleRenderer$getBlockLightLevel$1 = 0;
             return it;
          } else {
             Integer var10000 = VehicleLightSampling.INSTANCE
@@ -155,7 +155,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
       VehicleRenderer var10000 = this;
       VehicleRenderer.RenderFrame var10001;
       if (backendId != null) {
-         int $i$a$-let-VehicleRenderer$render$1 = 0;
+         int $i$a$_let_VehicleRenderer$render$1 = 0;
          Pose entryPose = poseStack.last();
          var10001 = new VehicleRenderer.RenderFrame(
             entityIn, backendId, presentation, resolvedEntityYaw, new Matrix4f((Matrix4fc)entryPose.pose()), new Matrix3f((Matrix3fc)entryPose.normal())
@@ -206,7 +206,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
       VehicleRenderer.RenderFrame var10000;
       if (this.currentRenderFrame != null) {
          VehicleRenderer.RenderFrame preVehicleAxisPose = this.currentRenderFrame;
-         int $i$a$-takeIf-VehicleRenderer$actuallyRender$frame$1 = 0;
+         int $i$a$_takeIf_VehicleRenderer$actuallyRender$frame$1 = 0;
          var10000 = preVehicleAxisPose.getVehicle() == animatable ? preVehicleAxisPose : null;
       } else {
          var10000 = null;
@@ -348,7 +348,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
                   int $i$f$getOrPut = 0;
                   Object value$iv = name.get(key$iv);
                   if (value$iv == null) {
-                     int $i$a$-getOrPut-VehicleRenderer$renderRecursively$1 = 0;
+                     int $i$a$_getOrPut_VehicleRenderer$renderRecursively$1 = 0;
                      List var10001 = backendPass.getContext().getNativeModel().topLevelBones();
                      Intrinsics.checkNotNullExpressionValue(var10001, "topLevelBones(...)");
                      Object answer$iv = this.hasDogTag(var10001);
@@ -414,7 +414,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
             label24: {
                Object element$iv = var4.next();
                GeoBone it = (GeoBone)element$iv;
-               int $i$a$-any-VehicleRenderer$hasDogTag$1 = 0;
+               int $i$a$_any_VehicleRenderer$hasDogTag$1 = 0;
                String var10000 = it.getName();
                Intrinsics.checkNotNullExpressionValue(var10000, "getName(...)");
                if (!StringsKt.endsWith$default(var10000, "_dogTag", false, 2, null)) {

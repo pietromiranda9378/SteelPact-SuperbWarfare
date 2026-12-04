@@ -200,7 +200,7 @@ public final class AirlinerFailures {
 
             Object element$iv = var7.next();
             AirlinerFailures.Message it = (AirlinerFailures.Message)element$iv;
-            int $i$a$-none-AirlinerFailures$post$1 = 0;
+            int $i$a$_none_AirlinerFailures$post$1 = 0;
             if (Intrinsics.areEqual(it.getText(), text)) {
                var10000 = false;
                break;
@@ -222,7 +222,7 @@ public final class AirlinerFailures {
 
       for (Object element$iv$iv : $this$filter$iv) {
          AirlinerFailures.Message it = (AirlinerFailures.Message)element$iv$iv;
-         int $i$a$-filter-AirlinerFailures$shown$1 = 0;
+         int $i$a$_filter_AirlinerFailures$shown$1 = 0;
          if (now >= it.getAt()) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -279,7 +279,7 @@ public final class AirlinerFailures {
       } else {
          for (Object element$iv : $this$any$iv) {
             AirlinerFailures.Message it = (AirlinerFailures.Message)element$iv;
-            int $i$a$-any-AirlinerFailures$masterWarning$1 = 0;
+            int $i$a$_any_AirlinerFailures$masterWarning$1 = 0;
             if (it.getLevel() == AirlinerFailures.Level.WARNING) {
                return true;
             }

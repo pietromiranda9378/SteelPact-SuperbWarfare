@@ -47,7 +47,7 @@ public final class STOSerializer<T extends DeserializeFromString> implements KSe
    public StringToObject<T> deserialize(@NotNull Decoder decoder) {
       Intrinsics.checkNotNullParameter(decoder, "decoder");
       if (!(decoder instanceof JsonDecoder)) {
-         int $i$a$-require-STOSerializer$deserialize$1 = 0;
+         int $i$a$_require_STOSerializer$deserialize$1 = 0;
          String var13 = "only JsonDecoder is supported!";
          throw new IllegalArgumentException(var13.toString());
       } else {
@@ -67,7 +67,7 @@ public final class STOSerializer<T extends DeserializeFromString> implements KSe
             STOFactory var4 = (STOFactory)CollectionsKt.singleOrNull((List)destination$iv$iv);
             KClass fac = var4 != null ? Reflection.getOrCreateKotlinClass(var4.factory()) : null;
             if (fac == null) {
-               int $i$a$-requireNotNull-STOSerializer$deserialize$2 = 0;
+               int $i$a$_requireNotNull_STOSerializer$deserialize$2 = 0;
                String var15 = "No factory found for "
                   + this.serializer.getDescriptor().getSerialName()
                   + "! Add a @STOFactory annotation to your target class!";

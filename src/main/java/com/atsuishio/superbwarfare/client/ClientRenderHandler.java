@@ -651,7 +651,7 @@ public final class ClientRenderHandler {
          UUID projectileId = projectile.getUUID();
          ClientRenderHandler.AircraftDropOrigin entry = (ClientRenderHandler.AircraftDropOrigin)aircraftDropOrigins.get((Object)projectileId);
          if (entry != null) {
-            int $i$a$-let-ClientRenderHandler$legacyVirtualRenderOffset$1 = 0;
+            int $i$a$_let_ClientRenderHandler$legacyVirtualRenderOffset$1 = 0;
             if (projectile instanceof ClientFlownImpact && ((ClientFlownImpact)projectile).clientFinalImpactKnown()) {
                aircraftDropOrigins.remove((Object)projectileId);
                Vec3 var44 = Vec3.ZERO;
@@ -665,7 +665,7 @@ public final class ClientRenderHandler {
                   var38 = var37;
                } else {
                   ClientRenderHandler $this$legacyVirtualRenderOffset_u24lambda_u243_u24lambda_u242 = INSTANCE;
-                  int $i$a$-run-ClientRenderHandler$legacyVirtualRenderOffset$1$startAge$1 = 0;
+                  int $i$a$_run_ClientRenderHandler$legacyVirtualRenderOffset$1$startAge$1 = 0;
                   if (rawAge > 3.0) {
                      aircraftDropOrigins.remove((Object)projectileId);
                      Vec3 var43 = Vec3.ZERO;
@@ -683,9 +683,9 @@ public final class ClientRenderHandler {
                               new Vector3d(entry.getLocalAttachment().x, entry.getLocalAttachment().y, entry.getLocalAttachment().z)
                            );
                            if (var15 != null) {
-                              int $i$a$-let-ClientRenderHandler$legacyVirtualRenderOffset$1$startAge$1$world$1 = 0;
+                              int $i$a$_let_ClientRenderHandler$legacyVirtualRenderOffset$1$startAge$1$world$1 = 0;
                               Vec3 var18 = new Vec3(var15.x, var15.y, var15.z);
-                              $i$a$-let-ClientRenderHandler$legacyVirtualRenderOffset$1$startAge$1$world$1 = 0;
+                              $i$a$_let_ClientRenderHandler$legacyVirtualRenderOffset$1$startAge$1$world$1 = 0;
                               var39 = $this$legacyVirtualRenderOffset_u24lambda_u243_u24lambda_u242.isFinite(var18) ? var18 : null;
                               break label56;
                            }
@@ -741,7 +741,7 @@ public final class ClientRenderHandler {
                   Vec3 var33 = entryx.getResolvedOrigin();
                   if (var33 == null) {
                      Vec3 var9 = entryx.resolve(partialTick);
-                     int $i$a$-also-ClientRenderHandler$legacyVirtualRenderOffset$origin$1 = 0;
+                     int $i$a$_also_ClientRenderHandler$legacyVirtualRenderOffset$origin$1 = 0;
                      entryx.setResolvedOrigin(var9);
                      var33 = var9;
                   }
@@ -794,7 +794,7 @@ public final class ClientRenderHandler {
          return ProjectileExhaustPresentation.anchor(sample, nozzle.getCenterHeight(), new Vec3(0.0, 0.0, -nozzle.getRear()));
       } else {
          Vec3 it = MissilePresentation.nozzlePosition(entity, partial);
-         int $i$a$-let-ClientRenderHandler$missileNozzlePosition$1 = 0;
+         int $i$a$_let_ClientRenderHandler$missileNozzlePosition$1 = 0;
          Vec3 var10000 = sample.getStatus() == FlightRoundSampleStatus.UNOWNED && entity instanceof Projectile
             ? it.add(INSTANCE.legacyVirtualRenderOffset((Projectile)entity, partial))
             : it;
@@ -1088,7 +1088,7 @@ public final class ClientRenderHandler {
             Vec3 var10000 = this.resolver.resolve(partialTick);
             if (var10000 != null) {
                Vec3 var2 = var10000;
-               int $i$a$-takeIf-ClientRenderHandler$BulletRenderOrigin$resolve$1 = 0;
+               int $i$a$_takeIf_ClientRenderHandler$BulletRenderOrigin$resolve$1 = 0;
                var10000 = ClientRenderHandler.INSTANCE.isFinite(var2) ? var2 : null;
                if (var10000 != null) {
                   return var10000;

@@ -222,7 +222,7 @@ public final class VehicleChassisPresentationTimeline {
       boolean var10000;
       if (this.flightBlocksPerTick != null) {
          double it = this.flightBlocksPerTick.doubleValue();
-         int $i$a$-let-VehicleChassisPresentationTimeline$spatialDiscontinuity$1 = 0;
+         int $i$a$_let_VehicleChassisPresentationTimeline$spatialDiscontinuity$1 = 0;
          var10000 = StampedFlightPresentation.INSTANCE.isSpatialDiscontinuity(previous, current, it);
       } else {
          var10000 = Companion.isSpatialDiscontinuity(previous, current);
@@ -250,7 +250,7 @@ public final class VehicleChassisPresentationTimeline {
                this.flightBlocksPerTick = blocksPerTick;
                long var16;
                if (previousx != null) {
-                  int $i$a$-let-VehicleChassisPresentationTimeline$offerSample$tickGap$1 = 0;
+                  int $i$a$_let_VehicleChassisPresentationTimeline$offerSample$tickGap$1 = 0;
                   var16 = snapshot.getServerTick() - previousx.getServerTick();
                } else {
                   var16 = 0L;
@@ -259,7 +259,7 @@ public final class VehicleChassisPresentationTimeline {
                long tickGap = var16;
                int var17;
                if (previousx != null) {
-                  int $i$a$-let-VehicleChassisPresentationTimeline$offerSample$sequenceStep$1 = 0;
+                  int $i$a$_let_VehicleChassisPresentationTimeline$offerSample$sequenceStep$1 = 0;
                   var17 = snapshot.getSequence() - previousx.getSequence();
                } else {
                   var17 = 0;
@@ -509,7 +509,7 @@ public final class VehicleChassisPresentationTimeline {
             if (composedYError.hasNext()) {
                Object element$iv = composedYError.next();
                VehicleChassisPresentationTimeline.Prediction it = (VehicleChassisPresentationTimeline.Prediction)element$iv;
-               int $i$a$-firstOrNull-VehicleChassisPresentationTimeline$advanceLocal$predicted$1 = 0;
+               int $i$a$_firstOrNull_VehicleChassisPresentationTimeline$advanceLocal$predicted$1 = 0;
                if (it.getServerTick() != incoming.getServerTick()) {
                   continue;
                }
@@ -661,7 +661,7 @@ public final class VehicleChassisPresentationTimeline {
          while (true) {
             if (iterator$iv.hasPrevious()) {
                VehiclePoseSnapshot it = (VehiclePoseSnapshot)iterator$iv.previous();
-               int $i$a$-indexOfLast-VehicleChassisPresentationTimeline$retainedTailRequiresRecovery$lowerIndex$1 = 0;
+               int $i$a$_indexOfLast_VehicleChassisPresentationTimeline$retainedTailRequiresRecovery$lowerIndex$1 = 0;
                if (!(it.getServerTick() <= target)) {
                   continue;
                }

@@ -147,7 +147,7 @@ public final class AircraftArmamentKeys {
       for (int var5 = $this$forEach$iv.length; var4 < var5; var4++) {
          Object element$iv = $this$forEach$iv[var4];
          KeyMapping p0 = (KeyMapping)element$iv;
-         int $i$a$-forEach-AircraftArmamentKeys$register$1 = 0;
+         int $i$a$_forEach_AircraftArmamentKeys$register$1 = 0;
          event.register(p0);
       }
    }

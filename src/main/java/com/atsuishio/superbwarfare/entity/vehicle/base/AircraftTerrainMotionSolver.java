@@ -91,10 +91,10 @@ public final class AircraftTerrainMotionSolver {
                   if (horizontal.lengthSqr() > 1.0E-12) {
                      AircraftTerrainMotionSolver.Result support = this.stepAt(horizontal, incoming, direct, rise, impact, query);
                      if (support != null) {
-                        int $i$a$-takeIf-AircraftTerrainMotionSolver$resolve$1 = 0;
+                        int $i$a$_takeIf_AircraftTerrainMotionSolver$resolve$1 = 0;
                         AircraftTerrainMotionSolver.Result contact = support.getMovement().y >= lowest ? support : null;
                         if (contact != null) {
-                           $i$a$-takeIf-AircraftTerrainMotionSolver$resolve$1 = 0;
+                           $i$a$_takeIf_AircraftTerrainMotionSolver$resolve$1 = 0;
                            return contact;
                         }
                      }
@@ -102,10 +102,10 @@ public final class AircraftTerrainMotionSolver {
 
                   AircraftTerrainMotionSolver.Result var23 = this.aheadStep(horizontal, incoming, direct, rise, gearSupportReach, impact, query);
                   if (var23 != null) {
-                     int $i$a$-takeIf-AircraftTerrainMotionSolver$resolve$3 = 0;
+                     int $i$a$_takeIf_AircraftTerrainMotionSolver$resolve$3 = 0;
                      AircraftTerrainMotionSolver.Result var25 = var23.getMovement().y >= lowest ? var23 : null;
                      if (var25 != null) {
-                        $i$a$-takeIf-AircraftTerrainMotionSolver$resolve$3 = 0;
+                        $i$a$_takeIf_AircraftTerrainMotionSolver$resolve$3 = 0;
                         return var25;
                      }
                   }
@@ -218,7 +218,7 @@ public final class AircraftTerrainMotionSolver {
             Intrinsics.checkNotNullExpressionValue(var10005, "scale(...)");
             AircraftTerrainMotionSolver.Result destination = this.partialStepImpact(horizontal, incoming, direct, rise, var10005, query);
             if (destination != null) {
-               int $i$a$-let-AircraftTerrainMotionSolver$aheadStep$1 = 0;
+               int $i$a$_let_AircraftTerrainMotionSolver$aheadStep$1 = 0;
                return destination;
             }
          }
@@ -508,7 +508,7 @@ public final class AircraftTerrainMotionSolver {
 
       while (var7.hasNext()) {
          int var8 = ((IntIterator)var7).nextInt();
-         int $i$a$-sumOfDouble-AircraftTerrainMotionSolver$gearSupportReach$leading$1 = 0;
+         int $i$a$_sumOfDouble_AircraftTerrainMotionSolver$gearSupportReach$leading$1 = 0;
          double var15 = Math.abs(axes[var8].x * unit.x + axes[var8].z * unit.z) * extents[var8];
          var5 += var15;
       }
@@ -530,7 +530,7 @@ public final class AircraftTerrainMotionSolver {
          if (sample.getComplete() && sample.getGear() && !(contact.getNormal().y <= 0.5) && !(contact.getPenetrationDepth() > 1.0E-6)) {
             Double var6 = $rise.y + down.y * contact.getFraction();
             double it = var6.doubleValue();
-            int $i$a$-takeIf-AircraftTerrainMotionSolver$partialStepImpact$supportHeight$1 = 0;
+            int $i$a$_takeIf_AircraftTerrainMotionSolver$partialStepImpact$supportHeight$1 = 0;
             return it > 1.0E-6 && it <= 1.000001 ? var6 : null;
          } else {
             return null;

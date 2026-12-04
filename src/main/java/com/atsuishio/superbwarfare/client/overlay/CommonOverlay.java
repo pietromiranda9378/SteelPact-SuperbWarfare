@@ -55,9 +55,9 @@ public abstract class CommonOverlay implements IGuiOverlay {
 
       for (Object element$iv : $this$forEach$iv) {
          BaseComponent it = (BaseComponent)element$iv;
-         int $i$a$-forEach-CommonOverlay$render$1 = 0;
+         int $i$a$_forEach_CommonOverlay$render$1 = 0;
          if (it.shouldRender()) {
-            int $i$a$-apply-CommonOverlay$render$1$1 = 0;
+            int $i$a$_apply_CommonOverlay$render$1$1 = 0;
             it.renderComponent($this$render);
          }
       }
@@ -118,7 +118,7 @@ public abstract class CommonOverlay implements IGuiOverlay {
          }
 
          RenderContext $this$render_u24lambda_u242 = var12;
-         int $i$a$-with-CommonOverlay$render$2 = 0;
+         int $i$a$_with_CommonOverlay$render$2 = 0;
          this.preRender($this$render_u24lambda_u242);
          this.render($this$render_u24lambda_u242);
       }

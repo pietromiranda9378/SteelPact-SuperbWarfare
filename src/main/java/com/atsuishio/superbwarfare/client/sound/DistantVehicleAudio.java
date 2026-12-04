@@ -88,7 +88,7 @@ public final class DistantVehicleAudio {
 
             for (Object element$iv : world) {
                SoundInstance p0 = (SoundInstance)element$iv;
-               int $i$a$-forEach-DistantVehicleAudio$tick$1 = 0;
+               int $i$a$_forEach_DistantVehicleAudio$tick$1 = 0;
                eye.stop(p0);
             }
 
@@ -111,7 +111,7 @@ public final class DistantVehicleAudio {
                      boolean var43;
                      if (mc.player != null) {
                         Entity p0 = (Entity)mc.player;
-                        int $i$a$-let-DistantVehicleAudio$tick$2 = 0;
+                        int $i$a$_let_DistantVehicleAudio$tick$2 = 0;
                         var43 = vehicle.hasPassenger(p0);
                      } else {
                         var43 = false;
@@ -161,7 +161,7 @@ public final class DistantVehicleAudio {
                               }
 
                               Function it = (Function)var35.next();
-                              int $i$a$-firstNotNullOfOrNull-DistantVehicleAudio$tick$sound$1 = 0;
+                              int $i$a$_firstNotNullOfOrNull_DistantVehicleAudio$tick$sound$1 = 0;
                               SoundEvent var37 = (SoundEvent)it.apply(vehicle);
                               if (var37 != null) {
                                  var45 = var37;
@@ -187,7 +187,7 @@ public final class DistantVehicleAudio {
                            DistantVehicleAudio.EngineLoop block = new DistantVehicleAudio.EngineLoop(
                               vehicle, sound, jet, authored != null ? authored.getRange() : null
                            );
-                           int $i$a$-also-DistantVehicleAudio$tick$3 = 0;
+                           int $i$a$_also_DistantVehicleAudio$tick$3 = 0;
                            loops.put(vehicle.getUUID(), block);
                            mc.getSoundManager().play((SoundInstance)block);
                         }
@@ -206,7 +206,7 @@ public final class DistantVehicleAudio {
                                     byte var41 = 3;
 
                                     for (int var18 = 0; var18 < var41; var18++) {
-                                       int $i$a$-repeat-DistantVehicleAudio$tick$4 = 0;
+                                       int $i$a$_repeat_DistantVehicleAudio$tick$4 = 0;
                                        world.addParticle(
                                           (ParticleOptions)(new BlockParticleOption(ParticleTypes.BLOCK, state)),
                                           vehicle.getX() + (var18 - 1) * 1.2,

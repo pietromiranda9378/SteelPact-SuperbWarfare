@@ -41,7 +41,7 @@ public final class RunningGearTrackEvaluator {
       Intrinsics.checkNotNullParameter(profile, "profile");
       Intrinsics.checkNotNullParameter(output, "output");
       if (offset < 0 || offset + 2 >= output.length) {
-         int $i$a$-require-RunningGearTrackEvaluator$sampleInto$1 = 0;
+         int $i$a$_require_RunningGearTrackEvaluator$sampleInto$1 = 0;
          String var7 = "Track sample output requires three floats";
          throw new IllegalArgumentException(var7.toString());
       } else {
@@ -59,7 +59,7 @@ public final class RunningGearTrackEvaluator {
       Intrinsics.checkNotNullParameter(side, "side");
       Intrinsics.checkNotNullParameter(output, "output");
       if (offset < 0 || offset + 2 >= output.length) {
-         int $i$a$-require-RunningGearTrackEvaluator$sampleInto$2 = 0;
+         int $i$a$_require_RunningGearTrackEvaluator$sampleInto$2 = 0;
          String var8 = "Track sample output requires three floats";
          throw new IllegalArgumentException(var8.toString());
       } else {
@@ -146,7 +146,7 @@ public final class RunningGearTrackEvaluator {
       float[] bases
    ) {
       if (offset < 0 || offset + 3 >= output.length) {
-         int $i$a$-require-RunningGearTrackEvaluator$linkPoseInto$1 = 0;
+         int $i$a$_require_RunningGearTrackEvaluator$linkPoseInto$1 = 0;
          String var46 = "Track link pose output requires four floats";
          throw new IllegalArgumentException(var46.toString());
       } else {
@@ -158,7 +158,7 @@ public final class RunningGearTrackEvaluator {
             var10000 = bases;
          } else {
             float[] b = new float[4];
-            int $i$a$-also-RunningGearTrackEvaluator$linkPoseInto$base$1 = 0;
+            int $i$a$_also_RunningGearTrackEvaluator$linkPoseInto$base$1 = 0;
             INSTANCE.baseInto(path, bounds, phaseDistance, linkFit, linkIndex, b, 0);
             var10000 = b;
          }
@@ -240,7 +240,7 @@ public final class RunningGearTrackEvaluator {
    private final float[] baseTable(TrackRenderProfile profile, int slot, TrackPathProfile path) {
       float[] count = profile.getLinkBases$superbwarfare()[slot];
       if (count != null) {
-         int $i$a$-let-RunningGearTrackEvaluator$baseTable$1 = 0;
+         int $i$a$_let_RunningGearTrackEvaluator$baseTable$1 = 0;
          return count;
       } else {
          int countx = RangesKt.coerceIn(profile.getLinkCount(), 0, 4096);

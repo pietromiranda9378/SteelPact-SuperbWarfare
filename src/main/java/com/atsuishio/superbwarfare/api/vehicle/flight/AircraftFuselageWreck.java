@@ -92,7 +92,7 @@ public final class AircraftFuselageWreck {
          Vec3 var10001 = previous.scale(0.998);
          Intrinsics.checkNotNullExpressionValue(var10001, "scale(...)");
          Vec3 it = var9.slide(var10001, 0.55, gravity);
-         int $i$a$-let-AircraftFuselageWreck$hullMotion$1 = 0;
+         int $i$a$_let_AircraftFuselageWreck$hullMotion$1 = 0;
          Vec3 var6 = it.horizontalDistanceSqr() < 2.5E-5 ? new Vec3(0.0, -gravity, 0.0) : it.add(0.0, -gravity, 0.0);
          Intrinsics.checkNotNullExpressionValue(var6, "let(...)");
          var10000 = var6;

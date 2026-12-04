@@ -122,7 +122,7 @@ public final class AircraftTvGuidance {
          var10000 = operators.get(entity);
          if (var10000 != null) {
             UUID var2 = var10000;
-            int $i$a$-takeIf-AircraftTvGuidance$operatorOf$1 = 0;
+            int $i$a$_takeIf_AircraftTvGuidance$operatorOf$1 = 0;
             var10000 = !entity.isRemoved() ? var2 : null;
          } else {
             var10000 = null;
@@ -186,7 +186,7 @@ public final class AircraftTvGuidance {
 
          if (var13 != null) {
             Vec3 it = var13;
-            int $i$a$-let-AircraftTvGuidance$attach$1 = 0;
+            int $i$a$_let_AircraftTvGuidance$attach$1 = 0;
             INSTANCE.setPoint(munition, it);
          }
       }
@@ -195,7 +195,7 @@ public final class AircraftTvGuidance {
       ServerLevel var14 = var8 instanceof ServerLevel ? (ServerLevel)var8 : null;
       if ((var8 instanceof ServerLevel ? (ServerLevel)var8 : null) != null) {
          ServerLevel it = var14;
-         int $i$a$-let-AircraftTvGuidance$attach$2 = 0;
+         int $i$a$_let_AircraftTvGuidance$attach$2 = 0;
          FarTerrainServer.INSTANCE.ensureTvMunitionChunks(it, munition);
       }
    }
@@ -218,7 +218,7 @@ public final class AircraftTvGuidance {
       Intrinsics.checkNotNullParameter(aircraft, "aircraft");
       Intrinsics.checkNotNullParameter(operator, "operator");
       JsonObject var4 = new JsonObject();
-      int $i$a$-apply-AircraftTvGuidance$openView$1 = 0;
+      int $i$a$_apply_AircraftTvGuidance$openView$1 = 0;
       var4.addProperty("Vehicle", aircraft.getUUID().toString());
       var4.addProperty("EntityId", aircraft.getId());
       var4.addProperty("Dimension", aircraft.level().dimension().location().toString());
@@ -226,10 +226,10 @@ public final class AircraftTvGuidance {
       Vec3 var10000 = aimPoint(munition);
       if (var10000 != null) {
          Vec3 p = var10000;
-         int $i$a$-let-AircraftTvGuidance$openView$1$1 = 0;
+         int $i$a$_let_AircraftTvGuidance$openView$1$1 = 0;
          JsonArray var9 = new JsonArray();
          String var11 = "TvPoint";
-         int $i$a$-apply-AircraftTvGuidance$openView$1$1$1 = 0;
+         int $i$a$_apply_AircraftTvGuidance$openView$1$1$1 = 0;
          var9.add(p.x);
          var9.add(p.y);
          var9.add(p.z);
@@ -261,20 +261,20 @@ public final class AircraftTvGuidance {
             } else {
                Vec3 var31 = AircraftArmamentRegistry.INSTANCE.vector(body.get("Direction"));
                if (var31 == null) {
-                  int $i$a$-requireNotNull-AircraftTvGuidance$command$direction$1 = 0;
+                  int $i$a$_requireNotNull_AircraftTvGuidance$command$direction$1 = 0;
                   String var25 = "Invalid seeker direction.";
                   throw new IllegalArgumentException(var25.toString());
                } else {
                   Vec3 direction = var31;
                   double heading = direction.lengthSqr();
                   if (0.98 <= heading ? !(heading <= 1.02) : true) {
-                     int $i$a$-require-AircraftTvGuidance$command$1 = 0;
+                     int $i$a$_require_AircraftTvGuidance$command$1 = 0;
                      String var23 = "Invalid seeker direction.";
                      throw new IllegalArgumentException(var23.toString());
                   } else {
                      label123: {
                         Vec3 poweredTv = munition.getDeltaMovement();
-                        int $i$a$-takeIf-AircraftTvGuidance$command$heading$1 = 0;
+                        int $i$a$_takeIf_AircraftTvGuidance$command$heading$1 = 0;
                         Vec3 var32 = poweredTv.lengthSqr() > 1.0E-6 ? poweredTv : null;
                         if (var32 != null) {
                            var33 = var32.normalize();
@@ -304,7 +304,7 @@ public final class AircraftTvGuidance {
                            Vec3 vehicle;
                            label109: {
                               vehicle = var34;
-                              int $i$a$-takeIf-AircraftTvGuidance$command$origin$1 = 0;
+                              int $i$a$_takeIf_AircraftTvGuidance$command$origin$1 = 0;
                               double var19 = vehicle.x;
                               if (!Double.isInfinite(var19) && !Double.isNaN(var19)) {
                                  var19 = vehicle.y;
@@ -369,10 +369,10 @@ public final class AircraftTvGuidance {
             Intrinsics.checkNotNullExpressionValue(var10001, "getCompound(...)");
             Vec3 var8 = var10000.read(var10001);
             if (var8 != null) {
-               int $i$a$-takeIf-AircraftTvGuidance$steeringDirection$1 = 0;
+               int $i$a$_takeIf_AircraftTvGuidance$steeringDirection$1 = 0;
                Vec3 var3 = var8.lengthSqr() > 1.0E-9 ? var8 : null;
                if (var3 != null) {
-                  $i$a$-takeIf-AircraftTvGuidance$steeringDirection$1 = 0;
+                  $i$a$_takeIf_AircraftTvGuidance$steeringDirection$1 = 0;
                   return var3.normalize();
                }
             }
@@ -384,7 +384,7 @@ public final class AircraftTvGuidance {
          var10 = var10.subtract(munition.position());
          if (var10 != null) {
             Vec3 it = var10;
-            int $i$a$-takeIf-AircraftTvGuidance$steeringDirection$3 = 0;
+            int $i$a$_takeIf_AircraftTvGuidance$steeringDirection$3 = 0;
             var10 = it.lengthSqr() > 1.0E-9 ? it : null;
             if (var10 != null) {
                return var10.normalize();
@@ -419,7 +419,7 @@ public final class AircraftTvGuidance {
 
             Vec3 var8 = var10000.worldPoint$superbwarfare(vehiclex, var10);
             if (var8 != null) {
-               int $i$a$-let-AircraftTvGuidance$aimPoint$1 = 0;
+               int $i$a$_let_AircraftTvGuidance$aimPoint$1 = 0;
                return var8;
             }
          }
@@ -472,7 +472,7 @@ public final class AircraftTvGuidance {
 
    private final CompoundTag write(Vec3 v) {
       CompoundTag var2 = new CompoundTag();
-      int $i$a$-apply-AircraftTvGuidance$write$1 = 0;
+      int $i$a$_apply_AircraftTvGuidance$write$1 = 0;
       var2.putDouble("X", v.x);
       var2.putDouble("Y", v.y);
       var2.putDouble("Z", v.z);
@@ -481,7 +481,7 @@ public final class AircraftTvGuidance {
 
    private final Vec3 read(CompoundTag tag) {
       Vec3 var2 = new Vec3(tag.getDouble("X"), tag.getDouble("Y"), tag.getDouble("Z"));
-      int $i$a$-takeIf-AircraftTvGuidance$read$1 = 0;
+      int $i$a$_takeIf_AircraftTvGuidance$read$1 = 0;
       double var5 = var2.x;
       if (!Double.isInfinite(var5) && !Double.isNaN(var5)) {
          var5 = var2.y;

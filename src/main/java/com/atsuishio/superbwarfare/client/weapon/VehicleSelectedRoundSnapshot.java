@@ -172,7 +172,7 @@ public final class VehicleSelectedRoundSnapshot {
                if (combat != null) {
                   String var8 = combat.getProjectileProfile();
                   if (var8 != null) {
-                     int $i$a$-let-VehicleSelectedRoundSnapshot$Companion$capture$profileId$1 = 0;
+                     int $i$a$_let_VehicleSelectedRoundSnapshot$Companion$capture$profileId$1 = 0;
                      var22 = ResourceLocation.tryParse(var8);
                      break label35;
                   }
@@ -191,7 +191,7 @@ public final class VehicleSelectedRoundSnapshot {
             if (name != null) {
                ProjectileHullDamageClass var14 = var10002;
                ResourceLocation var13 = var10001;
-               int $i$a$-let-VehicleSelectedRoundSnapshot$Companion$capture$1 = 0;
+               int $i$a$_let_VehicleSelectedRoundSnapshot$Companion$capture$1 = 0;
                Object[] var21 = new Object[]{""};
                MutableComponent var15 = Component.translatable(name, var21);
                var24 = index;

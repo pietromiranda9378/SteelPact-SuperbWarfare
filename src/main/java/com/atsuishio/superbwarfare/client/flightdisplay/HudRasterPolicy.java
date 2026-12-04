@@ -20,17 +20,17 @@ public final class HudRasterPolicy {
    public final HudRasterPolicy.Plan plan(int heightPixels, double cameraFov, double baseFov, float texelsPerDegree, int hardwareLimit, int widthPixels) {
       Double var12 = cameraFov;
       double it = var12.doubleValue();
-      int $i$a$-takeIf-HudRasterPolicy$plan$fov$1 = 0;
+      int $i$a$_takeIf_HudRasterPolicy$plan$fov$1 = 0;
       Double var10000 = !Double.isInfinite(it) && !Double.isNaN(it) && it > 0.0 ? var12 : null;
       double fov = var10000 != null ? RangesKt.coerceIn(var10000, 0.01, 175.0) : 70.0;
       Double focal = baseFov;
       double itx = focal.doubleValue();
-      int $i$a$-takeIf-HudRasterPolicy$plan$base$1 = 0;
+      int $i$a$_takeIf_HudRasterPolicy$plan$base$1 = 0;
       boolean var42 = !Double.isInfinite(itx) && !Double.isNaN(itx) && (1.0 <= itx ? itx <= 175.0 : false);
       double base = (var42 ? focal : null) != null ? var42 ? focal : null : 70.0;
       Float var37 = texelsPerDegree;
       float itxx = var37.floatValue();
-      $i$a$-takeIf-HudRasterPolicy$plan$base$1 = 0;
+      $i$a$_takeIf_HudRasterPolicy$plan$base$1 = 0;
       Float var43 = !Float.isInfinite(itxx) && !Float.isNaN(itxx) && itxx > 0.0F ? var37 : null;
       float ppd = var43 != null ? var43 : 20.0F;
       double focalx = RangesKt.coerceAtLeast(heightPixels, 1) / (2 * Math.tan(Math.toRadians(fov) / 2));
@@ -49,7 +49,7 @@ public final class HudRasterPolicy {
          if (var30.hasNext()) {
             Object element$iv = var30.next();
             int itxxx = ((Number)element$iv).intValue();
-            int $i$a$-firstOrNull-HudRasterPolicy$plan$size$1 = 0;
+            int $i$a$_firstOrNull_HudRasterPolicy$plan$size$1 = 0;
             if (itxxx < wanted) {
                continue;
             }

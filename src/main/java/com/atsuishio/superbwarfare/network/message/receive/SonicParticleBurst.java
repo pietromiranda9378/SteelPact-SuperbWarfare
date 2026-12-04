@@ -116,7 +116,7 @@ public final class SonicParticleBurst {
 
                   Object element$iv = var4.next();
                   double it = ((Number)element$iv).doubleValue();
-                  int $i$a$-all-SonicParticleBurst$valid$1 = 0;
+                  int $i$a$_all_SonicParticleBurst$valid$1 = 0;
                   if (Double.isInfinite(it) || Double.isNaN(it)) {
                      var10000 = false;
                      break;

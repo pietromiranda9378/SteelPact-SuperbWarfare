@@ -53,7 +53,7 @@ public final class AircraftStorePerformance {
       JsonElement var10000 = store.get("Category");
       if (var10000 != null) {
          JsonElement var6 = var10000;
-         int $i$a$-takeIf-AircraftStorePerformance$of$category$1 = 0;
+         int $i$a$_takeIf_AircraftStorePerformance$of$category$1 = 0;
          var10000 = var6.isJsonPrimitive() ? var6 : null;
          if (var10000 != null) {
             String var11 = var10000.getAsString();
@@ -118,7 +118,7 @@ public final class AircraftStorePerformance {
          MissileMotorTable.Entry var5 = MissileMotorTable.INSTANCE.resolve(store);
          if (var5 != null) {
             MissileMotorTable.Entry var2 = var5;
-            int $i$a$-takeIf-AircraftStorePerformance$motor$1 = 0;
+            int $i$a$_takeIf_AircraftStorePerformance$motor$1 = 0;
             var10000 = store.getAsJsonObject("Flight");
             MissileMotorTable.Entry var7 = (var10000 != null ? !var10000.has("PhysicalMotor") : true) ? var2 : null;
             if (var7 != null) {
@@ -142,12 +142,12 @@ public final class AircraftStorePerformance {
          JsonElement var10000 = motor.get("S");
          if (var10000 != null) {
             JsonElement var12 = var10000;
-            int $i$a$-takeIf-AircraftStorePerformance$motorStats$speedScale$1 = 0;
+            int $i$a$_takeIf_AircraftStorePerformance$motorStats$speedScale$1 = 0;
             JsonElement var23 = var12.isJsonPrimitive() && var12.getAsJsonPrimitive().isNumber() ? var12 : null;
             if (var23 != null) {
                Double it = var23.getAsDouble();
                double itx = it.doubleValue();
-               int $i$a$-takeIf-AircraftStorePerformance$motorStats$speedScale$2 = 0;
+               int $i$a$_takeIf_AircraftStorePerformance$motorStats$speedScale$2 = 0;
                Double var24 = !Double.isInfinite(itx) && !Double.isNaN(itx) && itx >= 1.0 ? it : null;
                if (var24 != null) {
                   var25 = var24;
@@ -166,7 +166,7 @@ public final class AircraftStorePerformance {
             JsonElement var26 = flight.get("EnforceTurnDegreesCap");
             if (var26 != null) {
                JsonElement it = var26;
-               int $i$a$-takeIf-AircraftStorePerformance$motorStats$enforceCap$1 = 0;
+               int $i$a$_takeIf_AircraftStorePerformance$motorStats$enforceCap$1 = 0;
                JsonElement var27 = it.isJsonPrimitive() && it.getAsJsonPrimitive().isBoolean() ? it : null;
                if (var27 != null) {
                   var28 = var27.getAsBoolean();
@@ -182,7 +182,7 @@ public final class AircraftStorePerformance {
       label56:
       if (enforceCap) {
          if (flight != null) {
-            int $i$a$-let-AircraftStorePerformance$motorStats$turnRate$1 = 0;
+            int $i$a$_let_AircraftStorePerformance$motorStats$turnRate$1 = 0;
             Double var29 = INSTANCE.number(flight, "TurnDegreesPerSecond");
             if (var29 != null) {
                var25 = RangesKt.coerceAtMost(var29, corner);
@@ -261,7 +261,7 @@ public final class AircraftStorePerformance {
       String gunId = var10000;
       AircraftStorePerformance.GunFigures var60;
       if (gunId != null) {
-         int $i$a$-let-AircraftStorePerformance$launched$gun$1 = 0;
+         int $i$a$_let_AircraftStorePerformance$launched$gun$1 = 0;
          var60 = sources.gun(gunId);
       } else {
          var60 = null;
@@ -276,7 +276,7 @@ public final class AircraftStorePerformance {
       String profileIdx = var10000;
       AircraftStorePerformance.PropulsionFigures var62;
       if (profileIdx != null) {
-         int $i$a$-let-AircraftStorePerformance$launched$propulsion$1 = 0;
+         int $i$a$_let_AircraftStorePerformance$launched$propulsion$1 = 0;
          var62 = sources.propulsion(profileIdx);
       } else {
          var62 = null;
@@ -288,7 +288,7 @@ public final class AircraftStorePerformance {
          if (gun != null) {
             Double it = gun.getTntEquivalentKg();
             double itx = it.doubleValue();
-            int $i$a$-takeIf-AircraftStorePerformance$launched$kg$1 = 0;
+            int $i$a$_takeIf_AircraftStorePerformance$launched$kg$1 = 0;
             Double var63 = itx > 0.0 ? it : null;
             if ((itx > 0.0 ? it : null) != null) {
                var65 = var63;
@@ -318,7 +318,7 @@ public final class AircraftStorePerformance {
          AircraftStorePerformance.Figure var56 = var71;
          AircraftStorePerformance.Figure var55 = var69;
          AircraftStorePerformance.Figure var54 = var67;
-         int $i$a$-takeIf-AircraftStorePerformance$launched$1 = 0;
+         int $i$a$_takeIf_AircraftStorePerformance$launched$1 = 0;
          Boolean var26 = var47 > 0;
          AircraftStorePerformance.Figure var68 = var54;
          var69 = var55;
@@ -329,7 +329,7 @@ public final class AircraftStorePerformance {
          Double var77;
          if (var10005 != null) {
             var47 = var10005.intValue();
-            $i$a$-takeIf-AircraftStorePerformance$launched$1 = 0;
+            $i$a$_takeIf_AircraftStorePerformance$launched$1 = 0;
             Double var59 = var47 / 20.0;
             var68 = var54;
             var69 = var55;
@@ -364,7 +364,7 @@ public final class AircraftStorePerformance {
                AircraftStorePerformance.Figure var23 = var10002;
                AircraftStorePerformance.Figure var22 = var10001;
                AircraftStorePerformance.Figure var21 = var66;
-               int $i$a$-takeIf-AircraftStorePerformance$launched$3 = 0;
+               int $i$a$_takeIf_AircraftStorePerformance$launched$3 = 0;
                boolean var24 = !Double.isInfinite(var51) && !Double.isNaN(var51) && var51 > 0.0;
                var66 = var21;
                var10001 = var22;
@@ -374,7 +374,7 @@ public final class AircraftStorePerformance {
                   Double var52 = var10003;
                   AircraftStorePerformance.Figure.Companion var17 = AircraftStorePerformance.Figure.Companion;
                   double var53 = var52.doubleValue();
-                  int $i$a$-let-AircraftStorePerformance$launched$4 = 0;
+                  int $i$a$_let_AircraftStorePerformance$launched$4 = 0;
                   AircraftStorePerformance.Figure var57 = var17.of(var53);
                   var66 = var21;
                   var10001 = var22;
@@ -413,13 +413,13 @@ public final class AircraftStorePerformance {
       if (var10000 != null) {
          Double var3 = var10000;
          double it = var3.doubleValue();
-         int $i$a$-takeIf-AircraftStorePerformance$positive$1 = 0;
+         int $i$a$_takeIf_AircraftStorePerformance$positive$1 = 0;
          var10000 = it > 0.0 ? var3 : null;
          if ((it > 0.0 ? var3 : null) != null) {
             Double var9 = var10000;
             AircraftStorePerformance.Figure.Companion var5 = AircraftStorePerformance.Figure.Companion;
             double p0 = var9.doubleValue();
-            int $i$a$-let-AircraftStorePerformance$positive$2 = 0;
+            int $i$a$_let_AircraftStorePerformance$positive$2 = 0;
             AircraftStorePerformance.Figure var12 = var5.of(p0);
             if (var12 != null) {
                return var12;
@@ -433,12 +433,12 @@ public final class AircraftStorePerformance {
    private final Double number(JsonObject json, String key) {
       JsonElement var3 = json.get(key);
       if (var3 != null) {
-         int $i$a$-takeIf-AircraftStorePerformance$number$1 = 0;
+         int $i$a$_takeIf_AircraftStorePerformance$number$1 = 0;
          JsonElement var4 = var3.isJsonPrimitive() && var3.getAsJsonPrimitive().isNumber() ? var3 : null;
          if (var4 != null) {
             Double var13 = var4.getAsDouble();
             double it = var13.doubleValue();
-            int $i$a$-takeIf-AircraftStorePerformance$number$2 = 0;
+            int $i$a$_takeIf_AircraftStorePerformance$number$2 = 0;
             return !Double.isInfinite(it) && !Double.isNaN(it) ? var13 : null;
          }
       }
@@ -449,7 +449,7 @@ public final class AircraftStorePerformance {
    private final String text(JsonObject json, String key) {
       JsonElement var3 = json.get(key);
       if (var3 != null) {
-         int $i$a$-takeIf-AircraftStorePerformance$text$1 = 0;
+         int $i$a$_takeIf_AircraftStorePerformance$text$1 = 0;
          JsonElement var4 = var3.isJsonPrimitive() && var3.getAsJsonPrimitive().isString() ? var3 : null;
          if (var4 != null) {
             return var4.getAsString();
@@ -667,7 +667,7 @@ public final class AircraftStorePerformance {
          AircraftStorePerformance.GunFigures var4;
          if (var10000 != null) {
             DefaultGunData it = var10000;
-            int $i$a$-let-AircraftStorePerformance$LoadedProfiles$gun$1 = 0;
+            int $i$a$_let_AircraftStorePerformance$LoadedProfiles$gun$1 = 0;
             double var10002 = it.velocity;
             ResourceLocation var10004 = ProjectileFactoryKt.resolvedProfileId(it.projectile.value);
             var4 = new AircraftStorePerformance.GunFigures(var10002, it.getTntEquivalentKg(), var10004 != null ? var10004.toString() : null);
@@ -692,7 +692,7 @@ public final class AircraftStorePerformance {
             AircraftStorePerformance.LoadedProfiles $this$propulsion_u24lambda_u241;
             try {
                $this$propulsion_u24lambda_u241 = motor;
-               int $i$a$-runCatching-AircraftStorePerformance$LoadedProfiles$propulsion$tv$1 = 0;
+               int $i$a$_runCatching_AircraftStorePerformance$LoadedProfiles$propulsion$tv$1 = 0;
                $this$propulsion_u24lambda_u241 = (AircraftStorePerformance.LoadedProfiles)Result.constructor-impl(
                   TvPhysicalRocketFlight.Companion.fromProfile(profile)
                );
@@ -716,10 +716,10 @@ public final class AircraftStorePerformance {
             } else {
                GuidedPropulsionProfile var24 = profile.getGuidedPropulsion();
                if (var24 != null) {
-                  int $i$a$-takeIf-AircraftStorePerformance$LoadedProfiles$propulsion$1 = 0;
+                  int $i$a$_takeIf_AircraftStorePerformance$LoadedProfiles$propulsion$1 = 0;
                   $this$propulsion_u24lambda_u241 = var24.isValid() ? var24 : null;
                   if ($this$propulsion_u24lambda_u241 != null) {
-                     $i$a$-takeIf-AircraftStorePerformance$LoadedProfiles$propulsion$1 = 0;
+                     $i$a$_takeIf_AircraftStorePerformance$LoadedProfiles$propulsion$1 = 0;
                      double var10002 = $this$propulsion_u24lambda_u241.launchSpeed();
                      double var10003 = $this$propulsion_u24lambda_u241.getMaxSpeed();
                      int var10004 = $this$propulsion_u24lambda_u241.getThrustDurationTicks();
@@ -733,7 +733,7 @@ public final class AircraftStorePerformance {
 
                RocketMotorFlight.Motor var25 = RocketMotorFlight.Companion.motorOf(profile);
                if (var25 != null) {
-                  int $i$a$-let-AircraftStorePerformance$LoadedProfiles$propulsion$3 = 0;
+                  int $i$a$_let_AircraftStorePerformance$LoadedProfiles$propulsion$3 = 0;
                   double exitSpeed = var25.getExitSpeedMetresPerSecond() * 0.32652 / 20.0;
                   int burnTicks = RangesKt.coerceAtLeast(var25.getBurnTicks(), 1);
                   RocketMotorFlight sim = new RocketMotorFlight(var25, 0.0, 0.0, new Vec3(0.0, 0.0, 1.0));
@@ -767,14 +767,14 @@ public final class AircraftStorePerformance {
                   try {
                      label74: {
                         $this$propulsion_u24lambda_u245 = var30;
-                        int $i$a$-runCatching-AircraftStorePerformance$LoadedProfiles$propulsion$4 = 0;
+                        int $i$a$_runCatching_AircraftStorePerformance$LoadedProfiles$propulsion$4 = 0;
                         JsonElement var42 = profile.extension(PhysicalRocketFlight.ID);
                         if (var42 != null) {
                            JsonObject var43 = var42.getAsJsonObject();
                            if (var43 != null) {
                               JsonObject var35 = var43;
                               PhysicalRocketFlight.Companion peak = PhysicalRocketFlight.Companion;
-                              int $i$a$-let-AircraftStorePerformance$LoadedProfiles$propulsion$4$1 = 0;
+                              int $i$a$_let_AircraftStorePerformance$LoadedProfiles$propulsion$4$1 = 0;
                               var44 = peak.parseConfiguration(var35);
                               break label74;
                            }
@@ -792,7 +792,7 @@ public final class AircraftStorePerformance {
                      Result.isFailure-impl($this$propulsion_u24lambda_u245) ? null : $this$propulsion_u24lambda_u245
                   );
                   if (var26 != null) {
-                     int $i$a$-let-AircraftStorePerformance$LoadedProfiles$propulsion$5 = 0;
+                     int $i$a$_let_AircraftStorePerformance$LoadedProfiles$propulsion$5 = 0;
                      int burnTicks = RangesKt.coerceAtLeast((int)Math.ceil(var26.getMotor().getBurnDurationSeconds() * 20.0), 1);
                      double peak = var26.getMaximumSpeedMetresPerSecond() / 20.0;
                      double avgAccel = var26.getMotor().deltaVelocityMetresPerSecond(0.0, var26.getMotor().getBurnDurationSeconds())

@@ -33,7 +33,7 @@ public final class RocketLaunchCloud {
          ArrayList var5 = new ArrayList(var4);
 
          for (int var6 = 0; var6 < var4; var6++) {
-            int $i$a$-List-RocketLaunchCloud$particles$1 = 0;
+            int $i$a$_List_RocketLaunchCloud$particles$1 = 0;
             boolean var10002 = var6 >= 15;
             Vec3 var10003 = previousStep.getPosition()
                .add(

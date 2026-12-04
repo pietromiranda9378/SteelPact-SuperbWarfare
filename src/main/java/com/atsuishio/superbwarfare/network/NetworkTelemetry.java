@@ -119,7 +119,7 @@ public final class NetworkTelemetry {
       Intrinsics.checkNotNullParameter(registered, "registered");
       if (this.isEnabled()) {
          PacketMetric var5 = this.metric(registered);
-         int $i$a$-apply-NetworkTelemetry$recordEncode$1 = 0;
+         int $i$a$_apply_NetworkTelemetry$recordEncode$1 = 0;
          var5.getEncodedPackets().increment();
          var5.getEncodedBytes().add(RangesKt.coerceAtLeast(bytes, 0L));
          var5.getEncodeNanos().add(RangesKt.coerceAtLeast(nanos, 0L));
@@ -130,7 +130,7 @@ public final class NetworkTelemetry {
       Intrinsics.checkNotNullParameter(registered, "registered");
       if (this.isEnabled()) {
          PacketMetric var5 = this.metric(registered);
-         int $i$a$-apply-NetworkTelemetry$recordDecode$1 = 0;
+         int $i$a$_apply_NetworkTelemetry$recordDecode$1 = 0;
          var5.getDecodedPackets().increment();
          var5.getDecodedBytes().add(RangesKt.coerceAtLeast(bytes, 0L));
          var5.getDecodeNanos().add(RangesKt.coerceAtLeast(nanos, 0L));
@@ -151,7 +151,7 @@ public final class NetworkTelemetry {
       if (this.isEnabled()) {
          Object var3 = state.get().getEntityData().computeIfAbsent(accessor, NetworkTelemetry::recordEntityDataDirty$lambda$7);
          EntityDataMetric $this$recordEntityDataDirty_u24lambda_u248 = (EntityDataMetric)var3;
-         int $i$a$-apply-NetworkTelemetry$recordEntityDataDirty$2 = 0;
+         int $i$a$_apply_NetworkTelemetry$recordEntityDataDirty$2 = 0;
          $this$recordEntityDataDirty_u24lambda_u248.getDirtyWrites().increment();
          $this$recordEntityDataDirty_u24lambda_u248.getPayloadBytes().add(RangesKt.coerceAtLeast(payloadBytes, 0L));
       }
@@ -168,13 +168,13 @@ public final class NetworkTelemetry {
       Intrinsics.checkNotNullParameter(name, "name");
       if (this.isEnabled()) {
          if (!SYSTEM_NAME.matches(name)) {
-            int $i$a$-require-NetworkTelemetry$recordSystemWork$1 = 0;
+            int $i$a$_require_NetworkTelemetry$recordSystemWork$1 = 0;
             String var12 = "Invalid low-cardinality telemetry name: " + name;
             throw new IllegalArgumentException(var12.toString());
          } else {
             Object var8 = state.get().getSystems().computeIfAbsent(name, NetworkTelemetry::recordSystemWork$lambda$13);
             SystemMetric $this$recordSystemWork_u24lambda_u2414 = (SystemMetric)var8;
-            int $i$a$-apply-NetworkTelemetry$recordSystemWork$3 = 0;
+            int $i$a$_apply_NetworkTelemetry$recordSystemWork$3 = 0;
             $this$recordSystemWork_u24lambda_u2414.getInvocations().increment();
             $this$recordSystemWork_u24lambda_u2414.getItems().add(RangesKt.coerceAtLeast(items, 0L));
             $this$recordSystemWork_u24lambda_u2414.getRecipients().add(RangesKt.coerceAtLeast(recipients, 0L));
@@ -214,14 +214,14 @@ public final class NetworkTelemetry {
       Intrinsics.checkNotNullParameter(name, "name");
       if (this.isEnabled()) {
          if (!SYSTEM_NAME.matches(name)) {
-            int $i$a$-require-NetworkTelemetry$recordSystemGauge$1 = 0;
+            int $i$a$_require_NetworkTelemetry$recordSystemGauge$1 = 0;
             String var9 = "Invalid low-cardinality telemetry name: " + name;
             throw new IllegalArgumentException(var9.toString());
          } else {
             long nonNegative = RangesKt.coerceAtLeast(current, 0L);
             Object var6 = state.get().getSystems().computeIfAbsent(name, NetworkTelemetry::recordSystemGauge$lambda$17);
             SystemMetric $this$recordSystemGauge_u24lambda_u2419 = (SystemMetric)var6;
-            int $i$a$-apply-NetworkTelemetry$recordSystemGauge$3 = 0;
+            int $i$a$_apply_NetworkTelemetry$recordSystemGauge$3 = 0;
             $this$recordSystemGauge_u24lambda_u2419.getInvocations().increment();
             $this$recordSystemGauge_u24lambda_u2419.getHighWater().updateAndGet(NetworkTelemetry::recordSystemGauge$lambda$19$lambda$18);
          }
@@ -394,7 +394,7 @@ public final class NetworkTelemetry {
 
             for (Object element$iv : $this$forEach$iv) {
                RegisteredPacketSchema registered = (RegisteredPacketSchema)element$iv;
-               int $i$a$-forEach-NetworkTelemetry$flushElite$1 = 0;
+               int $i$a$_forEach_NetworkTelemetry$flushElite$1 = 0;
                PacketMetric var42 = captured.getPackets().get(registered.getSchema().getId());
                if (var42 != null) {
                   PacketMetric m = var42;
@@ -421,7 +421,7 @@ public final class NetworkTelemetry {
             $i$f$forEach = 0;
 
             for (Entry element$ivx : $this$forEach$ivx.entrySet()) {
-               int $i$a$-forEach-NetworkTelemetry$flushElite$2 = 0;
+               int $i$a$_forEach_NetworkTelemetry$flushElite$2 = 0;
                String name = (String)element$ivx.getKey();
                SystemMetric m = (SystemMetric)element$ivx.getValue();
                var10000 = EliteDiagnostics.INSTANCE;
@@ -442,7 +442,7 @@ public final class NetworkTelemetry {
             $i$f$forEach = 0;
 
             for (Entry element$ivx : $this$forEach$ivxx.entrySet()) {
-               int $i$a$-forEach-NetworkTelemetry$flushElite$3 = 0;
+               int $i$a$_forEach_NetworkTelemetry$flushElite$3 = 0;
                String name = (String)element$ivx.getKey();
                EntityDataMetric m = (EntityDataMetric)element$ivx.getValue();
                var10000 = EliteDiagnostics.INSTANCE;
@@ -459,7 +459,7 @@ public final class NetworkTelemetry {
             $i$f$forEach = 0;
 
             for (Entry element$ivx : $this$forEach$ivxxx.entrySet()) {
-               int $i$a$-forEach-NetworkTelemetry$flushElite$4 = 0;
+               int $i$a$_forEach_NetworkTelemetry$flushElite$4 = 0;
                PacketRejectReason reason = (PacketRejectReason)element$ivx.getKey();
                LongAdder count = (LongAdder)element$ivx.getValue();
                var10000 = EliteDiagnostics.INSTANCE;

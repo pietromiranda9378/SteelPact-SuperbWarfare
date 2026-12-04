@@ -209,7 +209,7 @@ public final class VehicleWeaponHudSnapshot {
 
             for (Object element$iv : indices) {
                List it = (List)element$iv;
-               int $i$a$-flatMapTo-VehicleWeaponHudSnapshot$Companion$capture$twins$1 = 0;
+               int $i$a$_flatMapTo_VehicleWeaponHudSnapshot$Companion$capture$twins$1 = 0;
                Iterable list$iv = CollectionsKt.drop(it, 1);
                CollectionsKt.addAll(destination$iv, list$iv);
             }
@@ -234,9 +234,9 @@ public final class VehicleWeaponHudSnapshot {
                   CollectionsKt.throwIndexOverflow();
                }
 
-               int $i$a$-forEachIndexed-CollectionsKt___CollectionsKt$mapIndexedNotNullTo$1$iv$iv = 0;
+               int $i$a$_forEachIndexed_CollectionsKt___CollectionsKt$mapIndexedNotNullTo$1$iv$iv = 0;
                int index = ((Number)item$iv$iv$iv).intValue();
-               int $i$a$-mapIndexedNotNull-VehicleWeaponHudSnapshot$Companion$capture$rows$1 = 0;
+               int $i$a$_mapIndexedNotNull_VehicleWeaponHudSnapshot$Companion$capture$rows$1 = 0;
                String name = (String)names.get(index);
                GunData var132 = vehicle.getGunData(name);
                VehicleWeaponHudSystem var148;
@@ -250,7 +250,7 @@ public final class VehicleWeaponHudSnapshot {
                   List var134;
                   if (var133 != null) {
                      List base = var133;
-                     int $i$a$-takeIf-VehicleWeaponHudSnapshot$Companion$capture$rows$1$bank$1 = 0;
+                     int $i$a$_takeIf_VehicleWeaponHudSnapshot$Companion$capture$rows$1$bank$1 = 0;
                      var134 = base.size() > 1 ? base : null;
                   } else {
                      var134 = null;
@@ -265,7 +265,7 @@ public final class VehicleWeaponHudSnapshot {
                   int var138;
                   if (var135 != null) {
                      List members = var135;
-                     int $i$a$-let-VehicleWeaponHudSnapshot$Companion$capture$rows$1$reloadTicks$1 = 0;
+                     int $i$a$_let_VehicleWeaponHudSnapshot$Companion$capture$rows$1$reloadTicks$1 = 0;
                      Iterable ammo = members;
                      VehicleWeaponHudMetadata var42 = VehicleWeaponHudMetadata.INSTANCE;
                      int $i$f$mapNotNull = 0;
@@ -274,14 +274,14 @@ public final class VehicleWeaponHudSnapshot {
                      int $i$f$forEach = 0;
 
                      for (Object element$iv$iv$iv : ammo) {
-                        int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+                        int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                         String member = (String)element$iv$iv$iv;
-                        int $i$a$-mapNotNull-VehicleWeaponHudSnapshot$Companion$capture$rows$1$reloadTicks$1$1 = 0;
+                        int $i$a$_mapNotNull_VehicleWeaponHudSnapshot$Companion$capture$rows$1$reloadTicks$1$1 = 0;
                         GunData var136 = vehicle.getGunData(member);
                         Pair var137;
                         if (var136 != null) {
                            GunData it = var136;
-                           int $i$a$-let-VehicleWeaponHudSnapshot$Companion$capture$rows$1$reloadTicks$1$1$1 = 0;
+                           int $i$a$_let_VehicleWeaponHudSnapshot$Companion$capture$rows$1$reloadTicks$1$1$1 = 0;
                            var137 = TuplesKt.to(it.ammo.get(), it.reload.time());
                         } else {
                            var137 = null;
@@ -289,7 +289,7 @@ public final class VehicleWeaponHudSnapshot {
 
                         if (var137 != null) {
                            Object it$iv$iv = var137;
-                           int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+                           int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                            destination$iv$ivx.add(it$iv$iv);
                         }
                      }
@@ -334,7 +334,7 @@ public final class VehicleWeaponHudSnapshot {
                            String var139 = nominal.getProjectileProfile();
                            if (var139 != null) {
                               String it = var139;
-                              int $i$a$-let-VehicleWeaponHudSnapshot$Companion$capture$rows$1$combat$1 = 0;
+                              int $i$a$_let_VehicleWeaponHudSnapshot$Companion$capture$rows$1$combat$1 = 0;
                               DefaultProjectileProfile var141 = CustomData.PROJECTILE_PROFILE.get(it);
                               var140 = var141 != null ? var141.getCombat() : null;
                               break label260;
@@ -364,7 +364,7 @@ public final class VehicleWeaponHudSnapshot {
                         authoredKind = WeaponSystemMetadata.Companion
                            .resolve(vehicleTypeId, name, var152, VehicleWeaponHudSnapshot.Companion::capture$lambda$15$lambda$7);
                         if (station != null) {
-                           int $i$a$-takeIf-VehicleWeaponHudSnapshot$Companion$capture$rows$1$stationKind$1 = 0;
+                           int $i$a$_takeIf_VehicleWeaponHudSnapshot$Companion$capture$rows$1$stationKind$1 = 0;
                            PassengerWeaponStationBinding var142 = station.containsWeapon(name) ? station : null;
                            if (var142 != null) {
                               var143 = var142.getWeaponKind();
@@ -379,7 +379,7 @@ public final class VehicleWeaponHudSnapshot {
                      label244: {
                         stationKind = var143;
                         if (bank != null) {
-                           int $i$a$-let-VehicleWeaponHudSnapshot$Companion$capture$rows$1$ammo$1 = 0;
+                           int $i$a$_let_VehicleWeaponHudSnapshot$Companion$capture$rows$1$ammo$1 = 0;
                            Iterable var112 = bank;
                            VehicleWeaponHudAmmo.Companion it = VehicleWeaponHudAmmo.Companion;
                            int $i$f$mapNotNull = 0;
@@ -388,14 +388,14 @@ public final class VehicleWeaponHudSnapshot {
                            int $i$f$forEach = 0;
 
                            for (Object element$iv$iv$iv : var112) {
-                              int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$ivx = 0;
+                              int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$ivx = 0;
                               String itx = (String)element$iv$iv$iv;
-                              int $i$a$-mapNotNull-VehicleWeaponHudSnapshot$Companion$capture$rows$1$ammo$1$1 = 0;
+                              int $i$a$_mapNotNull_VehicleWeaponHudSnapshot$Companion$capture$rows$1$ammo$1$1 = 0;
                               GunData var144 = vehicle.getGunData(itx);
                               VehicleWeaponHudAmmo var145;
                               if (var144 != null) {
                                  GunData p0 = var144;
-                                 int $i$a$-let-VehicleWeaponHudSnapshot$Companion$capture$rows$1$ammo$1$1$1 = 0;
+                                 int $i$a$_let_VehicleWeaponHudSnapshot$Companion$capture$rows$1$ammo$1$1$1 = 0;
                                  var145 = capture$lambda$15$ammoOf(p0);
                               } else {
                                  var145 = null;
@@ -403,7 +403,7 @@ public final class VehicleWeaponHudSnapshot {
 
                               if (var145 != null) {
                                  Object it$iv$iv = var145;
-                                 int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+                                 int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                                  destination$iv$ivx.add(it$iv$iv);
                               }
                            }
@@ -427,14 +427,14 @@ public final class VehicleWeaponHudSnapshot {
                         String var10002 = base.getName();
                         if (var10002 != null) {
                            String var109 = var10002;
-                           int $i$a$-takeIf-VehicleWeaponHudSnapshot$Companion$capture$rows$1$1 = 0;
+                           int $i$a$_takeIf_VehicleWeaponHudSnapshot$Companion$capture$rows$1$1 = 0;
                            boolean var67 = !StringsKt.isBlank(var109);
                            var147 = index;
                            var10001 = name;
                            String var149 = var67 ? var109 : null;
                            if ((var67 ? var109 : null) != null) {
                               String var114 = var149;
-                              int $i$a$-let-VehicleWeaponHudSnapshot$Companion$capture$rows$1$2 = 0;
+                              int $i$a$_let_VehicleWeaponHudSnapshot$Companion$capture$rows$1$2 = 0;
                               Object[] var117 = new Object[]{""};
                               MutableComponent var126 = Component.translatable(var114, var117);
                               var147 = index;
@@ -467,7 +467,7 @@ public final class VehicleWeaponHudSnapshot {
                         Component var127 = var151;
                         String var65 = var10001;
                         int var66 = var147;
-                        int $i$a$-let-VehicleWeaponHudSnapshot$Companion$capture$rows$1$3 = 0;
+                        int $i$a$_let_VehicleWeaponHudSnapshot$Companion$capture$rows$1$3 = 0;
                         Integer var69 = gun.useBackpackAmmo() ? var106 : HighRateAmmoHud.INSTANCE.vehicle(vehicle, player, gun, var106, bank, reloadTicks > 0);
                         var147 = var66;
                         var10001 = var65;
@@ -486,7 +486,7 @@ public final class VehicleWeaponHudSnapshot {
                         Component var128 = var151;
                         String var124 = var10001;
                         int var125 = var147;
-                        int $i$a$-let-VehicleWeaponHudSnapshot$Companion$capture$rows$1$4 = 0;
+                        int $i$a$_let_VehicleWeaponHudSnapshot$Companion$capture$rows$1$4 = 0;
                         Integer var70 = gun.useBackpackAmmo() ? HighRateAmmoHud.INSTANCE.vehicle(vehicle, player, gun, var107, bank, reloadTicks > 0) : var107;
                         var147 = var125;
                         var10001 = var124;
@@ -542,7 +542,7 @@ public final class VehicleWeaponHudSnapshot {
 
                if (var148 != null) {
                   Object it$iv$iv = var148;
-                  int $i$a$-let-CollectionsKt___CollectionsKt$mapIndexedNotNullTo$1$1$iv$iv = 0;
+                  int $i$a$_let_CollectionsKt___CollectionsKt$mapIndexedNotNullTo$1$1$iv$iv = 0;
                   destination$iv$iv.add(it$iv$iv);
                }
             }

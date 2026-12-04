@@ -58,7 +58,7 @@ public final class AircraftPylonRacks {
       } else {
          int copies = authoredCopies != null ? authoredCopies : (Intrinsics.areEqual(currentStore, chosenStore) ? RangesKt.coerceAtLeast(currentCopies, 1) : 1);
          if (requestedCopies != null && requestedCopies != copies) {
-            int $i$a$-require-AircraftPylonRacks$fixedSelectionCopies$1 = 0;
+            int $i$a$_require_AircraftPylonRacks$fixedSelectionCopies$1 = 0;
             String var9 = "Rack quantity cannot be edited.";
             throw new IllegalArgumentException(var9.toString());
          } else {
@@ -90,7 +90,7 @@ public final class AircraftPylonRacks {
       if (internal && authoredCopies == null) {
          int copies = requestedCopies != null ? requestedCopies : (Intrinsics.areEqual(currentStore, chosenStore) ? currentCopies : 1);
          if (1 <= copies ? copies >= 513 : true) {
-            int $i$a$-require-AircraftPylonRacks$selectionCopies$1 = 0;
+            int $i$a$_require_AircraftPylonRacks$selectionCopies$1 = 0;
             String var9 = "Invalid internal bay quantity.";
             throw new IllegalArgumentException(var9.toString());
          } else {
@@ -338,7 +338,7 @@ public final class AircraftPylonRacks {
          if (var4.hasNext()) {
             Object element$iv = var4.next();
             Entry it = (Entry)element$iv;
-            int $i$a$-firstOrNull-AircraftPylonRacks$registeredId$1 = 0;
+            int $i$a$_firstOrNull_AircraftPylonRacks$registeredId$1 = 0;
             if (it.getValue() != store) {
                continue;
             }
@@ -412,7 +412,7 @@ public final class AircraftPylonRacks {
       Intrinsics.checkNotNullParameter(mount, "mount");
       Intrinsics.checkNotNullParameter(store, "store");
       List var4 = AircraftArmamentRegistry.INSTANCE.storePositions(mount, store);
-      int $i$a$-takeIf-AircraftPylonRacks$only$1 = 0;
+      int $i$a$_takeIf_AircraftPylonRacks$only$1 = 0;
       List var3 = var4.size() < AircraftArmamentRegistry.INSTANCE.mountPositions(mount).size() ? var4 : null;
       return var3 != null ? (Integer)CollectionsKt.single(var3) : null;
    }
@@ -439,7 +439,7 @@ public final class AircraftPylonRacks {
                   label102: {
                      for (Object element$iv : $this$any$iv) {
                         List it = (List)element$iv;
-                        int $i$a$-any-AircraftPylonRacks$placement$hasInternalStations$1 = 0;
+                        int $i$a$_any_AircraftPylonRacks$placement$hasInternalStations$1 = 0;
                         if (!it.isEmpty()) {
                            var20 = true;
                            break label102;
@@ -491,7 +491,7 @@ public final class AircraftPylonRacks {
       Intrinsics.checkNotNullParameter(mount, "mount");
       Intrinsics.checkNotNullParameter(store, "store");
       AircraftStoreAttachment.Placement it = this.placement(mount, store, copies, fired, storeId);
-      int $i$a$-let-AircraftPylonRacks$launchOffset$1 = 0;
+      int $i$a$_let_AircraftPylonRacks$launchOffset$1 = 0;
       Vec3 var10000 = it.getLaunch().subtract(it.getPoint());
       Intrinsics.checkNotNullExpressionValue(var10000, "let(...)");
       return var10000;

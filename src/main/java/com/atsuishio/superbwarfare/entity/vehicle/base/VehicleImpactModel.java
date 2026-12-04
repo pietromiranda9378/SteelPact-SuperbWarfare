@@ -119,7 +119,7 @@ public final class VehicleImpactModel {
          Collection hull = body.getZones();
          Object var10000;
          if (hull.isEmpty()) {
-            int $i$a$-ifEmpty-VehicleImpactModel$zoneDamage$zones$1 = 0;
+            int $i$a$_ifEmpty_VehicleImpactModel$zoneDamage$zones$1 = 0;
             var10000 = SetsKt.setOf(VehicleImpactModel.Zone.BODY);
          } else {
             var10000 = hull;

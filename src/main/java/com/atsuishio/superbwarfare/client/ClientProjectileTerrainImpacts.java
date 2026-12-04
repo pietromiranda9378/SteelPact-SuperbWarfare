@@ -156,8 +156,8 @@ public final class ClientProjectileTerrainImpacts {
 
       boolean var10000;
       while (true) {
-         int $i$a$-visitColumns-LoadedProjectileFlight$crossesGap$1$iv = 0;
-         int $i$a$-crossesGap-ClientProjectileTerrainImpacts$crossesGap$1 = 0;
+         int $i$a$_visitColumns_LoadedProjectileFlight$crossesGap$1$iv = 0;
+         int $i$a$_crossesGap_ClientProjectileTerrainImpacts$crossesGap$1 = 0;
          if (INSTANCE.column(level, x$iv$iv, z$iv$iv) == null) {
             var10000 = true;
             break;
@@ -250,8 +250,8 @@ public final class ClientProjectileTerrainImpacts {
                            int z$iv$iv = z0$iv$iv;
                            if (z0$iv$iv <= z1$iv$iv) {
                               while (true) {
-                                 int $i$a$-visit$superbwarfare-ProjectileClearTerrain$coverage$1$iv = 0;
-                                 int $i$a$-coverage$superbwarfare-ClientProjectileTerrainImpacts$read$local$1 = 0;
+                                 int $i$a$_visit$superbwarfare_ProjectileClearTerrain$coverage$1$iv = 0;
+                                 int $i$a$_coverage$superbwarfare_ClientProjectileTerrainImpacts$read$local$1 = 0;
                                  LevelChunk chunk$iv = INSTANCE.column(level, x$iv$iv, z$iv$iv);
                                  ProjectileClearTerrain.Coverage var44;
                                  if (chunk$iv == null) {
@@ -259,22 +259,22 @@ public final class ClientProjectileTerrainImpacts {
                                  } else {
                                     int bottom$iv = Math.max(y0$iv$iv, ((Level)level).getMinSection());
                                     int top$iv = Math.min(y1$iv$iv, ((Level)level).getMaxSection() - 1);
-                                    $i$a$-coverage$superbwarfare-ClientProjectileTerrainImpacts$read$local$1 = bottom$iv;
+                                    $i$a$_coverage$superbwarfare_ClientProjectileTerrainImpacts$read$local$1 = bottom$iv;
                                     if (bottom$iv <= top$iv) {
                                        while (true) {
                                           if (!chunk$iv.getSection(
-                                                $i$a$-coverage$superbwarfare-ClientProjectileTerrainImpacts$read$local$1 - ((Level)level).getMinSection()
+                                                $i$a$_coverage$superbwarfare_ClientProjectileTerrainImpacts$read$local$1 - ((Level)level).getMinSection()
                                              )
                                              .hasOnlyAir()) {
                                              var43 = ProjectileClearTerrain.Coverage.UNKNOWN;
                                              break label121;
                                           }
 
-                                          if ($i$a$-coverage$superbwarfare-ClientProjectileTerrainImpacts$read$local$1 == top$iv) {
+                                          if ($i$a$_coverage$superbwarfare_ClientProjectileTerrainImpacts$read$local$1 == top$iv) {
                                              break;
                                           }
 
-                                          $i$a$-coverage$superbwarfare-ClientProjectileTerrainImpacts$read$local$1++;
+                                          $i$a$_coverage$superbwarfare_ClientProjectileTerrainImpacts$read$local$1++;
                                        }
                                     }
 
@@ -319,7 +319,7 @@ public final class ClientProjectileTerrainImpacts {
 
                if (var43 == ProjectileClearTerrain.Coverage.UNKNOWN) {
                   BlockHitResult var34 = level.clip(context);
-                  int $i$a$-takeUnless-ClientProjectileTerrainImpacts$read$local$2 = 0;
+                  int $i$a$_takeUnless_ClientProjectileTerrainImpacts$read$local$2 = 0;
                   var45 = var34.getType() != Type.MISS ? var34 : null;
                   break label130;
                }
@@ -337,7 +337,7 @@ public final class ClientProjectileTerrainImpacts {
             if (var45 == null) {
                ClientProjectileTerrainImpacts.Contact var47;
                if (local != null) {
-                  int $i$a$-let-ClientProjectileTerrainImpacts$read$voxel$1 = 0;
+                  int $i$a$_let_ClientProjectileTerrainImpacts$read$voxel$1 = 0;
                   var47 = new ClientProjectileTerrainImpacts.Contact(local, null, context);
                } else {
                   var47 = null;
@@ -390,7 +390,7 @@ public final class ClientProjectileTerrainImpacts {
             BlockState var10000 = contact.getState();
             if (var10000 == null) {
                ClientProjectileTerrainImpacts $this$emit_u24lambda_u245 = this;
-               int $i$a$-run-ClientProjectileTerrainImpacts$emit$state$1 = 0;
+               int $i$a$_run_ClientProjectileTerrainImpacts$emit$state$1 = 0;
                Mod.LOGGER.error("[SBW PROJECTILE] Missing Voxy impact material at {}; skipping visual terrain impact", hit.getBlockPos());
             } else {
                BlockState state = var10000;
@@ -409,7 +409,7 @@ public final class ClientProjectileTerrainImpacts {
                if (var10006 == null) {
                   if (projectile != null) {
                      Vec3 var18 = var10004;
-                     int $i$a$-let-ClientProjectileTerrainImpacts$emit$impact$1 = 0;
+                     int $i$a$_let_ClientProjectileTerrainImpacts$emit$impact$1 = 0;
                      ResolvedProjectileProfile var20 = ProjectileProfiles.resolve(projectile);
                      var32 = level;
                      var34 = id;
@@ -433,7 +433,7 @@ public final class ClientProjectileTerrainImpacts {
                      BlockHitResult var16 = var10002;
                      UUID var15 = var34;
                      ClientLevel var14 = var32;
-                     int $i$a$-let-ClientProjectileTerrainImpacts$emit$impact$2 = 0;
+                     int $i$a$_let_ClientProjectileTerrainImpacts$emit$impact$2 = 0;
                      ProjectileTerrainPayload var21 = ProjectileTerrainPayload.Companion.from(projectile);
                      var32 = var14;
                      var34 = var15;
@@ -561,7 +561,7 @@ public final class ClientProjectileTerrainImpacts {
          Integer var10000 = tracking.get(id);
          if (var10000 != null) {
             int p0 = var10000.intValue();
-            int $i$a$-let-ClientProjectileTerrainImpacts$extendedFlight$entity$1 = 0;
+            int $i$a$_let_ClientProjectileTerrainImpacts$extendedFlight$entity$1 = 0;
             Entity var7 = level.getEntity(p0);
             if (var7 != null) {
                Entity entity = var7;
@@ -727,7 +727,7 @@ public final class ClientProjectileTerrainImpacts {
       if (event.phase == Phase.END) {
          if (world != null) {
             ClientLevel it = world;
-            int $i$a$-let-ClientProjectileTerrainImpacts$tick$1 = 0;
+            int $i$a$_let_ClientProjectileTerrainImpacts$tick$1 = 0;
             contacts.tick(it.getGameTime());
             distanceIndex = (distanceIndex + 1) % recentDistances.length;
             double prior = recentDistances[distanceIndex];

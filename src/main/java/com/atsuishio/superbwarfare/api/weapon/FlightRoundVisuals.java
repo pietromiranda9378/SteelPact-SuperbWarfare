@@ -162,7 +162,7 @@ public final class FlightRoundVisuals {
          FlightRoundSpawn spawn = (FlightRoundSpawn)new ByteBufDecoder(buffer, PacketLimitProfiles.FIRED_VISUAL, 0, 4, null)
             .decodeSerializableValue((DeserializationStrategy)FlightRoundSpawn.Companion.serializer());
          if (!Intrinsics.areEqual(spawn.getLaunch().getProjectileId(), round.getUUID())) {
-            int $i$a$-require-FlightRoundVisuals$readSpawn$1 = 0;
+            int $i$a$_require_FlightRoundVisuals$readSpawn$1 = 0;
             String var5 = "Stamped projectile spawn identity mismatch";
             throw new IllegalArgumentException(var5.toString());
          } else {
@@ -334,7 +334,7 @@ public final class FlightRoundVisuals {
                      long var19 = var10003;
                      UUID var16 = var10001;
                      UUID var15 = var54;
-                     int $i$a$-also-FlightRoundVisuals$prepare$launch$1 = 0;
+                     int $i$a$_also_FlightRoundVisuals$prepare$launch$1 = 0;
                      ProjectileTerrainPayload.Companion.from(round).stampReplay$superbwarfare(var12);
                      Unit var28 = Unit.INSTANCE;
                      Tag var10010 = (Tag)var12;
@@ -384,14 +384,14 @@ public final class FlightRoundVisuals {
             int $i$f$forEach = 0;
 
             for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-               int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+               int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                UUID id = (UUID)element$iv$iv$iv;
-               int $i$a$-mapNotNull-FlightRoundVisuals$capture$1 = 0;
+               int $i$a$_mapNotNull_FlightRoundVisuals$capture$1 = 0;
                Entity var22 = level.getEntity(id);
                FlightRoundLaunch var24;
                if (var22 != null) {
                   Entity it = var22;
-                  int $i$a$-let-FlightRoundVisuals$capture$1$1 = 0;
+                  int $i$a$_let_FlightRoundVisuals$capture$1$1 = 0;
                   FlightRoundVisuals.Active var23 = active.get(it);
                   var24 = var23 != null ? var23.getLaunch() : null;
                } else {
@@ -400,7 +400,7 @@ public final class FlightRoundVisuals {
 
                if (var24 != null) {
                   Object it$iv$iv = var24;
-                  int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+                  int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                   destination$iv$iv.add(it$iv$iv);
                }
             }

@@ -127,7 +127,7 @@ public final class SoundBarrierCompat {
 
                         Object item$iv = var23.next();
                         SonicParticleBurst it = (SonicParticleBurst)item$iv;
-                        int $i$a$-indexOfFirst-SoundBarrierCompat$collect$same$1 = 0;
+                        int $i$a$_indexOfFirst_SoundBarrierCompat$collect$same$1 = 0;
                         if (Intrinsics.areEqual(SonicParticleBurst.copy$default(it, null, 0.0, 0.0, 0.0, count, 0.0, 0.0, 0.0, 0.0, 495, null), burst)
                            && it.getCount() > 0) {
                            var39 = index$iv;
@@ -160,7 +160,7 @@ public final class SoundBarrierCompat {
 
                         for (Object var34 : var29) {
                            SonicParticleBurst var35 = (SonicParticleBurst)var34;
-                           int $i$a$-sumOfInt-SoundBarrierCompat$collect$1 = 0;
+                           int $i$a$_sumOfInt_SoundBarrierCompat$collect$1 = 0;
                            int var28 = Math.max(1, var35.getCount());
                            var30 += var28;
                         }
@@ -175,7 +175,7 @@ public final class SoundBarrierCompat {
                   }
 
                   if (!var40) {
-                     int $i$a$-check-SoundBarrierCompat$collect$2 = 0;
+                     int $i$a$_check_SoundBarrierCompat$collect$2 = 0;
                      String var32 = "Unsupported SoundBarrier particle layout";
                      throw new IllegalStateException(var32.toString());
                   }
@@ -219,7 +219,7 @@ public final class SoundBarrierCompat {
                   Object[] var7 = new Object[]{new PlayerTickEvent(Phase.END, (Player)FakePlayerFactory.getMinecraft(level))};
                   var23.invoke(null, var7);
                   if (active.getBursts().isEmpty()) {
-                     int $i$a$-check-SoundBarrierCompat$particles$1 = 0;
+                     int $i$a$_check_SoundBarrierCompat$particles$1 = 0;
                      String var19 = "SoundBarrier did not supply its sonic effect";
                      throw new IllegalStateException(var19.toString());
                   }

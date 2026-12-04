@@ -34,7 +34,7 @@ public final class TurretWreckVisualProviders {
       Intrinsics.checkNotNullParameter(factory, "factory");
       TurretWreckVisualProviders var2 = INSTANCE;
       synchronized (var2) {
-         int $i$a$-synchronized-TurretWreckVisualProviders$register$1 = 0;
+         int $i$a$_synchronized_TurretWreckVisualProviders$register$1 = 0;
          factories.register(id, factory);
          int var4 = generation++;
       }
@@ -46,7 +46,7 @@ public final class TurretWreckVisualProviders {
       Intrinsics.checkNotNullParameter(id, "id");
       TurretWreckVisualProviders var1 = INSTANCE;
       synchronized (var1) {
-         int $i$a$-synchronized-TurretWreckVisualProviders$unregister$1 = 0;
+         int $i$a$_synchronized_TurretWreckVisualProviders$unregister$1 = 0;
          boolean var10000;
          if (!factories.unregister(id)) {
             var10000 = false;
@@ -78,7 +78,7 @@ public final class TurretWreckVisualProviders {
    private static final void onRegisterReloadListeners$lambda$3(ResourceManager it) {
       TurretWreckVisualProviders var1 = INSTANCE;
       synchronized (var1) {
-         int $i$a$-synchronized-TurretWreckVisualProviders$onRegisterReloadListeners$1$1 = 0;
+         int $i$a$_synchronized_TurretWreckVisualProviders$onRegisterReloadListeners$1$1 = 0;
          int var3 = generation++;
          Unit var5 = Unit.INSTANCE;
       }

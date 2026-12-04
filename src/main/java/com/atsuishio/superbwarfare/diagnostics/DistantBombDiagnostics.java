@@ -246,13 +246,13 @@ public final class DistantBombDiagnostics {
          JsonArray var10000 = this.cases;
          JsonObject var3 = new JsonObject();
          JsonArray var6 = var10000;
-         int $i$a$-also-DistantBombDiagnostics$Run$checkCase$1 = 0;
+         int $i$a$_also_DistantBombDiagnostics$Run$checkCase$1 = 0;
          var3.addProperty("case", name);
          var3.addProperty("pass", pass);
          var3.addProperty("tick", this.age);
          var6.add((JsonElement)var3);
          if (!pass) {
-            int $i$a$-check-DistantBombDiagnostics$Run$checkCase$2 = 0;
+            int $i$a$_check_DistantBombDiagnostics$Run$checkCase$2 = 0;
             throw new IllegalStateException(name.toString());
          }
       }
@@ -298,7 +298,7 @@ public final class DistantBombDiagnostics {
 
                for (Object element$iv : $this$single$iv) {
                   AerialBombEntity it = (AerialBombEntity)element$iv;
-                  int $i$a$-single-DistantBombDiagnostics$Run$prepare$1 = 0;
+                  int $i$a$_single_DistantBombDiagnostics$Run$prepare$1 = 0;
                   if (it.getPersistentData().hasUUID("BvpBombAircraft")
                      && Intrinsics.areEqual(it.getPersistentData().getUUID("BvpBombAircraft"), plane.getUUID())) {
                      if (found$iv) {
@@ -342,7 +342,7 @@ public final class DistantBombDiagnostics {
                this.checkCase("impact more than 512 blocks away", var10002.subtract(this.origin).horizontalDistance() > 512.0);
                return true;
             } else if (this.age >= 580) {
-               int $i$a$-check-DistantBombDiagnostics$Run$tick$1 = 0;
+               int $i$a$_check_DistantBombDiagnostics$Run$tick$1 = 0;
                String var4 = "Bomb stalled or missed its real impact before authored lifetime";
                throw new IllegalStateException(var4.toString());
             } else {
@@ -355,7 +355,7 @@ public final class DistantBombDiagnostics {
          if (this.bomb != null) {
             AerialBombEntity it = this.bomb;
             Entity p0 = (Entity)it;
-            int $i$a$-takeUnless-DistantBombDiagnostics$Run$finish$1 = 0;
+            int $i$a$_takeUnless_DistantBombDiagnostics$Run$finish$1 = 0;
             AerialBombEntity var10000 = !p0.isRemoved() ? it : null;
             if (var10000 != null) {
                var10000.discard();
@@ -365,7 +365,7 @@ public final class DistantBombDiagnostics {
          if (this.carrier != null) {
             VehicleEntity var9 = this.carrier;
             Entity p0 = var9;
-            int $i$a$-takeUnless-DistantBombDiagnostics$Run$finish$2 = 0;
+            int $i$a$_takeUnless_DistantBombDiagnostics$Run$finish$2 = 0;
             VehicleEntity var14 = !p0.isRemoved() ? var9 : null;
             if (var14 != null) {
                var14.discard();
@@ -374,17 +374,17 @@ public final class DistantBombDiagnostics {
 
          this.player.teleportTo(this.level, this.previous.x, this.previous.y, this.previous.z, this.yaw, this.pitch);
          JsonObject var3 = new JsonObject();
-         int $i$a$-also-DistantBombDiagnostics$Run$finish$out$1 = 0;
+         int $i$a$_also_DistantBombDiagnostics$Run$finish$out$1 = 0;
          var3.addProperty("status", error == null ? "PASS" : "FAIL");
          var3.add("cases", (JsonElement)this.cases);
          if (error != null) {
-            int $i$a$-let-DistantBombDiagnostics$Run$finish$out$1$1 = 0;
+            int $i$a$_let_DistantBombDiagnostics$Run$finish$out$1$1 = 0;
             var3.addProperty("error", error.toString());
          }
 
          if (this.impact != null) {
             Vec3 point = this.impact;
-            int $i$a$-let-DistantBombDiagnostics$Run$finish$out$1$2 = 0;
+            int $i$a$_let_DistantBombDiagnostics$Run$finish$out$1$2 = 0;
             var3.addProperty("impact", point.toString());
          }
 

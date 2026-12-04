@@ -210,7 +210,7 @@ public final class VehicleWeaponShotDiagnostics {
          if (StringsKt.isBlank(var5)) {
             String var11 = var10004;
             VehicleWeaponShotDiagnostics var7 = var10000;
-            int $i$a$-ifBlank-VehicleWeaponShotDiagnostics$recordBoundary$1 = 0;
+            int $i$a$_ifBlank_VehicleWeaponShotDiagnostics$recordBoundary$1 = 0;
             String var12 = "UNSPECIFIED";
             var10000 = var7;
             var10001 = vehicle;
@@ -238,7 +238,7 @@ public final class VehicleWeaponShotDiagnostics {
 
          Double heatPerShoot;
          try {
-            int $i$a$-runCatching-VehicleWeaponShotDiagnostics$recordCanShootFailure$projectileAmount$1 = 0;
+            int $i$a$_runCatching_VehicleWeaponShotDiagnostics$recordCanShootFailure$projectileAmount$1 = 0;
             heatPerShoot = (Double)Result.constructor-impl(data.get(GunProp.PROJECTILE_AMOUNT).intValue());
          } catch (Throwable var22) {
             heatPerShoot = (Double)Result.constructor-impl(ResultKt.createFailure(var22));
@@ -255,7 +255,7 @@ public final class VehicleWeaponShotDiagnostics {
 
          Double heat;
          try {
-            int $i$a$-runCatching-VehicleWeaponShotDiagnostics$recordCanShootFailure$overHeat$1 = 0;
+            int $i$a$_runCatching_VehicleWeaponShotDiagnostics$recordCanShootFailure$overHeat$1 = 0;
             heat = (Double)Result.constructor-impl(data.overHeat.get());
          } catch (Throwable var21) {
             heat = (Double)Result.constructor-impl(ResultKt.createFailure(var21));
@@ -272,7 +272,7 @@ public final class VehicleWeaponShotDiagnostics {
 
          Integer ammoCost;
          try {
-            int $i$a$-runCatching-VehicleWeaponShotDiagnostics$recordCanShootFailure$heatPerShoot$1 = 0;
+            int $i$a$_runCatching_VehicleWeaponShotDiagnostics$recordCanShootFailure$heatPerShoot$1 = 0;
             ammoCost = (Integer)Result.constructor-impl(data.get(GunProp.HEAT_PER_SHOOT).doubleValue());
          } catch (Throwable var20) {
             ammoCost = (Integer)Result.constructor-impl(ResultKt.createFailure(var20));
@@ -283,7 +283,7 @@ public final class VehicleWeaponShotDiagnostics {
 
          Integer ammo;
          try {
-            int $i$a$-runCatching-VehicleWeaponShotDiagnostics$recordCanShootFailure$heat$1 = 0;
+            int $i$a$_runCatching_VehicleWeaponShotDiagnostics$recordCanShootFailure$heat$1 = 0;
             ammo = (Integer)Result.constructor-impl(data.heat.get());
          } catch (Throwable var19) {
             ammo = (Integer)Result.constructor-impl(ResultKt.createFailure(var19));
@@ -301,7 +301,7 @@ public final class VehicleWeaponShotDiagnostics {
          ammoCost = INSTANCE;
 
          try {
-            int $i$a$-runCatching-VehicleWeaponShotDiagnostics$recordCanShootFailure$1 = 0;
+            int $i$a$_runCatching_VehicleWeaponShotDiagnostics$recordCanShootFailure$1 = 0;
             ammo = (Integer)Result.constructor-impl(data.reloading());
          } catch (Throwable var18) {
             ammo = (Integer)Result.constructor-impl(ResultKt.createFailure(var18));
@@ -309,19 +309,19 @@ public final class VehicleWeaponShotDiagnostics {
 
          if (Result.exceptionOrNull-impl(ammo) == null) {
             boolean it = (Boolean)ammo;
-            int $i$a$-fold-VehicleWeaponShotDiagnostics$recordCanShootFailure$2 = 0;
+            int $i$a$_fold_VehicleWeaponShotDiagnostics$recordCanShootFailure$2 = 0;
             if (it) {
                failures.add("RELOAD");
             }
          } else {
-            int $i$a$-fold-VehicleWeaponShotDiagnostics$recordCanShootFailure$3 = 0;
+            int $i$a$_fold_VehicleWeaponShotDiagnostics$recordCanShootFailure$3 = 0;
             failures.add("RELOAD_UNREADABLE");
          }
 
          ammoCost = INSTANCE;
 
          try {
-            int $i$a$-runCatching-VehicleWeaponShotDiagnostics$recordCanShootFailure$4 = 0;
+            int $i$a$_runCatching_VehicleWeaponShotDiagnostics$recordCanShootFailure$4 = 0;
             ammo = (Integer)Result.constructor-impl(data.charging());
          } catch (Throwable var17) {
             ammo = (Integer)Result.constructor-impl(ResultKt.createFailure(var17));
@@ -329,19 +329,19 @@ public final class VehicleWeaponShotDiagnostics {
 
          if (Result.exceptionOrNull-impl(ammo) == null) {
             boolean it = (Boolean)ammo;
-            int $i$a$-fold-VehicleWeaponShotDiagnostics$recordCanShootFailure$5 = 0;
+            int $i$a$_fold_VehicleWeaponShotDiagnostics$recordCanShootFailure$5 = 0;
             if (it) {
                failures.add("CHARGE");
             }
          } else {
-            int $i$a$-fold-VehicleWeaponShotDiagnostics$recordCanShootFailure$6 = 0;
+            int $i$a$_fold_VehicleWeaponShotDiagnostics$recordCanShootFailure$6 = 0;
             failures.add("CHARGE_UNREADABLE");
          }
 
          ammoCost = INSTANCE;
 
          try {
-            int $i$a$-runCatching-VehicleWeaponShotDiagnostics$recordCanShootFailure$7 = 0;
+            int $i$a$_runCatching_VehicleWeaponShotDiagnostics$recordCanShootFailure$7 = 0;
             ammo = (Integer)Result.constructor-impl(data.bolt.needed.get());
          } catch (Throwable var16) {
             ammo = (Integer)Result.constructor-impl(ResultKt.createFailure(var16));
@@ -349,12 +349,12 @@ public final class VehicleWeaponShotDiagnostics {
 
          if (Result.exceptionOrNull-impl(ammo) == null) {
             boolean it = (Boolean)ammo;
-            int $i$a$-fold-VehicleWeaponShotDiagnostics$recordCanShootFailure$8 = 0;
+            int $i$a$_fold_VehicleWeaponShotDiagnostics$recordCanShootFailure$8 = 0;
             if (it) {
                failures.add("BOLT");
             }
          } else {
-            int $i$a$-fold-VehicleWeaponShotDiagnostics$recordCanShootFailure$9 = 0;
+            int $i$a$_fold_VehicleWeaponShotDiagnostics$recordCanShootFailure$9 = 0;
             failures.add("BOLT_UNREADABLE");
          }
 
@@ -362,7 +362,7 @@ public final class VehicleWeaponShotDiagnostics {
 
          Object var53;
          try {
-            int $i$a$-runCatching-VehicleWeaponShotDiagnostics$recordCanShootFailure$ammoCost$1 = 0;
+            int $i$a$_runCatching_VehicleWeaponShotDiagnostics$recordCanShootFailure$ammoCost$1 = 0;
             var53 = Result.constructor-impl(data.get(GunProp.AMMO_COST_PER_SHOOT).intValue());
          } catch (Throwable var15) {
             var53 = Result.constructor-impl(ResultKt.createFailure(var15));
@@ -373,7 +373,7 @@ public final class VehicleWeaponShotDiagnostics {
 
          Object var55;
          try {
-            int $i$a$-runCatching-VehicleWeaponShotDiagnostics$recordCanShootFailure$ammo$1 = 0;
+            int $i$a$_runCatching_VehicleWeaponShotDiagnostics$recordCanShootFailure$ammo$1 = 0;
             var55 = Result.constructor-impl(vehicle.getAmmo(data));
          } catch (Throwable var14) {
             var55 = Result.constructor-impl(ResultKt.createFailure(var14));
@@ -470,7 +470,7 @@ public final class VehicleWeaponShotDiagnostics {
                UUID var20 = var10002;
                String var19 = var10001;
                UUID var18 = var10000;
-               int $i$a$-takeIf-VehicleWeaponShotDiagnostics$emit$key$1 = 0;
+               int $i$a$_takeIf_VehicleWeaponShotDiagnostics$emit$key$1 = 0;
                boolean var22 = !StringsKt.isBlank(weaponName);
                var10000 = var18;
                var10001 = var19;
@@ -495,11 +495,11 @@ public final class VehicleWeaponShotDiagnostics {
          var var10 = attempts;
          boolean var31;
          synchronized (var10) {
-            int $i$a$-synchronized-VehicleWeaponShotDiagnostics$emit$shouldEmit$1 = 0;
+            int $i$a$_synchronized_VehicleWeaponShotDiagnostics$emit$shouldEmit$1 = 0;
             VehicleWeaponShotDiagnostics.LastAttempt previous = (VehicleWeaponShotDiagnostics.LastAttempt)attempts.get((Object)key);
             long var30;
             if (previous != null) {
-               int $i$a$-let-VehicleWeaponShotDiagnostics$emit$shouldEmit$1$elapsed$1 = 0;
+               int $i$a$_let_VehicleWeaponShotDiagnostics$emit$shouldEmit$1$elapsed$1 = 0;
                var30 = tick - previous.getTick();
             } else {
                var30 = Long.MAX_VALUE;

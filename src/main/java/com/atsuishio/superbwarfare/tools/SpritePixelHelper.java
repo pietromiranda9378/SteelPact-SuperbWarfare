@@ -66,7 +66,7 @@ public final class SpritePixelHelper {
 
          List shorts = (List)item$iv;
          int x = var8;
-         int $i$a$-forEachIndexed-SpritePixelHelper$createDogTagImage$1 = 0;
+         int $i$a$_forEachIndexed_SpritePixelHelper$createDogTagImage$1 = 0;
          if (var8 < 16) {
             Iterable $this$forEachIndexed$ivx = shorts;
             int $i$f$forEachIndexedx = 0;
@@ -79,7 +79,7 @@ public final class SpritePixelHelper {
                }
 
                short s = ((Number)item$ivx).shortValue();
-               int $i$a$-forEachIndexed-SpritePixelHelper$createDogTagImage$1$1 = 0;
+               int $i$a$_forEachIndexed_SpritePixelHelper$createDogTagImage$1$1 = 0;
                if (var17 < 16) {
                   if (s == -1) {
                      dogTag.setPixelRGBA(x, var17, 0);

@@ -35,7 +35,7 @@ public final class ClientDebrisTerrain implements BlockGetter {
          ClientLevel var1 = var10000;
          ClientVoxySections var2 = ClientVoxySections.INSTANCE;
          Level p0 = (Level)var1;
-         int $i$a$-let-ClientDebrisTerrain$tick$1 = 0;
+         int $i$a$_let_ClientDebrisTerrain$tick$1 = 0;
          var2.tickIfUsed(p0);
       }
    }
@@ -66,7 +66,7 @@ public final class ClientDebrisTerrain implements BlockGetter {
          ClientLevel level = var10000;
          LevelChunk var3 = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
          if (var3 != null) {
-            int $i$a$-let-ClientDebrisTerrain$getBlockState$1 = 0;
+            int $i$a$_let_ClientDebrisTerrain$getBlockState$1 = 0;
             BlockState var10 = var3.getBlockState(pos);
             Intrinsics.checkNotNullExpressionValue(var10, "getBlockState(...)");
             return var10;
@@ -78,7 +78,7 @@ public final class ClientDebrisTerrain implements BlockGetter {
                if (var8 != null) {
                   BlockState var4 = var8.block(pos.getX(), pos.getY(), pos.getZ());
                   if (var4 != null) {
-                     int $i$a$-let-ClientDebrisTerrain$getBlockState$2 = 0;
+                     int $i$a$_let_ClientDebrisTerrain$getBlockState$2 = 0;
                      return var4;
                   }
                }

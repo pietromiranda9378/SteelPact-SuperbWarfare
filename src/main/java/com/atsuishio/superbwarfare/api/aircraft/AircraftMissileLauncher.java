@@ -157,7 +157,7 @@ public final class AircraftMissileLauncher {
          AircraftMissileLauncher.Api var10;
          label18: {
             AircraftMissileLauncher $this$clear_u24lambda_u248 = var2;
-            int $i$a$-runCatching-AircraftMissileLauncher$clear$1 = 0;
+            int $i$a$_runCatching_AircraftMissileLauncher$clear$1 = 0;
             var10 = $this$clear_u24lambda_u248.getApi();
             if (var10 != null) {
                Method var9 = var10.getClear();
@@ -186,7 +186,7 @@ public final class AircraftMissileLauncher {
          AircraftMissileLauncher.Api var11;
          label18: {
             AircraftMissileLauncher $this$clear_u24lambda_u249 = var3;
-            int $i$a$-runCatching-AircraftMissileLauncher$clear$2 = 0;
+            int $i$a$_runCatching_AircraftMissileLauncher$clear$2 = 0;
             var11 = $this$clear_u24lambda_u249.getApi();
             if (var11 != null) {
                Method var10 = var11.getClearChannel();
@@ -217,7 +217,7 @@ public final class AircraftMissileLauncher {
          AircraftMissileLauncher.Api var13;
          label32: {
             $this$state_u24lambda_u2410 = var3;
-            int $i$a$-runCatching-AircraftMissileLauncher$state$1 = 0;
+            int $i$a$_runCatching_AircraftMissileLauncher$state$1 = 0;
             var13 = $this$state_u24lambda_u2410.getApi();
             if (var13 != null) {
                Method var12 = var13.getState();
@@ -258,7 +258,7 @@ public final class AircraftMissileLauncher {
       AircraftMissileLauncher $this$update_u24lambda_u2412;
       try {
          $this$update_u24lambda_u2412 = var6;
-         int $i$a$-runCatching-AircraftMissileLauncher$update$1 = 0;
+         int $i$a$_runCatching_AircraftMissileLauncher$update$1 = 0;
          AircraftMissileLauncher.Guidance var10000 = $this$update_u24lambda_u2412.guidance(store);
          if (var10000 == null) {
             return -1;
@@ -278,7 +278,7 @@ public final class AircraftMissileLauncher {
             Vec3 nose = $this$update_u24lambda_u2412.forward(vehicle);
             AircraftHelmetSight.Line var35;
             if (line != null) {
-               int $i$a$-takeIf-AircraftMissileLauncher$update$1$cue$1 = 0;
+               int $i$a$_takeIf_AircraftMissileLauncher$update$1$cue$1 = 0;
                var35 = line.getCue() ? line : null;
             } else {
                var35 = null;
@@ -367,7 +367,7 @@ public final class AircraftMissileLauncher {
       Throwable var34 = Result.exceptionOrNull-impl($this$update_u24lambda_u2412);
       if (var34 != null) {
          Throwable var24 = var34;
-         int $i$a$-onFailure-AircraftMissileLauncher$update$2 = 0;
+         int $i$a$_onFailure_AircraftMissileLauncher$update$2 = 0;
          INSTANCE.logFailure("update", var24);
       }
 
@@ -410,7 +410,7 @@ public final class AircraftMissileLauncher {
                         return null;
                      }
 
-                     int $i$a$-takeIf-AircraftMissileLauncher$seeker$2 = 0;
+                     int $i$a$_takeIf_AircraftMissileLauncher$seeker$2 = 0;
                      return supports.invoke() ? seeker : null;
                   }
                }
@@ -516,7 +516,7 @@ public final class AircraftMissileLauncher {
       Double var5;
       if (var10000 != null) {
          MissileMotorTable.Seeker it = var10000;
-         int $i$a$-let-AircraftMissileLauncher$seekerDisplayCone$1 = 0;
+         int $i$a$_let_AircraftMissileLauncher$seekerDisplayCone$1 = 0;
          var5 = INSTANCE.effectiveSeekerHalfCone$superbwarfare(store, it, vehicle);
       } else {
          var5 = null;
@@ -577,7 +577,7 @@ public final class AircraftMissileLauncher {
       AircraftMissileLauncher $this$updateToward_u24lambda_u2418;
       try {
          $this$updateToward_u24lambda_u2418 = var6;
-         int $i$a$-runCatching-AircraftMissileLauncher$updateToward$1 = 0;
+         int $i$a$_runCatching_AircraftMissileLauncher$updateToward$1 = 0;
          AircraftMissileLauncher.Guidance var10000 = $this$updateToward_u24lambda_u2418.guidance(store);
          if (var10000 == null) {
             return -1;
@@ -624,7 +624,7 @@ public final class AircraftMissileLauncher {
       Throwable var21 = Result.exceptionOrNull-impl($this$updateToward_u24lambda_u2418);
       if (var21 != null) {
          Throwable var15 = var21;
-         int $i$a$-onFailure-AircraftMissileLauncher$updateToward$2 = 0;
+         int $i$a$_onFailure_AircraftMissileLauncher$updateToward$2 = 0;
          INSTANCE.logFailure("updateToward", var15);
       }
 
@@ -650,7 +650,7 @@ public final class AircraftMissileLauncher {
       AircraftMissileLauncher $this$updateTowardSeeker_u24lambda_u2420;
       try {
          $this$updateTowardSeeker_u24lambda_u2420 = var7;
-         int $i$a$-runCatching-AircraftMissileLauncher$updateTowardSeeker$1 = 0;
+         int $i$a$_runCatching_AircraftMissileLauncher$updateTowardSeeker$1 = 0;
          AircraftMissileLauncher.Guidance var10000 = $this$updateTowardSeeker_u24lambda_u2420.guidance(store);
          if (var10000 == null) {
             return -1;
@@ -689,7 +689,7 @@ public final class AircraftMissileLauncher {
       Throwable var25 = Result.exceptionOrNull-impl($this$updateTowardSeeker_u24lambda_u2420);
       if (var25 != null) {
          Throwable var21 = var25;
-         int $i$a$-onFailure-AircraftMissileLauncher$updateTowardSeeker$2 = 0;
+         int $i$a$_onFailure_AircraftMissileLauncher$updateTowardSeeker$2 = 0;
          INSTANCE.logFailure("updateTowardSeeker", var21);
       }
 
@@ -749,7 +749,7 @@ public final class AircraftMissileLauncher {
       try {
          label50: {
             $this$launchAt_u24lambda_u2426 = var7;
-            int $i$a$-runCatching-AircraftMissileLauncher$launchAt$1 = 0;
+            int $i$a$_runCatching_AircraftMissileLauncher$launchAt$1 = 0;
             AircraftMissileLauncher.Guidance var10000 = $this$launchAt_u24lambda_u2426.guidance(store);
             if (var10000 == null) {
                return false;
@@ -793,7 +793,7 @@ public final class AircraftMissileLauncher {
       Throwable var24 = Result.exceptionOrNull-impl($this$launchAt_u24lambda_u2426);
       if (var24 != null) {
          Throwable var18 = var24;
-         int $i$a$-onFailure-AircraftMissileLauncher$launchAt$2 = 0;
+         int $i$a$_onFailure_AircraftMissileLauncher$launchAt$2 = 0;
          INSTANCE.logFailure("launchAt", var18);
       }
 
@@ -803,7 +803,7 @@ public final class AircraftMissileLauncher {
 
    private final UUID lockedTarget(VehicleEntity vehicle, String channel) {
       CompoundTag var3 = this.state(vehicle, channel);
-      int $i$a$-takeIf-AircraftMissileLauncher$lockedTarget$1 = 0;
+      int $i$a$_takeIf_AircraftMissileLauncher$lockedTarget$1 = 0;
       CompoundTag var10000 = var3.hasUUID("TargetUUID") ? var3 : null;
       return var10000 != null ? var10000.getUUID("TargetUUID") : null;
    }
@@ -812,13 +812,13 @@ public final class AircraftMissileLauncher {
       MissileMotorTable.Entry var10000 = MissileMotorTable.INSTANCE.resolve(store);
       if (var10000 != null) {
          MissileMotorTable.Entry var2 = var10000;
-         int $i$a$-takeIf-AircraftMissileLauncher$launchMotor$1 = 0;
+         int $i$a$_takeIf_AircraftMissileLauncher$launchMotor$1 = 0;
          AircraftMissileLauncher var5 = INSTANCE;
 
          Object $this$launchMotor_u24lambda_u2430_u24lambda_u2429;
          try {
             label29: {
-               int $i$a$-runCatching-AircraftMissileLauncher$launchMotor$1$1 = 0;
+               int $i$a$_runCatching_AircraftMissileLauncher$launchMotor$1$1 = 0;
                AircraftMissileLauncher.Api var11 = var5.getApi();
                if (var11 != null) {
                   Method var12 = var11.getMotorModel();
@@ -862,7 +862,7 @@ public final class AircraftMissileLauncher {
             JsonElement var10000 = flight.get("EnforceTurnDegreesCap");
             if (var10000 != null) {
                JsonElement isAirToAir = var10000;
-               int $i$a$-takeIf-AircraftMissileLauncher$flightProfile$enforceTurnCap$1 = 0;
+               int $i$a$_takeIf_AircraftMissileLauncher$flightProfile$enforceTurnCap$1 = 0;
                JsonElement var29 = isAirToAir.isJsonPrimitive() && isAirToAir.getAsJsonPrimitive().isBoolean() ? isAirToAir : null;
                if (var29 != null) {
                   var30 = var29.getAsBoolean();
@@ -884,7 +884,7 @@ public final class AircraftMissileLauncher {
             JsonElement var31 = flight.get(key);
             if (var31 != null) {
                JsonElement it = var31;
-               int $i$a$-let-AircraftMissileLauncher$flightProfile$1 = 0;
+               int $i$a$_let_AircraftMissileLauncher$flightProfile$1 = 0;
                profile.putDouble(key, it.getAsDouble());
             }
          }
@@ -893,7 +893,7 @@ public final class AircraftMissileLauncher {
       String var32 = this.visualModel$superbwarfare(store);
       if (var32 != null) {
          String it = var32;
-         int $i$a$-let-AircraftMissileLauncher$flightProfile$2 = 0;
+         int $i$a$_let_AircraftMissileLauncher$flightProfile$2 = 0;
          profile.putString("VisualModel", it);
       }
 
@@ -901,7 +901,7 @@ public final class AircraftMissileLauncher {
          JsonObject var33 = flight.getAsJsonObject("PhysicalMotor");
          if (var33 != null) {
             JsonObject it = var33;
-            int $i$a$-let-AircraftMissileLauncher$flightProfile$3 = 0;
+            int $i$a$_let_AircraftMissileLauncher$flightProfile$3 = 0;
             profile.put("PhysicalMotor", (Tag)PhysicalRocketFlight.Companion.parseConfiguration(it).toTag());
          }
       }
@@ -910,7 +910,7 @@ public final class AircraftMissileLauncher {
          JsonElement var34 = flight.get("LifetimeTicks");
          if (var34 != null) {
             JsonElement it = var34;
-            int $i$a$-let-AircraftMissileLauncher$flightProfile$4 = 0;
+            int $i$a$_let_AircraftMissileLauncher$flightProfile$4 = 0;
             if (!it.isJsonPrimitive() || !it.getAsJsonPrimitive().isNumber()) {
                String var27 = "Failed requirement.";
                throw new IllegalArgumentException(var27.toString());
@@ -1027,7 +1027,7 @@ public final class AircraftMissileLauncher {
       AircraftMissileLauncher $this$launch_u24lambda_u2441;
       try {
          $this$launch_u24lambda_u2441 = var8;
-         int $i$a$-runCatching-AircraftMissileLauncher$launch$1 = 0;
+         int $i$a$_runCatching_AircraftMissileLauncher$launch$1 = 0;
          AircraftMissileLauncher.Guidance var10000 = $this$launch_u24lambda_u2441.guidance(store);
          if (var10000 == null) {
             return false;
@@ -1065,12 +1065,12 @@ public final class AircraftMissileLauncher {
                if (var17 != null) {
                   JsonElement method = var17.get("ConeDeg");
                   if (method != null) {
-                     int $i$a$-takeIf-AircraftMissileLauncher$launch$1$launcherRadarCone$1 = 0;
+                     int $i$a$_takeIf_AircraftMissileLauncher$launch$1$launcherRadarCone$1 = 0;
                      JsonElement direction = method.isJsonPrimitive() && method.getAsJsonPrimitive().isNumber() ? method : null;
                      if (direction != null) {
                         Double args = direction.getAsDouble();
                         double it = args.doubleValue();
-                        int $i$a$-takeIf-AircraftMissileLauncher$launch$1$launcherRadarCone$2 = 0;
+                        int $i$a$_takeIf_AircraftMissileLauncher$launch$1$launcherRadarCone$2 = 0;
                         Double var49 = !Double.isInfinite(it) && !Double.isNaN(it) && (10.0 <= it ? it <= 180.0 : false) ? args : null;
                         if (var49 != null) {
                            var56 = var49;
@@ -1103,7 +1103,7 @@ public final class AircraftMissileLauncher {
             method = var58;
             if (launchForward != null) {
                label140: {
-                  int $i$a$-takeIf-AircraftMissileLauncher$launch$1$direction$1 = 0;
+                  int $i$a$_takeIf_AircraftMissileLauncher$launch$1$direction$1 = 0;
                   double var52 = launchForward.x;
                   if (!Double.isInfinite(var52) && !Double.isNaN(var52)) {
                      var52 = launchForward.y;
@@ -1165,7 +1165,7 @@ public final class AircraftMissileLauncher {
       Throwable var64 = Result.exceptionOrNull-impl($this$launch_u24lambda_u2441);
       if (var64 != null) {
          Throwable var43 = var64;
-         int $i$a$-onFailure-AircraftMissileLauncher$launch$2 = 0;
+         int $i$a$_onFailure_AircraftMissileLauncher$launch$2 = 0;
          INSTANCE.logFailure("launch", var43);
       }
 
@@ -1200,7 +1200,7 @@ public final class AircraftMissileLauncher {
 
       Object $this$api_delegate_u24lambda_u247_u24lambda_u245;
       try {
-         int $i$a$-runCatching-AircraftMissileLauncher$api$2$1 = 0;
+         int $i$a$_runCatching_AircraftMissileLauncher$api$2$1 = 0;
          Class cls = Class.forName("dev.ballistics.AircraftMissileHooks");
          Class[] $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = new Class[]{
             Entity.class, Entity.class, String.class, Vec3.class, String.class, int.class, double.class, double.class
@@ -1216,7 +1216,7 @@ public final class AircraftMissileLauncher {
          Method var7 = var10000;
 
          try {
-            int $i$a$-runCatching-AircraftMissileLauncher$api$2$1$1 = 0;
+            int $i$a$_runCatching_AircraftMissileLauncher$api$2$1$1 = 0;
             Class[] var9 = new Class[]{
                Entity.class,
                Entity.class,
@@ -1255,7 +1255,7 @@ public final class AircraftMissileLauncher {
          Method var10 = var10002;
 
          try {
-            int $i$a$-runCatching-AircraftMissileLauncher$api$2$1$2 = 0;
+            int $i$a$_runCatching_AircraftMissileLauncher$api$2$1$2 = 0;
             $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])Result.constructor-impl(cls.getMethod("supportsPhysicalMotorV1"));
          } catch (Throwable var31) {
             $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])Result.constructor-impl(ResultKt.createFailure(var31));
@@ -1268,7 +1268,7 @@ public final class AircraftMissileLauncher {
          );
 
          try {
-            int $i$a$-runCatching-AircraftMissileLauncher$api$2$1$3 = 0;
+            int $i$a$_runCatching_AircraftMissileLauncher$api$2$1$3 = 0;
             $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])Result.constructor-impl(cls.getMethod("supportsMissileMotorV1"));
          } catch (Throwable var30) {
             $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])Result.constructor-impl(ResultKt.createFailure(var30));
@@ -1281,7 +1281,7 @@ public final class AircraftMissileLauncher {
          );
 
          try {
-            int $i$a$-runCatching-AircraftMissileLauncher$api$2$1$4 = 0;
+            int $i$a$_runCatching_AircraftMissileLauncher$api$2$1$4 = 0;
             Class[] var50 = new Class[]{
                Entity.class,
                Entity.class,
@@ -1307,7 +1307,7 @@ public final class AircraftMissileLauncher {
          );
 
          try {
-            int $i$a$-runCatching-AircraftMissileLauncher$api$2$1$5 = 0;
+            int $i$a$_runCatching_AircraftMissileLauncher$api$2$1$5 = 0;
             $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])Result.constructor-impl(cls.getMethod("supportsSeekerLockV1"));
          } catch (Throwable var28) {
             $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])Result.constructor-impl(ResultKt.createFailure(var28));
@@ -1328,7 +1328,7 @@ public final class AircraftMissileLauncher {
       Throwable var51 = Result.exceptionOrNull-impl($this$api_delegate_u24lambda_u247_u24lambda_u245);
       if (var51 != null) {
          $this$api_delegate_u24lambda_u247_u24lambda_u245 = var51;
-         int $i$a$-onFailure-AircraftMissileLauncher$api$2$2 = 0;
+         int $i$a$_onFailure_AircraftMissileLauncher$api$2$2 = 0;
          Mod.LOGGER
             .warn(
                "FFA aircraft missile hooks are unavailable; aircraft missiles cannot lock or launch",
@@ -1348,7 +1348,7 @@ public final class AircraftMissileLauncher {
       try {
          boolean var7;
          label23: {
-            int $i$a$-runCatching-AircraftMissileLauncher$seeker$1$1 = 0;
+            int $i$a$_runCatching_AircraftMissileLauncher$seeker$1$1 = 0;
             AircraftMissileLauncher.Api var10000 = var0.getApi();
             if (var10000 != null) {
                Method var6 = var10000.getSeekerLock();
@@ -1377,7 +1377,7 @@ public final class AircraftMissileLauncher {
       try {
          boolean var7;
          label23: {
-            int $i$a$-runCatching-AircraftMissileLauncher$physicalFlightAvailable$1$1 = 0;
+            int $i$a$_runCatching_AircraftMissileLauncher$physicalFlightAvailable$1$1 = 0;
             AircraftMissileLauncher.Api var10000 = var0.getApi();
             if (var10000 != null) {
                Method var6 = var10000.getPhysicalMotor();

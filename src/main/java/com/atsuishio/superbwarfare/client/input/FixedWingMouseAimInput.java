@@ -120,7 +120,7 @@ public final class FixedWingMouseAimInput {
    private final FixedWingPilotIntent checkedSuite(VehicleEntity candidate, String stage, FixedWingPilotIntent aim, double x, double y, double z) {
       HelicopterWtAim.Direction var10000;
       if (aim != null) {
-         int $i$a$-let-FixedWingMouseAimInput$checkedSuite$direction$1 = 0;
+         int $i$a$_let_FixedWingMouseAimInput$checkedSuite$direction$1 = 0;
          var10000 = HelicopterWtAim.clamp(aim.getDirectionX(), aim.getDirectionY(), aim.getDirectionZ());
       } else {
          var10000 = null;
@@ -225,7 +225,7 @@ public final class FixedWingMouseAimInput {
          FixedWingPilotIntentClientStream.View var10000 = FixedWingPilotIntentClient.activeView(player);
          if (var10000 == null) {
             FixedWingMouseAimInput $this$tick_u24lambda_u241 = this;
-            int $i$a$-run-FixedWingMouseAimInput$tick$view$1 = 0;
+            int $i$a$_run_FixedWingMouseAimInput$tick$view$1 = 0;
             $this$tick_u24lambda_u241.clear(player);
          } else {
             FixedWingPilotIntentClientStream.View view = var10000;
@@ -273,7 +273,7 @@ public final class FixedWingMouseAimInput {
             double var16 = var10003;
             double var14 = var10002;
             double var12 = var10001;
-            int $i$a$-takeIf-FixedWingMouseAimInput$tick$1 = 0;
+            int $i$a$_takeIf_FixedWingMouseAimInput$tick$1 = 0;
             FixedWingPilotIntentClient.offer(
                player, var12, var14, var16, maskx, var19, keepGuidancex ? var26 : null, keepGuidancex && view.getInversionRequested()
             );
@@ -350,7 +350,7 @@ public final class FixedWingMouseAimInput {
                                  );
                                  if (var42 == null) {
                                     FixedWingMouseAimInput $this$rendered_u24lambda_u243 = this;
-                                    int $i$a$-run-FixedWingMouseAimInput$rendered$source$1 = 0;
+                                    int $i$a$_run_FixedWingMouseAimInput$rendered$source$1 = 0;
                                     sampling.clearInversionRequest();
                                     FixedWingPilotIntentClient.clearScreenGuidance((Player)player);
                                  } else {
@@ -428,7 +428,7 @@ public final class FixedWingMouseAimInput {
                                           double var28 = var10002;
                                           double var26 = var10001;
                                           Player var25 = var45;
-                                          int $i$a$-takeIf-FixedWingMouseAimInput$rendered$1 = 0;
+                                          int $i$a$_takeIf_FixedWingMouseAimInput$rendered$1 = 0;
                                           FixedWingPilotIntentClient.offer(
                                              var25, var26, var28, var30, mask, var33, validGuidance ? screenRoll : null, inversionRequested
                                           );
@@ -443,7 +443,7 @@ public final class FixedWingMouseAimInput {
                                           long var29 = var48;
                                           long var27 = var47;
                                           FixedWingDynamicCamera var40 = var46;
-                                          $i$a$-takeIf-FixedWingMouseAimInput$rendered$1 = 0;
+                                          $i$a$_takeIf_FixedWingMouseAimInput$rendered$1 = 0;
                                           boolean var32 = view.getCenteringPending();
                                           var40.observe(candidate, var27, var29, var31, !var32 ? next : null, mask != 0);
                                           return;
@@ -451,7 +451,7 @@ public final class FixedWingMouseAimInput {
                                     }
 
                                     FixedWingMouseAimInput $this$rendered_u24lambda_u245 = this;
-                                    int $i$a$-run-FixedWingMouseAimInput$rendered$next$1 = 0;
+                                    int $i$a$_run_FixedWingMouseAimInput$rendered$next$1 = 0;
                                     FixedWingPilotIntentClient.clearScreenGuidance((Player)player);
                                  }
                               }

@@ -63,7 +63,7 @@ public final class VehicleDeathEffects {
 
                   for (Object item$iv : destination$iv) {
                      ServerPlayerConnection var12 = (ServerPlayerConnection)item$iv;
-                     int $i$a$-mapTo-VehicleDeathEffects$capture$native$1 = 0;
+                     int $i$a$_mapTo_VehicleDeathEffects$capture$native$1 = 0;
                      destination$ivx.add(var12.getPlayer().getUUID());
                   }
 
@@ -85,7 +85,7 @@ public final class VehicleDeathEffects {
 
          for (Object element$iv$iv : $this$filter$iv) {
             ServerPlayer it = (ServerPlayer)element$iv$iv;
-            int $i$a$-filter-VehicleDeathEffects$capture$excluded$1 = 0;
+            int $i$a$_filter_VehicleDeathEffects$capture$excluded$1 = 0;
             FarTerrainServer var36 = FarTerrainServer.INSTANCE;
             Intrinsics.checkNotNull(it);
             if (var36.selected(it, vehicle) && !native.contains(it.getUUID())) {
@@ -99,7 +99,7 @@ public final class VehicleDeathEffects {
 
          for (Object item$iv : $this$filter$iv) {
             ServerPlayer var28 = (ServerPlayer)item$iv;
-            int $i$a$-mapTo-VehicleDeathEffects$capture$excluded$2 = 0;
+            int $i$a$_mapTo_VehicleDeathEffects$capture$excluded$2 = 0;
             var21.add(var28.getUUID());
          }
 
@@ -151,7 +151,7 @@ public final class VehicleDeathEffects {
       boolean var4;
       if (var10000 != null) {
          VehicleEntity it = var10000;
-         int $i$a$-let-VehicleDeathEffects$retainedRecipient$1 = 0;
+         int $i$a$_let_VehicleDeathEffects$retainedRecipient$1 = 0;
          var4 = it.level() == player.level() && FarTerrainServer.INSTANCE.selected(player, it);
       } else {
          var4 = false;
@@ -165,7 +165,7 @@ public final class VehicleDeathEffects {
       VehicleEntity previous = retained.get();
       VehicleEntity var10000;
       if (vehicle != null) {
-         int $i$a$-takeIf-VehicleDeathEffects$withRetainedAircraft$aircraft$1 = 0;
+         int $i$a$_takeIf_VehicleDeathEffects$withRetainedAircraft$aircraft$1 = 0;
          var10000 = vehicle.getVehicleType() == VehicleType.AIRPLANE || vehicle.getVehicleType() == VehicleType.HELICOPTER ? vehicle : null;
       } else {
          var10000 = null;

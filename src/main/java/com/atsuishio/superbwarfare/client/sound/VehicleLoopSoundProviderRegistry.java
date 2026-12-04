@@ -62,7 +62,7 @@ public final class VehicleLoopSoundProviderRegistry {
       } else {
          VehicleLoopSoundProviderRegistry var3 = INSTANCE;
          synchronized (var3) {
-            int $i$a$-synchronized-VehicleLoopSoundProviderRegistry$registerPathPrefix$1 = 0;
+            int $i$a$_synchronized_VehicleLoopSoundProviderRegistry$registerPathPrefix$1 = 0;
             VehicleLoopSoundProviderRegistry.PrefixKey key = new VehicleLoopSoundProviderRegistry.PrefixKey(namespace, pathPrefix);
             Iterable $this$filterNot$iv = prefixProviders;
             int $i$f$filterNot = 0;
@@ -71,7 +71,7 @@ public final class VehicleLoopSoundProviderRegistry {
 
             for (Object element$iv$iv : $this$filterNot$iv) {
                VehicleLoopSoundProviderRegistry.PrefixEntry it = (VehicleLoopSoundProviderRegistry.PrefixEntry)element$iv$iv;
-               int $i$a$-filterNot-VehicleLoopSoundProviderRegistry$registerPathPrefix$1$1 = 0;
+               int $i$a$_filterNot_VehicleLoopSoundProviderRegistry$registerPathPrefix$1$1 = 0;
                if (!Intrinsics.areEqual(it.getKey(), key)) {
                   destination$iv$iv.add(element$iv$iv);
                }

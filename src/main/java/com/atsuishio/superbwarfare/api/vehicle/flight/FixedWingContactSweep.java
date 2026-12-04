@@ -161,7 +161,7 @@ public final class FixedWingContactSweep {
                }
 
                Object element$iv = $this$all$iv[x];
-               int $i$a$-all-FixedWingContactSweep$Body$1 = 0;
+               int $i$a$_all_FixedWingContactSweep$Body$1 = 0;
                if (!element$iv.isFinite() || !(Math.abs(element$iv.lengthSquared() - 1.0) < 1.0E-6)) {
                   var10000 = false;
                   break;
@@ -199,7 +199,7 @@ public final class FixedWingContactSweep {
 
                for (Object element$iv$iv : var21) {
                   Vector3d it = (Vector3d)element$iv$iv;
-                  int $i$a$-filter-FixedWingContactSweep$Body$2 = 0;
+                  int $i$a$_filter_FixedWingContactSweep$Body$2 = 0;
                   if (it.lengthSquared() > 1.0E-12) {
                      destination$iv$iv.add(element$iv$iv);
                   }
@@ -212,7 +212,7 @@ public final class FixedWingContactSweep {
 
                for (Object item$iv$iv : var22) {
                   Vector3d var39 = (Vector3d)item$iv$iv;
-                  int $i$a$-map-FixedWingContactSweep$Body$3 = 0;
+                  int $i$a$_map_FixedWingContactSweep$Body$3 = 0;
                   var39.mul(1.0 / Math.sqrt(var39.lengthSquared()));
                   destination$iv$iv.add(
                      new FixedWingContactSweep.Axis(

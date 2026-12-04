@@ -34,15 +34,15 @@ public final class VehicleSettingsMenuLayout {
          }
 
          VehicleSettingsMenuLayout.Box it = (VehicleSettingsMenuLayout.Box)widget.next();
-         int $i$a$-minOf-VehicleSettingsMenuLayout$place$y$topRow$1 = 0;
+         int $i$a$_minOf_VehicleSettingsMenuLayout$place$y$topRow$1 = 0;
          int var24 = it.getY();
 
          while (widget.hasNext()) {
             VehicleSettingsMenuLayout.Box itx = (VehicleSettingsMenuLayout.Box)widget.next();
-            int $i$a$-minOf-VehicleSettingsMenuLayout$place$y$topRow$1x = 0;
-            $i$a$-minOf-VehicleSettingsMenuLayout$place$y$topRow$1 = itx.getY();
-            if (var24 > $i$a$-minOf-VehicleSettingsMenuLayout$place$y$topRow$1) {
-               var24 = $i$a$-minOf-VehicleSettingsMenuLayout$place$y$topRow$1;
+            int $i$a$_minOf_VehicleSettingsMenuLayout$place$y$topRow$1x = 0;
+            $i$a$_minOf_VehicleSettingsMenuLayout$place$y$topRow$1 = itx.getY();
+            if (var24 > $i$a$_minOf_VehicleSettingsMenuLayout$place$y$topRow$1) {
+               var24 = $i$a$_minOf_VehicleSettingsMenuLayout$place$y$topRow$1;
             }
          }
 
@@ -54,7 +54,7 @@ public final class VehicleSettingsMenuLayout {
 
          for (Object element$iv$iv : $this$filter$iv) {
             VehicleSettingsMenuLayout.Box itx = (VehicleSettingsMenuLayout.Box)element$iv$iv;
-            int $i$a$-filter-VehicleSettingsMenuLayout$place$y$topBottom$1 = 0;
+            int $i$a$_filter_VehicleSettingsMenuLayout$place$y$topBottom$1 = 0;
             if (itx.getY() == topRow) {
                destination$iv$iv.add(element$iv$iv);
             }
@@ -66,27 +66,27 @@ public final class VehicleSettingsMenuLayout {
          }
 
          VehicleSettingsMenuLayout.Box itx = (VehicleSettingsMenuLayout.Box)var26.next();
-         int $i$a$-maxOf-VehicleSettingsMenuLayout$place$y$topBottom$2 = 0;
-         $i$a$-minOf-VehicleSettingsMenuLayout$place$y$topRow$1 = itx.getY() + itx.getHeight();
+         int $i$a$_maxOf_VehicleSettingsMenuLayout$place$y$topBottom$2 = 0;
+         $i$a$_minOf_VehicleSettingsMenuLayout$place$y$topRow$1 = itx.getY() + itx.getHeight();
 
          while (var26.hasNext()) {
             VehicleSettingsMenuLayout.Box itxx = (VehicleSettingsMenuLayout.Box)var26.next();
             $i$f$filterTo = 0;
             int var37 = itxx.getY() + itxx.getHeight();
-            if ($i$a$-minOf-VehicleSettingsMenuLayout$place$y$topRow$1 < var37) {
-               $i$a$-minOf-VehicleSettingsMenuLayout$place$y$topRow$1 = var37;
+            if ($i$a$_minOf_VehicleSettingsMenuLayout$place$y$topRow$1 < var37) {
+               $i$a$_minOf_VehicleSettingsMenuLayout$place$y$topRow$1 = var37;
             }
          }
 
-         int topBottom = $i$a$-minOf-VehicleSettingsMenuLayout$place$y$topRow$1;
+         int topBottom = $i$a$_minOf_VehicleSettingsMenuLayout$place$y$topRow$1;
          Iterable $this$filter$ivx = widgets;
-         $i$a$-minOf-VehicleSettingsMenuLayout$place$y$topRow$1 = 0;
+         $i$a$_minOf_VehicleSettingsMenuLayout$place$y$topRow$1 = 0;
          var destination$iv$ivx = new ArrayList();
          int $i$f$filterTox = 0;
 
          for (Object element$iv$ivx : $this$filter$ivx) {
             VehicleSettingsMenuLayout.Box itxx = (VehicleSettingsMenuLayout.Box)element$iv$ivx;
-            int $i$a$-filter-VehicleSettingsMenuLayout$place$y$next$1 = 0;
+            int $i$a$_filter_VehicleSettingsMenuLayout$place$y$next$1 = 0;
             if (itxx.getY() >= topBottom) {
                destination$iv$ivx.add(element$iv$ivx);
             }

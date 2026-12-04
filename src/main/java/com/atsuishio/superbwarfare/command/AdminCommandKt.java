@@ -40,7 +40,7 @@ public final class AdminCommandKt {
          Entity message = playerx.getVehicle();
          VehicleEntity var10000 = message instanceof VehicleEntity ? (VehicleEntity)message : null;
          if ((message instanceof VehicleEntity ? (VehicleEntity)message : null) == null) {
-            int $i$a$-requireNotNull-AdminCommandKt$ADMIN_COMMAND$2$vehicle$1 = 0;
+            int $i$a$_requireNotNull_AdminCommandKt$ADMIN_COMMAND$2$vehicle$1 = 0;
             String var9 = "Sit in an aircraft first.";
             throw new IllegalArgumentException(var9.toString());
          }

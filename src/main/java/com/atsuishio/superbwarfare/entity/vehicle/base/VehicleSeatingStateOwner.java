@@ -28,7 +28,7 @@ public final class VehicleSeatingStateOwner<T> {
    public final void ensureSize(int target, @NotNull Function1<? super T, Unit> detach) {
       Intrinsics.checkNotNullParameter(detach, "detach");
       if (target < 0) {
-         int $i$a$-require-VehicleSeatingStateOwner$ensureSize$1 = 0;
+         int $i$a$_require_VehicleSeatingStateOwner$ensureSize$1 = 0;
          String var10 = "Seat count must not be negative";
          throw new IllegalArgumentException(var10.toString());
       } else if (!this.resizing && target != this.slots.size()) {
@@ -98,7 +98,7 @@ public final class VehicleSeatingStateOwner<T> {
             int index$iv = 0;
 
             for (Object item$iv : $this$indexOfFirst$iv) {
-               int $i$a$-indexOfFirst-VehicleSeatingStateOwner$insert$index$1 = 0;
+               int $i$a$_indexOfFirst_VehicleSeatingStateOwner$insert$index$1 = 0;
                if (item$iv == null) {
                   var13 = index$iv;
                   break label48;

@@ -30,7 +30,7 @@ public final class VehicleGroundMotionService {
 
    private final Float hullAimRotation(int energyCost) {
       VehicleEntity $this$hullAimRotation_u24lambda_u240 = this.vehicle;
-      int $i$a$-with-VehicleGroundMotionService$hullAimRotation$1 = 0;
+      int $i$a$_with_VehicleGroundMotionService$hullAimRotation$1 = 0;
       float rate = $this$hullAimRotation_u24lambda_u240.computed().getHullAimTraverseSpeed();
       if (!(rate <= 0.0F)
          && !$this$hullAimRotation_u24lambda_u240.leftInputDown()
@@ -70,7 +70,7 @@ public final class VehicleGroundMotionService {
    public final void stepTrack(@NotNull EngineInfo.Track engineInfo) {
       Intrinsics.checkNotNullParameter(engineInfo, "engineInfo");
       VehicleEntity $this$stepTrack_u24lambda_u2410 = this.vehicle;
-      int $i$a$-with-VehicleGroundMotionService$stepTrack$1 = 0;
+      int $i$a$_with_VehicleGroundMotionService$stepTrack$1 = 0;
       double buoyancy = engineInfo.getBuoyancy();
       int energyCost = (int)(engineInfo.getEnergyCostRate() * Mth.abs($this$stepTrack_u24lambda_u2410.getPower()));
       double wheelRotSpeed = engineInfo.getWheelRotSpeed();
@@ -168,7 +168,7 @@ public final class VehicleGroundMotionService {
 
       GroundDrivePhases this_$iv = GroundDrivePhases.INSTANCE;
       int $i$f$execute = 0;
-      int $i$a$-execute-VehicleGroundMotionService$stepTrack$1$1 = 0;
+      int $i$a$_execute_VehicleGroundMotionService$stepTrack$1$1 = 0;
       Entity passenger = $this$stepTrack_u24lambda_u2410.getFirstPassenger();
       boolean occupied = passenger != null || VehicleExternalDriver.Companion.of($this$stepTrack_u24lambda_u2410) != null;
       boolean operationalPower = $this$stepTrack_u24lambda_u2410.hasOperationalPower(energyCost);
@@ -197,7 +197,7 @@ public final class VehicleGroundMotionService {
                maxBackwardSpeedRate
             )
          );
-      int $i$a$-execute-VehicleGroundMotionService$stepTrack$1$2 = 0;
+      int $i$a$_execute_VehicleGroundMotionService$stepTrack$1$2 = 0;
       $this$stepTrack_u24lambda_u2410.setForwardInputDown(next.getControls().getForward());
       $this$stepTrack_u24lambda_u2410.setBackInputDown(next.getControls().getBackward());
       $this$stepTrack_u24lambda_u2410.setLeftInputDown(next.getControls().getLeft());
@@ -206,19 +206,19 @@ public final class VehicleGroundMotionService {
       $this$stepTrack_u24lambda_u2410.setDeltaRot(next.getRotation());
       $this$stepTrack_u24lambda_u2410.setHoldTick(next.getHoldTicks());
       $this$stepTrack_u24lambda_u2410.setTargetSpeed(next.getTargetSpeed());
-      $i$a$-execute-VehicleGroundMotionService$stepTrack$1$1 = 0;
+      $i$a$_execute_VehicleGroundMotionService$stepTrack$1$1 = 0;
       if ($this$stepTrack_u24lambda_u2410.level() instanceof ServerLevel) {
          $this$stepTrack_u24lambda_u2410.consumeOperationalPower(energyCost);
       }
 
-      $i$a$-execute-VehicleGroundMotionService$stepTrack$1$1 = 0;
+      $i$a$_execute_VehicleGroundMotionService$stepTrack$1$1 = 0;
       if ($this$stepTrack_u24lambda_u2410.drift()) {
          steeringSpeed *= 3.4F;
       }
 
       float steering$iv = GroundDriveCalculator.INSTANCE
          .trackRotation($this$stepTrack_u24lambda_u2410.getDeltaRot(), $this$stepTrack_u24lambda_u2410.getDeltaMovement().horizontalDistance());
-      int $i$a$-execute-VehicleGroundMotionService$stepTrack$1$5 = 0;
+      int $i$a$_execute_VehicleGroundMotionService$stepTrack$1$5 = 0;
       Float var54 = this.hullAimRotation(energyCost);
       $this$stepTrack_u24lambda_u2410.setDeltaRot(
          var54 != null
@@ -238,7 +238,7 @@ public final class VehicleGroundMotionService {
                      )
                )
       );
-      $i$a$-execute-VehicleGroundMotionService$stepTrack$1$1 = 0;
+      $i$a$_execute_VehicleGroundMotionService$stepTrack$1$1 = 0;
       double longitudinal$iv = $this$stepTrack_u24lambda_u2410.getDeltaMovement().dot($this$stepTrack_u24lambda_u2410.getViewVector(1.0F));
       operationalPower = (boolean)0;
       GroundDriveFinishResult nextx = GroundDriveCalculator.INSTANCE
@@ -271,14 +271,14 @@ public final class VehicleGroundMotionService {
                0.0
             )
          );
-      int $i$a$-execute-VehicleGroundMotionService$stepTrack$1$8 = 0;
+      int $i$a$_execute_VehicleGroundMotionService$stepTrack$1$8 = 0;
       $this$stepTrack_u24lambda_u2410.setLeftWheelRot(nextx.getLeftWheelRot());
       $this$stepTrack_u24lambda_u2410.setRightWheelRot(nextx.getRightWheelRot());
       $this$stepTrack_u24lambda_u2410.setLeftTrack(nextx.getLeftTrack());
       $this$stepTrack_u24lambda_u2410.setRightTrack(nextx.getRightTrack());
       $this$stepTrack_u24lambda_u2410.setPower(nextx.getPower());
       $this$stepTrack_u24lambda_u2410.setYRot(nextx.getYawDegrees());
-      $i$a$-execute-VehicleGroundMotionService$stepTrack$1$1 = 0;
+      $i$a$_execute_VehicleGroundMotionService$stepTrack$1$1 = 0;
       if ($this$stepTrack_u24lambda_u2410.isInFluidType() || $this$stepTrack_u24lambda_u2410.onGround()) {
          $this$stepTrack_u24lambda_u2410.setDeltaMovement(
             $this$stepTrack_u24lambda_u2410.getDeltaMovement()
@@ -297,7 +297,7 @@ public final class VehicleGroundMotionService {
    public final void stepWheel(@NotNull EngineInfo.Wheel engineInfo) {
       Intrinsics.checkNotNullParameter(engineInfo, "engineInfo");
       VehicleEntity $this$stepWheel_u24lambda_u2420 = this.vehicle;
-      int $i$a$-with-VehicleGroundMotionService$stepWheel$1 = 0;
+      int $i$a$_with_VehicleGroundMotionService$stepWheel$1 = 0;
       double buoyancy = engineInfo.getBuoyancy();
       int energyCost = (int)(engineInfo.getEnergyCostRate() * Mth.abs($this$stepWheel_u24lambda_u2420.getPower()));
       double wheelRotSpeed = engineInfo.getWheelRotSpeed();
@@ -406,7 +406,7 @@ public final class VehicleGroundMotionService {
 
       GroundDrivePhases this_$iv = GroundDrivePhases.INSTANCE;
       int $i$f$execute = 0;
-      int $i$a$-execute-VehicleGroundMotionService$stepWheel$1$1 = 0;
+      int $i$a$_execute_VehicleGroundMotionService$stepWheel$1$1 = 0;
       Entity passenger = $this$stepWheel_u24lambda_u2420.getFirstPassenger();
       boolean occupied = passenger != null || VehicleExternalDriver.Companion.of($this$stepWheel_u24lambda_u2420) != null;
       boolean operationalPower = $this$stepWheel_u24lambda_u2420.hasOperationalPower(energyCost);
@@ -435,7 +435,7 @@ public final class VehicleGroundMotionService {
                maxBackwardSpeedRate
             )
          );
-      int $i$a$-execute-VehicleGroundMotionService$stepWheel$1$2 = 0;
+      int $i$a$_execute_VehicleGroundMotionService$stepWheel$1$2 = 0;
       $this$stepWheel_u24lambda_u2420.setForwardInputDown(next.getControls().getForward());
       $this$stepWheel_u24lambda_u2420.setBackInputDown(next.getControls().getBackward());
       $this$stepWheel_u24lambda_u2420.setLeftInputDown(next.getControls().getLeft());
@@ -444,12 +444,12 @@ public final class VehicleGroundMotionService {
       $this$stepWheel_u24lambda_u2420.setDeltaRot(next.getRotation());
       $this$stepWheel_u24lambda_u2420.setHoldTick(next.getHoldTicks());
       $this$stepWheel_u24lambda_u2420.setTargetSpeed(next.getTargetSpeed());
-      $i$a$-execute-VehicleGroundMotionService$stepWheel$1$1 = 0;
+      $i$a$_execute_VehicleGroundMotionService$stepWheel$1$1 = 0;
       if (level instanceof ServerLevel) {
          $this$stepWheel_u24lambda_u2420.consumeOperationalPower(energyCost);
       }
 
-      $i$a$-execute-VehicleGroundMotionService$stepWheel$1$1 = 0;
+      $i$a$_execute_VehicleGroundMotionService$stepWheel$1$1 = 0;
       Object steering$iv = GroundDriveCalculator.INSTANCE
          .prepareWheelSteering(
             new GroundDriveSteeringInput(
@@ -471,7 +471,7 @@ public final class VehicleGroundMotionService {
                $this$stepWheel_u24lambda_u2420.getMainEngineDamaged()
             )
          );
-      int $i$a$-execute-VehicleGroundMotionService$stepWheel$1$5 = 0;
+      int $i$a$_execute_VehicleGroundMotionService$stepWheel$1$5 = 0;
       $this$stepWheel_u24lambda_u2420.setPower(((GroundDriveSteeringResult)steering$iv).getPower());
       $this$stepWheel_u24lambda_u2420.setHoldTick(((GroundDriveSteeringResult)steering$iv).getHoldTicks());
       $this$stepWheel_u24lambda_u2420.setDeltaRot(
@@ -490,7 +490,7 @@ public final class VehicleGroundMotionService {
                   )
             )
       );
-      $i$a$-execute-VehicleGroundMotionService$stepWheel$1$1 = 0;
+      $i$a$_execute_VehicleGroundMotionService$stepWheel$1$1 = 0;
       double longitudinal$iv = $this$stepWheel_u24lambda_u2420.getDeltaMovement().dot($this$stepWheel_u24lambda_u2420.getViewVector(1.0F));
       operationalPower = (boolean)0;
       GroundDriveFinishResult nextx = GroundDriveCalculator.INSTANCE
@@ -525,12 +525,12 @@ public final class VehicleGroundMotionService {
                   : 0.0
             )
          );
-      int $i$a$-execute-VehicleGroundMotionService$stepWheel$1$8 = 0;
+      int $i$a$_execute_VehicleGroundMotionService$stepWheel$1$8 = 0;
       $this$stepWheel_u24lambda_u2420.setLeftWheelRot(nextx.getLeftWheelRot());
       $this$stepWheel_u24lambda_u2420.setRightWheelRot(nextx.getRightWheelRot());
       $this$stepWheel_u24lambda_u2420.setRudderRot(nextx.getRudderRot());
       $this$stepWheel_u24lambda_u2420.setYRot(nextx.getYawDegrees());
-      $i$a$-execute-VehicleGroundMotionService$stepWheel$1$1 = 0;
+      $i$a$_execute_VehicleGroundMotionService$stepWheel$1$1 = 0;
       if ($this$stepWheel_u24lambda_u2420.isInFluidType() || $this$stepWheel_u24lambda_u2420.onGround()) {
          $this$stepWheel_u24lambda_u2420.setDeltaMovement(
             $this$stepWheel_u24lambda_u2420.getDeltaMovement()

@@ -167,7 +167,7 @@ public final class FarProjectileStateMessage extends ClientPacketPayload {
 
                Object element$iv = var3.next();
                double p0 = ((Number)element$iv).doubleValue();
-               int $i$a$-all-FarProjectileStateMessage$valid$1 = 0;
+               int $i$a$_all_FarProjectileStateMessage$valid$1 = 0;
                if (Double.isInfinite(p0) || Double.isNaN(p0)) {
                   var10000 = false;
                   break;

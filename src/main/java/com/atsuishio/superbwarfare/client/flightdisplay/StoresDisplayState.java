@@ -364,21 +364,21 @@ public final class StoresDisplayState {
             AircraftArmamentSnapshot snap = var10000;
             Integer selectedStoreIds = FlightDisplayState.Companion.crewSeat(vehicle);
             int it = selectedStoreIds.intValue();
-            int $i$a$-takeIf-StoresDisplayState$Companion$sample$seat$1 = 0;
+            int $i$a$_takeIf_StoresDisplayState$Companion$sample$seat$1 = 0;
             int seat = (it >= 0 ? selectedStoreIds : null) != null ? it >= 0 ? selectedStoreIds : null : 0;
             Set var36 = SetsKt.createSetBuilder();
-            $i$a$-takeIf-StoresDisplayState$Companion$sample$seat$1 = 0;
+            $i$a$_takeIf_StoresDisplayState$Companion$sample$seat$1 = 0;
             Integer cm = vehicle.getPrimaryWeaponIndex(seat);
             int itx = cm.intValue();
-            int $i$a$-takeIf-StoresDisplayState$Companion$sample$activeWeapons$1$1 = 0;
+            int $i$a$_takeIf_StoresDisplayState$Companion$sample$activeWeapons$1$1 = 0;
             Integer var97 = itx >= 0 ? cm : null;
             if ((itx >= 0 ? cm : null) != null) {
-               $i$a$-takeIf-StoresDisplayState$Companion$sample$activeWeapons$1$1 = var97.intValue();
-               int $i$a$-let-StoresDisplayState$Companion$sample$activeWeapons$1$2 = 0;
-               String var98 = vehicle.getGunName(seat, $i$a$-takeIf-StoresDisplayState$Companion$sample$activeWeapons$1$1);
+               $i$a$_takeIf_StoresDisplayState$Companion$sample$activeWeapons$1$1 = var97.intValue();
+               int $i$a$_let_StoresDisplayState$Companion$sample$activeWeapons$1$2 = 0;
+               String var98 = vehicle.getGunName(seat, $i$a$_takeIf_StoresDisplayState$Companion$sample$activeWeapons$1$1);
                if (var98 != null) {
                   String p0 = var98;
-                  $i$a$-let-StoresDisplayState$Companion$sample$activeWeapons$1$2 = 0;
+                  $i$a$_let_StoresDisplayState$Companion$sample$activeWeapons$1$2 = 0;
                   var36.add(p0);
                }
             }
@@ -386,16 +386,16 @@ public final class StoresDisplayState {
             Integer var99 = vehicle.getSecondaryWeaponIndex(seat);
             if (var99 != null) {
                Integer var46 = var99;
-               $i$a$-takeIf-StoresDisplayState$Companion$sample$activeWeapons$1$1 = var46.intValue();
-               int $i$a$-takeIf-StoresDisplayState$Companion$sample$activeWeapons$1$4 = 0;
-               Integer var100 = $i$a$-takeIf-StoresDisplayState$Companion$sample$activeWeapons$1$1 >= 0 ? var46 : null;
-               if (($i$a$-takeIf-StoresDisplayState$Companion$sample$activeWeapons$1$1 >= 0 ? var46 : null) != null) {
-                  $i$a$-takeIf-StoresDisplayState$Companion$sample$activeWeapons$1$4 = var100.intValue();
-                  int $i$a$-let-StoresDisplayState$Companion$sample$activeWeapons$1$5 = 0;
-                  String var101 = vehicle.getGunName(seat, $i$a$-takeIf-StoresDisplayState$Companion$sample$activeWeapons$1$4);
+               $i$a$_takeIf_StoresDisplayState$Companion$sample$activeWeapons$1$1 = var46.intValue();
+               int $i$a$_takeIf_StoresDisplayState$Companion$sample$activeWeapons$1$4 = 0;
+               Integer var100 = $i$a$_takeIf_StoresDisplayState$Companion$sample$activeWeapons$1$1 >= 0 ? var46 : null;
+               if (($i$a$_takeIf_StoresDisplayState$Companion$sample$activeWeapons$1$1 >= 0 ? var46 : null) != null) {
+                  $i$a$_takeIf_StoresDisplayState$Companion$sample$activeWeapons$1$4 = var100.intValue();
+                  int $i$a$_let_StoresDisplayState$Companion$sample$activeWeapons$1$5 = 0;
+                  String var101 = vehicle.getGunName(seat, $i$a$_takeIf_StoresDisplayState$Companion$sample$activeWeapons$1$4);
                   if (var101 != null) {
                      String p0 = var101;
-                     $i$a$-let-StoresDisplayState$Companion$sample$activeWeapons$1$5 = 0;
+                     $i$a$_let_StoresDisplayState$Companion$sample$activeWeapons$1$5 = 0;
                      var36.add(p0);
                   }
                }
@@ -404,7 +404,7 @@ public final class StoresDisplayState {
             String var102 = vehicle.getGunName(seat);
             if (var102 != null) {
                String p0 = var102;
-               $i$a$-takeIf-StoresDisplayState$Companion$sample$activeWeapons$1$1 = 0;
+               $i$a$_takeIf_StoresDisplayState$Companion$sample$activeWeapons$1$1 = 0;
                var36.add(p0);
             }
 
@@ -416,26 +416,26 @@ public final class StoresDisplayState {
                String var104 = var103.getWeaponId();
                if (var104 != null) {
                   String var54 = var104;
-                  int $i$a$-takeIf-StoresDisplayState$Companion$sample$1 = 0;
+                  int $i$a$_takeIf_StoresDisplayState$Companion$sample$1 = 0;
                   String var105 = !StringsKt.isBlank(var54) ? var54 : null;
                   if (var105 != null) {
                      String p0 = var105;
-                     $i$a$-takeIf-StoresDisplayState$Companion$sample$1 = 0;
+                     $i$a$_takeIf_StoresDisplayState$Companion$sample$1 = 0;
                      selectedStoreIdsx.add(p0);
                   }
                }
             }
 
             String var42 = snap.getSeekPair();
-            $i$a$-takeIf-StoresDisplayState$Companion$sample$activeWeapons$1$1 = 0;
+            $i$a$_takeIf_StoresDisplayState$Companion$sample$activeWeapons$1$1 = 0;
             String var106 = !StringsKt.isBlank(var42) ? var42 : null;
             if (var106 != null) {
                String itxx = var106;
-               $i$a$-takeIf-StoresDisplayState$Companion$sample$activeWeapons$1$1 = 0;
+               $i$a$_takeIf_StoresDisplayState$Companion$sample$activeWeapons$1$1 = 0;
                String var107 = snap.getSelections().get(itxx);
                if (var107 != null) {
                   String p0 = var107;
-                  int $i$a$-let-StoresDisplayState$Companion$sample$4$1 = 0;
+                  int $i$a$_let_StoresDisplayState$Companion$sample$4$1 = 0;
                   selectedStoreIdsx.add(p0);
                }
             }
@@ -444,11 +444,11 @@ public final class StoresDisplayState {
                String var108 = AircraftStoreWeapons.INSTANCE.mountId(weapon);
                if (var108 != null) {
                   String mountId = var108;
-                  int $i$a$-let-StoresDisplayState$Companion$sample$5 = 0;
+                  int $i$a$_let_StoresDisplayState$Companion$sample$5 = 0;
                   String var109 = snap.getSelections().get(mountId);
                   if (var109 != null) {
                      String p0 = var109;
-                     int $i$a$-let-StoresDisplayState$Companion$sample$5$1 = 0;
+                     int $i$a$_let_StoresDisplayState$Companion$sample$5$1 = 0;
                      selectedStoreIdsx.add(p0);
                   }
                }
@@ -466,15 +466,15 @@ public final class StoresDisplayState {
 
                   for (Object element$iv : $this$forEach$iv) {
                      String member = (String)element$iv;
-                     int $i$a$-forEach-StoresDisplayState$Companion$sample$6 = 0;
+                     int $i$a$_forEach_StoresDisplayState$Companion$sample$6 = 0;
                      String var111 = AircraftStoreWeapons.INSTANCE.mountId(member);
                      if (var111 != null) {
                         String itxx = var111;
-                        int $i$a$-let-StoresDisplayState$Companion$sample$6$1 = 0;
+                        int $i$a$_let_StoresDisplayState$Companion$sample$6$1 = 0;
                         String var112 = snap.getSelections().get(itxx);
                         if (var112 != null) {
                            String p0 = var112;
-                           int $i$a$-let-StoresDisplayState$Companion$sample$6$1$1 = 0;
+                           int $i$a$_let_StoresDisplayState$Companion$sample$6$1$1 = 0;
                            selectedStoreIdsx.add(p0);
                         }
                      }
@@ -550,7 +550,7 @@ public final class StoresDisplayState {
 
                               Object element$iv = $this$mapNotNull$iv.next();
                               String itxx = (String)element$iv;
-                              int $i$a$-any-StoresDisplayState$Companion$sample$selected$1 = 0;
+                              int $i$a$_any_StoresDisplayState$Companion$sample$selected$1 = 0;
                               if (selectedNativeIds.contains(itxx)) {
                                  var120 = true;
                                  break;
@@ -585,14 +585,14 @@ public final class StoresDisplayState {
                         int $i$f$forEach = 0;
 
                         for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-                           int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+                           int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                            String itxx = (String)element$iv$iv$iv;
-                           int $i$a$-mapNotNull-StoresDisplayState$Companion$sample$podChannels$1 = 0;
+                           int $i$a$_mapNotNull_StoresDisplayState$Companion$sample$podChannels$1 = 0;
                            GunData var123 = vehicle.getGunDataMap().get(itxx);
                            Integer var125 = var123 != null && var123.ammo != null ? var123.ammo.get() : null;
                            if (var125 != null) {
                               Object it$iv$iv = var125;
-                              int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+                              int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                               destination$iv$iv.add(it$iv$iv);
                            }
                         }

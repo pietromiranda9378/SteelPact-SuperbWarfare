@@ -359,7 +359,7 @@ public final class FixedWingMouseAimState {
                return false;
             } else if (this.target == null) {
                FixedWingMouseAimState $this$inversionRequested_u24lambda_u242 = this;
-               int $i$a$-run-FixedWingMouseAimState$inversionRequested$raw$1 = 0;
+               int $i$a$_run_FixedWingMouseAimState$inversionRequested$raw$1 = 0;
                $this$inversionRequested_u24lambda_u242.clearInversionRequest();
                return false;
             } else {
@@ -374,7 +374,7 @@ public final class FixedWingMouseAimState {
                      Double var10000;
                      if (this.target != null) {
                         FixedWingPilotIntent p0 = this.target;
-                        int $i$a$-let-FixedWingMouseAimState$inversionRequested$remainingDown$1 = 0;
+                        int $i$a$_let_FixedWingMouseAimState$inversionRequested$remainingDown$1 = 0;
                         var10000 = inversionRequested$down(this, noseX, noseY, noseZ, modelView, projection, p0);
                      } else {
                         var10000 = null;
@@ -388,7 +388,7 @@ public final class FixedWingMouseAimState {
                            FixedWingPilotIntent start = this.gestureStart;
                            if (this.gestureTarget != null) {
                               FixedWingPilotIntent p0 = this.gestureTarget;
-                              int $i$a$-let-FixedWingMouseAimState$inversionRequested$targetDown$1 = 0;
+                              int $i$a$_let_FixedWingMouseAimState$inversionRequested$targetDown$1 = 0;
                               var10000 = inversionRequested$down(this, noseX, noseY, noseZ, modelView, projection, p0);
                            } else {
                               var10000 = null;

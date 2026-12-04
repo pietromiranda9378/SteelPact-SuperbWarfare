@@ -48,7 +48,7 @@ public final class Plz05Entity extends ArtilleryEntity {
       GeoAnimatable $this$buildControllers$iv = (GeoAnimatable)this;
       int $i$f$buildControllers = 0;
       ControllerBuilder var4 = new ControllerBuilder<>($this$buildControllers$iv, data);
-      int $i$a$-buildControllers-Plz05Entity$registerControllers$1 = 0;
+      int $i$a$_buildControllers_Plz05Entity$registerControllers$1 = 0;
       ControllerBuilder.invoke$default(var4, "shoot", 0, Plz05Entity::registerControllers$lambda$3$lambda$1, 1, null);
       var4.invoke("lockTurret", 10, Plz05Entity::registerControllers$lambda$3$lambda$2);
    }

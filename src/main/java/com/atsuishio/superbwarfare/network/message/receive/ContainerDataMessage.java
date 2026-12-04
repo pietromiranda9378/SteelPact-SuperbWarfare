@@ -73,7 +73,7 @@ public final class ContainerDataMessage extends ClientPacketPayload {
 
             for (Object element$iv : $this$forEach$iv) {
                ContainerDataMessage.Pair p = (ContainerDataMessage.Pair)element$iv;
-               int $i$a$-forEach-ContainerDataMessage$handler$1 = 0;
+               int $i$a$_forEach_ContainerDataMessage$handler$1 = 0;
                AbstractContainerMenu var9 = localPlayer.containerMenu;
                Intrinsics.checkNotNull(localPlayer.containerMenu, "null cannot be cast to non-null type com.atsuishio.superbwarfare.inventory.menu.EnergyMenu");
                ((EnergyMenu)var9).setData(p.getId(), p.getData());

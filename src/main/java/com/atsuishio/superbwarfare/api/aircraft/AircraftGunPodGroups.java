@@ -81,7 +81,7 @@ public final class AircraftGunPodGroups {
 
       for (Object element$iv$iv : $this$filter$iv) {
          String it = (String)element$iv$iv;
-         int $i$a$-filter-AircraftGunPodGroups$loaded$1 = 0;
+         int $i$a$_filter_AircraftGunPodGroups$loaded$1 = 0;
          GunData var10000 = vehicle.getGunDataMap().get(it);
          if ((var10000 != null && var10000.ammo != null ? var10000.ammo.get() : 0) > 0) {
             destination$iv$iv.add(element$iv$iv);
@@ -108,7 +108,7 @@ public final class AircraftGunPodGroups {
       String var10000 = (String)CollectionsKt.firstOrNull(members);
       if (var10000 != null) {
          String it = var10000;
-         int $i$a$-let-AircraftGunPodGroups$data$first$1 = 0;
+         int $i$a$_let_AircraftGunPodGroups$data$first$1 = 0;
          GunData var27 = vehicle.getGunDataMap().get(it);
          if (var27 != null) {
             GunData first = var27;
@@ -116,7 +116,7 @@ public final class AircraftGunPodGroups {
             int $i$f$getOrPut = 0;
             it = (String)$this$getOrPut$iv.get(vehicle);
             if (it == null) {
-               $i$a$-let-AircraftGunPodGroups$data$first$1 = 0;
+               $i$a$_let_AircraftGunPodGroups$data$first$1 = 0;
                Object answer$iv = new LinkedHashMap();
                $this$getOrPut$iv.put(vehicle, answer$iv);
                var10000 = (String)answer$iv;
@@ -131,20 +131,20 @@ public final class AircraftGunPodGroups {
                var29 = previous.getData();
             } else {
                GunData var23 = first.copy();
-               int $i$a$-also-AircraftGunPodGroups$data$data$1 = 0;
+               int $i$a$_also_AircraftGunPodGroups$data$data$1 = 0;
                entries.put(identity, new AircraftGunPodGroups.Alias(first, vehicle.tickCount, identity, var23));
                var29 = var23;
             }
 
             GunData data = var29;
-            int $i$a$-also-AircraftGunPodGroups$data$1 = 0;
+            int $i$a$_also_AircraftGunPodGroups$data$1 = 0;
             data.vehicleWeaponIdentity = identity;
             Iterable var11 = members;
             int var12 = 0;
 
             for (Object var14 : var11) {
                String itx = (String)var14;
-               int $i$a$-sumOfInt-AircraftGunPodGroups$data$1$remaining$1 = 0;
+               int $i$a$_sumOfInt_AircraftGunPodGroups$data$1$remaining$1 = 0;
                GunData var30 = vehicle.getGunDataMap().get(itx);
                int var18 = var30 != null && var30.ammo != null ? var30.ammo.get() : 0;
                var12 += var18;
@@ -185,7 +185,7 @@ public final class AircraftGunPodGroups {
 
          for (Object var7 : var4) {
             String it = (String)var7;
-            int $i$a$-sumOfInt-AircraftGunPodGroups$presentation$1 = 0;
+            int $i$a$_sumOfInt_AircraftGunPodGroups$presentation$1 = 0;
             GunData var10000 = vehicle.getGunDataMap().get(it);
             int var13 = var10000 != null && var10000.ammo != null ? var10000.ammo.get() : 0;
             var5 += var13;
@@ -196,7 +196,7 @@ public final class AircraftGunPodGroups {
 
          for (Object var25 : var4) {
             String var26 = (String)var25;
-            int $i$a$-sumOfInt-AircraftGunPodGroups$presentation$2 = 0;
+            int $i$a$_sumOfInt_AircraftGunPodGroups$presentation$2 = 0;
             GunData var30 = vehicle.getGunDataMap().get(var26);
             int var14 = var30 != null ? var30.get(GunProp.MAGAZINE).intValue() : 0;
             var5 += var14;
@@ -242,7 +242,7 @@ public final class AircraftGunPodGroups {
 
                for (Object item$iv$iv : $this$map$iv) {
                   JsonElement it = (JsonElement)item$iv$iv;
-                  int $i$a$-map-AircraftGunPodGroups$bank$builtIn$1 = 0;
+                  int $i$a$_map_AircraftGunPodGroups$bank$builtIn$1 = 0;
                   destination$iv$iv.add(it.getAsString());
                }
 
@@ -283,7 +283,7 @@ public final class AircraftGunPodGroups {
       }
 
       List var11 = (List)destination$iv$iv;
-      int $i$a$-takeIf-AircraftGunPodGroups$pilotBank$1 = 0;
+      int $i$a$_takeIf_AircraftGunPodGroups$pilotBank$1 = 0;
       return var11.contains(selected) ? var11 : null;
    }
 
@@ -331,7 +331,7 @@ public final class AircraftGunPodGroups {
 
             for (Object item$iv$iv : $this$map$iv) {
                JsonElement name = (JsonElement)item$iv$iv;
-               int $i$a$-map-AircraftGunPodGroups$pilotBankTypes$builtIn$1 = 0;
+               int $i$a$_map_AircraftGunPodGroups$pilotBankTypes$builtIn$1 = 0;
                destination$iv$iv.add(name.getAsString());
             }
 
@@ -345,7 +345,7 @@ public final class AircraftGunPodGroups {
             for (Object element$iv$iv : $this$map$iv) {
                label33: {
                   String name = (String)element$iv$iv;
-                  int $i$a$-filter-AircraftGunPodGroups$pilotBankTypes$bank$1 = 0;
+                  int $i$a$_filter_AircraftGunPodGroups$pilotBankTypes$bank$1 = 0;
                   int index = own.indexOf(name);
                   if (index >= 0 && vehicle.getGunDataMap().get(name) != null) {
                      AircraftGunPodGroups var26 = INSTANCE;
@@ -379,7 +379,7 @@ public final class AircraftGunPodGroups {
 
       for (Object element$iv : $this$flatMapTo$iv) {
          List it = (List)element$iv;
-         int $i$a$-flatMapTo-AircraftGunPodGroups$pilotBankTwins$1 = 0;
+         int $i$a$_flatMapTo_AircraftGunPodGroups$pilotBankTwins$1 = 0;
          Iterable list$iv = CollectionsKt.drop(it, 1);
          CollectionsKt.addAll(destination$iv, list$iv);
       }
@@ -401,7 +401,7 @@ public final class AircraftGunPodGroups {
             var22 = (String)type.invoke(name);
             if (var22 != null) {
                String it = var22;
-               int $i$a$-let-AircraftGunPodGroups$sameType$1 = 0;
+               int $i$a$_let_AircraftGunPodGroups$sameType$1 = 0;
                var22 = "type:" + it;
                if ("type:" + it != null) {
                   break label30;
@@ -415,7 +415,7 @@ public final class AircraftGunPodGroups {
          int $i$f$getOrPut = 0;
          Object value$iv = $i$f$associateTo.get(key$iv);
          if (value$iv == null) {
-            int $i$a$-getOrPut-AircraftGunPodGroups$sameType$2 = 0;
+            int $i$a$_getOrPut_AircraftGunPodGroups$sameType$2 = 0;
             Object answer$iv = new ArrayList();
             $i$f$associateTo.put(key$iv, answer$iv);
             var22 = (String)answer$iv;
@@ -434,7 +434,7 @@ public final class AircraftGunPodGroups {
 
       for (Object element$iv : var12) {
          List it = (List)element$iv;
-         int $i$a$-associateTo-AircraftGunPodGroups$sameType$3 = 0;
+         int $i$a$_associateTo_AircraftGunPodGroups$sameType$3 = 0;
          Intrinsics.checkNotNull(it);
          Pair var20 = TuplesKt.to(CollectionsKt.first(it), it);
          destination$iv.put(var20.getFirst(), var20.getSecond());
@@ -471,7 +471,7 @@ public final class AircraftGunPodGroups {
             String var6 = var5.getName();
             if (var6 != null) {
                String var2 = var6;
-               int $i$a$-takeIf-AircraftGunPodGroups$pilotBankTypes$1$1 = 0;
+               int $i$a$_takeIf_AircraftGunPodGroups$pilotBankTypes$1$1 = 0;
                return !StringsKt.isBlank(var2) ? var2 : null;
             }
          }

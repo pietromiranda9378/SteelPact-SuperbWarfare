@@ -31,7 +31,7 @@ public final class AircraftCollisionIndex {
          Object value$iv = $this$getOrPut$iv.get(key$iv);
          Object var10000;
          if (value$iv == null) {
-            int $i$a$-getOrPut-AircraftCollisionIndex$update$1 = 0;
+            int $i$a$_getOrPut_AircraftCollisionIndex$update$1 = 0;
             Object answer$iv = new PhysicalBoundsIndex();
             $this$getOrPut$iv.put(key$iv, answer$iv);
             var10000 = answer$iv;
@@ -72,7 +72,7 @@ public final class AircraftCollisionIndex {
 
                for (Object element$iv$iv : $this$filter$iv) {
                   VehicleEntity it = (VehicleEntity)element$iv$iv;
-                  int $i$a$-filter-AircraftCollisionIndex$query$1 = 0;
+                  int $i$a$_filter_AircraftCollisionIndex$query$1 = 0;
                   if (!it.isRemoved() && it.isAddedToWorld() && it.level() == level) {
                      destination$iv$iv.add(element$iv$iv);
                   }

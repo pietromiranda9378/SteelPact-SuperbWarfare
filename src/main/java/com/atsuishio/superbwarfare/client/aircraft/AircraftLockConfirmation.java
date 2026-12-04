@@ -23,7 +23,7 @@ public final class AircraftLockConfirmation {
          boolean var10;
          if (this.missingSince != null) {
             long it = this.missingSince.longValue();
-            int $i$a$-let-AircraftLockConfirmation$update$rearmed$1 = 0;
+            int $i$a$_let_AircraftLockConfirmation$update$rearmed$1 = 0;
             var10 = tick - it >= 10L;
          } else {
             var10 = false;

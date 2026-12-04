@@ -53,7 +53,7 @@ public final class ProjectileTerrainPayload {
       }
 
       if (!var10000) {
-         int $i$a$-require-ProjectileTerrainPayload$1 = 0;
+         int $i$a$_require_ProjectileTerrainPayload$1 = 0;
          String var8 = "Invalid projectile terrain payload (TNT kg=" + this.tntKg + ", radius=" + this.blastRadius + ")";
          throw new IllegalArgumentException(var8.toString());
       }
@@ -91,7 +91,7 @@ public final class ProjectileTerrainPayload {
       } else {
          CompoundTag var2 = new CompoundTag();
          String var6 = "SbwTerrainPayload";
-         int $i$a$-apply-ProjectileTerrainPayload$stampReplay$1 = 0;
+         int $i$a$_apply_ProjectileTerrainPayload$stampReplay$1 = 0;
          var2.putDouble("TntKg", this.tntKg);
          var2.putFloat("BlastRadius", this.blastRadius);
          var2.putBoolean("Shell", this.shell);
@@ -212,7 +212,7 @@ public final class ProjectileTerrainPayload {
          float radius = var10000;
          boolean shell = entity instanceof SmallCannonShellEntity || entity instanceof CannonShellEntity || entity instanceof MortarShellEntity;
          if (Float.isInfinite(radius) || Float.isNaN(radius) || !(radius >= 0.0F)) {
-            int $i$a$-require-ProjectileTerrainPayload$Companion$from$1 = 0;
+            int $i$a$_require_ProjectileTerrainPayload$Companion$from$1 = 0;
             String var6 = "Invalid terrain blast radius " + radius + " on projectile " + entity.getStringUUID();
             throw new IllegalArgumentException(var6.toString());
          } else {
@@ -228,7 +228,7 @@ public final class ProjectileTerrainPayload {
          if (flags == 0) {
             return ProjectileTerrainPayload.EMPTY;
          } else if (1 <= flags ? flags >= 8 : true) {
-            int $i$a$-require-ProjectileTerrainPayload$Companion$readSpawn$1 = 0;
+            int $i$a$_require_ProjectileTerrainPayload$Companion$readSpawn$1 = 0;
             String var4 = "Invalid projectile terrain payload flags " + flags;
             throw new IllegalArgumentException(var4.toString());
          } else {
@@ -245,7 +245,7 @@ public final class ProjectileTerrainPayload {
          } else {
             CompoundTag tag = snapshot.getCompound("SbwTerrainPayload");
             if (!tag.contains("TntKg", 6) || !tag.contains("BlastRadius", 5) || !tag.contains("Shell", 1)) {
-               int $i$a$-require-ProjectileTerrainPayload$Companion$readReplay$1 = 0;
+               int $i$a$_require_ProjectileTerrainPayload$Companion$readReplay$1 = 0;
                String var4 = "Invalid replay projectile terrain payload in SbwTerrainPayload";
                throw new IllegalArgumentException(var4.toString());
             } else {

@@ -116,7 +116,7 @@ public final class VehicleWeaponHudMetadata {
 
       for (Object element$iv$iv : $this$filter$iv) {
          int it = ((Number)element$iv$iv).intValue();
-         int $i$a$-filter-VehicleWeaponHudMetadata$equippedIndices$1 = 0;
+         int $i$a$_filter_VehicleWeaponHudMetadata$equippedIndices$1 = 0;
          if (!StringsKt.isBlank((CharSequence)names.get(it)) && (Boolean)available.invoke(names.get(it))) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -147,7 +147,7 @@ public final class VehicleWeaponHudMetadata {
 
             Object element$iv = $i$f$filter.next();
             Pair destination$iv$iv = (Pair)element$iv;
-            int $i$a$-any-VehicleWeaponHudMetadata$groupReloadTicks$1 = 0;
+            int $i$a$_any_VehicleWeaponHudMetadata$groupReloadTicks$1 = 0;
             int ammo = ((Number)destination$iv$iv.component1()).intValue();
             int reload = ((Number)destination$iv$iv.component2()).intValue();
             if (ammo > 0 && reload <= 0) {
@@ -167,7 +167,7 @@ public final class VehicleWeaponHudMetadata {
 
          for (Object item$iv$iv : $this$map$iv) {
             Pair it = (Pair)item$iv$iv;
-            int $i$a$-map-VehicleWeaponHudMetadata$groupReloadTicks$2 = 0;
+            int $i$a$_map_VehicleWeaponHudMetadata$groupReloadTicks$2 = 0;
             destination$iv$iv.add(((Number)it.getSecond()).intValue());
          }
 
@@ -178,7 +178,7 @@ public final class VehicleWeaponHudMetadata {
 
          for (Object element$iv$iv : $this$filter$iv) {
             int it = ((Number)element$iv$iv).intValue();
-            int $i$a$-filter-VehicleWeaponHudMetadata$groupReloadTicks$3 = 0;
+            int $i$a$_filter_VehicleWeaponHudMetadata$groupReloadTicks$3 = 0;
             if (it > 0) {
                destination$iv$iv.add(element$iv$iv);
             }

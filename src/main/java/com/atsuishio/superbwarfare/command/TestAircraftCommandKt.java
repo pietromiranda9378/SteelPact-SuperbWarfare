@@ -129,7 +129,7 @@ public final class TestAircraftCommandKt {
             .executes(TestAircraftCommandKt::TEST_AIRCRAFT_COMMAND$lambda$6))
          .then(Commands.literal("terminate").executes(TestAircraftCommandKt::TEST_AIRCRAFT_COMMAND$lambda$8));
       LiteralArgumentBuilder test = (LiteralArgumentBuilder)var0;
-      int $i$a$-also-TestAircraftCommandKt$TEST_AIRCRAFT_COMMAND$4 = 0;
+      int $i$a$_also_TestAircraftCommandKt$TEST_AIRCRAFT_COMMAND$4 = 0;
 
       for (TestAircraftRoster.Era era : TestAircraftRoster.Era.getEntries()) {
          LiteralArgumentBuilder node = Commands.literal(era.getId());

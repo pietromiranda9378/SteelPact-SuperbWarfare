@@ -40,7 +40,7 @@ public final class T90aEntity extends GeoVehicleEntity {
       GeoAnimatable $this$buildControllers$iv = (GeoAnimatable)this;
       int $i$f$buildControllers = 0;
       ControllerBuilder var4 = new ControllerBuilder<>($this$buildControllers$iv, data);
-      int $i$a$-buildControllers-T90aEntity$registerControllers$1 = 0;
+      int $i$a$_buildControllers_T90aEntity$registerControllers$1 = 0;
       ControllerBuilder.invoke$default(var4, "cannon", 0, T90aEntity::registerControllers$lambda$4$lambda$1, 1, null);
       ControllerBuilder.invoke$default(var4, "coax", 0, T90aEntity::registerControllers$lambda$4$lambda$2, 1, null);
       ControllerBuilder.invoke$default(var4, "passengerWeaponStation", 0, T90aEntity::registerControllers$lambda$4$lambda$3, 1, null);

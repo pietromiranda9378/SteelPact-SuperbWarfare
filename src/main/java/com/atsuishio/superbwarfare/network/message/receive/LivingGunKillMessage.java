@@ -93,7 +93,7 @@ public final class LivingGunKillMessage extends ClientPacketPayload {
          LivingEntity var10 = target instanceof LivingEntity ? (LivingEntity)target : null;
          if ((target instanceof LivingEntity ? (LivingEntity)target : null) != null) {
             LivingEntity entity = var10;
-            int $i$a$-takeIf-LivingGunKillMessage$handler$attacker$1 = 0;
+            int $i$a$_takeIf_LivingGunKillMessage$handler$attacker$1 = 0;
             LivingEntity var11 = entity instanceof Player || entity instanceof OwnableEntity && ((OwnableEntity)entity).getOwner() instanceof Player
                ? entity
                : null;

@@ -338,7 +338,7 @@ public final class FixedWingMouseAimController implements FixedWingSurfaceInput 
                double var10000;
                if (screenRoll != null) {
                   float it = screenRoll.floatValue();
-                  int $i$a$-let-FixedWingMouseAimController$update$outerTravel$1 = 0;
+                  int $i$a$_let_FixedWingMouseAimController$update$outerTravel$1 = 0;
                   var10000 = this.smoothUnit((Math.abs((double)it) - 0.65) / 0.35);
                } else {
                   var10000 = 0.0;
@@ -580,7 +580,7 @@ public final class FixedWingMouseAimController implements FixedWingSurfaceInput 
                   : 0.0;
                if (screenRoll != null) {
                   float it = screenRoll.floatValue();
-                  int $i$a$-let-FixedWingMouseAimController$update$lateralRollGain$1 = 0;
+                  int $i$a$_let_FixedWingMouseAimController$update$lateralRollGain$1 = 0;
                   var10000 = 1.0 + this.smoothUnit(Math.abs((double)it) / 0.65);
                } else {
                   var10000 = 1.0;
@@ -642,7 +642,7 @@ public final class FixedWingMouseAimController implements FixedWingSurfaceInput 
 
                   if (screenRoll != null) {
                      float it = screenRoll.floatValue();
-                     int $i$a$-let-FixedWingMouseAimController$update$steeringLimit$1 = 0;
+                     int $i$a$_let_FixedWingMouseAimController$update$steeringLimit$1 = 0;
                      var10000 = 0.08 + 0.92 * this.smoothUnit(Math.abs((double)it) / 0.65);
                   } else {
                      var10000 = 1.0;
@@ -695,7 +695,7 @@ public final class FixedWingMouseAimController implements FixedWingSurfaceInput 
 
    private final boolean updateTargetRates(FixedWingPilotIntent intent, boolean enabled, double maxRollRate, double maxPitchRate) {
       FixedWingPilotIntent previous = this.previousRateIntent;
-      int $i$a$-takeIf-FixedWingMouseAimController$updateTargetRates$1 = 0;
+      int $i$a$_takeIf_FixedWingMouseAimController$updateTargetRates$1 = 0;
       boolean var18 = enabled && (intent != null ? intent.getManualMask() == 0 : false);
       this.previousRateIntent = var18 ? intent : null;
       if (enabled && intent != null && intent.getManualMask() == 0 && previous != null) {

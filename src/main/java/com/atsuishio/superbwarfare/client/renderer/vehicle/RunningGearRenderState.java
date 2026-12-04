@@ -370,7 +370,7 @@ public final class RunningGearRenderState {
          FarVehiclePresentation var10000 = FarVehicleCopies.frame(vehicle);
          if (var10000 != null) {
             FarVehiclePresentation it = var10000;
-            int $i$a$-let-RunningGearRenderState$Companion$capture$1 = 0;
+            int $i$a$_let_RunningGearRenderState$Companion$capture$1 = 0;
             return it.getSnapshot().getRunningGear();
          } else {
             return new RunningGearRenderState(

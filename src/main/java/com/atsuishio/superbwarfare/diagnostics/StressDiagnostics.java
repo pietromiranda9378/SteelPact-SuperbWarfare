@@ -661,7 +661,7 @@ public final class StressDiagnostics {
             }
 
             String id = (String)item$iv;
-            int $i$a$-forEachIndexed-StressDiagnostics$Run$spawn$1 = 0;
+            int $i$a$_forEachIndexed_StressDiagnostics$Run$spawn$1 = 0;
             int row = var6 / 10;
             Vec3 point = this.origin.add(var6 % 10 * 9.0 + row * 4.5, 0.0, -row * 14.0);
             Intrinsics.checkNotNull(point);
@@ -679,7 +679,7 @@ public final class StressDiagnostics {
             }
 
             String var31 = (String)item$iv;
-            int $i$a$-forEachIndexed-StressDiagnostics$Run$spawn$2 = 0;
+            int $i$a$_forEachIndexed_StressDiagnostics$Run$spawn$2 = 0;
             Vec3 var10002 = this.origin.add(var28 * 9.0, 30.0, 40.0 + var28 % 2 * 18.0);
             Intrinsics.checkNotNullExpressionValue(var10002, "add(...)");
             this.add(var31, var10002, this.loadout(var31));
@@ -696,7 +696,7 @@ public final class StressDiagnostics {
             }
 
             String var32 = (String)item$iv;
-            int $i$a$-forEachIndexed-StressDiagnostics$Run$spawn$3 = 0;
+            int $i$a$_forEachIndexed_StressDiagnostics$Run$spawn$3 = 0;
             ArrayList var39 = this.targets;
             Vec3 var10005 = this.origin.add(var29 * 9.0, 0.0, 45.0);
             Intrinsics.checkNotNullExpressionValue(var10005, "add(...)");
@@ -714,7 +714,7 @@ public final class StressDiagnostics {
             }
 
             String var33 = (String)item$iv;
-            int $i$a$-forEachIndexed-StressDiagnostics$Run$spawn$4 = 0;
+            int $i$a$_forEachIndexed_StressDiagnostics$Run$spawn$4 = 0;
             ArrayList var41 = this.targets;
             Vec3 var42 = this.origin.add(var30 * 9.0 + 4.5, 0.0, 62.0);
             Intrinsics.checkNotNullExpressionValue(var42, "add(...)");
@@ -823,7 +823,7 @@ public final class StressDiagnostics {
                return null;
             } else {
                CompoundTag var20 = new CompoundTag();
-               int $i$a$-also-StressDiagnostics$Run$loadout$1 = 0;
+               int $i$a$_also_StressDiagnostics$Run$loadout$1 = 0;
                var20.put("Selections", (Tag)selections);
                var20.put("Counts", (Tag)counts);
                return var20;
@@ -853,7 +853,7 @@ public final class StressDiagnostics {
          VehicleEntity var10000 = var4 instanceof VehicleEntity ? (VehicleEntity)var4 : null;
          if ((var4 instanceof VehicleEntity ? (VehicleEntity)var4 : null) == null) {
             StressDiagnostics.Run $this$spawnTarget_u24lambda_u245 = this;
-            int $i$a$-run-StressDiagnostics$Run$spawnTarget$vehicle$1 = 0;
+            int $i$a$_run_StressDiagnostics$Run$spawnTarget$vehicle$1 = 0;
             $this$spawnTarget_u24lambda_u245.notes.add("missing target " + t.getId());
          } else {
             VehicleEntity vehicle = var10000;
@@ -934,11 +934,11 @@ public final class StressDiagnostics {
             int $i$f$forEach = 0;
 
             for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-               int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+               int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                JsonObject pair = (JsonObject)element$iv$iv$iv;
-               int $i$a$-mapNotNull-StressDiagnostics$Run$dropBomb$bombs$1 = 0;
+               int $i$a$_mapNotNull_StressDiagnostics$Run$dropBomb$bombs$1 = 0;
                String bomb = chosen.getString(pair.get("Id").getAsString());
-               int $i$a$-takeIf-StressDiagnostics$Run$dropBomb$bombs$1$id$1 = 0;
+               int $i$a$_takeIf_StressDiagnostics$Run$dropBomb$bombs$1$id$1 = 0;
                Intrinsics.checkNotNull(bomb);
                String var33 = bomb.length() > 0 ? bomb : null;
                Triple var34;
@@ -972,7 +972,7 @@ public final class StressDiagnostics {
 
                if (var34 != null) {
                   Object it$iv$iv = var34;
-                  int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+                  int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                   destination$iv$iv.add(it$iv$iv);
                }
             }
@@ -1034,7 +1034,7 @@ public final class StressDiagnostics {
                      if (value$iv != null) {
                         var10000 = value$iv;
                      } else {
-                        int $i$a$-getOrPut-StressDiagnostics$Run$fire$perTick$1 = 0;
+                        int $i$a$_getOrPut_StressDiagnostics$Run$fire$perTick$1 = 0;
                         GunData data = vehicle.getGunData(name);
                         double var31;
                         if (data == null) {
@@ -1059,7 +1059,7 @@ public final class StressDiagnostics {
                         int $i$f$getOrPutx = 0;
                         Object value$ivx = value$iv.get(key);
                         if (value$ivx == null) {
-                           int $i$a$-getOrPut-StressDiagnostics$Run$fire$owed$1 = 0;
+                           int $i$a$_getOrPut_StressDiagnostics$Run$fire$owed$1 = 0;
                            var10000 = this.fleet.keySet();
                            Intrinsics.checkNotNullExpressionValue(var10000, "<get-keys>(...)");
                            Object answer$iv = (CollectionsKt.indexOf((Iterable)var10000, vehicle) * 0.37 + name.length() * 0.11) % 1.0;
@@ -1107,7 +1107,7 @@ public final class StressDiagnostics {
             if ($i$f$count.hasNext()) {
                Object element$iv = $i$f$count.next();
                Pair it = (Pair)element$iv;
-               int $i$a$-firstOrNull-StressDiagnostics$Run$tick$next$1 = 0;
+               int $i$a$_firstOrNull_StressDiagnostics$Run$tick$next$1 = 0;
                if (((Number)it.getSecond()).intValue() != this.age) {
                   continue;
                }
@@ -1124,7 +1124,7 @@ public final class StressDiagnostics {
          if (next != null) {
             if (this.phase != null) {
                StressDiagnostics.Phase it = this.phase;
-               int $i$a$-let-StressDiagnostics$Run$tick$1 = 0;
+               int $i$a$_let_StressDiagnostics$Run$tick$1 = 0;
                this.log(it.getName(), "END");
             }
 
@@ -1153,7 +1153,7 @@ public final class StressDiagnostics {
 
                   for (Object element$iv : $this$forEach$iv) {
                      StressDiagnostics.Run.Target it = (StressDiagnostics.Run.Target)element$iv;
-                     int $i$a$-forEach-StressDiagnostics$Run$tick$2 = 0;
+                     int $i$a$_forEach_StressDiagnostics$Run$tick$2 = 0;
                      this.spawnTarget(it);
                   }
 
@@ -1167,7 +1167,7 @@ public final class StressDiagnostics {
 
             if (!Intrinsics.areEqual(next.getFirst(), "warmup")) {
                StressDiagnostics.Phase var13 = new StressDiagnostics.Phase((String)next.getFirst());
-               int $i$a$-also-StressDiagnostics$Run$tick$3 = 0;
+               int $i$a$_also_StressDiagnostics$Run$tick$3 = 0;
                this.phases.add(var13);
                this.phase = var13;
                this.log((String)next.getFirst(), "START");
@@ -1200,7 +1200,7 @@ public final class StressDiagnostics {
 
                   for (Object element$iv : var16) {
                      Entity it = (Entity)element$iv;
-                     int $i$a$-count-StressDiagnostics$Run$tick$4 = 0;
+                     int $i$a$_count_StressDiagnostics$Run$tick$4 = 0;
                      if (it instanceof Projectile) {
                         if (++count$iv < 0) {
                            CollectionsKt.throwCountOverflow();
@@ -1234,7 +1234,7 @@ public final class StressDiagnostics {
 
             for (Object element$ivx : var18) {
                VehicleEntity it = (VehicleEntity)element$ivx;
-               int $i$a$-count-StressDiagnostics$Run$tick$5 = 0;
+               int $i$a$_count_StressDiagnostics$Run$tick$5 = 0;
                if (it.isRemoved() || it.isWreck()) {
                   if (++count$iv < 0) {
                      CollectionsKt.throwCountOverflow();
@@ -1270,7 +1270,7 @@ public final class StressDiagnostics {
             this.finished = true;
             if (this.phase != null) {
                StressDiagnostics.Phase it = this.phase;
-               int $i$a$-let-StressDiagnostics$Run$finish$1 = 0;
+               int $i$a$_let_StressDiagnostics$Run$finish$1 = 0;
                this.log(it.getName(), "END");
             }
 
@@ -1301,7 +1301,7 @@ public final class StressDiagnostics {
 
             for (Object item$iv$iv : $this$sortedByDescending$iv) {
                StressDiagnostics.Phase element$iv$iv = (StressDiagnostics.Phase)item$iv$iv;
-               int $i$a$-map-StressDiagnostics$Run$finish$report$1 = 0;
+               int $i$a$_map_StressDiagnostics$Run$finish$report$1 = 0;
                destination$iv$iv.add(element$iv$iv.report());
             }
 
@@ -1324,7 +1324,7 @@ public final class StressDiagnostics {
 
             for (Object element$iv$iv : $this$sortedByDescending$iv) {
                Entry it = (Entry)element$iv$iv;
-               int $i$a$-associate-StressDiagnostics$Run$finish$report$3 = 0;
+               int $i$a$_associate_StressDiagnostics$Run$finish$report$3 = 0;
                Pair[] var16 = new Pair[]{
                   TuplesKt.to("hits", (int)((double[])it.getValue())[0]),
                   TuplesKt.to("noDamage", (int)((double[])it.getValue())[1]),
@@ -1361,7 +1361,7 @@ public final class StressDiagnostics {
 
                for (Object element$iv : $this$forEach$iv) {
                   ChunkPos it = (ChunkPos)element$iv;
-                  int $i$a$-forEach-StressDiagnostics$Run$finish$2 = 0;
+                  int $i$a$_forEach_StressDiagnostics$Run$finish$2 = 0;
                   this.level.setChunkForced(it.x, it.z, false);
                }
 
@@ -1410,7 +1410,7 @@ public final class StressDiagnostics {
                Entity var17 = source.getDirectEntity();
                if (var17 != null) {
                   Entity it = var17;
-                  int $i$a$-let-StressDiagnostics$Run$observeHits$1$cause$1 = 0;
+                  int $i$a$_let_StressDiagnostics$Run$observeHits$1$cause$1 = 0;
                   ResourceLocation var18 = ForgeRegistries.ENTITY_TYPES.getKey(it.getType());
                   var16 = var18 != null ? var18.toString() : null;
                   if (var16 != null) {
@@ -1427,7 +1427,7 @@ public final class StressDiagnostics {
             int $i$f$getOrPut = 0;
             Object value$iv = $this$getOrPut$iv.get(key$iv);
             if (value$iv == null) {
-               int $i$a$-getOrPut-StressDiagnostics$Run$observeHits$1$row$1 = 0;
+               int $i$a$_getOrPut_StressDiagnostics$Run$observeHits$1$row$1 = 0;
                Object answer$iv = new double[3];
                $this$getOrPut$iv.put(key$iv, answer$iv);
                var16 = (String)answer$iv;

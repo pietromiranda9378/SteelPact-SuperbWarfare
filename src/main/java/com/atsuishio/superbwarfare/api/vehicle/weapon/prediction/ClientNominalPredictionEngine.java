@@ -66,7 +66,7 @@ public final class ClientNominalPredictionEngine {
                var65 = false;
             } else {
                NominalOwnerKinematics it = var10000;
-               int $i$a$-let-ClientNominalPredictionEngine$advance$1 = 0;
+               int $i$a$_let_ClientNominalPredictionEngine$advance$1 = 0;
                var65 = !INSTANCE.finite(it.getPosition()) || !INSTANCE.finite(it.getMotionPerTick());
             }
 
@@ -75,10 +75,10 @@ public final class ClientNominalPredictionEngine {
                label249: {
                   sourceVehicle = ((NominalPredictionCursor)current.element).getSourceVehicle$superbwarfare();
                   if (sourceVehicle != null) {
-                     int $i$a$-takeIf-ClientNominalPredictionEngine$advance$resolvedSource$1 = 0;
+                     int $i$a$_takeIf_ClientNominalPredictionEngine$advance$resolvedSource$1 = 0;
                      VehicleEntity var48 = !sourceVehicle.isRemoved() && sourceVehicle.level() == level ? sourceVehicle : null;
                      if (var48 != null) {
-                        $i$a$-takeIf-ClientNominalPredictionEngine$advance$resolvedSource$1 = 0;
+                        $i$a$_takeIf_ClientNominalPredictionEngine$advance$resolvedSource$1 = 0;
                         var66 = level.getEntity(var48.getId());
                         break label249;
                      }
@@ -590,7 +590,7 @@ public final class ClientNominalPredictionEngine {
                               var10000 = snapshot.getOwnerKinematics();
                               if (var10000 != null) {
                                  NominalOwnerKinematics owner = var10000;
-                                 int $i$a$-let-ClientNominalPredictionEngine$advance$2 = 0;
+                                 int $i$a$_let_ClientNominalPredictionEngine$advance$2 = 0;
                                  if (trajectoryx.getOwnerExpiredStep() == step) {
                                     return advance$complete(
                                        segments,
@@ -696,7 +696,7 @@ public final class ClientNominalPredictionEngine {
 
    private final Vec3 finiteDirection(double x, double y, double z) {
       Vec3 var7 = new Vec3(x, y, z);
-      int $i$a$-takeIf-ClientNominalPredictionEngine$finiteDirection$1 = 0;
+      int $i$a$_takeIf_ClientNominalPredictionEngine$finiteDirection$1 = 0;
       boolean var10000 = INSTANCE.finite(var7) && var7.lengthSqr() > 1.0E-12;
       return (var10000 ? var7 : null) != null ? (var10000 ? var7 : null).normalize() : null;
    }

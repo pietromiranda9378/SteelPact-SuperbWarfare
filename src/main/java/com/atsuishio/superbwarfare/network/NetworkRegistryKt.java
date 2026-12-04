@@ -128,7 +128,7 @@ public final class NetworkRegistryKt {
          var10000.encodeSerializableValue((SerializationStrategy)SerializersKt.serializer(null), value);
          int encodedBytes = output.writerIndex() - startIndex;
          if (encodedBytes > registered.getSchema().getLimits().getMaxWireBytes()) {
-            int $i$a$-require-NetworkRegistryKt$encodeTo$1 = 0;
+            int $i$a$_require_NetworkRegistryKt$encodeTo$1 = 0;
             String var10 = registered.getType().getSimpleName()
                + " encoded "
                + encodedBytes
@@ -154,7 +154,7 @@ public final class NetworkRegistryKt {
 
       try {
          if (wireBytes > registered.getSchema().getLimits().getMaxWireBytes()) {
-            int $i$a$-require-NetworkRegistryKt$decodeFrom$1 = 0;
+            int $i$a$_require_NetworkRegistryKt$decodeFrom$1 = 0;
             String var10 = registered.getType().getSimpleName()
                + " declared "
                + wireBytes
@@ -166,7 +166,7 @@ public final class NetworkRegistryKt {
             Intrinsics.reifiedOperationMarker(6, "T");
             MagicApiIntrinsics.voidMagicApiCall("kotlinx.serialization.serializer.simple");
             Object var6 = var10000.decodeSerializableValue((DeserializationStrategy)SerializersKt.serializer(null));
-            int $i$a$-also-NetworkRegistryKt$decodeFrom$2 = 0;
+            int $i$a$_also_NetworkRegistryKt$decodeFrom$2 = 0;
             if (startedAt != 0L) {
                NetworkTelemetry.INSTANCE.recordDecode(registered, wireBytes, System.nanoTime() - startedAt);
             }
@@ -187,7 +187,7 @@ public final class NetworkRegistryKt {
    ) {
       int $i$f$playTo = 0;
       if (schema.getDirection() != expectedDirection) {
-         int $i$a$-require-NetworkRegistryKt$playTo$1 = 0;
+         int $i$a$_require_NetworkRegistryKt$playTo$1 = 0;
          Intrinsics.reifiedOperationMarker(4, "T");
          String var7 = "Wrong direction for " + PacketPayload.class.getName() + ": " + schema.getDirection() + ", expected " + expectedDirection;
          throw new IllegalArgumentException(var7.toString());
@@ -240,7 +240,7 @@ public final class NetworkRegistryKt {
                      boolean exception = bytes == 0;
                      RegisteredPacketSchema var4 = this.$registered;
                      if (!exception) {
-                        int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                        int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                         String var7 = var4.getType().getSimpleName() + " must not contain a payload";
                         throw new IllegalArgumentException(var7.toString());
                      } else {
@@ -280,7 +280,7 @@ public final class NetworkRegistryKt {
                      var10000.encodeSerializableValue((SerializationStrategy)SerializersKt.serializer(null), value);
                      int encodedBytes$iv = output$iv.writerIndex() - startIndex$iv;
                      if (encodedBytes$iv > registered$iv.getSchema().getLimits().getMaxWireBytes()) {
-                        int $i$a$-require-NetworkRegistryKt$encodeTo$1$iv = 0;
+                        int $i$a$_require_NetworkRegistryKt$encodeTo$1$iv = 0;
                         String var12 = registered$iv.getType().getSimpleName()
                            + " encoded "
                            + encodedBytes$iv
@@ -321,7 +321,7 @@ public final class NetworkRegistryKt {
                      ByteBufDecoder var13;
                      try {
                         if (wireBytes$iv > registered$iv.getSchema().getLimits().getMaxWireBytes()) {
-                           int $i$a$-require-NetworkRegistryKt$decodeFrom$1$iv = 0;
+                           int $i$a$_require_NetworkRegistryKt$decodeFrom$1$iv = 0;
                            String var12 = registered$iv.getType().getSimpleName()
                               + " declared "
                               + wireBytes$iv
@@ -334,7 +334,7 @@ public final class NetworkRegistryKt {
                         Intrinsics.reifiedOperationMarker(6, "T");
                         MagicApiIntrinsics.voidMagicApiCall("kotlinx.serialization.serializer.simple");
                         Object var9 = var13.decodeSerializableValue((DeserializationStrategy)SerializersKt.serializer(null));
-                        int $i$a$-also-NetworkRegistryKt$decodeFrom$2$iv = 0;
+                        int $i$a$_also_NetworkRegistryKt$decodeFrom$2$iv = 0;
                         if (startedAt$iv != 0L) {
                            NetworkTelemetry.INSTANCE.recordDecode(registered$iv, wireBytes$iv, System.nanoTime() - startedAt$iv);
                         }
@@ -367,7 +367,7 @@ public final class NetworkRegistryKt {
       PacketDirection expectedDirection$iv = PacketDirection.PLAY_TO_SERVER;
       int $i$f$playTo = 0;
       if (schema.getDirection() != expectedDirection$iv) {
-         int $i$a$-require-NetworkRegistryKt$playTo$1$iv = 0;
+         int $i$a$_require_NetworkRegistryKt$playTo$1$iv = 0;
          Intrinsics.reifiedOperationMarker(4, "T");
          String var12 = "Wrong direction for " + PacketPayload.class.getName() + ": " + schema.getDirection() + ", expected " + expectedDirection$iv;
          throw new IllegalArgumentException(var12.toString());
@@ -422,7 +422,7 @@ public final class NetworkRegistryKt {
                      boolean exception = bytes == 0;
                      RegisteredPacketSchema var4 = this.$registered;
                      if (!exception) {
-                        int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                        int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                         String var7 = var4.getType().getSimpleName() + " must not contain a payload";
                         throw new IllegalArgumentException(var7.toString());
                      } else {
@@ -446,7 +446,7 @@ public final class NetworkRegistryKt {
             Function dec = var10002;
             BiConsumer enc = var10001;
             int id = var19;
-            int $i$a$-playTo-NetworkRegistryKt$playToServer$1 = 0;
+            int $i$a$_playTo_NetworkRegistryKt$playToServer$1 = 0;
             Intrinsics.reifiedOperationMarker(4, "T");
             NetworkRegistry.playToServer(id, ServerPacketPayload.class, enc, dec, handler);
          } else {
@@ -459,7 +459,7 @@ public final class NetworkRegistryKt {
             Function var14 = var22;
             BiConsumer var15 = var21;
             int id = var20;
-            int $i$a$-playTo-NetworkRegistryKt$playToServer$1 = 0;
+            int $i$a$_playTo_NetworkRegistryKt$playToServer$1 = 0;
             Intrinsics.reifiedOperationMarker(4, "T");
             NetworkRegistry.playToServer(id, ServerPacketPayload.class, var15, var14, var13);
          }
@@ -472,7 +472,7 @@ public final class NetworkRegistryKt {
       PacketDirection expectedDirection$iv = PacketDirection.PLAY_TO_CLIENT;
       int $i$f$playTo = 0;
       if (schema.getDirection() != expectedDirection$iv) {
-         int $i$a$-require-NetworkRegistryKt$playTo$1$iv = 0;
+         int $i$a$_require_NetworkRegistryKt$playTo$1$iv = 0;
          Intrinsics.reifiedOperationMarker(4, "T");
          String var12 = "Wrong direction for " + PacketPayload.class.getName() + ": " + schema.getDirection() + ", expected " + expectedDirection$iv;
          throw new IllegalArgumentException(var12.toString());
@@ -527,7 +527,7 @@ public final class NetworkRegistryKt {
                      boolean exception = bytes == 0;
                      RegisteredPacketSchema var4 = this.$registered;
                      if (!exception) {
-                        int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                        int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                         String var7 = var4.getType().getSimpleName() + " must not contain a payload";
                         throw new IllegalArgumentException(var7.toString());
                      } else {
@@ -551,7 +551,7 @@ public final class NetworkRegistryKt {
             Function dec = var10002;
             BiConsumer enc = var10001;
             int id = var19;
-            int $i$a$-playTo-NetworkRegistryKt$playToClient$1 = 0;
+            int $i$a$_playTo_NetworkRegistryKt$playToClient$1 = 0;
             Intrinsics.reifiedOperationMarker(4, "T");
             NetworkRegistry.playToClient(id, ClientPacketPayload.class, enc, dec, handler);
          } else {
@@ -564,7 +564,7 @@ public final class NetworkRegistryKt {
             Function var14 = var22;
             BiConsumer var15 = var21;
             int id = var20;
-            int $i$a$-playTo-NetworkRegistryKt$playToClient$1 = 0;
+            int $i$a$_playTo_NetworkRegistryKt$playToClient$1 = 0;
             Intrinsics.reifiedOperationMarker(4, "T");
             NetworkRegistry.playToClient(id, ClientPacketPayload.class, var15, var14, var13);
          }
@@ -674,7 +674,7 @@ public final class NetworkRegistryKt {
       PacketDirection expectedDirection$iv$iv = PacketDirection.PLAY_TO_CLIENT;
       int $i$f$playTo = 0;
       if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-         int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+         int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
          String var691 = "Wrong direction for "
             + ClientIndicatorMessage.class.getName()
             + ": "
@@ -728,7 +728,7 @@ public final class NetworkRegistryKt {
                      boolean exception = bytes == 0;
                      RegisteredPacketSchema var4 = this.$registered;
                      if (!exception) {
-                        int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                        int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                         String var7 = var4.getType().getSimpleName() + " must not contain a payload";
                         throw new IllegalArgumentException(var7.toString());
                      } else {
@@ -752,7 +752,7 @@ public final class NetworkRegistryKt {
             Function dec$iv = var10002;
             BiConsumer enc$iv = var10001;
             int id$iv = var10000;
-            int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+            int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
             NetworkRegistry.playToClient(id$iv, ClientIndicatorMessage.class, enc$iv, dec$iv, handler$iv);
          } else {
             int var1764 = schema$iv.getId();
@@ -766,7 +766,7 @@ public final class NetworkRegistryKt {
             Function var984 = var2154;
             BiConsumer var1179 = var1959;
             int id$iv = var1764;
-            int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+            int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
             NetworkRegistry.playToClient(id$iv, ClientIndicatorMessage.class, var1179, var984, var789);
          }
 
@@ -775,7 +775,7 @@ public final class NetworkRegistryKt {
          expectedDirection$iv$iv = PacketDirection.PLAY_TO_CLIENT;
          $i$f$playTo = 0;
          if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-            int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+            int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
             String var689 = "Wrong direction for "
                + ClientSetMotionMessage.class.getName()
                + ": "
@@ -829,7 +829,7 @@ public final class NetworkRegistryKt {
                         boolean exception = bytes == 0;
                         RegisteredPacketSchema var4 = this.$registered;
                         if (!exception) {
-                           int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                           int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                            String var7 = var4.getType().getSimpleName() + " must not contain a payload";
                            throw new IllegalArgumentException(var7.toString());
                         } else {
@@ -853,7 +853,7 @@ public final class NetworkRegistryKt {
                Function var985 = var2155;
                BiConsumer var1180 = var1960;
                int id$iv = var1765;
-               int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+               int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                NetworkRegistry.playToClient(id$iv, ClientSetMotionMessage.class, var1180, var985, var790);
             } else {
                int var1766 = schema$iv.getId();
@@ -867,7 +867,7 @@ public final class NetworkRegistryKt {
                Function var986 = var2156;
                BiConsumer var1181 = var1961;
                int id$iv = var1766;
-               int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+               int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                NetworkRegistry.playToClient(id$iv, ClientSetMotionMessage.class, var1181, var986, var791);
             }
 
@@ -878,7 +878,7 @@ public final class NetworkRegistryKt {
             expectedDirection$iv$iv = PacketDirection.PLAY_TO_CLIENT;
             $i$f$playTo = 0;
             if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-               int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+               int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                String var687 = "Wrong direction for "
                   + DataSyncMessage.class.getName()
                   + ": "
@@ -932,7 +932,7 @@ public final class NetworkRegistryKt {
                            boolean exception = bytes == 0;
                            RegisteredPacketSchema var4 = this.$registered;
                            if (!exception) {
-                              int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                              int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                               String var7 = var4.getType().getSimpleName() + " must not contain a payload";
                               throw new IllegalArgumentException(var7.toString());
                            } else {
@@ -956,7 +956,7 @@ public final class NetworkRegistryKt {
                   Function var987 = var2157;
                   BiConsumer var1182 = var1962;
                   int id$iv = var1767;
-                  int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                  int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                   NetworkRegistry.playToClient(id$iv, DataSyncMessage.class, var1182, var987, var792);
                } else {
                   int var1768 = schema$iv.getId();
@@ -970,7 +970,7 @@ public final class NetworkRegistryKt {
                   Function var988 = var2158;
                   BiConsumer var1183 = var1963;
                   int id$iv = var1768;
-                  int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                  int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                   NetworkRegistry.playToClient(id$iv, DataSyncMessage.class, var1183, var988, var793);
                }
 
@@ -979,7 +979,7 @@ public final class NetworkRegistryKt {
                expectedDirection$iv$iv = PacketDirection.PLAY_TO_CLIENT;
                $i$f$playTo = 0;
                if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                  int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                  int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                   String var685 = "Wrong direction for "
                      + ClientMotionSyncMessage.class.getName()
                      + ": "
@@ -1033,7 +1033,7 @@ public final class NetworkRegistryKt {
                               boolean exception = bytes == 0;
                               RegisteredPacketSchema var4 = this.$registered;
                               if (!exception) {
-                                 int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                 int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                  String var7 = var4.getType().getSimpleName() + " must not contain a payload";
                                  throw new IllegalArgumentException(var7.toString());
                               } else {
@@ -1057,7 +1057,7 @@ public final class NetworkRegistryKt {
                      Function var989 = var2159;
                      BiConsumer var1184 = var1964;
                      int id$iv = var1769;
-                     int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                     int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                      NetworkRegistry.playToClient(id$iv, ClientMotionSyncMessage.class, var1184, var989, var794);
                   } else {
                      int var1770 = schema$iv.getId();
@@ -1071,7 +1071,7 @@ public final class NetworkRegistryKt {
                      Function var990 = var2160;
                      BiConsumer var1185 = var1965;
                      int id$iv = var1770;
-                     int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                     int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                      NetworkRegistry.playToClient(id$iv, ClientMotionSyncMessage.class, var1185, var990, var795);
                   }
 
@@ -1080,7 +1080,7 @@ public final class NetworkRegistryKt {
                   expectedDirection$iv$iv = PacketDirection.PLAY_TO_CLIENT;
                   $i$f$playTo = 0;
                   if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                     int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                     int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                      String var683 = "Wrong direction for "
                         + ClientPhosphorusFireMessage.class.getName()
                         + ": "
@@ -1134,7 +1134,7 @@ public final class NetworkRegistryKt {
                                  boolean exception = bytes == 0;
                                  RegisteredPacketSchema var4 = this.$registered;
                                  if (!exception) {
-                                    int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                    int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                     String var7 = var4.getType().getSimpleName() + " must not contain a payload";
                                     throw new IllegalArgumentException(var7.toString());
                                  } else {
@@ -1158,7 +1158,7 @@ public final class NetworkRegistryKt {
                         Function var991 = var2161;
                         BiConsumer var1186 = var1966;
                         int id$iv = var1771;
-                        int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                        int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                         NetworkRegistry.playToClient(id$iv, ClientPhosphorusFireMessage.class, var1186, var991, var796);
                      } else {
                         int var1772 = schema$iv.getId();
@@ -1172,7 +1172,7 @@ public final class NetworkRegistryKt {
                         Function var992 = var2162;
                         BiConsumer var1187 = var1967;
                         int id$iv = var1772;
-                        int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                        int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                         NetworkRegistry.playToClient(id$iv, ClientPhosphorusFireMessage.class, var1187, var992, var797);
                      }
 
@@ -1183,7 +1183,7 @@ public final class NetworkRegistryKt {
                      expectedDirection$iv$iv = PacketDirection.PLAY_TO_CLIENT;
                      $i$f$playTo = 0;
                      if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                        int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                        int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                         String var681 = "Wrong direction for "
                            + ContainerDataMessage.class.getName()
                            + ": "
@@ -1237,7 +1237,7 @@ public final class NetworkRegistryKt {
                                     boolean exception = bytes == 0;
                                     RegisteredPacketSchema var4 = this.$registered;
                                     if (!exception) {
-                                       int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                       int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                        String var7 = var4.getType().getSimpleName() + " must not contain a payload";
                                        throw new IllegalArgumentException(var7.toString());
                                     } else {
@@ -1261,7 +1261,7 @@ public final class NetworkRegistryKt {
                            Function var993 = var2163;
                            BiConsumer var1188 = var1968;
                            int id$iv = var1773;
-                           int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                           int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                            NetworkRegistry.playToClient(id$iv, ContainerDataMessage.class, var1188, var993, var798);
                         } else {
                            int var1774 = schema$iv.getId();
@@ -1275,7 +1275,7 @@ public final class NetworkRegistryKt {
                            Function var994 = var2164;
                            BiConsumer var1189 = var1969;
                            int id$iv = var1774;
-                           int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                           int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                            NetworkRegistry.playToClient(id$iv, ContainerDataMessage.class, var1189, var994, var799);
                         }
 
@@ -1284,7 +1284,7 @@ public final class NetworkRegistryKt {
                         expectedDirection$iv$iv = PacketDirection.PLAY_TO_CLIENT;
                         $i$f$playTo = 0;
                         if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                           int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                           int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                            String var679 = "Wrong direction for "
                               + DrawClientMessage.class.getName()
                               + ": "
@@ -1338,7 +1338,7 @@ public final class NetworkRegistryKt {
                                        boolean exception = bytes == 0;
                                        RegisteredPacketSchema var4 = this.$registered;
                                        if (!exception) {
-                                          int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                          int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                           String var7 = var4.getType().getSimpleName() + " must not contain a payload";
                                           throw new IllegalArgumentException(var7.toString());
                                        } else {
@@ -1362,7 +1362,7 @@ public final class NetworkRegistryKt {
                               Function var995 = var2165;
                               BiConsumer var1190 = var1970;
                               int id$iv = var1775;
-                              int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                              int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                               NetworkRegistry.playToClient(id$iv, DrawClientMessage.class, var1190, var995, var800);
                            } else {
                               int var1776 = schema$iv.getId();
@@ -1376,7 +1376,7 @@ public final class NetworkRegistryKt {
                               Function var996 = var2166;
                               BiConsumer var1191 = var1971;
                               int id$iv = var1776;
-                              int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                              int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                               NetworkRegistry.playToClient(id$iv, DrawClientMessage.class, var1191, var996, var801);
                            }
 
@@ -1385,7 +1385,7 @@ public final class NetworkRegistryKt {
                            expectedDirection$iv$iv = PacketDirection.PLAY_TO_CLIENT;
                            $i$f$playTo = 0;
                            if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                              int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                              int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                               String var677 = "Wrong direction for "
                                  + FinishAssemblingVehicleMessage.class.getName()
                                  + ": "
@@ -1439,7 +1439,7 @@ public final class NetworkRegistryKt {
                                           boolean exception = bytes == 0;
                                           RegisteredPacketSchema var4 = this.$registered;
                                           if (!exception) {
-                                             int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                             int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                              String var7 = var4.getType().getSimpleName() + " must not contain a payload";
                                              throw new IllegalArgumentException(var7.toString());
                                           } else {
@@ -1463,7 +1463,7 @@ public final class NetworkRegistryKt {
                                  Function var997 = var2167;
                                  BiConsumer var1192 = var1972;
                                  int id$iv = var1777;
-                                 int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                 int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                  NetworkRegistry.playToClient(id$iv, FinishAssemblingVehicleMessage.class, var1192, var997, var802);
                               } else {
                                  int var1778 = schema$iv.getId();
@@ -1477,7 +1477,7 @@ public final class NetworkRegistryKt {
                                  Function var998 = var2168;
                                  BiConsumer var1193 = var1973;
                                  int id$iv = var1778;
-                                 int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                 int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                  NetworkRegistry.playToClient(id$iv, FinishAssemblingVehicleMessage.class, var1193, var998, var803);
                               }
 
@@ -1488,7 +1488,7 @@ public final class NetworkRegistryKt {
                               expectedDirection$iv$iv = PacketDirection.PLAY_TO_CLIENT;
                               $i$f$playTo = 0;
                               if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                 int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                 int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                  String var675 = "Wrong direction for "
                                     + FiredVisualMessage.class.getName()
                                     + ": "
@@ -1542,7 +1542,7 @@ public final class NetworkRegistryKt {
                                              boolean exception = bytes == 0;
                                              RegisteredPacketSchema var4 = this.$registered;
                                              if (!exception) {
-                                                int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                 String var7 = var4.getType().getSimpleName() + " must not contain a payload";
                                                 throw new IllegalArgumentException(var7.toString());
                                              } else {
@@ -1566,7 +1566,7 @@ public final class NetworkRegistryKt {
                                     Function var999 = var2169;
                                     BiConsumer var1194 = var1974;
                                     int id$iv = var1779;
-                                    int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                    int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                     NetworkRegistry.playToClient(id$iv, FiredVisualMessage.class, var1194, var999, var804);
                                  } else {
                                     int var1780 = schema$iv.getId();
@@ -1580,7 +1580,7 @@ public final class NetworkRegistryKt {
                                     Function var1000 = var2170;
                                     BiConsumer var1195 = var1975;
                                     int id$iv = var1780;
-                                    int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                    int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                     NetworkRegistry.playToClient(id$iv, FiredVisualMessage.class, var1195, var1000, var805);
                                  }
 
@@ -1591,7 +1591,7 @@ public final class NetworkRegistryKt {
                                  expectedDirection$iv$iv = PacketDirection.PLAY_TO_CLIENT;
                                  $i$f$playTo = 0;
                                  if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                    int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                    int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                     String var673 = "Wrong direction for "
                                        + LivingGunKillMessage.class.getName()
                                        + ": "
@@ -1645,7 +1645,7 @@ public final class NetworkRegistryKt {
                                                 boolean exception = bytes == 0;
                                                 RegisteredPacketSchema var4 = this.$registered;
                                                 if (!exception) {
-                                                   int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                   int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                    String var7 = var4.getType().getSimpleName() + " must not contain a payload";
                                                    throw new IllegalArgumentException(var7.toString());
                                                 } else {
@@ -1669,7 +1669,7 @@ public final class NetworkRegistryKt {
                                        Function var1001 = var2171;
                                        BiConsumer var1196 = var1976;
                                        int id$iv = var1781;
-                                       int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                       int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                        NetworkRegistry.playToClient(id$iv, LivingGunKillMessage.class, var1196, var1001, var806);
                                     } else {
                                        int var1782 = schema$iv.getId();
@@ -1683,7 +1683,7 @@ public final class NetworkRegistryKt {
                                        Function var1002 = var2172;
                                        BiConsumer var1197 = var1977;
                                        int id$iv = var1782;
-                                       int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                       int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                        NetworkRegistry.playToClient(id$iv, LivingGunKillMessage.class, var1197, var1002, var807);
                                     }
 
@@ -1702,7 +1702,7 @@ public final class NetworkRegistryKt {
                                     expectedDirection$iv$iv = PacketDirection.PLAY_TO_CLIENT;
                                     $i$f$playTo = 0;
                                     if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                       int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                       int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                        String var671 = "Wrong direction for "
                                           + PlayerVariablesSyncMessage.class.getName()
                                           + ": "
@@ -1756,7 +1756,7 @@ public final class NetworkRegistryKt {
                                                    boolean exception = bytes == 0;
                                                    RegisteredPacketSchema var4 = this.$registered;
                                                    if (!exception) {
-                                                      int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                      int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                       String var7 = var4.getType().getSimpleName() + " must not contain a payload";
                                                       throw new IllegalArgumentException(var7.toString());
                                                    } else {
@@ -1780,7 +1780,7 @@ public final class NetworkRegistryKt {
                                           Function var1003 = var2173;
                                           BiConsumer var1198 = var1978;
                                           int id$iv = var1783;
-                                          int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                          int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                           NetworkRegistry.playToClient(id$iv, PlayerVariablesSyncMessage.class, var1198, var1003, var808);
                                        } else {
                                           int var1784 = schema$iv.getId();
@@ -1794,7 +1794,7 @@ public final class NetworkRegistryKt {
                                           Function var1004 = var2174;
                                           BiConsumer var1199 = var1979;
                                           int id$iv = var1784;
-                                          int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                          int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                           NetworkRegistry.playToClient(id$iv, PlayerVariablesSyncMessage.class, var1199, var1004, var809);
                                        }
 
@@ -1803,7 +1803,7 @@ public final class NetworkRegistryKt {
                                        expectedDirection$iv$iv = PacketDirection.PLAY_TO_CLIENT;
                                        $i$f$playTo = 0;
                                        if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                          int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                          int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                           String var669 = "Wrong direction for "
                                              + RadarMenuCloseMessage.class.getName()
                                              + ": "
@@ -1857,7 +1857,7 @@ public final class NetworkRegistryKt {
                                                       boolean exception = bytes == 0;
                                                       RegisteredPacketSchema var4 = this.$registered;
                                                       if (!exception) {
-                                                         int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                         int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                          String var7 = var4.getType().getSimpleName() + " must not contain a payload";
                                                          throw new IllegalArgumentException(var7.toString());
                                                       } else {
@@ -1881,7 +1881,7 @@ public final class NetworkRegistryKt {
                                              Function var1005 = var2175;
                                              BiConsumer var1200 = var1980;
                                              int id$iv = var1785;
-                                             int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                             int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                              NetworkRegistry.playToClient(id$iv, RadarMenuCloseMessage.class, var1200, var1005, var810);
                                           } else {
                                              int var1786 = schema$iv.getId();
@@ -1895,7 +1895,7 @@ public final class NetworkRegistryKt {
                                              Function var1006 = var2176;
                                              BiConsumer var1201 = var1981;
                                              int id$iv = var1786;
-                                             int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                             int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                              NetworkRegistry.playToClient(id$iv, RadarMenuCloseMessage.class, var1201, var1006, var811);
                                           }
 
@@ -1904,7 +1904,7 @@ public final class NetworkRegistryKt {
                                           expectedDirection$iv$iv = PacketDirection.PLAY_TO_CLIENT;
                                           $i$f$playTo = 0;
                                           if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                             int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                             int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                              String var667 = "Wrong direction for "
                                                 + RadarMenuOpenMessage.class.getName()
                                                 + ": "
@@ -1958,7 +1958,7 @@ public final class NetworkRegistryKt {
                                                          boolean exception = bytes == 0;
                                                          RegisteredPacketSchema var4 = this.$registered;
                                                          if (!exception) {
-                                                            int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                            int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                             String var7 = var4.getType().getSimpleName() + " must not contain a payload";
                                                             throw new IllegalArgumentException(var7.toString());
                                                          } else {
@@ -1982,7 +1982,7 @@ public final class NetworkRegistryKt {
                                                 Function var1007 = var2177;
                                                 BiConsumer var1202 = var1982;
                                                 int id$iv = var1787;
-                                                int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                 NetworkRegistry.playToClient(id$iv, RadarMenuOpenMessage.class, var1202, var1007, var812);
                                              } else {
                                                 int var1788 = schema$iv.getId();
@@ -1996,7 +1996,7 @@ public final class NetworkRegistryKt {
                                                 Function var1008 = var2178;
                                                 BiConsumer var1203 = var1983;
                                                 int id$iv = var1788;
-                                                int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                 NetworkRegistry.playToClient(id$iv, RadarMenuOpenMessage.class, var1203, var1008, var813);
                                              }
 
@@ -2007,7 +2007,7 @@ public final class NetworkRegistryKt {
                                              expectedDirection$iv$iv = PacketDirection.PLAY_TO_CLIENT;
                                              $i$f$playTo = 0;
                                              if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                                int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                 String var665 = "Wrong direction for "
                                                    + ResetCameraTypeMessage.class.getName()
                                                    + ": "
@@ -2062,7 +2062,7 @@ public final class NetworkRegistryKt {
                                                             boolean exception = bytes == 0;
                                                             RegisteredPacketSchema var4 = this.$registered;
                                                             if (!exception) {
-                                                               int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                               int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                String var7 = var4.getType().getSimpleName() + " must not contain a payload";
                                                                throw new IllegalArgumentException(var7.toString());
                                                             } else {
@@ -2086,7 +2086,7 @@ public final class NetworkRegistryKt {
                                                    Function var1009 = var2179;
                                                    BiConsumer var1204 = var1984;
                                                    int id$iv = var1789;
-                                                   int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                   int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                    NetworkRegistry.playToClient(id$iv, ResetCameraTypeMessage.class, var1204, var1009, var814);
                                                 } else {
                                                    int var1790 = schema$iv.getId();
@@ -2100,7 +2100,7 @@ public final class NetworkRegistryKt {
                                                    Function var1010 = var2180;
                                                    BiConsumer var1205 = var1985;
                                                    int id$iv = var1790;
-                                                   int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                   int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                    NetworkRegistry.playToClient(id$iv, ResetCameraTypeMessage.class, var1205, var1010, var815);
                                                 }
 
@@ -2111,7 +2111,7 @@ public final class NetworkRegistryKt {
                                                 expectedDirection$iv$iv = PacketDirection.PLAY_TO_CLIENT;
                                                 $i$f$playTo = 0;
                                                 if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                                   int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                   int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                    String var663 = "Wrong direction for "
                                                       + ShakeClientMessage.class.getName()
                                                       + ": "
@@ -2166,7 +2166,7 @@ public final class NetworkRegistryKt {
                                                                boolean exception = bytes == 0;
                                                                RegisteredPacketSchema var4 = this.$registered;
                                                                if (!exception) {
-                                                                  int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                  int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                   String var7 = var4.getType().getSimpleName() + " must not contain a payload";
                                                                   throw new IllegalArgumentException(var7.toString());
                                                                } else {
@@ -2190,7 +2190,7 @@ public final class NetworkRegistryKt {
                                                       Function var1011 = var2181;
                                                       BiConsumer var1206 = var1986;
                                                       int id$iv = var1791;
-                                                      int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                      int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                       NetworkRegistry.playToClient(id$iv, ShakeClientMessage.class, var1206, var1011, var816);
                                                    } else {
                                                       int var1792 = schema$iv.getId();
@@ -2204,7 +2204,7 @@ public final class NetworkRegistryKt {
                                                       Function var1012 = var2182;
                                                       BiConsumer var1207 = var1987;
                                                       int id$iv = var1792;
-                                                      int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                      int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                       NetworkRegistry.playToClient(id$iv, ShakeClientMessage.class, var1207, var1012, var817);
                                                    }
 
@@ -2215,7 +2215,7 @@ public final class NetworkRegistryKt {
                                                    expectedDirection$iv$iv = PacketDirection.PLAY_TO_CLIENT;
                                                    $i$f$playTo = 0;
                                                    if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                                      int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                      int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                       String var661 = "Wrong direction for "
                                                          + ShootClientMessage.class.getName()
                                                          + ": "
@@ -2270,7 +2270,7 @@ public final class NetworkRegistryKt {
                                                                   boolean exception = bytes == 0;
                                                                   RegisteredPacketSchema var4 = this.$registered;
                                                                   if (!exception) {
-                                                                     int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                     int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                      String var7 = var4.getType().getSimpleName() + " must not contain a payload";
                                                                      throw new IllegalArgumentException(var7.toString());
                                                                   } else {
@@ -2294,7 +2294,7 @@ public final class NetworkRegistryKt {
                                                          Function var1013 = var2183;
                                                          BiConsumer var1208 = var1988;
                                                          int id$iv = var1793;
-                                                         int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                         int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                          NetworkRegistry.playToClient(id$iv, ShootClientMessage.class, var1208, var1013, var818);
                                                       } else {
                                                          int var1794 = schema$iv.getId();
@@ -2308,7 +2308,7 @@ public final class NetworkRegistryKt {
                                                          Function var1014 = var2184;
                                                          BiConsumer var1209 = var1989;
                                                          int id$iv = var1794;
-                                                         int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                         int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                          NetworkRegistry.playToClient(id$iv, ShootClientMessage.class, var1209, var1014, var819);
                                                       }
 
@@ -2327,7 +2327,7 @@ public final class NetworkRegistryKt {
                                                       expectedDirection$iv$iv = PacketDirection.PLAY_TO_CLIENT;
                                                       $i$f$playTo = 0;
                                                       if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                                         int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                         int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                          String var659 = "Wrong direction for "
                                                             + SoundClientMessage.class.getName()
                                                             + ": "
@@ -2382,7 +2382,7 @@ public final class NetworkRegistryKt {
                                                                      boolean exception = bytes == 0;
                                                                      RegisteredPacketSchema var4 = this.$registered;
                                                                      if (!exception) {
-                                                                        int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                        int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                         String var7 = var4.getType().getSimpleName() + " must not contain a payload";
                                                                         throw new IllegalArgumentException(var7.toString());
                                                                      } else {
@@ -2406,7 +2406,7 @@ public final class NetworkRegistryKt {
                                                             Function var1015 = var2185;
                                                             BiConsumer var1210 = var1990;
                                                             int id$iv = var1795;
-                                                            int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                            int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                             NetworkRegistry.playToClient(id$iv, SoundClientMessage.class, var1210, var1015, var820);
                                                          } else {
                                                             int var1796 = schema$iv.getId();
@@ -2420,7 +2420,7 @@ public final class NetworkRegistryKt {
                                                             Function var1016 = var2186;
                                                             BiConsumer var1211 = var1991;
                                                             int id$iv = var1796;
-                                                            int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                            int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                             NetworkRegistry.playToClient(id$iv, SoundClientMessage.class, var1211, var1016, var821);
                                                          }
 
@@ -2439,7 +2439,7 @@ public final class NetworkRegistryKt {
                                                          expectedDirection$iv$iv = PacketDirection.PLAY_TO_CLIENT;
                                                          $i$f$playTo = 0;
                                                          if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                                            int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                            int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                             String var657 = "Wrong direction for "
                                                                + TDMSyncMessage.class.getName()
                                                                + ": "
@@ -2494,7 +2494,7 @@ public final class NetworkRegistryKt {
                                                                         boolean exception = bytes == 0;
                                                                         RegisteredPacketSchema var4 = this.$registered;
                                                                         if (!exception) {
-                                                                           int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                           int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                            String var7 = var4.getType().getSimpleName() + " must not contain a payload";
                                                                            throw new IllegalArgumentException(var7.toString());
                                                                         } else {
@@ -2518,7 +2518,7 @@ public final class NetworkRegistryKt {
                                                                Function var1017 = var2187;
                                                                BiConsumer var1212 = var1992;
                                                                int id$iv = var1797;
-                                                               int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                               int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                NetworkRegistry.playToClient(id$iv, TDMSyncMessage.class, var1212, var1017, var822);
                                                             } else {
                                                                int var1798 = schema$iv.getId();
@@ -2532,7 +2532,7 @@ public final class NetworkRegistryKt {
                                                                Function var1018 = var2188;
                                                                BiConsumer var1213 = var1993;
                                                                int id$iv = var1798;
-                                                               int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                               int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                NetworkRegistry.playToClient(id$iv, TDMSyncMessage.class, var1213, var1018, var823);
                                                             }
 
@@ -2551,7 +2551,7 @@ public final class NetworkRegistryKt {
                                                             expectedDirection$iv$iv = PacketDirection.PLAY_TO_CLIENT;
                                                             $i$f$playTo = 0;
                                                             if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                                               int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                               int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                String var655 = "Wrong direction for "
                                                                   + EntitySyncMessage.class.getName()
                                                                   + ": "
@@ -2606,7 +2606,7 @@ public final class NetworkRegistryKt {
                                                                            boolean exception = bytes == 0;
                                                                            RegisteredPacketSchema var4 = this.$registered;
                                                                            if (!exception) {
-                                                                              int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                              int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                               String var7 = var4.getType().getSimpleName() + " must not contain a payload";
                                                                               throw new IllegalArgumentException(var7.toString());
                                                                            } else {
@@ -2631,7 +2631,7 @@ public final class NetworkRegistryKt {
                                                                   Function var1019 = var2189;
                                                                   BiConsumer var1214 = var1994;
                                                                   int id$iv = var1799;
-                                                                  int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                  int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                   NetworkRegistry.playToClient(id$iv, EntitySyncMessage.class, var1214, var1019, var824);
                                                                } else {
                                                                   int var1800 = schema$iv.getId();
@@ -2645,7 +2645,7 @@ public final class NetworkRegistryKt {
                                                                   Function var1020 = var2190;
                                                                   BiConsumer var1215 = var1995;
                                                                   int id$iv = var1800;
-                                                                  int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                  int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                   NetworkRegistry.playToClient(id$iv, EntitySyncMessage.class, var1215, var1020, var825);
                                                                }
 
@@ -2664,7 +2664,7 @@ public final class NetworkRegistryKt {
                                                                expectedDirection$iv$iv = PacketDirection.PLAY_TO_CLIENT;
                                                                $i$f$playTo = 0;
                                                                if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                                                  int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                  int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                   String var653 = "Wrong direction for "
                                                                      + PlayerInfoSyncMessage.class.getName()
                                                                      + ": "
@@ -2719,7 +2719,7 @@ public final class NetworkRegistryKt {
                                                                               boolean exception = bytes == 0;
                                                                               RegisteredPacketSchema var4 = this.$registered;
                                                                               if (!exception) {
-                                                                                 int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                 int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                  String var7 = var4.getType().getSimpleName() + " must not contain a payload";
                                                                                  throw new IllegalArgumentException(var7.toString());
                                                                               } else {
@@ -2744,7 +2744,7 @@ public final class NetworkRegistryKt {
                                                                      Function var1021 = var2191;
                                                                      BiConsumer var1216 = var1996;
                                                                      int id$iv = var1801;
-                                                                     int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                     int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                      NetworkRegistry.playToClient(id$iv, PlayerInfoSyncMessage.class, var1216, var1021, var826);
                                                                   } else {
                                                                      int var1802 = schema$iv.getId();
@@ -2758,7 +2758,7 @@ public final class NetworkRegistryKt {
                                                                      Function var1022 = var2192;
                                                                      BiConsumer var1217 = var1997;
                                                                      int id$iv = var1802;
-                                                                     int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                     int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                      NetworkRegistry.playToClient(id$iv, PlayerInfoSyncMessage.class, var1217, var1022, var827);
                                                                   }
 
@@ -2777,7 +2777,7 @@ public final class NetworkRegistryKt {
                                                                   expectedDirection$iv$iv = PacketDirection.PLAY_TO_CLIENT;
                                                                   $i$f$playTo = 0;
                                                                   if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                                                     int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                     int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                      String var651 = "Wrong direction for "
                                                                         + ClientVehicleItemMessage.class.getName()
                                                                         + ": "
@@ -2835,7 +2835,7 @@ public final class NetworkRegistryKt {
                                                                                  boolean exception = bytes == 0;
                                                                                  RegisteredPacketSchema var4 = this.$registered;
                                                                                  if (!exception) {
-                                                                                    int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                    int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                     String var7 = var4.getType().getSimpleName()
                                                                                        + " must not contain a payload";
                                                                                     throw new IllegalArgumentException(var7.toString());
@@ -2861,7 +2861,7 @@ public final class NetworkRegistryKt {
                                                                         Function var1023 = var2193;
                                                                         BiConsumer var1218 = var1998;
                                                                         int id$iv = var1803;
-                                                                        int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                        int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                         NetworkRegistry.playToClient(
                                                                            id$iv, ClientVehicleItemMessage.class, var1218, var1023, var828
                                                                         );
@@ -2877,7 +2877,7 @@ public final class NetworkRegistryKt {
                                                                         Function var1024 = var2194;
                                                                         BiConsumer var1219 = var1999;
                                                                         int id$iv = var1804;
-                                                                        int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                        int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                         NetworkRegistry.playToClient(
                                                                            id$iv, ClientVehicleItemMessage.class, var1219, var1024, var829
                                                                         );
@@ -2888,7 +2888,7 @@ public final class NetworkRegistryKt {
                                                                      expectedDirection$iv$iv = PacketDirection.PLAY_TO_SERVER;
                                                                      $i$f$playTo = 0;
                                                                      if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                                                        int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                        int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                         String var649 = "Wrong direction for "
                                                                            + AdjustMortarAngleMessage.class.getName()
                                                                            + ": "
@@ -2946,7 +2946,7 @@ public final class NetworkRegistryKt {
                                                                                     boolean exception = bytes == 0;
                                                                                     RegisteredPacketSchema var4 = this.$registered;
                                                                                     if (!exception) {
-                                                                                       int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                       int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                        String var7 = var4.getType().getSimpleName()
                                                                                           + " must not contain a payload";
                                                                                        throw new IllegalArgumentException(var7.toString());
@@ -2972,7 +2972,7 @@ public final class NetworkRegistryKt {
                                                                            Function var1025 = var2195;
                                                                            BiConsumer var1220 = var2000;
                                                                            int id$iv = var1805;
-                                                                           int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                           int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                            NetworkRegistry.playToServer(
                                                                               id$iv, AdjustMortarAngleMessage.class, var1220, var1025, var830
                                                                            );
@@ -2988,7 +2988,7 @@ public final class NetworkRegistryKt {
                                                                            Function var1026 = var2196;
                                                                            BiConsumer var1221 = var2001;
                                                                            int id$iv = var1806;
-                                                                           int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                           int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                            NetworkRegistry.playToServer(
                                                                               id$iv, AdjustMortarAngleMessage.class, var1221, var1026, var831
                                                                            );
@@ -2999,7 +2999,7 @@ public final class NetworkRegistryKt {
                                                                         expectedDirection$iv$iv = PacketDirection.PLAY_TO_SERVER;
                                                                         $i$f$playTo = 0;
                                                                         if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                                                           int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                           int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                            String var647 = "Wrong direction for "
                                                                               + AdjustZoomFovMessage.class.getName()
                                                                               + ": "
@@ -3057,7 +3057,7 @@ public final class NetworkRegistryKt {
                                                                                        boolean exception = bytes == 0;
                                                                                        RegisteredPacketSchema var4 = this.$registered;
                                                                                        if (!exception) {
-                                                                                          int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                          int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                           String var7 = var4.getType().getSimpleName()
                                                                                              + " must not contain a payload";
                                                                                           throw new IllegalArgumentException(var7.toString());
@@ -3083,7 +3083,7 @@ public final class NetworkRegistryKt {
                                                                               Function var1027 = var2197;
                                                                               BiConsumer var1222 = var2002;
                                                                               int id$iv = var1807;
-                                                                              int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                              int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                               NetworkRegistry.playToServer(
                                                                                  id$iv, AdjustZoomFovMessage.class, var1222, var1027, var832
                                                                               );
@@ -3099,7 +3099,7 @@ public final class NetworkRegistryKt {
                                                                               Function var1028 = var2198;
                                                                               BiConsumer var1223 = var2003;
                                                                               int id$iv = var1808;
-                                                                              int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                              int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                               NetworkRegistry.playToServer(
                                                                                  id$iv, AdjustZoomFovMessage.class, var1223, var1028, var833
                                                                               );
@@ -3112,7 +3112,7 @@ public final class NetworkRegistryKt {
                                                                            expectedDirection$iv$iv = PacketDirection.PLAY_TO_SERVER;
                                                                            $i$f$playTo = 0;
                                                                            if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                                                              int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                              int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                               String var645 = "Wrong direction for "
                                                                                  + AimVillagerMessage.class.getName()
                                                                                  + ": "
@@ -3170,7 +3170,7 @@ public final class NetworkRegistryKt {
                                                                                           boolean exception = bytes == 0;
                                                                                           RegisteredPacketSchema var4 = this.$registered;
                                                                                           if (!exception) {
-                                                                                             int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                             int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                              String var7 = var4.getType().getSimpleName()
                                                                                                 + " must not contain a payload";
                                                                                              throw new IllegalArgumentException(var7.toString());
@@ -3196,7 +3196,7 @@ public final class NetworkRegistryKt {
                                                                                  Function var1029 = var2199;
                                                                                  BiConsumer var1224 = var2004;
                                                                                  int id$iv = var1809;
-                                                                                 int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                 int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                  NetworkRegistry.playToServer(
                                                                                     id$iv, AimVillagerMessage.class, var1224, var1029, var834
                                                                                  );
@@ -3212,7 +3212,7 @@ public final class NetworkRegistryKt {
                                                                                  Function var1030 = var2200;
                                                                                  BiConsumer var1225 = var2005;
                                                                                  int id$iv = var1810;
-                                                                                 int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                 int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                  NetworkRegistry.playToServer(
                                                                                     id$iv, AimVillagerMessage.class, var1225, var1030, var835
                                                                                  );
@@ -3225,7 +3225,7 @@ public final class NetworkRegistryKt {
                                                                               expectedDirection$iv$iv = PacketDirection.PLAY_TO_SERVER;
                                                                               $i$f$playTo = 0;
                                                                               if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                                                                 int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                 int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                  String var643 = "Wrong direction for "
                                                                                     + AssembleVehicleMessage.class.getName()
                                                                                     + ": "
@@ -3284,7 +3284,7 @@ public final class NetworkRegistryKt {
                                                                                              boolean exception = bytes == 0;
                                                                                              RegisteredPacketSchema var4 = this.$registered;
                                                                                              if (!exception) {
-                                                                                                int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                 String var7 = var4.getType().getSimpleName()
                                                                                                    + " must not contain a payload";
                                                                                                 throw new IllegalArgumentException(var7.toString());
@@ -3310,7 +3310,7 @@ public final class NetworkRegistryKt {
                                                                                     Function var1031 = var2201;
                                                                                     BiConsumer var1226 = var2006;
                                                                                     int id$iv = var1811;
-                                                                                    int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                    int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                     NetworkRegistry.playToServer(
                                                                                        id$iv, AssembleVehicleMessage.class, var1226, var1031, var836
                                                                                     );
@@ -3326,7 +3326,7 @@ public final class NetworkRegistryKt {
                                                                                     Function var1032 = var2202;
                                                                                     BiConsumer var1227 = var2007;
                                                                                     int id$iv = var1812;
-                                                                                    int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                    int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                     NetworkRegistry.playToServer(
                                                                                        id$iv, AssembleVehicleMessage.class, var1227, var1032, var837
                                                                                     );
@@ -3339,7 +3339,7 @@ public final class NetworkRegistryKt {
                                                                                  expectedDirection$iv$iv = PacketDirection.PLAY_TO_SERVER;
                                                                                  $i$f$playTo = 0;
                                                                                  if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                                                                    int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                    int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                     String var641 = "Wrong direction for "
                                                                                        + ChangeVehicleSeatMessage.class.getName()
                                                                                        + ": "
@@ -3398,7 +3398,7 @@ public final class NetworkRegistryKt {
                                                                                                 boolean exception = bytes == 0;
                                                                                                 RegisteredPacketSchema var4 = this.$registered;
                                                                                                 if (!exception) {
-                                                                                                   int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                   int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                    String var7 = var4.getType().getSimpleName()
                                                                                                       + " must not contain a payload";
                                                                                                    throw new IllegalArgumentException(var7.toString());
@@ -3425,7 +3425,7 @@ public final class NetworkRegistryKt {
                                                                                        Function var1033 = var2203;
                                                                                        BiConsumer var1228 = var2008;
                                                                                        int id$iv = var1813;
-                                                                                       int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                       int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                        NetworkRegistry.playToServer(
                                                                                           id$iv, ChangeVehicleSeatMessage.class, var1228, var1033, var838
                                                                                        );
@@ -3441,7 +3441,7 @@ public final class NetworkRegistryKt {
                                                                                        Function var1034 = var2204;
                                                                                        BiConsumer var1229 = var2009;
                                                                                        int id$iv = var1814;
-                                                                                       int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                       int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                        NetworkRegistry.playToServer(
                                                                                           id$iv, ChangeVehicleSeatMessage.class, var1229, var1034, var839
                                                                                        );
@@ -3454,7 +3454,7 @@ public final class NetworkRegistryKt {
                                                                                     expectedDirection$iv$iv = PacketDirection.PLAY_TO_SERVER;
                                                                                     $i$f$playTo = 0;
                                                                                     if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                                                                       int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                       int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                        String var639 = "Wrong direction for "
                                                                                           + ActiveThermalImagingMessage.class.getName()
                                                                                           + ": "
@@ -3513,7 +3513,7 @@ public final class NetworkRegistryKt {
                                                                                                    boolean exception = bytes == 0;
                                                                                                    RegisteredPacketSchema var4 = this.$registered;
                                                                                                    if (!exception) {
-                                                                                                      int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                      int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                       String var7 = var4.getType().getSimpleName()
                                                                                                          + " must not contain a payload";
                                                                                                       throw new IllegalArgumentException(var7.toString());
@@ -3542,7 +3542,7 @@ public final class NetworkRegistryKt {
                                                                                           Function var1035 = var2205;
                                                                                           BiConsumer var1230 = var2010;
                                                                                           int id$iv = var1815;
-                                                                                          int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                          int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                           NetworkRegistry.playToServer(
                                                                                              id$iv, ActiveThermalImagingMessage.class, var1230, var1035, var840
                                                                                           );
@@ -3558,7 +3558,7 @@ public final class NetworkRegistryKt {
                                                                                           Function var1036 = var2206;
                                                                                           BiConsumer var1231 = var2011;
                                                                                           int id$iv = var1816;
-                                                                                          int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                          int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                           NetworkRegistry.playToServer(
                                                                                              id$iv, ActiveThermalImagingMessage.class, var1231, var1036, var841
                                                                                           );
@@ -3571,7 +3571,7 @@ public final class NetworkRegistryKt {
                                                                                        expectedDirection$iv$iv = PacketDirection.PLAY_TO_SERVER;
                                                                                        $i$f$playTo = 0;
                                                                                        if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                                                                          int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                          int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                           String var637 = "Wrong direction for "
                                                                                              + ArtilleryIndicatorFireMessage.class.getName()
                                                                                              + ": "
@@ -3631,7 +3631,7 @@ public final class NetworkRegistryKt {
                                                                                                       boolean exception = bytes == 0;
                                                                                                       RegisteredPacketSchema var4 = this.$registered;
                                                                                                       if (!exception) {
-                                                                                                         int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                         int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                          String var7 = var4.getType().getSimpleName()
                                                                                                             + " must not contain a payload";
                                                                                                          throw new IllegalArgumentException(var7.toString());
@@ -3660,7 +3660,7 @@ public final class NetworkRegistryKt {
                                                                                              Function var1037 = var2207;
                                                                                              BiConsumer var1232 = var2012;
                                                                                              int id$iv = var1817;
-                                                                                             int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                             int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                              NetworkRegistry.playToServer(
                                                                                                 id$iv,
                                                                                                 ArtilleryIndicatorFireMessage.class,
@@ -3680,7 +3680,7 @@ public final class NetworkRegistryKt {
                                                                                              Function var1038 = var2208;
                                                                                              BiConsumer var1233 = var2013;
                                                                                              int id$iv = var1818;
-                                                                                             int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                             int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                              NetworkRegistry.playToServer(
                                                                                                 id$iv,
                                                                                                 ArtilleryIndicatorFireMessage.class,
@@ -3707,7 +3707,7 @@ public final class NetworkRegistryKt {
                                                                                           expectedDirection$iv$iv = PacketDirection.PLAY_TO_SERVER;
                                                                                           $i$f$playTo = 0;
                                                                                           if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                                                                             int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                             int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                              String var635 = "Wrong direction for "
                                                                                                 + DogTagFinishEditMessage.class.getName()
                                                                                                 + ": "
@@ -3769,7 +3769,7 @@ public final class NetworkRegistryKt {
                                                                                                          boolean exception = bytes == 0;
                                                                                                          RegisteredPacketSchema var4 = this.$registered;
                                                                                                          if (!exception) {
-                                                                                                            int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                            int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                             String var7 = var4.getType().getSimpleName()
                                                                                                                + " must not contain a payload";
                                                                                                             throw new IllegalArgumentException(var7.toString());
@@ -3798,7 +3798,7 @@ public final class NetworkRegistryKt {
                                                                                                 Function var1039 = var2209;
                                                                                                 BiConsumer var1234 = var2014;
                                                                                                 int id$iv = var1819;
-                                                                                                int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                 NetworkRegistry.playToServer(
                                                                                                    id$iv,
                                                                                                    DogTagFinishEditMessage.class,
@@ -3818,7 +3818,7 @@ public final class NetworkRegistryKt {
                                                                                                 Function var1040 = var2210;
                                                                                                 BiConsumer var1235 = var2015;
                                                                                                 int id$iv = var1820;
-                                                                                                int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                 NetworkRegistry.playToServer(
                                                                                                    id$iv,
                                                                                                    DogTagFinishEditMessage.class,
@@ -3845,7 +3845,7 @@ public final class NetworkRegistryKt {
                                                                                              expectedDirection$iv$iv = PacketDirection.PLAY_TO_SERVER;
                                                                                              $i$f$playTo = 0;
                                                                                              if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                                                                                int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                 String var633 = "Wrong direction for "
                                                                                                    + DoubleJumpMessage.class.getName()
                                                                                                    + ": "
@@ -3907,7 +3907,7 @@ public final class NetworkRegistryKt {
                                                                                                             boolean exception = bytes == 0;
                                                                                                             RegisteredPacketSchema var4 = this.$registered;
                                                                                                             if (!exception) {
-                                                                                                               int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                               int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                String var7 = var4.getType().getSimpleName()
                                                                                                                   + " must not contain a payload";
                                                                                                                throw new IllegalArgumentException(
@@ -3939,7 +3939,7 @@ public final class NetworkRegistryKt {
                                                                                                    Function var1041 = var2211;
                                                                                                    BiConsumer var1236 = var2016;
                                                                                                    int id$iv = var1821;
-                                                                                                   int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                   int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                    NetworkRegistry.playToServer(
                                                                                                       id$iv, DoubleJumpMessage.class, var1236, var1041, var846
                                                                                                    );
@@ -3955,7 +3955,7 @@ public final class NetworkRegistryKt {
                                                                                                    Function var1042 = var2212;
                                                                                                    BiConsumer var1237 = var2017;
                                                                                                    int id$iv = var1822;
-                                                                                                   int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                   int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                    NetworkRegistry.playToServer(
                                                                                                       id$iv, DoubleJumpMessage.class, var1237, var1042, var847
                                                                                                    );
@@ -3978,7 +3978,7 @@ public final class NetworkRegistryKt {
                                                                                                 expectedDirection$iv$iv = PacketDirection.PLAY_TO_SERVER;
                                                                                                 $i$f$playTo = 0;
                                                                                                 if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                                                                                   int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                   int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                    String var631 = "Wrong direction for "
                                                                                                       + DroneFireMessage.class.getName()
                                                                                                       + ": "
@@ -4044,7 +4044,7 @@ public final class NetworkRegistryKt {
                                                                                                                boolean exception = bytes == 0;
                                                                                                                RegisteredPacketSchema var4 = this.$registered;
                                                                                                                if (!exception) {
-                                                                                                                  int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                  int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                   String var7 = var4.getType().getSimpleName()
                                                                                                                      + " must not contain a payload";
                                                                                                                   throw new IllegalArgumentException(
@@ -4076,7 +4076,7 @@ public final class NetworkRegistryKt {
                                                                                                       Function var1043 = var2213;
                                                                                                       BiConsumer var1238 = var2018;
                                                                                                       int id$iv = var1823;
-                                                                                                      int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                      int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                       NetworkRegistry.playToServer(
                                                                                                          id$iv,
                                                                                                          DroneFireMessage.class,
@@ -4096,7 +4096,7 @@ public final class NetworkRegistryKt {
                                                                                                       Function var1044 = var2214;
                                                                                                       BiConsumer var1239 = var2019;
                                                                                                       int id$iv = var1824;
-                                                                                                      int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                      int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                       NetworkRegistry.playToServer(
                                                                                                          id$iv,
                                                                                                          DroneFireMessage.class,
@@ -4123,7 +4123,7 @@ public final class NetworkRegistryKt {
                                                                                                    expectedDirection$iv$iv = PacketDirection.PLAY_TO_SERVER;
                                                                                                    $i$f$playTo = 0;
                                                                                                    if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                                                                                      int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                      int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                       String var629 = "Wrong direction for "
                                                                                                          + EditMessage.class.getName()
                                                                                                          + ": "
@@ -4191,7 +4191,7 @@ public final class NetworkRegistryKt {
                                                                                                                   boolean exception = bytes == 0;
                                                                                                                   RegisteredPacketSchema var4 = this.$registered;
                                                                                                                   if (!exception) {
-                                                                                                                     int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                     int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                      String var7 = var4.getType()
                                                                                                                            .getSimpleName()
                                                                                                                         + " must not contain a payload";
@@ -4224,7 +4224,7 @@ public final class NetworkRegistryKt {
                                                                                                          Function var1045 = var2215;
                                                                                                          BiConsumer var1240 = var2020;
                                                                                                          int id$iv = var1825;
-                                                                                                         int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                         int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                          NetworkRegistry.playToServer(
                                                                                                             id$iv, EditMessage.class, var1240, var1045, var850
                                                                                                          );
@@ -4240,7 +4240,7 @@ public final class NetworkRegistryKt {
                                                                                                          Function var1046 = var2216;
                                                                                                          BiConsumer var1241 = var2021;
                                                                                                          int id$iv = var1826;
-                                                                                                         int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                         int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                          NetworkRegistry.playToServer(
                                                                                                             id$iv, EditMessage.class, var1241, var1046, var851
                                                                                                          );
@@ -4263,7 +4263,7 @@ public final class NetworkRegistryKt {
                                                                                                       expectedDirection$iv$iv = PacketDirection.PLAY_TO_SERVER;
                                                                                                       $i$f$playTo = 0;
                                                                                                       if (schema$iv.getDirection() != expectedDirection$iv$iv) {
-                                                                                                         int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                         int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                          String var627 = "Wrong direction for "
                                                                                                             + FireKeyMessage.class.getName()
                                                                                                             + ": "
@@ -4335,7 +4335,7 @@ public final class NetworkRegistryKt {
                                                                                                                      boolean exception = bytes == 0;
                                                                                                                      RegisteredPacketSchema var4 = this.$registered;
                                                                                                                      if (!exception) {
-                                                                                                                        int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                        int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                         String var7 = var4.getType()
                                                                                                                               .getSimpleName()
                                                                                                                            + " must not contain a payload";
@@ -4370,7 +4370,7 @@ public final class NetworkRegistryKt {
                                                                                                             Function var1047 = var2217;
                                                                                                             BiConsumer var1242 = var2022;
                                                                                                             int id$iv = var1827;
-                                                                                                            int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                            int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                             NetworkRegistry.playToServer(
                                                                                                                id$iv,
                                                                                                                FireKeyMessage.class,
@@ -4390,7 +4390,7 @@ public final class NetworkRegistryKt {
                                                                                                             Function var1048 = var2218;
                                                                                                             BiConsumer var1243 = var2023;
                                                                                                             int id$iv = var1828;
-                                                                                                            int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                            int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                             NetworkRegistry.playToServer(
                                                                                                                id$iv,
                                                                                                                FireKeyMessage.class,
@@ -4418,7 +4418,7 @@ public final class NetworkRegistryKt {
                                                                                                          $i$f$playTo = 0;
                                                                                                          if (schema$iv.getDirection()
                                                                                                             != expectedDirection$iv$iv) {
-                                                                                                            int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                            int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                             String var625 = "Wrong direction for "
                                                                                                                + FireModeMessage.class.getName()
                                                                                                                + ": "
@@ -4492,7 +4492,7 @@ public final class NetworkRegistryKt {
                                                                                                                         boolean exception = bytes == 0;
                                                                                                                         RegisteredPacketSchema var4 = this.$registered;
                                                                                                                         if (!exception) {
-                                                                                                                           int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                           int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                            String var7 = var4.getType()
                                                                                                                                  .getSimpleName()
                                                                                                                               + " must not contain a payload";
@@ -4527,7 +4527,7 @@ public final class NetworkRegistryKt {
                                                                                                                Function var1049 = var2219;
                                                                                                                BiConsumer var1244 = var2024;
                                                                                                                int id$iv = var1829;
-                                                                                                               int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                               int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                NetworkRegistry.playToServer(
                                                                                                                   id$iv,
                                                                                                                   FireModeMessage.class,
@@ -4547,7 +4547,7 @@ public final class NetworkRegistryKt {
                                                                                                                Function var1050 = var2220;
                                                                                                                BiConsumer var1245 = var2025;
                                                                                                                int id$iv = var1830;
-                                                                                                               int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                               int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                NetworkRegistry.playToServer(
                                                                                                                   id$iv,
                                                                                                                   FireModeMessage.class,
@@ -4575,7 +4575,7 @@ public final class NetworkRegistryKt {
                                                                                                             $i$f$playTo = 0;
                                                                                                             if (schema$iv.getDirection()
                                                                                                                != expectedDirection$iv$iv) {
-                                                                                                               int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                               int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                String var623 = "Wrong direction for "
                                                                                                                   + FiringParametersEditMessage.class.getName()
                                                                                                                   + ": "
@@ -4654,7 +4654,7 @@ public final class NetworkRegistryKt {
                                                                                                                            boolean exception = bytes == 0;
                                                                                                                            RegisteredPacketSchema var4 = this.$registered;
                                                                                                                            if (!exception) {
-                                                                                                                              int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                              int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                               String var7 = var4.getType()
                                                                                                                                     .getSimpleName()
                                                                                                                                  + " must not contain a payload";
@@ -4689,7 +4689,7 @@ public final class NetworkRegistryKt {
                                                                                                                   Function var1051 = var2221;
                                                                                                                   BiConsumer var1246 = var2026;
                                                                                                                   int id$iv = var1831;
-                                                                                                                  int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                  int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                   NetworkRegistry.playToServer(
                                                                                                                      id$iv,
                                                                                                                      FiringParametersEditMessage.class,
@@ -4709,7 +4709,7 @@ public final class NetworkRegistryKt {
                                                                                                                   Function var1052 = var2222;
                                                                                                                   BiConsumer var1247 = var2027;
                                                                                                                   int id$iv = var1832;
-                                                                                                                  int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                  int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                   NetworkRegistry.playToServer(
                                                                                                                      id$iv,
                                                                                                                      FiringParametersEditMessage.class,
@@ -4737,7 +4737,7 @@ public final class NetworkRegistryKt {
                                                                                                                $i$f$playTo = 0;
                                                                                                                if (schema$iv.getDirection()
                                                                                                                   != expectedDirection$iv$iv) {
-                                                                                                                  int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                  int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                   String var621 = "Wrong direction for "
                                                                                                                      + GunReforgeMessage.class.getName()
                                                                                                                      + ": "
@@ -4819,7 +4819,7 @@ public final class NetworkRegistryKt {
                                                                                                                               boolean exception = bytes == 0;
                                                                                                                               RegisteredPacketSchema var4 = this.$registered;
                                                                                                                               if (!exception) {
-                                                                                                                                 int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                 int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                  String var7 = var4.getType()
                                                                                                                                        .getSimpleName()
                                                                                                                                     + " must not contain a payload";
@@ -4856,7 +4856,7 @@ public final class NetworkRegistryKt {
                                                                                                                      Function var1053 = var2223;
                                                                                                                      BiConsumer var1248 = var2028;
                                                                                                                      int id$iv = var1833;
-                                                                                                                     int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                     int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                      NetworkRegistry.playToServer(
                                                                                                                         id$iv,
                                                                                                                         GunReforgeMessage.class,
@@ -4876,7 +4876,7 @@ public final class NetworkRegistryKt {
                                                                                                                      Function var1054 = var2224;
                                                                                                                      BiConsumer var1249 = var2029;
                                                                                                                      int id$iv = var1834;
-                                                                                                                     int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                     int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                      NetworkRegistry.playToServer(
                                                                                                                         id$iv,
                                                                                                                         GunReforgeMessage.class,
@@ -4904,7 +4904,7 @@ public final class NetworkRegistryKt {
                                                                                                                   $i$f$playTo = 0;
                                                                                                                   if (schema$iv.getDirection()
                                                                                                                      != expectedDirection$iv$iv) {
-                                                                                                                     int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                     int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                      String var619 = "Wrong direction for "
                                                                                                                         + InteractMessage.class.getName()
                                                                                                                         + ": "
@@ -4988,7 +4988,7 @@ public final class NetworkRegistryKt {
                                                                                                                                  boolean exception = bytes == 0;
                                                                                                                                  RegisteredPacketSchema var4 = this.$registered;
                                                                                                                                  if (!exception) {
-                                                                                                                                    int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                    int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                     String var7 = var4.getType()
                                                                                                                                           .getSimpleName()
                                                                                                                                        + " must not contain a payload";
@@ -5027,7 +5027,7 @@ public final class NetworkRegistryKt {
                                                                                                                         Function var1055 = var2225;
                                                                                                                         BiConsumer var1250 = var2030;
                                                                                                                         int id$iv = var1835;
-                                                                                                                        int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                        int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                         NetworkRegistry.playToServer(
                                                                                                                            id$iv,
                                                                                                                            InteractMessage.class,
@@ -5047,7 +5047,7 @@ public final class NetworkRegistryKt {
                                                                                                                         Function var1056 = var2226;
                                                                                                                         BiConsumer var1251 = var2031;
                                                                                                                         int id$iv = var1836;
-                                                                                                                        int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                        int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                         NetworkRegistry.playToServer(
                                                                                                                            id$iv,
                                                                                                                            InteractMessage.class,
@@ -5075,7 +5075,7 @@ public final class NetworkRegistryKt {
                                                                                                                      $i$f$playTo = 0;
                                                                                                                      if (schema$iv.getDirection()
                                                                                                                         != expectedDirection$iv$iv) {
-                                                                                                                        int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                        int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                         String var617 = "Wrong direction for "
                                                                                                                            + LungeMineAttackMessage.class
                                                                                                                               .getName()
@@ -5164,7 +5164,7 @@ public final class NetworkRegistryKt {
                                                                                                                                        == 0;
                                                                                                                                     RegisteredPacketSchema var4 = this.$registered;
                                                                                                                                     if (!exception) {
-                                                                                                                                       int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                       int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                        String var7 = var4.getType()
                                                                                                                                              .getSimpleName()
                                                                                                                                           + " must not contain a payload";
@@ -5203,7 +5203,7 @@ public final class NetworkRegistryKt {
                                                                                                                            Function var1057 = var2227;
                                                                                                                            BiConsumer var1252 = var2032;
                                                                                                                            int id$iv = var1837;
-                                                                                                                           int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                           int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                            NetworkRegistry.playToServer(
                                                                                                                               id$iv,
                                                                                                                               LungeMineAttackMessage.class,
@@ -5223,7 +5223,7 @@ public final class NetworkRegistryKt {
                                                                                                                            Function var1058 = var2228;
                                                                                                                            BiConsumer var1253 = var2033;
                                                                                                                            int id$iv = var1838;
-                                                                                                                           int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                           int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                            NetworkRegistry.playToServer(
                                                                                                                               id$iv,
                                                                                                                               LungeMineAttackMessage.class,
@@ -5251,7 +5251,7 @@ public final class NetworkRegistryKt {
                                                                                                                         $i$f$playTo = 0;
                                                                                                                         if (schema$iv.getDirection()
                                                                                                                            != expectedDirection$iv$iv) {
-                                                                                                                           int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                           int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                            String var615 = "Wrong direction for "
                                                                                                                               + MeleeAttackMessage.class
                                                                                                                                  .getName()
@@ -5345,7 +5345,7 @@ public final class NetworkRegistryKt {
                                                                                                                                           == 0;
                                                                                                                                        RegisteredPacketSchema var4 = this.$registered;
                                                                                                                                        if (!exception) {
-                                                                                                                                          int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                          int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                           String var7 = var4.getType()
                                                                                                                                                 .getSimpleName()
                                                                                                                                              + " must not contain a payload";
@@ -5384,7 +5384,7 @@ public final class NetworkRegistryKt {
                                                                                                                               Function var1059 = var2229;
                                                                                                                               BiConsumer var1254 = var2034;
                                                                                                                               int id$iv = var1839;
-                                                                                                                              int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                              int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                               NetworkRegistry.playToServer(
                                                                                                                                  id$iv,
                                                                                                                                  MeleeAttackMessage.class,
@@ -5404,7 +5404,7 @@ public final class NetworkRegistryKt {
                                                                                                                               Function var1060 = var2230;
                                                                                                                               BiConsumer var1255 = var2035;
                                                                                                                               int id$iv = var1840;
-                                                                                                                              int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                              int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                               NetworkRegistry.playToServer(
                                                                                                                                  id$iv,
                                                                                                                                  MeleeAttackMessage.class,
@@ -5432,7 +5432,7 @@ public final class NetworkRegistryKt {
                                                                                                                            $i$f$playTo = 0;
                                                                                                                            if (schema$iv.getDirection()
                                                                                                                               != expectedDirection$iv$iv) {
-                                                                                                                              int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                              int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                               String var613 = "Wrong direction for "
                                                                                                                                  + MouseMoveMessage.class
                                                                                                                                     .getName()
@@ -5526,7 +5526,7 @@ public final class NetworkRegistryKt {
                                                                                                                                              == 0;
                                                                                                                                           RegisteredPacketSchema var4 = this.$registered;
                                                                                                                                           if (!exception) {
-                                                                                                                                             int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                             int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                              String var7 = var4.getType()
                                                                                                                                                    .getSimpleName()
                                                                                                                                                 + " must not contain a payload";
@@ -5567,7 +5567,7 @@ public final class NetworkRegistryKt {
                                                                                                                                  Function var1061 = var2231;
                                                                                                                                  BiConsumer var1256 = var2036;
                                                                                                                                  int id$iv = var1841;
-                                                                                                                                 int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                 int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                  NetworkRegistry.playToServer(
                                                                                                                                     id$iv,
                                                                                                                                     MouseMoveMessage.class,
@@ -5587,7 +5587,7 @@ public final class NetworkRegistryKt {
                                                                                                                                  Function var1062 = var2232;
                                                                                                                                  BiConsumer var1257 = var2037;
                                                                                                                                  int id$iv = var1842;
-                                                                                                                                 int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                 int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                  NetworkRegistry.playToServer(
                                                                                                                                     id$iv,
                                                                                                                                     MouseMoveMessage.class,
@@ -5615,7 +5615,7 @@ public final class NetworkRegistryKt {
                                                                                                                               $i$f$playTo = 0;
                                                                                                                               if (schema$iv.getDirection()
                                                                                                                                  != expectedDirection$iv$iv) {
-                                                                                                                                 int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                 int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                  String var611 = "Wrong direction for "
                                                                                                                                     + ParachuteMessage.class
                                                                                                                                        .getName()
@@ -5711,7 +5711,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                 == 0;
                                                                                                                                              RegisteredPacketSchema var4 = this.$registered;
                                                                                                                                              if (!exception) {
-                                                                                                                                                int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                 String var7 = var4.getType()
                                                                                                                                                       .getSimpleName()
                                                                                                                                                    + " must not contain a payload";
@@ -5752,7 +5752,7 @@ public final class NetworkRegistryKt {
                                                                                                                                     Function var1063 = var2233;
                                                                                                                                     BiConsumer var1258 = var2038;
                                                                                                                                     int id$iv = var1843;
-                                                                                                                                    int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                    int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                     NetworkRegistry.playToServer(
                                                                                                                                        id$iv,
                                                                                                                                        ParachuteMessage.class,
@@ -5772,7 +5772,7 @@ public final class NetworkRegistryKt {
                                                                                                                                     Function var1064 = var2234;
                                                                                                                                     BiConsumer var1259 = var2039;
                                                                                                                                     int id$iv = var1844;
-                                                                                                                                    int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                    int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                     NetworkRegistry.playToServer(
                                                                                                                                        id$iv,
                                                                                                                                        ParachuteMessage.class,
@@ -5800,7 +5800,7 @@ public final class NetworkRegistryKt {
                                                                                                                                  $i$f$playTo = 0;
                                                                                                                                  if (schema$iv.getDirection()
                                                                                                                                     != expectedDirection$iv$iv) {
-                                                                                                                                    int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                    int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                     String var609 = "Wrong direction for "
                                                                                                                                        + PlayerStopRidingMessage.class
                                                                                                                                           .getName()
@@ -5897,7 +5897,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                    == 0;
                                                                                                                                                 RegisteredPacketSchema var4 = this.$registered;
                                                                                                                                                 if (!exception) {
-                                                                                                                                                   int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                   int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                    String var7 = var4.getType()
                                                                                                                                                          .getSimpleName()
                                                                                                                                                       + " must not contain a payload";
@@ -5938,7 +5938,7 @@ public final class NetworkRegistryKt {
                                                                                                                                        Function var1065 = var2235;
                                                                                                                                        BiConsumer var1260 = var2040;
                                                                                                                                        int id$iv = var1845;
-                                                                                                                                       int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                       int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                        NetworkRegistry.playToServer(
                                                                                                                                           id$iv,
                                                                                                                                           PlayerStopRidingMessage.class,
@@ -5958,7 +5958,7 @@ public final class NetworkRegistryKt {
                                                                                                                                        Function var1066 = var2236;
                                                                                                                                        BiConsumer var1261 = var2041;
                                                                                                                                        int id$iv = var1846;
-                                                                                                                                       int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                       int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                        NetworkRegistry.playToServer(
                                                                                                                                           id$iv,
                                                                                                                                           PlayerStopRidingMessage.class,
@@ -5988,7 +5988,7 @@ public final class NetworkRegistryKt {
                                                                                                                                        != expectedDirection$iv$iv
                                                                                                                                        )
                                                                                                                                      {
-                                                                                                                                       int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                       int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                        String var607 = "Wrong direction for "
                                                                                                                                           + RadarChangeModeMessage.class
                                                                                                                                              .getName()
@@ -6089,7 +6089,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                    if (!exception
                                                                                                                                                       )
                                                                                                                                                     {
-                                                                                                                                                      int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                      int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                       String var7 = var4.getType()
                                                                                                                                                             .getSimpleName()
                                                                                                                                                          + " must not contain a payload";
@@ -6130,7 +6130,7 @@ public final class NetworkRegistryKt {
                                                                                                                                           Function var1067 = var2237;
                                                                                                                                           BiConsumer var1262 = var2042;
                                                                                                                                           int id$iv = var1847;
-                                                                                                                                          int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                          int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                           NetworkRegistry.playToServer(
                                                                                                                                              id$iv,
                                                                                                                                              RadarChangeModeMessage.class,
@@ -6150,7 +6150,7 @@ public final class NetworkRegistryKt {
                                                                                                                                           Function var1068 = var2238;
                                                                                                                                           BiConsumer var1263 = var2043;
                                                                                                                                           int id$iv = var1848;
-                                                                                                                                          int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                          int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                           NetworkRegistry.playToServer(
                                                                                                                                              id$iv,
                                                                                                                                              RadarChangeModeMessage.class,
@@ -6180,7 +6180,7 @@ public final class NetworkRegistryKt {
                                                                                                                                           != expectedDirection$iv$iv
                                                                                                                                           )
                                                                                                                                         {
-                                                                                                                                          int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                          int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                           String var605 = "Wrong direction for "
                                                                                                                                              + RadarSetPosMessage.class
                                                                                                                                                 .getName()
@@ -6281,7 +6281,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                       if (!exception
                                                                                                                                                          )
                                                                                                                                                        {
-                                                                                                                                                         int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                         int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                          String var7 = var4.getType()
                                                                                                                                                                .getSimpleName()
                                                                                                                                                             + " must not contain a payload";
@@ -6322,7 +6322,7 @@ public final class NetworkRegistryKt {
                                                                                                                                              Function var1069 = var2239;
                                                                                                                                              BiConsumer var1264 = var2044;
                                                                                                                                              int id$iv = var1849;
-                                                                                                                                             int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                             int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                              NetworkRegistry.playToServer(
                                                                                                                                                 id$iv,
                                                                                                                                                 RadarSetPosMessage.class,
@@ -6342,7 +6342,7 @@ public final class NetworkRegistryKt {
                                                                                                                                              Function var1070 = var2240;
                                                                                                                                              BiConsumer var1265 = var2045;
                                                                                                                                              int id$iv = var1850;
-                                                                                                                                             int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                             int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                              NetworkRegistry.playToServer(
                                                                                                                                                 id$iv,
                                                                                                                                                 RadarSetPosMessage.class,
@@ -6372,7 +6372,7 @@ public final class NetworkRegistryKt {
                                                                                                                                              != expectedDirection$iv$iv
                                                                                                                                              )
                                                                                                                                            {
-                                                                                                                                             int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                             int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                              String var603 = "Wrong direction for "
                                                                                                                                                 + RadarSetTargetMessage.class
                                                                                                                                                    .getName()
@@ -6473,7 +6473,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                          if (!exception
                                                                                                                                                             )
                                                                                                                                                           {
-                                                                                                                                                            int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                            int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                             String var7 = var4.getType()
                                                                                                                                                                   .getSimpleName()
                                                                                                                                                                + " must not contain a payload";
@@ -6514,7 +6514,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                 Function var1071 = var2241;
                                                                                                                                                 BiConsumer var1266 = var2046;
                                                                                                                                                 int id$iv = var1851;
-                                                                                                                                                int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                 NetworkRegistry.playToServer(
                                                                                                                                                    id$iv,
                                                                                                                                                    RadarSetTargetMessage.class,
@@ -6534,7 +6534,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                 Function var1072 = var2242;
                                                                                                                                                 BiConsumer var1267 = var2047;
                                                                                                                                                 int id$iv = var1852;
-                                                                                                                                                int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                 NetworkRegistry.playToServer(
                                                                                                                                                    id$iv,
                                                                                                                                                    RadarSetTargetMessage.class,
@@ -6564,7 +6564,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                 != expectedDirection$iv$iv
                                                                                                                                                 )
                                                                                                                                               {
-                                                                                                                                                int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                 String var601 = "Wrong direction for "
                                                                                                                                                    + RadarSetParametersMessage.class
                                                                                                                                                       .getName()
@@ -6665,7 +6665,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                             if (!exception
                                                                                                                                                                )
                                                                                                                                                              {
-                                                                                                                                                               int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                               int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                String var7 = var4.getType()
                                                                                                                                                                      .getSimpleName()
                                                                                                                                                                   + " must not contain a payload";
@@ -6706,7 +6706,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                    Function var1073 = var2243;
                                                                                                                                                    BiConsumer var1268 = var2048;
                                                                                                                                                    int id$iv = var1853;
-                                                                                                                                                   int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                   int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                    NetworkRegistry.playToServer(
                                                                                                                                                       id$iv,
                                                                                                                                                       RadarSetParametersMessage.class,
@@ -6726,7 +6726,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                    Function var1074 = var2244;
                                                                                                                                                    BiConsumer var1269 = var2049;
                                                                                                                                                    int id$iv = var1854;
-                                                                                                                                                   int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                   int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                    NetworkRegistry.playToServer(
                                                                                                                                                       id$iv,
                                                                                                                                                       RadarSetParametersMessage.class,
@@ -6756,7 +6756,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                    != expectedDirection$iv$iv
                                                                                                                                                    )
                                                                                                                                                  {
-                                                                                                                                                   int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                   int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                    String var599 = "Wrong direction for "
                                                                                                                                                       + ReloadMessage.class
                                                                                                                                                          .getName()
@@ -6857,7 +6857,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                if (!exception
                                                                                                                                                                   )
                                                                                                                                                                 {
-                                                                                                                                                                  int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                  int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                   String var7 = var4.getType()
                                                                                                                                                                         .getSimpleName()
                                                                                                                                                                      + " must not contain a payload";
@@ -6898,7 +6898,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                       Function var1075 = var2245;
                                                                                                                                                       BiConsumer var1270 = var2050;
                                                                                                                                                       int id$iv = var1855;
-                                                                                                                                                      int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                      int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                       NetworkRegistry.playToServer(
                                                                                                                                                          id$iv,
                                                                                                                                                          ReloadMessage.class,
@@ -6918,7 +6918,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                       Function var1076 = var2246;
                                                                                                                                                       BiConsumer var1271 = var2051;
                                                                                                                                                       int id$iv = var1856;
-                                                                                                                                                      int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                      int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                       NetworkRegistry.playToServer(
                                                                                                                                                          id$iv,
                                                                                                                                                          ReloadMessage.class,
@@ -6948,7 +6948,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                       != expectedDirection$iv$iv
                                                                                                                                                       )
                                                                                                                                                     {
-                                                                                                                                                      int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                      int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                       String var597 = "Wrong direction for "
                                                                                                                                                          + SeekingWeaponWarningMessage.class
                                                                                                                                                             .getName()
@@ -7051,7 +7051,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                   if (!exception
                                                                                                                                                                      )
                                                                                                                                                                    {
-                                                                                                                                                                     int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                     int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                      String var7 = var4.getType()
                                                                                                                                                                            .getSimpleName()
                                                                                                                                                                         + " must not contain a payload";
@@ -7092,7 +7092,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                          Function var1077 = var2247;
                                                                                                                                                          BiConsumer var1272 = var2052;
                                                                                                                                                          int id$iv = var1857;
-                                                                                                                                                         int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                         int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                          NetworkRegistry.playToServer(
                                                                                                                                                             id$iv,
                                                                                                                                                             SeekingWeaponWarningMessage.class,
@@ -7112,7 +7112,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                          Function var1078 = var2248;
                                                                                                                                                          BiConsumer var1273 = var2053;
                                                                                                                                                          int id$iv = var1858;
-                                                                                                                                                         int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                         int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                          NetworkRegistry.playToServer(
                                                                                                                                                             id$iv,
                                                                                                                                                             SeekingWeaponWarningMessage.class,
@@ -7142,7 +7142,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                          != expectedDirection$iv$iv
                                                                                                                                                          )
                                                                                                                                                        {
-                                                                                                                                                         int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                         int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                          String var595 = "Wrong direction for "
                                                                                                                                                             + SensitivityMessage.class
                                                                                                                                                                .getName()
@@ -7245,7 +7245,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                      if (!exception
                                                                                                                                                                         )
                                                                                                                                                                       {
-                                                                                                                                                                        int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                        int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                         String var7 = var4.getType()
                                                                                                                                                                               .getSimpleName()
                                                                                                                                                                            + " must not contain a payload";
@@ -7286,7 +7286,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                             Function var1079 = var2249;
                                                                                                                                                             BiConsumer var1274 = var2054;
                                                                                                                                                             int id$iv = var1859;
-                                                                                                                                                            int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                            int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                             NetworkRegistry.playToServer(
                                                                                                                                                                id$iv,
                                                                                                                                                                SensitivityMessage.class,
@@ -7306,7 +7306,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                             Function var1080 = var2250;
                                                                                                                                                             BiConsumer var1275 = var2055;
                                                                                                                                                             int id$iv = var1860;
-                                                                                                                                                            int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                            int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                             NetworkRegistry.playToServer(
                                                                                                                                                                id$iv,
                                                                                                                                                                SensitivityMessage.class,
@@ -7336,7 +7336,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                             != expectedDirection$iv$iv
                                                                                                                                                             )
                                                                                                                                                           {
-                                                                                                                                                            int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                            int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                             String var593 = "Wrong direction for "
                                                                                                                                                                + SetFiringParametersMessage.class
                                                                                                                                                                   .getName()
@@ -7439,7 +7439,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                         if (!exception
                                                                                                                                                                            )
                                                                                                                                                                          {
-                                                                                                                                                                           int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                           int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                            String var7 = var4.getType()
                                                                                                                                                                                  .getSimpleName()
                                                                                                                                                                               + " must not contain a payload";
@@ -7480,7 +7480,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                Function var1081 = var2251;
                                                                                                                                                                BiConsumer var1276 = var2056;
                                                                                                                                                                int id$iv = var1861;
-                                                                                                                                                               int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                               int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                NetworkRegistry.playToServer(
                                                                                                                                                                   id$iv,
                                                                                                                                                                   SetFiringParametersMessage.class,
@@ -7500,7 +7500,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                Function var1082 = var2252;
                                                                                                                                                                BiConsumer var1277 = var2057;
                                                                                                                                                                int id$iv = var1862;
-                                                                                                                                                               int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                               int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                NetworkRegistry.playToServer(
                                                                                                                                                                   id$iv,
                                                                                                                                                                   SetFiringParametersMessage.class,
@@ -7530,7 +7530,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                != expectedDirection$iv$iv
                                                                                                                                                                )
                                                                                                                                                              {
-                                                                                                                                                               int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                               int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                String var591 = "Wrong direction for "
                                                                                                                                                                   + SetPerkLevelMessage.class
                                                                                                                                                                      .getName()
@@ -7633,7 +7633,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                            if (!exception
                                                                                                                                                                               )
                                                                                                                                                                             {
-                                                                                                                                                                              int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                              int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                               String var7 = var4.getType()
                                                                                                                                                                                     .getSimpleName()
                                                                                                                                                                                  + " must not contain a payload";
@@ -7674,7 +7674,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                   Function var1083 = var2253;
                                                                                                                                                                   BiConsumer var1278 = var2058;
                                                                                                                                                                   int id$iv = var1863;
-                                                                                                                                                                  int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                  int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                   NetworkRegistry.playToServer(
                                                                                                                                                                      id$iv,
                                                                                                                                                                      SetPerkLevelMessage.class,
@@ -7694,7 +7694,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                   Function var1084 = var2254;
                                                                                                                                                                   BiConsumer var1279 = var2059;
                                                                                                                                                                   int id$iv = var1864;
-                                                                                                                                                                  int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                  int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                   NetworkRegistry.playToServer(
                                                                                                                                                                      id$iv,
                                                                                                                                                                      SetPerkLevelMessage.class,
@@ -7724,7 +7724,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                   != expectedDirection$iv$iv
                                                                                                                                                                   )
                                                                                                                                                                 {
-                                                                                                                                                                  int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                  int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                   String var589 = "Wrong direction for "
                                                                                                                                                                      + ShootMessage.class
                                                                                                                                                                         .getName()
@@ -7827,7 +7827,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                               if (!exception
                                                                                                                                                                                  )
                                                                                                                                                                                {
-                                                                                                                                                                                 int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                 int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                  String var7 = var4.getType()
                                                                                                                                                                                        .getSimpleName()
                                                                                                                                                                                     + " must not contain a payload";
@@ -7868,7 +7868,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                      Function var1085 = var2255;
                                                                                                                                                                      BiConsumer var1280 = var2060;
                                                                                                                                                                      int id$iv = var1865;
-                                                                                                                                                                     int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                     int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                      NetworkRegistry.playToServer(
                                                                                                                                                                         id$iv,
                                                                                                                                                                         ShootMessage.class,
@@ -7888,7 +7888,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                      Function var1086 = var2256;
                                                                                                                                                                      BiConsumer var1281 = var2061;
                                                                                                                                                                      int id$iv = var1866;
-                                                                                                                                                                     int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                     int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                      NetworkRegistry.playToServer(
                                                                                                                                                                         id$iv,
                                                                                                                                                                         ShootMessage.class,
@@ -7918,7 +7918,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                      != expectedDirection$iv$iv
                                                                                                                                                                      )
                                                                                                                                                                    {
-                                                                                                                                                                     int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                     int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                      String var587 = "Wrong direction for "
                                                                                                                                                                         + ShowChargingRangeMessage.class
                                                                                                                                                                            .getName()
@@ -8021,7 +8021,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                  if (!exception
                                                                                                                                                                                     )
                                                                                                                                                                                   {
-                                                                                                                                                                                    int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                    int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                     String var7 = var4.getType()
                                                                                                                                                                                           .getSimpleName()
                                                                                                                                                                                        + " must not contain a payload";
@@ -8062,7 +8062,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                         Function var1087 = var2257;
                                                                                                                                                                         BiConsumer var1282 = var2062;
                                                                                                                                                                         int id$iv = var1867;
-                                                                                                                                                                        int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                        int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                         NetworkRegistry.playToServer(
                                                                                                                                                                            id$iv,
                                                                                                                                                                            ShowChargingRangeMessage.class,
@@ -8082,7 +8082,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                         Function var1088 = var2258;
                                                                                                                                                                         BiConsumer var1283 = var2063;
                                                                                                                                                                         int id$iv = var1868;
-                                                                                                                                                                        int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                        int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                         NetworkRegistry.playToServer(
                                                                                                                                                                            id$iv,
                                                                                                                                                                            ShowChargingRangeMessage.class,
@@ -8112,7 +8112,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                         != expectedDirection$iv$iv
                                                                                                                                                                         )
                                                                                                                                                                       {
-                                                                                                                                                                        int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                        int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                         String var585 = "Wrong direction for "
                                                                                                                                                                            + SwitchScopeMessage.class
                                                                                                                                                                               .getName()
@@ -8215,7 +8215,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                     if (!exception
                                                                                                                                                                                        )
                                                                                                                                                                                      {
-                                                                                                                                                                                       int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                       int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                        String var7 = var4.getType()
                                                                                                                                                                                              .getSimpleName()
                                                                                                                                                                                           + " must not contain a payload";
@@ -8256,7 +8256,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                            Function var1089 = var2259;
                                                                                                                                                                            BiConsumer var1284 = var2064;
                                                                                                                                                                            int id$iv = var1869;
-                                                                                                                                                                           int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                           int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                            NetworkRegistry.playToServer(
                                                                                                                                                                               id$iv,
                                                                                                                                                                               SwitchScopeMessage.class,
@@ -8276,7 +8276,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                            Function var1090 = var2260;
                                                                                                                                                                            BiConsumer var1285 = var2065;
                                                                                                                                                                            int id$iv = var1870;
-                                                                                                                                                                           int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                           int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                            NetworkRegistry.playToServer(
                                                                                                                                                                               id$iv,
                                                                                                                                                                               SwitchScopeMessage.class,
@@ -8306,7 +8306,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                            != expectedDirection$iv$iv
                                                                                                                                                                            )
                                                                                                                                                                          {
-                                                                                                                                                                           int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                           int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                            String var583 = "Wrong direction for "
                                                                                                                                                                               + SwitchVehicleWeaponMessage.class
                                                                                                                                                                                  .getName()
@@ -8409,7 +8409,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                        if (!exception
                                                                                                                                                                                           )
                                                                                                                                                                                         {
-                                                                                                                                                                                          int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                          int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                           String var7 = var4.getType()
                                                                                                                                                                                                 .getSimpleName()
                                                                                                                                                                                              + " must not contain a payload";
@@ -8450,7 +8450,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                               Function var1091 = var2261;
                                                                                                                                                                               BiConsumer var1286 = var2066;
                                                                                                                                                                               int id$iv = var1871;
-                                                                                                                                                                              int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                              int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                               NetworkRegistry.playToServer(
                                                                                                                                                                                  id$iv,
                                                                                                                                                                                  SwitchVehicleWeaponMessage.class,
@@ -8470,7 +8470,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                               Function var1092 = var2262;
                                                                                                                                                                               BiConsumer var1287 = var2067;
                                                                                                                                                                               int id$iv = var1872;
-                                                                                                                                                                              int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                              int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                               NetworkRegistry.playToServer(
                                                                                                                                                                                  id$iv,
                                                                                                                                                                                  SwitchVehicleWeaponMessage.class,
@@ -8500,7 +8500,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                               != expectedDirection$iv$iv
                                                                                                                                                                               )
                                                                                                                                                                             {
-                                                                                                                                                                              int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                              int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                               String var581 = "Wrong direction for "
                                                                                                                                                                                  + UnloadMessage.class
                                                                                                                                                                                     .getName()
@@ -8603,7 +8603,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                           if (!exception
                                                                                                                                                                                              )
                                                                                                                                                                                            {
-                                                                                                                                                                                             int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                             int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                              String var7 = var4.getType()
                                                                                                                                                                                                    .getSimpleName()
                                                                                                                                                                                                 + " must not contain a payload";
@@ -8644,7 +8644,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                  Function var1093 = var2263;
                                                                                                                                                                                  BiConsumer var1288 = var2068;
                                                                                                                                                                                  int id$iv = var1873;
-                                                                                                                                                                                 int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                 int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                  NetworkRegistry.playToServer(
                                                                                                                                                                                     id$iv,
                                                                                                                                                                                     UnloadMessage.class,
@@ -8664,7 +8664,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                  Function var1094 = var2264;
                                                                                                                                                                                  BiConsumer var1289 = var2069;
                                                                                                                                                                                  int id$iv = var1874;
-                                                                                                                                                                                 int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                 int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                  NetworkRegistry.playToServer(
                                                                                                                                                                                     id$iv,
                                                                                                                                                                                     UnloadMessage.class,
@@ -8694,7 +8694,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                  != expectedDirection$iv$iv
                                                                                                                                                                                  )
                                                                                                                                                                                {
-                                                                                                                                                                                 int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                 int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                  String var579 = "Wrong direction for "
                                                                                                                                                                                     + VehicleActionInputMessage.class
                                                                                                                                                                                        .getName()
@@ -8797,7 +8797,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                              if (!exception
                                                                                                                                                                                                 )
                                                                                                                                                                                               {
-                                                                                                                                                                                                int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                 String var7 = var4.getType()
                                                                                                                                                                                                       .getSimpleName()
                                                                                                                                                                                                    + " must not contain a payload";
@@ -8838,7 +8838,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                     Function var1095 = var2265;
                                                                                                                                                                                     BiConsumer var1290 = var2070;
                                                                                                                                                                                     int id$iv = var1875;
-                                                                                                                                                                                    int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                    int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                     NetworkRegistry.playToServer(
                                                                                                                                                                                        id$iv,
                                                                                                                                                                                        VehicleActionInputMessage.class,
@@ -8858,7 +8858,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                     Function var1096 = var2266;
                                                                                                                                                                                     BiConsumer var1291 = var2071;
                                                                                                                                                                                     int id$iv = var1876;
-                                                                                                                                                                                    int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                    int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                     NetworkRegistry.playToServer(
                                                                                                                                                                                        id$iv,
                                                                                                                                                                                        VehicleActionInputMessage.class,
@@ -8888,7 +8888,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                     != expectedDirection$iv$iv
                                                                                                                                                                                     )
                                                                                                                                                                                   {
-                                                                                                                                                                                    int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                    int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                     String var577 = "Wrong direction for "
                                                                                                                                                                                        + VehicleFireMessage.class
                                                                                                                                                                                           .getName()
@@ -8991,7 +8991,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                 if (!exception
                                                                                                                                                                                                    )
                                                                                                                                                                                                  {
-                                                                                                                                                                                                   int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                   int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                    String var7 = var4.getType()
                                                                                                                                                                                                          .getSimpleName()
                                                                                                                                                                                                       + " must not contain a payload";
@@ -9032,7 +9032,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                        Function var1097 = var2267;
                                                                                                                                                                                        BiConsumer var1292 = var2072;
                                                                                                                                                                                        int id$iv = var1877;
-                                                                                                                                                                                       int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                       int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                        NetworkRegistry.playToServer(
                                                                                                                                                                                           id$iv,
                                                                                                                                                                                           VehicleFireMessage.class,
@@ -9052,7 +9052,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                        Function var1098 = var2268;
                                                                                                                                                                                        BiConsumer var1293 = var2073;
                                                                                                                                                                                        int id$iv = var1878;
-                                                                                                                                                                                       int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                       int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                        NetworkRegistry.playToServer(
                                                                                                                                                                                           id$iv,
                                                                                                                                                                                           VehicleFireMessage.class,
@@ -9082,7 +9082,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                        != expectedDirection$iv$iv
                                                                                                                                                                                        )
                                                                                                                                                                                      {
-                                                                                                                                                                                       int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                       int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                        String var575 = "Wrong direction for "
                                                                                                                                                                                           + VehicleMovementMessage.class
                                                                                                                                                                                              .getName()
@@ -9185,7 +9185,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                    if (!exception
                                                                                                                                                                                                       )
                                                                                                                                                                                                     {
-                                                                                                                                                                                                      int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                      int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                       String var7 = var4.getType()
                                                                                                                                                                                                             .getSimpleName()
                                                                                                                                                                                                          + " must not contain a payload";
@@ -9226,7 +9226,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                           Function var1099 = var2269;
                                                                                                                                                                                           BiConsumer var1294 = var2074;
                                                                                                                                                                                           int id$iv = var1879;
-                                                                                                                                                                                          int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                          int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                           NetworkRegistry.playToServer(
                                                                                                                                                                                              id$iv,
                                                                                                                                                                                              VehicleMovementMessage.class,
@@ -9246,7 +9246,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                           Function var1100 = var2270;
                                                                                                                                                                                           BiConsumer var1295 = var2075;
                                                                                                                                                                                           int id$iv = var1880;
-                                                                                                                                                                                          int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                          int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                           NetworkRegistry.playToServer(
                                                                                                                                                                                              id$iv,
                                                                                                                                                                                              VehicleMovementMessage.class,
@@ -9276,7 +9276,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                           != expectedDirection$iv$iv
                                                                                                                                                                                           )
                                                                                                                                                                                         {
-                                                                                                                                                                                          int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                          int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                           String var573 = "Wrong direction for "
                                                                                                                                                                                              + WeaponZoomingMessage.class
                                                                                                                                                                                                 .getName()
@@ -9379,7 +9379,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                       if (!exception
                                                                                                                                                                                                          )
                                                                                                                                                                                                        {
-                                                                                                                                                                                                         int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                         int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                          String var7 = var4.getType()
                                                                                                                                                                                                                .getSimpleName()
                                                                                                                                                                                                             + " must not contain a payload";
@@ -9420,7 +9420,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                              Function var1101 = var2271;
                                                                                                                                                                                              BiConsumer var1296 = var2076;
                                                                                                                                                                                              int id$iv = var1881;
-                                                                                                                                                                                             int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                             int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                              NetworkRegistry.playToServer(
                                                                                                                                                                                                 id$iv,
                                                                                                                                                                                                 WeaponZoomingMessage.class,
@@ -9440,7 +9440,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                              Function var1102 = var2272;
                                                                                                                                                                                              BiConsumer var1297 = var2077;
                                                                                                                                                                                              int id$iv = var1882;
-                                                                                                                                                                                             int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                             int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                              NetworkRegistry.playToServer(
                                                                                                                                                                                                 id$iv,
                                                                                                                                                                                                 WeaponZoomingMessage.class,
@@ -9470,7 +9470,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                              != expectedDirection$iv$iv
                                                                                                                                                                                              )
                                                                                                                                                                                            {
-                                                                                                                                                                                             int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                             int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                              String var571 = "Wrong direction for "
                                                                                                                                                                                                 + ZoomMessage.class
                                                                                                                                                                                                    .getName()
@@ -9573,7 +9573,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                          if (!exception
                                                                                                                                                                                                             )
                                                                                                                                                                                                           {
-                                                                                                                                                                                                            int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                            int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                             String var7 = var4.getType()
                                                                                                                                                                                                                   .getSimpleName()
                                                                                                                                                                                                                + " must not contain a payload";
@@ -9614,7 +9614,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                 Function var1103 = var2273;
                                                                                                                                                                                                 BiConsumer var1298 = var2078;
                                                                                                                                                                                                 int id$iv = var1883;
-                                                                                                                                                                                                int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                                int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                                 NetworkRegistry.playToServer(
                                                                                                                                                                                                    id$iv,
                                                                                                                                                                                                    ZoomMessage.class,
@@ -9634,7 +9634,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                 Function var1104 = var2274;
                                                                                                                                                                                                 BiConsumer var1299 = var2079;
                                                                                                                                                                                                 int id$iv = var1884;
-                                                                                                                                                                                                int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                                int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                                 NetworkRegistry.playToServer(
                                                                                                                                                                                                    id$iv,
                                                                                                                                                                                                    ZoomMessage.class,
@@ -9664,7 +9664,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                 != expectedDirection$iv$iv
                                                                                                                                                                                                 )
                                                                                                                                                                                               {
-                                                                                                                                                                                                int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                 String var569 = "Wrong direction for "
                                                                                                                                                                                                    + BlueprintCraftMessage.class
                                                                                                                                                                                                       .getName()
@@ -9767,7 +9767,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                             if (!exception
                                                                                                                                                                                                                )
                                                                                                                                                                                                              {
-                                                                                                                                                                                                               int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                               int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                String var7 = var4.getType()
                                                                                                                                                                                                                      .getSimpleName()
                                                                                                                                                                                                                   + " must not contain a payload";
@@ -9808,7 +9808,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                    Function var1105 = var2275;
                                                                                                                                                                                                    BiConsumer var1300 = var2080;
                                                                                                                                                                                                    int id$iv = var1885;
-                                                                                                                                                                                                   int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                                   int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                                    NetworkRegistry.playToServer(
                                                                                                                                                                                                       id$iv,
                                                                                                                                                                                                       BlueprintCraftMessage.class,
@@ -9828,7 +9828,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                    Function var1106 = var2276;
                                                                                                                                                                                                    BiConsumer var1301 = var2081;
                                                                                                                                                                                                    int id$iv = var1886;
-                                                                                                                                                                                                   int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                                   int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                                    NetworkRegistry.playToServer(
                                                                                                                                                                                                       id$iv,
                                                                                                                                                                                                       BlueprintCraftMessage.class,
@@ -9858,7 +9858,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                    != expectedDirection$iv$iv
                                                                                                                                                                                                    )
                                                                                                                                                                                                  {
-                                                                                                                                                                                                   int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                   int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                    String var567 = "Wrong direction for "
                                                                                                                                                                                                       + BlueprintSetIndexMessage.class
                                                                                                                                                                                                          .getName()
@@ -9961,7 +9961,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                if (!exception
                                                                                                                                                                                                                   )
                                                                                                                                                                                                                 {
-                                                                                                                                                                                                                  int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                  int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                   String var7 = var4.getType()
                                                                                                                                                                                                                         .getSimpleName()
                                                                                                                                                                                                                      + " must not contain a payload";
@@ -10002,7 +10002,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                       Function var1107 = var2277;
                                                                                                                                                                                                       BiConsumer var1302 = var2082;
                                                                                                                                                                                                       int id$iv = var1887;
-                                                                                                                                                                                                      int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                                      int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                                       NetworkRegistry.playToServer(
                                                                                                                                                                                                          id$iv,
                                                                                                                                                                                                          BlueprintSetIndexMessage.class,
@@ -10022,7 +10022,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                       Function var1108 = var2278;
                                                                                                                                                                                                       BiConsumer var1303 = var2083;
                                                                                                                                                                                                       int id$iv = var1888;
-                                                                                                                                                                                                      int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                                      int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                                       NetworkRegistry.playToServer(
                                                                                                                                                                                                          id$iv,
                                                                                                                                                                                                          BlueprintSetIndexMessage.class,
@@ -10048,7 +10048,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                       != expectedDirection$iv$iv
                                                                                                                                                                                                       )
                                                                                                                                                                                                     {
-                                                                                                                                                                                                      int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                      int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                       String var565 = "Wrong direction for "
                                                                                                                                                                                                          + ExplosionBurstMessage.class
                                                                                                                                                                                                             .getName()
@@ -10151,7 +10151,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                   if (!exception
                                                                                                                                                                                                                      )
                                                                                                                                                                                                                    {
-                                                                                                                                                                                                                     int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                     int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                      String var7 = var4.getType()
                                                                                                                                                                                                                            .getSimpleName()
                                                                                                                                                                                                                         + " must not contain a payload";
@@ -10192,7 +10192,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                          Function var1109 = var2279;
                                                                                                                                                                                                          BiConsumer var1304 = var2084;
                                                                                                                                                                                                          int id$iv = var1889;
-                                                                                                                                                                                                         int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                         int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                          NetworkRegistry.playToClient(
                                                                                                                                                                                                             id$iv,
                                                                                                                                                                                                             ExplosionBurstMessage.class,
@@ -10212,7 +10212,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                          Function var1110 = var2280;
                                                                                                                                                                                                          BiConsumer var1305 = var2085;
                                                                                                                                                                                                          int id$iv = var1890;
-                                                                                                                                                                                                         int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                         int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                          NetworkRegistry.playToClient(
                                                                                                                                                                                                             id$iv,
                                                                                                                                                                                                             ExplosionBurstMessage.class,
@@ -10240,7 +10240,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                          != expectedDirection$iv$iv
                                                                                                                                                                                                          )
                                                                                                                                                                                                        {
-                                                                                                                                                                                                         int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                         int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                          String var563 = "Wrong direction for "
                                                                                                                                                                                                             + VehicleHelicopterAtgmCameraRayMessage.class
                                                                                                                                                                                                                .getName()
@@ -10343,7 +10343,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                      if (!exception
                                                                                                                                                                                                                         )
                                                                                                                                                                                                                       {
-                                                                                                                                                                                                                        int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                        int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                         String var7 = var4.getType()
                                                                                                                                                                                                                               .getSimpleName()
                                                                                                                                                                                                                            + " must not contain a payload";
@@ -10384,7 +10384,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                             Function var1111 = var2281;
                                                                                                                                                                                                             BiConsumer var1306 = var2086;
                                                                                                                                                                                                             int id$iv = var1891;
-                                                                                                                                                                                                            int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                                            int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                                             NetworkRegistry.playToServer(
                                                                                                                                                                                                                id$iv,
                                                                                                                                                                                                                VehicleHelicopterAtgmCameraRayMessage.class,
@@ -10404,7 +10404,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                             Function var1112 = var2282;
                                                                                                                                                                                                             BiConsumer var1307 = var2087;
                                                                                                                                                                                                             int id$iv = var1892;
-                                                                                                                                                                                                            int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                                            int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                                             NetworkRegistry.playToServer(
                                                                                                                                                                                                                id$iv,
                                                                                                                                                                                                                VehicleHelicopterAtgmCameraRayMessage.class,
@@ -10434,7 +10434,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                             != expectedDirection$iv$iv
                                                                                                                                                                                                             )
                                                                                                                                                                                                           {
-                                                                                                                                                                                                            int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                            int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                             String var561 = "Wrong direction for "
                                                                                                                                                                                                                + CycleVehicleWeaponSlotMessage.class
                                                                                                                                                                                                                   .getName()
@@ -10537,7 +10537,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                         if (!exception
                                                                                                                                                                                                                            )
                                                                                                                                                                                                                          {
-                                                                                                                                                                                                                           int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                           int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                            String var7 = var4.getType()
                                                                                                                                                                                                                                  .getSimpleName()
                                                                                                                                                                                                                               + " must not contain a payload";
@@ -10578,7 +10578,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                Function var1113 = var2283;
                                                                                                                                                                                                                BiConsumer var1308 = var2088;
                                                                                                                                                                                                                int id$iv = var1893;
-                                                                                                                                                                                                               int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                                               int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                                                NetworkRegistry.playToServer(
                                                                                                                                                                                                                   id$iv,
                                                                                                                                                                                                                   CycleVehicleWeaponSlotMessage.class,
@@ -10598,7 +10598,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                Function var1114 = var2284;
                                                                                                                                                                                                                BiConsumer var1309 = var2089;
                                                                                                                                                                                                                int id$iv = var1894;
-                                                                                                                                                                                                               int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                                               int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                                                NetworkRegistry.playToServer(
                                                                                                                                                                                                                   id$iv,
                                                                                                                                                                                                                   CycleVehicleWeaponSlotMessage.class,
@@ -10628,7 +10628,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                != expectedDirection$iv$iv
                                                                                                                                                                                                                )
                                                                                                                                                                                                              {
-                                                                                                                                                                                                               int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                               int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                String var559 = "Wrong direction for "
                                                                                                                                                                                                                   + SetVehicleGeometricZeroDistanceMessage.class
                                                                                                                                                                                                                      .getName()
@@ -10731,7 +10731,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                            if (!exception
                                                                                                                                                                                                                               )
                                                                                                                                                                                                                             {
-                                                                                                                                                                                                                              int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                              int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                               String var7 = var4.getType()
                                                                                                                                                                                                                                     .getSimpleName()
                                                                                                                                                                                                                                  + " must not contain a payload";
@@ -10772,7 +10772,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                   Function var1115 = var2285;
                                                                                                                                                                                                                   BiConsumer var1310 = var2090;
                                                                                                                                                                                                                   int id$iv = var1895;
-                                                                                                                                                                                                                  int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                                                  int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                                                   NetworkRegistry.playToServer(
                                                                                                                                                                                                                      id$iv,
                                                                                                                                                                                                                      SetVehicleGeometricZeroDistanceMessage.class,
@@ -10792,7 +10792,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                   Function var1116 = var2286;
                                                                                                                                                                                                                   BiConsumer var1311 = var2091;
                                                                                                                                                                                                                   int id$iv = var1896;
-                                                                                                                                                                                                                  int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                                                  int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                                                   NetworkRegistry.playToServer(
                                                                                                                                                                                                                      id$iv,
                                                                                                                                                                                                                      SetVehicleGeometricZeroDistanceMessage.class,
@@ -10820,7 +10820,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                   != expectedDirection$iv$iv
                                                                                                                                                                                                                   )
                                                                                                                                                                                                                 {
-                                                                                                                                                                                                                  int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                  int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                   String var557 = "Wrong direction for "
                                                                                                                                                                                                                      + VehicleGeometricZeroDistanceAckMessage.class
                                                                                                                                                                                                                         .getName()
@@ -10923,7 +10923,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                               if (!exception
                                                                                                                                                                                                                                  )
                                                                                                                                                                                                                                {
-                                                                                                                                                                                                                                 int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                 int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                  String var7 = var4.getType()
                                                                                                                                                                                                                                        .getSimpleName()
                                                                                                                                                                                                                                     + " must not contain a payload";
@@ -10964,7 +10964,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                      Function var1117 = var2287;
                                                                                                                                                                                                                      BiConsumer var1312 = var2092;
                                                                                                                                                                                                                      int id$iv = var1897;
-                                                                                                                                                                                                                     int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                     int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                      NetworkRegistry.playToClient(
                                                                                                                                                                                                                         id$iv,
                                                                                                                                                                                                                         VehicleGeometricZeroDistanceAckMessage.class,
@@ -10984,7 +10984,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                      Function var1118 = var2288;
                                                                                                                                                                                                                      BiConsumer var1313 = var2093;
                                                                                                                                                                                                                      int id$iv = var1898;
-                                                                                                                                                                                                                     int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                     int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                      NetworkRegistry.playToClient(
                                                                                                                                                                                                                         id$iv,
                                                                                                                                                                                                                         VehicleGeometricZeroDistanceAckMessage.class,
@@ -11012,7 +11012,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                      != expectedDirection$iv$iv
                                                                                                                                                                                                                      )
                                                                                                                                                                                                                    {
-                                                                                                                                                                                                                     int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                     int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                      String var555 = "Wrong direction for "
                                                                                                                                                                                                                         + VehicleReloadSoundMessage.class
                                                                                                                                                                                                                            .getName()
@@ -11115,7 +11115,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                  if (!exception
                                                                                                                                                                                                                                     )
                                                                                                                                                                                                                                   {
-                                                                                                                                                                                                                                    int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                    int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                     String var7 = var4.getType()
                                                                                                                                                                                                                                           .getSimpleName()
                                                                                                                                                                                                                                        + " must not contain a payload";
@@ -11156,7 +11156,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                         Function var1119 = var2289;
                                                                                                                                                                                                                         BiConsumer var1314 = var2094;
                                                                                                                                                                                                                         int id$iv = var1899;
-                                                                                                                                                                                                                        int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                        int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                         NetworkRegistry.playToClient(
                                                                                                                                                                                                                            id$iv,
                                                                                                                                                                                                                            VehicleReloadSoundMessage.class,
@@ -11176,7 +11176,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                         Function var1120 = var2290;
                                                                                                                                                                                                                         BiConsumer var1315 = var2095;
                                                                                                                                                                                                                         int id$iv = var1900;
-                                                                                                                                                                                                                        int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                        int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                         NetworkRegistry.playToClient(
                                                                                                                                                                                                                            id$iv,
                                                                                                                                                                                                                            VehicleReloadSoundMessage.class,
@@ -11204,7 +11204,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                         != expectedDirection$iv$iv
                                                                                                                                                                                                                         )
                                                                                                                                                                                                                       {
-                                                                                                                                                                                                                        int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                        int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                         String var553 = "Wrong direction for "
                                                                                                                                                                                                                            + EliteDiagnosticsStateMessage.class
                                                                                                                                                                                                                               .getName()
@@ -11307,7 +11307,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                     if (!exception
                                                                                                                                                                                                                                        )
                                                                                                                                                                                                                                      {
-                                                                                                                                                                                                                                       int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                       int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                        String var7 = var4.getType()
                                                                                                                                                                                                                                              .getSimpleName()
                                                                                                                                                                                                                                           + " must not contain a payload";
@@ -11348,7 +11348,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                            Function var1121 = var2291;
                                                                                                                                                                                                                            BiConsumer var1316 = var2096;
                                                                                                                                                                                                                            int id$iv = var1901;
-                                                                                                                                                                                                                           int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                           int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                            NetworkRegistry.playToClient(
                                                                                                                                                                                                                               id$iv,
                                                                                                                                                                                                                               EliteDiagnosticsStateMessage.class,
@@ -11368,7 +11368,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                            Function var1122 = var2292;
                                                                                                                                                                                                                            BiConsumer var1317 = var2097;
                                                                                                                                                                                                                            int id$iv = var1902;
-                                                                                                                                                                                                                           int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                           int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                            NetworkRegistry.playToClient(
                                                                                                                                                                                                                               id$iv,
                                                                                                                                                                                                                               EliteDiagnosticsStateMessage.class,
@@ -11394,7 +11394,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                            != expectedDirection$iv$iv
                                                                                                                                                                                                                            )
                                                                                                                                                                                                                          {
-                                                                                                                                                                                                                           int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                           int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                            String var551 = "Wrong direction for "
                                                                                                                                                                                                                               + FarVehicleFrameMessage.class
                                                                                                                                                                                                                                  .getName()
@@ -11497,7 +11497,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                        if (!exception
                                                                                                                                                                                                                                           )
                                                                                                                                                                                                                                         {
-                                                                                                                                                                                                                                          int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                          int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                           String var7 = var4.getType()
                                                                                                                                                                                                                                                 .getSimpleName()
                                                                                                                                                                                                                                              + " must not contain a payload";
@@ -11538,7 +11538,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                               Function var1123 = var2293;
                                                                                                                                                                                                                               BiConsumer var1318 = var2098;
                                                                                                                                                                                                                               int id$iv = var1903;
-                                                                                                                                                                                                                              int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                              int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                               NetworkRegistry.playToClient(
                                                                                                                                                                                                                                  id$iv,
                                                                                                                                                                                                                                  FarVehicleFrameMessage.class,
@@ -11558,7 +11558,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                               Function var1124 = var2294;
                                                                                                                                                                                                                               BiConsumer var1319 = var2099;
                                                                                                                                                                                                                               int id$iv = var1904;
-                                                                                                                                                                                                                              int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                              int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                               NetworkRegistry.playToClient(
                                                                                                                                                                                                                                  id$iv,
                                                                                                                                                                                                                                  FarVehicleFrameMessage.class,
@@ -11588,7 +11588,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                               != expectedDirection$iv$iv
                                                                                                                                                                                                                               )
                                                                                                                                                                                                                             {
-                                                                                                                                                                                                                              int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                              int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                               String var549 = "Wrong direction for "
                                                                                                                                                                                                                                  + FixedWingPilotIntentMessage.class
                                                                                                                                                                                                                                     .getName()
@@ -11691,7 +11691,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                           if (!exception
                                                                                                                                                                                                                                              )
                                                                                                                                                                                                                                            {
-                                                                                                                                                                                                                                             int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                             int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                              String var7 = var4.getType()
                                                                                                                                                                                                                                                    .getSimpleName()
                                                                                                                                                                                                                                                 + " must not contain a payload";
@@ -11732,7 +11732,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                  Function var1125 = var2295;
                                                                                                                                                                                                                                  BiConsumer var1320 = var2100;
                                                                                                                                                                                                                                  int id$iv = var1905;
-                                                                                                                                                                                                                                 int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                                                                 int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                                                                  NetworkRegistry.playToServer(
                                                                                                                                                                                                                                     id$iv,
                                                                                                                                                                                                                                     FixedWingPilotIntentMessage.class,
@@ -11752,7 +11752,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                  Function var1126 = var2296;
                                                                                                                                                                                                                                  BiConsumer var1321 = var2101;
                                                                                                                                                                                                                                  int id$iv = var1906;
-                                                                                                                                                                                                                                 int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                                                                 int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                                                                  NetworkRegistry.playToServer(
                                                                                                                                                                                                                                     id$iv,
                                                                                                                                                                                                                                     FixedWingPilotIntentMessage.class,
@@ -11780,7 +11780,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                  != expectedDirection$iv$iv
                                                                                                                                                                                                                                  )
                                                                                                                                                                                                                                {
-                                                                                                                                                                                                                                 int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                 int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                  String var547 = "Wrong direction for "
                                                                                                                                                                                                                                     + FixedWingPilotIntentStateMessage.class
                                                                                                                                                                                                                                        .getName()
@@ -11883,7 +11883,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                              if (!exception
                                                                                                                                                                                                                                                 )
                                                                                                                                                                                                                                               {
-                                                                                                                                                                                                                                                int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                 String var7 = var4.getType()
                                                                                                                                                                                                                                                       .getSimpleName()
                                                                                                                                                                                                                                                    + " must not contain a payload";
@@ -11924,7 +11924,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                     Function var1127 = var2297;
                                                                                                                                                                                                                                     BiConsumer var1322 = var2102;
                                                                                                                                                                                                                                     int id$iv = var1907;
-                                                                                                                                                                                                                                    int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                    int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                     NetworkRegistry.playToClient(
                                                                                                                                                                                                                                        id$iv,
                                                                                                                                                                                                                                        FixedWingPilotIntentStateMessage.class,
@@ -11944,7 +11944,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                     Function var1128 = var2298;
                                                                                                                                                                                                                                     BiConsumer var1323 = var2103;
                                                                                                                                                                                                                                     int id$iv = var1908;
-                                                                                                                                                                                                                                    int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                    int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                     NetworkRegistry.playToClient(
                                                                                                                                                                                                                                        id$iv,
                                                                                                                                                                                                                                        FixedWingPilotIntentStateMessage.class,
@@ -11972,7 +11972,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                     != expectedDirection$iv$iv
                                                                                                                                                                                                                                     )
                                                                                                                                                                                                                                   {
-                                                                                                                                                                                                                                    int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                    int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                     String var545 = "Wrong direction for "
                                                                                                                                                                                                                                        + AircraftArmamentRequestMessage.class
                                                                                                                                                                                                                                           .getName()
@@ -12075,7 +12075,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                 if (!exception
                                                                                                                                                                                                                                                    )
                                                                                                                                                                                                                                                  {
-                                                                                                                                                                                                                                                   int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                   int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                    String var7 = var4.getType()
                                                                                                                                                                                                                                                          .getSimpleName()
                                                                                                                                                                                                                                                       + " must not contain a payload";
@@ -12116,7 +12116,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                        Function var1129 = var2299;
                                                                                                                                                                                                                                        BiConsumer var1324 = var2104;
                                                                                                                                                                                                                                        int id$iv = var1909;
-                                                                                                                                                                                                                                       int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                                                                       int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                                                                        NetworkRegistry.playToServer(
                                                                                                                                                                                                                                           id$iv,
                                                                                                                                                                                                                                           AircraftArmamentRequestMessage.class,
@@ -12136,7 +12136,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                        Function var1130 = var2300;
                                                                                                                                                                                                                                        BiConsumer var1325 = var2105;
                                                                                                                                                                                                                                        int id$iv = var1910;
-                                                                                                                                                                                                                                       int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                                                                       int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                                                                        NetworkRegistry.playToServer(
                                                                                                                                                                                                                                           id$iv,
                                                                                                                                                                                                                                           AircraftArmamentRequestMessage.class,
@@ -12162,7 +12162,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                        != expectedDirection$iv$iv
                                                                                                                                                                                                                                        )
                                                                                                                                                                                                                                      {
-                                                                                                                                                                                                                                       int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                       int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                        String var543 = "Wrong direction for "
                                                                                                                                                                                                                                           + AircraftArmamentStateMessage.class
                                                                                                                                                                                                                                              .getName()
@@ -12265,7 +12265,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                    if (!exception
                                                                                                                                                                                                                                                       )
                                                                                                                                                                                                                                                     {
-                                                                                                                                                                                                                                                      int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                      int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                       String var7 = var4.getType()
                                                                                                                                                                                                                                                             .getSimpleName()
                                                                                                                                                                                                                                                          + " must not contain a payload";
@@ -12306,7 +12306,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                           Function var1131 = var2301;
                                                                                                                                                                                                                                           BiConsumer var1326 = var2106;
                                                                                                                                                                                                                                           int id$iv = var1911;
-                                                                                                                                                                                                                                          int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                          int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                           NetworkRegistry.playToClient(
                                                                                                                                                                                                                                              id$iv,
                                                                                                                                                                                                                                              AircraftArmamentStateMessage.class,
@@ -12326,7 +12326,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                           Function var1132 = var2302;
                                                                                                                                                                                                                                           BiConsumer var1327 = var2107;
                                                                                                                                                                                                                                           int id$iv = var1912;
-                                                                                                                                                                                                                                          int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                          int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                           NetworkRegistry.playToClient(
                                                                                                                                                                                                                                              id$iv,
                                                                                                                                                                                                                                              AircraftArmamentStateMessage.class,
@@ -12356,7 +12356,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                           != expectedDirection$iv$iv
                                                                                                                                                                                                                                           )
                                                                                                                                                                                                                                         {
-                                                                                                                                                                                                                                          int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                          int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                           String var541 = "Wrong direction for "
                                                                                                                                                                                                                                              + FarTerrainRequest.class
                                                                                                                                                                                                                                                 .getName()
@@ -12459,7 +12459,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                       if (!exception
                                                                                                                                                                                                                                                          )
                                                                                                                                                                                                                                                        {
-                                                                                                                                                                                                                                                         int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                         int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                          String var7 = var4.getType()
                                                                                                                                                                                                                                                                .getSimpleName()
                                                                                                                                                                                                                                                             + " must not contain a payload";
@@ -12500,7 +12500,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                              Function var1133 = var2303;
                                                                                                                                                                                                                                              BiConsumer var1328 = var2108;
                                                                                                                                                                                                                                              int id$iv = var1913;
-                                                                                                                                                                                                                                             int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                                                                             int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                                                                              NetworkRegistry.playToServer(
                                                                                                                                                                                                                                                 id$iv,
                                                                                                                                                                                                                                                 FarTerrainRequest.class,
@@ -12520,7 +12520,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                              Function var1134 = var2304;
                                                                                                                                                                                                                                              BiConsumer var1329 = var2109;
                                                                                                                                                                                                                                              int id$iv = var1914;
-                                                                                                                                                                                                                                             int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                                                                             int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                                                                              NetworkRegistry.playToServer(
                                                                                                                                                                                                                                                 id$iv,
                                                                                                                                                                                                                                                 FarTerrainRequest.class,
@@ -12546,7 +12546,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                              != expectedDirection$iv$iv
                                                                                                                                                                                                                                              )
                                                                                                                                                                                                                                            {
-                                                                                                                                                                                                                                             int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                             int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                              String var539 = "Wrong direction for "
                                                                                                                                                                                                                                                 + FarTerrainPlan.class
                                                                                                                                                                                                                                                    .getName()
@@ -12649,7 +12649,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                          if (!exception
                                                                                                                                                                                                                                                             )
                                                                                                                                                                                                                                                           {
-                                                                                                                                                                                                                                                            int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                            int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                             String var7 = var4.getType()
                                                                                                                                                                                                                                                                   .getSimpleName()
                                                                                                                                                                                                                                                                + " must not contain a payload";
@@ -12690,7 +12690,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                 Function var1135 = var2305;
                                                                                                                                                                                                                                                 BiConsumer var1330 = var2110;
                                                                                                                                                                                                                                                 int id$iv = var1915;
-                                                                                                                                                                                                                                                int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                 NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                    id$iv,
                                                                                                                                                                                                                                                    FarTerrainPlan.class,
@@ -12710,7 +12710,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                 Function var1136 = var2306;
                                                                                                                                                                                                                                                 BiConsumer var1331 = var2111;
                                                                                                                                                                                                                                                 int id$iv = var1916;
-                                                                                                                                                                                                                                                int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                 NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                    id$iv,
                                                                                                                                                                                                                                                    FarTerrainPlan.class,
@@ -12736,7 +12736,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                 != expectedDirection$iv$iv
                                                                                                                                                                                                                                                 )
                                                                                                                                                                                                                                               {
-                                                                                                                                                                                                                                                int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                                int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                                 String var537 = "Wrong direction for "
                                                                                                                                                                                                                                                    + FarTerrainChunk.class
                                                                                                                                                                                                                                                       .getName()
@@ -12839,7 +12839,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                             if (!exception
                                                                                                                                                                                                                                                                )
                                                                                                                                                                                                                                                              {
-                                                                                                                                                                                                                                                               int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                               int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                                String var7 = var4.getType()
                                                                                                                                                                                                                                                                      .getSimpleName()
                                                                                                                                                                                                                                                                   + " must not contain a payload";
@@ -12880,7 +12880,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                    Function var1137 = var2307;
                                                                                                                                                                                                                                                    BiConsumer var1332 = var2112;
                                                                                                                                                                                                                                                    int id$iv = var1917;
-                                                                                                                                                                                                                                                   int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                   int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                    NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                       id$iv,
                                                                                                                                                                                                                                                       FarTerrainChunk.class,
@@ -12900,7 +12900,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                    Function var1138 = var2308;
                                                                                                                                                                                                                                                    BiConsumer var1333 = var2113;
                                                                                                                                                                                                                                                    int id$iv = var1918;
-                                                                                                                                                                                                                                                   int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                   int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                    NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                       id$iv,
                                                                                                                                                                                                                                                       FarTerrainChunk.class,
@@ -12930,7 +12930,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                    != expectedDirection$iv$iv
                                                                                                                                                                                                                                                    )
                                                                                                                                                                                                                                                  {
-                                                                                                                                                                                                                                                   int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                                   int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                                    String var535 = "Wrong direction for "
                                                                                                                                                                                                                                                       + FarTerrainAck.class
                                                                                                                                                                                                                                                          .getName()
@@ -13033,7 +13033,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                if (!exception
                                                                                                                                                                                                                                                                   )
                                                                                                                                                                                                                                                                 {
-                                                                                                                                                                                                                                                                  int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                                  int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                                   String var7 = var4.getType()
                                                                                                                                                                                                                                                                         .getSimpleName()
                                                                                                                                                                                                                                                                      + " must not contain a payload";
@@ -13074,7 +13074,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                       Function var1139 = var2309;
                                                                                                                                                                                                                                                       BiConsumer var1334 = var2114;
                                                                                                                                                                                                                                                       int id$iv = var1919;
-                                                                                                                                                                                                                                                      int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                                                                                      int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                                                                                       NetworkRegistry.playToServer(
                                                                                                                                                                                                                                                          id$iv,
                                                                                                                                                                                                                                                          FarTerrainAck.class,
@@ -13094,7 +13094,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                       Function var1140 = var2310;
                                                                                                                                                                                                                                                       BiConsumer var1335 = var2115;
                                                                                                                                                                                                                                                       int id$iv = var1920;
-                                                                                                                                                                                                                                                      int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                                                                                      int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                                                                                       NetworkRegistry.playToServer(
                                                                                                                                                                                                                                                          id$iv,
                                                                                                                                                                                                                                                          FarTerrainAck.class,
@@ -13122,7 +13122,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                       != expectedDirection$iv$iv
                                                                                                                                                                                                                                                       )
                                                                                                                                                                                                                                                     {
-                                                                                                                                                                                                                                                      int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                                      int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                                       String var533 = "Wrong direction for "
                                                                                                                                                                                                                                                          + FarProjectileStateMessage.class
                                                                                                                                                                                                                                                             .getName()
@@ -13225,7 +13225,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                   if (!exception
                                                                                                                                                                                                                                                                      )
                                                                                                                                                                                                                                                                    {
-                                                                                                                                                                                                                                                                     int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                                     int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                                      String var7 = var4.getType()
                                                                                                                                                                                                                                                                            .getSimpleName()
                                                                                                                                                                                                                                                                         + " must not contain a payload";
@@ -13266,7 +13266,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                          Function var1141 = var2311;
                                                                                                                                                                                                                                                          BiConsumer var1336 = var2116;
                                                                                                                                                                                                                                                          int id$iv = var1921;
-                                                                                                                                                                                                                                                         int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                         int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                          NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                             id$iv,
                                                                                                                                                                                                                                                             FarProjectileStateMessage.class,
@@ -13286,7 +13286,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                          Function var1142 = var2312;
                                                                                                                                                                                                                                                          BiConsumer var1337 = var2117;
                                                                                                                                                                                                                                                          int id$iv = var1922;
-                                                                                                                                                                                                                                                         int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                         int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                          NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                             id$iv,
                                                                                                                                                                                                                                                             FarProjectileStateMessage.class,
@@ -13312,7 +13312,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                          != expectedDirection$iv$iv
                                                                                                                                                                                                                                                          )
                                                                                                                                                                                                                                                        {
-                                                                                                                                                                                                                                                         int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                                         int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                                          String var531 = "Wrong direction for "
                                                                                                                                                                                                                                                             + FriendlyVehicleStateMessage.class
                                                                                                                                                                                                                                                                .getName()
@@ -13415,7 +13415,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                      if (!exception
                                                                                                                                                                                                                                                                         )
                                                                                                                                                                                                                                                                       {
-                                                                                                                                                                                                                                                                        int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                                        int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                                         String var7 = var4.getType()
                                                                                                                                                                                                                                                                               .getSimpleName()
                                                                                                                                                                                                                                                                            + " must not contain a payload";
@@ -13456,7 +13456,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                             Function var1143 = var2313;
                                                                                                                                                                                                                                                             BiConsumer var1338 = var2118;
                                                                                                                                                                                                                                                             int id$iv = var1923;
-                                                                                                                                                                                                                                                            int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                            int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                             NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                id$iv,
                                                                                                                                                                                                                                                                FriendlyVehicleStateMessage.class,
@@ -13476,7 +13476,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                             Function var1144 = var2314;
                                                                                                                                                                                                                                                             BiConsumer var1339 = var2119;
                                                                                                                                                                                                                                                             int id$iv = var1924;
-                                                                                                                                                                                                                                                            int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                            int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                             NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                id$iv,
                                                                                                                                                                                                                                                                FriendlyVehicleStateMessage.class,
@@ -13502,7 +13502,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                             != expectedDirection$iv$iv
                                                                                                                                                                                                                                                             )
                                                                                                                                                                                                                                                           {
-                                                                                                                                                                                                                                                            int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                                            int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                                             String var529 = "Wrong direction for "
                                                                                                                                                                                                                                                                + SonicBoomMessage.class
                                                                                                                                                                                                                                                                   .getName()
@@ -13605,7 +13605,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                         if (!exception
                                                                                                                                                                                                                                                                            )
                                                                                                                                                                                                                                                                          {
-                                                                                                                                                                                                                                                                           int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                                           int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                                            String var7 = var4.getType()
                                                                                                                                                                                                                                                                                  .getSimpleName()
                                                                                                                                                                                                                                                                               + " must not contain a payload";
@@ -13646,7 +13646,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                Function var1145 = var2315;
                                                                                                                                                                                                                                                                BiConsumer var1340 = var2120;
                                                                                                                                                                                                                                                                int id$iv = var1925;
-                                                                                                                                                                                                                                                               int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                               int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                   id$iv,
                                                                                                                                                                                                                                                                   SonicBoomMessage.class,
@@ -13666,7 +13666,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                Function var1146 = var2316;
                                                                                                                                                                                                                                                                BiConsumer var1341 = var2121;
                                                                                                                                                                                                                                                                int id$iv = var1926;
-                                                                                                                                                                                                                                                               int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                               int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                   id$iv,
                                                                                                                                                                                                                                                                   SonicBoomMessage.class,
@@ -13692,7 +13692,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                != expectedDirection$iv$iv
                                                                                                                                                                                                                                                                )
                                                                                                                                                                                                                                                              {
-                                                                                                                                                                                                                                                               int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                                               int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                                                String var527 = "Wrong direction for "
                                                                                                                                                                                                                                                                   + ShockwaveMessage.class
                                                                                                                                                                                                                                                                      .getName()
@@ -13795,7 +13795,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                            if (!exception
                                                                                                                                                                                                                                                                               )
                                                                                                                                                                                                                                                                             {
-                                                                                                                                                                                                                                                                              int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                                              int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                                               String var7 = var4.getType()
                                                                                                                                                                                                                                                                                     .getSimpleName()
                                                                                                                                                                                                                                                                                  + " must not contain a payload";
@@ -13836,7 +13836,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                   Function var1147 = var2317;
                                                                                                                                                                                                                                                                   BiConsumer var1342 = var2122;
                                                                                                                                                                                                                                                                   int id$iv = var1927;
-                                                                                                                                                                                                                                                                  int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                  int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                   NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                      id$iv,
                                                                                                                                                                                                                                                                      ShockwaveMessage.class,
@@ -13856,7 +13856,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                   Function var1148 = var2318;
                                                                                                                                                                                                                                                                   BiConsumer var1343 = var2123;
                                                                                                                                                                                                                                                                   int id$iv = var1928;
-                                                                                                                                                                                                                                                                  int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                  int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                   NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                      id$iv,
                                                                                                                                                                                                                                                                      ShockwaveMessage.class,
@@ -13882,7 +13882,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                   != expectedDirection$iv$iv
                                                                                                                                                                                                                                                                   )
                                                                                                                                                                                                                                                                 {
-                                                                                                                                                                                                                                                                  int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                                                  int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                                                   String var525 = "Wrong direction for "
                                                                                                                                                                                                                                                                      + FireballMessage.class
                                                                                                                                                                                                                                                                         .getName()
@@ -13985,7 +13985,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                               if (!exception
                                                                                                                                                                                                                                                                                  )
                                                                                                                                                                                                                                                                                {
-                                                                                                                                                                                                                                                                                 int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                                                 int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                                                  String var7 = var4.getType()
                                                                                                                                                                                                                                                                                        .getSimpleName()
                                                                                                                                                                                                                                                                                     + " must not contain a payload";
@@ -14026,7 +14026,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                      Function var1149 = var2319;
                                                                                                                                                                                                                                                                      BiConsumer var1344 = var2124;
                                                                                                                                                                                                                                                                      int id$iv = var1929;
-                                                                                                                                                                                                                                                                     int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                     int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                      NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                         id$iv,
                                                                                                                                                                                                                                                                         FireballMessage.class,
@@ -14046,7 +14046,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                      Function var1150 = var2320;
                                                                                                                                                                                                                                                                      BiConsumer var1345 = var2125;
                                                                                                                                                                                                                                                                      int id$iv = var1930;
-                                                                                                                                                                                                                                                                     int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                     int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                      NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                         id$iv,
                                                                                                                                                                                                                                                                         FireballMessage.class,
@@ -14072,7 +14072,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                      != expectedDirection$iv$iv
                                                                                                                                                                                                                                                                      )
                                                                                                                                                                                                                                                                    {
-                                                                                                                                                                                                                                                                     int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                                                     int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                                                      String var523 = "Wrong direction for "
                                                                                                                                                                                                                                                                         + VehicleBlastImpulseMessage.class
                                                                                                                                                                                                                                                                            .getName()
@@ -14175,7 +14175,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                  if (!exception
                                                                                                                                                                                                                                                                                     )
                                                                                                                                                                                                                                                                                   {
-                                                                                                                                                                                                                                                                                    int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                                                    int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                                                     String var7 = var4.getType()
                                                                                                                                                                                                                                                                                           .getSimpleName()
                                                                                                                                                                                                                                                                                        + " must not contain a payload";
@@ -14216,7 +14216,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                         Function var1151 = var2321;
                                                                                                                                                                                                                                                                         BiConsumer var1346 = var2126;
                                                                                                                                                                                                                                                                         int id$iv = var1931;
-                                                                                                                                                                                                                                                                        int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                        int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                         NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                            id$iv,
                                                                                                                                                                                                                                                                            VehicleBlastImpulseMessage.class,
@@ -14236,7 +14236,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                         Function var1152 = var2322;
                                                                                                                                                                                                                                                                         BiConsumer var1347 = var2127;
                                                                                                                                                                                                                                                                         int id$iv = var1932;
-                                                                                                                                                                                                                                                                        int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                        int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                         NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                            id$iv,
                                                                                                                                                                                                                                                                            VehicleBlastImpulseMessage.class,
@@ -14262,7 +14262,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                         != expectedDirection$iv$iv
                                                                                                                                                                                                                                                                         )
                                                                                                                                                                                                                                                                       {
-                                                                                                                                                                                                                                                                        int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                                                        int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                                                         String var521 = "Wrong direction for "
                                                                                                                                                                                                                                                                            + SpatialAudioMessage.class
                                                                                                                                                                                                                                                                               .getName()
@@ -14365,7 +14365,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                     if (!exception
                                                                                                                                                                                                                                                                                        )
                                                                                                                                                                                                                                                                                      {
-                                                                                                                                                                                                                                                                                       int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                                                       int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                                                        String var7 = var4.getType()
                                                                                                                                                                                                                                                                                              .getSimpleName()
                                                                                                                                                                                                                                                                                           + " must not contain a payload";
@@ -14406,7 +14406,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                            Function var1153 = var2323;
                                                                                                                                                                                                                                                                            BiConsumer var1348 = var2128;
                                                                                                                                                                                                                                                                            int id$iv = var1933;
-                                                                                                                                                                                                                                                                           int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                           int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                            NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                               id$iv,
                                                                                                                                                                                                                                                                               SpatialAudioMessage.class,
@@ -14426,7 +14426,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                            Function var1154 = var2324;
                                                                                                                                                                                                                                                                            BiConsumer var1349 = var2129;
                                                                                                                                                                                                                                                                            int id$iv = var1934;
-                                                                                                                                                                                                                                                                           int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                           int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                            NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                               id$iv,
                                                                                                                                                                                                                                                                               SpatialAudioMessage.class,
@@ -14452,7 +14452,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                            != expectedDirection$iv$iv
                                                                                                                                                                                                                                                                            )
                                                                                                                                                                                                                                                                          {
-                                                                                                                                                                                                                                                                           int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                                                           int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                                                            String var519 = "Wrong direction for "
                                                                                                                                                                                                                                                                               + RicochetTracerMessage.class
                                                                                                                                                                                                                                                                                  .getName()
@@ -14555,7 +14555,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                        if (!exception
                                                                                                                                                                                                                                                                                           )
                                                                                                                                                                                                                                                                                         {
-                                                                                                                                                                                                                                                                                          int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                                                          int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                                                           String var7 = var4.getType()
                                                                                                                                                                                                                                                                                                 .getSimpleName()
                                                                                                                                                                                                                                                                                              + " must not contain a payload";
@@ -14596,7 +14596,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                               Function var1155 = var2325;
                                                                                                                                                                                                                                                                               BiConsumer var1350 = var2130;
                                                                                                                                                                                                                                                                               int id$iv = var1935;
-                                                                                                                                                                                                                                                                              int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                              int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                               NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                                  id$iv,
                                                                                                                                                                                                                                                                                  RicochetTracerMessage.class,
@@ -14616,7 +14616,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                               Function var1156 = var2326;
                                                                                                                                                                                                                                                                               BiConsumer var1351 = var2131;
                                                                                                                                                                                                                                                                               int id$iv = var1936;
-                                                                                                                                                                                                                                                                              int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                              int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                               NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                                  id$iv,
                                                                                                                                                                                                                                                                                  RicochetTracerMessage.class,
@@ -14642,7 +14642,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                               != expectedDirection$iv$iv
                                                                                                                                                                                                                                                                               )
                                                                                                                                                                                                                                                                             {
-                                                                                                                                                                                                                                                                              int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                                                              int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                                                               String var517 = "Wrong direction for "
                                                                                                                                                                                                                                                                                  + MunitionFlightMessage.class
                                                                                                                                                                                                                                                                                     .getName()
@@ -14745,7 +14745,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                           if (!exception
                                                                                                                                                                                                                                                                                              )
                                                                                                                                                                                                                                                                                            {
-                                                                                                                                                                                                                                                                                             int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                                                             int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                                                              String var7 = var4.getType()
                                                                                                                                                                                                                                                                                                    .getSimpleName()
                                                                                                                                                                                                                                                                                                 + " must not contain a payload";
@@ -14786,7 +14786,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                  Function var1157 = var2327;
                                                                                                                                                                                                                                                                                  BiConsumer var1352 = var2132;
                                                                                                                                                                                                                                                                                  int id$iv = var1937;
-                                                                                                                                                                                                                                                                                 int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                                 int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                                  NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                                     id$iv,
                                                                                                                                                                                                                                                                                     MunitionFlightMessage.class,
@@ -14806,7 +14806,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                  Function var1158 = var2328;
                                                                                                                                                                                                                                                                                  BiConsumer var1353 = var2133;
                                                                                                                                                                                                                                                                                  int id$iv = var1938;
-                                                                                                                                                                                                                                                                                 int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                                 int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                                  NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                                     id$iv,
                                                                                                                                                                                                                                                                                     MunitionFlightMessage.class,
@@ -14832,7 +14832,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                  != expectedDirection$iv$iv
                                                                                                                                                                                                                                                                                  )
                                                                                                                                                                                                                                                                                {
-                                                                                                                                                                                                                                                                                 int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                                                                 int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                                                                  String var515 = "Wrong direction for "
                                                                                                                                                                                                                                                                                     + FlightRoundStateMessage.class
                                                                                                                                                                                                                                                                                        .getName()
@@ -14935,7 +14935,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                              if (!exception
                                                                                                                                                                                                                                                                                                 )
                                                                                                                                                                                                                                                                                               {
-                                                                                                                                                                                                                                                                                                int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                                                                int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                                                                 String var7 = var4.getType()
                                                                                                                                                                                                                                                                                                       .getSimpleName()
                                                                                                                                                                                                                                                                                                    + " must not contain a payload";
@@ -14976,7 +14976,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                     Function var1159 = var2329;
                                                                                                                                                                                                                                                                                     BiConsumer var1354 = var2134;
                                                                                                                                                                                                                                                                                     int id$iv = var1939;
-                                                                                                                                                                                                                                                                                    int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                                    int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                                     NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                                        id$iv,
                                                                                                                                                                                                                                                                                        FlightRoundStateMessage.class,
@@ -14996,7 +14996,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                     Function var1160 = var2330;
                                                                                                                                                                                                                                                                                     BiConsumer var1355 = var2135;
                                                                                                                                                                                                                                                                                     int id$iv = var1940;
-                                                                                                                                                                                                                                                                                    int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                                    int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                                     NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                                        id$iv,
                                                                                                                                                                                                                                                                                        FlightRoundStateMessage.class,
@@ -15022,7 +15022,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                     != expectedDirection$iv$iv
                                                                                                                                                                                                                                                                                     )
                                                                                                                                                                                                                                                                                   {
-                                                                                                                                                                                                                                                                                    int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                                                                    int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                                                                     String var513 = "Wrong direction for "
                                                                                                                                                                                                                                                                                        + ProjectileProfileTableMessage.class
                                                                                                                                                                                                                                                                                           .getName()
@@ -15125,7 +15125,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                 if (!exception
                                                                                                                                                                                                                                                                                                    )
                                                                                                                                                                                                                                                                                                  {
-                                                                                                                                                                                                                                                                                                   int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                                                                   int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                                                                    String var7 = var4.getType()
                                                                                                                                                                                                                                                                                                          .getSimpleName()
                                                                                                                                                                                                                                                                                                       + " must not contain a payload";
@@ -15166,7 +15166,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                        Function var1161 = var2331;
                                                                                                                                                                                                                                                                                        BiConsumer var1356 = var2136;
                                                                                                                                                                                                                                                                                        int id$iv = var1941;
-                                                                                                                                                                                                                                                                                       int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                                       int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                                        NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                                           id$iv,
                                                                                                                                                                                                                                                                                           ProjectileProfileTableMessage.class,
@@ -15186,7 +15186,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                        Function var1162 = var2332;
                                                                                                                                                                                                                                                                                        BiConsumer var1357 = var2137;
                                                                                                                                                                                                                                                                                        int id$iv = var1942;
-                                                                                                                                                                                                                                                                                       int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                                       int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                                        NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                                           id$iv,
                                                                                                                                                                                                                                                                                           ProjectileProfileTableMessage.class,
@@ -15212,7 +15212,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                        != expectedDirection$iv$iv
                                                                                                                                                                                                                                                                                        )
                                                                                                                                                                                                                                                                                      {
-                                                                                                                                                                                                                                                                                       int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                                                                       int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                                                                        String var511 = "Wrong direction for "
                                                                                                                                                                                                                                                                                           + DetachedRoundBurstMessage.class
                                                                                                                                                                                                                                                                                              .getName()
@@ -15315,7 +15315,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                    if (!exception
                                                                                                                                                                                                                                                                                                       )
                                                                                                                                                                                                                                                                                                     {
-                                                                                                                                                                                                                                                                                                      int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                                                                      int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                                                                       String var7 = var4.getType()
                                                                                                                                                                                                                                                                                                             .getSimpleName()
                                                                                                                                                                                                                                                                                                          + " must not contain a payload";
@@ -15356,7 +15356,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                           Function var1163 = var2333;
                                                                                                                                                                                                                                                                                           BiConsumer var1358 = var2138;
                                                                                                                                                                                                                                                                                           int id$iv = var1943;
-                                                                                                                                                                                                                                                                                          int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                                          int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                                           NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                                              id$iv,
                                                                                                                                                                                                                                                                                              DetachedRoundBurstMessage.class,
@@ -15376,7 +15376,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                           Function var1164 = var2334;
                                                                                                                                                                                                                                                                                           BiConsumer var1359 = var2139;
                                                                                                                                                                                                                                                                                           int id$iv = var1944;
-                                                                                                                                                                                                                                                                                          int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                                          int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                                           NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                                              id$iv,
                                                                                                                                                                                                                                                                                              DetachedRoundBurstMessage.class,
@@ -15406,7 +15406,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                           != expectedDirection$iv$iv
                                                                                                                                                                                                                                                                                           )
                                                                                                                                                                                                                                                                                         {
-                                                                                                                                                                                                                                                                                          int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                                                                          int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                                                                           String var509 = "Wrong direction for "
                                                                                                                                                                                                                                                                                              + VehicleBeltSelectMessage.class
                                                                                                                                                                                                                                                                                                 .getName()
@@ -15509,7 +15509,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                       if (!exception
                                                                                                                                                                                                                                                                                                          )
                                                                                                                                                                                                                                                                                                        {
-                                                                                                                                                                                                                                                                                                         int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                                                                         int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                                                                          String var7 = var4.getType()
                                                                                                                                                                                                                                                                                                                .getSimpleName()
                                                                                                                                                                                                                                                                                                             + " must not contain a payload";
@@ -15550,7 +15550,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                              Function var1165 = var2335;
                                                                                                                                                                                                                                                                                              BiConsumer var1360 = var2140;
                                                                                                                                                                                                                                                                                              int id$iv = var1945;
-                                                                                                                                                                                                                                                                                             int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                                                                                                                             int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                                                                                                                              NetworkRegistry.playToServer(
                                                                                                                                                                                                                                                                                                 id$iv,
                                                                                                                                                                                                                                                                                                 VehicleBeltSelectMessage.class,
@@ -15570,7 +15570,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                              Function var1166 = var2336;
                                                                                                                                                                                                                                                                                              BiConsumer var1361 = var2141;
                                                                                                                                                                                                                                                                                              int id$iv = var1946;
-                                                                                                                                                                                                                                                                                             int $i$a$-playTo-NetworkRegistryKt$playToServer$1$iv = 0;
+                                                                                                                                                                                                                                                                                             int $i$a$_playTo_NetworkRegistryKt$playToServer$1$iv = 0;
                                                                                                                                                                                                                                                                                              NetworkRegistry.playToServer(
                                                                                                                                                                                                                                                                                                 id$iv,
                                                                                                                                                                                                                                                                                                 VehicleBeltSelectMessage.class,
@@ -15598,7 +15598,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                              != expectedDirection$iv$iv
                                                                                                                                                                                                                                                                                              )
                                                                                                                                                                                                                                                                                            {
-                                                                                                                                                                                                                                                                                             int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                                                                             int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                                                                              String var507 = "Wrong direction for "
                                                                                                                                                                                                                                                                                                 + ProjectileImpactPointMessage.class
                                                                                                                                                                                                                                                                                                    .getName()
@@ -15701,7 +15701,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                          if (!exception
                                                                                                                                                                                                                                                                                                             )
                                                                                                                                                                                                                                                                                                           {
-                                                                                                                                                                                                                                                                                                            int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                                                                            int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                                                                             String var7 = var4.getType()
                                                                                                                                                                                                                                                                                                                   .getSimpleName()
                                                                                                                                                                                                                                                                                                                + " must not contain a payload";
@@ -15742,7 +15742,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                 Function var1167 = var2337;
                                                                                                                                                                                                                                                                                                 BiConsumer var1362 = var2142;
                                                                                                                                                                                                                                                                                                 int id$iv = var1947;
-                                                                                                                                                                                                                                                                                                int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                                                int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                                                 NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                                                    id$iv,
                                                                                                                                                                                                                                                                                                    ProjectileImpactPointMessage.class,
@@ -15762,7 +15762,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                 Function var1168 = var2338;
                                                                                                                                                                                                                                                                                                 BiConsumer var1363 = var2143;
                                                                                                                                                                                                                                                                                                 int id$iv = var1948;
-                                                                                                                                                                                                                                                                                                int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                                                int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                                                 NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                                                    id$iv,
                                                                                                                                                                                                                                                                                                    ProjectileImpactPointMessage.class,
@@ -15790,7 +15790,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                 != expectedDirection$iv$iv
                                                                                                                                                                                                                                                                                                 )
                                                                                                                                                                                                                                                                                               {
-                                                                                                                                                                                                                                                                                                int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                                                                                int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                                                                                 String var505 = "Wrong direction for "
                                                                                                                                                                                                                                                                                                    + ServerTickClockMessage.class
                                                                                                                                                                                                                                                                                                       .getName()
@@ -15893,7 +15893,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                             if (!exception
                                                                                                                                                                                                                                                                                                                )
                                                                                                                                                                                                                                                                                                              {
-                                                                                                                                                                                                                                                                                                               int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                                                                               int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                                                                                String var7 = var4.getType()
                                                                                                                                                                                                                                                                                                                      .getSimpleName()
                                                                                                                                                                                                                                                                                                                   + " must not contain a payload";
@@ -15934,7 +15934,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                    Function var1169 = var2339;
                                                                                                                                                                                                                                                                                                    BiConsumer var1364 = var2144;
                                                                                                                                                                                                                                                                                                    int id$iv = var1949;
-                                                                                                                                                                                                                                                                                                   int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                                                   int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                                                    NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                                                       id$iv,
                                                                                                                                                                                                                                                                                                       ServerTickClockMessage.class,
@@ -15954,7 +15954,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                    Function var1170 = var2340;
                                                                                                                                                                                                                                                                                                    BiConsumer var1365 = var2145;
                                                                                                                                                                                                                                                                                                    int id$iv = var1950;
-                                                                                                                                                                                                                                                                                                   int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                                                   int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                                                    NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                                                       id$iv,
                                                                                                                                                                                                                                                                                                       ServerTickClockMessage.class,
@@ -15982,7 +15982,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                    != expectedDirection$iv$iv
                                                                                                                                                                                                                                                                                                    )
                                                                                                                                                                                                                                                                                                  {
-                                                                                                                                                                                                                                                                                                   int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                                                                                   int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                                                                                    String var503 = "Wrong direction for "
                                                                                                                                                                                                                                                                                                       + ProjectileContactWithdrawnMessage.class
                                                                                                                                                                                                                                                                                                          .getName()
@@ -16085,7 +16085,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                                if (!exception
                                                                                                                                                                                                                                                                                                                   )
                                                                                                                                                                                                                                                                                                                 {
-                                                                                                                                                                                                                                                                                                                  int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                                                                                  int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                                                                                   String var7 = var4.getType()
                                                                                                                                                                                                                                                                                                                         .getSimpleName()
                                                                                                                                                                                                                                                                                                                      + " must not contain a payload";
@@ -16126,7 +16126,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                       Function var1171 = var2341;
                                                                                                                                                                                                                                                                                                       BiConsumer var1366 = var2146;
                                                                                                                                                                                                                                                                                                       int id$iv = var1951;
-                                                                                                                                                                                                                                                                                                      int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                                                      int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                                                       NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                                                          id$iv,
                                                                                                                                                                                                                                                                                                          ProjectileContactWithdrawnMessage.class,
@@ -16146,7 +16146,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                       Function var1172 = var2342;
                                                                                                                                                                                                                                                                                                       BiConsumer var1367 = var2147;
                                                                                                                                                                                                                                                                                                       int id$iv = var1952;
-                                                                                                                                                                                                                                                                                                      int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                                                      int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                                                       NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                                                          id$iv,
                                                                                                                                                                                                                                                                                                          ProjectileContactWithdrawnMessage.class,
@@ -16172,7 +16172,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                       != expectedDirection$iv$iv
                                                                                                                                                                                                                                                                                                       )
                                                                                                                                                                                                                                                                                                     {
-                                                                                                                                                                                                                                                                                                      int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                                                                                      int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                                                                                       String var501 = "Wrong direction for "
                                                                                                                                                                                                                                                                                                          + NativeProjectileEventBatchMessage.class
                                                                                                                                                                                                                                                                                                             .getName()
@@ -16275,7 +16275,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                                   if (!exception
                                                                                                                                                                                                                                                                                                                      )
                                                                                                                                                                                                                                                                                                                    {
-                                                                                                                                                                                                                                                                                                                     int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                                                                                     int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                                                                                      String var7 = var4.getType()
                                                                                                                                                                                                                                                                                                                            .getSimpleName()
                                                                                                                                                                                                                                                                                                                         + " must not contain a payload";
@@ -16316,7 +16316,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                          Function var1173 = var2343;
                                                                                                                                                                                                                                                                                                          BiConsumer var1368 = var2148;
                                                                                                                                                                                                                                                                                                          int id$iv = var1953;
-                                                                                                                                                                                                                                                                                                         int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                                                         int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                                                          NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                                                             id$iv,
                                                                                                                                                                                                                                                                                                             NativeProjectileEventBatchMessage.class,
@@ -16336,7 +16336,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                          Function var1174 = var2344;
                                                                                                                                                                                                                                                                                                          BiConsumer var1369 = var2149;
                                                                                                                                                                                                                                                                                                          int id$iv = var1954;
-                                                                                                                                                                                                                                                                                                         int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                                                         int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                                                          NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                                                             id$iv,
                                                                                                                                                                                                                                                                                                             NativeProjectileEventBatchMessage.class,
@@ -16364,7 +16364,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                          != expectedDirection$iv$iv
                                                                                                                                                                                                                                                                                                          )
                                                                                                                                                                                                                                                                                                        {
-                                                                                                                                                                                                                                                                                                         int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                                                                                         int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                                                                                          String var499 = "Wrong direction for "
                                                                                                                                                                                                                                                                                                             + ProjectileVisualContinuationMessage.class
                                                                                                                                                                                                                                                                                                                .getName()
@@ -16467,7 +16467,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                                      if (!exception
                                                                                                                                                                                                                                                                                                                         )
                                                                                                                                                                                                                                                                                                                       {
-                                                                                                                                                                                                                                                                                                                        int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                                                                                        int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                                                                                         String var7 = var4.getType()
                                                                                                                                                                                                                                                                                                                               .getSimpleName()
                                                                                                                                                                                                                                                                                                                            + " must not contain a payload";
@@ -16508,7 +16508,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                             Function var1175 = var2345;
                                                                                                                                                                                                                                                                                                             BiConsumer var1370 = var2150;
                                                                                                                                                                                                                                                                                                             int id$iv = var1955;
-                                                                                                                                                                                                                                                                                                            int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                                                            int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                                                             NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                                                                id$iv,
                                                                                                                                                                                                                                                                                                                ProjectileVisualContinuationMessage.class,
@@ -16528,7 +16528,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                             Function var1176 = var2346;
                                                                                                                                                                                                                                                                                                             BiConsumer var1371 = var2151;
                                                                                                                                                                                                                                                                                                             int id$iv = var1956;
-                                                                                                                                                                                                                                                                                                            int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                                                            int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                                                             NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                                                                id$iv,
                                                                                                                                                                                                                                                                                                                ProjectileVisualContinuationMessage.class,
@@ -16556,7 +16556,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                             != expectedDirection$iv$iv
                                                                                                                                                                                                                                                                                                             )
                                                                                                                                                                                                                                                                                                           {
-                                                                                                                                                                                                                                                                                                            int $i$a$-require-NetworkRegistryKt$playTo$1$iv$iv = 0;
+                                                                                                                                                                                                                                                                                                            int $i$a$_require_NetworkRegistryKt$playTo$1$iv$iv = 0;
                                                                                                                                                                                                                                                                                                             String var497 = "Wrong direction for "
                                                                                                                                                                                                                                                                                                                + ProjectileVisualLaunchMessage.class
                                                                                                                                                                                                                                                                                                                   .getName()
@@ -16659,7 +16659,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                                         if (!exception
                                                                                                                                                                                                                                                                                                                            )
                                                                                                                                                                                                                                                                                                                          {
-                                                                                                                                                                                                                                                                                                                           int $i$a$-require-NetworkRegistryKt$playTo$3$1 = 0;
+                                                                                                                                                                                                                                                                                                                           int $i$a$_require_NetworkRegistryKt$playTo$3$1 = 0;
                                                                                                                                                                                                                                                                                                                            String var7 = var4.getType()
                                                                                                                                                                                                                                                                                                                                  .getSimpleName()
                                                                                                                                                                                                                                                                                                                               + " must not contain a payload";
@@ -16700,7 +16700,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                                Function var1177 = var2347;
                                                                                                                                                                                                                                                                                                                BiConsumer var1372 = var2152;
                                                                                                                                                                                                                                                                                                                int id$iv = var1957;
-                                                                                                                                                                                                                                                                                                               int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                                                               int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                                                                NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                                                                   id$iv,
                                                                                                                                                                                                                                                                                                                   ProjectileVisualLaunchMessage.class,
@@ -16720,7 +16720,7 @@ public final class NetworkRegistryKt {
                                                                                                                                                                                                                                                                                                                Function var1178 = var2348;
                                                                                                                                                                                                                                                                                                                BiConsumer var1373 = var2153;
                                                                                                                                                                                                                                                                                                                int id$iv = var1958;
-                                                                                                                                                                                                                                                                                                               int $i$a$-playTo-NetworkRegistryKt$playToClient$1$iv = 0;
+                                                                                                                                                                                                                                                                                                               int $i$a$_playTo_NetworkRegistryKt$playToClient$1$iv = 0;
                                                                                                                                                                                                                                                                                                                NetworkRegistry.playToClient(
                                                                                                                                                                                                                                                                                                                   id$iv,
                                                                                                                                                                                                                                                                                                                   ProjectileVisualLaunchMessage.class,

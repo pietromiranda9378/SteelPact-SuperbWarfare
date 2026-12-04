@@ -140,11 +140,11 @@ public final class AircraftArmamentClient {
             return null;
          } else {
             VehicleEntity vehicle = var10000;
-            int $i$a$-takeIf-AircraftArmamentClient$pilot$1 = 0;
+            int $i$a$_takeIf_AircraftArmamentClient$pilot$1 = 0;
             if (player.isAlive() && !player.isSpectator() && !vehicle.isRemoved() && !vehicle.isWreck() && vehicle.level() == mc.level) {
                label73: {
                   int seat = vehicle.getSeatIndex((Entity)player);
-                  int $i$a$-let-AircraftArmamentClient$pilot$1$1 = 0;
+                  int $i$a$_let_AircraftArmamentClient$pilot$1$1 = 0;
                   label50:
                   if (seat != 0 || vehicle.getNthEntity(0) != player) {
                      if (seat > 0) {
@@ -184,7 +184,7 @@ public final class AircraftArmamentClient {
       boolean var4;
       if (var10000 != null) {
          LocalPlayer it = var10000;
-         int $i$a$-let-AircraftArmamentClient$seatedPilot$1 = 0;
+         int $i$a$_let_AircraftArmamentClient$seatedPilot$1 = 0;
          var4 = vehicle.getSeatIndex((Entity)it) == 0;
       } else {
          var4 = false;
@@ -199,7 +199,7 @@ public final class AircraftArmamentClient {
          boolean var3;
          if (var10000 != null) {
             VehicleEntity it = var10000;
-            int $i$a$-let-AircraftArmamentClient$controlsActive$1 = 0;
+            int $i$a$_let_AircraftArmamentClient$controlsActive$1 = 0;
             var3 = getVehicleSnapshot(it) != null;
          } else {
             var3 = false;
@@ -247,7 +247,7 @@ public final class AircraftArmamentClient {
          JsonElement var5 = var4.get("SightActive");
          if (var5 != null) {
             JsonElement it = var5;
-            int $i$a$-let-AircraftArmamentClient$sightServerOn$1 = 0;
+            int $i$a$_let_AircraftArmamentClient$sightServerOn$1 = 0;
             return it.isJsonPrimitive() && it.getAsJsonPrimitive().isBoolean() && it.getAsBoolean();
          }
       }
@@ -281,7 +281,7 @@ public final class AircraftArmamentClient {
       Minecraft mc = Minecraft.getInstance();
       if (sightVehicle != null) {
          VehicleEntity var5 = sightVehicle;
-         int $i$a$-takeIf-AircraftArmamentClient$sightTick$1 = 0;
+         int $i$a$_takeIf_AircraftArmamentClient$sightTick$1 = 0;
          VehicleEntity var10000 = var5 != vehicle ? var5 : null;
          if ((var5 != vehicle ? var5 : null) != null) {
             var10000.clientSightSeat = -1;
@@ -297,7 +297,7 @@ public final class AircraftArmamentClient {
       if (active && !sightWasActive) {
          if (mc.player != null) {
             LocalPlayer it = mc.player;
-            int $i$a$-let-AircraftArmamentClient$sightTick$2 = 0;
+            int $i$a$_let_AircraftArmamentClient$sightTick$2 = 0;
             if (vehicle != null) {
                vehicle.alignRiderLookToHull((Entity)it);
             }
@@ -311,7 +311,7 @@ public final class AircraftArmamentClient {
             sightExitTick = now;
             JsonObject var12 = new JsonObject();
             String var10 = "SIGHT";
-            int $i$a$-apply-AircraftArmamentClient$sightTick$3 = 0;
+            int $i$a$_apply_AircraftArmamentClient$sightTick$3 = 0;
             var12.addProperty("Active", false);
             Unit var11 = Unit.INSTANCE;
             this.request(var10, var12);
@@ -347,7 +347,7 @@ public final class AircraftArmamentClient {
          AircraftArmamentSnapshot var5 = var4.getSnapshot();
          if (var5 != null) {
             AircraftArmamentSnapshot var1 = var5;
-            int $i$a$-takeIf-AircraftArmamentClient$getVehicleSnapshot$1 = 0;
+            int $i$a$_takeIf_AircraftArmamentClient$getVehicleSnapshot$1 = 0;
             return level == vehicle.level() && var1.getEntityId() == vehicle.getId() ? var1 : null;
          }
       }
@@ -492,7 +492,7 @@ public final class AircraftArmamentClient {
                   var64 = false;
                } else {
                   JsonElement it = var63;
-                  int $i$a$-let-AircraftArmamentClient$receive$open$1 = 0;
+                  int $i$a$_let_AircraftArmamentClient$receive$open$1 = 0;
                   if (!it.isJsonPrimitive() || !it.getAsJsonPrimitive().isBoolean()) {
                      String state = "Failed requirement.";
                      throw new IllegalArgumentException(state.toString());
@@ -519,7 +519,7 @@ public final class AircraftArmamentClient {
             AircraftArmamentStateCache.Entry var67;
             if (var65 != null) {
                VehicleEntity it = var65;
-               int $i$a$-let-AircraftArmamentClient$receive$previousEntry$1 = 0;
+               int $i$a$_let_AircraftArmamentClient$receive$previousEntry$1 = 0;
                AircraftArmamentStateCache var66 = cache;
                UUID var10001 = it.getUUID();
                Intrinsics.checkNotNullExpressionValue(var10001, "getUUID(...)");
@@ -564,7 +564,7 @@ public final class AircraftArmamentClient {
                               UUID var72 = seek.getTarget();
                               if (var72 != null) {
                                  UUID id = var72;
-                                 int $i$a$-let-AircraftArmamentClient$receive$2 = 0;
+                                 int $i$a$_let_AircraftArmamentClient$receive$2 = 0;
                                  if (mc.level != null) {
                                     Iterable var74 = mc.level.entitiesForRendering();
                                     if (var74 != null) {
@@ -576,7 +576,7 @@ public final class AircraftArmamentClient {
                                           if (element$iv.hasNext()) {
                                              Object element$ivx = element$iv.next();
                                              Entity it = (Entity)element$ivx;
-                                             int $i$a$-firstOrNull-AircraftArmamentClient$receive$2$1 = 0;
+                                             int $i$a$_firstOrNull_AircraftArmamentClient$receive$2$1 = 0;
                                              if (!Intrinsics.areEqual(it.getUUID(), id)) {
                                                 continue;
                                              }
@@ -609,7 +609,7 @@ public final class AircraftArmamentClient {
                      boolean var77;
                      if (var76 != null) {
                         JsonElement it = var76;
-                        int $i$a$-let-AircraftArmamentClient$receive$track$1 = 0;
+                        int $i$a$_let_AircraftArmamentClient$receive$track$1 = 0;
                         var77 = it.isJsonPrimitive() && it.getAsJsonPrimitive().isBoolean() && it.getAsBoolean();
                      } else {
                         var77 = false;
@@ -623,7 +623,7 @@ public final class AircraftArmamentClient {
                            Integer var78 = AircraftDesignationMark.Companion.designated(previousMarks, marks);
                            if (var78 != null) {
                               int it = var78.intValue();
-                              int $i$a$-let-AircraftArmamentClient$receive$3 = 0;
+                              int $i$a$_let_AircraftArmamentClient$receive$3 = 0;
                               podSlewedSinceDesignate = false;
                               podMark = it;
                               designate = it;
@@ -637,7 +637,7 @@ public final class AircraftArmamentClient {
                            if (var79 != null) {
                               AircraftDesignationMark var44 = var79;
                               AircraftArmamentClient var49 = INSTANCE;
-                              int $i$a$-let-AircraftArmamentClient$receive$4 = 0;
+                              int $i$a$_let_AircraftArmamentClient$receive$4 = 0;
                               var80 = !var49.followedLocally(var44);
                            } else {
                               var80 = false;
@@ -651,15 +651,15 @@ public final class AircraftArmamentClient {
 
                      if (designate != null) {
                         int it = ((Number)designate).intValue();
-                        int $i$a$-let-AircraftArmamentClient$receive$5 = 0;
+                        int $i$a$_let_AircraftArmamentClient$receive$5 = 0;
                         AircraftDesignationMark var81 = (AircraftDesignationMark)CollectionsKt.getOrNull(marks, it);
                         if (var81 != null) {
                            AircraftDesignationMark var53 = var81;
-                           int $i$a$-takeIf-AircraftArmamentClient$receive$6 = 0;
+                           int $i$a$_takeIf_AircraftArmamentClient$receive$6 = 0;
                            AircraftDesignationMark var82 = isPodActive(vehicle) ? var53 : null;
                            if (var82 != null) {
                               AircraftDesignationMark itx = var82;
-                              $i$a$-takeIf-AircraftArmamentClient$receive$6 = 0;
+                              $i$a$_takeIf_AircraftArmamentClient$receive$6 = 0;
                               aim.designate(itx.getPosition());
                               podStabilized = true;
                               int var62 = stabilizeRequest++;
@@ -688,7 +688,7 @@ public final class AircraftArmamentClient {
 
                            Object element$iv = var50.next();
                            AircraftMountView it = (AircraftMountView)element$iv;
-                           int $i$a$-none-AircraftArmamentClient$receive$8 = 0;
+                           int $i$a$_none_AircraftArmamentClient$receive$8 = 0;
                            if (Intrinsics.areEqual(it.getId(), selectedPair)) {
                               var83 = false;
                               break;
@@ -788,7 +788,7 @@ public final class AircraftArmamentClient {
       Entity var5;
       if (var10000 != null) {
          int it = var10000.intValue();
-         int $i$a$-let-AircraftArmamentClient$followedLocally$1 = 0;
+         int $i$a$_let_AircraftArmamentClient$followedLocally$1 = 0;
          ClientLevel var4 = Minecraft.getInstance().level;
          var5 = var4 != null ? var4.getEntity(it) : null;
       } else {
@@ -802,7 +802,7 @@ public final class AircraftArmamentClient {
       if (holdVehicle != null) {
          JsonObject var2 = new JsonObject();
          String var6 = "DESIGNATE_COMMIT";
-         int $i$a$-apply-AircraftArmamentClient$commitHold$1 = 0;
+         int $i$a$_apply_AircraftArmamentClient$commitHold$1 = 0;
          var2.addProperty("Hold", holdId);
          var2.addProperty("Mode", add ? "Add" : "Primary");
          Unit var7 = Unit.INSTANCE;
@@ -903,7 +903,7 @@ public final class AircraftArmamentClient {
             var3 = false;
          } else {
             AircraftArmamentSnapshot it = var10000;
-            int $i$a$-let-AircraftArmamentClient$isPodActive$1 = 0;
+            int $i$a$_let_AircraftArmamentClient$isPodActive$1 = 0;
             var3 = it.getPodActive() && it.getDefinition().getPod() != null;
          }
 
@@ -919,7 +919,7 @@ public final class AircraftArmamentClient {
       Minecraft mc = Minecraft.getInstance();
       if (podVehicle != null) {
          VehicleEntity vehicle = podVehicle;
-         int $i$a$-let-AircraftArmamentClient$leavePod$1 = 0;
+         int $i$a$_let_AircraftArmamentClient$leavePod$1 = 0;
          AircraftArmamentSnapshot var10000 = getVehicleSnapshot(vehicle);
          if (var10000 != null) {
             AircraftDefinitionView var13 = var10000.getDefinition();
@@ -927,11 +927,11 @@ public final class AircraftArmamentClient {
                AircraftPodView var14 = var13.getPod();
                if (var14 != null) {
                   AircraftPodView pod = var14;
-                  int $i$a$-let-AircraftArmamentClient$leavePod$1$1 = 0;
+                  int $i$a$_let_AircraftArmamentClient$leavePod$1$1 = 0;
                   Vec3 var15 = INSTANCE.podOrigin(vehicle, mc.getFrameTime());
                   if (var15 != null) {
                      Vec3 origin = var15;
-                     int $i$a$-let-AircraftArmamentClient$leavePod$1$1$1 = 0;
+                     int $i$a$_let_AircraftArmamentClient$leavePod$1$1$1 = 0;
                      AircraftSensorDisplay.INSTANCE
                         .rememberPodLine(vehicle, aim.direction(pod, vehicle.getVehicleTransform(mc.getFrameTime()), origin), mc.getFrameTime());
                   }
@@ -945,7 +945,7 @@ public final class AircraftArmamentClient {
          if (previousView != null) {
             CameraType var10 = previousView;
             Options var11 = mc.options;
-            int $i$a$-let-AircraftArmamentClient$leavePod$2 = 0;
+            int $i$a$_let_AircraftArmamentClient$leavePod$2 = 0;
             var11.setCameraType(var10);
          }
       }
@@ -993,7 +993,7 @@ public final class AircraftArmamentClient {
             label69: {
                for (Object element$iv : $this$none$iv) {
                   String it = (String)element$iv;
-                  int $i$a$-none-AircraftArmamentClient$manualCommand$1 = 0;
+                  int $i$a$_none_AircraftArmamentClient$manualCommand$1 = 0;
                   AircraftStoreView var10000 = state.getStores().get(it);
                   if (Intrinsics.areEqual(var10000 != null ? var10000.getGuidanceMode() : null, "MCLOS")) {
                      var17 = false;
@@ -1015,7 +1015,7 @@ public final class AircraftArmamentClient {
             if (yaw != 0 || $i$f$none != 0 || commandWasActive) {
                JsonObject var15 = new JsonObject();
                String var11 = "COMMAND";
-               int $i$a$-apply-AircraftArmamentClient$manualCommand$2 = 0;
+               int $i$a$_apply_AircraftArmamentClient$manualCommand$2 = 0;
                var15.addProperty("Yaw", yaw);
                var15.addProperty("Pitch", $i$f$none);
                Unit var12 = Unit.INSTANCE;
@@ -1040,7 +1040,7 @@ public final class AircraftArmamentClient {
          VehicleEntity vehicle = this.pilot();
          AircraftArmamentSnapshot var10000;
          if (vehicle != null) {
-            int $i$a$-let-AircraftArmamentClient$tick$state$1 = 0;
+            int $i$a$_let_AircraftArmamentClient$tick$state$1 = 0;
             var10000 = getVehicleSnapshot(vehicle);
          } else {
             var10000 = null;
@@ -1069,7 +1069,7 @@ public final class AircraftArmamentClient {
             AircraftPodViewState var12;
             label134: {
                var12 = monitorView;
-               int $i$a$-takeIf-AircraftArmamentClient$tick$1 = 0;
+               int $i$a$_takeIf_AircraftArmamentClient$tick$1 = 0;
                if (monitor) {
                   label131: {
                      if (state != null) {
@@ -1113,7 +1113,7 @@ public final class AircraftArmamentClient {
                } else {
                   JsonObject var18 = new JsonObject();
                   String var24 = "POD";
-                  int $i$a$-apply-AircraftArmamentClient$tick$2 = 0;
+                  int $i$a$_apply_AircraftArmamentClient$tick$2 = 0;
                   var18.addProperty("Active", false);
                   Unit var25 = Unit.INSTANCE;
                   this.request(var24, var18);
@@ -1146,12 +1146,12 @@ public final class AircraftArmamentClient {
                   Vec3 var32 = state.getPoint();
                   if (var32 != null) {
                      Vec3 it = var32;
-                     int $i$a$-let-AircraftArmamentClient$tick$3 = 0;
+                     int $i$a$_let_AircraftArmamentClient$tick$3 = 0;
                      aim.designate(it);
                      podStabilized = true;
                   } else {
                      AircraftArmamentClient $this$tick_u24lambda_u2433 = this;
-                     int $i$a$-run-AircraftArmamentClient$tick$4 = 0;
+                     int $i$a$_run_AircraftArmamentClient$tick$4 = 0;
                      stabilizePending = true;
                      stillFrames = 0;
                   }
@@ -1164,7 +1164,7 @@ public final class AircraftArmamentClient {
                   } else {
                      JsonObject var17 = new JsonObject();
                      String var23 = "POD";
-                     int $i$a$-apply-AircraftArmamentClient$tick$5 = 0;
+                     int $i$a$_apply_AircraftArmamentClient$tick$5 = 0;
                      var17.addProperty("Active", false);
                      Unit var14 = Unit.INSTANCE;
                      this.request(var23, var17);
@@ -1201,11 +1201,11 @@ public final class AircraftArmamentClient {
                               AircraftDesignationMark var14 = (AircraftDesignationMark)CollectionsKt.getOrNull(snapshot.getDesignationMarks(), podMark);
                               if (var14 != null) {
                                  AircraftDesignationMark var8 = var14;
-                                 int $i$a$-takeIf-AircraftArmamentClient$renderTick$1 = 0;
+                                 int $i$a$_takeIf_AircraftArmamentClient$renderTick$1 = 0;
                                  AircraftDesignationMark var15 = this.followedLocally(var8) ? var8 : null;
                                  if (var15 != null) {
                                     AircraftDesignationMark it = var15;
-                                    $i$a$-takeIf-AircraftArmamentClient$renderTick$1 = 0;
+                                    $i$a$_takeIf_AircraftArmamentClient$renderTick$1 = 0;
                                     aim.designate(it.display((Level)mc.level, event.renderTickTime));
                                  }
                               }
@@ -1249,16 +1249,16 @@ public final class AircraftArmamentClient {
       int var3 = stabilizeRequest++;
       JsonObject var17 = new JsonObject();
       String var15 = "STABILIZE";
-      int $i$a$-apply-AircraftArmamentClient$requestStabilize$1 = 0;
+      int $i$a$_apply_AircraftArmamentClient$requestStabilize$1 = 0;
       var17.addProperty("Pod", true);
       var17.addProperty("StabilizeRequest", stabilizeRequest);
       Vec3 var10000 = INSTANCE.podDirection(vehicle, partial);
       if (var10000 != null) {
          Vec3 direction = var10000;
-         int $i$a$-let-AircraftArmamentClient$requestStabilize$1$1 = 0;
+         int $i$a$_let_AircraftArmamentClient$requestStabilize$1$1 = 0;
          JsonArray var8 = new JsonArray();
          String var10 = "Direction";
-         int $i$a$-apply-AircraftArmamentClient$requestStabilize$1$1$1 = 0;
+         int $i$a$_apply_AircraftArmamentClient$requestStabilize$1$1$1 = 0;
          var8.add(direction.x);
          var8.add(direction.y);
          var8.add(direction.z);
@@ -1269,10 +1269,10 @@ public final class AircraftArmamentClient {
       var10000 = cameraPosition(vehicle, partial);
       if (var10000 != null) {
          Vec3 origin = var10000;
-         int $i$a$-let-AircraftArmamentClient$requestStabilize$1$2 = 0;
+         int $i$a$_let_AircraftArmamentClient$requestStabilize$1$2 = 0;
          JsonArray var20 = new JsonArray();
          String var21 = "Origin";
-         int $i$a$-apply-AircraftArmamentClient$requestStabilize$1$2$1 = 0;
+         int $i$a$_apply_AircraftArmamentClient$requestStabilize$1$2$1 = 0;
          var20.add(origin.x);
          var20.add(origin.y);
          var20.add(origin.z);
@@ -1323,14 +1323,14 @@ public final class AircraftArmamentClient {
                   if (this.seatedPilot(vehiclex)) {
                      JsonObject pairs = new JsonObject();
                      String var27 = "REARM";
-                     int $i$a$-apply-AircraftArmamentClient$press$1 = 0;
+                     int $i$a$_apply_AircraftArmamentClient$press$1 = 0;
                      JsonObject var78 = pairs;
                      String var10001 = "KeyLabel";
                      CharSequence var10 = AircraftArmamentKeys.REARM.getTranslatedKeyMessage().getString();
                      Object var10002;
                      if (StringsKt.isBlank(var10)) {
                         String monitor = "KeyLabel";
-                        int $i$a$-ifBlank-AircraftArmamentClient$press$1$1 = 0;
+                        int $i$a$_ifBlank_AircraftArmamentClient$press$1$1 = 0;
                         String var14 = "F";
                         var78 = pairs;
                         var10001 = monitor;
@@ -1367,7 +1367,7 @@ public final class AircraftArmamentClient {
                      if (var81 == null) {
                         JsonObject var35 = new JsonObject();
                         String var73 = "SIGHT";
-                        int $i$a$-apply-AircraftArmamentClient$press$2 = 0;
+                        int $i$a$_apply_AircraftArmamentClient$press$2 = 0;
                         var35.addProperty("Active", !INSTANCE.sightServerOn(vehiclex));
                         Unit var77 = Unit.INSTANCE;
                         this.request(var73, var35);
@@ -1386,7 +1386,7 @@ public final class AircraftArmamentClient {
                            exitPending = null;
                            JsonObject var30 = new JsonObject();
                            String var69 = "POD";
-                           int $i$a$-apply-AircraftArmamentClient$press$3 = 0;
+                           int $i$a$_apply_AircraftArmamentClient$press$3 = 0;
                            var30.addProperty("Active", true);
                            Unit var74 = Unit.INSTANCE;
                            this.request(var69, var30);
@@ -1400,7 +1400,7 @@ public final class AircraftArmamentClient {
 
                         JsonObject $this$indexOfFirst$iv = new JsonObject();
                         String var70 = "POD";
-                        int $i$a$-apply-AircraftArmamentClient$press$4 = 0;
+                        int $i$a$_apply_AircraftArmamentClient$press$4 = 0;
                         $this$indexOfFirst$iv.addProperty("Active", !active);
                         Unit var75 = Unit.INSTANCE;
                         this.request(var70, $this$indexOfFirst$iv);
@@ -1411,7 +1411,7 @@ public final class AircraftArmamentClient {
                      int var32 = holdId++;
                      JsonObject var36 = new JsonObject();
                      String var71 = "DESIGNATE";
-                     int $i$a$-apply-AircraftArmamentClient$press$sent$1 = 0;
+                     int $i$a$_apply_AircraftArmamentClient$press$sent$1 = 0;
                      var36.addProperty("Hold", holdId);
                      AircraftSensorDisplay.View monitor = isPodActive(vehiclex) ? null : AircraftSensorDisplay.INSTANCE.podView(vehiclex, mc.getFrameTime());
                      boolean active = isPodActive(vehiclex) || monitor != null;
@@ -1430,10 +1430,10 @@ public final class AircraftArmamentClient {
 
                         if (var82 != null) {
                            Vec3 direction = var82;
-                           int $i$a$-let-AircraftArmamentClient$press$sent$1$1 = 0;
+                           int $i$a$_let_AircraftArmamentClient$press$sent$1$1 = 0;
                            JsonArray var15 = new JsonArray();
                            String it = "Direction";
-                           int $i$a$-apply-AircraftArmamentClient$press$sent$1$1$1 = 0;
+                           int $i$a$_apply_AircraftArmamentClient$press$sent$1$1$1 = 0;
                            var15.add(direction.x);
                            var15.add(direction.y);
                            var15.add(direction.z);
@@ -1456,10 +1456,10 @@ public final class AircraftArmamentClient {
 
                         if (var83 != null) {
                            Vec3 origin = var83;
-                           int $i$a$-let-AircraftArmamentClient$press$sent$1$2 = 0;
+                           int $i$a$_let_AircraftArmamentClient$press$sent$1$2 = 0;
                            JsonArray var60 = new JsonArray();
                            String var64 = "Origin";
-                           int $i$a$-apply-AircraftArmamentClient$press$sent$1$2$1 = 0;
+                           int $i$a$_apply_AircraftArmamentClient$press$sent$1$2$1 = 0;
                            var60.add(origin.x);
                            var60.add(origin.y);
                            var60.add(origin.z);
@@ -1489,7 +1489,7 @@ public final class AircraftArmamentClient {
 
                         if (var87 == null) {
                            if (origin != null) {
-                              int $i$a$-let-AircraftArmamentClient$press$sent$1$look$1 = 0;
+                              int $i$a$_let_AircraftArmamentClient$press$sent$1$look$1 = 0;
                               var87 = FixedWingGunSight.INSTANCE.laserRay(vehiclex, origin);
                            } else {
                               var87 = null;
@@ -1510,7 +1510,7 @@ public final class AircraftArmamentClient {
                            var36.addProperty("Camera", true);
                            JsonArray var56 = new JsonArray();
                            String var23 = "Origin";
-                           int $i$a$-apply-AircraftArmamentClient$press$sent$1$3 = 0;
+                           int $i$a$_apply_AircraftArmamentClient$press$sent$1$3 = 0;
                            var56.add(origin.x);
                            var56.add(origin.y);
                            var56.add(origin.z);
@@ -1518,7 +1518,7 @@ public final class AircraftArmamentClient {
                            var36.add(var23, (JsonElement)var56);
                            var56 = new JsonArray();
                            var23 = "Direction";
-                           $i$a$-apply-AircraftArmamentClient$press$sent$1$3 = 0;
+                           $i$a$_apply_AircraftArmamentClient$press$sent$1$3 = 0;
                            var56.add(look.x);
                            var56.add(look.y);
                            var56.add(look.z);
@@ -1572,7 +1572,7 @@ public final class AircraftArmamentClient {
 
                            Object item$iv = var47.next();
                            AircraftMountView it = (AircraftMountView)item$iv;
-                           int $i$a$-indexOfFirst-AircraftArmamentClient$press$5 = 0;
+                           int $i$a$_indexOfFirst_AircraftArmamentClient$press$5 = 0;
                            if (Intrinsics.areEqual(it.getId(), selectedPair)) {
                               var93 = index$iv;
                               break;
@@ -1587,12 +1587,12 @@ public final class AircraftArmamentClient {
                   } else if (!vehiclex.usesGroundVehicleWeaponScheme() && AircraftArmamentKeys.FIRE.isActiveAndMatches(key)) {
                      if (selectedPair != null) {
                         String pair = selectedPair;
-                        int $i$a$-let-AircraftArmamentClient$press$6 = 0;
+                        int $i$a$_let_AircraftArmamentClient$press$6 = 0;
                         AircraftArmamentClient var89 = INSTANCE;
                         JsonObject var46 = new JsonObject();
                         String var52 = "FIRE";
                         AircraftArmamentClient var58 = var89;
-                        int $i$a$-apply-AircraftArmamentClient$press$6$1 = 0;
+                        int $i$a$_apply_AircraftArmamentClient$press$6$1 = 0;
                         var46.addProperty("Pair", pair);
                         Unit var63 = Unit.INSTANCE;
                         var58.request(var52, var46);
@@ -1648,7 +1648,7 @@ public final class AircraftArmamentClient {
          VehicleEntity var10000 = this.pilot();
          if (var10000 != null) {
             VehicleEntity pod = var10000;
-            int $i$a$-takeIf-AircraftArmamentClient$scroll$sighted$1 = 0;
+            int $i$a$_takeIf_AircraftArmamentClient$scroll$sighted$1 = 0;
             var10000 = isSightActive(pod) ? pod : null;
          } else {
             var10000 = null;
@@ -1686,7 +1686,7 @@ public final class AircraftArmamentClient {
       } else {
          Vector3d p = vehicle.getVehicleTransform(partial).transformPosition(new Vector3d(0.0, vehicle.getBbHeight() * 0.5, 1.0));
          Vec3 var4 = new Vec3(p.x, p.y, p.z);
-         int $i$a$-takeIf-AircraftArmamentClient$laserNose$1 = 0;
+         int $i$a$_takeIf_AircraftArmamentClient$laserNose$1 = 0;
          double var7 = var4.x;
          if (!Double.isInfinite(var7) && !Double.isNaN(var7)) {
             var7 = var4.y;
@@ -1709,7 +1709,7 @@ public final class AircraftArmamentClient {
       } else {
          Vec3 origin = camera.getPosition();
          Vector3f it = camera.getLookVector();
-         int $i$a$-let-AircraftArmamentClient$presentedView$look$1 = 0;
+         int $i$a$_let_AircraftArmamentClient$presentedView$look$1 = 0;
          Vec3 look = new Vec3(it.x(), it.y(), it.z());
          double length = look.length();
          double var8 = origin.x;
@@ -1748,20 +1748,20 @@ public final class AircraftArmamentClient {
       if (var2 != null) {
          Vec3 var9 = var2.cameraPosition(vehicle, partial);
          if (var9 != null) {
-            int $i$a$-let-AircraftArmamentClient$cameraPosition$1 = 0;
+            int $i$a$_let_AircraftArmamentClient$cameraPosition$1 = 0;
             return var9;
          }
       }
 
       Vec3 var7 = AircraftTvClient.cameraPosition(vehicle, partial);
       if (var7 != null) {
-         int $i$a$-let-AircraftArmamentClient$cameraPosition$2 = 0;
+         int $i$a$_let_AircraftArmamentClient$cameraPosition$2 = 0;
          return var7;
       } else {
          if (!Float.isInfinite(partial) && !Float.isNaN(partial) && isSightActive(vehicle)) {
             Vec3 var8 = vehicle.sightEyePosition(partial);
             if (var8 != null) {
-               int $i$a$-let-AircraftArmamentClient$cameraPosition$3 = 0;
+               int $i$a$_let_AircraftArmamentClient$cameraPosition$3 = 0;
                return var8;
             }
          }
@@ -1789,7 +1789,7 @@ public final class AircraftArmamentClient {
                Vec3 point = this.podPoint(vehicle, snapshot, pod, partial);
                Vector4d position = vehicle.transformPosition(vehicle.getVehicleTransform(partial), point.x, point.y, point.z);
                Vec3 var7 = new Vec3(position.x, position.y, position.z);
-               int $i$a$-takeIf-AircraftArmamentClient$podOrigin$1 = 0;
+               int $i$a$_takeIf_AircraftArmamentClient$podOrigin$1 = 0;
                double var10 = var7.x;
                if (!Double.isInfinite(var10) && !Double.isNaN(var10)) {
                   var10 = var7.y;
@@ -1811,7 +1811,7 @@ public final class AircraftArmamentClient {
       String var10000 = pod.getMount();
       if (var10000 != null) {
          String id = var10000;
-         int $i$a$-let-AircraftArmamentClient$podPoint$mount$1 = 0;
+         int $i$a$_let_AircraftArmamentClient$podPoint$mount$1 = 0;
          Iterable $this$firstOrNull$iv = snapshot.getDefinition().getMounts();
          int $i$f$firstOrNull = 0;
          Iterator var13 = $this$firstOrNull$iv.iterator();
@@ -1824,7 +1824,7 @@ public final class AircraftArmamentClient {
 
             Object element$iv = var13.next();
             AircraftMountView it = (AircraftMountView)element$iv;
-            int $i$a$-firstOrNull-AircraftArmamentClient$podPoint$mount$1$1 = 0;
+            int $i$a$_firstOrNull_AircraftArmamentClient$podPoint$mount$1$1 = 0;
             if (Intrinsics.areEqual(it.getId(), id)) {
                var10000 = (String)element$iv;
                break;
@@ -1865,20 +1865,20 @@ public final class AircraftArmamentClient {
       if (direction != null) {
          Vec2 var10 = direction.cameraRotation(vehicle, partial);
          if (var10 != null) {
-            int $i$a$-let-AircraftArmamentClient$cameraRotation$1 = 0;
+            int $i$a$_let_AircraftArmamentClient$cameraRotation$1 = 0;
             return var10;
          }
       }
 
       Vec2 var7 = AircraftTvClient.cameraRotation(vehicle);
       if (var7 != null) {
-         int $i$a$-let-AircraftArmamentClient$cameraRotation$2 = 0;
+         int $i$a$_let_AircraftArmamentClient$cameraRotation$2 = 0;
          return var7;
       } else {
          if (!Float.isInfinite(partial) && !Float.isNaN(partial) && isSightActive(vehicle)) {
             LocalPlayer var8 = Minecraft.getInstance().player;
             if (var8 != null) {
-               int $i$a$-let-AircraftArmamentClient$cameraRotation$3 = 0;
+               int $i$a$_let_AircraftArmamentClient$cameraRotation$3 = 0;
                return new Vec2(var8.getViewYRot(partial), var8.getViewXRot(partial));
             }
          }
@@ -1955,7 +1955,7 @@ public final class AircraftArmamentClient {
 
                for (Object item$iv$iv : helmet) {
                   AircraftDesignationMark var16 = (AircraftDesignationMark)item$iv$iv;
-                  int $i$a$-map-AircraftArmamentClient$renderHud$1 = 0;
+                  int $i$a$_map_AircraftArmamentClient$renderHud$1 = 0;
                   destination$iv$iv.add(var16.display((Level)mc.level, partial));
                }
 
@@ -2023,7 +2023,7 @@ public final class AircraftArmamentClient {
                         var40 = null;
                      } else {
                         Entity var32 = lockTargetEntity;
-                        int $i$a$-takeIf-AircraftArmamentClient$renderHud$2$target$1 = 0;
+                        int $i$a$_takeIf_AircraftArmamentClient$renderHud$2$target$1 = 0;
                         var40 = !var32.isRemoved() && Intrinsics.areEqual(var32.getUUID(), seek.getTarget()) ? var32 : null;
                      }
 

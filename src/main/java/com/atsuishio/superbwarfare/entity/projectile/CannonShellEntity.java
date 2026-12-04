@@ -139,7 +139,7 @@ public class CannonShellEntity extends FastThrowableProjectile implements BasicG
       } else {
          var10001 = (CannonShellEntity.Type)ArraysKt.getOrNull(CannonShellEntity.Type.values(), ordinal);
          if (var10001 == null) {
-            int $i$a$-checkNotNull-CannonShellEntity$readSpawnData$1 = 0;
+            int $i$a$_checkNotNull_CannonShellEntity$readSpawnData$1 = 0;
             String var5 = "Unknown cannon shell type " + ordinal;
             throw new IllegalStateException(var5.toString());
          }
@@ -164,7 +164,7 @@ public class CannonShellEntity extends FastThrowableProjectile implements BasicG
       compound.putInt("FireTime", this.fireTime);
       if (this.type != null) {
          CannonShellEntity.Type it = this.type;
-         int $i$a$-let-CannonShellEntity$addAdditionalSaveData$1 = 0;
+         int $i$a$_let_CannonShellEntity$addAdditionalSaveData$1 = 0;
          compound.putString("Type", it.name());
       }
 
@@ -181,7 +181,7 @@ public class CannonShellEntity extends FastThrowableProjectile implements BasicG
       int $i$f$readIfPresent = 0;
       boolean present$iv = compound.contains(key$iv);
       if (present$iv) {
-         int $i$a$-readIfPresent$default-CannonShellEntity$readAdditionalSaveData$1 = 0;
+         int $i$a$_readIfPresent$default_CannonShellEntity$readAdditionalSaveData$1 = 0;
          this.fireProbability = compound.getFloat(key$iv);
       }
 
@@ -190,7 +190,7 @@ public class CannonShellEntity extends FastThrowableProjectile implements BasicG
       $i$f$readIfPresent = 0;
       present$iv = compound.contains(key$iv);
       if (present$iv) {
-         int $i$a$-readIfPresent$default-CannonShellEntity$readAdditionalSaveData$2 = 0;
+         int $i$a$_readIfPresent$default_CannonShellEntity$readAdditionalSaveData$2 = 0;
          this.fireTime = compound.getInt(key$iv);
       }
 
@@ -201,32 +201,32 @@ public class CannonShellEntity extends FastThrowableProjectile implements BasicG
       if (present$iv) {
          String it = key$iv;
          CompoundTag $this$readAdditionalSaveData_u24lambda_u246 = compound;
-         int $i$a$-readIfPresent$default-CannonShellEntity$readAdditionalSaveData$3 = 0;
+         int $i$a$_readIfPresent$default_CannonShellEntity$readAdditionalSaveData$3 = 0;
          Object[] $this$firstOrNull$iv = CannonShellEntity.Type.values();
          int $i$f$firstOrNull = 0;
-         int $i$a$-let-CannonShellEntity$readAdditionalSaveData$3$2 = 0;
+         int $i$a$_let_CannonShellEntity$readAdditionalSaveData$3$2 = 0;
          int var13 = $this$firstOrNull$iv.length;
 
          Object var10000;
          while (true) {
-            if ($i$a$-let-CannonShellEntity$readAdditionalSaveData$3$2 >= var13) {
+            if ($i$a$_let_CannonShellEntity$readAdditionalSaveData$3$2 >= var13) {
                var10000 = null;
                break;
             }
 
-            Object element$iv = $this$firstOrNull$iv[$i$a$-let-CannonShellEntity$readAdditionalSaveData$3$2];
-            int $i$a$-firstOrNull-CannonShellEntity$readAdditionalSaveData$3$1 = 0;
+            Object element$iv = $this$firstOrNull$iv[$i$a$_let_CannonShellEntity$readAdditionalSaveData$3$2];
+            int $i$a$_firstOrNull_CannonShellEntity$readAdditionalSaveData$3$1 = 0;
             if (Intrinsics.areEqual(((CannonShellEntity.Type)element$iv).name(), $this$readAdditionalSaveData_u24lambda_u246.getString(it))) {
                var10000 = element$iv;
                break;
             }
 
-            $i$a$-let-CannonShellEntity$readAdditionalSaveData$3$2++;
+            $i$a$_let_CannonShellEntity$readAdditionalSaveData$3$2++;
          }
 
          if (var10000 != null) {
             CannonShellEntity.Type itx = (CannonShellEntity.Type)var10000;
-            $i$a$-let-CannonShellEntity$readAdditionalSaveData$3$2 = 0;
+            $i$a$_let_CannonShellEntity$readAdditionalSaveData$3$2 = 0;
             this.type = itx;
          }
       }
@@ -236,7 +236,7 @@ public class CannonShellEntity extends FastThrowableProjectile implements BasicG
       $i$f$readIfPresent = 0;
       present$iv = compound.contains(key$iv);
       if (present$iv) {
-         int $i$a$-readIfPresent$default-CannonShellEntity$readAdditionalSaveData$4 = 0;
+         int $i$a$_readIfPresent$default_CannonShellEntity$readAdditionalSaveData$4 = 0;
          this.spreadAmount = compound.getInt(key$iv);
       }
 
@@ -245,7 +245,7 @@ public class CannonShellEntity extends FastThrowableProjectile implements BasicG
       $i$f$readIfPresent = 0;
       present$iv = compound.contains(key$iv);
       if (present$iv) {
-         int $i$a$-readIfPresent$default-CannonShellEntity$readAdditionalSaveData$5 = 0;
+         int $i$a$_readIfPresent$default_CannonShellEntity$readAdditionalSaveData$5 = 0;
          this.spreadAngle = compound.getInt(key$iv);
       }
    }
@@ -266,7 +266,7 @@ public class CannonShellEntity extends FastThrowableProjectile implements BasicG
             Entity var10000 = this.getOwner();
             if (var10000 != null) {
                Entity it = var10000;
-               int $i$a$-let-CannonShellEntity$onHitBlock$1 = 0;
+               int $i$a$_let_CannonShellEntity$onHitBlock$1 = 0;
                Vec3 var10001 = result.getLocation();
                Intrinsics.checkNotNullExpressionValue(var10001, "getLocation(...)");
                this.findNearEntity(var10001, it);
@@ -336,7 +336,7 @@ public class CannonShellEntity extends FastThrowableProjectile implements BasicG
             Entity var10000 = this.getOwner();
             if (var10000 != null) {
                Entity it = var10000;
-               int $i$a$-let-CannonShellEntity$onHitEntity$1 = 0;
+               int $i$a$_let_CannonShellEntity$onHitEntity$1 = 0;
                Vec3 var13 = result.getLocation();
                Intrinsics.checkNotNullExpressionValue(var13, "getLocation(...)");
                this.findNearEntity(var13, it);
@@ -448,7 +448,7 @@ public class CannonShellEntity extends FastThrowableProjectile implements BasicG
          int var3 = this.spreadAmount;
 
          for (int var4 = 0; var4 < var3; var4++) {
-            int $i$a$-repeat-CannonShellEntity$releaseClusterMunitions$1 = 0;
+            int $i$a$_repeat_CannonShellEntity$releaseClusterMunitions$1 = 0;
             GunGrenadeEntity gunGrenadeEntity = new GunGrenadeEntity(
                shooter,
                level,
@@ -483,7 +483,7 @@ public class CannonShellEntity extends FastThrowableProjectile implements BasicG
          int var3 = this.spreadAmount;
 
          for (int var4 = 0; var4 < var3; var4++) {
-            int $i$a$-repeat-CannonShellEntity$releaseWp$1 = 0;
+            int $i$a$_repeat_CannonShellEntity$releaseWp$1 = 0;
             WhitePhosphorusProjectileEntity whitePhosphorusProjectileEntity = new WhitePhosphorusProjectileEntity(shooter, level);
             whitePhosphorusProjectileEntity.setPos(this.position().x, this.position().y, this.position().z);
             whitePhosphorusProjectileEntity.shoot(

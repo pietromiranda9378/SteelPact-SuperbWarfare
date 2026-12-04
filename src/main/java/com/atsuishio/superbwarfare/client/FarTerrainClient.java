@@ -123,7 +123,7 @@ public final class FarTerrainClient implements BlockAndTintGetter {
 
       for (Object item$iv$iv : $this$map$iv) {
          VehicleEntity it = (VehicleEntity)item$iv$iv;
-         int $i$a$-map-FarTerrainClient$prioritize$1 = 0;
+         int $i$a$_map_FarTerrainClient$prioritize$1 = 0;
          destination$iv$iv.add(it.getStringUUID());
       }
 
@@ -189,7 +189,7 @@ public final class FarTerrainClient implements BlockAndTintGetter {
 
             for (Object element$iv : var23) {
                long it = ((Number)element$iv).longValue();
-               int $i$a$-filterTo-FarTerrainClient$tick$complete$1 = 0;
+               int $i$a$_filterTo_FarTerrainClient$tick$complete$1 = 0;
                if (desired.contains(it) && !pendingUpdates.contains(it)) {
                   destination$iv.add(element$iv);
                }
@@ -230,7 +230,7 @@ public final class FarTerrainClient implements BlockAndTintGetter {
 
                   for (Object element$ivx : var25) {
                      Long it = (Long)element$ivx;
-                     int $i$a$-count-FarTerrainClient$tick$1 = 0;
+                     int $i$a$_count_FarTerrainClient$tick$1 = 0;
                      Intrinsics.checkNotNull(it);
                      if (FarTerrainMeshes.ready(it)) {
                         if (++count$iv < 0) {
@@ -317,7 +317,7 @@ public final class FarTerrainClient implements BlockAndTintGetter {
 
                for (Object element$iv$iv : $this$filter$iv) {
                   long it = ((Number)element$iv$iv).longValue();
-                  int $i$a$-filter-FarTerrainClient$plan$removed$1 = 0;
+                  int $i$a$_filter_FarTerrainClient$plan$removed$1 = 0;
                   if (!desired.contains(it)) {
                      destination$iv$iv.add(element$iv$iv);
                   }
@@ -329,7 +329,7 @@ public final class FarTerrainClient implements BlockAndTintGetter {
 
                for (Object element$iv : $this$filter$iv) {
                   long it = ((Number)element$iv).longValue();
-                  int $i$a$-forEach-FarTerrainClient$plan$1 = 0;
+                  int $i$a$_forEach_FarTerrainClient$plan$1 = 0;
                   terrain.remove(it);
                   FarTerrainMeshes.invalidate(it);
                }
@@ -358,7 +358,7 @@ public final class FarTerrainClient implements BlockAndTintGetter {
             try {
                ClientboundLevelChunkWithLightPacket packet = new ClientboundLevelChunkWithLightPacket(input);
                if (input.readableBytes() != 0 || ChunkPos.asLong(packet.getX(), packet.getZ()) != message.getChunk()) {
-                  int $i$a$-require-FarTerrainClient$receive$1 = 0;
+                  int $i$a$_require_FarTerrainClient$receive$1 = 0;
                   String var24 = "Mismatched far terrain chunk";
                   throw new IllegalArgumentException(var24.toString());
                }
@@ -442,7 +442,7 @@ public final class FarTerrainClient implements BlockAndTintGetter {
                }
 
                Entry element$iv = (Entry)var5.next();
-               int $i$a$-all-FarTerrainClient$sameLights$1 = 0;
+               int $i$a$_all_FarTerrainClient$sameLights$1 = 0;
                int y = ((Number)element$iv.getKey()).intValue();
                DataLayer layer = (DataLayer)element$iv.getValue();
                if (!Arrays.equals(layer.getData(), ((DataLayer)MapsKt.getValue(b, y)).getData())) {
@@ -518,12 +518,12 @@ public final class FarTerrainClient implements BlockAndTintGetter {
                var10000 = null;
             } else {
                FarVehicleStore.Entry it = (FarVehicleStore.Entry)var5.next();
-               int $i$a$-maxOfOrNull-FarTerrainClient$renderRadius$farthest$1 = 0;
+               int $i$a$_maxOfOrNull_FarTerrainClient$renderRadius$farthest$1 = 0;
                double var8 = Math.sqrt(it.getCurrent().distanceSquared(camera.x, camera.y, camera.z)) + 64.0;
 
                while (var5.hasNext()) {
                   FarVehicleStore.Entry itx = (FarVehicleStore.Entry)var5.next();
-                  int $i$a$-maxOfOrNull-FarTerrainClient$renderRadius$farthest$1x = 0;
+                  int $i$a$_maxOfOrNull_FarTerrainClient$renderRadius$farthest$1x = 0;
                   double var12 = Math.sqrt(itx.getCurrent().distanceSquared(camera.x, camera.y, camera.z)) + 64.0;
                   var8 = Math.max(var8, var12);
                }
@@ -599,7 +599,7 @@ public final class FarTerrainClient implements BlockAndTintGetter {
 
                   Object element$iv = var7.next();
                   long it = ((Number)element$iv).longValue();
-                  int $i$a$-all-FarTerrainClient$covers$1 = 0;
+                  int $i$a$_all_FarTerrainClient$covers$1 = 0;
                   if (!desired.contains(it) || !terrain.containsKey(it)) {
                      var10000 = false;
                      break;
@@ -628,7 +628,7 @@ public final class FarTerrainClient implements BlockAndTintGetter {
 
                      Object element$iv = var14.next();
                      FarTerrainVisibility.Section it = (FarTerrainVisibility.Section)element$iv;
-                     int $i$a$-all-FarTerrainClient$covers$2 = 0;
+                     int $i$a$_all_FarTerrainClient$covers$2 = 0;
                      if (!FarTerrainMeshes.ready(it)) {
                         var10000 = false;
                         break;
@@ -687,7 +687,7 @@ public final class FarTerrainClient implements BlockAndTintGetter {
             int var13 = var10002;
             double var11 = var10001;
             FarTerrainPolicy var10 = var10000;
-            int $i$a$-let-FarTerrainClient$deferNative$1 = 0;
+            int $i$a$_let_FarTerrainClient$deferNative$1 = 0;
             boolean var17 = vehicle.hasPassenger((Entity)it);
             var10000 = var10;
             var10001 = var11;

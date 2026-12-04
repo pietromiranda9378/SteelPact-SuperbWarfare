@@ -37,7 +37,7 @@ public final class ImpactDebrisParticle {
       label33: {
          Intrinsics.checkNotNullParameter(normal, "normal");
          Intrinsics.checkNotNullParameter(random, "random");
-         int $i$a$-takeIf-ImpactDebrisParticle$direction$n$1 = 0;
+         int $i$a$_takeIf_ImpactDebrisParticle$direction$n$1 = 0;
          var9 = normal.lengthSqr() > 1.0E-8 ? normal : null;
          if (var9 != null) {
             var9 = var9.normalize();
@@ -81,7 +81,7 @@ public final class ImpactDebrisParticle {
                boolean var10000;
                label65: {
                   px = new Vec3(options.getNx(), options.getNy(), options.getNz());
-                  int $i$a$-takeIf-ImpactDebrisParticle$Provider$createParticle$normal$1 = 0;
+                  int $i$a$_takeIf_ImpactDebrisParticle$Provider$createParticle$normal$1 = 0;
                   double var21 = px.x;
                   if (!Double.isInfinite(var21) && !Double.isNaN(var21)) {
                      var21 = px.y;
@@ -118,7 +118,7 @@ public final class ImpactDebrisParticle {
                Particle particle = new TerrainParticle(level, pxx, py, pz, 0.0, 0.0, 0.0, state, BlockPos.containing(x, y, z))
                   .updateSprite(state, BlockPos.containing(x, y, z));
                Vec3 it = new Vec3(random.nextGaussian(), random.nextGaussian(), random.nextGaussian());
-               int $i$a$-let-ImpactDebrisParticle$Provider$createParticle$unit$1 = 0;
+               int $i$a$_let_ImpactDebrisParticle$Provider$createParticle$unit$1 = 0;
                Vec3 unit = it.lengthSqr() > 1.0E-8 ? it.normalize() : it;
                Intrinsics.checkNotNull(unit);
                Vec3 d = ImpactDebrisParticle.direction(normalx, unit);

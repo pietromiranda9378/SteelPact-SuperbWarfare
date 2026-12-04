@@ -158,7 +158,7 @@ public final class AircraftSurfaceSmoke {
                      if (this.damaged(vehicle, idx)) {
                         Vec3 point = AircraftSurfaceModules.INSTANCE.smokeEmissionPosition(vehicle, idx, 1.0F);
                         if (point != null) {
-                           int $i$a$-let-AircraftSurfaceSmoke$tick$particle$1 = 0;
+                           int $i$a$_let_AircraftSurfaceSmoke$tick$particle$1 = 0;
                            var17 = mc.particleEngine.createParticle((ParticleOptions)ParticleTypes.LARGE_SMOKE, point.x, point.y, point.z, 0.0, 0.035, 0.0);
                         } else {
                            var17 = null;

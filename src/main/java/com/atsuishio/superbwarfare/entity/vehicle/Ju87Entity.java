@@ -77,7 +77,7 @@ public final class Ju87Entity extends GeoVehicleEntity {
       GeoAnimatable $this$buildControllers$iv = (GeoAnimatable)this;
       int $i$f$buildControllers = 0;
       ControllerBuilder var4 = new ControllerBuilder<>($this$buildControllers$iv, data);
-      int $i$a$-buildControllers-Ju87Entity$registerControllers$1 = 0;
+      int $i$a$_buildControllers_Ju87Entity$registerControllers$1 = 0;
       ControllerBuilder.invoke$default(var4, "machineGun", 0, Ju87Entity::registerControllers$lambda$1$lambda$0, 1, null);
    }
 

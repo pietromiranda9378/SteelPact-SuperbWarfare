@@ -333,10 +333,10 @@ public final class AircraftArmamentSnapshot {
       Collection var1 = this.marks;
       Object var5;
       if (var1.isEmpty()) {
-         int $i$a$-ifEmpty-AircraftArmamentSnapshot$designationMarks$1 = 0;
+         int $i$a$_ifEmpty_AircraftArmamentSnapshot$designationMarks$1 = 0;
          if (this.point != null) {
             Vec3 it = this.point;
-            int $i$a$-let-AircraftArmamentSnapshot$designationMarks$1$1 = 0;
+            int $i$a$_let_AircraftArmamentSnapshot$designationMarks$1$1 = 0;
             var5 = new AircraftDesignationMark(it, null, null, 6, null);
          } else {
             var5 = null;
@@ -358,7 +358,7 @@ public final class AircraftArmamentSnapshot {
 
       for (Object var7 : var3) {
          AircraftMountView mount = (AircraftMountView)var7;
-         int $i$a$-sumOfDouble-AircraftArmamentSnapshot$payloadKg$1 = 0;
+         int $i$a$_sumOfDouble_AircraftArmamentSnapshot$payloadKg$1 = 0;
          AircraftStoreView var10000 = this.stores.get(choices.get(mount.getId()));
          double var15;
          if (var10000 == null) {
@@ -418,9 +418,9 @@ public final class AircraftArmamentSnapshot {
       int $i$f$forEach = 0;
 
       for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-         int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+         int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
          AircraftMountView mount = (AircraftMountView)element$iv$iv$iv;
-         int $i$a$-mapNotNull-AircraftArmamentSnapshot$massPerMount$1 = 0;
+         int $i$a$_mapNotNull_AircraftArmamentSnapshot$massPerMount$1 = 0;
          AircraftStoreView var10000 = this.stores.get(choices.get(mount.getId()));
          Pair var19;
          if (var10000 == null) {
@@ -442,7 +442,7 @@ public final class AircraftArmamentSnapshot {
 
          if (var19 != null) {
             Object it$iv$iv = var19;
-            int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+            int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
             destination$iv$iv.add(it$iv$iv);
          }
       }
@@ -599,7 +599,7 @@ public final class AircraftArmamentSnapshot {
 
          while (var9.hasNext()) {
             int item$iv$iv = ((IntIterator)var9).nextInt();
-            int $i$a$-map-AircraftArmamentSnapshot$sweepOffsets$1 = 0;
+            int $i$a$_map_AircraftArmamentSnapshot$sweepOffsets$1 = 0;
             destination$iv$iv.add(mount.position(item$iv$iv, speed).subtract(mount.getPositions().get(item$iv$iv)));
          }
 
@@ -622,7 +622,7 @@ public final class AircraftArmamentSnapshot {
 
          while (var9.hasNext()) {
             int item$iv$iv = ((IntIterator)var9).nextInt();
-            int $i$a$-map-AircraftArmamentSnapshot$sweepOffsetsAtFraction$1 = 0;
+            int $i$a$_map_AircraftArmamentSnapshot$sweepOffsetsAtFraction$1 = 0;
             destination$iv$iv.add(mount.positionAtFraction(item$iv$iv, fraction).subtract(mount.getPositions().get(item$iv$iv)));
          }
 
@@ -656,7 +656,7 @@ public final class AircraftArmamentSnapshot {
 
       for (Object item$iv$iv : $this$map$iv) {
          AircraftStoreAttachment.Placement it = (AircraftStoreAttachment.Placement)item$iv$iv;
-         int $i$a$-map-AircraftArmamentSnapshot$rackPositions$1 = 0;
+         int $i$a$_map_AircraftArmamentSnapshot$rackPositions$1 = 0;
          destination$iv$iv.add(it.getPoint());
       }
 
@@ -673,7 +673,7 @@ public final class AircraftArmamentSnapshot {
 
       for (Object item$iv$iv : $this$map$iv) {
          AircraftStoreAttachment.Placement it = (AircraftStoreAttachment.Placement)item$iv$iv;
-         int $i$a$-map-AircraftArmamentSnapshot$rackPositionsAtSweep$1 = 0;
+         int $i$a$_map_AircraftArmamentSnapshot$rackPositionsAtSweep$1 = 0;
          destination$iv$iv.add(it.getPoint());
       }
 
@@ -716,10 +716,10 @@ public final class AircraftArmamentSnapshot {
             }
 
             AircraftStoreAttachment.Placement placement = (AircraftStoreAttachment.Placement)item$iv$iv;
-            int $i$a$-mapIndexed-AircraftArmamentSnapshot$rackPlacements$1 = 0;
+            int $i$a$_mapIndexed_AircraftArmamentSnapshot$rackPlacements$1 = 0;
             Integer var18 = placement.getPosition();
             int it = var18.intValue();
-            int $i$a$-takeIf-AircraftArmamentSnapshot$rackPlacements$1$1 = 0;
+            int $i$a$_takeIf_AircraftArmamentSnapshot$rackPlacements$1$1 = 0;
             boolean var23 = 0 <= it ? it < offsets.size() : false;
             destination$iv$iv.add(placement.translated((Vec3)offsets.get((var23 ? var18 : null) != null ? var23 ? var18 : null : var14 % offsets.size())));
          }
@@ -750,10 +750,10 @@ public final class AircraftArmamentSnapshot {
             }
 
             AircraftStoreAttachment.Placement placement = (AircraftStoreAttachment.Placement)item$iv$iv;
-            int $i$a$-mapIndexed-AircraftArmamentSnapshot$rackPlacementsAtSweep$1 = 0;
+            int $i$a$_mapIndexed_AircraftArmamentSnapshot$rackPlacementsAtSweep$1 = 0;
             Integer var18 = placement.getPosition();
             int it = var18.intValue();
-            int $i$a$-takeIf-AircraftArmamentSnapshot$rackPlacementsAtSweep$1$1 = 0;
+            int $i$a$_takeIf_AircraftArmamentSnapshot$rackPlacementsAtSweep$1$1 = 0;
             boolean var23 = 0 <= it ? it < offsets.size() : false;
             destination$iv$iv.add(placement.translated((Vec3)offsets.get((var23 ? var18 : null) != null ? var23 ? var18 : null : var14 % offsets.size())));
          }
@@ -805,7 +805,7 @@ public final class AircraftArmamentSnapshot {
 
          for (Object item$iv$iv : $this$map$iv) {
             AircraftStoreAttachment.AdapterPlacement it = (AircraftStoreAttachment.AdapterPlacement)item$iv$iv;
-            int $i$a$-map-AircraftArmamentSnapshot$rackAdapters$1 = 0;
+            int $i$a$_map_AircraftArmamentSnapshot$rackAdapters$1 = 0;
             destination$iv$iv.add(it.translated((Vec3)offsets.get(it.getPosition())));
          }
 
@@ -842,7 +842,7 @@ public final class AircraftArmamentSnapshot {
 
          for (Object item$iv$iv : $this$map$iv) {
             AircraftStoreAttachment.AdapterPlacement it = (AircraftStoreAttachment.AdapterPlacement)item$iv$iv;
-            int $i$a$-map-AircraftArmamentSnapshot$rackAdaptersAtSweep$1 = 0;
+            int $i$a$_map_AircraftArmamentSnapshot$rackAdaptersAtSweep$1 = 0;
             destination$iv$iv.add(it.translated((Vec3)offsets.get(it.getPosition())));
          }
 
@@ -901,13 +901,13 @@ public final class AircraftArmamentSnapshot {
    public final Set<String> visibleBones() {
       Set var1 = SetsKt.createSetBuilder();
       Set $this$visibleBones_u24lambda_u2417 = var1;
-      int $i$a$-buildSet-AircraftArmamentSnapshot$visibleBones$1 = 0;
+      int $i$a$_buildSet_AircraftArmamentSnapshot$visibleBones$1 = 0;
 
       for (AircraftMountView mount : this.definition.getMounts()) {
          List var10000 = mount.getGroups().get(this.selections.get(mount.getId()));
          if (var10000 != null) {
             Collection p0 = var10000;
-            int $i$a$-let-AircraftArmamentSnapshot$visibleBones$1$1 = 0;
+            int $i$a$_let_AircraftArmamentSnapshot$visibleBones$1$1 = 0;
             $this$visibleBones_u24lambda_u2417.addAll(p0);
          }
       }
@@ -921,13 +921,13 @@ public final class AircraftArmamentSnapshot {
    public final Set<String> allStoreBones() {
       Set var1 = SetsKt.createSetBuilder();
       Set $this$allStoreBones_u24lambda_u2420 = var1;
-      int $i$a$-buildSet-AircraftArmamentSnapshot$allStoreBones$1 = 0;
+      int $i$a$_buildSet_AircraftArmamentSnapshot$allStoreBones$1 = 0;
       Iterable $this$forEach$iv = this.definition.getNeutralGroups().values();
       int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
          Collection p0 = (Collection)element$iv;
-         int $i$a$-forEach-AircraftArmamentSnapshot$allStoreBones$1$1 = 0;
+         int $i$a$_forEach_AircraftArmamentSnapshot$allStoreBones$1$1 = 0;
          $this$allStoreBones_u24lambda_u2420.addAll(p0);
       }
 
@@ -936,13 +936,13 @@ public final class AircraftArmamentSnapshot {
 
       for (Object element$iv : $this$forEach$iv) {
          AircraftMountView mount = (AircraftMountView)element$iv;
-         int $i$a$-forEach-AircraftArmamentSnapshot$allStoreBones$1$2 = 0;
+         int $i$a$_forEach_AircraftArmamentSnapshot$allStoreBones$1$2 = 0;
          Iterable $this$forEach$ivx = mount.getGroups().values();
          int $i$f$forEachx = 0;
 
          for (Object element$ivx : $this$forEach$ivx) {
             Collection p0 = (Collection)element$ivx;
-            int $i$a$-forEach-AircraftArmamentSnapshot$allStoreBones$1$2$1 = 0;
+            int $i$a$_forEach_AircraftArmamentSnapshot$allStoreBones$1$2$1 = 0;
             $this$allStoreBones_u24lambda_u2420.addAll(p0);
          }
       }
@@ -1360,7 +1360,7 @@ public final class AircraftArmamentSnapshot {
 
       for (Object element$iv$iv : $this$associate$iv) {
          AircraftMountView mount = (AircraftMountView)element$iv$iv;
-         int $i$a$-associate-AircraftArmamentSnapshot$rackLayout$2$1 = 0;
+         int $i$a$_associate_AircraftArmamentSnapshot$rackLayout$2$1 = 0;
          AircraftStoreView store = this$0.stores.get(this$0.selections.get(mount.getId()));
          int var10000;
          if (store == null) {
@@ -1404,7 +1404,7 @@ public final class AircraftArmamentSnapshot {
             List var26 = var10002;
             AircraftStoreAttachment var27 = var34;
             String var28 = var33;
-            int $i$a$-takeIf-AircraftArmamentSnapshot$rackLayout$2$1$1 = 0;
+            int $i$a$_takeIf_AircraftArmamentSnapshot$rackLayout$2$1$1 = 0;
             boolean var30 = var14.size() < mount.getPositions().size();
             var33 = var28;
             var10001 = var27.layout(
@@ -1464,7 +1464,7 @@ public final class AircraftArmamentSnapshot {
                throw new IllegalArgumentException(var180.toString());
             } else {
                long raw = var178.getAsBigDecimal().longValueExact();
-               int $i$a$-also-AircraftArmamentSnapshot$Companion$decodeResult$revision$1 = 0;
+               int $i$a$_also_AircraftArmamentSnapshot$Companion$decodeResult$revision$1 = 0;
                if (raw < 0L) {
                   String var189 = "Failed requirement.";
                   throw new IllegalArgumentException(var189.toString());
@@ -1483,12 +1483,12 @@ public final class AircraftArmamentSnapshot {
                            AircraftHelmetSight.INSTANCE.validateSight(it);
                            JsonElement var183 = it.get("HelmetSight");
                            if (var183 != null) {
-                              int $i$a$-takeUnless-AircraftArmamentSnapshot$Companion$decodeResult$helmetSight$1 = 0;
+                              int $i$a$_takeUnless_AircraftArmamentSnapshot$Companion$decodeResult$helmetSight$1 = 0;
                               JsonElement var186 = !var183.isJsonNull() ? var183 : null;
                               if (var186 != null) {
                                  JsonObject pairs = var186.getAsJsonObject();
                                  if (pairs != null) {
-                                    int $i$a$-let-AircraftArmamentSnapshot$Companion$decodeResult$helmetSight$2 = 0;
+                                    int $i$a$_let_AircraftArmamentSnapshot$Companion$decodeResult$helmetSight$2 = 0;
                                     String var10002 = pairs.get("Name").getAsString();
                                     Intrinsics.checkNotNullExpressionValue(var10002, "getAsString(...)");
                                     var649 = new AircraftHelmetSight.Sight(var10002, pairs.get("MaxOffBoresightDegrees").getAsDouble());
@@ -1510,7 +1510,7 @@ public final class AircraftArmamentSnapshot {
 
                         for (Object item$iv$iv : $this$map$iv) {
                            JsonElement counts = (JsonElement)item$iv$iv;
-                           int $i$a$-map-AircraftArmamentSnapshot$Companion$decodeResult$pairs$1 = 0;
+                           int $i$a$_map_AircraftArmamentSnapshot$Companion$decodeResult$pairs$1 = 0;
                            JsonObject pair = counts.getAsJsonObject();
                            if (pair.has("Position")) {
                               String var287 = "Failed requirement.";
@@ -1520,21 +1520,21 @@ public final class AircraftArmamentSnapshot {
                            AircraftArmamentSnapshot.Companion var650 = AircraftArmamentSnapshot.Companion;
                            Intrinsics.checkNotNull(pair);
                            List rawPresets = var650.strings(pair, "AllowedStores", 256);
-                           int $i$a$-also-AircraftArmamentSnapshot$Companion$decodeResult$pairs$1$allowed$1 = 0;
+                           int $i$a$_also_AircraftArmamentSnapshot$Companion$decodeResult$pairs$1$allowed$1 = 0;
                            Iterable hasMessageError = rawPresets;
                            AircraftArmamentSnapshot.Companion messageError = AircraftArmamentSnapshot.Companion;
                            int $i$f$forEach = 0;
 
                            for (Object element$iv : hasMessageError) {
                               String p0 = (String)element$iv;
-                              int $i$a$-forEach-AircraftArmamentSnapshot$Companion$decodeResult$pairs$1$allowed$1$1 = 0;
+                              int $i$a$_forEach_AircraftArmamentSnapshot$Companion$decodeResult$pairs$1$allowed$1$1 = 0;
                               messageError.resource(p0);
                            }
 
                            List allowed = rawPresets;
                            Map groups = AircraftArmamentSnapshot.Companion.groups(pair, "StoreGroups");
                            var $this$all$iv = groups.keySet();
-                           $i$a$-also-AircraftArmamentSnapshot$Companion$decodeResult$pairs$1$allowed$1 = 0;
+                           $i$a$_also_AircraftArmamentSnapshot$Companion$decodeResult$pairs$1$allowed$1 = 0;
                            boolean var651;
                            if ($this$all$iv instanceof Collection && ((Collection)$this$all$iv).isEmpty()) {
                               var651 = true;
@@ -1549,7 +1549,7 @@ public final class AircraftArmamentSnapshot {
 
                                  Object element$iv = var329.next();
                                  String itx = (String)element$iv;
-                                 int $i$a$-all-AircraftArmamentSnapshot$Companion$decodeResult$pairs$1$1 = 0;
+                                 int $i$a$_all_AircraftArmamentSnapshot$Companion$decodeResult$pairs$1$1 = 0;
                                  if (!allowed.contains(itx)) {
                                     var651 = false;
                                     break;
@@ -1600,7 +1600,7 @@ public final class AircraftArmamentSnapshot {
                         }
 
                         List var190 = (List)destination$iv$iv;
-                        int $i$a$-also-AircraftArmamentSnapshot$Companion$decodeResult$pairs$2 = 0;
+                        int $i$a$_also_AircraftArmamentSnapshot$Companion$decodeResult$pairs$2 = 0;
                         Iterable $this$map$ivx = var190;
                         $i$f$mapTo = 0;
                         var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivx, 10));
@@ -1608,7 +1608,7 @@ public final class AircraftArmamentSnapshot {
 
                         for (Object item$iv$iv : $this$map$ivx) {
                            AircraftPairView var288 = (AircraftPairView)item$iv$iv;
-                           int $i$a$-map-AircraftArmamentSnapshot$Companion$decodeResult$pairs$2$1 = 0;
+                           int $i$a$_map_AircraftArmamentSnapshot$Companion$decodeResult$pairs$2$1 = 0;
                            destination$iv$ivx.add(var288.getId());
                         }
 
@@ -1617,13 +1617,13 @@ public final class AircraftArmamentSnapshot {
                            throw new IllegalArgumentException(var223.toString());
                         } else {
                            Iterable $this$map$ivxx = (Iterable)this.array(rawx, "Singles", 32);
-                           $i$a$-also-AircraftArmamentSnapshot$Companion$decodeResult$pairs$2 = 0;
+                           $i$a$_also_AircraftArmamentSnapshot$Companion$decodeResult$pairs$2 = 0;
                            var destination$iv$ivxx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivxx, 10));
                            int $i$f$mapToxx = 0;
 
                            for (Object item$iv$iv : $this$map$ivxx) {
                               JsonElement var258 = (JsonElement)item$iv$iv;
-                              int $i$a$-map-AircraftArmamentSnapshot$Companion$decodeResult$singles$1 = 0;
+                              int $i$a$_map_AircraftArmamentSnapshot$Companion$decodeResult$singles$1 = 0;
                               JsonObject mount = var258.getAsJsonObject();
                               if (mount.has("Left") || mount.has("Right")) {
                                  String var305 = "Failed requirement.";
@@ -1633,21 +1633,21 @@ public final class AircraftArmamentSnapshot {
                               AircraftArmamentSnapshot.Companion var652 = AircraftArmamentSnapshot.Companion;
                               Intrinsics.checkNotNull(mount);
                               List var303 = var652.strings(mount, "AllowedStores", 256);
-                              int $i$a$-also-AircraftArmamentSnapshot$Companion$decodeResult$singles$1$allowed$1 = 0;
+                              int $i$a$_also_AircraftArmamentSnapshot$Companion$decodeResult$singles$1$allowed$1 = 0;
                               Iterable var341 = var303;
                               AircraftArmamentSnapshot.Companion var354 = AircraftArmamentSnapshot.Companion;
                               int $i$f$forEach = 0;
 
                               for (Object element$iv : var341) {
                                  String p0 = (String)element$iv;
-                                 int $i$a$-forEach-AircraftArmamentSnapshot$Companion$decodeResult$singles$1$allowed$1$1 = 0;
+                                 int $i$a$_forEach_AircraftArmamentSnapshot$Companion$decodeResult$singles$1$allowed$1$1 = 0;
                                  var354.resource(p0);
                               }
 
                               List allowedx = var303;
                               Map groupsx = AircraftArmamentSnapshot.Companion.groups(mount, "StoreGroups");
                               var $this$all$ivx = groupsx.keySet();
-                              $i$a$-also-AircraftArmamentSnapshot$Companion$decodeResult$singles$1$allowed$1 = 0;
+                              $i$a$_also_AircraftArmamentSnapshot$Companion$decodeResult$singles$1$allowed$1 = 0;
                               boolean var653;
                               if ($this$all$ivx instanceof Collection && ((Collection)$this$all$ivx).isEmpty()) {
                                  var653 = true;
@@ -1662,7 +1662,7 @@ public final class AircraftArmamentSnapshot {
 
                                     Object element$iv = var342.next();
                                     String itx = (String)element$iv;
-                                    int $i$a$-all-AircraftArmamentSnapshot$Companion$decodeResult$singles$1$1 = 0;
+                                    int $i$a$_all_AircraftArmamentSnapshot$Companion$decodeResult$singles$1$1 = 0;
                                     if (!allowedx.contains(itx)) {
                                        var653 = false;
                                        break;
@@ -1677,7 +1677,7 @@ public final class AircraftArmamentSnapshot {
 
                               JsonElement var654 = mount.get("Internal");
                               boolean isInternal = var654 != null ? var654.getAsBoolean() : false;
-                              $i$a$-also-AircraftArmamentSnapshot$Companion$decodeResult$singles$1$allowed$1 = isInternal
+                              $i$a$_also_AircraftArmamentSnapshot$Companion$decodeResult$singles$1$allowed$1 = isInternal
                                  ? (
                                     mount.has("MaxWeaponsPerPylon") && !mount.get("MaxWeaponsPerPylon").isJsonNull()
                                        ? AircraftArmamentSnapshot.Companion.optionalInteger(mount, "MaxWeaponsPerPylon", 12)
@@ -1693,7 +1693,7 @@ public final class AircraftArmamentSnapshot {
                               Vec3 var701 = AircraftArmamentSnapshot.Companion.vector(mount.get("Position"), 128.0);
                               List var707 = allowedx;
                               Map var711 = groupsx;
-                              int var716 = $i$a$-also-AircraftArmamentSnapshot$Companion$decodeResult$singles$1$allowed$1;
+                              int var716 = $i$a$_also_AircraftArmamentSnapshot$Companion$decodeResult$singles$1$allowed$1;
                               double var10006 = AircraftArmamentSnapshot.Companion
                                  .number(
                                     mount,
@@ -1720,14 +1720,14 @@ public final class AircraftArmamentSnapshot {
                                  Vec3 var46 = var701;
                                  String var47 = var10001;
                                  String var48 = var655;
-                                 int $i$a$-let-AircraftArmamentSnapshot$Companion$decodeResult$singles$1$2 = 0;
+                                 int $i$a$_let_AircraftArmamentSnapshot$Companion$decodeResult$singles$1$2 = 0;
                                  String $this$associate$ivx = string$default(AircraftArmamentSnapshot.Companion, mount, "Mirror", 64, false, 8, null);
                                  var655 = var48;
                                  var10001 = var47;
                                  var701 = var46;
                                  var707 = allowedx;
                                  var711 = groupsx;
-                                 var716 = $i$a$-also-AircraftArmamentSnapshot$Companion$decodeResult$singles$1$allowed$1;
+                                 var716 = $i$a$_also_AircraftArmamentSnapshot$Companion$decodeResult$singles$1$allowed$1;
                                  var10006 = $this$associateTo$iv$iv;
                                  var10007 = isInternal;
                                  var731 = $i$f$associate;
@@ -1767,13 +1767,13 @@ public final class AircraftArmamentSnapshot {
                               throw new IllegalArgumentException(var206.toString());
                            } else {
                               Iterable $this$map$ivxxx = var190;
-                              $i$a$-also-AircraftArmamentSnapshot$Companion$decodeResult$pairs$2 = 0;
+                              $i$a$_also_AircraftArmamentSnapshot$Companion$decodeResult$pairs$2 = 0;
                               var destination$iv$ivxxx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivxxx, 10));
                               $i$f$mapToxx = 0;
 
                               for (Object item$iv$iv : $this$map$ivxxx) {
                                  AircraftPairView var259 = (AircraftPairView)item$iv$iv;
-                                 int $i$a$-map-AircraftArmamentSnapshot$Companion$decodeResult$1 = 0;
+                                 int $i$a$_map_AircraftArmamentSnapshot$Companion$decodeResult$1 = 0;
                                  String var607 = var259.getId();
                                  destination$iv$ivxxx.add(var607);
                               }
@@ -1781,13 +1781,13 @@ public final class AircraftArmamentSnapshot {
                               var var656 = (Collection & List)destination$iv$ivxxx;
                               Iterable var195 = singles;
                               Collection var75 = var656;
-                              $i$a$-also-AircraftArmamentSnapshot$Companion$decodeResult$pairs$2 = 0;
+                              $i$a$_also_AircraftArmamentSnapshot$Companion$decodeResult$pairs$2 = 0;
                               var destination$iv$ivxxxx = new ArrayList(CollectionsKt.collectionSizeOrDefault(var195, 10));
                               $i$f$mapToxx = 0;
 
                               for (Object item$iv$iv : var195) {
                                  AircraftSingleView var260 = (AircraftSingleView)item$iv$iv;
-                                 int $i$a$-map-AircraftArmamentSnapshot$Companion$decodeResult$2 = 0;
+                                 int $i$a$_map_AircraftArmamentSnapshot$Companion$decodeResult$2 = 0;
                                  String var609 = var260.getId();
                                  destination$iv$ivxxxx.add(var609);
                               }
@@ -1801,7 +1801,7 @@ public final class AircraftArmamentSnapshot {
                                  label890: {
                                     JsonElement var202 = rawx.get("Pod");
                                     if (var202 != null) {
-                                       int $i$a$-takeUnless-AircraftArmamentSnapshot$Companion$decodeResult$pod$1 = 0;
+                                       int $i$a$_takeUnless_AircraftArmamentSnapshot$Companion$decodeResult$pod$1 = 0;
                                        JsonElement var208 = !var202.isJsonNull() ? var202 : null;
                                        if (var208 != null) {
                                           JsonObject var217 = var208.getAsJsonObject();
@@ -1817,7 +1817,7 @@ public final class AircraftArmamentSnapshot {
 
                                              String var658;
                                              if (var217.get("Mount") != null) {
-                                                int $i$a$-let-AircraftArmamentSnapshot$Companion$decodeResult$pod$2$mount$1 = 0;
+                                                int $i$a$_let_AircraftArmamentSnapshot$Companion$decodeResult$pod$2$mount$1 = 0;
                                                 var658 = string$default(AircraftArmamentSnapshot.Companion, var217, "Mount", 64, false, 8, null);
                                              } else {
                                                 var658 = null;
@@ -1858,7 +1858,7 @@ public final class AircraftArmamentSnapshot {
                                              if (var262.hasNext()) {
                                                 Object element$iv = var262.next();
                                                 AircraftPairView itx = (AircraftPairView)element$iv;
-                                                int $i$a$-firstOrNull-AircraftArmamentSnapshot$Companion$decodeResult$3$positions$1 = 0;
+                                                int $i$a$_firstOrNull_AircraftArmamentSnapshot$Companion$decodeResult$3$positions$1 = 0;
                                                 if (!Intrinsics.areEqual(itx.getId(), mountx)) {
                                                    continue;
                                                 }
@@ -1893,7 +1893,7 @@ public final class AircraftArmamentSnapshot {
 
                                                 Object element$iv = var307.next();
                                                 AircraftSingleView itx = (AircraftSingleView)element$iv;
-                                                int $i$a$-firstOrNull-AircraftArmamentSnapshot$Companion$decodeResult$3$positions$2 = 0;
+                                                int $i$a$_firstOrNull_AircraftArmamentSnapshot$Companion$decodeResult$3$positions$2 = 0;
                                                 if (Intrinsics.areEqual(itx.getId(), mountx)) {
                                                    var649 = (AircraftHelmetSight.Sight)element$iv;
                                                    break;
@@ -1947,7 +1947,7 @@ public final class AircraftArmamentSnapshot {
 
                                  for (Object item$iv$iv : $this$map$ivx) {
                                     AircraftPairView var293 = (AircraftPairView)item$iv$iv;
-                                    int $i$a$-map-AircraftArmamentSnapshot$Companion$decodeResult$definition$1 = 0;
+                                    int $i$a$_map_AircraftArmamentSnapshot$Companion$decodeResult$definition$1 = 0;
                                     String var89 = var293.getId();
                                     destination$iv$ivx.add(var89);
                                  }
@@ -1962,7 +1962,7 @@ public final class AircraftArmamentSnapshot {
 
                                  for (Object item$iv$iv : $this$map$ivx) {
                                     AircraftSingleView var294 = (AircraftSingleView)item$iv$iv;
-                                    int $i$a$-map-AircraftArmamentSnapshot$Companion$decodeResult$definition$2 = 0;
+                                    int $i$a$_map_AircraftArmamentSnapshot$Companion$decodeResult$definition$2 = 0;
                                     String var90 = var294.getId();
                                     destination$iv$ivx.add(var90);
                                  }
@@ -1987,7 +1987,7 @@ public final class AircraftArmamentSnapshot {
 
                                     for (Object element$iv$iv : $this$associate$iv) {
                                        Entry var344 = (Entry)element$iv$iv;
-                                       int $i$a$-associate-AircraftArmamentSnapshot$Companion$decodeResult$stores$1 = 0;
+                                       int $i$a$_associate_AircraftArmamentSnapshot$Companion$decodeResult$stores$1 = 0;
                                        Intrinsics.checkNotNull(var344);
                                        String id = (String)var344.getKey();
                                        JsonElement value = (JsonElement)var344.getValue();
@@ -2010,9 +2010,9 @@ public final class AircraftArmamentSnapshot {
                                        AircraftGunTurrets.INSTANCE.validateStore(store);
                                        AircraftHelmetSight.INSTANCE.validateStore(store);
                                        String var393 = string$default(AircraftArmamentSnapshot.Companion, store, "Category", 32, false, 8, null);
-                                       int $i$a$-also-AircraftArmamentSnapshot$Companion$decodeResult$stores$1$category$1 = 0;
+                                       int $i$a$_also_AircraftArmamentSnapshot$Companion$decodeResult$stores$1$category$1 = 0;
                                        if (!AircraftArmamentSnapshot.categories.contains(var393)) {
-                                          int $i$a$-require-AircraftArmamentSnapshot$Companion$decodeResult$stores$1$category$1$1 = 0;
+                                          int $i$a$_require_AircraftArmamentSnapshot$Companion$decodeResult$stores$1$category$1$1 = 0;
                                           String var420 = "unknown store category: " + var393;
                                           throw new IllegalArgumentException(var420.toString());
                                        }
@@ -2026,7 +2026,7 @@ public final class AircraftArmamentSnapshot {
                                           if (var417 != null) {
                                              JsonElement var439 = var417.get("HelmetOffBoresightDegrees");
                                              if (var439 != null) {
-                                                int $i$a$-takeUnless-AircraftArmamentSnapshot$Companion$decodeResult$stores$1$helmetLimit$1 = 0;
+                                                int $i$a$_takeUnless_AircraftArmamentSnapshot$Companion$decodeResult$stores$1$helmetLimit$1 = 0;
                                                 JsonElement var475 = !var439.isJsonNull() ? var439 : null;
                                                 if (var475 != null) {
                                                    var670 = var475.getAsDouble();
@@ -2058,7 +2058,7 @@ public final class AircraftArmamentSnapshot {
                                           ResourceLocation element$iv$ivxx = var718;
                                           ResourceLocation var502 = var713;
                                           String var520 = var703;
-                                          int $i$a$-let-AircraftArmamentSnapshot$Companion$decodeResult$stores$1$1 = 0;
+                                          int $i$a$_let_AircraftArmamentSnapshot$Companion$decodeResult$stores$1$1 = 0;
                                           Integer itx = AircraftArmamentSnapshot.Companion.integer(store, "Capacity", 1, 100000);
                                           var671 = id;
                                           var691 = id;
@@ -2096,7 +2096,7 @@ public final class AircraftArmamentSnapshot {
                                              String var521 = var703;
                                              String presetName = var691;
                                              String costObj = var671;
-                                             int $i$a$-let-AircraftArmamentSnapshot$Companion$decodeResult$stores$1$2 = 0;
+                                             int $i$a$_let_AircraftArmamentSnapshot$Companion$decodeResult$stores$1$2 = 0;
                                              Vec3 $i$f$associateTox = AircraftArmamentSnapshot.Companion.vector(var459, 8.0);
                                              var671 = costObj;
                                              var691 = presetName;
@@ -2134,7 +2134,7 @@ public final class AircraftArmamentSnapshot {
                                           String var522 = var703;
                                           String var529 = var691;
                                           String var543 = var671;
-                                          int $i$a$-let-AircraftArmamentSnapshot$Companion$decodeResult$stores$1$3 = 0;
+                                          int $i$a$_let_AircraftArmamentSnapshot$Companion$decodeResult$stores$1$3 = 0;
                                           Integer var59 = AircraftArmamentSnapshot.Companion.integer(store, "FixedRackCount", 2, 12);
                                           var671 = var543;
                                           var691 = var529;
@@ -2173,7 +2173,7 @@ public final class AircraftArmamentSnapshot {
                                           String var523 = var703;
                                           String var530 = var691;
                                           String var544 = var671;
-                                          int $i$a$-let-AircraftArmamentSnapshot$Companion$decodeResult$stores$1$4 = 0;
+                                          int $i$a$_let_AircraftArmamentSnapshot$Companion$decodeResult$stores$1$4 = 0;
                                           Integer var62 = AircraftArmamentSnapshot.Companion.integer(store, "RackColumns", 1, 12);
                                           var671 = var544;
                                           var691 = var530;
@@ -2223,7 +2223,7 @@ public final class AircraftArmamentSnapshot {
                                                 String var524 = var703;
                                                 String var531 = var691;
                                                 String var545 = var671;
-                                                int $i$a$-also-AircraftArmamentSnapshot$Companion$decodeResult$stores$1$5 = 0;
+                                                int $i$a$_also_AircraftArmamentSnapshot$Companion$decodeResult$stores$1$5 = 0;
                                                 if (!AircraftStoreModelForward.INSTANCE.getValues().contains(var462)) {
                                                    String var66 = "Failed requirement.";
                                                    throw new IllegalArgumentException(var66.toString());
@@ -2282,7 +2282,7 @@ public final class AircraftArmamentSnapshot {
                                              String var525 = var703;
                                              String var532 = var691;
                                              String var546 = var671;
-                                             int $i$a$-let-AircraftArmamentSnapshot$Companion$decodeResult$stores$1$6 = 0;
+                                             int $i$a$_let_AircraftArmamentSnapshot$Companion$decodeResult$stores$1$6 = 0;
                                              Vec3 var68 = AircraftArmamentSnapshot.Companion.vector(var471, 8.0);
                                              var671 = var546;
                                              var691 = var532;
@@ -2334,7 +2334,7 @@ public final class AircraftArmamentSnapshot {
                                        String var526 = var703;
                                        String var533 = var691;
                                        String var547 = var671;
-                                       int $i$a$-also-AircraftArmamentSnapshot$Companion$decodeResult$stores$1$7 = 0;
+                                       int $i$a$_also_AircraftArmamentSnapshot$Companion$decodeResult$stores$1$7 = 0;
                                        double var69 = var442.getScale();
                                        if ((0.001 <= var69 ? !(var69 <= 64.0) : true) || !(var442.getLaunchOffset().length() <= 8.0)) {
                                           String var602 = "Failed requirement.";
@@ -2370,7 +2370,7 @@ public final class AircraftArmamentSnapshot {
                                        if (store.get("SelectionMassKg") != null) {
                                           boolean var72 = var768;
                                           AircraftStoreAttachment.RackAdapter var73 = var10021;
-                                          int $i$a$-let-AircraftArmamentSnapshot$Companion$decodeResult$stores$1$8 = 0;
+                                          int $i$a$_let_AircraftArmamentSnapshot$Companion$decodeResult$stores$1$8 = 0;
                                           Double var74 = AircraftArmamentSnapshot.Companion.number(store, "SelectionMassKg", 0.0, 0.01, 50000.0);
                                           var672 = var547;
                                           var692 = var533;
@@ -2518,7 +2518,7 @@ public final class AircraftArmamentSnapshot {
 
                                        for (Object element$iv$iv : $this$associate$ivx) {
                                           Entry var372 = (Entry)element$iv$iv;
-                                          int $i$a$-associate-AircraftArmamentSnapshot$Companion$decodeResult$counts$1 = 0;
+                                          int $i$a$_associate_AircraftArmamentSnapshot$Companion$decodeResult$counts$1 = 0;
                                           Intrinsics.checkNotNull(var372);
                                           String key = (String)var372.getKey();
                                           Iterable $this$firstOrNull$iv = definition.getMounts();
@@ -2533,7 +2533,7 @@ public final class AircraftArmamentSnapshot {
 
                                              Object element$iv = var421.next();
                                              AircraftMountView itx = (AircraftMountView)element$iv;
-                                             int $i$a$-firstOrNull-AircraftArmamentSnapshot$Companion$decodeResult$counts$1$mount$1 = 0;
+                                             int $i$a$_firstOrNull_AircraftArmamentSnapshot$Companion$decodeResult$counts$1$mount$1 = 0;
                                              if (Intrinsics.areEqual(itx.getId(), key)) {
                                                 var649 = (AircraftHelmetSight.Sight)element$iv;
                                                 break;
@@ -2598,7 +2598,7 @@ public final class AircraftArmamentSnapshot {
 
                                           for (Object element$iv$iv : $this$associate$ivxx) {
                                              Entry var397 = (Entry)element$iv$iv;
-                                             int $i$a$-associate-AircraftArmamentSnapshot$Companion$decodeResult$fired$1 = 0;
+                                             int $i$a$_associate_AircraftArmamentSnapshot$Companion$decodeResult$fired$1 = 0;
                                              Intrinsics.checkNotNull(var397);
                                              String key = (String)var397.getKey();
                                              var $this$any$iv = definition.getMounts();
@@ -2617,7 +2617,7 @@ public final class AircraftArmamentSnapshot {
 
                                                    Object element$iv = var444.next();
                                                    AircraftMountView itx = (AircraftMountView)element$iv;
-                                                   int $i$a$-any-AircraftArmamentSnapshot$Companion$decodeResult$fired$1$1 = 0;
+                                                   int $i$a$_any_AircraftArmamentSnapshot$Companion$decodeResult$fired$1$1 = 0;
                                                    if (Intrinsics.areEqual(itx.getId(), key)) {
                                                       var680 = true;
                                                       break;
@@ -2659,7 +2659,7 @@ public final class AircraftArmamentSnapshot {
 
                                              for (Object element$iv$iv : $this$associate$ivxxx) {
                                                 Entry var413 = (Entry)element$iv$iv;
-                                                int $i$a$-associate-AircraftArmamentSnapshot$Companion$decodeResult$presets$1 = 0;
+                                                int $i$a$_associate_AircraftArmamentSnapshot$Companion$decodeResult$presets$1 = 0;
                                                 Intrinsics.checkNotNull(var413);
                                                 String name = (String)var413.getKey();
                                                 JsonElement valuex = (JsonElement)var413.getValue();
@@ -2692,7 +2692,7 @@ public final class AircraftArmamentSnapshot {
                                              String message = var682;
                                              boolean hasMessageError = json.has("MessageError") && !json.get("MessageError").isJsonNull();
                                              if (!StringsKt.isBlank(message) && !hasMessageError) {
-                                                int $i$a$-require-AircraftArmamentSnapshot$Companion$decodeResult$5 = 0;
+                                                int $i$a$_require_AircraftArmamentSnapshot$Companion$decodeResult$5 = 0;
                                                 String var352 = "MessageError is required when Message is non-blank";
                                                 throw new IllegalArgumentException(var352.toString());
                                              } else {
@@ -2701,19 +2701,19 @@ public final class AircraftArmamentSnapshot {
                                                    ammoExempt = this.boolean(json, "AmmoExempt", false);
                                                    JsonElement var376 = json.get("Paid");
                                                    if (var376 != null) {
-                                                      int $i$a$-takeUnless-AircraftArmamentSnapshot$Companion$decodeResult$paid$1 = 0;
+                                                      int $i$a$_takeUnless_AircraftArmamentSnapshot$Companion$decodeResult$paid$1 = 0;
                                                       JsonElement var382 = !var376.isJsonNull() ? var376 : null;
                                                       if (var382 != null) {
-                                                         int $i$a$-let-AircraftArmamentSnapshot$Companion$decodeResult$paid$2 = 0;
+                                                         int $i$a$_let_AircraftArmamentSnapshot$Companion$decodeResult$paid$2 = 0;
                                                          if (!var382.isJsonObject()) {
-                                                            int $i$a$-require-AircraftArmamentSnapshot$Companion$decodeResult$paid$2$1 = 0;
+                                                            int $i$a$_require_AircraftArmamentSnapshot$Companion$decodeResult$paid$2$1 = 0;
                                                             String var438 = "Paid must be an object";
                                                             throw new IllegalArgumentException(var438.toString());
                                                          }
 
                                                          JsonObject rawPaid = var382.getAsJsonObject();
                                                          if (rawPaid.size() > definition.getMounts().size()) {
-                                                            int $i$a$-require-AircraftArmamentSnapshot$Companion$decodeResult$paid$2$2 = 0;
+                                                            int $i$a$_require_AircraftArmamentSnapshot$Companion$decodeResult$paid$2$2 = 0;
                                                             String var457 = "Paid exceeds mount count";
                                                             throw new IllegalArgumentException(var457.toString());
                                                          }
@@ -2730,7 +2730,7 @@ public final class AircraftArmamentSnapshot {
 
                                                          for (Object element$iv$iv : $this$associate$ivxxxx) {
                                                             Entry var509 = (Entry)element$iv$iv;
-                                                            int $i$a$-associate-AircraftArmamentSnapshot$Companion$decodeResult$paid$2$3 = 0;
+                                                            int $i$a$_associate_AircraftArmamentSnapshot$Companion$decodeResult$paid$2$3 = 0;
                                                             Intrinsics.checkNotNull(var509);
                                                             String keyx = (String)var509.getKey();
                                                             var $this$any$ivx = definition.getMounts();
@@ -2749,7 +2749,7 @@ public final class AircraftArmamentSnapshot {
 
                                                                   Object element$iv = var539.next();
                                                                   AircraftMountView itx = (AircraftMountView)element$iv;
-                                                                  int $i$a$-any-AircraftArmamentSnapshot$Companion$decodeResult$paid$2$3$1 = 0;
+                                                                  int $i$a$_any_AircraftArmamentSnapshot$Companion$decodeResult$paid$2$3$1 = 0;
                                                                   if (Intrinsics.areEqual(itx.getId(), keyx)) {
                                                                      var684 = true;
                                                                      break;
@@ -2785,19 +2785,19 @@ public final class AircraftArmamentSnapshot {
                                                    destination$iv$ivxxxxxxxx = var685;
                                                    JsonElement var383 = json.get("PresetCosts");
                                                    if (var383 != null) {
-                                                      int $i$a$-takeUnless-AircraftArmamentSnapshot$Companion$decodeResult$presetCosts$1 = 0;
+                                                      int $i$a$_takeUnless_AircraftArmamentSnapshot$Companion$decodeResult$presetCosts$1 = 0;
                                                       JsonElement var401 = !var383.isJsonNull() ? var383 : null;
                                                       if (var401 != null) {
-                                                         int $i$a$-let-AircraftArmamentSnapshot$Companion$decodeResult$presetCosts$2 = 0;
+                                                         int $i$a$_let_AircraftArmamentSnapshot$Companion$decodeResult$presetCosts$2 = 0;
                                                          if (!var401.isJsonObject()) {
-                                                            int $i$a$-require-AircraftArmamentSnapshot$Companion$decodeResult$presetCosts$2$1 = 0;
+                                                            int $i$a$_require_AircraftArmamentSnapshot$Companion$decodeResult$presetCosts$2$1 = 0;
                                                             String var449 = "PresetCosts must be an object";
                                                             throw new IllegalArgumentException(var449.toString());
                                                          }
 
                                                          JsonObject rawCosts = var401.getAsJsonObject();
                                                          if (rawCosts.size() > 64) {
-                                                            int $i$a$-require-AircraftArmamentSnapshot$Companion$decodeResult$presetCosts$2$2 = 0;
+                                                            int $i$a$_require_AircraftArmamentSnapshot$Companion$decodeResult$presetCosts$2$2 = 0;
                                                             String var469 = "PresetCosts exceeds preset limit";
                                                             throw new IllegalArgumentException(var469.toString());
                                                          }
@@ -2814,12 +2814,12 @@ public final class AircraftArmamentSnapshot {
 
                                                          for (Object element$iv$iv : $this$associate$ivxxxx) {
                                                             Entry var518 = (Entry)element$iv$iv;
-                                                            int $i$a$-associate-AircraftArmamentSnapshot$Companion$decodeResult$presetCosts$2$3 = 0;
+                                                            int $i$a$_associate_AircraftArmamentSnapshot$Companion$decodeResult$presetCosts$2$3 = 0;
                                                             Intrinsics.checkNotNull(var518);
                                                             String presetName = (String)var518.getKey();
                                                             JsonElement entryVal = (JsonElement)var518.getValue();
                                                             if (!entryVal.isJsonObject()) {
-                                                               int $i$a$-require-AircraftArmamentSnapshot$Companion$decodeResult$presetCosts$2$3$1 = 0;
+                                                               int $i$a$_require_AircraftArmamentSnapshot$Companion$decodeResult$presetCosts$2$3$1 = 0;
                                                                String var542 = "PresetCosts entry '" + presetName + "' must be an object";
                                                                throw new IllegalArgumentException(var542.toString());
                                                             }
@@ -2837,7 +2837,7 @@ public final class AircraftArmamentSnapshot {
 
                                                             for (Object element$iv$ivxx : var540) {
                                                                Entry var596 = (Entry)element$iv$ivxx;
-                                                               int $i$a$-associate-AircraftArmamentSnapshot$Companion$decodeResult$presetCosts$2$3$2 = 0;
+                                                               int $i$a$_associate_AircraftArmamentSnapshot$Companion$decodeResult$presetCosts$2$3$2 = 0;
                                                                Intrinsics.checkNotNull(var596);
                                                                String ammoId = (String)var596.getKey();
                                                                AircraftArmamentSnapshot.Companion var687 = AircraftArmamentSnapshot.Companion;
@@ -2883,7 +2883,7 @@ public final class AircraftArmamentSnapshot {
                                                    var725 = var384;
                                                    JsonElement var386 = json.get("Point");
                                                    if (var386 != null) {
-                                                      int $i$a$-takeUnless-AircraftArmamentSnapshot$Companion$decodeResult$6 = 0;
+                                                      int $i$a$_takeUnless_AircraftArmamentSnapshot$Companion$decodeResult$6 = 0;
                                                       boolean var87 = var386.isJsonNull();
                                                       var689 = vehicle;
                                                       var699 = entityId;
@@ -2894,7 +2894,7 @@ public final class AircraftArmamentSnapshot {
                                                       var725 = var384;
                                                       JsonElement var402 = !var87 ? var386 : null;
                                                       if (var402 != null) {
-                                                         $i$a$-takeUnless-AircraftArmamentSnapshot$Companion$decodeResult$6 = 0;
+                                                         $i$a$_takeUnless_AircraftArmamentSnapshot$Companion$decodeResult$6 = 0;
                                                          Vec3 var632 = AircraftArmamentSnapshot.Companion.vector(var402, 3.0E7);
                                                          var689 = vehicle;
                                                          var699 = entityId;
@@ -2931,7 +2931,7 @@ public final class AircraftArmamentSnapshot {
                                                       long var616 = var706;
                                                       int var80 = var699;
                                                       UUID var611 = var689;
-                                                      int $i$a$-let-AircraftArmamentSnapshot$Companion$decodeResult$8 = 0;
+                                                      int $i$a$_let_AircraftArmamentSnapshot$Companion$decodeResult$8 = 0;
                                                       String var91 = AircraftArmamentSnapshot.Companion.string(json, "SeekPair", 48, true);
                                                       var689 = var611;
                                                       var699 = var80;
@@ -2968,7 +2968,7 @@ public final class AircraftArmamentSnapshot {
                                                    long var617 = var706;
                                                    int var614 = var699;
                                                    UUID var612 = var689;
-                                                   int $i$a$-let-AircraftArmamentSnapshot$Companion$decodeResult$9 = 0;
+                                                   int $i$a$_let_AircraftArmamentSnapshot$Companion$decodeResult$9 = 0;
                                                    int var92 = AircraftArmamentSnapshot.Companion.integer(json, "SeekStatus", -1, 2);
                                                    var689 = var612;
                                                    var699 = var614;
@@ -3003,7 +3003,7 @@ public final class AircraftArmamentSnapshot {
                                                    long var618 = var706;
                                                    int var615 = var699;
                                                    UUID var613 = var689;
-                                                   int $i$a$-let-AircraftArmamentSnapshot$Companion$decodeResult$10 = 0;
+                                                   int $i$a$_let_AircraftArmamentSnapshot$Companion$decodeResult$10 = 0;
                                                    AircraftSeekView var93 = this.decodeSeek(var390);
                                                    var689 = var613;
                                                    var699 = var615;
@@ -3081,7 +3081,7 @@ public final class AircraftArmamentSnapshot {
             label579: {
                String revision = var176.getMessage();
                if (revision != null) {
-                  int $i$a$-takeIf-AircraftArmamentSnapshot$Companion$decodeResult$11 = 0;
+                  int $i$a$_takeIf_AircraftArmamentSnapshot$Companion$decodeResult$11 = 0;
                   boolean var77 = !StringsKt.isBlank(revision);
                   String var6 = var77 ? revision : null;
                   var10000 = var6;
@@ -3108,7 +3108,7 @@ public final class AircraftArmamentSnapshot {
 
          for (Object item$iv$iv : $this$map$iv) {
             List it = (List)item$iv$iv;
-            int $i$a$-map-AircraftArmamentSnapshot$Companion$stations$1 = 0;
+            int $i$a$_map_AircraftArmamentSnapshot$Companion$stations$1 = 0;
             destination$iv$iv.add(Collections.unmodifiableList(it));
          }
 
@@ -3145,13 +3145,13 @@ public final class AircraftArmamentSnapshot {
                throw new IllegalArgumentException(var4.toString());
             } else {
                long status = rawRevision.getAsBigDecimal().longValueExact();
-               int $i$a$-also-AircraftArmamentSnapshot$Companion$decodeSeek$revision$1 = 0;
+               int $i$a$_also_AircraftArmamentSnapshot$Companion$decodeSeek$revision$1 = 0;
                if (status < 0L) {
                   String var25 = "Failed requirement.";
                   throw new IllegalArgumentException(var25.toString());
                } else {
                   String target = string$default(this, json, "Status", 32, false, 8, null);
-                  $i$a$-also-AircraftArmamentSnapshot$Companion$decodeSeek$revision$1 = 0;
+                  $i$a$_also_AircraftArmamentSnapshot$Companion$decodeSeek$revision$1 = 0;
                   String[] progress = new String[]{"NO_TARGET", "ACQUIRING", "READY", "UNAVAILABLE"};
                   if (!SetsKt.setOf(progress).contains(target)) {
                      String var26 = "Failed requirement.";
@@ -3161,9 +3161,9 @@ public final class AircraftArmamentSnapshot {
                         var10000 = json.get("TargetUUID");
                         if (var10000 != null) {
                            JsonElement var23 = var10000;
-                           int $i$a$-takeUnless-AircraftArmamentSnapshot$Companion$decodeSeek$target$1 = 0;
+                           int $i$a$_takeUnless_AircraftArmamentSnapshot$Companion$decodeSeek$target$1 = 0;
                            if ((!var23.isJsonNull() ? var23 : null) != null) {
-                              $i$a$-takeUnless-AircraftArmamentSnapshot$Companion$decodeSeek$target$1 = 0;
+                              $i$a$_takeUnless_AircraftArmamentSnapshot$Companion$decodeSeek$target$1 = 0;
                               var41 = UUID.fromString(string$default(AircraftArmamentSnapshot.Companion, json, "TargetUUID", 36, false, 8, null));
                               break label169;
                            }
@@ -3177,11 +3177,11 @@ public final class AircraftArmamentSnapshot {
                         var10000 = json.get("TargetPosition");
                         if (var10000 != null) {
                            JsonElement it = var10000;
-                           int $i$a$-takeUnless-AircraftArmamentSnapshot$Companion$decodeSeek$position$1 = 0;
+                           int $i$a$_takeUnless_AircraftArmamentSnapshot$Companion$decodeSeek$position$1 = 0;
                            var10000 = !it.isJsonNull() ? it : null;
                            if (var10000 != null) {
                               JsonElement itx = var10000;
-                              $i$a$-takeUnless-AircraftArmamentSnapshot$Companion$decodeSeek$position$1 = 0;
+                              $i$a$_takeUnless_AircraftArmamentSnapshot$Companion$decodeSeek$position$1 = 0;
                               var44 = AircraftArmamentSnapshot.Companion.vector(itx, 3.0E7);
                               break label163;
                            }
@@ -3260,7 +3260,7 @@ public final class AircraftArmamentSnapshot {
          JsonElement var10000 = json.get("Reach");
          if (var10000 != null) {
             JsonElement $this$mapTo$iv$iv = var10000;
-            int $i$a$-takeUnless-AircraftArmamentSnapshot$Companion$decodeReach$raw$1 = 0;
+            int $i$a$_takeUnless_AircraftArmamentSnapshot$Companion$decodeReach$raw$1 = 0;
             var10000 = !$this$mapTo$iv$iv.isJsonNull() ? $this$mapTo$iv$iv : null;
             if (var10000 != null) {
                JsonElement raw = var10000;
@@ -3274,11 +3274,11 @@ public final class AircraftArmamentSnapshot {
                Iterable $this$map$iv = (Iterable)var18;
                int $i$f$map = 0;
                var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-               $i$a$-takeUnless-AircraftArmamentSnapshot$Companion$decodeReach$raw$1 = 0;
+               $i$a$_takeUnless_AircraftArmamentSnapshot$Companion$decodeReach$raw$1 = 0;
 
                for (Object item$iv$iv : $this$map$iv) {
                   JsonElement it = (JsonElement)item$iv$iv;
-                  int $i$a$-map-AircraftArmamentSnapshot$Companion$decodeReach$1 = 0;
+                  int $i$a$_map_AircraftArmamentSnapshot$Companion$decodeReach$1 = 0;
                   if (!it.isJsonObject()) {
                      String var12 = "Failed requirement.";
                      throw new IllegalArgumentException(var12.toString());
@@ -3308,7 +3308,7 @@ public final class AircraftArmamentSnapshot {
             JsonElement it;
             label134: {
                it = var10000;
-               int $i$a$-let-AircraftArmamentSnapshot$Companion$nativeWeaponIds$1 = 0;
+               int $i$a$_let_AircraftArmamentSnapshot$Companion$nativeWeaponIds$1 = 0;
                if (it.isJsonPrimitive() && it.getAsJsonPrimitive().isString()) {
                   int fallback = it.getAsString().length();
                   if (1 <= fallback ? fallback < 129 : false) {
@@ -3331,7 +3331,7 @@ public final class AircraftArmamentSnapshot {
 
             for (Object element$iv : $this$forEach$iv) {
                String id = (String)element$iv;
-               int $i$a$-forEach-AircraftArmamentSnapshot$Companion$nativeWeaponIds$1$1 = 0;
+               int $i$a$_forEach_AircraftArmamentSnapshot$Companion$nativeWeaponIds$1$1 = 0;
                result.put(id, fallback);
             }
          }
@@ -3339,7 +3339,7 @@ public final class AircraftArmamentSnapshot {
          var10000 = mount.get("NativeWeaponIds");
          if (var10000 != null) {
             JsonElement raw = var10000;
-            int $i$a$-let-AircraftArmamentSnapshot$Companion$nativeWeaponIds$2 = 0;
+            int $i$a$_let_AircraftArmamentSnapshot$Companion$nativeWeaponIds$2 = 0;
             if (!raw.isJsonObject() || raw.getAsJsonObject().size() > 256) {
                String var32 = "Failed requirement.";
                throw new IllegalArgumentException(var32.toString());
@@ -3380,7 +3380,7 @@ public final class AircraftArmamentSnapshot {
                   JsonElement itx;
                   label107: {
                      itx = (JsonElement)item$iv$iv;
-                     int $i$a$-map-AircraftArmamentSnapshot$Companion$nativeWeaponIds$2$1 = 0;
+                     int $i$a$_map_AircraftArmamentSnapshot$Companion$nativeWeaponIds$2$1 = 0;
                      if (itx.isJsonPrimitive() && itx.getAsJsonPrimitive().isString()) {
                         int $this$none$iv = itx.getAsString().length();
                         if (1 <= $this$none$iv ? $this$none$iv < 129 : false) {
@@ -3397,7 +3397,7 @@ public final class AircraftArmamentSnapshot {
                               }
 
                               char element$iv = $this$none$ivx.charAt(var24);
-                              int $i$a$-none-AircraftArmamentSnapshot$Companion$nativeWeaponIds$2$1$1 = 0;
+                              int $i$a$_none_AircraftArmamentSnapshot$Companion$nativeWeaponIds$2$1$1 = 0;
                               if (Character.isISOControl(element$iv)) {
                                  var51 = false;
                                  break;
@@ -3463,7 +3463,7 @@ public final class AircraftArmamentSnapshot {
 
                   Object element$iv = var12.next();
                   AircraftMountView it = (AircraftMountView)element$iv;
-                  int $i$a$-firstOrNull-AircraftArmamentSnapshot$Companion$selections$pair$1 = 0;
+                  int $i$a$_firstOrNull_AircraftArmamentSnapshot$Companion$selections$pair$1 = 0;
                   if (Intrinsics.areEqual(it.getId(), pairId)) {
                      var10000 = element$iv;
                      break;
@@ -3544,7 +3544,7 @@ public final class AircraftArmamentSnapshot {
 
                for (Object element$iv$iv : $this$associate$iv) {
                   Entry var15 = (Entry)element$iv$iv;
-                  int $i$a$-associate-AircraftArmamentSnapshot$Companion$groups$1 = 0;
+                  int $i$a$_associate_AircraftArmamentSnapshot$Companion$groups$1 = 0;
                   Intrinsics.checkNotNull(var15);
                   String id = (String)var15.getKey();
                   JsonElement value = (JsonElement)var15.getValue();
@@ -3588,14 +3588,14 @@ public final class AircraftArmamentSnapshot {
 
             for (Object item$iv$iv : $this$map$iv) {
                JsonElement it = (JsonElement)item$iv$iv;
-               int $i$a$-map-AircraftArmamentSnapshot$Companion$strings$result$1 = 0;
+               int $i$a$_map_AircraftArmamentSnapshot$Companion$strings$result$1 = 0;
                if (!it.isJsonPrimitive() || !it.getAsJsonPrimitive().isString()) {
                   String text = "Failed requirement.";
                   throw new IllegalArgumentException(text.toString());
                }
 
                String var14 = it.getAsString();
-               int $i$a$-also-AircraftArmamentSnapshot$Companion$strings$result$1$1 = 0;
+               int $i$a$_also_AircraftArmamentSnapshot$Companion$strings$result$1$1 = 0;
                Intrinsics.checkNotNull(var14);
                if (StringsKt.isBlank(var14) || var14.length() > 128) {
                   String var16 = "Failed requirement.";
@@ -3624,7 +3624,7 @@ public final class AircraftArmamentSnapshot {
          }
 
          JsonArray var4 = var10000;
-         int $i$a$-also-AircraftArmamentSnapshot$Companion$array$1 = 0;
+         int $i$a$_also_AircraftArmamentSnapshot$Companion$array$1 = 0;
          if (var4.size() > cap) {
             String var7 = "Failed requirement.";
             throw new IllegalArgumentException(var7.toString());
@@ -3637,7 +3637,7 @@ public final class AircraftArmamentSnapshot {
          ResourceLocation var10000 = ResourceLocation.tryParse(text);
          if (var10000 != null) {
             ResourceLocation var2 = var10000;
-            int $i$a$-takeIf-AircraftArmamentSnapshot$Companion$resource$1 = 0;
+            int $i$a$_takeIf_AircraftArmamentSnapshot$Companion$resource$1 = 0;
             var10000 = text.length() <= 256 ? var2 : null;
             if (var10000 != null) {
                return var10000;
@@ -3651,9 +3651,9 @@ public final class AircraftArmamentSnapshot {
          JsonElement var10000 = json.get(key);
          if (var10000 != null) {
             JsonElement var3 = var10000;
-            int $i$a$-takeUnless-AircraftArmamentSnapshot$Companion$optionalResource$1 = 0;
+            int $i$a$_takeUnless_AircraftArmamentSnapshot$Companion$optionalResource$1 = 0;
             if ((!var3.isJsonNull() ? var3 : null) != null) {
-               $i$a$-takeUnless-AircraftArmamentSnapshot$Companion$optionalResource$1 = 0;
+               $i$a$_takeUnless_AircraftArmamentSnapshot$Companion$optionalResource$1 = 0;
                return AircraftArmamentSnapshot.Companion.resource(string$default(AircraftArmamentSnapshot.Companion, json, key, 256, false, 8, null));
             }
          }
@@ -3675,7 +3675,7 @@ public final class AircraftArmamentSnapshot {
                label36: {
                   label35: {
                      var6 = value.getAsString();
-                     int $i$a$-also-AircraftArmamentSnapshot$Companion$string$1 = 0;
+                     int $i$a$_also_AircraftArmamentSnapshot$Companion$string$1 = 0;
                      if (var6.length() <= cap) {
                         if (empty) {
                            break label35;
@@ -3749,7 +3749,7 @@ public final class AircraftArmamentSnapshot {
          double var11;
          if (var10000 != null) {
             JsonElement it = var10000;
-            int $i$a$-let-AircraftArmamentSnapshot$Companion$number$1 = 0;
+            int $i$a$_let_AircraftArmamentSnapshot$Companion$number$1 = 0;
             var11 = AircraftArmamentSnapshot.Companion.finiteNumber(it, min, max);
          } else {
             var11 = fallback;
@@ -3764,7 +3764,7 @@ public final class AircraftArmamentSnapshot {
             throw new IllegalArgumentException(it.toString());
          } else {
             double var6 = value.getAsDouble();
-            int $i$a$-also-AircraftArmamentSnapshot$Companion$finiteNumber$1 = 0;
+            int $i$a$_also_AircraftArmamentSnapshot$Companion$finiteNumber$1 = 0;
             if (Double.isInfinite(var6) || Double.isNaN(var6) || (min <= var6 ? !(var6 <= max) : true)) {
                String var13 = "Failed requirement.";
                throw new IllegalArgumentException(var13.toString());

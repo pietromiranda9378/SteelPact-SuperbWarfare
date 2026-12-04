@@ -53,12 +53,12 @@ public final class ProjectileProfileTable {
       int $i$f$getOrPut = 0;
       Object value$iv = $this$getOrPut$iv.get(profile);
       if (value$iv == null) {
-         int $i$a$-getOrPut-ProjectileProfileTable$handleOf$1 = 0;
+         int $i$a$_getOrPut_ProjectileProfileTable$handleOf$1 = 0;
          CompoundTag snapshot = ProjectileProfiles.presentationSnapshot(profile);
          HashMap var6 = byContent;
          Integer var20;
          synchronized (var6) {
-            int $i$a$-synchronized-ProjectileProfileTable$handleOf$1$1 = 0;
+            int $i$a$_synchronized_ProjectileProfileTable$handleOf$1$1 = 0;
             if (byContent.size() >= 65536) {
                byContent.clear();
                snapshots.clear();
@@ -68,9 +68,9 @@ public final class ProjectileProfileTable {
             int $i$f$getOrPutx = 0;
             Object value$ivx = $this$getOrPut$ivx.get(snapshot);
             if (value$ivx == null) {
-               int $i$a$-getOrPut-ProjectileProfileTable$handleOf$1$1$1 = 0;
+               int $i$a$_getOrPut_ProjectileProfileTable$handleOf$1$1$1 = 0;
                int var12 = nextHandle.getAndIncrement();
-               int $i$a$-also-ProjectileProfileTable$handleOf$1$1$1$1 = 0;
+               int $i$a$_also_ProjectileProfileTable$handleOf$1$1$1$1 = 0;
                snapshots.put(var12, snapshot);
                Object answer$iv = var12;
                $this$getOrPut$ivx.put(snapshot, answer$iv);
@@ -97,7 +97,7 @@ public final class ProjectileProfileTable {
    private final CompoundTag snapshotOf(int handle) {
       HashMap var2 = byContent;
       synchronized (var2) {
-         int $i$a$-synchronized-ProjectileProfileTable$snapshotOf$1 = 0;
+         int $i$a$_synchronized_ProjectileProfileTable$snapshotOf$1 = 0;
          return (CompoundTag)snapshots.get(handle);
       }
    }
@@ -118,7 +118,7 @@ public final class ProjectileProfileTable {
             Map var6 = var17;
             IntOpenHashSet var20;
             synchronized (var6) {
-               int $i$a$-synchronized-ProjectileProfileTable$ensureSent$held$1 = 0;
+               int $i$a$_synchronized_ProjectileProfileTable$ensureSent$held$1 = 0;
                Map var18 = sent;
                Intrinsics.checkNotNullExpressionValue(sent, "sent");
                Map $this$getOrPut$iv = var18;
@@ -127,7 +127,7 @@ public final class ProjectileProfileTable {
                Object value$iv = $this$getOrPut$iv.get(key$iv);
                Object var19;
                if (value$iv == null) {
-                  int $i$a$-getOrPut-ProjectileProfileTable$ensureSent$held$1$1 = 0;
+                  int $i$a$_getOrPut_ProjectileProfileTable$ensureSent$held$1$1 = 0;
                   Object answer$iv = new IntOpenHashSet();
                   $this$getOrPut$iv.put(key$iv, answer$iv);
                   var19 = answer$iv;

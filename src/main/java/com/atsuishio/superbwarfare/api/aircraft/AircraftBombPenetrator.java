@@ -105,7 +105,7 @@ public final class AircraftBombPenetrator {
          AircraftBombPenetrator $this$protectedAt_u24lambda_u244;
          try {
             $this$protectedAt_u24lambda_u244 = var6;
-            int $i$a$-runCatching-AircraftBombPenetrator$protectedAt$queried$1 = 0;
+            int $i$a$_runCatching_AircraftBombPenetrator$protectedAt$queried$1 = 0;
             Object var10000;
             if (method != null) {
                Object[] var9 = new Object[]{level, pos};
@@ -156,7 +156,7 @@ public final class AircraftBombPenetrator {
          CompoundTag var4 = new CompoundTag();
          String var8 = "BvpBombPenetrator";
          CompoundTag var7 = var10000;
-         int $i$a$-apply-AircraftBombPenetrator$configure$1 = 0;
+         int $i$a$_apply_AircraftBombPenetrator$configure$1 = 0;
          var4.putInt("Depth", config.getMaxDepthBlocks());
          var4.putDouble("Hardness", config.getMaxBlockHardness());
          var4.putInt("Delay", config.getFuzeDelayTicks());
@@ -283,7 +283,7 @@ public final class AircraftBombPenetrator {
 
       Object $this$factionsLoaded_delegate_u24lambda_u241_u24lambda_u240;
       try {
-         int $i$a$-runCatching-AircraftBombPenetrator$factionsLoaded$2$1 = 0;
+         int $i$a$_runCatching_AircraftBombPenetrator$factionsLoaded$2$1 = 0;
          ModList var10000 = ModList.get();
          $this$factionsLoaded_delegate_u24lambda_u241_u24lambda_u240 = Result.constructor-impl(var10000 != null ? var10000.isLoaded("ffafactions") : false);
       } catch (Throwable var3) {
@@ -303,7 +303,7 @@ public final class AircraftBombPenetrator {
 
       Object $this$protectedAtMethod_delegate_u24lambda_u243_u24lambda_u242;
       try {
-         int $i$a$-runCatching-AircraftBombPenetrator$protectedAtMethod$2$1 = 0;
+         int $i$a$_runCatching_AircraftBombPenetrator$protectedAtMethod$2$1 = 0;
          Class var10000 = Class.forName("dev.ffafactions.FactionsApi");
          Class[] var3 = new Class[]{ServerLevel.class, BlockPos.class};
          $this$protectedAtMethod_delegate_u24lambda_u243_u24lambda_u242 = Result.constructor-impl(var10000.getMethod("protectedAt", var3));

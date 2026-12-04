@@ -132,7 +132,7 @@ public final class Annunciator {
                RenderTarget var10000 = atlas;
                if (atlas == null) {
                   RenderTarget seat = this.create();
-                  int $i$a$-also-Annunciator$renderTick$target$1 = 0;
+                  int $i$a$_also_Annunciator$renderTick$target$1 = 0;
                   atlas = seat;
                   var10000 = seat;
                }
@@ -155,7 +155,7 @@ public final class Annunciator {
             VehicleEntity var45 = now instanceof VehicleEntity ? (VehicleEntity)now : null;
             if ((now instanceof VehicleEntity ? (VehicleEntity)now : null) == null) {
                Annunciator $this$renderTick_u24lambda_u2410 = this;
-               int $i$a$-run-Annunciator$renderTick$vehicle$1 = 0;
+               int $i$a$_run_Annunciator$renderTick$vehicle$1 = 0;
                liveVehicleId = -1;
                liveSeat = -1;
             } else {
@@ -171,7 +171,7 @@ public final class Annunciator {
 
                   for (Object element$iv$iv : $this$filter$iv) {
                      Annunciator.Panel it = (Annunciator.Panel)element$iv$iv;
-                     int $i$a$-filter-Annunciator$renderTick$panels$1 = 0;
+                     int $i$a$_filter_Annunciator$renderTick$panels$1 = 0;
                      if (it.getSeat() == seat) {
                         destination$iv$iv.add(element$iv$iv);
                      }
@@ -186,7 +186,7 @@ public final class Annunciator {
 
                      for (Object element$iv$ivx : $this$flatMap$iv) {
                         Annunciator.Panel it = (Annunciator.Panel)element$iv$ivx;
-                        int $i$a$-flatMap-Annunciator$renderTick$wanted$1 = 0;
+                        int $i$a$_flatMap_Annunciator$renderTick$wanted$1 = 0;
                         Iterable list$iv$iv = it.getLamps();
                         CollectionsKt.addAll(destination$iv$ivx, list$iv$iv);
                      }
@@ -198,7 +198,7 @@ public final class Annunciator {
 
                      for (Object item$iv$iv : var27) {
                         Annunciator.Lamp var43 = (Annunciator.Lamp)item$iv$iv;
-                        int $i$a$-map-Annunciator$renderTick$wanted$2 = 0;
+                        int $i$a$_map_Annunciator$renderTick$wanted$2 = 0;
                         destination$iv$ivxx.add(var43.getCondition());
                      }
 
@@ -310,7 +310,7 @@ public final class Annunciator {
             } else {
                for (Object element$iv : $this$any$iv) {
                   Annunciator.Lamp it = (Annunciator.Lamp)element$iv;
-                  int $i$a$-any-Annunciator$isLit$on$1 = 0;
+                  int $i$a$_any_Annunciator$isLit$on$1 = 0;
                   if (it.getColour() == Annunciator.Colour.AMBER
                      && it.getCondition() != Annunciator.Condition.MASTER_CAUTION
                      && it.getCondition() != Annunciator.Condition.MASTER_WARNING
@@ -330,7 +330,7 @@ public final class Annunciator {
             } else {
                for (Object element$iv : $this$any$iv) {
                   Annunciator.Lamp it = (Annunciator.Lamp)element$iv;
-                  int $i$a$-any-Annunciator$isLit$on$2 = 0;
+                  int $i$a$_any_Annunciator$isLit$on$2 = 0;
                   if (it.getColour() == Annunciator.Colour.RED
                      && it.getCondition() != Annunciator.Condition.MASTER_CAUTION
                      && it.getCondition() != Annunciator.Condition.MASTER_WARNING
@@ -429,7 +429,7 @@ public final class Annunciator {
                      Integer var33 = cells.get(lamp.getText());
                      if (var33 == null) {
                         Annunciator $this$render_u24lambda_u2417 = this;
-                        int $i$a$-run-Annunciator$render$cell$1 = 0;
+                        int $i$a$_run_Annunciator$render$cell$1 = 0;
                         if (cells.size() < 255) {
                            int index = cells.size() + 1;
                            Integer var29 = index;
@@ -597,7 +597,7 @@ public final class Annunciator {
 
       for (Object item$iv$iv : $this$map$iv) {
          String k = (String)item$iv$iv;
-         int $i$a$-map-Annunciator$caption$lines$1 = 0;
+         int $i$a$_map_Annunciator$caption$lines$1 = 0;
          destination$iv$iv.add(StringsKt.trim(k).toString());
       }
 
@@ -608,7 +608,7 @@ public final class Annunciator {
 
       for (Object element$iv$iv : var15) {
          String it = (String)element$iv$iv;
-         int $i$a$-filter-Annunciator$caption$lines$2 = 0;
+         int $i$a$_filter_Annunciator$caption$lines$2 = 0;
          if (it.length() > 0) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -622,15 +622,15 @@ public final class Annunciator {
             throw new NoSuchElementException();
          } else {
             String it = (String)var20.next();
-            int $i$a$-maxOf-Annunciator$caption$widest$1 = 0;
+            int $i$a$_maxOf_Annunciator$caption$widest$1 = 0;
             $i$f$mapTo = fontx.width(it);
 
             while (var20.hasNext()) {
                String itx = (String)var20.next();
-               int $i$a$-maxOf-Annunciator$caption$widest$1x = 0;
-               $i$a$-maxOf-Annunciator$caption$widest$1 = fontx.width(itx);
-               if ($i$f$mapTo < $i$a$-maxOf-Annunciator$caption$widest$1) {
-                  $i$f$mapTo = $i$a$-maxOf-Annunciator$caption$widest$1;
+               int $i$a$_maxOf_Annunciator$caption$widest$1x = 0;
+               $i$a$_maxOf_Annunciator$caption$widest$1 = fontx.width(itx);
+               if ($i$f$mapTo < $i$a$_maxOf_Annunciator$caption$widest$1) {
+                  $i$f$mapTo = $i$a$_maxOf_Annunciator$caption$widest$1;
                }
             }
 
@@ -729,7 +729,7 @@ public final class Annunciator {
 
          for (int var8 = $this$orEmpty$iv.length; p < var8; p++) {
             Object element$iv$iv = ((Object[])$i$f$any)[p];
-            int $i$a$-filter-Annunciator$panelCache$1$list$1 = 0;
+            int $i$a$_filter_Annunciator$panelCache$1$list$1 = 0;
             if (StringsKt.equals("ANNUNCIATOR", ((DefaultVehicleResource.CockpitGaugesResource.Gauge)element$iv$iv).kind, true)) {
                destination$iv$iv.add(element$iv$iv);
             }
@@ -742,16 +742,16 @@ public final class Annunciator {
          int $i$f$forEach = 0;
 
          for (Object element$iv$iv$iv : $this$orEmpty$iv) {
-            int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+            int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
             DefaultVehicleResource.CockpitGaugesResource.Gauge g = (DefaultVehicleResource.CockpitGaugesResource.Gauge)element$iv$iv$iv;
-            int $i$a$-mapNotNull-Annunciator$panelCache$1$list$2 = 0;
+            int $i$a$_mapNotNull_Annunciator$panelCache$1$list$2 = 0;
             var41 = Annunciator.Panel.Companion;
             Intrinsics.checkNotNull(g);
             Annunciator.Panel var43 = var41.of(g);
             Annunciator.Panel var44;
             if (var43 != null) {
                Annunciator.Panel var15 = var43;
-               int $i$a$-also-Annunciator$panelCache$1$list$2$1 = 0;
+               int $i$a$_also_Annunciator$panelCache$1$list$2$1 = 0;
                var15.setSeat(g.seat);
                var44 = var15;
             } else {
@@ -760,7 +760,7 @@ public final class Annunciator {
 
             if (var44 != null) {
                Object it$iv$iv = var44;
-               int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+               int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                destination$iv$iv.add(it$iv$iv);
             }
          }
@@ -799,7 +799,7 @@ public final class Annunciator {
 
                      Object element$ivx = var37.next();
                      Annunciator.Lamp it = (Annunciator.Lamp)element$ivx;
-                     int $i$a$-any-Annunciator$panelCache$1$gear$1$1 = 0;
+                     int $i$a$_any_Annunciator$panelCache$1$gear$1$1 = 0;
                      if (it.getCondition() == Annunciator.Condition.GEAR_DOWN
                         || it.getCondition() == Annunciator.Condition.GEAR_UP
                         || it.getCondition() == Annunciator.Condition.GEAR_TRANSIT) {
@@ -834,7 +834,7 @@ public final class Annunciator {
          RenderSystem.enableScissor(x$iv, 1024 - y$iv - 64, 128, 64);
          g.pose().pushPose();
          g.pose().translate(x$iv, y$iv, 0.0F);
-         int $i$a$-cell-Annunciator$renderTick$1$1 = 0;
+         int $i$a$_cell_Annunciator$renderTick$1$1 = 0;
          g.fill(0, 0, 128, 64, -1);
          g.flush();
          g.pose().popPose();
@@ -1086,7 +1086,7 @@ public final class Annunciator {
 
          for (int var7 = $this$associateBy$iv.length; var6 < var7; var6++) {
             Object element$iv$iv = ((Object[])$this$associateByTo$iv$iv)[var6];
-            int $i$a$-associateBy-Annunciator$Condition$Companion$byName$1 = 0;
+            int $i$a$_associateBy_Annunciator$Condition$Companion$byName$1 = 0;
             destination$iv$iv.put(((Annunciator.Condition)element$iv$iv).name(), element$iv$iv);
          }
 
@@ -1105,7 +1105,7 @@ public final class Annunciator {
                if (var10000 != null) {
                   String var2 = var10000;
                   Map var3 = Annunciator.Condition.byName;
-                  int $i$a$-let-Annunciator$Condition$Companion$of$1 = 0;
+                  int $i$a$_let_Annunciator$Condition$Companion$of$1 = 0;
                   Annunciator.Condition var6 = (Annunciator.Condition)var3.get(var2);
                   if (var6 != null) {
                      return var6;
@@ -1278,7 +1278,7 @@ public final class Annunciator {
                var10000 = this.vec(d.normal);
                if (var10000 != null) {
                   Vector3f var6 = var10000;
-                  int $i$a$-takeIf-Annunciator$Panel$Companion$of$n$1 = 0;
+                  int $i$a$_takeIf_Annunciator$Panel$Companion$of$n$1 = 0;
                   var10000 = var6.lengthSquared() > 1.0E-6F ? var6 : null;
                   if (var10000 != null) {
                      var10000 = var10000.normalize();
@@ -1291,7 +1291,7 @@ public final class Annunciator {
 
                         Vector3f u = var10000;
                         var6 = u.sub((Vector3fc)new Vector3f((Vector3fc)n).mul(u.dot((Vector3fc)n)));
-                        $i$a$-takeIf-Annunciator$Panel$Companion$of$n$1 = 0;
+                        $i$a$_takeIf_Annunciator$Panel$Companion$of$n$1 = 0;
                         var10000 = var6.lengthSquared() > 1.0E-6F ? var6 : null;
                         if (var10000 != null) {
                            var10000 = var10000.normalize();
@@ -1314,7 +1314,7 @@ public final class Annunciator {
 
                                  for (Object element$iv$iv : $this$orEmpty$iv) {
                                     DefaultVehicleResource.CockpitGaugesResource.Lamp it = (DefaultVehicleResource.CockpitGaugesResource.Lamp)element$iv$iv;
-                                    int $i$a$-filter-Annunciator$Panel$Companion$of$lamps$1 = 0;
+                                    int $i$a$_filter_Annunciator$Panel$Companion$of$lamps$1 = 0;
                                     CharSequence var19 = it.text;
                                     if (var19 != null && !StringsKt.isBlank(var19)) {
                                        destination$iv$iv.add(element$iv$iv);
@@ -1328,7 +1328,7 @@ public final class Annunciator {
 
                                  for (Object item$iv$iv : $this$orEmpty$iv) {
                                     DefaultVehicleResource.CockpitGaugesResource.Lamp var33 = (DefaultVehicleResource.CockpitGaugesResource.Lamp)item$iv$iv;
-                                    int $i$a$-map-Annunciator$Panel$Companion$of$lamps$2 = 0;
+                                    int $i$a$_map_Annunciator$Panel$Companion$of$lamps$2 = 0;
                                     String var10002 = var33.text;
                                     Intrinsics.checkNotNullExpressionValue(var33.text, "text");
                                     destination$iv$iv.add(
@@ -1377,7 +1377,7 @@ public final class Annunciator {
             if (a != null) {
                boolean var18;
                label47: {
-                  int $i$a$-takeIf-Annunciator$Panel$Companion$vec$1 = 0;
+                  int $i$a$_takeIf_Annunciator$Panel$Companion$vec$1 = 0;
                   if (a.length == 3) {
                      double[] $this$all$iv = a;
                      int $i$f$all = 0;
@@ -1391,7 +1391,7 @@ public final class Annunciator {
                         }
 
                         double element$iv = $this$all$iv[var8];
-                        int $i$a$-all-Annunciator$Panel$Companion$vec$1$1 = 0;
+                        int $i$a$_all_Annunciator$Panel$Companion$vec$1$1 = 0;
                         if (Double.isInfinite(element$iv) || Double.isNaN(element$iv)) {
                            var18 = false;
                            break;
@@ -1411,7 +1411,7 @@ public final class Annunciator {
 
                double[] var2 = var18 ? a : null;
                if (var2 != null) {
-                  int $i$a$-let-Annunciator$Panel$Companion$vec$2 = 0;
+                  int $i$a$_let_Annunciator$Panel$Companion$vec$2 = 0;
                   return new Vector3f(-((float)var2[0]), (float)var2[1], -((float)var2[2]));
                }
             }

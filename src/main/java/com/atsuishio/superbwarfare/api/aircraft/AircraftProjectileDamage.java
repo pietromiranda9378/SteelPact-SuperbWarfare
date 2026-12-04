@@ -169,7 +169,7 @@ public final class AircraftProjectileDamage {
       Intrinsics.checkNotNullParameter(projectile, "projectile");
       ProjectileCombatDescriptor var2 = ProjectileProfiles.combatDescriptor((Entity)projectile);
       if (var2 != null) {
-         int $i$a$-let-AircraftProjectileDamage$kindOf$1 = 0;
+         int $i$a$_let_AircraftProjectileDamage$kindOf$1 = 0;
          ResourceLocation var10000 = var2.getMunitionType();
          return AircraftHitRules.kind(var10000 != null ? var10000.getPath() : null, var2.getHullDamageClass().name(), caliber);
       } else {
@@ -216,7 +216,7 @@ public final class AircraftProjectileDamage {
             var22 = context.getIncomingVelocity();
             if (var22 != null) {
                Vec3 var11 = var22;
-               int $i$a$-takeIf-AircraftProjectileDamage$struckSections$incoming$1 = 0;
+               int $i$a$_takeIf_AircraftProjectileDamage$struckSections$incoming$1 = 0;
                var22 = var11.lengthSqr() > 1.0E-12 ? var11 : null;
                if (var22 != null) {
                   break label61;
@@ -235,10 +235,10 @@ public final class AircraftProjectileDamage {
          Vec3 var10002 = context.getHitVec().add(direction.scale(12.0));
          Intrinsics.checkNotNullExpressionValue(var10002, "add(...)");
          List var16 = vehicle.aircraftHitModules(var10001, var10002);
-         int $i$a$-takeIf-AircraftProjectileDamage$struckSections$1 = 0;
+         int $i$a$_takeIf_AircraftProjectileDamage$struckSections$1 = 0;
          List var10 = !var16.isEmpty() ? var16 : null;
          if (var10 != null) {
-            $i$a$-takeIf-AircraftProjectileDamage$struckSections$1 = 0;
+            $i$a$_takeIf_AircraftProjectileDamage$struckSections$1 = 0;
             return var10;
          }
       }
@@ -250,10 +250,10 @@ public final class AircraftProjectileDamage {
          Vec3 var24 = current.add(direction.scale(12.0));
          Intrinsics.checkNotNullExpressionValue(var24, "add(...)");
          List var17 = vehicle.aircraftHitModules(var23, var24);
-         int $i$a$-takeIf-AircraftProjectileDamage$struckSections$3 = 0;
+         int $i$a$_takeIf_AircraftProjectileDamage$struckSections$3 = 0;
          List var15 = !var17.isEmpty() ? var17 : null;
          if (var15 != null) {
-            $i$a$-takeIf-AircraftProjectileDamage$struckSections$3 = 0;
+            $i$a$_takeIf_AircraftProjectileDamage$struckSections$3 = 0;
             return var15;
          }
       }
@@ -282,7 +282,7 @@ public final class AircraftProjectileDamage {
 
                   for (Object element$iv$iv : $this$filter$iv) {
                      String it = (String)element$iv$iv;
-                     int $i$a$-filter-AircraftProjectileDamage$directlyStruck$1 = 0;
+                     int $i$a$_filter_AircraftProjectileDamage$directlyStruck$1 = 0;
                      if (it.length() > 0) {
                         destination$iv$iv.add(element$iv$iv);
                      }
@@ -295,13 +295,13 @@ public final class AircraftProjectileDamage {
                   int $i$f$forEach = 0;
 
                   for (Object element$iv$iv$iv : var19) {
-                     int $i$a$-forEach-CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
+                     int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                      String it = (String)element$iv$iv$iv;
-                     int $i$a$-mapNotNull-AircraftProjectileDamage$directlyStruck$2 = 0;
+                     int $i$a$_mapNotNull_AircraftProjectileDamage$directlyStruck$2 = 0;
                      ResourceLocation var29 = ResourceLocation.tryParse(it);
                      if (var29 != null) {
                         Object it$iv$iv = var29;
-                        int $i$a$-let-CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
+                        int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                         destination$iv$iv.add(it$iv$iv);
                      }
                   }
@@ -434,7 +434,7 @@ public final class AircraftProjectileDamage {
                      if (directOverride != null) {
                         Double start = (double)directOverride.floatValue();
                         double it = start.doubleValue();
-                        int $i$a$-takeIf-AircraftProjectileDamage$applyPhysicalHit$damage$1 = 0;
+                        int $i$a$_takeIf_AircraftProjectileDamage$applyPhysicalHit$damage$1 = 0;
                         yield !Double.isInfinite(it) && !Double.isNaN(it) && it > 0.0 ? start : null;
                      } else {
                         yield null;

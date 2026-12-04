@@ -238,7 +238,7 @@ public class FixedWingFlightStrategy extends VehicleFlightStrategy implements Pi
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       Intrinsics.checkNotNullParameter(input, "input");
       if (vehicle.level().isClientSide) {
-         int $i$a$-check-FixedWingFlightStrategy$tickServer$1 = 0;
+         int $i$a$_check_FixedWingFlightStrategy$tickServer$1 = 0;
          String var71 = "Fixed-wing dynamics are server-authoritative";
          throw new IllegalStateException(var71.toString());
       } else {
@@ -261,7 +261,7 @@ public class FixedWingFlightStrategy extends VehicleFlightStrategy implements Pi
                var10000 = var78.command(vehicle, this, this.model, input);
                if (var10000 != null) {
                   FixedWingExternalCommand var8 = var10000;
-                  int $i$a$-takeIf-FixedWingFlightStrategy$tickServer$external$1 = 0;
+                  int $i$a$_takeIf_FixedWingFlightStrategy$tickServer$external$1 = 0;
                   var10000 = var8.valid() ? var8 : null;
                   break label194;
                }
@@ -304,7 +304,7 @@ public class FixedWingFlightStrategy extends VehicleFlightStrategy implements Pi
          this.model.setAoaLimiterOverride(playerControls && (input.getRawInputBits() & 16384) != 0);
          FixedWingFlightModel var27 = this.model;
          long p0 = input.getServerTick();
-         int $i$a$-takeIf-FixedWingFlightStrategy$tickServer$2 = input.getOnGround();
+         int $i$a$_takeIf_FixedWingFlightStrategy$tickServer$2 = input.getOnGround();
          boolean var31 = external == null && input.getFixedWingAirbrakeRequested();
          FixedWingSurfaceInput var32 = external != null ? external : this.mouseAim;
          FixedWingSurfaceDamage var33 = FixedWingSurfaceDamage.Companion.from(vehicle);
@@ -314,7 +314,7 @@ public class FixedWingFlightStrategy extends VehicleFlightStrategy implements Pi
          boolean var82;
          if (var81 != null) {
             AircraftTerrainContact it = var81;
-            int $i$a$-let-FixedWingFlightStrategy$tickServer$validStep$1 = 0;
+            int $i$a$_let_FixedWingFlightStrategy$tickServer$validStep$1 = 0;
             var82 = it.validWheelContacts() && it.gearDeployed(vehicle.getSynchedGearRot());
          } else {
             var82 = false;
@@ -328,7 +328,7 @@ public class FixedWingFlightStrategy extends VehicleFlightStrategy implements Pi
             vx,
             vy,
             vz,
-            (boolean)$i$a$-takeIf-FixedWingFlightStrategy$tickServer$2,
+            (boolean)$i$a$_takeIf_FixedWingFlightStrategy$tickServer$2,
             controlsEnabled,
             throttleAxis,
             0.0,
@@ -433,7 +433,7 @@ public class FixedWingFlightStrategy extends VehicleFlightStrategy implements Pi
             double var45 = var10002;
             double var43 = var10001;
             Vec3 var42 = var85;
-            $i$a$-takeIf-FixedWingFlightStrategy$tickServer$2 = 0;
+            $i$a$_takeIf_FixedWingFlightStrategy$tickServer$2 = 0;
             boolean var55 = !Double.isInfinite(var76) && !Double.isNaN(var76);
             var85 = var42;
             var10001 = var43;
@@ -470,7 +470,7 @@ public class FixedWingFlightStrategy extends VehicleFlightStrategy implements Pi
       } else {
          FixedWingControlSurfaceSnapshot var1 = this.surfaceSnapshot;
          if (var1 != null) {
-            int $i$a$-let-FixedWingFlightStrategy$controlSurfaceSnapshot$1 = 0;
+            int $i$a$_let_FixedWingFlightStrategy$controlSurfaceSnapshot$1 = 0;
             return var1;
          } else {
             var1 = new FixedWingControlSurfaceSnapshot(
@@ -483,7 +483,7 @@ public class FixedWingFlightStrategy extends VehicleFlightStrategy implements Pi
                this.model.getAfterburnerActive(),
                this.model.getWheelBrakeActive()
             );
-            int $i$a$-also-FixedWingFlightStrategy$controlSurfaceSnapshot$2 = 0;
+            int $i$a$_also_FixedWingFlightStrategy$controlSurfaceSnapshot$2 = 0;
             this.surfaceSnapshot = var1;
             return var1;
          }
@@ -694,7 +694,7 @@ public class FixedWingFlightStrategy extends VehicleFlightStrategy implements Pi
       Player var10000 = var4 instanceof Player ? (Player)var4 : null;
       if ((var4 instanceof Player ? (Player)var4 : null) != null) {
          Player var11 = var10000;
-         int $i$a$-takeIf-FixedWingFlightStrategy$synchronizePilot$pilot$1 = 0;
+         int $i$a$_takeIf_FixedWingFlightStrategy$synchronizePilot$pilot$1 = 0;
          var10000 = var11.getVehicle() == vehicle && var11.isAlive() && !var11.isSpectator() && !vehicle.isWreck() ? var11 : null;
       } else {
          var10000 = null;
@@ -721,7 +721,7 @@ public class FixedWingFlightStrategy extends VehicleFlightStrategy implements Pi
       long tick = vehicle.level().getGameTime();
       if (this.storeLoadCache != null) {
          FixedWingStoreLoad it = this.storeLoadCache;
-         int $i$a$-let-FixedWingFlightStrategy$storeLoad$1 = 0;
+         int $i$a$_let_FixedWingFlightStrategy$storeLoad$1 = 0;
          if (this.storeLoadRevision == revision && tick - this.storeLoadTick < 20L) {
             return it;
          }
@@ -732,7 +732,7 @@ public class FixedWingFlightStrategy extends VehicleFlightStrategy implements Pi
       FixedWingFlightStrategy $this$storeLoad_u24lambda_u248;
       try {
          $this$storeLoad_u24lambda_u248 = var6;
-         int $i$a$-runCatching-FixedWingFlightStrategy$storeLoad$load$1 = 0;
+         int $i$a$_runCatching_FixedWingFlightStrategy$storeLoad$load$1 = 0;
          AircraftLoadoutLoad.Effect effect = FixedWingArcade.storeEffect($this$storeLoad_u24lambda_u248.profile.getMassKg(), AircraftLoadoutLoad.of(vehicle));
          double drag = effect.parasiteDragPerMetre($this$storeLoad_u24lambda_u248.handling.getSimulationLengthScale()) / 1.7057934061994329;
          double var10000 = RangesKt.coerceIn(effect.getThrustScale(), 0.05, 1.0);
@@ -741,7 +741,7 @@ public class FixedWingFlightStrategy extends VehicleFlightStrategy implements Pi
          double it = var12.doubleValue();
          double var15 = var10001;
          double var17 = var10000;
-         int $i$a$-takeIf-FixedWingFlightStrategy$storeLoad$load$1$1 = 0;
+         int $i$a$_takeIf_FixedWingFlightStrategy$storeLoad$load$1$1 = 0;
          boolean var22 = !Double.isInfinite(it) && !Double.isNaN(it) && it >= 0.0;
          double var23 = (var22 ? var12 : null) != null ? var22 ? var12 : null : 0.0;
          $this$storeLoad_u24lambda_u248 = (FixedWingFlightStrategy)Result.constructor-impl(new FixedWingStoreLoad(var17, var15, var23));
@@ -812,7 +812,7 @@ public class FixedWingFlightStrategy extends VehicleFlightStrategy implements Pi
             this.groundPitchSource = terrain;
             var10000 = this;
             if (terrain != null) {
-               int $i$a$-takeIf-FixedWingFlightStrategy$groundPitchLimit$1 = 0;
+               int $i$a$_takeIf_FixedWingFlightStrategy$groundPitchLimit$1 = 0;
                boolean var7 = terrain.valid();
                var10000 = this;
                AircraftTerrainContact var10001 = var7 ? terrain : null;

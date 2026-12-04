@@ -64,7 +64,7 @@ public final class VehicleHullRaster {
 
                   for (Object item$iv$iv : $this$map$iv) {
                      JsonElement maxX = (JsonElement)item$iv$iv;
-                     int $i$a$-map-VehicleHullRaster$create$bones$1 = 0;
+                     int $i$a$_map_VehicleHullRaster$create$bones$1 = 0;
                      destination$iv$iv.add(maxX.getAsJsonObject());
                   }
 
@@ -81,7 +81,7 @@ public final class VehicleHullRaster {
 
                   for (Object element$iv$iv : $this$associateBy$iv) {
                      JsonObject var83 = (JsonObject)element$iv$iv;
-                     int $i$a$-associateBy-VehicleHullRaster$create$byName$1 = 0;
+                     int $i$a$_associateBy_VehicleHullRaster$create$byName$1 = 0;
                      destination$iv$ivx.put(var83.get("name").getAsString(), element$iv$iv);
                   }
 
@@ -105,7 +105,7 @@ public final class VehicleHullRaster {
                         if (var84.hasNext()) {
                            Object element$iv = var84.next();
                            JsonObject it = (JsonObject)element$iv;
-                           int $i$a$-firstOrNull-VehicleHullRaster$create$hull$1$1 = 0;
+                           int $i$a$_firstOrNull_VehicleHullRaster$create$hull$1$1 = 0;
                            if (!StringsKt.equals(it.get("name").getAsString(), name, true)) {
                               continue;
                            }
@@ -132,7 +132,7 @@ public final class VehicleHullRaster {
                      label338: {
                         for (Object element$iv : $this$firstOrNull$iv) {
                            JsonObject it = (JsonObject)element$iv;
-                           int $i$a$-firstOrNull-VehicleHullRaster$create$hull$2 = 0;
+                           int $i$a$_firstOrNull_VehicleHullRaster$create$hull$2 = 0;
                            if (!it.has("parent")) {
                               var10000 = (JsonArray)element$iv;
                               break label338;
@@ -162,7 +162,7 @@ public final class VehicleHullRaster {
 
                   for (Object element$iv$iv : $this$filter$iv) {
                      JsonObject it = (JsonObject)element$iv$iv;
-                     int $i$a$-filter-VehicleHullRaster$create$1 = 0;
+                     int $i$a$_filter_VehicleHullRaster$create$1 = 0;
                      Intrinsics.checkNotNull(it);
                      if (create$belongs$default(hullName, excluded, byName, it, null, 16, null)) {
                         destination$iv$ivxx.add(element$iv$iv);
@@ -176,7 +176,7 @@ public final class VehicleHullRaster {
                      if (mesh != null) {
                         JsonArray raw = mesh.getAsJsonArray("positions");
                         if (raw.size() > 1000000) {
-                           int $i$a$-require-VehicleHullRaster$create$2 = 0;
+                           int $i$a$_require_VehicleHullRaster$create$2 = 0;
                            String var109 = "Hull vertex limit exceeded";
                            throw new IllegalArgumentException(var109.toString());
                         }
@@ -189,7 +189,7 @@ public final class VehicleHullRaster {
 
                         for (Object item$iv$iv : $this$map$ivx) {
                            JsonElement cx = (JsonElement)item$iv$iv;
-                           int $i$a$-map-VehicleHullRaster$create$positions$1 = 0;
+                           int $i$a$_map_VehicleHullRaster$create$positions$1 = 0;
                            destination$iv$ivxxx.add(matrix.transformPosition(create$vector$default(cx.getAsJsonArray(), null, 2, null)));
                         }
 
@@ -209,7 +209,7 @@ public final class VehicleHullRaster {
 
                            for (Object item$iv$iv : $this$map$ivxx) {
                               JsonElement var27 = (JsonElement)item$iv$iv;
-                              int $i$a$-map-VehicleHullRaster$create$points$1 = 0;
+                              int $i$a$_map_VehicleHullRaster$create$points$1 = 0;
                               destination$iv$ivxxxx.add((Vector3d)positions.get(var27.getAsJsonArray().get(0).getAsInt()));
                            }
 
@@ -252,7 +252,7 @@ public final class VehicleHullRaster {
 
                         while (destination$iv$ivxxxx.hasNext()) {
                            int item$iv$iv = ((IntIterator)destination$iv$ivxxxx).nextInt();
-                           int $i$a$-map-VehicleHullRaster$create$corners$1 = 0;
+                           int $i$a$_map_VehicleHullRaster$create$corners$1 = 0;
                            destination$iv$ivxxx.add(
                               cubeMatrix.transformPosition(
                                  new Vector3d(
@@ -288,7 +288,7 @@ public final class VehicleHullRaster {
 
                            for (int var178 = face.length; projected < var178; projected++) {
                               int item$iv$iv = var170[projected];
-                              int $i$a$-map-VehicleHullRaster$create$3 = 0;
+                              int $i$a$_map_VehicleHullRaster$create$3 = 0;
                               destination$iv$ivxxxxx.add((Vector3d)corners.get(item$iv$iv));
                            }
 
@@ -314,7 +314,7 @@ public final class VehicleHullRaster {
                         label408: {
                            for (Object element$ivx : $this$filter$iv) {
                               Vector3d it = (Vector3d)element$ivx;
-                              int $i$a$-any-VehicleHullRaster$create$5 = 0;
+                              int $i$a$_any_VehicleHullRaster$create$5 = 0;
                               if (!it.isFinite()) {
                                  var200 = true;
                                  break label408;
@@ -332,12 +332,12 @@ public final class VehicleHullRaster {
                         }
 
                         Vector3d it = (Vector3d)var95.next();
-                        int $i$a$-minOf-VehicleHullRaster$create$minX$1 = 0;
+                        int $i$a$_minOf_VehicleHullRaster$create$minX$1 = 0;
                         double var116 = it.x;
 
                         while (var95.hasNext()) {
                            Vector3d itx = (Vector3d)var95.next();
-                           int $i$a$-minOf-VehicleHullRaster$create$minX$1x = 0;
+                           int $i$a$_minOf_VehicleHullRaster$create$minX$1x = 0;
                            double var136 = itx.x;
                            var116 = Math.min(var116, var136);
                         }
@@ -348,12 +348,12 @@ public final class VehicleHullRaster {
                         }
 
                         Vector3d itx = (Vector3d)var112.next();
-                        int $i$a$-maxOf-VehicleHullRaster$create$maxX$1 = 0;
+                        int $i$a$_maxOf_VehicleHullRaster$create$maxX$1 = 0;
                         double span = itx.x;
 
                         while (var112.hasNext()) {
                            Vector3d itxx = (Vector3d)var112.next();
-                           int $i$a$-maxOf-VehicleHullRaster$create$maxX$1x = 0;
+                           int $i$a$_maxOf_VehicleHullRaster$create$maxX$1x = 0;
                            double var148 = itxx.x;
                            span = Math.max(span, var148);
                         }
@@ -364,12 +364,12 @@ public final class VehicleHullRaster {
                         }
 
                         Vector3d itxx = (Vector3d)var122.next();
-                        int $i$a$-minOf-VehicleHullRaster$create$minZ$1 = 0;
+                        int $i$a$_minOf_VehicleHullRaster$create$minZ$1 = 0;
                         double var138 = itxx.z;
 
                         while (var122.hasNext()) {
                            Vector3d itxxx = (Vector3d)var122.next();
-                           int $i$a$-minOf-VehicleHullRaster$create$minZ$1x = 0;
+                           int $i$a$_minOf_VehicleHullRaster$create$minZ$1x = 0;
                            double var163 = itxxx.z;
                            var138 = Math.min(var138, var163);
                         }
@@ -380,12 +380,12 @@ public final class VehicleHullRaster {
                         }
 
                         Vector3d itxxx = (Vector3d)var134.next();
-                        int $i$a$-maxOf-VehicleHullRaster$create$maxZ$1 = 0;
+                        int $i$a$_maxOf_VehicleHullRaster$create$maxZ$1 = 0;
                         double var150 = itxxx.z;
 
                         while (var134.hasNext()) {
                            Vector3d itxxxx = (Vector3d)var134.next();
-                           int $i$a$-maxOf-VehicleHullRaster$create$maxZ$1x = 0;
+                           int $i$a$_maxOf_VehicleHullRaster$create$maxZ$1x = 0;
                            double var171 = itxxxx.z;
                            var150 = Math.max(var150, var171);
                         }
@@ -414,7 +414,7 @@ public final class VehicleHullRaster {
 
                            for (Object item$iv$iv : $this$map$ivx) {
                               Vector3d left = (Vector3d)item$iv$iv;
-                              int $i$a$-map-VehicleHullRaster$create$projected$1 = 0;
+                              int $i$a$_map_VehicleHullRaster$create$projected$1 = 0;
                               destination$iv$ivxxx.add(create$project(cx, scale, size, cz, left));
                            }
 
@@ -537,11 +537,11 @@ public final class VehicleHullRaster {
             String var10 = var10000.getAsString();
             if (var10 != null) {
                String it = var10;
-               int $i$a$-let-VehicleHullRaster$create$belongs$1 = 0;
+               int $i$a$_let_VehicleHullRaster$create$belongs$1 = 0;
                JsonObject var11 = (JsonObject)byName.get(it);
                if (var11 != null) {
                   JsonObject itx = var11;
-                  int $i$a$-let-VehicleHullRaster$create$belongs$2 = 0;
+                  int $i$a$_let_VehicleHullRaster$create$belongs$2 = 0;
                   return create$belongs(hullName, excluded, byName, itx, visited);
                }
             }
@@ -586,12 +586,12 @@ public final class VehicleHullRaster {
       String name = bone.get("name").getAsString();
       Matrix4d parent = (Matrix4d)transforms.get(name);
       if (parent != null) {
-         int $i$a$-let-VehicleHullRaster$create$transform$1 = 0;
+         int $i$a$_let_VehicleHullRaster$create$transform$1 = 0;
          return new Matrix4d((Matrix4dc)parent);
       } else {
          Intrinsics.checkNotNull(name);
          if (!visited.add(name)) {
-            int $i$a$-require-VehicleHullRaster$create$transform$2 = 0;
+            int $i$a$_require_VehicleHullRaster$create$transform$2 = 0;
             String var13 = "Cyclic hull bone hierarchy";
             throw new IllegalArgumentException(var13.toString());
          } else {
@@ -602,7 +602,7 @@ public final class VehicleHullRaster {
                   String var14 = var10000.getAsString();
                   if (var14 != null) {
                      String it = var14;
-                     int $i$a$-let-VehicleHullRaster$create$transform$parent$1 = 0;
+                     int $i$a$_let_VehicleHullRaster$create$transform$parent$1 = 0;
                      var15 = (JsonObject)byName.get(it);
                      break label22;
                   }

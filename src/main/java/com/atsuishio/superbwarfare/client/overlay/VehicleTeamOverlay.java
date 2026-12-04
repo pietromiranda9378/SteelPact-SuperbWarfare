@@ -92,7 +92,7 @@ public final class VehicleTeamOverlay extends CommonOverlay {
          LocalPlayer var10000 = MinecraftUtil.getLocalPlayer();
          if (var10000 == null) {
             VehicleTeamOverlay $this$onVehicleTeamOverlayClientTick_u24lambda_u240 = this;
-            int $i$a$-run-VehicleTeamOverlay$onVehicleTeamOverlayClientTick$player$1 = 0;
+            int $i$a$_run_VehicleTeamOverlay$onVehicleTeamOverlayClientTick$player$1 = 0;
             $this$onVehicleTeamOverlayClientTick_u24lambda_u240.clearTarget();
          } else {
             LocalPlayer player = var10000;
@@ -117,7 +117,7 @@ public final class VehicleTeamOverlay extends CommonOverlay {
             VehicleEntity var24 = decoy instanceof VehicleEntity ? (VehicleEntity)decoy : null;
             if ((decoy instanceof VehicleEntity ? (VehicleEntity)decoy : null) != null) {
                VehicleEntity vehicle = var24;
-               int $i$a$-let-VehicleTeamOverlay$onVehicleTeamOverlayClientTick$1 = 0;
+               int $i$a$_let_VehicleTeamOverlay$onVehicleTeamOverlayClientTick$1 = 0;
                if (vehicle.hasWeapon(vehicle.getSeatIndex((Entity)player))) {
                   viewVec = vehicle.getShootDirectionForHud((Entity)player, 1.0F);
                   viewPos = vehicle.getShootPosForHud((Entity)player, 1.0F);

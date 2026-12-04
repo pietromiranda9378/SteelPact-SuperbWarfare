@@ -81,7 +81,7 @@ public final class PrimaryFlightDisplayPainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$attitude_u24lambda_u240 = s$iv;
-      int $i$a$-shapes-PrimaryFlightDisplayPainter$attitude$1 = 0;
+      int $i$a$_shapes_PrimaryFlightDisplayPainter$attitude$1 = 0;
       s$iv.rect(-600.0F, -1400.0F, 600.0F, 0.0F, p.getSky());
       s$iv.rect(-600.0F, -1400.0F, 600.0F, -160.0F, p.getSkyDeep());
       s$iv.rect(-600.0F, 0.0F, 600.0F, 1400.0F, p.getGround());
@@ -123,10 +123,10 @@ public final class PrimaryFlightDisplayPainter {
       pose.popPose();
       float radius = 142.0F;
       DisplayDraw this_$ivx = DisplayDraw.INSTANCE;
-      $i$a$-shapes-PrimaryFlightDisplayPainter$attitude$1 = 0;
+      $i$a$_shapes_PrimaryFlightDisplayPainter$attitude$1 = 0;
       DisplayDraw.Shapes s$ivx = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$attitude_u24lambda_u241 = s$ivx;
-      int $i$a$-shapes-PrimaryFlightDisplayPainter$attitude$2 = 0;
+      int $i$a$_shapes_PrimaryFlightDisplayPainter$attitude$2 = 0;
       int[] var47 = new int[]{-60, -45, -30, -20, -10, 10, 20, 30, 45, 60};
       int[] var51 = var47;
       int var48 = 0;
@@ -143,9 +143,9 @@ public final class PrimaryFlightDisplayPainter {
       pose.translate(256.0F, 230.0F, 0.0F);
       pose.mulPose(Axis.ZP.rotationDegrees(-((float)s.getRollRight())));
       DisplayDraw this_$ivxx = DisplayDraw.INSTANCE;
-      $i$a$-shapes-PrimaryFlightDisplayPainter$attitude$1 = 0;
+      $i$a$_shapes_PrimaryFlightDisplayPainter$attitude$1 = 0;
       s$ivx = new DisplayDraw.Shapes(g);
-      $i$a$-shapes-PrimaryFlightDisplayPainter$attitude$2 = 0;
+      $i$a$_shapes_PrimaryFlightDisplayPainter$attitude$2 = 0;
       s$ivx.tri(-9.0F, -radius + 15.0F, 9.0F, -radius + 15.0F, 0.0F, -radius + 1.0F, p.getWhite());
       s$ivx.draw();
       pose.popPose();
@@ -155,7 +155,7 @@ public final class PrimaryFlightDisplayPainter {
          DisplayDraw this_$ivxxx = DisplayDraw.INSTANCE;
          int $i$f$shapesx = 0;
          DisplayDraw.Shapes s$ivxx = new DisplayDraw.Shapes(g);
-         int $i$a$-shapes-PrimaryFlightDisplayPainter$attitude$4 = 0;
+         int $i$a$_shapes_PrimaryFlightDisplayPainter$attitude$4 = 0;
          s$ivxx.disc(fx, fy, 11.0F, 8.2F, p.getGreen(), 24);
          s$ivxx.line(fx - 26.0F, fy, fx - 11.0F, fy, 2.8F, p.getGreen());
          s$ivxx.line(fx + 11.0F, fy, fx + 26.0F, fy, 2.8F, p.getGreen());
@@ -165,9 +165,9 @@ public final class PrimaryFlightDisplayPainter {
 
       RenderSystem.disableScissor();
       DisplayDraw this_$ivxxx = DisplayDraw.INSTANCE;
-      $i$a$-shapes-PrimaryFlightDisplayPainter$attitude$1 = 0;
+      $i$a$_shapes_PrimaryFlightDisplayPainter$attitude$1 = 0;
       s$ivx = new DisplayDraw.Shapes(g);
-      $i$a$-shapes-PrimaryFlightDisplayPainter$attitude$2 = 0;
+      $i$a$_shapes_PrimaryFlightDisplayPainter$attitude$2 = 0;
       attitude$lambda$4$bar(s$ivx, p, 148.0F, 218.0F, true);
       attitude$lambda$4$bar(s$ivx, p, 294.0F, 364.0F, false);
       s$ivx.rect(250.0F, 224.0F, 262.0F, 236.0F, p.getBlack());
@@ -177,7 +177,7 @@ public final class PrimaryFlightDisplayPainter {
       Double var10000 = s.getAngleOfAttack();
       if (var10000 != null) {
          double aoa = var10000.doubleValue();
-         $i$a$-shapes-PrimaryFlightDisplayPainter$attitude$2 = 0;
+         $i$a$_shapes_PrimaryFlightDisplayPainter$attitude$2 = 0;
          String aoaLabel = theme.getCyrillic() ? "УА" : "α";
          int aoaColor = Math.abs(aoa) > 20.0 ? p.getRed() : (Math.abs(aoa) > 14.0 ? p.getAmber() : p.getGreen());
          DisplayDraw var61 = DisplayDraw.INSTANCE;
@@ -192,7 +192,7 @@ public final class PrimaryFlightDisplayPainter {
       var10000 = s.getRadarAltitude();
       if (var10000 != null) {
          double raltBlocks = var10000.doubleValue();
-         $i$a$-shapes-PrimaryFlightDisplayPainter$attitude$2 = 0;
+         $i$a$_shapes_PrimaryFlightDisplayPainter$attitude$2 = 0;
          double shown = theme.formatRadarAlt(raltBlocks);
          double limit = theme.getMetric() ? 1500.0 : 5000.0;
          if (shown < limit) {
@@ -217,7 +217,7 @@ public final class PrimaryFlightDisplayPainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$speedTape_u24lambda_u247 = s$iv;
-      int $i$a$-shapes-PrimaryFlightDisplayPainter$speedTape$1 = 0;
+      int $i$a$_shapes_PrimaryFlightDisplayPainter$speedTape$1 = 0;
 
       for (int mark = Math.max(0, first); mark <= v + span; mark += step) {
          float y = (float)(230 - (mark - v) * pxPerUnit);
@@ -254,7 +254,7 @@ public final class PrimaryFlightDisplayPainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$altitudeTape_u24lambda_u248 = s$iv;
-      int $i$a$-shapes-PrimaryFlightDisplayPainter$altitudeTape$1 = 0;
+      int $i$a$_shapes_PrimaryFlightDisplayPainter$altitudeTape$1 = 0;
 
       for (int m = mark; m <= a + span; m += step) {
          float y = (float)(230 - (m - a) * pxPerUnit);
@@ -287,7 +287,7 @@ public final class PrimaryFlightDisplayPainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$verticalSpeed_u24lambda_u249 = s$iv;
-      int $i$a$-shapes-PrimaryFlightDisplayPainter$verticalSpeed$1 = 0;
+      int $i$a$_shapes_PrimaryFlightDisplayPainter$verticalSpeed$1 = 0;
       s$iv.rect(478.0F, top, 506.0F, bottom, p.getTapeDark());
       double[] var13 = new double[]{-40.0, -20.0, -10.0, -5.0, 0.0, 5.0, 10.0, 20.0, 40.0};
       double[] var14 = var13;
@@ -317,7 +317,7 @@ public final class PrimaryFlightDisplayPainter {
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
       DisplayDraw.Shapes $this$headingTape_u24lambda_u2410 = s$iv;
-      int $i$a$-shapes-PrimaryFlightDisplayPainter$headingTape$1 = 0;
+      int $i$a$_shapes_PrimaryFlightDisplayPainter$headingTape$1 = 0;
 
       for (int mark = start; mark <= h + 40; mark += 5) {
          float x = (float)(256 + (mark - h) * 4.0);
@@ -348,14 +348,14 @@ public final class PrimaryFlightDisplayPainter {
       DisplayDraw this_$ivx = DisplayDraw.INSTANCE;
       int $i$f$shapesx = 0;
       $this$headingTape_u24lambda_u2410 = new DisplayDraw.Shapes(g);
-      int $i$a$-shapes-PrimaryFlightDisplayPainter$headingTape$2 = 0;
+      int $i$a$_shapes_PrimaryFlightDisplayPainter$headingTape$2 = 0;
       $this$headingTape_u24lambda_u2410.tri(248.0F, 436.0F, 264.0F, 436.0F, 256.0F, 450.0F, p.getWhite());
       $this$headingTape_u24lambda_u2410.rect(226.0F, 418.0F, 286.0F, 438.0F, p.getBlack());
       $this$headingTape_u24lambda_u2410.outline(226.0F, 418.0F, 286.0F, 438.0F, 2.0F, p.getWhite());
       $this$headingTape_u24lambda_u2410.outline(128.0F, 448.0F, 384.0F, 504.0F, 2.0F, p.getFrame());
       $this$headingTape_u24lambda_u2410.draw();
       int it = MathKt.roundToInt(h) % 360;
-      $i$a$-shapes-PrimaryFlightDisplayPainter$headingTape$1 = 0;
+      $i$a$_shapes_PrimaryFlightDisplayPainter$headingTape$1 = 0;
       $i$f$shapes = it == 0 ? 360 : it;
       DisplayDraw.INSTANCE.text(g, StringsKt.padStart(String.valueOf($i$f$shapes), 3, '0'), 256.0F, 428.0F, 1.7F, p.getWhite(), DisplayDraw.Align.CENTER);
    }
@@ -381,7 +381,7 @@ public final class PrimaryFlightDisplayPainter {
       Double var29 = s.getThrottle();
       if (var29 != null) {
          double it = var29.doubleValue();
-         int $i$a$-let-PrimaryFlightDisplayPainter$headerAndStatus$1 = 0;
+         int $i$a$_let_PrimaryFlightDisplayPainter$headerAndStatus$1 = 0;
          String thrTag = s.getAfterburner() && theme.getCyrillic()
             ? "ФОРСАЖ"
             : (s.getAfterburner() ? "AB" : (theme.getCyrillic() ? "ТЯГА" : (theme.getFrench() ? "GAZ" : "THR")));
@@ -392,7 +392,7 @@ public final class PrimaryFlightDisplayPainter {
       Double var30 = s.getLiftG();
       if (var30 != null) {
          double it = var30.doubleValue();
-         int $i$a$-let-PrimaryFlightDisplayPainter$headerAndStatus$2 = 0;
+         int $i$a$_let_PrimaryFlightDisplayPainter$headerAndStatus$2 = 0;
          String gTag = theme.getCyrillic() ? "ny" : "G";
          DisplayDraw var31 = DisplayDraw.INSTANCE;
          Locale var26 = Locale.ROOT;
@@ -419,7 +419,7 @@ public final class PrimaryFlightDisplayPainter {
 
       Pair cue = var32;
       if (cue != null) {
-         int $i$a$-let-PrimaryFlightDisplayPainter$headerAndStatus$3 = 0;
+         int $i$a$_let_PrimaryFlightDisplayPainter$headerAndStatus$3 = 0;
          String label = (String)cue.component1();
          int color = ((Number)cue.component2()).intValue();
          DisplayDraw.INSTANCE.text(g, label, 256.0F, 22.0F, 1.5F, color, DisplayDraw.Align.CENTER);
@@ -428,7 +428,7 @@ public final class PrimaryFlightDisplayPainter {
       Double var33 = s.getFuel();
       if (var33 != null) {
          double fuel = var33.doubleValue();
-         int $i$a$-let-PrimaryFlightDisplayPainter$headerAndStatus$4 = 0;
+         int $i$a$_let_PrimaryFlightDisplayPainter$headerAndStatus$4 = 0;
          String fTag = theme.getCyrillic() ? "ТОПЛ" : "FUEL";
          int pct = RangesKt.coerceIn(MathKt.roundToInt(fuel * 100.0), 0, 100);
          DisplayDraw.INSTANCE.text(g, fTag + " " + pct + "%", 22.0F, 470.0F, 1.3F, pct < 20 ? p.getAmber() : p.getGreen(), DisplayDraw.Align.LEFT);
@@ -445,7 +445,7 @@ public final class PrimaryFlightDisplayPainter {
       DisplayDraw this_$iv = DisplayDraw.INSTANCE;
       int $i$f$shapes = 0;
       DisplayDraw.Shapes s$iv = new DisplayDraw.Shapes(g);
-      int $i$a$-shapes-PrimaryFlightDisplayPainter$readout$1 = 0;
+      int $i$a$_shapes_PrimaryFlightDisplayPainter$readout$1 = 0;
       s$iv.rect(x0, y0, x1, y1, p.getBlack());
       s$iv.outline(x0, y0, x1, y1, 2.0F, p.getWhite());
       if (pointRight) {

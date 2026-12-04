@@ -1186,12 +1186,12 @@ public final class FlightDisplayState {
                         } else {
                            Double var16 = vehicle.getAbsoluteSpeed();
                            double it = var16.doubleValue();
-                           int $i$a$-takeIf-FlightDisplayState$Companion$sample$speed$1 = 0;
+                           int $i$a$_takeIf_FlightDisplayState$Companion$sample$speed$1 = 0;
                            Double var133 = !Double.isInfinite(it) && !Double.isNaN(it) ? var16 : null;
                            double var134 = var133 != null ? var133 : 0.0;
                            Double var18 = vehicle.getDeltaMovement().length();
                            double itx = var18.doubleValue();
-                           int $i$a$-takeIf-FlightDisplayState$Companion$sample$speed$2 = 0;
+                           int $i$a$_takeIf_FlightDisplayState$Companion$sample$speed$2 = 0;
                            Double var136 = !Double.isInfinite(itx) && !Double.isNaN(itx) ? var18 : null;
                            double var137 = var136 != null ? var136 : 0.0;
                            var290 = Math.max(var134, var137) * 72.0;
@@ -1201,7 +1201,7 @@ public final class FlightDisplayState {
                         double y = stampedFlight ? vehicle.getResolvedChassisWorldY(partialTick) : Mth.lerp(partialTick, vehicle.yo, vehicle.getY());
                         Double var20 = vehicle.getDeltaMovement().y * 20.0;
                         double it = var20.doubleValue();
-                        int $i$a$-takeIf-FlightDisplayState$Companion$sample$rawVs$1 = 0;
+                        int $i$a$_takeIf_FlightDisplayState$Companion$sample$rawVs$1 = 0;
                         Double var140 = !Double.isInfinite(it) && !Double.isNaN(it) ? var20 : null;
                         double rawVs = var140 != null ? var140 : 0.0;
                         long nowNanos = System.nanoTime();
@@ -1226,7 +1226,7 @@ public final class FlightDisplayState {
                         VehicleFlightInstrumentSnapshot var291;
                         if (!fixedWing) {
                            VehicleFlightInstrumentSnapshot var146 = vehicle.getVehicleFlightPresentationSnapshot(partialTick);
-                           int $i$a$-takeIf-FlightDisplayState$Companion$sample$rotor$1 = 0;
+                           int $i$a$_takeIf_FlightDisplayState$Companion$sample$rotor$1 = 0;
                            var291 = var146.getSequence() != 0 ? var146 : null;
                         } else {
                            var291 = null;
@@ -1242,7 +1242,7 @@ public final class FlightDisplayState {
                                  double var149 = rotor.getThrottle();
                                  Double pathUp = var149;
                                  double itx = pathUp.doubleValue();
-                                 int $i$a$-takeIf-FlightDisplayState$Companion$sample$throttle$1 = 0;
+                                 int $i$a$_takeIf_FlightDisplayState$Companion$sample$throttle$1 = 0;
                                  Double aoa = !Double.isInfinite(itx) && !Double.isNaN(itx) ? pathUp : null;
                                  if (aoa != null) {
                                     var293 = aoa;
@@ -1260,7 +1260,7 @@ public final class FlightDisplayState {
                         Double var294;
                         if (engineRunning != null) {
                            double itx = engineRunning.doubleValue();
-                           int $i$a$-takeIf-FlightDisplayState$Companion$sample$throttle$2 = 0;
+                           int $i$a$_takeIf_FlightDisplayState$Companion$sample$throttle$2 = 0;
                            var294 = !Double.isInfinite(itx) && !Double.isNaN(itx) ? engineRunning : null;
                         } else {
                            var294 = null;
@@ -1345,7 +1345,7 @@ public final class FlightDisplayState {
                               double var161 = rotor.getRotorLift();
                               Double ground = var161;
                               double itx = ground.doubleValue();
-                              int $i$a$-takeIf-FlightDisplayState$Companion$sample$rotorRpm$1 = 0;
+                              int $i$a$_takeIf_FlightDisplayState$Companion$sample$rotorRpm$1 = 0;
                               Double level = !Double.isInfinite(itx) && !Double.isNaN(itx) ? ground : null;
                               if (level != null) {
                                  var298 = RangesKt.coerceIn(level, 0.0, 1.25);
@@ -1385,10 +1385,10 @@ public final class FlightDisplayState {
                            ground = level.getHeight(Types.MOTION_BLOCKING, Mth.floor(vehicle.getX()), Mth.floor(vehicle.getZ()));
                            IEnergyStorage energy = vehicle.hasEnergyStorage() ? vehicle.getEnergyStorage() : null;
                            if (energy != null) {
-                              int $i$a$-takeIf-FlightDisplayState$Companion$sample$fuel$1 = 0;
+                              int $i$a$_takeIf_FlightDisplayState$Companion$sample$fuel$1 = 0;
                               IEnergyStorage var168 = energy.getMaxEnergyStored() > 0 ? energy : null;
                               if (var168 != null) {
-                                 $i$a$-takeIf-FlightDisplayState$Companion$sample$fuel$1 = 0;
+                                 $i$a$_takeIf_FlightDisplayState$Companion$sample$fuel$1 = 0;
                                  var300 = !vehicle.isOperationalPowerLimited() && var168.getEnergyStored() <= 0
                                     ? 1.0
                                     : (double)var168.getEnergyStored() / var168.getMaxEnergyStored();
@@ -1406,7 +1406,7 @@ public final class FlightDisplayState {
                               JsonElement gear = vehicle.computed().getEngineInfo().get("HasGear");
                               boolean var301;
                               if (gear != null) {
-                                 int $i$a$-let-FlightDisplayState$Companion$sample$hasGear$1 = 0;
+                                 int $i$a$_let_FlightDisplayState$Companion$sample$hasGear$1 = 0;
                                  var301 = gear.isJsonPrimitive() && gear.getAsJsonPrimitive().isBoolean() && gear.getAsBoolean();
                               } else {
                                  var301 = false;
@@ -1427,7 +1427,7 @@ public final class FlightDisplayState {
                            Double var173 = (double)vehicle.getSynchedGearRot();
                            double var177 = var173.doubleValue();
                            double var59 = 1.0;
-                           int $i$a$-takeIf-FlightDisplayState$Companion$sample$gear$1 = 0;
+                           int $i$a$_takeIf_FlightDisplayState$Companion$sample$gear$1 = 0;
                            boolean var61 = !Double.isInfinite(var177) && !Double.isNaN(var177);
                            Double hoverMode = var61 ? var173 : null;
                            double var312;
@@ -1456,11 +1456,11 @@ public final class FlightDisplayState {
                            Vec3 dm = vehicle.getDeltaMovement();
                            Double itx = (dm.x * fx + dm.z * fz) * 20.0;
                            double itxx = itx.doubleValue();
-                           int $i$a$-takeIf-FlightDisplayState$Companion$sample$1 = 0;
+                           int $i$a$_takeIf_FlightDisplayState$Companion$sample$1 = 0;
                            velForwardMps = !Double.isInfinite(itxx) && !Double.isNaN(itxx) ? itx : null;
                            itx = (dm.x * rx + dm.z * rz) * 20.0;
                            itxx = itx.doubleValue();
-                           $i$a$-takeIf-FlightDisplayState$Companion$sample$1 = 0;
+                           $i$a$_takeIf_FlightDisplayState$Companion$sample$1 = 0;
                            velRightMps = !Double.isInfinite(itxx) && !Double.isNaN(itxx) ? itx : null;
                         } else {
                            velForwardMps = null;
@@ -1471,7 +1471,7 @@ public final class FlightDisplayState {
                         LocalPlayer var182 = Minecraft.getInstance().player;
                         LocalPlayer var304;
                         if (var182 != null) {
-                           int $i$a$-takeIf-FlightDisplayState$Companion$sample$rider$1 = 0;
+                           int $i$a$_takeIf_FlightDisplayState$Companion$sample$rider$1 = 0;
                            var304 = var182.getVehicle() == vehicle ? var182 : null;
                         } else {
                            var304 = null;
@@ -1480,11 +1480,11 @@ public final class FlightDisplayState {
                         LocalPlayer rider = var304;
                         Integer var305;
                         if (rider != null) {
-                           int $i$a$-let-FlightDisplayState$Companion$sample$ammo$1 = 0;
+                           int $i$a$_let_FlightDisplayState$Companion$sample$ammo$1 = 0;
                            int sweepProfile = HighRateAmmoHud.INSTANCE.selected(vehicle, (Player)rider);
                            Integer var185 = sweepProfile;
                            int itx = var185.intValue();
-                           $i$a$-let-FlightDisplayState$Companion$sample$ammo$1 = 0;
+                           $i$a$_let_FlightDisplayState$Companion$sample$ammo$1 = 0;
                            var305 = itx >= 0 ? var185 : null;
                         } else {
                            var305 = null;
@@ -1494,10 +1494,10 @@ public final class FlightDisplayState {
                         FixedWingSweepProfile sweepProfile = vehicle.fixedWingSweepProfile();
                         Double var307;
                         if (sweepProfile != null) {
-                           int $i$a$-let-FlightDisplayState$Companion$sample$sweepFraction$1 = 0;
+                           int $i$a$_let_FlightDisplayState$Companion$sample$sweepFraction$1 = 0;
                            Double var210 = (double)vehicle.wingSweep(partialTick);
                            double v = var210.doubleValue();
-                           int $i$a$-takeIf-FlightDisplayState$Companion$sample$sweepFraction$1$1 = 0;
+                           int $i$a$_takeIf_FlightDisplayState$Companion$sample$sweepFraction$1$1 = 0;
                            Double var306 = !Double.isInfinite(v) && !Double.isNaN(v) ? var210 : null;
                            var307 = var306 != null ? RangesKt.coerceIn(var306, 0.0, 1.0) : 0.0;
                         } else {
@@ -1509,7 +1509,7 @@ public final class FlightDisplayState {
                         if (sweepProfile != null && sweepFraction != null) {
                            Double var191 = sweepProfile.angleDegrees(sweepFraction);
                            double itx = var191.doubleValue();
-                           int $i$a$-takeIf-FlightDisplayState$Companion$sample$sweepDegrees$1 = 0;
+                           int $i$a$_takeIf_FlightDisplayState$Companion$sample$sweepDegrees$1 = 0;
                            var308 = !Double.isInfinite(itx) && !Double.isNaN(itx) ? var191 : null;
                         } else {
                            var308 = null;
@@ -1524,14 +1524,14 @@ public final class FlightDisplayState {
                         double var65 = var10002;
                         double var63 = var313;
                         double var234 = var309;
-                        int $i$a$-takeIf-FlightDisplayState$Companion$sample$3 = 0;
+                        int $i$a$_takeIf_FlightDisplayState$Companion$sample$3 = 0;
                         boolean var67 = !Double.isInfinite(var211) && !Double.isNaN(var211);
                         Double var192 = var67 ? var201 : null;
                         double var10003 = var192 != null ? var192 : 0.0;
                         var201 = FlightDisplayState.smoothedVs;
                         var211 = var201.doubleValue();
                         double var250 = var10003;
-                        $i$a$-takeIf-FlightDisplayState$Companion$sample$3 = 0;
+                        $i$a$_takeIf_FlightDisplayState$Companion$sample$3 = 0;
                         boolean var71 = !Double.isInfinite(var211) && !Double.isNaN(var211);
                         double var310 = var234;
                         double var314 = var63;
@@ -1544,7 +1544,7 @@ public final class FlightDisplayState {
                         if (mach != null) {
                            double var203 = mach.doubleValue();
                            double var260 = var10005;
-                           int $i$a$-takeIf-FlightDisplayState$Companion$sample$5 = 0;
+                           int $i$a$_takeIf_FlightDisplayState$Companion$sample$5 = 0;
                            boolean var73 = !Double.isInfinite(var203) && !Double.isNaN(var203);
                            var310 = var234;
                            var314 = var63;
@@ -1570,7 +1570,7 @@ public final class FlightDisplayState {
                            var65 = var10002;
                            var63 = var314;
                            var234 = var310;
-                           int $i$a$-takeIf-FlightDisplayState$Companion$sample$6 = 0;
+                           int $i$a$_takeIf_FlightDisplayState$Companion$sample$6 = 0;
                            boolean var76 = !Double.isInfinite(var204) && !Double.isNaN(var204);
                            var310 = var234;
                            var314 = var63;
@@ -1599,7 +1599,7 @@ public final class FlightDisplayState {
                            var65 = var10002;
                            var63 = var314;
                            var234 = var310;
-                           int $i$a$-takeIf-FlightDisplayState$Companion$sample$7 = 0;
+                           int $i$a$_takeIf_FlightDisplayState$Companion$sample$7 = 0;
                            boolean var77 = !Double.isInfinite(var205) && !Double.isNaN(var205);
                            var310 = var234;
                            var314 = var63;
@@ -1630,7 +1630,7 @@ public final class FlightDisplayState {
                            var65 = var10002;
                            var63 = var314;
                            var234 = var310;
-                           int $i$a$-takeIf-FlightDisplayState$Companion$sample$8 = 0;
+                           int $i$a$_takeIf_FlightDisplayState$Companion$sample$8 = 0;
                            boolean var78 = !Double.isInfinite(var206) && !Double.isNaN(var206);
                            var310 = var234;
                            var314 = var63;
@@ -1668,7 +1668,7 @@ public final class FlightDisplayState {
                               var65 = var10002;
                               var63 = var314;
                               var234 = var310;
-                              $i$a$-takeIf-FlightDisplayState$Companion$sample$3 = 0;
+                              $i$a$_takeIf_FlightDisplayState$Companion$sample$3 = 0;
                               boolean var81 = !Double.isInfinite(var211) && !Double.isNaN(var211);
                               var310 = var234;
                               var314 = var63;
@@ -1711,14 +1711,14 @@ public final class FlightDisplayState {
                         var65 = var10002;
                         var63 = var314;
                         var234 = var310;
-                        $i$a$-takeIf-FlightDisplayState$Companion$sample$3 = 0;
+                        $i$a$_takeIf_FlightDisplayState$Companion$sample$3 = 0;
                         boolean var82 = !Double.isInfinite(var211) && !Double.isNaN(var211);
                         var192 = var82 ? var201 : null;
                         Double var10015 = var192 != null ? RangesKt.coerceAtLeast(var192, 0.0) : null;
                         var201 = Mth.wrapDegrees(vehicle.getYRot() - vehicle.yRotO) * 20.0;
                         var211 = var201.doubleValue();
                         Double var288 = var10015;
-                        $i$a$-takeIf-FlightDisplayState$Companion$sample$3 = 0;
+                        $i$a$_takeIf_FlightDisplayState$Companion$sample$3 = 0;
                         boolean var83 = !Double.isInfinite(var211) && !Double.isNaN(var211);
                         double var311 = var234;
                         double var315 = var63;
@@ -1756,7 +1756,7 @@ public final class FlightDisplayState {
                               double var231 = var227.doubleValue();
                               boolean var86 = var10018;
                               double var289 = var10016;
-                              int $i$a$-takeIf-FlightDisplayState$Companion$sample$12 = 0;
+                              int $i$a$_takeIf_FlightDisplayState$Companion$sample$12 = 0;
                               boolean var87 = !Double.isInfinite(var231) && !Double.isNaN(var231);
                               var311 = var234;
                               var315 = var63;

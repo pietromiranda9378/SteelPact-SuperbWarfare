@@ -43,7 +43,7 @@ public final class AircraftCountermeasureHud {
       Intrinsics.checkNotNullParameter(flareKey, "flareKey");
       Intrinsics.checkNotNullParameter(chaffKey, "chaffKey");
       List var15 = CollectionsKt.createListBuilder();
-      int $i$a$-buildList-AircraftCountermeasureHud$rows$1 = 0;
+      int $i$a$_buildList_AircraftCountermeasureHud$rows$1 = 0;
       if (flares) {
          var15.add(rows$lambda$2$row(unlimited, "FLARES", flareStock, flareNeeded, flareCooldown, false, flareKey, respondFlare));
       }
@@ -124,7 +124,7 @@ public final class AircraftCountermeasureHud {
       Integer var8 = ticks;
       int it = var8.intValue();
       String var15 = var10001;
-      int $i$a$-takeIf-AircraftCountermeasureHud$rows$1$row$1 = 0;
+      int $i$a$_takeIf_AircraftCountermeasureHud$rows$1$row$1 = 0;
       boolean var17 = it > 0;
       String var10000 = label;
       var10001 = var15;
@@ -133,7 +133,7 @@ public final class AircraftCountermeasureHud {
       String var29;
       if ((var17 ? var8 : null) != null) {
          it = var10003.intValue();
-         $i$a$-takeIf-AircraftCountermeasureHud$rows$1$row$1 = 0;
+         $i$a$_takeIf_AircraftCountermeasureHud$rows$1$row$1 = 0;
          Locale var11 = Locale.ROOT;
          String var12 = "%.1fs";
          Object[] var13 = new Object[]{it / 20.0};

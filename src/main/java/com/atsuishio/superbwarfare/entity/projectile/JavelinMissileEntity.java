@@ -152,7 +152,7 @@ public class JavelinMissileEntity extends MissileProjectile implements BasicGeoP
             Entity var22 = SeekTool.seekDecoy((Entity)this, 32.0, 90.0);
             if (var22 != null) {
                Entity e = var22;
-               int $i$a$-let-JavelinMissileEntity$tick$1 = 0;
+               int $i$a$_let_JavelinMissileEntity$tick$1 = 0;
                this.setTargetUUID(e.getStringUUID());
                this.distracted = true;
             }

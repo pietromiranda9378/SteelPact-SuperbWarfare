@@ -230,7 +230,7 @@ public final class LoadedChunkBlockTrace {
                enteredFraction
             );
             if (var13 != null) {
-               int $i$a$-let-LoadedChunkBlockTrace$advance$1 = 0;
+               int $i$a$_let_LoadedChunkBlockTrace$advance$1 = 0;
                return new LoadedTraceAdvance(null, var13, visited);
             }
 
@@ -272,7 +272,7 @@ public final class LoadedChunkBlockTrace {
          LoadedBlockTrace var10000 = slice.getResult();
          if (var10000 != null) {
             LoadedBlockTrace it = var10000;
-            int $i$a$-let-LoadedChunkBlockTrace$trace$1 = 0;
+            int $i$a$_let_LoadedChunkBlockTrace$trace$1 = 0;
             return it;
          }
 
@@ -321,10 +321,10 @@ public final class LoadedChunkBlockTrace {
                Intrinsics.checkNotNull(fluidState);
                blockHit = this.clipCell(level, blockContext, pos, state, fluidState, collisionModel);
                if (liquidContext != null) {
-                  int $i$a$-takeIf-LoadedChunkBlockTrace$visit$liquidHit$1 = 0;
+                  int $i$a$_takeIf_LoadedChunkBlockTrace$visit$liquidHit$1 = 0;
                   ClipContext blockDistance = !fluidState.isEmpty() ? liquidContext : null;
                   if (blockDistance != null) {
-                     $i$a$-takeIf-LoadedChunkBlockTrace$visit$liquidHit$1 = 0;
+                     $i$a$_takeIf_LoadedChunkBlockTrace$visit$liquidHit$1 = 0;
                      var29 = INSTANCE.clipCell(level, blockDistance, pos, state, fluidState, collisionModel);
                      break label71;
                   }
@@ -340,7 +340,7 @@ public final class LoadedChunkBlockTrace {
                   Vec3 var30 = blockHit.getLocation();
                   if (var30 != null) {
                      Vec3 p0 = var30;
-                     int $i$a$-let-LoadedChunkBlockTrace$visit$blockDistance$1 = 0;
+                     int $i$a$_let_LoadedChunkBlockTrace$visit$blockDistance$1 = 0;
                      var31 = start.distanceToSqr(p0);
                      break label65;
                   }
@@ -356,7 +356,7 @@ public final class LoadedChunkBlockTrace {
                   Vec3 var32 = liquidHit.getLocation();
                   if (var32 != null) {
                      Vec3 p0 = var32;
-                     int $i$a$-let-LoadedChunkBlockTrace$visit$liquidDistance$1 = 0;
+                     int $i$a$_let_LoadedChunkBlockTrace$visit$liquidDistance$1 = 0;
                      var33 = start.distanceToSqr(p0);
                      break label60;
                   }
@@ -403,7 +403,7 @@ public final class LoadedChunkBlockTrace {
                   if (var10000 != null) {
                      Vec3 var15 = var10000;
                      Vec3 var16 = context.getFrom();
-                     int $i$a$-let-LoadedChunkBlockTrace$clipCell$blockDistance$1 = 0;
+                     int $i$a$_let_LoadedChunkBlockTrace$clipCell$blockDistance$1 = 0;
                      var22 = var16.distanceToSqr(var15);
                      break label28;
                   }
@@ -420,7 +420,7 @@ public final class LoadedChunkBlockTrace {
                   if (var23 != null) {
                      Vec3 p0 = var23;
                      Vec3 var21 = context.getFrom();
-                     int $i$a$-let-LoadedChunkBlockTrace$clipCell$fluidDistance$1 = 0;
+                     int $i$a$_let_LoadedChunkBlockTrace$clipCell$fluidDistance$1 = 0;
                      var22 = var21.distanceToSqr(p0);
                      break label23;
                   }

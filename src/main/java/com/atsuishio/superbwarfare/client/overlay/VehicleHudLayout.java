@@ -96,14 +96,14 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
             JsonElement var28;
             try {
                InputStream input = var4;
-               int $i$a$-use-VehicleHudLayout$prepare$1 = 0;
+               int $i$a$_use_VehicleHudLayout$prepare$1 = 0;
                var var8 = new InputStreamReader(input, StandardCharsets.UTF_8);
                Throwable var9 = null;
 
                JsonElement var29;
                try {
                   Reader p0 = var8;
-                  int $i$a$-use-VehicleHudLayout$prepare$1$1 = 0;
+                  int $i$a$_use_VehicleHudLayout$prepare$1$1 = 0;
                   var29 = JsonParser.parseReader(p0);
                } catch (Throwable var22) {
                   var9 = var22;
@@ -138,11 +138,11 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
       Intrinsics.checkNotNullParameter(profiler, "profiler");
       VehicleHudLayout.Snapshot next = this.parse(prepared);
       synchronized (this) {
-         int $i$a$-synchronized-VehicleHudLayout$apply$1 = 0;
+         int $i$a$_synchronized_VehicleHudLayout$apply$1 = 0;
          VehicleHudLayout.Snapshot var10000 = next;
          if (next == null) {
             VehicleHudLayout $this$apply_u24lambda_u242_u24lambda_u241 = INSTANCE;
-            int $i$a$-run-VehicleHudLayout$apply$1$1 = 0;
+            int $i$a$_run_VehicleHudLayout$apply$1$1 = 0;
             $this$apply_u24lambda_u242_u24lambda_u241.emitInvalidDiagnostic();
             var10000 = defaultSnapshot;
          }
@@ -180,11 +180,11 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
          VehicleHudLayout var5 = INSTANCE;
          VehicleHudLayout.ScaledLayout var12;
          synchronized (var5) {
-            int $i$a$-synchronized-VehicleHudLayout$scaled$1 = 0;
+            int $i$a$_synchronized_VehicleHudLayout$scaled$1 = 0;
             VehicleHudLayout.ScaledLayout existing = scaledCache;
             if (existing == null || existing.snapshot != snapshot || existing.width != width || existing.height != height || existing.lineHeight != lineHeight) {
                VehicleHudLayout.ScaledLayout var8 = new VehicleHudLayout.ScaledLayout(snapshot, width, height, lineHeight);
-               int $i$a$-also-VehicleHudLayout$scaled$1$1 = 0;
+               int $i$a$_also_VehicleHudLayout$scaled$1$1 = 0;
                scaledCache = var8;
                return var8;
             }
@@ -205,7 +205,7 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
    private final VehicleHudLayout.Snapshot parse(JsonElement root) {
       try {
          if (root != null) {
-            int $i$a$-takeIf-VehicleHudLayout$parse$objectRoot$1 = 0;
+            int $i$a$_takeIf_VehicleHudLayout$parse$objectRoot$1 = 0;
             JsonElement var10000 = root.isJsonObject() ? root : null;
             if (var10000 != null) {
                JsonObject var66 = var10000.getAsJsonObject();
@@ -218,7 +218,7 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
                   var10000 = objectRoot.get("zones");
                   if (var10000 != null) {
                      JsonElement var24 = var10000;
-                     int $i$a$-takeIf-VehicleHudLayout$parse$zoneArray$1 = 0;
+                     int $i$a$_takeIf_VehicleHudLayout$parse$zoneArray$1 = 0;
                      var10000 = var24.isJsonArray() ? var24 : null;
                      if (var10000 != null) {
                         JsonArray var69 = var10000.getAsJsonArray();
@@ -231,7 +231,7 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
 
                            while (zoneValues.hasNext()) {
                               JsonElement element = (JsonElement)zoneValues.next();
-                              int $i$a$-takeIf-VehicleHudLayout$parse$zone$1 = 0;
+                              int $i$a$_takeIf_VehicleHudLayout$parse$zone$1 = 0;
                               var10000 = element.isJsonObject() ? element : null;
                               if (var10000 != null) {
                                  JsonObject var72 = var10000.getAsJsonObject();
@@ -240,7 +240,7 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
                                     var10000 = zone.get("id");
                                     if (var10000 != null) {
                                        JsonElement var53 = var10000;
-                                       int $i$a$-takeIf-VehicleHudLayout$parse$id$1 = 0;
+                                       int $i$a$_takeIf_VehicleHudLayout$parse$id$1 = 0;
                                        var10000 = var53.isJsonPrimitive() && var53.getAsJsonPrimitive().isString() ? var53 : null;
                                        if (var10000 != null) {
                                           String var75 = var10000.getAsString();
@@ -320,7 +320,7 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
                            Collection var83 = zones.values();
                            Intrinsics.checkNotNullExpressionValue(var83, "<get-values>(...)");
                            var $this$any$iv = var83;
-                           $i$a$-takeIf-VehicleHudLayout$parse$objectRoot$1 = 0;
+                           $i$a$_takeIf_VehicleHudLayout$parse$objectRoot$1 = 0;
                            boolean var84;
                            if (((Collection)$this$any$iv).isEmpty()) {
                               var84 = false;
@@ -335,7 +335,7 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
 
                                  Object element$iv = var31.next();
                                  VehicleHudLayout.ZoneSpec it = (VehicleHudLayout.ZoneSpec)element$iv;
-                                 int $i$a$-any-VehicleHudLayout$parse$1 = 0;
+                                 int $i$a$_any_VehicleHudLayout$parse$1 = 0;
                                  if (it.x + it.width > 1.0F || it.y + it.height > 1.0F) {
                                     var84 = true;
                                     break;
@@ -350,7 +350,7 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
                            Collection var85 = zones.values();
                            Intrinsics.checkNotNullExpressionValue(var85, "<get-values>(...)");
                            var $this$any$ivx = var85;
-                           $i$a$-takeIf-VehicleHudLayout$parse$objectRoot$1 = 0;
+                           $i$a$_takeIf_VehicleHudLayout$parse$objectRoot$1 = 0;
                            boolean var86;
                            if (((Collection)$this$any$ivx).isEmpty()) {
                               var86 = false;
@@ -365,7 +365,7 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
 
                                  Object element$iv = var32.next();
                                  VehicleHudLayout.ZoneSpec it = (VehicleHudLayout.ZoneSpec)element$iv;
-                                 int $i$a$-any-VehicleHudLayout$parse$2 = 0;
+                                 int $i$a$_any_VehicleHudLayout$parse$2 = 0;
                                  if (it.x + it.safePadding < 0.0F
                                     || it.y + it.safePadding < 0.0F
                                     || it.x + it.width - it.safePadding > 1.0F
@@ -383,7 +383,7 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
                            Collection var87 = zones.values();
                            Intrinsics.checkNotNullExpressionValue(var87, "<get-values>(...)");
                            var $this$any$ivxx = var87;
-                           $i$a$-takeIf-VehicleHudLayout$parse$objectRoot$1 = 0;
+                           $i$a$_takeIf_VehicleHudLayout$parse$objectRoot$1 = 0;
                            boolean var88;
                            if (((Collection)$this$any$ivxx).isEmpty()) {
                               var88 = false;
@@ -398,7 +398,7 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
 
                                  Object element$iv = var33.next();
                                  VehicleHudLayout.ZoneSpec it = (VehicleHudLayout.ZoneSpec)element$iv;
-                                 int $i$a$-any-VehicleHudLayout$parse$3 = 0;
+                                 int $i$a$_any_VehicleHudLayout$parse$3 = 0;
                                  if (it.getContentWidth() <= 0.0F || it.getContentHeight() <= 0.0F) {
                                     var88 = true;
                                     break;
@@ -413,20 +413,20 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
                            Collection var89 = zones.values();
                            Intrinsics.checkNotNullExpressionValue(var89, "<get-values>(...)");
                            List zoneValuesx = CollectionsKt.toList(var89);
-                           $i$a$-takeIf-VehicleHudLayout$parse$objectRoot$1 = 0;
+                           $i$a$_takeIf_VehicleHudLayout$parse$objectRoot$1 = 0;
 
                            for (int var34 = zoneValuesx.size();
-                              $i$a$-takeIf-VehicleHudLayout$parse$objectRoot$1 < var34;
-                              $i$a$-takeIf-VehicleHudLayout$parse$objectRoot$1++
+                              $i$a$_takeIf_VehicleHudLayout$parse$objectRoot$1 < var34;
+                              $i$a$_takeIf_VehicleHudLayout$parse$objectRoot$1++
                            ) {
-                              $i$a$-takeIf-VehicleHudLayout$parse$zoneArray$1 = $i$a$-takeIf-VehicleHudLayout$parse$objectRoot$1 + 1;
+                              $i$a$_takeIf_VehicleHudLayout$parse$zoneArray$1 = $i$a$_takeIf_VehicleHudLayout$parse$objectRoot$1 + 1;
 
                               for (int var46 = zoneValuesx.size();
-                                 $i$a$-takeIf-VehicleHudLayout$parse$zoneArray$1 < var46;
-                                 $i$a$-takeIf-VehicleHudLayout$parse$zoneArray$1++
+                                 $i$a$_takeIf_VehicleHudLayout$parse$zoneArray$1 < var46;
+                                 $i$a$_takeIf_VehicleHudLayout$parse$zoneArray$1++
                               ) {
-                                 VehicleHudLayout.ZoneSpec var90 = (VehicleHudLayout.ZoneSpec)zoneValuesx.get($i$a$-takeIf-VehicleHudLayout$parse$objectRoot$1);
-                                 Object var10001 = zoneValuesx.get($i$a$-takeIf-VehicleHudLayout$parse$zoneArray$1);
+                                 VehicleHudLayout.ZoneSpec var90 = (VehicleHudLayout.ZoneSpec)zoneValuesx.get($i$a$_takeIf_VehicleHudLayout$parse$objectRoot$1);
+                                 Object var10001 = zoneValuesx.get($i$a$_takeIf_VehicleHudLayout$parse$zoneArray$1);
                                  Intrinsics.checkNotNullExpressionValue(var10001, "get(...)");
                                  if (var90.overlaps((VehicleHudLayout.ZoneSpec)var10001)) {
                                     return null;
@@ -437,7 +437,7 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
                            var10000 = objectRoot.get("elements");
                            if (var10000 != null) {
                               JsonElement var47 = var10000;
-                              int $i$a$-takeIf-VehicleHudLayout$parse$elementObject$1 = 0;
+                              int $i$a$_takeIf_VehicleHudLayout$parse$elementObject$1 = 0;
                               var10000 = var47.isJsonObject() ? var47 : null;
                               if (var10000 != null) {
                                  JsonObject var93 = var10000.getAsJsonObject();
@@ -448,7 +448,7 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
                                     for (String element : requiredElements) {
                                        JsonElement var56 = elementObject.get(element);
                                        if (var56 != null) {
-                                          int $i$a$-takeIf-VehicleHudLayout$parse$assigned$1 = 0;
+                                          int $i$a$_takeIf_VehicleHudLayout$parse$assigned$1 = 0;
                                           JsonElement var58 = var56.isJsonPrimitive() && var56.getAsJsonPrimitive().isString() ? var56 : null;
                                           if (var58 != null) {
                                              String var61 = var58.getAsString();
@@ -475,7 +475,7 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
 
                                     for (Object item$iv$iv : $this$map$iv) {
                                        Entry var65 = (Entry)item$iv$iv;
-                                       int $i$a$-map-VehicleHudLayout$parse$4 = 0;
+                                       int $i$a$_map_VehicleHudLayout$parse$4 = 0;
                                        destination$iv$iv.add((String)var65.getKey());
                                     }
 
@@ -514,7 +514,7 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
             double number = value.getAsDouble();
             Double var6 = number;
             double it = var6.doubleValue();
-            int $i$a$-takeIf-VehicleHudLayout$number$1 = 0;
+            int $i$a$_takeIf_VehicleHudLayout$number$1 = 0;
             return !Double.isInfinite(it) && !Double.isNaN(it) ? var6 : null;
          } else {
             return null;
@@ -623,11 +623,11 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
 
          for (Object element$iv$iv$iv : $this$associateByTo$iv$iv$iv) {
             Entry it$iv$iv = (Entry)element$iv$iv$iv;
-            int $i$a$-associateByTo-MapsKt__MapsKt$mapValuesTo$1$iv$iv = 0;
+            int $i$a$_associateByTo_MapsKt__MapsKt$mapValuesTo$1$iv$iv = 0;
             Object var10001 = it$iv$iv.getKey();
             Entry var17 = (Entry)element$iv$iv$iv;
             Object var22 = var10001;
-            int $i$a$-mapValues-VehicleHudLayout$ScaledLayout$scaledZones$1 = 0;
+            int $i$a$_mapValues_VehicleHudLayout$ScaledLayout$scaledZones$1 = 0;
             VehicleHudLayout.ZoneSpec spec = (VehicleHudLayout.ZoneSpec)var17.getValue();
             VehicleHudLayout.ScaledZone var23 = new VehicleHudLayout.ScaledZone(spec, this.width, this.height, this.lineHeight);
             destination$iv$iv.put(var22, var23);
@@ -762,7 +762,7 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
          if (var10000 != null) {
             String var2 = var10000;
             Map var3 = this.zones;
-            int $i$a$-let-VehicleHudLayout$Snapshot$elementZone$1 = 0;
+            int $i$a$_let_VehicleHudLayout$Snapshot$elementZone$1 = 0;
             var6 = (VehicleHudLayout.ZoneSpec)var3.get(var2);
          } else {
             var6 = null;

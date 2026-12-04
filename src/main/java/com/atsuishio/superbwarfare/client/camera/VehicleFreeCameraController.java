@@ -136,7 +136,7 @@ public final class VehicleFreeCameraController {
    public static final void clearForSensorView() {
       if (session != null) {
          VehicleFreeCameraController.Session it = session;
-         int $i$a$-let-VehicleFreeCameraController$clearForSensorView$1 = 0;
+         int $i$a$_let_VehicleFreeCameraController$clearForSensorView$1 = 0;
          INSTANCE.finish(it, false);
       }
 
@@ -320,7 +320,7 @@ public final class VehicleFreeCameraController {
          boolean var10000;
          if (restoration != null) {
             VehicleFreeCameraController.Restoration it = restoration;
-            int $i$a$-let-VehicleFreeCameraController$hasPresentation$1 = 0;
+            int $i$a$_let_VehicleFreeCameraController$hasPresentation$1 = 0;
             var10000 = INSTANCE.restorationMatches(it, player, vehicle);
          } else {
             var10000 = false;

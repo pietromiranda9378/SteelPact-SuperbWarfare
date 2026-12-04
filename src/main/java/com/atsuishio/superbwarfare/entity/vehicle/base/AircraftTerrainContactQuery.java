@@ -97,7 +97,7 @@ public final class AircraftTerrainContactQuery {
                                     }
 
                                     int element$iv = ((IntIterator)var34).nextInt();
-                                    int $i$a$-all-AircraftTerrainContactQuery$resolve$1 = 0;
+                                    int $i$a$_all_AircraftTerrainContactQuery$resolve$1 = 0;
                                     if (element$iv != axis
                                        && (!(coordinates[element$iv] > low[element$iv] + 1.0E-7) || !(coordinates[element$iv] < highx[element$iv] - 1.0E-7))) {
                                        var10000 = false;

@@ -290,7 +290,7 @@ public enum DisplayTheme {
 
       for (Object element$iv$iv : $this$associateBy$iv) {
          DisplayTheme it = (DisplayTheme)element$iv$iv;
-         int $i$a$-associateBy-DisplayTheme$Companion$BY_NAME$1 = 0;
+         int $i$a$_associateBy_DisplayTheme$Companion$BY_NAME$1 = 0;
          destination$iv$iv.put(it.name(), element$iv$iv);
       }
 
@@ -313,7 +313,7 @@ public enum DisplayTheme {
                   String key = var10000;
                   DisplayTheme var3 = DisplayTheme.BY_NAME.get(key);
                   if (var3 != null) {
-                     int $i$a$-let-DisplayTheme$Companion$parseOrNull$1 = 0;
+                     int $i$a$_let_DisplayTheme$Companion$parseOrNull$1 = 0;
                      return var3;
                   }
 
@@ -468,7 +468,7 @@ public enum DisplayTheme {
          Intrinsics.checkNotNullParameter(vehicleId, "vehicleId");
          DisplayTheme name = this.parseOrNull(explicitTheme);
          if (name != null) {
-            int $i$a$-let-DisplayTheme$Companion$resolve$1 = 0;
+            int $i$a$_let_DisplayTheme$Companion$resolve$1 = 0;
             return name;
          } else {
             String var10000 = StringsKt.substringAfter$default(vehicleId, ':', null, 2, null).toLowerCase(Locale.ROOT);

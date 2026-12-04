@@ -46,7 +46,7 @@ public final class WreckageLootDataManager extends SimpleJsonResourceReloadListe
       int $i$f$forEach = 0;
 
       for (Entry element$iv : pObject.entrySet()) {
-         int $i$a$-forEach-WreckageLootDataManager$apply$1 = 0;
+         int $i$a$_forEach_WreckageLootDataManager$apply$1 = 0;
          ResourceLocation id = (ResourceLocation)element$iv.getKey();
          JsonElement json = (JsonElement)element$iv.getValue();
 

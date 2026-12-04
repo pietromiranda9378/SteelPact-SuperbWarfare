@@ -144,7 +144,7 @@ public final class VehicleSettings {
 
       for (Object element$iv$iv : $this$filter$iv) {
          VehicleSettings.ObsoleteFile it = (VehicleSettings.ObsoleteFile)element$iv$iv;
-         int $i$a$-filter-VehicleSettings$obsoleteFiles$found$1 = 0;
+         int $i$a$_filter_VehicleSettings$obsoleteFiles$found$1 = 0;
          if (Files.exists(directory.resolve(it.getName()))) {
             destination$iv$iv.add(element$iv$iv);
          }
@@ -194,7 +194,7 @@ public final class VehicleSettings {
 
             for (Object item$iv$iv : var16) {
                VehicleSettings.ObsoleteFile it = (VehicleSettings.ObsoleteFile)item$iv$iv;
-               int $i$a$-map-VehicleSettings$discardObsoleteFiles$1 = 0;
+               int $i$a$_map_VehicleSettings$discardObsoleteFiles$1 = 0;
                destination$iv$iv.add(it.getName());
             }
 
@@ -287,7 +287,7 @@ public final class VehicleSettings {
             VehicleSettingsStore var4 = var10000.getStore();
             if (var4 != null) {
                VehicleSettingsStore p0 = var4;
-               int $i$a$-let-VehicleSettings$saveLevelsIfChanged$1 = 0;
+               int $i$a$_let_VehicleSettings$saveLevelsIfChanged$1 = 0;
                this.save(p0);
             }
          }

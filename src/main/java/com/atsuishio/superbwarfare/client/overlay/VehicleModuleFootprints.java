@@ -44,7 +44,7 @@ public final class VehicleModuleFootprints {
             label47: {
                Object element$iv = var4.next();
                double[] it = (double[])element$iv;
-               int $i$a$-any-VehicleModuleFootprints$hasFootprint$1 = 0;
+               int $i$a$_any_VehicleModuleFootprints$hasFootprint$1 = 0;
                if (it.length >= 6) {
                   double[] $this$all$iv = it;
                   int $i$f$all = 0;
@@ -58,7 +58,7 @@ public final class VehicleModuleFootprints {
                      }
 
                      double element$ivx = $this$all$iv[var10];
-                     int $i$a$-all-VehicleModuleFootprints$hasFootprint$1$1 = 0;
+                     int $i$a$_all_VehicleModuleFootprints$hasFootprint$1$1 = 0;
                      if (Double.isInfinite(element$ivx) || Double.isNaN(element$ivx)) {
                         var20 = false;
                         break;
@@ -94,7 +94,7 @@ public final class VehicleModuleFootprints {
 
       for (Object var7 : var3) {
          double[] flat = (double[])var7;
-         int $i$a$-sumOfDouble-VehicleModuleFootprints$area$1 = 0;
+         int $i$a$_sumOfDouble_VehicleModuleFootprints$area$1 = 0;
          double[] p = INSTANCE.project(flat, hull);
          double a = 0.0;
          int var13 = p.length + -1;
@@ -189,7 +189,7 @@ public final class VehicleModuleFootprints {
                }
 
                double element$iv = $this$all$iv[var12];
-               int $i$a$-all-VehicleModuleFootprints$draw$1 = 0;
+               int $i$a$_all_VehicleModuleFootprints$draw$1 = 0;
                if (Double.isInfinite(element$iv) || Double.isNaN(element$iv)) {
                   var10000 = false;
                   break;
@@ -270,7 +270,7 @@ public final class VehicleModuleFootprints {
 
                for (int var9 = $this$filterTo$iv$iv.length(); index$iv$iv < var9; index$iv$iv++) {
                   char element$iv$iv = $this$filterTo$iv$iv.charAt(index$iv$iv);
-                  int $i$a$-filter-VehicleModuleFootprints$label$1 = 0;
+                  int $i$a$_filter_VehicleModuleFootprints$label$1 = 0;
                   if (Character.isLetter(element$iv$iv)) {
                      destination$iv$iv.append(element$iv$iv);
                   }

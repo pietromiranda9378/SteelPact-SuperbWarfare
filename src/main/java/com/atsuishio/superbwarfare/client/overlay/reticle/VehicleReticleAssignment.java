@@ -50,7 +50,7 @@ public final class VehicleReticleAssignment {
 
       for (Object element$iv$iv : $this$flatMap$iv) {
          VehicleReticleSeat s = (VehicleReticleSeat)element$iv$iv;
-         int $i$a$-flatMap-VehicleReticleAssignment$families$1 = 0;
+         int $i$a$_flatMap_VehicleReticleAssignment$families$1 = 0;
          Collection var10000 = CollectionsKt.listOf(s.getSight().getFamily());
          Iterable $this$map$iv = s.getWeapons().values();
          Collection var11 = var10000;
@@ -60,7 +60,7 @@ public final class VehicleReticleAssignment {
 
          for (Object item$iv$iv : $this$map$iv) {
             ReticleSight it = (ReticleSight)item$iv$iv;
-            int $i$a$-map-VehicleReticleAssignment$families$1$1 = 0;
+            int $i$a$_map_VehicleReticleAssignment$families$1$1 = 0;
             destination$iv$ivx.add(it.getFamily());
          }
 

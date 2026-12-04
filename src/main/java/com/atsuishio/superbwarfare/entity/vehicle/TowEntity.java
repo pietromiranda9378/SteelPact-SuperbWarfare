@@ -69,7 +69,7 @@ public final class TowEntity extends GeoVehicleEntity {
    protected void defineSynchedData() {
       super.defineSynchedData();
       SynchedEntityData $this$defineSynchedData_u24lambda_u240 = super.entityData;
-      int $i$a$-with-TowEntity$defineSynchedData$1 = 0;
+      int $i$a$_with_TowEntity$defineSynchedData$1 = 0;
       $this$defineSynchedData_u24lambda_u240.define(LOADED, false);
       $this$defineSynchedData_u24lambda_u240.define(RELOAD_COOLDOWN, 0);
    }

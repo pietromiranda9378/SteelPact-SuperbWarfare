@@ -74,7 +74,7 @@ public final class FixedWingPilotIntentTransport {
          FixedWingPilotIntentTransport.Session var13 = sessions.get(connection);
          if (var13 == null) {
             FixedWingPilotIntentTransport.Session state = new FixedWingPilotIntentTransport.Session();
-            int $i$a$-also-FixedWingPilotIntentTransport$acquireServerInput$session$1 = 0;
+            int $i$a$_also_FixedWingPilotIntentTransport$acquireServerInput$session$1 = 0;
             sessions.put(connection, state);
             var13 = state;
          }
@@ -248,7 +248,7 @@ public final class FixedWingPilotIntentTransport {
                      FixedWingPilotIntentTransport.Session var16 = existing;
                      if (existing == null) {
                         FixedWingPilotIntentTransport.Session snapshot = new FixedWingPilotIntentTransport.Session();
-                        int $i$a$-also-FixedWingPilotIntentTransport$tick$session$1 = 0;
+                        int $i$a$_also_FixedWingPilotIntentTransport$tick$session$1 = 0;
                         sessions.put(connection, snapshot);
                         var16 = snapshot;
                      }
@@ -429,12 +429,12 @@ public final class FixedWingPilotIntentTransport {
 
          Object element$iv = var5.next();
          FixedWingPilotIntentTransport.Session it = (FixedWingPilotIntentTransport.Session)element$iv;
-         int $i$a$-firstOrNull-FixedWingPilotIntentTransport$ownedReservation$1 = 0;
+         int $i$a$_firstOrNull_FixedWingPilotIntentTransport$ownedReservation$1 = 0;
          FixedWingPilotIntentTransport.ReservedInput var11 = it.getReservedInput();
          boolean var12;
          if (var11 != null) {
             FixedWingPilotIntentTransport.ReservedInput owner = var11;
-            int $i$a$-let-FixedWingPilotIntentTransport$ownedReservation$1$1 = 0;
+            int $i$a$_let_FixedWingPilotIntentTransport$ownedReservation$1$1 = 0;
             var12 = owner.getToken() == token && owner.getPlayer().get() == player;
          } else {
             var12 = false;
@@ -502,7 +502,7 @@ public final class FixedWingPilotIntentTransport {
             return null;
          } else {
             VehicleEntity vehicle = var10000;
-            int $i$a$-takeIf-FixedWingPilotIntentTransport$pilotVehicle$1 = 0;
+            int $i$a$_takeIf_FixedWingPilotIntentTransport$pilotVehicle$1 = 0;
             return !vehicle.isRemoved()
                   && !vehicle.isWreck()
                   && vehicle.level() == player.level()
@@ -539,7 +539,7 @@ public final class FixedWingPilotIntentTransport {
          FixedWingPilotIntentTransport.Session var6 = sessions.remove(player.connection.connection);
          if (var6 != null) {
             FixedWingPilotIntentTransport.Session p0 = var6;
-            int $i$a$-let-FixedWingPilotIntentTransport$logout$1 = 0;
+            int $i$a$_let_FixedWingPilotIntentTransport$logout$1 = 0;
             this.finishReservation(p0);
          }
       }
@@ -555,7 +555,7 @@ public final class FixedWingPilotIntentTransport {
          FixedWingPilotIntentTransport.Session var6 = sessions.get(player.connection.connection);
          if (var6 != null) {
             FixedWingPilotIntentTransport.Session p0 = var6;
-            int $i$a$-let-FixedWingPilotIntentTransport$mount$1 = 0;
+            int $i$a$_let_FixedWingPilotIntentTransport$mount$1 = 0;
             this.finishReservation(p0);
          }
       }
@@ -571,7 +571,7 @@ public final class FixedWingPilotIntentTransport {
          FixedWingPilotIntentTransport.Session var6 = sessions.get(player.connection.connection);
          if (var6 != null) {
             FixedWingPilotIntentTransport.Session p0 = var6;
-            int $i$a$-let-FixedWingPilotIntentTransport$death$1 = 0;
+            int $i$a$_let_FixedWingPilotIntentTransport$death$1 = 0;
             this.finishReservation(p0);
          }
       }
@@ -612,7 +612,7 @@ public final class FixedWingPilotIntentTransport {
 
       for (Object element$iv : $this$forEach$iv) {
          FixedWingPilotIntentTransport.Session p0 = (FixedWingPilotIntentTransport.Session)element$iv;
-         int $i$a$-forEach-FixedWingPilotIntentTransport$stopping$1 = 0;
+         int $i$a$_forEach_FixedWingPilotIntentTransport$stopping$1 = 0;
          this.finishReservation(p0);
       }
    }
@@ -627,7 +627,7 @@ public final class FixedWingPilotIntentTransport {
 
       for (Object element$iv : $this$forEach$iv) {
          FixedWingPilotIntentTransport.Session p0 = (FixedWingPilotIntentTransport.Session)element$iv;
-         int $i$a$-forEach-FixedWingPilotIntentTransport$stopped$1 = 0;
+         int $i$a$_forEach_FixedWingPilotIntentTransport$stopped$1 = 0;
          this.finishReservation(p0);
       }
 

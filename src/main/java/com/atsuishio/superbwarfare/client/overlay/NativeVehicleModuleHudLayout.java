@@ -56,9 +56,9 @@ public final class NativeVehicleModuleHudLayout {
 
          VehicleModuleHudMarker var91;
          label153: {
-            int $i$a$-forEachIndexed-CollectionsKt___CollectionsKt$mapIndexedNotNullTo$1$iv$iv = 0;
+            int $i$a$_forEachIndexed_CollectionsKt___CollectionsKt$mapIndexedNotNullTo$1$iv$iv = 0;
             OBBInfo $i$f$map = (OBBInfo)item$iv$iv$iv;
-            int $i$a$-mapIndexedNotNull-NativeVehicleModuleHudLayout$sample$1 = 0;
+            int $i$a$_mapIndexedNotNull_NativeVehicleModuleHudLayout$sample$1 = 0;
             Pair var92;
             switch ($i$f$map.getPart()) {
                case MAIN_ENGINE:
@@ -134,7 +134,7 @@ public final class NativeVehicleModuleHudLayout {
 
          if (var91 != null) {
             Object it$iv$iv = var91;
-            int $i$a$-let-CollectionsKt___CollectionsKt$mapIndexedNotNullTo$1$1$iv$iv = 0;
+            int $i$a$_let_CollectionsKt___CollectionsKt$mapIndexedNotNullTo$1$1$iv$iv = 0;
             destination$iv$iv.add(it$iv$iv);
          }
       }
@@ -146,13 +146,13 @@ public final class NativeVehicleModuleHudLayout {
 
       for (Object element$iv$iv : $this$mapIndexedNotNull$iv) {
          VehicleModuleHudMarker it = (VehicleModuleHudMarker)element$iv$iv;
-         int $i$a$-groupBy-NativeVehicleModuleHudLayout$sample$2 = 0;
+         int $i$a$_groupBy_NativeVehicleModuleHudLayout$sample$2 = 0;
          Object key$iv$iv = it.getId();
          int $i$f$getOrPut = 0;
          Object value$iv$iv$iv = destination$iv$ivx.get(key$iv$iv);
          Object var93;
          if (value$iv$iv$iv == null) {
-            int $i$a$-getOrPut-CollectionsKt___CollectionsKt$groupByTo$list$1$iv$iv = 0;
+            int $i$a$_getOrPut_CollectionsKt___CollectionsKt$groupByTo$list$1$iv$iv = 0;
             Object answer$iv$iv$iv = new ArrayList();
             destination$iv$ivx.put(key$iv$iv, answer$iv$iv$iv);
             var93 = answer$iv$iv$iv;
@@ -171,7 +171,7 @@ public final class NativeVehicleModuleHudLayout {
 
       for (Object item$iv$iv : $this$mapIndexedNotNull$iv) {
          List var54 = (List)item$iv$iv;
-         int $i$a$-map-NativeVehicleModuleHudLayout$sample$3 = 0;
+         int $i$a$_map_NativeVehicleModuleHudLayout$sample$3 = 0;
          VehicleModuleHudMarker first = (VehicleModuleHudMarker)CollectionsKt.first(var54);
          VehicleModuleHudMarker var94;
          if (var54.size() == 1) {
@@ -186,7 +186,7 @@ public final class NativeVehicleModuleHudLayout {
 
             for (Object item$iv$ivx : var59) {
                VehicleModuleHudMarker var78 = (VehicleModuleHudMarker)item$iv$ivx;
-               int $i$a$-map-NativeVehicleModuleHudLayout$sample$3$1 = 0;
+               int $i$a$_map_NativeVehicleModuleHudLayout$sample$3$1 = 0;
                destination$iv$ivxxx.add(var78.getModelX());
             }
 
@@ -202,12 +202,12 @@ public final class NativeVehicleModuleHudLayout {
             }
 
             VehicleModuleHudMarker it = (VehicleModuleHudMarker)var67.next();
-            int $i$a$-minOf-NativeVehicleModuleHudLayout$sample$3$2 = 0;
+            int $i$a$_minOf_NativeVehicleModuleHudLayout$sample$3$2 = 0;
             double var85 = it.getModelMinZ();
 
             while (var67.hasNext()) {
                VehicleModuleHudMarker itx = (VehicleModuleHudMarker)var67.next();
-               int $i$a$-minOf-NativeVehicleModuleHudLayout$sample$3$2x = 0;
+               int $i$a$_minOf_NativeVehicleModuleHudLayout$sample$3$2x = 0;
                double var87 = itx.getModelMinZ();
                var85 = Math.min(var85, var87);
             }
@@ -219,12 +219,12 @@ public final class NativeVehicleModuleHudLayout {
             }
 
             it = (VehicleModuleHudMarker)var68.next();
-            int $i$a$-maxOf-NativeVehicleModuleHudLayout$sample$3$3 = 0;
+            int $i$a$_maxOf_NativeVehicleModuleHudLayout$sample$3$3 = 0;
             var85 = it.getModelMaxZ();
 
             while (var68.hasNext()) {
                VehicleModuleHudMarker itx = (VehicleModuleHudMarker)var68.next();
-               int $i$a$-maxOf-NativeVehicleModuleHudLayout$sample$3$3x = 0;
+               int $i$a$_maxOf_NativeVehicleModuleHudLayout$sample$3$3x = 0;
                double var88 = itx.getModelMaxZ();
                var85 = Math.max(var85, var88);
             }

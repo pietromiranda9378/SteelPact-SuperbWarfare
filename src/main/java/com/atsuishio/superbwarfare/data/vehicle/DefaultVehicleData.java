@@ -597,7 +597,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
             return cached.getView();
          } else {
             DefaultVehicleData.SeatListView var4 = new DefaultVehicleData.SeatListView(source);
-            int $i$a$-also-DefaultVehicleData$seats$1 = 0;
+            int $i$a$_also_DefaultVehicleData$seats$1 = 0;
             this.seatListView = var4;
             return var4.getView();
          }
@@ -1192,11 +1192,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
       for (Object element$iv$iv$iv : $this$associateByTo$iv$iv$iv) {
          Entry it$iv$iv = (Entry)element$iv$iv$iv;
-         int $i$a$-associateByTo-MapsKt__MapsKt$mapValuesTo$1$iv$iv = 0;
+         int $i$a$_associateByTo_MapsKt__MapsKt$mapValuesTo$1$iv$iv = 0;
          Object var10001 = it$iv$iv.getKey();
          Entry it = (Entry)element$iv$iv$iv;
          Object var16 = var10001;
-         int $i$a$-mapValues-DefaultVehicleData$weaponJson$1 = 0;
+         int $i$a$_mapValues_DefaultVehicleData$weaponJson$1 = 0;
          kotlinx.serialization.json.JsonObject var17 = JsonElementKt.getJsonObject(
             JsonUtil.toKxJson((JsonElement)Companion.resolveWeaponTemplate(this.weapons, (JsonObject)it.getValue()))
          );
@@ -1679,7 +1679,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    public void limit() {
       AircraftSurfaceModules.validate(this);
       if (this.aircraftTerrainContact != null ? !this.aircraftTerrainContact.valid() : false) {
-         int $i$a$-require-DefaultVehicleData$limit$1 = 0;
+         int $i$a$_require_DefaultVehicleData$limit$1 = 0;
          String var13 = "AircraftTerrainContact requires two finite nonempty boxes";
          throw new IllegalArgumentException(var13.toString());
       } else {
@@ -1689,7 +1689,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
          if (this.obb.isEmpty()) {
             if (this.aircraftTerrainContact != null) {
                AircraftTerrainContact it = this.aircraftTerrainContact;
-               int $i$a$-let-DefaultVehicleData$limit$2 = 0;
+               int $i$a$_let_DefaultVehicleData$limit$2 = 0;
                this.obb = it.collisionObbs();
             }
          }
@@ -1701,7 +1701,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
          for (Object item$iv$iv : $this$map$iv) {
             OBBInfo it = (OBBInfo)item$iv$iv;
-            int $i$a$-map-DefaultVehicleData$limit$3 = 0;
+            int $i$a$_map_DefaultVehicleData$limit$3 = 0;
             it.limit();
             destination$iv$iv.add(it);
          }

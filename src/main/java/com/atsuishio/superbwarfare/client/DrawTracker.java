@@ -316,7 +316,7 @@ public final class DrawTracker {
       this.stallOvershoot = new DrawTracker.Counts();
       EnumMap var2 = new EnumMap<>(ContactEase.Kind.class);
       EnumMap map = var2;
-      int $i$a$-also-DrawTracker$eased$1 = 0;
+      int $i$a$_also_DrawTracker$eased$1 = 0;
       ContactEase.Kind[] var5 = ContactEase.Kind.values();
       int var6 = 0;
 
@@ -462,7 +462,7 @@ public final class DrawTracker {
 
       for (Object element$iv : $this$forEach$iv) {
          DrawTracker.Counts it = (DrawTracker.Counts)element$iv;
-         int $i$a$-forEach-DrawTracker$resetCounts$1 = 0;
+         int $i$a$_forEach_DrawTracker$resetCounts$1 = 0;
          it.reset();
       }
    }

@@ -92,7 +92,7 @@ public class IglaMissileEntity extends MissileProjectile implements BasicGeoProj
                   FlareDecoyEntity var12 = this.evaluateKinematicFlareDecoy(entity);
                   if (var12 != null) {
                      FlareDecoyEntity flare = var12;
-                     int $i$a$-let-IglaMissileEntity$tick$1 = 0;
+                     int $i$a$_let_IglaMissileEntity$tick$1 = 0;
                      this.setTargetUUID(flare.getStringUUID());
                      this.distracted = true;
                   }
@@ -101,7 +101,7 @@ public class IglaMissileEntity extends MissileProjectile implements BasicGeoProj
                Entity var13 = SeekTool.seekDecoy((Entity)this, 32.0, 90.0);
                if (var13 != null) {
                   Entity e = var13;
-                  int $i$a$-let-IglaMissileEntity$tick$2 = 0;
+                  int $i$a$_let_IglaMissileEntity$tick$2 = 0;
                   this.setTargetUUID(e.getStringUUID());
                   this.distracted = true;
                }
@@ -262,7 +262,7 @@ public class IglaMissileEntity extends MissileProjectile implements BasicGeoProj
                if (var16 != null) {
                   Double var9 = var16;
                   double it = var9.doubleValue();
-                  int $i$a$-takeIf-IglaMissileEntity$targetSignature$gLoad$1 = 0;
+                  int $i$a$_takeIf_IglaMissileEntity$targetSignature$gLoad$1 = 0;
                   Double var17 = !Double.isInfinite(it) && !Double.isNaN(it) ? var9 : null;
                   if (var17 != null) {
                      var18 = var17;

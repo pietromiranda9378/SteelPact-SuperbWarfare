@@ -684,7 +684,7 @@ public final class ClientEventHandler {
       VehicleControlProfile movementProfile = VehicleControlProfile.Companion.resolve(player);
       VehicleControlBindings.MovementMappings var10000;
       if (movementProfile != null) {
-         int $i$a$-let-ClientEventHandler$handleControlVehicle$movement$1 = 0;
+         int $i$a$_let_ClientEventHandler$handleControlVehicle$movement$1 = 0;
          var10000 = VehicleControlBindings.movementMappings(movementProfile);
       } else {
          var10000 = null;
@@ -721,7 +721,7 @@ public final class ClientEventHandler {
                var25 = seatIndex;
                if (secondaryIndex != null) {
                   int it = secondaryIndex.intValue();
-                  int $i$a$-let-ClientEventHandler$handleControlVehicle$secondaryContextKey$1 = 0;
+                  int $i$a$_let_ClientEventHandler$handleControlVehicle$secondaryContextKey$1 = 0;
                   String var15 = ((VehicleEntity)vehicle).getGunName(seatIndex, it);
                   var25 = seatIndex;
                   var10001 = var15;
@@ -1473,7 +1473,7 @@ public final class ClientEventHandler {
 
          for (Object element$iv$iv : $this$filter$iv) {
             Entity it = (Entity)element$iv$iv;
-            int $i$a$-filter-ClientEventHandler$doGunMeleeAttack$list$1 = 0;
+            int $i$a$_filter_ClientEventHandler$doGunMeleeAttack$list$1 = 0;
             if (it != null && it.isAlive() && !Intrinsics.areEqual(it, lookingEntity)) {
                destination$iv$iv.add(element$iv$iv);
             }
@@ -1493,7 +1493,7 @@ public final class ClientEventHandler {
 
       for (Object item$iv$iv : $this$map$iv) {
          Entity var28 = (Entity)item$iv$iv;
-         int $i$a$-map-ClientEventHandler$doGunMeleeAttack$1 = 0;
+         int $i$a$_map_ClientEventHandler$doGunMeleeAttack$1 = 0;
          destination$iv$iv.add(var28.getUUID());
       }
 
@@ -1852,7 +1852,7 @@ public final class ClientEventHandler {
             Mod.Companion
                .queueClientWork(delay$iv, new ClientEventHandler$playGunClientSounds$$inlined$queueClientWorkIfDelayed$1(stack, data, player, shooterHeight));
          } else {
-            int $i$a$-queueClientWorkIfDelayed-ClientEventHandler$playGunClientSounds$1 = 0;
+            int $i$a$_queueClientWorkIfDelayed_ClientEventHandler$playGunClientSounds$1 = 0;
             if (GunResource.compute(stack).ejectShell) {
                if (GunData.selectedAmmoConsumer$default(data, null, 1, null).getType() == AmmoConsumer.AmmoConsumeType.PLAYER_AMMO) {
                   Ammo var19 = GunData.selectedAmmoConsumer$default(data, null, 1, null).getPlayerAmmoType();
@@ -2859,7 +2859,7 @@ public final class ClientEventHandler {
       LocalPlayer var10000 = MinecraftUtil.getLocalPlayer();
       if (var10000 == null) {
          ClientEventHandler $this$onFovUpdate_u24lambda_u2411 = this;
-         int $i$a$-run-ClientEventHandler$onFovUpdate$player$1 = 0;
+         int $i$a$_run_ClientEventHandler$onFovUpdate$player$1 = 0;
          vehicleZoomSmoother.reset();
       } else {
          LocalPlayer player = var10000;
@@ -2877,7 +2877,7 @@ public final class ClientEventHandler {
                Double factor = AircraftArmamentClient.podMagnification((VehicleEntity)vehicle);
                if (factor != null) {
                   double targetPodZoom = factor.doubleValue();
-                  int $i$a$-let-ClientEventHandler$onFovUpdate$1 = 0;
+                  int $i$a$_let_ClientEventHandler$onFovUpdate$1 = 0;
                   double smoothedPodZoom = vehicleZoomSmoother.sample(
                      ((VehicleEntity)vehicle).getId(), seatIndex, VehicleZoomSmoother.Mode.POD, targetPodZoom, nowNanos, advanceZoom
                   );

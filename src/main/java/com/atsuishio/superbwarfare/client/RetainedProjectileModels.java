@@ -142,7 +142,7 @@ public final class RetainedProjectileModels {
                   boolean var28;
                   if (var10000 != null) {
                      long it = ((Number)var10000).longValue();
-                     int $i$a$-let-RetainedProjectileModels$render$1 = 0;
+                     int $i$a$_let_RetainedProjectileModels$render$1 = 0;
                      long particles = level.getGameTime() - it;
                      var28 = 0L <= particles ? particles >= 401L : true;
                   } else {

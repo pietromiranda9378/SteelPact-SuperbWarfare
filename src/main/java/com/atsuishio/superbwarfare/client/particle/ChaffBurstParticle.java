@@ -37,7 +37,7 @@ public final class ChaffBurstParticle extends TextureSheetParticle {
       super(level, x, y, z);
       this.phase = super.random.nextFloat() * (float) (Math.PI * 2);
       Vector3f it = new Vector3f((float)vx, (float)vy, (float)vz);
-      int $i$a$-let-ChaffBurstParticle$fan$1 = 0;
+      int $i$a$_let_ChaffBurstParticle$fan$1 = 0;
       this.fan = it.lengthSquared() < 1.0E-4F ? it.set(1.0F, 0.0F, 0.0F) : it.normalize();
       this.strength = 1.0F;
       super.lifetime = 54;
@@ -81,7 +81,7 @@ public final class ChaffBurstParticle extends TextureSheetParticle {
       byte var11 = 32;
 
       for (int var12 = 0; var12 < var11; var12++) {
-         int $i$a$-repeat-ChaffBurstParticle$render$1 = 0;
+         int $i$a$_repeat_ChaffBurstParticle$render$1 = 0;
          float angle = this.phase + var12 * 2.399963F;
          float radial = 0.22F + var12 % 8 / 8.5F;
          Vector3f offset = new Vector3f(

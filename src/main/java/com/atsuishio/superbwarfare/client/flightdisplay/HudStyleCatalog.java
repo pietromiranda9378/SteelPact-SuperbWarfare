@@ -58,13 +58,13 @@ public final class HudStyleCatalog {
       HudStyleCatalog.GunsightStyle var10000 = HudStyleCatalog.GunsightStyle.Companion.find(style);
       if (var10000 != null) {
          HudStyleCatalog.GunsightStyle it = var10000;
-         int $i$a$-let-HudStyleCatalog$defaultRgb$1 = 0;
+         int $i$a$_let_HudStyleCatalog$defaultRgb$1 = 0;
          return it.getDefaultRgb();
       } else {
          HudStyleCatalog.CockpitHudStyle var5 = HudStyleCatalog.CockpitHudStyle.Companion.find(style);
          if (var5 != null) {
             HudStyleCatalog.CockpitHudStyle it = var5;
-            int $i$a$-let-HudStyleCatalog$defaultRgb$2 = 0;
+            int $i$a$_let_HudStyleCatalog$defaultRgb$2 = 0;
             return it.getDefaultRgb();
          } else {
             return 5046122;
@@ -169,7 +169,7 @@ public final class HudStyleCatalog {
 
          for (int var7 = $this$associateBy$iv.length; var6 < var7; var6++) {
             Object element$iv$iv = ((Object[])$this$associateByTo$iv$iv)[var6];
-            int $i$a$-associateBy-HudStyleCatalog$CockpitHudStyle$Companion$BY_NAME$1 = 0;
+            int $i$a$_associateBy_HudStyleCatalog$CockpitHudStyle$Companion$BY_NAME$1 = 0;
             destination$iv$iv.put(((HudStyleCatalog.CockpitHudStyle)element$iv$iv).name(), element$iv$iv);
          }
 
@@ -190,7 +190,7 @@ public final class HudStyleCatalog {
                   if (var10000 != null) {
                      String var2 = var10000;
                      Map var3 = HudStyleCatalog.CockpitHudStyle.BY_NAME;
-                     int $i$a$-let-HudStyleCatalog$CockpitHudStyle$Companion$find$1 = 0;
+                     int $i$a$_let_HudStyleCatalog$CockpitHudStyle$Companion$find$1 = 0;
                      return (HudStyleCatalog.CockpitHudStyle)var3.get(var2);
                   }
                }
@@ -330,7 +330,7 @@ public final class HudStyleCatalog {
 
          for (int element$iv$iv = $this$associateBy$iv.length; var6 < element$iv$iv; var6++) {
             Object element$iv$ivx = ((Object[])destination$iv$iv)[var6];
-            int $i$a$-associateBy-HudStyleCatalog$GunsightStyle$Companion$BY_NAME$1 = 0;
+            int $i$a$_associateBy_HudStyleCatalog$GunsightStyle$Companion$BY_NAME$1 = 0;
             destination$iv$ivx.put(((HudStyleCatalog.GunsightStyle)element$iv$ivx).name(), element$iv$ivx);
          }
 
@@ -344,7 +344,7 @@ public final class HudStyleCatalog {
 
          for (int var18 = $this$associateBy$iv.length; $i$f$associateByTo < var18; $i$f$associateByTo++) {
             Object element$iv$iv = ((Object[])var14)[$i$f$associateByTo];
-            int $i$a$-filterNot-HudStyleCatalog$GunsightStyle$Companion$SPECIFIC$1 = 0;
+            int $i$a$_filterNot_HudStyleCatalog$GunsightStyle$Companion$SPECIFIC$1 = 0;
             if (element$iv$iv != REFLECTOR && element$iv$iv != REVI && element$iv$iv != GYRO) {
                destination$iv$iv.add(element$iv$iv);
             }
@@ -367,7 +367,7 @@ public final class HudStyleCatalog {
                   if (var10000 != null) {
                      String var2 = var10000;
                      Map var3 = HudStyleCatalog.GunsightStyle.BY_NAME;
-                     int $i$a$-let-HudStyleCatalog$GunsightStyle$Companion$find$1 = 0;
+                     int $i$a$_let_HudStyleCatalog$GunsightStyle$Companion$find$1 = 0;
                      return (HudStyleCatalog.GunsightStyle)var3.get(var2);
                   }
                }

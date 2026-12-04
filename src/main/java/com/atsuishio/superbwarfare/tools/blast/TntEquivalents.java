@@ -68,7 +68,7 @@ public final class TntEquivalents {
       Double var10000 = explicit(from);
       if (var10000 != null) {
          double it = var10000.doubleValue();
-         int $i$a$-let-TntEquivalents$copy$1 = 0;
+         int $i$a$_let_TntEquivalents$copy$1 = 0;
          set(to, it);
       }
    }

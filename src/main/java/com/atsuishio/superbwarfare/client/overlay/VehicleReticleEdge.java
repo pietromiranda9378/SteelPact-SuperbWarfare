@@ -50,7 +50,7 @@ public final class VehicleReticleEdge {
       } else {
          if (previous != null) {
             double it = previous.doubleValue();
-            int $i$a$-takeIf-VehicleReticleEdge$cameraAngle$1 = 0;
+            int $i$a$_takeIf_VehicleReticleEdge$cameraAngle$1 = 0;
             Double var10000 = !Double.isInfinite(it) && !Double.isNaN(it) ? previous : null;
             if (var10000 != null) {
                return var10000;
@@ -74,7 +74,7 @@ public final class VehicleReticleEdge {
       double ty = Math.abs(dy) > 1.0E-9 ? halfY / Math.abs(dy) : Double.POSITIVE_INFINITY;
       Double var26 = Math.min(tx, ty);
       double it = var26.doubleValue();
-      int $i$a$-takeIf-VehicleReticleEdge$edgePoint$t$1 = 0;
+      int $i$a$_takeIf_VehicleReticleEdge$edgePoint$t$1 = 0;
       Double var10000 = !Double.isInfinite(it) && !Double.isNaN(it) ? var26 : null;
       double t = var10000 != null ? var10000 : 0.0;
       return TuplesKt.to(cx + dx * t, cy + dy * t);

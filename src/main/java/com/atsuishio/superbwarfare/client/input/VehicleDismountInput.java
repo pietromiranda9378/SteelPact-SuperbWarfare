@@ -149,7 +149,7 @@ public final class VehicleDismountInput {
    private final void cancel() {
       if (context != null) {
          VehicleDismountInput.Context it = context;
-         int $i$a$-let-VehicleDismountInput$cancel$1 = 0;
+         int $i$a$_let_VehicleDismountInput$cancel$1 = 0;
          INSTANCE.send(it, VehicleDismountEdge.CANCEL);
       }
 

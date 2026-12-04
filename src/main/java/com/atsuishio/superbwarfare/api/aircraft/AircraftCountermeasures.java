@@ -262,7 +262,7 @@ public final class AircraftCountermeasures {
 
                      Object element$iv = var47.next();
                      Entity it = (Entity)element$iv;
-                     int $i$a$-any-AircraftCountermeasures$tick$crewControlled$1 = 0;
+                     int $i$a$_any_AircraftCountermeasures$tick$crewControlled$1 = 0;
                      if (it instanceof ServerPlayer && ((ServerPlayer)it).isAlive() && !((ServerPlayer)it).isSpectator()) {
                         var59 = true;
                         break;
@@ -451,7 +451,7 @@ public final class AircraftCountermeasures {
 
                            Object element$iv = rawIncoming.next();
                            Entity it = (Entity)element$iv;
-                           int $i$a$-any-AircraftCountermeasures$tick$occupied$1 = 0;
+                           int $i$a$_any_AircraftCountermeasures$tick$occupied$1 = 0;
                            if (it instanceof ServerPlayer && ((ServerPlayer)it).isAlive() && !((ServerPlayer)it).isSpectator()) {
                               var56 = true;
                               break;
@@ -602,7 +602,7 @@ public final class AircraftCountermeasures {
 
             if (rwrEntries.size() < 24) {
                JsonObject var21 = new JsonObject();
-               int $i$a$-apply-AircraftCountermeasures$pollFfaThreats$1 = 0;
+               int $i$a$_apply_AircraftCountermeasures$pollFfaThreats$1 = 0;
                var21.addProperty("Kind", kind);
                var21.addProperty("Mode", mode);
                var21.addProperty("ActivePitbull", pitbull);
@@ -640,7 +640,7 @@ public final class AircraftCountermeasures {
       if (!Intrinsics.areEqual(serialized, this.lastSentRwrJson)) {
          this.lastSentRwrJson = serialized;
          JsonObject var28 = new JsonObject();
-         int $i$a$-apply-AircraftCountermeasures$pollFfaThreats$payload$1 = 0;
+         int $i$a$_apply_AircraftCountermeasures$pollFfaThreats$payload$1 = 0;
          var28.addProperty("Vehicle", this.vehicle.getUUID().toString());
          var28.addProperty("EntityId", this.vehicle.getId());
          var28.add("RwrThreats", (JsonElement)rwrEntries);
@@ -662,7 +662,7 @@ public final class AircraftCountermeasures {
       if (this.lastSentRwrJson.length() != 0 && !Intrinsics.areEqual(this.lastSentRwrJson, "[]")) {
          this.lastSentRwrJson = "[]";
          JsonObject var2 = new JsonObject();
-         int $i$a$-apply-AircraftCountermeasures$clearRwrClientIfNeeded$payload$1 = 0;
+         int $i$a$_apply_AircraftCountermeasures$clearRwrClientIfNeeded$payload$1 = 0;
          var2.addProperty("Vehicle", this.vehicle.getUUID().toString());
          var2.addProperty("EntityId", this.vehicle.getId());
          var2.add("RwrThreats", (JsonElement)(new JsonArray()));
@@ -933,7 +933,7 @@ public final class AircraftCountermeasures {
 
             for (Object element$iv : $this$forEach$iv) {
                FlareDecoyEntity it = (FlareDecoyEntity)element$iv;
-               int $i$a$-forEach-AircraftCountermeasures$launchFlares$1 = 0;
+               int $i$a$_forEach_AircraftCountermeasures$launchFlares$1 = 0;
                it.discard();
             }
 
@@ -948,7 +948,7 @@ public final class AircraftCountermeasures {
 
       for (Object element$iv : $this$forEach$iv) {
          FlareDecoyEntity it = (FlareDecoyEntity)element$iv;
-         int $i$a$-forEach-AircraftCountermeasures$launchFlares$2 = 0;
+         int $i$a$_forEach_AircraftCountermeasures$launchFlares$2 = 0;
          AircraftFfaBridge.INSTANCE.registerFlare(it, this.vehicle);
       }
 
@@ -984,7 +984,7 @@ public final class AircraftCountermeasures {
 
             for (Object element$iv : $this$forEach$iv) {
                FlareDecoyEntity it = (FlareDecoyEntity)element$iv;
-               int $i$a$-forEach-AircraftCountermeasures$launchPair$1 = 0;
+               int $i$a$_forEach_AircraftCountermeasures$launchPair$1 = 0;
                it.discard();
             }
 
@@ -1000,7 +1000,7 @@ public final class AircraftCountermeasures {
 
       for (Object element$iv : var19) {
          Entity p0 = (Entity)element$iv;
-         int $i$a$-forEach-AircraftCountermeasures$launchPair$2 = 0;
+         int $i$a$_forEach_AircraftCountermeasures$launchPair$2 = 0;
          var22.registerFlare(p0);
       }
 
@@ -1062,7 +1062,7 @@ public final class AircraftCountermeasures {
       Intrinsics.checkNotNullParameter(tag, "tag");
       CompoundTag var2 = new CompoundTag();
       String var6 = "AircraftCountermeasures";
-      int $i$a$-apply-AircraftCountermeasures$save$1 = 0;
+      int $i$a$_apply_AircraftCountermeasures$save$1 = 0;
       var2.putLong("FlareReadyAt", this.state.getFlareReadyAt());
       var2.putLong("ChaffReadyAt", this.state.getChaffReadyAt());
       var2.putInt("BurstUsed", this.state.burstExpenditure());
@@ -1142,7 +1142,7 @@ public final class AircraftCountermeasures {
             AircraftCountermeasureDefinition var10000 = data.getCountermeasures();
             if (var10000 == null) {
                AircraftCountermeasureDefinition var3 = AircraftCountermeasures.legacyFlares;
-               int $i$a$-takeIf-AircraftCountermeasures$Companion$definition$1 = 0;
+               int $i$a$_takeIf_AircraftCountermeasures$Companion$definition$1 = 0;
                var10000 = data.getHasDecoy() ? var3 : null;
             }
 
@@ -1229,7 +1229,7 @@ public final class AircraftCountermeasures {
                if (var4.hasNext()) {
                   Object element$iv = var4.next();
                   AircraftCountermeasures.Program it = (AircraftCountermeasures.Program)element$iv;
-                  int $i$a$-firstOrNull-AircraftCountermeasures$Program$Companion$fromCode$1 = 0;
+                  int $i$a$_firstOrNull_AircraftCountermeasures$Program$Companion$fromCode$1 = 0;
                   if (it.getCode() != (code & 3)) {
                      continue;
                   }

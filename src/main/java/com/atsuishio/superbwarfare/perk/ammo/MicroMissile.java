@@ -30,7 +30,7 @@ public final class MicroMissile extends AmmoPerk {
       if (!entity.level().isClientSide) {
          Double var6 = TntBlast.tableCharge("superbwarfare:perk/micro_missile");
          double it = var6.doubleValue();
-         int $i$a$-takeIf-MicroMissile$modifyProjectile$base$1 = 0;
+         int $i$a$_takeIf_MicroMissile$modifyProjectile$base$1 = 0;
          double base = (it > 0.0 ? var6 : null) != null ? it > 0.0 ? var6 : null : TntEquivalents.resolve(entity);
          TntEquivalents.set(entity, base * (0.8 + data.perk.getLevel(this) * 0.1));
       }
@@ -41,7 +41,7 @@ public final class MicroMissile extends AmmoPerk {
       Intrinsics.checkNotNullParameter(modifier, "modifier");
       super.modifyProperty(modifier);
       GunProp.Companion $this$modifyProperty_u24lambda_u241 = GunProp.Companion;
-      int $i$a$-with-MicroMissile$modifyProperty$1 = 0;
+      int $i$a$_with_MicroMissile$modifyProperty$1 = 0;
       GunProp var4 = GunProp.EXPLOSION_DAMAGE;
       modifier.set(var4, modifier.get(var4).doubleValue() * (0.8 + ((GunData)modifier.getData()).perk.getLevel(INSTANCE) * 0.1));
       var4 = GunProp.EXPLOSION_RADIUS;

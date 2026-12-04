@@ -155,7 +155,7 @@ public final class RadarSetTargetMessage extends ServerPacketPayload {
 
       for (Object element$iv : $this$forEach$iv) {
          AutoAimableEntity itx = (AutoAimableEntity)element$iv;
-         int $i$a$-forEach-RadarSetTargetMessage$handler$1$2 = 0;
+         int $i$a$_forEach_RadarSetTargetMessage$handler$1$2 = 0;
          itx.setTargetUUID(this$0.target.toString());
       }
 

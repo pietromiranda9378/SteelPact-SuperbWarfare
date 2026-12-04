@@ -198,7 +198,7 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
    protected void defineSynchedData() {
       super.defineSynchedData();
       SynchedEntityData $this$defineSynchedData_u24lambda_u240 = super.entityData;
-      int $i$a$-with-AutoAimableEntity$defineSynchedData$1 = 0;
+      int $i$a$_with_AutoAimableEntity$defineSynchedData$1 = 0;
       $this$defineSynchedData_u24lambda_u240.define(TARGET_UUID, "");
       $this$defineSynchedData_u24lambda_u240.define(OWNER_UUID, Optional.empty());
       $this$defineSynchedData_u24lambda_u240.define(ACTIVE, false);
@@ -425,9 +425,9 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
    public Entity seekNearLivingEntity(@NotNull Vec3 pos, double minAngle, double maxAngle, double minRange, double seekRange, double size) {
       Intrinsics.checkNotNullParameter(pos, "pos");
       AABB box = new AABB(pos, pos).inflate(seekRange);
-      int $i$a$-let-AutoAimableEntity$seekNearLivingEntity$1 = 0;
+      int $i$a$_let_AutoAimableEntity$seekNearLivingEntity$1 = 0;
       List target = this.level().getEntitiesOfClass(Entity.class, box, AutoAimableEntity::seekNearLivingEntity$lambda$4$lambda$2);
-      int $i$a$-also-AutoAimableEntity$seekNearLivingEntity$1$2 = 0;
+      int $i$a$_also_AutoAimableEntity$seekNearLivingEntity$1$2 = 0;
       Level var10000 = this.level();
       Intrinsics.checkNotNullExpressionValue(var10000, "level(...)");
       Intrinsics.checkNotNull(box);
@@ -448,7 +448,7 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
          label54: {
             var21 = var20.next();
             Entity targetx = (Entity)var21;
-            int $i$a$-find-AutoAimableEntity$seekNearLivingEntity$3 = 0;
+            int $i$a$_find_AutoAimableEntity$seekNearLivingEntity$3 = 0;
             if (targetx.distanceToSqr(this) > minRange * minRange && targetx.distanceToSqr(this) <= seekRange * seekRange) {
                AutoAimableEntity.Companion var23 = Companion;
                Intrinsics.checkNotNull(targetx);

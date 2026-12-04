@@ -101,7 +101,7 @@ public final class FarVehicleCopies {
          AircraftTerrainContact var10000 = vehicle.computed().getAircraftTerrainContact();
          if (var10000 != null) {
             AircraftTerrainContact definition = var10000;
-            int $i$a$-let-FarVehicleCopies$register$1 = 0;
+            int $i$a$_let_FarVehicleCopies$register$1 = 0;
             AircraftTerrainBox[] var5 = new AircraftTerrainBox[]{definition.getFuselage(), definition.getLandingGear()};
             List boxes = CollectionsKt.listOf(var5);
             Iterator var7 = boxes.iterator();
@@ -110,12 +110,12 @@ public final class FarVehicleCopies {
             }
 
             AircraftTerrainBox it = (AircraftTerrainBox)var7.next();
-            int $i$a$-maxOf-FarVehicleCopies$register$1$x$1 = 0;
+            int $i$a$_maxOf_FarVehicleCopies$register$1$x$1 = 0;
             double var10 = Math.max(Math.abs(it.getMinimum().x), Math.abs(it.getMaximum().x));
 
             while (var7.hasNext()) {
                AircraftTerrainBox itx = (AircraftTerrainBox)var7.next();
-               int $i$a$-maxOf-FarVehicleCopies$register$1$x$1x = 0;
+               int $i$a$_maxOf_FarVehicleCopies$register$1$x$1x = 0;
                double var14 = Math.max(Math.abs(itx.getMinimum().x), Math.abs(itx.getMaximum().x));
                var10 = Math.max(var10, var14);
             }
@@ -126,12 +126,12 @@ public final class FarVehicleCopies {
             }
 
             AircraftTerrainBox itx = (AircraftTerrainBox)var34.next();
-            int $i$a$-maxOf-FarVehicleCopies$register$1$y$1 = 0;
+            int $i$a$_maxOf_FarVehicleCopies$register$1$y$1 = 0;
             double var20 = Math.max(Math.abs(itx.getMinimum().y), Math.abs(itx.getMaximum().y));
 
             while (var34.hasNext()) {
                AircraftTerrainBox itxx = (AircraftTerrainBox)var34.next();
-               int $i$a$-maxOf-FarVehicleCopies$register$1$y$1x = 0;
+               int $i$a$_maxOf_FarVehicleCopies$register$1$y$1x = 0;
                double var24 = Math.max(Math.abs(itxx.getMinimum().y), Math.abs(itxx.getMaximum().y));
                var20 = Math.max(var20, var24);
             }
@@ -142,12 +142,12 @@ public final class FarVehicleCopies {
             }
 
             AircraftTerrainBox itxx = (AircraftTerrainBox)var38.next();
-            int $i$a$-maxOf-FarVehicleCopies$register$1$z$1 = 0;
+            int $i$a$_maxOf_FarVehicleCopies$register$1$z$1 = 0;
             double var37 = Math.max(Math.abs(itxx.getMinimum().z), Math.abs(itxx.getMaximum().z));
 
             while (var38.hasNext()) {
                AircraftTerrainBox itxxx = (AircraftTerrainBox)var38.next();
-               int $i$a$-maxOf-FarVehicleCopies$register$1$z$1x = 0;
+               int $i$a$_maxOf_FarVehicleCopies$register$1$z$1x = 0;
                double var30 = Math.max(Math.abs(itxxx.getMinimum().z), Math.abs(itxxx.getMaximum().z));
                var37 = Math.max(var37, var30);
             }
@@ -265,7 +265,7 @@ public final class FarVehicleCopies {
          String var60 = AircraftDamageSections.brokenModules(vehicle);
          if (var60 != null) {
             String broken = var60;
-            int $i$a$-let-FarVehicleCopies$capture$1 = 0;
+            int $i$a$_let_FarVehicleCopies$capture$1 = 0;
             byte[] var61 = vehicle.getOverride().getBytes(Charsets.UTF_8);
             Intrinsics.checkNotNullExpressionValue(var61, "getBytes(...)");
             int var62 = var61.length;
@@ -275,7 +275,7 @@ public final class FarVehicleCopies {
 
             for (Object var16 : sweep) {
                Entry encoded = (Entry)var16;
-               int $i$a$-sumOfInt-FarVehicleCopies$capture$1$bytes$1 = 0;
+               int $i$a$_sumOfInt_FarVehicleCopies$capture$1$bytes$1 = 0;
                byte[] var63 = ((String)encoded.getKey()).getBytes(Charsets.UTF_8);
                Intrinsics.checkNotNullExpressionValue(var63, "getBytes(...)");
                int var64 = var63.length;
@@ -306,7 +306,7 @@ public final class FarVehicleCopies {
                }
 
                ResourceLocation id = (ResourceLocation)element$iv;
-               int $i$a$-foldIndexed-FarVehicleCopies$capture$damaged$1 = 0;
+               int $i$a$_foldIndexed_FarVehicleCopies$capture$damaged$1 = 0;
                accumulator$iv = AircraftSurfaceModules.damaged(vehicle, id) ? accumulator$iv | 1 << var51 : accumulator$iv;
             }
 
@@ -343,7 +343,7 @@ public final class FarVehicleCopies {
                      sweep
                   );
                if (var46 != null) {
-                  int $i$a$-let-FarVehicleCopies$capture$2 = 0;
+                  int $i$a$_let_FarVehicleCopies$capture$2 = 0;
                   String encoded = var46.encode();
                   byte[] var67 = vehicle.getOverride().getBytes(Charsets.UTF_8);
                   Intrinsics.checkNotNullExpressionValue(var67, "getBytes(...)");
@@ -354,7 +354,7 @@ public final class FarVehicleCopies {
 
                   for (Object var22 : var53) {
                      Entry field = (Entry)var22;
-                     int $i$a$-sumOfInt-FarVehicleCopies$capture$2$bytes$1 = 0;
+                     int $i$a$_sumOfInt_FarVehicleCopies$capture$2$bytes$1 = 0;
                      byte[] var69 = ((String)field.getKey()).getBytes(Charsets.UTF_8);
                      Intrinsics.checkNotNullExpressionValue(var69, "getBytes(...)");
                      int var70 = var69.length;
@@ -458,7 +458,7 @@ public final class FarVehicleCopies {
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       Intrinsics.checkNotNullParameter(entry, "entry");
       if (!isCopy(vehicle) || !vehicle.level().isClientSide || vehicle.level().getEntity(vehicle.getId()) == vehicle) {
-         int $i$a$-require-FarVehicleCopies$apply$1 = 0;
+         int $i$a$_require_FarVehicleCopies$apply$1 = 0;
          String var16 = "Far state may only mutate a render copy";
          throw new IllegalArgumentException(var16.toString());
       } else {

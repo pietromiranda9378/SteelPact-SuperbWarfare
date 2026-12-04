@@ -53,16 +53,16 @@ public final class AircraftTargetingPods {
       JsonElement var10000 = store.get("Category");
       String category = var10000 != null ? var10000.getAsString() : null;
       if (Intrinsics.areEqual(category, "TARGETING_POD") != store.has("TargetingPod")) {
-         int $i$a$-require-AircraftTargetingPods$validateStore$1 = 0;
+         int $i$a$_require_AircraftTargetingPods$validateStore$1 = 0;
          String var19 = "A TARGETING_POD store needs a TargetingPod block, and only it has one";
          throw new IllegalArgumentException(var19.toString());
       } else {
          var10000 = store.get("AnyPylon");
          if (var10000 != null) {
             JsonElement raw = var10000;
-            int $i$a$-let-AircraftTargetingPods$validateStore$2 = 0;
+            int $i$a$_let_AircraftTargetingPods$validateStore$2 = 0;
             if (!Intrinsics.areEqual(category, "TARGETING_POD") && !Intrinsics.areEqual(category, "ECM_POD") || !raw.isJsonObject()) {
-               int $i$a$-require-AircraftTargetingPods$validateStore$2$1 = 0;
+               int $i$a$_require_AircraftTargetingPods$validateStore$2$1 = 0;
                String var28 = "AnyPylon is an object on a TARGETING_POD or ECM pod store";
                throw new IllegalArgumentException(var28.toString());
             }
@@ -86,7 +86,7 @@ public final class AircraftTargetingPods {
 
                   Object element$iv = var10.next();
                   String it = (String)element$iv;
-                  int $i$a$-all-AircraftTargetingPods$validateStore$2$2 = 0;
+                  int $i$a$_all_AircraftTargetingPods$validateStore$2$2 = 0;
                   if (!Intrinsics.areEqual(it, "ExceptMounts")) {
                      var48 = false;
                      break;
@@ -104,7 +104,7 @@ public final class AircraftTargetingPods {
             if (var10000 != null) {
                label141: {
                   JsonElement except = var10000;
-                  int $i$a$-let-AircraftTargetingPods$validateStore$2$4 = 0;
+                  int $i$a$_let_AircraftTargetingPods$validateStore$2$4 = 0;
                   if (except.isJsonArray() && except.getAsJsonArray().size() <= 32) {
                      JsonArray var50 = except.getAsJsonArray();
                      Intrinsics.checkNotNullExpressionValue(var50, "getAsJsonArray(...)");
@@ -125,7 +125,7 @@ public final class AircraftTargetingPods {
                            label133: {
                               Object element$iv = var14.next();
                               JsonElement it = (JsonElement)element$iv;
-                              int $i$a$-all-AircraftTargetingPods$validateStore$2$4$1 = 0;
+                              int $i$a$_all_AircraftTargetingPods$validateStore$2$4$1 = 0;
                               if (it.isJsonPrimitive() && it.getAsJsonPrimitive().isString()) {
                                  String var51 = it.getAsString();
                                  Intrinsics.checkNotNullExpressionValue(var51, "getAsString(...)");
@@ -155,7 +155,7 @@ public final class AircraftTargetingPods {
                }
 
                if (!var54) {
-                  int $i$a$-require-AircraftTargetingPods$validateStore$2$4$2 = 0;
+                  int $i$a$_require_AircraftTargetingPods$validateStore$2$4$2 = 0;
                   String var45 = "ExceptMounts lists up to 32 mount ids";
                   throw new IllegalArgumentException(var45.toString());
                }
@@ -166,7 +166,7 @@ public final class AircraftTargetingPods {
          if (var10000 != null) {
             JsonElement pod = var10000;
             if (!pod.isJsonObject() || !store.has("Model")) {
-               int $i$a$-require-AircraftTargetingPods$validateStore$3 = 0;
+               int $i$a$_require_AircraftTargetingPods$validateStore$3 = 0;
                String var23 = "TargetingPod describes the eye of a modelled pod";
                throw new IllegalArgumentException(var23.toString());
             } else {
@@ -189,7 +189,7 @@ public final class AircraftTargetingPods {
 
                      Object element$iv = var29.next();
                      String it = (String)element$iv;
-                     int $i$a$-all-AircraftTargetingPods$validateStore$4 = 0;
+                     int $i$a$_all_AircraftTargetingPods$validateStore$4 = 0;
                      String[] var41 = new String[]{"Eye", "YawLimit", "PitchMin", "PitchMax", "MaxZoom", "Range"};
                      if (!SetsKt.setOf(var41).contains(it)) {
                         var57 = false;
@@ -205,13 +205,13 @@ public final class AircraftTargetingPods {
                } else {
                   Vec3 var58 = AircraftArmamentRegistry.INSTANCE.vector(blockx.get("Eye"));
                   if (var58 == null) {
-                     int $i$a$-requireNotNull-AircraftTargetingPods$validateStore$eye$1 = 0;
+                     int $i$a$_requireNotNull_AircraftTargetingPods$validateStore$eye$1 = 0;
                      String var33 = "TargetingPod Eye must be a finite [x, y, z]";
                      throw new IllegalArgumentException(var33.toString());
                   } else {
                      Vec3 eye = var58;
                      if (!(eye.length() <= 8.0)) {
-                        int $i$a$-require-AircraftTargetingPods$validateStore$6 = 0;
+                        int $i$a$_require_AircraftTargetingPods$validateStore$6 = 0;
                         String var31 = "TargetingPod Eye is outside the store model";
                         throw new IllegalArgumentException(var31.toString());
                      } else {
@@ -244,9 +244,9 @@ public final class AircraftTargetingPods {
                throw new IllegalArgumentException(var3.toString());
             } else {
                if (pod.get("MaxZoom") != null) {
-                  int $i$a$-let-AircraftTargetingPods$validateGimbal$1 = 0;
+                  int $i$a$_let_AircraftTargetingPods$validateGimbal$1 = 0;
                   double z = validateGimbal$number(pod, "MaxZoom");
-                  int $i$a$-let-AircraftTargetingPods$validateGimbal$1$1 = 0;
+                  int $i$a$_let_AircraftTargetingPods$validateGimbal$1$1 = 0;
                   if (Double.isInfinite(z) || Double.isNaN(z) || (1.0 <= z ? !(z <= 24.0) : true)) {
                      String var11 = "Failed requirement.";
                      throw new IllegalArgumentException(var11.toString());
@@ -254,9 +254,9 @@ public final class AircraftTargetingPods {
                }
 
                if (pod.get("Range") != null) {
-                  int $i$a$-let-AircraftTargetingPods$validateGimbal$2 = 0;
+                  int $i$a$_let_AircraftTargetingPods$validateGimbal$2 = 0;
                   double r = validateGimbal$number(pod, "Range");
-                  int $i$a$-let-AircraftTargetingPods$validateGimbal$2$1 = 0;
+                  int $i$a$_let_AircraftTargetingPods$validateGimbal$2$1 = 0;
                   if (Double.isInfinite(r) || Double.isNaN(r) || (1.0 <= r ? !(r <= 8192.0) : true)) {
                      String var19 = "Failed requirement.";
                      throw new IllegalArgumentException(var19.toString());
@@ -292,9 +292,9 @@ public final class AircraftTargetingPods {
                JsonElement var16 = mount.get("AllowUniversalStores");
                if (var16 != null) {
                   JsonElement flag = var16;
-                  int $i$a$-let-AircraftTargetingPods$offeredOn$1 = 0;
+                  int $i$a$_let_AircraftTargetingPods$offeredOn$1 = 0;
                   if (!flag.isJsonPrimitive() || !flag.getAsJsonPrimitive().isBoolean()) {
-                     int $i$a$-require-AircraftTargetingPods$offeredOn$1$1 = 0;
+                     int $i$a$_require_AircraftTargetingPods$offeredOn$1$1 = 0;
                      String var13 = "Mount AllowUniversalStores must be Boolean";
                      throw new IllegalArgumentException(var13.toString());
                   }
@@ -327,7 +327,7 @@ public final class AircraftTargetingPods {
 
                               Object element$iv = var8.next();
                               JsonElement it = (JsonElement)element$iv;
-                              int $i$a$-none-AircraftTargetingPods$offeredOn$2 = 0;
+                              int $i$a$_none_AircraftTargetingPods$offeredOn$2 = 0;
                               if (Intrinsics.areEqual(it.getAsString(), id)) {
                                  var20 = false;
                                  break;
@@ -360,10 +360,10 @@ public final class AircraftTargetingPods {
       } else {
          AircraftTargetingPods.Universal offered = universal.get(definition);
          if (offered != null) {
-            int $i$a$-takeIf-AircraftTargetingPods$withUniversalStores$1 = 0;
+            int $i$a$_takeIf_AircraftTargetingPods$withUniversalStores$1 = 0;
             AircraftTargetingPods.Universal result = offered.getStores() == stores ? offered : null;
             if (result != null) {
-               $i$a$-takeIf-AircraftTargetingPods$withUniversalStores$1 = 0;
+               $i$a$_takeIf_AircraftTargetingPods$withUniversalStores$1 = 0;
                return result.getDefinition();
             }
          }
@@ -375,7 +375,7 @@ public final class AircraftTargetingPods {
 
          for (Object element$iv$iv : $this$filter$iv) {
             Entry id = (Entry)element$iv$iv;
-            int $i$a$-filter-AircraftTargetingPods$withUniversalStores$offered$1 = 0;
+            int $i$a$_filter_AircraftTargetingPods$withUniversalStores$offered$1 = 0;
             JsonObject store = (JsonObject)id.getValue();
             if (store.has("AnyPylon") && (INSTANCE.isPod(store) || AircraftEcmPods.INSTANCE.isPod(store))) {
                destination$iv$iv.add(element$iv$iv);
@@ -398,7 +398,7 @@ public final class AircraftTargetingPods {
                      JsonArray var36 = mount.getAsJsonArray("AllowedStores");
                      if (var36 == null) {
                         JsonArray $i$f$none = new JsonArray();
-                        int $i$a$-also-AircraftTargetingPods$withUniversalStores$allowed$1 = 0;
+                        int $i$a$_also_AircraftTargetingPods$withUniversalStores$allowed$1 = 0;
                         mount.add("AllowedStores", (JsonElement)$i$f$none);
                         var36 = $i$f$none;
                      }
@@ -420,7 +420,7 @@ public final class AircraftTargetingPods {
 
                            Object element$iv = it.next();
                            JsonElement itx = (JsonElement)element$iv;
-                           int $i$a$-none-AircraftTargetingPods$withUniversalStores$3 = 0;
+                           int $i$a$_none_AircraftTargetingPods$withUniversalStores$3 = 0;
                            if (Intrinsics.areEqual(itx.getAsString(), id.toString())) {
                               var37 = false;
                               break;
@@ -464,7 +464,7 @@ public final class AircraftTargetingPods {
 
          for (Object element$iv : $this$first$iv) {
             AircraftStoreAttachment.Placement it = (AircraftStoreAttachment.Placement)element$iv;
-            int $i$a$-first-AircraftTargetingPods$eye$placement$1 = 0;
+            int $i$a$_first_AircraftTargetingPods$eye$placement$1 = 0;
             if (it.getPosition() == position) {
                AircraftStoreAttachment.Placement placement = (AircraftStoreAttachment.Placement)element$iv;
                Vec3 var16 = placement.getPoint();
@@ -488,10 +488,10 @@ public final class AircraftTargetingPods {
       Vec3 eye = this.eye(mount, store, storeId, position);
       JsonObject var7 = new JsonObject();
       JsonObject $this$storePod_u24lambda_u2430 = var7;
-      int $i$a$-apply-AircraftTargetingPods$storePod$1 = 0;
+      int $i$a$_apply_AircraftTargetingPods$storePod$1 = 0;
       JsonArray var10 = new JsonArray();
       String var12 = "Position";
-      int $i$a$-apply-AircraftTargetingPods$storePod$1$1 = 0;
+      int $i$a$_apply_AircraftTargetingPods$storePod$1$1 = 0;
       var10.add(eye.x);
       var10.add(eye.y);
       var10.add(eye.z);
@@ -503,7 +503,7 @@ public final class AircraftTargetingPods {
          JsonElement var10000 = gimbal.get(keyx);
          if (var10000 != null) {
             JsonElement it = var10000;
-            int $i$a$-let-AircraftTargetingPods$storePod$1$2 = 0;
+            int $i$a$_let_AircraftTargetingPods$storePod$1$2 = 0;
             $this$storePod_u24lambda_u2430.add(keyx, it.deepCopy());
          }
       }
@@ -553,7 +553,7 @@ public final class AircraftTargetingPods {
       Intrinsics.checkNotNullParameter(detached, "detached");
       JsonObject var5 = definition.getAsJsonObject("Pod");
       if (var5 != null) {
-         int $i$a$-let-AircraftTargetingPods$effective$1 = 0;
+         int $i$a$_let_AircraftTargetingPods$effective$1 = 0;
          return var5;
       } else {
          for (JsonObject mount : AircraftArmamentRegistry.INSTANCE.mounts(definition)) {
@@ -583,7 +583,7 @@ public final class AircraftTargetingPods {
 
                            Object element$iv = var11.next();
                            JsonElement it = (JsonElement)element$iv;
-                           int $i$a$-none-AircraftTargetingPods$effective$2 = 0;
+                           int $i$a$_none_AircraftTargetingPods$effective$2 = 0;
                            if (Intrinsics.areEqual(it.getAsString(), id)) {
                               var23 = false;
                               break;
@@ -600,7 +600,7 @@ public final class AircraftTargetingPods {
                      JsonObject var25 = (JsonObject)store.invoke(id);
                      if (var25 != null) {
                         JsonObject var19 = var25;
-                        int $i$a$-takeIf-AircraftTargetingPods$effective$pod$1 = 0;
+                        int $i$a$_takeIf_AircraftTargetingPods$effective$pod$1 = 0;
                         JsonObject var26 = this.isPod(var19) ? var19 : null;
                         if (var26 != null) {
                            JsonObject pod = var26;
@@ -643,7 +643,7 @@ public final class AircraftTargetingPods {
                   if (var11.hasNext()) {
                      Object element$iv = var11.next();
                      JsonObject it = (JsonObject)element$iv;
-                     int $i$a$-firstOrNull-AircraftTargetingPods$sweptPosition$mount$1 = 0;
+                     int $i$a$_firstOrNull_AircraftTargetingPods$sweptPosition$mount$1 = 0;
                      if (!Intrinsics.areEqual(it.get("Id").getAsString(), mountId)) {
                         continue;
                      }
@@ -702,7 +702,7 @@ public final class AircraftTargetingPods {
                   if (var11.hasNext()) {
                      Object element$iv = var11.next();
                      JsonObject it = (JsonObject)element$iv;
-                     int $i$a$-firstOrNull-AircraftTargetingPods$sweptPositionAtFraction$mount$1 = 0;
+                     int $i$a$_firstOrNull_AircraftTargetingPods$sweptPositionAtFraction$mount$1 = 0;
                      if (!Intrinsics.areEqual(it.get("Id").getAsString(), mountId)) {
                         continue;
                      }
@@ -743,14 +743,14 @@ public final class AircraftTargetingPods {
       JsonElement var10000 = $pod.get(key);
       if (var10000 != null) {
          JsonElement var2 = var10000;
-         int $i$a$-takeIf-AircraftTargetingPods$validateGimbal$number$1 = 0;
+         int $i$a$_takeIf_AircraftTargetingPods$validateGimbal$number$1 = 0;
          var10000 = var2.isJsonPrimitive() && var2.getAsJsonPrimitive().isNumber() ? var2 : null;
       } else {
          var10000 = null;
       }
 
       if (var10000 == null) {
-         int $i$a$-requireNotNull-AircraftTargetingPods$validateGimbal$number$2 = 0;
+         int $i$a$_requireNotNull_AircraftTargetingPods$validateGimbal$number$2 = 0;
          String var6 = key + " must be a number";
          throw new IllegalArgumentException(var6.toString());
       } else {

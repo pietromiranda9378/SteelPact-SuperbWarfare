@@ -162,7 +162,7 @@ public final class AircraftDetachedWings {
             label81: {
                Object element$iv = var7.next();
                AircraftDetachedWings.Key it = (AircraftDetachedWings.Key)element$iv;
-               int $i$a$-any-AircraftDetachedWings$hasCapturedFuselage$1 = 0;
+               int $i$a$_any_AircraftDetachedWings$hasCapturedFuselage$1 = 0;
                if (Intrinsics.areEqual(it.getId(), id) && it.getSide() == side) {
                   long var11 = it.getStarted();
                   if (0L <= var11 ? var11 <= impactTime : false) {
@@ -201,7 +201,7 @@ public final class AircraftDetachedWings {
                label63: {
                   Object element$iv = var15.next();
                   AircraftDetachedWings.Key it = (AircraftDetachedWings.Key)element$iv;
-                  int $i$a$-any-AircraftDetachedWings$hasCapturedFuselage$2 = 0;
+                  int $i$a$_any_AircraftDetachedWings$hasCapturedFuselage$2 = 0;
                   if (Intrinsics.areEqual(it.getId(), id) && it.getSide() == side) {
                      long var19 = it.getStarted();
                      if (0L <= var19 ? var19 <= impactTime : false) {
@@ -283,7 +283,7 @@ public final class AircraftDetachedWings {
          boolean var22;
          label70: {
             spin = new Vec3(vehicle.getAircraftWreckMotionX(), vehicle.getAircraftWreckMotionY(), vehicle.getAircraftWreckMotionZ());
-            int $i$a$-takeIf-AircraftDetachedWings$launchTurret$launch$1 = 0;
+            int $i$a$_takeIf_AircraftDetachedWings$launchTurret$launch$1 = 0;
             double groundLife = spin.x;
             if (!Double.isInfinite(groundLife) && !Double.isNaN(groundLife)) {
                groundLife = spin.y;
@@ -309,7 +309,7 @@ public final class AircraftDetachedWings {
          spin = new Vec3(0.015 + seeded.nextDouble() * 0.03, seeded.nextDouble() * 0.04 - 0.02, seeded.nextDouble() * 0.03 - 0.015);
          Integer var18 = vehicle.computed().getDestroyInfo().getWreckLifetimeTicks();
          int it = var18.intValue();
-         int $i$a$-takeIf-AircraftDetachedWings$launchTurret$hullLife$1 = 0;
+         int $i$a$_takeIf_AircraftDetachedWings$launchTurret$hullLife$1 = 0;
          int hullLife = (it > 0 ? var18 : null) != null ? it > 0 ? var18 : null : 400;
          int elapsed = (int)RangesKt.coerceAtLeast(vehicle.level().getGameTime() - vehicle.getAircraftWreckStart(), 0L);
          int groundLife = RangesKt.coerceIn(hullLife - elapsed, 100, 6000);
@@ -339,7 +339,7 @@ public final class AircraftDetachedWings {
 
    private final BlockHitResult clip(Vec3 start, Vec3 end) {
       BlockHitResult var3 = ClientDebrisTerrain.INSTANCE.clip(new ClipContext(start, end, Block.COLLIDER, Fluid.ANY, (Entity)Minecraft.getInstance().player));
-      int $i$a$-takeUnless-AircraftDetachedWings$clip$1 = 0;
+      int $i$a$_takeUnless_AircraftDetachedWings$clip$1 = 0;
       return var3.getType() != Type.MISS ? var3 : null;
    }
 
@@ -383,7 +383,7 @@ public final class AircraftDetachedWings {
          boolean var39;
          label117: {
             var10 = new Vec3(vehicle.getAircraftWreckMotionX(), vehicle.getAircraftWreckMotionY(), vehicle.getAircraftWreckMotionZ());
-            int $i$a$-takeIf-AircraftDetachedWings$capture$stored$1 = 0;
+            int $i$a$_takeIf_AircraftDetachedWings$capture$stored$1 = 0;
             double elapsed = var10.x;
             if (!Double.isInfinite(elapsed) && !Double.isNaN(elapsed)) {
                elapsed = var10.y;
@@ -429,7 +429,7 @@ public final class AircraftDetachedWings {
          Intrinsics.checkNotNull(stored);
          Vec3 inherited = var42.lateCaptureVelocity(stored, elapsed, friction, gravity);
          Vec3 it = center.subtract(vehicle.getBoundingBox().getCenter());
-         int $i$a$-let-AircraftDetachedWings$capture$away$1 = 0;
+         int $i$a$_let_AircraftDetachedWings$capture$away$1 = 0;
          Vec3 away = new Vec3(it.x, it.y * 0.3, it.z);
          Vec3 outward = away.lengthSqr() > 1.0E-6 ? away.normalize() : new Vec3(random.nextDouble() - 0.5, 0.0, random.nextDouble() - 0.5).normalize();
          Vector3d rawForward = vehicle.getVehicleTransform(1.0F).transformDirection(new Vector3d(0.0, 0.0, 1.0));
@@ -438,7 +438,7 @@ public final class AircraftDetachedWings {
             var43 = new Vec3(rawForward.x, rawForward.y, rawForward.z);
          } else {
             Vector3f itx = vehicle.getForwardDirection();
-            int $i$a$-let-AircraftDetachedWings$capture$forward$1 = 0;
+            int $i$a$_let_AircraftDetachedWings$capture$forward$1 = 0;
             var43 = new Vec3(itx.x, itx.y, itx.z);
          }
 
@@ -642,7 +642,7 @@ public final class AircraftDetachedWings {
 
                for (Object element$iv$iv : $this$filter$iv) {
                   AircraftDetachedWings.Part it = (AircraftDetachedWings.Part)element$iv$iv;
-                  int $i$a$-filter-AircraftDetachedWings$tick$fragments$1 = 0;
+                  int $i$a$_filter_AircraftDetachedWings$tick$fragments$1 = 0;
                   if (it.getFuselage()) {
                      destination$iv$iv.add(element$iv$iv);
                   }
@@ -660,7 +660,7 @@ public final class AircraftDetachedWings {
 
                   for (Object item$iv$iv : $this$map$iv) {
                      AircraftDetachedWings.Part var79 = (AircraftDetachedWings.Part)item$iv$iv;
-                     int $i$a$-map-AircraftDetachedWings$tick$owners$ids$1 = 0;
+                     int $i$a$_map_AircraftDetachedWings$tick$owners$ids$1 = 0;
                      destination$iv$ivx.add(var79.getOwner());
                   }
 
@@ -685,7 +685,7 @@ public final class AircraftDetachedWings {
 
                   for (Object element$iv$ivxx : $this$filterIsInstance$iv) {
                      VehicleEntity it = (VehicleEntity)element$iv$ivxx;
-                     int $i$a$-filter-AircraftDetachedWings$tick$owners$native$1 = 0;
+                     int $i$a$_filter_AircraftDetachedWings$tick$owners$native$1 = 0;
                      if (ids.contains(it.getUUID())) {
                         destination$iv$ivxxx.add(element$iv$ivxx);
                      }
@@ -699,7 +699,7 @@ public final class AircraftDetachedWings {
 
                   for (Object element$iv$ivxxx : $this$filterIsInstance$iv) {
                      VehicleEntity var92 = (VehicleEntity)element$iv$ivxxx;
-                     int $i$a$-associateBy-AircraftDetachedWings$tick$owners$native$2 = 0;
+                     int $i$a$_associateBy_AircraftDetachedWings$tick$owners$native$2 = 0;
                      destination$iv$ivxxxx.put(var92.getUUID(), element$iv$ivxxx);
                   }
 
@@ -715,7 +715,7 @@ public final class AircraftDetachedWings {
                      Map var107 = result$iv;
                      UUID var88 = (UUID)element$iv$ivxxx;
                      Map var25 = var107;
-                     int $i$a$-associateWith-AircraftDetachedWings$tick$owners$1 = 0;
+                     int $i$a$_associateWith_AircraftDetachedWings$tick$owners$1 = 0;
                      VehicleEntity var108 = (VehicleEntity)native.get(var88);
                      if (var108 == null) {
                         var108 = FarVehicleCopies.INSTANCE.find(var88);
@@ -733,7 +733,7 @@ public final class AircraftDetachedWings {
                byte var37 = 4;
 
                for (int var45 = 0; var45 < var37; var45++) {
-                  int $i$a$-repeat-AircraftDetachedWings$tick$3 = 0;
+                  int $i$a$_repeat_AircraftDetachedWings$tick$3 = 0;
                   int i = 0;
 
                   for (int var71 = fragments.size(); i < var71; i++) {

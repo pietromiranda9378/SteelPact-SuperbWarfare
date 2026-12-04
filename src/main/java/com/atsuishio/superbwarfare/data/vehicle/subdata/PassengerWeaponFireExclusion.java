@@ -111,7 +111,7 @@ public final class PassengerWeaponFireExclusion {
 
                Object element$iv = var5.next();
                float it = ((Number)element$iv).floatValue();
-               int $i$a$-all-PassengerWeaponFireExclusion$rangeValid$1 = 0;
+               int $i$a$_all_PassengerWeaponFireExclusion$rangeValid$1 = 0;
                if (Float.isInfinite(it) || Float.isNaN(it) || (-limit <= it ? !(it <= limit) : true)) {
                   var10000 = false;
                   break;

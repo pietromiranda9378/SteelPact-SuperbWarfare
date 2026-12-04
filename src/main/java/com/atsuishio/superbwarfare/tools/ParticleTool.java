@@ -69,7 +69,7 @@ public final class ParticleTool {
       Intrinsics.checkNotNullParameter(handler, "handler");
       LinkedHashMap var2 = explosionFxHandlers;
       synchronized (var2) {
-         int $i$a$-synchronized-ParticleTool$registerExplosionFxHandler$1 = 0;
+         int $i$a$_synchronized_ParticleTool$registerExplosionFxHandler$1 = 0;
          explosionFxHandlers.put(id, handler);
          Unit var5 = Unit.INSTANCE;
       }
@@ -81,7 +81,7 @@ public final class ParticleTool {
       Intrinsics.checkNotNullParameter(id, "id");
       LinkedHashMap var1 = explosionFxHandlers;
       synchronized (var1) {
-         int $i$a$-synchronized-ParticleTool$unregisterExplosionFxHandler$1 = 0;
+         int $i$a$_synchronized_ParticleTool$unregisterExplosionFxHandler$1 = 0;
          return explosionFxHandlers.remove(id) != null;
       }
    }
@@ -199,7 +199,7 @@ public final class ParticleTool {
          LinkedHashMap var7 = explosionFxHandlers;
          List var18;
          synchronized (var7) {
-            int $i$a$-synchronized-ParticleTool$dispatchExplosionFxToAudience$handlers$1 = 0;
+            int $i$a$_synchronized_ParticleTool$dispatchExplosionFxToAudience$handlers$1 = 0;
             List var16 = MapsKt.toList(explosionFxHandlers);
             var18 = var16;
          }
@@ -716,7 +716,7 @@ public final class ParticleTool {
       double phase = Math.random() * Math.PI * 2;
 
       for (int var9 = 0; var9 < count; var9++) {
-         int $i$a$-repeat-ParticleTool$spawnRadialParticles$1 = 0;
+         int $i$a$_repeat_ParticleTool$spawnRadialParticles$1 = 0;
          Vec3 direction = new Vec3(1.0, 0.0, 0.0).yRot((float)(phase + (Math.PI * 2) * var9 / count));
          sendParticle(level, particle, center.x, center.y, center.z, 0, direction.x, direction.y, direction.z, speed, true);
       }
@@ -782,7 +782,7 @@ public final class ParticleTool {
       Intrinsics.checkNotNullParameter(pos, "pos");
 
       for (int var4 = 0; var4 < count; var4++) {
-         int $i$a$-repeat-ParticleTool$spawnBarrelSmoke$1 = 0;
+         int $i$a$_repeat_ParticleTool$spawnBarrelSmoke$1 = 0;
          Object var10001 = ModParticleTypes.RISING_SMOKE.get();
          Intrinsics.checkNotNullExpressionValue(var10001, "get(...)");
          sendParticle(level, (ParticleOptions)var10001, pos.x, pos.y, pos.z, 0, v0.x, v0.y, v0.z, 0.22, true);

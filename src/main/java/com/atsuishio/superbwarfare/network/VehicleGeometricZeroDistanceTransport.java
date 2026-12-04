@@ -71,7 +71,7 @@ public final class VehicleGeometricZeroDistanceTransport {
                      if (selectedWeaponIndex == message.getSelectedWeaponIndex() && vehiclex.resolveVehicleFlightStrategy() == null) {
                         VehicleAimProfile hasFcs = vehiclex.resolveVehicleAimProfile(message.getSeatIndex(), selectedWeaponIndex);
                         if (hasFcs != null) {
-                           int $i$a$-takeIf-VehicleGeometricZeroDistanceTransport$admit$profile$1 = 0;
+                           int $i$a$_takeIf_VehicleGeometricZeroDistanceTransport$admit$profile$1 = 0;
                            VehicleAimProfile connection = hasFcs.getChannel() == VehicleAimChannel.TURRET
                                  && hasFcs.getDefaultMode() == VehicleAimMode.PLAYER_LOOK_AIM
                               ? hasFcs
@@ -266,7 +266,7 @@ public final class VehicleGeometricZeroDistanceTransport {
       Intrinsics.checkNotNullParameter($message, "$message");
       VehicleGeometricZeroDistanceTransport var7 = INSTANCE;
       synchronized (var7) {
-         int $i$a$-synchronized-VehicleGeometricZeroDistanceTransport$admit$1$1$1 = 0;
+         int $i$a$_synchronized_VehicleGeometricZeroDistanceTransport$admit$1$1$1 = 0;
          Long var12 = pending.remove($connection);
       }
 
@@ -285,7 +285,7 @@ public final class VehicleGeometricZeroDistanceTransport {
          VehicleGeometricZeroDistanceAckMessage var14 = INSTANCE.fcsAcknowledgement($player, $vehicle, $message, completed);
          if (var14 != null) {
             VehicleGeometricZeroDistanceAckMessage it = var14;
-            int $i$a$-let-VehicleGeometricZeroDistanceTransport$admit$1$1$2 = 0;
+            int $i$a$_let_VehicleGeometricZeroDistanceTransport$admit$1$1$2 = 0;
             MinecraftUtil.sendPacketTo((Player)$player, it);
          }
       }

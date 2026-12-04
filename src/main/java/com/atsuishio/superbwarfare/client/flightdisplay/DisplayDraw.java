@@ -84,7 +84,7 @@ public final class DisplayDraw {
       float dy = y1 - y0;
       Float ny = (float)Math.sqrt(dx * dx + dy * dy);
       float it = ny.floatValue();
-      int $i$a$-takeIf-DisplayDraw$line$len$1 = 0;
+      int $i$a$_takeIf_DisplayDraw$line$len$1 = 0;
       Float var10000 = it > 1.0E-4F ? ny : null;
       if ((it > 1.0E-4F ? ny : null) != null) {
          float len = var10000;
@@ -293,7 +293,7 @@ public final class DisplayDraw {
          float dy = y1 - y0;
          Float ny = (float)Math.sqrt(dx * dx + dy * dy);
          float it = ny.floatValue();
-         int $i$a$-takeIf-DisplayDraw$Shapes$line$len$1 = 0;
+         int $i$a$_takeIf_DisplayDraw$Shapes$line$len$1 = 0;
          Float var10000 = it > 1.0E-4F ? ny : null;
          if ((it > 1.0E-4F ? ny : null) != null) {
             float len = var10000;
