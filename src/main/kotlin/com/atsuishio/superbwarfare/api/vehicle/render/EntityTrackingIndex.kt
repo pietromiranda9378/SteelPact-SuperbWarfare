@@ -160,7 +160,7 @@ object EntityTrackingIndex {
         val snap = snapshot(map)
         val reach = viewDistance * 16.0 + MARGIN
         val reachSquared = reach * reach
-        val far = FarTerrainServer.INSTANCE.raisesProjectileRange(player)
+        val far = FarTerrainServer.raisesProjectileRange(player)
         val operators = AircraftTvGuidance.INSTANCE.hasOperators()
         val px = player.x
         val pz = player.z
@@ -221,7 +221,7 @@ object EntityTrackingIndex {
             if (tracked in kept) continue
             val accessor = tracked as FarProjectileTrackedEntityAccessor
             val entity = accessor.`sbw$entity`()
-            val range = FarTerrainServer.INSTANCE.projectileTrackingRange(player, entity, viewDistance * 16)
+            val range = FarTerrainServer.projectileTrackingRange(player, entity, viewDistance * 16)
             val dx = player.x - entity.x
             val dz = player.z - entity.z
             if (!accessor.`sbw$seenBy`().contains(player.connection) &&

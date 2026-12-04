@@ -575,12 +575,6 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
 
    // $VF: synthetic method
    // $VF: bridge method
-   public RenderType getRenderType(GeoAnimatable p0, ResourceLocation p1, MultiBufferSource p2, float p3) {
-      return this.getRenderType((T)p0, p1, p2, p3);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
    public int m_114508_(Entity p0, BlockPos p1) {
       return this.getSkyLightLevel((T)p0, p1);
    }
@@ -592,94 +586,6 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
    }
 
    // $VF: synthetic method
-   // $VF: bridge method
-   public void m_7392_(Entity p0, float p1, float p2, PoseStack p3, MultiBufferSource p4, int p5) {
-      this.render((T)p0, p1, p2, p3, p4, p5);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void actuallyRender(
-      PoseStack p0,
-      Entity p1,
-      BakedGeoModel p2,
-      RenderType p3,
-      MultiBufferSource p4,
-      VertexConsumer p5,
-      boolean p6,
-      float p7,
-      int p8,
-      int p9,
-      float p10,
-      float p11,
-      float p12,
-      float p13
-   ) {
-      this.actuallyRender(p0, (T)p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void actuallyRender(
-      PoseStack p0,
-      GeoAnimatable p1,
-      BakedGeoModel p2,
-      RenderType p3,
-      MultiBufferSource p4,
-      VertexConsumer p5,
-      boolean p6,
-      float p7,
-      int p8,
-      int p9,
-      float p10,
-      float p11,
-      float p12,
-      float p13
-   ) {
-      this.actuallyRender(p0, (T)p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void renderRecursively(
-      PoseStack p0,
-      Entity p1,
-      GeoBone p2,
-      RenderType p3,
-      MultiBufferSource p4,
-      VertexConsumer p5,
-      boolean p6,
-      float p7,
-      int p8,
-      int p9,
-      float p10,
-      float p11,
-      float p12,
-      float p13
-   ) {
-      this.renderRecursively(p0, (T)p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void renderRecursively(
-      PoseStack p0,
-      GeoAnimatable p1,
-      GeoBone p2,
-      RenderType p3,
-      MultiBufferSource p4,
-      VertexConsumer p5,
-      boolean p6,
-      float p7,
-      int p8,
-      int p9,
-      float p10,
-      float p11,
-      float p12,
-      float p13
-   ) {
-      this.renderRecursively(p0, (T)p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13);
-   }
 
    // $VF: synthetic method
    // $VF: bridge method
@@ -690,12 +596,6 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
    // $VF: synthetic method
    // $VF: bridge method
    public ResourceLocation m_5478_(Entity p0) {
-      return this.getTextureLocation((T)p0);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public ResourceLocation getTextureLocation(GeoAnimatable p0) {
       return this.getTextureLocation((T)p0);
    }
 

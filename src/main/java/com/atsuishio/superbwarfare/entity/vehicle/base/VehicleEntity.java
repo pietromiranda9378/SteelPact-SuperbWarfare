@@ -13730,11 +13730,6 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
    // $VF: synthetic method
    // $VF: bridge method
-   @Override
-   public Object computeProperties(DefaultDataSupplier data, Object rawData) {
-      return this.computeProperties((VehicleData)data, (DefaultVehicleData)rawData);
-   }
-
    static {
       KProperty[] var0 = new KProperty[]{
          Reflection.mutableProperty1(

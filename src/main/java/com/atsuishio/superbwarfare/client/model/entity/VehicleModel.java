@@ -814,29 +814,6 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    // $VF: synthetic method
-   // $VF: bridge method
-   public ResourceLocation getAnimationResource(GeoAnimatable p0) {
-      return this.getAnimationResource((T)p0);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public ResourceLocation getModelResource(GeoAnimatable p0) {
-      return this.getModelResource((T)p0);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public ResourceLocation getTextureResource(GeoAnimatable p0) {
-      return this.getTextureResource((T)p0);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void setCustomAnimations(GeoAnimatable p0, long p1, AnimationState p2) {
-      this.setCustomAnimations((T)p0, p1, p2);
-   }
-
    static {
       Pattern var10000 = Pattern.compile("^track(?<type>Mov|Rot)(?<direction>[LR])(?<id>\\d+)$");
       Intrinsics.checkNotNullExpressionValue(var10000, "compile(...)");
