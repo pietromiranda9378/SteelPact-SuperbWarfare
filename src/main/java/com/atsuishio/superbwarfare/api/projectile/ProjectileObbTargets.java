@@ -267,7 +267,7 @@ public final class ProjectileObbTargets {
          double z1 = x1;
 
          for (Object source : boxes) {
-            OBB box = (OBB)obbOf.invoke(source);
+            OBB box = (OBB)((kotlin.jvm.functions.Function1)obbOf).invoke(source);
             double r = box.extents().length();
             Vector3d p = box.center;
             x0 = Math.min(x0, p.x - r);

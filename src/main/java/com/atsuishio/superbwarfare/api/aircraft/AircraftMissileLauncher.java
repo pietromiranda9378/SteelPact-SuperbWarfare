@@ -1211,6 +1211,7 @@ public final class AircraftMissileLauncher {
          Method var6 = var10001;
          Method var7 = var10000;
 
+         Object _tryLaunch;
          try {
             int $i$a$_runCatching_AircraftMissileLauncher$api$2$1$1 = 0;
             Class[] var9 = new Class[]{
@@ -1226,16 +1227,12 @@ public final class AircraftMissileLauncher {
                double.class,
                CompoundTag.class
             };
-            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])((Object)(cls.getMethod("launch", var9)));
+            _tryLaunch = cls.getMethod("launch", var9);
          } catch (Throwable var32) {
-            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])((Object)(ResultKt.createFailure(var32)));
+            _tryLaunch = ResultKt.createFailure(var32);
          }
 
-         Method var10002 = (Method)(
-            (($this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244) instanceof kotlin.Result.Failure)
-               ? null
-               : $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244
-         );
+         Method var10002 = (Method)((_tryLaunch instanceof kotlin.Result.Failure) ? null : _tryLaunch);
          $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = new Class[]{Entity.class};
          Method var10003 = cls.getMethod("clearLock", $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244);
          Intrinsics.checkNotNullExpressionValue(var10003, "getMethod(...)");
@@ -1250,31 +1247,25 @@ public final class AircraftMissileLauncher {
          Method var13 = var10003;
          Method var10 = var10002;
 
+         Object _tryPhys;
          try {
             int $i$a$_runCatching_AircraftMissileLauncher$api$2$1$2 = 0;
-            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])((Object)(cls.getMethod("supportsPhysicalMotorV1")));
+            _tryPhys = cls.getMethod("supportsPhysicalMotorV1");
          } catch (Throwable var31) {
-            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])((Object)(ResultKt.createFailure(var31)));
+            _tryPhys = ResultKt.createFailure(var31);
          }
 
-         Method var14 = (Method)(
-            (($this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244) instanceof kotlin.Result.Failure)
-               ? null
-               : $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244
-         );
+         Method var14 = (Method)((_tryPhys instanceof kotlin.Result.Failure) ? null : _tryPhys);
 
+         Object _tryMissile;
          try {
             int $i$a$_runCatching_AircraftMissileLauncher$api$2$1$3 = 0;
-            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])((Object)(cls.getMethod("supportsMissileMotorV1")));
+            _tryMissile = cls.getMethod("supportsMissileMotorV1");
          } catch (Throwable var30) {
-            $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244 = (Class[])((Object)(ResultKt.createFailure(var30)));
+            _tryMissile = ResultKt.createFailure(var30);
          }
 
-         Method var15 = (Method)(
-            (($this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244) instanceof kotlin.Result.Failure)
-               ? null
-               : $this$api_delegate_u24lambda_u247_u24lambda_u245_u24lambda_u244
-         );
+         Method var15 = (Method)((_tryMissile instanceof kotlin.Result.Failure) ? null : _tryMissile);
 
          try {
             int $i$a$_runCatching_AircraftMissileLauncher$api$2$1$4 = 0;

@@ -58,7 +58,7 @@ public final class VehicleRangeBallistics {
                         if (!(scale <= 1.0E-8)) {
                            Vec3 direction = q.add(r.scale(fraction)).scale(1.0 / (scale * speed)).normalize();
                            Intrinsics.checkNotNull(direction);
-                           if (this.finite(direction) && (Boolean)allowed.invoke(direction)) {
+                           if (this.finite(direction) && (Boolean)((kotlin.jvm.functions.Function1)allowed).invoke(direction)) {
                               NominalShotSnapshot shot = NominalShotSnapshot.copy$default(
                                  snapshot,
                                  null,
@@ -132,7 +132,7 @@ public final class VehicleRangeBallistics {
       for (int var10 = 0; var10 < var9; var10++) {
          int $i$a$_repeat_VehicleRangeBallistics$solveRocket$1 = 0;
          Intrinsics.checkNotNullExpressionValue(direction, "element");
-         if (!(Boolean)allowed.invoke(direction)) {
+         if (!(Boolean)((kotlin.jvm.functions.Function1)allowed).invoke(direction)) {
             return null;
          }
 

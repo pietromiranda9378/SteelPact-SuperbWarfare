@@ -321,9 +321,9 @@ public final class AircraftProximityIndex {
 
          while (iterator.hasNext()) {
             Object entry = iterator.next();
-            if ((Boolean)stale.invoke(entry)) {
+            if ((Boolean)((kotlin.jvm.functions.Function1)stale).invoke(entry)) {
                iterator.remove();
-            } else if ((Boolean)airborne.invoke(entry)) {
+            } else if ((Boolean)((kotlin.jvm.functions.Function1)airborne).invoke(entry)) {
                ((kotlin.jvm.functions.Function1)action).invoke(entry);
             }
          }

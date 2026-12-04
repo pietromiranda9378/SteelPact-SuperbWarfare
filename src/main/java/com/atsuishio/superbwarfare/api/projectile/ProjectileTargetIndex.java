@@ -80,7 +80,7 @@ public final class ProjectileTargetIndex<T> {
             var10000 = (Iterator)$this$sortBy$iv.next();
             Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
             Object target = var10000;
-            if ((Boolean)overlaps.invoke(target)) {
+            if ((Boolean)((kotlin.jvm.functions.Function1)overlaps).invoke(target)) {
                selected.add(target);
             }
          }
@@ -116,7 +116,7 @@ public final class ProjectileTargetIndex<T> {
                }
 
                Object element$iv = var5.next();
-               if ((Boolean)overlaps.invoke(element$iv)) {
+               if ((Boolean)((kotlin.jvm.functions.Function1)overlaps).invoke(element$iv)) {
                   var10000 = true;
                   break;
                }

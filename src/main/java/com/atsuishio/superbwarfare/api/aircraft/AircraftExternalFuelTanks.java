@@ -272,7 +272,7 @@ public final class AircraftExternalFuelTanks {
       for (JsonObject mount : AircraftArmamentRegistry.INSTANCE.mounts(definition)) {
          String mountId = mount.get("Id").getAsString();
          Intrinsics.checkNotNull(mountId);
-         String var10000 = (String)selections.invoke(mountId);
+         String var10000 = (String)((kotlin.jvm.functions.Function1)selections).invoke(mountId);
          if (var10000 != null) {
             String id = var10000;
             JsonArray var29 = mount.getAsJsonArray("AllowedStores");
@@ -308,7 +308,7 @@ public final class AircraftExternalFuelTanks {
             }
 
             if (var31) {
-               JsonObject var32 = (JsonObject)store.invoke(id);
+               JsonObject var32 = (JsonObject)((kotlin.jvm.functions.Function1)store).invoke(id);
                if (var32 != null) {
                   JsonObject fitted;
                   label92: {
@@ -340,7 +340,7 @@ public final class AircraftExternalFuelTanks {
                         for (Object element$iv : $this$count$iv) {
                            int it = ((Number)element$iv).intValue();
                            int $i$a$_count_AircraftExternalFuelTanks$carriedLitres$intact$1 = 0;
-                           if (!(Boolean)detached.invoke(positions.get(it))) {
+                           if (!(Boolean)((kotlin.jvm.functions.Function1)detached).invoke(positions.get(it))) {
                               if (++count$iv < 0) {
                                  CollectionsKt.throwCountOverflow();
                               }

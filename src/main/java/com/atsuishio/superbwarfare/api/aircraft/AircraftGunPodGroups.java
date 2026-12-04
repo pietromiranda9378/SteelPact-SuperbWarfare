@@ -277,7 +277,7 @@ public final class AircraftGunPodGroups {
       int $i$f$filterTo = 0;
 
       for (Object element$iv$iv : $this$filter$iv) {
-         if ((Boolean)bankable.invoke(element$iv$iv)) {
+         if ((Boolean)((kotlin.jvm.functions.Function1)bankable).invoke(element$iv$iv)) {
             destination$iv$iv.add(element$iv$iv);
          }
       }
@@ -399,7 +399,7 @@ public final class AircraftGunPodGroups {
          String var22;
          label30: {
             $i$f$associateTo = byType;
-            var22 = (String)type.invoke(name);
+            var22 = (String)((kotlin.jvm.functions.Function1)type).invoke(name);
             if (var22 != null) {
                String it = var22;
                int $i$a$_let_AircraftGunPodGroups$sameType$1 = 0;

@@ -1068,35 +1068,7 @@ public final class AircraftSurfaceModules {
       Vec3 controls = new Vec3(c != null ? c.getElevator() : 0.0, c != null ? c.getAileron() : 0.0, c != null ? c.getRudder() : 0.0);
       Pair[] var8 = new Pair[]{TuplesKt.to("hull", new Matrix4d())};
       HashMap matrices = MapsKt.hashMapOf(var8);
-      return (Function1<String, Matrix4d>)(new Function1<String, Matrix4d>(matrices, data, partialTick, vehicle, controls, flight) {
-         // $VF: synthetic field
-         final HashMap<String, Matrix4d> $matrices;
-         // $VF: synthetic field
-         final DefaultVehicleData $data;
-         // $VF: synthetic field
-         final float $partialTick;
-         // $VF: synthetic field
-         final VehicleEntity $vehicle;
-         // $VF: synthetic field
-         final Vec3 $controls;
-         // $VF: synthetic field
-         final VehicleFlightInstrumentSnapshot $flight;
-
-         {
-            this.$matrices = $matrices;
-            this.$data = $data;
-            this.$partialTick = $partialTick;
-            this.$vehicle = $vehicle;
-            this.$controls = $controls;
-            this.$flight = $flight;
-         }
-
-         public final Matrix4d invoke(String p0) {
-            Intrinsics.checkNotNullParameter(p0, "p0");
-            return AircraftSurfaceModules.boneMatrices$matrix(this.$matrices, this.$data, this.$partialTick, this.$vehicle, this.$controls, this.$flight, p0);
-         }
-
-      });
+      return (Function1<String, Matrix4d>)(p0 -> AircraftSurfaceModules.boneMatrices$matrix(matrices, data, partialTick, vehicle, controls, flight, p0));
    }
 
    @JvmStatic

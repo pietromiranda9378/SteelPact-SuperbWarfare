@@ -108,13 +108,7 @@ public final class VehicleAudioMix {
          VehicleSettingsCategory var10000 = VehicleSettingsCategory.Companion.ofVehicle(vehicle);
          if (var10000 != null) {
             VehicleSettingsCategory var1 = var10000;
-            return (VehicleAudioMix.Category)((Function1)(new Function1<VehicleSettingsCategory, VehicleAudioMix.Category>(INSTANCE) {
-               public final VehicleAudioMix.Category invoke(VehicleSettingsCategory p0) {
-                  Intrinsics.checkNotNullParameter(p0, "p0");
-                  return VehicleAudioMix.engine(p0);
-               }
-
-            })).invoke(var1);
+            return VehicleAudioMix.engine(var1);
          }
       }
 
@@ -129,13 +123,7 @@ public final class VehicleAudioMix {
          VehicleSettingsCategory var10000 = VehicleSettingsCategory.Companion.ofVehicle(vehicle);
          if (var10000 != null) {
             VehicleSettingsCategory var1 = var10000;
-            return (VehicleAudioMix.Category)((Function1)(new Function1<VehicleSettingsCategory, VehicleAudioMix.Category>(INSTANCE) {
-               public final VehicleAudioMix.Category invoke(VehicleSettingsCategory p0) {
-                  Intrinsics.checkNotNullParameter(p0, "p0");
-                  return VehicleAudioMix.firing(p0);
-               }
-
-            })).invoke(var1);
+            return VehicleAudioMix.firing(var1);
          }
       }
 

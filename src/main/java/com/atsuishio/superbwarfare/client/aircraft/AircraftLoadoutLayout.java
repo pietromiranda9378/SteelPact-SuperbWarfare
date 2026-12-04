@@ -113,11 +113,11 @@ public final class AircraftLoadoutLayout {
          if (!iterator$iv.hasNext()) {
             var10000 = null;
          } else {
-            destination$iv$ivx = (Collection)iterator$iv.next();
+            Object _acc = iterator$iv.next();
             if (!iterator$iv.hasNext()) {
-               var10000 = destination$iv$ivx;
+               var10000 = _acc;
             } else {
-               Pair var47 = (Pair)destination$iv$ivx;
+               Pair var47 = (Pair)_acc;
                int $i$a$_minByOrNull_AircraftLoadoutLayout$place$position$2 = 0;
                int xx = ((Number)var47.component1()).intValue();
                int yx = ((Number)var47.component2()).intValue();
@@ -131,12 +131,12 @@ public final class AircraftLoadoutLayout {
                   int yxx = ((Number)var55.component2()).intValue();
                   double v$iv = Math.pow(xxx - ((Number)preferred.getFirst()).intValue(), 2) + Math.pow(yxx - ((Number)preferred.getSecond()).intValue(), 2);
                   if (Double.compare(minValue$iv, v$iv) > 0) {
-                     destination$iv$ivx = (Collection)e$iv;
+                     _acc = e$iv;
                      minValue$iv = v$iv;
                   }
                } while (iterator$iv.hasNext());
 
-               var10000 = destination$iv$ivx;
+               var10000 = _acc;
             }
          }
 

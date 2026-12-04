@@ -35,7 +35,7 @@ public final class VehicleShotTransaction {
          return ShotResult.Companion.rejected(ShotRejectionReason.WRECKED, weaponName);
       } else if (!serverAuthority) {
          return ShotResult.Companion.rejected(ShotRejectionReason.NOT_SERVER_AUTHORITY, weaponName);
-      } else if (!(Boolean)allowsFire.invoke()) {
+      } else if (!(Boolean)((kotlin.jvm.functions.Function1)allowsFire).invoke()) {
          return ShotResult.Companion.rejected(ShotRejectionReason.ACTION_BLOCKED, weaponName);
       } else {
          Object var10000 = ((kotlin.jvm.functions.Function1)resolve).invoke();
@@ -43,7 +43,7 @@ public final class VehicleShotTransaction {
             return ShotResult.Companion.rejected(ShotRejectionReason.NO_WEAPON, weaponName);
          } else {
             Object context = var10000;
-            ShotResult result = (ShotResult)shoot.invoke(context);
+            ShotResult result = (ShotResult)((kotlin.jvm.functions.Function1)shoot).invoke(context);
             if (result.isAccepted()) {
                ((kotlin.jvm.functions.Function1)accepted).invoke(context);
             }

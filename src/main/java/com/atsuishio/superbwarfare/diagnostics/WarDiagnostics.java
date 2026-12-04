@@ -1645,11 +1645,11 @@ public final class WarDiagnostics {
                      if (!iterator$iv.hasNext()) {
                         var10000 = null;
                      } else {
-                        destination$iv$ivx = (Collection)iterator$iv.next();
+                        Object _acc = iterator$iv.next();
                         if (!iterator$iv.hasNext()) {
-                           var10000 = destination$iv$ivx;
+                           var10000 = _acc;
                         } else {
-                           WarDiagnostics.Unit it = (WarDiagnostics.Unit)destination$iv$ivx;
+                           WarDiagnostics.Unit it = (WarDiagnostics.Unit)_acc;
                            int $i$a$_minByOrNull_WarDiagnostics$Run$fireAir$ffaTarget$2 = 0;
                            var10000 = it.getVehicle();
                            Intrinsics.checkNotNull(var10000);
@@ -1663,12 +1663,12 @@ public final class WarDiagnostics {
                               Intrinsics.checkNotNull(var10000);
                               double v$iv = var10000.distanceToSqr(vehicle);
                               if (Double.compare(minValue$iv, v$iv) > 0) {
-                                 destination$iv$ivx = (Collection)e$iv;
+                                 _acc = e$iv;
                                  minValue$iv = v$iv;
                               }
                            } while (iterator$iv.hasNext());
 
-                           var10000 = destination$iv$ivx;
+                           var10000 = _acc;
                         }
                      }
 

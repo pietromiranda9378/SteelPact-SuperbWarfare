@@ -833,20 +833,7 @@ public final class AircraftModuleHud {
          }
       }
 
-      this.straighten(raster, layout, (Function1<? super ResourceLocation, Integer>)(new Function1<ResourceLocation, Integer>(modules) {
-         // $VF: synthetic field
-         final ArrayList<ResourceLocation> $modules;
-
-         {
-            this.$modules = $modules;
-         }
-
-         public final Integer invoke(ResourceLocation p0) {
-            Intrinsics.checkNotNullParameter(p0, "p0");
-            return AircraftModuleHud.build$label(this.$modules, p0);
-         }
-
-      }));
+      this.straighten(raster, layout, (Function1<? super ResourceLocation, Integer>)(p0 -> AircraftModuleHud.build$label(modules, p0)));
       return raster;
    }
 

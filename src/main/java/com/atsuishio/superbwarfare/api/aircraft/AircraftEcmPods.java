@@ -192,7 +192,7 @@ public final class AircraftEcmPods {
       for (JsonObject mount : AircraftArmamentRegistry.INSTANCE.mounts(definition)) {
          String var10001 = mount.get("Id").getAsString();
          Intrinsics.checkNotNullExpressionValue(var10001, "getAsString(...)");
-         String var10000 = (String)selections.invoke(var10001);
+         String var10000 = (String)((kotlin.jvm.functions.Function1)selections).invoke(var10001);
          if (var10000 != null) {
             String id = var10000;
             JsonArray var66 = mount.getAsJsonArray("AllowedStores");
@@ -228,7 +228,7 @@ public final class AircraftEcmPods {
             }
 
             if (var68) {
-               JsonObject var69 = (JsonObject)store.invoke(id);
+               JsonObject var69 = (JsonObject)((kotlin.jvm.functions.Function1)store).invoke(id);
                if (var69 != null) {
                   JsonObject fitted;
                   label200: {
@@ -253,8 +253,8 @@ public final class AircraftEcmPods {
                   if (CollectionsKt.contains(EXTRA_CM_CATEGORIES, category)) {
                      int var81 = 0;
                      int var78 = 0;
-                     Object var74 = null;
-                     Object var73 = null;
+                     int var74 = 0;
+                     int var73 = 0;
                      label187: {
                         var73 = perPosFlares;
                         JsonElement var76 = fitted.get("ExtraFlares");
@@ -346,7 +346,7 @@ public final class AircraftEcmPods {
                         for (Object element$iv : $this$count$iv) {
                            int it = ((Number)element$iv).intValue();
                            int $i$a$_count_AircraftEcmPods$extraCartridges$intact$1 = 0;
-                           if (!(Boolean)detached.invoke($this$extraCartridges_u24lambda_u2412.get(it))) {
+                           if (!(Boolean)((kotlin.jvm.functions.Function1)detached).invoke($this$extraCartridges_u24lambda_u2412.get(it))) {
                               if (++count$iv < 0) {
                                  CollectionsKt.throwCountOverflow();
                               }
@@ -383,7 +383,7 @@ public final class AircraftEcmPods {
       for (JsonObject mount : AircraftArmamentRegistry.INSTANCE.mounts(definition)) {
          String var10001 = mount.get("Id").getAsString();
          Intrinsics.checkNotNullExpressionValue(var10001, "getAsString(...)");
-         String var10000 = (String)selections.invoke(var10001);
+         String var10000 = (String)((kotlin.jvm.functions.Function1)selections).invoke(var10001);
          if (var10000 != null) {
             String id = var10000;
             JsonArray var26 = mount.getAsJsonArray("AllowedStores");
@@ -419,7 +419,7 @@ public final class AircraftEcmPods {
             }
 
             if (var28) {
-               JsonObject pod = (JsonObject)store.invoke(id);
+               JsonObject pod = (JsonObject)((kotlin.jvm.functions.Function1)store).invoke(id);
                if (this.isPod(pod)) {
                   List positions = AircraftArmamentRegistry.INSTANCE.mountPositions(mount);
                   var var21 = AircraftArmamentRegistry.INSTANCE.storePositions(mount, pod);
@@ -433,7 +433,7 @@ public final class AircraftEcmPods {
                      for (Object element$iv : var21) {
                         int it = ((Number)element$iv).intValue();
                         int $i$a$_count_AircraftEcmPods$count$2 = 0;
-                        if (!(Boolean)detached.invoke(positions.get(it))) {
+                        if (!(Boolean)((kotlin.jvm.functions.Function1)detached).invoke(positions.get(it))) {
                            if (++count$iv < 0) {
                               CollectionsKt.throwCountOverflow();
                            }

@@ -1712,7 +1712,7 @@ public abstract class FastThrowableProjectile
 
                Entity var10005 = ((EntityHitResult)result).getEntity();
                Intrinsics.checkNotNullExpressionValue(var10005, "getEntity(...)");
-               this.passDetail = var19 + var23 + " via " + var25 + "; family rule endsFlightAt = " + this.endsFlightAt(var10005);
+               this.passDetail = "" + var19 + var23 + " via " + var25 + "; family rule endsFlightAt = " + this.endsFlightAt(var10005);
             }
          }
       }

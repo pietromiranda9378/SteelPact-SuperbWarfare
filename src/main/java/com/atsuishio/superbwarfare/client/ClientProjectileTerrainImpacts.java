@@ -199,7 +199,7 @@ public final class ClientProjectileTerrainImpacts {
 
    private final ClientVisualTerrainContacts.Read<ClientProjectileTerrainImpacts.Contact> read(ClientProjectileTerrainImpacts.Step context) {
       if (world == null) {
-         return new ClientVisualTerrainContacts.Read<>(null, false, 3, null);
+         return new ClientVisualTerrainContacts.Read<>(null, false);
       } else {
          ClientLevel level;
          BlockHitResult var45;
@@ -314,7 +314,7 @@ public final class ClientProjectileTerrainImpacts {
          BlockHitResult local = var45;
          ClientVoxyProjectileTerrain.Result resultx = ClientVoxyProjectileTerrain.trace((Level)level, context, (_a0, _a1) -> ClientProjectileTerrainImpacts.read$lambda$3(context, level, _a0, _a1));
          if (resultx.getPending()) {
-            return new ClientVisualTerrainContacts.Read<>(null, true, 1, null);
+            return new ClientVisualTerrainContacts.Read<>(null, true);
          } else {
             var45 = resultx.getHit();
             if (var45 == null) {
@@ -336,14 +336,9 @@ public final class ClientProjectileTerrainImpacts {
                if (!context.getVisualOnly()) {
                   BlockHitResult nativeVal = level.clip(context);
                   double nativeDistance = nativeVal.getType() == Type.MISS ? Double.POSITIVE_INFINITY : context.getFrom().distanceToSqr(nativeVal.getLocation());
-                  return new ClientVisualTerrainContacts.Read<>(
-                     ClientVisualTerrainContacts.Companion.cachedFirst$superbwarfare(context.getFrom().distanceToSqr(voxelx.getLocation()), nativeDistance)
+                  return new ClientVisualTerrainContacts.Read<>(ClientVisualTerrainContacts.Companion.cachedFirst$superbwarfare(context.getFrom().distanceToSqr(voxelx.getLocation()), nativeDistance)
                         ? new ClientProjectileTerrainImpacts.Contact(voxelx, resultx.getState(), context)
-                        : null,
-                     false,
-                     2,
-                     null
-                  );
+                        : null, false);
                } else {
                   return new ClientVisualTerrainContacts.Read<>(
                      local != null && !(context.getFrom().distanceToSqr(voxelx.getLocation()) < context.getFrom().distanceToSqr(local.getLocation()))

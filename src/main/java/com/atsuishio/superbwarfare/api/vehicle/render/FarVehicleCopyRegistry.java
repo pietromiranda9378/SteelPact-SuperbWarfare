@@ -81,7 +81,7 @@ public final class FarVehicleCopyRegistry<K, V> {
       while (true) {
          if (var4.hasNext()) {
             Object element$iv = var4.next();
-            if (!(Boolean)predicate.invoke(element$iv)) {
+            if (!(Boolean)((kotlin.jvm.functions.Function1)predicate).invoke(element$iv)) {
                continue;
             }
 
