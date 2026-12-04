@@ -1,0 +1,19 @@
+{
+ "Schema": 3,
+ "Family": "sbw_bradley_s1",
+ "Title": "M2 Bradley: M231 firing port weapon seen through the hull periscope (no sights)",
+ "Scale": {"UnitsPerScreen": 1080.0},
+ "Stroke": 1.5,
+ "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [
+  {"Line": [-20.0, 0.0, -9.0, 0.0]},
+  {"Line": [9.0, 0.0, 20.0, 0.0]},
+  {"Line": [0.0, -20.0, 0.0, -9.0]},
+  {"Line": [0.0, 9.0, 0.0, 20.0]},
+  {"Line": [-2.1269, 0.0, 2.1269, 0.0], "Weight": 2.836}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

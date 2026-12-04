@@ -1,4 +1,60 @@
 {
+  "distant_jet_engine": {
+    "sounds": [
+      {
+        "name": "superbwarfare:distant/jet_engine",
+        "stream": false
+      }
+    ]
+  },
+  "airliner_aural_alert": {
+    "sounds": [
+      {
+        "name": "superbwarfare:vehicle/airliner_aural_alert",
+        "stream": false
+      }
+    ]
+  },
+  "aam_search": {
+    "sounds": [
+      {
+        "name": "superbwarfare:vehicle/aam_search",
+        "stream": false
+      }
+    ]
+  },
+  "aam_acquire": {
+    "sounds": [
+      {
+        "name": "superbwarfare:vehicle/aam_acquire",
+        "stream": false
+      }
+    ]
+  },
+  "aam_lock": {
+    "sounds": [
+      {
+        "name": "superbwarfare:vehicle/aam_lock",
+        "stream": false
+      }
+    ]
+  },
+  "arm_lock": {
+    "sounds": [
+      {
+        "name": "superbwarfare:vehicle/arm_lock",
+        "stream": false
+      }
+    ]
+  },
+  "aircraft_tire_touchdown": {
+    "sounds": [
+      {
+        "name": "superbwarfare:vehicle/aircraft_tire_touchdown",
+        "stream": false
+      }
+    ]
+  },
   "taser_fire_1p": {
     "sounds": [
       {
@@ -1615,6 +1671,14 @@
       }
     ]
   },
+  "k_98_prepare_empty": {
+    "sounds": [
+      {
+        "name": "superbwarfare:gun/k_98/k_98_prepare_empty",
+        "stream": false
+      }
+    ]
+  },
   "k_98_bolt": {
     "sounds": [
       {
@@ -1964,6 +2028,26 @@
     ]
   },
   "explosion_air": {
+    "sounds": [
+      {
+        "name": "superbwarfare:explosion/air_explosion_01",
+        "stream": false
+      },
+      {
+        "name": "superbwarfare:explosion/air_explosion_02",
+        "stream": false
+      },
+      {
+        "name": "superbwarfare:explosion/air_explosion_03",
+        "stream": false
+      },
+      {
+        "name": "superbwarfare:explosion/air_explosion_04",
+        "stream": false
+      }
+    ]
+  },
+  "sonic_boom": {
     "sounds": [
       {
         "name": "superbwarfare:explosion/air_explosion_01",
@@ -2663,22 +2747,6 @@
       }
     ]
   },
-  "low_health": {
-    "sounds": [
-      {
-        "name": "superbwarfare:warning/low_health",
-        "stream": false
-      }
-    ]
-  },
-  "no_health": {
-    "sounds": [
-      {
-        "name": "superbwarfare:warning/no_health",
-        "stream": false
-      }
-    ]
-  },
   "locking_warning": {
     "sounds": [
       {
@@ -2715,6 +2783,14 @@
     "sounds": [
       {
         "name": "superbwarfare:vehicle/common/decoy_release_first",
+        "stream": false
+      }
+    ]
+  },
+  "aircraft_flare_release": {
+    "sounds": [
+      {
+        "name": "superbwarfare:vehicle/common/tap_flare_deploy",
         "stream": false
       }
     ]
@@ -4435,6 +4511,70 @@
         "attenuation_distance": 48,
         "stream": false,
         "name": "superbwarfare:steel_coil_move"
+      }
+    ]
+  },
+  "mg_17_1200_start": {
+    "sounds": [
+      {
+        "name": "superbwarfare:vehicle/ju_87/mg_17_1200_start",
+        "stream": false
+      }
+    ]
+  },
+  "mg_17_1200_loop": {
+    "sounds": [
+      {
+        "name": "superbwarfare:vehicle/ju_87/mg_17_1200_loop",
+        "stream": false
+      }
+    ]
+  },
+  "mg_17_1200_tail": {
+    "sounds": [
+      {
+        "name": "superbwarfare:vehicle/ju_87/mg_17_1200_tail",
+        "stream": false
+      }
+    ]
+  },
+  "mg_17_1200_start_1p": {
+    "sounds": [
+      {
+        "name": "superbwarfare:vehicle/ju_87/mg_17_1200_start_1p",
+        "stream": false
+      }
+    ]
+  },
+  "mg_17_1200_loop_1p": {
+    "sounds": [
+      {
+        "name": "superbwarfare:vehicle/ju_87/mg_17_1200_loop_1p",
+        "stream": false
+      }
+    ]
+  },
+  "mg_17_1200_tail_1p": {
+    "sounds": [
+      {
+        "name": "superbwarfare:vehicle/ju_87/mg_17_1200_tail_1p",
+        "stream": false
+      }
+    ]
+  },
+  "mg_17_1200_loop_far": {
+    "sounds": [
+      {
+        "name": "superbwarfare:vehicle/ju_87/mg_17_1200_loop_far",
+        "stream": false
+      }
+    ]
+  },
+  "mg_17_1200_tail_far": {
+    "sounds": [
+      {
+        "name": "superbwarfare:vehicle/ju_87/mg_17_1200_tail_far",
+        "stream": false
       }
     ]
   }

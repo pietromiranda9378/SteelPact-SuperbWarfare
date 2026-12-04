@@ -1,4 +1,8 @@
 {
+  "commands.superbwarfare.projectile_reduction.started": "Active Projectile Reduction s’est activée au seuil de 15 000 projectiles de véhicules en vol. Tant que la charge reste élevée, le serveur en retire au besoin pour maintenir leur nombre entre 10 000 et 15 000. %s",
+  "commands.superbwarfare.projectile_reduction.mute_button": "[Masquer]",
+  "commands.superbwarfare.projectile_reduction.muted": "Vous avez masqué les notifications d’Active Projectile Reduction. Utilisez /sbw projectile_reduction unmute pour les réactiver.",
+  "commands.superbwarfare.projectile_reduction.unmuted": "Vous recevrez à nouveau les notifications d’Active Projectile Reduction.",
   "item_group.superbwarfare.guns": "Armes Superb Warfare",
   "item_group.superbwarfare.perk": "Atouts Superb Warfare",
   "item_group.superbwarfare.item": "Objets Superb Warfare",

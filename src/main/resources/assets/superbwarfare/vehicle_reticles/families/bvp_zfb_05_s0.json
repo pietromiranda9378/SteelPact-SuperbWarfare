@@ -1,0 +1,30 @@
+{
+ "Schema": 3,
+ "Family": "bvp_zfb_05_s0",
+ "Title": "ZFB-05 Xinxing: QJC-88 (W85) anti-aircraft ring sight",
+ "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 2.0},
+ "Stroke": 0.8921,
+ "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [
+  {"Circle": [0.0, 0.0, 61.2473], "Weight": 1.3, "Anchor": "Bore"},
+  {"Circle": [0.0, 0.0, 121.9947], "Weight": 1.3, "Anchor": "Bore"},
+  {"Circle": [0.0, 0.0, 181.7666], "Weight": 1.3, "Anchor": "Bore"},
+  {"Circle": [0.0, 0.0, 2.5091], "Weight": 1.3, "Anchor": "Bore"},
+  {"Line": [2.5091, 0.0, 181.7666, 0.0], "Anchor": "Bore"},
+  {"Line": [0.0, 2.5091, 0.0, 181.7666], "Anchor": "Bore"},
+  {"Line": [-2.5091, 0.0, -181.7666, 0.0], "Anchor": "Bore"},
+  {"Line": [-0.0, -2.5091, -0.0, -181.7666], "Anchor": "Bore"},
+  {"Line": [-2.7879, 5.8295, 2.7879, 5.8295], "Anchor": "Bore"},
+  {"Text": "5", "At": [3.4879, 5.8295], "Size": 4.461, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-2.7879, 12.212, 2.7879, 12.212], "Anchor": "Bore"},
+  {"Text": "10", "At": [3.4879, 12.212], "Size": 4.461, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-2.7879, 18.5967, 2.7879, 18.5967], "Anchor": "Bore"},
+  {"Text": "15", "At": [3.4879, 18.5967], "Size": 4.461, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-2.7879, 24.9848, 2.7879, 24.9848], "Anchor": "Bore"},
+  {"Text": "20", "At": [3.4879, 24.9848], "Size": 4.461, "Align": "Left", "Anchor": "Bore"}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

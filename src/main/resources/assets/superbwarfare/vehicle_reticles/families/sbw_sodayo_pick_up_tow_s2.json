@@ -1,0 +1,23 @@
+{
+ "Schema": 3,
+ "Family": "sbw_sodayo_pick_up_tow_s2",
+ "Title": "Sodayo TenEven9 Pickup(Tow): TOW daysight tracker (day) and AN/TAS-4 nightsight (thermal)",
+ "Scale": {"Units": "nato_mil", "RatedMagnification": 3.0},
+ "Stroke": 0.5453,
+ "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [],
+ "DayMarks": [
+  {"Line": [-197.7029, 0.0, 197.7029, 0.0]},
+  {"Line": [0.0, -197.7029, 0.0, 197.7029]}
+ ],
+ "ThermalMarks": [
+  {"Line": [-197.7029, 0.0, 197.7029, 0.0]},
+  {"Line": [0.0, -197.7029, 0.0, 197.7029]},
+  {"Line": [-1.1035, -1.6, -1.1035, -0.4]},
+  {"Line": [1.1035, -1.6, 1.1035, -0.4]},
+  {"Path": [-6.0, 177.9326, -4.4, 177.9326, -4.4, 179.1326, -6.0, 179.1326, -6.0, 177.9326]},
+  {"Path": [4.4, 177.9326, 6.0, 177.9326, 6.0, 179.1326, 4.4, 179.1326, 4.4, 177.9326]}
+ ],
+ "Readouts": []
+}

@@ -1,0 +1,27 @@
+{
+ "Schema": 3,
+ "Family": "bvp_cheonma_2_s0",
+ "Title": "Cheonma-2: Cheonma-2 gunner's sight with thermal channel and laser rangefinder",
+ "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 8.0},
+ "Stroke": 0.1894,
+ "Day": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Marks": [
+  {"Circle": [0.0, 0.0, 1.5]},
+  {"Line": [3.0, 0.0, 12.0, 0.0]},
+  {"Line": [-12.0, 0.0, -3.0, 0.0]},
+  {"Line": [0.0, -6.0, 0.0, -3.0]},
+  {"Line": [0.0, 3.0, 0.0, 8.0]},
+  {"Line": [-4.0, -0.66, -4.0, 0.66]},
+  {"Line": [4.0, -0.66, 4.0, 0.66]},
+  {"Line": [-8.0, -1.1, -8.0, 1.1]},
+  {"Line": [8.0, -1.1, 8.0, 1.1]},
+  {"Line": [-12.0, -0.66, -12.0, 0.66]},
+  {"Line": [12.0, -0.66, 12.0, 0.66]}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": [
+  {"At": [0.0, 58.447], "Size": 1.488, "Align": "Center", "Format": "{range}"}
+ ]
+}

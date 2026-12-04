@@ -1,0 +1,27 @@
+{
+ "Schema": 3,
+ "Family": "bvp_toyota_jihad_s5_s0",
+ "Title": "Toyota Jihad S-5: Improvised ring-and-post sight for a truck-mounted UB-16/UB-32 rocket pod",
+ "Scale": {"Units": "mrad", "RatedMagnification": 2.0},
+ "Stroke": 1.051,
+ "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [
+  {"Circle": [0.0, 0.0, 26.8588], "Weight": 1.6, "Anchor": "Bore"},
+  {"Line": [0.0, 0.0, 0.0, 66.6077], "Weight": 1.8, "Anchor": "Bore"},
+  {"Line": [-4.0872, 0.0, 4.0872, 0.0], "Weight": 1.6, "Anchor": "Bore"},
+  {"Line": [0.0, 11.2356, 5.255, 11.2356], "Weight": 1.4, "Anchor": "Bore"},
+  {"Text": "1", "At": [8.1744, 11.2356], "Size": 5.255, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [0.0, 23.5893, 5.255, 23.5893], "Weight": 1.4, "Anchor": "Bore"},
+  {"Text": "2", "At": [8.1744, 23.5893], "Size": 5.255, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [0.0, 35.9576, 5.255, 35.9576], "Weight": 1.4, "Anchor": "Bore"},
+  {"Text": "3", "At": [8.1744, 35.9576], "Size": 5.255, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [0.0, 48.3482, 5.255, 48.3482], "Weight": 1.4, "Anchor": "Bore"},
+  {"Text": "4", "At": [8.1744, 48.3482], "Size": 5.255, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [0.0, 60.7688, 5.255, 60.7688], "Weight": 1.4, "Anchor": "Bore"},
+  {"Text": "5", "At": [8.1744, 60.7688], "Size": 5.255, "Align": "Left", "Anchor": "Bore"}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

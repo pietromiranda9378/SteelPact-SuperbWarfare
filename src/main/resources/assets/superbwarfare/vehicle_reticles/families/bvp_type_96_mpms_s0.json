@@ -1,0 +1,22 @@
+{
+ "Schema": 3,
+ "Family": "bvp_type_96_mpms_s0",
+ "Title": "Type 96 MPMS: Type 96 MPMS operator display (fibre-optic seeker picture)",
+ "Scale": {"UnitsPerScreen": 1080.0},
+ "Stroke": 1.4,
+ "Day": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Marks": [
+  {"Line": [-864.0, 0.0, -40.0, 0.0]},
+  {"Line": [40.0, 0.0, 864.0, 0.0]},
+  {"Line": [0.0, -486.0, 0.0, -40.0]},
+  {"Line": [0.0, 40.0, 0.0, 486.0]},
+  {"Path": [-62.0, -26.0, -62.0, -44.0, -36.0, -44.0]},
+  {"Path": [-62.0, 26.0, -62.0, 44.0, -36.0, 44.0]},
+  {"Path": [62.0, -26.0, 62.0, -44.0, 36.0, -44.0]},
+  {"Path": [62.0, 26.0, 62.0, 44.0, 36.0, 44.0]}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

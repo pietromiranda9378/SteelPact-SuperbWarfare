@@ -1,0 +1,23 @@
+{
+ "Schema": 3,
+ "Family": "bvp_type_93_sam_s0",
+ "Title": "Type 93 Closed Arrow SAM: Type 93 Closed Arrow launcher sight",
+ "Scale": {"UnitsPerScreen": 1080.0},
+ "Stroke": 1.4,
+ "Day": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Marks": [
+  {"Path": [-41.6, -64.0, -64.0, -64.0, -64.0, -41.6]},
+  {"Path": [-41.6, 64.0, -64.0, 64.0, -64.0, 41.6]},
+  {"Path": [41.6, -64.0, 64.0, -64.0, 64.0, -41.6]},
+  {"Path": [41.6, 64.0, 64.0, 64.0, 64.0, 41.6]},
+  {"Circle": [0.0, 0.0, 118.0]},
+  {"Line": [-12.0, 0.0, -3.0, 0.0]},
+  {"Line": [3.0, 0.0, 12.0, 0.0]},
+  {"Line": [0.0, -12.0, 0.0, -3.0]},
+  {"Line": [0.0, 3.0, 0.0, 12.0]}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

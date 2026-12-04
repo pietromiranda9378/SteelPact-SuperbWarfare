@@ -1,4 +1,8 @@
 {
+  "commands.superbwarfare.projectile_reduction.started": "비행 중인 차량 발사탄이 15,000발에 도달해 Active Projectile Reduction이 시작되었습니다. 서버는 부하가 줄어들 때까지 필요에 따라 탄을 제거해 비행 중인 탄 수를 10,000~15,000발로 유지합니다. %s",
+  "commands.superbwarfare.projectile_reduction.mute_button": "[알림 끄기]",
+  "commands.superbwarfare.projectile_reduction.muted": "Active Projectile Reduction 알림을 껐습니다. /sbw projectile_reduction unmute 명령으로 다시 켤 수 있습니다.",
+  "commands.superbwarfare.projectile_reduction.unmuted": "Active Projectile Reduction 알림을 다시 켰습니다.",
   "item_group.superbwarfare.guns": "Superb Warfare 총기",
   "item_group.superbwarfare.perk": "Superb Warfare 특전",
   "item_group.superbwarfare.item": "Superb Warfare 아이템",

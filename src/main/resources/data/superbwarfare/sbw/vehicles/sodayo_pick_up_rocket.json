@@ -1,10 +1,24 @@
 {
   "MaxHealth": 175,
   "MaxEnergy": 5000000,
-  "TurretPos": [0, 1.85, -1.288],
-  "TurretTurnSpeed": [4, 4],
-  "TurretPitchRange": [-10, 60],
-  "BarrelPos": [0, 0.65, -0.203125],
+  "TurretPos": [
+    0,
+    1.85,
+    -1.288
+  ],
+  "TurretTurnSpeed": [
+    4,
+    4
+  ],
+  "TurretPitchRange": [
+    -10,
+    60
+  ],
+  "BarrelPos": [
+    0,
+    0.65,
+    -0.203125
+  ],
   "TurretControllerIndex": 2,
   "Seats": [
     {
@@ -21,7 +35,11 @@
       "MaxYaw": 80,
       "DismountInfo": {
         "Transform": "Vehicle",
-        "Position": [1.5, 0.11, 0.81]
+        "Position": [
+          2.1648,
+          0.2,
+          0.81
+        ]
       }
     },
     {
@@ -38,24 +56,41 @@
       "MaxYaw": 80,
       "DismountInfo": {
         "Transform": "Vehicle",
-        "Position": [-1.5, 0.11, 0.81]
+        "Position": [
+          -2.1648,
+          0.2,
+          0.81
+        ]
       }
     }
   ],
   "Weapons": {
     "@Rocket": {
+      "RPM": 600,
       "Velocity": 10,
       "Gravity": 0.05,
       "Spread": 0.5,
-      "ShootShake": [8, 8, 20],
+      "ShootShake": [
+        8,
+        8,
+        20
+      ],
       "SoundInfo": {
         "Fire3P": "superbwarfare:medium_rocket_fire",
-        "VehicleReload3p": "ty63_reload"
+        "VehicleReload3p": "superbwarfare:ty63_reload"
       },
       "ShootPos": {
         "Transform": "Barrel",
-        "Positions": [[0, 0, -0.44625]],
-        "Directions": ["Barrel"]
+        "Positions": [
+          [
+            0,
+            0,
+            -0.44625
+          ]
+        ],
+        "Directions": [
+          "Barrel"
+        ]
       },
       "SoundRadius": 8
     },
@@ -74,6 +109,7 @@
       "Damage": 200,
       "ExplosionDamage": 200,
       "ExplosionRadius": 12,
+      "TntEquivalentKg": 1.3,
       "ShellType": "HE"
     },
     "CM": {
@@ -96,7 +132,7 @@
     "Increment": 0.024,
     "Decrement": 0.012,
     "SteeringSpeed": 0.075,
-    "EngineSoundVolume" : 0.6
+    "EngineSoundVolume": 0.6
   },
   "UpStep": 1.1,
   "Mass": 3,
@@ -135,20 +171,53 @@
     "ExplosionDamage": 40,
     "ExplosionRadius": 5
   },
-  "ThirdPersonCameraPos": [0, 0.5, 3],
+  "ThirdPersonCameraPos": [
+    0,
+    0.5,
+    3
+  ],
   "VehicleIcon": "superbwarfare:textures/vehicle_icon/sodayo_pick_up_rocket_icon.png",
   "ContainerIcon": "superbwarfare:textures/gui/vehicle/type/civilian.png",
   "Type": "Car",
   "CollisionLevel": {
     "Level": 2,
     "PowerLimits": [
-      [0, 0, true],
-      [0, 0, true]
+      [
+        0,
+        0,
+        true
+      ],
+      [
+        0,
+        0,
+        true
+      ]
     ]
   },
   "EngineSound": "superbwarfare:sodayo_pick_up_engine",
   "HornSound": "superbwarfare:car_horn",
-  "TerrainCompat": [[1, 0, 2.875], [-1, 0, 2.875], [1, 0, -1.28], [-1, 0, -1.28]],
-  "TerrainCompatRotateRate" : 1.5,
+  "TerrainCompat": [
+    [
+      1,
+      0,
+      2.875
+    ],
+    [
+      -1,
+      0,
+      2.875
+    ],
+    [
+      1,
+      0,
+      -1.28
+    ],
+    [
+      -1,
+      0,
+      -1.28
+    ]
+  ],
+  "TerrainCompatRotateRate": 1.5,
   "InertiaRotateRate": 0.6
 }

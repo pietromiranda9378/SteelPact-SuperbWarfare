@@ -1,23 +1,59 @@
 {
   "MaxHealth": 350,
   "MaxEnergy": 0,
-  "TurretPos": [0, 0.413125, 0],
-  "TurretTurnSpeed": [1.75, 1.75],
-  "TurretPitchRange": [-15, 85],
-  "BarrelPos": [0, 1.746875, 0.5175],
+  "TurretPos": [
+    0,
+    0.413125,
+    0
+  ],
+  "TurretTurnSpeed": [
+    1.75,
+    1.75
+  ],
+  "TurretPitchRange": [
+    -15,
+    85
+  ],
+  "BarrelPos": [
+    0,
+    1.746875,
+    0.5175
+  ],
   "Seats": {
     "HidePassenger": true,
     "Transform": "Turret",
-    "Position": [0, 1.886875, 0],
+    "Position": [
+      0,
+      1.886875,
+      0
+    ],
     "CameraPos": {
       "Transform": "Barrel",
-      "ZoomPosition": [0, 0.15, 0],
+      "ZoomPosition": [
+        0,
+        0.15,
+        0
+      ],
       "ZoomDirection": "Barrel"
     },
     "MinPitch": -15,
     "MaxPitch": 85,
-    "Sensitivity": [0.42, 0.7, 0.9],
-    "Weapons": ["Main"]
+    "Sensitivity": [
+      0.42,
+      0.7,
+      0.9
+    ],
+    "Weapons": [
+      "Main"
+    ],
+    "DismountInfo": {
+      "Transform": "Vehicle",
+      "Position": [
+        0.0,
+        0.2,
+        -2.73
+      ]
+    }
   },
   "Weapons": {
     "Main": {
@@ -25,6 +61,7 @@
       "DefaultFireMode": "Semi",
       "AvailableFireModes": "Semi",
       "Projectile": "superbwarfare:cannon_shell",
+      "RPM": 600,
       "Magazine": 1,
       "EmptyReloadTime": 30,
       "DefaultZoom": 5,
@@ -34,9 +71,14 @@
       "Damage": 450,
       "ExplosionDamage": 120,
       "ExplosionRadius": 3,
+      "TntEquivalentKg": 0.97,
       "RecoilTime": 42,
       "RecoilForce": 1.1,
-      "ShootShake": [12, 14, 80],
+      "ShootShake": [
+        12,
+        14,
+        80
+      ],
       "Spread": 0.05,
       "ProjectileLife": 800,
       "ShootAnimationTime": 30,
@@ -63,6 +105,7 @@
             "Damage": 250,
             "ExplosionDamage": 120,
             "ExplosionRadius": 10,
+            "TntEquivalentKg": 3.4447,
             "Name": "weapon.superbwarfare.cannon_he"
           }
         },
@@ -76,6 +119,7 @@
             "Damage": 300,
             "ExplosionDamage": 180,
             "ExplosionRadius": 6,
+            "TntEquivalentKg": 0.0,
             "Name": "weapon.superbwarfare.cannon_cm"
           }
         },
@@ -89,14 +133,23 @@
             "Damage": 200,
             "ExplosionDamage": 40,
             "ExplosionRadius": 8,
+            "TntEquivalentKg": 0.05,
             "Name": "weapon.superbwarfare.cannon_wp"
           }
         }
       ],
       "ShootPos": {
         "Transform": "Barrel",
-        "Positions": [[0, 0, 6.375]],
-        "Directions": ["Barrel"]
+        "Positions": [
+          [
+            0,
+            0,
+            6.375
+          ]
+        ],
+        "Directions": [
+          "Barrel"
+        ]
       }
     }
   },
@@ -126,7 +179,11 @@
     "superbwarfare:vehicle_strike * 5",
     "@superbwarfare:gun_grenade * 1.5"
   ],
-  "ThirdPersonCameraPos": [0, 1, 8],
+  "ThirdPersonCameraPos": [
+    0,
+    1,
+    8
+  ],
   "EngineType": "Fixed",
   "VehicleContainerType": "Mini",
   "DestroyInfo": {

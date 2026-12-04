@@ -1,0 +1,19 @@
+{
+ "Schema": 3,
+ "Family": "sbw_prism_tank_s0",
+ "Title": "Prism Tank: Prism tank targeting display (fictional vehicle)",
+ "Scale": {"UnitsPerScreen": 1080.0},
+ "Stroke": 1.4,
+ "Day": {"Ink": "#FF30E6FF", "Halo": "#C0000000"},
+ "Thermal": {"Ink": "#FF30E6FF", "Halo": "#C0000000"},
+ "Marks": [
+  {"Path": [70.0, 0.0, 35.0, 60.6218, -35.0, 60.6218, -70.0, 0.0, -35.0, -60.6218, 35.0, -60.6218, 70.0, -0.0]},
+  {"Line": [-26.0, 0.0, -6.0, 0.0]},
+  {"Line": [6.0, 0.0, 26.0, 0.0]},
+  {"Line": [0.0, -26.0, 0.0, -6.0]},
+  {"Line": [0.0, 6.0, 0.0, 26.0]}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

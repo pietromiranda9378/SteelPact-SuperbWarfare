@@ -1,0 +1,26 @@
+{
+ "Schema": 3,
+ "Family": "bvp_vt5_s0",
+ "Title": "VT5: VT5 / Type 15 gunner's sight",
+ "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 10.0},
+ "Stroke": 0.1514,
+ "Day": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Marks": [
+  {"Path": [-0.7, -0.7, 0.7, -0.7, 0.7, 0.7, -0.7, 0.7, -0.7, -0.7]},
+  {"Line": [-0.0975, 0.0, 0.0975, 0.0], "Weight": 1.288},
+  {"Line": [2.0, 0.0, 8.0, 0.0]},
+  {"Line": [-8.0, 0.0, -2.0, 0.0]},
+  {"Line": [0.0, -4.0, 0.0, -2.0]},
+  {"Line": [0.0, 2.0, 0.0, 6.0]},
+  {"Line": [-4.0, -0.6, -4.0, 0.6]},
+  {"Line": [4.0, -0.6, 4.0, 0.6]},
+  {"Line": [-8.0, -1.0, -8.0, 1.0]},
+  {"Line": [8.0, -1.0, 8.0, 1.0]}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": [
+  {"At": [-62.2997, 46.7248], "Size": 1.19, "Align": "Left", "Format": "{range}"}
+ ]
+}

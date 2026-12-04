@@ -1,0 +1,30 @@
+{
+ "Schema": 3,
+ "Family": "bvp_type_96_apc_s0",
+ "Title": "Type 96 APC: Type 96 40 mm automatic grenade launcher sight",
+ "Scale": {"Units": "nato_mil", "RatedMagnification": 2.0},
+ "Stroke": 0.9516,
+ "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [
+  {"Path": [-4.1632, 6.5422, 0.0, 0.0, 4.1632, 6.5422], "Weight": 1.5, "Anchor": "Bore"},
+  {"Line": [-13.0843, 0.0, -5.9474, 0.0], "Anchor": "Bore"},
+  {"Line": [5.9474, 0.0, 13.0843, 0.0], "Anchor": "Bore"},
+  {"Line": [0.0, 15.5725, 0.0, 295.115], "Weight": 1.3, "Anchor": "Bore"},
+  {"Line": [-3.5685, 31.145, 3.5685, 31.145], "Anchor": "Bore"},
+  {"Line": [-6.5422, 66.6909, 6.5422, 66.6909], "Anchor": "Bore"},
+  {"Text": "1", "At": [9.5159, 66.6909], "Size": 5.353, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-3.5685, 102.5727, 3.5685, 102.5727], "Anchor": "Bore"},
+  {"Line": [-6.5422, 138.9851, 6.5422, 138.9851], "Anchor": "Bore"},
+  {"Text": "2", "At": [9.5159, 138.9851], "Size": 5.353, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-3.5685, 176.149, 3.5685, 176.149], "Anchor": "Bore"},
+  {"Line": [-6.5422, 214.3264, 6.5422, 214.3264], "Anchor": "Bore"},
+  {"Text": "3", "At": [9.5159, 214.3264], "Size": 5.353, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-3.5685, 253.8414, 3.5685, 253.8414], "Anchor": "Bore"},
+  {"Line": [-6.5422, 295.115, 6.5422, 295.115], "Anchor": "Bore"},
+  {"Text": "4", "At": [9.5159, 295.115], "Size": 5.353, "Align": "Left", "Anchor": "Bore"}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

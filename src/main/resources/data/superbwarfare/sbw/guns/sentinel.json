@@ -5,6 +5,7 @@
   "RecoilY": 0.018,
   "MaxEnergy": 24000,
   "Damage": 45,
+  "RPM": 600,
   "Magazine": 5,
   "Headshot": 3,
   "Velocity": 70,

@@ -1,0 +1,26 @@
+{
+ "Schema": 3,
+ "Family": "bvp_type_90_s0",
+ "Title": "Type 90: Type 90 gunner's sight (laser rangefinder, thermal, digital computer)",
+ "Scale": {"Units": "nato_mil", "RatedMagnification": 10.0},
+ "Stroke": 0.1615,
+ "Day": {"Ink": "#FFFFB21E", "Halo": "#A0000000"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [
+  {"Circle": [0.0, 0.0, 0.5]},
+  {"Line": [-0.0798, 0.0, 0.0798, 0.0], "Weight": 1.0},
+  {"Line": [1.5, 0.0, 7.0, 0.0]},
+  {"Line": [-7.0, 0.0, -1.5, 0.0]},
+  {"Line": [0.0, -3.5, 0.0, -1.5]},
+  {"Line": [0.0, 1.5, 0.0, 5.0]},
+  {"Line": [-2.5, -0.54, -2.5, 0.54]},
+  {"Line": [2.5, -0.54, 2.5, 0.54]},
+  {"Line": [-5.0, -0.9, -5.0, 0.9]},
+  {"Line": [5.0, -0.9, 5.0, 0.9]}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": [
+  {"At": [66.453, -49.8398], "Size": 1.269, "Align": "Right", "Format": "{range}"}
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "Schema": 3,
+ "Family": "bvp_leo2a6_s1",
+ "Title": "Leopard 2A6: MG3 flip-up anti-aircraft sight on the turret ring mount",
+ "Scale": {"Units": "nato_mil", "RatedMagnification": 2.0},
+ "Stroke": 0.9516,
+ "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [
+  {"Circle": [0.0, 0.0, 49.7158], "Weight": 1.3, "Anchor": "Bore"},
+  {"Circle": [0.0, 0.0, 99.1959], "Weight": 1.3, "Anchor": "Bore"},
+  {"Circle": [0.0, 0.0, 2.0816], "Weight": 1.3, "Anchor": "Bore"},
+  {"Line": [2.0816, 0.0, 99.1959, 0.0], "Anchor": "Bore"},
+  {"Line": [0.0, 2.0816, 0.0, 99.1959], "Anchor": "Bore"},
+  {"Line": [-2.0816, 0.0, -99.1959, 0.0], "Anchor": "Bore"},
+  {"Line": [-0.0, -2.0816, -0.0, -99.1959], "Anchor": "Bore"},
+  {"Line": [-2.9737, 6.4027, 2.9737, 6.4027], "Anchor": "Bore"},
+  {"Text": "5", "At": [3.6737, 6.4027], "Size": 4.758, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-2.9737, 13.4037, 2.9737, 13.4037], "Anchor": "Bore"},
+  {"Text": "10", "At": [3.6737, 13.4037], "Size": 4.758, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-2.9737, 20.4073, 2.9737, 20.4073], "Anchor": "Bore"},
+  {"Text": "15", "At": [3.6737, 20.4073], "Size": 4.758, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-2.9737, 27.4147, 2.9737, 27.4147], "Anchor": "Bore"},
+  {"Text": "20", "At": [3.6737, 27.4147], "Size": 4.758, "Align": "Left", "Anchor": "Bore"}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

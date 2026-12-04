@@ -1,0 +1,25 @@
+{
+ "Schema": 3,
+ "Family": "bvp_m3a3_bradley_s0_missile",
+ "Title": "M3A3 Bradley: Improved Bradley Acquisition Subsystem (IBAS), gun reticle (BGM-71A TOW)",
+ "Scale": {"Units": "nato_mil", "RatedMagnification": 12.0},
+ "Stroke": 0.1345,
+ "Day": {"Ink": "#FFFFB21E", "Halo": "#A0000000"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [
+  {"Line": [-55.3565, 38.5173, 55.3565, 38.5173]},
+  {"Text": "HE", "At": [-20.0, 41.5173], "Size": 1.1, "Align": "Center"},
+  {"Text": "TOW", "At": [-10.0, 41.5173], "Size": 1.1, "Align": "Center"},
+  {"Text": "762", "At": [10.0, 41.5173], "Size": 1.1, "Align": "Center"},
+  {"Text": "AP", "At": [20.0, 41.5173], "Size": 1.1, "Align": "Center"}
+ ],
+ "DayMarks": [
+  {"Line": [-37.3656, 0.0, 37.3656, 0.0], "Ink": "#FF101010"},
+  {"Line": [0.0, -37.3656, 0.0, 37.3656], "Ink": "#FF101010"}
+ ],
+ "ThermalMarks": [
+  {"Line": [-37.3656, 0.0, 37.3656, 0.0]},
+  {"Line": [0.0, -37.3656, 0.0, 37.3656]}
+ ],
+ "Readouts": []
+}

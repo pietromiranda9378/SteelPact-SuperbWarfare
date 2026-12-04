@@ -1,0 +1,32 @@
+{
+ "Schema": 3,
+ "Family": "bvp_btr_d_s0",
+ "Title": "BTR-D: TNPP-220 sighting periscope of the bow PKT machine guns",
+ "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 2.0},
+ "Stroke": 0.7806,
+ "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [
+  {"Path": [-2.0, 3.0, 0.0, 0.0, 2.0, 3.0], "Weight": 1.5, "Anchor": "Bore"},
+  {"Line": [-5.0, 0.0, -5.0, 1.2], "Anchor": "Bore"},
+  {"Line": [5.0, 0.0, 5.0, 1.2], "Anchor": "Bore"},
+  {"Line": [-10.0, 0.0, -10.0, 2.0], "Anchor": "Bore"},
+  {"Line": [10.0, 0.0, 10.0, 2.0], "Anchor": "Bore"},
+  {"Line": [-15.0, 0.0, -15.0, 1.2], "Anchor": "Bore"},
+  {"Line": [15.0, 0.0, 15.0, 1.2], "Anchor": "Bore"},
+  {"Line": [-20.0, 0.0, -20.0, 2.0], "Anchor": "Bore"},
+  {"Line": [20.0, 0.0, 20.0, 2.0], "Anchor": "Bore"},
+  {"Line": [-20.0, 0.0, -3.2, 0.0], "Anchor": "Bore"},
+  {"Line": [3.2, 0.0, 20.0, 0.0], "Anchor": "Bore"},
+  {"Line": [-1.4, 5.1316, 1.4, 5.1316], "Anchor": "Bore"},
+  {"Text": "4", "At": [2.1, 5.1316], "Size": 4.461, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-1.4, 7.9896, 1.4, 7.9896], "Anchor": "Bore"},
+  {"Line": [-1.4, 10.848, 1.4, 10.848], "Anchor": "Bore"},
+  {"Text": "8", "At": [2.1, 10.848], "Size": 4.461, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-1.4, 13.7067, 1.4, 13.7067], "Anchor": "Bore"},
+  {"Line": [0.0, 3.6, 0.0, 13.7067], "Anchor": "Bore"}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

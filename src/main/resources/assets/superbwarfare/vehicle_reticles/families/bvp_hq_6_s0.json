@@ -1,0 +1,24 @@
+{
+ "Schema": 3,
+ "Family": "bvp_hq_6_s0",
+ "Title": "HQ-6D: HQ-6D launcher engagement display",
+ "Scale": {"UnitsPerScreen": 1080.0},
+ "Stroke": 1.4,
+ "Day": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Marks": [
+  {"Line": [-78.0, -11.7, -11.7, -78.0]},
+  {"Line": [-78.0, 11.7, -11.7, 78.0]},
+  {"Line": [78.0, -11.7, 11.7, -78.0]},
+  {"Line": [78.0, 11.7, 11.7, 78.0]},
+  {"Line": [-14.0, 0.0, -4.0, 0.0]},
+  {"Line": [4.0, 0.0, 14.0, 0.0]},
+  {"Line": [0.0, -14.0, 0.0, -4.0]},
+  {"Line": [0.0, 4.0, 0.0, 14.0]},
+  {"Line": [-260.0, 0.0, -110.0, 0.0]},
+  {"Line": [110.0, 0.0, 260.0, 0.0]}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

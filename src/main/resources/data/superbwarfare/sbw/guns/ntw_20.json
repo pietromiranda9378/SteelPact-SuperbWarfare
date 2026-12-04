@@ -8,6 +8,7 @@
   "Headshot": 3,
   "ZoomReload": false,
   "Velocity": 36,
+  "RPM": 600,
   "Magazine": 3,
   "ZoomSpreadRate": 0.005,
   "BoltActionTime": 37,

@@ -1,0 +1,23 @@
+{
+ "Schema": 3,
+ "Family": "bvp_tow_tripod_s0",
+ "Title": "TOW Tripod: TOW daysight tracker (day) and AN/TAS-4 nightsight (thermal)",
+ "Scale": {"Units": "nato_mil", "RatedMagnification": 7.0},
+ "Stroke": 0.231,
+ "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [],
+ "DayMarks": [
+  {"Line": [-83.7683, 0.0, 83.7683, 0.0]},
+  {"Line": [0.0, -83.7683, 0.0, 83.7683]}
+ ],
+ "ThermalMarks": [
+  {"Line": [-83.7683, 0.0, 83.7683, 0.0]},
+  {"Line": [0.0, -83.7683, 0.0, 83.7683]},
+  {"Line": [-1.1035, -1.6, -1.1035, -0.4]},
+  {"Line": [1.1035, -1.6, 1.1035, -0.4]},
+  {"Path": [-6.0, 75.3915, -4.4, 75.3915, -4.4, 76.5915, -6.0, 76.5915, -6.0, 75.3915]},
+  {"Path": [4.4, 75.3915, 6.0, 75.3915, 6.0, 76.5915, 4.4, 76.5915, 4.4, 75.3915]}
+ ],
+ "Readouts": []
+}

@@ -1,0 +1,27 @@
+{
+  "Schema": 1,
+  "_comment": "LAV-AD FIM-92 Stinger pods, tuned like the AIM-92 air-to-air store (WT aim92 motor by name; Range 1000 and the 2 s warm-up after the 2026-11-03 AAM tuning). AirHitClass SHORT: 0.54 kg TNT (AircraftMissileHits).",
+  "Weapons": {
+    "FimMissile": {
+      "Name": "FIM-92",
+      "WithoutLock": "REFUSE",
+      "AirHitClass": "SHORT",
+      "Guidance": {
+        "Mode": "INFRARED",
+        "LockTicks": 40,
+        "Range": 1000,
+        "ConeDegrees": 25,
+        "CountermeasureVulnerability": 0.8
+      },
+      "Flight": {
+        "InitialSpeed": 0.5,
+        "MaxSpeed": 13.89,
+        "AccelerationPerTick": 0.223,
+        "TurnDegreesPerSecond": 80,
+        "Damage": 30,
+        "BlastRadius": 3,
+        "TntEquivalentKg": 0.54
+      }
+    }
+  }
+}

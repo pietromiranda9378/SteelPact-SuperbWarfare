@@ -1,28 +1,269 @@
 {
+  "AircraftSurfaceModules": [
+    {
+      "Id": "superbwarfare:wing_left",
+      "MaxHealthFraction": 0.2,
+      "Hitboxes": [
+        {
+          "Bone": "hull",
+          "Min": [
+            -0.757004,
+            1.024259,
+            -0.796875
+          ],
+          "Max": [
+            -0.525166,
+            1.13401,
+            0.796875
+          ]
+        },
+        {
+          "Bone": "hull",
+          "Min": [
+            -0.911082,
+            0.982974,
+            0.289072
+          ],
+          "Max": [
+            -0.566518,
+            1.12293,
+            0.796875
+          ]
+        },
+        {
+          "Bone": "hull",
+          "Min": [
+            -1.083437,
+            0.936792,
+            0.214283
+          ],
+          "Max": [
+            -0.570767,
+            1.121792,
+            0.730802
+          ]
+        },
+        {
+          "Bone": "hull",
+          "Min": [
+            -1.215988,
+            0.901275,
+            0.0381
+          ],
+          "Max": [
+            -0.643008,
+            1.102435,
+            0.552368
+          ]
+        },
+        {
+          "Bone": "hull",
+          "Min": [
+            -1.215988,
+            0.901275,
+            -0.552368
+          ],
+          "Max": [
+            -0.643008,
+            1.102435,
+            -0.0381
+          ]
+        },
+        {
+          "Bone": "hull",
+          "Min": [
+            -1.083437,
+            0.936792,
+            -0.730802
+          ],
+          "Max": [
+            -0.570767,
+            1.121792,
+            -0.214283
+          ]
+        },
+        {
+          "Bone": "hull",
+          "Min": [
+            -0.911082,
+            0.982974,
+            -0.796875
+          ],
+          "Max": [
+            -0.566518,
+            1.12293,
+            -0.289072
+          ]
+        },
+        {
+          "Bone": "hull",
+          "Min": [
+            -1.215988,
+            0.901275,
+            -0.221071
+          ],
+          "Max": [
+            -0.743228,
+            1.075581,
+            0.220929
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "superbwarfare:wing_right",
+      "MaxHealthFraction": 0.2,
+      "Hitboxes": [
+        {
+          "Bone": "hull",
+          "Min": [
+            0.525166,
+            1.024259,
+            -0.796875
+          ],
+          "Max": [
+            0.757004,
+            1.13401,
+            0.796875
+          ]
+        },
+        {
+          "Bone": "hull",
+          "Min": [
+            0.566518,
+            0.982974,
+            0.289072
+          ],
+          "Max": [
+            0.911082,
+            1.12293,
+            0.796875
+          ]
+        },
+        {
+          "Bone": "hull",
+          "Min": [
+            0.570767,
+            0.936792,
+            0.214283
+          ],
+          "Max": [
+            1.083437,
+            1.121792,
+            0.730802
+          ]
+        },
+        {
+          "Bone": "hull",
+          "Min": [
+            0.643008,
+            0.901275,
+            0.0381
+          ],
+          "Max": [
+            1.215988,
+            1.102435,
+            0.552368
+          ]
+        },
+        {
+          "Bone": "hull",
+          "Min": [
+            0.643008,
+            0.901275,
+            -0.552368
+          ],
+          "Max": [
+            1.215988,
+            1.102435,
+            -0.0381
+          ]
+        },
+        {
+          "Bone": "hull",
+          "Min": [
+            0.570767,
+            0.936792,
+            -0.730802
+          ],
+          "Max": [
+            1.083437,
+            1.121792,
+            -0.214283
+          ]
+        },
+        {
+          "Bone": "hull",
+          "Min": [
+            0.566518,
+            0.982974,
+            -0.796875
+          ],
+          "Max": [
+            0.911082,
+            1.12293,
+            -0.289072
+          ]
+        },
+        {
+          "Bone": "hull",
+          "Min": [
+            0.743228,
+            0.901275,
+            -0.221071
+          ],
+          "Max": [
+            1.215988,
+            1.075581,
+            0.220929
+          ]
+        }
+      ]
+    }
+  ],
+  "AircraftSurfaceTransforms": {},
   "MaxHealth": 40,
   "MaxEnergy": 100000,
   "KeepChunkLoaded": false,
   "Seats": {
     "Transform": "Vehicle",
-    "Position": [0, 0.6, -0.4],
+    "Position": [
+      0,
+      0.6,
+      -0.4
+    ],
     "MinPitch": -60,
     "MaxPitch": 85,
     "MinYaw": -45,
     "MaxYaw": 45,
     "CameraPos": {
-      "AircraftCameraPos": [-0.5, 2.2, -5]
+      "AircraftCameraPos": [
+        -0.5,
+        2.2,
+        -5
+      ]
+    },
+    "DismountInfo": {
+      "Transform": "Vehicle",
+      "Position": [
+        -0.208,
+        0.2,
+        -1.582
+      ]
     }
   },
   "Weapons": {
     "MelonBomb": {
       "Projectile": "superbwarfare:melon_bomb",
       "AmmoType": "minecraft:melon",
+      "RPM": 600,
       "Magazine": 1,
       "Velocity": 1,
       "addShooterDeltaMovement": true,
       "AutoReload": false,
       "ExplosionDamage": 500,
-      "ExplosionRadius": 11
+      "ExplosionRadius": 11,
+      "TntEquivalentKg": 10.0
     }
   },
   "UpStep": 1.1,
@@ -45,7 +286,11 @@
     "CrashPassengers": true,
     "NoWreck": true
   },
-  "ThirdPersonCameraPos": [-0.5, 0, 1],
+  "ThirdPersonCameraPos": [
+    -0.5,
+    0,
+    1
+  ],
   "VehicleIcon": "superbwarfare:textures/vehicle_icon/tom_6_icon.png",
   "ContainerIcon": "superbwarfare:textures/gui/vehicle/type/aircraft.png",
   "Type": "Airplane",
@@ -62,7 +307,28 @@
     "LiftSpeed": 1,
     "SpeedRate": 1
   },
-  "TerrainCompat": [[0.562, 0, 0.6375], [-0.562, 0, 0.6375], [0.562, 0, -0.6375], [-0.562, 0, -0.6375]],
-  "TerrainCompatRotateRate" : 6,
+  "TerrainCompat": [
+    [
+      0.562,
+      0,
+      0.6375
+    ],
+    [
+      -0.562,
+      0,
+      0.6375
+    ],
+    [
+      0.562,
+      0,
+      -0.6375
+    ],
+    [
+      -0.562,
+      0,
+      -0.6375
+    ]
+  ],
+  "TerrainCompatRotateRate": 6,
   "SelfHurtPercent": 0
 }

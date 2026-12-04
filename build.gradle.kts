@@ -145,7 +145,7 @@ repositories {
     mavenCentral()
 }
 
-//jarJar.enable()
+jarJar.enable()
 
 dependencies {
 //    implementation("org.mozilla:rhino:1.8.0")
@@ -160,7 +160,7 @@ dependencies {
     runtimeOnly(fg.deobf("top.theillusivec4.curios:curios-forge:5.14.1+1.20.1"))
     compileOnly(fg.deobf("top.theillusivec4.curios:curios-forge:5.14.1+1.20.1:api"))
 
-    implementation(fg.deobf("software.bernie.geckolib:geckolib-forge-1.20.1:4.4.6"))
+    implementation(fg.deobf("software.bernie.geckolib:geckolib-forge-1.20.1:4.8.4"))
     implementation(fg.deobf("com.eliotlash.mclib:mclib:20"))
 
     // SBM

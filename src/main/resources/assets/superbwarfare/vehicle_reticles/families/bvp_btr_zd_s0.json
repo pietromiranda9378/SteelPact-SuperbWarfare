@@ -1,0 +1,29 @@
+{
+ "Schema": 3,
+ "Family": "bvp_btr_zd_s0",
+ "Title": "BTR-ZD: ZAP-23 automatic anti-aircraft sight (the mount also carries the T-3 ground telescope)",
+ "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 2.0},
+ "Stroke": 0.8921,
+ "Day": {"Ink": "#FFFFB21E", "Halo": "#A0000000"},
+ "Thermal": {"Ink": "#FFFFB21E", "Halo": "#A0000000"},
+ "Marks": [
+  {"Circle": [0.0, 0.0, 97.1057], "Anchor": "Bore"},
+  {"Circle": [0.0, 0.0, 192.2437], "Anchor": "Bore"},
+  {"Line": [-192.2437, 0.0, -11.6527, 0.0], "Anchor": "Bore"},
+  {"Line": [11.6527, 0.0, 192.2437, 0.0], "Anchor": "Bore"},
+  {"Line": [0.0, -192.2437, 0.0, -11.6527], "Anchor": "Bore"},
+  {"Line": [0.0, 11.6527, 0.0, 192.2437], "Anchor": "Bore"},
+  {"Line": [68.6641, 68.6641, 135.9368, 135.9368], "Anchor": "Bore"},
+  {"Line": [-68.6641, 68.6641, -135.9368, 135.9368], "Anchor": "Bore"},
+  {"Line": [-68.6641, -68.6641, -135.9368, -135.9368], "Anchor": "Bore"},
+  {"Line": [68.6641, -68.6641, 135.9368, -135.9368], "Anchor": "Bore"},
+  {"Circle": [0.0, 0.0, 1.4566], "Weight": 3.266, "Anchor": "Bore"},
+  {"Line": [-7.7685, 2.6906, 7.7685, 2.6906], "Anchor": "Bore"},
+  {"Line": [-7.7685, 5.6736, 7.7685, 5.6736], "Anchor": "Bore"},
+  {"Line": [-7.7685, 8.6569, 7.7685, 8.6569], "Anchor": "Bore"},
+  {"Line": [-7.7685, 11.6405, 7.7685, 11.6405], "Anchor": "Bore"}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

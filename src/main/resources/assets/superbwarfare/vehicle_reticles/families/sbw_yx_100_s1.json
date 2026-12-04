@@ -1,0 +1,38 @@
+{
+ "Schema": 3,
+ "Family": "sbw_yx_100_s1",
+ "Title": "YX-100 MBT: YX-100 30 mm remote station display (fictional vehicle)",
+ "Scale": {"Units": "nato_mil", "RatedMagnification": 3.0},
+ "Stroke": 0.5453,
+ "Day": {"Ink": "#FF30E6FF", "Halo": "#C0000000"},
+ "Thermal": {"Ink": "#FF30E6FF", "Halo": "#C0000000"},
+ "Marks": [
+  {"Path": [0.0, -1.1, 1.1, 0.0, 0.0, 1.1, -1.1, 0.0, 0.0, -1.1]},
+  {"Line": [-0.0975, 0.0, 0.0975, 0.0], "Weight": 1.0},
+  {"Line": [2.0, 0.0, 8.0, 0.0]},
+  {"Line": [-8.0, 0.0, -2.0, 0.0]},
+  {"Line": [0.0, -5.0, 0.0, -2.0]},
+  {"Line": [-1.4, 9.6207, 1.4, 9.6207], "Anchor": "Bore"},
+  {"Text": "1", "At": [2.1, 9.6207], "Size": 3.116, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-1.4, 20.944, 1.4, 20.944], "Anchor": "Bore"},
+  {"Text": "2", "At": [2.1, 20.944], "Size": 3.116, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-1.4, 32.2779, 1.4, 32.2779], "Anchor": "Bore"},
+  {"Text": "3", "At": [2.1, 32.2779], "Size": 3.116, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-1.4, 43.628, 1.4, 43.628], "Anchor": "Bore"},
+  {"Text": "4", "At": [2.1, 43.628], "Size": 3.116, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-1.4, 55.0001, 1.4, 55.0001], "Anchor": "Bore"},
+  {"Text": "5", "At": [2.1, 55.0001], "Size": 3.116, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-1.4, 66.4, 1.4, 66.4], "Anchor": "Bore"},
+  {"Text": "6", "At": [2.1, 66.4], "Size": 3.116, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [0.0, 3.0, 0.0, 66.4], "Anchor": "Bore"},
+  {"Path": [-126.1934, -105.1611, -147.2256, -105.1611, -147.2256, -84.1289]},
+  {"Path": [-126.1934, 105.1611, -147.2256, 105.1611, -147.2256, 84.1289]},
+  {"Path": [126.1934, -105.1611, 147.2256, -105.1611, 147.2256, -84.1289]},
+  {"Path": [126.1934, 105.1611, 147.2256, 105.1611, 147.2256, 84.1289]}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": [
+  {"At": [224.3437, 168.2578], "Size": 4.284, "Align": "Right", "Format": "{zoom}x"}
+ ]
+}

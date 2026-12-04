@@ -1,4 +1,8 @@
 {
+  "commands.superbwarfare.projectile_reduction.started": "飛行中の車両弾が15,000発に達したため、Active Projectile Reduction が作動しました。負荷が下がるまで、サーバーは必要に応じて弾を削除し、飛行中の弾数を10,000～15,000発の範囲に保ちます。%s",
+  "commands.superbwarfare.projectile_reduction.mute_button": "[通知をミュート]",
+  "commands.superbwarfare.projectile_reduction.muted": "Active Projectile Reduction の通知をミュートしました。/sbw projectile_reduction unmute で再開できます。",
+  "commands.superbwarfare.projectile_reduction.unmuted": "Active Projectile Reduction の通知を再開しました。",
   "item_group.superbwarfare.guns": "Superb Warfare | 銃",
   "item_group.superbwarfare.perk": "Superb Warfare | 改造",
   "item_group.superbwarfare.item": "Superb Warfare | アイテム",

@@ -1,0 +1,32 @@
+{
+ "Schema": 3,
+ "Family": "bvp_merkava_mk1_s0",
+ "Title": "Merkava Mk.1: Merkava Mk 1 gunner's sight (Matador fire control, laser rangefinder)",
+ "Scale": {"Units": "nato_mil", "RatedMagnification": 8.0},
+ "Stroke": 0.202,
+ "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [
+  {"Line": [0.6, 0.0, 10.0, 0.0]},
+  {"Line": [-10.0, 0.0, -0.6, 0.0]},
+  {"Line": [0.0, -5.0, 0.0, -0.6]},
+  {"Line": [0.0, 0.6, 0.0, 10.0]},
+  {"Line": [-2.5, -0.6, -2.5, 0.6]},
+  {"Line": [2.5, -0.6, 2.5, 0.6]},
+  {"Line": [-5.0, -1.0, -5.0, 1.0]},
+  {"Line": [5.0, -1.0, 5.0, 1.0]},
+  {"Line": [-7.5, -0.6, -7.5, 0.6]},
+  {"Line": [7.5, -0.6, 7.5, 0.6]},
+  {"Line": [-10.0, -1.0, -10.0, 1.0]},
+  {"Line": [10.0, -1.0, 10.0, 1.0]},
+  {"Line": [-0.48, 2.5, 0.48, 2.5]},
+  {"Line": [-0.8, 5.0, 0.8, 5.0]},
+  {"Line": [-0.48, 7.5, 0.48, 7.5]},
+  {"Line": [-0.8, 10.0, 0.8, 10.0]}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": [
+  {"At": [0.0, -62.3434], "Size": 1.587, "Align": "Center", "Format": "{range}", "Ink": "#FFFF2A20"}
+ ]
+}

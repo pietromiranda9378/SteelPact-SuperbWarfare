@@ -1,4 +1,8 @@
 {
+  "commands.superbwarfare.projectile_reduction.started": "飛行中的載具子彈達到 15,000 發，已啟動 Active Projectile Reduction。在負載降低之前，伺服器會視需要移除子彈，將飛行中的子彈數量維持在 10,000 至 15,000 發之間。%s",
+  "commands.superbwarfare.projectile_reduction.mute_button": "[關閉通知]",
+  "commands.superbwarfare.projectile_reduction.muted": "已關閉你的 Active Projectile Reduction 通知。輸入 /sbw projectile_reduction unmute 可重新開啟。",
+  "commands.superbwarfare.projectile_reduction.unmuted": "已重新開啟你的 Active Projectile Reduction 通知。",
   "item_group.superbwarfare.guns": "卓越前線：槍械",
   "item_group.superbwarfare.perk": "卓越前線：模組",
   "item_group.superbwarfare.item": "卓越前線：物品",

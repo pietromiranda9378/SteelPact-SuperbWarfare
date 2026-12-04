@@ -1,0 +1,27 @@
+{
+ "Schema": 3,
+ "Family": "bvp_pokpung_ho_s1",
+ "Title": "Pokpung-ho (Chonma-216): Twin 14.5 mm KPVT anti-aircraft ring sight",
+ "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 2.0},
+ "Stroke": 0.8921,
+ "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [
+  {"Circle": [0.0, 0.0, 79.394], "Weight": 1.3, "Anchor": "Bore"},
+  {"Circle": [0.0, 0.0, 157.7054], "Weight": 1.3, "Anchor": "Bore"},
+  {"Circle": [0.0, 0.0, 2.2303], "Weight": 1.3, "Anchor": "Bore"},
+  {"Line": [2.2303, 0.0, 157.7054, 0.0], "Anchor": "Bore"},
+  {"Line": [0.0, 2.2303, 0.0, 157.7054], "Anchor": "Bore"},
+  {"Line": [-2.2303, 0.0, -157.7054, 0.0], "Anchor": "Bore"},
+  {"Line": [-0.0, -2.2303, -0.0, -157.7054], "Anchor": "Bore"},
+  {"Line": [-2.7879, 4.2972, 2.7879, 4.2972], "Anchor": "Bore"},
+  {"Text": "5", "At": [3.4879, 4.2972], "Size": 4.461, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-2.7879, 9.0724, 2.7879, 9.0724], "Anchor": "Bore"},
+  {"Line": [-2.7879, 13.8485, 2.7879, 13.8485], "Anchor": "Bore"},
+  {"Text": "15", "At": [3.4879, 13.8485], "Size": 4.461, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-2.7879, 18.6259, 2.7879, 18.6259], "Anchor": "Bore"}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

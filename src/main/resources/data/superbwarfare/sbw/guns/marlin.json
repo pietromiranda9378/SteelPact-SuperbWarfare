@@ -5,6 +5,7 @@
   "Damage": 16,
   "Headshot": 2.5,
   "Velocity": 38,
+  "RPM": 600,
   "Magazine": 8,
   "Weight": 3,
   "ReloadTypes": [

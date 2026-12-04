@@ -1,0 +1,22 @@
+{
+ "Schema": 3,
+ "Family": "sbw_t_90a_s1",
+ "Title": "T-90A MBT: PZU-7 anti-aircraft sight of the remote-controlled NSVT mount",
+ "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 2.0},
+ "Stroke": 0.8921,
+ "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [
+  {"Circle": [0.0, 0.0, 188.4989], "Anchor": "Bore"},
+  {"Text": "1", "At": [139.2876, -139.2876], "Size": 9.0, "Align": "Center", "Anchor": "Bore"},
+  {"Circle": [0.0, 0.0, 9.0], "Anchor": "Bore"},
+  {"Line": [-30.0, 0.0, -9.0, 0.0], "Anchor": "Bore"},
+  {"Line": [9.0, 0.0, 30.0, 0.0], "Anchor": "Bore"},
+  {"Line": [0.0, -30.0, 0.0, -9.0], "Anchor": "Bore"},
+  {"Line": [0.0, 9.0, 0.0, 30.0], "Anchor": "Bore"},
+  {"Line": [0.0, 30.0, 0.0, 188.4989], "Anchor": "Bore"}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

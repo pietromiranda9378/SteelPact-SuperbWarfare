@@ -1,0 +1,24 @@
+{
+ "Schema": 3,
+ "Family": "bvp_mt_lbvm_s0",
+ "Title": "MT-LBVM: PZU-5 periscopic anti-aircraft sight",
+ "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 2.0},
+ "Stroke": 0.8921,
+ "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [
+  {"Circle": [0.0, 0.0, 109.9086], "Anchor": "Bore"},
+  {"Text": "1", "At": [83.7164, -83.7164], "Size": 9.0, "Align": "Center", "Anchor": "Bore"},
+  {"Circle": [0.0, 0.0, 216.98], "Anchor": "Bore"},
+  {"Text": "2", "At": [159.4266, -159.4266], "Size": 9.0, "Align": "Center", "Anchor": "Bore"},
+  {"Circle": [0.0, 0.0, 9.0], "Anchor": "Bore"},
+  {"Line": [-30.0, 0.0, -9.0, 0.0], "Anchor": "Bore"},
+  {"Line": [9.0, 0.0, 30.0, 0.0], "Anchor": "Bore"},
+  {"Line": [0.0, -30.0, 0.0, -9.0], "Anchor": "Bore"},
+  {"Line": [0.0, 9.0, 0.0, 30.0], "Anchor": "Bore"},
+  {"Line": [0.0, 30.0, 0.0, 216.98], "Anchor": "Bore"}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

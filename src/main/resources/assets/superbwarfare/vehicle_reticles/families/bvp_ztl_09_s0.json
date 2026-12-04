@@ -1,0 +1,21 @@
+{
+ "Schema": 3,
+ "Family": "bvp_ztl_09_s0",
+ "Title": "ZTL-09: ZTL-11 gunner's sight",
+ "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 8.0},
+ "Stroke": 0.1894,
+ "Day": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Marks": [
+  {"Path": [-1.8, 2.8, 0.0, 0.0, 1.8, 2.8], "Weight": 1.5},
+  {"Line": [6.0, 0.0, 14.0, 0.0]},
+  {"Line": [-14.0, 0.0, -6.0, 0.0]},
+  {"Circle": [0.0, 0.0, 5.0]}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": [
+  {"At": [0.0, 58.447], "Size": 1.488, "Align": "Center", "Format": "{range}"},
+  {"At": [77.9293, 58.447], "Size": 1.488, "Align": "Right", "Format": "{zoom}x"}
+ ]
+}

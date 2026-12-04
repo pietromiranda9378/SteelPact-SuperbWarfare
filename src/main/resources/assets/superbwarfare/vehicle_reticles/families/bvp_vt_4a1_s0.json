@@ -1,0 +1,26 @@
+{
+ "Schema": 3,
+ "Family": "bvp_vt_4a1_s0",
+ "Title": "VT-4A1: VT-4 gunner's sight with laser rangefinder and thermal imager",
+ "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 10.0},
+ "Stroke": 0.1514,
+ "Day": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Marks": [
+  {"Circle": [0.0, 0.0, 1.5]},
+  {"Line": [2.5, 0.0, 9.0, 0.0]},
+  {"Line": [-9.0, 0.0, -2.5, 0.0]},
+  {"Line": [0.0, -5.0, 0.0, -2.5]},
+  {"Line": [0.0, 2.5, 0.0, 6.0]},
+  {"Path": [-28.0349, -35.0436, -35.0436, -35.0436, -35.0436, -28.0349]},
+  {"Path": [-28.0349, 35.0436, -35.0436, 35.0436, -35.0436, 28.0349]},
+  {"Path": [28.0349, -35.0436, 35.0436, -35.0436, 35.0436, -28.0349]},
+  {"Path": [28.0349, 35.0436, 35.0436, 35.0436, 35.0436, 28.0349]}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": [
+  {"At": [62.2997, -46.7248], "Size": 1.19, "Align": "Right", "Format": "{range}"},
+  {"At": [-62.2997, -46.7248], "Size": 1.19, "Align": "Left", "Format": "{zoom}x"}
+ ]
+}

@@ -1,4 +1,8 @@
 {
+  "commands.superbwarfare.projectile_reduction.started": "Режим Active Projectile Reduction увімкнувся, коли кількість снарядів техніки в польоті досягла 15 000. Поки навантаження не знизиться, сервер за потреби вилучатиме снаряди, щоб їхня кількість залишалася в межах від 10 000 до 15 000. %s",
+  "commands.superbwarfare.projectile_reduction.mute_button": "[Вимкнути сповіщення]",
+  "commands.superbwarfare.projectile_reduction.muted": "Ви вимкнули сповіщення Active Projectile Reduction. Щоб знову їх отримувати, введіть /sbw projectile_reduction unmute.",
+  "commands.superbwarfare.projectile_reduction.unmuted": "Ви знову отримуватимете сповіщення Active Projectile Reduction.",
   "item_group.superbwarfare.guns": "Зброя Superb Warfare",
   "item_group.superbwarfare.perk": "Покращення Superb Warfare",
   "item_group.superbwarfare.item": "Предмети Superb Warfare",

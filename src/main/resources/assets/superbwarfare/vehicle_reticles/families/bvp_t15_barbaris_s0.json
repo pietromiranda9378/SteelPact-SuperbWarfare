@@ -1,0 +1,33 @@
+{
+ "Schema": 3,
+ "Family": "bvp_t15_barbaris_s0",
+ "Title": "T-15 Barbaris: Epokha / Bumerang-BM module multichannel sight",
+ "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 8.0},
+ "Stroke": 0.1894,
+ "Day": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Marks": [
+  {"Path": [-1.8, 2.8, 0.0, 0.0, 1.8, 2.8], "Weight": 1.5},
+  {"Line": [4.0, 0.0, 20.0, 0.0]},
+  {"Line": [-20.0, 0.0, -4.0, 0.0]},
+  {"Line": [0.0, 3.0, 0.0, 12.0]},
+  {"Line": [-4.0, -0.72, -4.0, 0.72]},
+  {"Line": [4.0, -0.72, 4.0, 0.72]},
+  {"Line": [-8.0, -1.2, -8.0, 1.2]},
+  {"Line": [8.0, -1.2, 8.0, 1.2]},
+  {"Line": [-12.0, -0.72, -12.0, 0.72]},
+  {"Line": [12.0, -0.72, 12.0, 0.72]},
+  {"Line": [-16.0, -1.2, -16.0, 1.2]},
+  {"Line": [16.0, -1.2, 16.0, 1.2]},
+  {"Line": [-20.0, -0.72, -20.0, 0.72]},
+  {"Line": [20.0, -0.72, 20.0, 0.72]},
+  {"Line": [-0.6, 4.0, 0.6, 4.0]},
+  {"Line": [-1.0, 8.0, 1.0, 8.0]},
+  {"Line": [-0.6, 12.0, 0.6, 12.0]}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": [
+  {"At": [0.0, 58.447], "Size": 1.488, "Align": "Center", "Format": "{range}"}
+ ]
+}

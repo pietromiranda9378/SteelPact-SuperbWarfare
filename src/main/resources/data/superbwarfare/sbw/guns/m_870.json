@@ -8,6 +8,7 @@
   "MeleeDuration": 18,
   "MeleeAngle": 100,
   "Velocity": 17,
+  "RPM": 600,
   "Magazine": 8,
   "ZoomSpreadRate": 0.75,
   "ProjectileAmount": 12,

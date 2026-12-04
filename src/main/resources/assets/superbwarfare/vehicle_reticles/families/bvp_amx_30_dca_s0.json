@@ -1,0 +1,21 @@
+{
+ "Schema": 3,
+ "Family": "bvp_amx_30_dca_s0",
+ "Title": "AMX-30 DCA: AMX-30 DCA optical anti-aircraft sight",
+ "Scale": {"Units": "nato_mil", "RatedMagnification": 2.0},
+ "Stroke": 0.8326,
+ "Day": {"Ink": "#FFFFB21E", "Halo": "#A0000000"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [
+  {"Circle": [0.0, 0.0, 94.0459]},
+  {"Circle": [0.0, 0.0, 186.5151]},
+  {"Line": [-186.5151, 0.0, -9.3258, 0.0]},
+  {"Line": [9.3258, 0.0, 186.5151, 0.0]},
+  {"Line": [0.0, -186.5151, 0.0, -9.3258]},
+  {"Line": [0.0, 9.3258, 0.0, 186.5151]},
+  {"Circle": [0.0, 0.0, 1.1191], "Weight": 2.688}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

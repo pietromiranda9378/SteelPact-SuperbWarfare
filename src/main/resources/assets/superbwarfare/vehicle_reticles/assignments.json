@@ -1,0 +1,25 @@
+{
+ "Schema": 3,
+ "Vehicles": [
+  {"ID": "superbwarfare:annihilator", "Seats": [{"Seat": 0, "Family": "sbw_annihilator_s0", "Sight": "Annihilator energy cannon targeting display (fictional)"}]},
+  {"ID": "superbwarfare:bl_132", "Seats": [{"Seat": 0, "Family": "sbw_bl_132_s0", "Sight": "130 mm mounting local-control telescope"}]},
+  {"ID": "superbwarfare:bmp_2", "Seats": [{"Seat": 0, "Family": "sbw_bmp_2_s0", "Sight": "BPK-1-42 binocular periscopic sight", "Weapons": [{"Weapon": "Missile", "Family": "sbw_bmp_2_s0_missile", "Sight": "9Sh119M1 launcher sight of the 9P135M (Konkurs / Fagot)"}]}, {"Seat": 1, "Family": "sbw_bmp_2_s1", "Sight": "Firing port weapon seen through the hull periscope (no sights)"}, {"Seat": 2, "Family": "sbw_bmp_2_s2", "Sight": "Firing port weapon seen through the hull periscope (no sights)"}, {"Seat": 3, "Family": "sbw_bmp_2_s3", "Sight": "Firing port weapon seen through the hull periscope (no sights)"}, {"Seat": 4, "Family": "sbw_bmp_2_s4", "Sight": "Firing port weapon seen through the hull periscope (no sights)"}, {"Seat": 5, "Family": "sbw_bmp_2_s5", "Sight": "Firing port weapon seen through the hull periscope (no sights)"}, {"Seat": 6, "Family": "sbw_bmp_2_s6", "Sight": "Firing port weapon seen through the hull periscope (no sights)"}]},
+  {"ID": "superbwarfare:bradley", "Seats": [{"Seat": 0, "Family": "sbw_bradley_s0", "Sight": "Integrated Sight Unit (ISU), gun reticle", "Weapons": [{"Weapon": "Missile", "Family": "sbw_bradley_s0_missile", "Sight": "Integrated Sight Unit (ISU), gun reticle"}]}, {"Seat": 1, "Family": "sbw_bradley_s1", "Sight": "M231 firing port weapon seen through the hull periscope (no sights)"}, {"Seat": 2, "Family": "sbw_bradley_s2", "Sight": "M231 firing port weapon seen through the hull periscope (no sights)"}]},
+  {"ID": "superbwarfare:hpj_11", "Seats": [{"Seat": 0, "Family": "sbw_hpj_11_s0", "Sight": "OFC-3 electro-optical director display of the Type 730 CIWS"}]},
+  {"ID": "superbwarfare:lav_150", "Seats": [{"Seat": 0, "Family": "sbw_lav_150_s0", "Sight": "Cadillac Gage one-man turret sight"}]},
+  {"ID": "superbwarfare:lav_25", "Seats": [{"Seat": 0, "Family": "sbw_lav_25_s0", "Sight": "M36 day sight, ballistic reticle", "Weapons": [{"Weapon": "Missile", "Family": "sbw_lav_25_s0_missile", "Sight": "TOW daysight tracker (day) and AN/TAS-4 nightsight (thermal)"}]}]},
+  {"ID": "superbwarfare:lav_ad", "Seats": [{"Seat": 0, "Family": "sbw_lav_ad_s0", "Sight": "LAV-AD turret sight (designation not sourced)", "Weapons": [{"Weapon": "FimMissile", "Family": "sbw_lav_ad_s0_fimmissile", "Sight": "LAV-AD turret sight (designation not sourced)"}]}]},
+  {"ID": "superbwarfare:m_1a_2", "Seats": [{"Seat": 0, "Family": "sbw_m_1a_2_s0", "Sight": "Gunner's Primary Sight (GPS) with second-generation FLIR"}, {"Seat": 1, "Family": "sbw_m_1a_2_s1", "Sight": "Commander's Weapon Station .50 calibre sight"}]},
+  {"ID": "superbwarfare:mk_42", "Seats": [{"Seat": 0, "Family": "sbw_mk_42_s0", "Sight": "Mk 42 local control (One Man Control) sight"}]},
+  {"ID": "superbwarfare:mle_1934", "Seats": [{"Seat": 0, "Family": "sbw_mle_1934_s0", "Sight": "Mle 1934 mounting local-control telescope"}]},
+  {"ID": "superbwarfare:plz_05", "Seats": [{"Seat": 1, "Family": "sbw_plz_05_s1", "Sight": "PLZ-05 direct-fire sight"}]},
+  {"ID": "superbwarfare:prism_tank", "Seats": [{"Seat": 0, "Family": "sbw_prism_tank_s0", "Sight": "Prism tank targeting display (fictional vehicle)"}]},
+  {"ID": "superbwarfare:sodayo_pick_up_hmg", "Seats": [{"Seat": 2, "Family": "sbw_sodayo_pick_up_hmg_s2", "Sight": "M2HB leaf rear sight and covered front blade"}]},
+  {"ID": "superbwarfare:sodayo_pick_up_tow", "Seats": [{"Seat": 2, "Family": "sbw_sodayo_pick_up_tow_s2", "Sight": "TOW daysight tracker (day) and AN/TAS-4 nightsight (thermal)"}]},
+  {"ID": "superbwarfare:speedboat", "Seats": [{"Seat": 1, "Family": "sbw_speedboat_s1", "Sight": "M2HB leaf rear sight and covered front blade"}]},
+  {"ID": "superbwarfare:t_90a", "Seats": [{"Seat": 0, "Family": "sbw_t_90a_s0", "Sight": "1G46 sight-rangefinder of the 1A45 fire control"}, {"Seat": 1, "Family": "sbw_t_90a_s1", "Sight": "PZU-7 anti-aircraft sight of the remote-controlled NSVT mount"}]},
+  {"ID": "superbwarfare:tow", "Seats": [{"Seat": 0, "Family": "sbw_tow_s0", "Sight": "TOW daysight tracker (day) and AN/TAS-4 nightsight (thermal)"}]},
+  {"ID": "superbwarfare:yx_100", "Seats": [{"Seat": 0, "Family": "sbw_yx_100_s0", "Sight": "YX-100 gunner's display (fictional vehicle)"}, {"Seat": 1, "Family": "sbw_yx_100_s1", "Sight": "YX-100 30 mm remote station display (fictional vehicle)"}, {"Seat": 2, "Family": "sbw_yx_100_s2", "Sight": "YX-100 swarm drone control display (fictional vehicle)"}]},
+  {"ID": "superbwarfare:ztz_99a", "Seats": [{"Seat": 0, "Family": "sbw_ztz_99a_s0", "Sight": "ISFCS-212 image-stabilised fire control gunner's sight"}, {"Seat": 1, "Family": "sbw_ztz_99a_s1", "Sight": "QJC-88 (W85) anti-aircraft ring sight"}]}
+ ]
+}

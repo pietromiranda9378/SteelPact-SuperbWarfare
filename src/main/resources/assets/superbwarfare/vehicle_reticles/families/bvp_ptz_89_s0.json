@@ -1,0 +1,26 @@
+{
+ "Schema": 3,
+ "Family": "bvp_ptz_89_s0",
+ "Title": "PTZ-89 (Type 89): PTZ-89 gunner's laser rangefinder sight",
+ "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 8.0},
+ "Stroke": 0.1894,
+ "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [
+  {"Path": [-1.8, 2.8, 0.0, 0.0, 1.8, 2.8], "Weight": 1.5},
+  {"Line": [0.0, 2.8, 0.0, 10.0]},
+  {"Path": [-9.0, 2.0, -8.0, 0.0, -7.0, 2.0]},
+  {"Path": [-17.0, 2.0, -16.0, 0.0, -15.0, 2.0]},
+  {"Line": [-4.0, 0.0, -4.0, 1.6]},
+  {"Line": [-12.0, 0.0, -12.0, 1.6]},
+  {"Path": [7.0, 2.0, 8.0, 0.0, 9.0, 2.0]},
+  {"Path": [15.0, 2.0, 16.0, 0.0, 17.0, 2.0]},
+  {"Line": [4.0, 0.0, 4.0, 1.6]},
+  {"Line": [12.0, 0.0, 12.0, 1.6]}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": [
+  {"At": [0.0, -58.447], "Size": 1.488, "Align": "Center", "Format": "{range}", "Ink": "#FFFF2A20"}
+ ]
+}

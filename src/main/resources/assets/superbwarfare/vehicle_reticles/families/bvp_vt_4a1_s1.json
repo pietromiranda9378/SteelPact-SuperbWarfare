@@ -1,0 +1,34 @@
+{
+ "Schema": 3,
+ "Family": "bvp_vt_4a1_s1",
+ "Title": "VT-4A1: 12.7 mm remote weapon station display",
+ "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 4.0},
+ "Stroke": 0.3811,
+ "Day": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Marks": [
+  {"Path": [-1.8, 2.8, 0.0, 0.0, 1.8, 2.8], "Weight": 1.5},
+  {"Line": [4.0, 0.0, 14.0, 0.0]},
+  {"Line": [-14.0, 0.0, -4.0, 0.0]},
+  {"Line": [-4.0, -0.6, -4.0, 0.6]},
+  {"Line": [4.0, -0.6, 4.0, 0.6]},
+  {"Line": [-8.0, -1.0, -8.0, 1.0]},
+  {"Line": [8.0, -1.0, 8.0, 1.0]},
+  {"Line": [-12.0, -0.6, -12.0, 0.6]},
+  {"Line": [12.0, -0.6, 12.0, 0.6]},
+  {"Line": [-1.4, 4.5531, 1.4, 4.5531], "Anchor": "Bore"},
+  {"Text": "4", "At": [2.1, 4.5531], "Size": 2.177, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-1.4, 9.6588, 1.4, 9.6588], "Anchor": "Bore"},
+  {"Text": "8", "At": [2.1, 9.6588], "Size": 2.177, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-1.4, 14.7656, 1.4, 14.7656], "Anchor": "Bore"},
+  {"Text": "12", "At": [2.1, 14.7656], "Size": 2.177, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-1.4, 19.874, 1.4, 19.874], "Anchor": "Bore"},
+  {"Text": "16", "At": [2.1, 19.874], "Size": 2.177, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [0.0, 3.0, 0.0, 19.874], "Anchor": "Bore"}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": [
+  {"At": [156.7762, 117.5822], "Size": 2.994, "Align": "Right", "Format": "{zoom}x"}
+ ]
+}

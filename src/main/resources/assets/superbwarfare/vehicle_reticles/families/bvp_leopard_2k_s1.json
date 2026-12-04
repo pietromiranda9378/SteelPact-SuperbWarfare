@@ -1,0 +1,29 @@
+{
+ "Schema": 3,
+ "Family": "bvp_leopard_2k_s1",
+ "Title": "Leopard 2K: Remote 20 mm Rh 202 sight of the Leopard 2K turret",
+ "Scale": {"Units": "nato_mil", "RatedMagnification": 3.0},
+ "Stroke": 0.5453,
+ "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [
+  {"Circle": [0.0, 0.0, 92.3454], "Anchor": "Bore"},
+  {"Circle": [0.0, 0.0, 183.1973], "Anchor": "Bore"},
+  {"Line": [-92.3454, 0.0, -4.0, 0.0], "Anchor": "Bore"},
+  {"Line": [4.0, 0.0, 92.3454, 0.0], "Anchor": "Bore"},
+  {"Line": [0.0, -92.3454, 0.0, -4.0], "Anchor": "Bore"},
+  {"Line": [0.0, 4.0, 0.0, 92.3454], "Anchor": "Bore"},
+  {"Line": [-0.7976, 0.0, 0.7976, 0.0], "Weight": 2.925, "Anchor": "Bore"},
+  {"Line": [-5.0, 2.9043, 5.0, 2.9043], "Anchor": "Bore"},
+  {"Text": "4", "At": [5.7, 2.9043], "Size": 4.0, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-5.0, 6.2717, 5.0, 6.2717], "Anchor": "Bore"},
+  {"Line": [-5.0, 9.6393, 5.0, 9.6393], "Anchor": "Bore"},
+  {"Text": "12", "At": [5.7, 9.6393], "Size": 4.0, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-5.0, 13.0074, 5.0, 13.0074], "Anchor": "Bore"},
+  {"Line": [-5.0, 16.3761, 5.0, 16.3761], "Anchor": "Bore"},
+  {"Text": "20", "At": [5.7, 16.3761], "Size": 4.0, "Align": "Left", "Anchor": "Bore"}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

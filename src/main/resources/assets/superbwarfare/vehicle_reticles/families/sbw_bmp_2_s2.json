@@ -1,0 +1,18 @@
+{
+ "Schema": 3,
+ "Family": "sbw_bmp_2_s2",
+ "Title": "BMP-2: Firing port weapon seen through the hull periscope (no sights)",
+ "Scale": {"UnitsPerScreen": 1080.0},
+ "Stroke": 1.5,
+ "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [
+  {"Circle": [0.0, 0.0, 7.0], "Weight": 1.2},
+  {"Line": [-24.0, 0.0, -12.0, 0.0]},
+  {"Line": [12.0, 0.0, 24.0, 0.0]},
+  {"Line": [0.0, 12.0, 0.0, 20.0]}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

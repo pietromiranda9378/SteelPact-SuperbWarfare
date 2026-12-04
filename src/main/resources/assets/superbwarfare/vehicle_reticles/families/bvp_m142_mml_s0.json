@@ -1,0 +1,26 @@
+{
+ "Schema": 3,
+ "Family": "bvp_m142_mml_s0",
+ "Title": "M142 MML: Multi-Mission Launcher engagement display (notional)",
+ "Scale": {"UnitsPerScreen": 1080.0},
+ "Stroke": 1.4,
+ "Day": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Marks": [
+  {"Line": [-80.0, -80.0, -80.0, -24.0]},
+  {"Line": [-80.0, 24.0, -80.0, 80.0]},
+  {"Line": [-80.0, -80.0, -24.0, -80.0]},
+  {"Line": [24.0, -80.0, 80.0, -80.0]},
+  {"Line": [80.0, -80.0, 80.0, -24.0]},
+  {"Line": [80.0, 24.0, 80.0, 80.0]},
+  {"Line": [-80.0, 80.0, -24.0, 80.0]},
+  {"Line": [24.0, 80.0, 80.0, 80.0]},
+  {"Line": [-16.0, 0.0, -4.0, 0.0]},
+  {"Line": [4.0, 0.0, 16.0, 0.0]},
+  {"Line": [0.0, -16.0, 0.0, -4.0]},
+  {"Line": [0.0, 4.0, 0.0, 16.0]}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

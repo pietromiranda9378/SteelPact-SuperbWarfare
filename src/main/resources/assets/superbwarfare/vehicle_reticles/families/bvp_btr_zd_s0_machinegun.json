@@ -1,0 +1,25 @@
+{
+ "Schema": 3,
+ "Family": "bvp_btr_zd_s0_machinegun",
+ "Title": "BTR-ZD: TNPP-220 sighting periscope of the bow PKT machine guns (Twin 7.62 mm PKT bow guns)",
+ "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 2.0},
+ "Stroke": 0.7806,
+ "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [
+  {"Path": [-2.0, 3.0, 0.0, 0.0, 2.0, 3.0], "Weight": 1.5, "Anchor": "Bore"},
+  {"Line": [-5.0, 0.0, -5.0, 1.2], "Anchor": "Bore"},
+  {"Line": [5.0, 0.0, 5.0, 1.2], "Anchor": "Bore"},
+  {"Line": [-10.0, 0.0, -10.0, 2.0], "Anchor": "Bore"},
+  {"Line": [10.0, 0.0, 10.0, 2.0], "Anchor": "Bore"},
+  {"Line": [-15.0, 0.0, -15.0, 1.2], "Anchor": "Bore"},
+  {"Line": [15.0, 0.0, 15.0, 1.2], "Anchor": "Bore"},
+  {"Line": [-20.0, 0.0, -20.0, 2.0], "Anchor": "Bore"},
+  {"Line": [20.0, 0.0, 20.0, 2.0], "Anchor": "Bore"},
+  {"Line": [-20.0, 0.0, -3.2, 0.0], "Anchor": "Bore"},
+  {"Line": [3.2, 0.0, 20.0, 0.0], "Anchor": "Bore"}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

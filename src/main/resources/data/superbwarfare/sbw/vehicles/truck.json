@@ -3,44 +3,116 @@
   "MaxEnergy": 5000000,
   "OBB": [
     {
-      "Size": [0.2656, 0.547, 0.547],
-      "Position": [1.0156, 0.547, 3.203],
+      "Size": [
+        0.2656,
+        0.547,
+        0.547
+      ],
+      "Position": [
+        1.0156,
+        0.547,
+        3.203
+      ],
       "Part": "WheelLeft"
     },
     {
-      "Size": [0.2656, 0.547, 0.547],
-      "Position": [-1.0156, 0.547, 3.203],
+      "Size": [
+        0.2656,
+        0.547,
+        0.547
+      ],
+      "Position": [
+        -1.0156,
+        0.547,
+        3.203
+      ],
       "Part": "WheelRight"
     },
     {
-      "Size": [0.2656, 0.547, 1.1563],
-      "Position": [1.0156, 0.547, -1.66],
+      "Size": [
+        0.2656,
+        0.547,
+        1.1563
+      ],
+      "Position": [
+        1.0156,
+        0.547,
+        -1.66
+      ],
       "Part": "WheelLeft"
     },
     {
-      "Size": [0.2656, 0.547, 1.1563],
-      "Position": [-1.0156, 0.547, -1.66],
+      "Size": [
+        0.2656,
+        0.547,
+        1.1563
+      ],
+      "Position": [
+        -1.0156,
+        0.547,
+        -1.66
+      ],
       "Part": "WheelRight"
     },
     {
-      "Size": [1.25, 0.6875, 4.2188],
-      "Position": [0, 1.1875, 0.8438]
+      "Size": [
+        1.25,
+        0.6875,
+        4.2188
+      ],
+      "Position": [
+        0,
+        1.1875,
+        0.8438
+      ]
     },
     {
-      "Size": [1.25, 0.6875, 1.4375],
-      "Position": [0, 2.5625, 3.5]
+      "Size": [
+        1.25,
+        0.6875,
+        1.4375
+      ],
+      "Position": [
+        0,
+        2.5625,
+        3.5
+      ]
     },
     {
-      "Size": [1.25, 0.625, 0.15625],
-      "Position": [0, 2.5, -3.53125]
+      "Size": [
+        1.25,
+        0.625,
+        0.15625
+      ],
+      "Position": [
+        0,
+        2.5,
+        -3.53125
+      ]
     },
     {
-      "Size": [0.15625, 0.5, 2.7188],
-      "Position": [1.1563, 2.375, -0.6563]
+      "Size": [
+        0.15625,
+        0.5,
+        2.7188
+      ],
+      "Position": [
+        1.1563,
+        2.375,
+        -0.6563
+      ]
     },
     {
-      "Size": [0.15625, 0.5, 2.7188],
-      "Position": [-1.1563, 2.375, -0.6563]
+      "Size": [
+        0.15625,
+        0.5,
+        2.7188
+      ],
+      "Position": [
+        -1.1563,
+        2.375,
+        -0.6563
+      ]
     }
   ],
   "Seats": [
@@ -55,7 +127,15 @@
       "MinPitch": -60,
       "MaxPitch": 60,
       "MinYaw": -95,
-      "MaxYaw": 95
+      "MaxYaw": 95,
+      "DismountInfo": {
+        "Transform": "Vehicle",
+        "Position": [
+          2.3853,
+          0.2,
+          3.6375
+        ]
+      }
     },
     {
       "IsEnclosed": true,
@@ -68,7 +148,15 @@
       "MinPitch": -60,
       "MaxPitch": 60,
       "MinYaw": -95,
-      "MaxYaw": 95
+      "MaxYaw": 95,
+      "DismountInfo": {
+        "Transform": "Vehicle",
+        "Position": [
+          -2.3853,
+          0.2,
+          3.6375
+        ]
+      }
     }
   ],
   "EngineType": "Wheel",
@@ -82,7 +170,7 @@
     "Increment": 0.01,
     "Decrement": 0.009,
     "SteeringSpeed": 0.05,
-    "EngineSoundVolume" : 0.6
+    "EngineSoundVolume": 0.6
   },
   "UpStep": 1.5,
   "Mass": 100,
@@ -121,21 +209,72 @@
     "ExplosionDamage": 120,
     "ExplosionRadius": 7
   },
-  "ThirdPersonCameraPos": [0, 1, 5],
+  "ThirdPersonCameraPos": [
+    0,
+    1,
+    5
+  ],
   "VehicleIcon": "superbwarfare:textures/vehicle_icon/truck_icon.png",
   "ContainerIcon": "superbwarfare:textures/gui/vehicle/type/civilian.png",
   "Type": "Car",
   "CollisionLevel": {
     "Level": 4,
     "PowerLimits": [
-      [0, 0, true],
-      [0, 0, true],
-      [0.15, 0.09, false],
-      [1, 0.3, false]
+      [
+        0,
+        0,
+        true
+      ],
+      [
+        0,
+        0,
+        true
+      ],
+      [
+        0.15,
+        0.09,
+        false
+      ],
+      [
+        1,
+        0.3,
+        false
+      ]
     ]
   },
   "EngineSound": "superbwarfare:truck_engine",
   "HornSound": "superbwarfare:truck_horn",
-  "TerrainCompat": [[1.1875, 0, 3.1875], [-1.1875, 0, 3.1875], [1.1875, 0, -1.0625], [-1.1875, 0, -1.0625], [1.1875, 0, -2.263], [-1.1875, 0, -2.263]],
+  "TerrainCompat": [
+    [
+      1.1875,
+      0,
+      3.1875
+    ],
+    [
+      -1.1875,
+      0,
+      3.1875
+    ],
+    [
+      1.1875,
+      0,
+      -1.0625
+    ],
+    [
+      -1.1875,
+      0,
+      -1.0625
+    ],
+    [
+      1.1875,
+      0,
+      -2.263
+    ],
+    [
+      -1.1875,
+      0,
+      -2.263
+    ]
+  ],
   "InertiaRotateRate": 0.3
 }

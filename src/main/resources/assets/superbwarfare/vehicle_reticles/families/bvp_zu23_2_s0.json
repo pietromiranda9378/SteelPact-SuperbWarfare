@@ -1,0 +1,28 @@
+{
+ "Schema": 3,
+ "Family": "bvp_zu23_2_s0",
+ "Title": "ZU-23-2: ZAP-23 automatic anti-aircraft sight (the mount also carries the T-3 ground telescope)",
+ "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 2.0},
+ "Stroke": 0.8921,
+ "Day": {"Ink": "#FFFFB21E", "Halo": "#A0000000"},
+ "Thermal": {"Ink": "#FFFFB21E", "Halo": "#A0000000"},
+ "Marks": [
+  {"Circle": [0.0, 0.0, 97.1057], "Anchor": "Bore"},
+  {"Circle": [0.0, 0.0, 192.2437], "Anchor": "Bore"},
+  {"Line": [-192.2437, 0.0, -11.6527, 0.0], "Anchor": "Bore"},
+  {"Line": [11.6527, 0.0, 192.2437, 0.0], "Anchor": "Bore"},
+  {"Line": [0.0, -192.2437, 0.0, -11.6527], "Anchor": "Bore"},
+  {"Line": [0.0, 11.6527, 0.0, 192.2437], "Anchor": "Bore"},
+  {"Line": [68.6641, 68.6641, 135.9368, 135.9368], "Anchor": "Bore"},
+  {"Line": [-68.6641, 68.6641, -135.9368, 135.9368], "Anchor": "Bore"},
+  {"Line": [-68.6641, -68.6641, -135.9368, -135.9368], "Anchor": "Bore"},
+  {"Line": [68.6641, -68.6641, 135.9368, -135.9368], "Anchor": "Bore"},
+  {"Circle": [0.0, 0.0, 1.4566], "Weight": 3.266, "Anchor": "Bore"},
+  {"Line": [-7.7685, 4.4844, 7.7685, 4.4844], "Anchor": "Bore"},
+  {"Line": [-7.7685, 9.4565, 7.7685, 9.4565], "Anchor": "Bore"},
+  {"Line": [-7.7685, 14.4296, 7.7685, 14.4296], "Anchor": "Bore"}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

@@ -1,0 +1,23 @@
+{
+ "Schema": 3,
+ "Family": "bvp_m1097_avenger_s0",
+ "Title": "AN/TWQ-1 M1097 Avenger: Avenger gunner's optical sight with FLIR and laser rangefinder",
+ "Scale": {"UnitsPerScreen": 1080.0},
+ "Stroke": 1.4,
+ "Day": {"Ink": "#FFFFB21E", "Halo": "#A0000000"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [
+  {"Circle": [0.0, 0.0, 64.0]},
+  {"Line": [-2.9211, 0.0, 2.9211, 0.0], "Weight": 1.728},
+  {"Line": [-2.0655, -2.0655, 2.0655, 2.0655], "Weight": 1.728},
+  {"Line": [-0.0, -2.9211, 0.0, 2.9211], "Weight": 1.728},
+  {"Line": [2.0655, -2.0655, -2.0655, 2.0655], "Weight": 1.728},
+  {"Line": [64.0, 0.0, 86.0, 0.0]},
+  {"Line": [0.0, 64.0, 0.0, 86.0]},
+  {"Line": [-64.0, 0.0, -86.0, 0.0]},
+  {"Line": [-0.0, -64.0, -0.0, -86.0]}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

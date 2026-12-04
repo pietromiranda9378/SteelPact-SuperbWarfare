@@ -5,9 +5,11 @@
   "TurretPitchRange": [20, 89],
   "Weapons": {
     "Main": {
+      "RPM": 600,
       "Damage": 60,
       "ExplosionDamage": 100,
       "ExplosionRadius": 8,
+      "TntEquivalentKg": 0.4,
       "Velocity": 10,
       "Gravity": 0.13,
       "Spread": 0.5,

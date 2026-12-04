@@ -1,0 +1,29 @@
+{
+ "Schema": 3,
+ "Family": "sbw_ztz_99a_s1",
+ "Title": "ZTZ-99A MBT: QJC-88 (W85) anti-aircraft ring sight",
+ "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 2.0},
+ "Stroke": 0.8921,
+ "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [
+  {"Circle": [0.0, 0.0, 105.6699], "Weight": 1.3, "Anchor": "Bore"},
+  {"Circle": [0.0, 0.0, 208.8135], "Weight": 1.3, "Anchor": "Bore"},
+  {"Circle": [0.0, 0.0, 2.5091], "Weight": 1.3, "Anchor": "Bore"},
+  {"Line": [2.5091, 0.0, 208.8135, 0.0], "Anchor": "Bore"},
+  {"Line": [0.0, 2.5091, 0.0, 208.8135], "Anchor": "Bore"},
+  {"Line": [-2.5091, 0.0, -208.8135, 0.0], "Anchor": "Bore"},
+  {"Line": [-0.0, -2.5091, -0.0, -208.8135], "Anchor": "Bore"},
+  {"Line": [-2.7879, 18.1482, 2.7879, 18.1482], "Anchor": "Bore"},
+  {"Text": "5", "At": [3.4879, 18.1482], "Size": 4.461, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-2.7879, 37.2809, 2.7879, 37.2809], "Anchor": "Bore"},
+  {"Text": "10", "At": [3.4879, 37.2809], "Size": 4.461, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-2.7879, 56.4741, 2.7879, 56.4741], "Anchor": "Bore"},
+  {"Text": "15", "At": [3.4879, 56.4741], "Size": 4.461, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-2.7879, 75.7599, 2.7879, 75.7599], "Anchor": "Bore"},
+  {"Text": "20", "At": [3.4879, 75.7599], "Size": 4.461, "Align": "Left", "Anchor": "Bore"}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

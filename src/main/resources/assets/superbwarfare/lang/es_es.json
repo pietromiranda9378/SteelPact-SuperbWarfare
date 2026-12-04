@@ -1,4 +1,8 @@
 {
+    "commands.superbwarfare.projectile_reduction.started": "Active Projectile Reduction se ha activado al llegar a 15.000 proyectiles de vehículos en vuelo. Hasta que disminuya la carga, el servidor retirará los proyectiles necesarios para mantener la cifra entre 10.000 y 15.000. %s",
+    "commands.superbwarfare.projectile_reduction.mute_button": "[Silenciar]",
+    "commands.superbwarfare.projectile_reduction.muted": "Has silenciado los avisos de Active Projectile Reduction. Usa /sbw projectile_reduction unmute para volver a recibirlos.",
+    "commands.superbwarfare.projectile_reduction.unmuted": "Volverás a recibir los avisos de Active Projectile Reduction.",
     "item_group.superbwarfare.guns": "Armas de Superb Warfare",
     "item_group.superbwarfare.perk": "Ventajas de Superb Warfare",
     "item_group.superbwarfare.item": "Objetos de Superb Warfare",

@@ -1,4 +1,8 @@
 {
+  "commands.superbwarfare.projectile_reduction.started": "Active Projectile Reduction is gestart bij 15.000 voertuigkogels in de lucht. Tot de serverbelasting afneemt, verwijdert de server zo nodig kogels om het aantal tussen 10.000 en 15.000 te houden. %s",
+  "commands.superbwarfare.projectile_reduction.mute_button": "[Dempen]",
+  "commands.superbwarfare.projectile_reduction.muted": "Je hebt meldingen van Active Projectile Reduction gedempt. Gebruik /sbw projectile_reduction unmute om ze weer te ontvangen.",
+  "commands.superbwarfare.projectile_reduction.unmuted": "Je ontvangt weer meldingen van Active Projectile Reduction.",
   "item_group.superbwarfare.guns": "Uitstekende oorlogswapens",
   "item_group.superbwarfare.perk": "Geweldige oorlogsvoordelen",
   "item_group.superbwarfare.item": "Uitstekende oorlogsvoeringsvoorwerpen",

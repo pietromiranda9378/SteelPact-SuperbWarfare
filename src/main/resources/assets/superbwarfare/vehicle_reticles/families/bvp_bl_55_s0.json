@@ -1,0 +1,19 @@
+{
+ "Schema": 3,
+ "Family": "bvp_bl_55_s0",
+ "Title": "BL 5.5-inch Medium Gun: Dial Sight No. 7 (later No. 9) on the Probert-pattern calibrating sight",
+ "Scale": {"Units": "nato_mil", "RatedMagnification": 4.0},
+ "Stroke": 0.4065,
+ "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [
+  {"Line": [0.0, -141.0986, 0.0, -3.0]},
+  {"Line": [0.0, 3.0, 0.0, 141.0986]},
+  {"Line": [-12.0, 0.0, -3.0, 0.0]},
+  {"Line": [3.0, 0.0, 12.0, 0.0]},
+  {"Line": [-0.195, 0.0, 0.195, 0.0], "Weight": 1.0}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

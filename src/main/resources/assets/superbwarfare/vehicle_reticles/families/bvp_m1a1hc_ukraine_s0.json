@@ -1,0 +1,31 @@
+{
+ "Schema": 3,
+ "Family": "bvp_m1a1hc_ukraine_s0",
+ "Title": "M1A1 HC Abrams (Ukraine): Gunner's Primary Sight (GPS) with the Thermal Imaging System",
+ "Scale": {"Units": "nato_mil", "RatedMagnification": 10.0},
+ "Stroke": 0.1615,
+ "Day": {"Ink": "#FFFF2A20", "Halo": "#A0000000"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [
+  {"Circle": [0.0, 0.0, 0.5]},
+  {"Line": [-0.0798, 0.0, 0.0798, 0.0], "Weight": 1.0},
+  {"Line": [0.5, 0.0, 2.5, 0.0]},
+  {"Line": [-2.5, 0.0, -0.5, 0.0]},
+  {"Line": [0.0, -1.2, 0.0, -0.5]},
+  {"Line": [0.0, 0.5, 0.0, 1.2]},
+  {"Line": [0.0, -3.0, 0.0, -2.0]},
+  {"Line": [0.0, 2.0, 0.0, 3.0]},
+  {"Line": [2.5, -1.0, 5.0, -1.0]},
+  {"Line": [-5.0, -1.0, -2.5, -1.0]},
+  {"Line": [2.5, 1.0, 5.0, 1.0]},
+  {"Line": [-5.0, 1.0, -2.5, 1.0]},
+  {"Line": [7.5, 0.0, 10.0, 0.0]},
+  {"Line": [-10.0, 0.0, -7.5, 0.0]},
+  {"Path": [-9.4, 21.4279, -7.4, 21.4279, -7.4, 23.4279, -9.4, 23.4279, -9.4, 21.4279], "Ink": "#FF46FF6A"}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": [
+  {"At": [0.0, 22.4279], "Size": 2.4, "Align": "Center", "Format": "{range}", "Ink": "#FF46FF6A"}
+ ]
+}

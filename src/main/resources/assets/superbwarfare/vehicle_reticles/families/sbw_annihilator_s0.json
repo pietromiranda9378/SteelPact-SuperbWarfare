@@ -1,0 +1,21 @@
+{
+ "Schema": 3,
+ "Family": "sbw_annihilator_s0",
+ "Title": "Annihilator Energy Cannon: Annihilator energy cannon targeting display (fictional)",
+ "Scale": {"UnitsPerScreen": 1080.0},
+ "Stroke": 1.4,
+ "Day": {"Ink": "#FF30E6FF", "Halo": "#C0000000"},
+ "Thermal": {"Ink": "#FF30E6FF", "Halo": "#C0000000"},
+ "Marks": [
+  {"Circle": [0.0, 0.0, 90.0]},
+  {"Circle": [0.0, 0.0, 30.0]},
+  {"Line": [-150.0, 0.0, -96.0, 0.0]},
+  {"Line": [96.0, 0.0, 150.0, 0.0]},
+  {"Line": [0.0, -150.0, 0.0, -96.0]},
+  {"Line": [0.0, 96.0, 0.0, 150.0]},
+  {"Line": [-2.2156, 0.0, 2.2156, 0.0], "Weight": 3.165}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

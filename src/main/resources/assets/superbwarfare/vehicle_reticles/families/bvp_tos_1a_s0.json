@@ -1,0 +1,41 @@
+{
+ "Schema": 3,
+ "Family": "bvp_tos_1a_s0",
+ "Title": "TOS-1A Solntsepyok: TOS-1A fire control sight with laser rangefinder and ballistic computer",
+ "Scale": {"Units": "ussr_thousandth", "RatedMagnification": 2.0},
+ "Stroke": 0.7806,
+ "Day": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Marks": [
+  {"Line": [-8.0, 0.0, -1.5, 0.0], "Anchor": "Bore"},
+  {"Line": [1.5, 0.0, 8.0, 0.0], "Anchor": "Bore"},
+  {"Line": [0.0, -8.0, 0.0, -1.5], "Anchor": "Bore"},
+  {"Line": [0.0, 1.5, 0.0, 8.0], "Anchor": "Bore"},
+  {"Line": [-64.0, 0.0, -8.0, 0.0], "Anchor": "Bore"},
+  {"Line": [8.0, 0.0, 64.0, 0.0], "Anchor": "Bore"},
+  {"Line": [-10.0, -3.0, -10.0, 3.0], "Anchor": "Bore"},
+  {"Line": [10.0, -3.0, 10.0, 3.0], "Anchor": "Bore"},
+  {"Line": [-20.0, -5.0, -20.0, 5.0], "Anchor": "Bore"},
+  {"Line": [20.0, -5.0, 20.0, 5.0], "Anchor": "Bore"},
+  {"Line": [-30.0, -3.0, -30.0, 3.0], "Anchor": "Bore"},
+  {"Line": [30.0, -3.0, 30.0, 3.0], "Anchor": "Bore"},
+  {"Line": [-40.0, -5.0, -40.0, 5.0], "Anchor": "Bore"},
+  {"Line": [40.0, -5.0, 40.0, 5.0], "Anchor": "Bore"},
+  {"Line": [-50.0, -3.0, -50.0, 3.0], "Anchor": "Bore"},
+  {"Line": [50.0, -3.0, 50.0, 3.0], "Anchor": "Bore"},
+  {"Line": [-60.0, -5.0, -60.0, 5.0], "Anchor": "Bore"},
+  {"Line": [60.0, -5.0, 60.0, 5.0], "Anchor": "Bore"},
+  {"Line": [-6.0, 75.1272, 6.0, 75.1272], "Anchor": "Bore"},
+  {"Text": "1", "At": [6.7, 75.1272], "Size": 4.5, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-6.0, 157.2735, 6.0, 157.2735], "Anchor": "Bore"},
+  {"Text": "2", "At": [6.7, 157.2735], "Size": 4.5, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-6.0, 244.6837, 6.0, 244.6837], "Anchor": "Bore"},
+  {"Text": "3", "At": [6.7, 244.6837], "Size": 4.5, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [0.0, 8.0, 0.0, 244.6837], "Anchor": "Bore"}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": [
+  {"At": [0.0, -240.8705], "Size": 6.133, "Align": "Center", "Format": "{range}"}
+ ]
+}

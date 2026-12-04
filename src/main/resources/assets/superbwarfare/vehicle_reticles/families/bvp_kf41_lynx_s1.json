@@ -1,0 +1,39 @@
+{
+ "Schema": 3,
+ "Family": "bvp_kf41_lynx_s1",
+ "Title": "Rheinmetall KF41 Lynx: Lynx commander's remote weapon station display",
+ "Scale": {"Units": "nato_mil", "RatedMagnification": 4.0},
+ "Stroke": 0.4065,
+ "Day": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Marks": [
+  {"Line": [-1.0, 0.0, 1.0, 0.0]},
+  {"Line": [0.0, -1.0, 0.0, 1.0]},
+  {"Line": [0.0, -4.0, 0.0, -2.0]},
+  {"Line": [0.0, 2.0, 0.0, 4.0]},
+  {"Line": [2.5, 0.0, 5.0, 0.0]},
+  {"Line": [-5.0, 0.0, -2.5, 0.0]},
+  {"Line": [2.5, -2.0, 7.5, -2.0]},
+  {"Line": [-7.5, -2.0, -2.5, -2.0]},
+  {"Line": [2.5, 2.0, 7.5, 2.0]},
+  {"Line": [-7.5, 2.0, -2.5, 2.0]},
+  {"Line": [-1.4, 4.1728, 1.4, 4.1728], "Anchor": "Bore"},
+  {"Text": "4", "At": [2.1, 4.1728], "Size": 2.323, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-1.4, 8.8941, 1.4, 8.8941], "Anchor": "Bore"},
+  {"Text": "8", "At": [2.1, 8.8941], "Size": 2.323, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-1.4, 13.6163, 1.4, 13.6163], "Anchor": "Bore"},
+  {"Text": "12", "At": [2.1, 13.6163], "Size": 2.323, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [-1.4, 18.3396, 1.4, 18.3396], "Anchor": "Bore"},
+  {"Text": "16", "At": [2.1, 18.3396], "Size": 2.323, "Align": "Left", "Anchor": "Bore"},
+  {"Line": [0.0, 4.1728, 0.0, 18.3396], "Anchor": "Bore"},
+  {"Path": [-62.7105, -78.3881, -78.3881, -78.3881, -78.3881, -62.7105]},
+  {"Path": [-62.7105, 78.3881, -78.3881, 78.3881, -78.3881, 62.7105]},
+  {"Path": [62.7105, -78.3881, 78.3881, -78.3881, 78.3881, -62.7105]},
+  {"Path": [62.7105, 78.3881, 78.3881, 78.3881, 78.3881, 62.7105]}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": [
+  {"At": [167.228, 125.421], "Size": 3.194, "Align": "Right", "Format": "{zoom}x"}
+ ]
+}

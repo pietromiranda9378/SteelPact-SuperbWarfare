@@ -1,0 +1,23 @@
+{
+ "Schema": 3,
+ "Family": "bvp_type_16_mcv_s0",
+ "Title": "Type 16 MCV: Type 16 MCV gunner's sight",
+ "Scale": {"Units": "nato_mil", "RatedMagnification": 10.0},
+ "Stroke": 0.1615,
+ "Day": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Thermal": {"Ink": "#FFFFFFFF", "Halo": "#C0000000"},
+ "Marks": [
+  {"Path": [0.0, -1.1, 1.1, 0.0, 0.0, 1.1, -1.1, 0.0, 0.0, -1.1]},
+  {"Line": [-0.0975, 0.0, 0.0975, 0.0], "Weight": 1.207},
+  {"Line": [2.0, 0.0, 7.0, 0.0]},
+  {"Line": [-7.0, 0.0, -2.0, 0.0]},
+  {"Line": [0.0, -4.0, 0.0, -2.0]},
+  {"Line": [0.0, 2.0, 0.0, 5.0]}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": [
+  {"At": [-66.453, 49.8398], "Size": 1.269, "Align": "Left", "Format": "{range}"},
+  {"At": [66.453, 49.8398], "Size": 1.269, "Align": "Right", "Format": "{zoom}x"}
+ ]
+}

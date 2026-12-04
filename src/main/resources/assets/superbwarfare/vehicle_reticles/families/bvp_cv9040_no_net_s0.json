@@ -1,0 +1,23 @@
+{
+ "Schema": 3,
+ "Family": "bvp_cv9040_no_net_s0",
+ "Title": "CV 9040C: Universal Tank and Anti-Aircraft Sight (Saab)",
+ "Scale": {"Units": "nato_mil", "RatedMagnification": 8.0},
+ "Stroke": 0.202,
+ "Day": {"Ink": "#FFFF2A20", "Halo": "#A0000000"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [
+  {"Circle": [0.0, 0.0, 0.5]},
+  {"Line": [-0.0798, 0.0, 0.0798, 0.0], "Weight": 1.0},
+  {"Line": [1.5, 0.0, 6.0, 0.0]},
+  {"Line": [-6.0, 0.0, -1.5, 0.0]},
+  {"Line": [0.0, -4.0, 0.0, -1.5]},
+  {"Line": [0.0, 1.5, 0.0, 6.0]},
+  {"Circle": [0.0, 0.0, 51.5042]}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": [
+  {"At": [0.0, 62.3434], "Size": 1.587, "Align": "Center", "Format": "{range}"}
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "Schema": 3,
+ "Family": "bvp_gaz_3937_vodnik_aa_s0",
+ "Title": "GAZ-3937 Vodnik AA: 9K333 Verba launch tube sight on the pedestal launcher",
+ "Scale": {"UnitsPerScreen": 1080.0},
+ "Stroke": 1.4,
+ "Day": {"Ink": "#FF101010", "Halo": "#70FFFFFF"},
+ "Thermal": {"Ink": "#FFF4F4F4", "Halo": "#B0000000"},
+ "Marks": [
+  {"Circle": [0.0, 0.0, 150.0], "Weight": 3.0},
+  {"Circle": [0.0, 0.0, 22.0], "Weight": 1.6},
+  {"Line": [0.0, 22.0, 0.0, 150.0], "Weight": 1.6},
+  {"Line": [-150.0, 0.0, -120.0, 0.0], "Weight": 1.6},
+  {"Line": [120.0, 0.0, 150.0, 0.0], "Weight": 1.6}
+ ],
+ "DayMarks": [],
+ "ThermalMarks": [],
+ "Readouts": []
+}

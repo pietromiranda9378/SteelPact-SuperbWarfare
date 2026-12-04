@@ -6,6 +6,7 @@
   "Damage": 33,
   "Headshot": 3,
   "Velocity": 42,
+  "RPM": 600,
   "Magazine": 5,
   "ReloadTypes": [
     "Iterative"
