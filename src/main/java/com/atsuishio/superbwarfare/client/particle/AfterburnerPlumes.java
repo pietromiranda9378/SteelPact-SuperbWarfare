@@ -532,21 +532,21 @@ public final class AfterburnerPlumes {
       double uz = dx * ry - dy * rx;
       double a = p.getInset();
       AfterburnerStyles.Style st = p.getTier() >= 0 ? AfterburnerStyles.of(p.getTier(), Math.max(i, 0.05), p.getThrottle()) : null;
-      double rag = st != null ? st.raggedness : 0.05;
-      double crisp = st != null ? st.diamondCrispness : 0.72;
-      double regular = st != null ? st.diamondRegularity : 0.78;
-      double gain = st != null ? st.bodyGain : 1.0;
-      double smoke = st != null ? st.smoke : 0.0;
+      double rag = st != null ? st.getRaggedness() : 0.05;
+      double crisp = st != null ? st.getDiamondCrispness() : 0.72;
+      double regular = st != null ? st.getDiamondRegularity() : 0.78;
+      double gain = st != null ? st.getBodyGain() : 1.0;
+      double smoke = st != null ? st.getSmoke() : 0.0;
       double sinceIgnition = time - p.getIgnitedAt();
       double ignition = (0.0 <= sinceIgnition ? sinceIgnition <= 5.0 : false) ? 1.0 - sinceIgnition / 5.0 : 0.0;
       double flicker = 1.0
-         + (st != null ? st.flicker : 0.7) * (0.032 * Math.sin(time * 2.9 + p.getSeed()) + 0.024 * Math.sin(time * 5.7 + p.getSeed() * 1.7))
-         + (st != null ? st.lengthNoise : 0.0) * (0.55 * Math.sin(time * 11.3 + p.getSeed() * 2.1) + 0.35 * Math.sin(time * 17.9 + p.getSeed() * 0.3));
+         + (st != null ? st.getFlicker() : 0.7) * (0.032 * Math.sin(time * 2.9 + p.getSeed()) + 0.024 * Math.sin(time * 5.7 + p.getSeed() * 1.7))
+         + (st != null ? st.getLengthNoise() : 0.0) * (0.55 * Math.sin(time * 11.3 + p.getSeed() * 2.1) + 0.35 * Math.sin(time * 17.9 + p.getSeed() * 0.3));
       double baseLenFactor = p.getTier() >= 3 ? 12.2 : (p.getTier() == 2 ? 12.8 : (p.getTier() == 1 ? 11.6 : (p.getTier() == 0 ? 10.6 : 12.2)));
-      double length = r * baseLenFactor * (0.28 + 0.72 * i) * (1.0 + 0.16 * ignition) * flicker * (st != null ? st.lengthScale : 1.0);
+      double length = r * baseLenFactor * (0.28 + 0.72 * i) * (1.0 + 0.16 * ignition) * flicker * (st != null ? st.getLengthScale() : 1.0);
       float[] pal = p.getPalette();
       boolean modernBlue = p.getTier() >= 3;
-      int dCount = diamondCountForTier$superbwarfare(p.getTier(), st != null ? st.diamonds : null);
+      int dCount = diamondCountForTier$superbwarfare(p.getTier(), st != null ? st.getDiamonds() : null);
       double chamberDay = 0.78 + 0.22 * dayScale;
       double coreDay = 0.64 + 0.36 * dayScale;
       double diamondDay = 0.68 + 0.32 * dayScale;
@@ -709,7 +709,7 @@ public final class AfterburnerPlumes {
          double sheathStart = Math.max(0.0, a - r * 0.15);
          double sheathEnd = a + length;
          double sheathSpan = Math.max(0.05, sheathEnd - sheathStart);
-         double spread = st != null ? st.spread : 0.0;
+         double spread = st != null ? st.getSpread() : 0.0;
          double sheathGain = (modernBlue ? 0.38 : 0.36) * i * gain * dayScale;
          double shR0 = modernBlue ? pal[3] * 0.72 + 0.1 : pal[3];
          double shG0 = modernBlue ? pal[4] * 0.78 + 0.06 : pal[4];

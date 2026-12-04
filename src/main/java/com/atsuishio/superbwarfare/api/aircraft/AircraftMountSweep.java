@@ -376,8 +376,8 @@ public final class AircraftMountSweep {
                            break;
                         }
 
-                        destination$iv$ivx = (Collection)$this$mapTo$iv$iv.next();
-                        Pair var60 = (Pair)destination$iv$ivx;
+                        Object _elem_379 = $this$mapTo$iv$iv.next();
+                        Pair var60 = (Pair)_elem_379;
                         int $i$a$_all_AircraftMountSweep$Companion$decode$1$1 = 0;
                         Pair a = (Pair)var60.component1();
                         Pair bx = (Pair)var60.component2();

@@ -1462,8 +1462,8 @@ public abstract class FastThrowableProjectile
                            if (factor != 1.0) {
                               BallisticPass.Step pass = BallisticPass.after(this, stepStart, stepVelocity, factor, super.tickCount);
                               Vec3 blend = this.position().subtract(stepStart.add(stepVelocity));
-                              this.setPos(pass.end.add(blend));
-                              this.setDeltaMovement(pass.velocity);
+                              this.setPos(pass.getEnd().add(blend));
+                              this.setDeltaMovement(pass.getVelocity());
                               PassedBody var37 = this.passedBody;
                               Entity var41 = touched.getEntity();
                               Intrinsics.checkNotNull(touched.getEntity());
@@ -1936,7 +1936,7 @@ public abstract class FastThrowableProjectile
       Intrinsics.checkNotNullParameter(target, "target");
       Intrinsics.checkNotNullParameter(configureSubtype, "configureSubtype");
       ((Projectile)target).setOwner(this.getOwner());
-      target.durability = this.durability;
+      ((FastThrowableProjectile)target).durability = this.durability;
       configureSubtype.invoke(target);
       target.setGravity(this.gravityValue);
       target.setLife(this.lifeValue - super.tickCount);

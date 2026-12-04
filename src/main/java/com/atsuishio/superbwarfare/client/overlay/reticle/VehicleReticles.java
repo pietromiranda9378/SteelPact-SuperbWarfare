@@ -516,7 +516,7 @@ public final class VehicleReticles {
          Intrinsics.checkNotNullParameter(seats, "seats");
          this.id = id;
          this.type = type;
-         this.seats = seats;
+         this.seats = (List<List<String>>)(Object)(seats);
       }
 
       @NotNull

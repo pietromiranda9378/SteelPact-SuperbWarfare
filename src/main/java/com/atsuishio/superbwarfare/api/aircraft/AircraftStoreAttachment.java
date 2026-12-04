@@ -2486,8 +2486,8 @@ public final class AircraftStoreAttachment {
                         break;
                      }
 
-                     destination$iv$iv = (Collection)var49.next();
-                     AircraftStoreAttachment.Station it = (AircraftStoreAttachment.Station)destination$iv$iv;
+                     Object _elem_2489 = var49.next();
+                     AircraftStoreAttachment.Station it = (AircraftStoreAttachment.Station)_elem_2489;
                      int $i$a$_all_AircraftStoreAttachment$parseAdapter$4 = 0;
                      if (it.getCopies() != null || it.getStores() != null || !it.getExcept().isEmpty()) {
                         var72 = false;

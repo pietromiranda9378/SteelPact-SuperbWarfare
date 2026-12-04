@@ -138,7 +138,7 @@ public final class AircraftArmamentSnapshot {
       this.definition = definition;
       this.stores = stores;
       this.selections = selections;
-      this.presets = presets;
+      this.presets = (Map<String,Map<String,String>>)(Object)(presets);
       this.point = point;
       this.podActive = podActive;
       this.message = message;
@@ -151,7 +151,7 @@ public final class AircraftArmamentSnapshot {
       this.messageError = messageError;
       this.ammoExempt = ammoExempt;
       this.paid = paid;
-      this.presetCosts = presetCosts;
+      this.presetCosts = (Map<String,Map<String,Integer>>)(Object)(presetCosts);
       this.helmetSight = helmetSight;
       this.rackLayout$delegate = LazyKt.lazy(() -> AircraftArmamentSnapshot.rackLayout_delegate$lambda$6(this));
    }

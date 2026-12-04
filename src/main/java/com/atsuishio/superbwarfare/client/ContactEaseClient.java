@@ -181,14 +181,14 @@ public final class ContactEaseClient {
          ContactEaseClient.Seen var14;
          if (prediction != null) {
             int $i$a$_takeIf_ContactEaseClient$exactPointArrived$atPrediction$1 = 0;
-            var14 = stop.fromPrediction && prediction.getStep() == stop.step ? prediction : null;
+            var14 = stop.getFromPrediction() && prediction.getStep() == stop.getStep() ? prediction : null;
          } else {
             var14 = null;
          }
 
          ContactEaseClient.Seen atPrediction = var14;
          Entity var15;
-         if (stop.fromPrediction) {
+         if (stop.getFromPrediction()) {
             if (atPrediction != null) {
                int $i$a$_let_ContactEaseClient$exactPointArrived$body$1 = 0;
                var15 = level.getEntity(atPrediction.getBodyId());
@@ -196,7 +196,7 @@ public final class ContactEaseClient {
                var15 = null;
             }
          } else {
-            var15 = level.getEntity(stop.entityId);
+            var15 = level.getEntity(stop.getEntityId());
          }
 
          Entity body = var15;

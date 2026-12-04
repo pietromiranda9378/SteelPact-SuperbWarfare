@@ -18,7 +18,7 @@ public final class ThrottledCount {
       super();
       Intrinsics.checkNotNullParameter(log, "log");
       this.everyNs = everyNs;
-      this.log = log;
+      this.log = (Function3<Integer,String,String,Unit>)(Object)(log);
       this.example = "";
       this.last = Long.MIN_VALUE;
    }

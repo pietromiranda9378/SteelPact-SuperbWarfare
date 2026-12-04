@@ -365,12 +365,7 @@ public class ClaymoreEntity extends Entity implements OwnableEntity {
    }
 
    // $VF: synthetic method
-   // $VF: bridge method
-   public EntityGetter level() {
-      return (EntityGetter)this.level();
-   }
-
-   static {
+static {
       EntityDataAccessor var10000 = SynchedEntityData.defineId(ClaymoreEntity.class, EntityDataSerializers.OPTIONAL_UUID);
       Intrinsics.checkNotNullExpressionValue(var10000, "defineId(...)");
       OWNER_UUID = var10000;

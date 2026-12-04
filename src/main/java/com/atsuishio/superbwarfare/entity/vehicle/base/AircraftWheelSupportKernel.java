@@ -42,7 +42,7 @@ public final class AircraftWheelSupportKernel {
    public AircraftWheelSupportKernel(@NotNull Function3<? super List<OBBInfo>, ? super Vec3, ? super Vec3, AircraftWheelSupportKernel.Probe> query) {
       super();
       Intrinsics.checkNotNullParameter(query, "query");
-      this.query = query;
+      this.query = (Function3<List<OBBInfo>,Vec3,Vec3,Probe>)(Object)(query);
    }
 
    private final AircraftWheelSupportKernel.Floor floor(AircraftWheelGeometry.Wheel wheel, double reach) {

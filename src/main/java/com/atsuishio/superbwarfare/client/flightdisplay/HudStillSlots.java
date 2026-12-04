@@ -31,8 +31,8 @@ public final class HudStillSlots<K, V> {
       Intrinsics.checkNotNullParameter(create, "create");
       Intrinsics.checkNotNullParameter(dispose, "dispose");
       this.capacity = capacity;
-      this.create = create;
-      this.dispose = dispose;
+      this.create = (Function2<K,Integer,V>)(Object)(create);
+      this.dispose = (Function1<V,Unit>)(Object)(dispose);
       this.slots = new LinkedHashMap<>();
       if (this.capacity <= 0) {
          String var4 = "Failed requirement.";

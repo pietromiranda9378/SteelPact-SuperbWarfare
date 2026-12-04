@@ -15,7 +15,7 @@ public final class IdentityFitCache<K, V> {
    public IdentityFitCache(@NotNull Function1<? super K, ? extends V> build) {
       super();
       Intrinsics.checkNotNullParameter(build, "build");
-      this.build = build;
+      this.build = (Function1<K,V>)(Object)(build);
       this.entries = new IdentityHashMap<>();
    }
 

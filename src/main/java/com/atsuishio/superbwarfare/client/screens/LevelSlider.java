@@ -19,7 +19,7 @@ final class LevelSlider extends AbstractSliderButton {
       Intrinsics.checkNotNullParameter(label, "label");
       Intrinsics.checkNotNullParameter(apply, "apply");
       this.label = label;
-      this.apply = apply;
+      this.apply = (Function1<Float,Unit>)(Object)(apply);
       this.updateMessage();
    }
 

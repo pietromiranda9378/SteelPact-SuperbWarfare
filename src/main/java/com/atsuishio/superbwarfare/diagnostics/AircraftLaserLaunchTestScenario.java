@@ -816,12 +816,12 @@ public final class AircraftLaserLaunchTestScenario {
                                  break;
                               }
 
-                              destination$iv$iv = (Collection)var75.next();
-                              WireGuideMissileEntity it = (WireGuideMissileEntity)destination$iv$iv;
+                              Object _elem_819 = var75.next();
+                              WireGuideMissileEntity it = (WireGuideMissileEntity)_elem_819;
                               int $i$a$_firstOrNull_AircraftLaserLaunchTestScenario$Run$begin$11 = 0;
                               if (it.getPersistentData().hasUUID("BvpLaserAircraft")
                                  && Intrinsics.areEqual(it.getPersistentData().getUUID("BvpLaserAircraft"), vehicle.getUUID())) {
-                                 var10000 = destination$iv$iv;
+                                 var10000 = _elem_819;
                                  break;
                               }
                            }

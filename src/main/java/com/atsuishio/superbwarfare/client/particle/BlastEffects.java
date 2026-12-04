@@ -1547,7 +1547,7 @@ public final class BlastEffects {
 
       @NotNull
       public final Set<TextureAtlasSprite> getPuffs() {
-         return this.puffs;
+         return (Set<TextureAtlasSprite>)(Object)(this.puffs);
       }
 
       public final void setPuffs(@NotNull Set<? extends TextureAtlasSprite> value) {

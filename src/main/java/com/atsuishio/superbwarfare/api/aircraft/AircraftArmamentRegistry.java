@@ -1429,8 +1429,8 @@ public final class AircraftArmamentRegistry {
                                        break;
                                     }
 
-                                    destination$iv$iv = (Collection)var337.next();
-                                    String itxx = (String)destination$iv$iv;
+                                    Object _elem_1432 = var337.next();
+                                    String itxx = (String)_elem_1432;
                                     int $i$a$_all_AircraftArmamentRegistry$validate$10$4 = 0;
                                     if (!required.contains(itxx) && !optional.contains(itxx)) {
                                        var683 = false;

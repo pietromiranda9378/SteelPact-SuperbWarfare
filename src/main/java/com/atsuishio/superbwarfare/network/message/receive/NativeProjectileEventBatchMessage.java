@@ -40,7 +40,7 @@ public final class NativeProjectileEventBatchMessage extends ClientPacketPayload
    public NativeProjectileEventBatchMessage(@NotNull List<? extends ClientPacketPayload> records) {
       super();
       Intrinsics.checkNotNullParameter(records, "records");
-      this.records = records;
+      this.records = (List<ClientPacketPayload>)(Object)(records);
       int var2 = this.records.size();
       if (2 <= var2 ? var2 >= 65 : true) {
          String var3 = "Failed requirement.";

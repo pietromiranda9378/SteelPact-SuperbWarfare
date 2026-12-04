@@ -1102,7 +1102,7 @@ public final class AircraftModuleHud {
          Intrinsics.checkNotNullParameter(labels, "labels");
          Intrinsics.checkNotNullParameter(modules, "modules");
          this.labels = labels;
-         this.modules = modules;
+         this.modules = (List<ResourceLocation>)(Object)(modules);
          this.centreX = centreX;
          this.centreZ = centreZ;
          this.scale = scale;

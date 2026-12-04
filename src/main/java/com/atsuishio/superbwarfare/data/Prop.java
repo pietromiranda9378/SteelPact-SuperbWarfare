@@ -44,7 +44,7 @@ public abstract class Prop<DATA extends DefaultDataSupplier<DEFAULT_DATA>, DEFAU
       Intrinsics.checkNotNullParameter(prop, "prop");
       Intrinsics.checkNotNullParameter(transform, "transform");
       this.prop = prop;
-      this.transform = transform;
+      this.transform = (Function1<FIELD,RESULT>)(Object)(transform);
       this.type = TypesJVMKt.getJavaType(this.prop.getReturnType());
       this.serializer$delegate = LazyKt.lazy(() -> Prop.serializer_delegate$lambda$0(this));
       Iterable $this$filterIsInstance$iv = this.prop.getAnnotations();

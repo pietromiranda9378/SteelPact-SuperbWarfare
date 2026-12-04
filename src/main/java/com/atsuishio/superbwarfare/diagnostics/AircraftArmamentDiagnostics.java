@@ -320,7 +320,7 @@ public final class AircraftArmamentDiagnostics {
 
       @NotNull
       public final List<Entity> getLaunched() {
-         return this.launched;
+         return (List<Entity>)(Object)(this.launched);
       }
 
       public final void setLaunched(@NotNull List<? extends Entity> var1) {

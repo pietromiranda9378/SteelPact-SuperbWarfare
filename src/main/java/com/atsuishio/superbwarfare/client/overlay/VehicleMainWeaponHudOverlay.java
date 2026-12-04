@@ -96,7 +96,7 @@ public final class VehicleMainWeaponHudOverlay extends CommonOverlay {
 
    @Nullable
    public final List<Entity> getEntities() {
-      return entities;
+      return (List<Entity>)(Object)(entities);
    }
 
    public final void setEntities(@Nullable List<? extends Entity> var1) {

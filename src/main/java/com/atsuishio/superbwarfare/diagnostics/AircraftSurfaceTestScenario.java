@@ -858,8 +858,8 @@ public final class AircraftSurfaceTestScenario {
                   throw new NoSuchElementException("Collection contains no element matching the predicate.");
                }
 
-               destination$iv$iv = (Collection)direction.next();
-               Vec3 p = (Vec3)destination$iv$iv;
+               Object _elem_861 = direction.next();
+               Vec3 p = (Vec3)_elem_861;
                int $i$a$_first_AircraftSurfaceTestScenario$Run$fire$center$2 = 0;
                var10000 = this.target;
                if (this.target == null) {

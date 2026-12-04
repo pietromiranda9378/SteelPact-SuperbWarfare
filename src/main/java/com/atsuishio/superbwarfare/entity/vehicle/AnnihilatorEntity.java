@@ -236,9 +236,9 @@ public class AnnihilatorEntity extends ArtilleryEntity {
 
    private ShotResult shootResult(LivingEntity living, GunData gunData, String weaponName, boolean enforceSchedule) {
       if (this.isWreck()) {
-         return ShotResult.rejected(ShotRejectionReason.WRECKED, weaponName);
+         return ShotResult.Companion.rejected(ShotRejectionReason.WRECKED, weaponName);
       } else if (!(this.level() instanceof ServerLevel)) {
-         return ShotResult.rejected(ShotRejectionReason.NOT_SERVER_AUTHORITY, weaponName);
+         return ShotResult.Companion.rejected(ShotRejectionReason.NOT_SERVER_AUTHORITY, weaponName);
       } else if (this.isVehicleActionFireAllowed() && (!enforceSchedule || this.permitsVehicleShotAttempt(living))) {
          if (gunData != null && weaponName != null) {
             int energyCost = gunData.get(GunProp.AMMO_COST_PER_SHOOT);
@@ -256,13 +256,13 @@ public class AnnihilatorEntity extends ArtilleryEntity {
                   List.of()
                );
             } else {
-               return ShotResult.rejected(ShotRejectionReason.CANNOT_SHOOT, weaponName);
+               return ShotResult.Companion.rejected(ShotRejectionReason.CANNOT_SHOOT, weaponName);
             }
          } else {
-            return ShotResult.rejected(ShotRejectionReason.NO_WEAPON, weaponName);
+            return ShotResult.Companion.rejected(ShotRejectionReason.NO_WEAPON, weaponName);
          }
       } else {
-         return ShotResult.rejected(ShotRejectionReason.ACTION_BLOCKED, weaponName);
+         return ShotResult.Companion.rejected(ShotRejectionReason.ACTION_BLOCKED, weaponName);
       }
    }
 

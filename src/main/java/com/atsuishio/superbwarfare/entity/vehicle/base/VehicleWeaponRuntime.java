@@ -90,7 +90,7 @@ public final class VehicleWeaponRuntime {
       Intrinsics.checkNotNullParameter(executingEventRpm, "executingEventRpm");
       this.vehicle = vehicle;
       this.shouldEmitNativeSound = shouldEmitNativeSound;
-      this.executingEventRpm = executingEventRpm;
+      this.executingEventRpm = (Function1<String,Integer>)(Object)(executingEventRpm);
       this.weaponState = new VehicleWeaponStateCache<>();
       this.landingGearFireNotice = new LandingGearFireNotice();
       this.normalizationFingerprint = Integer.MIN_VALUE;

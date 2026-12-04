@@ -2195,7 +2195,7 @@ public final class AircraftLoadoutZonePlanner {
          super();
          Intrinsics.checkNotNullParameter(mounts, "mounts");
          Intrinsics.checkNotNullParameter(idKey, "idKey");
-         this.mounts = mounts;
+         this.mounts = (List<AircraftMountView>)(Object)(mounts);
          this.priorityWasLoaded = priorityWasLoaded;
          this.radialX = radialX;
          this.zCoord = zCoord;

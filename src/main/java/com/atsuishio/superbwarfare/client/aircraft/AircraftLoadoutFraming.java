@@ -801,7 +801,7 @@ public final class AircraftLoadoutFraming {
          Intrinsics.checkNotNullParameter(localCenter, "localCenter");
          Intrinsics.checkNotNullParameter(localPoints, "localPoints");
          this.localCenter = localCenter;
-         this.localPoints = localPoints;
+         this.localPoints = (List<Vec3>)(Object)(localPoints);
       }
 
       @NotNull

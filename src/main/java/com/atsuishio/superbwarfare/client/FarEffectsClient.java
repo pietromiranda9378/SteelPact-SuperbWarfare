@@ -641,7 +641,7 @@ public final class FarEffectsClient {
       public Frame(@NotNull List<? extends Entity> projectiles, boolean particles) {
          super();
          Intrinsics.checkNotNullParameter(projectiles, "projectiles");
-         this.projectiles = projectiles;
+         this.projectiles = (List<Entity>)(Object)(projectiles);
          this.particles = particles;
       }
 

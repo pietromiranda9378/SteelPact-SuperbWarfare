@@ -646,12 +646,7 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
    }
 
    // $VF: synthetic method
-   // $VF: bridge method
-   public EntityGetter level() {
-      return (EntityGetter)this.level();
-   }
-
-   static {
+static {
       KProperty[] var0 = new KProperty[]{
          Reflection.mutableProperty1(
             (MutablePropertyReference1)(new MutablePropertyReference1Impl(AutoAimableEntity.class, "targetUUID", "getTargetUUID()Ljava/lang/String;", 0))

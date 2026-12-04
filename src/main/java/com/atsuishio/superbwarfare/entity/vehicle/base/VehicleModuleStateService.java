@@ -403,11 +403,11 @@ public final class VehicleModuleStateService {
 
    static {
       Pair[] var0 = new Pair[]{
-         TuplesKt.to(VehicleModuleIds.TURRET, VehicleModuleAdapter.LEGACY_TURRET),
-         TuplesKt.to(VehicleModuleIds.RUNNING_GEAR_LEFT, VehicleModuleAdapter.LEGACY_RUNNING_GEAR_LEFT),
-         TuplesKt.to(VehicleModuleIds.RUNNING_GEAR_RIGHT, VehicleModuleAdapter.LEGACY_RUNNING_GEAR_RIGHT),
-         TuplesKt.to(VehicleModuleIds.ENGINE_MAIN, VehicleModuleAdapter.LEGACY_ENGINE_MAIN),
-         TuplesKt.to(VehicleModuleIds.ENGINE_SUB, VehicleModuleAdapter.LEGACY_ENGINE_SUB)
+         TuplesKt.to(VehicleModuleIds.INSTANCE.getTURRET(), VehicleModuleAdapter.LEGACY_TURRET),
+         TuplesKt.to(VehicleModuleIds.INSTANCE.getRUNNING_GEAR_LEFT(), VehicleModuleAdapter.LEGACY_RUNNING_GEAR_LEFT),
+         TuplesKt.to(VehicleModuleIds.INSTANCE.getRUNNING_GEAR_RIGHT(), VehicleModuleAdapter.LEGACY_RUNNING_GEAR_RIGHT),
+         TuplesKt.to(VehicleModuleIds.INSTANCE.getENGINE_MAIN(), VehicleModuleAdapter.LEGACY_ENGINE_MAIN),
+         TuplesKt.to(VehicleModuleIds.INSTANCE.getENGINE_SUB(), VehicleModuleAdapter.LEGACY_ENGINE_SUB)
       };
       LEGACY_MODULES = MapsKt.linkedMapOf(var0);
    }

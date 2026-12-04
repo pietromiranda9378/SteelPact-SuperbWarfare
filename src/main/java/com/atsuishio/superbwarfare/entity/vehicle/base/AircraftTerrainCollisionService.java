@@ -341,8 +341,8 @@ public final class AircraftTerrainCollisionService {
                      destination$iv$ivx.add(var123.toTerrainInfo$superbwarfare());
                   }
 
-                  destination$iv$iv = (List)destination$iv$ivx;
-                  if (!destination$iv$iv.isEmpty()) {
+                  Object _elem_344 = destination$iv$ivx;
+                  if (!_elem_344.isEmpty()) {
                      FixedWingWorldContactProbe var144 = this.probe;
                      var157 = Vec3.ZERO;
                      Intrinsics.checkNotNullExpressionValue(Vec3.ZERO, "ZERO");

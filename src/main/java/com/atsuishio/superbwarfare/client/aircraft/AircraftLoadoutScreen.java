@@ -2491,8 +2491,8 @@ public final class AircraftLoadoutScreen extends Screen {
          }
       }
 
-      destination$iv$iv = (List)destination$iv$ivx;
-      Iterable $this$map$ivx = destination$iv$iv;
+      Object _elem_2494 = destination$iv$ivx;
+      Iterable $this$map$ivx = _elem_2494;
       int $i$f$mapx = 0;
       var destination$iv$ivxx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivx, 10));
       int $i$f$mapTox = 0;

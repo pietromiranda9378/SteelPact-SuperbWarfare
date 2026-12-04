@@ -376,9 +376,9 @@ public final class DrawTracker {
                return back;
             } else {
                DrawTracker.Expected allowed = (DrawTracker.Expected)this.expected.remove((Object)id);
-               if (allowed != null && nowNs <= allowed.getUntilNs() && back <= allowed.getAllowance().bound) {
+               if (allowed != null && nowNs <= allowed.getUntilNs() && back <= allowed.getAllowance().getBound()) {
                   ContactEase.Allowance a = allowed.getAllowance();
-                  ((DrawTracker.Counts)MapsKt.getValue(this.eased, a.kind)).add$superbwarfare(id, back, replay, () -> DrawTracker.note$lambda$1(label, a));
+                  ((DrawTracker.Counts)MapsKt.getValue(this.eased, a.getKind())).add$superbwarfare(id, back, replay, () -> DrawTracker.note$lambda$1(label, a));
                   return back;
                } else {
                   this.back.add$superbwarfare(id, back, replay, () -> DrawTracker.note$lambda$2(label, allowed, nowNs));
@@ -431,9 +431,9 @@ public final class DrawTracker {
       Intrinsics.checkNotNullParameter($label, "$label");
       Intrinsics.checkNotNullParameter($a, "$a");
       Object var10000 = $label.invoke();
-      String var10001 = $a.detail;
+      String var10001 = $a.getDetail();
       String var2 = "%.3f";
-      Object[] var3 = new Object[]{$a.bound};
+      Object[] var3 = new Object[]{$a.getBound()};
       String var10002 = String.format(var2, Arrays.copyOf(var3, var3.length));
       Intrinsics.checkNotNullExpressionValue(var10002, "format(...)");
       return var10000 + " (" + var10001 + "; allowance " + var10002 + " blocks)";
@@ -446,14 +446,14 @@ public final class DrawTracker {
       if ($allowed == null) {
          var10001 = "";
       } else if ($nowNs > $allowed.getUntilNs()) {
-         var10001 = " (its " + $allowed.getAllowance().kind + " allowance had expired)";
+         var10001 = " (its " + $allowed.getAllowance().getKind() + " allowance had expired)";
       } else {
-         var10001 = $allowed.getAllowance().kind;
+         var10001 = $allowed.getAllowance().getKind();
          String var4 = "%.3f";
-         Object[] var5 = new Object[]{$allowed.getAllowance().bound};
+         Object[] var5 = new Object[]{$allowed.getAllowance().getBound()};
          String var10002 = String.format(var4, Arrays.copyOf(var5, var5.length));
          Intrinsics.checkNotNullExpressionValue(var10002, "format(...)");
-         var10001 = " (beyond its " + var10001 + " allowance of " + var10002 + " blocks: " + $allowed.getAllowance().detail + ")";
+         var10001 = " (beyond its " + var10001 + " allowance of " + var10002 + " blocks: " + $allowed.getAllowance().getDetail() + ")";
       }
 
       return var10000 + var10001;

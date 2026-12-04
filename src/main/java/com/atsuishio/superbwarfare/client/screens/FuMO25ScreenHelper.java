@@ -53,7 +53,7 @@ public final class FuMO25ScreenHelper {
 
    @Nullable
    public static final List<Entity> getEntities() {
-      return entities;
+      return (List<Entity>)(Object)(entities);
    }
 
    public static final void setEntities(@Nullable List<? extends Entity> var0) {

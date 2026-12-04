@@ -429,7 +429,7 @@ public final class DataLoader {
       byte[] var17 = json.getBytes(var10000);
       Intrinsics.checkNotNullExpressionValue(var17, "getBytes(...)");
       int utf8Bytes = var17.length;
-      int compressedBytes = utf8Bytes <= PacketLimitProfiles.DATASET.getMaxDecompressedBytes()
+      int compressedBytes = utf8Bytes <= PacketLimitProfiles.INSTANCE.getDATASET().getMaxDecompressedBytes()
          ? CompressedStringSerializer.INSTANCE.compressedBytes$superbwarfare(json).length
          : Integer.MAX_VALUE;
       boolean fits = utf8Bytes <= 12582912 && compressedBytes <= 524288;
@@ -441,7 +441,7 @@ public final class DataLoader {
             int mid = start + count / 2;
             buildChunkedSyncPackets$emitRange(entries, $data, chunkPayloads, $key, start, mid);
             buildChunkedSyncPackets$emitRange(entries, $data, chunkPayloads, $key, mid, endExclusive);
-         } else if (utf8Bytes > PacketLimitProfiles.DATASET.getMaxDecompressedBytes() || compressedBytes > 1047552) {
+         } else if (utf8Bytes > PacketLimitProfiles.INSTANCE.getDATASET().getMaxDecompressedBytes() || compressedBytes > 1047552) {
             int $i$a$_require_DataLoader$buildChunkedSyncPackets$emitRange$1 = 0;
             String var16 = "Single data sync entry '"
                + ((Entry)entries.get(start)).getKey()

@@ -144,7 +144,7 @@ public final class ProjectileDrawReport {
 
    private final void logEased(ContactEase.Kind kind, DrawTracker.Counts c, String suffix) {
       Logger var10000 = Mod.LOGGER;
-      String var10002 = kind.warning;
+      String var10002 = kind.getWarning();
       Integer var10003 = c.getFrames();
       Integer var10004 = c.getRounds();
       String var4 = "%.3f";

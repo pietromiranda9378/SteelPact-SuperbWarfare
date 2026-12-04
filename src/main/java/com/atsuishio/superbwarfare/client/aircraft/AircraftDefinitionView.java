@@ -54,7 +54,7 @@ public final class AircraftDefinitionView {
       this.builtIn = builtIn;
       this.pairs = pairs;
       this.pod = pod;
-      this.neutralGroups = neutralGroups;
+      this.neutralGroups = (Map<String,List<String>>)(Object)(neutralGroups);
       this.singles = singles;
       this.maxPayloadKg = maxPayloadKg;
       this.maxWeaponsPerPylon = maxWeaponsPerPylon;
@@ -78,7 +78,7 @@ public final class AircraftDefinitionView {
       int var11,
       DefaultConstructorMarker var12
    ) {
-      this(var1, var2, var3, var4, var5, ((var11 & 32) != 0 ? (CollectionsKt.emptyList()) : var6), ((var11 & 64) != 0 ? (0.0) : var7), ((var11 & 128) != 0 ? (1) : var9), ((var11 & 256) != 0 ? (AircraftLoadoutRules.EMPTY) : var10));
+      this(var1, var2, var3, var4, var5, ((var11 & 32) != 0 ? (CollectionsKt.emptyList()) : var6), ((var11 & 64) != 0 ? (0.0) : var7), ((var11 & 128) != 0 ? (1) : var9), ((var11 & 256) != 0 ? (AircraftLoadoutRules.Companion.getEMPTY()) : var10));
    }
 
    @NotNull
