@@ -394,7 +394,7 @@ public final class AircraftRearmManager {
                var10000 = "";
             }
 
-            CharSequence var17 = var10000;
+            String var17 = var10000;
             if (StringsKt.isBlank(var17)) {
                int $i$a$_ifBlank_AircraftRearmManager$handleRequest$keyLabel$2 = 0;
                var10000 = "F";
@@ -566,6 +566,7 @@ public final class AircraftRearmManager {
                      $i$a$_let_AircraftRearmManager$finishRearm$mount$1 = 0;
                      Iterator newRemaining = currentlySame.iterator();
 
+                     JsonObject cap = null;
                      while (true) {
                         if (newRemaining.hasNext()) {
                            Object element$iv = newRemaining.next();
@@ -575,15 +576,14 @@ public final class AircraftRearmManager {
                               continue;
                            }
 
-                           var10000 = (CompoundTag)element$iv;
+                           cap = it;
                            break;
                         }
 
-                        var10000 = null;
+                        cap = null;
                         break;
                      }
 
-                     JsonObject cap = (JsonObject)var10000;
                      if (cap != null) {
                         JsonObject var53 = AircraftArmamentRegistry.INSTANCE.getStores().get(ResourceLocation.tryParse(storeId));
                         if (var53 != null) {
@@ -753,7 +753,7 @@ public final class AircraftRearmManager {
                var10000 = AircraftArmamentRegistry.INSTANCE.getStores().get(ResourceLocation.tryParse(storeId));
                if (var10000 != null) {
                   JsonObject store = var10000;
-                  $i$f$associateByTo = RangesKt.coerceAtLeast(takeoffCounts.getInt(mountId), 1);
+                  int copies = RangesKt.coerceAtLeast(takeoffCounts.getInt(mountId), 1);
                   List positions = AircraftArmamentRegistry.INSTANCE.mountPositions(mount);
                   var $this$all$iv = positions;
                   int $i$f$all = 0;
@@ -782,9 +782,9 @@ public final class AircraftRearmManager {
                   if (!var66) {
                      AircraftArmamentRegistry var67 = AircraftArmamentRegistry.INSTANCE;
                      JsonElement var10002 = store.get("Capacity");
-                     int cap = var67.mountCapacity(mount, var10002 != null ? var10002.getAsInt() : 1) * $i$f$associateByTo;
+                     int cap = var67.mountCapacity(mount, var10002 != null ? var10002.getAsInt() : 1) * copies;
                      boolean currentlySame = Intrinsics.areEqual(curSel.getString(mountId), storeId)
-                        && RangesKt.coerceAtLeast(curCounts.getInt(mountId), 1) == $i$f$associateByTo;
+                        && RangesKt.coerceAtLeast(curCounts.getInt(mountId), 1) == copies;
                      boolean isReleased = AircraftLoadoutCost.releasedStore(store);
                      if (isReleased) {
                         int curRem = currentlySame
@@ -974,6 +974,7 @@ public final class AircraftRearmManager {
          }
 
          var10000 = def.getAsJsonArray("SuspendedWeapons");
+         Set suspended;
          if (var10000 != null) {
             Iterable var22 = (Iterable)var10000;
             var destination$iv = new HashSet();
@@ -985,12 +986,10 @@ public final class AircraftRearmManager {
                destination$iv.add(var13.getAsString());
             }
 
-            var10000 = (HashSet & Set)destination$iv;
+            suspended = (Set)destination$iv;
          } else {
-            var10000 = SetsKt.emptySet();
+            suspended = SetsKt.emptySet();
          }
-
-         Set suspended = var10000;
 
          for (String name : vehicle.getGunDataMap().keySet()) {
             if (!suspended.contains(name)) {
@@ -1080,18 +1079,18 @@ public final class AircraftRearmManager {
       Iterator $this$forEach$iv$iv = var33;
 
       while ($this$forEach$iv$iv.hasNext()) {
-         var33 = (Iterator)$this$forEach$iv$iv.next();
-         Intrinsics.checkNotNullExpressionValue(var33, "next(...)");
-         String key = (String)var33;
+         String key = (String)$this$forEach$iv$iv.next();
+         Intrinsics.checkNotNullExpressionValue(key, "next(...)");
          if (StringsKt.startsWith(key, "player_ammo:", false)) {
             String ammoName = StringsKt.removePrefix(key, "player_ammo:");
             Iterable $this$firstOrNull$iv = (Iterable)AircraftRearmManager.EntriesMappings.entries$0;
             int $i$f$firstOrNull = 0;
             Iterator var28 = $this$firstOrNull$iv.iterator();
+            Ammo ammoType = null;
 
             while (true) {
                if (!var28.hasNext()) {
-                  var33 = null;
+                  ammoType = null;
                   break;
                }
 
@@ -1099,12 +1098,10 @@ public final class AircraftRearmManager {
                Ammo it = (Ammo)element$iv;
                int $i$a$_firstOrNull_AircraftRearmManager$collectAvailableItems$ammoType$1 = 0;
                if (Intrinsics.areEqual(it.name, ammoName)) {
-                  var33 = (Iterator)element$iv;
+                  ammoType = it;
                   break;
                }
             }
-
-            Ammo ammoType = (Ammo)var33;
             if (ammoType != null) {
                int direct = ammoType.get((Player)player);
                $i$f$firstOrNull = InventoryTool.countAmmoItem(pInvx, ammoType);

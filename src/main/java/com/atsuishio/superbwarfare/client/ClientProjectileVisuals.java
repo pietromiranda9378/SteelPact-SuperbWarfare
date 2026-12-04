@@ -194,7 +194,7 @@ public final class ClientProjectileVisuals {
 
    private final void begin(
       UUID id,
-      Entity var2,
+      Entity nativeVal,
       ResolvedProjectileProfile profile,
       long sequence,
       int weight,
@@ -227,19 +227,14 @@ public final class ClientProjectileVisuals {
                && (
                   seed == null
                      || !(output instanceof ProjectileVisualBudget)
-                     || !flights.reserveTransfer((Function1<? super UUID, Boolean>)(new Function1<UUID, Boolean>() {
-                        public final Boolean invoke(UUID p0) {
-                           Intrinsics.checkNotNullParameter(p0, "p0");
-                           return ((ProjectileVisualBudget)(output)).canYield(p0);
-                        }
-
-                     }), (Function1<? super UUID, Unit>)(new Function1<UUID, Unit>() {
-                        public final void invoke(UUID p0) {
-                           Intrinsics.checkNotNullParameter(p0, "p0");
-                           ClientProjectileVisuals.INSTANCE.end(p0);
-                        }
-
-                     }))
+                     || !flights.reserveTransfer(p0 -> {
+                        Intrinsics.checkNotNullParameter(p0, "p0");
+                        return ((ProjectileVisualBudget)(output)).canYield(p0);
+                     }, p0 -> {
+                        Intrinsics.checkNotNullParameter(p0, "p0");
+                        ClientProjectileVisuals.INSTANCE.end(p0);
+                        return Unit.INSTANCE;
+                     })
                )) {
                if (seed != null) {
                   output.end(id);
@@ -294,23 +289,19 @@ public final class ClientProjectileVisuals {
                   level.getMinBuildHeight(),
                   (_a0, _a1) -> ClientProjectileVisuals.tick$lambda$1(level, _a0, _a1),
                   (_a0, _a1, _a2, _a3, _a4) -> ClientProjectileVisuals.tick$lambda$2(level, _a0, _a1, _a2, _a3, _a4),
-                  (Function4<? super UUID, ? super Vec3, ? super Vec3, ? super Vec3, Unit>)(new Function4<UUID, Vec3, Vec3, Vec3, Unit>() {
-                     public final void invoke(UUID p0, Vec3 p1, Vec3 p2, Vec3 p3) {
-                        Intrinsics.checkNotNullParameter(p0, "p0");
-                        Intrinsics.checkNotNullParameter(p1, "p1");
-                        Intrinsics.checkNotNullParameter(p2, "p2");
-                        Intrinsics.checkNotNullParameter(p3, "p3");
-                        ((ProjectileVisualRenderer)(output)).advance(p0, p1, p2, p3);
-                     }
-
-                  }),
-                  (Function1<? super UUID, Unit>)(new Function1<UUID, Unit>() {
-                     public final void invoke(UUID p0) {
-                        Intrinsics.checkNotNullParameter(p0, "p0");
-                        ClientProjectileVisuals.INSTANCE.end(p0);
-                     }
-
-                  })
+                  (p0, p1, p2, p3) -> {
+                     Intrinsics.checkNotNullParameter(p0, "p0");
+                     Intrinsics.checkNotNullParameter(p1, "p1");
+                     Intrinsics.checkNotNullParameter(p2, "p2");
+                     Intrinsics.checkNotNullParameter(p3, "p3");
+                     ((ProjectileVisualRenderer)(output)).advance(p0, p1, p2, p3);
+                     return Unit.INSTANCE;
+                  },
+                  p0 -> {
+                     Intrinsics.checkNotNullParameter(p0, "p0");
+                     ClientProjectileVisuals.INSTANCE.end(p0);
+                     return Unit.INSTANCE;
+                  }
                );
             }
          }

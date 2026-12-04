@@ -193,10 +193,9 @@ public final class RoundManager {
                      rounds.index(round);
                   }
 
-                  var10000 = INSTANCE;
                   List var10002 = level.players();
-                  Intrinsics.checkNotNullExpressionValue(var10002, "players(...)");
-                  var10000.pair(round, var10002, INSTANCE.trackingRange(level, entity));
+               Intrinsics.checkNotNullExpressionValue(var10002, "players(...)");
+               INSTANCE.pair(round, var10002, INSTANCE.trackingRange(level, entity));
                   entity.onAddedToWorld();
                   ActiveProjectileReduction.admitted(entity);
                   return true;
@@ -286,9 +285,7 @@ public final class RoundManager {
                               Iterator var20 = var26;
 
                               while (var20.hasNext()) {
-                                 var10000 = (RoundManager.Rounds)var20.next();
-                                 Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-                                 RoundManager.Round round = (RoundManager.Round)var10000;
+                                 RoundManager.Round round = (RoundManager.Round)var20.next(); Intrinsics.checkNotNullExpressionValue(round, "next(...)");
                                  INSTANCE.offer(round.getEntity(), box, out, except, type);
                               }
                            }
@@ -310,9 +307,7 @@ public final class RoundManager {
                                        Iterator var13 = var23;
 
                                        while (var13.hasNext()) {
-                                          var10000 = (RoundManager.Rounds)var13.next();
-                                          Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-                                          RoundManager.Round round = (RoundManager.Round)var10000;
+                                          RoundManager.Round round = (RoundManager.Round)var13.next(); Intrinsics.checkNotNullExpressionValue(round, "next(...)");
                                           INSTANCE.offer(round.getEntity(), box, out, except, type);
                                        }
                                     }
@@ -342,7 +337,7 @@ public final class RoundManager {
 
    private final <T extends Entity> void offer(Entity entity, AABB box, List<? super T> out, Entity except, Class<T> type) {
       if (entity != except && !entity.isRemoved() && type.isInstance(entity) && entity.getBoundingBox().intersects(box)) {
-         Object var10001 = type.cast(entity);
+         T var10001 = type.cast(entity);
          Intrinsics.checkNotNullExpressionValue(var10001, "cast(...)");
          out.add(var10001);
       }
@@ -370,9 +365,7 @@ public final class RoundManager {
             int size = rounds.getList().size();
 
             for (int i = 0; i < size; i++) {
-               var10000 = rounds.getList().get(i);
-               Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
-               RoundManager.Round round = (RoundManager.Round)var10000;
+               RoundManager.Round round = (RoundManager.Round)rounds.getList().get(i); Intrinsics.checkNotNullExpressionValue(round, "get(...)");
                Entity entity = round.getEntity();
                if (!entity.isRemoved() && round.getSkipTick() != now) {
                   if (FarProjectileSimulation.isBelowBedrock((Level)level, entity.position().y)) {
@@ -445,9 +438,7 @@ public final class RoundManager {
             Iterator var10 = var13;
 
             while (var10.hasNext()) {
-               var13 = (Iterator)var10.next();
-               Intrinsics.checkNotNullExpressionValue(var13, "next(...)");
-               RoundManager.Round round = (RoundManager.Round)var13;
+               RoundManager.Round round = (RoundManager.Round)var10.next(); Intrinsics.checkNotNullExpressionValue(round, "next(...)");
                if (!round.getEntity().isRemoved()) {
                   this.sendDirtyData(round);
                }
@@ -474,9 +465,7 @@ public final class RoundManager {
          Iterator var3 = var7;
 
          while (var3.hasNext()) {
-            var10000 = (RoundManager.Rounds)var3.next();
-            Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-            RoundManager.Round roundx = (RoundManager.Round)var10000;
+            RoundManager.Round roundx = (RoundManager.Round)var3.next(); Intrinsics.checkNotNullExpressionValue(roundx, "next(...)");
             if (!roundx.getEntity().isRemoved()) {
                roundx.getEntity().discard();
             }
@@ -510,9 +499,7 @@ public final class RoundManager {
             Iterator var5 = var8;
 
             while (var5.hasNext()) {
-               var10000 = (ServerPlayer)var5.next();
-               Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-               RoundManager.Round round = (RoundManager.Round)var10000;
+               RoundManager.Round round = (RoundManager.Round)var5.next(); Intrinsics.checkNotNullExpressionValue(round, "next(...)");
                round.getSeenBy().remove(player);
                round.getSentTo().remove(player);
             }
@@ -622,9 +609,7 @@ public final class RoundManager {
       Iterator var6 = var10000;
 
       while (var6.hasNext()) {
-         var10000 = (Iterator)var6.next();
-         Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-         RoundManager.Round round = (RoundManager.Round)var10000;
+         RoundManager.Round round = (RoundManager.Round)var6.next(); Intrinsics.checkNotNullExpressionValue(round, "next(...)");
          Entity entity = round.getEntity();
          if (!entity.isRemoved() && (entity.getId() + phase) % 4L == 0L) {
             int range = this.trackingRange(level, entity);
@@ -637,17 +622,12 @@ public final class RoundManager {
                   round.getSeenBy().add(player);
                   Map $this$getOrPut$iv = outs;
                   int $i$f$getOrPut = 0;
-                  Object value$iv = $this$getOrPut$iv.get(player);
-                  if (value$iv == null) {
-                     int $i$a$_getOrPut_RoundManager$updatePairings$1 = 0;
-                     Object answer$iv = new RoundManager.Out(player);
-                     $this$getOrPut$iv.put(player, answer$iv);
-                     var10000 = (Iterator)answer$iv;
-                  } else {
-                     var10000 = (Iterator)value$iv;
+                  RoundManager.Out outObj = (RoundManager.Out)$this$getOrPut$iv.get(player);
+                  if (outObj == null) {
+                     outObj = new RoundManager.Out(player);
+                     $this$getOrPut$iv.put(player, outObj);
                   }
-
-                  ((RoundManager.Out)var10000).getSpawns().add(round);
+                  outObj.getSpawns().add(round);
                } else if (!want && has) {
                   this.unpair(round, player);
                }
@@ -657,9 +637,7 @@ public final class RoundManager {
             if (0 <= var18) {
                while (true) {
                   int i = var18--;
-                  var10000 = round.getSeenBy().get(i);
-                  Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
-                  ServerPlayer playerx = (ServerPlayer)var10000;
+                  ServerPlayer playerx = (ServerPlayer)round.getSeenBy().get(i); Intrinsics.checkNotNullExpressionValue(playerx, "get(...)");
                   if (playerx.level() != level || playerx.isRemoved()) {
                      this.unpair(round, playerx);
                   }
@@ -735,9 +713,7 @@ public final class RoundManager {
             Iterator var5 = var10000;
 
             while (var5.hasNext()) {
-               var10000 = (Iterator)var5.next();
-               Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-               RoundManager.Round round = (RoundManager.Round)var10000;
+               RoundManager.Round round = (RoundManager.Round)var5.next(); Intrinsics.checkNotNullExpressionValue(round, "next(...)");
                if (!round.getEntity().isRemoved() && round.getSeenBy().contains(player) && !round.getSentTo().contains(player)) {
                   ProjectileProfileTable.ensureSent(player, round.getEntity());
                   byte[] record = this.record(round);
@@ -765,9 +741,7 @@ public final class RoundManager {
             var5 = var10000;
 
             while (var5.hasNext()) {
-               var10000 = (Iterator)var5.next();
-               Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-               RoundManager.Round round = (RoundManager.Round)var10000;
+               RoundManager.Round round = (RoundManager.Round)var5.next(); Intrinsics.checkNotNullExpressionValue(round, "next(...)");
                round.getSentTo().add(player);
                round.getEntity().startSeenByPlayer(player);
                ForgeEventFactory.onStartEntityTracking(round.getEntity(), (Player)player);

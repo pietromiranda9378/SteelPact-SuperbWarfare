@@ -2702,8 +2702,6 @@ public final class AircraftArmamentManager {
 
                   var92 = false;
                }
-
-               Object var92;
             }
          }
       }
@@ -2900,7 +2898,6 @@ public final class AircraftArmamentManager {
 
       int var59;
       label52: {
-         AircraftArmamentManager var55 = INSTANCE;
          JsonObject var10003 = definition(vehicle);
          if (var10003 != null) {
             String var58 = var10003.toString();
@@ -3557,9 +3554,10 @@ public final class AircraftArmamentManager {
                      reply$default(INSTANCE, player, lease, false, "Controls refreshed; try again.", true, 4, null);
                   } else {
                      String var68 = null;
+                     long _gameNow = player.serverLevel().getGameTime();
                      label403: {
                         label402: {
-                           now = player.serverLevel().getGameTime();
+                           
                            String interval = request.getOperation();
                            switch (interval.hashCode()) {
                               case -1507297310:
@@ -3658,12 +3656,12 @@ public final class AircraftArmamentManager {
 
                      long interval = var10000;
                      var10001 = lease.getLast().get(bucket);
-                     if (now - (var10001 != null ? var10001 : -4611686018427387904L) < interval) {
+                     if (_gameNow - (var10001 != null ? var10001 : -4611686018427387904L) < interval) {
                         if (Intrinsics.areEqual(bucket, "edit")) {
                            reply$default(INSTANCE, player, lease, false, "Please wait briefly before another change.", true, 4, null);
                         }
                      } else {
-                        Long nowx = now;
+                        Long nowx = _gameNow;
                         lease.getLast().put(bucket, nowx);
 
                         try {
@@ -3680,7 +3678,7 @@ public final class AircraftArmamentManager {
                                     int $i$a$_takeIf_AircraftArmamentManager$handle$hold$1 = 0;
                                     JsonElement var65 = body.get("Hold");
                                     AircraftArmamentManager.PendingHold var80 = (var65 != null ? var58.getId() == var65.getAsLong() : false)
-                                          && now - var58.getTick() <= 200L
+                                          && _gameNow - var58.getTick() <= 200L
                                        ? var58
                                        : null;
                                     if (var80 != null) {
@@ -3894,7 +3892,7 @@ public final class AircraftArmamentManager {
                                  break;
                               case 1668377387:
                                  if (e.equals("COMMAND")) {
-                                    AircraftManualCommand.INSTANCE.accept(vehicle, player, body, now);
+                                    AircraftManualCommand.INSTANCE.accept(vehicle, player, body, _gameNow);
                                  }
                                  break;
                               case 1823369438:
@@ -4027,7 +4025,7 @@ public final class AircraftArmamentManager {
          String var39 = "Invalid loadout.";
          throw new IllegalArgumentException(var39.toString());
       } else {
-         Object counts = null;
+         CompoundTag counts = null;
          Object definition = null;
          boolean var134 = false;
          JsonObject var10001 = definition(vehicle);
@@ -4145,9 +4143,9 @@ public final class AircraftArmamentManager {
                Integer var137 = null;
                JsonObject store;
                label272: {
-                  var10000 = AircraftArmamentRegistry.INSTANCE.getStores().get(new ResourceLocation(nbt.getString(keyxx)));
-                  Intrinsics.checkNotNull(var10000);
-                  store = (JsonObject)var10000;
+                  JsonObject _storeObj = AircraftArmamentRegistry.INSTANCE.getStores().get(new ResourceLocation(nbt.getString(keyxx)));
+                  Intrinsics.checkNotNull(_storeObj);
+                  store = _storeObj;
                   if (rawCounts != null) {
                      JsonElement var136 = rawCounts.get(keyxx);
                      if (var136 != null) {
@@ -4183,12 +4181,13 @@ public final class AircraftArmamentManager {
                   var139 = var93;
                } else {
                   Object var154 = null;
-                  Object var140 = null;
+                  AircraftPylonRacks var140 = AircraftPylonRacks.INSTANCE;
+                  
                   String var157;
                   boolean var159;
                   int var10003;
                   label258: {
-                     var140 = AircraftPylonRacks.INSTANCE;
+                     
                      JsonElement var153 = currentlySelected.get(keyxx);
                      var154 = var153 != null ? var153.getAsString() : null;
                      var157 = nbt.getString(keyxx);
@@ -4207,7 +4206,7 @@ public final class AircraftArmamentManager {
                      var159 = false;
                   }
 
-                  var139 = var140.selectionCopies(var154, var157, var10003, requestedCount, authoredCount, var159);
+                  var139 = var140.selectionCopies((String)var154, var157, var10003, requestedCount, authoredCount, var159);
                }
 
                int count = var139;
@@ -4241,9 +4240,8 @@ public final class AircraftArmamentManager {
                   String var113 = (String)element$iv$iv;
                   Map var32 = var142;
                   int $i$a$_associateWith_AircraftArmamentManager$validateSelections$selected$1 = 0;
-                  var10000 = AircraftArmamentRegistry.INSTANCE.getStores().get(new ResourceLocation(nbt.getString(var113)));
-                  Intrinsics.checkNotNull(var10000);
-                  JsonObject var34 = (JsonObject)var10000;
+                  JsonObject var34 = AircraftArmamentRegistry.INSTANCE.getStores().get(new ResourceLocation(nbt.getString(var113)));
+                  Intrinsics.checkNotNull(var34);
                   var32.put(element$iv$iv, var34);
                }
 
@@ -4763,7 +4761,7 @@ public final class AircraftArmamentManager {
                                  } else {
                                     Vec3 offset = AircraftPylonRacks.INSTANCE.launchOffset(pair, store, this.rackCount(vehicle, key), used, id);
                                     if (!AircraftSensorTelemetry.INSTANCE
-                                       .launch(vehicle, player, selectedGroup, store, () -> AircraftArmamentManager.fire$lambda$189(guidedMissile, vehicle, player, selectedGroup, mount, store, offset, launchForward, bomb, cruise))) {
+                                       .launch(vehicle, player, selectedGroupx, store, () -> AircraftArmamentManager.fire$lambda$189(guidedMissile, vehicle, player, selectedGroupx, mount, store, offset, launchForward, bomb, cruise))) {
                                        int $i$a$_require_AircraftArmamentManager$fire$16 = 0;
                                        String var74 = "Munition release failed or launch conditions changed.";
                                        throw new IllegalArgumentException(var74.toString());
@@ -5256,6 +5254,7 @@ public final class AircraftArmamentManager {
 
             AircraftDesignationData.Point entry = var29;
             long pointId = tag.getLong("BvpLaserPoint");
+            UUID var32 = null;
             label96:
             if (entry != null) {
                Iterable $this$firstOrNull$iv = entry.getExtras();
@@ -5265,7 +5264,7 @@ public final class AircraftArmamentManager {
 
                while (true) {
                   if (!it.hasNext()) {
-                     var10000 = null;
+                     _markFound = null;
                      break;
                   }
 
@@ -5278,7 +5277,6 @@ public final class AircraftArmamentManager {
                   }
                }
                AircraftDesignationData.Mark var31 = (AircraftDesignationData.Mark)_markFound;
-               UUID var32 = null;
                if (var31 != null) {
                   var32 = var31.getTarget();
                   if (var32 != null) {

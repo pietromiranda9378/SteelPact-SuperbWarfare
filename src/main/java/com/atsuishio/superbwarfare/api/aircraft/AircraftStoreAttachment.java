@@ -1086,7 +1086,8 @@ public final class AircraftStoreAttachment {
                throw new IllegalArgumentException(var35.toString());
             }
 
-            for (Pair var33 : CollectionsKt.zip(left, right)) {
+            for (Object _pairEl : CollectionsKt.zip(left, right)) {
+               Pair var33 = (Pair)_pairEl;
                AircraftStoreAttachment.Station l = (AircraftStoreAttachment.Station)var33.component1();
                AircraftStoreAttachment.Station r = (AircraftStoreAttachment.Station)var33.component2();
                if (l.getFace().mirrored() != r.getFace()
@@ -1427,7 +1428,8 @@ public final class AircraftStoreAttachment {
                Set var42 = map.entrySet();
                Intrinsics.checkNotNullExpressionValue(var42, "entrySet(...)");
 
-               for (Entry mountId : CollectionsKt.toList(var42)) {
+               for (Object _entryEl : CollectionsKt.toList(var42)) {
+                  Entry mountId = (Entry)_entryEl;
                   Intrinsics.checkNotNull(mountId);
                   String storeId = (String)mountId.getKey();
                   JsonElement entry = (JsonElement)mountId.getValue();
@@ -1442,14 +1444,11 @@ public final class AircraftStoreAttachment {
                            String var45 = var44.getAsString();
                            if (var45 != null) {
                               String ref = var45;
-                              var10000 = (AircraftArmamentRegistry)shared.get(ref);
-                              if (var10000 == null) {
-                                 int $i$a$_requireNotNull_AircraftStoreAttachment$resolveSharedAdapters$template$1 = 0;
+                              JsonObject template = (JsonObject)shared.get(ref);
+                              if (template == null) {
                                  String var38 = "Unknown AdapterRef: " + ref;
                                  throw new IllegalArgumentException(var38.toString());
                               }
-
-                              JsonObject template = (JsonObject)var10000;
                               JsonObject merged = template.deepCopy();
 
                               for (Entry var17 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)obj.entrySet()) {
@@ -2000,20 +1999,21 @@ public final class AircraftStoreAttachment {
          Iterable $this$firstOrNull$iv = var10000;
          int $i$f$firstOrNull = 0;
 
+         String badKey = null;
          label302: {
             for (Object element$iv : $this$firstOrNull$iv) {
                String it = (String)element$iv;
                int $i$a$_firstOrNull_AircraftStoreAttachment$parsePylonAdapter$effective$badKey$1 = 0;
                if (!PYLON_ADAPTER_KEYS.contains(it)) {
-                  var109 = (JsonObject)element$iv;
+                  badKey = it;
                   break label302;
                }
             }
 
-            var109 = null;
+            badKey = null;
          }
 
-         String badKey = (String)var109;
+         
          if (badKey != null) {
             $i$f$firstOrNull = 0;
             String var61 = context + ": Unknown key '" + badKey + "'";
@@ -2073,6 +2073,7 @@ public final class AircraftStoreAttachment {
       Intrinsics.checkNotNullExpressionValue(var110, "keySet(...)");
       Iterable $this$firstOrNull$iv = var110;
       int $i$f$firstOrNull = 0;
+      String badKeyx = null;
       Iterator var62 = $this$firstOrNull$iv.iterator();
 
       while (true) {
@@ -2084,15 +2085,14 @@ public final class AircraftStoreAttachment {
                continue;
             }
 
-            var109 = (JsonObject)element$ivx;
+            badKeyx = it;
             break;
          }
 
-         var109 = null;
+         badKeyx = null;
          break;
       }
 
-      String badKeyx = (String)var109;
       if (badKeyx != null) {
          $i$f$firstOrNull = 0;
          String var50 = context + ": Unknown key '" + badKeyx + "'";
@@ -2106,8 +2106,8 @@ public final class AircraftStoreAttachment {
          String var46 = context + ": cannot combine SideModels with RightModel/RightTexture";
          throw new IllegalArgumentException(var46.toString());
       } else {
-         com.google.gson.JsonElement texture = null;
-         com.google.gson.JsonElement model = null;
+         ResourceLocation texture = null;
+         ResourceLocation model = null;
          Vec3 var113 = null;
          Set var125 = null;
          label236: {
@@ -2379,7 +2379,6 @@ public final class AircraftStoreAttachment {
          throw new IllegalArgumentException(var22.toString());
       } else {
          JsonObject effective = null;
-         com.google.gson.JsonElement model = null;
          Vec3 var69 = null;
          Object var67 = null;
          label133: {
@@ -2393,14 +2392,11 @@ public final class AircraftStoreAttachment {
                   throw new IllegalArgumentException(var39.toString());
                }
 
-               var10000 = (Set)shared.get(refEl.getAsString());
-               if (var10000 == null) {
-                  int $i$a$_requireNotNull_AircraftStoreAttachment$parseAdapter$effective$1$template$1 = 0;
+               JsonObject template = (JsonObject)shared.get(refEl.getAsString());
+               if (template == null) {
                   String var47 = "Unknown AdapterRef: " + refEl.getAsString();
                   throw new IllegalArgumentException(var47.toString());
                }
-
-               JsonObject template = (JsonObject)var10000;
                JsonObject rot = template.deepCopy();
                JsonObject merged = rot;
                int $i$a$_also_AircraftStoreAttachment$parseAdapter$effective$1$2 = 0;
@@ -2423,6 +2419,7 @@ public final class AircraftStoreAttachment {
             var67 = raw;
          }
 
+         ResourceLocation model;
          ResourceLocation texture;
          label117: {
             effective = ((JsonObject)var67);

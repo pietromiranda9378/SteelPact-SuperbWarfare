@@ -697,21 +697,21 @@ public final class AircraftArmamentRegistry {
          if (json.toString().length() <= (store ? 16384 : 262144)) {
             JsonElement pairs = json.get("Schema");
             if (pairs != null ? pairs.getAsInt() == 1 : false) {
-               var10000 = 1;
+               var10000 = true;
                break label2658;
             }
          }
 
-         var10000 = 0;
+         var10000 = false;
       }
 
-      boolean var38 = (boolean)var10000;
+      boolean var38 = var10000;
       if (!var38) {
          String var78 = "Failed requirement.";
          throw new IllegalArgumentException(var78.toString());
       } else {
          Integer var545 = null;
-         net.minecraft.nbt.CompoundTag var39 = null;
+         IntRange var39 = null;
          label2651: {
             var39 = new IntRange(1, 64);
             JsonElement singles = json.get("Name");
@@ -727,7 +727,7 @@ public final class AircraftArmamentRegistry {
          }
 
          Integer var70 = var545;
-         var38 = var70 != null && var39.contains(var70);
+         var38 = var70 != null && var39.contains(var70.intValue());
          if (!var38) {
             String var77 = "Failed requirement.";
             throw new IllegalArgumentException(var77.toString());
@@ -1208,9 +1208,9 @@ public final class AircraftArmamentRegistry {
                      }
 
                      JsonElement var661 = json.get("MaxPerPylon");
-                     var10000 = var661 != null ? var661.getAsInt() : 1;
+                     int _maxPer = var661 != null ? var661.getAsInt() : 1;
                      JsonElement var720 = json.get("FixedRackCount");
-                     if (var10000 != (var720 != null ? var720.getAsInt() : 1)) {
+                     if (_maxPer != (var720 != null ? var720.getAsInt() : 1)) {
                         int $i$a$_require_AircraftArmamentRegistry$validate$8$1 = 0;
                         String var212 = "SelectionMassKg describes one complete fixed option, not a selectable quantity.";
                         throw new IllegalArgumentException(var212.toString());
@@ -2166,7 +2166,7 @@ public final class AircraftArmamentRegistry {
 
                         label2516: {
                            allowed = var572;
-                           if (allowed.size() <= 256) {
+                           if (((JsonArray)allowed).size() <= 256) {
                               Iterable $this$all$ivx = (Iterable)allowed;
                               int $i$f$all = 0;
                               if ($this$all$ivx instanceof Collection && ((Collection)$this$all$ivx).isEmpty()) {
@@ -2524,7 +2524,8 @@ public final class AircraftArmamentRegistry {
                                  destination$iv$ivxx.add(var540.getAsJsonObject());
                               }
 
-                              for (JsonObject condition : CollectionsKt.plus(var497, (List)destination$iv$ivxx)) {
+                              for (Object _condObj : CollectionsKt.plus(var497, (List)destination$iv$ivxx)) {
+                                 JsonObject condition = (JsonObject)_condObj;
                                  JsonArray var594 = condition.getAsJsonArray("Stores");
                                  Intrinsics.checkNotNullExpressionValue(var594, "getAsJsonArray(...)");
                                  Iterable $this$all$ivxxx = (Iterable)var594;
@@ -2712,7 +2713,7 @@ public final class AircraftArmamentRegistry {
       Intrinsics.checkNotNullParameter($oldStores, "$oldStores");
       aircraft = $oldAircraft;
       stores = $oldStores;
-      int var2 = revision++;
+      long var2 = revision++;
       return Unit.INSTANCE;
    }
 
@@ -2891,7 +2892,7 @@ public final class AircraftArmamentRegistry {
                      }
 
                      Iterable list$iv$iv = var76;
-                     CollectionsKt.addAll($this$associateByTo$iv$iv$iv, list$iv$iv);
+                     CollectionsKt.addAll((Collection)$this$associateByTo$iv$iv$iv, list$iv$iv);
                   }
 
                   Set used = CollectionsKt.toSet((List)$this$associateByTo$iv$iv$iv);
