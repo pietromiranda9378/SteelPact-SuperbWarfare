@@ -922,11 +922,11 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setGunDataMap(@NotNull Map<String, GunData> value) {
-      Intrinsics.checkNotNullParameter(@, "value");
-      if (Intrinsics.areEqual(super.entityData.get(GUN_DATA_MAP), @)) {
+      Intrinsics.checkNotNullParameter(value, "value");
+      if (Intrinsics.areEqual(super.entityData.get(GUN_DATA_MAP), value)) {
          NetworkTelemetry.INSTANCE.recordEntityDataSuppressed("vehicle_gun_data_map_logical_equal");
       } else {
-         Map copied = MapsKt.toMap(@);
+         Map copied = MapsKt.toMap(value);
          super.entityData.set(GUN_DATA_MAP, copied);
          this.vehicleWeaponRuntime.invalidateResolvedGunData();
       }
@@ -6726,8 +6726,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    protected final void setPositionTransform(@NotNull HashMap<String, Function<Float, Matrix4d>> var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
-      this.positionTransform = @;
+      Intrinsics.checkNotNullParameter(var1, "value");
+      this.positionTransform = var1;
    }
 
    @NotNull
@@ -6736,8 +6736,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    protected final void setVectorTransform(@NotNull HashMap<String, Function<Float, Vec3>> var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
-      this.vectorTransform = @;
+      Intrinsics.checkNotNullParameter(var1, "value");
+      this.vectorTransform = var1;
    }
 
    @NotNull
@@ -6746,8 +6746,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    protected final void setRotationTransform(@NotNull HashMap<String, Function<Float, Quaterniond>> var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
-      this.rotationTransform = @;
+      Intrinsics.checkNotNullParameter(var1, "value");
+      this.rotationTransform = var1;
    }
 
    protected final void registerTransforms() {

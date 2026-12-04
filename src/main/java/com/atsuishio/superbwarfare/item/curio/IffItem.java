@@ -107,7 +107,7 @@ public class IffItem extends Item implements ICurioItem {
 
                      for (ServerPlayer player : players) {
                         if (player.isAlive()) {
-                           CuriosApi.getCuriosInventory((LivingEntity)player).ifPresent(IffItem._a0 -> Companion.onIFFItemServerTick$lambda$6(tmp0, _a0));
+                           CuriosApi.getCuriosInventory((LivingEntity)player).ifPresent(_a0 -> IffItem.Companion.onIFFItemServerTick$lambda$6(tmp0, _a0));
                         }
                      }
                   }
@@ -228,7 +228,7 @@ public class IffItem extends Item implements ICurioItem {
       ) {
          Intrinsics.checkNotNullParameter($entities, "$entities");
          Intrinsics.checkNotNullParameter(c, "c");
-         c.findFirstCurio((Item)ModItems.IFF.get()).ifPresent(IffItem._a0 -> Companion.onIFFItemServerTick$lambda$5$lambda$4(tmp0, _a0));
+         c.findFirstCurio((Item)ModItems.IFF.get()).ifPresent(_a0 -> IffItem.Companion.onIFFItemServerTick$lambda$5$lambda$4(tmp0, _a0));
          return Unit.INSTANCE;
       }
 

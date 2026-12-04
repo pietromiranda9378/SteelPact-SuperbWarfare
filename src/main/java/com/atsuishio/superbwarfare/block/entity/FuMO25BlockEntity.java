@@ -391,7 +391,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
          Intrinsics.checkNotNullParameter(pos, "pos");
          Intrinsics.checkNotNullParameter(state, "state");
          Intrinsics.checkNotNullParameter(blockEntity, "blockEntity");
-         Integer energy = blockEntity.energyHandler.map(FuMO25BlockEntity._a0 -> Companion.serverTick$lambda$1(tmp0, _a0)).orElse(0);
+         Integer energy = blockEntity.energyHandler.map(_a0 -> FuMO25BlockEntity.Companion.serverTick$lambda$1(tmp0, _a0)).orElse(0);
          blockEntity.setTickO(blockEntity.getTick());
          if ((Boolean)state.getValue((Property)FuMO25Block.POWERED)) {
             int funcType = blockEntity.getTick();
@@ -419,7 +419,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
                BlockEntity.setChanged(level, pos, state);
             }
          } else {
-            blockEntity.energyHandler.ifPresent(FuMO25BlockEntity._a0 -> Companion.serverTick$lambda$3(tmp0, _a0));
+            blockEntity.energyHandler.ifPresent(_a0 -> FuMO25BlockEntity.Companion.serverTick$lambda$3(tmp0, _a0));
             if (blockEntity.getTick() == 360) {
                level.playSound(null, pos, (SoundEvent)ModSounds.RADAR_SEARCH_IDLE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
             }
@@ -475,7 +475,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
                int recipients = 0;
                List var20 = level.players();
                Intrinsics.checkNotNullExpressionValue(var20, "players(...)");
-               Sequence $this$forEach$iv = SequencesKt.filter(CollectionsKt.asSequence(var20), FuMO25BlockEntity._a0 -> Companion.scanEntities$lambda$5(player, _a0));
+               Sequence $this$forEach$iv = SequencesKt.filter(CollectionsKt.asSequence(var20), _a0 -> FuMO25BlockEntity.Companion.scanEntities$lambda$5(player, _a0));
                int $i$f$forEach = 0;
 
                for (Object element$iv : $this$forEach$iv) {

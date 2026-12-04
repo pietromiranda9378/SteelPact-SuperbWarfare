@@ -504,7 +504,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setAircraftSurfaceTransforms(@NotNull Map<String, AircraftSurfaceTransform> var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.aircraftSurfaceTransforms = var1;
    }
 
@@ -519,7 +519,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setAttachments(@NotNull Map<String, VehicleAttachmentInfo> var1) {
-      Intrinsics.checkNotNullParameter(@, "value");
+      Intrinsics.checkNotNullParameter(var1, "value");
       this.attachments = var1;
    }
 

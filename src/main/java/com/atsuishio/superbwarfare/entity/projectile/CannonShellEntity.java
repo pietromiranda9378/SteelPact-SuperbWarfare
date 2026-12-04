@@ -616,7 +616,7 @@ public class CannonShellEntity extends FastThrowableProjectile implements BasicG
          double resistance = 1.0;
 
          for (TraceTool.RayTraceResultEntity hit : TraceTool.getEntitiesAlongVector(
-            round.level(), start, velocity, CannonShellEntity._a0 -> Companion.apPassResistance$lambda$0(round, _a0)
+            round.level(), start, velocity, _a0 -> CannonShellEntity.Companion.apPassResistance$lambda$0(round, _a0)
          )) {
             if (hit.entity != null) {
                resistance *= 0.95;

@@ -556,7 +556,7 @@ public final class DataLoader {
       }
 
       public final void setDataMap(@NotNull HashMap<String, Object> var1) {
-         Intrinsics.checkNotNullParameter(@, "value");
+         Intrinsics.checkNotNullParameter(var1, "value");
          this.dataMap = var1;
       }
 

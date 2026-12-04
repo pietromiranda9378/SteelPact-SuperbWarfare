@@ -288,7 +288,7 @@ public class FuMO25Menu extends EnergyMenu {
             ServerPlayer var6 = var5 instanceof ServerPlayer ? (ServerPlayer)var5 : null;
             if ((var5 instanceof ServerPlayer ? (ServerPlayer)var5 : null) != null) {
                ServerPlayer player = var6;
-               menu.getSelfPos().ifPresent(FuMO25Menu._a0 -> Companion.onFuMO25MenuOpened$lambda$1(tmp0, _a0));
+               menu.getSelfPos().ifPresent(_a0 -> FuMO25Menu.Companion.onFuMO25MenuOpened$lambda$1(tmp0, _a0));
             }
          }
       }

@@ -1699,7 +1699,7 @@ public final class AfterburnerPlumes {
                modelView.pushPose();
                modelView.mulPoseMatrix(event.getPoseStack().last().pose());
                RenderSystem.applyModelViewMatrix();
-               RenderSystem.setShader(AfterburnerPlumes.() -> HeatHaze.render$lambda$3(program));
+               RenderSystem.setShader(() -> AfterburnerPlumes.HeatHaze.render$lambda$3(program));
                RenderSystem.setShaderTexture(0, target.getColorTextureId());
                RenderSystem.enableBlend();
                RenderSystem.defaultBlendFunc();

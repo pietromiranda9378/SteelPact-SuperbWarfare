@@ -392,7 +392,7 @@ public final class VehicleSettingsScreen extends Screen {
             event.addListener(
                (GuiEventListener)Button.builder(
                      (Component)Component.literal("Vehicle Settings..."),
-                     VehicleSettingsScreen._a0 -> VehicleSettingsMenuSubscriber.onVehicleSettingsMenuInit$lambda$1(screen, _a0)
+                     _a0 -> VehicleSettingsScreen.VehicleSettingsMenuSubscriber.onVehicleSettingsMenuInit$lambda$1(screen, _a0)
                   )
                   .bounds(box.getX(), box.getY(), box.getWidth(), box.getHeight())
                   .build()

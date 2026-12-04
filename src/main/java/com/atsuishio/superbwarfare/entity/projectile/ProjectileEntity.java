@@ -3222,7 +3222,7 @@ public class ProjectileEntity
          Intrinsics.checkNotNullParameter(world, "world");
          Intrinsics.checkNotNullParameter(context, "context");
          Intrinsics.checkNotNullParameter(ignorePredicate, "ignorePredicate");
-         return this.performRayTrace(context, ProjectileEntity.(_a0, _a1) -> Companion.rayTraceBlocks$lambda$1(world, ignorePredicate, _a0, _a1), ProjectileEntity.Companion::rayTraceBlocks$lambda$2);
+         return this.performRayTrace(context, (_a0, _a1) -> ProjectileEntity.Companion.rayTraceBlocks$lambda$1(world, ignorePredicate, _a0, _a1), ProjectileEntity.Companion::rayTraceBlocks$lambda$2);
       }
 
       private final BlockHitResult rayTraceCell(Level world, ClipContext context, BlockPos blockPos, Predicate<BlockState> ignorePredicate) {

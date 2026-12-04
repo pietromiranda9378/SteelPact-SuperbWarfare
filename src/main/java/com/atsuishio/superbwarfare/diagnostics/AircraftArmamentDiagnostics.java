@@ -373,7 +373,7 @@ public final class AircraftArmamentDiagnostics {
                   this.previousGun = CustomData.GUN_DATA.put("bvp_diagnostics:laser", nativeGunx);
                   this.gunInstalled = true;
                   GunData launchData = GunData.Companion
-                     .from(new ItemStack((ItemLike)ModItems.VEHICLE_GUN.get()), AircraftArmamentDiagnostics.() -> Run.prepare$lambda$2(nativeGun));
+                     .from(new ItemStack((ItemLike)ModItems.VEHICLE_GUN.get()), () -> AircraftArmamentDiagnostics.Run.prepare$lambda$2(nativeGun));
                   Object var21 = stores.get(new ResourceLocation("bvp_diagnostics:laser"));
                   Intrinsics.checkNotNull(var21);
                   JsonObject definition = (JsonObject)var21;
