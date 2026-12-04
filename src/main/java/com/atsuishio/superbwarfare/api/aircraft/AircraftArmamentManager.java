@@ -613,7 +613,7 @@ public final class AircraftArmamentManager {
                      while (
                         used < cap - 1
                            && AircraftWreckBreakup.detachedAt(
-                              vehicle, AircraftPylonRacks.INSTANCE.launchPosition(mountObj, store, $i$f$firstOrNull, used, storeId)
+                              vehicle, AircraftPylonRacks.INSTANCE.launchPosition(mountObj, ((JsonObject)store), $i$f$firstOrNull, used, storeId)
                            )
                      ) {
                         used++;
@@ -621,7 +621,7 @@ public final class AircraftArmamentManager {
 
                      Vec3 local = INSTANCE.resolveLocalLaunchPoint$superbwarfare(
                         mountObj,
-                        store,
+                        ((JsonObject)store),
                         storeId,
                         $i$f$firstOrNull,
                         used,
@@ -2641,7 +2641,7 @@ public final class AircraftArmamentManager {
 
                                        Set expectedProjectiles;
                                        label197: {
-                                          expectedProjectiles = var87;
+                                          expectedProjectiles = ((Set)var87);
                                           GunData var59 = vehicle.getGunData(weaponName);
                                           if (var59 != null) {
                                              ProjectileInfo var61 = var59.get(GunProp.PROJECTILE);
@@ -3943,7 +3943,7 @@ public final class AircraftArmamentManager {
                               var91 = "Invalid armament request.";
                            }
 
-                           reply$default(var70, player, lease, false, var91, true, 4, null);
+                           reply$default(((AircraftArmamentManager)var70), player, lease, false, var91, true, 4, null);
                         } catch (Exception var23) {
                            long nowxx = System.nanoTime();
                            if (lastRequestFailureLog == 0L || nowxx - lastRequestFailureLog >= 10000000000L) {
@@ -4108,7 +4108,7 @@ public final class AircraftArmamentManager {
             AircraftArmamentRegistry var131 = AircraftArmamentRegistry.INSTANCE;
             Set var10002 = nbt.getAllKeys();
             Intrinsics.checkNotNullExpressionValue(var10002, "getAllKeys(...)");
-            var131.validateMountConflicts(definition, var10002);
+            var131.validateMountConflicts(((JsonObject)definition), var10002);
             counts = new CompoundTag();
             if (rawCounts != null) {
                Set var132 = rawCounts.entrySet();
@@ -4221,7 +4221,7 @@ public final class AircraftArmamentManager {
                }
 
                int count = var139;
-               if (1 <= count ? count > AircraftPylonRacks.INSTANCE.maxCopies(definition, (JsonObject)MapsKt.getValue(available, keyxx), store) : true) {
+               if (1 <= count ? count > AircraftPylonRacks.INSTANCE.maxCopies(((JsonObject)definition), (JsonObject)MapsKt.getValue(available, keyxx), store) : true) {
                   int $i$a$_require_AircraftArmamentManager$validateSelections$8 = 0;
                   String var99 = "Rack limit exceeded on " + keyxx + ".";
                   throw new IllegalArgumentException(var99.toString());
@@ -4328,8 +4328,8 @@ public final class AircraftArmamentManager {
                   }
 
                   Map countsMap = result$ivx;
-                  List massErrors = AircraftArmamentRegistry.INSTANCE.validateLoadoutMass(definition, selected, countsMap);
-                  AircraftLoadoutRules var150 = AircraftArmamentRegistry.INSTANCE.loadoutRules(definition);
+                  List massErrors = AircraftArmamentRegistry.INSTANCE.validateLoadoutMass(((JsonObject)definition), selected, countsMap);
+                  AircraftLoadoutRules var150 = AircraftArmamentRegistry.INSTANCE.loadoutRules(((JsonObject)definition));
                   Set var155 = nbt.getAllKeys();
                   Intrinsics.checkNotNullExpressionValue(var155, "getAllKeys(...)");
                   Iterable var91 = var155;
@@ -4946,7 +4946,7 @@ public final class AircraftArmamentManager {
                   var77 = new Vec3(d.x, d.y, d.z);
                }
 
-               direction = var77;
+               direction = ((Vec3)var77);
             }
 
             Vec3 serverOrigin;
@@ -5001,7 +5001,7 @@ public final class AircraftArmamentManager {
 
             Vec3 origin;
             label251: {
-               origin = var81;
+               origin = ((Vec3)var81);
                double var54 = origin.x;
                if (!Double.isInfinite(var54) && !Double.isNaN(var54)) {
                   var54 = origin.y;
@@ -5589,7 +5589,7 @@ public final class AircraftArmamentManager {
             ? AircraftMissileLauncher.INSTANCE.update(vehicle, player, weaponxx, storexx, this.helmetLine(vehicle, player, weaponxx, storexx))
             : this.sharedLockStatus(AircraftMissileLauncher.INSTANCE.state(vehicle, weaponxx));
          if (displayChannel != null && Intrinsics.areEqual(weaponxx, displayChannel.getWeaponId())) {
-            Object tuning = null;
+            AircraftMissileLauncher.Guidance tuning = null;
             com.google.gson.JsonJsonObject var100 = null;
             String var127 = null;
             CompoundTag state = AircraftMissileLauncher.INSTANCE.state(vehicle, weaponxx);
@@ -5713,7 +5713,7 @@ public final class AircraftArmamentManager {
          long var67 = (long)(nextSeekRevision++);
          lease.setSeekRevision(var67);
          var54.addProperty("Revision", lease.getSeekRevision());
-         lease.setSeek(var54);
+         lease.setSeek(((JsonObject)var54));
          if (send) {
             JsonObject var68 = this.base(vehicle);
             $i$f$mapTox = 0;

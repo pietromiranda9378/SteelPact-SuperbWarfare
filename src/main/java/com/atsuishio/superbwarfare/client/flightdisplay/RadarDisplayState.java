@@ -576,7 +576,7 @@ public final class RadarDisplayState {
          } else {
             double var154 = 0.0;
             Object var150 = null;
-            Object var148 = null;
+            Entity var148 = null;
             UUID var145 = null;
             double ox;
             double oy;
@@ -630,7 +630,7 @@ public final class RadarDisplayState {
             Entity selfCrew;
             double azLimit;
             label367: {
-               selfCrew = var148;
+               selfCrew = ((Entity)var148);
                azLimit = full360 ? 180.0 : 60.0;
                ClientLevel var149 = level instanceof ClientLevel ? (ClientLevel)level : null;
                if ((level instanceof ClientLevel ? (ClientLevel)level : null) != null) {

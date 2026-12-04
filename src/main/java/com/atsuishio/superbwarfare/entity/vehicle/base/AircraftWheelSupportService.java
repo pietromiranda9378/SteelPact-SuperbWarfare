@@ -125,7 +125,7 @@ public final class AircraftWheelSupportService {
                   } else {
                      Object _acc$iv = iterator$iv.next();
                      if (!iterator$iv.hasNext()) {
-                        var10000 = _acc$iv;
+                        var10000 = ((AircraftTerrainContact)_acc$iv);
                      } else {
                         AircraftWheelGeometry.Wheel it = (AircraftWheelGeometry.Wheel)_acc$iv;
                         int $i$a$_minByOrNull_AircraftWheelSupportService$pivotOnMainGear$anchor$2 = 0;
@@ -142,7 +142,7 @@ public final class AircraftWheelSupportService {
                            }
                         } while (iterator$iv.hasNext());
 
-                        var10000 = _acc$iv;
+                        var10000 = ((AircraftTerrainContact)_acc$iv);
                      }
                   }
 

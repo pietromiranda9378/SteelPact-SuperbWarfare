@@ -188,7 +188,7 @@ public final class EliteDiagnostics {
       int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
-         Object var16 = null;
+         Player var16 = null;
          EliteDiagnosticsStateMessage var10001;
          UUID var10003;
          label37: {

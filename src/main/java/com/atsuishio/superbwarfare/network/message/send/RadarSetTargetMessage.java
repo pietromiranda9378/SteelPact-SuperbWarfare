@@ -149,7 +149,7 @@ public final class RadarSetTargetMessage extends ServerPacketPayload {
       Intrinsics.checkNotNull(
          var12, "null cannot be cast to non-null type kotlin.sequences.Sequence<R of kotlin.sequences.SequencesKt___SequencesKt.filterIsInstance>"
       );
-      $this$forEach$iv = SequencesKt.filter(var12, _a0 -> RadarSetTargetMessage.handler$lambda$2$lambda$0($player, _a0));
+      $this$forEach$iv = SequencesKt.filter(var12, ((AutoAimableEntity)_a0) -> RadarSetTargetMessage.handler$lambda$2$lambda$0($player, _a0));
       $i$f$filterIsInstance = 0;
 
       for (Object element$iv : $this$forEach$iv) {

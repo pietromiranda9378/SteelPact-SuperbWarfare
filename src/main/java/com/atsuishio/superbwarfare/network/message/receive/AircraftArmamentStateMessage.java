@@ -64,7 +64,7 @@ public final class AircraftArmamentStateMessage extends ClientPacketPayload {
          if (var10000 != null) {
             p0 = var10000;
             int $i$a$_let_AircraftArmamentStateMessage$handler$2 = 0;
-            AircraftArmamentNetwork.receive(p0);
+            AircraftArmamentNetwork.receive(((JsonObject)p0));
          }
       }
    }

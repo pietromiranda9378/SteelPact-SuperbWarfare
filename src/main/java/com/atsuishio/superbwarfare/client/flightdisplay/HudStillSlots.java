@@ -140,7 +140,7 @@ public final class HudStillSlots<K, V> {
             var10000 = var10000;
             int var40;
             if (var10000 != null) {
-               var40 = var10000;
+               var40 = ((Number)var10000).intValue();
             } else {
                Iterable $this$filter$iv = this.slots.entrySet();
                int $i$f$filter = 0;

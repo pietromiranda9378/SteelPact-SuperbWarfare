@@ -277,7 +277,7 @@ public final class AircraftDesignationMark {
 
                   Integer entity;
                   label76: {
-                     entity = var35;
+                     entity = ((Integer)var35);
                      var10000 = mark.get("O");
                      if (var10000 != null) {
                         JsonElement var26 = var10000;

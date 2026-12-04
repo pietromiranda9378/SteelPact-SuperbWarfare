@@ -76,7 +76,7 @@ public enum GuidedPropulsionPhase {
             var10000 = GuidedPropulsionPhase.FUEL_OUT;
          }
 
-         return var10000;
+         return ((GuidedPropulsionPhase)var10000);
       }
 
       // $VF: synthetic method

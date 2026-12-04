@@ -281,7 +281,7 @@ public final class ProjectileImpactPointMessage extends ClientPacketPayload {
       this.y = y;
       this.z = z;
       this.step = step;
-      this.finalFlag = var9;
+      this.finalFlag = ((Boolean)var9).booleanValue();
    }
 
    /** @deprecated */

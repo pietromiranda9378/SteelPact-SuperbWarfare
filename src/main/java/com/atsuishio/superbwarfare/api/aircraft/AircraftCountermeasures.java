@@ -1248,7 +1248,7 @@ public final class AircraftCountermeasures {
                var10000 = AircraftCountermeasures.Program.SINGLE;
             }
 
-            return var10000;
+            return ((Program)var10000);
          }
 
          // $VF: synthetic method

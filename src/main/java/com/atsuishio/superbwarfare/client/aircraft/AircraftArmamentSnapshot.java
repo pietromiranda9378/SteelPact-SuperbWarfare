@@ -2753,7 +2753,7 @@ public final class AircraftArmamentSnapshot {
                                                 }
 
                                                 label614: {
-                                                   destination$iv$ivxxxxxxxx = var685;
+                                                   destination$iv$ivxxxxxxxx = ((Map)var685);
                                                    JsonElement var383 = json.get("PresetCosts");
                                                    if (var383 != null) {
                                                       int $i$a$_takeUnless_AircraftArmamentSnapshot$Companion$decodeResult$presetCosts$1 = 0;
@@ -3146,7 +3146,7 @@ public final class AircraftArmamentSnapshot {
                      }
 
                      label163: {
-                        target = var41;
+                        target = ((String)var41);
                         var10000 = json.get("TargetPosition");
                         if (var10000 != null) {
                            JsonElement it = var10000;

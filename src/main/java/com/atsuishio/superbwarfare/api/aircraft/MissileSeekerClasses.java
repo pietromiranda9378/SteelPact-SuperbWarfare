@@ -1306,7 +1306,7 @@ public final class MissileSeekerClasses {
                   }
                }
 
-               return var35;
+               return ((SeekerClass)var35);
             }
          }
       }

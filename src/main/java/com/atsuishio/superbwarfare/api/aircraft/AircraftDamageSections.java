@@ -165,7 +165,7 @@ public final class AircraftDamageSections {
 
             var23 = var23;
             if (var23 != null) {
-               int nearest = var23;
+               int nearest = ((Number)var23).intValue();
                return FUSELAGE_OF_WRECK[RangesKt.coerceAtMost(nearest, 3)];
             }
 
@@ -788,7 +788,7 @@ public final class AircraftDamageSections {
 
          var10000 = var10000;
          if (var10000 != null) {
-            int broken = var10000;
+            int broken = ((Number)var10000).intValue();
             AircraftDamageLayout var18 = layout(vehicle);
             if (var18 != null) {
                AircraftDamageLayout layout = var18;
@@ -1768,7 +1768,7 @@ public final class AircraftDamageSections {
 
       var10000 = var10000;
       if (var10000 != null) {
-         int first = var10000;
+         int first = ((Number)var10000).intValue();
          return surface.getSections().size() - first;
       } else {
          return 0;

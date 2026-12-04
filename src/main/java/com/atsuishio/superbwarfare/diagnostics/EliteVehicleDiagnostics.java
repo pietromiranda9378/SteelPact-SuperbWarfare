@@ -258,7 +258,7 @@ public final class EliteVehicleDiagnostics {
       Level var10000 = projectile.level();
       Intrinsics.checkNotNullExpressionValue(var10000, "level(...)");
       if (EliteDiagnostics.isEnabled(var10000) && projectile.tickCount % 2 == 0) {
-         Object var4 = null;
+         Entity var4 = null;
          ResolvedProjectileProfile resolved;
          WireGuideMissileEntity guided;
          Object[] var3;
@@ -312,7 +312,7 @@ public final class EliteVehicleDiagnostics {
          var3[17] = guided != null ? guided.guidedPropulsionPhase() : null;
          var3[18] = "relative_speed";
          var3[19] = guided != null ? guided.guidedPropulsionSpeed() : null;
-         EliteDiagnostics.record(var4, "projectile", "flight", var3);
+         EliteDiagnostics.record(((Entity)var4), "projectile", "flight", var3);
       }
    }
 }

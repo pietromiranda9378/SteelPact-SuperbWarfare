@@ -249,7 +249,7 @@ public final class VehicleCollisionResponseService {
       double fraction,
       boolean lethal,
       boolean shear,
-      boolean var7,
+      boolean protectedVal,
       Set<? extends VehicleImpactModel.Zone> zones,
       Vec3 incoming
    ) {

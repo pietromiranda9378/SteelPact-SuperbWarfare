@@ -255,7 +255,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
 
          Matrix4f preVehicleAxisPose;
          label140: {
-            preVehicleAxisPose = var33;
+            preVehicleAxisPose = ((Matrix4f)var33);
             if (frame != null) {
                var34 = frame.getPreVehicleAxisNormal();
                if (var34 != null) {
@@ -268,7 +268,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
 
          Matrix3f preVehicleAxisNormal;
          label135: {
-            preVehicleAxisNormal = var34;
+            preVehicleAxisNormal = ((Matrix3f)var34);
             if (frame != null) {
                var35 = frame.getChassisPresentation();
                if (var35 != null) {

@@ -1288,7 +1288,7 @@ public class ProjectileEntity
                      var10002,
                      var10003,
                      var7,
-                     this.isPenetrating ? null : _a0 -> ProjectileEntity.predictContactAhead$lambda$39(level, _a0),
+                     this.isPenetrating ? null : ((ClipContext)_a0) -> ProjectileEntity.predictContactAhead$lambda$39(level, _a0),
                      ClientImpactClip.BodyTest.BULLET,
                      null,
                      128,
@@ -1753,7 +1753,7 @@ public class ProjectileEntity
                EliteDiagnostics.record(var44, "hitreg", "bullet_sweep", startPos);
             }
 
-            ProjectileSweepTraversal.visit(entityResults, _a0 -> ProjectileEntity.stepOnce$lambda$50(this, _a0), () -> ProjectileEntity.stepOnce$lambda$51(this, blockResult));
+            ProjectileSweepTraversal.visit(entityResults, ((EntityResult)_a0) -> ProjectileEntity.stepOnce$lambda$50(this, _a0), () -> ProjectileEntity.stepOnce$lambda$51(this, blockResult));
             Vec3 var10001 = fluidResult.getLocation();
             Intrinsics.checkNotNullExpressionValue(var10001, "getLocation(...)");
             this.onHitWater(var10001, fluidResult);

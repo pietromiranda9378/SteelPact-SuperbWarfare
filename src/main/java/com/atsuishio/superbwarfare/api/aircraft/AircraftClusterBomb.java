@@ -353,7 +353,7 @@ public final class AircraftClusterBomb {
                   );
                   Intrinsics.checkNotNull(candidates);
                   Iterable var30 = candidates;
-                  Function1[] targetStep = new Function1[]{_a0 -> AircraftClusterBomb.sensorTick$lambda$11(engagements, _a0), _a0 -> AircraftClusterBomb.sensorTick$lambda$12(dispenser, _a0)};
+                  Function1[] targetStep = new Function1[]{((VehicleEntity)_a0) -> AircraftClusterBomb.sensorTick$lambda$11(engagements, _a0), _a0 -> AircraftClusterBomb.sensorTick$lambda$12(dispenser, _a0)};
                   Iterable var21 = CollectionsKt.sortedWith(var30, ComparisonsKt.compareBy(targetStep));
                   int $i$f$firstOrNull = 0;
                   Iterator aircraft = var21.iterator();

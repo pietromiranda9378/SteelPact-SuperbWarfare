@@ -148,7 +148,7 @@ public final class AircraftBombHud {
                      }
 
                      if (var16 != null) {
-                        var17 = var16;
+                        var17 = ((Number)var16).intValue();
                         break label46;
                      }
                   }

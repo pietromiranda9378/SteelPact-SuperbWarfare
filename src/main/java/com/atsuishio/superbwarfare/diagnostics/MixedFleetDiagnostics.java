@@ -487,7 +487,7 @@ public final class MixedFleetDiagnostics {
                            if (mass > 0.0
                               && AircraftPylonRacks.INSTANCE.maxCopies(definition, mount, store) >= 1
                               && AircraftArmamentRegistry.INSTANCE.loadoutRules(definition).evaluate(nextChoices, MapsKt.emptyMap()).isEmpty()) {
-                              var10000 = element$iv;
+                              var10000 = ((JsonElement)element$iv);
                               break;
                            }
                         }

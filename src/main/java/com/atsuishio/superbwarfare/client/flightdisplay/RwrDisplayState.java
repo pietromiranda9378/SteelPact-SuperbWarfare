@@ -751,7 +751,7 @@ public final class RwrDisplayState {
                   } else {
                      Object _acc$iv = iterator$iv.next();
                      if (!iterator$iv.hasNext()) {
-                        var10000 = _acc$iv;
+                        var10000 = ((ClientLevel)_acc$iv);
                      } else {
                         RwrDisplayState.Companion.Candidate it = (RwrDisplayState.Companion.Candidate)_acc$iv;
                         int $i$a$_maxByOrNull_RwrDisplayState$Companion$sample$tracker$2 = 0;
@@ -768,7 +768,7 @@ public final class RwrDisplayState {
                            }
                         } while (iterator$iv.hasNext());
 
-                        var10000 = _acc$iv;
+                        var10000 = ((ClientLevel)_acc$iv);
                      }
                   }
 

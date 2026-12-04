@@ -1647,7 +1647,7 @@ public final class WarDiagnostics {
                      } else {
                         Object _acc = iterator$iv.next();
                         if (!iterator$iv.hasNext()) {
-                           var10000 = _acc;
+                           var10000 = ((VehicleEntity)_acc);
                         } else {
                            WarDiagnostics.Unit it = (WarDiagnostics.Unit)_acc;
                            int $i$a$_minByOrNull_WarDiagnostics$Run$fireAir$ffaTarget$2 = 0;
@@ -1668,7 +1668,7 @@ public final class WarDiagnostics {
                               }
                            } while (iterator$iv.hasNext());
 
-                           var10000 = _acc;
+                           var10000 = ((VehicleEntity)_acc);
                         }
                      }
 

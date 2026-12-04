@@ -216,7 +216,7 @@ public final class VehicleSettingsStore {
 
             Integer version;
             label80: {
-               version = var29;
+               version = ((Integer)var29);
                if (Intrinsics.areEqual(format, "bvp-vehicle-settings")) {
                   byte store = 2;
                   if (version != null && version == store) {

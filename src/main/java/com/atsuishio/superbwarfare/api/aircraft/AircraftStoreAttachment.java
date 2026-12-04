@@ -384,7 +384,7 @@ public final class AircraftStoreAttachment {
                   Vec3 lugOffset;
                   Vec3 lugRot;
                   label289: {
-                     lugOffset = var167;
+                     lugOffset = ((Vec3)var167);
                      pylonRot = activePylon != null ? activePylon.effectiveRotationDeg(mirrorPylon) : null;
                      lugRot = activePylon != null ? activePylon.effectiveLugRotationDeg(mirrorPylon) : null;
                      if (activePylon != null) {
@@ -2207,7 +2207,7 @@ public final class AircraftStoreAttachment {
 
             ResourceLocation rModel;
             label206: {
-               rModel = var119;
+               rModel = ((ResourceLocation)var119);
                JsonElement var120 = effective.get("RightTexture");
                if (var120 != null) {
                   JsonElement it = var120;
@@ -2425,7 +2425,7 @@ public final class AircraftStoreAttachment {
 
          ResourceLocation texture;
          label117: {
-            effective = var67;
+            effective = ((JsonObject)var67);
             model = this.parseResourceLocation(effective.get("Model"), "RackAdapter Model");
             texture = this.parseResourceLocation(effective.get("Texture"), "RackAdapter Texture");
             JsonElement var68 = effective.get("MountAnchor");
@@ -3536,7 +3536,7 @@ public final class AircraftStoreAttachment {
             if (var10000 == null) {
                throw new IllegalArgumentException("Face must be bottom, left or right");
             } else {
-               return var10000;
+               return ((Face)var10000);
             }
          }
 

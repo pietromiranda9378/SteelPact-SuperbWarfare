@@ -215,7 +215,7 @@ public final class VehicleWeaponScheduleProviders {
       }
 
       var24 = new VehicleWeaponCadenceInput(var10002, var29);
-      VehicleWeaponScheduleProfile cadence = VehicleWeaponCadencePolicies.apply(var24, profile);
+      VehicleWeaponScheduleProfile cadence = VehicleWeaponCadencePolicies.apply(((VehicleWeaponCadenceInput)var24), profile);
       int adjusted = cadence.getMaxCatchUpEvents();
       Integer var25 = VehicleFixedGunBanks.INSTANCE.eventCapacity$superbwarfare(cadence.getEventRpm());
       int var10 = var25 != null ? var25 : 2;

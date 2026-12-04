@@ -115,7 +115,7 @@ public final class AircraftLoadoutLayout {
          } else {
             Object _acc = iterator$iv.next();
             if (!iterator$iv.hasNext()) {
-               var10000 = _acc;
+               var10000 = ((Collection)_acc);
             } else {
                Pair var47 = (Pair)_acc;
                int $i$a$_minByOrNull_AircraftLoadoutLayout$place$position$2 = 0;
@@ -136,7 +136,7 @@ public final class AircraftLoadoutLayout {
                   }
                } while (iterator$iv.hasNext());
 
-               var10000 = _acc;
+               var10000 = ((Collection)_acc);
             }
          }
 

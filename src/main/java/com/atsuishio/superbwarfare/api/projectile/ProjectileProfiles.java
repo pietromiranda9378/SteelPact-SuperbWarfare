@@ -839,7 +839,7 @@ public final class ProjectileProfiles {
                }
 
                var7 = new ProjectileTerrainInput(var10002, var9, owner.getRootVehicle() instanceof VehicleEntity);
-               return ProjectileProfilePolicies.terrain(var7) == ProjectileTerrainDecision.KEEP;
+               return ProjectileProfilePolicies.terrain(((ProjectileTerrainInput)var7)) == ProjectileTerrainDecision.KEEP;
             }
          }
       }

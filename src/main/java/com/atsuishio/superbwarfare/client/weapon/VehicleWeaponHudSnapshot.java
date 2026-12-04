@@ -351,7 +351,7 @@ public final class VehicleWeaponHudSnapshot {
                      ProjectileCombatData combat;
                      String var152;
                      label255: {
-                        combat = var140;
+                        combat = ((ProjectileCombatData)var140);
                         if (combat != null) {
                            ResourceLocation var10003 = combat.getWeaponId();
                            if (var10003 != null) {
@@ -381,7 +381,7 @@ public final class VehicleWeaponHudSnapshot {
 
                      PassengerWeaponStationWeaponKind stationKind;
                      label244: {
-                        stationKind = var143;
+                        stationKind = ((PassengerWeaponStationWeaponKind)var143);
                         if (bank != null) {
                            int $i$a$_let_VehicleWeaponHudSnapshot$Companion$capture$rows$1$ammo$1 = 0;
                            Iterable var112 = bank;
@@ -425,7 +425,7 @@ public final class VehicleWeaponHudSnapshot {
                      MutableComponent var150;
                      String var10001;
                      label233: {
-                        ammo = var146;
+                        ammo = ((VehicleWeaponHudAmmo)var146);
                         var147 = index;
                         var10001 = name;
                         String var10002 = base.getName();

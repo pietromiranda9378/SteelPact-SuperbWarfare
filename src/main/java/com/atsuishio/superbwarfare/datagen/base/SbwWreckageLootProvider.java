@@ -75,7 +75,7 @@ public abstract class SbwWreckageLootProvider implements DataProvider {
       this.generate();
       List list = new ArrayList();
       PathProvider pathProvider = this.output.createPathProvider(Target.DATA_PACK, "sbw/loot");
-      Function1 consumer = _a0 -> SbwWreckageLootProvider.run$lambda$0(this, pathProvider, list, pOutput, _a0);
+      Function1 consumer = ((WreckageLootData)_a0) -> SbwWreckageLootProvider.run$lambda$0(this, pathProvider, list, pOutput, _a0);
 
       for (WreckageLootData loot : this.lootData) {
          consumer.invoke(loot);

@@ -84,7 +84,7 @@ public enum ReticleUnit {
                   + ")"
             );
          } else {
-            return var10000;
+            return ((ReticleUnit)var10000);
          }
       }
 

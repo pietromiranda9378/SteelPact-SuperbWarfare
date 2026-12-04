@@ -2446,15 +2446,7 @@ public final class FlightDisplays {
 
       // $VF: synthetic method
       Page(boolean var3, DisplayPalette var4, boolean var5, AirlinerDisplayPainter.Page var6, int var7, DefaultConstructorMarker var8) {
-         if ((var7 & 4) != 0) {
-            var5 = false;
-         }
-
-         if ((var7 & 8) != 0) {
-            var6 = null;
-         }
-
-         this(var3, var4, var5, var6);
+         this(var3, var4, ((var7 & 4) != 0 ? (false) : var5), ((var7 & 8) != 0 ? (null) : var6));
       }
 
       public final boolean getRadar() {

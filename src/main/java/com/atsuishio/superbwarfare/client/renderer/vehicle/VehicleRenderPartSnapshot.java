@@ -1067,7 +1067,7 @@ public final class VehicleRenderPartSnapshot {
             }
 
             float turretWorldYaw;
-            turretWorldYaw = var109;
+            turretWorldYaw = ((Number)var109).floatValue();
             label492:
             if (coherentAimPresentation) {
                if (turretFrame != null) {
@@ -1098,7 +1098,7 @@ public final class VehicleRenderPartSnapshot {
 
             float turretPitch;
             float turretYawFromRenderedHull;
-            turretPitch = var112;
+            turretPitch = ((Number)var112).floatValue();
             turretYawFromRenderedHull = coherentAimPresentation ? turretWorldYaw : Mth.wrapDegrees(renderedHullYawDegrees - vehicle.getBarrelYRot(partialTick));
             label470:
             if (localStation) {

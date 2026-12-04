@@ -202,7 +202,7 @@ public final class TestAircraftManager {
                   String idx;
                   VehicleEntity created;
                   label166: {
-                     idx = var54;
+                     idx = ((String)var54);
                      EntityType var55 = (EntityType)ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(idx));
                      Entity var48 = var55 != null ? var55.create((Level)level) : null;
                      created = var48 instanceof VehicleEntity ? (VehicleEntity)var48 : null;

@@ -7834,7 +7834,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                Intrinsics.checkNotNullExpressionValue(var11, "format(...)");
             }
 
-            String degText = var11;
+            String degText = ((String)var11);
             String notice = targetSwept ? "Wings sweeping back (" + degText + ")" : "Wings extending (" + degText + ")";
             operator.displayClientMessage((Component)Component.literal(notice), true);
             return true;
@@ -8797,7 +8797,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                                  }
 
                                  label188: {
-                                    effectPosition = var73;
+                                    effectPosition = ((Vec3)var73);
                                     String var57 = gunData.fireEffectDirectionAttachment();
                                     if (var57 != null) {
                                        int $i$a$_takeIf_VehicleEntity$reprojectAimPresentationContinuity$effectDirection$1 = 0;
@@ -8822,7 +8822,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                                     var74 = var55;
                                  }
 
-                                 effectDirection = var74;
+                                 effectDirection = ((Vec3)var74);
                                  ShotFrameReference frameReference = new ShotFrameReference(
                                     previous.getWeaponName(),
                                     gunData.firePositionSlot(),
@@ -9127,7 +9127,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                                     return buildAimPresentationFrame$reject(this, key, AimPresentationAdmissionReason.REJECT_ATTACHMENTS);
                                  }
                               } else {
-                                 var99 = sourceAttachments;
+                                 var99 = ((VehicleAttachmentSnapshot)sourceAttachments);
                               }
 
                               VehicleAttachmentSnapshot currentBasisAttachments = var99;
@@ -9217,7 +9217,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                                           && var61 == sourceTurretPitch
                                           && Intrinsics.areEqual(var63, sourceStationYaw)
                                           && Intrinsics.areEqual(presentedStationPitch, sourceStationPitch)) {
-                                          var103 = sourceAttachments;
+                                          var103 = ((VehicleAttachmentSnapshot)sourceAttachments);
                                        } else {
                                           var103 = (this.vehicleAttachmentResolver).resolveAimPresentation(this, presentedChassis, var60, var61, var63, presentedStationPitch, true);
                                           if (var103 == null) {
@@ -9284,7 +9284,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                                                 }
 
                                                 label364: {
-                                                   effectPosition = var107;
+                                                   effectPosition = ((Vec3)var107);
                                                    String var82 = gunData.fireEffectDirectionAttachment();
                                                    if (var82 != null) {
                                                       int $i$a$_takeIf_VehicleEntity$buildAimPresentationFrame$effectDirection$1 = 0;
@@ -9309,7 +9309,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                                                    var108 = var80;
                                                 }
 
-                                                effectDirection = var108;
+                                                effectDirection = ((Vec3)var108);
                                                 ShotFrameReference frameReference = new ShotFrameReference(
                                                    weaponName,
                                                    gunData.firePositionSlot(),
@@ -9454,7 +9454,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                      var11 = var6.getDefaultMode();
                   }
 
-                  VehicleAimMode modex = var11;
+                  VehicleAimMode modex = ((VehicleAimMode)var11);
                   this.vehicleAimController
                      .rebindCompatibleClientPresentation$superbwarfare(
                         channel, seatIndex, weaponIndex, modex, _a0 -> VehicleEntity.prepareClientAimPresentationContext$lambda$164(this, seatIndex, weaponIndex, _a0)
@@ -9578,7 +9578,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                var11 = null;
             }
 
-            VehicleAimPresentationSample turret = var11;
+            VehicleAimPresentationSample turret = ((VehicleAimPresentationSample)var11);
             VehicleAimPresentationSample var12;
             if (this.hasPassengerWeaponStation()) {
                VehicleAimPresentationSample var6 = this.vehicleAimController

@@ -584,7 +584,7 @@ public final class AircraftLoadoutZonePlanner {
    ) {
       if ((var6 & 16) != 0) {
          var5 = (Function3)(
-            ((p0, p1, p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, p1, p2))
+            ((p0, ((String)p1), p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, p1, p2))
          );
       }
 
@@ -625,7 +625,7 @@ public final class AircraftLoadoutZonePlanner {
    ) {
       if ((var4 & 4) != 0) {
          var3 = (Function3)(
-            ((p0, p1, p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, p1, p2))
+            ((p0, ((String)p1), p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, p1, p2))
          );
       }
 
@@ -1035,7 +1035,7 @@ public final class AircraftLoadoutZonePlanner {
    ) {
       if ((var6 & 16) != 0) {
          var5 = (Function3)(
-            ((p0, p1, p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, p1, p2))
+            ((p0, ((String)p1), p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, p1, p2))
          );
       }
 
@@ -1191,7 +1191,7 @@ public final class AircraftLoadoutZonePlanner {
    ) {
       if ((var4 & 4) != 0) {
          var3 = (Function3)(
-            ((p0, p1, p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, p1, p2))
+            ((p0, ((String)p1), p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, p1, p2))
          );
       }
 
@@ -1618,7 +1618,7 @@ public final class AircraftLoadoutZonePlanner {
             } else {
                var10000 = (Integer)currentCounts.get(id);
                if (var10000 != null) {
-                  var54 = var10000;
+                  var54 = ((Number)var10000).intValue();
                } else {
                   Integer var57 = state.getCounts().get(id);
                   if (var57 != null) {
@@ -1764,7 +1764,7 @@ public final class AircraftLoadoutZonePlanner {
          var10000 = (Integer)sourceCounts.get(id);
          int var23;
          if (var10000 != null) {
-            var23 = var10000;
+            var23 = ((Number)var10000).intValue();
          } else if (station.getInternal()) {
             var23 = 1;
          } else {

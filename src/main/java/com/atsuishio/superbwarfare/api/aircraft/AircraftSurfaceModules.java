@@ -445,7 +445,7 @@ public final class AircraftSurfaceModules {
             throw new IllegalArgumentException(var27.toString());
          } else {
             for (Entry var25 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)data.getAircraftSurfaceTransforms().entrySet()) {
-               Object pose = null;
+               AircraftSurfaceTransform pose = null;
                String bone;
                boolean var10000;
                label264: {
@@ -863,7 +863,7 @@ public final class AircraftSurfaceModules {
                var56 = (Double)answer$iv;
             }
 
-            var39 = var56;
+            var39 = ((Number)var56).doubleValue();
          }
 
          Vector3d center = vehicle.getVehicleTransform(1.0F).transformPosition(new Vector3d());

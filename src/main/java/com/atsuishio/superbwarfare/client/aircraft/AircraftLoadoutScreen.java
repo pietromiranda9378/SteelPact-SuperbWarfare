@@ -3840,7 +3840,7 @@ public final class AircraftLoadoutScreen extends Screen {
                   this.nextHoverStatus = this.quoteStatus(quote);
                }
 
-               this.hits.add(new AircraftLoadoutScreen.Hit(ix, iy, 18, 18, () -> AircraftLoadoutScreen.render$lambda$154$lambda$142$lambda$141(this, mount, store)));
+               this.hits.add(new AircraftLoadoutScreen.Hit(ix, iy, 18, 18, () -> AircraftLoadoutScreen.render$lambda$154$lambda$142$lambda$141(this, mount, ((AircraftStoreView)store))));
             }
 
             String emptyRefusal;
@@ -3949,7 +3949,7 @@ public final class AircraftLoadoutScreen extends Screen {
                      var364 = CollectionsKt.emptyList();
                   }
 
-                  this.hovered = CollectionsKt.plus(var364, this.companionLines(mount, emptyNext));
+                  this.hovered = CollectionsKt.plus(var364, this.companionLines(mount, ((StationProposal)emptyNext)));
                } else if (emptyRefusal != null) {
                   List var365 = this.hovered;
                   if (this.hovered == null) {
@@ -4019,7 +4019,7 @@ public final class AircraftLoadoutScreen extends Screen {
                   store = this.state.getStores().get(this.state.getSelections().get(mount.getId()));
                   var332 = this.state.getCounts().get(mount.getId());
                   $i$f$any = var332 != null ? var332 : 1;
-                  maxCopies = store != null ? this.state.maxCopies(mount, store) : 1;
+                  maxCopies = ((AircraftStoreView)store) != null ? this.state.maxCopies(mount, store) : 1;
                   if (this.activeBayDrag != null) {
                      AircraftLoadoutScreen.ActiveBayDrag var306 = this.activeBayDrag;
                      int $i$a$_takeIf_AircraftLoadoutScreen$render$12$displayCopies$1 = 0;
@@ -4036,12 +4036,12 @@ public final class AircraftLoadoutScreen extends Screen {
                int displayCopies;
                int countY;
                label906: {
-                  displayCopies = var349;
+                  displayCopies = ((Number)var349).intValue();
                   countY = $i$f$filterToxx + controlHeight + controlGap;
                   if (store != null) {
                      var332 = store.getCapacity();
                      if (var332 != null) {
-                        var351 = var332;
+                        var351 = ((Number)var332).intValue();
                         break label906;
                      }
                   }
@@ -4059,8 +4059,8 @@ public final class AircraftLoadoutScreen extends Screen {
                AircraftLoadoutScreen.Quote more = store != null && $i$f$any < maxCopies
                   ? this.quote(this.state.getSelections(), MapsKt.plus(this.state.getCounts(), TuplesKt.to(mount.getId(), $i$f$any + 1)))
                   : null;
-               String lessRefusal = store != null ? this.bayCountRefusal(mount, store, $i$f$any - 1) : "Select a store for " + mount.getName() + " first";
-               String moreRefusal = store != null ? this.bayCountRefusal(mount, store, $i$f$any + 1) : "Select a store for " + mount.getName() + " first";
+               String lessRefusal = ((AircraftStoreView)store) != null ? this.bayCountRefusal(mount, store, $i$f$any - 1) : "Select a store for " + mount.getName() + " first";
+               String moreRefusal = ((AircraftStoreView)store) != null ? this.bayCountRefusal(mount, store, $i$f$any + 1) : "Select a store for " + mount.getName() + " first";
                button$default(
                   this,
                   g,
@@ -4111,7 +4111,7 @@ public final class AircraftLoadoutScreen extends Screen {
                int grooveY = sliderY + 5;
                g.fill(trackX, grooveY, trackX + trackW, grooveY + 4, -13945536);
                if (store != null && maxCopies > 1) {
-                  AircraftLoadoutZonePlanner.AffordableCap bayCap = this.baySliderCap(mount, store, maxCopies);
+                  AircraftLoadoutZonePlanner.AffordableCap bayCap = this.baySliderCap(mount, ((AircraftStoreView)store), maxCopies);
                   if (bayCap.getMaxIndex() < maxCopies - 1) {
                      int capX = bayCap.getMaxIndex() < 0 ? trackX : trackX + MathKt.roundToInt((double)trackW * bayCap.getMaxIndex() / (maxCopies - 1));
                      g.fill(capX, grooveY, trackX + trackW, grooveY + 4, -2006246115);
@@ -4126,7 +4126,7 @@ public final class AircraftLoadoutScreen extends Screen {
                   int knobX = trackX + fillWx;
                   g.fill(knobX - 3, sliderY + 1, knobX + 3, sliderY + controlHeight - 1, -15195088);
                   g.fill(knobX - 2, sliderY + 2, knobX + 2, sliderY + controlHeight - 2, BOMB_BAY_CYAN_BRIGHT);
-                  this.baySliderRegion = new AircraftLoadoutScreen.BaySliderRegion(mount, store, maxCopies, trackX, sliderY, trackW, controlHeight);
+                  this.baySliderRegion = new AircraftLoadoutScreen.BaySliderRegion(mount, ((AircraftStoreView)store), maxCopies, trackX, sliderY, trackW, controlHeight);
                }
             }
          } else {

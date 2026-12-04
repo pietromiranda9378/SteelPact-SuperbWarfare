@@ -59,31 +59,7 @@ public enum DisplayPageKind {
    DisplayPageKind(
       boolean var3, boolean var4, boolean var5, AirlinerDisplayPainter.Page var6, boolean var7, boolean var8, int var9, DefaultConstructorMarker var10
    ) {
-      if ((var9 & 1) != 0) {
-         var3 = false;
-      }
-
-      if ((var9 & 2) != 0) {
-         var4 = false;
-      }
-
-      if ((var9 & 4) != 0) {
-         var5 = false;
-      }
-
-      if ((var9 & 8) != 0) {
-         var6 = null;
-      }
-
-      if ((var9 & 16) != 0) {
-         var7 = false;
-      }
-
-      if ((var9 & 32) != 0) {
-         var8 = false;
-      }
-
-      this(var3, var4, var5, var6, var7, var8);
+      this(((var9 & 1) != 0 ? (false) : var3), ((var9 & 2) != 0 ? (false) : var4), ((var9 & 4) != 0 ? (false) : var5), ((var9 & 8) != 0 ? (null) : var6), ((var9 & 16) != 0 ? (false) : var7), ((var9 & 32) != 0 ? (false) : var8));
    }
 
    public final boolean getUsesRadar() {

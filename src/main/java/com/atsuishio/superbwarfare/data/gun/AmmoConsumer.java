@@ -674,7 +674,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
                   var43 = AmmoConsumer.AmmoConsumeType.INFINITE;
                }
 
-               this.type = var43;
+               this.type = ((AmmoConsumeType)var43);
                if (this.type != AmmoConsumer.AmmoConsumeType.INVALID) {
                   return;
                }

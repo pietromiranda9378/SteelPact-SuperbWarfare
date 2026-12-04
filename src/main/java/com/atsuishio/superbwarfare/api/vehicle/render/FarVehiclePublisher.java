@@ -149,7 +149,7 @@ public final class FarVehiclePublisher {
                         Comparator selected = new FarVehiclePublisher$tick$$inlined$compareBy$1(player);
                         Sequence var34 = SequencesKt.sortedWith(var33, new FarVehiclePublisher$tick$$inlined$thenBy$1(selected));
                         Intrinsics.checkNotNull(limit);
-                        var32 = SequencesKt.toList(SequencesKt.mapNotNull(SequencesKt.take(var34, limit), _a0 -> FarVehiclePublisher.tick$lambda$10(player, captured, _a0)));
+                        var32 = SequencesKt.toList(SequencesKt.mapNotNull(SequencesKt.take(var34, limit), ((VehicleEntity)_a0) -> FarVehiclePublisher.tick$lambda$10(player, captured, _a0)));
                      }
 
                      List updates = var32;

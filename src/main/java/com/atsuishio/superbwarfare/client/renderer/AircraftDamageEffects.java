@@ -224,7 +224,7 @@ public final class AircraftDamageEffects {
 
                var10000 = var10000;
                if (var10000 != null) {
-                  int brokenFrom = var10000;
+                  int brokenFrom = ((Number)var10000).intValue();
                   if (brokenFrom != 0) {
                      AircraftTerrainBox stump = surface.getSections().get(brokenFrom - 1);
                      Vec3 centre = stump.getMinimum().add(stump.getMaximum()).scale(0.5);

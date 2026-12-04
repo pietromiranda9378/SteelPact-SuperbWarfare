@@ -301,7 +301,7 @@ public final class VehicleWeaponScheduler {
                VehicleWeaponTriggerIntents var7 = this.triggerIntents;
                UUID var10001 = controller.getUUID();
                Intrinsics.checkNotNullExpressionValue(var10001, "getUUID(...)");
-               return var7.holds(var10001, seatIndex, (_a0, _a1) -> VehicleWeaponScheduler.holdsCurrentWeapon$lambda$15(seatIndex, weaponIndex, name, _a0, _a1));
+               return var7.holds(var10001, seatIndex, (((ResolvedVehicleWeaponSchedule)_a0), _a1) -> VehicleWeaponScheduler.holdsCurrentWeapon$lambda$15(seatIndex, weaponIndex, name, _a0, _a1));
             }
          }
       } else {

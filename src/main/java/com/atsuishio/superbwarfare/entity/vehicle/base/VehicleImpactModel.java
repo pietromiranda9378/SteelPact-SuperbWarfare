@@ -135,7 +135,7 @@ public final class VehicleImpactModel {
             var10000 = new VehicleImpactModel.ZoneDamage(Math.min(raw * 0.15, 0.5), false, false);
          }
 
-         return var10000;
+         return ((ZoneDamage)var10000);
       } else {
          return new VehicleImpactModel.ZoneDamage(0.0, false, false);
       }

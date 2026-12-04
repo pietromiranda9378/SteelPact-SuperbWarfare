@@ -261,7 +261,7 @@ public final class VehicleLaserRangefinder {
       LinkedHashMap missing;
       VehicleLaserRangefinder.TerrainLimit terrain;
       label35: {
-         end = var23;
+         end = ((Vec3)var23);
          ClipContext context = new ClipContext(start, end, net.minecraft.world.level.ClipContext.Block.COLLIDER, Fluid.NONE, source);
          missing = new LinkedHashMap();
          Intrinsics.checkNotNull(end);

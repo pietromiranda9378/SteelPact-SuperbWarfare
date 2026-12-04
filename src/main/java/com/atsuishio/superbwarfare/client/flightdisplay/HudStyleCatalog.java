@@ -109,11 +109,7 @@ public final class HudStyleCatalog {
 
       // $VF: synthetic method
       CockpitHudStyle(int var3, String var4, String var5, boolean var6, int var7, DefaultConstructorMarker var8) {
-         if ((var7 & 8) != 0) {
-            var6 = false;
-         }
-
-         this(var3, var4, var5, var6);
+         this(var3, var4, var5, ((var7 & 8) != 0 ? (false) : var6));
       }
 
       public final int getDefaultRgb() {

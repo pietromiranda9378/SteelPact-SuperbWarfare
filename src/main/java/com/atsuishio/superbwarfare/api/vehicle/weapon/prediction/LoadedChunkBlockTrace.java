@@ -353,7 +353,7 @@ public final class LoadedChunkBlockTrace {
 
             double blockDistance;
             label60: {
-               blockDistance = var31;
+               blockDistance = ((Number)var31).doubleValue();
                if (liquidHit != null) {
                   Vec3 var32 = liquidHit.getLocation();
                   if (var32 != null) {

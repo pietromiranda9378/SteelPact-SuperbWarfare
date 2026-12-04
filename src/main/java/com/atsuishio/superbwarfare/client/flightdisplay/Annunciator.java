@@ -1032,11 +1032,7 @@ public final class Annunciator {
 
       // $VF: synthetic method
       Condition(boolean var3, int var4, DefaultConstructorMarker var5) {
-         if ((var4 & 1) != 0) {
-            var3 = false;
-         }
-
-         this(var3);
+         this(((var4 & 1) != 0 ? (false) : var3));
       }
 
       public final boolean getFlash() {

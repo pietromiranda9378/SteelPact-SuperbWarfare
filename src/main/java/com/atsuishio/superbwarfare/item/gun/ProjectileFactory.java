@@ -330,7 +330,7 @@ public final class ProjectileFactory {
                   velocity = (float)flight.getInitialSpeed();
                }
 
-               return new PreparedProjectile(entity, velocity, var30, physicalLaser, physicalTv, rocketMotor);
+               return new PreparedProjectile(entity, velocity, ((Configuration)var30), physicalLaser, physicalTv, rocketMotor);
             }
          }
       }
@@ -912,7 +912,7 @@ public final class ProjectileFactory {
                var10000 = ProjectileFactory.ShellMode.UNKNOWN;
             }
 
-            return var10000;
+            return ((ShellMode)var10000);
          }
 
          // $VF: synthetic method

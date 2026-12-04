@@ -119,7 +119,7 @@ public final class VehicleWeaponSelectionInput {
    public static final boolean seatModifierDown() {
       Object var10000;
       Intrinsics.checkNotNullExpressionValue(var10000, "getKey(...)");
-      Key key = var10000;
+      Key key = ((Key)var10000);
 
       MinecraftUtil.getMc().options.keyShift.getKey();
       key.getType();

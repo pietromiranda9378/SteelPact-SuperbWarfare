@@ -123,7 +123,7 @@ public final class VehicleGunnerSightClient {
       }
 
       label61: {
-         lasedRange = var25;
+         lasedRange = ((ActiveFcsView)var25);
          if (fcs != null) {
             Double var26 = fcs.getElevationOffsetDegrees();
             if (var26 != null) {

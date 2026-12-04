@@ -1034,7 +1034,7 @@ public final class StressDiagnostics {
                      int $i$f$getOrPut = 0;
                      Object value$iv = $this$getOrPut$iv.get(key);
                      if (value$iv != null) {
-                        var10000 = value$iv;
+                        var10000 = ((ResourceLocation)value$iv);
                      } else {
                         int $i$a$_getOrPut_StressDiagnostics$Run$fire$perTick$1 = 0;
                         GunData data = vehicle.getGunData(name);
@@ -1049,7 +1049,7 @@ public final class StressDiagnostics {
 
                         Object answer$iv = var31;
                         $this$getOrPut$iv.put(key, answer$iv);
-                        var10000 = answer$iv;
+                        var10000 = ((ResourceLocation)answer$iv);
                      }
 
                      double perTick = ((Number)var10000).doubleValue();
@@ -1066,9 +1066,9 @@ public final class StressDiagnostics {
                            Intrinsics.checkNotNullExpressionValue(var10000, "<get-keys>(...)");
                            Object answer$iv = (CollectionsKt.indexOf((Iterable)var10000, vehicle) * 0.37 + name.length() * 0.11) % 1.0;
                            value$iv.put(key, answer$iv);
-                           var10000 = answer$iv;
+                           var10000 = ((ResourceLocation)answer$iv);
                         } else {
-                           var10000 = value$ivx;
+                           var10000 = ((ResourceLocation)value$ivx);
                         }
 
                         var33 = ((Number)var10000).doubleValue() + perTick;

@@ -322,7 +322,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
 
                   Vec3 shootPos;
                   label299: {
-                     shootPos = var64;
+                     shootPos = ((Vec3)var64);
                      if (frameHudRay != null) {
                         var65 = frameHudRay.getDirection();
                         if (var65 != null) {
@@ -661,7 +661,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
 
                Vec3 origin;
                label166: {
-                  origin = var33;
+                  origin = ((Vec3)var33);
                   StringOrVec3 hudDirectionx = data.fireDirectionForHud();
                   String hudDirectionString = hudDirectionx != null ? hudDirectionx.getString() : null;
                   Vec3 hudDirectionVec = hudDirectionx != null ? hudDirectionx.getVec3() : null;
@@ -1215,7 +1215,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
 
                         Double zeroRange;
                         label461: {
-                           zeroRange = var107;
+                           zeroRange = ((Number)var107).doubleValue();
                            if (zero != null) {
                               int $i$a$_takeIf_VehicleCrosshairOverlay$resolveBarrelAim$zeroElevation$1 = 0;
                               VehicleGeometricZeroDistanceClient.ActiveFcsView impact = zero.getStatus() == VehicleGeometricZeroWireStatus.SOLUTION
@@ -1231,7 +1231,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                         }
 
                         Double zeroElevation;
-                        zeroElevation = var108;
+                        zeroElevation = ((Number)var108).doubleValue();
                         label454:
                         if (sight != null && zeroRange != null) {
                            NominalShotCaptureResult capture = VehicleShotPredictionService.captureClientNominalSnapshotIfFiredNow(
@@ -1258,7 +1258,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                         Vec3 impact;
                         Vec3 turretMuzzle;
                         label435: {
-                           impact = var109;
+                           impact = ((Vec3)var109);
                            turretMuzzle = frame == null
                                  || frame.getChannel() != VehicleAimChannel.TURRET
                                     && (
@@ -1403,7 +1403,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                            }
 
                            Vec3 ledScreen;
-                           ledScreen = var118;
+                           ledScreen = ((Vec3)var118);
                            var121 = sight != null
                               ? VehicleSightConvergence.INSTANCE
                                  .direction(

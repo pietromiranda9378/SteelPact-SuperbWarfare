@@ -553,7 +553,7 @@ public final class AircraftProjectileDamage {
                   var26[11] = result.getAccepted();
                   var26[12] = "rejection";
                   var26[13] = result.getRejection();
-                  EliteDiagnostics.record(var35, "aircraft_damage", "PHYSICAL_HIT", var26);
+                  EliteDiagnostics.record(((Entity)var35), "aircraft_damage", "PHYSICAL_HIT", var26);
                }
 
                return result.getAccepted();

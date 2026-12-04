@@ -227,7 +227,7 @@ public final class AircraftCountermeasureEffects {
 
                   Integer prevFlareSeq;
                   label49: {
-                     prevFlareSeq = var19;
+                     prevFlareSeq = ((Integer)var19);
                      if (prevx != null) {
                         String var20 = (String)CollectionsKt.getOrNull(prevx, 1);
                         if (var20 != null) {

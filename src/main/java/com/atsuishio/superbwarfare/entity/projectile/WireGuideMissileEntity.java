@@ -445,7 +445,7 @@ public class WireGuideMissileEntity extends MissileProjectile implements BasicGe
 
       GuidedPropulsionProfile guided;
       label591: {
-         guided = var130;
+         guided = ((GuidedPropulsionProfile)var130);
          if (tvPhysical != null) {
             TvPhysicalRocketFlight.Configuration var131 = tvPhysical.getConfiguration();
             if (var131 != null) {

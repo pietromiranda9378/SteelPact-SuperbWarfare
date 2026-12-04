@@ -624,7 +624,7 @@ public final class AircraftModuleHud {
                var128 = null;
             }
 
-            at = var128;
+            at = ((JsonObject)var128);
          }
 
          var $this$any$iv = SKIP;
