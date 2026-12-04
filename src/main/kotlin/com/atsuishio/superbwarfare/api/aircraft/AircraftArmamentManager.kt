@@ -1,13 +1,10 @@
 package com.atsuishio.superbwarfare.api.aircraft
 
-import com.atsuishio.superbwarfare.api.event.VehicleDataEvent
 import com.atsuishio.superbwarfare.api.weapon.ShotResult
-import com.atsuishio.superbwarfare.data.vehicle.subdata.WeaponData
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
-import com.atsuishio.superbwarfare.network.message.receive.AircraftArmamentSyncMessage
 import com.atsuishio.superbwarfare.tools.FormatTool
 import com.atsuishio.superbwarfare.tools.VectorTool
-import com.atsuishio.superbwarfare.world.VehicleLaserRangefinder
+import com.atsuishio.superbwarfare.api.vehicle.aim.VehicleLaserRangefinder
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.mojang.brigadier.context.CommandContext

@@ -13,65 +13,65 @@ public interface SmoothedBallisticProjectile {
    Vec3 ballisticStep(@NotNull Vec3 var1);
 
    @NotNull
-   Vec3 ballisticStepAt(int var1, @NotNull Vec3 var2);
+   default Vec3 ballisticStepAt(int var1, @NotNull Vec3 var2) { return DefaultImpls.ballisticStepAt(this, var1, var2); }
 
-   double contactPassVelocityFactor(@NotNull Entity var1, @NotNull Vec3 var2, @NotNull Vec3 var3, @NotNull Vec3 var4);
+   default double contactPassVelocityFactor(@NotNull Entity var1, @NotNull Vec3 var2, @NotNull Vec3 var3, @NotNull Vec3 var4) { return DefaultImpls.contactPassVelocityFactor(this, var1, var2, var3, var4); }
 
-   boolean bodiesPassOnStep(int var1);
+   default boolean bodiesPassOnStep(int var1) { return DefaultImpls.bodiesPassOnStep(this, var1); }
 
-   int passedBodyExcludedOn(int var1);
+   default int passedBodyExcludedOn(int var1) { return DefaultImpls.passedBodyExcludedOn(this, var1); }
 
    @NotNull
-   Vec3 ballisticStepThrough(@NotNull Vec3 var1, @NotNull Vec3 var2, @NotNull Vec3 var3, int var4, boolean var5);
+   default Vec3 ballisticStepThrough(@NotNull Vec3 var1, @NotNull Vec3 var2, @NotNull Vec3 var3, int var4, boolean var5) { return DefaultImpls.ballisticStepThrough(this, var1, var2, var3, var4, var5); }
 
-   boolean touchesWaterAt(@NotNull Vec3 var1);
+   default boolean touchesWaterAt(@NotNull Vec3 var1) { return DefaultImpls.touchesWaterAt(this, var1); }
 
    void acceptBallisticState(int var1, @NotNull Vec3 var2, @NotNull Vec3 var3);
 
-   double clientPresentedSteps();
+   default double clientPresentedSteps() { return DefaultImpls.clientPresentedSteps(this); }
 
-   double clientPresentedSteps(float var1);
-
-   @Nullable
-   Vec3 clientImpactPoint();
-
-   boolean clientImpactConfirmed();
-
-   void acceptImpactPoint(@NotNull Vec3 var1);
-
-   void acceptImpactPoint(@NotNull Vec3 var1, int var2);
-
-   boolean clientImpactPending();
-
-   int clientImpactPendingStep();
-
-   double clientImpactPendingAt();
-
-   double clientImpactAt();
-
-   void clientRebaseFlight(int var1, @NotNull Vec3 var2, @NotNull Vec3 var3);
-
-   void clientFarFlightPaused(boolean var1);
-
-   boolean clientFarFlightPaused();
+   default double clientPresentedSteps(float var1) { return DefaultImpls.clientPresentedSteps(this, var1); }
 
    @Nullable
-   ContactEase.Stop clientContactStop();
+   default Vec3 clientImpactPoint() { return DefaultImpls.clientImpactPoint(this); }
+
+   default boolean clientImpactConfirmed() { return DefaultImpls.clientImpactConfirmed(this); }
+
+   default void acceptImpactPoint(@NotNull Vec3 var1) { DefaultImpls.acceptImpactPoint(this, var1); }
+
+   default void acceptImpactPoint(@NotNull Vec3 var1, int var2) { DefaultImpls.acceptImpactPoint(this, var1, var2); }
+
+   default boolean clientImpactPending() { return DefaultImpls.clientImpactPending(this); }
+
+   default int clientImpactPendingStep() { return DefaultImpls.clientImpactPendingStep(this); }
+
+   default double clientImpactPendingAt() { return DefaultImpls.clientImpactPendingAt(this); }
+
+   default double clientImpactAt() { return DefaultImpls.clientImpactAt(this); }
+
+   default void clientRebaseFlight(int var1, @NotNull Vec3 var2, @NotNull Vec3 var3) { DefaultImpls.clientRebaseFlight(this, var1, var2, var3); }
+
+   default void clientFarFlightPaused(boolean var1) { DefaultImpls.clientFarFlightPaused(this, var1); }
+
+   default boolean clientFarFlightPaused() { return DefaultImpls.clientFarFlightPaused(this); }
 
    @Nullable
-   Integer clientServerStep();
-
-   void acceptPredictedContact(int var1, @NotNull Vec3 var2);
-
-   void withdrawPredictedContact(int var1);
-
-   boolean clientStallHeld();
+   default ContactEase.Stop clientContactStop() { return DefaultImpls.clientContactStop(this); }
 
    @Nullable
-   Integer clientShooterId();
+   default Integer clientServerStep() { return DefaultImpls.clientServerStep(this); }
+
+   default void acceptPredictedContact(int var1, @NotNull Vec3 var2) { DefaultImpls.acceptPredictedContact(this, var1, var2); }
+
+   default void withdrawPredictedContact(int var1) { DefaultImpls.withdrawPredictedContact(this, var1); }
+
+   default boolean clientStallHeld() { return DefaultImpls.clientStallHeld(this); }
 
    @Nullable
-   Integer clientShooterRootVehicleId();
+   default Integer clientShooterId() { return DefaultImpls.clientShooterId(this); }
+
+   @Nullable
+   default Integer clientShooterRootVehicleId() { return DefaultImpls.clientShooterRootVehicleId(this); }
 
       public static final class DefaultImpls {
       @NotNull

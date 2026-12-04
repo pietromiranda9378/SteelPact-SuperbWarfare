@@ -1,5 +1,7 @@
 package com.atsuishio.superbwarfare.init
 
+import com.atsuishio.superbwarfare.client.input.*
+
 import com.atsuishio.superbwarfare.client.input.DroneKeyConflictContext
 import com.atsuishio.superbwarfare.client.input.FixedWingLandingGearKeyConflictContext
 import com.atsuishio.superbwarfare.client.input.FixedWingPilotKeyConflictContext.INSTANCE
