@@ -342,7 +342,7 @@ public final class FixedWingMouseAimInput {
                                     FixedWingPilotIntentClient.clearScreenGuidance((Player)player);
                                  } else {
                                     FixedWingPilotIntent source = var42;
-                                    Function1 constrain = ((FixedWingPilotIntent)_a0) -> FixedWingMouseAimInput.rendered$lambda$4(player, candidate, event, _a0);
+                                    Function1 constrain = _a0 -> FixedWingMouseAimInput.rendered$lambda$4(player, candidate, event, ((FixedWingPilotIntent)_a0));
                                     FixedWingPilotIntent initial = (FixedWingPilotIntent)constrain.invoke(source);
                                     if (candidate.getVehicleType() == VehicleType.HELICOPTER) {
                                        sampling.constrainTargets(constrain);
@@ -479,7 +479,7 @@ public final class FixedWingMouseAimInput {
             );
             Vec2 cursor = MouseMovementHandler.INSTANCE.getMousePos();
             double sensitivity = 0.6 * FixedWingJoystickSensitivity.get();
-            Function1 bound = ((FixedWingPilotIntent)_a0) -> FixedWingMouseAimInput.renderedSuite$lambda$8(player, candidate, partial, _a0);
+            Function1 bound = _a0 -> FixedWingMouseAimInput.renderedSuite$lambda$8(player, candidate, partial, ((FixedWingPilotIntent)_a0));
             var10000 = sampling.sample(
                frame, frameNanos, source, basis, cursor.x, cursor.y * 1.5, sensitivity, FixedWingPitchControl.isInverted(), view.getCenteringPending(), bound
             );

@@ -355,7 +355,7 @@ public final class VehicleReticles {
             }
 
             var30 = new IllegalStateException("Vehicle data entry " + id + " is " + var31 + ", not DefaultVehicleData");
-            ((Throwable)throw) var30;
+            throw (Throwable)var30;
          }
 
          DefaultVehicleData vehicle = var10000;

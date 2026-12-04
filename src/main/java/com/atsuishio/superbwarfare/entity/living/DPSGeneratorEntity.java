@@ -318,7 +318,7 @@ public class DPSGeneratorEntity extends LivingEntity {
          this.chargeBlockBelow();
          if (this.getHealth() < 0.01F) {
             this.setGeneratorLevel(RangesKt.coerceAtMost(this.getGeneratorLevel() + 1, 7));
-            entityCap.ifPresent(((IEnergyStorage)_a0) -> DPSGeneratorEntity.tick$lambda$4(this, _a0));
+            entityCap.ifPresent(_a0 -> DPSGeneratorEntity.tick$lambda$4(this, ((IEnergyStorage)_a0)));
             if (!this.level().isClientSide()) {
                this.level()
                   .playSound(

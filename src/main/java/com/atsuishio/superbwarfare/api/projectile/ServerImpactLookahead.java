@@ -585,7 +585,7 @@ public final class ServerImpactLookahead {
             return null;
          }
 
-         Function1 candidatesOf = ((AABB)_a0) -> ServerImpactLookahead.predictPaths$lambda$16(candidates, _a0);
+         Function1 candidatesOf = _a0 -> ServerImpactLookahead.predictPaths$lambda$16(candidates, ((AABB)_a0));
          ServerImpactLookahead $this$predictPaths_u24lambda_u2418 = this;
          int $i$a$_run_ServerImpactLookahead$predictPaths$outcome$1 = 0;
          ServerImpactLookahead.PathOutcome result = ServerImpactLookahead.PathOutcome.Companion.getCLEAR();
@@ -803,7 +803,7 @@ public final class ServerImpactLookahead {
       BlockHitResult hit = cache.clip(
          var10001,
          var10002,
-         ((Number)_a0).longValue() -> ServerImpactLookahead.predict$lambda$10$lambda$9$lambda$8$lambda$6($level, $work, _a0),
+         _a0 -> ServerImpactLookahead.predict$lambda$10$lambda$9$lambda$8$lambda$6($level, $work, ((Number)_a0).longValue()),
          () -> ServerImpactLookahead.predict$lambda$10$lambda$9$lambda$8$lambda$7($clip, context)
       );
       if (before == cache.getReused()) {

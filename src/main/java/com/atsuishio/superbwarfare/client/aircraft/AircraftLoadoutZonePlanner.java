@@ -584,7 +584,7 @@ public final class AircraftLoadoutZonePlanner {
    ) {
       if ((var6 & 16) != 0) {
          var5 = (Function3)(
-            ((p0, ((String)p1), p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, p1, p2))
+            ((p0, p1, p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, ((String)p1), p2))
          );
       }
 
@@ -625,7 +625,7 @@ public final class AircraftLoadoutZonePlanner {
    ) {
       if ((var4 & 4) != 0) {
          var3 = (Function3)(
-            ((p0, ((String)p1), p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, p1, p2))
+            ((p0, p1, p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, ((String)p1), p2))
          );
       }
 
@@ -1035,7 +1035,7 @@ public final class AircraftLoadoutZonePlanner {
    ) {
       if ((var6 & 16) != 0) {
          var5 = (Function3)(
-            ((p0, ((String)p1), p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, p1, p2))
+            ((p0, p1, p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, ((String)p1), p2))
          );
       }
 
@@ -1191,7 +1191,7 @@ public final class AircraftLoadoutZonePlanner {
    ) {
       if ((var4 & 4) != 0) {
          var3 = (Function3)(
-            ((p0, ((String)p1), p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, p1, p2))
+            ((p0, p1, p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, ((String)p1), p2))
          );
       }
 

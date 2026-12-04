@@ -475,7 +475,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
                int recipients = 0;
                List var20 = level.players();
                Intrinsics.checkNotNullExpressionValue(var20, "players(...)");
-               Sequence $this$forEach$iv = SequencesKt.filter(CollectionsKt.asSequence(var20), ((ServerPlayer)_a0) -> FuMO25BlockEntity.Companion.scanEntities$lambda$5(player, _a0));
+               Sequence $this$forEach$iv = SequencesKt.filter(CollectionsKt.asSequence(var20), _a0 -> FuMO25BlockEntity.Companion.scanEntities$lambda$5(player, ((ServerPlayer)_a0)));
                int $i$f$forEach = 0;
 
                for (Object element$iv : kotlin.sequences.SequencesKt.asIterable($this$forEach$iv)) {

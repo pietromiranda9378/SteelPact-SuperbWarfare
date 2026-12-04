@@ -298,7 +298,7 @@ public final class FarVehicleRenderer {
                         Object var10002 = FarVehicleRenderConfig.MAX_VEHICLES.get();
                         Intrinsics.checkNotNullExpressionValue(var10002, "get(...)");
 
-                        for (Triple var86 : this.drawOrder$superbwarfare(var10001, ((Number)var10002).intValue(), ((Triple)_a0) -> FarVehicleRenderer.render$lambda$6(origin, _a0))) {
+                        for (Triple var86 : this.drawOrder$superbwarfare(var10001, ((Number)var10002).intValue(), _a0 -> FarVehicleRenderer.render$lambda$6(origin, ((Triple)_a0)))) {
                            FarVehicleStore.Entry entry = (FarVehicleStore.Entry)var86.component1();
                            VehicleEntity vehiclex = (VehicleEntity)var86.component2();
 
