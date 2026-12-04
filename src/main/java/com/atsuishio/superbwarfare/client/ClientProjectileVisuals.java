@@ -92,12 +92,12 @@ public final class ClientProjectileVisuals {
                && !nativeVal.isRemoved()
                && !ClientProjectileTerrainImpacts.INSTANCE.hasTerminal$superbwarfare(nativeVal)
                && (
-                  (nativeVal instanceof SmoothedBallisticProjectile ? (SmoothedBallisticProjectile)native : null) != null
-                     ? !(nativeVal instanceof SmoothedBallisticProjectile ? (SmoothedBallisticProjectile)native : null).clientImpactConfirmed()
+                  (nativeVal instanceof SmoothedBallisticProjectile ? (SmoothedBallisticProjectile)nativeVal : null) != null
+                     ? !(nativeVal instanceof SmoothedBallisticProjectile ? (SmoothedBallisticProjectile)nativeVal : null).clientImpactConfirmed()
                      : true
                )) {
-               ProjectileEntity bullet = nativeVal instanceof ProjectileEntity ? (ProjectileEntity)native : null;
-               SmallCannonShellEntity shell = nativeVal instanceof SmallCannonShellEntity ? (SmallCannonShellEntity)native : null;
+               ProjectileEntity bullet = nativeVal instanceof ProjectileEntity ? (ProjectileEntity)nativeVal : null;
+               SmallCannonShellEntity shell = nativeVal instanceof SmallCannonShellEntity ? (SmallCannonShellEntity)nativeVal : null;
                if (bullet != null || shell != null) {
                   ResolvedProjectileProfile profile = ProjectileProfiles.resolve(nativeVal);
                   float[] rgb = bullet != null ? bullet.tracerRgb() : null;

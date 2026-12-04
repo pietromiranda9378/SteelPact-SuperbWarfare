@@ -1701,7 +1701,7 @@ public final class AircraftLoadoutZonePlanner {
    }
 
    private final String protectedConflictReason(AircraftArmamentSnapshot state, Map<String, String> var2, Map<String, String> proposed) {
-      for (Entry var5 : protected.entrySet()) {
+      for (Entry var5 : protectedVal.entrySet()) {
          String id = (String)var5.getKey();
          String expectedStoreId = (String)var5.getValue();
          if (!Intrinsics.areEqual(proposed.get(id), expectedStoreId)) {
