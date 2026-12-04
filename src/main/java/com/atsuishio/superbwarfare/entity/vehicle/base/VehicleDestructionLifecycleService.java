@@ -97,7 +97,7 @@ public final class VehicleDestructionLifecycleService {
          DamageSource source = ModDamageTypes.causeVehicleStrikeDamage(var10000, var10001, var10002);
          this.vehicle
             .applyResolvedDamage(
-               new ResolvedVehicleDamageRequest(source, this.vehicle.getMaxHealth(), ResolvedVehicleModulePolicy.SKIP_NATIVE, null, false, true, 24, null)
+               new ResolvedVehicleDamageRequest(source, this.vehicle.getMaxHealth(), ResolvedVehicleModulePolicy.SKIP_NATIVE, null, false, true)
             );
       }
 

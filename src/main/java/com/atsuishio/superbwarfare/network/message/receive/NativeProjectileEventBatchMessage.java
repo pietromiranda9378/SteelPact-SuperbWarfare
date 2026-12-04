@@ -55,7 +55,6 @@ public final class NativeProjectileEventBatchMessage extends ClientPacketPayload
 
    /** @deprecated */
    // $VF: synthetic method
-   @Serializable(with = NativeProjectileEventRecords.class)
    public static void getRecords$annotations() {
    }
 

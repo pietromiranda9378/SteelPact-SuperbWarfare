@@ -69,16 +69,16 @@ public final class AircraftCollisionSnapshot {
       if (!iterator$iv.hasNext()) {
          throw new UnsupportedOperationException("Empty collection can't be reduced.");
       } else {
-         destination$iv$iv = (Collection)iterator$iv.next();
+         Object _acc$iv = iterator$iv.next();
 
          while (iterator$iv.hasNext()) {
             AABB var20 = (AABB)iterator$iv.next();
-            AABB p0 = (AABB)destination$iv$iv;
+            AABB p0 = (AABB)_acc$iv;
             int $i$a$_reduce_AircraftCollisionSnapshot$queryBounds$3 = 0;
-            destination$iv$iv = p0.minmax(var20);
+            _acc$iv = p0.minmax(var20);
          }
 
-         this.queryBounds = (AABB)destination$iv$iv;
+         this.queryBounds = (AABB)_acc$iv;
       }
    }
 

@@ -123,11 +123,11 @@ public final class AircraftWheelSupportService {
                   if (!iterator$iv.hasNext()) {
                      var10000 = null;
                   } else {
-                     destination$iv$iv = (Collection)iterator$iv.next();
+                     Object _acc$iv = iterator$iv.next();
                      if (!iterator$iv.hasNext()) {
-                        var10000 = destination$iv$iv;
+                        var10000 = _acc$iv;
                      } else {
-                        AircraftWheelGeometry.Wheel it = (AircraftWheelGeometry.Wheel)destination$iv$iv;
+                        AircraftWheelGeometry.Wheel it = (AircraftWheelGeometry.Wheel)_acc$iv;
                         int $i$a$_minByOrNull_AircraftWheelSupportService$pivotOnMainGear$anchor$2 = 0;
                         double minValue$iv = it.getWorld().y;
 
@@ -137,12 +137,12 @@ public final class AircraftWheelSupportService {
                            int $i$a$_minByOrNull_AircraftWheelSupportService$pivotOnMainGear$anchor$2x = 0;
                            double v$iv = itx.getWorld().y;
                            if (Double.compare(minValue$iv, v$iv) > 0) {
-                              destination$iv$iv = (Collection)e$iv;
+                              _acc$iv = e$iv;
                               minValue$iv = v$iv;
                            }
                         } while (iterator$iv.hasNext());
 
-                        var10000 = destination$iv$iv;
+                        var10000 = _acc$iv;
                      }
                   }
 

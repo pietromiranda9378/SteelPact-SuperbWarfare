@@ -162,11 +162,11 @@ public final class HudStillSlots<K, V> {
                if (!iterator$iv.hasNext()) {
                   var41 = null;
                } else {
-                  destination$iv$iv = (Collection)iterator$iv.next();
+                  Object _acc$iv = iterator$iv.next();
                   if (!iterator$iv.hasNext()) {
-                     var41 = destination$iv$iv;
+                     var41 = _acc$iv;
                   } else {
-                     Map.Entry it = (Map.Entry)destination$iv$iv;
+                     Map.Entry it = (Map.Entry)_acc$iv;
                      int $i$a$_minByOrNull_HudStillSlots$prepare$slot$3 = 0;
                      long minValue$iv = ((HudStillSlots.Entry)it.getValue()).getUsed();
 
@@ -176,12 +176,12 @@ public final class HudStillSlots<K, V> {
                         int $i$a$_minByOrNull_HudStillSlots$prepare$slot$3x = 0;
                         long v$iv = ((HudStillSlots.Entry)itx.getValue()).getUsed();
                         if (minValue$iv > v$iv) {
-                           destination$iv$iv = (Collection)e$iv;
+                           _acc$iv = e$iv;
                            minValue$iv = v$iv;
                         }
                      } while (iterator$iv.hasNext());
 
-                     var41 = destination$iv$iv;
+                     var41 = _acc$iv;
                   }
                }
 

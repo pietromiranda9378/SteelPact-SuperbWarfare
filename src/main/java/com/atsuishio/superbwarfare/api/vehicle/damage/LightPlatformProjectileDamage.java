@@ -164,9 +164,7 @@ public final class LightPlatformProjectileDamage {
          return false;
       } else {
          ResolvedVehicleDamageResult result = vehicle.applyResolvedDamage(
-            new ResolvedVehicleDamageRequest(
-               source, RangesKt.coerceAtLeast(vehicle.computed().getMaxHealth(), 1.0F), ResolvedVehicleModulePolicy.SKIP_NATIVE, null, false, true, 24, null
-            )
+            new ResolvedVehicleDamageRequest(source, RangesKt.coerceAtLeast(vehicle.computed().getMaxHealth(), 1.0F), ResolvedVehicleModulePolicy.SKIP_NATIVE, null, false, true)
          );
          if (result.getAccepted()) {
             receipts.putBoolean(key, true);

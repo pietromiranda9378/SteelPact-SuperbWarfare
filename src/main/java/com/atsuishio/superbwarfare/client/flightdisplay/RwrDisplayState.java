@@ -749,11 +749,11 @@ public final class RwrDisplayState {
                   if (!iterator$iv.hasNext()) {
                      var10000 = null;
                   } else {
-                     destination$iv$iv = (Collection)iterator$iv.next();
+                     Object _acc$iv = iterator$iv.next();
                      if (!iterator$iv.hasNext()) {
-                        var10000 = destination$iv$iv;
+                        var10000 = _acc$iv;
                      } else {
-                        RwrDisplayState.Companion.Candidate it = (RwrDisplayState.Companion.Candidate)destination$iv$iv;
+                        RwrDisplayState.Companion.Candidate it = (RwrDisplayState.Companion.Candidate)_acc$iv;
                         int $i$a$_maxByOrNull_RwrDisplayState$Companion$sample$tracker$2 = 0;
                         double maxValue$iv = it.getThreat().getProximity();
 
@@ -763,12 +763,12 @@ public final class RwrDisplayState {
                            int $i$a$_maxByOrNull_RwrDisplayState$Companion$sample$tracker$2x = 0;
                            double v$iv = itx.getThreat().getProximity();
                            if (Double.compare(maxValue$iv, v$iv) < 0) {
-                              destination$iv$iv = (Collection)e$iv;
+                              _acc$iv = e$iv;
                               maxValue$iv = v$iv;
                            }
                         } while (iterator$iv.hasNext());
 
-                        var10000 = destination$iv$iv;
+                        var10000 = _acc$iv;
                      }
                   }
 

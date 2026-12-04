@@ -429,16 +429,7 @@ public final class AircraftTerrainCollisionService {
                DamageSource source = ModDamageTypes.causeVehicleStrikeDamage(var146, var154, var162);
                ResolvedVehicleDamageResult result = this.vehicle
                   .applyResolvedDamage(
-                     new ResolvedVehicleDamageRequest(
-                        source,
-                        (float)(this.vehicle.getMaxHealth() * damage.getHealthFraction()),
-                        ResolvedVehicleModulePolicy.SKIP_NATIVE,
-                        null,
-                        false,
-                        destructive,
-                        24,
-                        null
-                     )
+                     new ResolvedVehicleDamageRequest(source, (float)(this.vehicle.getMaxHealth() * damage.getHealthFraction()), ResolvedVehicleModulePolicy.SKIP_NATIVE, null, false, destructive)
                   );
                if (result.getAccepted()) {
                   appliedDamage = result.getAppliedDamage();

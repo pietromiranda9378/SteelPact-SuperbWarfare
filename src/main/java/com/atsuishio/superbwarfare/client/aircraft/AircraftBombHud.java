@@ -88,19 +88,18 @@ public final class AircraftBombHud {
                var18 = false;
             }
 
+            var10000 = null;
             if (!var18) {
                continue;
             }
 
-            var10000 = (String[])element$iv;
-            break;
+            return (String)element$iv;
          }
 
-         var10000 = null;
          break;
       }
 
-      return (String)var10000;
+      return null;
    }
 
    private final void reset() {

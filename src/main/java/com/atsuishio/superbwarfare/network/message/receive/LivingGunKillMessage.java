@@ -79,7 +79,6 @@ public final class LivingGunKillMessage extends ClientPacketPayload {
 
    /** @deprecated */
    // $VF: synthetic method
-   @Serializable(with = DamageTypeResourceKeySerializer.class)
    public static void getDamageType$annotations() {
    }
 

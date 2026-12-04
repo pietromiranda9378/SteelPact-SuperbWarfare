@@ -131,7 +131,7 @@ public final class AircraftStoreWeapons {
    }
 
    @NotNull
-   public final List<String> ids(@NotNull VehicleEntity vehicle, int seat, @NotNull List<String> var3) {
+   public final List<String> ids(@NotNull VehicleEntity vehicle, int seat, @NotNull List<String> nativeVal) {
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       Intrinsics.checkNotNullParameter(nativeVal, "nativeVal");
       JsonObject var10000 = AircraftArmamentManager.definition(vehicle);

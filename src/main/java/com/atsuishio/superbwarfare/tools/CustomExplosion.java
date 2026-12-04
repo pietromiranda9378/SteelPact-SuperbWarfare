@@ -595,9 +595,7 @@ public class CustomExplosion extends Explosion {
                   } else if (resolved > 0.0F) {
                      ResolvedVehicleDamageResult result = ((VehicleEntity)entity)
                         .applyResolvedDamage(
-                           new ResolvedVehicleDamageRequest(
-                              this.damageSource, resolved, null, null, false, heavyBlast.lethal(distance, ((VehicleEntity)entity).getVehicleType()), 28, null
-                           )
+                           new ResolvedVehicleDamageRequest(this.damageSource, resolved, null, null, false, heavyBlast.lethal(distance, ((VehicleEntity)entity).getVehicleType()))
                         );
                      hit = hit || result.getAccepted();
                   }
@@ -616,7 +614,7 @@ public class CustomExplosion extends Explosion {
                   if (resolved > 0.0F) {
                      float healthBefore = ((VehicleEntity)entity).getHealth();
                      ResolvedVehicleDamageResult result = ((VehicleEntity)entity)
-                        .applyResolvedDamage(new ResolvedVehicleDamageRequest(this.damageSource, resolved, null, null, false, lethal, 28, null));
+                        .applyResolvedDamage(new ResolvedVehicleDamageRequest(this.damageSource, resolved, null, null, false, lethal));
                      hit = hit || result.getAccepted();
                      if (diagnostics) {
                         Object[] var85 = new Object[]{
@@ -947,7 +945,7 @@ public class CustomExplosion extends Explosion {
          Set struckIds = direct != null ? AircraftProjectileDamage.directlyStruck(this.pSource, vehicle) : SetsKt.emptySet();
          hit = AircraftDamageSections.blast(vehicle, center, damage, plan.getRadii().getSevere(), this.damageSource, struckIds) > 0.0;
       } else if (damage > 0.0F) {
-         hit = vehicle.applyResolvedDamage(new ResolvedVehicleDamageRequest(this.damageSource, damage, null, null, false, lethal, 28, null)).getAccepted();
+         hit = vehicle.applyResolvedDamage(new ResolvedVehicleDamageRequest(this.damageSource, damage, null, null, false, lethal)).getAccepted();
       }
 
       if (vehicle.isAlive()) {
@@ -1065,7 +1063,7 @@ public class CustomExplosion extends Explosion {
             }
          } else if (damage > 0.0) {
             ResolvedVehicleDamageResult result = vehicle.applyResolvedDamage(
-               new ResolvedVehicleDamageRequest(this.damageSource, (float)damage, ResolvedVehicleModulePolicy.SKIP_NATIVE, null, false, false, 56, null)
+               new ResolvedVehicleDamageRequest(this.damageSource, (float)damage, ResolvedVehicleModulePolicy.SKIP_NATIVE, null, false, false)
             );
             hit = result.getAccepted();
             if (result.getAccepted() && missile) {
@@ -1146,7 +1144,7 @@ public class CustomExplosion extends Explosion {
       float healthBefore = vehicle.getHealth();
       if (trueDamage > 0.0) {
          ResolvedVehicleDamageResult result = vehicle.applyResolvedDamage(
-            new ResolvedVehicleDamageRequest(this.damageSource, (float)trueDamage, ResolvedVehicleModulePolicy.SKIP_NATIVE, null, false, false, 56, null)
+            new ResolvedVehicleDamageRequest(this.damageSource, (float)trueDamage, ResolvedVehicleModulePolicy.SKIP_NATIVE, null, false, false)
          );
          hit = result.getAccepted();
       }

@@ -479,7 +479,7 @@ public final class AircraftProjectileDamage {
                   float var24 = (float)damage.doubleValue();
                   boolean current = kind == AircraftHitRules.Kind.TANK_SHELL;
                   ResolvedVehicleModulePolicy var28 = ResolvedVehicleModulePolicy.SKIP_NATIVE;
-                  result = vehicle.applyResolvedDamage(new ResolvedVehicleDamageRequest(source, var24, var28, null, false, current, 24, null));
+                  result = vehicle.applyResolvedDamage(new ResolvedVehicleDamageRequest(source, var24, var28, null, false, current));
                   var38 = (Entity)projectile;
                   if (kind != null) {
                      var40 = kind.name();

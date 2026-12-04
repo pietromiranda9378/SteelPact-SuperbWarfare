@@ -331,11 +331,11 @@ public final class AircraftDebrisMotion {
       if (!iterator$iv.hasNext()) {
          var36 = null;
       } else {
-         destination$iv$iv = (Collection)iterator$iv.next();
+         Object _acc$iv = iterator$iv.next();
          if (!iterator$iv.hasNext()) {
-            var36 = destination$iv$iv;
+            var36 = _acc$iv;
          } else {
-            AircraftDebrisMotion.Contact it = (AircraftDebrisMotion.Contact)destination$iv$iv;
+            AircraftDebrisMotion.Contact it = (AircraftDebrisMotion.Contact)_acc$iv;
             int $i$a$_minByOrNull_AircraftDebrisMotion$sweep$2 = 0;
             double minValue$iv = it.fractionAlong(from, to);
 
@@ -345,12 +345,12 @@ public final class AircraftDebrisMotion {
                int $i$a$_minByOrNull_AircraftDebrisMotion$sweep$2x = 0;
                double v$iv = itx.fractionAlong(from, to);
                if (Double.compare(minValue$iv, v$iv) > 0) {
-                  destination$iv$iv = (Collection)e$iv;
+                  _acc$iv = e$iv;
                   minValue$iv = v$iv;
                }
             } while (iterator$iv.hasNext());
 
-            var36 = destination$iv$iv;
+            var36 = _acc$iv;
          }
       }
 

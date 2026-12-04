@@ -506,16 +506,7 @@ if (var65 instanceof Collection && ((Collection)var65).isEmpty()) {
                   DamageSource source = ModDamageTypes.causeVehicleStrikeDamage(var88, var92, var93);
                   ResolvedVehicleDamageResult result = this.vehicle
                      .applyResolvedDamage(
-                        new ResolvedVehicleDamageRequest(
-                           source,
-                           (float)(this.vehicle.getMaxHealth() * damage.getHealthFraction()),
-                           ResolvedVehicleModulePolicy.SKIP_NATIVE,
-                           null,
-                           false,
-                           damage.getDestructive(),
-                           24,
-                           null
-                        )
+                        new ResolvedVehicleDamageRequest(source, (float)(this.vehicle.getMaxHealth() * damage.getHealthFraction()), ResolvedVehicleModulePolicy.SKIP_NATIVE, null, false, damage.getDestructive())
                      );
                   if (result.getAccepted()) {
                      this.vehicle.setCollisionCoolDown(4);

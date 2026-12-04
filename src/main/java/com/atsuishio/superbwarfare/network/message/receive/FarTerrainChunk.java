@@ -80,7 +80,6 @@ public final class FarTerrainChunk extends ClientPacketPayload {
 
    /** @deprecated */
    // $VF: synthetic method
-   @Serializable(with = FarTerrainBytes.class)
    public static void getData$annotations() {
    }
 

@@ -277,7 +277,7 @@ public final class VehicleCollisionResponseService {
 
          if (amount > 0.0F) {
             ResolvedVehicleDamageResult result = target.applyResolvedDamage(
-               new ResolvedVehicleDamageRequest(source, amount, ResolvedVehicleModulePolicy.SKIP_NATIVE, null, false, lethal, 24, null)
+               new ResolvedVehicleDamageRequest(source, amount, ResolvedVehicleModulePolicy.SKIP_NATIVE, null, false, lethal)
             );
             if (result.getAccepted() && target.getHealth() <= 0.0F && Companion.isAircraft(target)) {
                AircraftWreckBreakup.INSTANCE.detach(target, 3, incoming);

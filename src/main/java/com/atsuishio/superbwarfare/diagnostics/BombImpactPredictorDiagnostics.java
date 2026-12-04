@@ -424,7 +424,7 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       @NotNull
-      public final Vec3 direction(@NotNull BombImpactPredictorDiagnostics.Case var1) {
+      public final Vec3 direction(@NotNull BombImpactPredictorDiagnostics.Case caseVal) {
          Intrinsics.checkNotNullParameter(caseVal, "case");
          double yaw = Math.toRadians(caseVal.getYaw());
          double pitch = Math.toRadians(caseVal.getPitch());
@@ -449,7 +449,7 @@ public final class BombImpactPredictorDiagnostics {
          }
       }
 
-      public final void prepare(@NotNull BombImpactPredictorDiagnostics.Case var1) {
+      public final void prepare(@NotNull BombImpactPredictorDiagnostics.Case caseVal) {
          Intrinsics.checkNotNullParameter(caseVal, "case");
          BlockPos base = this.siteOf(this.index);
          this.force(new ChunkPos(base));
@@ -525,7 +525,7 @@ public final class BombImpactPredictorDiagnostics {
          this.waiting = 0;
       }
 
-      public final void release(@NotNull BombImpactPredictorDiagnostics.Case var1, @NotNull Vec3 origin) {
+      public final void release(@NotNull BombImpactPredictorDiagnostics.Case caseVal, @NotNull Vec3 origin) {
          Intrinsics.checkNotNullParameter(caseVal, "case");
          Intrinsics.checkNotNullParameter(origin, "origin");
          EntityType var10000 = (EntityType)ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation("berts_vehicle_pack:su_25"));
@@ -831,7 +831,7 @@ public final class BombImpactPredictorDiagnostics {
          return a.subtract(b).horizontalDistance();
       }
 
-      public final void record(@NotNull BombImpactPredictorDiagnostics.Case var1) {
+      public final void record(@NotNull BombImpactPredictorDiagnostics.Case caseVal) {
          Intrinsics.checkNotNullParameter(caseVal, "case");
          Vec3 actual = this.impact;
          JsonObject out = new JsonObject();

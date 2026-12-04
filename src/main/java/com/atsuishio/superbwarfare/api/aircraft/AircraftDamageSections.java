@@ -753,7 +753,7 @@ public final class AircraftDamageSections {
          } else {
             float var6 = (float)amount;
             ResolvedVehicleModulePolicy var7 = ResolvedVehicleModulePolicy.SKIP_NATIVE;
-            vehicle.applyResolvedDamage(new ResolvedVehicleDamageRequest(source, var6, var7, null, false, false, 40, null));
+            vehicle.applyResolvedDamage(new ResolvedVehicleDamageRequest(source, var6, var7, null, false, false));
             return before - vehicle.getHealth();
          }
       }
@@ -813,7 +813,7 @@ public final class AircraftDamageSections {
                AircraftWreckBreakup.recordMomentum(vehicle, var10001);
                float var12 = vehicle.getMaxHealth();
                ResolvedVehicleModulePolicy var14 = ResolvedVehicleModulePolicy.SKIP_NATIVE;
-               vehicle.applyResolvedDamage(new ResolvedVehicleDamageRequest(source, var12, var14, null, false, true, 24, null));
+               vehicle.applyResolvedDamage(new ResolvedVehicleDamageRequest(source, var12, var14, null, false, true));
                if (vehicle.getAircraftWreckImpactTime() < 0L) {
                   vehicle.setAircraftWreckImpactTime(vehicle.level().getGameTime());
                }

@@ -49,7 +49,6 @@ public final class DetachedRoundBurstMessage extends ClientPacketPayload {
 
    /** @deprecated */
    // $VF: synthetic method
-   @Serializable(with = DetachedRoundBytes.class)
    public static void getRecords$annotations() {
    }
 

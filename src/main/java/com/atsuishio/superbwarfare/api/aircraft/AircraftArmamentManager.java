@@ -1705,7 +1705,7 @@ public final class AircraftArmamentManager {
    }
 
    @NotNull
-   public final List<String> gunPodAliases$superbwarfare(@NotNull VehicleEntity vehicle, int seat, @NotNull List<String> var3) {
+   public final List<String> gunPodAliases$superbwarfare(@NotNull VehicleEntity vehicle, int seat, @NotNull List<String> nativeVal) {
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       Intrinsics.checkNotNullParameter(nativeVal, "nativeVal");
       Iterable $this$map$iv = this.fittedGroups(vehicle);
@@ -5228,12 +5228,12 @@ public final class AircraftArmamentManager {
          return null;
       } else {
          Vec3 point = var10000;
-         Level designatorId = missile.level();
-         ServerLevel var27 = designatorId instanceof ServerLevel ? (ServerLevel)designatorId : null;
-         if ((designatorId instanceof ServerLevel ? (ServerLevel)designatorId : null) == null) {
+         Level _missileLvl = missile.level();
+         ServerLevel var27 = _missileLvl instanceof ServerLevel ? (ServerLevel)_missileLvl : null;
+         if (var27 == null) {
             return new AircraftArmamentManager.LaserDesignation(point, null, null);
          } else {
-            UUID var32 = null;
+            UUID designatorId = null;
             VehicleEntity var33 = null;
             VehicleEntity var28 = null;
             ServerLevel level;
