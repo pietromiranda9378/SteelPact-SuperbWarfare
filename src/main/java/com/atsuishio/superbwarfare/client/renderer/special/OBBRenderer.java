@@ -91,7 +91,7 @@ public final class OBBRenderer {
       List renderedObbs = var40;
       Vec3 position = entity.getLegacyInterpolatedPosition(pPartialTicks);
 
-      for (OBB obb : renderedObbs) {
+      for (OBB obb : (java.util.List<OBB>)(renderedObbs)) {
          Vector3d center = obb.center;
          Vector3d halfExtents = obb.extents();
          Quaterniond rotation = obb.rotation();

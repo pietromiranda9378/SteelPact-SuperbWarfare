@@ -687,7 +687,7 @@ public final class PerfProbe {
                var20 = "?";
             }
 
-            counts.merge(var20, 1, Integer::sum);
+            counts.merge(var20, 1, (_m0, _m1) -> ((Number)_m0).intValue() + ((Number)_m1).intValue());
          }
 
          Set var19 = counts.entrySet();

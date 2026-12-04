@@ -480,7 +480,7 @@ public class DPSGeneratorEntity extends LivingEntity {
             return Unit.INSTANCE;
          } else {
             BlockEntity blockEntity = var10000;
-            blockEntity.getCapability(ForgeCapabilities.ENERGY, Direction.UP).ifPresent(_a0 -> DPSGeneratorEntity.chargeBlockBelow$lambda$7$lambda$5(cap, this, blockPos, (IEnergyStorage)_a0));
+            blockEntity.getCapability(ForgeCapabilities.ENERGY, Direction.UP).ifPresent(_a0 -> DPSGeneratorEntity.chargeBlockBelow$lambda$7$lambda$5(cap, thisthis, blockPos, (IEnergyStorage)_a0));
             return Unit.INSTANCE;
          }
       } else {

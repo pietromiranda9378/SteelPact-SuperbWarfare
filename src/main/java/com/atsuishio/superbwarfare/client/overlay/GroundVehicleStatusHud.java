@@ -133,7 +133,7 @@ public final class GroundVehicleStatusHud {
             }
          }
 
-         for (VehicleModuleHudMarker markerx : markers) {
+         for (VehicleModuleHudMarker markerx : (java.util.List<VehicleModuleHudMarker>)(markers)) {
             if (!VehicleModuleFootprints.INSTANCE.hasFootprint(markerx)) {
                double var54 = markerx.getModelX();
                if (!Double.isInfinite(var54) && !Double.isNaN(var54)) {

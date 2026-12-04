@@ -662,7 +662,7 @@ public final class AircraftRearmManager {
                plan.getShortfalls(), (Function1<? super String, String>)(new Function1<String, String>() {
                   public final String invoke(String p0) {
                      Intrinsics.checkNotNullParameter(p0, "p0");
-                     return ((AircraftRearmManager)(this)).describeAmmoKey(p0);
+                     return AircraftRearmManager.INSTANCE.describeAmmoKey(p0);
                   }
 
                })
@@ -1258,7 +1258,7 @@ public final class AircraftRearmManager {
                Intrinsics.checkNotNull($this$filter$iv);
                var17 = $this$filter$iv;
             } else {
-               CharSequence var18 = StringsKt.substringAfter$default(key, ':', null, 2, null);
+               CharSequence var18 = StringsKt.substringAfter(key, ':', key);
                char[] var15 = new char[]{'_', '/'};
                Iterable $this$filter$iv = StringsKt.split(var18, var15, false, 0);
                int $i$f$filter = 0;

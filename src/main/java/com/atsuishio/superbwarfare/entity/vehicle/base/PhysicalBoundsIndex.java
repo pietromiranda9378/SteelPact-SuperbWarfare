@@ -128,7 +128,7 @@ public final class PhysicalBoundsIndex<T> {
                                  Set cell = var29;
                                  int $i$a$_let_PhysicalBoundsIndex$query$1 = 0;
 
-                                 for (PhysicalBoundsIndex.Entry entry : cell) {
+                                 for (PhysicalBoundsIndex.Entry entry : (java.util.List<PhysicalBoundsIndex.Entry>)(cell)) {
                                     query$offer(bounds, seen, out, entry);
                                  }
                               }

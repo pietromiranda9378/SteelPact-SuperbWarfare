@@ -1504,7 +1504,7 @@ public final class GaugePainter {
          @NotNull
          public final GaugePainter.Style of(@NotNull String id) {
             Intrinsics.checkNotNullParameter(id, "id");
-            String name = StringsKt.removePrefix(StringsKt.substringAfter$default(id, ':', null, 2, null), "heli_");
+            String name = StringsKt.removePrefix(StringsKt.substringAfter(id, ':', id), "heli_");
             if (Intrinsics.areEqual(name, "j_26")) {
                return GaugePainter.Style.AMERICAN;
             } else {

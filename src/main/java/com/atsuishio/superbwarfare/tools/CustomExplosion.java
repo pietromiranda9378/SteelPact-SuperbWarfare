@@ -1762,7 +1762,7 @@ public class CustomExplosion extends Explosion {
             ServerLevel server = var10000;
             ProjectileExplosionEffects.INSTANCE.scoped(server, this.directSource, (Function0)(new Function0<Unit>() {
                public final void invoke() {
-                  ((CustomExplosion.Builder)(this)).explodeInScope();
+                  CustomExplosion.Builder.INSTANCE.explodeInScope();
                }
 
             }));

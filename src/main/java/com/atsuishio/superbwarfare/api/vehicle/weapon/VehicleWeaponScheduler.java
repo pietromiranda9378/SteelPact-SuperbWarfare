@@ -341,7 +341,7 @@ public final class VehicleWeaponScheduler {
                         Intrinsics.checkNotNullParameter(p0, "p0");
                         Intrinsics.checkNotNullParameter(p1, "p1");
                         Intrinsics.checkNotNullParameter(p2, "p2");
-                        return ((VehicleWeaponScheduler)(this)).activate(p0, p1, p2);
+                        return VehicleWeaponScheduler.this.activate(p0, p1, p2);
                      }
 
                   }
@@ -369,7 +369,7 @@ public final class VehicleWeaponScheduler {
          DefaultVehicleData definition = this.vehicle.computed();
          List fixedBank = VehicleFixedGunBanks.INSTANCE.bankSnapshot(origin);
 
-         for (ResolvedVehicleWeaponSchedule resolved : expanded) {
+         for (ResolvedVehicleWeaponSchedule resolved : (java.util.List<ResolvedVehicleWeaponSchedule>)(expanded)) {
             VehicleWeaponScheduler.ScheduleKey key = this.scheduleKey(resolved.getSelection());
             if (!this.activeTriggers.containsKey(key)) {
                this.activeTriggers.put(key, new VehicleWeaponScheduler.ActiveTrigger(resolved, intent, origin, slot, definition, fixedBank));

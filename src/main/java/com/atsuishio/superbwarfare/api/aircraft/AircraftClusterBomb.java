@@ -428,7 +428,7 @@ public final class AircraftClusterBomb {
                   ProjectileProfiles.assign((Entity)child, profile);
                   if (level.addFreshEntity((Entity)child)) {
                      if (engagements != null) {
-                        Integer var36 = engagements.merge(target.getUUID(), 1, Integer::sum);
+                        Integer var36 = engagements.merge(target.getUUID(), 1, (_m0, _m1) -> ((Number)_m0).intValue() + ((Number)_m1).intValue());
                      }
 
                      tag.putInt("Shots", remaining - 1);

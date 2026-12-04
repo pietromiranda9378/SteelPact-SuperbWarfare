@@ -236,7 +236,7 @@ public final class ClientProjectileVisuals {
                      }), (Function1<? super UUID, Unit>)(new Function1<UUID, Unit>() {
                         public final void invoke(UUID p0) {
                            Intrinsics.checkNotNullParameter(p0, "p0");
-                           ((ClientProjectileVisuals)(this)).end(p0);
+                           ClientProjectileVisuals.INSTANCE.end(p0);
                         }
 
                      }))
@@ -307,7 +307,7 @@ public final class ClientProjectileVisuals {
                   (Function1<? super UUID, Unit>)(new Function1<UUID, Unit>() {
                      public final void invoke(UUID p0) {
                         Intrinsics.checkNotNullParameter(p0, "p0");
-                        ((ClientProjectileVisuals)(this)).end(p0);
+                        ClientProjectileVisuals.INSTANCE.end(p0);
                      }
 
                   })

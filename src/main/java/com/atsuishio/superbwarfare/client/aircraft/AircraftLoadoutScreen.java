@@ -1118,7 +1118,7 @@ public final class AircraftLoadoutScreen extends Screen {
          plan, AircraftLoadoutCost.shortfalls(plan.getNet(), (Function1<? super String, Integer>)(new Function1<String, Integer>() {
             public final Integer invoke(String p0) {
                Intrinsics.checkNotNullParameter(p0, "p0");
-               return ((AircraftLoadoutScreen)(this)).owned(p0);
+               return AircraftLoadoutScreen.this.owned(p0);
             }
 
          })), this.ammoExempt()
@@ -1136,7 +1136,7 @@ public final class AircraftLoadoutScreen extends Screen {
             AircraftLoadoutCost.shortfalls(net, (Function1<? super String, Integer>)(new Function1<String, Integer>() {
                public final Integer invoke(String p0) {
                   Intrinsics.checkNotNullParameter(p0, "p0");
-                  return ((AircraftLoadoutScreen)(this)).owned(p0);
+                  return AircraftLoadoutScreen.this.owned(p0);
                }
 
             })),
@@ -1164,7 +1164,7 @@ public final class AircraftLoadoutScreen extends Screen {
                   "Cost: " + AircraftLoadoutCost.list(it, (Function1<? super String, String>)(new Function1<String, String>() {
                      public final String invoke(String p0) {
                         Intrinsics.checkNotNullParameter(p0, "p0");
-                        return ((AircraftLoadoutScreen)(this)).ammoName(p0);
+                        return AircraftLoadoutScreen.this.ammoName(p0);
                      }
 
                   }))
@@ -1184,7 +1184,7 @@ public final class AircraftLoadoutScreen extends Screen {
                   "Refund: " + AircraftLoadoutCost.list(it, (Function1<? super String, String>)(new Function1<String, String>() {
                      public final String invoke(String p0) {
                         Intrinsics.checkNotNullParameter(p0, "p0");
-                        return ((AircraftLoadoutScreen)(this)).ammoName(p0);
+                        return AircraftLoadoutScreen.this.ammoName(p0);
                      }
 
                   }))
@@ -1199,7 +1199,7 @@ public final class AircraftLoadoutScreen extends Screen {
                   AircraftLoadoutCost.describe(quote.getMissing(), (Function1<? super String, String>)(new Function1<String, String>() {
                      public final String invoke(String p0) {
                         Intrinsics.checkNotNullParameter(p0, "p0");
-                        return ((AircraftLoadoutScreen)(this)).ammoName(p0);
+                        return AircraftLoadoutScreen.this.ammoName(p0);
                      }
 
                   }))
@@ -1226,14 +1226,14 @@ public final class AircraftLoadoutScreen extends Screen {
                      ? AircraftLoadoutCost.describe(quote.getMissing(), (Function1<? super String, String>)(new Function1<String, String>() {
                         public final String invoke(String p0) {
                            Intrinsics.checkNotNullParameter(p0, "p0");
-                           return ((AircraftLoadoutScreen)(this)).ammoName(p0);
+                           return AircraftLoadoutScreen.this.ammoName(p0);
                         }
 
                      }))
                      : AircraftLoadoutCost.summary(quote.getPlan().getNet(), (Function1<? super String, String>)(new Function1<String, String>() {
                         public final String invoke(String p0) {
                            Intrinsics.checkNotNullParameter(p0, "p0");
-                           return ((AircraftLoadoutScreen)(this)).ammoName(p0);
+                           return AircraftLoadoutScreen.this.ammoName(p0);
                         }
 
                      }))
@@ -1259,7 +1259,7 @@ public final class AircraftLoadoutScreen extends Screen {
             (Function1<? super AircraftLoadoutZonePlanner.SliderStep, String>)(new Function1<AircraftLoadoutZonePlanner.SliderStep, String>() {
                public final String invoke(AircraftLoadoutZonePlanner.SliderStep p0) {
                   Intrinsics.checkNotNullParameter(p0, "p0");
-                  return ((AircraftLoadoutScreen)(this)).stepRefusalReason(p0);
+                  return AircraftLoadoutScreen.this.stepRefusalReason(p0);
                }
 
             })
@@ -2452,7 +2452,7 @@ public final class AircraftLoadoutScreen extends Screen {
          int tx = drawerX + 6;
          $i$f$mapTo = drawerX + drawerW - 6;
 
-         for (AircraftLoadoutTab t : presentTabs) {
+         for (AircraftLoadoutTab t : (java.util.List<AircraftLoadoutTab>)(presentTabs)) {
             int tw = super.font.width(t.getLabel()) + 10;
             if (tx + tw > $i$f$mapTo && tx > drawerX + 6) {
                var68 += 16;
@@ -2514,7 +2514,7 @@ public final class AircraftLoadoutScreen extends Screen {
          int sx = drawerX + 6;
          $i$f$filterTo = drawerX + drawerW - 6;
 
-         for (AircraftTargetingSubTab st : presentSubTabs) {
+         for (AircraftTargetingSubTab st : (java.util.List<AircraftTargetingSubTab>)(presentSubTabs)) {
             int sw = super.font.width(st.getLabel()) + 10;
             if (sx + sw > $i$f$filterTo && sx > drawerX + 6) {
                var69 += 15;
@@ -3290,7 +3290,7 @@ public final class AircraftLoadoutScreen extends Screen {
             double stationSweep = AircraftMountPresentation.sweepFraction(wingMass, partial);
             double stationSpeed = !Double.isInfinite(stationSweep) && !Double.isNaN(stationSweep) ? 0.0 : AircraftMountPresentation.speed(wingMass, partial);
 
-            for (AircraftLoadoutHotbar.Station station : stations) {
+            for (AircraftLoadoutHotbar.Station station : (java.util.List<AircraftLoadoutHotbar.Station>)(stations)) {
                AircraftMountView mount = station.getMount();
                Vec3 local = !Double.isInfinite(stationSweep) && !Double.isNaN(stationSweep)
                   ? mount.positionAtFraction(station.getPositionIndex(), stationSweep)
@@ -3520,7 +3520,7 @@ public final class AircraftLoadoutScreen extends Screen {
             int subX = x + 6;
             int subRow = 0;
 
-            for (AircraftTargetingSubTab stx : presentSubTabs) {
+            for (AircraftTargetingSubTab stx : (java.util.List<AircraftTargetingSubTab>)(presentSubTabs)) {
                int sw = super.font.width(stx.getLabel()) + 8;
                if (subX + sw > x + pw - 6 && subX > x + 6) {
                   subRow++;

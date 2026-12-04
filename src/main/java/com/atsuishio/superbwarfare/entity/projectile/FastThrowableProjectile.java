@@ -1020,7 +1020,7 @@ public abstract class FastThrowableProjectile
                         Intrinsics.checkNotNullParameter(p0, "p0");
                         Intrinsics.checkNotNullParameter(p1, "p1");
                         Intrinsics.checkNotNullParameter(p2, "p2");
-                        return ((FastThrowableProjectile)(this)).contactPasses(p0, p1, p2);
+                        return FastThrowableProjectile.this.contactPasses(p0, p1, p2);
                      }
 
                   })
@@ -1299,7 +1299,7 @@ public abstract class FastThrowableProjectile
          presentation.tick(
             this.presentedRound, smoothed, newest, rate, this.clientImpact.getPendingFinalStep(), (Function0<String>)(new Function0<String>() {
                public final String invoke() {
-                  return ((FastThrowableProjectile)(this)).presentationLabel();
+                  return FastThrowableProjectile.this.presentationLabel();
                }
 
             })
@@ -2217,7 +2217,7 @@ public abstract class FastThrowableProjectile
                      (Function2<? super Integer, ? super Vec3, ? extends Vec3>)(new Function2<Integer, Vec3, Vec3>() {
                         public final Vec3 invoke(int p0, Vec3 p1) {
                            Intrinsics.checkNotNullParameter(p1, "p1");
-                           return ((FastThrowableProjectile)(this)).ballisticStepAt(p0, p1);
+                           return FastThrowableProjectile.this.ballisticStepAt(p0, p1);
                         }
 
                      }),
@@ -2226,7 +2226,7 @@ public abstract class FastThrowableProjectile
                if (aligned == null) {
                   PresentationReport.rebasedFarFromServer((Function0<String>)(new Function0<String>() {
                      public final String invoke() {
-                        return ((FastThrowableProjectile)(this)).presentationLabel();
+                        return FastThrowableProjectile.this.presentationLabel();
                      }
 
                   }));

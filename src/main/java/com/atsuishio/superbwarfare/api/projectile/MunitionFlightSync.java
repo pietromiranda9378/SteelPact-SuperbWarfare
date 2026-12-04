@@ -50,7 +50,7 @@ public final class MunitionFlightSync {
             List batch = CollectionsKt.toList(pending);
             pending.clear();
 
-            for (FastThrowableProjectile projectile : batch) {
+            for (FastThrowableProjectile projectile : (java.util.List<FastThrowableProjectile>)(batch)) {
                if (!projectile.isRemoved() && projectile.level() instanceof ServerLevel) {
                   NetworkTelemetry.recordSystemWork$default(NetworkTelemetry.INSTANCE, "projectile.flight_state", 0, 0, 0, 0, 0L, 62, null);
                   MinecraftUtil.sendPacketToTrackingThis((Entity)projectile, MunitionFlightMessage.Companion.of(projectile, stamp));

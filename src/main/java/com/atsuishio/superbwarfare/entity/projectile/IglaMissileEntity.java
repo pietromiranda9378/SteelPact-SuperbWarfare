@@ -211,7 +211,7 @@ public class IglaMissileEntity extends MissileProjectile implements BasicGeoProj
          FlareDecoyEntity bestFlare = null;
          double bestWeight = 0.0;
 
-         for (FlareDecoyEntity flare : flares) {
+         for (FlareDecoyEntity flare : (java.util.List<FlareDecoyEntity>)(flares)) {
             Vec3 rel = flare.position().subtract(this.position());
             double distSqr = rel.lengthSqr();
             if (!(distSqr <= 1.0E-6) && !(distSqr > 1296.0)) {

@@ -194,7 +194,7 @@ public final class RetainedProjectileModels {
                         if (!particles.isEmpty()) {
                            entry.setBurstShown(true);
 
-                           for (RocketLaunchCloud.Particle particle : particles) {
+                           for (RocketLaunchCloud.Particle particle : (java.util.List<RocketLaunchCloud.Particle>)(particles)) {
                               SimpleParticleType type = particle.getCampfire() ? ParticleTypes.CAMPFIRE_COSY_SMOKE : ParticleTypes.CLOUD;
                               level.addParticle(
                                  (ParticleOptions)type,

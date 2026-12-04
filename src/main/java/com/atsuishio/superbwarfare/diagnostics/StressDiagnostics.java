@@ -992,7 +992,7 @@ public final class StressDiagnostics {
                if (var40 != null) {
                   Vec3 mount = var40;
                   ResourceLocation var41 = ForgeRegistries.ENTITY_TYPES.getKey(vehicle.getType());
-                  String type = (var41 != null ? var41.getPath() : null) + "/bomb:" + StringsKt.substringAfter$default(id, ':', null, 2, null);
+                  String type = (var41 != null ? var41.getPath() : null) + "/bomb:" + StringsKt.substringAfter(id, ':', id);
                   if (AircraftBombLauncher.launch(vehicle, this.player, mount, store, null, new Vec3(0.0, -2.5, 0.0))) {
                      int var31 = current.getAccepted();
                      current.setAccepted(var31 + 1);

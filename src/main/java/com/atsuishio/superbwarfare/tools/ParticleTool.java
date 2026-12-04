@@ -105,7 +105,7 @@ public final class ParticleTool {
       List players = level.players();
       NetworkTelemetry.recordSystemWork$default(NetworkTelemetry.INSTANCE, "fx.particle_fanout", count, players.size(), 0, 0, 0L, 56, null);
 
-      for (ServerPlayer serverPlayer : players) {
+      for (ServerPlayer serverPlayer : (java.util.List<ServerPlayer>)(players)) {
          Intrinsics.checkNotNull(serverPlayer);
          sendParticle(level, particle, x, y, z, count, xOffset, yOffset, zOffset, speed, force, serverPlayer);
       }
@@ -204,7 +204,7 @@ public final class ParticleTool {
             var18 = var16;
          }
 
-         for (Pair var15 : var18) {
+         for (Pair var15 : (java.util.List<Pair>)(var18)) {
             ResourceLocation id = (ResourceLocation)var15.component1();
             ExplosionFxHandler handler = (ExplosionFxHandler)var15.component2();
 

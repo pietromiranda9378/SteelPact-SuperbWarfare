@@ -190,7 +190,7 @@ public final class StoresDisplayPainter {
          $this$diagram_u24lambda_u241.line(cx - (float)((0 - mx) * k), yx, cx - (float)((0 - mx) * k), Math.min(yx + 8.0F, 398.0F), 1.2F, p.getDim());
       }
 
-      for (IndexedValue iv : ordered) {
+      for (IndexedValue iv : (java.util.List<IndexedValue>)(ordered)) {
          StoresDisplayState.Station stx = (StoresDisplayState.Station)iv.getValue();
          float xx = diagram$sx(cx, mx, k, stx.getX());
          float yy = diagram$sy(cy, mz, k, stx.getZ());

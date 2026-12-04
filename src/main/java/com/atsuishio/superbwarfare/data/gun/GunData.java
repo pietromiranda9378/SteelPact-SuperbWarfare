@@ -488,20 +488,16 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
    public final ProjectileBeltResolution resolveProjectileBelt() {
       ProjectileBeltProfile var10000 = this.get(GunProp.PROJECTILE_BELT);
       if (var10000 == null) {
-         return new ProjectileBeltResolution(ProjectileBeltResolutionStatus.NONE, null, null, null, null, 0, 62, null);
+         return new ProjectileBeltResolution(ProjectileBeltResolutionStatus.NONE, null, null, null, null, 0);
       } else {
          ProjectileBeltProfile belt = var10000;
          if (!belt.isValid()) {
-            return new ProjectileBeltResolution(
-               ProjectileBeltResolutionStatus.INVALID, null, null, null, ProjectileBeltResolutionFailure.INVALID_PROFILE, 0, 46, null
-            );
+            return new ProjectileBeltResolution(ProjectileBeltResolutionStatus.INVALID, null, null, null, ProjectileBeltResolutionFailure.INVALID_PROFILE, 0);
          } else {
             int slot = this.projectileBeltSlot();
             ProjectileBeltRound var34 = belt.roundAt(ProjectileBeltFeed.roundIndex(this.projectileBeltPhase.get(), slot));
             if (var34 == null) {
-               return new ProjectileBeltResolution(
-                  ProjectileBeltResolutionStatus.INVALID, null, null, null, ProjectileBeltResolutionFailure.INVALID_PHASE, 0, 46, null
-               );
+               return new ProjectileBeltResolution(ProjectileBeltResolutionStatus.INVALID, null, null, null, ProjectileBeltResolutionFailure.INVALID_PHASE, 0);
             } else {
                ProjectileBeltRound round = var34;
                String var35 = round.getAmmo();

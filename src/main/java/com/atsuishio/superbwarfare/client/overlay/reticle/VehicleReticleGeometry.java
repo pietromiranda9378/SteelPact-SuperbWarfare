@@ -94,7 +94,7 @@ public final class VehicleReticleGeometry {
       for (boolean halox : CollectionsKt.listOf(halo)) {
          double extra = halox ? 1.8 / frame.getGuiScale() : 0.0;
 
-         for (ReticleMark mark : marks) {
+         for (ReticleMark mark : (java.util.List<ReticleMark>)(marks)) {
             int var10000;
             if (halox) {
                var10000 = colors.getHalo();

@@ -136,7 +136,7 @@ public final class VehicleWeaponRuntime {
             } else {
                ShotResult rejected = ShotResult.Companion.rejected(ShotRejectionReason.CANNOT_SHOOT, selectedNamex);
 
-               for (AircraftRocketPodOrder.Candidate candidate : rocketCandidates) {
+               for (AircraftRocketPodOrder.Candidate candidate : (java.util.List<AircraftRocketPodOrder.Candidate>)(rocketCandidates)) {
                   ShotResult result = this.fireInternal(living, candidate.getName(), targetEntityUuid, targetPos, permitsSelectedAttempt, false);
                   if (result.isAccepted()) {
                      AircraftRocketPodOrder.INSTANCE.accepted$superbwarfare(this.vehicle, candidate.getName(), candidate.getSide());

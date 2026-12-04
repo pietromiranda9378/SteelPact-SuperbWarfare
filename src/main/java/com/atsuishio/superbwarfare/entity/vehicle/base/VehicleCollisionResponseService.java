@@ -81,7 +81,7 @@ public final class VehicleCollisionResponseService {
                   if (!candidates.isEmpty()) {
                      Object own = null;
 
-                     for (VehicleEntity other : candidates) {
+                     for (VehicleEntity other : (java.util.List<VehicleEntity>)(candidates)) {
                         if (this.vehicle.isRemoved() || !this.vehicle.isAlive()) {
                            return;
                         }

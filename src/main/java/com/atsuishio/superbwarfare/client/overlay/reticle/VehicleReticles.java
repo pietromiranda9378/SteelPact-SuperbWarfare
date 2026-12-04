@@ -85,13 +85,13 @@ public final class VehicleReticles {
       Intrinsics.checkNotNullParameter(event, "event");
       this.registerCoverageCheck((Function0<VehicleReticles.Loaded>)(new Function0<VehicleReticles.Loaded>() {
          public final VehicleReticles.Loaded invoke() {
-            return ((VehicleReticles)(this)).current();
+            return VehicleReticles.INSTANCE.current();
          }
 
       }), (Function1<? super String, Boolean>)(new Function1<String, Boolean>() {
          public final Boolean invoke(String p0) {
             Intrinsics.checkNotNullParameter(p0, "p0");
-            return ((VehicleReticles)(this)).isRegisteredEntity(p0);
+            return VehicleReticles.INSTANCE.isRegisteredEntity(p0);
          }
 
       }));

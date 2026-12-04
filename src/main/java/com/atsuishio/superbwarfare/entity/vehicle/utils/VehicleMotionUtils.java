@@ -337,7 +337,7 @@ public final class VehicleMotionUtils {
          Vector3d min = new Vector3d(Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE);
          Vector3d max = new Vector3d(-Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE);
 
-         for (OBB obb : obbListx) {
+         for (OBB obb : (java.util.List<OBB>)(obbListx)) {
             Vector3d[] vertices = obb.getVertices();
             int var8 = 0;
 

@@ -776,7 +776,7 @@ public final class AircraftLoadoutZonePlanner {
       String firstRefusalReason = null;
       String topStopReason = null;
 
-      for (AircraftLoadoutZonePlanner.LoadUnit unit : units) {
+      for (AircraftLoadoutZonePlanner.LoadUnit unit : (java.util.List<AircraftLoadoutZonePlanner.LoadUnit>)(units)) {
          var $this$any$iv = unit.getMounts();
          int $i$f$any = 0;
          boolean var162;
@@ -1093,7 +1093,7 @@ public final class AircraftLoadoutZonePlanner {
          $this$filter$iv = null;
          Object var41 = state.getSelections();
 
-         for (AircraftMountView mountx : clearablex) {
+         for (AircraftMountView mountx : (java.util.List<AircraftMountView>)(clearablex)) {
             if (var41.containsKey(mountx.getId())) {
                AircraftLoadoutZonePlanner.RuleChange res = this.invokePlanChange(state, var41, mountx.getId(), null, planChange);
                if (!(res instanceof AircraftLoadoutZonePlanner.RuleChange.Ok)) {

@@ -223,7 +223,7 @@ public final class FixedWingWorldContactProbe {
                                                                   } else {
                                                                      List cached = partialShapes != null ? (List)partialShapes.get(key) : null;
                                                                      if (cached != null) {
-                                                                        for (AABB obstacle : cached) {
+                                                                        for (AABB obstacle : (java.util.List<AABB>)(cached)) {
                                                                            if (swept.intersects(obstacle)) {
                                                                               terrain.add(obstacle);
                                                                            }
@@ -354,7 +354,7 @@ public final class FixedWingWorldContactProbe {
 
                      List compactTerrain = FixedWingTerrainPrisms.INSTANCE.compact(terrain, solidCells);
 
-                     for (AABB obstaclex : compactTerrain) {
+                     for (AABB obstaclex : (java.util.List<AABB>)(compactTerrain)) {
                         if (exactBoundsx.intersects(obstaclex)) {
                            if (++sweepTests > 2048) {
                               return new FixedWingWorldContactProbe.Result(best, bestGear, false, cellsx, emptySections, bodyOverlap);

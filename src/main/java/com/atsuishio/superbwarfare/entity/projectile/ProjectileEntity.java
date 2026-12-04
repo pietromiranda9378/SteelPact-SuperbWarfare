@@ -972,14 +972,14 @@ public class ProjectileEntity
                   .align(tick, super.tickCount, position, velocity, (Function1<? super Vec3, ? extends Vec3>)(new Function1<Vec3, Vec3>() {
                      public final Vec3 invoke(Vec3 p0) {
                         Intrinsics.checkNotNullParameter(p0, "p0");
-                        return ((ProjectileEntity)(this)).ballisticStep(p0);
+                        return ProjectileEntity.this.ballisticStep(p0);
                      }
 
                   }), unstep);
                if (aligned == null) {
                   PresentationReport.rebasedFarFromServer((Function0<String>)(new Function0<String>() {
                      public final String invoke() {
-                        return ((ProjectileEntity)(this)).presentationLabel();
+                        return ProjectileEntity.this.presentationLabel();
                      }
 
                   }));
@@ -1635,7 +1635,7 @@ public class ProjectileEntity
             presentation.tick(
                this.presentedRound, smoothed, newest, rate, this.clientImpact.getPendingFinalStep(), (Function0<String>)(new Function0<String>() {
                   public final String invoke() {
-                     return ((ProjectileEntity)(this)).presentationLabel();
+                     return ProjectileEntity.this.presentationLabel();
                   }
 
                })

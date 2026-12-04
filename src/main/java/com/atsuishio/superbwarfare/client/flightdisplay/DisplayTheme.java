@@ -471,7 +471,7 @@ public enum DisplayTheme {
             int $i$a$_let_DisplayTheme$Companion$resolve$1 = 0;
             return name;
          } else {
-            String var10000 = StringsKt.substringAfter$default(vehicleId, ':', null, 2, null).toLowerCase(Locale.ROOT);
+            String var10000 = StringsKt.substringAfter(vehicleId, ':', vehicleId).toLowerCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(var10000, "toLowerCase(...)");
             String namex = var10000;
             if (StringsKt.contains(namex, "md_11", false)) {

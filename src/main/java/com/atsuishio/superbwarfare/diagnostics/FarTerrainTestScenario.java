@@ -260,7 +260,7 @@ public final class FarTerrainTestScenario {
                         return 0;
                      }
 
-                     for (Pair var30 : fixtures) {
+                     for (Pair var30 : (java.util.List<Pair>)(fixtures)) {
                         UUID id = (UUID)var30.component1();
                         int distance = ((Number)var30.component2()).intValue();
                         level.getChunk(256, 4096 + distance >> 4);

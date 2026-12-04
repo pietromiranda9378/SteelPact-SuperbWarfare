@@ -139,7 +139,7 @@ public final class FlightDisplays {
 
    public final boolean isAirlinerId$superbwarfare(@NotNull String id) {
       Intrinsics.checkNotNullParameter(id, "id");
-      String var10000 = StringsKt.substringAfter$default(id, ':', null, 2, null).toLowerCase(Locale.ROOT);
+      String var10000 = StringsKt.substringAfter(id, ':', id).toLowerCase(Locale.ROOT);
       Intrinsics.checkNotNullExpressionValue(var10000, "toLowerCase(...)");
       String name = var10000;
       return StringsKt.contains(name, "757", false) || StringsKt.contains(name, "md_11", false);
@@ -588,11 +588,11 @@ public final class FlightDisplays {
       this.resetInteractiveState$superbwarfare();
       AirlinerDisplayPainter.INSTANCE.resetState();
 
-      for (FlightDisplays.LiveSlot slot : oldLive) {
+      for (FlightDisplays.LiveSlot slot : (java.util.List<FlightDisplays.LiveSlot>)(oldLive)) {
          this.disposeTarget(slot.getTarget(), slot.getTexture());
       }
 
-      for (FlightDisplays.StillSlot slot : oldStill) {
+      for (FlightDisplays.StillSlot slot : (java.util.List<FlightDisplays.StillSlot>)(oldStill)) {
          this.disposeTarget(slot.getTarget(), slot.getTexture());
       }
    }
@@ -720,7 +720,7 @@ public final class FlightDisplays {
                List pending = CollectionsKt.toList(stillRequested);
                stillRequested.clear();
 
-               for (FlightDisplays.RenderSpec spec : pending) {
+               for (FlightDisplays.RenderSpec spec : (java.util.List<FlightDisplays.RenderSpec>)(pending)) {
                   if (!stillSpecToSlot.containsKey(spec)) {
                      try {
                         FlightDisplays.StillSlot slot = this.prepareStillSlot(spec);

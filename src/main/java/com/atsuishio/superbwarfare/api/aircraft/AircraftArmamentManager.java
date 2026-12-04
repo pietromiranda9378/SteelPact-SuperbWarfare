@@ -1405,7 +1405,7 @@ public final class AircraftArmamentManager {
                   var10000 = Language.getInstance().getOrDefault(var13);
                   Intrinsics.checkNotNullExpressionValue(var10000, "getOrDefault(...)");
                } else {
-                  CharSequence var20 = StringsKt.substringAfter$default(id, ':', null, 2, null);
+                  CharSequence var20 = StringsKt.substringAfter(id, ':', id);
                   char[] var14 = new char[]{'_', '/'};
                   Iterable $this$filter$ivx = StringsKt.split(var20, var14, false, 0);
                   int $i$f$filterx = 0;
@@ -1470,7 +1470,7 @@ public final class AircraftArmamentManager {
                   throw new IllegalArgumentException(var19.toString());
                }
             } else {
-               items.merge(item, delta, Integer::sum);
+               items.merge(item, delta, (_m0, _m1) -> ((Number)_m0).intValue() + ((Number)_m1).intValue());
             }
          }
 
@@ -3243,7 +3243,7 @@ public final class AircraftArmamentManager {
          : StringsKt.take(done + " · " + AircraftLoadoutCost.summary(plan.getNet(), (Function1<? super String, String>)(new Function1<String, String>() {
             public final String invoke(String p0) {
                Intrinsics.checkNotNullParameter(p0, "p0");
-               return ((AircraftArmamentManager)(this)).ammoName(p0);
+               return AircraftArmamentManager.INSTANCE.ammoName(p0);
             }
 
          })), 240);
@@ -5579,7 +5579,7 @@ public final class AircraftArmamentManager {
       var59.addProperty("LockTicks", 0);
       Object var54 = var59;
 
-      for (Pair var65 : activex) {
+      for (Pair var65 : (java.util.List<Pair>)(activex)) {
          String weaponxx = (String)var65.component1();
          JsonObject storexx = (JsonObject)var65.component2();
          int itx = this.lockDriverSeat(vehicle, weaponxx);

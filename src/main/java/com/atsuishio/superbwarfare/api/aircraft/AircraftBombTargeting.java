@@ -468,7 +468,7 @@ public final class AircraftBombTargeting {
       } else {
          ListTag list = new ListTag();
 
-         for (BlockPos pos : trimmed) {
+         for (BlockPos pos : (java.util.List<BlockPos>)(trimmed)) {
             CompoundTag var14 = new CompoundTag();
             int $i$a$_also_AircraftBombTargeting$write$1 = 0;
             if (pos != null) {

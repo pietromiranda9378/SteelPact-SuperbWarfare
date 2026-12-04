@@ -387,7 +387,7 @@ public final class Annunciator {
             Pose pose = poseStack.last();
             VertexConsumer caseConsumer = buffers.getBuffer(RenderType.entityCutoutNoCull(CASE_TEXTURE));
 
-            for (Annunciator.Panel panel : panels) {
+            for (Annunciator.Panel panel : (java.util.List<Annunciator.Panel>)(panels)) {
                Intrinsics.checkNotNull(caseConsumer);
                Intrinsics.checkNotNull(pose);
                this.housing(caseConsumer, pose, panel, packedLight);
@@ -413,7 +413,7 @@ public final class Annunciator {
                boolean blink = System.currentTimeMillis() / 300L % 2L == 0L;
                VertexConsumer faces = buffers.getBuffer(RenderType.text(ATLAS));
 
-               for (Annunciator.Panel panel : panels) {
+               for (Annunciator.Panel panel : (java.util.List<Annunciator.Panel>)(panels)) {
                   int rows = (panel.getLamps().size() + panel.getColumns() - 1) / panel.getColumns();
                   float lw = (2 * panel.getHalfW() - 0.008F - (panel.getColumns() - 1) * 0.0025F) / panel.getColumns();
                   float lh = (2 * panel.getHalfH() - 0.008F - (rows - 1) * 0.0025F) / rows;

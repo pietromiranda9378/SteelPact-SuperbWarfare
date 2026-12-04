@@ -56,7 +56,7 @@ public final class BlastDistance {
          if (var10000 == null) {
             return bestx;
          } else {
-            for (OBB boxx : var10000) {
+            for (OBB boxx : (java.util.List<OBB>)(var10000)) {
                double d = toBox(boxx.center, boxx.extents(), boxx.rotation(), point.x, point.y, point.z);
                if (d < bestx) {
                   bestx = d;

@@ -306,7 +306,7 @@ public abstract class MissileProjectile extends DestroyableProjectile implements
                List players = var9.getPlayerList().getPlayers();
                int recipients = 0;
 
-               for (ServerPlayer player : players) {
+               for (ServerPlayer player : (java.util.List<ServerPlayer>)(players)) {
                   if (SeekTool.IS_FRIENDLY.test(player, this.getOwner())) {
                      recipients++;
                      Intrinsics.checkNotNull(player);

@@ -347,7 +347,7 @@ public final class GroundSamLauncher {
                var31 = SetsKt.emptySet();
             }
 
-            for (Entry var5 : var31) {
+            for (Entry var5 : (java.util.List<Entry>)(var31)) {
                Intrinsics.checkNotNull(var5);
                String name = (String)var5.getKey();
                JsonElement value = (JsonElement)var5.getValue();
