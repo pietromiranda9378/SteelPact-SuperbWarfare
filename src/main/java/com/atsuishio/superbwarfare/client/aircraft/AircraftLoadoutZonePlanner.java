@@ -1504,7 +1504,7 @@ public final class AircraftLoadoutZonePlanner {
          }
       }
 
-      String var11 = this.protectedConflictReason(state, protected, choices);
+      String var11 = this.protectedConflictReason(state, protectedVal, choices);
       if (var11 != null) {
          int $i$a$_let_AircraftLoadoutZonePlanner$clearMountsIfSafe$1 = 0;
          return new AircraftLoadoutZonePlanner.PlanOutcome.Refused(var11);
@@ -1582,7 +1582,7 @@ public final class AircraftLoadoutZonePlanner {
          return new AircraftLoadoutZonePlanner.PlanOutcome.Refused("Loadout rules prevent keeping " + store.getName() + " on " + var27.getName());
       } else {
          if (!isTurret) {
-            String var28 = this.protectedConflictReason(state, protected, (Map<String, String>)choices);
+            String var28 = this.protectedConflictReason(state, protectedVal, (Map<String, String>)choices);
             if (var28 != null) {
                int $i$a$_let_AircraftLoadoutZonePlanner$applyUnitStep$3 = 0;
                return new AircraftLoadoutZonePlanner.PlanOutcome.Refused(var28);

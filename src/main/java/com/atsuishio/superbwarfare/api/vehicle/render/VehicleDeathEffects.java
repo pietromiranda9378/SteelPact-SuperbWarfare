@@ -52,7 +52,7 @@ public final class VehicleDeathEffects {
             Intrinsics.checkNotNull(var32, "null cannot be cast to non-null type com.atsuishio.superbwarfare.mixins.FarProjectileChunkMapAccessor");
             nativeVal = (Set)((FarProjectileChunkMapAccessor)var32).sbw$trackedEntities().get(vehicle.getId());
             FarProjectileTrackedEntityAccessor tracked = nativeVal instanceof FarProjectileTrackedEntityAccessor
-               ? (FarProjectileTrackedEntityAccessor)native
+               ? (FarProjectileTrackedEntityAccessor)nativeVal
                : null;
             if (tracked != null) {
                Set var33 = tracked.sbw$seenBy();

@@ -3129,7 +3129,7 @@ public final class AircraftArmamentSnapshot {
       }
 
       private final int optionalInteger(JsonObject json, String key, int var3) {
-         return json.has(key) ? this.integer(json, key, 1, 12) : default;
+         return json.has(key) ? this.integer(json, key, 1, 12) : defaultVal;
       }
 
       @NotNull
