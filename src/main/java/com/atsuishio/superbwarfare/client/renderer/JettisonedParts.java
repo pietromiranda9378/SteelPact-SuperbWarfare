@@ -253,7 +253,7 @@ public final class JettisonedParts {
       Intrinsics.checkNotNullParameter($motion, "$motion");
       Intrinsics.checkNotNullParameter(from, "from");
       Intrinsics.checkNotNullParameter(to, "to");
-      return $motion.sweep(from, to, (_a0, _a1) -> JettisonedParts.tick$lambda$5(motion, _a0, _a1)$lambda$4);
+      return $motion.sweep(from, to, JettisonedParts::tick$lambda$5$lambda$4);
    }
 
       private static final class Part {

@@ -966,7 +966,7 @@ public final class AircraftDetachedWings {
       Intrinsics.checkNotNullParameter($motion, "$motion");
       Intrinsics.checkNotNullParameter(from, "from");
       Intrinsics.checkNotNullParameter(to, "to");
-      return $motion.sweep(from, to, (_a0, _a1) -> AircraftDetachedWings.tick$lambda$12(motion, _a0, _a1)$lambda$11);
+      return $motion.sweep(from, to, AircraftDetachedWings::tick$lambda$12$lambda$11);
    }
 
    private static final void tick$push(
