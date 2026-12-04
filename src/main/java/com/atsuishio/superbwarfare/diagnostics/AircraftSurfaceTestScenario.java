@@ -1337,7 +1337,7 @@ public final class AircraftSurfaceTestScenario {
 
                   Vec3 var34 = var10007.position();
                   Intrinsics.checkNotNullExpressionValue(var34, "position(...)");
-                  var31 = new EntityResult(var32, var34, false, false, null, 16, null);
+                  var31 = new EntityResult(var32, var34, false, false, null);
                   Vec3 var10005 = this.player.position();
                   var10006 = this.target;
                   if (this.target == null) {

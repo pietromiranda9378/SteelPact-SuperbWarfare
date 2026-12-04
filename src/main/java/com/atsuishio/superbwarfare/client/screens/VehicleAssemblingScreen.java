@@ -801,7 +801,7 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
 
          Collection $this$toTypedArray$iv = var44;
          int $i$f$toTypedArray = 0;
-         if ($this$toTypedArray$iv.toArray(new String[0]).length >= 2) {
+         if (((java.util.Collection<String>)$this$toTypedArray$iv).toArray(new String[0]).length >= 2) {
             label83: {
                Object var45 = null;
                CharSequence var19 = typeName;

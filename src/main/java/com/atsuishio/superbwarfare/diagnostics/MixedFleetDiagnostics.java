@@ -286,7 +286,7 @@ public final class MixedFleetDiagnostics {
          Entity var10000 = (Entity)this.player;
          Collection $this$toTypedArray$iv = fields;
          int $i$f$toTypedArray = 0;
-         Object[] var15 = $this$toTypedArray$iv.toArray(new Object[0]);
+         Object[] var15 = ((java.util.Collection<Object>)$this$toTypedArray$iv).toArray(new Object[0]);
          EliteDiagnostics.record(var10000, "mixed_fleet", event, Arrays.copyOf(var15, var15.length));
       }
 

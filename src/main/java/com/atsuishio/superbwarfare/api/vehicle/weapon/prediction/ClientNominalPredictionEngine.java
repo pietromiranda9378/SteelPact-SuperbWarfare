@@ -632,15 +632,7 @@ public final class ClientNominalPredictionEngine {
             new NominalShotResult(NominalShotStatus.NON_FINITE, null, null, null, 0.0, 0, NominalShotDiagnostic.LAUNCH_STATE_NON_FINITE)
          );
       } else {
-         return new NominalPredictionSlice(
-            NominalPredictionSliceStatus.CANCELLED,
-            null,
-            new NominalShotResult(NominalShotStatus.INVALID_CONTEXT, null, null, null, 0.0, 0, NominalShotDiagnostic.PREDICTION_CANCELLED),
-            0,
-            0,
-            26,
-            null
-         );
+         return new NominalPredictionSlice(NominalPredictionSliceStatus.CANCELLED, null, new NominalShotResult(NominalShotStatus.INVALID_CONTEXT, null, null, null, 0.0, 0, NominalShotDiagnostic.PREDICTION_CANCELLED), 0, 0);
       }
    }
 
@@ -707,13 +699,11 @@ public final class ClientNominalPredictionEngine {
    }
 
    private static final NominalPredictionSlice advance$pending(ObjectRef<NominalPredictionCursor> current, IntRef segments, IntRef voxelVisits) {
-      return new NominalPredictionSlice(
-         NominalPredictionSliceStatus.IN_PROGRESS, (NominalPredictionCursor)current.element, null, segments.element, voxelVisits.element, 4, null
-      );
+      return new NominalPredictionSlice(NominalPredictionSliceStatus.IN_PROGRESS, (NominalPredictionCursor)current.element, null, segments.element, voxelVisits.element);
    }
 
    private static final NominalPredictionSlice advance$complete(IntRef segments, IntRef voxelVisits, NominalShotResult result) {
-      return new NominalPredictionSlice(NominalPredictionSliceStatus.COMPLETE, null, result, segments.element, voxelVisits.element, 2, null);
+      return new NominalPredictionSlice(NominalPredictionSliceStatus.COMPLETE, null, result, segments.element, voxelVisits.element);
    }
 
    // $VF: synthetic class

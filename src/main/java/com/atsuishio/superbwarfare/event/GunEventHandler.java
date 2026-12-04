@@ -138,7 +138,7 @@ public final class GunEventHandler {
       Intrinsics.checkNotNullParameter(data, "data");
       Collection $this$toTypedArray$iv = (Collection)Perk.Type.getEntries();
       int $i$f$toTypedArray = 0;
-      Perk.Type[] var3 = $this$toTypedArray$iv.toArray(new Perk.Type[0]);
+      Perk.Type[] var3 = ((java.util.Collection<Perk.Type>)$this$toTypedArray$iv).toArray(new Perk.Type[0]);
       int var14 = 0;
 
       for (int var15 = var3.length; var14 < var15; var14++) {

@@ -281,7 +281,7 @@ public class AmmoBoxItem extends Item {
          if (this.type == null) {
             Collection $this$toTypedArray$iv = (Collection)AmmoBoxItem.AmmoBoxData.EntriesMappings.entries$0;
             int $i$f$toTypedArray = 0;
-            var10000 = $this$toTypedArray$iv.toArray(new Ammo[0]);
+            var10000 = ((java.util.Collection<Ammo>)$this$toTypedArray$iv).toArray(new Ammo[0]);
          } else {
             Ammo[] var4 = new Ammo[]{this.type};
             var10000 = var4;

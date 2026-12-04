@@ -83,7 +83,7 @@ public abstract class SbwWreckageLootProvider implements DataProvider {
 
       Collection $this$toTypedArray$iv = list;
       int $i$f$toTypedArray = 0;
-      CompletableFuture[] var10 = $this$toTypedArray$iv.toArray(new CompletableFuture[0]);
+      CompletableFuture[] var10 = ((java.util.Collection<CompletableFuture>)$this$toTypedArray$iv).toArray(new CompletableFuture[0]);
       CompletableFuture var10000 = CompletableFuture.allOf(Arrays.copyOf(var10, var10.length));
       Intrinsics.checkNotNullExpressionValue(var10000, "allOf(...)");
       return var10000;

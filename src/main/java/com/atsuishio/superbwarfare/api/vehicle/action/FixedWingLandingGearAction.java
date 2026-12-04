@@ -44,6 +44,6 @@ public final class FixedWingLandingGearAction extends VehicleAction {
    @Override
    public VehicleActionState state(@NotNull VehicleActionContext context) {
       Intrinsics.checkNotNullParameter(context, "context");
-      return new VehicleActionState(VehicleFlightActionIds.LANDING_GEAR, 0, null, 6, null);
+      return new VehicleActionState(VehicleFlightActionIds.INSTANCE.getLANDING_GEAR(), 0, null);
    }
 }

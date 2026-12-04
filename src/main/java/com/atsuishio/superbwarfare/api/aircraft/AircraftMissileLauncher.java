@@ -1454,7 +1454,7 @@ public final class AircraftMissileLauncher {
          $tnt,
          ExternalMunitionBlasts.storeShapedBlast($store),
          ExternalMunitionBlasts.storeHitClass($store),
-         () -> AircraftMissileLauncher.launchAt$lambda$26$lambda$25$lambda$24(method, vehicle, player, channel, origin, forward, p, this_runCatching, profile)
+         () -> AircraftMissileLauncher.launchAt$lambda$26$lambda$25$lambda$24($method, $vehicle, $player, $channel, $origin, $forward, $p, $this_runCatching, $profile)
       );
    }
 
@@ -1497,7 +1497,7 @@ public final class AircraftMissileLauncher {
          $tnt,
          ExternalMunitionBlasts.storeShapedBlast($store),
          ExternalMunitionBlasts.storeHitClass($store),
-         () -> AircraftMissileLauncher.launch$lambda$41$lambda$40$lambda$39(method, this_runCatching, args, profile)
+         () -> AircraftMissileLauncher.launch$lambda$41$lambda$40$lambda$39($method, $this_runCatching, $args, $profile)
       );
    }
 

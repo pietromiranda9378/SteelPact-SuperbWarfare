@@ -1314,7 +1314,7 @@ public final class AircraftSurfaceModules {
    private static final boolean repairOnGround$lambda$16(AircraftDamageLayout $layout, VehicleEntity $vehicle, ResourceLocation id) {
       Intrinsics.checkNotNullParameter($vehicle, "$vehicle");
       Intrinsics.checkNotNullParameter(id, "id");
-      return $layout != null && AircraftTailMount.heldBy($layout, id, _a0 -> AircraftSurfaceModules.repairOnGround$lambda$16$lambda$15(vehicle, _a0)) != null;
+      return $layout != null && AircraftTailMount.heldBy($layout, id, _a0 -> AircraftSurfaceModules.repairOnGround$lambda$16$lambda$15($vehicle, _a0)) != null;
    }
 
    private static final Unit repairOnGround$lambda$17(VehicleEntity $vehicle, ResourceLocation id, double health) {

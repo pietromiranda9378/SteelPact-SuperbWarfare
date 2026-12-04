@@ -93,7 +93,7 @@ public final class FarTerrainClient implements BlockAndTintGetter {
    @NotNull
    private static List<String> visibleVehicles = CollectionsKt.emptyList();
    @NotNull
-   private static final FarTerrainCoverageCache coverageCache = new FarTerrainCoverageCache(0, 0, 3, null);
+   private static final FarTerrainCoverageCache coverageCache = new FarTerrainCoverageCache(256, 65536);
    private static int radiusMemo = Integer.MIN_VALUE;
    private static double radiusMemoX = Double.NaN;
    private static double radiusMemoY = Double.NaN;

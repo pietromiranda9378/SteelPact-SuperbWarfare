@@ -85,7 +85,7 @@ public final class PlayerVariablesSyncMessage extends ClientPacketPayload {
                } else {
                   Collection $this$toTypedArray$iv = (Collection)PlayerVariablesSyncMessage.EntriesMappings.entries$0;
                   int $i$f$toTypedArray = 0;
-                  Ammo[] types = $this$toTypedArray$iv.toArray(new Ammo[0]);
+                  Ammo[] types = ((java.util.Collection<Ammo>)$this$toTypedArray$iv).toArray(new Ammo[0]);
                   if (type < types.length) {
                      types[type].set(variables, ((Number)entry.getValue()).intValue());
                   }

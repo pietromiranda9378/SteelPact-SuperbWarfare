@@ -2453,7 +2453,7 @@ public class ProjectileEntity
                   Intrinsics.checkNotNullExpressionValue(var17, "getDirection(...)");
                   BlockPos var18 = result.getBlockPos();
                   Intrinsics.checkNotNullExpressionValue(var18, "getBlockPos(...)");
-                  var10000 = new BulletDecalOption(var17, var18, 0.0F, 0.0F, 0.0F, 28, null);
+                  var10000 = new BulletDecalOption(var17, var18, 0.9F, 0.0F, 0.0F);
                } else {
                   Direction var10002 = result.getDirection();
                   Intrinsics.checkNotNullExpressionValue(var10002, "getDirection(...)");

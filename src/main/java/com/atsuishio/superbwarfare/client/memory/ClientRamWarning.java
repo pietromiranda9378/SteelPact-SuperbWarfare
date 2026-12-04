@@ -567,7 +567,7 @@ public final class ClientRamWarning {
                      break label438;
                   }
 
-                  $mc.execute(() -> ClientRamWarning.restart$lambda$9$lambda$6(attempt, mc, screen));
+                  $mc.execute(() -> ClientRamWarning.restart$lambda$9$lambda$6($attempt, $mc, $screen));
                   var31 = false;
                } catch (Throwable var38) {
                   Process var71 = $attempt.getHelper$superbwarfare();
@@ -579,12 +579,12 @@ public final class ClientRamWarning {
                   if (var71 != null) {
                      CompletableFuture var73 = var71.onExit();
                      if (var73 != null) {
-                        var73.thenRun(() -> ClientRamWarning.restart$lambda$9$lambda$7(attempt));
+                        var73.thenRun(() -> ClientRamWarning.restart$lambda$9$lambda$7($attempt));
                      }
                   }
 
                   Mod.LOGGER.warn("BVP memory restart preparation failed ({})", var38.getClass().getSimpleName());
-                  $mc.execute(() -> ClientRamWarning.restart$lambda$9$lambda$8(mc, screen));
+                  $mc.execute(() -> ClientRamWarning.restart$lambda$9$lambda$8($mc, $screen));
                   var31 = false;
                   break label439;
                } finally {

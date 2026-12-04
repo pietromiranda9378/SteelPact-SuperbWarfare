@@ -79,7 +79,7 @@ public final class VehicleSecondaryFireAction extends VehicleAction {
    @Override
    public VehicleActionState state(@NotNull VehicleActionContext context) {
       Intrinsics.checkNotNullParameter(context, "context");
-      return new VehicleActionState(VehicleWeaponActionIds.FIRE_SECONDARY, this.held ? 1 : 0, null, 4, null);
+      return new VehicleActionState(VehicleWeaponActionIds.FIRE_SECONDARY, this.held ? 1 : 0, null);
    }
 
    @Override

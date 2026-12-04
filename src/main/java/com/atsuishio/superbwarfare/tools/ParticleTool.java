@@ -842,7 +842,7 @@ public final class ParticleTool {
    private static final Unit dispatchExplosionFx$lambda$3(Set $excluded, Level $level, ExplosionFxContext $context) {
       Intrinsics.checkNotNullParameter($level, "$level");
       Intrinsics.checkNotNullParameter($context, "$context");
-      VehicleDeathEffects.INSTANCE.withExclusions($excluded, () -> ParticleTool.dispatchExplosionFx$lambda$3$lambda$2(level, context));
+      VehicleDeathEffects.INSTANCE.withExclusions($excluded, () -> ParticleTool.dispatchExplosionFx$lambda$3$lambda$2($level, $context));
       return Unit.INSTANCE;
    }
 

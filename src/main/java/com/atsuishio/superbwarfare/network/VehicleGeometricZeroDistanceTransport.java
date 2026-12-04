@@ -302,7 +302,7 @@ public final class VehicleGeometricZeroDistanceTransport {
       Intrinsics.checkNotNullParameter($player, "$player");
       Intrinsics.checkNotNullParameter($vehicle, "$vehicle");
       Intrinsics.checkNotNullParameter($message, "$message");
-      $player.server.execute(() -> VehicleGeometricZeroDistanceTransport.admit$lambda$4$lambda$3(player, connection, error, result, vehicle, message));
+      $player.server.execute(() -> VehicleGeometricZeroDistanceTransport.admit$lambda$4$lambda$3($player, $connection, error, result, $vehicle, $message));
       return Unit.INSTANCE;
    }
 

@@ -803,8 +803,8 @@ public final class ServerImpactLookahead {
       BlockHitResult hit = cache.clip(
          var10001,
          var10002,
-         _a0 -> ServerImpactLookahead.predict$lambda$10$lambda$9$lambda$8$lambda$6(level, work, _a0),
-         () -> ServerImpactLookahead.predict$lambda$10$lambda$9$lambda$8$lambda$7(clip, context)
+         _a0 -> ServerImpactLookahead.predict$lambda$10$lambda$9$lambda$8$lambda$6($level, $work, _a0),
+         () -> ServerImpactLookahead.predict$lambda$10$lambda$9$lambda$8$lambda$7($clip, context)
       );
       if (before == cache.getReused()) {
          int var16 = (int)(blockClipsComputed++);
@@ -844,7 +844,7 @@ public final class ServerImpactLookahead {
       if ($blocks != null) {
          ServerImpactLookahead var12 = var10000;
          int $i$a$_let_ServerImpactLookahead$predict$1$1 = 0;
-         Function1 var19 = _a0 -> ServerImpactLookahead.predict$lambda$10$lambda$9$lambda$8(usedCache, round, level, work, clip, _a0);
+         Function1 var19 = _a0 -> ServerImpactLookahead.predict$lambda$10$lambda$9$lambda$8($usedCache, $round, $level, $work, clip, _a0);
          var10000 = var12;
          var10001 = $level;
          var10002 = $round;

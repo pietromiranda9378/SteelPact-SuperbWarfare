@@ -436,7 +436,7 @@ public final class SpatialAudioPlayer {
 
       active = var2;
       lastPlayed = new HashMap<>();
-      impacts = new ImpactCueLimiter(0L, 0, 3, null);
+      impacts = new ImpactCueLimiter(2L, 8);
    }
 
       public static final class OneShot extends AbstractTickableSoundInstance implements DopplerSound, AttributedVehicleSound, VehicleAudioMix.Tagged {

@@ -92,7 +92,7 @@ public final class FixedWingLandingGearInput {
    private final void clear() {
       context = null;
       edge.clear();
-      VehicleActionInputClient.clear(VehicleFlightActionIds.LANDING_GEAR);
+      VehicleActionInputClient.clear(VehicleFlightActionIds.INSTANCE.getLANDING_GEAR());
    }
 
    private final void input(Key key, int action) {
@@ -112,8 +112,8 @@ public final class FixedWingLandingGearInput {
 
             context = next;
             if (ModKeyMappings.FIXED_WING_LANDING_GEAR.isActiveAndMatches(key) && edge.press(key)) {
-               VehicleActionInputClient.sync(next.getVehicle(), VehicleFlightActionIds.LANDING_GEAR, true, "pilot:0");
-               VehicleActionInputClient.sync(next.getVehicle(), VehicleFlightActionIds.LANDING_GEAR, false, "pilot:0");
+               VehicleActionInputClient.sync(next.getVehicle(), VehicleFlightActionIds.INSTANCE.getLANDING_GEAR(), true, "pilot:0");
+               VehicleActionInputClient.sync(next.getVehicle(), VehicleFlightActionIds.INSTANCE.getLANDING_GEAR(), false, "pilot:0");
             }
          }
       }

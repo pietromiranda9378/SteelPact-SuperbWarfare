@@ -39,7 +39,7 @@ public final class VehicleDismountInput {
    @Nullable
    private static VehicleDismountInput.Context context;
    @NotNull
-   private static final VehicleDismountGesture gesture = new VehicleDismountGesture(0L, 1, null);
+   private static final VehicleDismountGesture gesture = new VehicleDismountGesture();
 
    private VehicleDismountInput() {
    }

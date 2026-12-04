@@ -44,6 +44,6 @@ public final class FixedWingWingSweepAction extends VehicleAction {
    @Override
    public VehicleActionState state(@NotNull VehicleActionContext context) {
       Intrinsics.checkNotNullParameter(context, "context");
-      return new VehicleActionState(VehicleFlightActionIds.WING_SWEEP, 0, null, 6, null);
+      return new VehicleActionState(VehicleFlightActionIds.INSTANCE.getWING_SWEEP(), 0, null);
    }
 }

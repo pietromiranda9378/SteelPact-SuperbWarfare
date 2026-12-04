@@ -535,7 +535,7 @@ public final class RoundManager {
             Packet vanilla = null;
             Collection $this$toTypedArray$iv = round.getSeenBy();
             int $i$f$toTypedArray = 0;
-            ServerPlayer[] var4 = $this$toTypedArray$iv.toArray(new ServerPlayer[0]);
+            ServerPlayer[] var4 = ((java.util.Collection<ServerPlayer>)$this$toTypedArray$iv).toArray(new ServerPlayer[0]);
             int var12 = 0;
 
             for (int var13 = var4.length; var12 < var13; var12++) {
@@ -705,7 +705,7 @@ public final class RoundManager {
          Intrinsics.checkNotNullExpressionValue(var10000, "<get-values>(...)");
          Collection $this$toTypedArray$iv = var10000;
          int $i$f$toTypedArray = 0;
-         RoundManager.Out[] var1 = $this$toTypedArray$iv.toArray(new RoundManager.Out[0]);
+         RoundManager.Out[] var1 = ((java.util.Collection<RoundManager.Out>)$this$toTypedArray$iv).toArray(new RoundManager.Out[0]);
          int var5 = 0;
 
          for (int var6 = var1.length; var5 < var6; var5++) {

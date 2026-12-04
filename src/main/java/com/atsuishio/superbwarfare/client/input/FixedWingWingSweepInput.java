@@ -92,7 +92,7 @@ public final class FixedWingWingSweepInput {
    private final void clear() {
       context = null;
       edge.clear();
-      VehicleActionInputClient.clear(VehicleFlightActionIds.WING_SWEEP);
+      VehicleActionInputClient.clear(VehicleFlightActionIds.INSTANCE.getWING_SWEEP());
    }
 
    private final void input(Key key, int action) {
@@ -112,8 +112,8 @@ public final class FixedWingWingSweepInput {
 
             context = next;
             if (ModKeyMappings.FIXED_WING_WING_SWEEP.isActiveAndMatches(key) && edge.press(key)) {
-               VehicleActionInputClient.sync(next.getVehicle(), VehicleFlightActionIds.WING_SWEEP, true, "pilot:0");
-               VehicleActionInputClient.sync(next.getVehicle(), VehicleFlightActionIds.WING_SWEEP, false, "pilot:0");
+               VehicleActionInputClient.sync(next.getVehicle(), VehicleFlightActionIds.INSTANCE.getWING_SWEEP(), true, "pilot:0");
+               VehicleActionInputClient.sync(next.getVehicle(), VehicleFlightActionIds.INSTANCE.getWING_SWEEP(), false, "pilot:0");
             }
          }
       }

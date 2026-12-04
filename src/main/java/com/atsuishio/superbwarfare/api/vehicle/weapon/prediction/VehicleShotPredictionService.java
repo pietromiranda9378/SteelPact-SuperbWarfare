@@ -289,15 +289,7 @@ public final class VehicleShotPredictionService {
    @JvmStatic
    @NotNull
    public static final NominalPredictionSlice cancelClientNominalPrediction() {
-      return new NominalPredictionSlice(
-         NominalPredictionSliceStatus.CANCELLED,
-         null,
-         new NominalShotResult(NominalShotStatus.INVALID_CONTEXT, null, null, null, 0.0, 0, NominalShotDiagnostic.PREDICTION_CANCELLED),
-         0,
-         0,
-         26,
-         null
-      );
+      return new NominalPredictionSlice(NominalPredictionSliceStatus.CANCELLED, null, new NominalShotResult(NominalShotStatus.INVALID_CONTEXT, null, null, null, 0.0, 0, NominalShotDiagnostic.PREDICTION_CANCELLED), 0, 0);
    }
 
    @JvmStatic

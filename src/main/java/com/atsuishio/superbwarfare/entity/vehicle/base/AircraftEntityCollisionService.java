@@ -194,7 +194,7 @@ public final class AircraftEntityCollisionService {
       Intrinsics.checkNotNullParameter($nativeVal, "$nativeVal");
       Intrinsics.checkNotNullParameter(movement, "movement");
       Intrinsics.checkNotNullParameter(box, "box");
-      return AircraftEntityMovement.INSTANCE.resolve(movement, box, $parts, (_a0, _a1) -> AircraftEntityCollisionService.tryCollide$lambda$7$lambda$6(entity, nativeVal, _a0, _a1));
+      return AircraftEntityMovement.INSTANCE.resolve(movement, box, $parts, (_a0, _a1) -> AircraftEntityCollisionService.tryCollide$lambda$7$lambda$6($entity, $nativeVal, _a0, _a1));
    }
 
    private static final CharSequence tryCollide$lambda$8(Pair it) {

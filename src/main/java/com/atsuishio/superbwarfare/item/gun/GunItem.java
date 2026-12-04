@@ -1178,7 +1178,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
          Direction var10002 = result.getDirection();
          Intrinsics.checkNotNullExpressionValue(var10002, "getDirection(...)");
          Intrinsics.checkNotNull(blockPos);
-         BulletDecalOption bulletDecalOption = new BulletDecalOption(var10002, blockPos, 0.0F, 0.0F, 0.0F, 28, null);
+         BulletDecalOption bulletDecalOption = new BulletDecalOption(var10002, blockPos, 0.9F, 0.0F, 0.0F);
          ParticleTool.sendParticle(level, bulletDecalOption, pos.x, pos.y, pos.z, 1, 0.0, 0.0, 0.0, 0.0, true);
       }
 
@@ -1395,7 +1395,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
       Intrinsics.checkNotNullParameter($stack, "$stack");
       return (IEnergyStorage)(
          new ItemEnergyStorage(
-            $stack, _a0 -> GunItem.initCapabilities$lambda$9$lambda$6(stack, _a0), _a0 -> GunItem.initCapabilities$lambda$9$lambda$7(stack, _a0), _a0 -> GunItem.initCapabilities$lambda$9$lambda$8(stack, _a0)
+            $stack, _a0 -> GunItem.initCapabilities$lambda$9$lambda$6($stack, _a0), _a0 -> GunItem.initCapabilities$lambda$9$lambda$7($stack, _a0), _a0 -> GunItem.initCapabilities$lambda$9$lambda$8($stack, _a0)
          )
       );
    }
@@ -1468,7 +1468,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
             }
          }
 
-         return new EntityResult(target, hitPos, headshot, legShot, null, 16, null);
+         return new EntityResult(target, hitPos, headshot, legShot, null);
       }
 
       // $VF: synthetic method

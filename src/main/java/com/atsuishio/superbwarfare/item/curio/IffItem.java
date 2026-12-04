@@ -198,7 +198,7 @@ public class IffItem extends Item implements ICurioItem {
          MinecraftUtil.sendPacketTo(var24, new EntitySyncMessage(var26, list, true));
          Intrinsics.checkNotNull($players);
          List playerList = SequencesKt.toList(
-            SequencesKt.mapNotNull(CollectionsKt.asSequence($players), _a0 -> IffItem.Companion.onIFFItemServerTick$lambda$5$lambda$3$lambda$2(level, player, _a0))
+            SequencesKt.mapNotNull(CollectionsKt.asSequence($players), _a0 -> IffItem.Companion.onIFFItemServerTick$lambda$5$lambda$3$lambda$2($level, $player, _a0))
          );
          var24 = (Player)$player;
          var26 = $level.dimension().location();

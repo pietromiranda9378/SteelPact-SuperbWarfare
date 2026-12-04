@@ -129,7 +129,7 @@ public final class KillMessageOverlay extends CommonOverlay {
 
       Collection $this$toTypedArray$iv = KillMessageHandler.INSTANCE.getQUEUE();
       int $i$f$toTypedArray = 0;
-      LivingKillRecord[] arr = $this$toTypedArray$iv.toArray(new LivingKillRecord[0]);
+      LivingKillRecord[] arr = ((java.util.Collection<LivingKillRecord>)$this$toTypedArray$iv).toArray(new LivingKillRecord[0]);
       LivingKillRecord var23 = arr[0];
       Intrinsics.checkNotNull(arr[0]);
       LivingKillRecord record = var23;

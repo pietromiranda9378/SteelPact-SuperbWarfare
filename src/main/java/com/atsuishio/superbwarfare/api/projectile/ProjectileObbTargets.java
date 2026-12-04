@@ -66,7 +66,7 @@ public final class ProjectileObbTargets {
             Intrinsics.checkNotNullExpressionValue(var8, "<get-keys>(...)");
             Collection $this$toTypedArray$iv = var8;
             int $i$f$toTypedArray = 0;
-            return $this$toTypedArray$iv.toArray(new ProjectileObbTargets.Target[0]);
+            return ((java.util.Collection<ProjectileObbTargets.Target>)$this$toTypedArray$iv).toArray(new ProjectileObbTargets.Target[0]);
          }
       }
    }

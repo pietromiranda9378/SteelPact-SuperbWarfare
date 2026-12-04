@@ -235,7 +235,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
          this.gunDataTag = this.getOrPut("GunData");
          this.perkTag = this.getOrPut("Perks");
          this.attachmentTag = this.getOrPut("Attachments");
-         this.propertyOverrideString = new StringValue(this.gunDataTag, "Override", null, 4, null);
+         this.propertyOverrideString = new StringValue(this.gunDataTag, "Override", null);
          this.selectedAmmoType = new IntValue(this.gunDataTag, "SelectedAmmoType", 0);
          this.selectedFireMode = new IntValue(this.gunDataTag, "SelectedFireMode", 0);
          this.fireIndex = new IntValue(this.gunDataTag, "FireIndex", 0);
@@ -384,13 +384,13 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
    public final <T> T get(@NotNull GunProp<?, T> prop) {
       Intrinsics.checkNotNullParameter(prop, "prop");
       int revision = dataRevision.get();
-      PMC cached = this.pmc;
+      PMC<GunData, DefaultGunData> cached = this.pmc;
       GunData.VehiclePropertyKey key = this.vehiclePropertyKey();
       boolean unchanged = key != null ? Intrinsics.areEqual(key, this.vehiclePropertyKey) : MinecraftUtil.sameWith(this.stack, this.lastTimeStack);
       if (unchanged && this.resolvedDataRevision == revision && cached != null) {
          return cached.get(prop);
       } else {
-         PMC pmc = new PMC<>(this);
+         PMC<GunData, DefaultGunData> pmc = new PMC<>(this);
          this.pmc = pmc;
          this.vehiclePropertyKey = key;
          this.lastTimeStack = key == null ? this.stack.copy() : null;
@@ -406,7 +406,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
 
          Collection $this$toTypedArray$iv = (Collection)Perk.Type.getEntries();
          int $i$f$toTypedArray = 0;
-         Perk.Type[] installation = $this$toTypedArray$iv.toArray(new Perk.Type[0]);
+         Perk.Type[] installation = ((java.util.Collection<Perk.Type>)$this$toTypedArray$iv).toArray(new Perk.Type[0]);
          int var15 = 0;
 
          for (int var16 = installation.length; var15 < var16; var15++) {
@@ -1296,7 +1296,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
    public final double getDamageReduceRate() {
       Collection $this$toTypedArray$iv = (Collection)Perk.Type.getEntries();
       int $i$f$toTypedArray = 0;
-      Perk.Type[] var1 = $this$toTypedArray$iv.toArray(new Perk.Type[0]);
+      Perk.Type[] var1 = ((java.util.Collection<Perk.Type>)$this$toTypedArray$iv).toArray(new Perk.Type[0]);
       int var14 = 0;
 
       for (int var15 = var1.length; var14 < var15; var14++) {
@@ -1331,7 +1331,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
    public final double getDamageReduceMinDistance() {
       Collection $this$toTypedArray$iv = (Collection)Perk.Type.getEntries();
       int $i$f$toTypedArray = 0;
-      Perk.Type[] var1 = $this$toTypedArray$iv.toArray(new Perk.Type[0]);
+      Perk.Type[] var1 = ((java.util.Collection<Perk.Type>)$this$toTypedArray$iv).toArray(new Perk.Type[0]);
       int var14 = 0;
 
       for (int var15 = var1.length; var14 < var15; var14++) {

@@ -46,7 +46,7 @@ public abstract non-sealed class ClientPacketPayload extends PacketPayload {
    private static final Runnable handleInternal$lambda$3$lambda$2(PacketPayload $message, Supplier $context) {
       Intrinsics.checkNotNullParameter($message, "$message");
       Intrinsics.checkNotNullParameter($context, "$context");
-      return (Runnable)(() -> ClientPacketPayload.handleInternal$lambda$3$lambda$2$lambda$1(message, context));
+      return (Runnable)(() -> ClientPacketPayload.handleInternal$lambda$3$lambda$2$lambda$1($message, $context));
    }
 
    private static final void handleInternal$lambda$3(PacketPayload $message, RegisteredPacketSchema $registered, long $queuedAt, Supplier $context) {
@@ -56,7 +56,7 @@ public abstract non-sealed class ClientPacketPayload extends PacketPayload {
       long startedAt = System.nanoTime();
 
       try {
-         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> ClientPacketPayload.handleInternal$lambda$3$lambda$2(message, context));
+         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> ClientPacketPayload.handleInternal$lambda$3$lambda$2($message, $context));
       } catch (Throwable var10) {
          PacketFailureLog.INSTANCE.report("client", $message, var10);
       } finally {
