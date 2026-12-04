@@ -8,7 +8,7 @@ internal object WeaponSnapshotPublisher {
       var changed: Any = null
 
       for (Entry var6 : live.entrySet()) {
-         val p0: java.lang.String = var6.getKey() as java.lang.String
+         val p0: String = var6.getKey() as String
          val var8: Any = var6.getValue()
          if (!(var8 == published.get(p0))) {
             var var10000: Any = changed

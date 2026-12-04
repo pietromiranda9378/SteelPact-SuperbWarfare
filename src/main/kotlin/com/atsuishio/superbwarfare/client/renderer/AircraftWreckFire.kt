@@ -164,7 +164,7 @@ public object AircraftWreckFire {
                   )
                   val var56: Int = if (var53) smokeLod(var48.distanceToSqr(mc.gameRenderer.getMainCamera().getPosition())) else 1
                   if (budget > 0 && Math.floorMod(var49, 3L * var56.toLong()) == 0L && var35 > 0.01F) {
-                     AircraftCombatParticles.INSTANCE.wreckFlame(var48, var35)
+                     AircraftCombatParticles.wreckFlame(var48, var35)
                      budget += -1
                   }
 
@@ -194,7 +194,7 @@ public object AircraftWreckFire {
                   val var33: Double = AircraftWreckFlightStrategy.Companion.noseDownIntensity$superbwarfare(vehicle.getXRot().toDouble())
                   val flameScale: Float = (1 + var33 * 0.8).toFloat()
                   val segments: Int = 2 + var33.toInt()
-                  val points: java.util.List = if (vehicle.isWreck()) this.engines(vehicle) else CollectionsKt.emptyList()
+                  val points: java.util.List = if (vehicle.isWreck()) this.engines(vehicle) else emptyList()
                   val phase: java.util.Iterator = points.iterator()
                   var local: Int = 0
 
@@ -227,7 +227,7 @@ public object AircraftWreckFire {
                      }
 
                      if (budget > 0) {
-                        AircraftCombatParticles.INSTANCE.fire(pointx, 2.8F * (float)(1.toDouble() + var33 * 0.25), true)
+                        AircraftCombatParticles.fire(pointx, 2.8F * (float)(1.toDouble() + var33 * 0.25), true)
                         budget += -1
                      }
                   }
@@ -235,7 +235,7 @@ public object AircraftWreckFire {
                   value.setPrevious(points)
                   val phasex: Long = (tick + (uuid.getLeastSignificantBits() and 15L)) % 16
                   val var40: Int = AircraftWreckBreakup.mask(vehicle)
-                  val var42: java.util.Iterator = CollectionsKt.listOf(
+                  val var42: java.util.Iterator = listOf(
                         new ResourceLocation[]{AircraftSurfaceModules.WING_LEFT, AircraftSurfaceModules.WING_RIGHT}
                      )
                      .iterator()
@@ -245,12 +245,12 @@ public object AircraftWreckFire {
                      val indexx: Int = var45++
                      val id: ResourceLocation = var42.next() as ResourceLocation
                      if ((vehicle.isWreck() || (var40 and 1 shl indexx) != 0) && ((var40 and 1 shl indexx) != 0 || phasex < 7 + (var33 * 7).toInt())) {
-                        val var63: Vec3 = AircraftSurfaceModules.INSTANCE.wreckFirePosition(vehicle, id, 1.0F)
+                        val var63: Vec3 = AircraftSurfaceModules.wreckFirePosition(vehicle, id, 1.0F)
                         if (var63 != null) {
                            if (budget > 1) {
-                              AircraftCombatParticles.INSTANCE.fire(var63, 1.1F * flameScale, false)
+                              AircraftCombatParticles.fire(var63, 1.1F * flameScale, false)
                               if (tick % 2L == 0L) {
-                                 AircraftCombatParticles.INSTANCE.fire(var63, 2.1F * (float)(1.toDouble() + var33 * 0.25), true)
+                                 AircraftCombatParticles.fire(var63, 2.1F * (float)(1.toDouble() + var33 * 0.25), true)
                               }
 
                               budget -= 2
@@ -361,7 +361,7 @@ public object AircraftWreckFire {
 
          var47 = `$this$mapTo$iv$iv` as java.util.List
       } else {
-         var47 = CollectionsKt.emptyList()
+         var47 = emptyList()
       }
 
       var locals: java.util.List = var47
@@ -398,7 +398,7 @@ public object AircraftWreckFire {
       }
 
       if (locals.isEmpty()) {
-         locals = CollectionsKt.listOf(Vec3(0.0, vehicle.getBbHeight().toDouble() * 0.45, (double)(-vehicle.getBbWidth()) * 0.35))
+         locals = listOf(Vec3(0.0, vehicle.getBbHeight().toDouble() * 0.45, (double)(-vehicle.getBbWidth()) * 0.35))
       }
 
       val var24: Matrix4d = vehicle.getVehicleTransform(1.0F)
@@ -429,8 +429,8 @@ public object AircraftWreckFire {
                   }
 
                   val `element$iv`: Double = `$this$all$iv`[var9]
-                  if (java.lang.Double.isInfinite(`$this$all$iv`[var9])
-                     || java.lang.Double.isNaN(`$this$all$iv`[var9])
+                  if (Double.isInfinite(`$this$all$iv`[var9])
+                     || Double.isNaN(`$this$all$iv`[var9])
                      || !(Math.abs(`$this$all$iv`[var9]) <= 64.0)) {
                      var19 = false
                      break
@@ -467,10 +467,10 @@ public object AircraftWreckFire {
 
    @JvmStatic
    fun `tick$lambda$1`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
-   private data class Seen(vehicle: VehicleEntity, observed: Long, previous: List<Vec3> = CollectionsKt.emptyList(), scrape: Vec3? = null) {
+   private data class Seen(vehicle: VehicleEntity, observed: Long, previous: List<Vec3> = emptyList(), scrape: Vec3? = null) {
       public final var vehicle: VehicleEntity
          internal set
 
@@ -515,7 +515,7 @@ public object AircraftWreckFire {
       }
 
       public override fun hashCode(): Int {
-         return ((this.vehicle.hashCode() * 31 + java.lang.Long.hashCode(this.observed)) * 31 + this.previous.hashCode()) * 31
+         return ((this.vehicle.hashCode() * 31 + Long.hashCode(this.observed)) * 31 + this.previous.hashCode()) * 31
             + (if (this.scrape == null) 0 else this.scrape.hashCode())
       }
 

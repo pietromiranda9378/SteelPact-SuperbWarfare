@@ -327,7 +327,7 @@ internal class FixedWingWorldContactProbe(vehicle: VehicleEntity) {
                         }
                      }
 
-                     val var78: java.util.List = FixedWingTerrainPrisms.INSTANCE.compact(terrain, solidCells)
+                     val var78: java.util.List = FixedWingTerrainPrisms.compact(terrain, solidCells)
 
                      for (AABB obstaclexx : compactTerrain) {
                         if (var76.intersects(obstaclexx)) {
@@ -389,7 +389,7 @@ internal class FixedWingWorldContactProbe(vehicle: VehicleEntity) {
                                           if (terrainBoxes == null)
                                              var88 > bestPriority
                                              else
-                                             AircraftTerrainContactQuery.INSTANCE.preferred(var107, info.getLandingGear(), best, bestGear)
+                                             AircraftTerrainContactQuery.preferred(var107, info.getLandingGear(), best, bestGear)
                                        )) {
                                        best = var107
                                        bestGear = info.getLandingGear()
@@ -418,7 +418,7 @@ internal class FixedWingWorldContactProbe(vehicle: VehicleEntity) {
       public const val MAX_SHAPES: Int
    }
 
-   public data class Result(contact: Contact?, landingGear: Boolean, complete: Boolean, cells: Int, emptySections: Int, bodyOverlap: Boolean = false) {
+   public data class Result(val contact: Contact?, val landingGear: Boolean, val complete: Boolean, val cells: Int, val emptySections: Int, val bodyOverlap: Boolean = false) {
       public final val contact: Contact?
       public final val landingGear: Boolean
       public final val complete: Boolean
@@ -478,8 +478,8 @@ internal class FixedWingWorldContactProbe(vehicle: VehicleEntity) {
          return (
                   (
                            (
-                                    ((if (this.contact == null) 0 else this.contact.hashCode()) * 31 + java.lang.Boolean.hashCode(this.landingGear)) * 31
-                                       + java.lang.Boolean.hashCode(this.complete)
+                                    ((if (this.contact == null) 0 else this.contact.hashCode()) * 31 + Boolean.hashCode(this.landingGear)) * 31
+                                       + Boolean.hashCode(this.complete)
                                  )
                                  * 31
                               + Integer.hashCode(this.cells)
@@ -488,7 +488,7 @@ internal class FixedWingWorldContactProbe(vehicle: VehicleEntity) {
                      + Integer.hashCode(this.emptySections)
                )
                * 31
-            + java.lang.Boolean.hashCode(this.bodyOverlap)
+            + Boolean.hashCode(this.bodyOverlap)
       }
 
       public override operator fun equals(other: Any?): Boolean {

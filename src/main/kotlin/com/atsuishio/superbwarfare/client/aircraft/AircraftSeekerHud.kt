@@ -18,15 +18,15 @@ public object AircraftSeekerHud {
 
    public fun reset() {
       presentation.reset()
-      AircraftSeekerSounds.INSTANCE.reset()
-      AircraftHelmetSightClient.INSTANCE.reset()
+      AircraftSeekerSounds.reset()
+      AircraftHelmetSightClient.reset()
    }
 
    internal fun angularRadiusPixels(halfAngleDeg: Double, fovYDeg: Double, screenHeight: Int): Double {
-      return if (!java.lang.Double.isInfinite(halfAngleDeg)
-            && !java.lang.Double.isNaN(halfAngleDeg)
-            && !java.lang.Double.isInfinite(fovYDeg)
-            && !java.lang.Double.isNaN(fovYDeg)
+      return if (!Double.isInfinite(halfAngleDeg)
+            && !Double.isNaN(halfAngleDeg)
+            && !Double.isInfinite(fovYDeg)
+            && !Double.isNaN(fovYDeg)
             && screenHeight > 0)
          Math.tan(Math.toRadians(RangesKt.coerceIn(halfAngleDeg, 0.25, 85.0)))
             / Math.tan(Math.toRadians(RangesKt.coerceIn(fovYDeg, 5.0, 170.0) * 0.5))
@@ -63,9 +63,9 @@ public object AircraftSeekerHud {
             val projectedCentre: Vec3 = var10000
             if (!(var10000.z <= 0.01)) {
                var fovYDeg: Double = var10000.x
-               if (!java.lang.Double.isInfinite(var10000.x) && !java.lang.Double.isNaN(fovYDeg)) {
+               if (!Double.isInfinite(var10000.x) && !Double.isNaN(fovYDeg)) {
                   fovYDeg = var10000.y
-                  if (!java.lang.Double.isInfinite(var10000.y) && !java.lang.Double.isNaN(fovYDeg)) {
+                  if (!Double.isInfinite(var10000.y) && !Double.isNaN(fovYDeg)) {
                      var fittedRadius: Double
                      var innerTrackerRadius: Double
                      run label184@{
@@ -87,9 +87,9 @@ public object AircraftSeekerHud {
                               run label179@{
                                  if (var10000.z > 0.01) {
                                     var i: Double = var10000.x
-                                    if (!java.lang.Double.isInfinite(var10000.x) && !java.lang.Double.isNaN(i)) {
+                                    if (!Double.isInfinite(var10000.x) && !Double.isNaN(i)) {
                                        i = var10000.y
-                                       if (!java.lang.Double.isInfinite(var10000.y) && !java.lang.Double.isNaN(i)) {
+                                       if (!Double.isInfinite(var10000.y) && !Double.isNaN(i)) {
                                           var72 = true
                                           return@label179
                                        }
@@ -134,9 +134,9 @@ public object AircraftSeekerHud {
                      graphics.enableScissor(0, 0, width, height)
 
                      try {
-                        if (SetsKt.setOf(new java.lang.String[]{"ANTI_RADIATION", "GROUND_INFRARED"}).contains(seek.getGuidanceMode())) {
+                        if (SetsKt.setOf(new String[]{"ANTI_RADIATION", "GROUND_INFRARED"}).contains(seek.getGuidanceMode())) {
                            val var59: Double = circle.getRadius()
-                           val var63: java.util.List = CollectionsKt.listOf(
+                           val var63: java.util.List = listOf(
                               new Vec3[]{
                                  Vec3(circle.getX() - var59, circle.getY() - var59, 1.0),
                                  Vec3(circle.getX() + var59, circle.getY() - var59, 1.0),
@@ -262,7 +262,7 @@ public object AircraftSeekerHud {
          .endVertex()
    }
 
-   public data class Search(x: Double, y: Double, radius: Double) {
+   public data class Search(val x: Double, val y: Double, val radius: Double) {
       public final val x: Double
       public final val y: Double
       public final val radius: Double
@@ -294,7 +294,7 @@ public object AircraftSeekerHud {
       }
 
       public override fun hashCode(): Int {
-         return (java.lang.Double.hashCode(this.x) * 31 + java.lang.Double.hashCode(this.y)) * 31 + java.lang.Double.hashCode(this.radius)
+         return (Double.hashCode(this.x) * 31 + Double.hashCode(this.y)) * 31 + Double.hashCode(this.radius)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -304,12 +304,12 @@ public object AircraftSeekerHud {
             return false
          } else {
             val var2: AircraftSeekerHud.Search = other as AircraftSeekerHud.Search
-            if (java.lang.Double.compare(this.x, (other as AircraftSeekerHud.Search).x) != 0) {
+            if (Double.compare(this.x, (other as AircraftSeekerHud.Search).x) != 0) {
                return false
-            } else if (java.lang.Double.compare(this.y, var2.y) != 0) {
+            } else if (Double.compare(this.y, var2.y) != 0) {
                return false
             } else {
-               return java.lang.Double.compare(this.radius, var2.radius) == 0
+               return Double.compare(this.radius, var2.radius) == 0
             }
          }
       }

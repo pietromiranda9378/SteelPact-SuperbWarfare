@@ -35,7 +35,7 @@ object EliteDiagnostics {
     private var startedServerTick: Int = 0
     private var lastOutcome: String = "Elite diagnostics disabled"
     private const val MAX_CAPTURE_TICKS: Int = 6000
-    private val clientCountersOnly: Boolean = java.lang.Boolean.getBoolean("bvp.diagnostics.countersOnly")
+    private val clientCountersOnly: Boolean = Boolean.getBoolean("bvp.diagnostics.countersOnly")
 
     private fun clientCategoryEnabled(category: String): Boolean {
         return !clientCountersOnly || category == "performance"
@@ -84,7 +84,7 @@ object EliteDiagnostics {
             return "Elite diagnostics are disabled in this playtest artifact"
         }
         stop(server)
-        NetworkTelemetry.INSTANCE.resetElite()
+        NetworkTelemetry.resetElite()
         val session = UUID.randomUUID()
         serverEntityScope = entityIds
         val sink = open(session, "server", entityIds)
@@ -97,7 +97,7 @@ object EliteDiagnostics {
     }
 
     fun stop(server: MinecraftServer): String {
-        NetworkTelemetry.INSTANCE.flushElite(true)
+        NetworkTelemetry.flushElite(true)
         val previous = serverSink
         serverSink = null
         serverEntityScope = null
@@ -131,10 +131,10 @@ object EliteDiagnostics {
             return
         }
         if (!isServerEnabled() && !isClientEnabled() && enabled) {
-            NetworkTelemetry.INSTANCE.resetElite()
+            NetworkTelemetry.resetElite()
         }
         if (!enabled) {
-            NetworkTelemetry.INSTANCE.flushElite(true)
+            NetworkTelemetry.flushElite(true)
         }
         clientSink?.close()
         clientSink = if (enabled) open(session, "client") else null

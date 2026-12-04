@@ -22,7 +22,7 @@ internal object AircraftLoadoutLayout {
 
       for (AircraftLoadoutLayout.Anchor anchor : CollectionsKt.sortedWith(anchors, new AircraftLoadoutLayout$place$$inlined$sortedBy$1())) {
          val var38: Pair = TuplesKt.to(RangesKt.coerceIn(var37.getX() - 10, left, right), RangesKt.coerceIn(var37.getY() + 12, 52, bottom))
-         var var10000: java.util.Collection = CollectionsKt.listOf(var38)
+         var var10000: java.util.Collection = listOf(var38)
          val position: java.lang.Iterable = RangesKt.step((IntRange(52, bottom)) as IntProgression, 18) as java.lang.Iterable
          val `$i$f$minByOrNull`: java.util.Collection = ArrayList()
          var `minElem$iv`: Any = position.iterator()
@@ -97,7 +97,7 @@ internal object AircraftLoadoutLayout {
                      + Math.pow(
                         (double)(((var52 as Pair).component2() as java.lang.Number).toInt() - (var38.getSecond() as java.lang.Number).toInt()), 2.toDouble()
                      )
-                  if (java.lang.Double.compare(var48, var56) > 0) {
+                  if (Double.compare(var48, var56) > 0) {
                      `minElem$iv` = var52
                      var48 = var56
                   }
@@ -120,7 +120,7 @@ internal object AircraftLoadoutLayout {
       return assigned
    }
 
-   public data class Anchor(id: String, name: String, x: Int, y: Int) {
+   public data class Anchor(val id: String, val name: String, val x: Int, val y: Int) {
       public final val id: String
       public final val name: String
       public final val x: Int
@@ -181,7 +181,7 @@ internal object AircraftLoadoutLayout {
       }
    }
 
-   public data class Placement(anchor: com.atsuishio.superbwarfare.client.aircraft.AircraftLoadoutLayout.Anchor, x: Int, y: Int) {
+   public data class Placement(val anchor: com.atsuishio.superbwarfare.client.aircraft.AircraftLoadoutLayout.Anchor, val x: Int, val y: Int) {
       public final val anchor: com.atsuishio.superbwarfare.client.aircraft.AircraftLoadoutLayout.Anchor
       public final val x: Int
       public final val y: Int

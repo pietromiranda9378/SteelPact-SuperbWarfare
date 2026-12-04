@@ -177,17 +177,17 @@ public object AircraftSensorDisplay {
                   return
                }
 
-               val var23: Vec3 = AircraftArmamentRegistry.INSTANCE.vector(feed.get("Origin"))
+               val var23: Vec3 = AircraftArmamentRegistry.vector(feed.get("Origin"))
                if (var23 == null) {
                   throw IllegalArgumentException("Required value was null.".toString())
                }
 
-               val var24: Vec3 = AircraftArmamentRegistry.INSTANCE.vector(feed.get("Target"))
+               val var24: Vec3 = AircraftArmamentRegistry.vector(feed.get("Target"))
                if (var24 == null) {
                   throw IllegalArgumentException("Required value was null.".toString())
                }
 
-               val var25: Vec3 = AircraftArmamentRegistry.INSTANCE.vector(feed.get("Velocity"))
+               val var25: Vec3 = AircraftArmamentRegistry.vector(feed.get("Velocity"))
                if (var25 == null) {
                   throw IllegalArgumentException("Required value was null.".toString())
                }
@@ -234,7 +234,7 @@ public object AircraftSensorDisplay {
    }
 
    public fun podView(vehicle: VehicleEntity, partial: Float): com.atsuishio.superbwarfare.client.flightdisplay.AircraftSensorDisplay.View? {
-      if (this.podEnabled(vehicle) && !java.lang.Float.isInfinite(partial) && !java.lang.Float.isNaN(partial) && !AircraftArmamentClient.sensorView(vehicle)) {
+      if (this.podEnabled(vehicle) && !Float.isInfinite(partial) && !Float.isNaN(partial) && !AircraftArmamentClient.sensorView(vehicle)) {
          val mc: Minecraft = Minecraft.getInstance()
          val var10000: AircraftArmamentSnapshot = AircraftArmamentClient.getVehicleSnapshot(vehicle)
          if (var10000 == null) {
@@ -244,12 +244,12 @@ public object AircraftSensorDisplay {
             if (var26 == null) {
                return null
             } else {
-               val var27: Vec3 = AircraftArmamentClient.INSTANCE.podOrigin(vehicle, partial)
+               val var27: Vec3 = AircraftArmamentClient.podOrigin(vehicle, partial)
                if (var27 == null) {
                   return null
                } else {
                   if (rememberedPodLocal == null && !AircraftSensorRenderPass.active()) {
-                     val hull: Vec3 = FixedWingGunSight.INSTANCE.laserRay(vehicle, var27)
+                     val hull: Vec3 = FixedWingGunSight.laserRay(vehicle, var27)
                      val local: Camera = mc.gameRenderer.getMainCamera()
                      val var28: Vec3
                      if (local.isInitialized()) {
@@ -580,15 +580,15 @@ public object AircraftSensorDisplay {
             val accent: Int = if (laserActive) -18384 else color
             graphics.drawString(mc.font, label, 12, 12, color, false)
             if (!clear) {
-               val modeTag: java.lang.String = if (theme.getCyrillic()) "ТВП / ОЛС" else "FLIR / WHOT"
-               val lsrTag: java.lang.String = if (laserActive && theme.getCyrillic())
+               val modeTag: String = if (theme.getCyrillic()) "ТВП / ОЛС" else "FLIR / WHOT"
+               val lsrTag: String = if (laserActive && theme.getCyrillic())
                   "ЛД ИЗЛ"
                   else
                   (if (laserActive) "LSR ARM" else (if (theme.getCyrillic()) "ЛД ГОТ" else "LSR STBY"))
                graphics.drawString(mc.font, modeTag, 512 - mc.font.width(modeTag) - 12, 12, color, false)
                graphics.drawString(mc.font, lsrTag, 12, 364, accent, false)
                val `$i$f$shapes`: Array<Any> = new Object[]{azDeg.toInt(), elDeg.toInt()}
-               val var10000: java.lang.String = java.lang.String.format("AZ %+04d  EL %+03d", Arrays.copyOf(`$i$f$shapes`, `$i$f$shapes`.length))
+               val var10000: String = String.format("AZ %+04d  EL %+03d", Arrays.copyOf(`$i$f$shapes`, `$i$f$shapes`.length))
                graphics.drawString(mc.font, var10000, 512 - mc.font.width(var10000) - 12, 364, color, false)
                val var33: DisplayDraw = DisplayDraw.INSTANCE
                val `s$iv`: DisplayDraw.Shapes = DisplayDraw.Shapes(graphics)
@@ -641,7 +641,7 @@ public object AircraftSensorDisplay {
       }
    }
 
-   private data class Telemetry(sequence: Long, tick: Long, missile: UUID, origin: Vec3, point: Vec3, velocity: Vec3) {
+   private data class Telemetry(val sequence: Long, val tick: Long, val missile: UUID, val origin: Vec3, val point: Vec3, val velocity: Vec3) {
       public final val sequence: Long
       public final val tick: Long
       public final val missile: UUID
@@ -700,7 +700,7 @@ public object AircraftSensorDisplay {
       public override fun hashCode(): Int {
          return (
                   (
-                           ((java.lang.Long.hashCode(this.sequence) * 31 + java.lang.Long.hashCode(this.tick)) * 31 + this.missile.hashCode()) * 31
+                           ((Long.hashCode(this.sequence) * 31 + Long.hashCode(this.tick)) * 31 + this.missile.hashCode()) * 31
                               + this.origin.hashCode()
                         )
                         * 31
@@ -734,7 +734,7 @@ public object AircraftSensorDisplay {
       }
    }
 
-   public data class View(eye: Vec3, look: Vec3, label: String, fov: Float = 38.0F, azDeg: Float = 0.0F, elDeg: Float = 0.0F, laserActive: Boolean = false) {
+   public data class View(val eye: Vec3, val look: Vec3, val label: String, val fov: Float = 38.0F, val azDeg: Float = 0.0F, val elDeg: Float = 0.0F, val laserActive: Boolean = false) {
       public final val eye: Vec3
       public final val look: Vec3
       public final val label: String
@@ -800,14 +800,14 @@ public object AircraftSensorDisplay {
       public override fun hashCode(): Int {
          return (
                   (
-                           (((this.eye.hashCode() * 31 + this.look.hashCode()) * 31 + this.label.hashCode()) * 31 + java.lang.Float.hashCode(this.fov)) * 31
-                              + java.lang.Float.hashCode(this.azDeg)
+                           (((this.eye.hashCode() * 31 + this.look.hashCode()) * 31 + this.label.hashCode()) * 31 + Float.hashCode(this.fov)) * 31
+                              + Float.hashCode(this.azDeg)
                         )
                         * 31
-                     + java.lang.Float.hashCode(this.elDeg)
+                     + Float.hashCode(this.elDeg)
                )
                * 31
-            + java.lang.Boolean.hashCode(this.laserActive)
+            + Boolean.hashCode(this.laserActive)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -823,11 +823,11 @@ public object AircraftSensorDisplay {
                return false
             } else if (!(this.label == var2.label)) {
                return false
-            } else if (java.lang.Float.compare(this.fov, var2.fov) != 0) {
+            } else if (Float.compare(this.fov, var2.fov) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.azDeg, var2.azDeg) != 0) {
+            } else if (Float.compare(this.azDeg, var2.azDeg) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.elDeg, var2.elDeg) != 0) {
+            } else if (Float.compare(this.elDeg, var2.elDeg) != 0) {
                return false
             } else {
                return this.laserActive == var2.laserActive

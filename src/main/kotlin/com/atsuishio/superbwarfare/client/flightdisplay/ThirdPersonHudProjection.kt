@@ -12,7 +12,7 @@ internal object ThirdPersonHudProjection {
 
    public fun fit(width: Int, height: Int, x: Double, y: Double, w: Double, degreeX: Double, degreeY: Double, degreeW: Double): com.atsuishio.superbwarfare.client.flightdisplay.ThirdPersonHudProjection.Placement? {
       if (width > 0 && height > 0) {
-         val var25: java.lang.Iterable = CollectionsKt.listOf(new java.lang.Double[]{x, y, w, degreeX, degreeY, degreeW})
+         val var25: java.lang.Iterable = listOf(new Double[]{x, y, w, degreeX, degreeY, degreeW})
          var var10000: Boolean
          if (var25 is java.util.Collection && (var25 as java.util.Collection).isEmpty()) {
             var10000 = true
@@ -26,7 +26,7 @@ internal object ThirdPersonHudProjection {
                }
 
                val hudHeight: Double = (hudWidth.next() as java.lang.Number).toDouble()
-               if (java.lang.Double.isInfinite(hudHeight) || java.lang.Double.isNaN(hudHeight)) {
+               if (Double.isInfinite(hudHeight) || Double.isNaN(hudHeight)) {
                   var10000 = false
                   break
                }
@@ -42,9 +42,9 @@ internal object ThirdPersonHudProjection {
             val var27: Double = Math.min(width.toDouble() * 0.6, height.toDouble() * 0.9)
             val var28: Double = var27 * 368.0F / 512.0F
             val var29: Double = var26 * 512.0F / var27
-            if (!java.lang.Double.isInfinite(var26 * 512.0F.toDouble() / var27)
-               && !java.lang.Double.isNaN(var26 * 512.0F.toDouble() / var27)
-               && !(var26 * 512.0F / var27 > java.lang.Float.MAX_VALUE)) {
+            if (!Double.isInfinite(var26 * 512.0F.toDouble() / var27)
+               && !Double.isNaN(var26 * 512.0F.toDouble() / var27)
+               && !(var26 * 512.0F / var27 > Float.MAX_VALUE)) {
                return ThirdPersonHudProjection.Placement((x - var27 / 2).toFloat(), (y - var28 / 2).toFloat(), var27.toFloat(), var28.toFloat(), var29.toFloat())
             }
 
@@ -59,7 +59,7 @@ internal object ThirdPersonHudProjection {
       return RangesKt.coerceAtLeast(height - 60, 0)
    }
 
-   public data class Placement(left: Float, top: Float, width: Float, height: Float, texelsPerDegree: Float) {
+   public data class Placement(val left: Float, val top: Float, val width: Float, val height: Float, val texelsPerDegree: Float) {
       public final val left: Float
       public final val top: Float
       public final val width: Float
@@ -116,11 +116,11 @@ internal object ThirdPersonHudProjection {
 
       public override fun hashCode(): Int {
          return (
-                  ((java.lang.Float.hashCode(this.left) * 31 + java.lang.Float.hashCode(this.top)) * 31 + java.lang.Float.hashCode(this.width)) * 31
-                     + java.lang.Float.hashCode(this.height)
+                  ((Float.hashCode(this.left) * 31 + Float.hashCode(this.top)) * 31 + Float.hashCode(this.width)) * 31
+                     + Float.hashCode(this.height)
                )
                * 31
-            + java.lang.Float.hashCode(this.texelsPerDegree)
+            + Float.hashCode(this.texelsPerDegree)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -130,16 +130,16 @@ internal object ThirdPersonHudProjection {
             return false
          } else {
             val var2: ThirdPersonHudProjection.Placement = other as ThirdPersonHudProjection.Placement
-            if (java.lang.Float.compare(this.left, (other as ThirdPersonHudProjection.Placement).left) != 0) {
+            if (Float.compare(this.left, (other as ThirdPersonHudProjection.Placement).left) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.top, var2.top) != 0) {
+            } else if (Float.compare(this.top, var2.top) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.width, var2.width) != 0) {
+            } else if (Float.compare(this.width, var2.width) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.height, var2.height) != 0) {
+            } else if (Float.compare(this.height, var2.height) != 0) {
                return false
             } else {
-               return java.lang.Float.compare(this.texelsPerDegree, var2.texelsPerDegree) == 0
+               return Float.compare(this.texelsPerDegree, var2.texelsPerDegree) == 0
             }
          }
       }

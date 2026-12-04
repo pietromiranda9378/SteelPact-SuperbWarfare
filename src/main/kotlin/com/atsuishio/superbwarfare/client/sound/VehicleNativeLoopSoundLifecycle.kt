@@ -119,7 +119,7 @@ public object VehicleNativeLoopSoundLifecycle {
       active.clear()
    }
 
-   private data class ActiveLoop(vehicle: VehicleEntity, level: ClientLevel, sound: VehicleSoundInstance, lastSeenGameTime: Long, nextRetryGameTime: Long) {
+   private data class ActiveLoop(val vehicle: VehicleEntity, val level: ClientLevel, val sound: VehicleSoundInstance, val lastSeenGameTime: Long, val nextRetryGameTime: Long) {
       public final val vehicle: VehicleEntity
       public final val level: ClientLevel
       public final val sound: VehicleSoundInstance
@@ -172,9 +172,9 @@ public object VehicleNativeLoopSoundLifecycle {
       }
 
       public override fun hashCode(): Int {
-         return (((this.vehicle.hashCode() * 31 + this.level.hashCode()) * 31 + this.sound.hashCode()) * 31 + java.lang.Long.hashCode(this.lastSeenGameTime))
+         return (((this.vehicle.hashCode() * 31 + this.level.hashCode()) * 31 + this.sound.hashCode()) * 31 + Long.hashCode(this.lastSeenGameTime))
                * 31
-            + java.lang.Long.hashCode(this.nextRetryGameTime)
+            + Long.hashCode(this.nextRetryGameTime)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -209,7 +209,7 @@ public object VehicleNativeLoopSoundLifecycle {
       }
    }
 
-   private data class Key(vehicleUuid: UUID, channel: com.atsuishio.superbwarfare.client.sound.VehicleNativeLoopSoundLifecycle.Channel) {
+   private data class Key(val vehicleUuid: UUID, val channel: com.atsuishio.superbwarfare.client.sound.VehicleNativeLoopSoundLifecycle.Channel) {
       public final val vehicleUuid: UUID
       public final val channel: com.atsuishio.superbwarfare.client.sound.VehicleNativeLoopSoundLifecycle.Channel
 

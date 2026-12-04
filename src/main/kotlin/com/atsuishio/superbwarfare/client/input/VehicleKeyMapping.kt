@@ -37,7 +37,7 @@ public class VehicleKeyMapping @JvmOverloads  public constructor(description: St
    }
 
    @JvmOverloads
-   fun VehicleKeyMapping(description: java.lang.String, modifier: KeyModifier, type: Type, defaultKey: Int, category: java.lang.String) {
+   fun VehicleKeyMapping(description: String, modifier: KeyModifier, type: Type, defaultKey: Int, category: String) {
       this(description, modifier, type, defaultKey, category, null, 32, null)
    }
 }

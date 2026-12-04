@@ -411,7 +411,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
       public final set(value) {
          if (this.entityData.get(GUN_DATA_MAP) == value) {
-            NetworkTelemetry.INSTANCE.recordEntityDataSuppressed("vehicle_gun_data_map_logical_equal")
+            NetworkTelemetry.recordEntityDataSuppressed("vehicle_gun_data_map_logical_equal")
          } else {
             this.entityData.set(GUN_DATA_MAP, MapsKt.toMap(value))
             this.vehicleWeaponRuntime.invalidateResolvedGunData()
@@ -447,10 +447,10 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
       }
 
 
-   public final var obb: List<OBBInfo> = CollectionsKt.emptyList()
+   public final var obb: List<OBBInfo> = emptyList()
       internal final set(value) {
          this.obb = value
-         ProjectileObbTargets.INSTANCE.updated(this)
+         ProjectileObbTargets.updated(this)
       }
 
 
@@ -974,7 +974,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public final var forwardInputDown: Boolean
       public final get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(FORWARD_INPUT_DOWN, this, $$delegatedProperties[0])
+         return EntityUtilKt.<Boolean>getValue(FORWARD_INPUT_DOWN, this, $$delegatedProperties[0])
       }
 
       public final set(<set-?>) {
@@ -984,7 +984,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public final var backInputDown: Boolean
       public final get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(BACK_INPUT_DOWN, this, $$delegatedProperties[1])
+         return EntityUtilKt.<Boolean>getValue(BACK_INPUT_DOWN, this, $$delegatedProperties[1])
       }
 
       public final set(<set-?>) {
@@ -994,7 +994,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public final var leftInputDown: Boolean
       public final get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(LEFT_INPUT_DOWN, this, $$delegatedProperties[2])
+         return EntityUtilKt.<Boolean>getValue(LEFT_INPUT_DOWN, this, $$delegatedProperties[2])
       }
 
       public final set(<set-?>) {
@@ -1004,7 +1004,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public final var rightInputDown: Boolean
       public final get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(RIGHT_INPUT_DOWN, this, $$delegatedProperties[3])
+         return EntityUtilKt.<Boolean>getValue(RIGHT_INPUT_DOWN, this, $$delegatedProperties[3])
       }
 
       public final set(<set-?>) {
@@ -1014,7 +1014,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public final var upInputDown: Boolean
       public final get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(UP_INPUT_DOWN, this, $$delegatedProperties[4])
+         return EntityUtilKt.<Boolean>getValue(UP_INPUT_DOWN, this, $$delegatedProperties[4])
       }
 
       public final set(<set-?>) {
@@ -1024,7 +1024,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public final var downInputDown: Boolean
       public final get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(DOWN_INPUT_DOWN, this, $$delegatedProperties[5])
+         return EntityUtilKt.<Boolean>getValue(DOWN_INPUT_DOWN, this, $$delegatedProperties[5])
       }
 
       public final set(<set-?>) {
@@ -1034,7 +1034,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public final var fireInputDown: Boolean
       public final get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(FIRE_INPUT_DOWN, this, $$delegatedProperties[6])
+         return EntityUtilKt.<Boolean>getValue(FIRE_INPUT_DOWN, this, $$delegatedProperties[6])
       }
 
       public final set(<set-?>) {
@@ -1044,7 +1044,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public final var decoyInputDown: Boolean
       public final get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(DECOY_INPUT_DOWN, this, $$delegatedProperties[7])
+         return EntityUtilKt.<Boolean>getValue(DECOY_INPUT_DOWN, this, $$delegatedProperties[7])
       }
 
       public final set(<set-?>) {
@@ -1054,7 +1054,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public final var sprintInputDown: Boolean
       public final get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(SPRINT_INPUT_DOWN, this, $$delegatedProperties[8])
+         return EntityUtilKt.<Boolean>getValue(SPRINT_INPUT_DOWN, this, $$delegatedProperties[8])
       }
 
       public final set(<set-?>) {
@@ -1106,7 +1106,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public final val thirdPersonCameraPosition: Vec3
       public final get() {
-         val pos: Vec3 = AircraftChaseCameraOffset.INSTANCE.thirdPerson(this.getVehicleType(), this.computed().getThirdPersonCameraPos())
+         val pos: Vec3 = AircraftChaseCameraOffset.thirdPerson(this.getVehicleType(), this.computed().getThirdPersonCameraPos())
          return Vec3(pos.z + ClientMouseHandler.custom3pDistanceLerp, pos.y, pos.x)
       }
 
@@ -1505,7 +1505,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public final var decoyReady: Boolean
       public final get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(DECOY_READY, this, $$delegatedProperties[13])
+         return EntityUtilKt.<Boolean>getValue(DECOY_READY, this, $$delegatedProperties[13])
       }
 
       public final set(<set-?>) {
@@ -1545,7 +1545,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public final var gearUp: Boolean
       public final get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(GEAR_UP, this, $$delegatedProperties[17])
+         return EntityUtilKt.<Boolean>getValue(GEAR_UP, this, $$delegatedProperties[17])
       }
 
       public final set(<set-?>) {
@@ -1565,7 +1565,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public final var wingSweepSwept: Boolean
       public final get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(WING_SWEEP_SWEPT, this, $$delegatedProperties[19])
+         return EntityUtilKt.<Boolean>getValue(WING_SWEEP_SWEPT, this, $$delegatedProperties[19])
       }
 
       public final set(<set-?>) {
@@ -1575,7 +1575,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public final var subEngineDamaged: Boolean
       public final get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(SUB_ENGINE_DAMAGED, this, $$delegatedProperties[20])
+         return EntityUtilKt.<Boolean>getValue(SUB_ENGINE_DAMAGED, this, $$delegatedProperties[20])
       }
 
       public final set(<set-?>) {
@@ -1595,7 +1595,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public final var mainEngineDamaged: Boolean
       public final get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(MAIN_ENGINE_DAMAGED, this, $$delegatedProperties[22])
+         return EntityUtilKt.<Boolean>getValue(MAIN_ENGINE_DAMAGED, this, $$delegatedProperties[22])
       }
 
       public final set(<set-?>) {
@@ -1615,7 +1615,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public final var leftWheelDamaged: Boolean
       public final get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(L_WHEEL_DAMAGED, this, $$delegatedProperties[24])
+         return EntityUtilKt.<Boolean>getValue(L_WHEEL_DAMAGED, this, $$delegatedProperties[24])
       }
 
       public final set(<set-?>) {
@@ -1635,7 +1635,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public final var rightWheelDamaged: Boolean
       public final get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(R_WHEEL_DAMAGED, this, $$delegatedProperties[26])
+         return EntityUtilKt.<Boolean>getValue(R_WHEEL_DAMAGED, this, $$delegatedProperties[26])
       }
 
       public final set(<set-?>) {
@@ -1655,7 +1655,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public final var turretDamaged: Boolean
       public final get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(TURRET_DAMAGED, this, $$delegatedProperties[28])
+         return EntityUtilKt.<Boolean>getValue(TURRET_DAMAGED, this, $$delegatedProperties[28])
       }
 
       public final set(<set-?>) {
@@ -1855,7 +1855,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public final var isWreck: Boolean
       public final get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(IS_WRECK, this, $$delegatedProperties[48])
+         return EntityUtilKt.<Boolean>getValue(IS_WRECK, this, $$delegatedProperties[48])
       }
 
       public final set(<set-?>) {
@@ -1928,7 +1928,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public final var sympatheticDetonated: Boolean
       public final get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(SYMPATHETIC_DETONATED, this, $$delegatedProperties[55])
+         return EntityUtilKt.<Boolean>getValue(SYMPATHETIC_DETONATED, this, $$delegatedProperties[55])
       }
 
       public final set(<set-?>) {
@@ -1938,7 +1938,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public final var turretBurned: Boolean
       public final get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(TURRET_BURNED, this, $$delegatedProperties[56])
+         return EntityUtilKt.<Boolean>getValue(TURRET_BURNED, this, $$delegatedProperties[56])
       }
 
       public final set(<set-?>) {
@@ -1958,7 +1958,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public final var hoverMode: Boolean
       public final get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(HOVER_MODE, this, $$delegatedProperties[58])
+         return EntityUtilKt.<Boolean>getValue(HOVER_MODE, this, $$delegatedProperties[58])
       }
 
       public final set(<set-?>) {
@@ -2007,11 +2007,11 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
       this.terrainSupportPose = TerrainSupportPose(this)
       this.lastAircraftGLoad = 1.0
       this.sectionCollisionTick = Integer.MIN_VALUE
-      this.goneSectionBoxes = CollectionsKt.emptyList()
+      this.goneSectionBoxes = emptyList()
       this.collisionMemoTick = Integer.MIN_VALUE
       this.collisionMemoMask = Integer.MIN_VALUE
       this.supportingBlockSearch = VehicleSupportingBlockSearch()
-      this.aircraftLastWreckBounce = java.lang.Long.MIN_VALUE
+      this.aircraftLastWreckBounce = Long.MIN_VALUE
    }
 
    internal fun aircraftCountermeasuresAccess(): AircraftCountermeasures {
@@ -2026,7 +2026,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    internal fun publishedGunDataSnapshot(): Map<String, GunData> {
       val var10000: Any = this.entityData.get(GUN_DATA_MAP)
-      return var10000 as MutableMap<java.lang.String, GunData>
+      return var10000 as MutableMap<String, GunData>
    }
 
    internal fun publishWeaponRuntimeSnapshot(snapshot: Map<String, GunData>) {
@@ -2036,9 +2036,9 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    private fun publishTextSnapshot(accessor: EntityDataAccessor<String>, metricName: String, payload: String) {
       if (!this.level().isClientSide) {
          if (this.entityData.get(accessor) == payload) {
-            NetworkTelemetry.INSTANCE.recordEntityDataSuppressed(metricName)
+            NetworkTelemetry.recordEntityDataSuppressed(metricName)
          } else {
-            if (NetworkTelemetry.INSTANCE.isEnabled()) {
+            if (NetworkTelemetry.isEnabled()) {
                val var10000: NetworkTelemetry = NetworkTelemetry.INSTANCE
                val var10002: ByteArray = payload.getBytes(Charsets.UTF_8)
                var10000.recordEntityDataDirty(metricName, var10002.length)
@@ -2055,7 +2055,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    internal fun reportDamageDebug(source: DamageSource, amount: Float) {
       if (this.damageDebugResultReceiver != null) {
-         this.damageDebugResultReceiver.sendSystemMessage(DamageHandler.INSTANCE.getDamageInfo(this, source, amount) as Component)
+         this.damageDebugResultReceiver.sendSystemMessage(DamageHandler.getDamageInfo(this, source, amount) as Component)
       }
    }
 
@@ -2081,7 +2081,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
       if (this.getSeat(seatIndex) == null) {
          return null
       } else {
-         val var10000: java.lang.String = CollectionsKt.getOrNull(this.getWeaponIds(seatIndex), weaponIndex) as java.lang.String
+         val var10000: String = CollectionsKt.getOrNull(this.getWeaponIds(seatIndex), weaponIndex) as String
          return if (var10000 == null) null else this.getGunData(var10000)
       }
    }
@@ -2097,7 +2097,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    public fun getGunData(name: String): GunData? {
       var var10000: GunData = this.getGunDataMap().get(name)
       if (var10000 == null) {
-         var10000 = AircraftStoreWeapons.INSTANCE.data(this, name)
+         var10000 = AircraftStoreWeapons.data(this, name)
       }
 
       return var10000
@@ -2117,7 +2117,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          }
       }
 
-      return var10000.ids(this, seatIndex, CollectionsKt.emptyList())
+      return var10000.ids(this, seatIndex, emptyList())
    }
 
    public fun getGunName(seatIndex: Int): String? {
@@ -2136,7 +2136,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    public fun getGunName(seatIndex: Int, weaponIndex: Int): String? {
-      return CollectionsKt.getOrNull(this.getWeaponIds(seatIndex), weaponIndex) as java.lang.String
+      return CollectionsKt.getOrNull(this.getWeaponIds(seatIndex), weaponIndex) as String
    }
 
    public fun modifyGunData(seatIndex: Int, weaponIndex: Int, consumer: Consumer<GunData>) {
@@ -2149,7 +2149,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public fun modifyGunData(name: String?, consumer: Consumer<GunData>) {
       if (name != null) {
-         if (!AircraftGunPodGroups.INSTANCE.isAlias(name)) {
+         if (!AircraftGunPodGroups.isAlias(name)) {
             if (!this.vehicleWeaponRuntime.modifyLive(name, consumer)) {
                val var9: java.util.Map = MapsKt.toMutableMap(this.getGunDataMap())
                val var10000: GunData = this.getGunData(name)
@@ -2165,7 +2165,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          } else {
             val map: java.lang.Iterable
             for (Object element$iv : map) {
-               this.modifyGunData(`element$iv` as java.lang.String, consumer)
+               this.modifyGunData(`element$iv` as String, consumer)
             }
          }
       }
@@ -2248,11 +2248,11 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          }
 
          if (flightChanged) {
-            this.vehicleFlightController.consumeClient(this.entityData.get(VEHICLE_FLIGHT_INSTRUMENT_SNAPSHOT) as java.lang.String)
+            this.vehicleFlightController.consumeClient(this.entityData.get(VEHICLE_FLIGHT_INSTRUMENT_SNAPSHOT) as String)
          }
 
          if (actionChanged) {
-            this.vehicleActionController.consumeClient(this.entityData.get(VEHICLE_ACTION_SNAPSHOT) as java.lang.String)
+            this.vehicleActionController.consumeClient(this.entityData.get(VEHICLE_ACTION_SNAPSHOT) as String)
          }
       }
 
@@ -2365,13 +2365,13 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    public fun mouseInput(x: Double, y: Double) {
-      if (!java.lang.Double.isInfinite(x) && !java.lang.Double.isNaN(x) && !java.lang.Double.isInfinite(y) && !java.lang.Double.isNaN(y)) {
+      if (!Double.isInfinite(x) && !Double.isNaN(x) && !Double.isInfinite(y) && !Double.isNaN(y)) {
          val finiteX: Float = x.toFloat()
          val finiteY: Float = y.toFloat()
-         if (!java.lang.Float.isInfinite(finiteX)
-            && !java.lang.Float.isNaN(finiteX)
-            && !java.lang.Float.isInfinite(y.toFloat())
-            && !java.lang.Float.isNaN(y.toFloat())) {
+         if (!Float.isInfinite(finiteX)
+            && !Float.isNaN(finiteX)
+            && !Float.isInfinite(y.toFloat())
+            && !Float.isNaN(y.toFloat())) {
             this.setMouseMoveSpeedX(finiteX)
             this.setMouseMoveSpeedY(finiteY)
          }
@@ -2380,7 +2380,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public fun acceptVehicleMouseInput(controller: Player, x: Double, y: Double) {
       if (controller.getVehicle() === this && this.getFirstPassenger() === controller) {
-         if (!java.lang.Double.isInfinite(x) && !java.lang.Double.isNaN(x) && !java.lang.Double.isInfinite(y) && !java.lang.Double.isNaN(y)) {
+         if (!Double.isInfinite(x) && !Double.isNaN(x) && !Double.isInfinite(y) && !Double.isNaN(y)) {
             if (this.usesPilotIntentSteering()) {
                if (!this.isFixedWingFlightVehicle()) {
                   this.setMouseMoveSpeedX(0.0F)
@@ -2654,7 +2654,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
             if (this.armsGunsOnFirstBoarding()) {
                this.setInitialPassengerReloadProgressApplied(true)
 
-               for (java.lang.String weaponName : CollectionsKt.toList(this.getGunDataMap().keySet())) {
+               for (String weaponName : CollectionsKt.toList(this.getGunDataMap().keySet())) {
                   this.modifyGunData(var6, VehicleEntity::applyInitialPassengerReloadProgress$lambda$13)
                }
 
@@ -2664,7 +2664,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                if (progressPercent > 0) {
                   this.setInitialPassengerReloadProgressApplied(true)
 
-                  for (java.lang.String weaponName : CollectionsKt.toList(this.getGunDataMap().keySet())) {
+                  for (String weaponName : CollectionsKt.toList(this.getGunDataMap().keySet())) {
                      this.modifyGunData(weaponName, VehicleEntity::applyInitialPassengerReloadProgress$lambda$14)
                   }
 
@@ -2808,13 +2808,13 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public fun stampedFlightPresentationTime(partialTicks: Float): Double? {
       if (this.usesStampedFlightPresentation()
-         && !java.lang.Float.isInfinite(partialTicks)
-         && !java.lang.Float.isNaN(partialTicks)
+         && !Float.isInfinite(partialTicks)
+         && !Float.isNaN(partialTicks)
          && (!this.level().isClientSide || this.getVehicleChassisPresentationTimeline().getDepth() != 0)) {
          val sample: VehicleChassisPresentation = this.resolveChassisPresentation(partialTicks)
-         val var3: java.lang.Double = sample.getPresentationServerTick()
+         val var3: Double = sample.getPresentationServerTick()
          val it: Double = var3.toDouble()
-         return if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it) && sample.getMode() != VehicleChassisPresentation.Mode.LEGACY)
+         return if (!Double.isInfinite(it) && !Double.isNaN(it) && sample.getMode() != VehicleChassisPresentation.Mode.LEGACY)
             var3
             else
             null
@@ -2914,7 +2914,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
       }
 
       `$this$defineSynchedData_u24lambda_u2430`.define(var4, var6)
-      `$this$defineSynchedData_u24lambda_u2430`.define(GUN_DATA_MAP, MapsKt.emptyMap())
+      `$this$defineSynchedData_u24lambda_u2430`.define(GUN_DATA_MAP, emptyMap())
       `$this$defineSynchedData_u24lambda_u2430`.define(AI_TURRET_TARGET_UUID, "undefined")
       `$this$defineSynchedData_u24lambda_u2430`.define(AI_PASSENGER_WEAPON_TARGET_UUID, "undefined")
       `$this$defineSynchedData_u24lambda_u2430`.define(DELTA_ROT, 0.0F)
@@ -3091,7 +3091,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
       } else {
          val var10000: VehicleWeaponScheduler = this.weaponScheduler
          val var10001: Any = this.entityData.get(WEAPON_SCHEDULER_SNAPSHOT)
-         return var10000.clientSnapshot(var10001 as java.lang.String, seatIndex, weaponIndex)
+         return var10000.clientSnapshot(var10001 as String, seatIndex, weaponIndex)
       }
    }
 
@@ -3109,7 +3109,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public fun effectiveVehicleWeaponSpread(weaponName: String, data: GunData): Double {
       val baseSpread: Double = data.get(GunProp.SPREAD).toDouble()
-      val group: java.lang.String = data.get(GunProp.SIMULTANEOUS_FIRE_GROUP)
+      val group: String = data.get(GunProp.SIMULTANEOUS_FIRE_GROUP)
       val multiplier: Double = data.get(GunProp.SIMULTANEOUS_FIRE_SPREAD_MULTIPLIER).toDouble()
       if (!StringsKt.isBlank(group) && !(multiplier <= 1.0)) {
          val `$this$any$iv`: java.util.Map = this.getGunDataMap()
@@ -3126,7 +3126,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                }
 
                val `element$iv`: Entry = var11.next() as Entry
-               val otherName: java.lang.String = `element$iv`.getKey() as java.lang.String
+               val otherName: String = `element$iv`.getKey() as String
                val otherData: GunData = `element$iv`.getValue() as GunData
                if (!(otherName == weaponName)
                   && otherData.get(GunProp.SIMULTANEOUS_FIRE_GROUP) == group
@@ -3198,7 +3198,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
       if (!result.isAccepted()) {
          switch (VehicleEntity.WhenMappings.$EnumSwitchMapping$1[result.getReason().ordinal()]) {
             case 1:
-               var var5: java.lang.String = weaponName
+               var var5: String = weaponName
                if (weaponName == null) {
                   var5 = result.getWeaponName()
                }
@@ -3206,7 +3206,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                VehicleWeaponShotDiagnostics.recordBoundary(this, living, var5, VehicleWeaponShotDiagnostics.Boundary.SELECTION, "NO_GUN_DATA_OR_SLOT")
                break
             case 2:
-               var var4: java.lang.String = weaponName
+               var var4: String = weaponName
                if (weaponName == null) {
                   var4 = result.getWeaponName()
                }
@@ -3214,7 +3214,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                VehicleWeaponShotDiagnostics.recordBoundary(this, living, var4, VehicleWeaponShotDiagnostics.Boundary.INPUT, "NOT_SERVER")
                break
             case 3:
-               var var10002: java.lang.String = weaponName
+               var var10002: String = weaponName
                if (weaponName == null) {
                   var10002 = result.getWeaponName()
                }
@@ -3224,7 +3224,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          }
       }
 
-      var var6: java.lang.String = weaponName
+      var var6: String = weaponName
       if (weaponName == null) {
          var6 = result.getWeaponName()
       }
@@ -3375,7 +3375,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    internal fun withdrawWeaponOnSelectionChange(seatIndex: Int, weaponIndex: Int) {
       if (weaponIndex >= 0) {
-         var var10000: java.lang.String = this.getGunName(seatIndex, weaponIndex)
+         var var10000: String = this.getGunName(seatIndex, weaponIndex)
          if (var10000 != null) {
             if (!this.selectedOnAnotherSeat(seatIndex, var10000)) {
                var10000 = this.getGunName(seatIndex, weaponIndex)
@@ -3423,7 +3423,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
       val state: CompoundTag = compound.getCompound("WeaponState")
       val newMap: java.util.Map = LinkedHashMap()
 
-      for (java.lang.String key : state.getAllKeys()) {
+      for (String key : state.getAllKeys()) {
          val selectedWeaponTag: CompoundTag = state.getCompound(list).copy()
          selectedWeaponTag.putString("id", "superbwarfare:vehicle_gun")
          selectedWeaponTag.putInt("Count", 1)
@@ -3463,9 +3463,9 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
       this.aircraftCountermeasures.load(compound)
       this.setSynchedGearRot(compound.getFloat("GearRot"))
       this.setGearUp(compound.getBoolean("GearUp"))
-      val var28: java.lang.Float = compound.getFloat("WingSweep")
+      val var28: Float = compound.getFloat("WingSweep")
       val var30: Float = var28.toFloat()
-      var var26: Boolean = !java.lang.Float.isInfinite(var30) && !java.lang.Float.isNaN(var30) && 0.0F <= var30 && var30 <= 1.0F
+      var var26: Boolean = !Float.isInfinite(var30) && !Float.isNaN(var30) && 0.0F <= var30 && var30 <= 1.0F
       this.setSynchedWingSweep(if ((if (var26) var28 else null) != null) if (var26) var28 else null else 0.0F)
       this.setWingSweepSwept(compound.getBoolean("WingSweepSwept"))
       this.wingSweep = this.getSynchedWingSweep()
@@ -3501,17 +3501,17 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
       this.setServerPitch(compound.getFloat("ServerPitch"))
       this.setWreck(compound.getBoolean("IsWreck"))
       this.setAircraftWreckStart(if (compound.contains("AircraftWreckStart")) RangesKt.coerceAtLeast(compound.getLong("AircraftWreckStart"), -1L) else -1L)
-      var var34: java.lang.Float = compound.getFloat("AircraftWreckMotionX")
+      var var34: Float = compound.getFloat("AircraftWreckMotionX")
       var var39: Float = var34.toFloat()
-      var26 = !java.lang.Float.isInfinite(var39) && !java.lang.Float.isNaN(var39) && java.lang.Math.abs(var39) < 100.0F
+      var26 = !Float.isInfinite(var39) && !Float.isNaN(var39) && java.lang.Math.abs(var39) < 100.0F
       this.setAircraftWreckMotionX(if ((if (var26) var34 else null) != null) if (var26) var34 else null else 0.0F)
       var34 = compound.getFloat("AircraftWreckMotionY")
       var39 = var34.toFloat()
-      var26 = !java.lang.Float.isInfinite(var39) && !java.lang.Float.isNaN(var39) && java.lang.Math.abs(var39) < 100.0F
+      var26 = !Float.isInfinite(var39) && !Float.isNaN(var39) && java.lang.Math.abs(var39) < 100.0F
       this.setAircraftWreckMotionY(if ((if (var26) var34 else null) != null) if (var26) var34 else null else 0.0F)
       var34 = compound.getFloat("AircraftWreckMotionZ")
       var39 = var34.toFloat()
-      var26 = !java.lang.Float.isInfinite(var39) && !java.lang.Float.isNaN(var39) && java.lang.Math.abs(var39) < 100.0F
+      var26 = !Float.isInfinite(var39) && !Float.isNaN(var39) && java.lang.Math.abs(var39) < 100.0F
       this.setAircraftWreckMotionZ(if ((if (var26) var34 else null) != null) if (var26) var34 else null else 0.0F)
       this.setAircraftWreckWings(if (compound.contains("AircraftWreckWings")) RangesKt.coerceIn(compound.getInt("AircraftWreckWings"), -1, 3) else -1)
       this.setAircraftWreckImpactTime(
@@ -3573,7 +3573,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    public open fun addAdditionalSaveData(compound: CompoundTag) {
       this.checkSeatsSize()
       compound.putFloat("Health", this.getHealth())
-      val overrideString: java.lang.String = this.getOverride()
+      val overrideString: String = this.getOverride()
       if (!StringsKt.isBlank(overrideString)) {
          compound.putString("Override", overrideString)
       }
@@ -3607,7 +3607,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          var27.remove("id")
          var27.remove("count")
          if (!var27.isEmpty()) {
-            var23.put(var25.getKey() as java.lang.String, var27 as Tag)
+            var23.put(var25.getKey() as String, var27 as Tag)
          }
       }
 
@@ -3756,7 +3756,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
             }
          } else {
             if (!player.isShiftKeyDown() && this.getMaxPassengers() > 0) {
-               if (VehicleConfig.SAME_TEAM_ENTER_VEHICLE.get() as java.lang.Boolean) {
+               if (VehicleConfig.SAME_TEAM_ENTER_VEHICLE.get() as Boolean) {
                   for (Entity passenger : this.getPassengers()) {
                      if (passenger.getTeam() != null) {
                         val var10000: TDMSavedData.Companion = TDMSavedData.Companion
@@ -3783,7 +3783,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                      return InteractionResult.PASS
                   }
 
-                  VehicleVecUtils.INSTANCE.setDriverAngle(this, player)
+                  VehicleVecUtils.setDriverAngle(this, player)
                   player.setSprinting(false)
                   if (player.level() is ServerLevel) {
                      return if (player.startRiding(this)) InteractionResult.CONSUME else InteractionResult.PASS
@@ -3799,7 +3799,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
                   val var25: Entity = this.getFirstPassenger()
                   var25.stopRiding()
-                  VehicleVecUtils.INSTANCE.setDriverAngle(this, player)
+                  VehicleVecUtils.setDriverAngle(this, player)
                   player.setSprinting(false)
                   if (player.level() is ServerLevel) {
                      return if (player.startRiding(this)) InteractionResult.CONSUME else InteractionResult.PASS
@@ -3849,7 +3849,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    public fun getSourceAngle(source: DamageSource, multiplier: Float): Float {
-      return VehicleVecUtils.INSTANCE.getDamageSourceAngle(this, source, multiplier)
+      return VehicleVecUtils.getDamageSourceAngle(this, source, multiplier)
    }
 
    public fun heal(pHealAmount: Float) {
@@ -3900,10 +3900,10 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
          if (!players.isEmpty() && HIT_FEEDBACK_LOG) {
             val var10000: Logger = Mod.LOGGER
-            val var10002: java.lang.String = this.getType().getDescriptionId()
-            val var10003: java.lang.Float = amount
-            val var10004: java.lang.String = if (killed) "kill" else "hit"
-            val var10005: java.lang.String = source.getMsgId()
+            val var10002: String = this.getType().getDescriptionId()
+            val var10003: Float = amount
+            val var10004: String = if (killed) "kill" else "hit"
+            val var10005: String = source.getMsgId()
             val holder: java.lang.Iterable = players
             val `destination$iv$iv`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(players, 10))
 
@@ -4178,12 +4178,12 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
             val deltaZ: Int = this.boundsBatch++
 
             try {
-               this.setYRot(VehicleFlightAttitude.INSTANCE.wrap(this.getYRot()))
-               this.setXRot(VehicleFlightAttitude.INSTANCE.wrap(this.getXRot()))
-               this.setZRot(VehicleFlightAttitude.INSTANCE.wrap(this.roll))
-               this.yRotO = VehicleFlightAttitude.INSTANCE.alignedPrevious(this.yRotO, this.getYRot())
-               this.xRotO = VehicleFlightAttitude.INSTANCE.alignedPrevious(this.xRotO, this.getXRot())
-               this.prevRoll = VehicleFlightAttitude.INSTANCE.alignedPrevious(this.prevRoll, this.roll)
+               this.setYRot(VehicleFlightAttitude.wrap(this.getYRot()))
+               this.setXRot(VehicleFlightAttitude.wrap(this.getXRot()))
+               this.setZRot(VehicleFlightAttitude.wrap(this.roll))
+               this.yRotO = VehicleFlightAttitude.alignedPrevious(this.yRotO, this.getYRot())
+               this.xRotO = VehicleFlightAttitude.alignedPrevious(this.xRotO, this.getXRot())
+               this.prevRoll = VehicleFlightAttitude.alignedPrevious(this.prevRoll, this.roll)
             } catch (var6: java.lang.Throwable) {
                this.boundsBatch += -1
                if (this.boundsBatch == 0 && this.boundsPending) {
@@ -4237,7 +4237,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
       this.setMouseMoveSpeedY(this.getMouseMoveSpeedY() * 0.95F)
       if (this.level().isClientSide) {
          refreshClientAimPresentationFromSyncedData$superbwarfare$default(this, 0.0F, 1, null)
-         this.vehicleActionController.consumeClient(this.entityData.get(VEHICLE_ACTION_SNAPSHOT) as java.lang.String)
+         this.vehicleActionController.consumeClient(this.entityData.get(VEHICLE_ACTION_SNAPSHOT) as String)
       }
 
       if (!this.isFixedWingFlightVehicle()
@@ -4376,12 +4376,12 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    public fun receiveBlastImpulse(vx: Double, vy: Double, vz: Double, yawSpin: Float, pitchSpin: Float, rollSpin: Float) {
-      if (!java.lang.Double.isInfinite(vx)
-         && !java.lang.Double.isNaN(vx)
-         && !java.lang.Double.isInfinite(vy)
-         && !java.lang.Double.isNaN(vy)
-         && !java.lang.Double.isInfinite(vz)
-         && !java.lang.Double.isNaN(vz)) {
+      if (!Double.isInfinite(vx)
+         && !Double.isNaN(vx)
+         && !Double.isInfinite(vy)
+         && !Double.isNaN(vy)
+         && !Double.isInfinite(vz)
+         && !Double.isNaN(vz)) {
          val var10001: Vec3 = this.getDeltaMovement().add(vx, vy, vz)
          this.setDeltaMovement(var10001)
          this.blastSpinYaw += yawSpin
@@ -4550,11 +4550,11 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                "roll",
                this.roll,
                "yaw_step",
-               VehicleFlightAttitude.INSTANCE.wrap(this.getYRot() - this.yRotO),
+               VehicleFlightAttitude.wrap(this.getYRot() - this.yRotO),
                "pitch_step",
-               VehicleFlightAttitude.INSTANCE.wrap(this.getXRot() - this.xRotO),
+               VehicleFlightAttitude.wrap(this.getXRot() - this.xRotO),
                "roll_step",
-               VehicleFlightAttitude.INSTANCE.wrap(this.roll - this.prevRoll),
+               VehicleFlightAttitude.wrap(this.roll - this.prevRoll),
                "mouse_x",
                this.getMouseMoveSpeedX(),
                "mouse_y",
@@ -4583,14 +4583,14 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          this.setBoundingBox(this.makeBoundingBox())
       }
 
-      if (this.level() is ServerLevel && VehicleConfig.VEHICLE_CHUNK_LOADING.get() as java.lang.Boolean && this.computed().getKeepChunkLoaded()) {
+      if (this.level() is ServerLevel && VehicleConfig.VEHICLE_CHUNK_LOADING.get() as Boolean && this.computed().getKeepChunkLoaded()) {
          val var27: VehicleChunkTicketPolicy = VehicleChunkTicketPolicy.INSTANCE
          val var10001: Level = this.level()
          val var28: ServerLevel = var10001 as ServerLevel
          val var10002: ChunkPos = this.chunkPosition()
          if (var27.coverage(var28, var10002) === VehicleChunkTicketPolicy.Coverage.PLAYER_TICKING) {
             NetworkTelemetry.recordSystemWork$default(NetworkTelemetry.INSTANCE, "chunk_ticket.player_covered", 0, 0, 0, 0, 0L, 62, null)
-         } else if (FarVehicleSimulationPolicy.INSTANCE.shouldRenewSimulationTicket(this)) {
+         } else if (FarVehicleSimulationPolicy.shouldRenewSimulationTicket(this)) {
             if (this.isFixedWingFlightVehicle() && !this.onGround()) {
                val var25: Vec3 = this.getDeltaMovement().normalize()
                val var31: Vec3 = this.position()
@@ -4700,7 +4700,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    public fun vehicleRadar(player: Player) {
-      if (MiscConfig.SYNC_ENTITY_OVER_RANGE.get() as java.lang.Boolean) {
+      if (MiscConfig.SYNC_ENTITY_OVER_RANGE.get() as Boolean) {
          val var10000: MinecraftServer = this.level().getServer()
          if (var10000 != null) {
             val var16: Int = var10000.getTickCount()
@@ -4715,7 +4715,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                         val seekRange: Double = var18.getSeekRange()
                         val minTargetHeight: Double = var18.getMinTargetHeight()
                         val maxTargetHeight: Double = var18.getMaxTargetHeight()
-                        val scanStarted: Long = if (NetworkTelemetry.INSTANCE.isEnabled()) System.nanoTime() else 0L
+                        val scanStarted: Long = if (NetworkTelemetry.isEnabled()) System.nanoTime() else 0L
                         val candidates: IntRef = IntRef()
                         val losChecks: IntRef = IntRef()
                         val var19: java.lang.Iterable = (level as ServerLevel).getAllEntities()
@@ -4788,7 +4788,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          }
       }
 
-      ProjectileObbTargets.INSTANCE.updated(this)
+      ProjectileObbTargets.updated(this)
    }
 
    private fun resetLegacyInertiaState() {
@@ -4843,7 +4843,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          val creative: Boolean = supplier is Player && (supplier as Player).isCreative() || InventoryTool.hasCreativeAmmoBox(supplier)
 
          for (Entry var5 : live.entrySet()) {
-            val name: java.lang.String = var5.getKey() as java.lang.String
+            val name: String = var5.getKey() as String
             val currentData: GunData = var5.getValue() as GunData
             val count: Int = if (creative) Integer.MAX_VALUE else currentData.countBackupAmmoWithoutCreative(supplier)
             if (currentData.backupAmmoCount.get() != count) {
@@ -4880,7 +4880,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          health,
          destroyed,
          (
-            Function3<ResourceLocation, java.lang.Double, java.lang.Boolean, VehicleModuleState>(this.vehicleModuleStateService) {
+            Function3<ResourceLocation, Double, Boolean, VehicleModuleState>(this.vehicleModuleStateService) {
                {
                   super(
                      3,
@@ -4896,7 +4896,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                   return (this.receiver as VehicleModuleStateService).setState(p0, p1, p2)
                }
             }
-         ) as (ResourceLocation?, java.lang.Double?, java.lang.Boolean?) -> VehicleModuleState
+         ) as (ResourceLocation?, Double?, Boolean?) -> VehicleModuleState
       )
    }
 
@@ -5476,13 +5476,13 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    public fun getActiveVehicleWeaponPair(seatIndex: Int): ActiveVehicleWeaponPair? {
-      var var10000: java.lang.String = this.getGunName(seatIndex, this.getSelectedWeapon(seatIndex))
+      var var10000: String = this.getGunName(seatIndex, this.getSelectedWeapon(seatIndex))
       if (var10000 == null) {
          return null
       } else {
          val secondaryIndex: Int = this.getSecondaryWeaponIndex(seatIndex)
          var10000 = var10000
-         val var10001: java.lang.String
+         val var10001: String
          if (secondaryIndex != null) {
             var10001 = this.getGunName(seatIndex, secondaryIndex.toInt())
             var10000 = var10000
@@ -5510,7 +5510,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
       val ordered: java.util.List = this.vehicleWeaponRuntime.validWeaponIndices(seatIndex)
       val primary: Int = this.vehicleWeaponRuntime.resolvedPrimaryIndex(seatIndex, ordered)
       val secondary: Int = this.vehicleWeaponRuntime.resolvedSecondaryIndex(seatIndex, ordered, primary)
-      val ids: java.lang.String = CollectionsKt.joinToString$default(
+      val ids: String = CollectionsKt.joinToString$default(
          ordered, ",", null, null, 0, null, VehicleEntity::secondaryWeaponContextToken$lambda$79, 30, null
       )
       val var6: StringBuilder = StringBuilder()
@@ -5518,7 +5518,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
       var6.append(this.level().dimension().location()).append('|')
       var6.append(this.getId()).append('|').append(seatIndex).append('|')
       var6.append(ids).append('|').append(primary).append('|').append((secondary ?: -1).toInt())
-      val var10000: java.lang.String = var6.toString()
+      val var10000: String = var6.toString()
       return var10000
    }
 
@@ -5578,7 +5578,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                   && this.hasTurret()
                   && this.getBarrelPosition() != null
                   && seatIndex == this.getTurretControllerIndex()
-                  && VehicleLaserRangefinder.INSTANCE.enabled(this, seatIndex, selectedWeaponIndex))
+                  && VehicleLaserRangefinder.enabled(this, seatIndex, selectedWeaponIndex))
                VehicleAimProfile.Companion
                   .builder(VehicleAimChannel.TURRET)
                   .rates(java.lang.Math.abs(this.getTurretTurnYSpeed()), java.lang.Math.abs(this.getTurretTurnXSpeed()))
@@ -5737,7 +5737,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          return null
       } else {
          val seatIndex: Int = this.getSeatIndex(controller)
-         if (!VehicleSeatEyeRule.INSTANCE.applies(this, controller, seatIndex, this.getSelectedWeapon(seatIndex), zoomed)) {
+         if (!VehicleSeatEyeRule.applies(this, controller, seatIndex, this.getSelectedWeapon(seatIndex), zoomed)) {
             return null
          } else {
             val var5: VehicleSeatEyeRule.Eye = VehicleSeatEyeRule.INSTANCE
@@ -5837,7 +5837,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    public fun publishVehicleAimSnapshots(payload: String) {
       if (!this.level().isClientSide && !(this.entityData.get(VEHICLE_AIM_SNAPSHOT) == payload)) {
          NetworkTelemetry.recordSystemWork$default(NetworkTelemetry.INSTANCE, "aim.snapshot.published", 0, 0, 0, 0, 0L, 62, null)
-         if (NetworkTelemetry.INSTANCE.isAimPresentationTraceEnabled()) {
+         if (NetworkTelemetry.isAimPresentationTraceEnabled()) {
             if (VehicleAimSnapshots.decodeStrict(payload) != null) {
                val `$this$forEach$iv`: java.lang.Iterable
                for (Object element$iv : $this$forEach$iv) {
@@ -5883,7 +5883,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public fun getVehicleActionSnapshot(actionId: ResourceLocation): VehicleActionSnapshot? {
       if (this.level().isClientSide) {
-         this.vehicleActionController.consumeClient(this.entityData.get(VEHICLE_ACTION_SNAPSHOT) as java.lang.String)
+         this.vehicleActionController.consumeClient(this.entityData.get(VEHICLE_ACTION_SNAPSHOT) as String)
       }
 
       return this.vehicleActionController.snapshot(actionId)
@@ -5920,7 +5920,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
       if (var10000 != null) {
          val var1: CameraPos = var10000.getCameraPos()
          if (var1 != null) {
-            val var2: java.lang.Double = var1.getPodMaxZoom()
+            val var2: Double = var1.getPodMaxZoom()
             if (var2 != null) {
                return var2
             }
@@ -5936,7 +5936,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          val var18: CameraPos = var10000.getCameraPos()
          if (var18 != null) {
             run label88@{
-               val var19: java.lang.String = var18.getZoomEyeAttachment()
+               val var19: String = var18.getZoomEyeAttachment()
                if (var19 != null) {
                   var20 = if (!StringsKt.isBlank(var19)) var19 else null
                   if (var20 != null) {
@@ -5944,7 +5944,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                   }
                }
 
-               val var21: java.lang.String = var18.getEyeAttachment()
+               val var21: String = var18.getEyeAttachment()
                var20 = if (var21 != null) (if (!StringsKt.isBlank(var21)) var21 else null) else null
             }
 
@@ -5963,11 +5963,11 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
             val var11: Vector4d = this.transformPosition(this.getTransformFromString(var18.getTransform(), partialTicks), var22.x, var22.y, var22.z)
             val var12: Vec3 = Vec3(var11.x, var11.y, var11.z)
             var var15: Double = var12.x
-            if (!java.lang.Double.isInfinite(var12.x) && !java.lang.Double.isNaN(var15)) {
+            if (!Double.isInfinite(var12.x) && !Double.isNaN(var15)) {
                var15 = var12.y
-               if (!java.lang.Double.isInfinite(var12.y) && !java.lang.Double.isNaN(var15)) {
+               if (!Double.isInfinite(var12.y) && !Double.isNaN(var15)) {
                   var15 = var12.z
-                  if (!java.lang.Double.isInfinite(var12.z) && !java.lang.Double.isNaN(var15)) {
+                  if (!Double.isInfinite(var12.z) && !Double.isNaN(var15)) {
                      return if (true) var12 else null
                   }
                }
@@ -6146,7 +6146,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    public fun resolveVehicleSeatPose(passenger: Entity, partialTicks: Float, zooming: Boolean): VehicleSeatPoseSnapshot? {
-      return VehicleSeatPoseResolver.INSTANCE.resolve(this, passenger, partialTicks, zooming)
+      return VehicleSeatPoseResolver.resolve(this, passenger, partialTicks, zooming)
    }
 
    public open fun positionRider(passenger: Entity, callback: MoveFunction) {
@@ -6290,7 +6290,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public fun getShootPos(entity: Entity?, ticks: Float): Vec3 {
       val seatIndex: Int = this.getSeatIndex(entity)
-      val var10000: java.lang.String = this.getGunName(seatIndex)
+      val var10000: String = this.getGunName(seatIndex)
       if (var10000 != null) {
          if (StringsKt.startsWith$default(var10000, "AircraftStore:", false, 2, null)) {
             val var8: Vec3 = AircraftArmamentManager.activeLaunchPosition(this, var10000, ticks)
@@ -6345,7 +6345,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    public fun resolveMuzzleFrame(entity: Entity?, partialTicks: Float): VehicleMuzzleFrame? {
       val seatIndex: Int = this.getSeatIndex(entity)
       val weaponIndex: Int = this.getSelectedWeapon(seatIndex)
-      val var10000: java.lang.String = this.getGunName(seatIndex, weaponIndex)
+      val var10000: String = this.getGunName(seatIndex, weaponIndex)
       if (var10000 == null) {
          return null
       } else {
@@ -6382,7 +6382,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    private fun usesPassengerStationFrame(data: GunData): Boolean {
-      val transform: java.lang.String = data.get(GunProp.SHOOT_POS).getTransform()
+      val transform: String = data.get(GunProp.SHOOT_POS).getTransform()
       return transform == "WeaponStation" || transform == "WeaponStationBarrel"
    }
 
@@ -6419,7 +6419,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public fun getShootPosForHud(entity: Entity?, ticks: Float): Vec3 {
       val seatIndex: Int = this.getSeatIndex(entity)
-      val var10000: java.lang.String = this.getGunName(seatIndex)
+      val var10000: String = this.getGunName(seatIndex)
       if (var10000 != null) {
          if (StringsKt.startsWith$default(var10000, "AircraftStore:", false, 2, null)) {
             val var8: Vec3 = AircraftArmamentManager.activeLaunchPosition(this, var10000, ticks)
@@ -6459,7 +6459,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
             if (var10 == null) {
                return this.getViewVec(entity, partialTicks)
             } else if (var10.isString()) {
-               val var10001: java.lang.String = var10.getString()
+               val var10001: String = var10.getString()
                return this.getVectorFromString(var10001, partialTicks, this.getSeatIndex(entity))
             } else {
                val var12: Vec3 = var10.getVec3()
@@ -6488,18 +6488,18 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    public fun getShootVec(entity: Entity?, partialTicks: Float): Vec3 {
       val data: GunData = this.getGunData(this.getSeatIndex(entity))
       val var10000: Vec3 = this.attachmentDirection(if (data != null) data.fireDirectionAttachment() else null, partialTicks)
-      return var10000 ?: VehicleVecUtils.INSTANCE.getShootVec(this, entity, partialTicks)
+      return var10000 ?: VehicleVecUtils.getShootVec(this, entity, partialTicks)
    }
 
    public fun getShootVec(weaponName: String, partialTicks: Float): Vec3 {
       val data: GunData = this.getGunData(weaponName)
       val var10000: Vec3 = this.attachmentDirection(if (data != null) data.fireDirectionAttachment() else null, partialTicks)
-      return var10000 ?: VehicleVecUtils.INSTANCE.getShootVec(this, weaponName, partialTicks)
+      return var10000 ?: VehicleVecUtils.getShootVec(this, weaponName, partialTicks)
    }
 
    public fun getViewVec(entity: Entity, partialTicks: Float): Vec3 {
       run label18@{
-         var var6: java.lang.String
+         var var6: String
          run label16@{
             val data: GunData = this.getGunData(this.getSeatIndex(entity))
             if (data != null) {
@@ -6514,13 +6514,13 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          }
 
          val var10000: Vec3 = this.attachmentDirection(var6, partialTicks)
-         return var10000 ?: VehicleVecUtils.INSTANCE.getViewVec(this, entity, partialTicks)
+         return var10000 ?: VehicleVecUtils.getViewVec(this, entity, partialTicks)
       }
    }
 
    public fun getViewPos(entity: Entity, partialTicks: Float): Vec3? {
       run label18@{
-         var var6: java.lang.String
+         var var6: String
          run label16@{
             val data: GunData = this.getGunData(this.getSeatIndex(entity))
             if (data != null) {
@@ -6535,13 +6535,13 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          }
 
          val var10000: Vec3 = this.attachmentPosition(var6, partialTicks)
-         return var10000 ?: VehicleVecUtils.INSTANCE.getViewPos(this, entity, partialTicks)
+         return var10000 ?: VehicleVecUtils.getViewPos(this, entity, partialTicks)
       }
    }
 
    public fun getSeekVec(entity: Entity?, partialTicks: Float): Vec3? {
       run label18@{
-         var var6: java.lang.String
+         var var6: String
          run label16@{
             val data: GunData = this.getGunData(this.getSeatIndex(entity))
             if (data != null) {
@@ -6556,7 +6556,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          }
 
          val var10000: Vec3 = this.attachmentDirection(var6, partialTicks)
-         return var10000 ?: VehicleVecUtils.INSTANCE.getSeekVec(this, entity, partialTicks)
+         return var10000 ?: VehicleVecUtils.getSeekVec(this, entity, partialTicks)
       }
    }
 
@@ -6611,7 +6611,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    private fun attachmentPosition(name: String?, partialTicks: Float): Vec3? {
       if (name != null) {
-         val var10000: java.lang.String = if (!StringsKt.isBlank(name)) name else null
+         val var10000: String = if (!StringsKt.isBlank(name)) name else null
          if (var10000 != null) {
             val var7: VehicleAttachmentSnapshot = this.getVehicleAttachmentSnapshot(partialTicks)
             val var10002: Vec3 = Vec3.ZERO
@@ -6624,7 +6624,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    private fun attachmentDirection(name: String?, partialTicks: Float): Vec3? {
       if (name != null) {
-         val var10000: java.lang.String = if (!StringsKt.isBlank(name)) name else null
+         val var10000: String = if (!StringsKt.isBlank(name)) name else null
          if (var10000 != null) {
             val var9: Vec3 = this.getVehicleAttachmentSnapshot(partialTicks).direction(var10000, Vec3(0.0, 0.0, 1.0))
             if (var9 == null) {
@@ -6996,7 +6996,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
             var var10000: Boolean
             run label60@{
                var var3: Float = this.getSynchedGearRot()
-               if (!java.lang.Float.isInfinite(var3) && !java.lang.Float.isNaN(var3)) {
+               if (!Float.isInfinite(var3) && !Float.isNaN(var3)) {
                   var3 = this.getSynchedGearRot()
                   if (0.0F <= var3 && var3 <= 1.0F) {
                      var10000 = true
@@ -7018,7 +7018,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          run label49@{
             if (available) {
                val var4: Float = this.getSynchedGearRot()
-               if (!java.lang.Float.isInfinite(var4) && !java.lang.Float.isNaN(var4)) {
+               if (!Float.isInfinite(var4) && !Float.isNaN(var4)) {
                   var10001 = RangesKt.coerceIn(this.getSynchedGearRot(), 0.0F, 1.0F)
                   return@label49
                }
@@ -7050,7 +7050,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public fun isWingSweepSwept(): Boolean {
       val var10000: Any = this.entityData.get(WING_SWEEP_SWEPT)
-      return var10000 as java.lang.Boolean
+      return var10000 as Boolean
    }
 
    public fun requestFixedWingWingSweepToggle(operator: Player): Boolean {
@@ -7068,13 +7068,13 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          this.setWingSweepSwept(targetSwept)
          this.level().playSound(null, this, if (targetSwept) SoundEvents.PISTON_EXTEND else SoundEvents.PISTON_CONTRACT, this.getSoundSource(), 0.65F, 0.72F)
          val targetDegrees: Double = if (targetSwept) var10000.getMaxSweepDegrees() else var10000.getMinSweepDegrees()
-         val var11: java.lang.String
+         val var11: String
          if (java.lang.Math.abs(targetDegrees - java.lang.Math.rint(targetDegrees)) < 0.05) {
             var11 = "${java.lang.Math.rint(targetDegrees).toInt()}°"
          } else {
             val var8: Locale = Locale.ROOT
             val var10: Array<Any> = new Object[]{targetDegrees}
-            var11 = java.lang.String.format(var8, "%.1f°", Arrays.copyOf(var10, var10.length))
+            var11 = String.format(var8, "%.1f°", Arrays.copyOf(var10, var10.length))
          }
 
          operator.displayClientMessage(Component.literal(if (targetSwept) "Wings sweeping back ($var11)" else "Wings extending ($var11)") as Component, true)
@@ -7090,7 +7090,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          val available: Boolean = profile != null
          if (!this.level().isClientSide) {
             val previous: Float = this.getSynchedWingSweep()
-            val valid: Boolean = !java.lang.Float.isInfinite(previous) && !java.lang.Float.isNaN(previous) && 0.0F <= previous && previous <= 1.0F
+            val valid: Boolean = !Float.isInfinite(previous) && !Float.isNaN(previous) && 0.0F <= previous && previous <= 1.0F
             if (!available || !valid) {
                this.setWingSweepSwept(false)
             }
@@ -7113,7 +7113,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          run label66@{
             if (available) {
                val var6: Float = this.getSynchedWingSweep()
-               if (!java.lang.Float.isInfinite(var6) && !java.lang.Float.isNaN(var6)) {
+               if (!Float.isInfinite(var6) && !Float.isNaN(var6)) {
                   var7 = RangesKt.coerceIn(this.getSynchedWingSweep(), 0.0F, 1.0F)
                   return@label66
                }
@@ -7163,7 +7163,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public fun readVehicleFlightInstrumentPayload(): String {
       val var10000: Any = this.entityData.get(VEHICLE_FLIGHT_INSTRUMENT_SNAPSHOT)
-      return var10000 as java.lang.String
+      return var10000 as String
    }
 
    public fun publishVehicleFlightInstrumentPayload(payload: String) {
@@ -7186,12 +7186,12 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    public fun applyVehicleFlightAttitude(yaw: Float, pitch: Float, bodyRoll: Float) {
-      if (java.lang.Float.isInfinite(yaw)
-         || java.lang.Float.isNaN(yaw)
-         || java.lang.Float.isInfinite(pitch)
-         || java.lang.Float.isNaN(pitch)
-         || java.lang.Float.isInfinite(bodyRoll)
-         || java.lang.Float.isNaN(bodyRoll)) {
+      if (Float.isInfinite(yaw)
+         || Float.isNaN(yaw)
+         || Float.isInfinite(pitch)
+         || Float.isNaN(pitch)
+         || Float.isInfinite(bodyRoll)
+         || Float.isNaN(bodyRoll)) {
          throw IllegalArgumentException("Flight attitude must be finite".toString())
       } else {
          run label127@{
@@ -7208,12 +7208,12 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                this.setXRot(pitch)
                this.setZRot(bodyRoll)
                if (this.isFixedWingFlightVehicle() || this.getVehicleType() === VehicleType.HELICOPTER) {
-                  this.setYRot(VehicleFlightAttitude.INSTANCE.wrap(this.getYRot()))
-                  this.setXRot(VehicleFlightAttitude.INSTANCE.wrap(this.getXRot()))
-                  this.setZRot(VehicleFlightAttitude.INSTANCE.wrap(this.roll))
-                  this.yRotO = VehicleFlightAttitude.INSTANCE.alignedPrevious(this.yRotO, this.getYRot())
-                  this.xRotO = VehicleFlightAttitude.INSTANCE.alignedPrevious(this.xRotO, this.getXRot())
-                  this.prevRoll = VehicleFlightAttitude.INSTANCE.alignedPrevious(this.prevRoll, this.roll)
+                  this.setYRot(VehicleFlightAttitude.wrap(this.getYRot()))
+                  this.setXRot(VehicleFlightAttitude.wrap(this.getXRot()))
+                  this.setZRot(VehicleFlightAttitude.wrap(this.roll))
+                  this.yRotO = VehicleFlightAttitude.alignedPrevious(this.yRotO, this.getYRot())
+                  this.xRotO = VehicleFlightAttitude.alignedPrevious(this.xRotO, this.getXRot())
+                  this.prevRoll = VehicleFlightAttitude.alignedPrevious(this.prevRoll, this.roll)
                }
             } catch (var8: java.lang.Throwable) {
                this.boundsBatch += -1
@@ -7255,7 +7255,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          this.processInput((short)0)
          this.mouseInput(0.0, 0.0)
          this.setHoverMode(false)
-         this.rotorCoupledHelicopterControlEpoch = if (this.rotorCoupledHelicopterControlEpoch == java.lang.Long.MAX_VALUE)
+         this.rotorCoupledHelicopterControlEpoch = if (this.rotorCoupledHelicopterControlEpoch == Long.MAX_VALUE)
             0L
             else
             this.rotorCoupledHelicopterControlEpoch + 1L
@@ -7271,20 +7271,20 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          } else {
             if (var10000 !is EngineInfo.Aircraft) {
                val var2: Double = var10000.getEnergyCostRate()
-               if (!java.lang.Double.isInfinite(var2)
-                  && !java.lang.Double.isNaN(var2)
+               if (!Double.isInfinite(var2)
+                  && !Double.isNaN(var2)
                   && !(var10000.getEnergyCostRate() < 0.0)
                   && !(var10000.getEnergyCostRate() > 2.147483647E9)) {
                   val var4: Float = var10000.getPitchSpeed()
-                  if (!java.lang.Float.isInfinite(var4) && !java.lang.Float.isNaN(var4)) {
+                  if (!Float.isInfinite(var4) && !Float.isNaN(var4)) {
                      val var5: Float = var10000.getPitchSpeed()
                      if (0.0F <= var5 && var5 <= 1.0F) {
                         val var6: Float = var10000.getYawSpeed()
-                        if (!java.lang.Float.isInfinite(var6) && !java.lang.Float.isNaN(var6)) {
+                        if (!Float.isInfinite(var6) && !Float.isNaN(var6)) {
                            val var7: Float = var10000.getYawSpeed()
                            if (0.0F <= var7 && var7 <= 1.0F) {
                               val var8: Float = var10000.getRollSpeed()
-                              if (!java.lang.Float.isInfinite(var8) && !java.lang.Float.isNaN(var8)) {
+                              if (!Float.isInfinite(var8) && !Float.isNaN(var8)) {
                                  val var9: Float = var10000.getRollSpeed()
                                  if (0.0F <= var9 && var9 <= 1.0F) {
                                     if (this.isInFluidType() && this.tickCount % 4 == 0 && VehicleVecUtils.getSubmergedHeight(this) > 0.5 * this.getBbHeight()) {
@@ -7324,8 +7324,8 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    public fun applyRotorCoupledHelicopterPresentation(rotorPower: Double, engineDriving: Boolean): Boolean {
       if (!this.level().isClientSide
          && this.usesRotorCoupledHelicopterControls()
-         && !java.lang.Double.isInfinite(rotorPower)
-         && !java.lang.Double.isNaN(rotorPower)
+         && !Double.isInfinite(rotorPower)
+         && !Double.isNaN(rotorPower)
          && 0.0 <= rotorPower
          && rotorPower <= 1.0) {
          val startVolume: EngineInfo = this.engineInfo
@@ -7335,14 +7335,14 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          } else {
             if (var10000 !is EngineInfo.Aircraft) {
                val gain: Double = var10000.getEnergyCostRate()
-               if (!java.lang.Double.isInfinite(gain)
-                  && !java.lang.Double.isNaN(gain)
+               if (!Double.isInfinite(gain)
+                  && !Double.isNaN(gain)
                   && !(var10000.getEnergyCostRate() < 0.0)
                   && !(var10000.getEnergyCostRate() > 2.147483647E9)) {
                   if (engineDriving && !this.engineStart) {
-                     val var7: java.lang.Float = var10000.getEngineSoundVolume()
+                     val var7: Float = var10000.getEngineSoundVolume()
                      val it: Float = var7.toFloat()
-                     val var13: java.lang.Float = if (!java.lang.Float.isInfinite(it) && !java.lang.Float.isNaN(it) && it >= 0.0F) var7 else null
+                     val var13: Float = if (!Float.isInfinite(it) && !Float.isNaN(it) && it >= 0.0F) var7 else null
                      val var12: Float = RangesKt.coerceAtMost((var13 ?: 0.0F) * 0.12F, 1.0F)
                      if (var12 > 0.0F) {
                         this.level().playSound(null, this, var10000.getEngineStartSound(), this.getSoundSource(), var12, 1.0F)
@@ -7370,7 +7370,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    public fun advanceHelicopterRotorDegrees(stepDegrees: Float) {
-      if (!java.lang.Float.isInfinite(stepDegrees) && !java.lang.Float.isNaN(stepDegrees)) {
+      if (!Float.isInfinite(stepDegrees) && !Float.isNaN(stepDegrees)) {
          val next: Float = this.propellerRot + stepDegrees
          val wrapped: Float = Mth.positiveModulo(this.propellerRot + stepDegrees, 360.0F)
          this.propellerRotO += wrapped - next
@@ -7507,9 +7507,9 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
             if (engineInfo != null) {
                val var4: JsonElement = if (engineInfo.isJsonPrimitive() && engineInfo.getAsJsonPrimitive().isNumber()) engineInfo else null
                if (var4 != null) {
-                  val var13: java.lang.Float = var4.getAsFloat()
+                  val var13: Float = var4.getAsFloat()
                   val it: Float = var13.toFloat()
-                  val itx: java.lang.Float = if (!java.lang.Float.isInfinite(it) && !java.lang.Float.isNaN(it) && it >= 0.0F) var13 else null
+                  val itx: Float = if (!Float.isInfinite(it) && !Float.isNaN(it) && it >= 0.0F) var13 else null
                   if (itx != null) {
                      var10000 = itx
                      return@label70
@@ -7541,23 +7541,23 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public fun getVehicleYOffsetTransform(partialTicks: Float): Matrix4d {
       return if (!this.getFlightStrategyOwnsAttitudeThisTick() && this.resolveVehiclePoseProvider() != null)
-         this.getVehiclePoseSnapshot(partialTicks).applyBaseAttitude(VehicleVecUtils.INSTANCE.getVehicleYawOffsetTransform(this, partialTicks))
+         this.getVehiclePoseSnapshot(partialTicks).applyBaseAttitude(VehicleVecUtils.getVehicleYawOffsetTransform(this, partialTicks))
          else
-         VehicleVecUtils.INSTANCE.getVehicleYOffsetTransform(this, partialTicks)
+         VehicleVecUtils.getVehicleYOffsetTransform(this, partialTicks)
    }
 
    public fun getVehicleFlatTransform(partialTicks: Float): Matrix4d {
-      return VehicleVecUtils.INSTANCE.getVehicleFlatTransform(this, partialTicks)
+      return VehicleVecUtils.getVehicleFlatTransform(this, partialTicks)
    }
 
    public fun getClientVehicleTransform(partialTicks: Float): Matrix4d {
       if (!this.getFlightStrategyOwnsAttitudeThisTick() && this.resolveVehiclePoseProvider() != null) {
          val pose: VehiclePoseSnapshot = this.getVehiclePoseSnapshot(partialTicks)
-         val transform: Matrix4d = VehicleVecUtils.INSTANCE.getClientVehicleYawOffsetTransform(this, partialTicks)
+         val transform: Matrix4d = VehicleVecUtils.getClientVehicleYawOffsetTransform(this, partialTicks)
          transform.rotate(Axis.XP.rotationDegrees((float)(pose.getBasePitchDegrees().toDouble() + ClientMouseHandler.freeCameraPitch)) as Quaternionfc)
          return pose.applyExtension(transform, this.getRotateOffsetHeight())
       } else {
-         return VehicleVecUtils.INSTANCE.getClientVehicleTransform(this, partialTicks)
+         return VehicleVecUtils.getClientVehicleTransform(this, partialTicks)
       }
    }
 
@@ -7613,10 +7613,10 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
       epoch: Int,
       cacheHit: Boolean
    ) {
-      if (NetworkTelemetry.INSTANCE.isAimPresentationTraceEnabled()) {
+      if (NetworkTelemetry.isAimPresentationTraceEnabled()) {
          val aim: VehicleAimPresentationSample = if (frame != null) frame.getAim() else null
          val continuity: Boolean = frame != null && frame.getContinuityReprojected()
-         var var10000: java.lang.String
+         var var10000: String
          if (continuity) {
             var10000 = "CONTINUITY"
          } else {
@@ -7647,7 +7647,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          }
 
          var var69: Long
-         var var10001: java.lang.String
+         var var10001: String
          var var10002: Int
          var var10003: Int
          var var10004: Int
@@ -7668,12 +7668,12 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
             var10008 = if (aim != null) aim.getUpperSequence() else -1
             var10009 = if (aim != null) aim.getUpperSequence() else -1
             if (aim != null) {
-               val var9: java.lang.Double = aim.getSourceServerTick()
+               val var9: Double = aim.getSourceServerTick()
                val it: Double = var9.toDouble()
-               val var25: Boolean = !java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)
+               val var25: Boolean = !Double.isInfinite(it) && !Double.isNaN(it)
                var10001 = "RESOLVED"
                var10004 = partialBits
-               val var10010: java.lang.Double = if (var25) var9 else null
+               val var10010: Double = if (var25) var9 else null
                if ((if (var25) var9 else null) != null) {
                   var69 = var10010.toDouble().toLong()
                   return@label148
@@ -7686,10 +7686,10 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          var var70: Double
          run label137@{
             if (aim != null) {
-               val var53: java.lang.Double = aim.getSourceServerTick()
+               val var53: Double = aim.getSourceServerTick()
                val var54: Double = var53.toDouble()
-               val var27: Boolean = !java.lang.Double.isInfinite(var54) && !java.lang.Double.isNaN(var54)
-               val var10011: java.lang.Double = if (var27) var53 else null
+               val var27: Boolean = !Double.isInfinite(var54) && !Double.isNaN(var54)
+               val var10011: Double = if (var27) var53 else null
                if ((if (var27) var53 else null) != null) {
                   var70 = var10011
                   return@label137
@@ -7730,7 +7730,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    internal fun recordAimPresentationAdmission(key: AimPresentationCacheKey, reason: AimPresentationAdmissionReason) {
-      if (NetworkTelemetry.INSTANCE.isEnabled() && this.getAimPresentationAdmissionReasons().get(key) != reason) {
+      if (NetworkTelemetry.isEnabled() && this.getAimPresentationAdmissionReasons().get(key) != reason) {
          if (!this.getAimPresentationAdmissionReasons().containsKey(key) && this.getAimPresentationAdmissionReasons().size() >= 8) {
             val `$this$recordAimPresentationAdmission_u24lambda_u24140`: java.util.Iterator = this.getAimPresentationAdmissionReasons().entrySet().iterator()
             if (`$this$recordAimPresentationAdmission_u24lambda_u24140`.hasNext()) {
@@ -7759,7 +7759,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
             return null
          } else {
             run label279@{
-               val var64: java.lang.String = var10000.fireDirectionAttachment()
+               val var64: String = var10000.fireDirectionAttachment()
                if (var64 != null) {
                   var65 = if (!StringsKt.isBlank(var64)) var64 else null
                   if (var65 != null) {
@@ -7782,12 +7782,12 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                   run label265@{
                      presentedTurretYaw = previous.getAuthoritativeWorldDirection()
                      var presentedStationPitch: Double = presentedTurretYaw.x
-                     if (!java.lang.Double.isInfinite(presentedTurretYaw.x) && !java.lang.Double.isNaN(presentedStationPitch)) {
+                     if (!Double.isInfinite(presentedTurretYaw.x) && !Double.isNaN(presentedStationPitch)) {
                         presentedStationPitch = presentedTurretYaw.y
-                        if (!java.lang.Double.isInfinite(presentedTurretYaw.y) && !java.lang.Double.isNaN(presentedStationPitch)) {
+                        if (!Double.isInfinite(presentedTurretYaw.y) && !Double.isNaN(presentedStationPitch)) {
                            presentedStationPitch = presentedTurretYaw.z
-                           if (!java.lang.Double.isInfinite(presentedTurretYaw.z)
-                              && !java.lang.Double.isNaN(presentedStationPitch)
+                           if (!Double.isInfinite(presentedTurretYaw.z)
+                              && !Double.isNaN(presentedStationPitch)
                               && presentedTurretYaw.lengthSqr() > 1.0E-12) {
                               var66 = true
                               return@label265
@@ -7807,8 +7807,8 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                            return null
                         }
 
-                        var var34: java.lang.Float = null
-                        var var37: java.lang.Float = null
+                        var var34: Float = null
+                        var var37: Float = null
                         val var32: Float
                         val var33: Float
                         if (previous.getChannel() === VehicleAimChannel.TURRET) {
@@ -7825,11 +7825,11 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
                            run label234@{
                               var frameReference: Double = var39.x
-                              if (!java.lang.Double.isInfinite(var39.x) && !java.lang.Double.isNaN(frameReference)) {
+                              if (!Double.isInfinite(var39.x) && !Double.isNaN(frameReference)) {
                                  frameReference = var39.y
-                                 if (!java.lang.Double.isInfinite(var39.y) && !java.lang.Double.isNaN(frameReference)) {
+                                 if (!Double.isInfinite(var39.y) && !Double.isNaN(frameReference)) {
                                     frameReference = var39.z
-                                    if (!java.lang.Double.isInfinite(var39.z) && !java.lang.Double.isNaN(frameReference) && var39.lengthSqr() > 1.0E-12) {
+                                    if (!Double.isInfinite(var39.z) && !Double.isNaN(frameReference) && var39.lengthSqr() > 1.0E-12) {
                                        var68 = true
                                        return@label234
                                     }
@@ -7850,7 +7850,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                            }
 
                            var39 = var67.worldDirectionToLocal(presentedDirection)
-                           val var42: VehicleAimMath.DirectionAngles = VehicleAimMath.INSTANCE.directionAngles(var39.x, var39.y, var39.z)
+                           val var42: VehicleAimMath.DirectionAngles = VehicleAimMath.directionAngles(var39.x, var39.y, var39.z)
                            var32 = var42.getYaw()
                            var33 = var42.getPitch()
                            presentedDirection = var67.worldDirectionToLocal(presentedTurretYaw)
@@ -7868,7 +7868,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                         }
 
                         run label208@{
-                           val var70: java.lang.String = var10000.firePositionAttachment()
+                           val var70: String = var10000.firePositionAttachment()
                            if (var70 != null) {
                               var71 = if (!StringsKt.isBlank(var70)) var70 else null
                               if (var71 != null) {
@@ -7896,9 +7896,9 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                                  }
 
                                  run label195@{
-                                    val var50: java.lang.String = var10000.fireEffectAttachment()
+                                    val var50: String = var10000.fireEffectAttachment()
                                     if (var50 != null) {
-                                       val var56: java.lang.String = if (!StringsKt.isBlank(var50)) var50 else null
+                                       val var56: String = if (!StringsKt.isBlank(var50)) var50 else null
                                        if (var56 != null) {
                                           var10002 = Vec3.ZERO
                                           val it: Vec3 = var69.point(var56, var10002)
@@ -7913,9 +7913,9 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                                  }
 
                                  run label188@{
-                                    val var57: java.lang.String = var10000.fireEffectDirectionAttachment()
+                                    val var57: String = var10000.fireEffectDirectionAttachment()
                                     if (var57 != null) {
-                                       val var59: java.lang.String = if (!StringsKt.isBlank(var57)) var57 else null
+                                       val var59: String = if (!StringsKt.isBlank(var57)) var57 else null
                                        if (var59 != null) {
                                           val var60: Vec3 = var69.direction(var59, Vec3(0.0, 0.0, 1.0))
                                           if (var60 != null) {
@@ -8039,7 +8039,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
       val channel: VehicleAimChannel = key.component1()
       val seatIndex: Int = key.component2()
       val weaponIndex: Int = key.component3()
-      var var10000: java.lang.String = this.getGunName(seatIndex, weaponIndex)
+      var var10000: String = this.getGunName(seatIndex, weaponIndex)
       if (var10000 == null) {
          return buildAimPresentationFrame$reject(this, key, AimPresentationAdmissionReason.REJECT_WEAPON)
       } else {
@@ -8057,7 +8057,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
             val presentedHullPitch: Float = if (channel === VehicleAimChannel.TURRET && !providerBacked)
                presentedChassis.getPose().getBasePitchDegrees()
                else
-               java.lang.Float.NaN
+               Float.NaN
             val presentedHullRoll: Float = presentedChassis.getPose().getBaseRollDegrees()
             val exactAim: VehicleAimPresentationSample = if (providerBacked && !local)
                this.vehicleAimController
@@ -8070,7 +8070,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                      weaponIndex,
                      partialTicks,
                      presentedChassis.getPresentationServerTick(),
-                     if (channel === VehicleAimChannel.TURRET) presentedHullYaw else java.lang.Float.NaN,
+                     if (channel === VehicleAimChannel.TURRET) presentedHullYaw else Float.NaN,
                      presentedHullPitch,
                      presentedHullRoll,
                      this.getTurretCustomPitch()
@@ -8086,7 +8086,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                         channel,
                         partialTicks,
                         presentedChassis.getPresentationServerTick(),
-                        if (channel === VehicleAimChannel.TURRET) presentedHullYaw else java.lang.Float.NaN,
+                        if (channel === VehicleAimChannel.TURRET) presentedHullYaw else Float.NaN,
                         presentedHullPitch,
                         presentedHullRoll,
                         this.getTurretCustomPitch()
@@ -8199,10 +8199,10 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                            var51 = presentedChassis
                         }
 
-                        var sourceStationPitch: java.lang.Float = var92.getActualYaw()
+                        var sourceStationPitch: Float = var92.getActualYaw()
                         val sourceTurretYaw: Float = sourceStationPitch.toFloat()
-                        val sourceStationYaw: java.lang.Float = if (channel === VehicleAimChannel.PASSENGER_WEAPON) sourceStationPitch else null
-                        val var54: java.lang.Float = var92.getActualPitch()
+                        val sourceStationYaw: Float = if (channel === VehicleAimChannel.PASSENGER_WEAPON) sourceStationPitch else null
+                        val var54: Float = var92.getActualPitch()
                         var itx: Float = var54.toFloat()
                         sourceStationPitch = if (channel === VehicleAimChannel.PASSENGER_WEAPON) var54 else null
                         val var55: Float = if (hullStation) 0.0F else var95.getActualYaw()
@@ -8244,12 +8244,12 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                            if (var59 != null) {
                               run label427@{
                                  var presentedAttachments: Double = var59.x
-                                 if (!java.lang.Double.isInfinite(var59.x) && !java.lang.Double.isNaN(presentedAttachments)) {
+                                 if (!Double.isInfinite(var59.x) && !Double.isNaN(presentedAttachments)) {
                                     presentedAttachments = var59.y
-                                    if (!java.lang.Double.isInfinite(var59.y) && !java.lang.Double.isNaN(presentedAttachments)) {
+                                    if (!Double.isInfinite(var59.y) && !Double.isNaN(presentedAttachments)) {
                                        presentedAttachments = var59.z
-                                       if (!java.lang.Double.isInfinite(var59.z)
-                                          && !java.lang.Double.isNaN(presentedAttachments)
+                                       if (!Double.isInfinite(var59.z)
+                                          && !Double.isNaN(presentedAttachments)
                                           && var59.lengthSqr() > 1.0E-12) {
                                           var100 = true
                                           return@label427
@@ -8266,8 +8266,8 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                                  if (var62 != null) {
                                     var var60: Float = var55
                                     var var61: Float = itx
-                                    var var63: java.lang.Float = sourceStationYaw
-                                    var presentedStationPitch: java.lang.Float = sourceStationPitch
+                                    var var63: Float = sourceStationYaw
+                                    var presentedStationPitch: Float = sourceStationPitch
                                     val var101: VehicleAimPresentationFrame.Source
                                     if (!providerBacked) {
                                        var101 = VehicleAimPresentationFrame.Source.AUTHORITATIVE_LEGACY_CHASSIS
@@ -8362,9 +8362,9 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                                              }
 
                                              run label371@{
-                                                val var78: java.lang.String = var91.fireEffectAttachment()
+                                                val var78: String = var91.fireEffectAttachment()
                                                 if (var78 != null) {
-                                                   val var81: java.lang.String = if (!StringsKt.isBlank(var78)) var78 else null
+                                                   val var81: String = if (!StringsKt.isBlank(var78)) var78 else null
                                                    if (var81 != null) {
                                                       var10002 = Vec3.ZERO
                                                       val muzzle: Vec3 = var103.point(var81, var10002)
@@ -8379,9 +8379,9 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                                              }
 
                                              run label364@{
-                                                val var82: java.lang.String = var91.fireEffectDirectionAttachment()
+                                                val var82: String = var91.fireEffectDirectionAttachment()
                                                 if (var82 != null) {
-                                                   val var84: java.lang.String = if (!StringsKt.isBlank(var82)) var82 else null
+                                                   val var84: String = if (!StringsKt.isBlank(var82)) var82 else null
                                                    if (var84 != null) {
                                                       val var86: Vec3 = var103.direction(var84, Vec3(0.0, 0.0, 1.0))
                                                       if (var86 != null) {
@@ -8634,7 +8634,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    public fun resolveStampedFlightAttachments(partialTicks: Float): VehicleAttachmentSnapshot? {
-      val var10000: java.lang.Double = this.stampedFlightPresentationTime(partialTicks)
+      val var10000: Double = this.stampedFlightPresentationTime(partialTicks)
       if (var10000 != null) {
          val time: Double = var10000
          if (!this.level().isClientSide) {
@@ -8645,7 +8645,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
             if (this.hasTurret()) {
                val station: VehicleAimPresentationSample = this.vehicleAimController
                   .resolveClientChannelPresentationAt$superbwarfare(VehicleAimChannel.TURRET, time)
-               var11 = if (station != null) (if (StampedFlightPresentation.INSTANCE.certifies(station, time)) station else null) else null
+               var11 = if (station != null) (if (StampedFlightPresentation.certifies(station, time)) station else null) else null
             } else {
                var11 = null
             }
@@ -8654,7 +8654,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
             if (this.hasPassengerWeaponStation()) {
                val var6: VehicleAimPresentationSample = this.vehicleAimController
                   .resolveClientChannelPresentationAt$superbwarfare(VehicleAimChannel.PASSENGER_WEAPON, time)
-               var12 = if (var6 != null) (if (StampedFlightPresentation.INSTANCE.certifies(var6, time)) var6 else null) else null
+               var12 = if (var6 != null) (if (StampedFlightPresentation.certifies(var6, time)) var6 else null) else null
             } else {
                var12 = null
             }
@@ -8750,7 +8750,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
       } else if (binding.getParent() != PassengerWeaponStationParent.HULL) {
          return true
       } else {
-         var var10000: java.lang.String = binding.getCameraAttachment()
+         var var10000: String = binding.getCameraAttachment()
          if (var10000 != null) {
             var10000 = if (!StringsKt.isBlank(var10000)) var10000 else null
             if (var10000 != null) {
@@ -8844,7 +8844,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public fun isPassengerWeaponStationWeapon(seatIndex: Int, weaponIndex: Int): Boolean {
       if (this.hasPassengerWeaponStation() && seatIndex == this.getPassengerWeaponStationControllerIndex()) {
-         val var10000: java.lang.String = this.getGunName(seatIndex, weaponIndex)
+         val var10000: String = this.getGunName(seatIndex, weaponIndex)
          if (var10000 == null) {
             return false
          } else {
@@ -8874,10 +8874,10 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          return false
       } else {
          if (data.vehicleWeaponIdentity != null) {
-            val var5: java.lang.String = data.vehicleWeaponIdentity
-            val var10000: java.lang.String = if (!StringsKt.isBlank(data.vehicleWeaponIdentity)) var5 else null
+            val var5: String = data.vehicleWeaponIdentity
+            val var10000: String = if (!StringsKt.isBlank(data.vehicleWeaponIdentity)) var5 else null
             if (var10000 != null) {
-               val identity: java.lang.String = var10000
+               val identity: String = var10000
                val seats: java.util.List = this.computed().seats()
                var seatIndex: Int = 0
 
@@ -8897,27 +8897,27 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    public fun getTurretTransform(partialTicks: Float): Matrix4d {
-      return VehicleVecUtils.INSTANCE.getTurretTransform(this, partialTicks)
+      return VehicleVecUtils.getTurretTransform(this, partialTicks)
    }
 
    public fun getTurretVector(pPartialTicks: Float): Vec3 {
-      return VehicleVecUtils.INSTANCE.getTurretVector(this, pPartialTicks)
+      return VehicleVecUtils.getTurretVector(this, pPartialTicks)
    }
 
    public fun getBarrelTransform(partialTicks: Float): Matrix4d {
-      return VehicleVecUtils.INSTANCE.getBarrelTransform(this, partialTicks)
+      return VehicleVecUtils.getBarrelTransform(this, partialTicks)
    }
 
    public fun getGunTransform(partialTicks: Float): Matrix4d {
-      return VehicleVecUtils.INSTANCE.getGunTransform(this, partialTicks)
+      return VehicleVecUtils.getGunTransform(this, partialTicks)
    }
 
    public fun getPassengerWeaponStationBarrelTransform(partialTicks: Float): Matrix4d {
-      return VehicleVecUtils.INSTANCE.getPassengerWeaponStationBarrelTransform(this, partialTicks)
+      return VehicleVecUtils.getPassengerWeaponStationBarrelTransform(this, partialTicks)
    }
 
    public fun getPassengerWeaponStationVector(partialTicks: Float): Vec3 {
-      return VehicleVecUtils.INSTANCE.getPassengerWeaponStationVector(this, partialTicks)
+      return VehicleVecUtils.getPassengerWeaponStationVector(this, partialTicks)
    }
 
    public fun transformPosition(transform: Matrix4d, x: Double, y: Double, z: Double): Vector4d {
@@ -8970,7 +8970,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          val var14: Double = this.getLastCollisionStepCandidateDeltaY()
          val var10007: Double = this.getLastCollisionStepAppliedDeltaY()
          val var10008: Vec3 = this.position()
-         val var10013: java.lang.Double = this.getVehiclePoseCurrent().resolvedChassisWorldY()
+         val var10013: Double = this.getVehiclePoseCurrent().resolvedChassisWorldY()
          var4.recordChassisTrace(
             var7,
             var9,
@@ -8992,7 +8992,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    private fun consumeSyncedVehiclePose() {
       if (this.level().isClientSide) {
-         val payload: java.lang.String = this.entityData.get(VEHICLE_POSE_SNAPSHOT) as java.lang.String
+         val payload: String = this.entityData.get(VEHICLE_POSE_SNAPSHOT) as String
          if (!(payload == this.getVehiclePosePayload())) {
             this.setVehiclePosePayload(payload)
             val var10000: VehiclePoseSnapshot = VehiclePoseSnapshot.Companion.decode(payload)
@@ -9092,7 +9092,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    internal fun refreshClientAimPresentationFromSyncedData(receiptPartialTicks: Float = ...) {
       if (this.level().isClientSide) {
          this.vehicleAimController
-            .consumeClient(this.entityData.get(VEHICLE_AIM_SNAPSHOT) as java.lang.String, RangesKt.coerceIn(receiptPartialTicks, 0.0F, 1.0F))
+            .consumeClient(this.entityData.get(VEHICLE_AIM_SNAPSHOT) as String, RangesKt.coerceIn(receiptPartialTicks, 0.0F, 1.0F))
          this.updateClientAimPresentationControllerEpoch()
       }
    }
@@ -9212,7 +9212,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
       val smoothFlightAbsolute: Boolean = teleport
          && clientFlight
          && this.vehicleFlightController.hasClientInstrumentSnapshot()
-         && !FlightPositionCorrection.INSTANCE.shouldSnap(this.position().distanceToSqr(Vec3(x, y, z)), this.getDeltaMovement().length())
+         && !FlightPositionCorrection.shouldSnap(this.position().distanceToSqr(Vec3(x, y, z)), this.getDeltaMovement().length())
       if (smoothFlightAbsolute) {
          this.syncPacketPositionCodec(x, y, z)
       }
@@ -9256,8 +9256,8 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                && !usesProviderTimeline
                && (this.engineInfo is EngineInfo.Track || this.engineInfo is EngineInfo.Wheel)
             if (stationaryGroundRefresh && this.engineInfo !is EngineInfo.WheelChair) {
-               val var20: java.lang.Float = GroundRotationRefresh.INSTANCE.refreshAngle(this.getYRot(), yaw, this.getServerYaw())
-               val var21: java.lang.Float = GroundRotationRefresh.INSTANCE.refreshAngle(this.getXRot(), pitch, this.getServerPitch())
+               val var20: Float = GroundRotationRefresh.refreshAngle(this.getYRot(), yaw, this.getServerYaw())
+               val var21: Float = GroundRotationRefresh.refreshAngle(this.getXRot(), pitch, this.getServerPitch())
                this.xO = x
                this.yO = y
                this.zO = z
@@ -9275,8 +9275,8 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                this.interpolationSteps = 10
                this.invalidateChassisPresentationCache()
             } else {
-               val refreshYawx: Float = GroundRotationRefresh.INSTANCE.angle(yaw, this.getServerYaw(), stationaryGroundRefresh)
-               val refreshPitchx: Float = GroundRotationRefresh.INSTANCE.angle(pitch, this.getServerPitch(), stationaryGroundRefresh)
+               val refreshYawx: Float = GroundRotationRefresh.angle(yaw, this.getServerYaw(), stationaryGroundRefresh)
+               val refreshPitchx: Float = GroundRotationRefresh.angle(pitch, this.getServerPitch(), stationaryGroundRefresh)
                this.xO = x
                this.yO = y
                this.zO = z
@@ -9508,7 +9508,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
             if (stringOrVec3.isString()) {
                val var16: Vec3 = this.getDeltaMovement()
-               val var10002: java.lang.String = stringOrVec3.getString()
+               val var10002: String = stringOrVec3.getString()
                val var17: Vec3 = var16.add(this.getVectorFromString(var10002, 1.0F, this.getSeatIndex(entity as Entity)).scale(force))
                return var17
             }
@@ -9593,7 +9593,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    public fun getCameraPos(entity: Entity, partialTicks: Float): Vec3 {
       val var10000: VehicleSeatPoseSnapshot = this.resolveVehicleSeatPose(entity, partialTicks, false)
-      return if (var10000 != null) var10000.getEyePosition() else VehicleVecUtils.INSTANCE.getCameraPos(this, entity, partialTicks)
+      return if (var10000 != null) var10000.getEyePosition() else VehicleVecUtils.getCameraPos(this, entity, partialTicks)
    }
 
    public fun cameraDirection(entity: Entity, partialTicks: Float): Vec3 {
@@ -9605,12 +9605,12 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          }
       }
 
-      return VehicleVecUtils.INSTANCE.getCameraDirection(this, entity, partialTicks)
+      return VehicleVecUtils.getCameraDirection(this, entity, partialTicks)
    }
 
    public fun getZoomPos(entity: Entity, partialTicks: Float): Vec3 {
       val var10000: VehicleSeatPoseSnapshot = this.resolveVehicleSeatPose(entity, partialTicks, true)
-      return if (var10000 != null) var10000.getEyePosition() else VehicleVecUtils.INSTANCE.getZoomPos(this, entity, partialTicks)
+      return if (var10000 != null) var10000.getEyePosition() else VehicleVecUtils.getZoomPos(this, entity, partialTicks)
    }
 
    public open fun getZoomDirection(entity: Entity, partialTicks: Float): Vec3 {
@@ -9622,7 +9622,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          }
       }
 
-      return VehicleVecUtils.INSTANCE.getZoomDirection(this, entity, partialTicks)
+      return VehicleVecUtils.getZoomDirection(this, entity, partialTicks)
    }
 
    public fun gearRot(tickDelta: Float): Float {
@@ -9651,13 +9651,13 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    private fun hasFiniteFixedWingMotion(motion: Vec3): Boolean {
       var var2: Double = motion.x
-      if (!java.lang.Double.isInfinite(motion.x) && !java.lang.Double.isNaN(var2)) {
+      if (!Double.isInfinite(motion.x) && !Double.isNaN(var2)) {
          var2 = motion.y
-         if (!java.lang.Double.isInfinite(motion.y) && !java.lang.Double.isNaN(var2)) {
+         if (!Double.isInfinite(motion.y) && !Double.isNaN(var2)) {
             var2 = motion.z
-            if (!java.lang.Double.isInfinite(motion.z) && !java.lang.Double.isNaN(var2)) {
+            if (!Double.isInfinite(motion.z) && !Double.isNaN(var2)) {
                var2 = motion.lengthSqr() * 400.0
-               if (!java.lang.Double.isInfinite(var2) && !java.lang.Double.isNaN(var2)) {
+               if (!Double.isInfinite(var2) && !Double.isNaN(var2)) {
                   return true
                }
             }
@@ -9742,7 +9742,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
       } else if (var10000.isEnclosed() == null) {
          return var10000.getHidePassenger()
       } else {
-         val var4: java.lang.Boolean = var10000.isEnclosed()
+         val var4: Boolean = var10000.isEnclosed()
          return var4
       }
    }
@@ -9805,7 +9805,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          val state: CompoundTag = CompoundTag()
          state.putInt("Schema", 1)
          state.putString("EntityType", var10000.toString())
-         state.merge(VehicleItemDurableState.INSTANCE.project(full))
+         state.merge(VehicleItemDurableState.project(full))
          val var6: CompoundTag = this.armamentForVehicleItem()
          if (var6 != null) {
             state.put("AircraftArmament", var6 as Tag)
@@ -9835,7 +9835,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                return false
             }
 
-            val durable: CompoundTag = VehicleItemDurableState.INSTANCE.forRestore(state, this.armsGunsOnFirstBoarding())
+            val durable: CompoundTag = VehicleItemDurableState.forRestore(state, this.armsGunsOnFirstBoarding())
 
             var var3: Boolean
             try {
@@ -9868,7 +9868,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                   this.getAcceptedHelicopterAtgmCameraRays().clear()
                   if (!this.isWreck() && this.passengers.isEmpty()) {
                      val var8: Float = this.getHealth()
-                     if (!java.lang.Float.isInfinite(var8) && !java.lang.Float.isNaN(var8) && this.getHealth() >= 0.0F) {
+                     if (!Float.isInfinite(var8) && !Float.isNaN(var8) && this.getHealth() >= 0.0F) {
                         var10 = true
                         return@label51
                      }
@@ -9892,7 +9892,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    private fun isValidVehicleItemState(state: CompoundTag): Boolean {
       val var10000: ResourceLocation = ForgeRegistries.ENTITY_TYPES.getKey(this.getType())
       if (var10000 != null) {
-         val var19: java.lang.String = var10000.toString()
+         val var19: String = var10000.toString()
          if (var19 != null) {
             if (state.getInt("Schema") == 1 && state.getString("EntityType") == var19) {
                val var20: java.util.Set = state.getAllKeys()
@@ -9909,11 +9909,11 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                         break
                      }
 
-                     val key: java.lang.String = var5.next() as java.lang.String
+                     val key: String = var5.next() as String
                      if (!(key == "Schema")
                         && !(key == "EntityType")
                         && !(key == "AircraftArmament")
-                        && !VehicleItemDurableState.INSTANCE.getKeys().contains(key)) {
+                        && !VehicleItemDurableState.getKeys().contains(key)) {
                         var21 = true
                         break
                      }
@@ -9923,25 +9923,25 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                if (!var21) {
                   val var12: Array<Pair>
                   for (Pair var16 : var12) {
-                     val var17: java.lang.String = var16.component1() as java.lang.String
+                     val var17: String = var16.component1() as String
                      val var18: Float = (var16.component2() as java.lang.Number).toFloat()
                      if (!state.contains(var17, 5)) {
                         return false
                      }
 
                      val value: Float = state.getFloat(var17)
-                     if (java.lang.Float.isInfinite(var18)
-                        || java.lang.Float.isNaN(var18)
+                     if (Float.isInfinite(var18)
+                        || Float.isNaN(var18)
                         || var18 < 0.0F
-                        || java.lang.Float.isInfinite(value)
-                        || java.lang.Float.isNaN(value)
+                        || Float.isInfinite(value)
+                        || Float.isNaN(value)
                         || value < 0.0F
                         || value > var18 + 0.001F) {
                         return false
                      }
                   }
 
-                  if (!VehicleItemDurableState.INSTANCE.validBoardingMarker(state)) {
+                  if (!VehicleItemDurableState.validBoardingMarker(state)) {
                      return false
                   }
 
@@ -10018,7 +10018,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
       if (tag !is CompoundTag) {
          return false
       } else {
-         for (java.lang.String id : ((CompoundTag)tag).getAllKeys()) {
+         for (String id : ((CompoundTag)tag).getAllKeys()) {
             if (ResourceLocation.tryParse(id) == null) {
                return false
             }
@@ -10031,11 +10031,11 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
             val maximum: Float = var10000.getFloat("MaxHealth")
             val var8: Float = var10000.getFloat("Health")
-            if (java.lang.Float.isInfinite(maximum)
-               || java.lang.Float.isNaN(maximum)
+            if (Float.isInfinite(maximum)
+               || Float.isNaN(maximum)
                || maximum <= 0.0F
-               || java.lang.Float.isInfinite(var8)
-               || java.lang.Float.isNaN(var8)
+               || Float.isInfinite(var8)
+               || Float.isNaN(var8)
                || var8 < 0.0F
                || var8 > maximum) {
                return false
@@ -10102,12 +10102,12 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    @OnlyIn(Dist.CLIENT)
    public open fun getCameraRotation(partialTicks: Float, player: Player, zoom: Boolean, isFirstPerson: Boolean): Vec2? {
-      return VehicleCameraResolver.INSTANCE.rotation(VehicleCameraRequest(this, player, partialTicks, zoom, isFirstPerson))
+      return VehicleCameraResolver.rotation(VehicleCameraRequest(this, player, partialTicks, zoom, isFirstPerson))
    }
 
    @OnlyIn(Dist.CLIENT)
    public open fun getCameraPosition(partialTicks: Float, player: Player, zoom: Boolean, isFirstPerson: Boolean): Vec3? {
-      return VehicleCameraResolver.INSTANCE.position(VehicleCameraRequest(this, player, partialTicks, zoom, isFirstPerson))
+      return VehicleCameraResolver.position(VehicleCameraRequest(this, player, partialTicks, zoom, isFirstPerson))
    }
 
    @OnlyIn(Dist.CLIENT)
@@ -10270,7 +10270,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
       val it: Int = this.entityData.get(AIRCRAFT_COUNTERMEASURE_TIMERS) as Int
       val var10000: AircraftCountermeasureWire = AircraftCountermeasureWire.INSTANCE
       return if (var10000.hasCounts(it))
-         TuplesKt.to(AircraftCountermeasureWire.INSTANCE.flareCount(it), AircraftCountermeasureWire.INSTANCE.chaffCount(it))
+         TuplesKt.to(AircraftCountermeasureWire.flareCount(it), AircraftCountermeasureWire.chaffCount(it))
          else
          null
    }
@@ -10283,17 +10283,17 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    public fun terrainCompact(positions: MutableList<Vec3>) {
-      VehicleMotionUtils.INSTANCE.terrainCompact(this, positions)
+      VehicleMotionUtils.terrainCompact(this, positions)
    }
 
    public fun getWheelsTransform(partialTicks: Float): Matrix4d {
-      return VehicleMotionUtils.INSTANCE.getWheelsTransform(this, partialTicks)
+      return VehicleMotionUtils.getWheelsTransform(this, partialTicks)
    }
 
    public fun moveOnDragonTeeth() {
       if (!this.usesAircraftTerrainContact()) {
          if (this !is DeckSurfaceEntity) {
-            VehicleMotionUtils.INSTANCE.handleVehicleMoveOnDragonTeeth(this)
+            VehicleMotionUtils.handleVehicleMoveOnDragonTeeth(this)
          }
       }
    }
@@ -10304,7 +10304,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
             if (this.tickCount % 4 == 0) {
                if (this.computed().getEngineType() != EngineType.FIXED) {
                   if (!(this.getDeltaMovement().lengthSqr() < 0.01)) {
-                     VehicleMotionUtils.INSTANCE.collideBlocks(this)
+                     VehicleMotionUtils.collideBlocks(this)
                   }
                }
             }
@@ -10329,7 +10329,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    public open fun aircraftHitModules(start: Vec3, end: Vec3): List<ResourceLocation> {
-      return CollectionsKt.emptyList()
+      return emptyList()
    }
 
    public open fun aircraftHitMeshOutline(): Map<ResourceLocation, FloatArray>? {
@@ -10342,11 +10342,11 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    protected open fun makeBoundingBox(): AABB {
       if (this.isInitialized && !this.level().isClientSide) {
-         AircraftSurfaceProjectileIndex.INSTANCE.update(this)
+         AircraftSurfaceProjectileIndex.update(this)
       }
 
       if (this.level().isClientSide) {
-         val physical: AABB = FarVehicleCopies.INSTANCE.visualBounds(this)
+         val physical: AABB = FarVehicleCopies.visualBounds(this)
          if (physical != null) {
             return physical
          }
@@ -10354,11 +10354,11 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
       val var4: AircraftCollisionSnapshot = this.getAircraftCollisionSnapshot(1.0F)
       if (var4 != null) {
-         AircraftCollisionIndex.INSTANCE.update(this, var4.getQueryBounds())
+         AircraftCollisionIndex.update(this, var4.getQueryBounds())
          return var4.getQueryBounds()
       } else {
          if (this.isInitialized) {
-            AircraftCollisionIndex.INSTANCE.remove(this)
+            AircraftCollisionIndex.remove(this)
          }
 
          val var10001: AABB = super.makeBoundingBox()
@@ -10429,7 +10429,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                var10003,
                mask,
                impacted,
-               if (var23) AircraftSurfaceModules.INSTANCE.boneMatrices$superbwarfare(this, partialTicks) else null,
+               if (var23) AircraftSurfaceModules.boneMatrices$superbwarfare(this, partialTicks) else null,
                this.goneSectionBoxes,
                AircraftDamageSections.surfaceBoxes(this)
             )
@@ -10522,7 +10522,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
          this.boundsPending = true
       } else if (this.isInitialized) {
          if (!this.usesAircraftTerrainContact()) {
-            AircraftCollisionIndex.INSTANCE.remove(this)
+            AircraftCollisionIndex.remove(this)
          } else {
             this.setBoundingBox(this.makeBoundingBox())
          }
@@ -10542,7 +10542,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    public open fun onAddedToWorld() {
       super.onAddedToWorld()
       if (!this.level().isClientSide) {
-         AircraftSurfaceProjectileIndex.INSTANCE.update(this)
+         AircraftSurfaceProjectileIndex.update(this)
       }
 
       this.refreshPhysicalCollisionBounds()
@@ -10550,15 +10550,15 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    public open fun onRemovedFromWorld() {
-      AircraftSurfaceProjectileIndex.INSTANCE.remove(this)
-      AircraftCollisionIndex.INSTANCE.remove(this)
+      AircraftSurfaceProjectileIndex.remove(this)
+      AircraftCollisionIndex.remove(this)
       super.onRemovedFromWorld()
    }
 
    public override fun isInObb(entity: Entity, movement: Vec3): Boolean {
       return if (this.usesAircraftPhysicalCollision$superbwarfare()
             || entity is VehicleEntity && (entity as VehicleEntity).usesAircraftPhysicalCollision$superbwarfare())
-         VehicleEntityContacts.INSTANCE.find(this, entity, movement) != null
+         VehicleEntityContacts.find(this, entity, movement) != null
          else
          OBBEntity.DefaultImpls.isInObb(this, entity, movement)
    }
@@ -10775,7 +10775,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    public open fun bounceHorizontal(direction: Direction) {
-      VehicleMotionUtils.INSTANCE.bounceHorizontal(this, direction)
+      VehicleMotionUtils.bounceHorizontal(this, direction)
    }
 
    public fun hasRecentFixedWingWorldContact(): Boolean {
@@ -10783,7 +10783,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    public fun bounceVertical(direction: Direction) {
-      VehicleMotionUtils.INSTANCE.bounceVertical(this, direction)
+      VehicleMotionUtils.bounceVertical(this, direction)
    }
 
    public fun pushNew(pX: Double, pY: Double, pZ: Double) {
@@ -10792,7 +10792,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    public fun supportEntities() {
-      VehicleMotionUtils.INSTANCE.supportEntities(this)
+      VehicleMotionUtils.supportEntities(this)
    }
 
    public fun getRandom(): RandomSource {
@@ -10801,7 +10801,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    public fun crushEntities() {
-      VehicleMotionUtils.INSTANCE.crushEntities(this)
+      VehicleMotionUtils.crushEntities(this)
    }
 
    public fun getForwardDirection(): Vector3f {
@@ -10848,10 +10848,10 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
       } else {
          val referenceThrust: Double = var10000.getProfile().getMassKg() * var10000.getHandling().getDryAccelerationMps2()
          val thrust: Double = this.getVehicleFlightInstrumentSnapshot(1.0F).getThrust()
-         return if (!java.lang.Double.isInfinite(thrust)
-               && !java.lang.Double.isNaN(thrust)
-               && !java.lang.Double.isInfinite(referenceThrust)
-               && !java.lang.Double.isNaN(referenceThrust)
+         return if (!Double.isInfinite(thrust)
+               && !Double.isNaN(thrust)
+               && !Double.isInfinite(referenceThrust)
+               && !Double.isNaN(referenceThrust)
                && !(referenceThrust <= 0.0))
             RangesKt.coerceIn(thrust / referenceThrust, 0.0, 1.5).toFloat()
             else
@@ -10860,7 +10860,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    public open fun getRetrieveItems(): List<ItemStack> {
-      return CollectionsKt.listOf(ContainerBlockItem.Companion.createInstance(this))
+      return listOf(ContainerBlockItem.Companion.createInstance(this))
    }
 
    @JvmStatic
@@ -11132,17 +11132,17 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    public fun support(entity: Entity) {
-      VehicleMotionUtils.INSTANCE.support(this, entity)
+      VehicleMotionUtils.support(this, entity)
    }
 
    @OnlyIn(Dist.CLIENT)
    public open fun firstPersonAmmoComponent(data: GunData, player: Player?): Component {
-      val name: java.lang.String = data.get(GunProp.NAME)
+      val name: String = data.get(GunProp.NAME)
       if (name == null || StringsKt.isBlank(name)) {
          val var7: MutableComponent = Component.empty()
          return var7 as Component
       } else {
-         val var6: Int = HighRateAmmoHud.INSTANCE.selected(this, player)
+         val var6: Int = HighRateAmmoHud.selected(this, player)
          val var10000: MutableComponent = Component.translatable(name, new Object[]{if (var6 == Integer.MAX_VALUE) "∞" else var6})
          return var10000 as Component
       }
@@ -11182,7 +11182,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
                val pool: WreckageLootData.Pool = `element$iv` as WreckageLootData.Pool
                val type: WreckageLootData.Pool.Type = (`element$iv` as WreckageLootData.Pool).getType()
                if ((type != WreckageLootData.Pool.Type.TURRET_ONLY || turretEjected) && !pool.getEntries().isEmpty()) {
-                  val source: java.lang.String = pool.getSource()
+                  val source: String = pool.getSource()
                   if (!(source == "@Default")) {
                      val var35: DamageSource = this.getLastDamageSource()
                      if (var35 == null) {
@@ -11281,7 +11281,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
       worldZ: Double,
       manualMask: Int,
       centerAim: Boolean,
-      screenRollInput: java.lang.Float?,
+      screenRollInput: Float?,
       firstPerson: Boolean
    ): Boolean {
       return acceptFixedWingPilotIntent$default(
@@ -11299,7 +11299,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
       worldZ: Double,
       manualMask: Int,
       centerAim: Boolean,
-      screenRollInput: java.lang.Float?
+      screenRollInput: Float?
    ): Boolean {
       return acceptFixedWingPilotIntent$default(
          this, controller, controlEpoch, sequence, worldX, worldY, worldZ, manualMask, centerAim, screenRollInput, false, false, 1536, null
@@ -11326,7 +11326,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    @JvmStatic
-   fun `vehicleWeaponRuntime$lambda$1`(`this$0`: VehicleEntity, it: java.lang.String): Int {
+   fun `vehicleWeaponRuntime$lambda$1`(`this$0`: VehicleEntity, it: String): Int {
       return `this$0`.weaponScheduler.executingEventRpm(it)
    }
 
@@ -11364,7 +11364,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    @JvmStatic
    fun `addPassenger$lambda$12`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
@@ -11380,7 +11380,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    fun `applyInitialPassengerReloadProgress$lambda$14`(`$progressPercent`: Int, `this$0`: VehicleEntity, data: GunData) {
       val hadStartRequest: Boolean = data.reload.reloadStarter.shouldStart() || data.reload.singleReloadStarter.shouldStart()
       data.reload.setPendingProgressPercent(RangesKt.coerceIn(`$progressPercent`, 0, 99))
-      GunEventHandler.INSTANCE.tryStartReload(`this$0`.getAmmoSupplier(), data)
+      GunEventHandler.tryStartReload(`this$0`.getAmmoSupplier(), data)
       if (!data.reloading() && !data.reload.reloadStarter.shouldStart() && !data.reload.singleReloadStarter.shouldStart() && !hadStartRequest) {
          data.reload.clearPendingProgress()
       }
@@ -11394,7 +11394,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    @JvmStatic
    fun `removePassenger$lambda$17`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
@@ -11404,7 +11404,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    @JvmStatic
    fun `removePassenger$lambda$19`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
@@ -11415,7 +11415,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    @JvmStatic
    fun `changeSeat$lambda$21`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
@@ -11425,7 +11425,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    @JvmStatic
    fun `changeSeat$lambda$23`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
@@ -11450,7 +11450,7 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    @JvmStatic
    fun `hasWeapon$lambda$36`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
@@ -11464,23 +11464,23 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    @JvmStatic
-   fun `hasWeapon$lambda$39`(name: java.lang.String): Boolean {
+   fun `hasWeapon$lambda$39`(name: String): Boolean {
       return name != null && name.length() != 0
    }
 
    @JvmStatic
    fun `hasWeapon$lambda$40`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
-   fun `hasWeapon$lambda$41`(`this$0`: VehicleEntity, name: java.lang.String): Boolean {
+   fun `hasWeapon$lambda$41`(`this$0`: VehicleEntity, name: String): Boolean {
       return `this$0`.getGunData(name) != null
    }
 
    @JvmStatic
    fun `hasWeapon$lambda$42`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
@@ -11573,12 +11573,12 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
 
    @JvmStatic
    fun `clearArrow$lambda$69`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
    fun `secondaryWeaponContextToken$lambda$79`(`this$0`: VehicleEntity, `$seatIndex`: Int, it: Int): java.lang.CharSequence {
-      var var10000: java.lang.String = `this$0`.getGunName(`$seatIndex`, it)
+      var var10000: String = `this$0`.getGunName(`$seatIndex`, it)
       if (var10000 == null) {
          var10000 = ""
       }
@@ -11587,98 +11587,98 @@ public abstract class VehicleEntity : Entity, VehiclePropertyModifier, HasCustom
    }
 
    @JvmStatic
-   fun `serverSharedSightEye$lambda$87`(`this$0`: VehicleEntity, `$partialTicks`: Float, name: java.lang.String, local: Vec3): Vec3 {
+   fun `serverSharedSightEye$lambda$87`(`this$0`: VehicleEntity, `$partialTicks`: Float, name: String, local: Vec3): Vec3 {
       val world: Vector4d = `this$0`.transformPosition(`this$0`.getTransformFromString(name, `$partialTicks`), local.x, local.y, local.z)
       return Vec3(world.x, world.y, world.z)
    }
 
    @JvmStatic
-   fun `registerTransforms$lambda$94`(`this$0`: VehicleEntity, partialTicks: java.lang.Float): Matrix4d {
+   fun `registerTransforms$lambda$94`(`this$0`: VehicleEntity, partialTicks: Float): Matrix4d {
       return `this$0`.getVehicleFlatTransform(partialTicks)
    }
 
    @JvmStatic
-   fun `registerTransforms$lambda$95`(`this$0`: VehicleEntity, partialTicks: java.lang.Float): Matrix4d {
+   fun `registerTransforms$lambda$95`(`this$0`: VehicleEntity, partialTicks: Float): Matrix4d {
       return `this$0`.getTurretTransform(partialTicks)
    }
 
    @JvmStatic
-   fun `registerTransforms$lambda$96`(`this$0`: VehicleEntity, partialTicks: java.lang.Float): Matrix4d {
+   fun `registerTransforms$lambda$96`(`this$0`: VehicleEntity, partialTicks: Float): Matrix4d {
       return `this$0`.getBarrelTransform(partialTicks)
    }
 
    @JvmStatic
-   fun `registerTransforms$lambda$97`(`this$0`: VehicleEntity, partialTicks: java.lang.Float): Matrix4d {
+   fun `registerTransforms$lambda$97`(`this$0`: VehicleEntity, partialTicks: Float): Matrix4d {
       return `this$0`.getGunTransform(partialTicks)
    }
 
    @JvmStatic
-   fun `registerTransforms$lambda$98`(`this$0`: VehicleEntity, partialTicks: java.lang.Float): Matrix4d {
+   fun `registerTransforms$lambda$98`(`this$0`: VehicleEntity, partialTicks: Float): Matrix4d {
       return `this$0`.getPassengerWeaponStationBarrelTransform(partialTicks)
    }
 
    @JvmStatic
-   fun `registerTransforms$lambda$99`(`this$0`: VehicleEntity, ticks: java.lang.Float): Matrix4d {
+   fun `registerTransforms$lambda$99`(`this$0`: VehicleEntity, ticks: Float): Matrix4d {
       return `this$0`.getVehicleTransform(ticks)
    }
 
    @JvmStatic
-   fun `registerTransforms$lambda$100`(`this$0`: VehicleEntity, pPartialTicks: java.lang.Float): Vec3 {
+   fun `registerTransforms$lambda$100`(`this$0`: VehicleEntity, pPartialTicks: Float): Vec3 {
       return `this$0`.getTurretVector(pPartialTicks)
    }
 
    @JvmStatic
-   fun `registerTransforms$lambda$101`(`this$0`: VehicleEntity, pPartialTicks: java.lang.Float): Vec3 {
+   fun `registerTransforms$lambda$101`(`this$0`: VehicleEntity, pPartialTicks: Float): Vec3 {
       return `this$0`.getBarrelVector(pPartialTicks)
    }
 
    @JvmStatic
-   fun `registerTransforms$lambda$102`(`this$0`: VehicleEntity, partialTicks: java.lang.Float): Vec3 {
+   fun `registerTransforms$lambda$102`(`this$0`: VehicleEntity, partialTicks: Float): Vec3 {
       return `this$0`.getPassengerWeaponStationVector(partialTicks)
    }
 
    @JvmStatic
-   fun `registerTransforms$lambda$103`(`this$0`: VehicleEntity, var1: java.lang.Float): Vec3 {
+   fun `registerTransforms$lambda$103`(`this$0`: VehicleEntity, var1: Float): Vec3 {
       return `this$0`.getDeltaMovement().normalize()
    }
 
    @JvmStatic
-   fun `registerTransforms$lambda$104`(`this$0`: VehicleEntity, ticks: java.lang.Float): Vec3 {
+   fun `registerTransforms$lambda$104`(`this$0`: VehicleEntity, ticks: Float): Vec3 {
       return `this$0`.getUpVec(ticks)
    }
 
    @JvmStatic
-   fun `registerTransforms$lambda$105`(`this$0`: VehicleEntity, partialTicks: java.lang.Float): Vec3 {
+   fun `registerTransforms$lambda$105`(`this$0`: VehicleEntity, partialTicks: Float): Vec3 {
       return `this$0`.getViewVector(partialTicks)
    }
 
    @JvmStatic
-   fun `registerTransforms$lambda$106`(`this$0`: VehicleEntity, tick: java.lang.Float): Quaterniond {
+   fun `registerTransforms$lambda$106`(`this$0`: VehicleEntity, tick: Float): Quaterniond {
       return VectorTool.combineRotationsPassengerWeaponStation(tick, `this$0`)
    }
 
    @JvmStatic
-   fun `registerTransforms$lambda$107`(`this$0`: VehicleEntity, tick: java.lang.Float): Quaterniond {
+   fun `registerTransforms$lambda$107`(`this$0`: VehicleEntity, tick: Float): Quaterniond {
       return VectorTool.combineRotationsPassengerWeaponStationBarrel(tick, `this$0`)
    }
 
    @JvmStatic
-   fun `registerTransforms$lambda$108`(`this$0`: VehicleEntity, tick: java.lang.Float): Quaterniond {
+   fun `registerTransforms$lambda$108`(`this$0`: VehicleEntity, tick: Float): Quaterniond {
       return VectorTool.combineRotationsTurret(tick, `this$0`)
    }
 
    @JvmStatic
-   fun `registerTransforms$lambda$109`(`this$0`: VehicleEntity, tick: java.lang.Float): Quaterniond {
+   fun `registerTransforms$lambda$109`(`this$0`: VehicleEntity, tick: Float): Quaterniond {
       return VectorTool.combineRotationsBarrel(tick, `this$0`)
    }
 
    @JvmStatic
-   fun `registerTransforms$lambda$110`(`this$0`: VehicleEntity, tick: java.lang.Float): Quaterniond {
+   fun `registerTransforms$lambda$110`(`this$0`: VehicleEntity, tick: Float): Quaterniond {
       return VectorTool.combineRotationsYaw(tick, `this$0`)
    }
 
    @JvmStatic
-   fun `registerTransforms$lambda$111`(`this$0`: VehicleEntity, tick: java.lang.Float): Quaterniond {
+   fun `registerTransforms$lambda$111`(`this$0`: VehicleEntity, tick: Float): Quaterniond {
       return VectorTool.combineRotations(tick, `this$0`)
    }
 

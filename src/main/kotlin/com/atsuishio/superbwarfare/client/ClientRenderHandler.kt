@@ -119,18 +119,18 @@ public object ClientRenderHandler {
       }
    }
 
-   private final val drawnWithoutOrigin: <unrepresentable> = LinkedHashMap<UUID, java.lang.Boolean>() {
+   private final val drawnWithoutOrigin: <unrepresentable> = LinkedHashMap<UUID, Boolean>() {
       {
          super(64, 0.75F, true)
       }
 
       @Override
-      protected boolean removeEldestEntry(Entry<UUID, java.lang.Boolean> eldest) {
+      protected boolean removeEldestEntry(Entry<UUID, Boolean> eldest) {
          return this.size() > 2048
       }
    }
 
-   private final var lastMissingPresentationWarnNs: Long = java.lang.Long.MIN_VALUE
+   private final var lastMissingPresentationWarnNs: Long = Long.MIN_VALUE
 
    @JvmStatic
    public fun registerAircraftDropOrigin(projectileId: UUID, aircraftEntityId: Int, localAttachment: Vec3) {
@@ -152,7 +152,7 @@ public object ClientRenderHandler {
    ) {
       if (INSTANCE.isFinite(position)) {
          if (drawnWithoutOrigin.remove((Object)projectileId) != null) {
-            ProjectileDrawReport.INSTANCE.originAfterFirstDraw()
+            ProjectileDrawReport.originAfterFirstDraw()
          } else {
             bulletRenderOrigins.put(projectileId, ClientRenderHandler.BulletRenderOrigin(position, resolver))
          }
@@ -166,7 +166,7 @@ public object ClientRenderHandler {
          if (var10000.getFirstVisibleAge() == null) {
             val age: Double = INSTANCE.flightAge(projectile, partialTick)
             var10000.setFirstVisibleAge(age)
-            ProjectileDrawReport.INSTANCE.firstShown(age)
+            ProjectileDrawReport.firstShown(age)
          }
       }
    }
@@ -179,7 +179,7 @@ public object ClientRenderHandler {
 
    @JvmStatic
    public fun hideProjectileModel(sample: FlightRoundClientSample): Boolean {
-      return ProjectileModelPresentation.INSTANCE.hidden(sample)
+      return ProjectileModelPresentation.hidden(sample)
    }
 
    @JvmStatic
@@ -188,7 +188,7 @@ public object ClientRenderHandler {
       val var10000: ProjectileModelPresentation = ProjectileModelPresentation.INSTANCE
       if (var10000.apply(stack, position, sample)) {
          if (sample.getStatus() === FlightRoundSampleStatus.ACTIVE) {
-            ProjectileDrawReport.INSTANCE.drawn(entity, sample.getPosition(), true)
+            ProjectileDrawReport.drawn(entity, sample.getPosition(), true)
          }
       } else {
          if (entity is Projectile) {
@@ -239,7 +239,7 @@ public object ClientRenderHandler {
                return var44
             } else {
                val rawAge: Double = INSTANCE.flightAge(projectile, partialTick)
-               val var37: java.lang.Double = entry.getFirstAge()
+               val var37: Double = entry.getFirstAge()
                val var38: Double
                if (var37 != null) {
                   var38 = var37
@@ -327,11 +327,11 @@ public object ClientRenderHandler {
    private fun flightAge(projectile: Projectile, partialTick: Float): Double {
       if (projectile is SmoothedBallisticProjectile && (projectile as SmoothedBallisticProjectile).smoothsBallisticFlight()) {
          val presented: Double = (projectile as SmoothedBallisticProjectile).clientPresentedSteps(partialTick)
-         if (!java.lang.Double.isNaN(presented)) {
+         if (!Double.isNaN(presented)) {
             return presented + 1.0
          } else {
             val now: Long = System.nanoTime()
-            if (lastMissingPresentationWarnNs == java.lang.Long.MIN_VALUE || now - lastMissingPresentationWarnNs > 10000000000L) {
+            if (lastMissingPresentationWarnNs == Long.MIN_VALUE || now - lastMissingPresentationWarnNs > 10000000000L) {
                lastMissingPresentationWarnNs = now
                Mod.LOGGER
                   .warn(
@@ -365,11 +365,11 @@ public object ClientRenderHandler {
 
    private fun Vec3.isFinite(): Boolean {
       var var2: Double = `$this$isFinite`.x
-      if (!java.lang.Double.isInfinite(`$this$isFinite`.x) && !java.lang.Double.isNaN(var2)) {
+      if (!Double.isInfinite(`$this$isFinite`.x) && !Double.isNaN(var2)) {
          var2 = `$this$isFinite`.y
-         if (!java.lang.Double.isInfinite(`$this$isFinite`.y) && !java.lang.Double.isNaN(var2)) {
+         if (!Double.isInfinite(`$this$isFinite`.y) && !Double.isNaN(var2)) {
             var2 = `$this$isFinite`.z
-            if (!java.lang.Double.isInfinite(`$this$isFinite`.z) && !java.lang.Double.isNaN(var2)) {
+            if (!Double.isInfinite(`$this$isFinite`.z) && !Double.isNaN(var2)) {
                return true
             }
          }
@@ -401,35 +401,35 @@ public object ClientRenderHandler {
 
    @SubscribeEvent
    public fun registerGuiOverlays(event: RegisterGuiOverlaysEvent) {
-      event.registerBelowAll(KillMessageOverlay.INSTANCE.getID(), KillMessageOverlay.INSTANCE)
-      event.registerBelow(Mod.Companion.loc(KillMessageOverlay.INSTANCE.getID()), ArmorPlateOverlay.INSTANCE.getID(), ArmorPlateOverlay.INSTANCE)
-      event.registerBelow(Mod.Companion.loc(ArmorPlateOverlay.INSTANCE.getID()), AmmoBarOverlay.INSTANCE.getID(), AmmoBarOverlay.INSTANCE)
-      event.registerBelow(Mod.Companion.loc(AmmoBarOverlay.INSTANCE.getID()), IFFOverlay.INSTANCE.getID(), IFFOverlay.INSTANCE)
-      event.registerBelow(Mod.Companion.loc(IFFOverlay.INSTANCE.getID()), VehicleTeamOverlay.INSTANCE.getID(), VehicleTeamOverlay.INSTANCE)
-      event.registerBelow(Mod.Companion.loc(VehicleTeamOverlay.INSTANCE.getID()), JavelinHudOverlay.INSTANCE.getID(), JavelinHudOverlay.INSTANCE)
-      event.registerBelow(Mod.Companion.loc(JavelinHudOverlay.INSTANCE.getID()), IglaHudOverlay.INSTANCE.getID(), IglaHudOverlay.INSTANCE)
-      event.registerBelow(Mod.Companion.loc(IglaHudOverlay.INSTANCE.getID()), VehicleHudOverlay.INSTANCE.getID(), VehicleHudOverlay.INSTANCE)
+      event.registerBelowAll(KillMessageOverlay.getID(), KillMessageOverlay.INSTANCE)
+      event.registerBelow(Mod.Companion.loc(KillMessageOverlay.getID()), ArmorPlateOverlay.getID(), ArmorPlateOverlay.INSTANCE)
+      event.registerBelow(Mod.Companion.loc(ArmorPlateOverlay.getID()), AmmoBarOverlay.getID(), AmmoBarOverlay.INSTANCE)
+      event.registerBelow(Mod.Companion.loc(AmmoBarOverlay.getID()), IFFOverlay.getID(), IFFOverlay.INSTANCE)
+      event.registerBelow(Mod.Companion.loc(IFFOverlay.getID()), VehicleTeamOverlay.getID(), VehicleTeamOverlay.INSTANCE)
+      event.registerBelow(Mod.Companion.loc(VehicleTeamOverlay.getID()), JavelinHudOverlay.getID(), JavelinHudOverlay.INSTANCE)
+      event.registerBelow(Mod.Companion.loc(JavelinHudOverlay.getID()), IglaHudOverlay.getID(), IglaHudOverlay.INSTANCE)
+      event.registerBelow(Mod.Companion.loc(IglaHudOverlay.getID()), VehicleHudOverlay.getID(), VehicleHudOverlay.INSTANCE)
       event.registerBelow(
-         Mod.Companion.loc(VehicleHudOverlay.INSTANCE.getID()), VehicleMainWeaponHudOverlay.INSTANCE.getID(), VehicleMainWeaponHudOverlay.INSTANCE
+         Mod.Companion.loc(VehicleHudOverlay.getID()), VehicleMainWeaponHudOverlay.getID(), VehicleMainWeaponHudOverlay.INSTANCE
       )
       event.registerBelow(
-         Mod.Companion.loc(VehicleMainWeaponHudOverlay.INSTANCE.getID()), VehicleCrosshairOverlay.INSTANCE.getID(), VehicleCrosshairOverlay.INSTANCE
+         Mod.Companion.loc(VehicleMainWeaponHudOverlay.getID()), VehicleCrosshairOverlay.getID(), VehicleCrosshairOverlay.INSTANCE
       )
-      event.registerBelowAll(StaminaOverlay.INSTANCE.getID(), StaminaOverlay.INSTANCE)
-      event.registerBelowAll(AmmoCountOverlay.INSTANCE.getID(), AmmoCountOverlay.INSTANCE)
-      event.registerBelowAll(ItemRendererFixOverlay.INSTANCE.getID(), ItemRendererFixOverlay.INSTANCE)
-      event.registerBelowAll(CrossHairOverlay.INSTANCE.getID(), CrossHairOverlay.INSTANCE)
-      event.registerBelowAll(HeatBarOverlay.INSTANCE.getID(), HeatBarOverlay.INSTANCE)
-      event.registerBelowAll(DroneHudOverlay.INSTANCE.getID(), DroneHudOverlay.INSTANCE)
-      event.registerBelowAll(RedTriangleOverlay.INSTANCE.getID(), RedTriangleOverlay.INSTANCE)
-      event.registerBelowAll(HandsomeFrameOverlay.INSTANCE.getID(), HandsomeFrameOverlay.INSTANCE)
-      event.registerBelowAll(SpyglassRangeOverlay.INSTANCE.getID(), SpyglassRangeOverlay.INSTANCE)
-      event.registerBelowAll(TowOverlay.INSTANCE.getID(), TowOverlay.INSTANCE)
-      event.registerBelowAll(MortarInfoOverlay.INSTANCE.getID(), MortarInfoOverlay.INSTANCE)
-      event.registerBelowAll(Type63InfoOverlay.INSTANCE.getID(), Type63InfoOverlay.INSTANCE)
-      event.registerBelowAll(SodayoRocketInfoOverlay.INSTANCE.getID(), SodayoRocketInfoOverlay.INSTANCE)
-      event.registerAboveAll(IncomingMissileOverlay.INSTANCE.getID(), IncomingMissileOverlay.INSTANCE)
-      event.registerAboveAll(AoaLimitOverlay.INSTANCE.getID(), AoaLimitOverlay.INSTANCE)
+      event.registerBelowAll(StaminaOverlay.getID(), StaminaOverlay.INSTANCE)
+      event.registerBelowAll(AmmoCountOverlay.getID(), AmmoCountOverlay.INSTANCE)
+      event.registerBelowAll(ItemRendererFixOverlay.getID(), ItemRendererFixOverlay.INSTANCE)
+      event.registerBelowAll(CrossHairOverlay.getID(), CrossHairOverlay.INSTANCE)
+      event.registerBelowAll(HeatBarOverlay.getID(), HeatBarOverlay.INSTANCE)
+      event.registerBelowAll(DroneHudOverlay.getID(), DroneHudOverlay.INSTANCE)
+      event.registerBelowAll(RedTriangleOverlay.getID(), RedTriangleOverlay.INSTANCE)
+      event.registerBelowAll(HandsomeFrameOverlay.getID(), HandsomeFrameOverlay.INSTANCE)
+      event.registerBelowAll(SpyglassRangeOverlay.getID(), SpyglassRangeOverlay.INSTANCE)
+      event.registerBelowAll(TowOverlay.getID(), TowOverlay.INSTANCE)
+      event.registerBelowAll(MortarInfoOverlay.getID(), MortarInfoOverlay.INSTANCE)
+      event.registerBelowAll(Type63InfoOverlay.getID(), Type63InfoOverlay.INSTANCE)
+      event.registerBelowAll(SodayoRocketInfoOverlay.getID(), SodayoRocketInfoOverlay.INSTANCE)
+      event.registerAboveAll(IncomingMissileOverlay.getID(), IncomingMissileOverlay.INSTANCE)
+      event.registerAboveAll(AoaLimitOverlay.getID(), AoaLimitOverlay.INSTANCE)
    }
 
    @SubscribeEvent

@@ -12,7 +12,7 @@ internal class AircraftGearImpactGate(minimumImpactSpeedBlocksPerTick: Double = 
    }
 
    public fun sample(tick: Long, complete: Boolean, gearGroundContact: Boolean, speedBlocksPerTick: Double): Double {
-      val previous: java.lang.Long = this.previousTick
+      val previous: Long = this.previousTick
       if (this.previousTick != null && tick <= this.previousTick) {
          return 0.0
       } else {
@@ -22,7 +22,7 @@ internal class AircraftGearImpactGate(minimumImpactSpeedBlocksPerTick: Double = 
             this.clearTicks = 0
          }
 
-         if (!complete || java.lang.Double.isInfinite(speedBlocksPerTick) || java.lang.Double.isNaN(speedBlocksPerTick) || speedBlocksPerTick < 0.0) {
+         if (!complete || Double.isInfinite(speedBlocksPerTick) || Double.isNaN(speedBlocksPerTick) || speedBlocksPerTick < 0.0) {
             this.armed = false
             this.clearTicks = 0
             return 0.0

@@ -49,9 +49,9 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
    init {
       this.vehicle = vehicle
       this.probe = probe
-      this.wheels = CollectionsKt.emptyList()
-      this.previousPoints = MapsKt.emptyMap()
-      this.expectedPoints = MapsKt.emptyMap()
+      this.wheels = emptyList()
+      this.previousPoints = emptyMap()
+      this.expectedPoints = emptyMap()
       this.events = AircraftWheelContactEvents()
       this.kernel = AircraftWheelSupportKernel(AircraftWheelSupportService::kernel$lambda$0)
    }
@@ -73,8 +73,8 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
                   if (!(Math.abs(var24) < 1.0E-6) && !(Math.abs(var24) > 10.0) && !(Math.abs(roll) > 15.0)) {
                      val frame: Matrix4d = this.vehicle.getVehicleTransform(1.0F)
                      val pivot: Double = this.vehicle.getRotateOffsetHeight()
-                     val before: Matrix4d = AircraftWheelGeometry.INSTANCE.pitchAround(frame, Vec3(0.0, pivot, 0.0), roll, -var24)
-                     val correction: java.lang.Iterable = AircraftWheelGeometry.INSTANCE.sample(var10000, frame)
+                     val before: Matrix4d = AircraftWheelGeometry.pitchAround(frame, Vec3(0.0, pivot, 0.0), roll, -var24)
+                     val correction: java.lang.Iterable = AircraftWheelGeometry.sample(var10000, frame)
                      val `minElem$iv`: java.util.Collection = ArrayList()
 
                      for (Object element$iv$iv : correction) {
@@ -96,7 +96,7 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
                            do {
                               val var37: Any = `iterator$iv`.next()
                               val var39: Double = (var37 as AircraftWheelGeometry.Wheel).getWorld().y
-                              if (java.lang.Double.compare(var35, var39) > 0) {
+                              if (Double.compare(var35, var39) > 0) {
                                  var33 = var37
                                  var35 = var39
                               }
@@ -111,13 +111,13 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
                         val var27: Vec3 = pivoted.getLocalSupport()
                         if (var27 != null) {
                            val var28: Vec3 = AircraftWheelGeometry.INSTANCE
-                              .originCorrection(before, AircraftWheelGeometry.INSTANCE.pitchAround(before, var27, roll, var24), pivot, roll, var24)
+                              .originCorrection(before, AircraftWheelGeometry.pitchAround(before, var27, roll, var24), pivot, roll, var24)
                            var var30: Double = var28.x
-                           if (!java.lang.Double.isInfinite(var28.x) && !java.lang.Double.isNaN(var30)) {
+                           if (!Double.isInfinite(var28.x) && !Double.isNaN(var30)) {
                               var30 = var28.y
-                              if (!java.lang.Double.isInfinite(var28.y) && !java.lang.Double.isNaN(var30)) {
+                              if (!Double.isInfinite(var28.y) && !Double.isNaN(var30)) {
                                  var30 = var28.z
-                                 if (!java.lang.Double.isInfinite(var28.z) && !java.lang.Double.isNaN(var30)) {
+                                 if (!Double.isInfinite(var28.z) && !Double.isNaN(var30)) {
                                     this.vehicle.setPos(this.vehicle.getX() + var28.x, this.vehicle.getY() + var28.y, this.vehicle.getZ() + var28.z)
                                     return
                                  }
@@ -156,16 +156,16 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
       var10000.definition = var10001
       if (this.definition == null) {
          val var24: AircraftWheelSupportService = this
-         this.events.sample(this.vehicle.level().getGameTime(), false, MapsKt.emptyMap(), MapsKt.emptyMap())
-         var24.previousPoints = MapsKt.emptyMap()
-         var24.wheels = CollectionsKt.emptyList()
+         this.events.sample(this.vehicle.level().getGameTime(), false, emptyMap(), emptyMap())
+         var24.previousPoints = emptyMap()
+         var24.wheels = emptyList()
          var24.previousTick = null
          var24.supported = false
          var24.mainSupportPitch = null
          return snapshot.terrainInfos$superbwarfare()
       } else {
          run label58@{
-            this.wheels = AircraftWheelGeometry.INSTANCE.sample(this.definition, this.vehicle.getVehicleTransform(1.0F))
+            this.wheels = AircraftWheelGeometry.sample(this.definition, this.vehicle.getVehicleTransform(1.0F))
             val `$this$map$iv`: Int = this.vehicle.tickCount - 1
             if (this.previousTick != null) {
                if (this.previousTick == `$this$map$iv`) {
@@ -173,7 +173,7 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
                }
             }
 
-            this.previousPoints = MapsKt.emptyMap()
+            this.previousPoints = emptyMap()
          }
 
          var var18: java.lang.Iterable = this.wheels
@@ -209,14 +209,14 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
    }
 
    public fun gearEnvelope(): OBB {
-      return AircraftWheelGeometry.INSTANCE.envelope(this.wheels)
+      return AircraftWheelGeometry.envelope(this.wheels)
    }
 
    public fun afterMove(motion: Result) {
       if (this.definition != null) {
          val data: AircraftTerrainContact = this.definition
          val frame: Matrix4d = this.vehicle.getVehicleTransform(1.0F)
-         var samples: java.util.List = AircraftWheelGeometry.INSTANCE.sample(data, frame)
+         var samples: java.util.List = AircraftWheelGeometry.sample(data, frame)
          val weight: VehicleFlightStrategy = this.vehicle.resolveVehicleFlightStrategy()
          val var48: Double = if (!motion.getComplete() || motion.getBodyContact() || this.vehicle.isWreck() || AircraftWreckBreakup.mask(this.vehicle) != 0)
             0.0
@@ -262,7 +262,7 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
                this.vehicle.getRoll().toDouble(),
                var48,
                capture,
-               if (var10000) AircraftSurfaceModules.INSTANCE.boneMatrices$superbwarfare(this.vehicle, 1.0F) else null
+               if (var10000) AircraftSurfaceModules.boneMatrices$superbwarfare(this.vehicle, 1.0F) else null
             )
          var var50: AircraftWheelSupportKernel.Contacts = var49.getContacts()
          if (var49.getDeltaPitch() != 0.0 || !(var49.getFrame() == frame)) {
@@ -270,8 +270,8 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
                .originCorrection(frame, var49.getFrame(), this.vehicle.getRotateOffsetHeight(), this.vehicle.getRoll().toDouble(), var49.getDeltaPitch())
             this.vehicle.setPos(this.vehicle.getX() + var51.x, this.vehicle.getY() + var51.y, this.vehicle.getZ() + var51.z)
             this.vehicle.acceptWheelSupportPitch$superbwarfare((float)(this.vehicle.getXRot().toDouble() + var49.getDeltaPitch()))
-            val var53: java.util.List = AircraftWheelGeometry.INSTANCE.sample(data, this.vehicle.getVehicleTransform(1.0F))
-            this.expectedPoints = AircraftWheelGeometry.INSTANCE.addRotation(this.expectedPoints, samples, var53)
+            val var53: java.util.List = AircraftWheelGeometry.sample(data, this.vehicle.getVehicleTransform(1.0F))
+            this.expectedPoints = AircraftWheelGeometry.addRotation(this.expectedPoints, samples, var53)
             samples = var53
             var50 = this.kernel.contacts(var53)
          }

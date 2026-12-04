@@ -18,21 +18,21 @@ internal object NominalRelativeTrajectoryCache {
         val ownerRelative = snapshot.ownerKinematics?.position?.subtract(snapshot.muzzle.position)
         val owner = snapshot.ownerKinematics?.let {
             OwnerKey(
-                relativeXBits = java.lang.Double.doubleToRawLongBits(ownerRelative!!.x),
-                relativeYBits = java.lang.Double.doubleToRawLongBits(ownerRelative.y),
-                relativeZBits = java.lang.Double.doubleToRawLongBits(ownerRelative.z),
-                motionXBits = java.lang.Double.doubleToRawLongBits(it.motionPerTick.x),
-                motionYBits = java.lang.Double.doubleToRawLongBits(it.motionPerTick.y),
-                motionZBits = java.lang.Double.doubleToRawLongBits(it.motionPerTick.z),
-                maximumDistanceBits = java.lang.Double.doubleToRawLongBits(it.maximumDistanceBlocks),
-                uncertaintyBits = java.lang.Double.doubleToRawLongBits(it.uncertaintyMarginBlocks)
+                relativeXBits = Double.doubleToRawLongBits(ownerRelative!!.x),
+                relativeYBits = Double.doubleToRawLongBits(ownerRelative.y),
+                relativeZBits = Double.doubleToRawLongBits(ownerRelative.z),
+                motionXBits = Double.doubleToRawLongBits(it.motionPerTick.x),
+                motionYBits = Double.doubleToRawLongBits(it.motionPerTick.y),
+                motionZBits = Double.doubleToRawLongBits(it.motionPerTick.z),
+                maximumDistanceBits = Double.doubleToRawLongBits(it.maximumDistanceBlocks),
+                uncertaintyBits = Double.doubleToRawLongBits(it.uncertaintyMarginBlocks)
             )
         }
         val key = Key(
-            motionXBits = java.lang.Double.doubleToRawLongBits(snapshot.initialMotion.x),
-            motionYBits = java.lang.Double.doubleToRawLongBits(snapshot.initialMotion.y),
-            motionZBits = java.lang.Double.doubleToRawLongBits(snapshot.initialMotion.z),
-            gravityBits = java.lang.Double.doubleToRawLongBits(snapshot.gravityPerTick),
+            motionXBits = Double.doubleToRawLongBits(snapshot.initialMotion.x),
+            motionYBits = Double.doubleToRawLongBits(snapshot.initialMotion.y),
+            motionZBits = Double.doubleToRawLongBits(snapshot.initialMotion.z),
+            gravityBits = Double.doubleToRawLongBits(snapshot.gravityPerTick),
             horizonTicks = snapshot.horizonTicks,
             motionModel = snapshot.motionModel,
             owner = owner,

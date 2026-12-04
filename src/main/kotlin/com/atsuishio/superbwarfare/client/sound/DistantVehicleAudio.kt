@@ -78,12 +78,12 @@ public object DistantVehicleAudio {
 
                for (FarVehicleStore.Entry entry : SequencesKt.take(
                   SequencesKt.sortedWith(
-                     SequencesKt.filter(CollectionsKt.asSequence(FarVehicleClient.INSTANCE.getStore().values()), DistantVehicleAudio::tick$lambda$0),
+                     SequencesKt.filter(CollectionsKt.asSequence(FarVehicleClient.getStore().values()), DistantVehicleAudio::tick$lambda$0),
                      new DistantVehicleAudio$tick$$inlined$sortedBy$1(eye)
                   ),
                   12
                )) {
-                  val var42: VehicleEntity = FarVehicleClient.INSTANCE.resolve(var28, 1.0F)
+                  val var42: VehicleEntity = FarVehicleClient.resolve(var28, 1.0F)
                   if (var42 != null) {
                      val var29: VehicleEntity = var42
                      if (mc.player == null || !var42.hasPassenger(mc.player as Entity)) {
@@ -218,7 +218,7 @@ public object DistantVehicleAudio {
 
    @JvmStatic
    fun `tick$lambda$7`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    private class EngineLoop(vehicle: VehicleEntity, sound: SoundEvent, jet: Boolean, authoredRange: Float? = null) : AbstractTickableSoundInstance(

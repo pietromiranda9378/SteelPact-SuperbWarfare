@@ -40,7 +40,7 @@ internal class VehicleSupportingBlockSearch {
       val ey: Double = entity.getY()
       val ez: Double = entity.getZ()
       var found: Boolean = false
-      var best: Double = java.lang.Double.MAX_VALUE
+      var best: Double = Double.MAX_VALUE
       var bx: Int = 0
       var by: Int = 0
       var bz: Int = 0

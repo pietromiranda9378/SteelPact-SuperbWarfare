@@ -80,7 +80,7 @@ public class VehicleSettingsStore private constructor(engine: EnumMap<VehicleSet
       public const val MAX_LEVEL: Float
 
       private fun level(value: Float): Float {
-         if (java.lang.Float.isInfinite(value) || java.lang.Float.isNaN(value) || !(0.0F <= value) || !(value <= 2.0F)) {
+         if (Float.isInfinite(value) || Float.isNaN(value) || !(0.0F <= value) || !(value <= 2.0F)) {
             throw IllegalArgumentException(("Sound level $value is outside 0..2.0").toString())
          } else {
             return value
@@ -107,7 +107,7 @@ public class VehicleSettingsStore private constructor(engine: EnumMap<VehicleSet
             if (!root.isJsonObject()) {
                return null
             } else {
-               var var13: java.lang.String
+               var var13: String
                run label52@{
                   val var10000: JsonElement = root.getAsJsonObject().get("format")
                   if (var10000 != null) {
@@ -133,7 +133,7 @@ public class VehicleSettingsStore private constructor(engine: EnumMap<VehicleSet
             throw IllegalArgumentException(("${path.getFileName()} is larger than 1 MiB").toString())
          } else {
             var root: JsonObject
-            var var26: java.lang.String
+            var var26: String
             run label92@{
                root = JsonParser.parseString(Files.readString(path)).getAsJsonObject()
                val var10000: JsonElement = root.get("format")

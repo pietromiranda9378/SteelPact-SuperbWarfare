@@ -25,7 +25,7 @@ internal object AvionicsPagesPainter {
       }
 
       var bestIdx: Int = 0
-      var bestDiff: Double = java.lang.Double.MAX_VALUE
+      var bestDiff: Double = Double.MAX_VALUE
       var i: Int = 0
 
       for (int var8 = SPO15_SECTORS.length; i < var8; i++) {
@@ -51,7 +51,7 @@ internal object AvionicsPagesPainter {
          this.paintWesternRwrMfd(g, r, p, theme, ewMode)
       }
 
-      DisplayDraw.INSTANCE.outline(g, 2, 2, 510, 510, 2, p.getBezelLine())
+      DisplayDraw.outline(g, 2, 2, 510, 510, 2, p.getBezelLine())
       p.finish(g, 512)
    }
 
@@ -244,8 +244,8 @@ internal object AvionicsPagesPainter {
 
       `s$iv`.draw()
       val var45: Float = 1.25F * scale
-      DisplayDraw.INSTANCE.text(g, "В", cx - 26.0F * scale, cy - 23.0F * scale, 1.25F * scale * 0.9F, -4205364, DisplayDraw.Align.CENTER)
-      DisplayDraw.INSTANCE.text(g, "Н", cx + 26.0F * scale, cy - 23.0F * scale, var45 * 0.9F, -4205364, DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, "В", cx - 26.0F * scale, cy - 23.0F * scale, 1.25F * scale * 0.9F, -4205364, DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, "Н", cx + 26.0F * scale, cy - 23.0F * scale, var45 * 0.9F, -4205364, DisplayDraw.Align.CENTER)
       var var47: Int = 0
 
       for (int var48 = SPO15_TYPE_LAMPS.length; k < var48; k++) {
@@ -254,17 +254,17 @@ internal object AvionicsPagesPainter {
       }
 
       if (r.getLaunch() && blink) {
-         DisplayDraw.INSTANCE.text(g, "ПУСК", cx, cy + 52.0F * scale, var45 * 1.15F, redLed, DisplayDraw.Align.CENTER)
+         DisplayDraw.text(g, "ПУСК", cx, cy + 52.0F * scale, var45 * 1.15F, redLed, DisplayDraw.Align.CENTER)
       } else if (r.getLocked()) {
-         DisplayDraw.INSTANCE.text(g, "ЗАХВ", cx, cy + 52.0F * scale, var45, amberLed, DisplayDraw.Align.CENTER)
+         DisplayDraw.text(g, "ЗАХВ", cx, cy + 52.0F * scale, var45, amberLed, DisplayDraw.Align.CENTER)
       } else if (!r.getLive()) {
-         DisplayDraw.INSTANCE.text(g, "СПО-15", cx, cy + 52.0F * scale, var45, -11112346, DisplayDraw.Align.CENTER)
+         DisplayDraw.text(g, "СПО-15", cx, cy + 52.0F * scale, var45, -11112346, DisplayDraw.Align.CENTER)
       }
    }
 
    private fun paintSpo15Mfd(g: GuiGraphics, r: RwrDisplayState, p: DisplayPalette, theme: DisplayTheme) {
-      var bottom: Array<java.lang.String> = new java.lang.String[]{"СПО-15", "ОБЗ", "ЗАХВ", "ПУСК", "МЕНЮ"}
-      val top: Array<java.lang.String> = bottom
+      var bottom: Array<String> = new String[]{"СПО-15", "ОБЗ", "ЗАХВ", "ПУСК", "МЕНЮ"}
+      val top: Array<String> = bottom
       var var14: Int = 0
 
       for (int fStr = bottom.length; var14 < fStr; var14++) {
@@ -272,7 +272,7 @@ internal object AvionicsPagesPainter {
             .text(
                g,
                top[var14],
-               RadarDisplayPainter.INSTANCE.buttonX(var14),
+               RadarDisplayPainter.buttonX(var14),
                18.0F,
                1.55F,
                if (var14 == 0) p.getWhite() else p.getCyan(),
@@ -280,7 +280,7 @@ internal object AvionicsPagesPainter {
             )
       }
 
-      val var16: Array<java.lang.String> = new java.lang.String[]{"РЕЖ", "НП", "СПО", "РЛС", "ВООР"}
+      val var16: Array<String> = new String[]{"РЕЖ", "НП", "СПО", "РЛС", "ВООР"}
       bottom = var16
       var var17: Int = 0
 
@@ -289,7 +289,7 @@ internal object AvionicsPagesPainter {
             .text(
                g,
                bottom[var17],
-               RadarDisplayPainter.INSTANCE.buttonX(var17),
+               RadarDisplayPainter.buttonX(var17),
                495.0F,
                1.5F,
                if (var17 == 2) p.getWhite() else p.getCyan(),
@@ -297,13 +297,13 @@ internal object AvionicsPagesPainter {
             )
       }
 
-      var var22: java.lang.String
+      var var22: String
       run label55@{
          this.paintSpo15Gauge(g, r, 256.0F, 240.0F, 168.0F)
          val var10000: Int = r.getFlares()
          if (var10000 != null) {
             val it: Int = var10000.toInt()
-            var22 = if (it >= 255) "∞" else java.lang.String.valueOf(it)
+            var22 = if (it >= 255) "∞" else String.valueOf(it)
             if (var22 != null) {
                return@label55
             }
@@ -316,7 +316,7 @@ internal object AvionicsPagesPainter {
          val var23: Int = r.getChaff()
          if (var23 != null) {
             val var21: Int = var23.toInt()
-            var22 = if (var21 >= 255) "∞" else java.lang.String.valueOf(var21)
+            var22 = if (var21 >= 255) "∞" else String.valueOf(var21)
             if (var22 != null) {
                return@label49
             }
@@ -325,8 +325,8 @@ internal object AvionicsPagesPainter {
          var22 = "--"
       }
 
-      val var20: java.lang.String = if (r.getEcmActive()) "РЭБ ВКЛ" else "РЭБ ОТКЛ"
-      DisplayDraw.INSTANCE.text(g, "ЛТЦ $var22  ДО $var22", 28.0F, 444.0F, 1.45F, p.getGreen(), DisplayDraw.Align.LEFT)
+      val var20: String = if (r.getEcmActive()) "РЭБ ВКЛ" else "РЭБ ОТКЛ"
+      DisplayDraw.text(g, "ЛТЦ $var22  ДО $var22", 28.0F, 444.0F, 1.45F, p.getGreen(), DisplayDraw.Align.LEFT)
       DisplayDraw.INSTANCE
          .text(
             g,
@@ -344,8 +344,8 @@ internal object AvionicsPagesPainter {
       val cx: Float = 256.0F
       val cy: Float = 246.0F
       val outer: Float = 166.0F
-      var bottom: Array<java.lang.String> = new java.lang.String[]{theme.getEwHeader(), if (ewMode) "EW" else "RWR", "PRTY", "SEP", "MENU"}
-      val top: Array<java.lang.String> = bottom
+      var bottom: Array<String> = new String[]{theme.getEwHeader(), if (ewMode) "EW" else "RWR", "PRTY", "SEP", "MENU"}
+      val top: Array<String> = bottom
       var var31: Int = 0
 
       for (int fStr = bottom.length; var31 < fStr; var31++) {
@@ -353,7 +353,7 @@ internal object AvionicsPagesPainter {
             .text(
                g,
                top[var31],
-               RadarDisplayPainter.INSTANCE.buttonX(var31),
+               RadarDisplayPainter.buttonX(var31),
                18.0F,
                1.55F,
                if (var31 == 1) p.getWhite() else p.getCyan(),
@@ -363,9 +363,9 @@ internal object AvionicsPagesPainter {
             DisplayDraw.INSTANCE
                .outline(
                   g,
-                  MathKt.roundToInt(RadarDisplayPainter.INSTANCE.buttonX(var31) - 24.toFloat()),
+                  MathKt.roundToInt(RadarDisplayPainter.buttonX(var31) - 24.toFloat()),
                   8,
-                  MathKt.roundToInt(RadarDisplayPainter.INSTANCE.buttonX(var31) + 24.toFloat()),
+                  MathKt.roundToInt(RadarDisplayPainter.buttonX(var31) + 24.toFloat()),
                   29,
                   2,
                   p.getWhite()
@@ -373,7 +373,7 @@ internal object AvionicsPagesPainter {
          }
       }
 
-      val var33: Array<java.lang.String> = new java.lang.String[]{"SWAP", "HSI", theme.getEwHeader(), theme.getRadarHeader(), theme.getStoresHeader()}
+      val var33: Array<String> = new String[]{"SWAP", "HSI", theme.getEwHeader(), theme.getRadarHeader(), theme.getStoresHeader()}
       bottom = var33
       var var34: Int = 0
 
@@ -382,7 +382,7 @@ internal object AvionicsPagesPainter {
             .text(
                g,
                bottom[var34],
-               RadarDisplayPainter.INSTANCE.buttonX(var34),
+               RadarDisplayPainter.buttonX(var34),
                495.0F,
                1.5F,
                if (var34 == 2) p.getWhite() else p.getCyan(),
@@ -456,7 +456,7 @@ internal object AvionicsPagesPainter {
             val var49: Float = cx + Math.sin(ax).toFloat() * var46
             val var53: Float = cy - Math.cos(ax).toFloat() * var46
             color = if (tx.getType() === RwrDisplayState.Type.MISSILE) p.getRed() else (if (tx.getTracking()) p.getAmber() else p.getGreen())
-            var var10000: java.lang.String
+            var var10000: String
             switch (AvionicsPagesPainter.WhenMappings.$EnumSwitchMapping$0[tx.getType().ordinal()]) {
                case 1:
                   var10000 = "F"
@@ -471,28 +471,28 @@ internal object AvionicsPagesPainter {
                   throw NoWhenBranchMatchedException()
             }
 
-            DisplayDraw.INSTANCE.text(g, var10000, var49, var53 + 1.0F, 2.0F, color, DisplayDraw.Align.CENTER)
+            DisplayDraw.text(g, var10000, var49, var53 + 1.0F, 2.0F, color, DisplayDraw.Align.CENTER)
          }
       }
 
       if (r.getLocked()) {
-         DisplayDraw.INSTANCE.text(g, "LOCK", cx, cy - outer * 0.48F, 1.9F, p.getAmber(), DisplayDraw.Align.CENTER)
+         DisplayDraw.text(g, "LOCK", cx, cy - outer * 0.48F, 1.9F, p.getAmber(), DisplayDraw.Align.CENTER)
       }
 
       if (r.getLaunch() && blink) {
-         DisplayDraw.INSTANCE.text(g, "MISSILE LAUNCH", cx, cy + outer * 0.48F, 2.0F, p.getRed(), DisplayDraw.Align.CENTER)
+         DisplayDraw.text(g, "MISSILE LAUNCH", cx, cy + outer * 0.48F, 2.0F, p.getRed(), DisplayDraw.Align.CENTER)
       }
 
       if (!r.getLive()) {
-         DisplayDraw.INSTANCE.text(g, "${theme.getEwHeader()} STBY", cx, cy + outer * 0.48F, 1.7F, p.getDim(), DisplayDraw.Align.CENTER)
+         DisplayDraw.text(g, "${theme.getEwHeader()} STBY", cx, cy + outer * 0.48F, 1.7F, p.getDim(), DisplayDraw.Align.CENTER)
       }
 
-      var var59: java.lang.String
+      var var59: String
       run label148@{
          val var58: Int = r.getFlares()
          if (var58 != null) {
             val var47: Int = var58.toInt()
-            var59 = if (var47 >= 255) "∞" else java.lang.String.valueOf(var47)
+            var59 = if (var47 >= 255) "∞" else String.valueOf(var47)
             if (var59 != null) {
                return@label148
             }
@@ -505,7 +505,7 @@ internal object AvionicsPagesPainter {
          val var60: Int = r.getChaff()
          if (var60 != null) {
             val var51: Int = var60.toInt()
-            var59 = if (var51 >= 255) "∞" else java.lang.String.valueOf(var51)
+            var59 = if (var51 >= 255) "∞" else String.valueOf(var51)
             if (var59 != null) {
                return@label142
             }
@@ -514,8 +514,8 @@ internal object AvionicsPagesPainter {
          var59 = "--"
       }
 
-      DisplayDraw.INSTANCE.text(g, "FLR $var59", 28.0F, 440.0F, 1.55F, p.getGreen(), DisplayDraw.Align.LEFT)
-      DisplayDraw.INSTANCE.text(g, "CHF $var59", 160.0F, 440.0F, 1.55F, p.getGreen(), DisplayDraw.Align.LEFT)
+      DisplayDraw.text(g, "FLR $var59", 28.0F, 440.0F, 1.55F, p.getGreen(), DisplayDraw.Align.LEFT)
+      DisplayDraw.text(g, "CHF $var59", 160.0F, 440.0F, 1.55F, p.getGreen(), DisplayDraw.Align.LEFT)
       val var62: DisplayDraw = DisplayDraw.INSTANCE
       var var10001: GuiGraphics = g
       val var43: java.lang.CharSequence = r.getCmProgram()
@@ -542,7 +542,7 @@ internal object AvionicsPagesPainter {
 
    public fun paintHeliPfd(g: GuiGraphics, s: FlightDisplayState, scale: Int, p: DisplayPalette, theme: DisplayTheme) {
       g.fill(0, 0, 512, 512, p.getBackground())
-      DisplayDraw.INSTANCE.scissor(512, 112, 64, 400, 380, scale)
+      DisplayDraw.scissor(512, 112, 64, 400, 380, scale)
       val pose: PoseStack = g.pose()
       pose.pushPose()
       pose.translate(256.0F, 228.0F, 0.0F)
@@ -562,7 +562,7 @@ internal object AvionicsPagesPainter {
 
       vz.draw()
       pose.popPose()
-      var var10000: java.lang.Double = s.getVelRightMps()
+      var var10000: Double = s.getVelRightMps()
       val var46: Double = RangesKt.coerceIn(var10000 ?: 0.0, -25.0, 25.0)
       var10000 = s.getVelForwardMps()
       val var47: Double = RangesKt.coerceIn(var10000 ?: 0.0, -25.0, 25.0)
@@ -585,7 +585,7 @@ internal object AvionicsPagesPainter {
       var10000 = s.getRadarAltitude()
       val raltM: Double = RangesKt.coerceAtLeast(var10000 ?: 0.0, 0.0)
       val raFillTop: Float = 372.0F - (372.0F - 72.0F) * RangesKt.coerceIn(raltM / 120.0, 0.0, 1.0).toFloat()
-      val slip: Float = GaugePainter.INSTANCE.slipFraction.toFloat()$superbwarfare(s.getPathRight())
+      val slip: Float = GaugePainter.slipFraction.toFloat()$superbwarfare(s.getPathRight())
       val `this_$ivxx`: DisplayDraw = DisplayDraw.INSTANCE
       val `s$ivxx`: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       `s$ivxx`.outline(112.toFloat(), 64.toFloat(), 400.toFloat(), 380.toFloat(), 2.0F, p.getFrame())
@@ -610,9 +610,9 @@ internal object AvionicsPagesPainter {
       `s$ivxx`.draw()
       DisplayDraw.INSTANCE
          .text(g, if (theme.getCyrillic()) "ВИС" else "HOV", 256.0F, 32.0F, 2.0F, if (s.getHoverMode()) p.getBlack() else p.getDim(), DisplayDraw.Align.CENTER)
-      DisplayDraw.INSTANCE.text(g, if (theme.getCyrillic()) "МОМ" else "TQ%", (22.0F + 88.0F) / 2.0F, 54.0F, 1.55F, p.getCyan(), DisplayDraw.Align.CENTER)
-      DisplayDraw.INSTANCE.text(g, "${MathKt.roundToInt(var58 * 100.0)}%", (22.0F + 88.0F) / 2.0F, 392.0F, 1.7F, tqColor, DisplayDraw.Align.CENTER)
-      DisplayDraw.INSTANCE.text(g, if (theme.getCyrillic()) "РВ" else "RALT", (424.0F + 490.0F) / 2.0F, 54.0F, 1.55F, p.getCyan(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, if (theme.getCyrillic()) "МОМ" else "TQ%", (22.0F + 88.0F) / 2.0F, 54.0F, 1.55F, p.getCyan(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, "${MathKt.roundToInt(var58 * 100.0)}%", (22.0F + 88.0F) / 2.0F, 392.0F, 1.7F, tqColor, DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, if (theme.getCyrillic()) "РВ" else "RALT", (424.0F + 490.0F) / 2.0F, 54.0F, 1.55F, p.getCyan(), DisplayDraw.Align.CENTER)
       DisplayDraw.INSTANCE
          .text(
             g,
@@ -629,16 +629,16 @@ internal object AvionicsPagesPainter {
       DisplayDraw.INSTANCE
          .text(g, "${if (theme.getCyrillic()) "СКР" else "IAS"} $var61 ${theme.getSpeedUnit()}", 26.0F, 464.0F, 1.55F, p.getWhite(), DisplayDraw.Align.LEFT)
       val var70: DisplayDraw = DisplayDraw.INSTANCE
-      val var62: java.lang.String = "${if (theme.getCyrillic()) "КРС" else "HDG"} %03d"
+      val var62: String = "${if (theme.getCyrillic()) "КРС" else "HDG"} %03d"
       val var64: Array<Any> = new Object[]{hdg}
-      var var10002: java.lang.String = java.lang.String.format(var62, Arrays.copyOf(var64, var64.length))
+      var var10002: String = String.format(var62, Arrays.copyOf(var64, var64.length))
       var70.text(g, var10002, 256.0F, 464.0F, 1.75F, p.getCyan(), DisplayDraw.Align.CENTER)
       val var71: DisplayDraw = DisplayDraw.INSTANCE
       val var65: Locale = Locale.ROOT
       val var45: Array<Any> = new Object[]{s.getVerticalSpeed()}
-      var10002 = java.lang.String.format(var65, "%+.1f", Arrays.copyOf(var45, var45.length))
+      var10002 = String.format(var65, "%+.1f", Arrays.copyOf(var45, var45.length))
       var71.text(g, "VS $var10002", 486.0F, 464.0F, 1.55F, p.getGreen(), DisplayDraw.Align.RIGHT)
-      DisplayDraw.INSTANCE.outline(g, 2, 2, 510, 510, 2, p.getBezelLine())
+      DisplayDraw.outline(g, 2, 2, 510, 510, 2, p.getBezelLine())
       p.finish(g, 512)
    }
 
@@ -647,7 +647,7 @@ internal object AvionicsPagesPainter {
       val run: Boolean = s.getEngineRunning()
       val var32: Double
       if (run) {
-         val var10000: java.lang.Double = s.getThrottle()
+         val var10000: Double = s.getThrottle()
          var32 = RangesKt.coerceIn(var10000 ?: 0.0, 0.0, 1.0)
       } else {
          var32 = 0.0
@@ -655,10 +655,10 @@ internal object AvionicsPagesPainter {
 
       val rpmPct: Double = if (run) 58.0 + 42.0 * var32 + (if (s.getAfterburner()) 3.0 else 0.0) else 0.0
       val egtC: Double = if (run) 340.0 + 460.0 * var32 + (if (s.getAfterburner()) 180.0 else 0.0) else 25.0
-      val var33: java.lang.Double = s.getFuel()
+      val var33: Double = s.getFuel()
       val fuel: Double = RangesKt.coerceIn(var33 ?: 0.85, 0.0, 1.0)
       val hyd: Double = RangesKt.coerceIn(s.getHealth(), 0.0, 1.0)
-      DisplayDraw.INSTANCE.text(g, if (theme.getCyrillic()) "ДВИГАТЕЛЬ" else "ENGINE", 256.0F, 24.0F, 2.0F, p.getCyan(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, if (theme.getCyrillic()) "ДВИГАТЕЛЬ" else "ENGINE", 256.0F, 24.0F, 2.0F, p.getCyan(), DisplayDraw.Align.CENTER)
       paintEngine$bar(
          g,
          p,
@@ -707,7 +707,7 @@ internal object AvionicsPagesPainter {
          if (theme.getCyrillic()) "ГИДРО" else "HYD",
          "${MathKt.roundToInt(hyd * 100.toDouble())}%"
       )
-      val abText: java.lang.String = if (s.getAfterburner() && theme.getCyrillic())
+      val abText: String = if (s.getAfterburner() && theme.getCyrillic())
          "ФОРСАЖ ВКЛ"
          else
          (
@@ -727,8 +727,8 @@ internal object AvionicsPagesPainter {
       `s$iv`.rect(48.0F, 384.0F, 464.0F, 434.0F, p.getBlack())
       `s$iv`.outline(48.0F, 384.0F, 464.0F, 434.0F, 2.0F, abCol)
       `s$iv`.draw()
-      DisplayDraw.INSTANCE.text(g, abText, 256.0F, 409.0F, 1.9F, abCol, DisplayDraw.Align.CENTER)
-      var var34: java.lang.Double = s.getWingSweepDegrees()
+      DisplayDraw.text(g, abText, 256.0F, 409.0F, 1.9F, abCol, DisplayDraw.Align.CENTER)
+      var var34: Double = s.getWingSweepDegrees()
       if (var34 != null) {
          val `$this$paintEngine_u24lambda_u2422`: Double = var34.toDouble()
          DisplayDraw.INSTANCE
@@ -747,7 +747,7 @@ internal object AvionicsPagesPainter {
       } else {
          val var29: AvionicsPagesPainter = this
          var34 = s.getGear()
-         val var36: java.lang.String
+         val var36: String
          if (var34 != null) {
             val dn: Boolean = var34.toDouble() > 0.85
             var36 = if (theme.getCyrillic()) (if (dn) "ШАССИ ВЫП" else "ШАССИ УБР") else (if (dn) "GEAR DOWN" else "GEAR UP")
@@ -756,18 +756,18 @@ internal object AvionicsPagesPainter {
          }
 
          if (var36.length() > 0) {
-            DisplayDraw.INSTANCE.text(g, var36, 256.0F, 466.0F, 1.6F, p.getCyan(), DisplayDraw.Align.CENTER)
+            DisplayDraw.text(g, var36, 256.0F, 466.0F, 1.6F, p.getCyan(), DisplayDraw.Align.CENTER)
          }
       }
 
-      DisplayDraw.INSTANCE.outline(g, 2, 2, 510, 510, 2, p.getBezelLine())
+      DisplayDraw.outline(g, 2, 2, 510, 510, 2, p.getBezelLine())
       p.finish(g, 512)
    }
 
    public fun paintRotor(g: GuiGraphics, s: FlightDisplayState, p: DisplayPalette, theme: DisplayTheme) {
       g.fill(0, 0, 512, 512, p.getBackground())
       val run: Boolean = s.getEngineRunning()
-      var var10000: java.lang.Double = s.getTorque()
+      var var10000: Double = s.getTorque()
       val tq: Double = RangesKt.coerceIn(var10000 ?: 0.0, 0.0, 1.25)
       var10000 = s.getRotorRpm()
       val nr: Double = RangesKt.coerceIn(var10000 ?: (if (run) 0.98 else 0.0), 0.0, 1.15)
@@ -776,7 +776,7 @@ internal object AvionicsPagesPainter {
       var10000 = s.getFuel()
       val fuel: Double = RangesKt.coerceIn(var10000 ?: 0.85, 0.0, 1.0)
       val mgb: Double = if (run) (65.0 + 30.0 * RangesKt.coerceIn(tq, 0.0, 1.0)) * RangesKt.coerceIn(s.getHealth(), 0.2, 1.0) else 0.0
-      DisplayDraw.INSTANCE.text(g, if (theme.getCyrillic()) "СИЛОВАЯ УСТ." else "ROTOR / XMSN", 256.0F, 24.0F, 2.0F, p.getCyan(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, if (theme.getCyrillic()) "СИЛОВАЯ УСТ." else "ROTOR / XMSN", 256.0F, 24.0F, 2.0F, p.getCyan(), DisplayDraw.Align.CENTER)
       paintRotor$bar$24(
          g,
          p,
@@ -837,14 +837,14 @@ internal object AvionicsPagesPainter {
          if (theme.getCyrillic()) "ТОПЛ" else "FUEL",
          "${MathKt.roundToInt(fuel * 100.toDouble())}%"
       )
-      val mgbLabel: java.lang.String = if (theme.getCyrillic()) "ГЛ. РЕДУКТОР (MGB)" else "MGB OIL PRESS"
+      val mgbLabel: String = if (theme.getCyrillic()) "ГЛ. РЕДУКТОР (MGB)" else "MGB OIL PRESS"
       val mgbCol: Int = if (s.getHealth() < 0.4) p.getRed() else p.getGreen()
       val modeStr: DisplayDraw = DisplayDraw.INSTANCE
       val `s$iv`: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       `s$iv`.rect(34.0F, 382.0F, 478.0F, 434.0F, p.getBlack())
       `s$iv`.outline(34.0F, 382.0F, 478.0F, 434.0F, 2.0F, mgbCol)
       `s$iv`.draw()
-      DisplayDraw.INSTANCE.text(g, "$mgbLabel  ${MathKt.roundToInt(mgb)} PSI", 256.0F, 408.0F, 1.75F, mgbCol, DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, "$mgbLabel  ${MathKt.roundToInt(mgb)} PSI", 256.0F, 408.0F, 1.75F, mgbCol, DisplayDraw.Align.CENTER)
       DisplayDraw.INSTANCE
          .text(
             g,
@@ -858,7 +858,7 @@ internal object AvionicsPagesPainter {
             if (s.getHoverMode()) p.getGreen() else p.getCyan(),
             DisplayDraw.Align.CENTER
          )
-      DisplayDraw.INSTANCE.outline(g, 2, 2, 510, 510, 2, p.getBezelLine())
+      DisplayDraw.outline(g, 2, 2, 510, 510, 2, p.getBezelLine())
       p.finish(g, 512)
    }
 
@@ -868,7 +868,7 @@ internal object AvionicsPagesPainter {
       val cy: Float = 264.0F
       val rad: Float = 166.0F
       val hdg: Double = s.getHeading()
-      var var10000: java.lang.Double = s.getPathRight()
+      var var10000: Double = s.getPathRight()
       val track: Double = var10000 ?: 0.0
       val topThreat: RwrDisplayState.Threat = CollectionsKt.firstOrNull(rwr.getThreats()) as RwrDisplayState.Threat
       val hInt: DisplayDraw = DisplayDraw.INSTANCE
@@ -906,7 +906,7 @@ internal object AvionicsPagesPainter {
       if (var35 > 0 && var28 <= var31 || var35 < 0 && var31 <= var28) {
          while (true) {
             val var39: Double = Math.toRadians(var28.toDouble() - hdg)
-            var var49: java.lang.String
+            var var49: String
             switch (d) {
                case 0:
                   var49 = if (theme.getCyrillic()) "С" else "N"
@@ -921,7 +921,7 @@ internal object AvionicsPagesPainter {
                   var49 = if (theme.getCyrillic()) "З" else "W"
                   break
                default:
-                  var49 = java.lang.String.valueOf(var28 / 10)
+                  var49 = String.valueOf(var28 / 10)
             }
 
             DisplayDraw.INSTANCE
@@ -946,11 +946,11 @@ internal object AvionicsPagesPainter {
       val var27: Int = if (var32 == 0) 360 else var32
       val var50: DisplayDraw = DisplayDraw.INSTANCE
       val var33: Array<Any> = new Object[]{var27}
-      val var10002: java.lang.String = java.lang.String.format("%03d", Arrays.copyOf(var33, var33.length))
+      val var10002: String = String.format("%03d", Arrays.copyOf(var33, var33.length))
       var50.text(g, var10002, cx, 44.0F, 2.5F, p.getWhite(), DisplayDraw.Align.CENTER)
       var28 = MathKt.roundToInt(theme.formatSpeed(s.getSpeedKmh()))
-      DisplayDraw.INSTANCE.text(g, "${if (theme.getCyrillic()) "СКР" else "IAS"} $var28", 22.0F, 36.0F, 1.65F, p.getWhite(), DisplayDraw.Align.LEFT)
-      DisplayDraw.INSTANCE.text(g, "GS $var28", 22.0F, 62.0F, 1.55F, p.getGreen(), DisplayDraw.Align.LEFT)
+      DisplayDraw.text(g, "${if (theme.getCyrillic()) "СКР" else "IAS"} $var28", 22.0F, 36.0F, 1.65F, p.getWhite(), DisplayDraw.Align.LEFT)
+      DisplayDraw.text(g, "GS $var28", 22.0F, 62.0F, 1.55F, p.getGreen(), DisplayDraw.Align.LEFT)
       var10000 = s.getRadarAltitude()
       if (var10000 != null) {
          DisplayDraw.INSTANCE
@@ -965,15 +965,15 @@ internal object AvionicsPagesPainter {
             )
       }
 
-      DisplayDraw.INSTANCE.text(g, if (theme.getCyrillic()) "НП / КРС" else "HSI / NAV", 22.0F, 476.0F, 1.65F, p.getCyan(), DisplayDraw.Align.LEFT)
+      DisplayDraw.text(g, if (theme.getCyrillic()) "НП / КРС" else "HSI / NAV", 22.0F, 476.0F, 1.65F, p.getCyan(), DisplayDraw.Align.LEFT)
       if (topThreat != null) {
-         val var52: java.lang.String
+         val var52: String
          if (theme.getCyrillic()) {
             val var41: Array<Any> = new Object[]{(MathKt.roundToInt(hdg + topThreat.getBearing()) % 360 + 360) % 360}
-            var52 = java.lang.String.format("УГРОЗА %03d°", Arrays.copyOf(var41, var41.length))
+            var52 = String.format("УГРОЗА %03d°", Arrays.copyOf(var41, var41.length))
          } else {
             val var42: Array<Any> = new Object[]{(MathKt.roundToInt(hdg + topThreat.getBearing()) % 360 + 360) % 360}
-            var52 = java.lang.String.format("THREAT %03d°", Arrays.copyOf(var42, var42.length))
+            var52 = String.format("THREAT %03d°", Arrays.copyOf(var42, var42.length))
          }
 
          DisplayDraw.INSTANCE
@@ -982,7 +982,7 @@ internal object AvionicsPagesPainter {
             )
       }
 
-      DisplayDraw.INSTANCE.outline(g, 2, 2, 510, 510, 2, p.getBezelLine())
+      DisplayDraw.outline(g, 2, 2, 510, 510, 2, p.getBezelLine())
       p.finish(g, 512)
    }
 
@@ -996,8 +996,8 @@ internal object AvionicsPagesPainter {
       h: Float,
       frac: Double,
       col: Int,
-      label: java.lang.String,
-      valueText: java.lang.String
+      label: String,
+      valueText: String
    ) {
       val fillH: Float = (float)(h * RangesKt.coerceIn(frac, 0.0, 1.0))
       val `this_$iv`: DisplayDraw = DisplayDraw.INSTANCE
@@ -1006,8 +1006,8 @@ internal object AvionicsPagesPainter {
       `s$iv`.rect(x + 4.0F, y + h - fillH, x + w - 4.0F, y + h, col)
       `s$iv`.outline(x, y, x + w, y + h, 2.0F, `$p`.getFrame())
       `s$iv`.draw()
-      DisplayDraw.INSTANCE.text(`$g`, label, x + w / 2.0F, y - 16.0F, 1.55F, `$p`.getCyan(), DisplayDraw.Align.CENTER)
-      DisplayDraw.INSTANCE.text(`$g`, valueText, x + w / 2.0F, y + h + 18.0F, 1.65F, col, DisplayDraw.Align.CENTER)
+      DisplayDraw.text(`$g`, label, x + w / 2.0F, y - 16.0F, 1.55F, `$p`.getCyan(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(`$g`, valueText, x + w / 2.0F, y + h + 18.0F, 1.65F, col, DisplayDraw.Align.CENTER)
    }
 
    @JvmStatic
@@ -1020,8 +1020,8 @@ internal object AvionicsPagesPainter {
       h: Float,
       frac: Double,
       col: Int,
-      label: java.lang.String,
-      valText: java.lang.String
+      label: String,
+      valText: String
    ) {
       val fillH: Float = (float)(h * RangesKt.coerceIn(frac, 0.0, 1.0))
       val `this_$iv`: DisplayDraw = DisplayDraw.INSTANCE
@@ -1030,7 +1030,7 @@ internal object AvionicsPagesPainter {
       `s$iv`.rect(x + 4.0F, y + h - fillH, x + w - 4.0F, y + h, col)
       `s$iv`.outline(x, y, x + w, y + h, 2.0F, `$p`.getFrame())
       `s$iv`.draw()
-      DisplayDraw.INSTANCE.text(`$g`, label, x + w / 2.0F, y - 16.0F, 1.45F, `$p`.getCyan(), DisplayDraw.Align.CENTER)
-      DisplayDraw.INSTANCE.text(`$g`, valText, x + w / 2.0F, y + h + 18.0F, 1.5F, col, DisplayDraw.Align.CENTER)
+      DisplayDraw.text(`$g`, label, x + w / 2.0F, y - 16.0F, 1.45F, `$p`.getCyan(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(`$g`, valText, x + w / 2.0F, y + h + 18.0F, 1.5F, col, DisplayDraw.Align.CENTER)
    }
 }

@@ -124,7 +124,7 @@ object DistantBombDiagnostics {
         }
 
         fun prepare() {
-            val store = AircraftArmamentRegistry.INSTANCE.stores[ResourceLocation("berts_vehicle_pack:fab_250")]
+            val store = AircraftArmamentRegistry.stores[ResourceLocation("berts_vehicle_pack:fab_250")]
                 ?: error("Real authored bomb missing")
             player.teleportTo(level, origin.x, origin.y, origin.z, 0.0f, 85.0f)
             val plane = ForgeRegistries.ENTITY_TYPES

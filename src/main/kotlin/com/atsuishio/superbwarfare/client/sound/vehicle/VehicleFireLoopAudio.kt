@@ -73,7 +73,7 @@ public object VehicleFireLoopAudio {
             val `$i$f$mapValuesTo`: SeatInfo = `$this$mapValuesTo$iv$iv` as SeatInfo
             val `$this$associateByTo$iv$iv$iv`: Int = `destination$iv$iv`
 
-            for (java.lang.String weapon : $i$f$mapValuesTo.weapons()) {
+            for (String weapon : $i$f$mapValuesTo.weapons()) {
                seats.putIfAbsent(`element$iv$iv$iv`, `$this$associateByTo$iv$iv$iv`)
             }
          }
@@ -82,7 +82,7 @@ public object VehicleFireLoopAudio {
          val var44: ArrayList = ArrayList()
 
          for (Entry var47 : vehicle.getGunDataMap().entrySet()) {
-            val var49: java.lang.String = var47.getKey() as java.lang.String
+            val var49: String = var47.getKey() as String
             var65 = (var47.getValue() as GunData).get(GunProp.SOUND_INFO).getFireLoop()
             if (var65 != null) {
                val var61: SoundEvent = var65.getLoop()
@@ -109,7 +109,7 @@ public object VehicleFireLoopAudio {
             val `result$iv`: LinkedHashMap = LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(names, 10)), 16))
 
             for (Object element$iv$iv : $this$associateWith$iv) {
-               `result$iv`.put(`element$iv$iv`, (MapsKt.getValue(var43, `element$iv$iv` as java.lang.String) as FireLoopInfo).getHoldTicks())
+               `result$iv`.put(`element$iv$iv`, (MapsKt.getValue(var43, `element$iv$iv` as String) as FireLoopInfo).getHoldTicks())
             }
 
             var51.put(var10001, VehicleFireLoopAudio.LoopChannel(var65, `result$iv`))
@@ -131,7 +131,7 @@ public object VehicleFireLoopAudio {
 
       bursts.clear()
       loopChannels.clear()
-      FireLoopClipLength.INSTANCE.clear()
+      FireLoopClipLength.clear()
    }
 
    private fun stop(burst: com.atsuishio.superbwarfare.client.sound.vehicle.VehicleFireLoopAudio.Burst) {
@@ -247,7 +247,7 @@ public object VehicleFireLoopAudio {
          val start: SoundEvent = var31
          val var32: FireLoopTimeline.Companion = FireLoopTimeline.Companion
          val var10001: Int = info.getStartTicks()
-         var var10002: java.lang.Double = FireLoopClipLength.INSTANCE.millis(var31)
+         var var10002: Double = FireLoopClipLength.millis(var31)
          if (var10002 != null) {
             val it: Double = var10002.toDouble()
             val var38: Double
@@ -266,7 +266,7 @@ public object VehicleFireLoopAudio {
          for (FireLoopTimeline.Cue cue : burst.getState().cues(firing, now, lag, var32.joinTicks(var10001, var10002))) {
             if (EliteDiagnostics.isClientEnabled()) {
                val var33: Entity = vehicle
-               val var41: java.lang.String = "FIRE_LOOP_$cue"
+               val var41: String = "FIRE_LOOP_$cue"
                val var30: Array<Any> = new Object[8]
                var30[0] = "seat"
                var30[1] = vehicle.getSeatIndex(mc.player as Entity)
@@ -374,7 +374,7 @@ public object VehicleFireLoopAudio {
    }
 
    @JvmStatic
-   fun `update$lambda$6`(`$vehicle`: VehicleEntity, name: java.lang.String): Int {
+   fun `update$lambda$6`(`$vehicle`: VehicleEntity, name: String): Int {
       val var10000: GunData = `$vehicle`.getGunData(name)
       return if (var10000 != null && var10000.shootTimer != null) var10000.shootTimer.get() else 0
    }

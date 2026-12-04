@@ -35,13 +35,13 @@ public object AircraftBombHud {
    private final var trackerAge: Int
 
    private fun selectedBomb(current: VehicleEntity): String? {
-      val `$this$firstOrNull$iv`: Array<java.lang.String> = new java.lang.String[]{current.getGunName(0), null}
-      var var10000: Array<java.lang.String> = `$this$firstOrNull$iv`
+      val `$this$firstOrNull$iv`: Array<String> = new String[]{current.getGunName(0), null}
+      var var10000: Array<String> = `$this$firstOrNull$iv`
       var var10001: Byte = 1
       val var10002: Int = current.getSecondaryWeaponIndex(0)
-      val var19: java.lang.String
+      val var19: String
       if (var10002 != null) {
-         val var12: java.lang.String = current.getGunName(0, var10002.toInt())
+         val var12: String = current.getGunName(0, var10002.toInt())
          var10000 = `$this$firstOrNull$iv`
          var10001 = 1
          var19 = var12
@@ -55,12 +55,12 @@ public object AircraftBombHud {
       while (true) {
          if (var4.hasNext()) {
             val var14: Any = var4.next()
-            val var17: java.lang.String = AircraftStoreWeapons.INSTANCE.mountId(var14 as java.lang.String)
-            if (var17 == null || !AircraftBombPredictor.isFreeFall(AircraftArmamentManager.INSTANCE.equippedStore$superbwarfare(current, var17))) {
+            val var17: String = AircraftStoreWeapons.mountId(var14 as String)
+            if (var17 == null || !AircraftBombPredictor.isFreeFall(AircraftArmamentManager.equippedStore$superbwarfare(current, var17))) {
                continue
             }
 
-            var10000 = (java.lang.String[])var14
+            var10000 = (String[])var14
             break
          }
 
@@ -68,7 +68,7 @@ public object AircraftBombHud {
          break
       }
 
-      return var10000 as java.lang.String
+      return var10000 as String
    }
 
    private fun reset() {
@@ -93,11 +93,11 @@ public object AircraftBombHud {
          else
          current.getDeltaMovement()
       var latencyMs: Double = motion.x
-      if (!java.lang.Double.isInfinite(motion.x) && !java.lang.Double.isNaN(latencyMs)) {
+      if (!Double.isInfinite(motion.x) && !Double.isNaN(latencyMs)) {
          latencyMs = motion.y
-         if (!java.lang.Double.isInfinite(motion.y) && !java.lang.Double.isNaN(latencyMs)) {
+         if (!Double.isInfinite(motion.y) && !Double.isNaN(latencyMs)) {
             latencyMs = motion.z
-            if (!java.lang.Double.isInfinite(motion.z) && !java.lang.Double.isNaN(latencyMs) && !(base.distanceToSqr(current.position()) > 4096.0)) {
+            if (!Double.isInfinite(motion.z) && !Double.isNaN(latencyMs) && !(base.distanceToSqr(current.position()) > 4096.0)) {
                var var17: Int
                run label46@{
                   if (mc.player != null) {
@@ -143,7 +143,7 @@ public object AircraftBombHud {
          if (!mc.isPaused()) {
             val selected: Entity = if (mc.player != null) mc.player.getVehicle() else null
             val current: VehicleEntity = selected as? VehicleEntity
-            val var9: java.lang.String = if ((selected as? VehicleEntity) != null) this.selectedBomb(selected as? VehicleEntity) else null
+            val var9: String = if ((selected as? VehicleEntity) != null) this.selectedBomb(selected as? VehicleEntity) else null
             if (current != vehicle || !(var9 == weapon)) {
                this.reset()
                vehicle = current
@@ -181,10 +181,10 @@ public object AircraftBombHud {
                val height: Int = mc.getWindow().getGuiScaledHeight()
                if (!(center.z <= 0.0)) {
                   var g: Double = center.x
-                  if (!java.lang.Double.isInfinite(center.x) && !java.lang.Double.isNaN(g)) {
+                  if (!Double.isInfinite(center.x) && !Double.isNaN(g)) {
                      g = center.y
-                     if (!java.lang.Double.isInfinite(center.y)
-                        && !java.lang.Double.isNaN(g)
+                     if (!Double.isInfinite(center.y)
+                        && !Double.isNaN(g)
                         && 0.0 <= center.x
                         && center.x <= width
                         && 0.0 <= center.y

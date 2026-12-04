@@ -72,7 +72,7 @@ public object VehicleControlBindings {
 
    @JvmStatic
    public fun isActive(): Boolean {
-      return VehicleKeyConflictContext.INSTANCE.isActive()
+      return VehicleKeyConflictContext.isActive()
    }
 
    @JvmStatic
@@ -156,7 +156,7 @@ public object VehicleControlBindings {
    @JvmStatic
    public fun isSameManagedCategory(first: KeyMapping, second: KeyMapping): Boolean {
       if (first.getCategory() == second.getCategory()) {
-         val var10000: java.lang.String = first.getCategory()
+         val var10000: String = first.getCategory()
          if (isManagedVehicleCategory(var10000)) {
             return true
          }
@@ -176,7 +176,7 @@ public object VehicleControlBindings {
    @JvmStatic
    public fun shouldSuppressConflict(first: KeyMapping, second: KeyMapping): Boolean {
       if (!(first.getCategory() == "key.categories.superbwarfare") && !(second.getCategory() == "key.categories.superbwarfare")) {
-         var var10000: java.lang.String = first.getCategory()
+         var var10000: String = first.getCategory()
          if (!isManagedVehicleCategory(var10000)) {
             var10000 = second.getCategory()
             if (!isManagedVehicleCategory(var10000)) {
@@ -220,7 +220,7 @@ public object VehicleControlBindings {
 
    @JvmStatic
    public fun shouldSuppress(mapping: KeyMapping): Boolean {
-      if (mapping !is VehicleKeyMapping && VehicleKeyConflictContext.INSTANCE.isActive()) {
+      if (mapping !is VehicleKeyMapping && VehicleKeyConflictContext.isActive()) {
          val `$this$any$iv`: java.lang.Iterable = mappings
          var var10000: Boolean
          if (mappings is java.util.Collection && mappings.isEmpty()) {

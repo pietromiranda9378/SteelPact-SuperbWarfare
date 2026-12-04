@@ -23,7 +23,7 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
 
    private fun floor(wheel: Wheel, reach: Double = 0.003): com.atsuishio.superbwarfare.entity.vehicle.base.AircraftWheelSupportKernel.Floor {
       val down: Vec3 = Vec3(0.0, -reach - 0.003, 0.0)
-      val sample: AircraftWheelSupportKernel.Probe = this.query.invoke(CollectionsKt.listOf(wheel.terrainInfo()), down, Vec3(0.0, 0.003, 0.0)) as AircraftWheelSupportKernel.Probe
+      val sample: AircraftWheelSupportKernel.Probe = this.query.invoke(listOf(wheel.terrainInfo()), down, Vec3(0.0, 0.003, 0.0)) as AircraftWheelSupportKernel.Probe
       val hit: FixedWingContactSweep.Contact = sample.getContact()
       return AircraftWheelSupportKernel.Floor(
          if (sample.getComplete() && hit != null && hit.getNormal().y > 0.5 && hit.getPenetrationDepth() <= 1.0E-6)
@@ -1213,7 +1213,7 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
       delta: Double,
       bonePose: ((String) -> Matrix4d)?
    ): Boolean {
-      val midpoint: Matrix4d = AircraftWheelGeometry.INSTANCE.pitchAround(frame, anchor, roll, delta * 0.5)
+      val midpoint: Matrix4d = AircraftWheelGeometry.pitchAround(frame, anchor, roll, delta * 0.5)
       val clearance: java.lang.Iterable = AircraftCollisionSnapshot.Companion.create$default(
             AircraftCollisionSnapshot.Companion, data, midpoint, 0.0F, 0, false, bonePose, null, null, 216, null
          )
@@ -1250,7 +1250,7 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
       var var10003: Vec3 = Vec3.ZERO
       val var30: AircraftWheelSupportKernel.Probe = var10000.invoke(wheel as java.util.List, var10002, var10003) as AircraftWheelSupportKernel.Probe
       if (var30.getComplete() && !var30.getBodyOverlap() && var30.getContact() == null) {
-         val var33: java.lang.Iterable = AircraftWheelGeometry.INSTANCE.sample(data, next)
+         val var33: java.lang.Iterable = AircraftWheelGeometry.sample(data, next)
          val `destination$iv$ivx`: java.util.Map = LinkedHashMap(
             RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(var33, 10)), 16)
          )
@@ -1261,9 +1261,9 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
 
          val var32: java.util.Map = `destination$iv$ivx`
          if (data.hasWheelVolumes()) {
-            for (Matrix4d pose : CollectionsKt.listOf(new Matrix4d[]{midpoint, next})) {
+            for (Matrix4d pose : listOf(new Matrix4d[]{midpoint, next})) {
                var10000 = this.query
-               val var47: java.lang.Iterable = AircraftWheelGeometry.INSTANCE.sample(data, var39)
+               val var47: java.lang.Iterable = AircraftWheelGeometry.sample(data, var39)
                val `destination$iv$ivxx`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var47, 10))
 
                for (Object item$iv$iv : var47) {
@@ -1296,7 +1296,7 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
             val var44: Vec3 = (MapsKt.getValue(var32, var40.getId()) as AircraftWheelGeometry.Wheel).getWorld().subtract(var40.getWorld())
             if (!(var44.lengthSqr() <= 1.0E-14)) {
                var10000 = this.query
-               val var69: java.util.List = CollectionsKt.listOf(AircraftWheelGeometry.INSTANCE.pointInfo(var40.getWorld(), var40.getOrientation()))
+               val var69: java.util.List = listOf(AircraftWheelGeometry.pointInfo(var40.getWorld(), var40.getOrientation()))
                var10003 = Vec3.ZERO
                val var48: AircraftWheelSupportKernel.Probe = var10000.invoke(var69, var44, var10003) as AircraftWheelSupportKernel.Probe
                if (!var48.getComplete()) {
@@ -1320,7 +1320,7 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
       public const val CONTACT_EPSILON: Double
    }
 
-   public data class Contact(wheel: Wheel, point: Vec3) {
+   public data class Contact(val wheel: Wheel, val point: Vec3) {
       public final val wheel: Wheel
       public final val point: Vec3
 
@@ -1365,7 +1365,7 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
       }
    }
 
-   public data class Contacts(rows: List<com.atsuishio.superbwarfare.entity.vehicle.base.AircraftWheelSupportKernel.Contact>, complete: Boolean) {
+   public data class Contacts(val rows: List<com.atsuishio.superbwarfare.entity.vehicle.base.AircraftWheelSupportKernel.Contact>, val complete: Boolean) {
       public final val rows: List<com.atsuishio.superbwarfare.entity.vehicle.base.AircraftWheelSupportKernel.Contact>
       public final val complete: Boolean
 
@@ -1394,7 +1394,7 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
       }
 
       public override fun hashCode(): Int {
-         return this.rows.hashCode() * 31 + java.lang.Boolean.hashCode(this.complete)
+         return this.rows.hashCode() * 31 + Boolean.hashCode(this.complete)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -1413,7 +1413,7 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
       }
    }
 
-   private data class Floor(point: Vec3?, complete: Boolean) {
+   private data class Floor(val point: Vec3?, val complete: Boolean) {
       public final val point: Vec3?
       public final val complete: Boolean
 
@@ -1439,7 +1439,7 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
       }
 
       public override fun hashCode(): Int {
-         return (if (this.point == null) 0 else this.point.hashCode()) * 31 + java.lang.Boolean.hashCode(this.complete)
+         return (if (this.point == null) 0 else this.point.hashCode()) * 31 + Boolean.hashCode(this.complete)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -1458,7 +1458,7 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
       }
    }
 
-   public data class Plan(frame: Matrix4d, deltaPitch: Double, contacts: com.atsuishio.superbwarfare.entity.vehicle.base.AircraftWheelSupportKernel.Contacts) {
+   public data class Plan(val frame: Matrix4d, val deltaPitch: Double, val contacts: com.atsuishio.superbwarfare.entity.vehicle.base.AircraftWheelSupportKernel.Contacts) {
       public final val frame: Matrix4d
       public final val deltaPitch: Double
       public final val contacts: com.atsuishio.superbwarfare.entity.vehicle.base.AircraftWheelSupportKernel.Contacts
@@ -1494,7 +1494,7 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
       }
 
       public override fun hashCode(): Int {
-         return (this.frame.hashCode() * 31 + java.lang.Double.hashCode(this.deltaPitch)) * 31 + this.contacts.hashCode()
+         return (this.frame.hashCode() * 31 + Double.hashCode(this.deltaPitch)) * 31 + this.contacts.hashCode()
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -1506,7 +1506,7 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
             val var2: AircraftWheelSupportKernel.Plan = other as AircraftWheelSupportKernel.Plan
             if (!(this.frame == (other as AircraftWheelSupportKernel.Plan).frame)) {
                return false
-            } else if (java.lang.Double.compare(this.deltaPitch, var2.deltaPitch) != 0) {
+            } else if (Double.compare(this.deltaPitch, var2.deltaPitch) != 0) {
                return false
             } else {
                return this.contacts == var2.contacts
@@ -1515,7 +1515,7 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
       }
    }
 
-   public data class Probe(contact: FixedWingContactSweep.Contact?, complete: Boolean, bodyOverlap: Boolean = false) {
+   public data class Probe(val contact: FixedWingContactSweep.Contact?, val complete: Boolean, val bodyOverlap: Boolean = false) {
       public final val contact: FixedWingContactSweep.Contact?
       public final val complete: Boolean
       public final val bodyOverlap: Boolean
@@ -1547,8 +1547,8 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
       }
 
       public override fun hashCode(): Int {
-         return ((if (this.contact == null) 0 else this.contact.hashCode()) * 31 + java.lang.Boolean.hashCode(this.complete)) * 31
-            + java.lang.Boolean.hashCode(this.bodyOverlap)
+         return ((if (this.contact == null) 0 else this.contact.hashCode()) * 31 + Boolean.hashCode(this.complete)) * 31
+            + Boolean.hashCode(this.bodyOverlap)
       }
 
       public override operator fun equals(other: Any?): Boolean {

@@ -53,7 +53,7 @@ internal enum class DisplayTheme(metric: Boolean,
    @JvmStatic
    public DisplayTheme.Companion Companion = DisplayTheme.Companion(null);
    @JvmStatic
-   private java.util.Map<java.lang.String, DisplayTheme> BY_NAME
+   private java.util.Map<String, DisplayTheme> BY_NAME
 
    init {
       this.metric = metric
@@ -108,7 +108,7 @@ internal enum class DisplayTheme(metric: Boolean,
 
       public fun parseOrNull(raw: String?): DisplayTheme? {
          if (raw != null) {
-            var var10000: java.lang.String = StringsKt.trim(raw).toString()
+            var var10000: String = StringsKt.trim(raw).toString()
             if (var10000 != null) {
                var10000 = var10000.toUpperCase(Locale.ROOT)
                if (var10000 != null) {
@@ -268,14 +268,14 @@ internal enum class DisplayTheme(metric: Boolean,
          if (name != null) {
             return name
          } else {
-            val var10000: java.lang.String = StringsKt.substringAfter$default(vehicleId, ':', null, 2, null).toLowerCase(Locale.ROOT)
+            val var10000: String = StringsKt.substringAfter$default(vehicleId, ':', null, 2, null).toLowerCase(Locale.ROOT)
             if (StringsKt.contains$default(var10000, "md_11", false, 2, null)) {
                return DisplayTheme.AIRLINER_3ENG
             } else if (StringsKt.contains$default(var10000, "757", false, 2, null)) {
                return DisplayTheme.AIRLINER_2ENG
             } else if (!StringsKt.contains$default(var10000, "b_1b", false, 2, null) && !StringsKt.contains$default(var10000, "b_52", false, 2, null)) {
                val heli: Boolean = isHelicopter || StringsKt.startsWith$default(var10000, "heli_", false, 2, null)
-               val bare: java.lang.String = StringsKt.removePrefix(var10000, "heli_")
+               val bare: String = StringsKt.removePrefix(var10000, "heli_")
                if (heli) {
                   return if (!StringsKt.startsWith$default(bare, "mi_", false, 2, null) && !StringsKt.startsWith$default(bare, "ka_", false, 2, null))
                      (

@@ -130,7 +130,7 @@ internal object AircraftEntityCollisionService {
 
    @JvmStatic
    fun `tryCollide$lambda$1`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
@@ -141,11 +141,11 @@ internal object AircraftEntityCollisionService {
 
    @JvmStatic
    fun `tryCollide$lambda$7`(`$parts`: java.util.List, `$entity`: Entity, `$native`: ArrayList, movement: Vec3, box: AABB): Vec3 {
-      return AircraftEntityMovement.INSTANCE.resolve(movement, box, `$parts`, AircraftEntityCollisionService::tryCollide$lambda$7$lambda$6)
+      return AircraftEntityMovement.resolve(movement, box, `$parts`, AircraftEntityCollisionService::tryCollide$lambda$7$lambda$6)
    }
 
    @JvmStatic
    fun `tryCollide$lambda$8`(it: Pair): java.lang.CharSequence {
-      return java.lang.String.valueOf((it.getFirst() as VehicleEntity).getId())
+      return String.valueOf((it.getFirst() as VehicleEntity).getId())
    }
 }

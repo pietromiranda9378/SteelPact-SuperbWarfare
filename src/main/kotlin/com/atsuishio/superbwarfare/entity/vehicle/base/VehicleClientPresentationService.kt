@@ -70,7 +70,7 @@ internal class VehicleClientPresentationService(vehicle: VehicleEntity, state: V
          )
       } else {
          val var19: Float = RangesKt.coerceIn(partialTicks, 0.0F, 1.0F)
-         val var22: Int = java.lang.Float.floatToRawIntBits(var19)
+         val var22: Int = Float.floatToRawIntBits(var19)
          val var20: Int = `$this$resolveChassisPresentation_u24lambda_u243`.getPassengerWeaponStationControllerIndex()
          val var21: Boolean = var20 >= 0
             && `$this$resolveChassisPresentation_u24lambda_u243`.isPassengerStationLocalAim(
@@ -93,7 +93,7 @@ internal class VehicleClientPresentationService(vehicle: VehicleEntity, state: V
          if (`$this$resolveChassisPresentation_u24lambda_u243`.usesStampedFlightPresentation()
             && this.state.getVehicleChassisPresentationTimeline().getDepth() > 0) {
             val var25: VehicleChassisPresentation = this.state.getVehicleChassisPresentationTimeline().resolveRemote(var19)
-            var32 = if (var25 != null) StampedFlightPresentation.INSTANCE.sampledTime(var25) else null
+            var32 = if (var25 != null) StampedFlightPresentation.sampledTime(var25) else null
          } else if (!`$this$resolveChassisPresentation_u24lambda_u243`.getFlightStrategyOwnsAttitudeThisTick()
             && `$this$resolveChassisPresentation_u24lambda_u243`.resolveVehiclePoseProvider() != null) {
             val var35: PendingVehiclePoseAbsolute = this.state.getVehiclePoseAbsolutePending()
@@ -251,7 +251,7 @@ internal class VehicleClientPresentationService(vehicle: VehicleEntity, state: V
          && seatIndex >= 0
          && weaponIndex >= 0) {
          val partial: Float = RangesKt.coerceIn(partialTicks, 0.0F, 1.0F)
-         val partialBits: Int = java.lang.Float.floatToRawIntBits(partial)
+         val partialBits: Int = Float.floatToRawIntBits(partial)
          this.aimController
             .rebindCompatibleClientPresentation$superbwarfare(
                channel,
@@ -329,7 +329,7 @@ internal class VehicleClientPresentationService(vehicle: VehicleEntity, state: V
                   if (var34 as Entry != null) {
                      val var24: VehicleAimPresentationFrame = var20.getValue() as VehicleAimPresentationFrame
                      if (var24 != null) {
-                        val var35: java.lang.String = `$this$resolveAimPresentationFrame_u24lambda_u249`.getGunName(seatIndex, weaponIndex)
+                        val var35: String = `$this$resolveAimPresentationFrame_u24lambda_u249`.getGunName(seatIndex, weaponIndex)
                         var10000 = if (var35 == null)
                            null
                            else

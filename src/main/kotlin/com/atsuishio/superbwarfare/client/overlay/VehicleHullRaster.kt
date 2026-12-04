@@ -51,7 +51,7 @@ public object VehicleHullRaster {
                   }
 
                   val byName: java.util.Map = `destination$iv$ivx`
-                  val transforms: java.util.Iterator = CollectionsKt.listOf(new java.lang.String[]{"hull", "body", "chassis", "vehicle", "root"}).iterator()
+                  val transforms: java.util.Iterator = listOf(new String[]{"hull", "body", "chassis", "vehicle", "root"}).iterator()
 
                   while (true) {
                      if (!transforms.hasNext()) {
@@ -59,7 +59,7 @@ public object VehicleHullRaster {
                         break
                      }
 
-                     val var61: java.lang.String = transforms.next() as java.lang.String
+                     val var61: String = transforms.next() as String
                      val var84: java.util.Iterator = bones.iterator()
 
                      while (true) {
@@ -102,7 +102,7 @@ public object VehicleHullRaster {
                      }
                   }
 
-                  val var54: java.lang.String = var193.get("name").getAsString()
+                  val var54: String = var193.get("name").getAsString()
                   val var57: Regex = Regex(
                      "turret|barrel|barell|cannon|gun|wheel|track|weapon|rotor|propeller|missile|rocket|broken|wreck", RegexOption.IGNORE_CASE
                   )
@@ -197,7 +197,7 @@ public object VehicleHullRaster {
 
                         val var142: java.util.List = `destination$iv$ivxxx` as java.util.List
 
-                        for (int[] face : CollectionsKt.listOf(
+                        for (int[] face : listOf(
                            (Object[])(new int[][]{{0, 1, 3, 2}, {4, 6, 7, 5}, {0, 4, 5, 1}, {2, 3, 7, 6}, {0, 2, 6, 4}, {1, 5, 7, 3}})
                         )) {
                            val `destination$iv$ivxxxx`: java.util.Collection = ArrayList(var155.length)
@@ -403,9 +403,9 @@ public object VehicleHullRaster {
 
    @JvmStatic
    fun `create$belongs`(
-      hullName: java.lang.String, excluded: Regex, byName: MutableMap<java.lang.String, JsonObject>, bone: JsonObject, visited: MutableSet<java.lang.String>
+      hullName: String, excluded: Regex, byName: MutableMap<String, JsonObject>, bone: JsonObject, visited: MutableSet<String>
    ): Boolean {
-      val name: java.lang.String = bone.get("name").getAsString()
+      val name: String = bone.get("name").getAsString()
       if (!visited.add(name)) {
          return false
       } else if (name == hullName) {
@@ -415,7 +415,7 @@ public object VehicleHullRaster {
       } else {
          val var10000: JsonElement = bone.get("parent")
          if (var10000 != null) {
-            val var10: java.lang.String = var10000.getAsString()
+            val var10: String = var10000.getAsString()
             if (var10 != null) {
                val var11: JsonObject = byName.get(var10) as JsonObject
                if (var11 != null) {
@@ -447,12 +447,12 @@ public object VehicleHullRaster {
 
    @JvmStatic
    fun `create$transform`(
-      transforms: HashMap<java.lang.String, Matrix4d>,
-      byName: MutableMap<java.lang.String, JsonObject>,
+      transforms: HashMap<String, Matrix4d>,
+      byName: MutableMap<String, JsonObject>,
       bone: JsonObject,
-      visited: MutableSet<java.lang.String>
+      visited: MutableSet<String>
    ): Matrix4d {
-      val name: java.lang.String = bone.get("name").getAsString()
+      val name: String = bone.get("name").getAsString()
       val parent: Matrix4d = transforms.get(name) as Matrix4d
       if (parent != null) {
          return Matrix4d(parent as Matrix4dc)
@@ -463,7 +463,7 @@ public object VehicleHullRaster {
          run label22@{
             val var10000: JsonElement = bone.get("parent")
             if (var10000 != null) {
-               val var14: java.lang.String = var10000.getAsString()
+               val var14: String = var10000.getAsString()
                if (var14 != null) {
                   var15 = byName.get(var14) as JsonObject
                   return@label22
@@ -485,19 +485,19 @@ public object VehicleHullRaster {
    }
 
    @JvmStatic
-   fun `create$project`(cx: Double, scale: Double, `$size`: Int, cz: Double, point: Vector3d): Pair<java.lang.Double, java.lang.Double> {
+   fun `create$project`(cx: Double, scale: Double, `$size`: Int, cz: Double, point: Vector3d): Pair<Double, Double> {
       return Pair((cx - point.x) * scale + (double)`$size` / 2.0, (point.z - cz) * scale + (double)`$size` / 2.0)
    }
 
    @JvmStatic
-   fun `create$edge`(a: Pair<java.lang.Double, java.lang.Double>, b: Pair<java.lang.Double, java.lang.Double>, x: Double, y: Double): Double {
+   fun `create$edge`(a: Pair<Double, Double>, b: Pair<Double, Double>, x: Double, y: Double): Double {
       return ((b.getFirst() as java.lang.Number).toDouble() - (a.getFirst() as java.lang.Number).toDouble())
             * (y - (a.getSecond() as java.lang.Number).toDouble())
          - ((b.getSecond() as java.lang.Number).toDouble() - (a.getSecond() as java.lang.Number).toDouble())
             * (x - (a.getFirst() as java.lang.Number).toDouble())
    }
 
-   public data class Image(size: Int, alpha: ByteArray, polygonCount: Int, centerX: Double, centerZ: Double, span: Double) {
+   public data class Image(val size: Int, val alpha: ByteArray, val polygonCount: Int, val centerX: Double, val centerZ: Double, val span: Double) {
       public final val size: Int
       public final val alpha: ByteArray
       public final val polygonCount: Int
@@ -565,13 +565,13 @@ public object VehicleHullRaster {
          return (
                   (
                            ((Integer.hashCode(this.size) * 31 + Arrays.hashCode(this.alpha)) * 31 + Integer.hashCode(this.polygonCount)) * 31
-                              + java.lang.Double.hashCode(this.centerX)
+                              + Double.hashCode(this.centerX)
                         )
                         * 31
-                     + java.lang.Double.hashCode(this.centerZ)
+                     + Double.hashCode(this.centerZ)
                )
                * 31
-            + java.lang.Double.hashCode(this.span)
+            + Double.hashCode(this.span)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -587,12 +587,12 @@ public object VehicleHullRaster {
                return false
             } else if (this.polygonCount != var2.polygonCount) {
                return false
-            } else if (java.lang.Double.compare(this.centerX, var2.centerX) != 0) {
+            } else if (Double.compare(this.centerX, var2.centerX) != 0) {
                return false
-            } else if (java.lang.Double.compare(this.centerZ, var2.centerZ) != 0) {
+            } else if (Double.compare(this.centerZ, var2.centerZ) != 0) {
                return false
             } else {
-               return java.lang.Double.compare(this.span, var2.span) == 0
+               return Double.compare(this.span, var2.span) == 0
             }
          }
       }

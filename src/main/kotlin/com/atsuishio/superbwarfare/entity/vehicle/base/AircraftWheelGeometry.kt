@@ -221,7 +221,7 @@ internal object AircraftWheelGeometry {
 
       val var33: java.lang.Iterable
       for (Object element$iv$iv$iv : var33) {
-         val id: java.lang.String = (var39 as Entry).getKey() as java.lang.String
+         val id: String = (var39 as Entry).getKey() as String
          `destination$iv$iv`.put(
             (var39 as Entry).getKey(),
             ((var39 as Entry).getValue() as Vec3)
@@ -355,7 +355,7 @@ internal object AircraftWheelGeometry {
       }
 
       public fun terrainInfo(): OBBInfo {
-         val var1: OBBInfo = AircraftWheelGeometry.INSTANCE.pointInfo(this.center, this.orientation)
+         val var1: OBBInfo = AircraftWheelGeometry.pointInfo(this.center, this.orientation)
          val var10000: AircraftTerrainBox = this.definition.getBounds()
          if (var10000 != null) {
             var1.setSize(var10000.getMaximum().subtract(var10000.getMinimum()).scale(0.5))

@@ -63,11 +63,11 @@ public object TerrainSupportPlane {
                run label95@{
                   val z: Vec3 = y.next() as Vec3
                   var xx: Double = z.x
-                  if (!java.lang.Double.isInfinite(z.x) && !java.lang.Double.isNaN(xx)) {
+                  if (!Double.isInfinite(z.x) && !Double.isNaN(xx)) {
                      xx = z.y
-                     if (!java.lang.Double.isInfinite(z.y) && !java.lang.Double.isNaN(xx)) {
+                     if (!Double.isInfinite(z.y) && !Double.isNaN(xx)) {
                         xx = z.z
-                        if (!java.lang.Double.isInfinite(z.z) && !java.lang.Double.isNaN(xx)) {
+                        if (!Double.isInfinite(z.z) && !Double.isNaN(xx)) {
                            var54 = false
                            return@label95
                         }

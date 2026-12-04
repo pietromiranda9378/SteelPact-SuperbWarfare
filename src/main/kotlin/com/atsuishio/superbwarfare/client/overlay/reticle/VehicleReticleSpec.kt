@@ -17,7 +17,7 @@ public object VehicleReticleSpec {
    public final val VEHICLE_ID: Regex = Regex("[a-z0-9_.-]+:[a-z0-9_./-]+")
    private final val COLOR: Regex = Regex("#[0-9A-Fa-f]{8}")
    private final val PLACEHOLDER: Regex = Regex("\\{[^}]*}")
-   private final val PLACEHOLDERS: Set<String> = SetsKt.setOf(new java.lang.String[]{"{range}", "{zoom}"})
+   private final val PLACEHOLDERS: Set<String> = SetsKt.setOf(new String[]{"{range}", "{zoom}"})
 
    public fun parseFamily(reader: Reader): VehicleReticleFamily {
       val root: JsonObject = this.rootObject(reader)
@@ -25,24 +25,24 @@ public object VehicleReticleSpec {
          this,
          root,
          "family",
-         SetsKt.setOf(new java.lang.String[]{"Schema", "Family", "Title", "Scale", "Stroke", "Day", "Thermal", "Marks", "DayMarks", "ThermalMarks", "Readouts"}),
+         SetsKt.setOf(new String[]{"Schema", "Family", "Title", "Scale", "Stroke", "Day", "Thermal", "Marks", "DayMarks", "ThermalMarks", "Readouts"}),
          null,
          8,
          null
       )
       this.schema(root, 3)
-      val var26: java.lang.String = this.string(root, "Family")
+      val var26: String = this.string(root, "Family")
       if (!FAMILY_ID.matches(var26)) {
          throw VehicleReticleFormatException("Family '$var26' is not [a-z0-9_]+")
       } else {
-         val where: java.lang.String = "family $var26"
+         val where: String = "family $var26"
          val scaleObject: JsonObject = this.obj(root, "Scale", where)
          val var10000: ReticleScale
          if (scaleObject.has("UnitsPerScreen")) {
             keys$default(this, scaleObject, "$where Scale", SetsKt.setOf("UnitsPerScreen"), null, 8, null)
             var10000 = ReticleScale.Screen(this.positive(scaleObject, "UnitsPerScreen", where))
          } else {
-            keys$default(this, scaleObject, "$where Scale", SetsKt.setOf(new java.lang.String[]{"Units", "RatedMagnification"}), null, 8, null)
+            keys$default(this, scaleObject, "$where Scale", SetsKt.setOf(new String[]{"Units", "RatedMagnification"}), null, 8, null)
             var10000 = ReticleScale.Angular(
                ReticleUnit.Companion.of(this.string(scaleObject, "Units")), this.positive(scaleObject, "RatedMagnification", where)
             )
@@ -59,15 +59,15 @@ public object VehicleReticleSpec {
             }
 
             val element: JsonElement = `item$iv$iv` as JsonElement
-            val at: java.lang.String = "$where Readouts[$var16]"
+            val at: String = "$where Readouts[$var16]"
             val var29: JsonObject = element as? JsonObject
             if ((element as? JsonObject) == null) {
                throw VehicleReticleFormatException("$at is not an object")
             }
 
-            INSTANCE.keys(var29, at, SetsKt.setOf(new java.lang.String[]{"At", "Size", "Align", "Format"}), SetsKt.setOf("Ink"))
+            INSTANCE.keys(var29, at, SetsKt.setOf(new String[]{"At", "Size", "Align", "Format"}), SetsKt.setOf("Ink"))
             val var28: java.util.List = INSTANCE.numbers(var29, "At", at, 2)
-            val format: java.lang.String = INSTANCE.string(var29, "Format")
+            val format: String = INSTANCE.string(var29, "Format")
             val unknown: java.util.List = SequencesKt.toList(
                SequencesKt.filter(
                   SequencesKt.map(Regex.findAll$default(PLACEHOLDER, format, 0, 2, null), VehicleReticleSpec::parseFamily$lambda$2$lambda$0),
@@ -106,7 +106,7 @@ public object VehicleReticleSpec {
    }
 
    private fun align(o: JsonObject, where: String): ReticleTextAlign {
-      val a: java.lang.String = this.string(o, "Align")
+      val a: String = this.string(o, "Align")
       var var10000: ReticleTextAlign
       switch (a.hashCode()) {
          case 2364455:
@@ -139,7 +139,7 @@ public object VehicleReticleSpec {
 
    public fun parseAssignments(reader: Reader, families: Set<String>): List<VehicleReticleAssignment> {
       val root: JsonObject = this.rootObject(reader)
-      keys$default(this, root, "assignments", SetsKt.setOf(new java.lang.String[]{"Schema", "Vehicles"}), null, 8, null)
+      keys$default(this, root, "assignments", SetsKt.setOf(new String[]{"Schema", "Vehicles"}), null, 8, null)
       this.schema(root, 3)
       val var39: HashSet = HashSet()
       val `$this$mapIndexed$iv`: java.lang.Iterable = this.array(root, "Vehicles", "assignments") as java.lang.Iterable
@@ -153,14 +153,14 @@ public object VehicleReticleSpec {
          }
 
          val element: JsonElement = `item$iv$iv` as JsonElement
-         val where: java.lang.String = "Vehicles[$var13]"
+         val where: String = "Vehicles[$var13]"
          var var10000: JsonObject = element as? JsonObject
          if ((element as? JsonObject) == null) {
             throw VehicleReticleFormatException("$where is not an object")
          }
 
-         keys$default(INSTANCE, var10000, where, SetsKt.setOf(new java.lang.String[]{"ID", "Seats"}), null, 8, null)
-         val var40: java.lang.String = INSTANCE.string(var10000, "ID")
+         keys$default(INSTANCE, var10000, where, SetsKt.setOf(new String[]{"ID", "Seats"}), null, 8, null)
+         val var40: String = INSTANCE.string(var10000, "ID")
          if (!VEHICLE_ID.matches(var40)) {
             throw VehicleReticleFormatException("$where ID '$var40' is not a resource id")
          }
@@ -181,13 +181,13 @@ public object VehicleReticleSpec {
          while (var22.hasNext()) {
             val seatIndex: Int = var23++
             val seatElement: JsonElement = var22.next() as JsonElement
-            val at: java.lang.String = "$where $var40 Seats[$seatIndex]"
+            val at: String = "$where $var40 Seats[$seatIndex]"
             var10000 = seatElement as? JsonObject
             if ((seatElement as? JsonObject) == null) {
                throw VehicleReticleFormatException("$at is not an object")
             }
 
-            INSTANCE.keys(var10000, at, SetsKt.setOf(new java.lang.String[]{"Seat", "Family", "Sight"}), SetsKt.setOf("Weapons"))
+            INSTANCE.keys(var10000, at, SetsKt.setOf(new String[]{"Seat", "Family", "Sight"}), SetsKt.setOf("Weapons"))
             val var41: Int = INSTANCE.seatNumber(var10000, at)
             val weapons: LinkedHashMap = LinkedHashMap()
             if (var10000.has("Weapons")) {
@@ -202,14 +202,14 @@ public object VehicleReticleSpec {
                while (var31.hasNext()) {
                   val weaponIndex: Int = var32++
                   val weaponElement: JsonElement = var31.next() as JsonElement
-                  val wat: java.lang.String = "$at Weapons[$weaponIndex]"
+                  val wat: String = "$at Weapons[$weaponIndex]"
                   var10000 = weaponElement as? JsonObject
                   if ((weaponElement as? JsonObject) == null) {
                      throw VehicleReticleFormatException("$wat is not an object")
                   }
 
-                  keys$default(INSTANCE, var10000, wat, SetsKt.setOf(new java.lang.String[]{"Weapon", "Family", "Sight"}), null, 8, null)
-                  val var42: java.lang.String = INSTANCE.string(var10000, "Weapon")
+                  keys$default(INSTANCE, var10000, wat, SetsKt.setOf(new String[]{"Weapon", "Family", "Sight"}), null, 8, null)
+                  val var42: String = INSTANCE.string(var10000, "Weapon")
                   if (weapons.put(var42, INSTANCE.sight(var10000, wat, families)) != null) {
                      throw VehicleReticleFormatException("$wat: weapon '$var42' is listed twice")
                   }
@@ -228,7 +228,7 @@ public object VehicleReticleSpec {
    }
 
    private fun sight(o: JsonObject, where: String, families: Set<String>): ReticleSight {
-      val family: java.lang.String = this.string(o, "Family")
+      val family: String = this.string(o, "Family")
       if (!families.contains(family)) {
          throw VehicleReticleFormatException("$where names unknown family '$family'")
       } else {
@@ -262,7 +262,7 @@ public object VehicleReticleSpec {
       }
    }
 
-   private fun keys(o: JsonObject, where: String, required: Set<String>, optional: Set<String> = SetsKt.emptySet()) {
+   private fun keys(o: JsonObject, where: String, required: Set<String>, optional: Set<String> = emptySet()) {
       val var10000: java.util.Set = o.keySet()
       val unknown: java.util.Set = SetsKt.minus(SetsKt.minus(var10000, required), optional)
       if (!unknown.isEmpty()) {
@@ -293,8 +293,8 @@ public object VehicleReticleSpec {
       if (!p.isString()) {
          throw VehicleReticleFormatException("$key is not a string")
       } else {
-         val var4: java.lang.String = p.getAsString()
-         val var10000: java.lang.String = if (!StringsKt.isBlank(var4)) var4 else null
+         val var4: String = p.getAsString()
+         val var10000: String = if (!StringsKt.isBlank(var4)) var4 else null
          if (var10000 == null) {
             throw VehicleReticleFormatException("$key is blank")
          } else {
@@ -322,9 +322,9 @@ public object VehicleReticleSpec {
    }
 
    private fun finite(v: Double, what: String): Double {
-      val var4: java.lang.Double = v
+      val var4: Double = v
       val it: Double = var4.toDouble()
-      val var10000: java.lang.Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) var4 else null
+      val var10000: Double = if (!Double.isInfinite(it) && !Double.isNaN(it)) var4 else null
       if (var10000 != null) {
          return var10000
       } else {
@@ -374,22 +374,22 @@ public object VehicleReticleSpec {
    }
 
    private fun colors(o: JsonObject, where: String): ReticleColors {
-      keys$default(this, o, where, SetsKt.setOf(new java.lang.String[]{"Ink", "Halo"}), null, 8, null)
+      keys$default(this, o, where, SetsKt.setOf(new String[]{"Ink", "Halo"}), null, 8, null)
       return ReticleColors(this.color(o, "Ink", where), this.color(o, "Halo", where))
    }
 
    private fun color(o: JsonObject, key: String, where: String): Int {
-      val s: java.lang.String = this.string(o, key)
+      val s: String = this.string(o, key)
       if (!COLOR.matches(s)) {
          throw VehicleReticleFormatException("$where: $key '$s' is not #AARRGGBB")
       } else {
-         val var10000: java.lang.String = s.substring(1)
-         return java.lang.Long.parseLong.toInt()(var10000, CharsKt.checkRadix(16))
+         val var10000: String = s.substring(1)
+         return Long.parseLong.toInt()(var10000, CharsKt.checkRadix(16))
       }
    }
 
    private fun anchor(o: JsonObject, where: String, angular: Boolean): ReticleAnchor {
-      val a: java.lang.String = this.string(o, "Anchor")
+      val a: String = this.string(o, "Anchor")
       if (!(a == "Bore")) {
          throw VehicleReticleFormatException("$where: Anchor '$a' is not Bore (a mark fixed to the aim point has no Anchor key)")
       } else if (!angular) {
@@ -411,7 +411,7 @@ public object VehicleReticleSpec {
          }
 
          val element: JsonElement = `item$iv$iv` as JsonElement
-         val at: java.lang.String = "$where[$var12]"
+         val at: String = "$where[$var12]"
          val var10000: JsonObject = element as? JsonObject
          if ((element as? JsonObject) == null) {
             throw VehicleReticleFormatException("$at is not an object")
@@ -421,7 +421,7 @@ public object VehicleReticleSpec {
          val anchor: ReticleAnchor = if (var10000.has("Anchor")) INSTANCE.anchor(var10000, at, angular) else ReticleAnchor.AIM
          val var39: ReticleMark
          if (var10000.has("Line")) {
-            INSTANCE.keys(var10000, at, SetsKt.setOf("Line"), SetsKt.setOf(new java.lang.String[]{"Weight", "Ink", "Anchor"}))
+            INSTANCE.keys(var10000, at, SetsKt.setOf("Line"), SetsKt.setOf(new String[]{"Weight", "Ink", "Anchor"}))
             val var28: java.util.List = INSTANCE.numbers(var10000, "Line", at, 4)
             if ((var28.get(0) as java.lang.Number).toDouble() == (var28.get(2) as java.lang.Number).toDouble()
                && (var28.get(1) as java.lang.Number).toDouble() == (var28.get(3) as java.lang.Number).toDouble()) {
@@ -438,7 +438,7 @@ public object VehicleReticleSpec {
                anchor
             )
          } else if (var10000.has("Path")) {
-            INSTANCE.keys(var10000, at, SetsKt.setOf("Path"), SetsKt.setOf(new java.lang.String[]{"Weight", "Ink", "Anchor"}))
+            INSTANCE.keys(var10000, at, SetsKt.setOf("Path"), SetsKt.setOf(new String[]{"Weight", "Ink", "Anchor"}))
             val var30: java.util.List = numbers$default(INSTANCE, var10000, "Path", at, null, 8, null)
             if (var30.size() < 4 || var30.size() % 2 != 0) {
                throw VehicleReticleFormatException("$at: Path needs an even count of at least 4 numbers")
@@ -465,7 +465,7 @@ public object VehicleReticleSpec {
 
             var39 = ReticleMark.Path(var30, marks$lambda$9$weight(var10000, at), ink, anchor)
          } else if (var10000.has("Circle")) {
-            INSTANCE.keys(var10000, at, SetsKt.setOf("Circle"), SetsKt.setOf(new java.lang.String[]{"Weight", "Ink", "Anchor"}))
+            INSTANCE.keys(var10000, at, SetsKt.setOf("Circle"), SetsKt.setOf(new String[]{"Weight", "Ink", "Anchor"}))
             val vx: java.util.List = INSTANCE.numbers(var10000, "Circle", at, 3)
             if ((vx.get(2) as java.lang.Number).toDouble() <= 0.0) {
                throw VehicleReticleFormatException("$at: Circle radius must be > 0")
@@ -480,7 +480,7 @@ public object VehicleReticleSpec {
                anchor
             )
          } else if (var10000.has("Triangle")) {
-            INSTANCE.keys(var10000, at, SetsKt.setOf("Triangle"), SetsKt.setOf(new java.lang.String[]{"Ink", "Anchor"}))
+            INSTANCE.keys(var10000, at, SetsKt.setOf("Triangle"), SetsKt.setOf(new String[]{"Ink", "Anchor"}))
             val vx: java.util.List = INSTANCE.numbers(var10000, "Triangle", at, 6)
             if (((vx.get(2) as java.lang.Number).toDouble() - (vx.get(0) as java.lang.Number).toDouble())
                      * ((vx.get(5) as java.lang.Number).toDouble() - (vx.get(1) as java.lang.Number).toDouble())
@@ -497,7 +497,7 @@ public object VehicleReticleSpec {
             }
 
             INSTANCE.keys(
-               var10000, at, SetsKt.setOf(new java.lang.String[]{"Text", "At", "Size", "Align"}), SetsKt.setOf(new java.lang.String[]{"Ink", "Anchor"})
+               var10000, at, SetsKt.setOf(new String[]{"Text", "At", "Size", "Align"}), SetsKt.setOf(new String[]{"Ink", "Anchor"})
             )
             val var37: java.util.List = INSTANCE.numbers(var10000, "At", at, 2)
             var39 = ReticleMark.Text(
@@ -518,17 +518,17 @@ public object VehicleReticleSpec {
    }
 
    @JvmStatic
-   fun `parseFamily$lambda$2$lambda$0`(it: MatchResult): java.lang.String {
+   fun `parseFamily$lambda$2$lambda$0`(it: MatchResult): String {
       return it.getValue()
    }
 
    @JvmStatic
-   fun `parseFamily$lambda$2$lambda$1`(it: java.lang.String): Boolean {
+   fun `parseFamily$lambda$2$lambda$1`(it: String): Boolean {
       return !PLACEHOLDERS.contains(it)
    }
 
    @JvmStatic
-   fun `marks$lambda$9$weight`(m: JsonObject, at: java.lang.String): Double {
+   fun `marks$lambda$9$weight`(m: JsonObject, at: String): Double {
       return if (m.has("Weight")) INSTANCE.positive(m, "Weight", at) else 1.0
    }
 }

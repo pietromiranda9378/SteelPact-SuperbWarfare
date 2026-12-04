@@ -8,7 +8,7 @@ public object FixedWingPitchControl {
    @JvmStatic
    public fun isInverted(): Boolean {
       val var10000: Any = PlaneControlConfig.INVERT_POINTING_PITCH.get()
-      return var10000 as java.lang.Boolean
+      return var10000 as Boolean
    }
 
    @JvmStatic

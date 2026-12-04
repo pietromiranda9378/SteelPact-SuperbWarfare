@@ -43,14 +43,14 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
    public const val INFO_PANEL_LINE_SPACING: Float = 1.1F
    private final val layoutResource: ResourceLocation = ResourceLocation("superbwarfare", "hud/vehicle_ground_layout.json")
    private final val requiredZones: List<String> =
-      CollectionsKt.listOf(
-         new java.lang.String[]{
+      listOf(
+         new String[]{
             "upper_left", "upper_center", "upper_right", "middle_left", "middle_center", "middle_right", "lower_left", "lower_center", "lower_right"
          }
       )
       private final val requiredElements: List<String> =
-      CollectionsKt.listOf(
-         new java.lang.String[]{
+      listOf(
+         new String[]{
             "info1", "info2", "module_status", "orientation", "speed", "ammo", "reload", "selection", "zero", "selected_ammo", "zoom", "decoy"
          }
       )
@@ -210,37 +210,37 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
                                     if (var10000 != null) {
                                        var10000 = if (var10000.isJsonPrimitive() && var10000.getAsJsonPrimitive().isString()) var10000 else null
                                        if (var10000 != null) {
-                                          val var75: java.lang.String = var10000.getAsString()
+                                          val var75: String = var10000.getAsString()
                                           if (var75 != null) {
                                              if (!requiredZones.contains(var75) || zones.containsKey(var75)) {
                                                 return null
                                              }
 
-                                             val var76: java.lang.Double = this.number(var72, "x")
+                                             val var76: Double = this.number(var72, "x")
                                              if (var76 == null) {
                                                 return null
                                              }
 
                                              val `$i$f$map`: Float = var76.toDouble().toFloat()
-                                             val var77: java.lang.Double = this.number(var72, "y")
+                                             val var77: Double = this.number(var72, "y")
                                              if (var77 == null) {
                                                 return null
                                              }
 
                                              val `$this$mapTo$iv$iv`: Float = var77.toDouble().toFloat()
-                                             val var78: java.lang.Double = this.number(var72, "width")
+                                             val var78: Double = this.number(var72, "width")
                                              if (var78 == null) {
                                                 return null
                                              }
 
                                              val var54: Float = var78.toDouble().toFloat()
-                                             val var79: java.lang.Double = this.number(var72, "height")
+                                             val var79: Double = this.number(var72, "height")
                                              if (var79 == null) {
                                                 return null
                                              }
 
                                              val `$i$f$mapTo`: Float = var79.toDouble().toFloat()
-                                             val var80: java.lang.Double = this.number(var72, "safePadding")
+                                             val var80: Double = this.number(var72, "safePadding")
                                              if (var80 == null) {
                                                 return null
                                              }
@@ -248,7 +248,7 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
                                              val var60: Float = var80.toDouble().toFloat()
                                              val var82: Float
                                              if (var72.has("minTextScale")) {
-                                                val var81: java.lang.Double = this.number(var72, "minTextScale")
+                                                val var81: Double = this.number(var72, "minTextScale")
                                                 if (var81 == null) {
                                                    return null
                                                 }
@@ -388,12 +388,12 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
                                     val var30: JsonObject = var93
                                     val var35: LinkedHashMap = LinkedHashMap(requiredElements.size())
 
-                                    for (java.lang.String element : requiredElements) {
+                                    for (String element : requiredElements) {
                                        val var56: JsonElement = var30.get(var48)
                                        if (var56 != null) {
                                           val var58: JsonElement = if (var56.isJsonPrimitive() && var56.getAsJsonPrimitive().isString()) var56 else null
                                           if (var58 != null) {
-                                             val var61: java.lang.String = var58.getAsString()
+                                             val var61: String = var58.getAsString()
                                              if (var61 != null) {
                                                 if (!zones.containsKey(var61)) {
                                                    return null
@@ -413,7 +413,7 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
                                     val var57: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var94, 10))
 
                                     for (Object item$iv$iv : $this$map$iv) {
-                                       var57.add((var63 as Entry).getKey() as java.lang.String)
+                                       var57.add((var63 as Entry).getKey() as String)
                                     }
 
                                     if (!(CollectionsKt.toSet(var57 as java.util.List) == CollectionsKt.toSet(requiredElements))) {
@@ -446,9 +446,9 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
       if (var10000 == null) {
          return null
       } else if (var10000.isJsonPrimitive() && var10000.getAsJsonPrimitive().isNumber()) {
-         val var6: java.lang.Double = var10000.getAsDouble()
+         val var6: Double = var10000.getAsDouble()
          val it: Double = var6.toDouble()
-         return if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) var6 else null
+         return if (!Double.isInfinite(it) && !Double.isNaN(it)) var6 else null
       } else {
          return null
       }
@@ -466,16 +466,16 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
 
       for (int row = 0; row < 3; row++) {
          for (int column = 0; column < 3; column++) {
-            var var10000: java.lang.String
+            var var10000: String
             switch (row) {
                case 0:
-                  var10000 = CollectionsKt.listOf(new java.lang.String[]{"upper_left", "upper_center", "upper_right"}).get(column) as java.lang.String
+                  var10000 = listOf(new String[]{"upper_left", "upper_center", "upper_right"}).get(column) as String
                   break
                case 1:
-                  var10000 = CollectionsKt.listOf(new java.lang.String[]{"middle_left", "middle_center", "middle_right"}).get(column) as java.lang.String
+                  var10000 = listOf(new String[]{"middle_left", "middle_center", "middle_right"}).get(column) as String
                   break
                default:
-                  var10000 = CollectionsKt.listOf(new java.lang.String[]{"lower_left", "lower_center", "lower_right"}).get(column) as java.lang.String
+                  var10000 = listOf(new String[]{"lower_left", "lower_center", "lower_right"}).get(column) as String
             }
 
             zones.put(var10000, VehicleHudLayout.ZoneSpec(var10000, column.toFloat() / 3.0F, row.toFloat() / 3.0F, 0.33333334F, 0.33333334F, 0.025F, 0.72F))
@@ -544,7 +544,7 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
       }
 
       public fun element(element: String): com.atsuishio.superbwarfare.client.overlay.VehicleHudLayout.ScaledZone {
-         var var10001: java.lang.String = this.snapshot.getAssignments().get(element)
+         var var10001: String = this.snapshot.getAssignments().get(element)
          if (var10001 == null) {
             var10001 = "middle_center"
          }
@@ -621,7 +621,7 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
       }
 
       public fun elementZone(element: String): com.atsuishio.superbwarfare.client.overlay.VehicleHudLayout.ZoneSpec? {
-         val var10000: java.lang.String = this.assignments.get(element)
+         val var10000: String = this.assignments.get(element)
          return if (var10000 != null) this.zones.get(var10000) else null
       }
    }
@@ -659,18 +659,18 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
 
       public fun isValid(): Boolean {
          var var1: Float = this.x
-         if (!java.lang.Float.isInfinite(this.x) && !java.lang.Float.isNaN(var1)) {
+         if (!Float.isInfinite(this.x) && !Float.isNaN(var1)) {
             var1 = this.y
-            if (!java.lang.Float.isInfinite(this.y) && !java.lang.Float.isNaN(var1)) {
+            if (!Float.isInfinite(this.y) && !Float.isNaN(var1)) {
                var1 = this.width
-               if (!java.lang.Float.isInfinite(this.width) && !java.lang.Float.isNaN(var1)) {
+               if (!Float.isInfinite(this.width) && !Float.isNaN(var1)) {
                   var1 = this.height
-                  if (!java.lang.Float.isInfinite(this.height) && !java.lang.Float.isNaN(var1)) {
+                  if (!Float.isInfinite(this.height) && !Float.isNaN(var1)) {
                      var1 = this.safePadding
-                     if (!java.lang.Float.isInfinite(this.safePadding) && !java.lang.Float.isNaN(var1)) {
+                     if (!Float.isInfinite(this.safePadding) && !Float.isNaN(var1)) {
                         var1 = this.minTextScale
-                        if (!java.lang.Float.isInfinite(this.minTextScale)
-                           && !java.lang.Float.isNaN(var1)
+                        if (!Float.isInfinite(this.minTextScale)
+                           && !Float.isNaN(var1)
                            && this.width > 0.0F
                            && this.height > 0.0F
                            && this.safePadding >= 0.0F

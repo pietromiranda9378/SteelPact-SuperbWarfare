@@ -7,7 +7,7 @@ internal class LandingGearFireNotice {
    private final var lastTick: Long?
 
    public fun shouldNotify(player: UUID, tick: Long): Boolean {
-      val last: java.lang.Long = this.lastTick
+      val last: Long = this.lastTick
       if (this.controller == player && last != null && tick >= last && tick - last < 40L) {
          return false
       } else {

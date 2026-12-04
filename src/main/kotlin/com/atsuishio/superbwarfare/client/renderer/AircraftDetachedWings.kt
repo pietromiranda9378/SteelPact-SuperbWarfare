@@ -54,7 +54,7 @@ public object AircraftDetachedWings {
    private final val observed: LinkedHashMap<com.atsuishio.superbwarfare.client.renderer.AircraftDetachedWings.Key, Long> = LinkedHashMap()
    private final var world: Any?
    private final var clock: Long
-   private final var lastRenderDiagnostic: Long = java.lang.Long.MIN_VALUE
+   private final var lastRenderDiagnostic: Long = Long.MIN_VALUE
    private final val random: Random = Random()
    private const val SIBLING_OVERLAP: Double = 0.1
    private const val SAMPLE_PROBE: Double = 1.25
@@ -71,8 +71,8 @@ public object AircraftDetachedWings {
       observed.clear()
       world = Minecraft.getInstance().level
       clock = 0L
-      lastRenderDiagnostic = java.lang.Long.MIN_VALUE
-      ClientDebrisTerrain.INSTANCE.clear()
+      lastRenderDiagnostic = Long.MIN_VALUE
+      ClientDebrisTerrain.clear()
    }
 
    private fun syncWorld() {
@@ -235,11 +235,11 @@ public object AircraftDetachedWings {
          run label70@{
             spin = Vec3(vehicle.getAircraftWreckMotionX(), vehicle.getAircraftWreckMotionY(), vehicle.getAircraftWreckMotionZ())
             var groundLife: Double = spin.x
-            if (!java.lang.Double.isInfinite(spin.x) && !java.lang.Double.isNaN(groundLife)) {
+            if (!Double.isInfinite(spin.x) && !Double.isNaN(groundLife)) {
                groundLife = spin.y
-               if (!java.lang.Double.isInfinite(spin.y) && !java.lang.Double.isNaN(groundLife)) {
+               if (!Double.isInfinite(spin.y) && !Double.isNaN(groundLife)) {
                   groundLife = spin.z
-                  if (!java.lang.Double.isInfinite(spin.z) && !java.lang.Double.isNaN(groundLife) && spin.lengthSqr() < 10000.0) {
+                  if (!Double.isInfinite(spin.z) && !Double.isNaN(groundLife) && spin.lengthSqr() < 10000.0) {
                      var22 = true
                      return@label70
                   }
@@ -326,11 +326,11 @@ public object AircraftDetachedWings {
          run label117@{
             var10 = Vec3(vehicle.getAircraftWreckMotionX(), vehicle.getAircraftWreckMotionY(), vehicle.getAircraftWreckMotionZ())
             var elapsed: Double = var10.x
-            if (!java.lang.Double.isInfinite(var10.x) && !java.lang.Double.isNaN(elapsed)) {
+            if (!Double.isInfinite(var10.x) && !Double.isNaN(elapsed)) {
                elapsed = var10.y
-               if (!java.lang.Double.isInfinite(var10.y) && !java.lang.Double.isNaN(elapsed)) {
+               if (!Double.isInfinite(var10.y) && !Double.isNaN(elapsed)) {
                   elapsed = var10.z
-                  if (!java.lang.Double.isInfinite(var10.z) && !java.lang.Double.isNaN(elapsed) && var10.lengthSqr() < 10000.0) {
+                  if (!Double.isInfinite(var10.z) && !Double.isNaN(elapsed) && var10.lengthSqr() < 10000.0) {
                      var39 = true
                      return@label117
                   }
@@ -445,7 +445,7 @@ public object AircraftDetachedWings {
             if (!mc.isPaused()) {
                val terrain: Int = clock++
                val var28: ClientDebrisTerrain = ClientDebrisTerrain.INSTANCE
-               ClientDebrisTerrain.INSTANCE.tick()
+               ClientDebrisTerrain.tick()
                var emissions: Int = 0
                var scrapes: Int = 0
                val camera: Vec3 = mc.gameRenderer.getMainCamera().getPosition()
@@ -520,7 +520,7 @@ public object AircraftDetachedWings {
                         "pinned",
                         part.getPinnedTicks(),
                         "up_axis",
-                        WreckDebrisPhysics.INSTANCE.verticalAxis(part.getOrientation(), Vec3(0.0, 1.0, 0.0)),
+                        WreckDebrisPhysics.verticalAxis(part.getOrientation(), Vec3(0.0, 1.0, 0.0)),
                         "fuselage",
                         var12.getFuselage()
                      )
@@ -537,7 +537,7 @@ public object AircraftDetachedWings {
                   }
 
                   if (emissions < 62 && part.getPosition().distanceToSqr(camera) < 2.6843545E8F) {
-                     val var54: Float = WreckDebrisPhysics.INSTANCE.flameStrength(part.getGroundedTicks().toLong(), separated.getId().hashCode().toLong())
+                     val var54: Float = WreckDebrisPhysics.flameStrength(part.getGroundedTicks().toLong(), separated.getId().hashCode().toLong())
                      val i: Vector3f = part.getOrientation().conjugate(Quaternionf()).transform(Vector3f(0.0F, 1.0F, 0.0F))
                      val `$i$f$associateWithTo`: Vec3 = var12.getHalfExtents()
                      val a: Vec3 = Vec3(i.x, i.y, i.z)
@@ -546,10 +546,10 @@ public object AircraftDetachedWings {
                            0.0,
                            RangesKt.coerceAtLeast(
                                  Math.min(
-                                    if (Math.abs(a.x) > 1.0E-6) `$i$f$associateWithTo`.x / Math.abs(a.x) else java.lang.Double.POSITIVE_INFINITY,
+                                    if (Math.abs(a.x) > 1.0E-6) `$i$f$associateWithTo`.x / Math.abs(a.x) else Double.POSITIVE_INFINITY,
                                     Math.min(
-                                       if (Math.abs(a.y) > 1.0E-6) `$i$f$associateWithTo`.y / Math.abs(a.y) else java.lang.Double.POSITIVE_INFINITY,
-                                       if (Math.abs(a.z) > 1.0E-6) `$i$f$associateWithTo`.z / Math.abs(a.z) else java.lang.Double.POSITIVE_INFINITY
+                                       if (Math.abs(a.y) > 1.0E-6) `$i$f$associateWithTo`.y / Math.abs(a.y) else Double.POSITIVE_INFINITY,
+                                       if (Math.abs(a.z) > 1.0E-6) `$i$f$associateWithTo`.z / Math.abs(a.z) else Double.POSITIVE_INFINITY
                                     )
                                  ),
                                  0.0
@@ -586,7 +586,7 @@ public object AircraftDetachedWings {
                val var29: java.util.List = var39 as java.util.List
                val var105: java.util.Map
                if ((var39 as java.util.List).isEmpty()) {
-                  var105 = MapsKt.emptyMap()
+                  var105 = emptyMap()
                } else {
                   val var35: java.lang.Iterable = var29
                   val `destination$iv$ivx`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var29, 10))
@@ -631,7 +631,7 @@ public object AircraftDetachedWings {
                      val var88: UUID = `element$iv$ivxxx` as UUID
                      var var108: VehicleEntity = var36.get(`element$iv$ivxxx` as UUID) as VehicleEntity
                      if (var108 == null) {
-                        var108 = FarVehicleCopies.INSTANCE.find(var88)
+                        var108 = FarVehicleCopies.find(var88)
                      }
 
                      var107.put(`element$iv$ivxxx`, var108)
@@ -1051,7 +1051,7 @@ public object AircraftDetachedWings {
    }
 
    @JvmStatic
-   fun `surface$lambda$5`(from: Vec3, depth: Double): java.lang.Double {
+   fun `surface$lambda$5`(from: Vec3, depth: Double): Double {
       return AircraftDebrisContact.INSTANCE
          .surface(
             from,
@@ -1096,7 +1096,7 @@ public object AircraftDetachedWings {
 
    @JvmStatic
    fun `tick$lambda$10`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
@@ -1165,10 +1165,10 @@ public object AircraftDetachedWings {
 
    @JvmStatic
    fun `tick$lambda$20`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
-   private data class Key(id: UUID, side: Int, started: Long) {
+   private data class Key(val id: UUID, val side: Int, val started: Long) {
       public final val id: UUID
       public final val side: Int
       public final val started: Long
@@ -1200,7 +1200,7 @@ public object AircraftDetachedWings {
       }
 
       public override fun hashCode(): Int {
-         return (this.id.hashCode() * 31 + Integer.hashCode(this.side)) * 31 + java.lang.Long.hashCode(this.started)
+         return (this.id.hashCode() * 31 + Integer.hashCode(this.side)) * 31 + Long.hashCode(this.started)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -1288,12 +1288,12 @@ public object AircraftDetachedWings {
 
       public override fun hashCode(): Int {
          return (
-                  (((this.motion.hashCode() * 31 + this.visual.hashCode()) * 31 + java.lang.Double.hashCode(this.radius)) * 31 + this.halfExtents.hashCode())
+                  (((this.motion.hashCode() * 31 + this.visual.hashCode()) * 31 + Double.hashCode(this.radius)) * 31 + this.halfExtents.hashCode())
                         * 31
                      + this.owner.hashCode()
                )
                * 31
-            + java.lang.Boolean.hashCode(this.fuselage)
+            + Boolean.hashCode(this.fuselage)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -1307,7 +1307,7 @@ public object AircraftDetachedWings {
                return false
             } else if (!(this.visual == var2.visual)) {
                return false
-            } else if (java.lang.Double.compare(this.radius, var2.radius) != 0) {
+            } else if (Double.compare(this.radius, var2.radius) != 0) {
                return false
             } else if (!(this.halfExtents == var2.halfExtents)) {
                return false

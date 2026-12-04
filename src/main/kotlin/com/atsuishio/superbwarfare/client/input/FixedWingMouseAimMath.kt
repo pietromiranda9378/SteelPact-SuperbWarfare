@@ -42,7 +42,7 @@ public object FixedWingMouseAimMath {
    }
 
    public fun aircraftBasis(yaw: Float, pitch: Float, roll: Float): com.atsuishio.superbwarfare.client.input.FixedWingMouseAimMath.Basis {
-      val attitude: Quaterniond = VehicleFlightAttitude.INSTANCE.quaternion(yaw, pitch, roll)
+      val attitude: Quaterniond = VehicleFlightAttitude.quaternion(yaw, pitch, roll)
       val var10002: Vector3d = attitude.transform(Vector3d(-1.0, 0.0, 0.0))
       val var10003: Vector3d = attitude.transform(Vector3d(0.0, 1.0, 0.0))
       return FixedWingMouseAimMath.Basis(var10002, var10003)
@@ -65,12 +65,12 @@ public object FixedWingMouseAimMath {
       sensitivity: Double,
       inverted: Boolean
    ): FixedWingPilotIntent? {
-      if (java.lang.Double.isInfinite(dx)
-         || java.lang.Double.isNaN(dx)
-         || java.lang.Double.isInfinite(dy)
-         || java.lang.Double.isNaN(dy)
-         || java.lang.Double.isInfinite(sensitivity)
-         || java.lang.Double.isNaN(sensitivity)
+      if (Double.isInfinite(dx)
+         || Double.isNaN(dx)
+         || Double.isInfinite(dy)
+         || Double.isNaN(dy)
+         || Double.isInfinite(sensitivity)
+         || Double.isNaN(sensitivity)
          || sensitivity < 0.0
          || !this.validBasis(basis)) {
          return null
@@ -82,7 +82,7 @@ public object FixedWingMouseAimMath {
             .mul(Math.toRadians(-dx * scale * sensitivity * 0.15))
             .fma(Math.toRadians(-dy * scale * sensitivity * 0.15) * (if (inverted) -1.0 else 1.0), basis.getRight() as Vector3dc)
          val angle: Double = axis.length()
-         if (java.lang.Double.isInfinite(angle) || java.lang.Double.isNaN(angle)) {
+         if (Double.isInfinite(angle) || Double.isNaN(angle)) {
             return null
          } else if (angle == 0.0) {
             return intent
@@ -171,7 +171,7 @@ public object FixedWingMouseAimMath {
       seconds: Double,
       halfLifeSeconds: Double
    ): FixedWingPilotIntent {
-      if (!java.lang.Double.isInfinite(halfLifeSeconds) && !java.lang.Double.isNaN(halfLifeSeconds) && !(halfLifeSeconds <= 0.0)) {
+      if (!Double.isInfinite(halfLifeSeconds) && !Double.isNaN(halfLifeSeconds) && !(halfLifeSeconds <= 0.0)) {
          val nose: Vector3d = Vector3d(body.getRight() as Vector3dc).cross(body.getUp() as Vector3dc).negate()
          val ray: Vector3d = Vector3d(intent.getDirectionX(), intent.getDirectionY(), intent.getDirectionZ())
          val axis: Vector3d = Vector3d(ray as Vector3dc).cross(nose as Vector3dc)
@@ -239,7 +239,7 @@ public object FixedWingMouseAimMath {
       projection: Matrix4fc,
       vertical: Boolean
    ): Float? {
-      var var10000: java.lang.Double = screenAxisError$coordinate(
+      var var10000: Double = screenAxisError$coordinate(
          modelView, projection, vertical, target.getDirectionX(), target.getDirectionY(), target.getDirectionZ()
       )
       if (var10000 != null) {
@@ -248,9 +248,9 @@ public object FixedWingMouseAimMath {
          if (var10000 == null) {
             return null
          } else {
-            val var15: java.lang.Double = aim - var10000
+            val var15: Double = aim - var10000
             val it: Double = var15.toDouble()
-            var10000 = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) var15 else null
+            var10000 = if (!Double.isInfinite(it) && !Double.isNaN(it)) var15 else null
             return if (var10000 != null) RangesKt.coerceIn(var10000, -1.0, 1.0).toFloat() else null
          }
       } else {
@@ -259,12 +259,12 @@ public object FixedWingMouseAimMath {
    }
 
    private fun projectDirection(x: Double, y: Double, z: Double, modelView: Matrix4fc, projection: Matrix4fc): com.atsuishio.superbwarfare.client.input.FixedWingMouseAimMath.Projection? {
-      if (!java.lang.Double.isInfinite(x)
-         && !java.lang.Double.isNaN(x)
-         && !java.lang.Double.isInfinite(y)
-         && !java.lang.Double.isNaN(y)
-         && !java.lang.Double.isInfinite(z)
-         && !java.lang.Double.isNaN(z)) {
+      if (!Double.isInfinite(x)
+         && !Double.isNaN(x)
+         && !Double.isInfinite(y)
+         && !Double.isNaN(y)
+         && !Double.isInfinite(z)
+         && !Double.isNaN(z)) {
          val clip: Vector4d = Vector4d(x, y, z, 0.0).mul(modelView).mul(projection)
          if (clip.isFinite() && !(x * x + y * y + z * z < 1.0E-12)) {
             val inFront: Boolean = clip.w > 1.0E-8
@@ -292,19 +292,19 @@ public object FixedWingMouseAimMath {
    }
 
    @JvmStatic
-   fun `screenAxisError$coordinate`(`$modelView`: Matrix4fc, `$projection`: Matrix4fc, `$vertical`: Boolean, x: Double, y: Double, z: Double): java.lang.Double {
-      if (!java.lang.Double.isInfinite(x)
-         && !java.lang.Double.isNaN(x)
-         && !java.lang.Double.isInfinite(y)
-         && !java.lang.Double.isNaN(y)
-         && !java.lang.Double.isInfinite(z)
-         && !java.lang.Double.isNaN(z)
+   fun `screenAxisError$coordinate`(`$modelView`: Matrix4fc, `$projection`: Matrix4fc, `$vertical`: Boolean, x: Double, y: Double, z: Double): Double {
+      if (!Double.isInfinite(x)
+         && !Double.isNaN(x)
+         && !Double.isInfinite(y)
+         && !Double.isNaN(y)
+         && !Double.isInfinite(z)
+         && !Double.isNaN(z)
          && !(x * x + y * y + z * z < 1.0E-12)) {
          val clip: Vector4d = Vector4d(x, y, z, 0.0).mul(`$modelView`).mul(`$projection`)
          if (!clip.isFinite()) {
             return null
          } else {
-            val var10000: java.lang.Double
+            val var10000: Double
             if (clip.w > 1.0E-8) {
                var10000 = (if (`$vertical`) -clip.y else clip.x) / clip.w
             } else {
@@ -319,7 +319,7 @@ public object FixedWingMouseAimMath {
       }
    }
 
-   public data class Basis(right: Vector3d, up: Vector3d) {
+   public data class Basis(val right: Vector3d, val up: Vector3d) {
       public final val right: Vector3d
       public final val up: Vector3d
 
@@ -364,7 +364,7 @@ public object FixedWingMouseAimMath {
       }
    }
 
-   public data class Marker(x: Float, y: Float, onScreen: Boolean) {
+   public data class Marker(val x: Float, val y: Float, val onScreen: Boolean) {
       public final val x: Float
       public final val y: Float
       public final val onScreen: Boolean
@@ -396,7 +396,7 @@ public object FixedWingMouseAimMath {
       }
 
       public override fun hashCode(): Int {
-         return (java.lang.Float.hashCode(this.x) * 31 + java.lang.Float.hashCode(this.y)) * 31 + java.lang.Boolean.hashCode(this.onScreen)
+         return (Float.hashCode(this.x) * 31 + Float.hashCode(this.y)) * 31 + Boolean.hashCode(this.onScreen)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -406,9 +406,9 @@ public object FixedWingMouseAimMath {
             return false
          } else {
             val var2: FixedWingMouseAimMath.Marker = other as FixedWingMouseAimMath.Marker
-            if (java.lang.Float.compare(this.x, (other as FixedWingMouseAimMath.Marker).x) != 0) {
+            if (Float.compare(this.x, (other as FixedWingMouseAimMath.Marker).x) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.y, var2.y) != 0) {
+            } else if (Float.compare(this.y, var2.y) != 0) {
                return false
             } else {
                return this.onScreen == var2.onScreen
@@ -417,7 +417,7 @@ public object FixedWingMouseAimMath {
       }
    }
 
-   private data class Projection(horizontal: Double, vertical: Double, onScreen: Boolean) {
+   private data class Projection(val horizontal: Double, val vertical: Double, val onScreen: Boolean) {
       public final val horizontal: Double
       public final val vertical: Double
       public final val onScreen: Boolean
@@ -449,7 +449,7 @@ public object FixedWingMouseAimMath {
       }
 
       public override fun hashCode(): Int {
-         return (java.lang.Double.hashCode(this.horizontal) * 31 + java.lang.Double.hashCode(this.vertical)) * 31 + java.lang.Boolean.hashCode(this.onScreen)
+         return (Double.hashCode(this.horizontal) * 31 + Double.hashCode(this.vertical)) * 31 + Boolean.hashCode(this.onScreen)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -459,9 +459,9 @@ public object FixedWingMouseAimMath {
             return false
          } else {
             val var2: FixedWingMouseAimMath.Projection = other as FixedWingMouseAimMath.Projection
-            if (java.lang.Double.compare(this.horizontal, (other as FixedWingMouseAimMath.Projection).horizontal) != 0) {
+            if (Double.compare(this.horizontal, (other as FixedWingMouseAimMath.Projection).horizontal) != 0) {
                return false
-            } else if (java.lang.Double.compare(this.vertical, var2.vertical) != 0) {
+            } else if (Double.compare(this.vertical, var2.vertical) != 0) {
                return false
             } else {
                return this.onScreen == var2.onScreen

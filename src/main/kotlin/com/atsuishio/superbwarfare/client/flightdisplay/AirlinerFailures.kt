@@ -53,7 +53,7 @@ internal object AirlinerFailures {
                      anyBroken = true
                   }
 
-                  val key: java.lang.String = "${m.getId()}:$index"
+                  val key: String = "${m.getId()}:$index"
                   if ((gone || fraction < 0.5) && state.getSeen().add(key)) {
                      this.start(side, index, gone, now, vehicle.getId())
                   } else if (gone && state.getSeen().add("$key:gone")) {
@@ -149,12 +149,12 @@ internal object AirlinerFailures {
 
    private fun controls(side: Int, now: Long, rnd: Random) {
       this.post("AUTOPILOT DISC", AirlinerFailures.Level.WARNING, now)
-      val surfaces: java.util.List = CollectionsKt.mutableListOf(new java.lang.String[]{"TRAILING EDGE FLAPS", "LEADING EDGE SLATS", "SPOILERS"})
+      val surfaces: java.util.List = mutableListOf(new String[]{"TRAILING EDGE FLAPS", "LEADING EDGE SLATS", "SPOILERS"})
       Collections.shuffle(surfaces, rnd)
       var var8: Int = 0
 
       for (int var7 = 1 + rnd.nextInt(2); k < var7; k++) {
-         this.post(surfaces.get(var8) as java.lang.String, AirlinerFailures.Level.CAUTION, now + (1 + var8).toLong() * 1000000000L)
+         this.post(surfaces.get(var8) as String, AirlinerFailures.Level.CAUTION, now + (1 + var8).toLong() * 1000000000L)
       }
    }
 

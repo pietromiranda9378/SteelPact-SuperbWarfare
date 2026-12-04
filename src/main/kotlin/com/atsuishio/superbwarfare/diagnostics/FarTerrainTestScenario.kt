@@ -167,9 +167,9 @@ object FarTerrainTestScenario {
         val near = state.near?.let { level.getEntity(it) as? VehicleEntity }
         val outside = state.outside?.let { level.getEntity(it) as? VehicleEntity }
         val status = "FAR_FIXTURE operation=$operation near=${state.near} near_loaded=${near != null} " +
-            "near_ready=${near?.let { FarTerrainServer.INSTANCE.ready(player, it) }} " +
+            "near_ready=${near?.let { FarTerrainServer.ready(player, it) }} " +
             "outside=${state.outside} outside_loaded=${outside != null} " +
-            "radius=${FarTerrainServer.INSTANCE.radius(player)} revision=${FarTerrainServer.INSTANCE.revision(player)}"
+            "radius=${FarTerrainServer.radius(player)} revision=${FarTerrainServer.revision(player)}"
         player.sendSystemMessage(Component.literal(status))
         EliteDiagnostics.record(player, "far_terrain_test", "STATUS", "status", status)
 
@@ -178,7 +178,7 @@ object FarTerrainTestScenario {
             val chunkZ = (Z + distance) shr 4
             val key = ChunkPos.asLong(chunkX, chunkZ)
             val chunk = level.chunkSource.getChunkNow(chunkX, chunkZ)
-            val owned = FarTerrainServer.INSTANCE.ownsTerrainTicket(level, key)
+            val owned = FarTerrainServer.ownsTerrainTicket(level, key)
             val entitiesLoaded = level.areEntitiesLoaded(key)
             player.sendSystemMessage(
                 Component.literal(

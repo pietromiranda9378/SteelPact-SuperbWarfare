@@ -34,7 +34,7 @@ public object VehicleReticles {
    public const val ROOT: String = "vehicle_reticles"
    public const val FAMILY_DIR: String = "vehicle_reticles/families"
    public const val ASSIGNMENTS: String = "vehicle_reticles/assignments.json"
-   public final val MANAGED_NAMESPACES: Set<String> = SetsKt.setOf(new java.lang.String[]{"superbwarfare", "berts_vehicle_pack"})
+   public final val MANAGED_NAMESPACES: Set<String> = SetsKt.setOf(new String[]{"superbwarfare", "berts_vehicle_pack"})
    public final val FLIGHT_HUD_TYPES: Set<VehicleType> = SetsKt.setOf(new VehicleType[]{VehicleType.AIRPLANE, VehicleType.HELICOPTER})
    private final var loaded: com.atsuishio.superbwarfare.client.overlay.reticle.VehicleReticles.Loaded?
    private final val logger: ResourceOnceLogger = ResourceOnceLogger()
@@ -65,15 +65,15 @@ public object VehicleReticles {
                }
             }
          ) as () -> VehicleReticles.Loaded,
-         (Function1<java.lang.String, java.lang.Boolean>(this) {
+         (Function1<String, Boolean>(this) {
             {
                super(1, receiver, VehicleReticles::class.java, "isRegisteredEntity", "isRegisteredEntity(Ljava/lang/String;)Z", 0)
             }
 
-            public final java.lang.Boolean invoke(java.lang.String p0) {
+            public final Boolean invoke(String p0) {
                return VehicleReticles.access$isRegisteredEntity(this.receiver as VehicleReticles, p0)
             }
-         }) as (java.lang.String?) -> java.lang.Boolean
+         }) as (String?) -> Boolean
       )
    }
 
@@ -90,7 +90,7 @@ public object VehicleReticles {
       val all: SortedMap = MapsKt.toSortedMap(var10000)
 
       for (ResourceLocation location : all.keySet()) {
-         val var22: java.lang.String = assignments.getPath()
+         val var22: String = assignments.getPath()
          if (!StringsKt.startsWith$default(var22, "vehicle_reticles/families/", false, 2, null)
             && !(assignments.getPath() == "vehicle_reticles/assignments.json")) {
             throw IllegalStateException(
@@ -104,10 +104,10 @@ public object VehicleReticles {
       for (Entry var6 : all.entrySet()) {
          val locationx: ResourceLocation = var6.getKey() as ResourceLocation
          val locationxx: Resource = var6.getValue() as Resource
-         val var23: java.lang.String = locationx.getPath()
+         val var23: String = locationx.getPath()
          if (StringsKt.startsWith$default(var23, "vehicle_reticles/families/", false, 2, null)) {
             val resource: VehicleReticleFamily = this.parse(locationx, VehicleReticles::load$lambda$4)
-            val var24: java.lang.String = locationx.getPath()
+            val var24: String = locationx.getPath()
             if (!(resource.getId() == StringsKt.removeSuffix(StringsKt.substringAfterLast$default(var24, '/', null, 2, null), ".json"))) {
                throw IllegalStateException("Vehicle reticle family $locationx declares '${resource.getId()}'")
             }
@@ -132,7 +132,7 @@ public object VehicleReticles {
                      throw IllegalStateException("$locationx assigns ${entry.getVehicleId()}: each mod lists only its own vehicles")
                   }
 
-                  if (!registered.invoke(entry.getVehicleId()) as java.lang.Boolean) {
+                  if (!registered.invoke(entry.getVehicleId()) as Boolean) {
                      throw IllegalStateException("$locationx assigns ${entry.getVehicleId()}, which is not a registered entity type")
                   }
 
@@ -165,17 +165,17 @@ public object VehicleReticles {
       if (!MANAGED_NAMESPACES.contains(vehicleId.getNamespace())) {
          return VehicleReticles.Choice.Authored.INSTANCE
       } else {
-         var var10002: java.lang.String = weapon
+         var var10002: String = weapon
          if (weapon == null) {
             var10002 = "<none named>"
          }
 
-         val station: java.lang.String = "$vehicleId seat $seat weapon $var10002"
+         val station: String = "$vehicleId seat $seat weapon $var10002"
          label15@
          if (weapon == null) {
             return VehicleReticles.Choice.Unassigned(station)
          } else {
-            val var10001: java.lang.String = vehicleId.toString()
+            val var10001: String = vehicleId.toString()
             val var10000: ReticleSight = state.resolve(var10001, seat, weapon)
             return if (var10000 == null)
                VehicleReticles.Choice.Unassigned(station)
@@ -200,7 +200,7 @@ public object VehicleReticles {
 
       for (Object element$iv$iv : $this$filter$iv) {
          if (MANAGED_NAMESPACES.contains(StringsKt.substringBefore$default((`element$iv$iv` as VehicleReticles.ArmedVehicle).getId(), ':', null, 2, null))
-            && registered.invoke((`element$iv$iv` as VehicleReticles.ArmedVehicle).getId()) as java.lang.Boolean
+            && registered.invoke((`element$iv$iv` as VehicleReticles.ArmedVehicle).getId()) as Boolean
             && !FLIGHT_HUD_TYPES.contains((`element$iv$iv` as VehicleReticles.ArmedVehicle).getType())) {
             `$this$associateByTo$iv$iv`.add(`element$iv$iv`)
          }
@@ -227,7 +227,7 @@ public object VehicleReticles {
             val var32: Int = var29++
 
             val var35: java.util.List
-            for (java.lang.String weapon : var35) {
+            for (String weapon : var35) {
                if (state.resolve(var22.getId(), var32, var42) == null) {
                   problems.add("${var22.getId()} (${var22.getType()}) seat $var32 weapon '$var42' has no reticle family")
                }
@@ -247,7 +247,7 @@ public object VehicleReticles {
                if (var36 == null || var36.isEmpty()) {
                   problems.add("${var24.getVehicleId()} assigns seat ${var33.getSeat()}, which has no weapon")
                } else {
-                  for (java.lang.String name : SetsKt.minus(seat.getWeapons().keySet(), CollectionsKt.toSet(weapons))) {
+                  for (String name : SetsKt.minus(seat.getWeapons().keySet(), CollectionsKt.toSet(weapons))) {
                      problems.add("${var24.getVehicleId()} seat ${var33.getSeat()} assigns weapon '$var43', which that seat does not have")
                   }
                }
@@ -277,11 +277,11 @@ public object VehicleReticles {
       val `destination$iv$iv`: java.util.Collection = ArrayList(map.size())
 
       for (Entry item$iv$iv : map.entrySet()) {
-         val id: java.lang.String = `item$iv$iv`.getKey() as java.lang.String
+         val id: String = `item$iv$iv`.getKey() as String
          val data: Any = `item$iv$iv`.getValue()
          val var10000: DefaultVehicleData = data as? DefaultVehicleData
          if ((data as? DefaultVehicleData) == null) {
-            var var31: java.lang.String
+            var var31: String
             run label26@{
                var30 = new IllegalStateException
                if (data != null) {
@@ -307,14 +307,14 @@ public object VehicleReticles {
             `destination$iv$ivx`.add(CollectionsKt.toList((`item$iv$ivx` as SeatInfo).weapons()))
          }
 
-         `destination$iv$iv`.add(VehicleReticles.ArmedVehicle(id, var15, `destination$iv$ivx` as MutableList<MutableList<java.lang.String>>))
+         `destination$iv$iv`.add(VehicleReticles.ArmedVehicle(id, var15, `destination$iv$ivx` as MutableList<MutableList<String>>))
       }
 
       return `destination$iv$iv` as MutableList<VehicleReticles.ArmedVehicle>
    }
 
    private fun loadedVehicleData(): List<com.atsuishio.superbwarfare.client.overlay.reticle.VehicleReticles.ArmedVehicle>? {
-      val var10000: DataLoader.GeneralData = DataLoader.INSTANCE.getLOADED_DATA().get("sbw/vehicles")
+      val var10000: DataLoader.GeneralData = DataLoader.getLOADED_DATA().get("sbw/vehicles")
       if (var10000 == null) {
          throw IllegalStateException("The vehicle data loader sbw/vehicles is not registered")
       } else {
@@ -334,27 +334,27 @@ public object VehicleReticles {
    @JvmStatic
    fun `register$lambda$1`(manager: ResourceManager) {
       val var10000: VehicleReticles = INSTANCE
-      val state: VehicleReticles.Loaded = var10000.load(manager, (Function1<java.lang.String, java.lang.Boolean>(INSTANCE) {
+      val state: VehicleReticles.Loaded = var10000.load(manager, (Function1<String, Boolean>(INSTANCE) {
          {
             super(1, receiver, VehicleReticles::class.java, "isRegisteredEntity", "isRegisteredEntity(Ljava/lang/String;)Z", 0)
          }
 
-         public final java.lang.Boolean invoke(java.lang.String p0) {
+         public final Boolean invoke(String p0) {
             return VehicleReticles.access$isRegisteredEntity(this.receiver as VehicleReticles, p0)
          }
-      }) as (java.lang.String?) -> java.lang.Boolean)
+      }) as (String?) -> Boolean)
       loaded = state
       val var4: java.util.List = INSTANCE.loadedVehicleData()
       if (var4 != null) {
-         INSTANCE.checkCoverage(state, var4, (Function1<java.lang.String, java.lang.Boolean>(INSTANCE) {
+         INSTANCE.checkCoverage(state, var4, (Function1<String, Boolean>(INSTANCE) {
             {
                super(1, receiver, VehicleReticles::class.java, "isRegisteredEntity", "isRegisteredEntity(Ljava/lang/String;)Z", 0)
             }
 
-            public final java.lang.Boolean invoke(java.lang.String p0) {
+            public final Boolean invoke(String p0) {
                return VehicleReticles.access$isRegisteredEntity(this.receiver as VehicleReticles, p0)
             }
-         }) as (java.lang.String?) -> java.lang.Boolean)
+         }) as (String?) -> Boolean)
       }
    }
 
@@ -365,7 +365,7 @@ public object VehicleReticles {
 
    @JvmStatic
    fun `load$lambda$3`(it: ResourceLocation): Boolean {
-      val var10000: java.lang.String = it.getPath()
+      val var10000: String = it.getPath()
       return StringsKt.endsWith$default(var10000, ".json", false, 2, null)
    }
 
@@ -417,16 +417,16 @@ public object VehicleReticles {
    }
 
    @JvmStatic
-   fun `reportUnassigned$lambda$13`(`$station`: java.lang.String, it: Logger) {
+   fun `reportUnassigned$lambda$13`(`$station`: String, it: Logger) {
       it.error("[SBW] {} has no reticle family in {}; its sight shows the NO RETICLE marker", `$station`, "vehicle_reticles/assignments.json")
    }
 
    @JvmStatic
-   fun `reportMissingRange$lambda$14`(`$detail`: java.lang.String, it: Logger) {
+   fun `reportMissingRange$lambda$14`(`$detail`: String, it: Logger) {
       it.error("[SBW] Laser rangefinder SOLUTION without a usable range ({}); the sight shows ????", `$detail`)
    }
 
-   public data class ArmedVehicle(id: String, type: VehicleType, seats: List<List<String>>) {
+   public data class ArmedVehicle(val id: String, val type: VehicleType, val seats: List<List<String>>) {
       public final val id: String
       public final val type: VehicleType
       public final val seats: List<List<String>>
@@ -482,7 +482,7 @@ public object VehicleReticles {
    public sealed interface Choice {
       public object Authored : VehicleReticles.Choice
 
-      public data class Family(family: VehicleReticleFamily, sight: ReticleSight) : VehicleReticles.Choice {
+      public data class Family(val family: VehicleReticleFamily, val sight: ReticleSight) : VehicleReticles.Choice {
          public final val family: VehicleReticleFamily
          public final val sight: ReticleSight
 
@@ -527,7 +527,7 @@ public object VehicleReticles {
          }
       }
 
-      public data class Unassigned(station: String) : VehicleReticles.Choice {
+      public data class Unassigned(val station: String) : VehicleReticles.Choice {
          public final val station: String
 
          init {
@@ -562,7 +562,7 @@ public object VehicleReticles {
       }
    }
 
-   public data class Loaded(families: Map<String, VehicleReticleFamily>, assignments: Map<String, VehicleReticleAssignment>) {
+   public data class Loaded(val families: Map<String, VehicleReticleFamily>, val assignments: Map<String, VehicleReticleAssignment>) {
       public final val families: Map<String, VehicleReticleFamily>
       public final val assignments: Map<String, VehicleReticleAssignment>
 

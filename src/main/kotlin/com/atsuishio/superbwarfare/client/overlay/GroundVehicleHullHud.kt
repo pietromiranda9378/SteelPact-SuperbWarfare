@@ -359,7 +359,7 @@ public object GroundVehicleHullHud {
                   }
 
                   val var10000: VehicleHullRaster = VehicleHullRaster.INSTANCE
-                  val var10001: JsonObject = JsonParser.parseString(new java.lang.String(bytes, Charsets.UTF_8)).getAsJsonObject()
+                  val var10001: JsonObject = JsonParser.parseString(new String(bytes, Charsets.UTF_8)).getAsJsonObject()
                   val var14: VehicleHullRaster.Image = VehicleHullRaster.create$default(var10000, var10001, 0, 2, null)
                } catch (var8: java.lang.Throwable) {
                   failure = var8
@@ -379,7 +379,7 @@ public object GroundVehicleHullHud {
       }
    }
 
-   private data class Entry(future: CompletableFuture<Image?>, texture: ResourceLocation? = null) {
+   private data class Entry(val future: CompletableFuture<Image?>, val texture: ResourceLocation? = null) {
       public final val future: CompletableFuture<Image?>
 
       public final var texture: ResourceLocation?

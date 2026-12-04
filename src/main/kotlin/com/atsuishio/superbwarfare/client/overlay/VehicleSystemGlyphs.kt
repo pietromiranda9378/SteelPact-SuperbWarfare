@@ -127,7 +127,7 @@ internal object VehicleSystemGlyphs {
    }
 
    public fun drawModule(g: GuiGraphics, rows: List<String>, x: Int, y: Int, fill: Int, outline: Int) {
-      g.fill(x, y, x + (rows.get(0) as java.lang.String).length(), y + rows.size(), fill)
+      g.fill(x, y, x + (rows.get(0) as String).length(), y + rows.size(), fill)
    }
 
    public fun drawTrack(g: GuiGraphics, x: Int, top: Int, bottom: Int, fill: Int, outline: Int) {
@@ -174,7 +174,7 @@ internal object VehicleSystemGlyphs {
 
          while (var8.hasNext()) {
             val r: Int = var9++
-            val row: java.lang.String = var8.next() as java.lang.String
+            val row: String = var8.next() as String
             var var12: Int = 0
 
             for (int var13 = row.length(); var12 < var13; var12++) {
@@ -190,7 +190,7 @@ internal object VehicleSystemGlyphs {
 
       while (var16.hasNext()) {
          val var18: Int = var17++
-         val var19: java.lang.String = var16.next() as java.lang.String
+         val var19: String = var16.next() as String
          var var20: Int = 0
 
          for (int var21 = row.length(); var20 < var21; var20++) {

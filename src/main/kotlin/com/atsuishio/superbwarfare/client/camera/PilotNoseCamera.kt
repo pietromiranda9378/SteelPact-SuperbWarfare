@@ -32,7 +32,7 @@ public object PilotNoseCamera {
       val bodyYaw: Float = vehicle.getResolvedChassisYaw(partialTicks)
       val bodyPitch: Float = vehicle.getPitch(partialTicks)
       val bodyRoll: Float = vehicle.getRoll(partialTicks)
-      val var10000: java.lang.String = HelicopterWtGunnerLimits.invalid(yaw, pitch, bodyYaw, bodyPitch, bodyRoll)
+      val var10000: String = HelicopterWtGunnerLimits.invalid(yaw, pitch, bodyYaw, bodyPitch, bodyRoll)
       if (var10000 != null) {
          report(
             vehicle,
@@ -42,7 +42,7 @@ public object PilotNoseCamera {
          )
          return Vec2(yaw, pitch)
       } else {
-         val look: HelicopterWtGunnerLimits.Look = PilotNoseView.INSTANCE.clampLook(yaw, pitch, bodyYaw, bodyPitch, bodyRoll)
+         val look: HelicopterWtGunnerLimits.Look = PilotNoseView.clampLook(yaw, pitch, bodyYaw, bodyPitch, bodyRoll)
          return Vec2(look.getYaw(), look.getPitch())
       }
    }
@@ -55,7 +55,7 @@ public object PilotNoseCamera {
          val bodyYaw: Float = vehicle.getResolvedChassisYaw(partialTicks)
          val bodyPitch: Float = vehicle.getPitch(partialTicks)
          val bodyRoll: Float = vehicle.getRoll(partialTicks)
-         val held: java.lang.String = HelicopterWtFaultLog.notNumber(
+         val held: String = HelicopterWtFaultLog.notNumber(
             TuplesKt.to("bodyYaw", bodyYaw.toDouble()), TuplesKt.to("bodyPitch", bodyPitch.toDouble()), TuplesKt.to("bodyRoll", bodyRoll.toDouble())
          )
          if (held != null) {
@@ -84,9 +84,9 @@ public object PilotNoseCamera {
 
    @JvmStatic
    public fun report(vehicle: Entity, key: String, what: String, consequence: String) {
-      val id: java.lang.String = vehicle.getType().getDescriptionId()
+      val id: String = vehicle.getType().getDescriptionId()
       if (HelicopterWtFaultLog.first(id, key)) {
-         val text: java.lang.String = "Nose camera fault on $id: $what. $consequence."
+         val text: String = "Nose camera fault on $id: $what. $consequence."
          Mod.LOGGER.error(text)
          val line: MutableComponent = Component.literal("[BVP] $text").withStyle(ChatFormatting.RED)
          val var10000: UnmodifiableIterator = vehicle.passengers.iterator()

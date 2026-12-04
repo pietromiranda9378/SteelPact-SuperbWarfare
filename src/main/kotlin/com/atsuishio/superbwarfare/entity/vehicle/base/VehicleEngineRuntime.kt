@@ -64,7 +64,7 @@ internal class VehicleEngineRuntime(onFailure: (Exception) -> Unit) {
                }
 
                if (var10001 != null) {
-                  var15 = DataLoader.INSTANCE.getJSON().decodeFromJsonElement(var10001 as DeserializationStrategy, JsonUtil.toKxJson(source as JsonElement)) as EngineInfo
+                  var15 = DataLoader.getJSON().decodeFromJsonElement(var10001 as DeserializationStrategy, JsonUtil.toKxJson(source as JsonElement)) as EngineInfo
                   var10000 = var10
                } else {
                   var15 = null

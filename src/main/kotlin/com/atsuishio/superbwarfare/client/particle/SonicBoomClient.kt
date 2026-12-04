@@ -11,7 +11,7 @@ import net.minecraftforge.registries.ForgeRegistries
 
 public object SonicBoomClient {
    private final var lastLevel: Any?
-   private final var lastTick: Long = java.lang.Long.MIN_VALUE
+   private final var lastTick: Long = Long.MIN_VALUE
    private final var cones: Int
 
    public fun emitNative(bursts: List<SonicParticleBurst>) {

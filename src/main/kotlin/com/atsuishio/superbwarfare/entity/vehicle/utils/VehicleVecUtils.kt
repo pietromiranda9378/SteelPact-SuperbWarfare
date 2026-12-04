@@ -130,7 +130,7 @@ public object VehicleVecUtils {
                   )
                return var20
             } else {
-               val var10001: java.lang.String = stringOrVec3.getString()
+               val var10001: String = stringOrVec3.getString()
                return vehicle.getVectorFromString(var10001, partialTicks, vehicle.getSeatIndex(entity))
             }
          } else {
@@ -182,7 +182,7 @@ public object VehicleVecUtils {
          if (stringOrVec3 == null) {
             return vehicle.getShootVec(entity, partialTicks)
          } else if (stringOrVec3.isString()) {
-            val var10001: java.lang.String = stringOrVec3.getString()
+            val var10001: String = stringOrVec3.getString()
             return vehicle.getVectorFromString(var10001, partialTicks, vehicle.getSeatIndex(entity))
          } else {
             val var12: Vec3 = stringOrVec3.getVec3()
@@ -210,7 +210,7 @@ public object VehicleVecUtils {
       } else {
          val stringOrVec3: StringOrVec3 = var10000.fireDirection()
          if (stringOrVec3.isString()) {
-            val var14: java.lang.String = stringOrVec3.getString()
+            val var14: String = stringOrVec3.getString()
             return vehicle.getVectorFromString(var14, partialTicks, vehicle.getSeatIndex(entity))
          } else {
             val vec3: Vec3 = var10000.firePosition()
@@ -301,7 +301,7 @@ public object VehicleVecUtils {
                      var16 = var12
                   }
                } else {
-                  val var20: java.lang.String = stringOrVec3.getString()
+                  val var20: String = stringOrVec3.getString()
                   var16 = vehicle.getVectorFromString(var20, partialTicks, vehicle.getSeatIndex(entity))
                }
 
@@ -361,7 +361,7 @@ public object VehicleVecUtils {
             if (stringOrVec3 != null) {
                val var15: Vec3
                if (stringOrVec3.isString()) {
-                  val var10001: java.lang.String = stringOrVec3.getString()
+                  val var10001: String = stringOrVec3.getString()
                   var15 = vehicle.getVectorFromString(var10001, partialTicks, vehicle.getSeatIndex(entity))
                } else {
                   var var16: Vec3 = var13.getZoomPosition()

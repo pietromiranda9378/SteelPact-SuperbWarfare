@@ -60,7 +60,7 @@ public object AircraftStoreItemRenderer {
       }
    }
 
-   private data class Asset(stack: ItemStack, model: BakedModel) {
+   private data class Asset(val stack: ItemStack, val model: BakedModel) {
       public final val stack: ItemStack
       public final val model: BakedModel
 

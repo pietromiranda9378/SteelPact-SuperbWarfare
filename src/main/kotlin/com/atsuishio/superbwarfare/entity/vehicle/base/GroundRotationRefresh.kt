@@ -7,10 +7,10 @@ internal object GroundRotationRefresh {
 
    public fun angle(wireDegrees: Float, preciseDegrees: Float, stationaryRefresh: Boolean): Float {
       if (stationaryRefresh
-         && !java.lang.Float.isInfinite(wireDegrees)
-         && !java.lang.Float.isNaN(wireDegrees)
-         && !java.lang.Float.isInfinite(preciseDegrees)
-         && !java.lang.Float.isNaN(preciseDegrees)) {
+         && !Float.isInfinite(wireDegrees)
+         && !Float.isNaN(wireDegrees)
+         && !Float.isInfinite(preciseDegrees)
+         && !Float.isNaN(preciseDegrees)) {
          return if (Mth.wrapDegrees((float)((byte)((preciseDegrees * 256.0F / 360.0F).toInt())) * 360.0F / 256.0F - wireDegrees) == 0.0F)
             preciseDegrees
             else
@@ -21,9 +21,9 @@ internal object GroundRotationRefresh {
    }
 
    public fun refreshAngle(currentDegrees: Float, wireDegrees: Float, preciseDegrees: Float): Float? {
-      if (java.lang.Float.isInfinite(wireDegrees) || java.lang.Float.isNaN(wireDegrees)) {
+      if (Float.isInfinite(wireDegrees) || Float.isNaN(wireDegrees)) {
          return null
-      } else if (java.lang.Float.isInfinite(currentDegrees) || java.lang.Float.isNaN(currentDegrees)) {
+      } else if (Float.isInfinite(currentDegrees) || Float.isNaN(currentDegrees)) {
          return this.angle(wireDegrees, preciseDegrees, true)
       } else {
          return if (Math.abs(Mth.wrapDegrees(wireDegrees - currentDegrees)) >= 10.0F) this.angle(wireDegrees, preciseDegrees, true) else null

@@ -74,7 +74,7 @@ public object FixedWingSpeedBuffet {
                if ((snapshot as? FixedWingFlightStrategy) != null) {
                   val var15: VehicleFlightInstrumentSnapshot = var10000.getVehicleFlightPresentationSnapshot(event.getPartialTick().toFloat())
                   if (var15 != null) {
-                     val amplitude: Double = FixedWingSpeedEffects.INSTANCE.buffetDegrees(var15.getMotion().length() * 20.0, var14.getHandling())
+                     val amplitude: Double = FixedWingSpeedEffects.buffetDegrees(var15.getMotion().length() * 20.0, var14.getHandling())
                      val time: Double = (var10000.level().getGameTime() + event.getPartialTick()) / 20.0
                      event.setPitch(event.getPitch() + (float)(amplitude * (0.65 * Math.sin(time * 43.0) + 0.35 * Math.sin(time * 71.0))))
                      event.setYaw(event.getYaw() + (float)(amplitude * 0.45 * Math.sin(time * 53.0)))

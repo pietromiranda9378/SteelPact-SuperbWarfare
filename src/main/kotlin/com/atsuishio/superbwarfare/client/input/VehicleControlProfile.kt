@@ -62,7 +62,7 @@ public enum class VehicleControlProfile {
                return false
             } else if (var10000.getBoolean("Using") && var10000.getBoolean("Linked")) {
                val var5: Level = player.level()
-               val var10001: java.lang.String = var10000.getString("LinkedDrone")
+               val var10001: String = var10000.getString("LinkedDrone")
                val var6: DroneEntity = EntityFindUtil.findDrone(var5, var10001)
                if (var6 == null) {
                   return false

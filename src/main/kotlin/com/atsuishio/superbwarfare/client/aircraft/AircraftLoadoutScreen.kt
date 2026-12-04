@@ -132,22 +132,22 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       val var10001: LocalPlayer = Minecraft.getInstance().player
       val var2: Entity = if (var10001 != null) var10001.getVehicle() else null
       this.heading = if ((var2 as? VehicleEntity) != null) (var2 as? VehicleEntity).getYaw(1.0F) else 0.0F
-      this.hoveredSliderMounts = SetsKt.emptySet()
-      this.cachedZoneOptions = CollectionsKt.emptyList()
+      this.hoveredSliderMounts = emptySet()
+      this.cachedZoneOptions = emptyList()
       this.orbitZoom = 1.0
       this.uiPanelBounds = new ArrayList<>()
       this.frameOwned = new HashMap<>()
    }
 
    public fun notify(text: String, error: Boolean = false) {
-      val clean: java.lang.String = StringsKt.trim(text).toString()
+      val clean: String = StringsKt.trim(text).toString()
       if (clean.length() != 0) {
          this.notice = AircraftLoadoutScreen.Notice(clean, error, this.screenTicks + (if (error) 160 else 60), false)
       }
    }
 
    private fun stations(): List<Station> {
-      return AircraftLoadoutHotbar.INSTANCE.externalStations(this.state.getDefinition())
+      return AircraftLoadoutHotbar.externalStations(this.state.getDefinition())
    }
 
    private fun resetOrbit() {
@@ -281,7 +281,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       val selMount: AircraftMountView = var10000 as AircraftMountView
       val var14: java.util.Map
       val var16: java.util.Map
-      val var18: java.lang.String
+      val var18: String
       val var20: java.util.Set
       if (zoneDrag != null) {
          val var21: AircraftLoadoutZonePlanner.SliderStep = zoneDrag.getOption()
@@ -311,7 +311,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             var10000 = if (selMount != null) this.state.getSelections().get(selMount.getId()) else null
          }
 
-         var18 = (java.lang.String)var10000
+         var18 = (String)var10000
          if (!this.hoveredSliderMounts.isEmpty()) {
             var10000 = this.hoveredSliderMounts
          } else {
@@ -323,7 +323,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                   }
                }
 
-               var10000 = SetsKt.emptySet()
+               var10000 = emptySet()
             }
          }
 
@@ -388,7 +388,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
    }
 
    private fun cameraFit(vehicle: VehicleEntity, partial: Float): Fit? {
-      if (vehicle.getUUID() == this.state.getVehicle() && !java.lang.Float.isInfinite(partial) && !java.lang.Float.isNaN(partial)) {
+      if (vehicle.getUUID() == this.state.getVehicle() && !Float.isInfinite(partial) && !Float.isNaN(partial)) {
          val fov: Double = (Minecraft.getInstance().options.fov().get() as java.lang.Number).toInt()
          val sweep: Double = AircraftMountPresentation.sweepFraction(vehicle, partial)
          val bombBayView: Boolean = this.isBombBayModeActive()
@@ -409,12 +409,12 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          speed[7] = this.orbitZoom
          speed[8] = leftInset
          speed[9] = bombBayView
-         speed[10] = if (!java.lang.Double.isInfinite(sweep) && !java.lang.Double.isNaN(sweep)) sweep else -1.0
-         val key: java.util.List = CollectionsKt.listOf(speed)
+         speed[10] = if (!Double.isInfinite(sweep) && !Double.isNaN(sweep)) sweep else -1.0
+         val key: java.util.List = listOf(speed)
          if (key == this.cachedFitKey) {
             return this.cachedFit
          } else {
-            val var36: Double = if (!java.lang.Double.isInfinite(sweep) && !java.lang.Double.isNaN(sweep))
+            val var36: Double = if (!Double.isInfinite(sweep) && !Double.isNaN(sweep))
                0.0
                else
                AircraftMountPresentation.speed(vehicle, partial)
@@ -439,7 +439,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                while (lift.hasNext()) {
                   val `item$iv$ivx`: Int = (lift as IntIterator).nextInt()
                   `destination$iv$ivx`.add(
-                     if (!java.lang.Double.isInfinite(sweep) && !java.lang.Double.isNaN(sweep))
+                     if (!Double.isInfinite(sweep) && !Double.isNaN(sweep))
                         var58.positionAtFraction(`item$iv$ivx`, sweep)
                         else
                         var58.position(`item$iv$ivx`, var36)
@@ -453,7 +453,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             val var10000: AircraftTerrainContact = vehicle.computed().getAircraftTerrainContact()
             var var79: java.util.List = if (var10000 != null) var10000.bodyVolumes() else null
             if (var79 == null) {
-               var79 = CollectionsKt.emptyList()
+               var79 = emptyList()
             }
 
             val var40: java.lang.Iterable = var79
@@ -487,7 +487,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             val var43: AircraftLoadoutFraming.WingTarget = AircraftLoadoutFraming.INSTANCE
                .wingTarget(AircraftLoadoutFraming.WingView.FULL_AIRCRAFT, mountLocals, localBoxes, var80)
             val var46: Matrix4d = vehicle.getVehicleTransform(partial)
-            val var50: Vec3 = AircraftCameraPivot.INSTANCE.center(vehicle, partial)
+            val var50: Vec3 = AircraftCameraPivot.center(vehicle, partial)
             val var56: java.lang.Iterable = var43.getLocalPoints()
             val `destination$iv$ivxx`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var56, 10))
 
@@ -503,7 +503,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                   if (this.orbit != null)
                      this.orbit.getYawOffset()
                      else
-                     (if (bombBayView) 42.0F else AircraftLoadoutFraming.INSTANCE.viewYawOffset(AircraftLoadoutFraming.WingView.FULL_AIRCRAFT))
+                     (if (bombBayView) 42.0F else AircraftLoadoutFraming.viewYawOffset(AircraftLoadoutFraming.WingView.FULL_AIRCRAFT))
                )
             val var81: AircraftLoadoutFraming.Fit
             if (this.orbit != null) {
@@ -516,7 +516,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                   )
 
                for (int lift = 1; lift < 4; lift++) {
-                  val var82: java.lang.Double = this.obstructionTop(vehicle, var76.getPosition())
+                  val var82: Double = this.obstructionTop(vehicle, var76.getPosition())
                   if (var82 == null) {
                      break
                   }
@@ -528,7 +528,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                var81 = var76
             }
 
-            val var73: AircraftLoadoutFraming.Fit = AircraftLoadoutFraming.INSTANCE.unobstructed(var50, var81, 0.2, AircraftLoadoutScreen::cameraFit$lambda$14)
+            val var73: AircraftLoadoutFraming.Fit = AircraftLoadoutFraming.unobstructed(var50, var81, 0.2, AircraftLoadoutScreen::cameraFit$lambda$14)
             this.cachedFit = var73
             this.cachedFitKey = key
             return var73
@@ -540,14 +540,14 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
 
    private fun blockedDistance(vehicle: VehicleEntity, center: Vec3, eye: Vec3): Double? {
       val level: Level = vehicle.level()
-      var nearest: java.lang.Double = null
+      var nearest: Double = null
 
       for (int corner = 0; corner < 8; corner++) {
          val nudge: Vec3 = Vec3(if ((corner and 1) == 0) -0.1 else 0.1, if ((corner and 2) == 0) -0.1 else 0.1, if ((corner and 4) == 0) -0.1 else 0.1)
          val from: Vec3 = center.add(nudge)
          val hit: BlockHitResult = level.clip(ClipContext(from, eye.add(nudge), Block.VISUAL, Fluid.NONE, vehicle))
          if (hit.getType() != Type.MISS) {
-            nearest = Math.min(nearest ?: java.lang.Double.MAX_VALUE, hit.getLocation().distanceTo(from))
+            nearest = Math.min(nearest ?: Double.MAX_VALUE, hit.getLocation().distanceTo(from))
          }
       }
 
@@ -593,7 +593,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       counts: Map<String, Int> = this.state.getCounts(),
       name: String? = null
    ): Boolean {
-      val body: java.lang.String = this.notEditableReason()
+      val body: String = this.notEditableReason()
       if (body != null) {
          this.notify(body, true)
          return false
@@ -610,7 +610,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
 
             for (Entry element$iv : choices.entrySet()) {
                `$this$submit_u24lambda_u2422_u24lambda_u2421`.addProperty(
-                  `element$iv`.getKey() as java.lang.String, `element$iv`.getValue() as java.lang.String
+                  `element$iv`.getKey() as String, `element$iv`.getValue() as String
                )
             }
 
@@ -620,19 +620,19 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             val var32: LinkedHashMap = LinkedHashMap()
 
             for (Entry entry$iv : counts.entrySet()) {
-               if (choices.containsKey(`entry$iv`.getKey() as java.lang.String)) {
+               if (choices.containsKey(`entry$iv`.getKey() as String)) {
                   var32.put(`entry$iv`.getKey(), `entry$iv`.getValue())
                }
             }
 
             for (Entry element$iv : result$iv.entrySet()) {
-               `$this$submit_u24lambda_u2422_u24lambda_u2421`.addProperty(var35.getKey() as java.lang.String, (var35.getValue() as java.lang.Number).toInt())
+               `$this$submit_u24lambda_u2422_u24lambda_u2421`.addProperty(var35.getKey() as String, (var35.getValue() as java.lang.Number).toInt())
             }
 
             sent.add("Counts", var11 as JsonElement)
          }
 
-         if (!AircraftArmamentClient.INSTANCE.request(operation, sent)) {
+         if (!AircraftArmamentClient.request(operation, sent)) {
             this.notify("Could not send loadout change to the server", true)
             return false
          } else {
@@ -672,7 +672,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
    }
 
    private fun ammoOf(storeId: String?): String? {
-      val var4: java.lang.String
+      val var4: String
       if (storeId != null) {
          val var10000: AircraftStoreView = this.state.getStores().get(storeId)
          var4 = if (var10000 != null) var10000.getReleaseAmmoId() else null
@@ -685,20 +685,20 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
 
    private fun performanceLines(store: AircraftStoreView): List<Line> {
       val var10000: AircraftStorePerformance.Stats = store.getPerformanceStats()
-      var var6: java.util.List = if (var10000 != null) AircraftStorePerformanceText.INSTANCE.lines(var10000) else null
+      var var6: java.util.List = if (var10000 != null) AircraftStorePerformanceText.lines(var10000) else null
       if (var6 == null) {
-         var6 = CollectionsKt.emptyList()
+         var6 = emptyList()
       }
 
       return var6
    }
 
    private fun helmetLines(store: AircraftStoreView): List<Component> {
-      val var10000: java.lang.Double = store.getHelmetLimitDegrees()
+      val var10000: Double = store.getHelmetLimitDegrees()
       if (var10000 != null) {
          val missile: Double = var10000
          val sight: AircraftHelmetSight.Sight = this.state.getHelmetSight()
-         return CollectionsKt.listOf(
+         return listOf(
             new MutableComponent[]{
                Component.literal("Can helmet lock · ±${missile.toInt()}° off boresight").withStyle(ChatFormatting.GREEN),
                if (sight != null)
@@ -709,7 +709,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             }
          )
       } else {
-         return CollectionsKt.emptyList()
+         return emptyList()
       }
    }
 
@@ -730,7 +730,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       if (var10000 != null) {
          val var2: Component = var10000.getDescription()
          if (var2 != null) {
-            val var3: java.lang.String = var2.getString()
+            val var3: String = var2.getString()
             if (var3 != null) {
                return var3
             }
@@ -827,7 +827,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
 
          for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
             val mount: AircraftMountView = `element$iv$iv$iv` as AircraftMountView
-            val var10002: java.lang.String = `$this$fittedRacks_u24lambda_u2435`.state.getSelections().get((`element$iv$iv$iv` as AircraftMountView).getId())
+            val var10002: String = `$this$fittedRacks_u24lambda_u2435`.state.getSelections().get((`element$iv$iv$iv` as AircraftMountView).getId())
             val var10003: Int = `$this$fittedRacks_u24lambda_u2435`.state.getCounts().get((`element$iv$iv$iv` as AircraftMountView).getId())
             val var23: Int = (var10003 ?: 1).toInt()
             val var10004: Int = `$this$fittedRacks_u24lambda_u2435`.state.getFired().get(mount.getId())
@@ -854,7 +854,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
 
       for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
          val mount: AircraftMountView = `element$iv$iv$iv` as AircraftMountView
-         val var10002: java.lang.String = choices.get((`element$iv$iv$iv` as AircraftMountView).getId()) as java.lang.String
+         val var10002: String = choices.get((`element$iv$iv$iv` as AircraftMountView).getId()) as String
          val var10003: Int = counts.get((`element$iv$iv$iv` as AircraftMountView).getId()) as Int
          val var10000: AircraftLoadoutCost.Rack = rack$default(this, mount, var10002, (var10003 ?: 1).toInt(), 0, null, 24, null)
          val var22: Pair = if (var10000 != null) TuplesKt.to(mount.getId(), var10000) else null
@@ -864,15 +864,15 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       }
 
       val var21: AircraftLoadoutCost.Plan = AircraftLoadoutCost.plan(this.fittedRacks(), MapsKt.toMap(`destination$iv$iv` as java.util.List), false)
-      return AircraftLoadoutScreen.Quote(var21, AircraftLoadoutCost.shortfalls(var21.getNet(), (Function1<java.lang.String, Integer>(this) {
+      return AircraftLoadoutScreen.Quote(var21, AircraftLoadoutCost.shortfalls(var21.getNet(), (Function1<String, Integer>(this) {
          {
             super(1, receiver, AircraftLoadoutScreen::class.java, "owned", "owned(Ljava/lang/String;)I", 0)
          }
 
-         public final Integer invoke(java.lang.String p0) {
+         public final Integer invoke(String p0) {
             return AircraftLoadoutScreen.access$owned(this.receiver as AircraftLoadoutScreen, p0)
          }
-      }) as (java.lang.String?) -> Int), this.ammoExempt())
+      }) as (String?) -> Int), this.ammoExempt())
    }
 
    private fun presetQuote(name: String): com.atsuishio.superbwarfare.client.aircraft.AircraftLoadoutScreen.Quote? {
@@ -881,16 +881,16 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          null
          else
          AircraftLoadoutScreen.Quote(
-            AircraftLoadoutCost.Plan(MapsKt.emptyMap(), var10000),
-            AircraftLoadoutCost.shortfalls(var10000, (Function1<java.lang.String, Integer>(this) {
+            AircraftLoadoutCost.Plan(emptyMap(), var10000),
+            AircraftLoadoutCost.shortfalls(var10000, (Function1<String, Integer>(this) {
                {
                   super(1, receiver, AircraftLoadoutScreen::class.java, "owned", "owned(Ljava/lang/String;)I", 0)
                }
 
-               public final Integer invoke(java.lang.String p0) {
+               public final Integer invoke(String p0) {
                   return AircraftLoadoutScreen.access$owned(this.receiver as AircraftLoadoutScreen, p0)
                }
-            }) as (java.lang.String?) -> Int),
+            }) as (String?) -> Int),
             this.ammoExempt()
          )
    }
@@ -898,24 +898,24 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
    private fun quoteLines(quote: com.atsuishio.superbwarfare.client.aircraft.AircraftLoadoutScreen.Quote): List<Component> {
       val var10000: java.util.List
       if (quote.getPlan().getNet().isEmpty()) {
-         var10000 = CollectionsKt.listOf(Component.literal("No ammunition change").withStyle(ChatFormatting.GRAY))
+         var10000 = listOf(Component.literal("No ammunition change").withStyle(ChatFormatting.GRAY))
       } else if (quote.getExempt()) {
-         var10000 = CollectionsKt.listOf(Component.literal("Creative supply: no ammunition cost").withStyle(ChatFormatting.AQUA))
+         var10000 = listOf(Component.literal("Creative supply: no ammunition cost").withStyle(ChatFormatting.AQUA))
       } else {
          val var2: java.util.List = CollectionsKt.createListBuilder()
          var var5: java.util.Map = quote.getPlan().getCharges()
          val var13: java.util.Map = if (!var5.isEmpty()) var5 else null
          if (var13 != null) {
             val var10001: MutableComponent = Component.literal(
-                  "Cost: ${AircraftLoadoutCost.list(var13, (Function1<java.lang.String, java.lang.String>(this) {
+                  "Cost: ${AircraftLoadoutCost.list(var13, (Function1<String, String>(this) {
                      {
                         super(1, receiver, AircraftLoadoutScreen::class.java, "ammoName", "ammoName(Ljava/lang/String;)Ljava/lang/String;", 0)
                      }
 
-                     public final java.lang.String invoke(java.lang.String p0) {
+                     public final String invoke(String p0) {
                         return AircraftLoadoutScreen.access$ammoName(this.receiver as AircraftLoadoutScreen, p0)
                      }
-                  }) as (java.lang.String?) -> java.lang.String)}"
+                  }) as (String?) -> String)}"
                )
                .withStyle(ChatFormatting.YELLOW)
             var2.add(var10001)
@@ -925,15 +925,15 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          val var14: java.util.Map = if (!var5.isEmpty()) var5 else null
          if (var14 != null) {
             val var15: MutableComponent = Component.literal(
-                  "Refund: ${AircraftLoadoutCost.list(var14, (Function1<java.lang.String, java.lang.String>(this) {
+                  "Refund: ${AircraftLoadoutCost.list(var14, (Function1<String, String>(this) {
                      {
                         super(1, receiver, AircraftLoadoutScreen::class.java, "ammoName", "ammoName(Ljava/lang/String;)Ljava/lang/String;", 0)
                      }
 
-                     public final java.lang.String invoke(java.lang.String p0) {
+                     public final String invoke(String p0) {
                         return AircraftLoadoutScreen.access$ammoName(this.receiver as AircraftLoadoutScreen, p0)
                      }
-                  }) as (java.lang.String?) -> java.lang.String)}"
+                  }) as (String?) -> String)}"
                )
                .withStyle(ChatFormatting.AQUA)
             var2.add(var15)
@@ -941,15 +941,15 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
 
          if (!quote.getMissing().isEmpty()) {
             val var16: MutableComponent = Component.literal(
-                  AircraftLoadoutCost.describe(quote.getMissing(), (Function1<java.lang.String, java.lang.String>(this) {
+                  AircraftLoadoutCost.describe(quote.getMissing(), (Function1<String, String>(this) {
                      {
                         super(1, receiver, AircraftLoadoutScreen::class.java, "ammoName", "ammoName(Ljava/lang/String;)Ljava/lang/String;", 0)
                      }
 
-                     public final java.lang.String invoke(java.lang.String p0) {
+                     public final String invoke(String p0) {
                         return AircraftLoadoutScreen.access$ammoName(this.receiver as AircraftLoadoutScreen, p0)
                      }
-                  }) as (java.lang.String?) -> java.lang.String)
+                  }) as (String?) -> String)
                )
                .withStyle(ChatFormatting.RED)
             var2.add(var16)
@@ -971,31 +971,31 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                else
                (
                   if (!quote.getMissing().isEmpty())
-                     AircraftLoadoutCost.describe(quote.getMissing(), (Function1<java.lang.String, java.lang.String>(this) {
+                     AircraftLoadoutCost.describe(quote.getMissing(), (Function1<String, String>(this) {
                         {
                            super(1, receiver, AircraftLoadoutScreen::class.java, "ammoName", "ammoName(Ljava/lang/String;)Ljava/lang/String;", 0)
                         }
 
-                        public final java.lang.String invoke(java.lang.String p0) {
+                        public final String invoke(String p0) {
                            return AircraftLoadoutScreen.access$ammoName(this.receiver as AircraftLoadoutScreen, p0)
                         }
-                     }) as (java.lang.String?) -> java.lang.String)
+                     }) as (String?) -> String)
                      else
-                     AircraftLoadoutCost.summary(quote.getPlan().getNet(), (Function1<java.lang.String, java.lang.String>(this) {
+                     AircraftLoadoutCost.summary(quote.getPlan().getNet(), (Function1<String, String>(this) {
                         {
                            super(1, receiver, AircraftLoadoutScreen::class.java, "ammoName", "ammoName(Ljava/lang/String;)Ljava/lang/String;", 0)
                         }
 
-                        public final java.lang.String invoke(java.lang.String p0) {
+                        public final String invoke(String p0) {
                            return AircraftLoadoutScreen.access$ammoName(this.receiver as AircraftLoadoutScreen, p0)
                         }
-                     }) as (java.lang.String?) -> java.lang.String)
+                     }) as (String?) -> String)
                )
          )
    }
 
    private fun stepRefusalReason(step: SliderStep): String? {
-      val q: java.lang.String = CollectionsKt.firstOrNull(this.state.loadoutErrors(step.getChoices(), step.getCounts())) as java.lang.String
+      val q: String = CollectionsKt.firstOrNull(this.state.loadoutErrors(step.getChoices(), step.getCounts())) as String
       if (q != null) {
          return q
       } else {
@@ -1009,7 +1009,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          .findAffordableCap(
             option.getSteps(),
             (
-               Function1<AircraftLoadoutZonePlanner.SliderStep, java.lang.String>(this) {
+               Function1<AircraftLoadoutZonePlanner.SliderStep, String>(this) {
                   {
                      super(
                         1,
@@ -1021,16 +1021,16 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                      )
                   }
 
-                  public final java.lang.String invoke(AircraftLoadoutZonePlanner.SliderStep p0) {
+                  public final String invoke(AircraftLoadoutZonePlanner.SliderStep p0) {
                      return AircraftLoadoutScreen.access$stepRefusalReason(this.receiver as AircraftLoadoutScreen, p0)
                   }
                }
-            ) as (AircraftLoadoutZonePlanner.SliderStep?) -> java.lang.String
+            ) as (AircraftLoadoutZonePlanner.SliderStep?) -> String
          )
    }
 
    private fun bayCountRefusal(mount: AircraftMountView, store: AircraftStoreView, copies: Int): String? {
-      return AircraftLoadoutZonePlanner.INSTANCE.bayCountRefusalReason(this.state, mount, store, copies, AircraftLoadoutScreen::bayCountRefusal$lambda$44)
+      return AircraftLoadoutZonePlanner.bayCountRefusalReason(this.state, mount, store, copies, AircraftLoadoutScreen::bayCountRefusal$lambda$44)
    }
 
    private fun baySliderCap(mount: AircraftMountView, store: AircraftStoreView, maxCopies: Int): AffordableCap {
@@ -1051,13 +1051,13 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       title: String
    ) {
       if (quote != null && x <= mx && mx < x + w && y <= my && my < y + h) {
-         this.hovered = CollectionsKt.plus(CollectionsKt.listOf(Component.literal(title)), this.quoteLines(quote))
+         this.hovered = CollectionsKt.plus(listOf(Component.literal(title)), this.quoteLines(quote))
          this.nextHoverStatus = this.quoteStatus(quote)
       }
    }
 
    private fun choose(mount: AircraftMountView, store: AircraftStoreView?) {
-      val next: java.lang.String = this.notEditableReason()
+      val next: String = this.notEditableReason()
       if (next != null) {
          this.notify(next, true)
       } else {
@@ -1069,7 +1069,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             } else {
                run label78@{
                   for (Object element$iv : $this$any$iv) {
-                     val var10000: AircraftStoreView = this.state.getStores().get(it as java.lang.String)
+                     val var10000: AircraftStoreView = this.state.getStores().get(it as String)
                      if ((if (var10000 != null) var10000.getCategory() else null) == "GUN_TURRET") {
                         var17 = true
                         return@label78
@@ -1091,7 +1091,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          )
          if (var11 is AircraftLoadoutZonePlanner.StationProposalResult.Planned) {
             val var10: AircraftLoadoutZonePlanner.StationProposal = (var11 as AircraftLoadoutZonePlanner.StationProposalResult.Planned).getProposal()
-            val var12: java.lang.String = CollectionsKt.firstOrNull(this.state.loadoutErrors(var10.getChoices(), var10.getCounts())) as java.lang.String
+            val var12: String = CollectionsKt.firstOrNull(this.state.loadoutErrors(var10.getChoices(), var10.getCounts())) as String
             if (var12 != null) {
                this.notify(var12, true)
             } else {
@@ -1117,11 +1117,11 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
 
    private fun applySliderStep(step: SliderStep) {
       if (!(step.getChoices() == this.state.getSelections()) || !(step.getCounts() == this.state.getCounts())) {
-         var q: java.lang.String = this.notEditableReason()
+         var q: String = this.notEditableReason()
          if (q != null) {
             this.notify(q, true)
          } else {
-            q = CollectionsKt.firstOrNull(this.state.loadoutErrors(step.getChoices(), step.getCounts())) as java.lang.String
+            q = CollectionsKt.firstOrNull(this.state.loadoutErrors(step.getChoices(), step.getCounts())) as String
             if (q != null) {
                this.notify(q, true)
             } else {
@@ -1164,7 +1164,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          } else {
             val var12: Int = this.state.getCounts().get(mount.getId())
             if (targetCount != (var12 ?: 1)) {
-               var counts: java.lang.String = this.notEditableReason()
+               var counts: String = this.notEditableReason()
                if (counts != null) {
                   this.notify(counts, true)
                } else {
@@ -1199,14 +1199,14 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       if (this.nameInput == null) {
          val `$this$first$iv`: Sequence
          for (Object element$iv : $this$first$iv) {
-            if (!this.state.getPresets().containsKey(java.lang.String.valueOf((`element$iv` as java.lang.Number).toInt()))) {
+            if (!this.state.getPresets().containsKey(String.valueOf((`element$iv` as java.lang.Number).toInt()))) {
                val next: Int = (`element$iv` as java.lang.Number).toInt()
                val var9: GuiEventListener = this.addRenderableWidget(
                   (EditBox(this.font, this.width / 2 - 80, 64, 160, 20, Component.literal("Preset name") as Component)) as GuiEventListener
                )
                val var10: EditBox = var9 as EditBox
                (var9 as EditBox).setMaxLength(32)
-               var10.setValue(java.lang.String.valueOf(next))
+               var10.setValue(String.valueOf(next))
                this.setFocused(var10 as GuiEventListener)
                this.nameInput = var9 as EditBox
                return
@@ -1220,12 +1220,12 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
    private fun saveNamed() {
       if (this.nameInput != null) {
          val input: EditBox = this.nameInput
-         val var10000: java.lang.String = this.nameInput.getValue()
-         val name: java.lang.String = StringsKt.trim(var10000).toString()
+         val var10000: String = this.nameInput.getValue()
+         val name: String = StringsKt.trim(var10000).toString()
          if (StringsKt.isBlank(name)) {
             this.notify("Type a preset name", true)
          } else {
-            val var3: java.lang.String = this.notEditableReason()
+            val var3: String = this.notEditableReason()
             if (var3 != null) {
                this.notify(var3, true)
             } else {
@@ -1319,7 +1319,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          if (this.baySliderRegion != null) {
             val `$this$firstOrNull$iv`: AircraftLoadoutScreen.BaySliderRegion = if (this.baySliderRegion.contains(x, y)) var6 else null
             if (`$this$firstOrNull$iv` != null) {
-               var var47: java.lang.String = this.notEditableReason()
+               var var47: String = this.notEditableReason()
                if (var47 != null) {
                   this.notify(var47, true)
                   return true
@@ -1330,7 +1330,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                   `$this$firstOrNull$iv`.getMount(), `$this$firstOrNull$iv`.getStore(), `$this$firstOrNull$iv`.getMaxCopies()
                )
                if (cap.getMaxIndex() < 0) {
-                  var var50: java.lang.String = cap.getBlockedReason()
+                  var var50: String = cap.getBlockedReason()
                   if (var50 == null) {
                      var50 = "Cannot adjust ${`$this$firstOrNull$iv`.getMount().getName()}"
                   }
@@ -1388,10 +1388,10 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          if (var43 as AircraftLoadoutScreen.SliderRegion != null) {
             var43 = this.notEditableReason()
             if (var43 != null) {
-               this.notify((java.lang.String)var43, true)
+               this.notify((String)var43, true)
                return true
             } else if (!var16.getOption().getCanAdjust()) {
-               var var49: java.lang.String = var16.getOption().getBlockedReason()
+               var var49: String = var16.getOption().getBlockedReason()
                if (var49 == null) {
                   var49 = "Cannot adjust ${var16.getOption().getStore().getName()}"
                }
@@ -1402,7 +1402,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                val var39: Int = var16.stepIndexFor(x)
                val capx: AircraftLoadoutZonePlanner.AffordableCap = this.zoneSliderCap(var16.getOption())
                if (capx.getMaxIndex() < 0) {
-                  var var10001: java.lang.String = capx.getBlockedReason()
+                  var var10001: String = capx.getBlockedReason()
                   if (var10001 == null) {
                      var10001 = "Cannot change ${var16.getOption().getStore().getName()}"
                   }
@@ -1420,7 +1420,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                         }
                      }
 
-                     this.notify((java.lang.String)var43, true)
+                     this.notify((String)var43, true)
                   }
 
                   this.activeZoneDrag = AircraftLoadoutScreen.ActiveZoneDrag(
@@ -1526,7 +1526,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             )
             val var26: AircraftLoadoutZonePlanner.AffordableCap = this.zoneSliderCap(defaultYaw.getOption())
             if (var26.getMaxIndex() < 0) {
-               var var31: java.lang.String = var26.getBlockedReason()
+               var var31: String = var26.getBlockedReason()
                if (var31 == null) {
                   var31 = "Cannot change ${defaultYaw.getOption().getStore().getName()}"
                }
@@ -1537,7 +1537,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
 
             val var27: Int = RangesKt.coerceAtMost(var25, var26.getMaxIndex())
             if (var25 > var26.getMaxIndex()) {
-               var var30: java.lang.String = this.stepRefusalReason(defaultYaw.getOption().getSteps().get(var25))
+               var var30: String = this.stepRefusalReason(defaultYaw.getOption().getSteps().get(var25))
                if (var30 == null) {
                   var30 = var26.getBlockedReason()
                   if (var30 == null) {
@@ -1569,7 +1569,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             )
             val capx: AircraftLoadoutZonePlanner.AffordableCap = this.baySliderCap(var21.getMount(), var21.getStore(), var21.getMaxCopies())
             if (capx.getMaxIndex() < 0) {
-               var var10001: java.lang.String = capx.getBlockedReason()
+               var var10001: String = capx.getBlockedReason()
                if (var10001 == null) {
                   var10001 = "Cannot adjust ${var21.getMount().getName()}"
                }
@@ -1581,7 +1581,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             val maxAllowed: Int = capx.getMaxIndex() + 1
             val nextCopies: Int = RangesKt.coerceAtMost(requestedCopies, maxAllowed)
             if (requestedCopies > maxAllowed) {
-               var var29: java.lang.String = this.bayCountRefusal(var21.getMount(), var21.getStore(), requestedCopies)
+               var var29: String = this.bayCountRefusal(var21.getMount(), var21.getStore(), requestedCopies)
                if (var29 == null) {
                   var29 = capx.getBlockedReason()
                   if (var29 == null) {
@@ -1606,7 +1606,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             val var22: Float = if (this.isBombBayModeActive())
                42.0F
                else
-               AircraftLoadoutFraming.INSTANCE.viewYawOffset(AircraftLoadoutFraming.WingView.FULL_AIRCRAFT)
+               AircraftLoadoutFraming.viewYawOffset(AircraftLoadoutFraming.WingView.FULL_AIRCRAFT)
             var var10000: AircraftLoadoutScreen.Orbit = this.orbit
             if (this.orbit == null) {
                var10000 = AircraftLoadoutScreen.Orbit(var22, if (this.cachedFit != null) this.cachedFit.getPitch() else 12.0F)
@@ -1755,7 +1755,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          g.fill(x + 1, y + 17, x + w - 1, y + 19, accent)
       }
 
-      val label: java.lang.String = if (hasMounts && loadedCount > 0) "${zone.getLabel()} ($loadedCount)" else zone.getLabel()
+      val label: String = if (hasMounts && loadedCount > 0) "${zone.getLabel()} ($loadedCount)" else zone.getLabel()
       val textColor: Int = if (!hasMounts)
          -10063750
          else
@@ -1769,7 +1769,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       if (hasMounts) {
          this.hits.add(AircraftLoadoutScreen.Hit(x, y, w, 20, AircraftLoadoutScreen::zonePillButton$lambda$75))
          if (over) {
-            var var10000: java.lang.String
+            var var10000: String
             switch (AircraftLoadoutScreen.WhenMappings.$EnumSwitchMapping$0[zone.ordinal()]) {
                case 1:
                   var10000 = "Open internal Bomb Bay munition sliders + live 3D hologram"
@@ -1792,10 +1792,10 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             val var18: Array<MutableComponent> = new MutableComponent[]{
                Component.literal("${zone.getLabel()} unavailable").withStyle(ChatFormatting.YELLOW), null
             }
-            val var10003: java.lang.String = this.state.getDefinition().getName()
-            val var10004: java.lang.String = zone.getLabel().toLowerCase(Locale.ROOT)
+            val var10003: String = this.state.getDefinition().getName()
+            val var10004: String = zone.getLabel().toLowerCase(Locale.ROOT)
             var18[1] = Component.literal("$var10003 has no $var10004 stations.").withStyle(ChatFormatting.GRAY)
-            this.hovered = CollectionsKt.listOf(var18)
+            this.hovered = listOf(var18)
          }
       }
    }
@@ -1879,7 +1879,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       for (AircraftLoadoutHotbar.PositionedSlot placed : bar.getSlots()) {
          val var17: AircraftLoadoutHotbar.Slot = placed.getSlot()
          val var20: Boolean = this.selectedMount == var17.getMount().getId()
-         val inActiveZone: Boolean = this.activeZone != null && AircraftLoadoutZonePlanner.INSTANCE.zoneOf(var17.getMount()) === this.activeZone
+         val inActiveZone: Boolean = this.activeZone != null && AircraftLoadoutZonePlanner.zoneOf(var17.getMount()) === this.activeZone
          val var28: Boolean = mx < placed.getX() + placed.getSize() && placed.getX() <= mx && my < placed.getY() + placed.getSize() && placed.getY() <= my
          this.inventorySlot(g, placed.getX(), placed.getY(), var20)
          if (var17.getStore() != null && var17.getIconItem() != null) {
@@ -1887,7 +1887,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             g.renderItem(var23, placed.getX() + 1, placed.getY() + 1)
             g.renderItemDecorations(this.font, var23, placed.getX() + 1, placed.getY() + 1, var17.getBadgeText())
          } else {
-            val var22: java.lang.String = var17.getStation().getBadgeLabel()
+            val var22: String = var17.getStation().getBadgeLabel()
             g.drawString(
                this.font,
                var22,
@@ -1915,7 +1915,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                placed.getY() + placed.getSize() - 1,
                1627389951
             )
-            val var25: java.lang.String = if (var17.getStation().getInternal())
+            val var25: String = if (var17.getStation().getInternal())
                "${var17.getMount().getName()} · Internal Bay"
                else
                "Station #${var17.getStation().getNumber()} · ${var17.getMount().getName()}"
@@ -1924,7 +1924,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             if (var17.getStore() == null) {
                lines.add(Component.literal("Empty").withStyle(ChatFormatting.GRAY))
             } else {
-               lines.add(Component.literal(AircraftLoadoutHotbar.INSTANCE.summaryLine(var17)).withStyle(ChatFormatting.GREEN))
+               lines.add(Component.literal(AircraftLoadoutHotbar.summaryLine(var17)).withStyle(ChatFormatting.GREEN))
                lines.add(
                   Component.literal(
                         if (var17.getMount().getPositions().size() == 2 && !var17.getStore().getOneSided())
@@ -1959,9 +1959,9 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             )
             this.hovered = lines
             this.nextHoverStatus = if (var17.getStation().getInternal())
-               "${var17.getMount().getName()}: ${AircraftLoadoutHotbar.INSTANCE.summaryLine(var17)}"
+               "${var17.getMount().getName()}: ${AircraftLoadoutHotbar.summaryLine(var17)}"
                else
-               "Station #${var17.getStation().getNumber()}: ${AircraftLoadoutHotbar.INSTANCE.summaryLine(var17)}"
+               "Station #${var17.getStation().getNumber()}: ${AircraftLoadoutHotbar.summaryLine(var17)}"
          }
 
          this.hits
@@ -1979,9 +1979,9 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       this.drawBorderedBox(g, 8, 54, drawerW, drawerH, -502393311, if (isBay) -870136482 else -1148554680)
       var var66: Int = 54 + 1
       g.fill(8 + 1, 54 + 1, 8 + drawerW - 1, 54 + 1 + 21, if (isBay) -871550178 else -870636496)
-      val var71: java.util.List = AircraftLoadoutZonePlanner.INSTANCE.mountsInZone(this.state.getDefinition(), zone)
-      val zoneMass: Int = MathKt.roundToInt(AircraftLoadoutZonePlanner.INSTANCE.zoneMassKg(this.state, zone))
-      var var10000: java.lang.String
+      val var71: java.util.List = AircraftLoadoutZonePlanner.mountsInZone(this.state.getDefinition(), zone)
+      val zoneMass: Int = MathKt.roundToInt(AircraftLoadoutZonePlanner.zoneMassKg(this.state, zone))
+      var var10000: String
       if (isBay) {
          var10000 = if (var71.size() == 1) "bay" else "bays"
       } else {
@@ -2009,7 +2009,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          var157 = var74
       }
 
-      val var73: java.lang.String = zone.getLabel()
+      val var73: String = zone.getLabel()
       g.drawString(this.font, var73, 8 + 7, var66 + 6, if (isBay) BOMB_BAY_CYAN_BRIGHT else ZONE_AMBER, true)
       val var75: AircraftLoadoutZonePlanner.ClearZoneResult = AircraftLoadoutZonePlanner.planClearZone$default(
          AircraftLoadoutZonePlanner.INSTANCE, this.state, zone, null, 4, null
@@ -2019,11 +2019,11 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       val var81: AircraftLoadoutScreen.Quote = if (var77 != null) this.quote(var77.getChoices(), var77.getCounts()) else null
       var var159: java.util.List = if (var77 != null) var77.getOutsideChanges() else null
       if (var159 == null) {
-         var159 = CollectionsKt.emptyList()
+         var159 = emptyList()
       }
 
-      val clearLabel: java.lang.String = if (!var159.isEmpty()) "Clear +${var159.size()}" else "Clear"
-      val var84: java.lang.String = "$var157 $var10000 · $zoneMass kg"
+      val clearLabel: String = if (!var159.isEmpty()) "Clear +${var159.size()}" else "Clear"
+      val var84: String = "$var157 $var10000 · $zoneMass kg"
       val clearW: Int = Math.max(36, this.font.width(clearLabel) + 8)
       val closeX: Int = 8 + drawerW - 16 - 4
       val clearX: Int = 8 + drawerW - 16 - 4 - clearW - 3
@@ -2052,7 +2052,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       )
       if (clearX <= mx && mx < clearX + clearW && my < var66 + 18 && var66 + 3 <= my) {
          if (var77 != null && var81 != null) {
-            val var10001: java.util.Collection = CollectionsKt.listOf(Component.literal("Clear all ${zone.getLabel()} munitions"))
+            val var10001: java.util.Collection = listOf(Component.literal("Clear all ${zone.getLabel()} munitions"))
             val var86: java.lang.Iterable = var159
             val shownTab: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var159, 10))
 
@@ -2063,7 +2063,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             this.hovered = CollectionsKt.plus(CollectionsKt.plus(var10001, shownTab as java.util.List), this.quoteLines(var81))
             this.nextHoverStatus = this.quoteStatus(var81)
          } else if (var79 != null) {
-            this.hovered = CollectionsKt.listOf(
+            this.hovered = listOf(
                new MutableComponent[]{
                   Component.literal("Cannot clear ${zone.getLabel()}").withStyle(ChatFormatting.RED),
                   Component.literal(var79.getReason()).withStyle(ChatFormatting.RED)
@@ -2071,7 +2071,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             )
             this.nextHoverStatus = var79.getReason()
          } else {
-            this.hovered = CollectionsKt.listOf(Component.literal("${zone.getLabel()} already empty").withStyle(ChatFormatting.GRAY))
+            this.hovered = listOf(Component.literal("${zone.getLabel()} already empty").withStyle(ChatFormatting.GRAY))
          }
       }
 
@@ -2103,7 +2103,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                continue
             }
 
-            var10000 = (java.lang.String)var104
+            var10000 = (String)var104
             break
          }
 
@@ -2294,8 +2294,8 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          if (var10000 != null) -585487040 else (if (displayTotal > 0) (if (isBay) -871485923 else -871160288) else (if (var53) -870767309 else -1441719772)),
          if (var10000 != null) -10133 else (if (displayTotal > 0) (if (isBay) -870136482 else -1152721280) else (if (var53) -1434806610 else 1714109002))
       )
-      g.renderItem(ItemStack(this.resolveItem(AircraftLoadoutHotbar.INSTANCE.resolveIconItem(option.getStore())) as ItemLike), x + 3, y + 2)
-      val countText: java.lang.String = "$displayTotal / ${option.getMaxTotal()}"
+      g.renderItem(ItemStack(this.resolveItem(AircraftLoadoutHotbar.resolveIconItem(option.getStore())) as ItemLike), x + 3, y + 2)
+      val countText: String = "$displayTotal / ${option.getMaxTotal()}"
       val countW: Int = this.font.width(countText)
       g.drawString(
          this.font,
@@ -2305,7 +2305,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          if (var10000 != null) -8090 else (if (displayTotal > 0) OCCUPIED_STATION_TEXT else (if (option.getMaxTotal() == 0) -9734267 else -6641482)),
          false
       )
-      val schemeLabel: java.lang.String = option.getSubTab().getLabel()
+      val schemeLabel: String = option.getSubTab().getLabel()
       val schemeW: Int = this.font.width(schemeLabel) + 6
       val schemeX: Int = x + w - countW - schemeW - 9
       val nameX: Int = x + 22
@@ -2324,7 +2324,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       val trackX: Int = minusX + 14 + 5
       val trackW: Int = RangesKt.coerceAtLeast(plusX - 5 - (minusX + 14 + 5), 28)
       if (!option.getCanAdjust()) {
-         var var80: java.lang.String = option.getBlockedReason()
+         var var80: String = option.getBlockedReason()
          if (var80 == null) {
             var80 = "Cannot adjust ${option.getStore().getName()}"
          }
@@ -2427,7 +2427,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          this.sliderRegions.add(AircraftLoadoutScreen.SliderRegion(option.getStore().getId(), option, trackX, ctrlY, trackW, 12))
          if (minusX <= mx && mx < minusX + 14 && ctrlY <= my && my < ctrlY + 12 && prevQuote != null) {
             this.hovered = CollectionsKt.plus(
-               CollectionsKt.listOf(Component.literal("Decrease ${option.getStore().getName()} to ${ammo.getTotal()}")), this.quoteLines(prevQuote)
+               listOf(Component.literal("Decrease ${option.getStore().getName()} to ${ammo.getTotal()}")), this.quoteLines(prevQuote)
             )
             this.nextHoverStatus = this.quoteStatus(prevQuote)
             return
@@ -2435,7 +2435,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
 
          if (plusX <= mx && mx < plusX + 14 && ctrlY <= my && my < ctrlY + 12 && `$this$map$iv` != null) {
             this.hovered = CollectionsKt.plus(
-               CollectionsKt.listOf(Component.literal("Increase ${option.getStore().getName()} to ${lines.getTotal()}")), this.quoteLines(`$this$map$iv`)
+               listOf(Component.literal("Increase ${option.getStore().getName()} to ${lines.getTotal()}")), this.quoteLines(`$this$map$iv`)
             )
             this.nextHoverStatus = this.quoteStatus(`$this$map$iv`)
             return
@@ -2456,21 +2456,21 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          }
 
          val var56: AircraftLoadoutScreen.Quote = this.quote(var82.getChoices(), var82.getCounts())
-         val var57: java.lang.String = this.ammoOf(option.getStore().getId())
+         val var57: String = this.ammoOf(option.getStore().getId())
          val var58: ArrayList = ArrayList()
          var58.add(Component.literal(option.getStore().getName()))
          var58.add(Component.literal("${option.getStore().getCategoryLabel()} · ${option.getSubTab().getLabel()}").withStyle(ChatFormatting.GREEN))
-         var58.add(Component.literal(AircraftGuidanceLabels.INSTANCE.description(option.getStore().getGuidanceMode())).withStyle(ChatFormatting.GREEN))
+         var58.add(Component.literal(AircraftGuidanceLabels.description(option.getStore().getGuidanceMode())).withStyle(ChatFormatting.GREEN))
          var58.add(
             Component.literal("${MathKt.roundToInt(option.getPerUnitMassKg())} kg each · loaded $displayTotal / ${option.getMaxTotal()} in ${zone.getLabel()}")
                .withStyle(ChatFormatting.AQUA)
          )
-         val var83: java.lang.String = option.getBlockedReason()
+         val var83: String = option.getBlockedReason()
          if (var83 != null) {
             var58.add(Component.literal(var83).withStyle(ChatFormatting.RED))
          }
 
-         val var85: java.lang.String = option.getLimitReason()
+         val var85: String = option.getLimitReason()
          if (var85 != null) {
             var58.add(Component.literal("Limit: $var85").withStyle(ChatFormatting.YELLOW))
          }
@@ -2521,7 +2521,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       this.zoneListBounds = null
       this.hovered = null
       this.hoveredSliderStoreId = null
-      this.hoveredSliderMounts = SetsKt.emptySet()
+      this.hoveredSliderMounts = emptySet()
       this.frameFitted = null
       this.frameExempt = null
       this.frameOwned.clear()
@@ -2531,10 +2531,10 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       val hasWings: Entity = if (hasFuselage != null) hasFuselage.getVehicle() else null
       val wingMass: VehicleEntity = hasWings as? VehicleEntity
       if ((hasWings as? VehicleEntity) != null) {
-         val var116: AircraftLoadoutHotbar.WingMass = AircraftLoadoutHotbar.INSTANCE.wingMass(this.state)
-         val var117: Boolean = AircraftLoadoutZonePlanner.INSTANCE.hasZone(this.state.getDefinition(), AircraftLoadoutZonePlanner.LoadoutZone.WINGS)
-         val var118: Boolean = AircraftLoadoutZonePlanner.INSTANCE.hasZone(this.state.getDefinition(), AircraftLoadoutZonePlanner.LoadoutZone.FUSELAGE)
-         val hasBombBay: Boolean = AircraftLoadoutZonePlanner.INSTANCE.hasZone(this.state.getDefinition(), AircraftLoadoutZonePlanner.LoadoutZone.BOMB_BAY)
+         val var116: AircraftLoadoutHotbar.WingMass = AircraftLoadoutHotbar.wingMass(this.state)
+         val var117: Boolean = AircraftLoadoutZonePlanner.hasZone(this.state.getDefinition(), AircraftLoadoutZonePlanner.LoadoutZone.WINGS)
+         val var118: Boolean = AircraftLoadoutZonePlanner.hasZone(this.state.getDefinition(), AircraftLoadoutZonePlanner.LoadoutZone.FUSELAGE)
+         val hasBombBay: Boolean = AircraftLoadoutZonePlanner.hasZone(this.state.getDefinition(), AircraftLoadoutZonePlanner.LoadoutZone.BOMB_BAY)
          this.uiPanelBounds.add(new int[]{0, 0, this.width, 48})
          g.fill(0, 0, this.width, 48, -1257236189)
          g.fill(0, 47, this.width, 48, 1715164523)
@@ -2542,7 +2542,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          val var119: Int = 10 + this.font.width(this.state.getDefinition().getName())
          val var120: Double = AircraftArmamentSnapshot.payloadKg$default(this.state, null, null, 3, null)
          val maxPayloadKg: Double = this.state.getDefinition().getMaxPayloadKg()
-         val weight: java.lang.String = if (maxPayloadKg > 0.0)
+         val weight: String = if (maxPayloadKg > 0.0)
             "Payload: ${MathKt.roundToInt(var120)} / ${MathKt.roundToInt(maxPayloadKg)} kg"
             else
             "Payload: ${MathKt.roundToInt(var120)} kg"
@@ -2551,7 +2551,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          g.drawString(this.font, weight, weightX, 7, if (overMax) -43691 else -1)
          val sideStatus: AircraftLoadoutRules.SideMassStatus = AircraftArmamentSnapshot.sideMassStatus$default(this.state, null, null, 3, null)
          if (var116.getShowBalance() || sideStatus != null) {
-            val var124: java.lang.String = "L: ${MathKt.roundToInt(if (sideStatus != null) sideStatus.getLeftKg() else var116.getLeftKg())} kg | R: ${MathKt.roundToInt(
+            val var124: String = "L: ${MathKt.roundToInt(if (sideStatus != null) sideStatus.getLeftKg() else var116.getLeftKg())} kg | R: ${MathKt.roundToInt(
                if (sideStatus != null) sideStatus.getRightKg() else var116.getRightKg()
             )} kg"
             val resetW: Int = weightX - this.font.width(var124) - this.font.width("  ·  ")
@@ -2622,9 +2622,9 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          val var130: Int = var129 + var125 + 6
          g.fill(var129 + var125 + 6, 25, var129 + var125 + 6 + 1, 41, 1716940933)
          var129 = var130 + 6
-         val var136: Int = AircraftLoadoutZonePlanner.INSTANCE.zoneLoadedMunitions(this.state, AircraftLoadoutZonePlanner.LoadoutZone.WINGS)
-         val fusCount: Int = AircraftLoadoutZonePlanner.INSTANCE.zoneLoadedMunitions(this.state, AircraftLoadoutZonePlanner.LoadoutZone.FUSELAGE)
-         val bayCount: Int = AircraftLoadoutZonePlanner.INSTANCE.zoneLoadedMunitions(this.state, AircraftLoadoutZonePlanner.LoadoutZone.BOMB_BAY)
+         val var136: Int = AircraftLoadoutZonePlanner.zoneLoadedMunitions(this.state, AircraftLoadoutZonePlanner.LoadoutZone.WINGS)
+         val fusCount: Int = AircraftLoadoutZonePlanner.zoneLoadedMunitions(this.state, AircraftLoadoutZonePlanner.LoadoutZone.FUSELAGE)
+         val bayCount: Int = AircraftLoadoutZonePlanner.zoneLoadedMunitions(this.state, AircraftLoadoutZonePlanner.LoadoutZone.BOMB_BAY)
          val wingW: Int = if (var121) 56 else 74
          val fusW: Int = if (var121) 62 else 80
          val bayW: Int = if (var121) 66 else 86
@@ -2661,7 +2661,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          button$default(this, g, "Close", closeX, 23, var126, mx, my, false, 0, 0, null, AircraftLoadoutScreen::render$lambda$119, 1920, null)
          val topBarHits: Int = this.hits.size()
          val barLayout: AircraftLoadoutHotbar.BarLayout = AircraftLoadoutHotbar.INSTANCE
-            .layout(AircraftLoadoutHotbar.INSTANCE.slots(this.state), this.width, this.height, this.hotbarPage)
+            .layout(AircraftLoadoutHotbar.slots(this.state), this.width, this.height, this.hotbarPage)
          this.hotbarPage = if (barLayout != null) barLayout.getPage() else 0
          var var137: Int = 2
          if (this.activeZone != null && this.selectedMount == null && !this.presetsOpen && this.nameInput == null) {
@@ -2687,21 +2687,21 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
          val var142: java.util.Collection = HashSet()
 
          for (Object item$iv : $this$filter$iv) {
-            var142.add(java.lang.String.valueOf((var158 as AircraftLoadoutHotbar.Station).getNumber()))
+            var142.add(String.valueOf((var158 as AircraftLoadoutHotbar.Station).getNumber()))
          }
 
          val occupiedStations: HashSet = var142 as HashSet
          if (this.selectedMount == null && !this.presetsOpen && this.nameInput == null) {
             val var139: ArrayList = ArrayList()
             val var143: Double = AircraftMountPresentation.sweepFraction(wingMass, partial)
-            val var152: Double = if (!java.lang.Double.isInfinite(var143) && !java.lang.Double.isNaN(var143))
+            val var152: Double = if (!Double.isInfinite(var143) && !Double.isNaN(var143))
                0.0
                else
                AircraftMountPresentation.speed(wingMass, partial)
 
             for (AircraftLoadoutHotbar.Station station : stations) {
                val var178: AircraftMountView = var173.getMount()
-               val var184: Vec3 = if (!java.lang.Double.isInfinite(var143) && !java.lang.Double.isNaN(var143))
+               val var184: Vec3 = if (!Double.isInfinite(var143) && !Double.isNaN(var143))
                   var178.positionAtFraction(var173.getPositionIndex(), var143)
                   else
                   var178.position(var173.getPositionIndex(), var152)
@@ -2709,15 +2709,15 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                val lines: Vec3 = VectorToolKt.worldToScreen(Vec3(var192.x, var192.y, var192.z))
                if (!(lines.z <= 0.0)) {
                   var lineH: Double = lines.x
-                  if (!java.lang.Double.isInfinite(lines.x) && !java.lang.Double.isNaN(lineH)) {
+                  if (!Double.isInfinite(lines.x) && !Double.isNaN(lineH)) {
                      lineH = lines.y
-                     if (!java.lang.Double.isInfinite(lines.y)
-                        && !java.lang.Double.isNaN(lineH)
+                     if (!Double.isInfinite(lines.y)
+                        && !Double.isNaN(lineH)
                         && !(lines.x < var137 - 4.0)
                         && !(lines.x > this.width + 12.0)
                         && !(lines.y < 36.0)
                         && !(lines.y > this.height + 12.0)) {
-                        var139.add(AircraftLoadoutLayout.Anchor(var178.getId(), java.lang.String.valueOf(var173.getNumber()), lines.x.toInt(), lines.y.toInt()))
+                        var139.add(AircraftLoadoutLayout.Anchor(var178.getId(), String.valueOf(var173.getNumber()), lines.x.toInt(), lines.y.toInt()))
                      }
                   }
                }
@@ -2772,7 +2772,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                   CollectionsKt.throwIndexOverflow()
                }
 
-               val var186: java.lang.String = var175 as java.lang.String
+               val var186: String = var175 as String
                val var203: Int = RangesKt.coerceAtMost(104, this.width - 160)
                val boxH: Int = 50 + var180 * 21
                val bottomY: AircraftLoadoutScreen.Quote = this.presetQuote(var186)
@@ -2865,7 +2865,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             val `destination$iv$ivx`: java.util.Collection = ArrayList()
 
             for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-               var332 = this.state.getStores().get(widest as java.lang.String)
+               var332 = this.state.getStores().get(widest as String)
                if (var332 != null) {
                   `destination$iv$ivx`.add(var332)
                }
@@ -2983,7 +2983,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                )}${if (var155.getPositions().size() > 1) " · paired stations" else ""}"
             }
 
-            g.drawString(this.font, this.font.plainSubstrByWidth((java.lang.String)var332, var168 - 12), var177 + 6, var228 + 6, -12566464, false)
+            g.drawString(this.font, this.font.plainSubstrByWidth((String)var332, var168 - 12), var177 + 6, var228 + 6, -12566464, false)
             val var261: Int = var228 + 18
             var332 = var232.iterator()
             val var264: java.util.Iterator = (java.util.Iterator)var332
@@ -3032,7 +3032,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                var countY: Int
                var cap: Int
                var sliderY: AircraftLoadoutZonePlanner.StationProposal
-               var less: java.lang.String
+               var less: String
                var var293: AircraftStoreView
                run label962@{
                   var293 = var289 as AircraftStoreView
@@ -3072,15 +3072,15 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                }
 
                val moreRefusal: Boolean = sliderY != null
-                  && this.fits(var155, var293, cap, (java.util.Map<java.lang.String, java.lang.String>)var332, (java.util.Map<java.lang.String, Integer>)var332)
-               val trackX: java.lang.String = this.ammoOf(var293.getId())
+                  && this.fits(var155, var293, cap, (java.util.Map<String, String>)var332, (java.util.Map<String, Integer>)var332)
+               val trackX: String = this.ammoOf(var293.getId())
                val trackW: AircraftLoadoutScreen.Quote = this.quote(
-                  (java.util.Map<java.lang.String, java.lang.String>)var332, (java.util.Map<java.lang.String, Integer>)var332
+                  (java.util.Map<String, String>)var332, (java.util.Map<String, Integer>)var332
                )
                var332 = var293.getCapacity()
                val grooveY: Int = AircraftLoadoutCost.rounds((var332 ?: 1).toInt(), var155.getPositions().size(), cap)
                this.inventorySlot(g, displayCopies, countY, this.state.getSelections().get(var155.getId()) == var293.getId())
-               val bayCap: Item = this.resolveItem(AircraftLoadoutHotbar.INSTANCE.resolveIconItem(var293))
+               val bayCap: Item = this.resolveItem(AircraftLoadoutHotbar.resolveIconItem(var293))
                g.renderItem(ItemStack(bayCap as ItemLike), displayCopies + 1, countY + 1)
                if (!moreRefusal || !trackW.getAffordable()) {
                   g.fill(RenderType.guiOverlay(), displayCopies + 1, countY + 1, displayCopies + 17, countY + 17, -1725947872)
@@ -3096,14 +3096,14 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                   g.fill(RenderType.guiOverlay(), displayCopies + 1, countY + 1, displayCopies + 17, countY + 17, 1627389951)
                   val capX: AircraftLoadoutZonePlanner.MirrorOutcome = if (sliderY != null) sliderY.getMirrorOutcome() else null
                   if (capX is AircraftLoadoutZonePlanner.MirrorOutcome.BothSides) {
-                     var332 = CollectionsKt.listOf(Component.literal("Hold Shift to fit this wing only").withStyle(ChatFormatting.GRAY))
+                     var332 = listOf(Component.literal("Hold Shift to fit this wing only").withStyle(ChatFormatting.GRAY))
                   } else if (capX is AircraftLoadoutZonePlanner.MirrorOutcome.OneSideByChoice) {
                      var332 = if ((capX as AircraftLoadoutZonePlanner.MirrorOutcome.OneSideByChoice).getShiftHeld())
-                        CollectionsKt.listOf(Component.literal("Shift held: fitting this wing only").withStyle(ChatFormatting.YELLOW))
+                        listOf(Component.literal("Shift held: fitting this wing only").withStyle(ChatFormatting.YELLOW))
                         else
-                        CollectionsKt.emptyList()
+                        emptyList()
                   } else if (capX is AircraftLoadoutZonePlanner.MirrorOutcome.OneSideForced) {
-                     var332 = CollectionsKt.listOf(
+                     var332 = listOf(
                         Component.literal("Fits this side only: ${(capX as AircraftLoadoutZonePlanner.MirrorOutcome.OneSideForced).getReason()}")
                            .withStyle(ChatFormatting.YELLOW)
                      )
@@ -3112,18 +3112,18 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                         throw NoWhenBranchMatchedException()
                      }
 
-                     var332 = CollectionsKt.emptyList()
+                     var332 = emptyList()
                   }
 
-                  val var319: java.lang.String = AircraftTargetingSubTab.Companion.of(var293).getLabel()
+                  val var319: String = AircraftTargetingSubTab.Companion.of(var293).getLabel()
                   var332 = this
                   val fillW: Array<MutableComponent> = new MutableComponent[]{
                      Component.literal(var293.getName()),
                      Component.literal("${var293.getCategoryLabel()} · $var319").withStyle(ChatFormatting.GREEN),
-                     Component.literal(AircraftGuidanceLabels.INSTANCE.description(var293.getGuidanceMode())).withStyle(ChatFormatting.GREEN),
+                     Component.literal(AircraftGuidanceLabels.description(var293.getGuidanceMode())).withStyle(ChatFormatting.GREEN),
                      null
                   }
-                  val var10003: java.lang.Double = var293.getSelectionMassKg()
+                  val var10003: Double = var293.getSelectionMassKg()
                   val var370: Double
                   if (var10003 != null) {
                      var370 = var10003
@@ -3136,7 +3136,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                   var var10002: java.util.List
                   run label1251@{
                      fillW[3] = Component.literal("${var370.toInt()} kg${if (cap > 1) " · $cap munitions" else ""}").withStyle(ChatFormatting.GREEN)
-                     var360 = CollectionsKt.listOf(fillW)
+                     var360 = listOf(fillW)
                      if (sliderY != null) {
                         val var105: java.util.List = this.companionLines(var155, sliderY)
                         var332 = this
@@ -3146,12 +3146,12 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                         }
                      }
 
-                     var var366: java.lang.String = less
+                     var var366: String = less
                      if (less == null) {
                         var366 = "Invalid equipment combination"
                      }
 
-                     var10002 = CollectionsKt.listOf(Component.literal(var366).withStyle(ChatFormatting.RED))
+                     var10002 = listOf(Component.literal(var366).withStyle(ChatFormatting.RED))
                   }
 
                   var360 = CollectionsKt.plus(CollectionsKt.plus(CollectionsKt.plus(var360, var10002), var332 as java.lang.Iterable), this.helmetLines(var293))
@@ -3169,11 +3169,11 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
 
                   var360 = CollectionsKt.plus(var360, `destination$iv$ivxxxx` as java.util.List)
                   if (moreRefusal) {
-                     var10002 = CollectionsKt.emptyList()
+                     var10002 = emptyList()
                   } else {
-                     var var368: java.lang.String = CollectionsKt.firstOrNull(
-                        this.state.loadoutErrors((java.util.Map<java.lang.String, java.lang.String>)var332, (java.util.Map<java.lang.String, Integer>)var332)
-                     ) as java.lang.String
+                     var var368: String = CollectionsKt.firstOrNull(
+                        this.state.loadoutErrors((java.util.Map<String, String>)var332, (java.util.Map<String, Integer>)var332)
+                     ) as String
                      if (var368 == null) {
                         var368 = less
                         if (less == null) {
@@ -3181,14 +3181,14 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                         }
                      }
 
-                     var10002 = CollectionsKt.listOf(Component.literal(var368).withStyle(ChatFormatting.RED))
+                     var10002 = listOf(Component.literal(var368).withStyle(ChatFormatting.RED))
                   }
 
                   var332.hovered = CollectionsKt.plus(
                      CollectionsKt.plus(
                         CollectionsKt.plus(var360, var10002),
                         if (trackX != null)
-                           CollectionsKt.listOf(
+                           listOf(
                               Component.literal("Munitions: $grooveY × ${this.ammoName(trackX)} · you have ${this.owned(trackX)}")
                                  .withStyle(ChatFormatting.GRAY)
                            )
@@ -3197,9 +3197,9 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                               if (!(var293.getCategory() == "GUN_POD")
                                     && !(var293.getCategory() == "ROCKET_POD")
                                     && !(var293.getCategory() == "MISSILE_LAUNCHER"))
-                                 CollectionsKt.emptyList()
+                                 emptyList()
                                  else
-                                 CollectionsKt.listOf(Component.literal("Pod ammunition reloads from the aircraft inventory").withStyle(ChatFormatting.GRAY))
+                                 listOf(Component.literal("Pod ammunition reloads from the aircraft inventory").withStyle(ChatFormatting.GRAY))
                            )
                      ),
                      this.quoteLines(trackW)
@@ -3210,7 +3210,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                this.hits.add(AircraftLoadoutScreen.Hit(displayCopies, countY, 18, 18, AircraftLoadoutScreen::render$lambda$154$lambda$142$lambda$141))
             }
 
-            var var285: java.lang.String
+            var var285: String
             var var363: java.util.Map
             run label949@{
                var270 = var265 + 18 * var69 + 6
@@ -3255,7 +3255,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             } else {
                run label1358@{
                   for (Object element$iv : $this$any$iv) {
-                     val var345: AircraftStoreView = this.state.getStores().get(var300 as java.lang.String)
+                     val var345: AircraftStoreView = this.state.getStores().get(var300 as String)
                      if ((if (var345 != null) var345.getCategory() else null) == "GUN_TURRET") {
                         var346 = true
                         return@label1358
@@ -3292,14 +3292,14 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                if (var281 != null) {
                   var var364: java.util.List = this.hovered
                   if (this.hovered == null) {
-                     var364 = CollectionsKt.emptyList()
+                     var364 = emptyList()
                   }
 
                   this.hovered = CollectionsKt.plus(var364, this.companionLines(var155, var281))
                } else if (var285 != null) {
                   var var365: java.util.List = this.hovered
                   if (this.hovered == null) {
-                     var365 = CollectionsKt.emptyList()
+                     var365 = emptyList()
                   }
 
                   this.hovered = CollectionsKt.plus(var365, Component.literal(var285).withStyle(ChatFormatting.RED))
@@ -3380,7 +3380,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                   this.quote(this.state.getSelections(), MapsKt.plus(this.state.getCounts(), TuplesKt.to(var155.getId(), var297 + 1)))
                   else
                   null
-               val var313: java.lang.String = if (var296 != null)
+               val var313: String = if (var296 != null)
                   this.bayCountRefusal(var155, var296, var297 + 1)
                   else
                   "Select a store for ${var155.getName()} first"
@@ -3423,7 +3423,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
                if (var311 != null) {
                   this.hover(mx, my, var177 + var168 - 24, var308, 18, 14, var311, "One more in this bay")
                } else if (var313 != null && mx < var177 + var168 - 6 && var177 + var168 - 24 <= mx && var308 <= my && my < var308 + 14) {
-                  this.hovered = CollectionsKt.listOf(Component.literal(var313).withStyle(ChatFormatting.RED))
+                  this.hovered = listOf(Component.literal(var313).withStyle(ChatFormatting.RED))
                   this.nextHoverStatus = var313
                }
 
@@ -3474,9 +3474,9 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             this.renderHotbar(g, barLayout, mx, my)
          }
 
-         val var150: java.lang.String = if (var116.getHasMirrorMounts()) " · Shift+Click: 1 wing" else ""
-         val var157: java.lang.String = if (hasBombBay) "Wings / Fuselage / Bomb Bay" else "Wings / Fuselage"
-         val var353: java.lang.String
+         val var150: String = if (var116.getHasMirrorMounts()) " · Shift+Click: 1 wing" else ""
+         val var157: String = if (hasBombBay) "Wings / Fuselage / Bomb Bay" else "Wings / Fuselage"
+         val var353: String
          if (this.pending) {
             var353 = "Fitting equipment…"
          } else if (!this.editable()) {
@@ -3585,7 +3585,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
    }
 
    @JvmStatic
-   fun `cameraFit$lambda$14`(`this$0`: AircraftLoadoutScreen, `$vehicle`: VehicleEntity, `$center`: Vec3, eye: Vec3): java.lang.Double {
+   fun `cameraFit$lambda$14`(`this$0`: AircraftLoadoutScreen, `$vehicle`: VehicleEntity, `$center`: Vec3, eye: Vec3): Double {
       return `this$0`.blockedDistance(`$vehicle`, `$center`, eye)
    }
 
@@ -3595,13 +3595,13 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
    }
 
    @JvmStatic
-   fun `bayCountRefusal$lambda$44`(`this$0`: AircraftLoadoutScreen, choices: java.util.Map, counts: java.util.Map): java.lang.String {
+   fun `bayCountRefusal$lambda$44`(`this$0`: AircraftLoadoutScreen, choices: java.util.Map, counts: java.util.Map): String {
       val q: AircraftLoadoutScreen.Quote = `this$0`.quote(choices, counts)
       return if (q.getAffordable()) null else `this$0`.quoteStatus(q)
    }
 
    @JvmStatic
-   fun `baySliderCap$lambda$45`(`this$0`: AircraftLoadoutScreen, `$mount`: AircraftMountView, `$store`: AircraftStoreView, c: Int): java.lang.String {
+   fun `baySliderCap$lambda$45`(`this$0`: AircraftLoadoutScreen, `$mount`: AircraftMountView, `$store`: AircraftStoreView, c: Int): String {
       return `this$0`.bayCountRefusal(`$mount`, `$store`, c)
    }
 
@@ -3618,8 +3618,8 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
 
    @JvmStatic
    fun `zonePillButton$lambda$76`(`this$0`: AircraftLoadoutScreen, `$zone`: AircraftLoadoutZonePlanner.LoadoutZone): Unit {
-      val var10001: java.lang.String = `this$0`.state.getDefinition().getName()
-      val var10002: java.lang.String = `$zone`.getLabel().toLowerCase(Locale.ROOT)
+      val var10001: String = `this$0`.state.getDefinition().getName()
+      val var10002: String = `$zone`.getLabel().toLowerCase(Locale.ROOT)
       `this$0`.notify("$var10001 has no $var10002 stations.", true)
       return Unit
    }
@@ -3649,7 +3649,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       `$zone`: AircraftLoadoutZonePlanner.LoadoutZone,
       `$clearQuote`: AircraftLoadoutScreen.Quote
    ): Unit {
-      var var10000: java.lang.String = `this$0`.notEditableReason()
+      var var10000: String = `this$0`.notEditableReason()
       if (var10000 == null) {
          if (`$clearRes` == AircraftLoadoutZonePlanner.ClearZoneResult.AlreadyEmpty.INSTANCE) {
             var10000 = "${`$zone`.getLabel()} is already empty"
@@ -3723,8 +3723,8 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
    }
 
    @JvmStatic
-   fun `renderSliderRow$lambda$104`(`this$0`: AircraftLoadoutScreen, `$reason`: java.lang.String): Unit {
-      var var10001: java.lang.String = `this$0`.notEditableReason()
+   fun `renderSliderRow$lambda$104`(`this$0`: AircraftLoadoutScreen, `$reason`: String): Unit {
+      var var10001: String = `this$0`.notEditableReason()
       if (var10001 == null) {
          var10001 = `$reason`
       }
@@ -3737,7 +3737,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
    fun `renderSliderRow$lambda$106`(
       `this$0`: AircraftLoadoutScreen, `$option`: AircraftLoadoutZonePlanner.SliderOption, `$prevStep`: AircraftLoadoutZonePlanner.SliderStep
    ): Unit {
-      val var10000: java.lang.String = `this$0`.notEditableReason()
+      val var10000: String = `this$0`.notEditableReason()
       if (var10000 != null) {
          `this$0`.notify(var10000, true)
       } else if (`$option`.getCurrentStepIndex() == 0) {
@@ -3759,11 +3759,11 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
    fun `renderSliderRow$lambda$109`(
       `this$0`: AircraftLoadoutScreen, `$option`: AircraftLoadoutZonePlanner.SliderOption, `$nextStep`: AircraftLoadoutZonePlanner.SliderStep
    ): Unit {
-      val var10000: java.lang.String = `this$0`.notEditableReason()
+      val var10000: String = `this$0`.notEditableReason()
       if (var10000 != null) {
          `this$0`.notify(var10000, true)
       } else if (`$option`.getCurrentStepIndex() >= CollectionsKt.getLastIndex(`$option`.getSteps())) {
-         var var10001: java.lang.String = `$option`.getLimitReason()
+         var var10001: String = `$option`.getLimitReason()
          if (var10001 == null) {
             var10001 = "Already at maximum (${`$option`.getMaxTotal()}) for ${`$option`.getStore().getName()}"
          }
@@ -3828,8 +3828,8 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
    }
 
    @JvmStatic
-   fun `render$lambda$127$lambda$125`(`this$0`: AircraftLoadoutScreen, `$quote`: AircraftLoadoutScreen.Quote, `$name`: java.lang.String): Unit {
-      var var10000: java.lang.String = `this$0`.notEditableReason()
+   fun `render$lambda$127$lambda$125`(`this$0`: AircraftLoadoutScreen, `$quote`: AircraftLoadoutScreen.Quote, `$name`: String): Unit {
+      var var10000: String = `this$0`.notEditableReason()
       if (var10000 == null) {
          run label26@{
             if (`$quote` != null) {
@@ -3853,7 +3853,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
    }
 
    @JvmStatic
-   fun `render$lambda$127$lambda$126`(`this$0`: AircraftLoadoutScreen, `$name`: java.lang.String): Unit {
+   fun `render$lambda$127$lambda$126`(`this$0`: AircraftLoadoutScreen, `$name`: String): Unit {
       if (submit$default(`this$0`, "LOAD_PRESET", null, null, `$name`, 6, null)) {
          `this$0`.presetsOpen = false
       }
@@ -3883,7 +3883,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
 
    @JvmStatic
    fun `render$lambda$154$lambda$136`(it: AircraftLoadoutHotbar.Station): java.lang.CharSequence {
-      return java.lang.String.valueOf(it.getNumber())
+      return String.valueOf(it.getNumber())
    }
 
    @JvmStatic
@@ -3968,7 +3968,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       return Unit
    }
 
-   private data class ActiveBayDrag(mount: AircraftMountView, store: AircraftStoreView, maxCopies: Int, trackX: Int, trackW: Int, copies: Int) {
+   private data class ActiveBayDrag(val mount: AircraftMountView, val store: AircraftStoreView, val maxCopies: Int, val trackX: Int, val trackW: Int, val copies: Int) {
       public final val mount: AircraftMountView
       public final val store: AircraftStoreView
       public final val maxCopies: Int
@@ -4059,7 +4059,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       }
    }
 
-   private data class ActiveZoneDrag(storeId: String, option: SliderOption, trackX: Int, trackW: Int, stepIndex: Int) {
+   private data class ActiveZoneDrag(val storeId: String, val option: SliderOption, val trackX: Int, val trackW: Int, val stepIndex: Int) {
       public final val storeId: String
       public final val option: SliderOption
       public final val trackX: Int
@@ -4137,7 +4137,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       }
    }
 
-   private data class BaySliderRegion(mount: AircraftMountView, store: AircraftStoreView, maxCopies: Int, trackX: Int, trackY: Int, trackW: Int, trackH: Int) {
+   private data class BaySliderRegion(val mount: AircraftMountView, val store: AircraftStoreView, val maxCopies: Int, val trackX: Int, val trackY: Int, val trackW: Int, val trackH: Int) {
       public final val mount: AircraftMountView
       public final val store: AircraftStoreView
       public final val maxCopies: Int
@@ -4354,7 +4354,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       }
    }
 
-   private data class Notice(text: String, error: Boolean, expiresAtTick: Int, clickedAfter: Boolean = false) {
+   private data class Notice(val text: String, val error: Boolean, val expiresAtTick: Int, val clickedAfter: Boolean = false) {
       public final val text: String
       public final val error: Boolean
       public final val expiresAtTick: Int
@@ -4394,8 +4394,8 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       }
 
       public override fun hashCode(): Int {
-         return ((this.text.hashCode() * 31 + java.lang.Boolean.hashCode(this.error)) * 31 + Integer.hashCode(this.expiresAtTick)) * 31
-            + java.lang.Boolean.hashCode(this.clickedAfter)
+         return ((this.text.hashCode() * 31 + Boolean.hashCode(this.error)) * 31 + Integer.hashCode(this.expiresAtTick)) * 31
+            + Boolean.hashCode(this.clickedAfter)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -4418,7 +4418,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       }
    }
 
-   private data class Orbit(yawOffset: Float, pitch: Float) {
+   private data class Orbit(val yawOffset: Float, val pitch: Float) {
       public final val yawOffset: Float
       public final val pitch: Float
 
@@ -4444,7 +4444,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       }
 
       public override fun hashCode(): Int {
-         return java.lang.Float.hashCode(this.yawOffset) * 31 + java.lang.Float.hashCode(this.pitch)
+         return Float.hashCode(this.yawOffset) * 31 + Float.hashCode(this.pitch)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -4454,16 +4454,16 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
             return false
          } else {
             val var2: AircraftLoadoutScreen.Orbit = other as AircraftLoadoutScreen.Orbit
-            if (java.lang.Float.compare(this.yawOffset, (other as AircraftLoadoutScreen.Orbit).yawOffset) != 0) {
+            if (Float.compare(this.yawOffset, (other as AircraftLoadoutScreen.Orbit).yawOffset) != 0) {
                return false
             } else {
-               return java.lang.Float.compare(this.pitch, var2.pitch) == 0
+               return Float.compare(this.pitch, var2.pitch) == 0
             }
          }
       }
    }
 
-   private data class Quote(plan: Plan, missing: List<Shortfall>, exempt: Boolean) {
+   private data class Quote(val plan: Plan, val missing: List<Shortfall>, val exempt: Boolean) {
       public final val plan: Plan
       public final val missing: List<Shortfall>
       public final val exempt: Boolean
@@ -4501,7 +4501,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       }
 
       public override fun hashCode(): Int {
-         return (this.plan.hashCode() * 31 + this.missing.hashCode()) * 31 + java.lang.Boolean.hashCode(this.exempt)
+         return (this.plan.hashCode() * 31 + this.missing.hashCode()) * 31 + Boolean.hashCode(this.exempt)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -4522,7 +4522,7 @@ public class AircraftLoadoutScreen(state: AircraftArmamentSnapshot) : Screen(Com
       }
    }
 
-   private data class SliderRegion(storeId: String, option: SliderOption, trackX: Int, trackY: Int, trackW: Int, trackH: Int) {
+   private data class SliderRegion(val storeId: String, val option: SliderOption, val trackX: Int, val trackY: Int, val trackW: Int, val trackH: Int) {
       public final val storeId: String
       public final val option: SliderOption
       public final val trackX: Int

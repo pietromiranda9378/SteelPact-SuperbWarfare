@@ -60,7 +60,7 @@ internal object AircraftDebrisContact {
       if (var10000 == null) {
          return null
       } else if (var10000.isInside()) {
-         return java.lang.Double.NEGATIVE_INFINITY
+         return Double.NEGATIVE_INFINITY
       } else {
          return if (var10000.getDirection() === Direction.UP) var10000.getLocation().y else null
       }
@@ -75,7 +75,7 @@ internal object AircraftDebrisContact {
          val aa: java.util.List = separation$axes(aq)
          val var39: java.util.List = separation$axes(bq)
          val delta: Vec3 = a.subtract(b)
-         var var40: Double = java.lang.Double.POSITIVE_INFINITY
+         var var40: Double = Double.POSITIVE_INFINITY
          var normal: Vec3 = Vec3.ZERO
          val var46: java.util.Collection = CollectionsKt.plus(aa, var39)
          val candidate: java.lang.Iterable = aa
@@ -94,7 +94,7 @@ internal object AircraftDebrisContact {
          }
 
          for (Vec3 candidatex : CollectionsKt.plus(
-            CollectionsKt.plus(var46, (java.util.List)destination$iv$iv), CollectionsKt.listOf(new Vec3[]{Vec3(1.0, 0.0, 0.0), Vec3(0.0, 0.0, 1.0)})
+            CollectionsKt.plus(var46, (java.util.List)destination$iv$iv), listOf(new Vec3[]{Vec3(1.0, 0.0, 0.0), Vec3(0.0, 0.0, 1.0)})
          )) {
             if (!(candidatex.lengthSqr() < 1.0E-10)) {
                val var43: Vec3 = candidatex.normalize()
@@ -116,7 +116,7 @@ internal object AircraftDebrisContact {
 
    @JvmStatic
    fun `separation$axes`(q: Quaternionf): MutableList<Vec3> {
-      val var11: java.lang.Iterable = CollectionsKt.listOf(
+      val var11: java.lang.Iterable = listOf(
          new Vector3f[]{Vector3f(1.0F, 0.0F, 0.0F), Vector3f(0.0F, 1.0F, 0.0F), Vector3f(0.0F, 0.0F, 1.0F)}
       )
       val `destination$iv$iv`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var11, 10))

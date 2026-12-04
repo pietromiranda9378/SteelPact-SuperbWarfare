@@ -17,7 +17,7 @@ import org.joml.Matrix4f
 public object VehicleReticleRenderer {
    private const val FONT_CAP: Float = 7.0F
    private final val HALO_OFFSETS: List<Pair<Int, Int>> =
-      CollectionsKt.listOf(
+      listOf(
          new Pair[]{
             TuplesKt.to(-1, -1),
             TuplesKt.to(0, -1),
@@ -53,7 +53,7 @@ public object VehicleReticleRenderer {
       RenderSystem.setShader(VehicleReticleRenderer::draw$lambda$0)
       RenderSystem.disableCull()
       buffer.begin(Mode.TRIANGLES, DefaultVertexFormat.POSITION_COLOR)
-      VehicleReticleGeometry.INSTANCE.emit(family, channel, frame, VehicleReticleRenderer::draw$lambda$1)
+      VehicleReticleGeometry.emit(family, channel, frame, VehicleReticleRenderer::draw$lambda$1)
       BufferUploader.drawWithShader(buffer.end())
       RenderSystem.enableCull()
       RenderSystem.setShader(VehicleReticleRenderer::draw$lambda$2)
@@ -61,7 +61,7 @@ public object VehicleReticleRenderer {
 
       for (ReticleMark mark : family.marks(channel)) {
          if (readout is ReticleMark.Text) {
-            val var10002: java.lang.String = (readout as ReticleMark.Text).getText()
+            val var10002: String = (readout as ReticleMark.Text).getText()
             val var10003: Double = frame.x((readout as ReticleMark.Text).getX())
             val var10004: Double = frame.y((readout as ReticleMark.Text).getY(), (readout as ReticleMark.Text).getAnchor())
             val var10009: Int = (readout as ReticleMark.Text).getInk()
@@ -81,7 +81,7 @@ public object VehicleReticleRenderer {
       }
 
       for (ReticleReadout readout : family.getReadouts()) {
-         val var28: java.lang.String = var27.text(rangeText, zoomText)
+         val var28: String = var27.text(rangeText, zoomText)
          val var29: Double = sightX + var27.getX() * pixelsPerUnit
          val var30: Double = sightY + var27.getY() * pixelsPerUnit
          val var31: Int = var27.getInk()
@@ -132,7 +132,7 @@ public object VehicleReticleRenderer {
       val xi: Int = Math.round(x)
       val yi: Int = Math.round(y)
 
-      for (Pair var12 : CollectionsKt.listOf(new Pair[]{TuplesKt.to(1, -1073741824), TuplesKt.to(0, -53200)})) {
+      for (Pair var12 : listOf(new Pair[]{TuplesKt.to(1, -1073741824), TuplesKt.to(0, -53200)})) {
          val edge: Int = (var12.component1() as java.lang.Number).toInt()
          val color: Int = (var12.component2() as java.lang.Number).toInt()
          g.fill(xi - 12 - edge, yi - 1 - edge, xi - 3 + edge, yi + 1 + edge, color)
@@ -142,7 +142,7 @@ public object VehicleReticleRenderer {
       }
 
       val var11: Font = Minecraft.getInstance().font
-      val var13: java.lang.String = "NO RETICLE: $vehicleId"
+      val var13: String = "NO RETICLE: $vehicleId"
       g.drawString(var11, var13, xi - var11.width(var13) / 2, yi + 16, -53200, true)
    }
 
@@ -164,7 +164,7 @@ public object VehicleReticleRenderer {
    }
 
    @JvmStatic
-   fun `text$lambda$3`(`$font`: Font, `$value`: java.lang.String, cap: Double): Double {
+   fun `text$lambda$3`(`$font`: Font, `$value`: String, cap: Double): Double {
       return `$font`.width(`$value`) * cap / 7.0F
    }
 }

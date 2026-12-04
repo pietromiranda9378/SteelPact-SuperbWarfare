@@ -38,12 +38,12 @@ public object AircraftHelmetSightClient {
 
    private fun limit(vehicle: VehicleEntity, seek: AircraftSeekView?): Double? {
       if (seek != null && seek.getActiveAam() && seek.getCategory() == "AIR_TO_AIR") {
-         val var10000: java.lang.String = AircraftStoreWeapons.INSTANCE.mountId(seek.getWeaponId())
+         val var10000: String = AircraftStoreWeapons.mountId(seek.getWeaponId())
          label19@
          if (var10000 == null) {
             return null
          } else {
-            val var5: JsonObject = AircraftArmamentManager.INSTANCE.equippedStore$superbwarfare(vehicle, var10000)
+            val var5: JsonObject = AircraftArmamentManager.equippedStore$superbwarfare(vehicle, var10000)
             return if (var5 == null) null else AircraftHelmetSight.limit(AircraftArmamentManager.definition(vehicle), var5)
          }
       } else {
@@ -62,18 +62,18 @@ public object AircraftHelmetSightClient {
          } else if (!VehicleFreeCameraController.isActive(player as Player)) {
             return null
          } else if (!AircraftArmamentClient.isPodActive(vehicle) && !AircraftTvClient.activeFor(vehicle)) {
-            val var10000: java.lang.Double = this.limit(vehicle, seek)
+            val var10000: Double = this.limit(vehicle, seek)
             if (var10000 == null) {
                return null
             } else {
                val limit: Double = var10000
                val view: Vec3 = Vec3(mc.gameRenderer.getMainCamera().getLookVector())
                var transform: Double = view.x
-               if (!java.lang.Double.isInfinite(view.x) && !java.lang.Double.isNaN(transform)) {
+               if (!Double.isInfinite(view.x) && !Double.isNaN(transform)) {
                   transform = view.y
-                  if (!java.lang.Double.isInfinite(view.y) && !java.lang.Double.isNaN(transform)) {
+                  if (!Double.isInfinite(view.y) && !Double.isNaN(transform)) {
                      transform = view.z
-                     if (!java.lang.Double.isInfinite(view.z) && !java.lang.Double.isNaN(transform) && !(view.lengthSqr() < 0.5)) {
+                     if (!Double.isInfinite(view.z) && !Double.isNaN(transform) && !(view.lengthSqr() < 0.5)) {
                         val var17: Matrix4d = vehicle.getVehicleTransform(partial)
                         val n: Vector3d = var17.transformDirection(Vector3d(0.0, 0.0, 1.0)).normalize()
                         val off: Double = AircraftHelmetSight.angleDegrees(Vec3(n.x, n.y, n.z), view)
@@ -100,7 +100,7 @@ public object AircraftHelmetSightClient {
    public fun tick(event: ClientTickEvent) {
       if (event.phase === Phase.END) {
          val mc: Minecraft = Minecraft.getInstance()
-         val vehicle: VehicleEntity = AircraftArmamentClient.INSTANCE.operatedVehicle$superbwarfare()
+         val vehicle: VehicleEntity = AircraftArmamentClient.operatedVehicle$superbwarfare()
          val var10000: AircraftHelmetSightClient.Cue
          if (latest != null) {
             val var6: AircraftHelmetSightClient.Cue = latest
@@ -470,7 +470,7 @@ public object AircraftHelmetSightClient {
       ticksSinceSend = 1073741823
    }
 
-   public data class Cue(vehicle: VehicleEntity, view: Vec3, local: Vec3, offDegrees: Double, limit: Double) {
+   public data class Cue(val vehicle: VehicleEntity, val view: Vec3, val local: Vec3, val offDegrees: Double, val limit: Double) {
       public final val vehicle: VehicleEntity
       public final val view: Vec3
       public final val local: Vec3
@@ -526,8 +526,8 @@ public object AircraftHelmetSightClient {
       }
 
       public override fun hashCode(): Int {
-         return (((this.vehicle.hashCode() * 31 + this.view.hashCode()) * 31 + this.local.hashCode()) * 31 + java.lang.Double.hashCode(this.offDegrees)) * 31
-            + java.lang.Double.hashCode(this.limit)
+         return (((this.vehicle.hashCode() * 31 + this.view.hashCode()) * 31 + this.local.hashCode()) * 31 + Double.hashCode(this.offDegrees)) * 31
+            + Double.hashCode(this.limit)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -543,10 +543,10 @@ public object AircraftHelmetSightClient {
                return false
             } else if (!(this.local == var2.local)) {
                return false
-            } else if (java.lang.Double.compare(this.offDegrees, var2.offDegrees) != 0) {
+            } else if (Double.compare(this.offDegrees, var2.offDegrees) != 0) {
                return false
             } else {
-               return java.lang.Double.compare(this.limit, var2.limit) == 0
+               return Double.compare(this.limit, var2.limit) == 0
             }
          }
       }

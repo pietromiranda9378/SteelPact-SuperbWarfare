@@ -62,21 +62,21 @@ internal object AircraftCountermeasureHud {
 
    @JvmStatic
    fun `rows$lambda$2$row`(
-      `$unlimited`: Boolean, label: java.lang.String, count: Int, needed: Int, ticks: Int, active: Boolean, key: java.lang.String, respond: Boolean
+      `$unlimited`: Boolean, label: String, count: Int, needed: Int, ticks: Int, active: Boolean, key: String, respond: Boolean
    ): AircraftCountermeasureHud.Row {
-      var var10001: java.lang.String = if (`$unlimited`) "∞" else java.lang.String.valueOf(RangesKt.coerceAtLeast(count, 0))
+      var var10001: String = if (`$unlimited`) "∞" else String.valueOf(RangesKt.coerceAtLeast(count, 0))
       val var8: Int = ticks
       val var17: Boolean = var8.toInt() > 0
-      var var10000: java.lang.String = label
+      var var10000: String = label
       var10001 = var10001
-      var var10002: java.lang.String = key
+      var var10002: String = key
       val var10003: Int = if (var17) var8 else null
-      val var29: java.lang.String
+      val var29: String
       if ((if (var17) var8 else null) != null) {
          val var24: Int = var10003.toInt()
          val var11: Locale = Locale.ROOT
          val var13: Array<Any> = new Object[]{var24.toDouble() / 20.0}
-         var10000 = java.lang.String.format(var11, "%.1fs", Arrays.copyOf(var13, var13.length))
+         var10000 = String.format(var11, "%.1fs", Arrays.copyOf(var13, var13.length))
          var10000 = label
          var10001 = var10001
          var10002 = key
@@ -90,7 +90,7 @@ internal object AircraftCountermeasureHud {
       )
    }
 
-   public data class Row(label: String, ammo: String, keyLabel: String, cooldown: String?, status: String, respond: Boolean = false) {
+   public data class Row(val label: String, val ammo: String, val keyLabel: String, val cooldown: String?, val status: String, val respond: Boolean = false) {
       public final val label: String
       public final val ammo: String
       public final val keyLabel: String
@@ -162,7 +162,7 @@ internal object AircraftCountermeasureHud {
                      + this.status.hashCode()
                )
                * 31
-            + java.lang.Boolean.hashCode(this.respond)
+            + Boolean.hashCode(this.respond)
       }
 
       public override operator fun equals(other: Any?): Boolean {

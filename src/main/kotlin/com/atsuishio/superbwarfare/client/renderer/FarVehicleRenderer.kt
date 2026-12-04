@@ -43,7 +43,7 @@ public object FarVehicleRenderer {
    private final val logger: Logger = LoggerFactory.getLogger(FarVehicleRenderer.class)
    private final val drawn: MutableSet<VehicleEntity> = Collections.newSetFromMap(IdentityHashMap())
    private final var rendering: Boolean
-   private final var activeVanillaFogStart: Float = java.lang.Float.NaN
+   private final var activeVanillaFogStart: Float = Float.NaN
 
    @JvmStatic
    public fun beginSensorPass(): Runnable {
@@ -61,7 +61,7 @@ public object FarVehicleRenderer {
    }
 
    public fun beginVehicleFog(vehicle: VehicleEntity, source: MultiBufferSource): com.atsuishio.superbwarfare.client.renderer.FarVehicleRenderer.VehicleFog? {
-      if (!rendering && FarVehicleRenderConfig.ENABLED.get() as java.lang.Boolean && FarTerrainClient.ready()) {
+      if (!rendering && FarVehicleRenderConfig.ENABLED.get() as Boolean && FarTerrainClient.ready()) {
          val mc: Minecraft = Minecraft.getInstance()
          if (vehicle.level() === mc.level
             && source === mc.renderBuffers().bufferSource()
@@ -89,7 +89,7 @@ public object FarVehicleRenderer {
    public fun endVehicleFog(state: com.atsuishio.superbwarfare.client.renderer.FarVehicleRenderer.VehicleFog?) {
       if (state != null) {
          run label29@{
-            activeVanillaFogStart = java.lang.Float.NaN
+            activeVanillaFogStart = Float.NaN
 
             try {
                state.getBuffers().endBatch()
@@ -107,7 +107,7 @@ public object FarVehicleRenderer {
    public fun markDrawn(vehicle: VehicleEntity) {
       if (!rendering) {
          drawn.add(vehicle)
-         FarVehicleDiagnostics.INSTANCE.visibility(vehicle, "DRAWN_NATIVE")
+         FarVehicleDiagnostics.visibility(vehicle, "DRAWN_NATIVE")
       }
    }
 
@@ -124,14 +124,14 @@ public object FarVehicleRenderer {
          val mc: Minecraft = Minecraft.getInstance()
          if (mc.level != null) {
             val level: ClientLevel = mc.level
-            val vehicleLevel: ClientLevel = if (FarVehicleRenderConfig.ENABLED.get()) FarVehicleClient.INSTANCE.currentLevel() else null
+            val vehicleLevel: ClientLevel = if (FarVehicleRenderConfig.ENABLED.get()) FarVehicleClient.currentLevel() else null
             val vehicles: Boolean = vehicleLevel === level && FarTerrainClient.ready()
             if (!vehicles && ClientProjectileTerrainImpacts.projectionRadius() == 0) {
                if (vehicleLevel != null) {
                   FarVehicleDiagnostics.renderPass$default(
                      FarVehicleDiagnostics.INSTANCE,
                      level.getGameTime(),
-                     FarVehicleClient.INSTANCE.getStore().values().size(),
+                     FarVehicleClient.getStore().values().size(),
                      0,
                      0,
                      FarTerrainClient.radius(),
@@ -149,17 +149,17 @@ public object FarVehicleRenderer {
                   val range: Int = FarEffectsClient.renderRadius()
                   val origin: Vec3 = camera.getPosition()
                   val var10000: java.util.List = if (!vehicles)
-                     CollectionsKt.emptyList()
+                     emptyList()
                      else
                      SequencesKt.toList(
                         SequencesKt.sortedWith(
-                           CollectionsKt.asSequence(FarVehicleClient.INSTANCE.getStore().values()), new FarVehicleRenderer$render$$inlined$sortedBy$1(origin)
+                           CollectionsKt.asSequence(FarVehicleClient.getStore().values()), new FarVehicleRenderer$render$$inlined$sortedBy$1(origin)
                         )
                      )
-                  val var71: FarEffectsClient.Frame = FarEffectsClient.INSTANCE.frame()
+                  val var71: FarEffectsClient.Frame = FarEffectsClient.frame()
                   if (var10000.isEmpty() && var71.isEmpty()) {
                      if (vehicles) {
-                        FarTerrainClient.INSTANCE.prioritize(CollectionsKt.emptyList())
+                        FarTerrainClient.prioritize(emptyList())
                      }
 
                      FarVehicleDiagnostics.renderPass$default(FarVehicleDiagnostics.INSTANCE, level.getGameTime(), 0, 0, 0, range, "EMPTY_FRAME", 0, 64, null)
@@ -174,11 +174,11 @@ public object FarVehicleRenderer {
                            var vehicle: Triple
                            try {
                               run label190@{
-                                 val var97: VehicleEntity = FarVehicleClient.INSTANCE.resolve(visible, event.getPartialTick())
+                                 val var97: VehicleEntity = FarVehicleClient.resolve(visible, event.getPartialTick())
                                  if (var97 != null) {
                                     val var98: VehicleEntity = if (!drawn.contains(var97)) var97 else null
                                     if (var98 != null) {
-                                       var99 = Triple(visible, var98, FarVehicleClient.INSTANCE.renderBounds(var98, event.getPartialTick()))
+                                       var99 = Triple(visible, var98, FarVehicleClient.renderBounds(var98, event.getPartialTick()))
                                        return@label190
                                     }
                                  }
@@ -188,7 +188,7 @@ public object FarVehicleRenderer {
 
                               vehicle = var99
                            } catch (var44: RuntimeException) {
-                              FarVehicleClient.INSTANCE.renderFailed((count as FarVehicleStore.Entry).getCurrent().getType())
+                              FarVehicleClient.renderFailed((count as FarVehicleStore.Entry).getCurrent().getType())
                               logger.warn(
                                  "Disabling far rendering for vehicle type {} until reload", (count as FarVehicleStore.Entry).getCurrent().getType(), var44
                               )
@@ -205,7 +205,7 @@ public object FarVehicleRenderer {
                         val var74: Frustum = Frustum(event.getPoseStack().last().pose(), var73)
                         var74.prepare(origin.x, origin.y, origin.z)
                         if (vehicles) {
-                           FarTerrainClient.INSTANCE.prioritize(CollectionsKt.emptyList())
+                           FarTerrainClient.prioritize(emptyList())
                         }
 
                         val sorting: VertexSorting = RenderSystem.getVertexSorting()
@@ -248,7 +248,7 @@ public object FarVehicleRenderer {
 
                                  renderer = var100
                               } catch (var42: RuntimeException) {
-                                 FarVehicleClient.INSTANCE.renderFailed(entry.getCurrent().getType())
+                                 FarVehicleClient.renderFailed(entry.getCurrent().getType())
                                  logger.warn("Disabling far rendering for vehicle type {} until reload", entry.getCurrent().getType(), var42)
                                  renderer = false
                               }
@@ -284,7 +284,7 @@ public object FarVehicleRenderer {
                                        var95
                                     )
                                     var79++
-                                    FarVehicleDiagnostics.INSTANCE.visibility(var91, "DRAWN_FAR")
+                                    FarVehicleDiagnostics.visibility(var91, "DRAWN_FAR")
                                     if (FarVehicleCopies.isCopy(var91)) {
                                        copyCount++
                                     }
@@ -294,12 +294,12 @@ public object FarVehicleRenderer {
 
                                  event.getPoseStack().popPose()
                               } catch (var41: RuntimeException) {
-                                 FarVehicleClient.INSTANCE.renderFailed(var89.getCurrent().getType())
+                                 FarVehicleClient.renderFailed(var89.getCurrent().getType())
                                  logger.warn("Disabling far rendering for vehicle type {} until reload", var89.getCurrent().getType(), var41)
                               }
                            }
 
-                           FarEffectsClient.INSTANCE.render(var71, event, var75)
+                           FarEffectsClient.render(var71, event, var75)
                         } catch (var43: java.lang.Throwable) {
                            try {
                               var78.endBatch()
@@ -309,7 +309,7 @@ public object FarVehicleRenderer {
                               RenderSystem.setShaderFogEnd(oldFogEnd)
                               activeVanillaFogStart = var77
                               rendering = false
-                              FarVehicleDiagnostics.INSTANCE.renderPass(level.getGameTime(), var10000.size(), var79, copyCount, range, "DRAW_ATTEMPTED", 0)
+                              FarVehicleDiagnostics.renderPass(level.getGameTime(), var10000.size(), var79, copyCount, range, "DRAW_ATTEMPTED", 0)
                            }
 
                            RenderSystem.setProjectionMatrix(var73, sorting)
@@ -317,7 +317,7 @@ public object FarVehicleRenderer {
                            RenderSystem.setShaderFogEnd(oldFogEnd)
                            activeVanillaFogStart = var77
                            rendering = false
-                           FarVehicleDiagnostics.INSTANCE.renderPass(level.getGameTime(), var10000.size(), var79, copyCount, range, "DRAW_ATTEMPTED", 0)
+                           FarVehicleDiagnostics.renderPass(level.getGameTime(), var10000.size(), var79, copyCount, range, "DRAW_ATTEMPTED", 0)
                         }
 
                         try {
@@ -328,7 +328,7 @@ public object FarVehicleRenderer {
                            RenderSystem.setShaderFogEnd(oldFogEnd)
                            activeVanillaFogStart = var77
                            rendering = false
-                           FarVehicleDiagnostics.INSTANCE.renderPass(level.getGameTime(), var10000.size(), var79, copyCount, range, "DRAW_ATTEMPTED", 0)
+                           FarVehicleDiagnostics.renderPass(level.getGameTime(), var10000.size(), var79, copyCount, range, "DRAW_ATTEMPTED", 0)
                         }
 
                         RenderSystem.setProjectionMatrix(var73, sorting)
@@ -336,7 +336,7 @@ public object FarVehicleRenderer {
                         RenderSystem.setShaderFogEnd(oldFogEnd)
                         activeVanillaFogStart = var77
                         rendering = false
-                        FarVehicleDiagnostics.INSTANCE.renderPass(level.getGameTime(), var10000.size(), var79, copyCount, range, "DRAW_ATTEMPTED", 0)
+                        FarVehicleDiagnostics.renderPass(level.getGameTime(), var10000.size(), var79, copyCount, range, "DRAW_ATTEMPTED", 0)
                      }
                   }
                }
@@ -355,11 +355,11 @@ public object FarVehicleRenderer {
 
    internal fun extendedProjection(original: Matrix4f, far: Float): Matrix4f? {
       val near: Float = original.m32() / (original.m22() - 1.0F)
-      return if (!java.lang.Float.isInfinite(near)
-            && !java.lang.Float.isNaN(near)
+      return if (!Float.isInfinite(near)
+            && !Float.isNaN(near)
             && !(near <= 0.0F)
-            && !java.lang.Float.isInfinite(far)
-            && !java.lang.Float.isNaN(far)
+            && !Float.isInfinite(far)
+            && !Float.isNaN(far)
             && !(far <= near))
          Matrix4f(original as Matrix4fc).m22(-(far + near) / (far - near)).m32(-(2.0F * far * near) / (far - near))
          else
@@ -379,7 +379,7 @@ public object FarVehicleRenderer {
       return (it.getThird() as AABB).getCenter().distanceToSqr(`$origin`)
    }
 
-   public data class VehicleFog(start: Float, end: Float, buffers: BufferSource) {
+   public data class VehicleFog(val start: Float, val end: Float, val buffers: BufferSource) {
       public final val start: Float
       public final val end: Float
       public final val buffers: BufferSource
@@ -411,7 +411,7 @@ public object FarVehicleRenderer {
       }
 
       public override fun hashCode(): Int {
-         return (java.lang.Float.hashCode(this.start) * 31 + java.lang.Float.hashCode(this.end)) * 31 + this.buffers.hashCode()
+         return (Float.hashCode(this.start) * 31 + Float.hashCode(this.end)) * 31 + this.buffers.hashCode()
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -421,9 +421,9 @@ public object FarVehicleRenderer {
             return false
          } else {
             val var2: FarVehicleRenderer.VehicleFog = other as FarVehicleRenderer.VehicleFog
-            if (java.lang.Float.compare(this.start, (other as FarVehicleRenderer.VehicleFog).start) != 0) {
+            if (Float.compare(this.start, (other as FarVehicleRenderer.VehicleFog).start) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.end, var2.end) != 0) {
+            } else if (Float.compare(this.end, var2.end) != 0) {
                return false
             } else {
                return this.buffers == var2.buffers

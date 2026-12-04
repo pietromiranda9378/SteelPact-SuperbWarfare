@@ -61,7 +61,7 @@ public object VehicleWeaponHudMetadata {
                         if (projectileType.equals("superbwarfare:projectile")) {
                            if (caliberMm != null) {
                               val var7: Double = caliberMm
-                              if (!java.lang.Double.isInfinite(var7) && !java.lang.Double.isNaN(var7) && !(caliberMm <= 0.0)) {
+                              if (!Double.isInfinite(var7) && !Double.isNaN(var7) && !(caliberMm <= 0.0)) {
                                  return if (caliberMm < 12.0) VehicleWeaponHudKind.LMG else VehicleWeaponHudKind.HMG
                               }
                            }
@@ -88,7 +88,7 @@ public object VehicleWeaponHudMetadata {
 
       for (Object element$iv$iv : $this$filter$iv) {
          val it: Int = (`element$iv$iv` as java.lang.Number).toInt()
-         if (!StringsKt.isBlank(names.get(it) as java.lang.CharSequence) && available.invoke(names.get(it)) as java.lang.Boolean) {
+         if (!StringsKt.isBlank(names.get(it) as java.lang.CharSequence) && available.invoke(names.get(it)) as Boolean) {
             `destination$iv$iv`.add(`element$iv$iv`)
          }
       }

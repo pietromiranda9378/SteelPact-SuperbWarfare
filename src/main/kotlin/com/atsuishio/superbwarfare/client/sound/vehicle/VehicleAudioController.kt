@@ -257,7 +257,7 @@ public object VehicleAudioController {
 
    @JvmStatic
    internal fun smoothstepEdge(edge0: Float, edge1: Float, x: Float): Float {
-      if (!java.lang.Float.isInfinite(x) && !java.lang.Float.isNaN(x) && edge0 != edge1) {
+      if (!Float.isInfinite(x) && !Float.isNaN(x) && edge0 != edge1) {
          val t: Float = RangesKt.coerceIn((x - edge0) / (edge1 - edge0), 0.0F, 1.0F)
          return t * t * (3.0F - 2.0F * t)
       } else {
@@ -267,7 +267,7 @@ public object VehicleAudioController {
 
    @JvmStatic
    public fun jetAspectGains(cosAspect: Float): com.atsuishio.superbwarfare.client.sound.vehicle.VehicleAudioController.JetAspectGains {
-      val c: Float = if (!java.lang.Float.isInfinite(cosAspect) && !java.lang.Float.isNaN(cosAspect)) RangesKt.coerceIn(cosAspect, -1.0F, 1.0F) else 0.0F
+      val c: Float = if (!Float.isInfinite(cosAspect) && !Float.isNaN(cosAspect)) RangesKt.coerceIn(cosAspect, -1.0F, 1.0F) else 0.0F
       val behind: Float = smoothstepEdge$superbwarfare(-0.15F, -0.85F, c)
       val front: Float = smoothstepEdge$superbwarfare(-0.35F, 0.65F, c)
       return VehicleAudioController.JetAspectGains(
@@ -290,7 +290,7 @@ public object VehicleAudioController {
 
    @JvmStatic
    public fun stepBurnerLevel(current: Float, lit: Boolean): Float {
-      val cur: Float = if (!java.lang.Float.isInfinite(current) && !java.lang.Float.isNaN(current)) RangesKt.coerceIn(current, 0.0F, 1.0F) else 0.0F
+      val cur: Float = if (!Float.isInfinite(current) && !Float.isNaN(current)) RangesKt.coerceIn(current, 0.0F, 1.0F) else 0.0F
       return RangesKt.coerceIn(cur + ((if (lit) 1.0F else 0.0F) - cur) * (if ((if (lit) 1.0F else 0.0F) > cur) 0.4F else 0.22F), 0.0F, 1.0F)
    }
 
@@ -312,10 +312,10 @@ public object VehicleAudioController {
       val ry: Double = camera.y - sy
       val rz: Double = camera.z - sz
       val dist: Double = Math.sqrt(rx * rx + ry * ry + (camera.z - sz) * (camera.z - sz))
-      if (!java.lang.Double.isInfinite(dist) && !java.lang.Double.isNaN(dist) && !(dist < 1.0E-4)) {
+      if (!Double.isInfinite(dist) && !Double.isNaN(dist) && !(dist < 1.0E-4)) {
          val fwd: Vector3d = vehicle.getVehicleTransform(1.0F).transformDirection(Vector3d(0.0, 0.0, 1.0))
          val fl: Double = Math.sqrt(fwd.x * fwd.x + fwd.y * fwd.y + fwd.z * fwd.z)
-         return if (!java.lang.Double.isInfinite(fl) && !java.lang.Double.isNaN(fl) && !(fl < 1.0E-4))
+         return if (!Double.isInfinite(fl) && !Double.isNaN(fl) && !(fl < 1.0E-4))
             RangesKt.coerceIn((float)((rx * fwd.x + ry * fwd.y + rz * fwd.z) / (dist * fl)), -1.0F, 1.0F)
             else
             0.0F
@@ -375,11 +375,11 @@ public object VehicleAudioController {
             state.setKnown(true)
             state.setRunning(on)
             state.setBurnerHeard(var60)
-            state.setStartTick(java.lang.Long.MIN_VALUE)
+            state.setStartTick(Long.MIN_VALUE)
          } else if (on && !state.getRunning()) {
             state.setRunning(true)
             state.setStartTick(now)
-            state.setReleaseAt(java.lang.Long.MIN_VALUE)
+            state.setReleaseAt(Long.MIN_VALUE)
             val var117: ResourceLocation = engine.getStart()
             if (var117 != null) {
                oneShot$default(INSTANCE, mc, var117, vehicle, rate, lag, 0.0F, null, crew, sx, sy, sz, 96, null)
@@ -400,8 +400,8 @@ public object VehicleAudioController {
             state.setStopTick(now)
          }
 
-         if (!state.getRunning() && state.getReleaseAt() != java.lang.Long.MIN_VALUE && now >= state.getReleaseAt()) {
-            state.setReleaseAt(java.lang.Long.MIN_VALUE)
+         if (!state.getRunning() && state.getReleaseAt() != Long.MIN_VALUE && now >= state.getReleaseAt()) {
+            state.setReleaseAt(Long.MIN_VALUE)
 
             for (VehicleAudioController.Voice voice : CollectionsKt.listOfNotNull(
                new VehicleAudioController.Voice[]{
@@ -430,9 +430,9 @@ public object VehicleAudioController {
             state.setBurnerHeard(false)
          }
 
-         if (state.getRunning() || state.getReleaseAt() != java.lang.Long.MIN_VALUE) {
+         if (state.getRunning() || state.getReleaseAt() != Long.MIN_VALUE) {
             val var79: Float = engine.getStartSeconds() * 20.0F
-            val var76: Float = if (state.getStartTick() != java.lang.Long.MIN_VALUE && engine.getStart() != null && heard >= state.getStopTick())
+            val var76: Float = if (state.getStartTick() != Long.MIN_VALUE && engine.getStart() != null && heard >= state.getStopTick())
                RangesKt.coerceIn(((float)(heard - state.getStartTick()) - 0.6F * var79) / RangesKt.coerceAtLeast(0.4F * var79, 1.0F), 0.0F, 1.0F)
                else
                1.0F
@@ -923,7 +923,7 @@ public object VehicleAudioController {
       return Math.sqrt(dx * dx + dy * dy + dz * dz)
    }
 
-   public data class JetAspectGains(behindFactor: Float, frontFactor: Float, afterburnerGain: Float, intakeGain: Float, boostGain: Float) {
+   public data class JetAspectGains(val behindFactor: Float, val frontFactor: Float, val afterburnerGain: Float, val intakeGain: Float, val boostGain: Float) {
       public final val behindFactor: Float
       public final val frontFactor: Float
       public final val afterburnerGain: Float
@@ -975,14 +975,14 @@ public object VehicleAudioController {
       public override fun hashCode(): Int {
          return (
                   (
-                           (java.lang.Float.hashCode(this.behindFactor) * 31 + java.lang.Float.hashCode(this.frontFactor)) * 31
-                              + java.lang.Float.hashCode(this.afterburnerGain)
+                           (Float.hashCode(this.behindFactor) * 31 + Float.hashCode(this.frontFactor)) * 31
+                              + Float.hashCode(this.afterburnerGain)
                         )
                         * 31
-                     + java.lang.Float.hashCode(this.intakeGain)
+                     + Float.hashCode(this.intakeGain)
                )
                * 31
-            + java.lang.Float.hashCode(this.boostGain)
+            + Float.hashCode(this.boostGain)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -992,16 +992,16 @@ public object VehicleAudioController {
             return false
          } else {
             val var2: VehicleAudioController.JetAspectGains = other as VehicleAudioController.JetAspectGains
-            if (java.lang.Float.compare(this.behindFactor, (other as VehicleAudioController.JetAspectGains).behindFactor) != 0) {
+            if (Float.compare(this.behindFactor, (other as VehicleAudioController.JetAspectGains).behindFactor) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.frontFactor, var2.frontFactor) != 0) {
+            } else if (Float.compare(this.frontFactor, var2.frontFactor) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.afterburnerGain, var2.afterburnerGain) != 0) {
+            } else if (Float.compare(this.afterburnerGain, var2.afterburnerGain) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.intakeGain, var2.intakeGain) != 0) {
+            } else if (Float.compare(this.intakeGain, var2.intakeGain) != 0) {
                return false
             } else {
-               return java.lang.Float.compare(this.boostGain, var2.boostGain) == 0
+               return Float.compare(this.boostGain, var2.boostGain) == 0
             }
          }
       }
@@ -1116,14 +1116,14 @@ public object VehicleAudioController {
       init {
          this.vehicle = vehicle
          this.profile = profile
-         this.startTick = java.lang.Long.MIN_VALUE
-         this.releaseAt = java.lang.Long.MIN_VALUE
-         this.stopTick = java.lang.Long.MIN_VALUE
+         this.startTick = Long.MIN_VALUE
+         this.releaseAt = Long.MIN_VALUE
+         this.stopTick = Long.MIN_VALUE
          this.sx = this.vehicle.getX()
          this.sy = this.vehicle.getY()
          this.sz = this.vehicle.getZ()
-         this.ignitionQuietUntil = java.lang.Long.MIN_VALUE
-         this.flybyQuietUntil = java.lang.Long.MIN_VALUE
+         this.ignitionQuietUntil = Long.MIN_VALUE
+         this.flybyQuietUntil = Long.MIN_VALUE
          this.lastYaw = this.vehicle.getTurretYRot()
          this.lastPitch = this.vehicle.getTurretXRot()
          this.hx = new double[100]

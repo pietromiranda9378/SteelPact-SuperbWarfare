@@ -28,7 +28,7 @@ internal class ProjectileVisualFlights {
          for (int var4 = 0; var4 < var3; var4++) {
             val id: UUID = CollectionsKt.first(this.launches) as UUID
             this.launches.remove(id)
-            if (canYield.invoke(id) as java.lang.Boolean) {
+            if (canYield.invoke(id) as Boolean) {
                this.active.remove(id)
                end.invoke(id)
                return true
@@ -98,7 +98,7 @@ internal class ProjectileVisualFlights {
                      var10002 = next
                   }
 
-                  if (gap.invoke(previous, var10002) as java.lang.Boolean) {
+                  if (gap.invoke(previous, var10002) as Boolean) {
                      f.setRemaining(12000)
                      f.setMayExtend(false)
                   }

@@ -44,7 +44,7 @@ object EntityTrackingIndex {
     private var epoch: Long = 0L
     private var levelTicks: Int = 0
     private var pass: Long = 0L
-    private val VERIFY: Boolean = java.lang.Boolean.getBoolean("sbw.trackingIndexVerify")
+    private val VERIFY: Boolean = Boolean.getBoolean("sbw.trackingIndexVerify")
 
     var verifiedSkips: Long = 0L
         private set

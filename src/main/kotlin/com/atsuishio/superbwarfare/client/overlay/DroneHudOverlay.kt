@@ -97,7 +97,7 @@ public object DroneHudOverlay : CommonOverlay("drone_hud") {
                   false
                )
             var var10000: Level = `$this$render`.getPlayer().level()
-            val var10001: java.lang.String = stack.getOrCreateTag().getString("LinkedDrone")
+            val var10001: String = stack.getOrCreateTag().getString("LinkedDrone")
             val team: DroneEntity = EntityFindUtil.findDrone(var10000, var10001)
             if (team != null) {
                var pos: Boolean = false
@@ -165,7 +165,7 @@ public object DroneHudOverlay : CommonOverlay("drone_hud") {
                   -1,
                   false
                )
-               if (!team.getEntityData().get(DroneEntity.IS_KAMIKAZE) as java.lang.Boolean) {
+               if (!team.getEntityData().get(DroneEntity.IS_KAMIKAZE) as Boolean) {
                   val var50: GuiGraphics = `$this$render`.getGuiGraphics()
                   val var57: Font = `$this$render`.getMc().font
                   var10002 = Component.translatable("tips.superbwarfare.drone.ammo")
@@ -194,7 +194,7 @@ public object DroneHudOverlay : CommonOverlay("drone_hud") {
                   val var51: GuiGraphics = `$this$render`.getGuiGraphics()
                   val var58: Font = `$this$render`.getMc().font
                   var10002 = Component.translatable("tips.superbwarfare.drone.range")
-                  val var64: java.lang.String = FormatTool.format1D(targetZ, "m ")
+                  val var64: String = FormatTool.format1D(targetZ, "m ")
                   var51.drawString(
                      var58,
                      var10002.append(Component.literal("$var64${posx.getDisplayName().getString()}") as Component) as Component,
@@ -286,7 +286,7 @@ public object DroneHudOverlay : CommonOverlay("drone_hud") {
                            val yf: Float = var46.y.toFloat()
                            RenderHelper.preciseBlit(
                               `$this$render`.getGuiGraphics(),
-                              IFFOverlay.INSTANCE.getFRIENDLY_ARTILLERY(),
+                              IFFOverlay.getFRIENDLY_ARTILLERY(),
                               Mth.clamp(var47 - 6.toFloat(), 0.0F, (float)(`$this$render`.getScreenWidth() - 12)),
                               Mth.clamp(yf - 6.toFloat(), 0.0F, (float)(`$this$render`.getScreenHeight() - 12)),
                               0.0F,
@@ -314,7 +314,7 @@ public object DroneHudOverlay : CommonOverlay("drone_hud") {
                val var33: Float = var30.y.toFloat()
                RenderHelper.preciseBlit(
                   `$this$render`.getGuiGraphics(),
-                  IFFOverlay.INSTANCE.getFRIENDLY_INDICATOR(),
+                  IFFOverlay.getFRIENDLY_INDICATOR(),
                   Mth.clamp(var31 - 6.toFloat(), 0.0F, (float)(`$this$render`.getScreenWidth() - 12)),
                   Mth.clamp(var33 - 6.toFloat(), 0.0F, (float)(`$this$render`.getScreenHeight() - 12)),
                   0.0F,

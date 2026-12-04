@@ -31,7 +31,7 @@ import org.joml.Vector3d
 public object AircraftCountermeasureEffects {
    private final val seen: LinkedHashMap<UUID, com.atsuishio.superbwarfare.client.renderer.AircraftCountermeasureEffects.Seen> = LinkedHashMap()
    private final var level: Any?
-   private final var budgetTick: Long = java.lang.Long.MIN_VALUE
+   private final var budgetTick: Long = Long.MIN_VALUE
    private final var budget: Int
    private const val TICK_BUDGET: Int = 320
 
@@ -43,7 +43,7 @@ public object AircraftCountermeasureEffects {
          if (level != var10000) {
             seen.clear()
             level = var10000
-            budgetTick = java.lang.Long.MIN_VALUE
+            budgetTick = Long.MIN_VALUE
          }
 
          if (budgetTick != var10000.getGameTime()) {
@@ -92,7 +92,7 @@ public object AircraftCountermeasureEffects {
       if (level != mc.level) {
          seen.clear()
          level = mc.level
-         budgetTick = java.lang.Long.MIN_VALUE
+         budgetTick = Long.MIN_VALUE
       }
 
       if (vehicle.level() === mc.level && !vehicle.isWreck()) {
@@ -130,7 +130,7 @@ public object AircraftCountermeasureEffects {
             if (level != mc.level) {
                seen.clear()
                level = mc.level
-               budgetTick = java.lang.Long.MIN_VALUE
+               budgetTick = Long.MIN_VALUE
             }
 
             seen.entrySet().removeIf(AircraftCountermeasureEffects::tick$lambda$2)
@@ -156,19 +156,19 @@ public object AircraftCountermeasureEffects {
          val cur: java.util.List = StringsKt.split$default(current, new char[]{','}, false, 0, 6, null)
          if (cur.size() >= 5) {
             val var14: java.util.List = if (previous != null) StringsKt.split$default(previous, new char[]{','}, false, 0, 6, null) else null
-            val var15: Int = StringsKt.toIntOrNull(cur.get(0) as java.lang.String)
+            val var15: Int = StringsKt.toIntOrNull(cur.get(0) as String)
             if (var15 != null) {
                val var12: Int = var15
-               val var16: Int = StringsKt.toIntOrNull(cur.get(1) as java.lang.String)
+               val var16: Int = StringsKt.toIntOrNull(cur.get(1) as String)
                if (var16 != null) {
                   var curChaffSeq: Int
                   var chaffStrength: Float
                   run label54@{
                      curChaffSeq = var16
-                     val var17: Int = StringsKt.toIntOrNull(cur.get(4) as java.lang.String)
+                     val var17: Int = StringsKt.toIntOrNull(cur.get(4) as String)
                      chaffStrength = RangesKt.coerceIn((var17 ?: 4).toInt(), 1, 12) / 12.0F
                      if (var14 != null) {
-                        val var18: java.lang.String = CollectionsKt.getOrNull(var14, 0) as java.lang.String
+                        val var18: String = CollectionsKt.getOrNull(var14, 0) as String
                         if (var18 != null) {
                            var19 = StringsKt.toIntOrNull(var18)
                            return@label54
@@ -180,7 +180,7 @@ public object AircraftCountermeasureEffects {
 
                   run label49@{
                      if (var14 != null) {
-                        val var20: java.lang.String = CollectionsKt.getOrNull(var14, 1) as java.lang.String
+                        val var20: String = CollectionsKt.getOrNull(var14, 1) as String
                         if (var20 != null) {
                            var21 = StringsKt.toIntOrNull(var20)
                            return@label49
@@ -208,7 +208,7 @@ public object AircraftCountermeasureEffects {
       val var10000: AircraftCountermeasureDefinition = AircraftCountermeasures.Companion.definition(vehicle)
       if (var10000 != null) {
          val transform: Matrix4d = vehicle.getVehicleTransform(1.0F)
-         val var4: java.util.Iterator = CollectionsKt.listOf(new Vec3[]{var10000.getFlareLeftPos(), var10000.getFlareRightPos()}).iterator()
+         val var4: java.util.Iterator = listOf(new Vec3[]{var10000.getFlareLeftPos(), var10000.getFlareRightPos()}).iterator()
          var var12: Int = 0
 
          while (var4.hasNext()) {
@@ -239,7 +239,7 @@ public object AircraftCountermeasureEffects {
       val var10000: AircraftCountermeasureDefinition = AircraftCountermeasures.Companion.definition(vehicle)
       if (var10000 != null) {
          val transform: Matrix4d = vehicle.getVehicleTransform(1.0F)
-         val var6: java.util.Iterator = CollectionsKt.listOf(new Vec3[]{var10000.getFlareLeftPos(), var10000.getFlareRightPos()}).iterator()
+         val var6: java.util.Iterator = listOf(new Vec3[]{var10000.getFlareLeftPos(), var10000.getFlareRightPos()}).iterator()
          var var24: Int = 0
 
          while (var6.hasNext()) {
@@ -287,10 +287,10 @@ public object AircraftCountermeasureEffects {
 
    @JvmStatic
    fun `tick$lambda$2`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
-   private data class Seen(vehicle: VehicleEntity, observed: Long, lastChaffSeq: Int = -1, nextSustainedBurst: Long = 0L) {
+   private data class Seen(val vehicle: VehicleEntity, val observed: Long, val lastChaffSeq: Int = -1, val nextSustainedBurst: Long = 0L) {
       public final var vehicle: VehicleEntity
          internal set
 
@@ -340,8 +340,8 @@ public object AircraftCountermeasureEffects {
       }
 
       public override fun hashCode(): Int {
-         return ((this.vehicle.hashCode() * 31 + java.lang.Long.hashCode(this.observed)) * 31 + Integer.hashCode(this.lastChaffSeq)) * 31
-            + java.lang.Long.hashCode(this.nextSustainedBurst)
+         return ((this.vehicle.hashCode() * 31 + Long.hashCode(this.observed)) * 31 + Integer.hashCode(this.lastChaffSeq)) * 31
+            + Long.hashCode(this.nextSustainedBurst)
       }
 
       public override operator fun equals(other: Any?): Boolean {

@@ -33,7 +33,7 @@ public object VehicleAudioMix {
          throw IllegalArgumentException(("Expected ${levels.length} vehicle sound levels, got ${values.length}").toString())
       } else {
          for (float value : values) {
-            if (java.lang.Float.isInfinite(value) || java.lang.Float.isNaN(value) || !(0.0F <= value) || !(value <= 2.0F)) {
+            if (Float.isInfinite(value) || Float.isNaN(value) || !(0.0F <= value) || !(value <= 2.0F)) {
                throw IllegalArgumentException(("Vehicle sound level $value").toString())
             }
          }
@@ -212,7 +212,7 @@ public object VehicleAudioMix {
             var10000 = VehicleAudioMix.Category.AIRCRAFT_EFFECTS
          } else {
             if (id.getNamespace() == "supersonic") {
-               val var1: java.lang.String = id.getPath()
+               val var1: String = id.getPath()
                if (StringsKt.startsWith$default(var1, "sonic_boom", false, 2, null)) {
                   return VehicleAudioMix.Category.AIRCRAFT_EFFECTS
                }
@@ -228,7 +228,7 @@ public object VehicleAudioMix {
    @JvmStatic
    public fun isVehicleEngineId(id: ResourceLocation): Boolean {
       if (id.getNamespace() == "bvp_audio") {
-         var var10000: java.lang.String = id.getPath()
+         var var10000: String = id.getPath()
          if (StringsKt.startsWith$default(var10000, "air/", false, 2, null)) {
             return true
          }
@@ -275,7 +275,7 @@ public object VehicleAudioMix {
 
       levels = var2
       AIRCRAFT_EFFECT_IDS = SetsKt.setOf(
-         new java.lang.String[]{
+         new String[]{
             "superbwarfare:sonic_boom",
             "superbwarfare:aircraft_flare_release",
             "superbwarfare:aircraft_tire_touchdown",

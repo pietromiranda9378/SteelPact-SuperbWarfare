@@ -24,7 +24,7 @@ import org.apache.logging.log4j.Logger
 public object VehicleSettings {
    public const val FILE_NAME: String = "berts_vehicle_pack_vehicle_settings.json"
    public final val OBSOLETE_FILES: List<com.atsuishio.superbwarfare.client.input.VehicleSettings.ObsoleteFile> =
-      CollectionsKt.listOf(
+      listOf(
          new VehicleSettings.ObsoleteFile[]{
             VehicleSettings.ObsoleteFile(
                "berts_vehicle_pack_controls.json",
@@ -109,7 +109,7 @@ public object VehicleSettings {
       } catch (var4: Exception) {
          Mod.LOGGER.error("Vehicle Settings: could not read {}; vehicle sound levels are NOT applied", this.getFile(), var4)
          val var10000: VehicleSettings.Status.ReadError = new VehicleSettings.Status.ReadError
-         var var10002: java.lang.String = var4.getMessage()
+         var var10002: String = var4.getMessage()
          if (var10002 == null) {
             var10002 = var4.getClass().getSimpleName()
          }
@@ -162,7 +162,7 @@ public object VehicleSettings {
          try {
             this.discard$superbwarfare(this.getConfigDir(), current.getFiles())
          } catch (var15: Exception) {
-            var var17: java.lang.String = var15.getMessage()
+            var var17: String = var15.getMessage()
             if (var17 == null) {
                var17 = var15.getClass().getSimpleName()
             }
@@ -291,7 +291,7 @@ public object VehicleSettings {
          if (mc.level != null) {
             val level: ClientLevel = mc.level
             if (mc.level != announcedLevel) {
-               val var10000: java.lang.String
+               val var10000: String
                if (status is VehicleSettings.Status.Obsolete) {
                   var10000 = "old settings file ${CollectionsKt.joinToString$default(
                      (status as VehicleSettings.Status.Obsolete).getFiles(), " and ", null, null, 0, null, VehicleSettings::announceStatus$lambda$2, 30, null
@@ -328,7 +328,7 @@ public object VehicleSettings {
       return "config/${it.getName()}"
    }
 
-   public data class ObsoleteFile(name: String, label: String, problem: String) {
+   public data class ObsoleteFile(val name: String, val label: String, val problem: String) {
       public final val name: String
       public final val label: String
       public final val problem: String

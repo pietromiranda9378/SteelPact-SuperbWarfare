@@ -66,7 +66,7 @@ public object Annunciator {
    private final var failed: Boolean
    private final var liveVehicleId: Int = -1
    private final var liveSeat: Int = -1
-   private final var lit: Set<com.atsuishio.superbwarfare.client.flightdisplay.Annunciator.Condition> = SetsKt.emptySet()
+   private final var lit: Set<com.atsuishio.superbwarfare.client.flightdisplay.Annunciator.Condition> = emptySet()
    private final var lastEvaluated: Long
 
    public fun resetResources() {
@@ -81,7 +81,7 @@ public object Annunciator {
          failed = false
          liveVehicleId = -1
          liveSeat = -1
-         lit = SetsKt.emptySet()
+         lit = emptySet()
          lastEvaluated = 0L
          if (old != null) {
             RenderSystem.assertOnRenderThread()
@@ -187,7 +187,7 @@ public object Annunciator {
    private fun evaluate(s: FlightDisplayState, rwr: RwrDisplayState): Set<com.atsuishio.superbwarfare.client.flightdisplay.Annunciator.Condition> {
       val out: HashSet = HashSet()
       var var10001: Annunciator.Condition = Annunciator.Condition.LOW_FUEL
-      var var10002: java.lang.Double = s.getFuel()
+      var var10002: Double = s.getFuel()
       evaluate$on(out, var10001, (var10002 ?: 1.0) < 0.15)
       evaluate$on(out, Annunciator.Condition.ENGINE_OUT, !s.getEngineRunning())
       evaluate$on(out, Annunciator.Condition.ENGINE_RUN, s.getEngineRunning())
@@ -195,7 +195,7 @@ public object Annunciator {
       evaluate$on(out, Annunciator.Condition.FIRE, s.getHealth() < 0.25)
       evaluate$on(out, Annunciator.Condition.RWR_LOCK, rwr.getLocked())
       evaluate$on(out, Annunciator.Condition.MISSILE_LAUNCH, rwr.getLaunch())
-      val gear: java.lang.Double = s.getGear()
+      val gear: Double = s.getGear()
       if (gear != null) {
          evaluate$on(out, Annunciator.Condition.GEAR_DOWN, gear >= 0.99)
          evaluate$on(out, Annunciator.Condition.GEAR_UP, gear <= 0.01)
@@ -228,7 +228,7 @@ public object Annunciator {
       evaluate$on(out, var10001, var18)
       evaluate$on(out, Annunciator.Condition.AFTERBURNER, s.getAfterburner())
       evaluate$on(out, Annunciator.Condition.AIRBRAKE, s.getAirbrake() > 0.3)
-      val rotor: java.lang.Double = s.getRotorRpm()
+      val rotor: Double = s.getRotorRpm()
       if (rotor != null && s.getEngineRunning()) {
          evaluate$on(out, Annunciator.Condition.ROTOR_RPM_LOW, rotor < 0.9)
          evaluate$on(out, Annunciator.Condition.ROTOR_RPM_HIGH, rotor > 1.1)
@@ -330,7 +330,7 @@ public object Annunciator {
          }
       }
 
-      return CollectionsKt.emptyList()
+      return emptyList()
    }
 
    internal fun hasGearLamp(vehicle: VehicleEntity): Boolean {
@@ -362,7 +362,7 @@ public object Annunciator {
                      }
                   }
 
-                  var32 = SetsKt.emptySet()
+                  var32 = emptySet()
                }
 
                val var30: java.util.Set = var32
@@ -381,7 +381,7 @@ public object Annunciator {
                      val lamp: Annunciator.Lamp = var16.next() as Annunciator.Lamp
                      val x: Float = -panel.getHalfW() + 0.004F + i % panel.getColumns() * (lw + 0.0025F) + lw / 2
                      val y: Float = panel.getHalfH() - 0.004F - i / panel.getColumns() * (lh + 0.0025F) - lh / 2
-                     val on: Boolean = this.isLit(panel, lamp, if (panel.getSeat() == liveSeat) var30 else SetsKt.emptySet(), var31)
+                     val on: Boolean = this.isLit(panel, lamp, if (panel.getSeat() == liveSeat) var30 else emptySet(), var31)
                      var var33: Int = cells.get(lamp.getText())
                      if (var33 == null) {
                         val `$this$render_u24lambda_u2417`: Annunciator = this
@@ -544,29 +544,29 @@ public object Annunciator {
       var step: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var14, 10))
 
       for (Object item$iv$iv : $this$map$iv) {
-         step.add(StringsKt.trim(var10 as java.lang.String).toString())
+         step.add(StringsKt.trim(var10 as String).toString())
       }
 
       var14 = step as java.util.List
       step = ArrayList()
 
       for (Object element$iv$iv : $this$map$iv) {
-         if ((var31 as java.lang.String).length() > 0) {
+         if ((var31 as String).length() > 0) {
             step.add(var31)
          }
       }
 
       val lines: java.util.List = CollectionsKt.take(step as java.util.List, 2)
       if (!lines.isEmpty()) {
-         val var16: Font = DisplayDraw.INSTANCE.getFont()
+         val var16: Font = DisplayDraw.getFont()
          val var20: java.util.Iterator = lines.iterator()
          if (!var20.hasNext()) {
             throw NoSuchElementException()
          } else {
-            var var24: Int = var16.width(var20.next() as java.lang.String)
+            var var24: Int = var16.width(var20.next() as String)
 
             while (var20.hasNext()) {
-               val var29: Int = var16.width(var20.next() as java.lang.String)
+               val var29: Int = var16.width(var20.next() as String)
                if (var24 < var29) {
                   var24 = var29
                }
@@ -579,7 +579,7 @@ public object Annunciator {
             var var33: Int = 0
 
             while (var30.hasNext()) {
-               DisplayDraw.INSTANCE.text(g, var30.next() as java.lang.String, 64.0F, var25 + (var33++).toFloat() * var21, scale, -1, DisplayDraw.Align.CENTER)
+               DisplayDraw.text(g, var30.next() as String, 64.0F, var25 + (var33++).toFloat() * var21, scale, -1, DisplayDraw.Align.CENTER)
             }
          }
       }
@@ -657,7 +657,7 @@ public object Annunciator {
    fun `panelCache$lambda$5`(resource: DefaultVehicleResource.CockpitGaugesResource): Annunciator.ParsedPanels {
       val var10000: Annunciator.ParsedPanels
       if (!(resource.frame == "VEHICLE_LOCAL_BLOCKS")) {
-         var10000 = Annunciator.ParsedPanels(CollectionsKt.emptyList(), false)
+         var10000 = Annunciator.ParsedPanels(emptyList(), false)
       } else {
          if (resource.gauges == null) {
             val var41: Any = new DefaultVehicleResource.CockpitGaugesResource.Gauge[0]
@@ -764,8 +764,8 @@ public object Annunciator {
 
       while (var9.hasNext()) {
          var10000 = (java.util.Iterator)var9.next()
-         val var10: java.lang.String = var10000 as java.lang.String
-         val var16: Int = cells.get(var10000 as java.lang.String)
+         val var10: String = var10000 as String
+         val var16: Int = cells.get(var10000 as String)
          if (var16 != null) {
             val var11: Int = var16
             val var12: Annunciator = INSTANCE
@@ -842,7 +842,7 @@ public object Annunciator {
 
       public companion object {
          public fun of(name: String?): com.atsuishio.superbwarfare.client.flightdisplay.Annunciator.Colour {
-            val var10000: java.lang.String
+            val var10000: String
             if (name != null) {
                var10000 = name.toLowerCase(Locale.ROOT)
             } else {
@@ -907,7 +907,7 @@ public object Annunciator {
       @JvmStatic
       public Annunciator.Condition.Companion Companion = Annunciator.Condition.Companion(null);
       @JvmStatic
-      private java.util.Map<java.lang.String, Annunciator.Condition> byName
+      private java.util.Map<String, Annunciator.Condition> byName
 
       init {
          this.flash = flash
@@ -935,7 +935,7 @@ public object Annunciator {
 
          public fun of(name: String?): com.atsuishio.superbwarfare.client.flightdisplay.Annunciator.Condition {
             if (name != null) {
-               val var10000: java.lang.String = name.toUpperCase(Locale.ROOT)
+               val var10000: String = name.toUpperCase(Locale.ROOT)
                if (var10000 != null) {
                   val var6: Annunciator.Condition = Annunciator.Condition.access$getByName$cp().get(var10000) as Annunciator.Condition
                   if (var6 != null) {
@@ -1052,7 +1052,7 @@ public object Annunciator {
 
                                  for (Object item$iv$iv : $this$filter$iv) {
                                     val var33: DefaultVehicleResource.CockpitGaugesResource.Lamp = var32 as DefaultVehicleResource.CockpitGaugesResource.Lamp
-                                    val var10002: java.lang.String = (var32 as DefaultVehicleResource.CockpitGaugesResource.Lamp).text
+                                    val var10002: String = (var32 as DefaultVehicleResource.CockpitGaugesResource.Lamp).text
                                     `destination$iv$iv`.add(
                                        Annunciator.Lamp(
                                           StringsKt.trim(var10002).toString(),
@@ -1109,7 +1109,7 @@ public object Annunciator {
                            break
                         }
 
-                        if (java.lang.Double.isInfinite(`$this$all$iv`[var8]) || java.lang.Double.isNaN(`$this$all$iv`[var8])) {
+                        if (Double.isInfinite(`$this$all$iv`[var8]) || Double.isNaN(`$this$all$iv`[var8])) {
                            var18 = false
                            break
                         }

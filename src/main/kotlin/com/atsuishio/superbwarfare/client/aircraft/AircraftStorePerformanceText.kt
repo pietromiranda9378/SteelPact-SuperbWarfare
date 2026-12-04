@@ -20,7 +20,7 @@ internal object AircraftStorePerformanceText {
       }
       var var10000: Array<AircraftStorePerformanceText.Line> = var2
       var var10001: Byte = 3
-      val var10002: java.lang.Double = stats.getTopSpeedMach()
+      val var10002: Double = stats.getTopSpeedMach()
       val var21: AircraftStorePerformanceText.Line
       if (var10002 != null) {
          val var9: AircraftStorePerformanceText.Line = AircraftStorePerformanceText.Line(
@@ -34,11 +34,11 @@ internal object AircraftStorePerformanceText {
       }
 
       var10000[var10001] = var21
-      val var18: java.util.Collection = CollectionsKt.listOf(var2)
+      val var18: java.util.Collection = listOf(var2)
       var2 = new AircraftStorePerformanceText.Line[2]
       var var19: Array<AircraftStorePerformanceText.Line> = var2
       var var22: Byte = 0
-      var var10003: java.lang.Double = stats.getMaxLoadFactorG()
+      var var10003: Double = stats.getMaxLoadFactorG()
       val var24: AircraftStorePerformanceText.Line
       if (var10003 != null) {
          val var10: AircraftStorePerformanceText.Line = AircraftStorePerformanceText.Line(
@@ -72,13 +72,13 @@ internal object AircraftStorePerformanceText {
    }
 
    private fun line(label: String, figure: Figure, format: (Double) -> String): com.atsuishio.superbwarfare.client.aircraft.AircraftStorePerformanceText.Line {
-      val var10000: java.lang.Double = figure.getValue()
+      val var10000: Double = figure.getValue()
       val var7: AircraftStorePerformanceText.Line
       if (var10000 != null) {
-         var7 = AircraftStorePerformanceText.Line(label, format.invoke(var10000.toDouble()) as java.lang.String, true, null, 8, null)
+         var7 = AircraftStorePerformanceText.Line(label, format.invoke(var10000.toDouble()) as String, true, null, 8, null)
       } else {
          var7 = new AircraftStorePerformanceText.Line
-         var var10003: java.lang.String = figure.getReason()
+         var var10003: String = figure.getReason()
          if (var10003 == null) {
             var10003 = "Unknown"
          }
@@ -90,20 +90,20 @@ internal object AircraftStorePerformanceText {
    }
 
    public fun number(value: Double): String {
-      var var10000: java.lang.String
+      var var10000: String
       if (value >= 100.0) {
          val var4: Locale = Locale.ROOT
          val var6: Array<Any> = new Object[]{value}
-         var10000 = java.lang.String.format(var4, "%.0f", Arrays.copyOf(var6, var6.length))
+         var10000 = String.format(var4, "%.0f", Arrays.copyOf(var6, var6.length))
       } else if (value >= 10.0) {
          val var7: Locale = Locale.ROOT
          val var11: Array<Any> = new Object[]{value}
-         var10000 = java.lang.String.format(var7, "%.1f", Arrays.copyOf(var11, var11.length))
+         var10000 = String.format(var7, "%.1f", Arrays.copyOf(var11, var11.length))
          var10000 = StringsKt.removeSuffix(var10000, ".0")
       } else {
          val var8: Locale = Locale.ROOT
          val var12: Array<Any> = new Object[]{value}
-         var10000 = java.lang.String.format(var8, "%.2f", Arrays.copyOf(var12, var12.length))
+         var10000 = String.format(var8, "%.2f", Arrays.copyOf(var12, var12.length))
          var10000 = StringsKt.removeSuffix(StringsKt.trimEnd(var10000, new char[]{'0'}), ".")
       }
 
@@ -111,26 +111,26 @@ internal object AircraftStorePerformanceText {
    }
 
    @JvmStatic
-   fun `lines$lambda$0`(it: Double): java.lang.String {
+   fun `lines$lambda$0`(it: Double): String {
       return "${INSTANCE.number(it)}°/s"
    }
 
    @JvmStatic
-   fun `lines$lambda$1`(it: Double): java.lang.String {
+   fun `lines$lambda$1`(it: Double): String {
       return "${INSTANCE.number(it)} kg TNT"
    }
 
    @JvmStatic
-   fun `lines$lambda$2`(it: Double): java.lang.String {
+   fun `lines$lambda$2`(it: Double): String {
       return "${INSTANCE.number(it * 20.0 * 20.0)} m/s² (${INSTANCE.number(it * 20.0 * 20.0 / 9.80665)} g)"
    }
 
    @JvmStatic
-   fun `lines$lambda$4`(it: Double): java.lang.String {
+   fun `lines$lambda$4`(it: Double): String {
       return "${INSTANCE.number(it * 20.0)} m/s (${INSTANCE.number(it * 20.0 * 3.6)} km/h)"
    }
 
-      public data class Line(label: String, value: String, known: Boolean, langKey: String? = null) {
+      public data class Line(val label: String, val value: String, val known: Boolean, val langKey: String? = null) {
       public final val label: String
       public final val value: String
       public final val known: Boolean
@@ -180,7 +180,7 @@ internal object AircraftStorePerformanceText {
       }
 
       public override fun hashCode(): Int {
-         return ((this.label.hashCode() * 31 + this.value.hashCode()) * 31 + java.lang.Boolean.hashCode(this.known)) * 31
+         return ((this.label.hashCode() * 31 + this.value.hashCode()) * 31 + Boolean.hashCode(this.known)) * 31
             + (if (this.langKey == null) 0 else this.langKey.hashCode())
       }
 

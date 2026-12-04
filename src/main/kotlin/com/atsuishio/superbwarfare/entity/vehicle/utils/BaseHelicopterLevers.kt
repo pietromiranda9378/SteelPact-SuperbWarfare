@@ -79,7 +79,7 @@ public object BaseHelicopterLevers {
       public final var pilot: UUID?
          internal set
 
-      public final var lastTick: Long = java.lang.Long.MIN_VALUE
+      public final var lastTick: Long = Long.MIN_VALUE
          internal set
    }
 }

@@ -98,7 +98,7 @@ internal class AircraftTerrainCollisionService(vehicle: VehicleEntity) {
                         if (var128 != null) {
                            val var129: OBB = var128.getOBB()
                            if (var129 != null) {
-                              var130 = AircraftTerrainMotionSolver.INSTANCE.acceptsGearContact(Vec3(0.0, 1.0, 0.0), var129)
+                              var130 = AircraftTerrainMotionSolver.acceptsGearContact(Vec3(0.0, 1.0, 0.0), var129)
                               return@label366
                            }
                         }
@@ -198,7 +198,7 @@ internal class AircraftTerrainCollisionService(vehicle: VehicleEntity) {
                            val var137: FixedWingWorldContactProbe = this.probe
                            var157 = Vec3.ZERO
                            val var126: FixedWingWorldContactProbe.Result = FixedWingWorldContactProbe.sample$default(
-                              var137, requested, var157, null, null, CollectionsKt.listOf(contact), 12, null
+                              var137, requested, var157, null, null, listOf(contact), 12, null
                            )
                            val var138: FixedWingContactSweep.Contact = var126.getContact()
                            val normal: Vec3 = if (var138 != null) var138.getNormal() else null

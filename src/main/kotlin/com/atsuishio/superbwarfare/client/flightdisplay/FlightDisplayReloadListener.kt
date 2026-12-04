@@ -19,11 +19,11 @@ public object FlightDisplayReloadListener {
    @JvmStatic
    fun `register$lambda$0`(it: ResourceManager) {
       RenderSystem.assertOnRenderThread()
-      CanopyGlass.INSTANCE.resetResources$superbwarfare()
-      CockpitGauges.INSTANCE.resetResources()
-      Annunciator.INSTANCE.resetResources()
-      FlightDisplays.INSTANCE.resetResources()
-      AircraftSensorDisplay.INSTANCE.resetResources()
-      HeadUpDisplay.INSTANCE.resetResources$superbwarfare()
+      CanopyGlass.resetResources$superbwarfare()
+      CockpitGauges.resetResources()
+      Annunciator.resetResources()
+      FlightDisplays.resetResources()
+      AircraftSensorDisplay.resetResources()
+      HeadUpDisplay.resetResources$superbwarfare()
    }
 }

@@ -24,7 +24,7 @@ public object BaseHelicopterTailRotor {
          throw IllegalStateException("Base helicopter $typeId has no main rotor sense in BaseHelicopterTailRotor: its tail rotor cannot be modelled")
       } else {
          val sense: Int = var10000
-         if (java.lang.Float.isInfinite(yawSpeed) || java.lang.Float.isNaN(yawSpeed) || !(yawSpeed > 0.0F)) {
+         if (Float.isInfinite(yawSpeed) || Float.isNaN(yawSpeed) || !(yawSpeed > 0.0F)) {
             throw IllegalArgumentException(("Base helicopter $typeId: YawSpeed $yawSpeed is not above 0").toString())
          } else {
             return TailRotorYaw.Spec(40.0 * yawSpeed / 0.5, 40.0 * yawSpeed, 0.35, sense)
@@ -37,15 +37,15 @@ public object BaseHelicopterTailRotor {
       if (-1 > direction || direction >= 2) {
          throw IllegalArgumentException(("Helicopter pedal direction $direction is not -1, 0 or 1").toString())
       } else {
-         var var10000: java.lang.String = BuiltInRegistries.ENTITY_TYPE.getKey(vehicle.getType()).toString()
+         var var10000: String = BuiltInRegistries.ENTITY_TYPE.getKey(vehicle.getType()).toString()
          val tail: java.util.Map = states
          val `value$iv`: Any = states.get(vehicle)
          if (`value$iv` == null) {
             val vx: Any = BaseHelicopterTailRotor.State(TailRotorYaw(spec(var10000, engineInfo.getYawSpeed())))
             tail.put(vehicle, vx)
-            var10000 = (java.lang.String)vx
+            var10000 = (String)vx
          } else {
-            var10000 = (java.lang.String)`value$iv`
+            var10000 = (String)`value$iv`
          }
 
          val state: BaseHelicopterTailRotor.State = var10000 as BaseHelicopterTailRotor.State
@@ -88,7 +88,7 @@ public object BaseHelicopterTailRotor {
 
       init {
          this.tail = tail
-         this.lastTick = java.lang.Long.MIN_VALUE
+         this.lastTick = Long.MIN_VALUE
       }
    }
 }

@@ -24,7 +24,7 @@ public object SpatialDoppler {
             val instance: SoundInstance = var3.getKey() as SoundInstance
             val handle: ChannelHandle = var3.getValue() as ChannelHandle
             if (instance is DopplerSound) {
-               val ridden: java.lang.Boolean = if ((instance as? RiddenSound) != null) (instance as? RiddenSound).listenerRides() else null
+               val ridden: Boolean = if ((instance as? RiddenSound) != null) (instance as? RiddenSound).listenerRides() else null
                if (ridden != null) {
                   handle.execute(SpatialDoppler::apply$lambda$0)
                   if (ridden) {
@@ -50,7 +50,7 @@ public object SpatialDoppler {
    public fun relativeVelocity(source: Vec3, listener: Vec3): Vec3? {
       val relative: Vec3 = source.subtract(listener).scale(20.0)
       val speed: Double = relative.length()
-      if (java.lang.Double.isInfinite(speed) || java.lang.Double.isNaN(speed)) {
+      if (Double.isInfinite(speed) || Double.isNaN(speed)) {
          return null
       } else {
          return if (speed > 188.81500000000003) relative.scale(188.81500000000003 / speed) else relative
@@ -92,7 +92,7 @@ public object SpatialDoppler {
    }
 
    @JvmStatic
-   fun `apply$lambda$0`(`$ridden`: java.lang.Boolean, channel: Channel) {
+   fun `apply$lambda$0`(`$ridden`: Boolean, channel: Channel) {
       val source: Int = (channel as ChannelAccessor).superbwarfare$source()
       AL10.alSourcei(source, 514, if (`$ridden`) 1 else 0)
       if (`$ridden`) {

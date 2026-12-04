@@ -71,7 +71,7 @@ public class DroneRenderer(renderManager: Context) : GeoEntityRenderer(renderMan
 
    private fun renderAttachments(entity: DroneEntity, entityYaw: Float, partialTicks: Float, poseStack: PoseStack, buffer: MultiBufferSource, packedLight: Int) {
       val data: SynchedEntityData = entity.getEntityData()
-      val attached: java.lang.String = data.get(DroneEntity.DISPLAY_ENTITY) as java.lang.String
+      val attached: String = data.get(DroneEntity.DISPLAY_ENTITY) as String
       if (attached.length() != 0) {
          val var23: Entity
          if (this.entityNameCache == attached && this.entityCache != null) {
@@ -106,8 +106,8 @@ public class DroneRenderer(renderManager: Context) : GeoEntityRenderer(renderMan
          val var26: FloatArray = new float[]{
             (var24.get(6) as java.lang.Number).toFloat(), (var24.get(7) as java.lang.Number).toFloat(), (var24.get(8) as java.lang.Number).toFloat()
          }
-         val var27: java.lang.Float = var24.get(9) as java.lang.Float
-         val yLength: java.lang.Float = var24.get(10) as java.lang.Float
+         val var27: Float = var24.get(9) as Float
+         val yLength: Float = var24.get(10) as Float
          var i: Int = 0
 
          for (int var17 = entity.getAmmo(); i < var17; i++) {

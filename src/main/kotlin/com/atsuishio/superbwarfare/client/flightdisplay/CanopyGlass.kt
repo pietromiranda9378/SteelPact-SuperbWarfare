@@ -141,7 +141,7 @@ public object CanopyGlass {
                   break
                }
 
-               if (java.lang.Double.isInfinite(p[var5]) || java.lang.Double.isNaN(p[var5])) {
+               if (Double.isInfinite(p[var5]) || Double.isNaN(p[var5])) {
                   var19 = false
                   break
                }
@@ -235,7 +235,7 @@ public object CanopyGlass {
 
          while (var17.hasNext()) {
             val value: Float = p[offset + corner * 3 + (var17 as IntIterator).nextInt()]
-            `destination$iv$ivx`.add(if (value == 0.0F) 0 else java.lang.Float.floatToRawIntBits(value))
+            `destination$iv$ivx`.add(if (value == 0.0F) 0 else Float.floatToRawIntBits(value))
          }
 
          `destination$iv$iv`.add(`destination$iv$ivx` as java.util.List)
@@ -458,7 +458,7 @@ public object CanopyGlass {
    }
 
    @JvmStatic
-   fun `dome$add`(out: ArrayList<java.lang.Double>, apex: DoubleArray, spokes: Array<DoubleArray>, s: Int, k: Int) {
+   fun `dome$add`(out: ArrayList<Double>, apex: DoubleArray, spokes: Array<DoubleArray>, s: Int, k: Int) {
       if (k < 0) {
          out.add(apex[0])
          out.add(apex[1])

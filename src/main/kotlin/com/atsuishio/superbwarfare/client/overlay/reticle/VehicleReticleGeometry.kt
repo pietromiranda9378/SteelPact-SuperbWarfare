@@ -8,7 +8,7 @@ public object VehicleReticleGeometry {
    public const val HALO_PHYSICAL_PX: Double = 1.8
 
    public fun boreRiseUnits(scale: ReticleScale, elevationOffsetDegrees: Double): Double {
-      if (java.lang.Double.isInfinite(elevationOffsetDegrees) || java.lang.Double.isNaN(elevationOffsetDegrees)) {
+      if (Double.isInfinite(elevationOffsetDegrees) || Double.isNaN(elevationOffsetDegrees)) {
          throw IllegalArgumentException(("elevation offset is not finite: $elevationOffsetDegrees").toString())
       } else {
          val var10000: Double
@@ -29,7 +29,7 @@ public object VehicleReticleGeometry {
    public fun pixelsPerUnit(scale: ReticleScale, screenWidth: Double, screenHeight: Double, baseFovDegrees: Double): Double {
       if (!(screenWidth > 0.0) || !(screenHeight > 0.0)) {
          throw IllegalArgumentException(("screen size must be > 0: $screenWidth x $screenHeight").toString())
-      } else if (java.lang.Double.isInfinite(baseFovDegrees) || java.lang.Double.isNaN(baseFovDegrees) || !(baseFovDegrees > 0.0) || !(baseFovDegrees < 180.0)) {
+      } else if (Double.isInfinite(baseFovDegrees) || Double.isNaN(baseFovDegrees) || !(baseFovDegrees > 0.0) || !(baseFovDegrees < 180.0)) {
          throw IllegalArgumentException(("field of view out of range: $baseFovDegrees").toString())
       } else {
          val var10000: Double
@@ -64,7 +64,7 @@ public object VehicleReticleGeometry {
       val marks: java.util.List = family.marks(channel)
       val fringe: Double = 0.7 / frame.getGuiScale()
 
-      for (boolean halo : CollectionsKt.listOf(new java.lang.Boolean[]{true, false})) {
+      for (boolean halo : listOf(new Boolean[]{true, false})) {
          val extra: Double = if (var23) 1.8 / frame.getGuiScale() else 0.0
 
          for (ReticleMark mark : marks) {
@@ -324,7 +324,7 @@ public object VehicleReticleGeometry {
       return VehicleReticleGeometry.TextPlacement(var10000, anchorY, cap)
    }
 
-      public data class Frame(centerX: Double, centerY: Double, pixelsPerUnit: Double, guiScale: Double, boreRiseUnits: Double) {
+      public data class Frame(val centerX: Double, val centerY: Double, val pixelsPerUnit: Double, val guiScale: Double, val boreRiseUnits: Double) {
       public final val centerX: Double
       public final val centerY: Double
       public final val pixelsPerUnit: Double
@@ -341,9 +341,9 @@ public object VehicleReticleGeometry {
             this.guiScale = guiScale
             this.boreRiseUnits = boreRiseUnits
             var var11: Double = this.centerX
-            if (!java.lang.Double.isInfinite(this.centerX) && !java.lang.Double.isNaN(var11)) {
+            if (!Double.isInfinite(this.centerX) && !Double.isNaN(var11)) {
                var11 = this.centerY
-               if (!java.lang.Double.isInfinite(this.centerY) && !java.lang.Double.isNaN(var11)) {
+               if (!Double.isInfinite(this.centerY) && !Double.isNaN(var11)) {
                   var10000 = true
                   return@label86
                }
@@ -356,15 +356,15 @@ public object VehicleReticleGeometry {
             throw IllegalArgumentException(("reticle centre is not finite: ${this.centerX}, ${this.centerY}").toString())
          } else {
             var var14: Double = this.pixelsPerUnit
-            if (java.lang.Double.isInfinite(this.pixelsPerUnit) || java.lang.Double.isNaN(var14) || !(this.pixelsPerUnit > 0.0)) {
+            if (Double.isInfinite(this.pixelsPerUnit) || Double.isNaN(var14) || !(this.pixelsPerUnit > 0.0)) {
                throw IllegalArgumentException(("pixels per unit must be > 0: ${this.pixelsPerUnit}").toString())
             } else {
                var14 = this.guiScale
-               if (java.lang.Double.isInfinite(this.guiScale) || java.lang.Double.isNaN(var14) || !(this.guiScale > 0.0)) {
+               if (Double.isInfinite(this.guiScale) || Double.isNaN(var14) || !(this.guiScale > 0.0)) {
                   throw IllegalArgumentException(("GUI scale must be > 0: ${this.guiScale}").toString())
                } else {
                   var14 = this.boreRiseUnits
-                  if (java.lang.Double.isInfinite(this.boreRiseUnits) || java.lang.Double.isNaN(var14)) {
+                  if (Double.isInfinite(this.boreRiseUnits) || Double.isNaN(var14)) {
                      throw IllegalArgumentException(("bore rise is not finite: ${this.boreRiseUnits}").toString())
                   }
                }
@@ -417,14 +417,14 @@ public object VehicleReticleGeometry {
       public override fun hashCode(): Int {
          return (
                   (
-                           (java.lang.Double.hashCode(this.centerX) * 31 + java.lang.Double.hashCode(this.centerY)) * 31
-                              + java.lang.Double.hashCode(this.pixelsPerUnit)
+                           (Double.hashCode(this.centerX) * 31 + Double.hashCode(this.centerY)) * 31
+                              + Double.hashCode(this.pixelsPerUnit)
                         )
                         * 31
-                     + java.lang.Double.hashCode(this.guiScale)
+                     + Double.hashCode(this.guiScale)
                )
                * 31
-            + java.lang.Double.hashCode(this.boreRiseUnits)
+            + Double.hashCode(this.boreRiseUnits)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -434,22 +434,22 @@ public object VehicleReticleGeometry {
             return false
          } else {
             val var2: VehicleReticleGeometry.Frame = other as VehicleReticleGeometry.Frame
-            if (java.lang.Double.compare(this.centerX, (other as VehicleReticleGeometry.Frame).centerX) != 0) {
+            if (Double.compare(this.centerX, (other as VehicleReticleGeometry.Frame).centerX) != 0) {
                return false
-            } else if (java.lang.Double.compare(this.centerY, var2.centerY) != 0) {
+            } else if (Double.compare(this.centerY, var2.centerY) != 0) {
                return false
-            } else if (java.lang.Double.compare(this.pixelsPerUnit, var2.pixelsPerUnit) != 0) {
+            } else if (Double.compare(this.pixelsPerUnit, var2.pixelsPerUnit) != 0) {
                return false
-            } else if (java.lang.Double.compare(this.guiScale, var2.guiScale) != 0) {
+            } else if (Double.compare(this.guiScale, var2.guiScale) != 0) {
                return false
             } else {
-               return java.lang.Double.compare(this.boreRiseUnits, var2.boreRiseUnits) == 0
+               return Double.compare(this.boreRiseUnits, var2.boreRiseUnits) == 0
             }
          }
       }
    }
 
-   public data class TextPlacement(left: Double, middleY: Double, capHeight: Double) {
+   public data class TextPlacement(val left: Double, val middleY: Double, val capHeight: Double) {
       public final val left: Double
       public final val middleY: Double
       public final val capHeight: Double
@@ -481,7 +481,7 @@ public object VehicleReticleGeometry {
       }
 
       public override fun hashCode(): Int {
-         return (java.lang.Double.hashCode(this.left) * 31 + java.lang.Double.hashCode(this.middleY)) * 31 + java.lang.Double.hashCode(this.capHeight)
+         return (Double.hashCode(this.left) * 31 + Double.hashCode(this.middleY)) * 31 + Double.hashCode(this.capHeight)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -491,12 +491,12 @@ public object VehicleReticleGeometry {
             return false
          } else {
             val var2: VehicleReticleGeometry.TextPlacement = other as VehicleReticleGeometry.TextPlacement
-            if (java.lang.Double.compare(this.left, (other as VehicleReticleGeometry.TextPlacement).left) != 0) {
+            if (Double.compare(this.left, (other as VehicleReticleGeometry.TextPlacement).left) != 0) {
                return false
-            } else if (java.lang.Double.compare(this.middleY, var2.middleY) != 0) {
+            } else if (Double.compare(this.middleY, var2.middleY) != 0) {
                return false
             } else {
-               return java.lang.Double.compare(this.capHeight, var2.capHeight) == 0
+               return Double.compare(this.capHeight, var2.capHeight) == 0
             }
          }
       }

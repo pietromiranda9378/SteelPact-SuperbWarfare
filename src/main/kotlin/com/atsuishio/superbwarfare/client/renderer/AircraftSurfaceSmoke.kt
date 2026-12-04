@@ -41,7 +41,7 @@ public object AircraftSurfaceSmoke {
             if (var5 != null) {
                val var6: java.util.Map = var5.getVisualData()
                if (var6 != null) {
-                  val var7: java.lang.String = var6.get("sbw_surface_damage") as java.lang.String
+                  val var7: String = var6.get("sbw_surface_damage") as String
                   if (var7 != null) {
                      val var8: Int = StringsKt.toIntOrNull(var7)
                      if (var8 != null) {
@@ -59,7 +59,7 @@ public object AircraftSurfaceSmoke {
    }
 
    public fun observe(vehicle: VehicleEntity) {
-      AircraftDamageEffects.INSTANCE.observe(vehicle)
+      AircraftDamageEffects.observe(vehicle)
       val var10000: ClientLevel = Minecraft.getInstance().level
       if (var10000 != null) {
          val gameTime: Long = var10000.getGameTime()
@@ -130,13 +130,13 @@ public object AircraftSurfaceSmoke {
                for (ClientLevel var17 : seen.keySet()) {
                   val vehicle: VehicleEntity = var17 as VehicleEntity
 
-                  for (ResourceLocation id : CollectionsKt.listOf(new ResourceLocation[]{AircraftSurfaceModules.WING_LEFT, AircraftSurfaceModules.WING_RIGHT})) {
+                  for (ResourceLocation id : listOf(new ResourceLocation[]{AircraftSurfaceModules.WING_LEFT, AircraftSurfaceModules.WING_RIGHT})) {
                      if (remaining <= 0) {
                         return
                      }
 
                      if (this.damaged(vehicle, var15)) {
-                        val point: Vec3 = AircraftSurfaceModules.INSTANCE.smokeEmissionPosition(vehicle, var15, 1.0F)
+                        val point: Vec3 = AircraftSurfaceModules.smokeEmissionPosition(vehicle, var15, 1.0F)
                         val particle: Particle = if (point != null)
                            mc.particleEngine.createParticle(ParticleTypes.LARGE_SMOKE as ParticleOptions, point.x, point.y, point.z, 0.0, 0.035, 0.0)
                            else
@@ -189,6 +189,6 @@ public object AircraftSurfaceSmoke {
 
    @JvmStatic
    fun `tick$lambda$1`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 }

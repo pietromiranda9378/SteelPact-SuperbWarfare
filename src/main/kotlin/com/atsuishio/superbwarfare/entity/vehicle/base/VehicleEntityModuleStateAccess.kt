@@ -116,7 +116,7 @@ internal class VehicleEntityModuleStateAccess(vehicle: VehicleEntity) : VehicleM
 
    public override fun snapshot(): String {
       val var10000: Any = this.vehicle.getEntityData().get(VehicleEntity.MODULE_STATE_SNAPSHOT)
-      return var10000 as java.lang.String
+      return var10000 as String
    }
 
    public override fun publishSnapshot(payload: String) {

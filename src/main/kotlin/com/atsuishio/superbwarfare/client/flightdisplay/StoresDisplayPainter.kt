@@ -16,62 +16,62 @@ internal object StoresDisplayPainter {
       g.fill(0, 0, 512, 512, p.getBackground())
       this.legends(g, s, p, theme)
       if (!s.getLive()) {
-         DisplayDraw.INSTANCE.text(g, theme.getStoresHeader(), 256.0F, 236.0F, 3.0F, p.getDim(), DisplayDraw.Align.CENTER)
-         DisplayDraw.INSTANCE.text(g, if (theme.getCyrillic()) "ОЖИД" else "STBY", 256.0F, 274.0F, 2.0F, p.getDim(), DisplayDraw.Align.CENTER)
+         DisplayDraw.text(g, theme.getStoresHeader(), 256.0F, 236.0F, 3.0F, p.getDim(), DisplayDraw.Align.CENTER)
+         DisplayDraw.text(g, if (theme.getCyrillic()) "ОЖИД" else "STBY", 256.0F, 274.0F, 2.0F, p.getDim(), DisplayDraw.Align.CENTER)
       } else {
          this.diagram(g, s, p)
          this.footer(g, s, p, theme)
       }
 
-      DisplayDraw.INSTANCE.outline(g, 2, 2, 510, 510, 2, p.getBezelLine())
+      DisplayDraw.outline(g, 2, 2, 510, 510, 2, p.getBezelLine())
       p.finish(g, 512)
    }
 
    private fun legends(g: GuiGraphics, s: StoresDisplayState, p: DisplayPalette, theme: DisplayTheme) {
-      val top: Array<java.lang.String>
-      var var10000: Array<java.lang.String> = top = if (theme.getCyrillic())
-         new java.lang.String[]{"СБР", "ВЗ", "ВВ", "ВООР", "МЕНЮ"}
+      val top: Array<String>
+      var var10000: Array<String> = top = if (theme.getCyrillic())
+         new String[]{"СБР", "ВЗ", "ВВ", "ВООР", "МЕНЮ"}
          else
          (
             if (theme.getFrench())
-               new java.lang.String[]{"JET", "A-S", "A-A", "ARM", "MENU"}
+               new String[]{"JET", "A-S", "A-A", "ARM", "MENU"}
                else
                (
                   if (theme.getHelicopter())
-                     new java.lang.String[]{"JET", "MSL", "RKT", "WPN", "MENU"}
+                     new String[]{"JET", "MSL", "RKT", "WPN", "MENU"}
                      else
                      (
                         if (theme === DisplayTheme.US_A10)
-                           new java.lang.String[]{"S-J", "PROF", "STAT", "DSMS", "INV"}
+                           new String[]{"S-J", "PROF", "STAT", "DSMS", "INV"}
                            else
-                           new java.lang.String[]{"S-J", "A-G", "A-A", "INV", "MENU"}
+                           new String[]{"S-J", "A-G", "A-A", "INV", "MENU"}
                      )
                )
          )
       var var15: Int = 0
 
       for (int var7 = var10000.length; var15 < var7; var15++) {
-         val k: java.lang.String = top[var15]
-         val label: Float = RadarDisplayPainter.INSTANCE.buttonX(var15)
-         DisplayDraw.INSTANCE.text(g, k, label, 18.0F, 1.55F, if (var15 == 3) p.getWhite() else p.getCyan(), DisplayDraw.Align.CENTER)
+         val k: String = top[var15]
+         val label: Float = RadarDisplayPainter.buttonX(var15)
+         DisplayDraw.text(g, k, label, 18.0F, 1.55F, if (var15 == 3) p.getWhite() else p.getCyan(), DisplayDraw.Align.CENTER)
          if (var15 == 3) {
-            DisplayDraw.INSTANCE.outline(g, MathKt.roundToInt(label - 24.toFloat()), 8, MathKt.roundToInt(label + 24.toFloat()), 29, 2, p.getWhite())
+            DisplayDraw.outline(g, MathKt.roundToInt(label - 24.toFloat()), 8, MathKt.roundToInt(label + 24.toFloat()), 29, 2, p.getWhite())
          }
       }
 
-      val var16: Array<java.lang.String>
+      val var16: Array<String>
       var10000 = var16 = if (theme.getCyrillic())
-         new java.lang.String[]{"РЕЖ", "НП", "ВООР", "РЛС", "СПО"}
+         new String[]{"РЕЖ", "НП", "ВООР", "РЛС", "СПО"}
          else
          (
             if (theme.getFrench())
-               new java.lang.String[]{"MOD", "HSI", "ARM", "VTB", "EW"}
+               new String[]{"MOD", "HSI", "ARM", "VTB", "EW"}
                else
                (
                   if (theme.getHelicopter())
-                     new java.lang.String[]{"SWAP", "HSI", "WPN", "FCR", "ASE"}
+                     new String[]{"SWAP", "HSI", "WPN", "FCR", "ASE"}
                      else
-                     new java.lang.String[]{"SWAP", "HSI", theme.getStoresHeader(), theme.getRadarHeader(), theme.getEwHeader()}
+                     new String[]{"SWAP", "HSI", theme.getStoresHeader(), theme.getRadarHeader(), theme.getEwHeader()}
                )
          )
       var var21: Int = 0
@@ -81,7 +81,7 @@ internal object StoresDisplayPainter {
             .text(
                g,
                var16[var21],
-               RadarDisplayPainter.INSTANCE.buttonX(var21),
+               RadarDisplayPainter.buttonX(var21),
                495.0F,
                1.55F,
                if (var21 == 2) p.getWhite() else p.getCyan(),
@@ -92,13 +92,13 @@ internal object StoresDisplayPainter {
 
    private fun diagram(g: GuiGraphics, s: StoresDisplayState, p: DisplayPalette) {
       val minX: DoubleRef = DoubleRef()
-      minX.element = java.lang.Double.MAX_VALUE
+      minX.element = Double.MAX_VALUE
       val maxX: DoubleRef = DoubleRef()
-      maxX.element = -java.lang.Double.MAX_VALUE
+      maxX.element = -Double.MAX_VALUE
       val minZ: DoubleRef = DoubleRef()
-      minZ.element = java.lang.Double.MAX_VALUE
+      minZ.element = Double.MAX_VALUE
       val maxZ: DoubleRef = DoubleRef()
-      maxZ.element = -java.lang.Double.MAX_VALUE
+      maxZ.element = -Double.MAX_VALUE
 
       for (double[] pl : s.getPlanform()) {
          for (int i = 0; i + 1 < pl.length; i += 2) {
@@ -176,7 +176,7 @@ internal object StoresDisplayPainter {
             run label136@{
                run label135@{
                   run label134@{
-                     val t: java.lang.String = var52.getCategory()
+                     val t: String = var52.getCategory()
                      if (t != null) {
                         switch (t.hashCode()) {
                            case -1150626692:
@@ -289,7 +289,7 @@ internal object StoresDisplayPainter {
    }
 
    private fun footer(g: GuiGraphics, s: StoresDisplayState, p: DisplayPalette, theme: DisplayTheme) {
-      val gunTag: java.lang.String = if (theme.getCyrillic()) "ПШК" else "GUN"
+      val gunTag: String = if (theme.getCyrillic()) "ПШК" else "GUN"
       DisplayDraw.INSTANCE
          .text(
             g,
@@ -350,7 +350,7 @@ internal object StoresDisplayPainter {
          break
       }
 
-      val var19: java.lang.String = if (var32 as StoresDisplayState.Station != null) (var32 as StoresDisplayState.Station).getStore() else null
+      val var19: String = if (var32 as StoresDisplayState.Station != null) (var32 as StoresDisplayState.Station).getStore() else null
       if (var19 != null) {
          DisplayDraw.INSTANCE
             .text(g, "${if (theme.getCyrillic()) "ВЫБ" else "SEL"} ${this.short(var19)}", 468.0F, 444.0F, 1.35F, p.getAmber(), DisplayDraw.Align.RIGHT)
@@ -361,7 +361,7 @@ internal object StoresDisplayPainter {
             val var33: Int = s.getFlares()
             if (var33 != null) {
                val var28: Int = var33.toInt()
-               var34 = if (var28 >= 255) "∞" else java.lang.String.valueOf(var28)
+               var34 = if (var28 >= 255) "∞" else String.valueOf(var28)
                if (var34 != null) {
                   return@label85
                }
@@ -374,7 +374,7 @@ internal object StoresDisplayPainter {
             val var35: Int = s.getChaff()
             if (var35 != null) {
                val var30: Int = var35.toInt()
-               var36 = if (var30 >= 255) "∞" else java.lang.String.valueOf(var30)
+               var36 = if (var30 >= 255) "∞" else String.valueOf(var30)
                if (var36 != null) {
                   return@label79
                }
@@ -398,7 +398,7 @@ internal object StoresDisplayPainter {
    }
 
    private fun short(name: String): String {
-      var var10000: java.lang.String = StringsKt.trim(Regex("\\s*[·(].*$").replace(name, "")).toString().toUpperCase(Locale.ROOT)
+      var var10000: String = StringsKt.trim(Regex("\\s*[·(].*$").replace(name, "")).toString().toUpperCase(Locale.ROOT)
       if (var10000.length() <= 9) {
          var10000 = var10000
       } else {
@@ -431,7 +431,7 @@ internal object StoresDisplayPainter {
    }
 
    @JvmStatic
-   fun `footer$lambda$2`(it: java.lang.String): java.lang.CharSequence {
+   fun `footer$lambda$2`(it: String): java.lang.CharSequence {
       return INSTANCE.short(it)
    }
 }

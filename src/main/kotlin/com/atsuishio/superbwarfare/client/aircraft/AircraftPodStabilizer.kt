@@ -7,8 +7,8 @@ import org.joml.Vector3d
 
 internal class AircraftPodStabilizer {
    private final var anchor: Vec3?
-   private final var cursorX: Double = java.lang.Double.NaN
-   private final var cursorY: Double = java.lang.Double.NaN
+   private final var cursorX: Double = Double.NaN
+   private final var cursorY: Double = Double.NaN
 
    public fun reset() {
       this.anchor = null
@@ -16,8 +16,8 @@ internal class AircraftPodStabilizer {
    }
 
    public fun resetCursor() {
-      this.cursorX = java.lang.Double.NaN
-      this.cursorY = java.lang.Double.NaN
+      this.cursorX = Double.NaN
+      this.cursorY = Double.NaN
    }
 
    public fun begin(pod: AircraftPodView, hull: Matrix4d, origin: Vec3) {
@@ -61,21 +61,21 @@ internal class AircraftPodStabilizer {
    }
 
    public fun sample(x: Double, y: Double, sensitivity: Double, zoom: Double, pod: AircraftPodView, hull: Matrix4d, origin: Vec3): Boolean {
-      if (!java.lang.Double.isInfinite(x)
-         && !java.lang.Double.isNaN(x)
-         && !java.lang.Double.isInfinite(y)
-         && !java.lang.Double.isNaN(y)
-         && !java.lang.Double.isInfinite(sensitivity)
-         && !java.lang.Double.isNaN(sensitivity)) {
+      if (!Double.isInfinite(x)
+         && !Double.isNaN(x)
+         && !Double.isInfinite(y)
+         && !Double.isNaN(y)
+         && !Double.isInfinite(sensitivity)
+         && !Double.isNaN(sensitivity)) {
          var var10000: Vec3 = this.direction(pod, hull, origin)
          if (var10000 == null) {
             return false
          } else {
             var moved: Boolean = false
             var scale: Double = this.cursorX
-            if (!java.lang.Double.isInfinite(this.cursorX) && !java.lang.Double.isNaN(scale)) {
+            if (!Double.isInfinite(this.cursorX) && !Double.isNaN(scale)) {
                scale = this.cursorY
-               if (!java.lang.Double.isInfinite(this.cursorY) && !java.lang.Double.isNaN(scale) && (x != this.cursorX || y != this.cursorY)) {
+               if (!Double.isInfinite(this.cursorY) && !Double.isNaN(scale) && (x != this.cursorX || y != this.cursorY)) {
                   moved = true
                   scale = RangesKt.coerceIn(sensitivity, 0.01, 2.0) / RangesKt.coerceIn(zoom, 1.0, pod.getMaxZoom())
                   val yaw: Double = Math.toDegrees(Math.atan2(-var10000.x, var10000.z)) + RangesKt.coerceIn(x - this.cursorX, -256.0, 256.0) * scale
@@ -102,11 +102,11 @@ internal class AircraftPodStabilizer {
 
    private fun finite(v: Vec3): Boolean {
       var var2: Double = v.x
-      if (!java.lang.Double.isInfinite(v.x) && !java.lang.Double.isNaN(var2)) {
+      if (!Double.isInfinite(v.x) && !Double.isNaN(var2)) {
          var2 = v.y
-         if (!java.lang.Double.isInfinite(v.y) && !java.lang.Double.isNaN(var2)) {
+         if (!Double.isInfinite(v.y) && !Double.isNaN(var2)) {
             var2 = v.z
-            if (!java.lang.Double.isInfinite(v.z) && !java.lang.Double.isNaN(var2)) {
+            if (!Double.isInfinite(v.z) && !Double.isNaN(var2)) {
                return true
             }
          }

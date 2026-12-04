@@ -6,17 +6,17 @@ internal object HudRasterPolicy {
    public const val MAX_ZOOM_STROKE: Double = 4.0
 
    public fun plan(heightPixels: Int, cameraFov: Double, baseFov: Double, texelsPerDegree: Float, hardwareLimit: Int = 4096, widthPixels: Int = heightPixels): com.atsuishio.superbwarfare.client.flightdisplay.HudRasterPolicy.Plan {
-      val var12: java.lang.Double = cameraFov
+      val var12: Double = cameraFov
       val ppd: Double = var12.toDouble()
-      var var10000: java.lang.Double = if (!java.lang.Double.isInfinite(ppd) && !java.lang.Double.isNaN(ppd) && ppd > 0.0) var12 else null
+      var var10000: Double = if (!Double.isInfinite(ppd) && !Double.isNaN(ppd) && ppd > 0.0) var12 else null
       val fov: Double = if (var10000 != null) RangesKt.coerceIn(var10000, 0.01, 175.0) else 70.0
-      val focal: java.lang.Double = baseFov
+      val focal: Double = baseFov
       val itx: Double = focal.toDouble()
-      val var42: Boolean = !java.lang.Double.isInfinite(itx) && !java.lang.Double.isNaN(itx) && 1.0 <= itx && itx <= 175.0
+      val var42: Boolean = !Double.isInfinite(itx) && !Double.isNaN(itx) && 1.0 <= itx && itx <= 175.0
       val base: Double = if ((if (var42) focal else null) != null) if (var42) focal else null else 70.0
-      val var37: java.lang.Float = texelsPerDegree
+      val var37: Float = texelsPerDegree
       val itxx: Float = var37.toFloat()
-      val var43: java.lang.Float = if (!java.lang.Float.isInfinite(itxx) && !java.lang.Float.isNaN(itxx) && itxx > 0.0F) var37 else null
+      val var43: Float = if (!Float.isInfinite(itxx) && !Float.isNaN(itxx) && itxx > 0.0F) var37 else null
       val var38: Double = RangesKt.coerceAtLeast(
          RangesKt.coerceAtLeast(heightPixels, 1).toDouble()
             / (2.toDouble() * Math.tan(Math.toRadians(fov) / 2.toDouble()))
@@ -32,7 +32,7 @@ internal object HudRasterPolicy {
       val limit: Int = RangesKt.coerceIn(hardwareLimit, 512, 4096)
       val samples: Double = Math.min(2.0, limit.toDouble() / (RangesKt.coerceAtLeast.toDouble()(Math.max(widthPixels, heightPixels), 1) * 1.1))
       val wanted: Int = RangesKt.coerceAtLeast(Math.ceil.toInt()(512.toDouble() * var38 * samples), 1536)
-      val var30: java.util.Iterator = CollectionsKt.listOf(new Integer[]{1536, 2048, 3072, 4096}).iterator()
+      val var30: java.util.Iterator = listOf(new Integer[]{1536, 2048, 3072, 4096}).iterator()
 
       while (true) {
          if (var30.hasNext()) {
@@ -41,7 +41,7 @@ internal object HudRasterPolicy {
                continue
             }
 
-            var10000 = (java.lang.Double)`element$iv`
+            var10000 = (Double)`element$iv`
             break
          }
 
@@ -60,7 +60,7 @@ internal object HudRasterPolicy {
       )
    }
 
-   public data class Plan(targetSize: Int, strokeTexels: Float, haloUv: Float, logicalSpan: Float, screenPixelsPerTexel: Float = 1.0F) {
+   public data class Plan(val targetSize: Int, val strokeTexels: Float, val haloUv: Float, val logicalSpan: Float, val screenPixelsPerTexel: Float = 1.0F) {
       public final val targetSize: Int
       public final val strokeTexels: Float
       public final val haloUv: Float
@@ -111,11 +111,11 @@ internal object HudRasterPolicy {
 
       public override fun hashCode(): Int {
          return (
-                  ((Integer.hashCode(this.targetSize) * 31 + java.lang.Float.hashCode(this.strokeTexels)) * 31 + java.lang.Float.hashCode(this.haloUv)) * 31
-                     + java.lang.Float.hashCode(this.logicalSpan)
+                  ((Integer.hashCode(this.targetSize) * 31 + Float.hashCode(this.strokeTexels)) * 31 + Float.hashCode(this.haloUv)) * 31
+                     + Float.hashCode(this.logicalSpan)
                )
                * 31
-            + java.lang.Float.hashCode(this.screenPixelsPerTexel)
+            + Float.hashCode(this.screenPixelsPerTexel)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -127,14 +127,14 @@ internal object HudRasterPolicy {
             val var2: HudRasterPolicy.Plan = other as HudRasterPolicy.Plan
             if (this.targetSize != (other as HudRasterPolicy.Plan).targetSize) {
                return false
-            } else if (java.lang.Float.compare(this.strokeTexels, var2.strokeTexels) != 0) {
+            } else if (Float.compare(this.strokeTexels, var2.strokeTexels) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.haloUv, var2.haloUv) != 0) {
+            } else if (Float.compare(this.haloUv, var2.haloUv) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.logicalSpan, var2.logicalSpan) != 0) {
+            } else if (Float.compare(this.logicalSpan, var2.logicalSpan) != 0) {
                return false
             } else {
-               return java.lang.Float.compare(this.screenPixelsPerTexel, var2.screenPixelsPerTexel) == 0
+               return Float.compare(this.screenPixelsPerTexel, var2.screenPixelsPerTexel) == 0
             }
          }
       }

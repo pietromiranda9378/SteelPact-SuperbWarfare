@@ -19,7 +19,7 @@ public object HudStyleCatalog {
    @JvmStatic
    public fun isKnownStyle(style: String?): Boolean {
       if (style != null) {
-         var var10000: java.lang.String = StringsKt.trim(style).toString()
+         var var10000: String = StringsKt.trim(style).toString()
          if (var10000 != null) {
             var10000 = var10000.toUpperCase(Locale.ROOT)
             if (var10000 != null) {
@@ -66,7 +66,7 @@ public object HudStyleCatalog {
       @JvmStatic
       public HudStyleCatalog.CockpitHudStyle.Companion Companion = HudStyleCatalog.CockpitHudStyle.Companion(null);
       @JvmStatic
-      private java.util.Map<java.lang.String, HudStyleCatalog.CockpitHudStyle> BY_NAME
+      private java.util.Map<String, HudStyleCatalog.CockpitHudStyle> BY_NAME
 
       init {
          this.defaultRgb = defaultRgb
@@ -97,7 +97,7 @@ public object HudStyleCatalog {
 
          public fun find(style: String?): com.atsuishio.superbwarfare.client.flightdisplay.HudStyleCatalog.CockpitHudStyle? {
             if (style != null) {
-               var var10000: java.lang.String = StringsKt.trim(style).toString()
+               var var10000: String = StringsKt.trim(style).toString()
                if (var10000 != null) {
                   var10000 = var10000.toUpperCase(Locale.ROOT)
                   if (var10000 != null) {
@@ -149,7 +149,7 @@ public object HudStyleCatalog {
       @JvmStatic
       public HudStyleCatalog.GunsightStyle.Companion Companion = HudStyleCatalog.GunsightStyle.Companion(null);
       @JvmStatic
-      private java.util.Map<java.lang.String, HudStyleCatalog.GunsightStyle> BY_NAME
+      private java.util.Map<String, HudStyleCatalog.GunsightStyle> BY_NAME
       @JvmStatic
       private java.util.List<HudStyleCatalog.GunsightStyle> SPECIFIC
 
@@ -193,7 +193,7 @@ public object HudStyleCatalog {
 
          public fun find(style: String?): com.atsuishio.superbwarfare.client.flightdisplay.HudStyleCatalog.GunsightStyle? {
             if (style != null) {
-               var var10000: java.lang.String = StringsKt.trim(style).toString()
+               var var10000: String = StringsKt.trim(style).toString()
                if (var10000 != null) {
                   var10000 = var10000.toUpperCase(Locale.ROOT)
                   if (var10000 != null) {

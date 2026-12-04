@@ -232,7 +232,7 @@ public object RetainedProjectileModels {
       return `$level`.random.nextGaussian()
    }
 
-   private data class Entry(entity: Entity, removedAt: Long? = null, burstShown: Boolean = false) {
+   private data class Entry(val entity: Entity, val removedAt: Long? = null, val burstShown: Boolean = false) {
       public final var entity: Entity
          internal set
 
@@ -270,7 +270,7 @@ public object RetainedProjectileModels {
 
       public override fun hashCode(): Int {
          return (this.entity.hashCode() * 31 + (if (this.removedAt == null) 0 else this.removedAt.hashCode())) * 31
-            + java.lang.Boolean.hashCode(this.burstShown)
+            + Boolean.hashCode(this.burstShown)
       }
 
       public override operator fun equals(other: Any?): Boolean {

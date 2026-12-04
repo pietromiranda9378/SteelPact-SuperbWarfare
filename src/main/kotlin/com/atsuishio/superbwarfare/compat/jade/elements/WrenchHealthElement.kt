@@ -20,7 +20,7 @@ class WrenchHealthElement(maxHealth: Float, health: Float) : Element() {
     init {
         var maxHealth = maxHealth
         var health = health
-        if (!PluginConfig.INSTANCE.get(Identifiers.MC_ENTITY_HEALTH_SHOW_FRACTIONS)) {
+        if (!PluginConfig.get(Identifiers.MC_ENTITY_HEALTH_SHOW_FRACTIONS)) {
             maxHealth = ceil(maxHealth)
             health = ceil(health)
         }
@@ -42,7 +42,7 @@ class WrenchHealthElement(maxHealth: Float, health: Float) : Element() {
         // 扳手图标
         RenderHelper.preciseBlit(guiGraphics, WRENCH_ICON, x + 2, y, 0f, 0f, 8f, 8f, 8f, 8f)
         // 文字
-        DisplayHelper.INSTANCE.drawText(guiGraphics, this.text, x + 6, y, IThemeHelper.get().normalColor)
+        DisplayHelper.drawText(guiGraphics, this.text, x + 6, y, IThemeHelper.get().normalColor)
 
         RenderSystem.setShaderColor(1f, 1f, 1f, 1f)
     }

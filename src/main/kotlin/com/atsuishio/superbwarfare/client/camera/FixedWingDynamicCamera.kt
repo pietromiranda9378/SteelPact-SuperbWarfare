@@ -18,7 +18,7 @@ public object FixedWingDynamicCamera {
    private final var observedLevel: Any?
    private final val motion: FixedWingCameraMotion = FixedWingCameraMotion()
    private final val returnState: FixedWingCameraReturnState = FixedWingCameraReturnState()
-   private final var observedTick: Long = java.lang.Long.MIN_VALUE
+   private final var observedTick: Long = Long.MIN_VALUE
 
    @JvmStatic
    public fun getStrength(): Double {
@@ -28,7 +28,7 @@ public object FixedWingDynamicCamera {
 
    @JvmStatic
    public fun setStrength(value: Double) {
-      if (!java.lang.Double.isInfinite(value) && !java.lang.Double.isNaN(value)) {
+      if (!Double.isInfinite(value) && !Double.isNaN(value)) {
          PlaneControlConfig.DYNAMIC_CAMERA_STRENGTH.set(RangesKt.coerceIn(value, 0.0, 1.0))
          PlaneControlConfig.DYNAMIC_CAMERA_STRENGTH.save()
       }
@@ -71,7 +71,7 @@ public object FixedWingDynamicCamera {
          }
 
          observedTick = candidate.level().getGameTime()
-         if (java.lang.Float.isInfinite(partialTick) || java.lang.Float.isNaN(partialTick)) {
+         if (Float.isInfinite(partialTick) || Float.isNaN(partialTick)) {
             this.reset()
          } else if (returnState.isBodyCentered()) {
             returnState.observeBodyFrame(frame, nanos)
@@ -93,8 +93,8 @@ public object FixedWingDynamicCamera {
          this.reset()
          val var9: Vec2 = Vec2.ZERO
          return var9
-      } else if (!java.lang.Float.isInfinite(partialTick)
-         && !java.lang.Float.isNaN(partialTick)
+      } else if (!Float.isInfinite(partialTick)
+         && !Float.isNaN(partialTick)
          && getStrength() != 0.0
          && !returnState.isBodyCentered()
          && FixedWingDynamicCameraKt.isCameraObservationAvailable(observedTick, candidate.level().getGameTime())) {
@@ -112,7 +112,7 @@ public object FixedWingDynamicCamera {
       observedPlayer = null
       observedLevel = null
       motion.reset()
-      observedTick = java.lang.Long.MIN_VALUE
+      observedTick = Long.MIN_VALUE
       val mc: Minecraft = Minecraft.getInstance()
       val var10000: LocalPlayer
       if (mc.player != null) {

@@ -30,9 +30,9 @@ internal object GunsightPainter {
       locked: Boolean = false
    ) {
       val stroke: HudPainter.StrokeStyle = f.getStrokeStyle()
-      val point: Pair = HudPainter.INSTANCE.pointRing$superbwarfare(stroke)
+      val point: Pair = HudPainter.pointRing$superbwarfare(stroke)
       val baseStroke: Float = stroke.width(3.5F)
-      val baseSegs: Int = HudRasterPolicy.INSTANCE.ringSegments((float)(2.8649999999999998 * f.getPxPerDeg().toDouble()), targetSize, logicalSpan)
+      val baseSegs: Int = HudRasterPolicy.ringSegments((float)(2.8649999999999998 * f.getPxPerDeg().toDouble()), targetSize, logicalSpan)
       val canvas: GuiGraphicsHudCanvas = GuiGraphicsHudCanvas(g)
       paintCanvas$default(this, canvas, s, f, rgb, style, live, targetSize, logicalSpan, locked, point, baseStroke, baseSegs, null, 4096, null)
       canvas.flush()
@@ -48,9 +48,9 @@ internal object GunsightPainter {
       targetSize: Int = 512,
       logicalSpan: Float = 512.0F,
       locked: Boolean = false,
-      pointRing: Pair<Float, Float> = HudPainter.INSTANCE.pointRing$superbwarfare(f.getStrokeStyle()),
+      pointRing: Pair<Float, Float> = HudPainter.pointRing$superbwarfare(f.getStrokeStyle()),
       baseStroke: Float = f.getStrokeStyle().width(3.5F),
-      baseSegs: Int = HudRasterPolicy.INSTANCE.ringSegments((float)(2.8649999999999998 * f.getPxPerDeg().toDouble()), targetSize, logicalSpan),
+      baseSegs: Int = HudRasterPolicy.ringSegments((float)(2.8649999999999998 * f.getPxPerDeg().toDouble()), targetSize, logicalSpan),
       overrideLeadDeg: Pair<Double, Double>? = null
    ) {
       val color: Int = -16777216 or rgb and 16777215
@@ -728,7 +728,7 @@ internal object GunsightPainter {
 
    @JvmStatic
    fun `paintCanvas$segs`(`$targetSize`: Int, `$logicalSpan`: Float, r: Float): Int {
-      return Math.max(24, HudRasterPolicy.INSTANCE.ringSegments(r, `$targetSize`, `$logicalSpan`))
+      return Math.max(24, HudRasterPolicy.ringSegments(r, `$targetSize`, `$logicalSpan`))
    }
 
    @JvmStatic

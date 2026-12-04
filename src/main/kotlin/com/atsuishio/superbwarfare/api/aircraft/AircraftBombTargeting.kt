@@ -68,7 +68,7 @@ object AircraftBombTargeting {
 
     @JvmStatic
     fun setDiagnosticGpsTarget(aircraft: VehicleEntity, target: BlockPos) {
-        check(java.lang.Boolean.getBoolean("bvp.diagnostics.scenarios"))
+        check(Boolean.getBoolean("bvp.diagnostics.scenarios"))
         write(aircraft, listOf(target))
     }
 

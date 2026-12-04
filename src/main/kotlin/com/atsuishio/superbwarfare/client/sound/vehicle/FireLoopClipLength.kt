@@ -36,7 +36,7 @@ public object FireLoopClipLength {
          }
 
          val var9: Double = (var12 as java.lang.Number).toDouble()
-         return (if (!java.lang.Double.isInfinite(var9) && !java.lang.Double.isNaN(var9)) var12 else null) as java.lang.Double
+         return (if (!Double.isInfinite(var9) && !Double.isNaN(var9)) var12 else null) as Double
       }
    }
 
@@ -92,10 +92,10 @@ public object FireLoopClipLength {
                var38 = var7
                CloseableKt.closeFinally(var7, null)
             } else {
-               var38 = java.lang.Double.NaN
+               var38 = Double.NaN
             }
 
-            it = (FireLoopClipLength)Result.constructor-impl(java.lang.Double.valueOf(var38.toDouble()))
+            it = (FireLoopClipLength)Result.constructor-impl(Double.valueOf(var38.toDouble()))
          } catch (var23: java.lang.Throwable) {
             it = (FireLoopClipLength)Result.constructor-impl(ResultKt.createFailure(var23))
          }
@@ -105,7 +105,7 @@ public object FireLoopClipLength {
             var40 = it
          } else {
             Mod.LOGGER.debug("Fire loop: could not measure {}: {}", id, var40.toString())
-            var40 = java.lang.Double.NaN
+            var40 = Double.NaN
          }
 
          return (var40 as java.lang.Number).toDouble()

@@ -158,11 +158,11 @@ public object BlastEffects {
                lastLogAt = clock
                val var18: Logger = Mod.LOGGER
                var var11: Array<Any> = new Object[]{blast.getKg()}
-               val var10002: java.lang.String = java.lang.String.format("%.1f", Arrays.copyOf(var11, var11.length))
+               val var10002: String = String.format("%.1f", Arrays.copyOf(var11, var11.length))
                var11 = new Object[]{blast.getRadius()}
-               val var10003: java.lang.String = java.lang.String.format("%.2f", Arrays.copyOf(var11, var11.length))
+               val var10003: String = String.format("%.2f", Arrays.copyOf(var11, var11.length))
                var11 = new Object[]{BlastVisuals.expansionTicks(blast.getKg())}
-               val var10004: java.lang.String = java.lang.String.format("%.1f", Arrays.copyOf(var11, var11.length))
+               val var10004: String = String.format("%.1f", Arrays.copyOf(var11, var11.length))
                var18.info(
                   "TNT blast presented: {} kg, fireball {} m, expansion {} ticks, {} fire / {} smoke / {} chunks{}{}",
                   var10002,
@@ -195,9 +195,9 @@ public object BlastEffects {
             )
             val var10000: Logger = Mod.LOGGER
             var var4: Array<Any> = new Object[]{message.getFromRadius()}
-            val var10002: java.lang.String = java.lang.String.format("%.1f", Arrays.copyOf(var4, var4.length))
+            val var10002: String = String.format("%.1f", Arrays.copyOf(var4, var4.length))
             var4 = new Object[]{message.getToRadius()}
-            val var10003: java.lang.String = java.lang.String.format("%.1f", Arrays.copyOf(var4, var4.length))
+            val var10003: String = String.format("%.1f", Arrays.copyOf(var4, var4.length))
             var10000.info("TNT shockwave presented: {} -> {} m, {} ticks", var10002, var10003, message.getDurationTicks())
          }
       }
@@ -243,11 +243,11 @@ public object BlastEffects {
                   val time: Double = effectTicks.toDouble() + event.getPartialTick()
                   val var10003: PoseStack = event.getPoseStack()
                   this.renderChunks(mc, var10000, var10003, cam.x, cam.y, cam.z, time, event.getPartialTick())
-                  val var16: Array<TextureAtlasSprite> = BlastSprites.INSTANCE.fireballFrames()
+                  val var16: Array<TextureAtlasSprite> = BlastSprites.fireballFrames()
                   if (var16 != null) {
-                     val var17: Array<TextureAtlasSprite> = BlastSprites.INSTANCE.sootFrames()
+                     val var17: Array<TextureAtlasSprite> = BlastSprites.sootFrames()
                      if (var17 != null) {
-                        val var18: Array<TextureAtlasSprite> = BlastSprites.INSTANCE.glowSprites()
+                        val var18: Array<TextureAtlasSprite> = BlastSprites.glowSprites()
                         if (var18 != null) {
                            val sprites: BlastEffects.Sprites = BlastEffects.Sprites(var16, var17, var18[0], var18[1])
                            quads.clear()
@@ -463,7 +463,7 @@ public object BlastEffects {
 
    @JvmStatic
    fun `onClientTick$lambda$1`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
@@ -473,7 +473,7 @@ public object BlastEffects {
 
    @JvmStatic
    fun `onClientTick$lambda$3`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
@@ -558,7 +558,7 @@ public object BlastEffects {
                }
             }
 
-            var67 = java.lang.Double.NaN
+            var67 = Double.NaN
          }
 
          var surface: Double = var67
@@ -587,8 +587,8 @@ public object BlastEffects {
             }
          }
 
-         this.groundY = if (java.lang.Double.isNaN(surface)) this.y else surface
-         this.groundBurst = !java.lang.Double.isNaN(surface) && this.y - surface <= Math.max(1.0, 0.6 * this.radius)
+         this.groundY = if (Double.isNaN(surface)) this.y else surface
+         this.groundBurst = !Double.isNaN(surface) && this.y - surface <= Math.max(1.0, 0.6 * this.radius)
          this.groundState = if (this.groundBurst) state else null
          val var37: BlockPos = BlockPos.containing(this.x, this.y + 0.5, this.z)
          this.light = if (contact == null)
@@ -1169,7 +1169,7 @@ public object BlastEffects {
          this.lights = new int[this.capacity]
          this.order = new int[this.capacity]
          this.depth = new double[this.capacity]
-         this.puffs = SetsKt.emptySet()
+         this.puffs = emptySet()
          this.keys = new long[0]
       }
 
@@ -1232,7 +1232,7 @@ public object BlastEffects {
          var i: Int = 0
 
          for (int var2 = this.size; i < var2; i++) {
-            this.keys[i] = 2147483647L - (java.lang.Float.floatToRawIntBits(this.depth.toFloat()[i]) and 2147483647L) shl 32 or i
+            this.keys[i] = 2147483647L - (Float.floatToRawIntBits(this.depth.toFloat()[i]) and 2147483647L) shl 32 or i
          }
 
          Arrays.sort(this.keys, 0, this.size)

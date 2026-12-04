@@ -35,7 +35,7 @@ public object TurretLandingCrush {
       if ((var7 as? ServerLevel) != null) {
          val var10002: Any = ModEntities.TURRET_WRECK.get()
          val probe: TurretWreckEntity = TurretWreckEntity(var10002 as EntityType<TurretWreckEntity>, var10000 as Level)
-         probe.setVehicleName(java.lang.String.valueOf(ForgeRegistries.ENTITY_TYPES.getKey(vehicle.getType())))
+         probe.setVehicleName(String.valueOf(ForgeRegistries.ENTITY_TYPES.getKey(vehicle.getType())))
          probe.setPos(position.x, position.y, position.z)
          flights.add(TurretLandingCrush.Flight(var10000, probe, position, velocity, policy))
       }
@@ -87,7 +87,7 @@ public object TurretLandingCrush {
 
    @JvmStatic
    fun `tick$lambda$1`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
@@ -97,7 +97,7 @@ public object TurretLandingCrush {
 
    @JvmStatic
    fun `stopping$lambda$3`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    private class Flight(level: ServerLevel, probe: TurretWreckEntity, position: Vec3, velocity: Vec3, policy: ResourceLocation) {

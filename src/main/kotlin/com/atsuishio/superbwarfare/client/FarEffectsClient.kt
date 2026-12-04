@@ -40,7 +40,7 @@ public object FarEffectsClient {
    private final val particles: MutableSet<Particle> = Collections.newSetFromMap(IdentityHashMap())
    private final val retainedParticles: MutableSet<Particle> = Collections.newSetFromMap(IdentityHashMap())
    private final val terrainImpacts: MutableSet<Particle> = Collections.newSetFromMap(IdentityHashMap())
-   private final var lastDiagnostic: Long = java.lang.Long.MIN_VALUE
+   private final var lastDiagnostic: Long = Long.MIN_VALUE
    private final var captureSession: UUID?
    private final var projectileCaptures: Int
    private final var particleCaptures: Int
@@ -91,15 +91,15 @@ public object FarEffectsClient {
                if (var10000 == captureSession
                   && EliteDiagnostics.isClientEnabled()
                   && mc.screen == null
-                  && java.lang.Boolean.getBoolean("bvp.diagnostics.scenarios")) {
-                  val kind: java.lang.String = if ((counts.getSecond() as java.lang.Number).toInt() > 0) "particles" else "projectile"
+                  && Boolean.getBoolean("bvp.diagnostics.scenarios")) {
+                  val kind: String = if ((counts.getSecond() as java.lang.Number).toInt() > 0) "particles" else "projectile"
                   if (kind == "particles") {
                      val filename: Int = particleCaptures++
                   } else {
                      val var7: Int = projectileCaptures++
                   }
 
-                  val var8: java.lang.String = "far-fx-$var10000-$kind-${projectileCaptures + particleCaptures}.png"
+                  val var8: String = "far-fx-$var10000-$kind-${projectileCaptures + particleCaptures}.png"
                   lastCaptureNanos = System.nanoTime()
                   Screenshot.grab(mc.gameDirectory, var8, mc.getMainRenderTarget(), FarEffectsClient::capture$lambda$0)
                }
@@ -121,7 +121,7 @@ public object FarEffectsClient {
       particles.clear()
       retainedParticles.clear()
       terrainImpacts.clear()
-      lastDiagnostic = java.lang.Long.MIN_VALUE
+      lastDiagnostic = Long.MIN_VALUE
    }
 
    @JvmStatic
@@ -144,7 +144,7 @@ public object FarEffectsClient {
       viewX = camera.x
       viewZ = camera.z
       viewDistance = mc.options.getEffectiveRenderDistance()
-      viewEnabled = FarVehicleRenderConfig.ENABLED.get() as java.lang.Boolean
+      viewEnabled = FarVehicleRenderConfig.ENABLED.get() as Boolean
       viewFrame = frameCounter
    }
 
@@ -184,7 +184,7 @@ public object FarEffectsClient {
       } else {
          if (particles.size() < 2048) {
             val origin: Vec3 = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()
-            if (FarTerrainPolicy.INSTANCE.inside(origin.x, origin.z, x, z, FarTerrainClient.renderRadius()) || retainedParticles.contains(particle)) {
+            if (FarTerrainPolicy.inside(origin.x, origin.z, x, z, FarTerrainClient.renderRadius()) || retainedParticles.contains(particle)) {
                particles.add(particle)
             }
          }
@@ -238,7 +238,7 @@ public object FarEffectsClient {
                val x: Double = this.centerX(box)
                val z: Double = this.centerZ(box)
                if (outsideNative$default(this, x, z, 0.0, terrainImpacts.contains(particle), 4, null)
-                  && (FarTerrainPolicy.INSTANCE.inside(origin.x, origin.z, x, z, var18) || retainedParticles.contains(particle))) {
+                  && (FarTerrainPolicy.inside(origin.x, origin.z, x, z, var18) || retainedParticles.contains(particle))) {
                   val type: ParticleRenderType = particle.getRenderType()
                   if (!(type == ParticleRenderType.NO_RENDER)) {
                      if (cullParticles) {
@@ -279,7 +279,7 @@ public object FarEffectsClient {
    public fun frame(): com.atsuishio.superbwarfare.client.FarEffectsClient.Frame {
       val mc: Minecraft = Minecraft.getInstance()
       if (mc.level == null) {
-         return FarEffectsClient.Frame(CollectionsKt.emptyList(), false)
+         return FarEffectsClient.Frame(emptyList(), false)
       } else {
          val level: ClientLevel = mc.level
          val origin: Vec3 = mc.gameRenderer.getMainCamera().getPosition()
@@ -291,7 +291,7 @@ public object FarEffectsClient {
                && !entity.isRemoved()
                && !ClientProjectileTerrainImpacts.hidden(entity)
                && deferProjectile(entity)
-               && FarTerrainPolicy.INSTANCE.inside(origin.x, origin.z, entity.getX(), entity.getZ(), radius)) {
+               && FarTerrainPolicy.inside(origin.x, origin.z, entity.getX(), entity.getZ(), radius)) {
                var var10000: java.util.List = projectiles as java.util.List
                if (projectiles as java.util.List == null) {
                   val var8: ArrayList = ArrayList()
@@ -322,7 +322,7 @@ public object FarEffectsClient {
                }
             }
 
-            var19 = CollectionsKt.emptyList()
+            var19 = emptyList()
          }
 
          val var10003: java.util.Set = particles
@@ -948,7 +948,7 @@ public object FarEffectsClient {
    }
 
    @JvmStatic
-   fun `capture$lambda$0`(`$mc`: Minecraft, `$filename`: java.lang.String, `$counts`: Pair, it: Component) {
+   fun `capture$lambda$0`(`$mc`: Minecraft, `$filename`: String, `$counts`: Pair, it: Component) {
       EliteDiagnostics.recordClient(
          if (`$mc`.level != null) `$mc`.level.getGameTime() else 0L,
          "far_effect",
@@ -971,7 +971,7 @@ public object FarEffectsClient {
 
    @JvmStatic
    fun `pruneRetained$lambda$2`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
@@ -981,10 +981,10 @@ public object FarEffectsClient {
 
    @JvmStatic
    fun `pruneRetained$lambda$4`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
-   public data class Frame(projectiles: List<Entity>, particles: Boolean) {
+   public data class Frame(val projectiles: List<Entity>, val particles: Boolean) {
       public final val projectiles: List<Entity>
       public final val particles: Boolean
 
@@ -1014,7 +1014,7 @@ public object FarEffectsClient {
       }
 
       public override fun hashCode(): Int {
-         return this.projectiles.hashCode() * 31 + java.lang.Boolean.hashCode(this.particles)
+         return this.projectiles.hashCode() * 31 + Boolean.hashCode(this.particles)
       }
 
       public override operator fun equals(other: Any?): Boolean {

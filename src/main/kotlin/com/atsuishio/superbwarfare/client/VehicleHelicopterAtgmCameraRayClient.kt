@@ -113,7 +113,7 @@ public object VehicleHelicopterAtgmCameraRayClient {
                   if (var14.isFinite(origin) && INSTANCE.isFinite(direction)) {
                      if (!(origin.distanceToSqr(var10000.position()) > 4096.0)) {
                         val lengthSquared: Double = direction.lengthSqr()
-                        if (!(lengthSquared < 1.0E-8) && !java.lang.Double.isInfinite(lengthSquared) && !java.lang.Double.isNaN(lengthSquared)) {
+                        if (!(lengthSquared < 1.0E-8) && !Double.isInfinite(lengthSquared) && !Double.isNaN(lengthSquared)) {
                            val var10004: Vec3 = direction.normalize()
                            pending = VehicleHelicopterAtgmCameraRayClient.PendingSample(var12, origin, var10004)
                         }
@@ -175,7 +175,7 @@ public object VehicleHelicopterAtgmCameraRayClient {
             var12 = false
          } else {
             for (Object element$iv : $this$any$iv) {
-               val var10000: GunData = vehicle.getGunData(`element$iv` as java.lang.String)
+               val var10000: GunData = vehicle.getGunData(`element$iv` as String)
                if (var10000 != null && VehicleWeaponGuidance.isAtgm(var10000)) {
                   return true
                }
@@ -195,16 +195,16 @@ public object VehicleHelicopterAtgmCameraRayClient {
    }
 
    private fun nextNonnegative(value: Long): Long {
-      return if (value == java.lang.Long.MAX_VALUE) 0L else value + 1L
+      return if (value == Long.MAX_VALUE) 0L else value + 1L
    }
 
    private fun Vec3.isFinite(): Boolean {
       var var2: Double = `$this$isFinite`.x
-      if (!java.lang.Double.isInfinite(`$this$isFinite`.x) && !java.lang.Double.isNaN(var2)) {
+      if (!Double.isInfinite(`$this$isFinite`.x) && !Double.isNaN(var2)) {
          var2 = `$this$isFinite`.y
-         if (!java.lang.Double.isInfinite(`$this$isFinite`.y) && !java.lang.Double.isNaN(var2)) {
+         if (!Double.isInfinite(`$this$isFinite`.y) && !Double.isNaN(var2)) {
             var2 = `$this$isFinite`.z
-            if (!java.lang.Double.isInfinite(`$this$isFinite`.z) && !java.lang.Double.isNaN(var2)) {
+            if (!Double.isInfinite(`$this$isFinite`.z) && !Double.isNaN(var2)) {
                return true
             }
          }
@@ -217,7 +217,7 @@ public object VehicleHelicopterAtgmCameraRayClient {
       return Vector3f((float)`$this$toSerializedVector`.x, (float)`$this$toSerializedVector`.y, (float)`$this$toSerializedVector`.z)
    }
 
-   private data class Context(levelIdentity: Int, dimension: ResourceLocation, playerUuid: UUID, vehicleId: Int, vehicleUuid: UUID, seatIndex: Int) {
+   private data class Context(val levelIdentity: Int, val dimension: ResourceLocation, val playerUuid: UUID, val vehicleId: Int, val vehicleUuid: UUID, val seatIndex: Int) {
       public final val levelIdentity: Int
       public final val dimension: ResourceLocation
       public final val playerUuid: UUID
@@ -310,7 +310,7 @@ public object VehicleHelicopterAtgmCameraRayClient {
       }
    }
 
-   private data class PendingSample(context: com.atsuishio.superbwarfare.client.VehicleHelicopterAtgmCameraRayClient.Context, origin: Vec3, direction: Vec3) {
+   private data class PendingSample(val context: com.atsuishio.superbwarfare.client.VehicleHelicopterAtgmCameraRayClient.Context, val origin: Vec3, val direction: Vec3) {
       public final val context: com.atsuishio.superbwarfare.client.VehicleHelicopterAtgmCameraRayClient.Context
       public final val origin: Vec3
       public final val direction: Vec3

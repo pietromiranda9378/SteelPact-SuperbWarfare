@@ -20,7 +20,7 @@ import net.minecraft.world.level.Level
 public class TruckEntity(type: EntityType<TruckEntity>, world: Level) : GeoVehicleEntity(type, world) {
    public final var isGreen: Boolean
       public final get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(GREEN, this, $$delegatedProperties[0])
+         return EntityUtilKt.<Boolean>getValue(GREEN, this, $$delegatedProperties[0])
       }
 
       public final set(<set-?>) {

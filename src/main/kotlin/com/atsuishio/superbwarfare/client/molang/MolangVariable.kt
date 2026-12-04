@@ -13,6 +13,6 @@ object MolangVariable {
     }
 
     private fun register(name: String, supplier: DoubleSupplier) {
-        MolangParser.INSTANCE.setMemoizedValue(name, supplier)
+        MolangParser.setMemoizedValue(name, supplier)
     }
 }

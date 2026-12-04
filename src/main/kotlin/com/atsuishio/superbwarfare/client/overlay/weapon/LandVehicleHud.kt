@@ -78,7 +78,7 @@ public object LandVehicleHud {
             VehicleMainWeaponHudOverlay.renderEnergyInfo(vehicle, guiGraphics, screenWidth, screenHeight, var10004)
             if (vehicle.hasDecoy() && player === vehicle.getFirstPassenger()) {
                if (vehicle.getDecoyReady()) {
-                  val prompt: java.lang.String = Component.translatable("tips.superbwarfare.smoke.ready")
+                  val prompt: String = Component.translatable("tips.superbwarfare.smoke.ready")
                      .append(Component.literal(" [${ModKeyMappings.RELEASE_DECOY.getKey().getDisplayName().getString()}]") as Component)
                      .getString()
                   val var10002: Font = mc.font
@@ -86,7 +86,7 @@ public object LandVehicleHud {
                      guiGraphics, var10002, prompt, decoyZone, decoyZone.centerX, decoyZone.centerY, color, LandVehicleHud.TextAlignment.CENTER, false
                   )
                } else {
-                  val var15: java.lang.String = Component.translatable("tips.superbwarfare.smoke.reloading").getString()
+                  val var15: String = Component.translatable("tips.superbwarfare.smoke.reloading").getString()
                   val var16: Font = mc.font
                   this.drawBoundedText(
                      guiGraphics, var16, var15, decoyZone, decoyZone.centerX, decoyZone.centerY, 16711680, LandVehicleHud.TextAlignment.CENTER, false
@@ -111,7 +111,7 @@ public object LandVehicleHud {
       shadow: Boolean = true
    ) {
       val boundedWidth: Int = RangesKt.coerceAtLeast(zone.maxTextWidth, 1)
-      val var10000: java.lang.String = if (font.width(text) <= boundedWidth)
+      val var10000: String = if (font.width(text) <= boundedWidth)
          text
          else
          "${font.plainSubstrByWidth(text, RangesKt.coerceAtLeast(boundedWidth - font.width("…"), 0))}…"

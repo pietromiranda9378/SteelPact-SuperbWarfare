@@ -82,11 +82,11 @@ public object ClientRamWarning {
       val info: Info = ProcessHandle.current().info()
       val direct: Optional = info.arguments()
       if (direct.isPresent() && info.command().isPresent()) {
-         val var16: java.util.Collection = CollectionsKt.listOf(info.command().get())
+         val var16: java.util.Collection = listOf(info.command().get())
          val var10001: Any = direct.get()
          return CollectionsKt.plus(var16, var10001 as Array<Any>)
       } else {
-         var var10000: java.lang.String = System.getProperty("os.name")
+         var var10000: String = System.getProperty("os.name")
          val var13: Locale = Locale.ROOT
          var10000 = var10000.toLowerCase(var13)
          if (!StringsKt.contains$default(var10000, "win", false, 2, null)) {
@@ -100,7 +100,7 @@ public object ClientRamWarning {
                if (command.isEmpty()) {
                   throw IllegalStateException("Original Java arguments are unavailable".toString())
                } else if (!Files.isSameFile(
-                  Path.of(CollectionsKt.first(command) as java.lang.String), Path.of(info.command().orElseThrow(ClientRamWarning::currentCommand$lambda$13))
+                  Path.of(CollectionsKt.first(command) as String), Path.of(info.command().orElseThrow(ClientRamWarning::currentCommand$lambda$13))
                )) {
                   throw IllegalStateException("Original Java executable did not match".toString())
                } else {
@@ -112,7 +112,7 @@ public object ClientRamWarning {
    }
 
    private fun currentDirectory(): Path {
-      var var10000: java.lang.String = System.getProperty("os.name")
+      var var10000: String = System.getProperty("os.name")
       val var8: Locale = Locale.ROOT
       var10000 = var10000.toLowerCase(var8)
       if (StringsKt.contains$default(var10000, "win", false, 2, null)) {
@@ -121,7 +121,7 @@ public object ClientRamWarning {
          if (1 > count || count >= var6.length) {
             throw IllegalStateException("Current game directory is unavailable".toString())
          } else {
-            val var12: Path = Path.of(new java.lang.String(var6, 0, count))
+            val var12: Path = Path.of(new String(var6, 0, count))
             return var12
          }
       } else {
@@ -140,18 +140,18 @@ public object ClientRamWarning {
    private fun helperClasspath(root: Path): Path {
       run label83@{
          val path: Path = root.resolve("helper-classes")
-         val type: java.lang.Iterable = CollectionsKt.listOf(new Class[]{RamRestartHelper.class, RamRestartPlan.class, JavaRestartArguments.class})
+         val type: java.lang.Iterable = listOf(new Class[]{RamRestartHelper.class, RamRestartPlan.class, JavaRestartArguments.class})
          val `destination$iv$iv`: java.util.Collection = ArrayList()
 
          for (Object element$iv$iv : $this$flatMap$iv) {
-            val var10000: java.util.Collection = CollectionsKt.listOf(var12 as Class)
+            val var10000: java.util.Collection = listOf(var12 as Class)
             val var10001: Array<Class> = (var12 as Class).getDeclaredClasses()
             CollectionsKt.addAll(`destination$iv$iv`, CollectionsKt.plus(var10000, ArraysKt.toList(var10001)))
          }
 
          for (Class typex : (java.util.List)destination$iv$iv) {
-            val var30: java.lang.String = typex.getName()
-            val var21: java.lang.String = "${StringsKt.replace$default(var30, '.', '/', false, 4, null)}.class"
+            val var30: String = typex.getName()
+            val var21: String = "${StringsKt.replace$default(var30, '.', '/', false, 4, null)}.class"
             val destination: Path = path.resolve(var21)
             Files.createDirectories(destination.getParent())
             val var22: Closeable = typex.getResourceAsStream("/$var21")
@@ -663,9 +663,9 @@ public object ClientRamWarning {
    @JvmStatic
    fun `preserveNatives$lambda$31$lambda$24$lambda$22`(path: Path): Boolean {
       if (Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) {
-         val var4: java.lang.String = path.getFileName().toString()
+         val var4: String = path.getFileName().toString()
          val var10000: Locale = Locale.ROOT
-         val var5: java.lang.String = var4.toLowerCase(var10000)
+         val var5: String = var4.toLowerCase(var10000)
          if (StringsKt.endsWith$default(var5, ".dll", false, 2, null)
             || StringsKt.endsWith$default(var5, ".so", false, 2, null)
             || StringsKt.endsWith$default(var5, ".dylib", false, 2, null)
@@ -679,7 +679,7 @@ public object ClientRamWarning {
 
    @JvmStatic
    fun `preserveNatives$lambda$31$lambda$24$lambda$23`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    public class Attempt internal constructor() {

@@ -11,7 +11,7 @@ public object AircraftLoadoutHologramState {
    private final var bombBayActive: Boolean
    private final var activeZone: String?
    private final var focusedStoreId: String?
-   private final var focusedMountIds: Set<String> = SetsKt.emptySet()
+   private final var focusedMountIds: Set<String> = emptySet()
    private final var previewSelections: Map<String, String>?
    private final var previewCounts: Map<String, Int>?
 
@@ -40,7 +40,7 @@ public object AircraftLoadoutHologramState {
       bombBayActive = false
       activeZone = null
       focusedStoreId = null
-      focusedMountIds = SetsKt.emptySet()
+      focusedMountIds = emptySet()
       previewSelections = null
       previewCounts = null
    }
@@ -62,7 +62,7 @@ public object AircraftLoadoutHologramState {
 
    @JvmStatic
    public fun focusedMountIds(vehicle: VehicleEntity?): Set<String> {
-      return if (vehicle != null && activeVehicle == vehicle.getUUID()) focusedMountIds else SetsKt.emptySet()
+      return if (vehicle != null && activeVehicle == vehicle.getUUID()) focusedMountIds else emptySet()
    }
 
    @JvmStatic

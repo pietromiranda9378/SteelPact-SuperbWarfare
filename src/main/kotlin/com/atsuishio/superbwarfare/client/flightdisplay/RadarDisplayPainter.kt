@@ -27,7 +27,7 @@ internal object RadarDisplayPainter {
       g.fill(0, 0, 512, 512, p.getBackground())
       this.legends(g, s, p, theme, false)
       this.grid(g, s, p, theme)
-      DisplayDraw.INSTANCE.scissor(512, 70, 70, 442, 432, scale)
+      DisplayDraw.scissor(512, 70, 70, 442, 432, scale)
       if (s.getStatus() === RadarDisplayState.Status.ACTIVE) {
          val x: Float = this.xOf(s.getSweep())
          val `this_$iv`: DisplayDraw = DisplayDraw.INSTANCE
@@ -42,10 +42,10 @@ internal object RadarDisplayPainter {
       }
 
       RenderSystem.disableScissor()
-      DisplayDraw.INSTANCE.outline(g, 70, 70, 442, 432, 2, p.getFrame())
+      DisplayDraw.outline(g, 70, 70, 442, 432, 2, p.getFrame())
       this.drawStatusBanner(g, s, p, theme, 256.0F, 251.0F)
       this.lockedData(g, s, p, theme)
-      DisplayDraw.INSTANCE.outline(g, 2, 2, 510, 510, 2, p.getBezelLine())
+      DisplayDraw.outline(g, 2, 2, 510, 510, 2, p.getBezelLine())
       p.finish(g, 512)
    }
 
@@ -134,13 +134,13 @@ internal object RadarDisplayPainter {
 
       this.drawStatusBanner(g, s, p, theme, cx, cy)
       this.lockedData(g, s, p, theme)
-      DisplayDraw.INSTANCE.outline(g, 2, 2, 510, 510, 2, p.getBezelLine())
+      DisplayDraw.outline(g, 2, 2, 510, 510, 2, p.getBezelLine())
       p.finish(g, 512)
    }
 
    private fun drawStatusBanner(g: GuiGraphics, s: RadarDisplayState, p: DisplayPalette, theme: DisplayTheme, cx: Float, cy: Float) {
       if (s.getStatus() != RadarDisplayState.Status.ACTIVE) {
-         var var10000: java.lang.String
+         var var10000: String
          switch (RadarDisplayPainter.WhenMappings.$EnumSwitchMapping$0[s.getStatus().ordinal()]) {
             case 1:
                var10000 = if (theme.getCyrillic()) "НЕТ РЛС" else "NO RADAR"
@@ -160,7 +160,7 @@ internal object RadarDisplayPainter {
          `s$iv`.rect(cx - 88.0F, cy - 20.0F, cx + 88.0F, cy + 20.0F, p.getBlack())
          `s$iv`.outline(cx - 88.0F, cy - 20.0F, cx + 88.0F, cy + 20.0F, 2.0F, color)
          `s$iv`.draw()
-         DisplayDraw.INSTANCE.text(g, var10000, cx, cy, 2.0F, color, DisplayDraw.Align.CENTER)
+         DisplayDraw.text(g, var10000, cx, cy, 2.0F, color, DisplayDraw.Align.CENTER)
       }
    }
 
@@ -185,41 +185,41 @@ internal object RadarDisplayPainter {
    }
 
    private fun formatRangeValue(rangeBlocks: Double, theme: DisplayTheme): String {
-      val var10000: java.lang.String
+      val var10000: String
       if (theme.getMetric()) {
          val km: Double = rangeBlocks / 100.0
          if (rangeBlocks / 100.0 >= 10.0) {
-            var10000 = java.lang.String.valueOf(MathKt.roundToInt(km))
+            var10000 = String.valueOf(MathKt.roundToInt(km))
          } else {
             val var6: Locale = Locale.ROOT
             val var8: Array<Any> = new Object[]{km}
-            var10000 = java.lang.String.format(var6, "%.1f", Arrays.copyOf(var8, var8.length))
+            var10000 = String.format(var6, "%.1f", Arrays.copyOf(var8, var8.length))
          }
       } else {
-         var10000 = java.lang.String.valueOf(RangesKt.coerceAtLeast(MathKt.roundToInt(rangeBlocks / 50.0), 5))
+         var10000 = String.valueOf(RangesKt.coerceAtLeast(MathKt.roundToInt(rangeBlocks / 50.0), 5))
       }
 
       return var10000
    }
 
    private fun legends(g: GuiGraphics, s: RadarDisplayState, p: DisplayPalette, theme: DisplayTheme, ppi: Boolean) {
-      val top: Array<java.lang.String>
-      var var10000: Array<java.lang.String> = top = if (theme.getCyrillic())
-         new java.lang.String[]{"РЛС", "ОБЗ", "СНП", if (ppi) "КРУГ" else "СЕКТ", "МЕНЮ"}
+      val top: Array<String>
+      var var10000: Array<String> = top = if (theme.getCyrillic())
+         new String[]{"РЛС", "ОБЗ", "СНП", if (ppi) "КРУГ" else "СЕКТ", "МЕНЮ"}
          else
          (
             if (theme.getFrench())
-               new java.lang.String[]{"VTB", "RDI", "RDY", if (ppi) "PPI" else "BAL", "MENU"}
+               new String[]{"VTB", "RDI", "RDY", if (ppi) "PPI" else "BAL", "MENU"}
                else
                (
                   if (theme.getSwedish())
-                     new java.lang.String[]{"PS-46", "TI", "TWS", if (ppi) "PPI" else "SÖK", "MENY"}
+                     new String[]{"PS-46", "TI", "TWS", if (ppi) "PPI" else "SÖK", "MENY"}
                      else
                      (
                         if (theme.getChinese())
-                           new java.lang.String[]{"PLAAF", "RWS", "TWS", if (ppi) "PPI" else "SCAN", "MENU"}
+                           new String[]{"PLAAF", "RWS", "TWS", if (ppi) "PPI" else "SCAN", "MENU"}
                            else
-                           new java.lang.String[]{theme.getRadarHeader(), "RWS", "TWS", if (ppi) "PPI" else "SCAN", "MENU"}
+                           new String[]{theme.getRadarHeader(), "RWS", "TWS", if (ppi) "PPI" else "SCAN", "MENU"}
                      )
                )
          )
@@ -227,56 +227,56 @@ internal object RadarDisplayPainter {
       var bottom: Int = 0
 
       for (int hdg = var10000.length; bottom < hdg; bottom++) {
-         val it: java.lang.String = top[bottom]
+         val it: String = top[bottom]
          val var12: Boolean = bottom == var17 && s.getStatus() === RadarDisplayState.Status.ACTIVE
-         DisplayDraw.INSTANCE.text(g, it, this.buttonX(bottom), 18.0F, 1.55F, if (var12) p.getWhite() else p.getCyan(), DisplayDraw.Align.CENTER)
+         DisplayDraw.text(g, it, this.buttonX(bottom), 18.0F, 1.55F, if (var12) p.getWhite() else p.getCyan(), DisplayDraw.Align.CENTER)
          if (var12) {
             DisplayDraw.INSTANCE
                .outline(g, MathKt.roundToInt(this.buttonX(bottom) - 26.toFloat()), 8, MathKt.roundToInt(this.buttonX(bottom) + 26.toFloat()), 29, 2, p.getWhite())
          }
       }
 
-      val var18: Array<java.lang.String>
+      val var18: Array<String>
       var10000 = var18 = if (theme.getCyrillic())
-         new java.lang.String[]{"РЕЖ", "НП", "РЛС", "ВВ/ВЗ", "СПО"}
+         new String[]{"РЕЖ", "НП", "РЛС", "ВВ/ВЗ", "СПО"}
          else
          (
             if (theme.getFrench())
-               new java.lang.String[]{"MOD", "HSI", "VTB", "ARM", "EW"}
+               new String[]{"MOD", "HSI", "VTB", "ARM", "EW"}
                else
                (
                   if (theme.getSwedish())
-                     new java.lang.String[]{"BYT", "HSI", "PS46", "VAP", "EW"}
+                     new String[]{"BYT", "HSI", "PS46", "VAP", "EW"}
                      else
-                     new java.lang.String[]{"SWAP", "HSI", "FCR", theme.getStoresHeader(), theme.getEwHeader()}
+                     new String[]{"SWAP", "HSI", "FCR", theme.getStoresHeader(), theme.getEwHeader()}
                )
          )
       var var23: Int = 0
 
       for (int k = var10000.length; var23 < k; var23++) {
-         DisplayDraw.INSTANCE.text(g, var18[var23], this.buttonX(var23), 495.0F, 1.5F, if (var23 == 2) p.getWhite() else p.getCyan(), DisplayDraw.Align.CENTER)
+         DisplayDraw.text(g, var18[var23], this.buttonX(var23), 495.0F, 1.5F, if (var23 == 2) p.getWhite() else p.getCyan(), DisplayDraw.Align.CENTER)
       }
 
-      DisplayDraw.INSTANCE.text(g, "▲", 14.0F, this.buttonY(0), 1.5F, p.getCyan(), DisplayDraw.Align.LEFT)
+      DisplayDraw.text(g, "▲", 14.0F, this.buttonY(0), 1.5F, p.getCyan(), DisplayDraw.Align.LEFT)
       DisplayDraw.INSTANCE
          .text(g, this.formatRangeLabel$superbwarfare(s.getRangeScale(), theme), 10.0F, this.buttonY(1), 1.35F, p.getWhite(), DisplayDraw.Align.LEFT)
-      DisplayDraw.INSTANCE.text(g, "▼", 14.0F, this.buttonY(2), 1.5F, p.getCyan(), DisplayDraw.Align.LEFT)
-      DisplayDraw.INSTANCE.text(g, if (ppi) "360°" else "A6", 14.0F, this.buttonY(4), 1.45F, p.getCyan(), DisplayDraw.Align.LEFT)
-      DisplayDraw.INSTANCE.text(g, "4B", 14.0F, this.buttonY(5), 1.45F, p.getCyan(), DisplayDraw.Align.LEFT)
-      DisplayDraw.INSTANCE.text(g, if (theme.getCyrillic()) "КРС" else "HDG", 498.0F, this.buttonY(0), 1.4F, p.getCyan(), DisplayDraw.Align.RIGHT)
+      DisplayDraw.text(g, "▼", 14.0F, this.buttonY(2), 1.5F, p.getCyan(), DisplayDraw.Align.LEFT)
+      DisplayDraw.text(g, if (ppi) "360°" else "A6", 14.0F, this.buttonY(4), 1.45F, p.getCyan(), DisplayDraw.Align.LEFT)
+      DisplayDraw.text(g, "4B", 14.0F, this.buttonY(5), 1.45F, p.getCyan(), DisplayDraw.Align.LEFT)
+      DisplayDraw.text(g, if (theme.getCyrillic()) "КРС" else "HDG", 498.0F, this.buttonY(0), 1.4F, p.getCyan(), DisplayDraw.Align.RIGHT)
       val var25: Int = MathKt.roundToInt(s.getHeading()) % 360
       DisplayDraw.INSTANCE
          .text(
             g,
-            StringsKt.padStart(java.lang.String.valueOf(if (var25 == 0) 360 else var25), 3, '0'),
+            StringsKt.padStart(String.valueOf(if (var25 == 0) 360 else var25), 3, '0'),
             498.0F,
             this.buttonY(1),
             1.55F,
             p.getWhite(),
             DisplayDraw.Align.RIGHT
          )
-      DisplayDraw.INSTANCE.text(g, if (theme.getCyrillic()) "ЦЕЛ" else "TGT", 498.0F, this.buttonY(3), 1.4F, p.getCyan(), DisplayDraw.Align.RIGHT)
-      DisplayDraw.INSTANCE.text(g, java.lang.String.valueOf(s.getContacts().size()), 498.0F, this.buttonY(4), 1.55F, p.getWhite(), DisplayDraw.Align.RIGHT)
+      DisplayDraw.text(g, if (theme.getCyrillic()) "ЦЕЛ" else "TGT", 498.0F, this.buttonY(3), 1.4F, p.getCyan(), DisplayDraw.Align.RIGHT)
+      DisplayDraw.text(g, String.valueOf(s.getContacts().size()), 498.0F, this.buttonY(4), 1.55F, p.getWhite(), DisplayDraw.Align.RIGHT)
    }
 
    private fun grid(g: GuiGraphics, s: RadarDisplayState, p: DisplayPalette, theme: DisplayTheme) {
@@ -384,10 +384,10 @@ internal object RadarDisplayPainter {
 
       var10000 = var10000 as RadarDisplayState.Contact
       if (var10000 as RadarDisplayState.Contact != null) {
-         val dist: java.lang.String = this.formatRangeValue(((RadarDisplayState.Contact)var10000).getRange(), theme)
+         val dist: String = this.formatRangeValue(((RadarDisplayState.Contact)var10000).getRange(), theme)
          if (theme.getCyrillic()) {
             val var14: Int = MathKt.roundToInt(((RadarDisplayState.Contact)var10000).getBearing())
-            var10000 = "П${if (var14 >= 0) "+$var14" else java.lang.String.valueOf(var14)}  Д$dist  V${MathKt.roundToInt(
+            var10000 = "П${if (var14 >= 0) "+$var14" else String.valueOf(var14)}  Д$dist  V${MathKt.roundToInt(
                ((RadarDisplayState.Contact)var10000).getClosing()
             )}"
          } else {
@@ -397,7 +397,7 @@ internal object RadarDisplayPainter {
             )}"
          }
 
-         DisplayDraw.INSTANCE.text(g, (java.lang.String)var10000, 256.0F, 54.0F, 1.5F, p.getAmber(), DisplayDraw.Align.CENTER)
+         DisplayDraw.text(g, (String)var10000, 256.0F, 54.0F, 1.5F, p.getAmber(), DisplayDraw.Align.CENTER)
       }
    }
 }

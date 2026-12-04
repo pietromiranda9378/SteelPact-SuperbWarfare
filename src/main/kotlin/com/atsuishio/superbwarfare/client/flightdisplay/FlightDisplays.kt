@@ -104,12 +104,12 @@ public object FlightDisplays {
    private final var planformCache: Array<DoubleArray>?
 
    internal fun isAirlinerId(id: String): Boolean {
-      val var10000: java.lang.String = StringsKt.substringAfter$default(id, ':', null, 2, null).toLowerCase(Locale.ROOT)
+      val var10000: String = StringsKt.substringAfter$default(id, ':', null, 2, null).toLowerCase(Locale.ROOT)
       return StringsKt.contains$default(var10000, "757", false, 2, null) || StringsKt.contains$default(var10000, "md_11", false, 2, null)
    }
 
    internal fun quantizeAspect(aspect: Float): Int {
-      return if (!java.lang.Float.isInfinite(aspect) && !java.lang.Float.isNaN(aspect) && !(Math.abs(aspect - 1.0F) <= 0.08F))
+      return if (!Float.isInfinite(aspect) && !Float.isNaN(aspect) && !(Math.abs(aspect - 1.0F) <= 0.08F))
          RangesKt.coerceIn(MathKt.roundToInt(RangesKt.coerceIn(aspect, 0.45F, 2.2F) * 20.0F), 9, 44)
          else
          20
@@ -147,7 +147,7 @@ public object FlightDisplays {
 
    internal fun resolveDisplayPages(display: Display, theme: DisplayTheme, isAirliner: Boolean): List<DisplayPageKind> {
       if (StringsKt.equals(display.kind, "SENSOR", true)) {
-         return CollectionsKt.listOf(DisplayPageKind.SENSOR)
+         return listOf(DisplayPageKind.SENSOR)
       } else {
          var var36: java.util.List
          if (display.pages != null) {
@@ -155,7 +155,7 @@ public object FlightDisplays {
             val `$this$filterTo$iv$iv`: java.util.Collection = ArrayList()
 
             for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-               val var10000: DisplayPageKind = DisplayPageKind.Companion.parseOrNull((java.lang.String)var16)
+               val var10000: DisplayPageKind = DisplayPageKind.Companion.parseOrNull((String)var16)
                if (var10000 != null) {
                   `$this$filterTo$iv$iv`.add(var10000)
                }
@@ -185,11 +185,11 @@ public object FlightDisplays {
 
             val primary: DisplayPageKind = if (var37 === DisplayPageKind.PFD && theme.getHelicopter()) DisplayPageKind.HELI_PFD else var37
             var36 = if (isAirliner || primary.getAirliner() != null)
-               CollectionsKt.listOf(new DisplayPageKind[]{DisplayPageKind.EADI, DisplayPageKind.EHSI, DisplayPageKind.EICAS_UPPER, DisplayPageKind.EICAS_LOWER})
+               listOf(new DisplayPageKind[]{DisplayPageKind.EADI, DisplayPageKind.EHSI, DisplayPageKind.EICAS_UPPER, DisplayPageKind.EICAS_LOWER})
                else
                (
                   if (theme.getHelicopter())
-                     CollectionsKt.listOf(
+                     listOf(
                         new DisplayPageKind[]{
                            DisplayPageKind.HELI_PFD,
                            DisplayPageKind.RADAR_PPI,
@@ -200,7 +200,7 @@ public object FlightDisplays {
                         }
                      )
                      else
-                     CollectionsKt.listOf(
+                     listOf(
                         new DisplayPageKind[]{
                            DisplayPageKind.PFD, DisplayPageKind.RADAR, DisplayPageKind.STORES, DisplayPageKind.RWR, DisplayPageKind.ENG, DisplayPageKind.HSI
                         }
@@ -249,7 +249,7 @@ public object FlightDisplays {
 
       val candidates: java.util.List = mid as java.util.List
       if ((mid as java.util.List).isEmpty()) {
-         return CollectionsKt.emptyList()
+         return emptyList()
       } else if (candidates.size() == 1) {
          return candidates
       } else {
@@ -261,7 +261,7 @@ public object FlightDisplays {
             run label84@{
                val var30: Int = (`element$iv$ivx` as java.lang.Number).toInt()
                if (displays[var30].center != null) {
-                  val var10000: java.lang.Double = ArraysKt.getOrNull(displays[var30].center, 0)
+                  val var10000: Double = ArraysKt.getOrNull(displays[var30].center, 0)
                   if (var10000 != null) {
                      var34 = var10000
                      return@label84
@@ -285,7 +285,7 @@ public object FlightDisplays {
             run label74@{
                val var33: Int = (`element$iv$ivx` as java.lang.Number).toInt()
                if (displays[var33].center != null) {
-                  val var35: java.lang.Double = ArraysKt.getOrNull(displays[var33].center, 0)
+                  val var35: Double = ArraysKt.getOrNull(displays[var33].center, 0)
                   if (var35 != null) {
                      var36 = var35
                      return@label74
@@ -363,10 +363,10 @@ public object FlightDisplays {
          radarRangeStep = (radarRangeStep + 1) % (RadarDisplayState.Companion.getSELECTABLE_SCALES().length + 1)
       }
 
-      var var6: java.lang.String
+      var var6: String
       run label20@{
          lastLivePaint = 0L
-         val var10000: java.lang.Double = this.activeRadarRangeOverride$superbwarfare()
+         val var10000: Double = this.activeRadarRangeOverride$superbwarfare()
          if (var10000 != null) {
             var6 = "${MathKt.roundToInt(var10000.toDouble())}m"
             if (var6 != null) {
@@ -397,7 +397,7 @@ public object FlightDisplays {
 
             val resource: DefaultVehicleResource.FlightDisplaysResource = this.displays(vehicle)
             val list: Array<DefaultVehicleResource.FlightDisplaysResource.Display> = if (resource != null) resource.displays else null
-            val vid: java.lang.String = VehicleResource.getDefault(vehicle).getId().toString()
+            val vid: String = VehicleResource.getDefault(vehicle).getId().toString()
             val isHeli: Boolean = vehicle.getVehicleType() === VehicleType.HELICOPTER
             val theme: DisplayTheme = DisplayTheme.Companion.resolve(null, vid, isHeli)
             var cycledLeft: Boolean = false
@@ -482,7 +482,7 @@ public object FlightDisplays {
       planformCache = null
       geometryCache.clear()
       this.resetInteractiveState$superbwarfare()
-      AirlinerDisplayPainter.INSTANCE.resetState()
+      AirlinerDisplayPainter.resetState()
 
       for (FlightDisplays.LiveSlot slot : oldLive) {
          this.disposeTarget(slot.getTarget(), slot.getTexture())
@@ -578,7 +578,7 @@ public object FlightDisplays {
    @SubscribeEvent
    public fun onRenderTick(event: RenderTickEvent) {
       if (event.phase === Phase.START && !AircraftSensorRenderPass.active()) {
-         AircraftSensorDisplay.INSTANCE.renderTick(event.renderTickTime)
+         AircraftSensorDisplay.renderTick(event.renderTickTime)
          if (!failed) {
             if (!tickLogged) {
                tickLogged = true
@@ -586,18 +586,18 @@ public object FlightDisplays {
             }
 
             try {
-               CockpitGauges.INSTANCE.renderTick(event.renderTickTime)
+               CockpitGauges.renderTick(event.renderTickTime)
             } catch (var31: java.lang.Throwable) {
                LOGGER.error("Cockpit gauges failed", var31)
             }
 
             try {
-               Annunciator.INSTANCE.renderTick(event.renderTickTime)
+               Annunciator.renderTick(event.renderTickTime)
             } catch (var30: java.lang.Throwable) {
                LOGGER.error("Annunciator panels failed", var30)
             }
 
-            HeadUpDisplay.INSTANCE.renderTick(event.renderTickTime)
+            HeadUpDisplay.renderTick(event.renderTickTime)
             if (!stillRequested.isEmpty()) {
                val mc: java.util.List = CollectionsKt.toList(stillRequested)
                stillRequested.clear()
@@ -649,7 +649,7 @@ public object FlightDisplays {
                                  controlSeat = seat
                               }
 
-                              val vid: java.lang.String = VehicleResource.getDefault(var10000).getId().toString()
+                              val vid: String = VehicleResource.getDefault(var10000).getId().toString()
                               val isAirliner: Boolean = this.isAirlinerId$superbwarfare(vid)
                               val isHeli: Boolean = var10000.getVehicleType() === VehicleType.HELICOPTER
                               val specs: LinkedHashSet = LinkedHashSet()
@@ -700,7 +700,7 @@ public object FlightDisplays {
                                           }
 
                                           if (var78) {
-                                             AirlinerFailures.INSTANCE.update(var10000)
+                                             AirlinerFailures.update(var10000)
                                           }
                                        }
 
@@ -738,8 +738,8 @@ public object FlightDisplays {
                                           }
                                        }
 
-                                       val var50: java.lang.Double = this.activeRadarRangeOverride$superbwarfare()
-                                       val var53: java.lang.String = this.activeRadarMode$superbwarfare()
+                                       val var50: Double = this.activeRadarRangeOverride$superbwarfare()
+                                       val var53: String = this.activeRadarMode$superbwarfare()
                                        val var56: RadarDisplayState = if (var79)
                                           RadarDisplayState.Companion.sample(var10000, event.renderTickTime, var50, var53, false)
                                           else
@@ -842,13 +842,13 @@ public object FlightDisplays {
          val mc: Minecraft = Minecraft.getInstance()
          val distanceSq: Double = vehicle.position().distanceToSqr(mc.gameRenderer.getMainCamera().getPosition())
          if (!(distanceSq > 9216.0)) {
-            CanopyGlass.INSTANCE.render(vehicle, poseStack, buffers, packedLight)
+            CanopyGlass.render(vehicle, poseStack, buffers, packedLight)
             val riding: Boolean = (if (mc.player != null) mc.player.getVehicle() else null) === vehicle
             val lean: Boolean = BvpSettingsConfig.instrumentsStatic()
             if (!(distanceSq > (if (riding) 1024.0 else (if (lean) 100.0 else 256.0)))) {
-               CockpitGauges.INSTANCE.render(vehicle, poseStack, buffers, packedLight)
-               Annunciator.INSTANCE.render(vehicle, poseStack, buffers, packedLight)
-               HeadUpDisplay.INSTANCE.render(vehicle, poseStack, buffers)
+               CockpitGauges.render(vehicle, poseStack, buffers, packedLight)
+               Annunciator.render(vehicle, poseStack, buffers, packedLight)
+               HeadUpDisplay.render(vehicle, poseStack, buffers)
                if (!failed) {
                   val crtDetail: Boolean = riding && !lean && distanceSq <= 100.0
                   val var10000: DefaultVehicleResource.FlightDisplaysResource = INSTANCE.displays(vehicle)
@@ -856,7 +856,7 @@ public object FlightDisplays {
                      if (var10000.displays != null) {
                         val list: Array<DefaultVehicleResource.FlightDisplaysResource.Display> = var10000.displays
                         if (var10000.displays.length != 0) {
-                           val vid: java.lang.String = VehicleResource.getDefault(vehicle).getId().toString()
+                           val vid: String = VehicleResource.getDefault(vehicle).getId().toString()
                            val isAirliner: Boolean = INSTANCE.isAirlinerId$superbwarfare(vid)
                            val isHeli: Boolean = vehicle.getVehicleType() === VehicleType.HELICOPTER
                            val isLive: Boolean = liveVehicleId == vehicle.getId() && riding
@@ -877,7 +877,7 @@ public object FlightDisplays {
                                  val var69: Boolean
                                  val var73: Boolean
                                  if (StringsKt.equals(tex.kind, "SENSOR", true)) {
-                                    var65 = AircraftSensorDisplay.INSTANCE.texture(vehicle, tex.seat)
+                                    var65 = AircraftSensorDisplay.texture(vehicle, tex.seat)
                                     var69 = false
                                     var73 = false
                                  } else {
@@ -1513,7 +1513,7 @@ public object FlightDisplays {
                            break
                         }
 
-                        if (java.lang.Double.isInfinite(`$this$all$iv`[var14]) || java.lang.Double.isNaN(`$this$all$iv`[var14])) {
+                        if (Double.isInfinite(`$this$all$iv`[var14]) || Double.isNaN(`$this$all$iv`[var14])) {
                            var10000 = false
                            break
                         }
@@ -1942,7 +1942,7 @@ public object FlightDisplays {
       return FlightDisplays.CachedDisplayGeometry.Companion.build(it)
    }
 
-   internal data class AspectTransform(scaleX: Float, scaleY: Float, offsetX: Float, offsetY: Float) {
+   internal data class AspectTransform(val scaleX: Float, val scaleY: Float, val offsetX: Float, val offsetY: Float) {
       public final val scaleX: Float
       public final val scaleY: Float
       public final val offsetX: Float
@@ -1980,8 +1980,8 @@ public object FlightDisplays {
       }
 
       public override fun hashCode(): Int {
-         return ((java.lang.Float.hashCode(this.scaleX) * 31 + java.lang.Float.hashCode(this.scaleY)) * 31 + java.lang.Float.hashCode(this.offsetX)) * 31
-            + java.lang.Float.hashCode(this.offsetY)
+         return ((Float.hashCode(this.scaleX) * 31 + Float.hashCode(this.scaleY)) * 31 + Float.hashCode(this.offsetX)) * 31
+            + Float.hashCode(this.offsetY)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -1991,14 +1991,14 @@ public object FlightDisplays {
             return false
          } else {
             val var2: FlightDisplays.AspectTransform = other as FlightDisplays.AspectTransform
-            if (java.lang.Float.compare(this.scaleX, (other as FlightDisplays.AspectTransform).scaleX) != 0) {
+            if (Float.compare(this.scaleX, (other as FlightDisplays.AspectTransform).scaleX) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.scaleY, var2.scaleY) != 0) {
+            } else if (Float.compare(this.scaleY, var2.scaleY) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.offsetX, var2.offsetX) != 0) {
+            } else if (Float.compare(this.offsetX, var2.offsetX) != 0) {
                return false
             } else {
-               return java.lang.Float.compare(this.offsetY, var2.offsetY) == 0
+               return Float.compare(this.offsetY, var2.offsetY) == 0
             }
          }
       }
@@ -2048,7 +2048,7 @@ public object FlightDisplays {
                else
                FlightDisplays.CachedDisplayGeometry(
                   var10000,
-                  FlightDisplays.INSTANCE.quantizeAspect$superbwarfare(var10000.getHalf() / var10000.getHalfHeight()),
+                  FlightDisplays.quantizeAspect$superbwarfare(var10000.getHalf() / var10000.getHalfHeight()),
                   FlightDisplays.access$buildFlatScreen(FlightDisplays.INSTANCE, var10000),
                   FlightDisplays.access$buildHousingMesh(FlightDisplays.INSTANCE, var10000, true),
                   FlightDisplays.access$buildHousingMesh(FlightDisplays.INSTANCE, var10000, false)
@@ -2283,7 +2283,7 @@ public object FlightDisplays {
          this.stores = stores
          this.airliner = airliner
          var var10001: Mod.Companion = Mod.Companion
-         var var10002: java.lang.String = this.name().toLowerCase(Locale.ROOT)
+         var var10002: String = this.name().toLowerCase(Locale.ROOT)
          this.liveTexture = var10001.loc("dynamic/flight_display_live_$var10002")
          var10001 = Mod.Companion
          var10002 = this.name().toLowerCase(Locale.ROOT)
@@ -2383,9 +2383,9 @@ public object FlightDisplays {
                               if (d.width > 0.01 && d.width < 2.0) {
                                  run label65@{
                                     if (d.height != null) {
-                                       val var9: java.lang.Double = d.height
+                                       val var9: Double = d.height
                                        val it: Double = d.height.toDouble()
-                                       val var24: java.lang.Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) var9 else null
+                                       val var24: Double = if (!Double.isInfinite(it) && !Double.isNaN(it)) var9 else null
                                        if (var24 != null) {
                                           var25 = var24
                                           return@label65
@@ -2439,7 +2439,7 @@ public object FlightDisplays {
                            break
                         }
 
-                        if (java.lang.Double.isInfinite(`$this$all$iv`[var8]) || java.lang.Double.isNaN(`$this$all$iv`[var8])) {
+                        if (Double.isInfinite(`$this$all$iv`[var8]) || Double.isNaN(`$this$all$iv`[var8])) {
                            var18 = false
                            break
                         }
@@ -2523,7 +2523,7 @@ public object FlightDisplays {
 
       public override fun hashCode(): Int {
          return (((this.kind.hashCode() * 31 + this.palette.hashCode()) * 31 + this.theme.hashCode()) * 31 + Integer.hashCode(this.aspectBucket)) * 31
-            + java.lang.Boolean.hashCode(this.airlinerFailures)
+            + Boolean.hashCode(this.airlinerFailures)
       }
 
       public override operator fun equals(other: Any?): Boolean {

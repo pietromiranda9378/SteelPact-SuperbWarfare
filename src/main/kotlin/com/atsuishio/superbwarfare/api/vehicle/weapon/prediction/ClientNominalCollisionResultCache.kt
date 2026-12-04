@@ -18,7 +18,7 @@ internal object ClientNominalCollisionResultCache {
             ammo = data.ammo.get(),
             virtualAmmo = data.virtualAmmo.get(),
             fireIndex = data.fireIndex.get(),
-            heatBits = java.lang.Double.doubleToRawLongBits(data.heat.get()),
+            heatBits = Double.doubleToRawLongBits(data.heat.get()),
             overHeat = data.overHeat.get(),
             shootTimer = data.shootTimer.get(),
             reloadState = data.reload.state().ordinal,

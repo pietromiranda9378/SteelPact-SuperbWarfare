@@ -79,7 +79,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
    ): ShotResult {
       val selectedName: Level = this.vehicle.level()
       val serverLevel: ServerLevel = selectedName as? ServerLevel
-      var var10000: java.lang.String = weaponName
+      var var10000: String = weaponName
       if (weaponName == null) {
          var10000 = this.vehicle.getGunName(this.vehicle.getSeatIndex(living as Entity))
       }
@@ -91,11 +91,11 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
          return ShotResult.Companion.rejected(ShotRejectionReason.CANNOT_SHOOT, weaponName)
       } else {
          val rocketCandidates: java.util.List = if (routeRocketPods && var10000 != null)
-            AircraftRocketPodOrder.INSTANCE.candidates$superbwarfare(this.vehicle, var10000)
+            AircraftRocketPodOrder.candidates$superbwarfare(this.vehicle, var10000)
             else
             null
          if (rocketCandidates != null) {
-            if (weaponName == null && !permitsSelectedAttempt.invoke() as java.lang.Boolean) {
+            if (weaponName == null && !permitsSelectedAttempt.invoke() as Boolean) {
                return ShotResult.Companion.rejected(ShotRejectionReason.ACTION_BLOCKED, var10000)
             } else {
                var var22: ShotResult = ShotResult.Companion.rejected(ShotRejectionReason.CANNOT_SHOOT, var10000)
@@ -103,7 +103,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
                for (AircraftRocketPodOrder.Candidate candidate : rocketCandidates) {
                   val var25: ShotResult = this.fireInternal(living, var24.getName(), targetEntityUuid, targetPos, permitsSelectedAttempt, false)
                   if (var25.isAccepted()) {
-                     AircraftRocketPodOrder.INSTANCE.accepted$superbwarfare(this.vehicle, var24.getName(), var24.getSide())
+                     AircraftRocketPodOrder.accepted$superbwarfare(this.vehicle, var24.getName(), var24.getSide())
                      return var25
                   }
 
@@ -112,7 +112,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
 
                return var22
             }
-         } else if (var10000 != null && AircraftStoreWeapons.INSTANCE.mountId(var10000) != null) {
+         } else if (var10000 != null && AircraftStoreWeapons.mountId(var10000) != null) {
             val var21: ShotRejectionReason = if (this.vehicle.isWreck())
                ShotRejectionReason.WRECKED
                else
@@ -146,7 +146,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
                var29 = ShotResult.Companion.rejected(ShotRejectionReason.WRECKED, weaponName)
             } else if (!`serverAuthority$iv`) {
                var29 = ShotResult.Companion.rejected(ShotRejectionReason.NOT_SERVER_AUTHORITY, weaponName)
-            } else if (!this.vehicle.isVehicleActionFireAllowed() || weaponName == null && !permitsSelectedAttempt.invoke() as java.lang.Boolean) {
+            } else if (!this.vehicle.isVehicleActionFireAllowed() || weaponName == null && !permitsSelectedAttempt.invoke() as Boolean) {
                var29 = ShotResult.Companion.rejected(ShotRejectionReason.ACTION_BLOCKED, weaponName)
             } else {
                var10000 = weaponName
@@ -167,7 +167,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
                   val `result$iv`: ShotResult = result.element as ShotResult
                   if ((result.element as ShotResult).isAccepted()) {
                      this.vehicle.afterShoot(this.vehicle.getGunData(var31.getWeaponName()), var31.getDirection())
-                     if (this.shouldEmitNativeSound.invoke() as java.lang.Boolean) {
+                     if (this.shouldEmitNativeSound.invoke() as Boolean) {
                         this.vehicle.playShootSound3p(living, var31.getWeaponName())
                      }
                   }
@@ -220,7 +220,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
             val belt: ProjectileBeltResolution = data.resolveProjectileBelt()
             if (belt.getStatus() != ProjectileBeltResolutionStatus.INVALID) {
                val var12: VehicleEntity = this.vehicle
-               val var14: java.lang.String = muzzle.getWeaponName()
+               val var14: String = muzzle.getWeaponName()
                var var16: GunData = belt.getProjectileData()
                if (var16 == null) {
                   var16 = data
@@ -232,7 +232,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
                val var10005: Vec3 = muzzle.getPosition()
                val var10006: Vec3 = muzzle.getDirection()
                val var10008: Double = this.vehicle.effectiveVehicleWeaponSpread(muzzle.getWeaponName(), data)
-               val var10012: Boolean = this.shouldEmitNativeSound.invoke() as java.lang.Boolean
+               val var10012: Boolean = this.shouldEmitNativeSound.invoke() as Boolean
                val var10013: Vec3 = muzzle.getEffectPosition()
                val var10014: Vec3 = muzzle.getEffectDirection()
                val var10015: ShotFrameReference = muzzle.getFrameReference()
@@ -271,9 +271,9 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
 
                return result
             } else {
-               var var18: java.lang.String
+               var var18: String
                var var10000: VehicleEntity
-               var var10002: java.lang.String
+               var var10002: String
                var var10003: VehicleWeaponShotDiagnostics.Boundary
                run label50@{
                   var10000 = this.vehicle
@@ -300,11 +300,11 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
    public fun tickWeapons() {
       val live: java.util.Map = this.vehicle.getGunDataMap()
       val published: java.util.Map = this.vehicle.publishedGunDataSnapshot$superbwarfare()
-      val pods: java.util.List = AircraftArmamentManager.INSTANCE.gunPodChannels$superbwarfare(this.vehicle, false)
-      val fittedPods: java.util.Set = if (pods.isEmpty()) SetsKt.emptySet() else CollectionsKt.toHashSet(AircraftGunPodGroups.INSTANCE.equipped(this.vehicle))
+      val pods: java.util.List = AircraftArmamentManager.gunPodChannels$superbwarfare(this.vehicle, false)
+      val fittedPods: java.util.Set = if (pods.isEmpty()) emptySet() else CollectionsKt.toHashSet(AircraftGunPodGroups.equipped(this.vehicle))
 
       for (Entry var6 : live.entrySet()) {
-         val name: java.lang.String = var6.getKey() as java.lang.String
+         val name: String = var6.getKey() as String
          val data: GunData = var6.getValue() as GunData
          if (!pods.contains(name) || fittedPods.contains(name)) {
             data.vehicleWeaponIdentity = name
@@ -322,7 +322,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
          }
       }
 
-      val var10000: java.util.Map = WeaponSnapshotPublisher.INSTANCE.changedSnapshot(live, published, <unrepresentable>.INSTANCE)
+      val var10000: java.util.Map = WeaponSnapshotPublisher.changedSnapshot(live, published, <unrepresentable>.INSTANCE)
       if (var10000 != null) {
          this.vehicle.publishWeaponRuntimeSnapshot$superbwarfare(var10000)
          this.weaponState.published(var10000)
@@ -375,7 +375,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
       if (seat < 0) {
          return false
       } else {
-         var var8: java.lang.String
+         var var8: String
          run label50@{
             val var10000: GunData = this.vehicle.getGunData(weaponName)
             if (var10000 != null) {
@@ -446,7 +446,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
       val weapons: java.util.List = this.vehicle.getWeaponIds(seatIndex)
       val aircraft: Boolean = AircraftArmamentManager.definition(this.vehicle) != null
       val revision: Int = if (aircraft) AircraftArmamentManager.weaponSelectionRevision(this.vehicle) else 0
-      val liveAmmo: java.util.Map = if (aircraft) this.vehicle.getGunDataMap() else MapsKt.emptyMap()
+      val liveAmmo: java.util.Map = if (aircraft) this.vehicle.getGunDataMap() else emptyMap()
       val owner: DefaultVehicleData = this.vehicle.computed()
       val previous: VehicleWeaponRuntime.SelectionCache = this.selectionCache.get(seatIndex)
       if (previous != null
@@ -462,20 +462,20 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
             val `$i$f$filter`: java.util.Collection = ArrayList(liveAmmo.size())
 
             for (Entry item$iv$iv : liveAmmo.entrySet()) {
-               `$i$f$filter`.add(TuplesKt.to(`$i$f$filterTo`.getKey() as java.lang.String, (`$i$f$filterTo`.getValue() as GunData).ammo.get()))
+               `$i$f$filter`.add(TuplesKt.to(`$i$f$filterTo`.getKey() as String, (`$i$f$filterTo`.getValue() as GunData).ammo.get()))
             }
 
             var10000 = `$i$f$filter` as java.util.List
          } else {
-            var10000 = CollectionsKt.emptyList()
+            var10000 = emptyList()
          }
 
-         val twins: java.util.Set = if (aircraft && seatIndex == 0) AircraftGunPodGroups.INSTANCE.pilotBankTwins(this.vehicle) else SetsKt.emptySet()
+         val twins: java.util.Set = if (aircraft && seatIndex == 0) AircraftGunPodGroups.pilotBankTwins(this.vehicle) else emptySet()
          val `$this$filter$iv`: java.lang.Iterable = CollectionsKt.getIndices(weapons) as java.lang.Iterable
          val var26: java.util.Collection = ArrayList()
 
          for (Object element$iv$iv : $this$filter$iv) {
-            val name: java.lang.String = CollectionsKt.getOrNull(weapons, (var28 as java.lang.Number).toInt()) as java.lang.String
+            val name: String = CollectionsKt.getOrNull(weapons, (var28 as java.lang.Number).toInt()) as String
             if (name != null
                && !StringsKt.isBlank(name)
                && !twins.contains(name)
@@ -836,7 +836,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
 
          val data: GunData = GunData.Companion
             .fromSeeded(var10000, VehicleWeaponRuntime::resolveGunDataMap$lambda$7$lambda$6, previous.get(kv.getKey()) as GunData)
-         data.vehicleWeaponIdentity = kv.getKey() as java.lang.String
+         data.vehicleWeaponIdentity = kv.getKey() as String
          newMap.put(kv.getKey(), data)
       }
 

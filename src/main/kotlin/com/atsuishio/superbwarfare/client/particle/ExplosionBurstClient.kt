@@ -20,7 +20,7 @@ public object ExplosionBurstClient {
       if (var10000 != null) {
          val position: Vec3 = message.getPosition()
          if (message.getRecipe() === ExplosionBurstMessage.Recipe.AIR_MISSILE || message.getRecipe() === ExplosionBurstMessage.Recipe.AIRCRAFT_BREAKUP) {
-            AircraftCombatParticles.INSTANCE.burst(message)
+            AircraftCombatParticles.burst(message)
          } else if (message.getRecipe() != ExplosionBurstMessage.Recipe.FAR_VEHICLE) {
             if (message.getUnderwater()) {
                INSTANCE.spawnHeavyUnderwaterBurst(var10000, position)
@@ -66,7 +66,7 @@ public object ExplosionBurstClient {
 
             if (!var13) {
                val var9: Double = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceTo(position)
-               val var11: Double = if (!java.lang.Double.isInfinite(var9) && !java.lang.Double.isNaN(var9)) RangesKt.coerceIn(var9 / 256.0, 1.0, 64.0) else 1.0
+               val var11: Double = if (!Double.isInfinite(var9) && !Double.isNaN(var9)) RangesKt.coerceIn(var9 / 256.0, 1.0, 64.0) else 1.0
                INSTANCE.spawnBatch(
                   var10000,
                   CustomCloudOption(1.0F, 0.45F, 0.08F, 22, 4.0F * var11.toFloat(), 0.0F, true, true),

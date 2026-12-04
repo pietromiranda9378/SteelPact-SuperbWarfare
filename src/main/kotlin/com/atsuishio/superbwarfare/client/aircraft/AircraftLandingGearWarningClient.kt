@@ -55,7 +55,7 @@ public object AircraftLandingGearWarningClient {
                      } else {
                         run label111@{
                            for (Object element$iv : $this$any$iv) {
-                              val var18: GunData = retracted.getGunData(`element$iv` as java.lang.String)
+                              val var18: GunData = retracted.getGunData(`element$iv` as String)
                               if (var18 != null && var18.get(GunProp.REQUIRES_RETRACTED_LANDING_GEAR)) {
                                  var19 = true
                                  return@label111
@@ -88,7 +88,7 @@ public object AircraftLandingGearWarningClient {
          }
 
          if (var10000 != null && mc.player != null && !mc.isPaused()) {
-            val var21: java.lang.Double = FixedWingHudMetrics.INSTANCE.speedKmh(var10000.getVehicleFlightPresentationSnapshot(1.0F))
+            val var21: Double = FixedWingHudMetrics.speedKmh(var10000.getVehicleFlightPresentationSnapshot(1.0F))
             if (policy.update(
                var10000,
                VehicleWeaponRuntimeKt.permitsLandingGearShot(true, var10000.getGearUp(), var10000.getSynchedGearRot()),

@@ -129,12 +129,12 @@ internal class VehicleDamageLifecycleService(vehicle: VehicleEntity) {
       } else {
          val observer: VehicleHitObserver.Listener = VehicleHitObserver.getListener()
          val before: Float = this.vehicle.getHealth()
-         val var10000: java.lang.Boolean = AircraftMissileHits.handle(this.vehicle, source)
+         val var10000: Boolean = AircraftMissileHits.handle(this.vehicle, source)
          val var6: Boolean
          if (var10000 != null) {
             var6 = var10000
          } else {
-            var var7: java.lang.Boolean = LightPlatformProjectileDamage.handleNativeDamage(this.vehicle, source)
+            var var7: Boolean = LightPlatformProjectileDamage.handleNativeDamage(this.vehicle, source)
             if (var7 != null) {
                var6 = var7
             } else {
@@ -217,7 +217,7 @@ internal class VehicleDamageLifecycleService(vehicle: VehicleEntity) {
          this.vehicle.sendHitFeedback(source, var13 - this.vehicle.getHealth(), var13 > 0.0F && this.vehicle.getHealth() <= 0.0F)
       }
 
-      FarVehicleSimulationPolicy.INSTANCE.wakeAfterDamage(this.vehicle, amount)
+      FarVehicleSimulationPolicy.wakeAfterDamage(this.vehicle, amount)
       val var17: Level = this.vehicle.level()
       if (EliteDiagnostics.isEnabled(var17)) {
          val var18: Entity = this.vehicle

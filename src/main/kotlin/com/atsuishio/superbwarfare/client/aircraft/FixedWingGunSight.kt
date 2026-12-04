@@ -50,7 +50,7 @@ public object FixedWingGunSight {
          val var14: NominalShotSnapshot = VehicleShotPredictionService.captureClientNominalSnapshotIfFiredNow(vehicle, player as Entity, partialTick)
             .getSnapshot()
          it = (FixedWingGunSight)Result.constructor-impl(
-            if (var14 != null) VehicleRangeBallistics.INSTANCE.atRangePlane(var14, camera, direction, range) else null
+            if (var14 != null) VehicleRangeBallistics.atRangePlane(var14, camera, direction, range) else null
          )
       } catch (var17: java.lang.Throwable) {
          it = (FixedWingGunSight)Result.constructor-impl(ResultKt.createFailure(var17))
@@ -61,11 +61,11 @@ public object FixedWingGunSight {
       if (world != null) {
          run label69@{
             var var21: Double = world.x
-            if (!java.lang.Double.isInfinite(world.x) && !java.lang.Double.isNaN(var21)) {
+            if (!Double.isInfinite(world.x) && !Double.isNaN(var21)) {
                var21 = world.y
-               if (!java.lang.Double.isInfinite(world.y) && !java.lang.Double.isNaN(var21)) {
+               if (!Double.isInfinite(world.y) && !Double.isNaN(var21)) {
                   var21 = world.z
-                  if (!java.lang.Double.isInfinite(world.z) && !java.lang.Double.isNaN(var21)) {
+                  if (!Double.isInfinite(world.z) && !Double.isNaN(var21)) {
                      var24 = true
                      return@label69
                   }
@@ -118,11 +118,11 @@ public object FixedWingGunSight {
                if (it != null) {
                   run label144@{
                      var var15: Double = it.x
-                     if (!java.lang.Double.isInfinite(it.x) && !java.lang.Double.isNaN(var15)) {
+                     if (!Double.isInfinite(it.x) && !Double.isNaN(var15)) {
                         var15 = it.y
-                        if (!java.lang.Double.isInfinite(it.y) && !java.lang.Double.isNaN(var15)) {
+                        if (!Double.isInfinite(it.y) && !Double.isNaN(var15)) {
                            var15 = it.z
-                           if (!java.lang.Double.isInfinite(it.z) && !java.lang.Double.isNaN(var15) && it.lengthSqr() > 1.0E-12) {
+                           if (!Double.isInfinite(it.z) && !Double.isNaN(var15) && it.lengthSqr() > 1.0E-12) {
                               var38 = true
                               return@label144
                            }
@@ -155,7 +155,7 @@ public object FixedWingGunSight {
       try {
          var30 = itx
          var30 = (FixedWingGunSight)Result.constructor-impl(
-            if (snapshot != null) VehicleRangeBallistics.INSTANCE.atRangePlane(snapshot, referenceOrigin, var20, var22) else null
+            if (snapshot != null) VehicleRangeBallistics.atRangePlane(snapshot, referenceOrigin, var20, var22) else null
          )
       } catch (var18: java.lang.Throwable) {
          var30 = (FixedWingGunSight)Result.constructor-impl(ResultKt.createFailure(var18))
@@ -165,11 +165,11 @@ public object FixedWingGunSight {
       if (var28 != null) {
          run label115@{
             var itxx: Double = var28.x
-            if (!java.lang.Double.isInfinite(var28.x) && !java.lang.Double.isNaN(itxx)) {
+            if (!Double.isInfinite(var28.x) && !Double.isNaN(itxx)) {
                itxx = var28.y
-               if (!java.lang.Double.isInfinite(var28.y) && !java.lang.Double.isNaN(itxx)) {
+               if (!Double.isInfinite(var28.y) && !Double.isNaN(itxx)) {
                   itxx = var28.z
-                  if (!java.lang.Double.isInfinite(var28.z) && !java.lang.Double.isNaN(itxx)) {
+                  if (!Double.isInfinite(var28.z) && !Double.isNaN(itxx)) {
                      var41 = true
                      return@label115
                   }
@@ -202,7 +202,7 @@ public object FixedWingGunSight {
          return snapshot
       } else {
          val shootPos: ShootPos = var10000.get(GunProp.SHOOT_POS)
-         val transformName: java.lang.String = shootPos.getTransform()
+         val transformName: String = shootPos.getTransform()
          if (!(transformName == "Vehicle") && !(transformName == "Default")) {
             return snapshot
          } else {
@@ -264,17 +264,17 @@ public object FixedWingGunSight {
                   val var34: Vec3 = Vec3(worldPos4.x, worldPos4.y, worldPos4.z)
                   val var36: Vec3 = Vec3(var32.x, var32.y, var32.z)
                   var centeredMuzzle: Double = var34.x
-                  if (!java.lang.Double.isInfinite(var34.x) && !java.lang.Double.isNaN(centeredMuzzle)) {
+                  if (!Double.isInfinite(var34.x) && !Double.isNaN(centeredMuzzle)) {
                      centeredMuzzle = var34.y
-                     if (!java.lang.Double.isInfinite(var34.y) && !java.lang.Double.isNaN(centeredMuzzle)) {
+                     if (!Double.isInfinite(var34.y) && !Double.isNaN(centeredMuzzle)) {
                         centeredMuzzle = var34.z
-                        if (!java.lang.Double.isInfinite(var34.z) && !java.lang.Double.isNaN(centeredMuzzle)) {
+                        if (!Double.isInfinite(var34.z) && !Double.isNaN(centeredMuzzle)) {
                            centeredMuzzle = var36.x
-                           if (!java.lang.Double.isInfinite(var36.x) && !java.lang.Double.isNaN(centeredMuzzle)) {
+                           if (!Double.isInfinite(var36.x) && !Double.isNaN(centeredMuzzle)) {
                               centeredMuzzle = var36.y
-                              if (!java.lang.Double.isInfinite(var36.y) && !java.lang.Double.isNaN(centeredMuzzle)) {
+                              if (!Double.isInfinite(var36.y) && !Double.isNaN(centeredMuzzle)) {
                                  centeredMuzzle = var36.z
-                                 if (!java.lang.Double.isInfinite(var36.z) && !java.lang.Double.isNaN(centeredMuzzle)) {
+                                 if (!Double.isInfinite(var36.z) && !Double.isNaN(centeredMuzzle)) {
                                     val var42: VehicleMuzzleFrame = VehicleMuzzleFrame.copy$default(
                                        snapshot.getMuzzle(), null, var34, var36, var34, var36, null, 33, null
                                     )
@@ -324,7 +324,7 @@ public object FixedWingGunSight {
       if (var10000 != null) {
          val var6: java.util.List = var10000.weapons()
          if (var6 != null) {
-            val var7: java.lang.String
+            val var7: String
             if (StringsKt.contains$default(weaponName, "_left", false, 2, null)) {
                var7 = StringsKt.replaceFirst$default(weaponName, "_left", "_right", false, 4, null)
             } else if (StringsKt.contains$default(weaponName, "_right", false, 2, null)) {
@@ -349,8 +349,8 @@ public object FixedWingGunSight {
    internal fun sightRange(vehicle: VehicleEntity, player: Player, camera: Vec3, direction: Vec3): Double {
       val level: Level = vehicle.level()
       val block: BlockHitResult = level.clip(ClipContext(camera, camera.add(direction.scale(1000.0)), Block.COLLIDER, Fluid.NONE, player as Entity))
-      var range: Double = if (block.getType() === Type.MISS) java.lang.Double.POSITIVE_INFINITY else block.getLocation().subtract(camera).dot(direction)
-      val reach: Vec3 = camera.add(direction.scale(if (!java.lang.Double.isInfinite(range) && !java.lang.Double.isNaN(range)) range else 1000.0))
+      var range: Double = if (block.getType() === Type.MISS) Double.POSITIVE_INFINITY else block.getLocation().subtract(camera).dot(direction)
+      val reach: Vec3 = camera.add(direction.scale(if (!Double.isInfinite(range) && !Double.isNaN(range)) range else 1000.0))
       val world: ClientLevel = Minecraft.getInstance().level
       if (world === level) {
          for (Entity entity : world.entitiesForRendering()) {
@@ -366,7 +366,7 @@ public object FixedWingGunSight {
          }
       }
 
-      return if (!java.lang.Double.isInfinite(range) && !java.lang.Double.isNaN(range) && range >= 1.0) range else 600.0
+      return if (!Double.isInfinite(range) && !Double.isNaN(range) && range >= 1.0) range else 600.0
    }
 
    private fun targetable(entity: Entity, vehicle: VehicleEntity, player: Player): Boolean {
@@ -393,7 +393,7 @@ public object FixedWingGunSight {
          if (vehicleId == vehicle.getId() && level === vehicle.level() && System.nanoTime() - frameNanos <= 500000000L) {
             val ray: Vec3 = target.subtract(origin)
             val length: Double = ray.length()
-            return if (length > 0.001 && !java.lang.Double.isInfinite(length) && !java.lang.Double.isNaN(length)) ray.scale(1.0 / length) else null
+            return if (length > 0.001 && !Double.isInfinite(length) && !Double.isNaN(length)) ray.scale(1.0 / length) else null
          } else {
             return null
          }
@@ -407,7 +407,7 @@ public object FixedWingGunSight {
       frameNanos = 0L
    }
 
-   public data class Sight(point: Vec3, range: Double, gunSolved: Boolean) {
+   public data class Sight(val point: Vec3, val range: Double, val gunSolved: Boolean) {
       public final val point: Vec3
       public final val range: Double
       public final val gunSolved: Boolean
@@ -439,7 +439,7 @@ public object FixedWingGunSight {
       }
 
       public override fun hashCode(): Int {
-         return (this.point.hashCode() * 31 + java.lang.Double.hashCode(this.range)) * 31 + java.lang.Boolean.hashCode(this.gunSolved)
+         return (this.point.hashCode() * 31 + Double.hashCode(this.range)) * 31 + Boolean.hashCode(this.gunSolved)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -451,7 +451,7 @@ public object FixedWingGunSight {
             val var2: FixedWingGunSight.Sight = other as FixedWingGunSight.Sight
             if (!(this.point == (other as FixedWingGunSight.Sight).point)) {
                return false
-            } else if (java.lang.Double.compare(this.range, var2.range) != 0) {
+            } else if (Double.compare(this.range, var2.range) != 0) {
                return false
             } else {
                return this.gunSolved == var2.gunSolved

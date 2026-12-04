@@ -216,18 +216,18 @@ object MixedFleetDiagnostics {
         private fun fit(loaded: Boolean) {
             for (vehicle in fleet.keys) {
                 val definition = AircraftArmamentManager.definition(vehicle) ?: continue
-                if (AircraftArmamentRegistry.INSTANCE.mounts(definition).isEmpty()) continue
+                if (AircraftArmamentRegistry.mounts(definition).isEmpty()) continue
                 val choices = JsonObject()
                 val selected = LinkedHashMap<String, JsonObject>()
                 if (loaded) {
-                    for (mount in AircraftArmamentRegistry.INSTANCE.mounts(definition)) {
+                    for (mount in AircraftArmamentRegistry.mounts(definition)) {
                         val key = mount.get("Id").asString
                         val candidates = mount.getAsJsonArray("AllowedStores")
                             .mapNotNull { value ->
                                 val id = value.asString
-                                AircraftArmamentRegistry.INSTANCE.stores[ResourceLocation(id)]?.let { id to it }
+                                AircraftArmamentRegistry.stores[ResourceLocation(id)]?.let { id to it }
                             }
-                            .filterNot { (_, store) -> AircraftTargetingPods.INSTANCE.isPod(store) }
+                            .filterNot { (_, store) -> AircraftTargetingPods.isPod(store) }
                             .sortedBy { (_, store) ->
                                 (store.get("MassKg")?.asDouble ?: 0.0) * (store.get("Capacity")?.asInt ?: 1)
                             }
@@ -235,8 +235,8 @@ object MixedFleetDiagnostics {
                             val mass = (store.get("MassKg")?.asDouble ?: 0.0) * (store.get("Capacity")?.asInt ?: 1)
                             val nextChoices = choices.keySet().associateWith { choices.get(it).asString } + (key to id)
                             mass > 0.0 &&
-                                AircraftPylonRacks.INSTANCE.maxCopies(definition, mount, store) >= 1 &&
-                                AircraftArmamentRegistry.INSTANCE.loadoutRules(definition).evaluate(nextChoices, emptyMap()).isEmpty()
+                                AircraftPylonRacks.maxCopies(definition, mount, store) >= 1 &&
+                                AircraftArmamentRegistry.loadoutRules(definition).evaluate(nextChoices, emptyMap()).isEmpty()
                         }
                         if (chosen != null) {
                             choices.addProperty(key, chosen.first)
@@ -253,9 +253,9 @@ object MixedFleetDiagnostics {
                     addProperty("Revision", AircraftArmamentManager.snapshot(vehicle).get("Revision").asLong)
                     add("Selections", choices)
                 }
-                AircraftArmamentManager.INSTANCE.diagnosticRequest(player, vehicle, "APPLY", body)
+                AircraftArmamentManager.diagnosticRequest(player, vehicle, "APPLY", body)
                 if (AircraftArmamentManager.snapshot(vehicle).getAsJsonObject("Selections") != choices) {
-                    AircraftArmamentManager.INSTANCE.diagnosticRequest(player, vehicle, "APPLY", body)
+                    AircraftArmamentManager.diagnosticRequest(player, vehicle, "APPLY", body)
                 }
                 val result = AircraftArmamentManager.snapshot(vehicle)
                 check(result.getAsJsonObject("Selections") == choices) { "Actual loadout admission failed" }

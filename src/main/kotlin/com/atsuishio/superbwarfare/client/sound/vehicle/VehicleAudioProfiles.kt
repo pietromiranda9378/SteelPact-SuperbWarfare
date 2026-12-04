@@ -31,7 +31,7 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
 
 
    private const val FOLDER: String = "sbw/vehicle_audio"
-   private final var profiles: Map<ResourceLocation, com.atsuishio.superbwarfare.client.sound.vehicle.VehicleAudioProfiles.Profile> = MapsKt.emptyMap()
+   private final var profiles: Map<ResourceLocation, com.atsuishio.superbwarfare.client.sound.vehicle.VehicleAudioProfiles.Profile> = emptyMap()
 
    @JvmStatic
    public fun forType(type: ResourceLocation?): com.atsuishio.superbwarfare.client.sound.vehicle.VehicleAudioProfiles.Profile? {
@@ -51,9 +51,9 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
          for (Entry var5 : var10000.entrySet()) {
             val file: ResourceLocation = var5.getKey() as ResourceLocation
             val resource: Resource = var5.getValue() as Resource
-            val var24: java.lang.String = file.getPath()
-            val var25: java.lang.String = var24.substring(18, file.getPath().length() - 5)
-            val path: java.lang.String = var25
+            val var24: String = file.getPath()
+            val var25: String = var24.substring(18, file.getPath().length() - 5)
+            val path: String = var25
 
             try {
                val var20: Closeable = resource.openAsReader()
@@ -87,7 +87,7 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
       val resolved: HashMap = HashMap()
 
       for (ResourceLocation id : raw.keySet()) {
-         val var10000: java.lang.String = id.getPath()
+         val var10000: String = id.getPath()
          if (!StringsKt.startsWith$default(var10000, "shared/", false, 2, null)) {
             val var10: JsonObject = this.flatten(id, raw, 0)
             if (var10 != null) {
@@ -103,7 +103,7 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
       }
 
       profiles = resolved
-      VehicleAudioController.INSTANCE.clear()
+      VehicleAudioController.clear()
       this.getLOGGER().info("Loaded {} authored vehicle audio profiles", resolved.size())
    }
 
@@ -145,7 +145,7 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
          run label57@{
             val var20: JsonElement = var10000.get("extends")
             if (var20 != null) {
-               val var21: java.lang.String = var20.getAsString()
+               val var21: String = var20.getAsString()
                if (var21 != null) {
                   var22 = ResourceLocation.tryParse(var21)
                   return@label57
@@ -163,7 +163,7 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
                val out: JsonObject = var10000.deepCopy()
 
                for (Entry var18 : var10000.entrySet()) {
-                  val var19: java.lang.String = var18.getKey() as java.lang.String
+                  val var19: String = var18.getKey() as String
                   val value: JsonElement = var18.getValue() as JsonElement
                   if (!(var19 == "extends")) {
                      val base: JsonElement = out.get(var19)
@@ -171,7 +171,7 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
                         val section: JsonObject = base.getAsJsonObject().deepCopy()
 
                         for (Entry var15 : value.getAsJsonObject().entrySet()) {
-                           section.add(var15.getKey() as java.lang.String, var15.getValue() as JsonElement)
+                           section.add(var15.getKey() as String, var15.getValue() as JsonElement)
                         }
 
                         out.add(var19, section as JsonElement)
@@ -194,7 +194,7 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
       if (var10000 != null) {
          var10000 = if (var10000.isJsonPrimitive()) var10000 else null
          if (var10000 != null) {
-            val var9: java.lang.String = var10000.getAsString()
+            val var9: String = var10000.getAsString()
             if (var9 != null) {
                return ResourceLocation.tryParse(var9)
             }
@@ -324,7 +324,7 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
 
    @JvmStatic
    fun `prepare$lambda$0`(it: ResourceLocation): Boolean {
-      val var10000: java.lang.String = it.getPath()
+      val var10000: String = it.getPath()
       return StringsKt.endsWith$default(var10000, ".json", false, 2, null)
    }
 
@@ -497,16 +497,16 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
                                                                                                       + (if (this.stop == null) 0 else this.stop.hashCode())
                                                                                                 )
                                                                                                 * 31
-                                                                                             + java.lang.Float.hashCode(this.startSeconds)
+                                                                                             + Float.hashCode(this.startSeconds)
                                                                                        )
                                                                                        * 31
-                                                                                    + java.lang.Float.hashCode(this.range)
+                                                                                    + Float.hashCode(this.range)
                                                                               )
                                                                               * 31
-                                                                           + java.lang.Float.hashCode(this.volume)
+                                                                           + Float.hashCode(this.volume)
                                                                      )
                                                                      * 31
-                                                                  + java.lang.Float.hashCode(this.interiorVolume)
+                                                                  + Float.hashCode(this.interiorVolume)
                                                             )
                                                             * 31
                                                          + Arrays.hashCode(this.idlePitch)
@@ -521,10 +521,10 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
                               + Arrays.hashCode(this.idleVolume)
                         )
                         * 31
-                     + java.lang.Float.hashCode(this.spoolUp)
+                     + Float.hashCode(this.spoolUp)
                )
                * 31
-            + java.lang.Float.hashCode(this.spoolDown)
+            + Float.hashCode(this.spoolDown)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -542,13 +542,13 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
                return false
             } else if (!(this.stop == var2.stop)) {
                return false
-            } else if (java.lang.Float.compare(this.startSeconds, var2.startSeconds) != 0) {
+            } else if (Float.compare(this.startSeconds, var2.startSeconds) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.range, var2.range) != 0) {
+            } else if (Float.compare(this.range, var2.range) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.volume, var2.volume) != 0) {
+            } else if (Float.compare(this.volume, var2.volume) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.interiorVolume, var2.interiorVolume) != 0) {
+            } else if (Float.compare(this.interiorVolume, var2.interiorVolume) != 0) {
                return false
             } else if (!(this.idlePitch == var2.idlePitch)) {
                return false
@@ -558,10 +558,10 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
                return false
             } else if (!(this.idleVolume == var2.idleVolume)) {
                return false
-            } else if (java.lang.Float.compare(this.spoolUp, var2.spoolUp) != 0) {
+            } else if (Float.compare(this.spoolUp, var2.spoolUp) != 0) {
                return false
             } else {
-               return java.lang.Float.compare(this.spoolDown, var2.spoolDown) == 0
+               return Float.compare(this.spoolDown, var2.spoolDown) == 0
             }
          }
       }
@@ -659,24 +659,24 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
                            (
                                     (
                                              (
-                                                      ((this.loop.hashCode() * 31 + java.lang.Float.hashCode(this.range)) * 31 + Arrays.hashCode(this.volume))
+                                                      ((this.loop.hashCode() * 31 + Float.hashCode(this.range)) * 31 + Arrays.hashCode(this.volume))
                                                             * 31
                                                          + Arrays.hashCode(this.pitch)
                                                    )
                                                    * 31
-                                                + java.lang.Float.hashCode(this.from)
+                                                + Float.hashCode(this.from)
                                           )
                                           * 31
-                                       + java.lang.Float.hashCode(this.near)
+                                       + Float.hashCode(this.near)
                                  )
                                  * 31
                               + (if (this.start == null) 0 else this.start.hashCode())
                         )
                         * 31
-                     + java.lang.Float.hashCode(this.fullSpeed)
+                     + Float.hashCode(this.fullSpeed)
                )
                * 31
-            + java.lang.Float.hashCode(this.lead)
+            + Float.hashCode(this.lead)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -688,22 +688,22 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
             val var2: VehicleAudioProfiles.Layer = other as VehicleAudioProfiles.Layer
             if (!(this.loop == (other as VehicleAudioProfiles.Layer).loop)) {
                return false
-            } else if (java.lang.Float.compare(this.range, var2.range) != 0) {
+            } else if (Float.compare(this.range, var2.range) != 0) {
                return false
             } else if (!(this.volume == var2.volume)) {
                return false
             } else if (!(this.pitch == var2.pitch)) {
                return false
-            } else if (java.lang.Float.compare(this.from, var2.from) != 0) {
+            } else if (Float.compare(this.from, var2.from) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.near, var2.near) != 0) {
+            } else if (Float.compare(this.near, var2.near) != 0) {
                return false
             } else if (!(this.start == var2.start)) {
                return false
-            } else if (java.lang.Float.compare(this.fullSpeed, var2.fullSpeed) != 0) {
+            } else if (Float.compare(this.fullSpeed, var2.fullSpeed) != 0) {
                return false
             } else {
-               return java.lang.Float.compare(this.lead, var2.lead) == 0
+               return Float.compare(this.lead, var2.lead) == 0
             }
          }
       }
@@ -917,7 +917,7 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
       }
    }
 
-   public data class Tracks(loop: ResourceLocation, range: Float, volume: Float, fullSpeed: Float) {
+   public data class Tracks(val loop: ResourceLocation, val range: Float, val volume: Float, val fullSpeed: Float) {
       public final val loop: ResourceLocation
       public final val range: Float
       public final val volume: Float
@@ -955,8 +955,8 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
       }
 
       public override fun hashCode(): Int {
-         return ((this.loop.hashCode() * 31 + java.lang.Float.hashCode(this.range)) * 31 + java.lang.Float.hashCode(this.volume)) * 31
-            + java.lang.Float.hashCode(this.fullSpeed)
+         return ((this.loop.hashCode() * 31 + Float.hashCode(this.range)) * 31 + Float.hashCode(this.volume)) * 31
+            + Float.hashCode(this.fullSpeed)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -968,18 +968,18 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
             val var2: VehicleAudioProfiles.Tracks = other as VehicleAudioProfiles.Tracks
             if (!(this.loop == (other as VehicleAudioProfiles.Tracks).loop)) {
                return false
-            } else if (java.lang.Float.compare(this.range, var2.range) != 0) {
+            } else if (Float.compare(this.range, var2.range) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.volume, var2.volume) != 0) {
+            } else if (Float.compare(this.volume, var2.volume) != 0) {
                return false
             } else {
-               return java.lang.Float.compare(this.fullSpeed, var2.fullSpeed) == 0
+               return Float.compare(this.fullSpeed, var2.fullSpeed) == 0
             }
          }
       }
    }
 
-   public data class Turret(loop: ResourceLocation, start: ResourceLocation?, stop: ResourceLocation?, range: Float, volume: Float, fullRate: Float) {
+   public data class Turret(val loop: ResourceLocation, val start: ResourceLocation?, val stop: ResourceLocation?, val range: Float, val volume: Float, val fullRate: Float) {
       public final val loop: ResourceLocation
       public final val start: ResourceLocation?
       public final val stop: ResourceLocation?
@@ -1043,13 +1043,13 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
                                        + (if (this.stop == null) 0 else this.stop.hashCode())
                                  )
                                  * 31
-                              + java.lang.Float.hashCode(this.range)
+                              + Float.hashCode(this.range)
                         )
                         * 31
-                     + java.lang.Float.hashCode(this.volume)
+                     + Float.hashCode(this.volume)
                )
                * 31
-            + java.lang.Float.hashCode(this.fullRate)
+            + Float.hashCode(this.fullRate)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -1065,12 +1065,12 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
                return false
             } else if (!(this.stop == var2.stop)) {
                return false
-            } else if (java.lang.Float.compare(this.range, var2.range) != 0) {
+            } else if (Float.compare(this.range, var2.range) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.volume, var2.volume) != 0) {
+            } else if (Float.compare(this.volume, var2.volume) != 0) {
                return false
             } else {
-               return java.lang.Float.compare(this.fullRate, var2.fullRate) == 0
+               return Float.compare(this.fullRate, var2.fullRate) == 0
             }
          }
       }

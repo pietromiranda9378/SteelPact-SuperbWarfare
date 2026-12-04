@@ -55,7 +55,7 @@ internal object CockpitHudPainter {
       val by: Float = RangesKt.coerceIn(f.getBoreY(), t + h * 0.2F, b - h * 0.2F)
       val k: Float = f.getPxPerDeg()
       var var10000: Float = f.getBoreX()
-      var var10001: java.lang.Double = s.getPathRight()
+      var var10001: Double = s.getPathRight()
       val fpmX: Float = RangesKt.coerceIn(var10000 + (float)((var10001 ?: 0.0) * k.toDouble()), l + w * 0.16F, r - w * 0.16F)
       var10000 = f.getBoreY()
       var10001 = s.getPathUp()
@@ -142,12 +142,12 @@ internal object CockpitHudPainter {
       val rx: Float = r - w * 0.06F
       val line: Float = 19.0F * ts
       var var37: Float = boxY + 26.0F * ts
-      var var10000: java.lang.Double = s.getMach()
+      var var10000: Double = s.getMach()
       if (var10000 != null) {
          val it: Double = var10000.toDouble()
          val var33: Locale = Locale.ROOT
          val var35: Array<Any> = new Object[]{it}
-         val var10001: java.lang.String = java.lang.String.format(var33, "M%.2f", Arrays.copyOf(var35, var35.length))
+         val var10001: String = String.format(var33, "M%.2f", Arrays.copyOf(var35, var35.length))
          c.text(var10001, lx, var37, 1.35F * ts, col, DisplayDraw.Align.LEFT)
          var37 += line
       }
@@ -157,7 +157,7 @@ internal object CockpitHudPainter {
          val var40: Double = var10000.toDouble()
          val var48: Locale = Locale.ROOT
          val var56: Array<Any> = new Object[]{var40}
-         val var65: java.lang.String = java.lang.String.format(var48, "G%.1f", Arrays.copyOf(var56, var56.length))
+         val var65: String = String.format(var48, "G%.1f", Arrays.copyOf(var56, var56.length))
          c.text(var65, lx, var37, 1.35F * ts, col, DisplayDraw.Align.LEFT)
          var37 += line
       }
@@ -167,14 +167,14 @@ internal object CockpitHudPainter {
          val var41: Double = var10000.toDouble()
          val var49: Locale = Locale.ROOT
          val var57: Array<Any> = new Object[]{var41}
-         val var66: java.lang.String = java.lang.String.format(var49, "A%.1f", Arrays.copyOf(var57, var57.length))
+         val var66: String = String.format(var49, "A%.1f", Arrays.copyOf(var57, var57.length))
          c.text(var66, lx, var37, 1.35F * ts, col, DisplayDraw.Align.LEFT)
       }
 
       var var38: Float = boxY + 26.0F * ts
       val var42: Locale = Locale.ROOT
       val var47: Array<Any> = new Object[]{MathKt.roundToInt(s.getVerticalSpeed())}
-      var var67: java.lang.String = java.lang.String.format(var42, "%+d VS", Arrays.copyOf(var47, var47.length))
+      var var67: String = String.format(var42, "%+d VS", Arrays.copyOf(var47, var47.length))
       c.text(var67, rx, var38, 1.3F * ts, col, DisplayDraw.Align.RIGHT)
       var38 = var38 + line
       var10000 = s.getWingSweepDegrees()
@@ -182,7 +182,7 @@ internal object CockpitHudPainter {
          val var43: Double = var10000.toDouble()
          val var54: Locale = Locale.ROOT
          val var36: Array<Any> = new Object[]{MathKt.roundToInt(var43)}
-         var67 = java.lang.String.format(var54, "SWP %d", Arrays.copyOf(var36, var36.length))
+         var67 = String.format(var54, "SWP %d", Arrays.copyOf(var36, var36.length))
          c.text(var67, rx, var38, 1.3F * ts, col, DisplayDraw.Align.RIGHT)
          var38 += line
       }
@@ -192,7 +192,7 @@ internal object CockpitHudPainter {
          val var44: Double = var10000.toDouble()
          val var55: Locale = Locale.ROOT
          val var60: Array<Any> = new Object[]{MathKt.roundToInt(var44 * 100.toDouble())}
-         var67 = java.lang.String.format(var55, "THR %d", Arrays.copyOf(var60, var60.length))
+         var67 = String.format(var55, "THR %d", Arrays.copyOf(var60, var60.length))
          c.text(var67, rx, var38, 1.3F * ts, col, DisplayDraw.Align.RIGHT)
       }
 
@@ -241,12 +241,12 @@ internal object CockpitHudPainter {
       val rx: Float = r - w * 0.05F
       val line: Float = 18.0F * ts
       var var38: Float = tapeY + h * 0.25F
-      var var10000: java.lang.Double = s.getMach()
+      var var10000: Double = s.getMach()
       if (var10000 != null) {
          val it: Double = var10000.toDouble()
          val var34: Locale = Locale.ROOT
          val var36: Array<Any> = new Object[]{it}
-         val var10001: java.lang.String = java.lang.String.format(var34, "M %.2f", Arrays.copyOf(var36, var36.length))
+         val var10001: String = String.format(var34, "M %.2f", Arrays.copyOf(var36, var36.length))
          c.text(var10001, lx, var38, 1.35F * ts, col, DisplayDraw.Align.LEFT)
          var38 += line
       }
@@ -256,7 +256,7 @@ internal object CockpitHudPainter {
          val var41: Double = var10000.toDouble()
          val var52: Locale = Locale.ROOT
          val var59: Array<Any> = new Object[]{var41}
-         val var68: java.lang.String = java.lang.String.format(var52, "%.1f G", Arrays.copyOf(var59, var59.length))
+         val var68: String = String.format(var52, "%.1f G", Arrays.copyOf(var59, var59.length))
          c.text(var68, lx, var38, 1.35F * ts, col, DisplayDraw.Align.LEFT)
          var38 += line
       }
@@ -266,12 +266,12 @@ internal object CockpitHudPainter {
          val var42: Double = var10000.toDouble()
          val var53: Locale = Locale.ROOT
          val var60: Array<Any> = new Object[]{var42}
-         val var69: java.lang.String = java.lang.String.format(var53, "AOA %.1f", Arrays.copyOf(var60, var60.length))
+         val var69: String = String.format(var53, "AOA %.1f", Arrays.copyOf(var60, var60.length))
          c.text(var69, lx, var38, 1.35F * ts, col, DisplayDraw.Align.LEFT)
          var38 += line
       }
 
-      val var64: java.lang.String = this.ammoLabel(s)
+      val var64: String = this.ammoLabel(s)
       if (var64 != null) {
          c.text("GUN $var64", lx, var38, 1.3F * ts, col, DisplayDraw.Align.LEFT)
       }
@@ -282,17 +282,17 @@ internal object CockpitHudPainter {
          val var45: Double = var10000.toDouble()
          val var57: Locale = Locale.ROOT
          val var37: Array<Any> = new Object[]{MathKt.roundToInt(var45 * 10.0)}
-         val var70: java.lang.String = java.lang.String.format(var57, "R %d", Arrays.copyOf(var37, var37.length))
+         val var70: String = String.format(var57, "R %d", Arrays.copyOf(var37, var37.length))
          c.text(var70, rx, var39, 1.35F * ts, col, DisplayDraw.Align.RIGHT)
          var39 += line
       }
 
       val var44: Locale = Locale.ROOT
       val var49: Array<Any> = new Object[]{MathKt.roundToInt(s.getVerticalSpeed())}
-      val var71: java.lang.String = java.lang.String.format(var44, "%+d VS", Arrays.copyOf(var49, var49.length))
+      val var71: String = String.format(var44, "%+d VS", Arrays.copyOf(var49, var49.length))
       c.text(var71, rx, var39, 1.3F * ts, col, DisplayDraw.Align.RIGHT)
       var39 = var39 + line
-      val var66: java.lang.String
+      val var66: String
       if (s.getAfterburner()) {
          var66 = "A/B"
       } else {
@@ -339,9 +339,9 @@ internal object CockpitHudPainter {
          pitchLadder$default(this, c, s, f, fpmX, by, w * 0.46F, wMain, wThin, col, ts, false, true, true, 20, false, 16384, null)
          this.waterlineW(c, bx, by, 13.0F * ts, wMain, col)
          this.fpmSymbol(c, fpmX, fpmY, 9.0F * ts, wMain, col, true)
-         val var10000: java.lang.Double = s.getGear()
+         val var10000: Double = s.getGear()
          if (!((var10000 ?: 0.0) > 0.2)) {
-            val var71: java.lang.Double = s.getAngleOfAttack()
+            val var71: Double = s.getAngleOfAttack()
             if (!((var71 ?: 0.0) > 6.5) && !(s.getSpeedKmh() < 160.0)) {
                var72 = false
                return@label70
@@ -353,7 +353,7 @@ internal object CockpitHudPainter {
 
       if (var72) {
          val boxY: Float = fpmX - 24.0F * ts
-         val var73: java.lang.Double = s.getAngleOfAttack()
+         val var73: Double = s.getAngleOfAttack()
          val rx: Float = fpmY + RangesKt.coerceIn((float)(((var73 ?: 8.1) - 8.1) * f.getPxPerDeg().toDouble() * 0.6), -36.0F * ts, 36.0F * ts)
          val line: Float = 13.0F * ts
          val ly: Float = 7.0F * ts
@@ -371,63 +371,63 @@ internal object CockpitHudPainter {
       val var40: Float = r - w * 0.06F
       val var41: Float = 19.0F * ts
       var var43: Float = var38 + 30.0F * ts
-      val var74: java.lang.Double = s.getAngleOfAttack()
+      val var74: Double = s.getAngleOfAttack()
       if (var74 != null) {
          val it: Double = var74.toDouble()
          val var34: Locale = Locale.ROOT
          val var36: Array<Any> = new Object[]{it}
-         val var10001: java.lang.String = java.lang.String.format(var34, "α %.1f", Arrays.copyOf(var36, var36.length))
+         val var10001: String = String.format(var34, "α %.1f", Arrays.copyOf(var36, var36.length))
          c.text(var10001, var39, var43, 1.4F * ts, col, DisplayDraw.Align.LEFT)
          var43 += var41
       }
 
-      val var75: java.lang.Double = s.getMach()
+      val var75: Double = s.getMach()
       if (var75 != null) {
          val var46: Double = var75.toDouble()
          val var57: Locale = Locale.ROOT
          val var66: Array<Any> = new Object[]{var46}
-         val var81: java.lang.String = java.lang.String.format(var57, "M %.2f", Arrays.copyOf(var66, var66.length))
+         val var81: String = String.format(var57, "M %.2f", Arrays.copyOf(var66, var66.length))
          c.text(var81, var39, var43, 1.4F * ts, col, DisplayDraw.Align.LEFT)
          var43 += var41
       }
 
-      val var76: java.lang.Double = s.getLiftG()
+      val var76: Double = s.getLiftG()
       if (var76 != null) {
          val var47: Double = var76.toDouble()
          val var58: Locale = Locale.ROOT
          val var67: Array<Any> = new Object[]{var47}
-         val var82: java.lang.String = java.lang.String.format(var58, "G %.1f", Arrays.copyOf(var67, var67.length))
+         val var82: String = String.format(var58, "G %.1f", Arrays.copyOf(var67, var67.length))
          c.text(var82, var39, var43, 1.4F * ts, col, DisplayDraw.Align.LEFT)
          var43 += var41
       }
 
-      val var77: java.lang.String = this.ammoLabel(s)
+      val var77: String = this.ammoLabel(s)
       if (var77 != null) {
          c.text("GUN $var77", var39, var43, 1.35F * ts, col, DisplayDraw.Align.LEFT)
       }
 
       var var44: Float = var38 + 30.0F * ts
-      val var78: java.lang.Double = s.getRadarAltitude()
+      val var78: Double = s.getRadarAltitude()
       if (var78 != null) {
          val var50: Double = var78.toDouble()
          val var64: Locale = Locale.ROOT
          val var37: Array<Any> = new Object[]{MathKt.roundToInt(var50 * 10.0)}
-         val var83: java.lang.String = java.lang.String.format(var64, "%d R", Arrays.copyOf(var37, var37.length))
+         val var83: String = String.format(var64, "%d R", Arrays.copyOf(var37, var37.length))
          c.text(var83, var40, var44, 1.4F * ts, col, DisplayDraw.Align.RIGHT)
          var44 += var41
       }
 
       val var49: Locale = Locale.ROOT
       val var56: Array<Any> = new Object[]{MathKt.roundToInt(s.getVerticalSpeed())}
-      var var84: java.lang.String = java.lang.String.format(var49, "%+d", Arrays.copyOf(var56, var56.length))
+      var var84: String = String.format(var49, "%+d", Arrays.copyOf(var56, var56.length))
       c.text(var84, var40, var44, 1.35F * ts, col, DisplayDraw.Align.RIGHT)
       var44 = var44 + var41
-      val var79: java.lang.Double = s.getWingSweepDegrees()
+      val var79: Double = s.getWingSweepDegrees()
       if (var79 != null) {
          val var52: Double = var79.toDouble()
          val var65: Locale = Locale.ROOT
          val var70: Array<Any> = new Object[]{MathKt.roundToInt(var52)}
-         var84 = java.lang.String.format(var65, "SWP %d°", Arrays.copyOf(var70, var70.length))
+         var84 = String.format(var65, "SWP %d°", Arrays.copyOf(var70, var70.length))
          c.text(var84, var40, var44, 1.35F * ts, col, DisplayDraw.Align.RIGHT)
          var44 += var41
       }
@@ -435,7 +435,7 @@ internal object CockpitHudPainter {
       if (s.getAfterburner()) {
          c.text("A/B", var40, var44, 1.35F * ts, col, DisplayDraw.Align.RIGHT)
       } else {
-         val var80: java.lang.Double = s.getThrottle()
+         val var80: Double = s.getThrottle()
          if (var80 != null) {
             c.text("THR ${MathKt.roundToInt(var80.toDouble() * 100.toDouble())}", var40, var44, 1.35F * ts, col, DisplayDraw.Align.RIGHT)
          }
@@ -474,7 +474,7 @@ internal object CockpitHudPainter {
       pitchLadder$default(this, c, s, f, fpmX, by, w * 0.5F, wMain, wThin, col, ts, false, true, true, 20, false, 16384, null)
       this.gunCross(c, bx, by, 6.5F * ts, wThin, dim)
       this.fpmSymbol(c, fpmX, fpmY, 9.5F * ts, wMain, col, true)
-      var var10000: java.lang.Double = s.getThrottle()
+      var var10000: Double = s.getThrottle()
       val accelShift: Float = (float)(((var10000 ?: 0.5) - 0.5) * 18.0F * ts)
       val ex: Float = fpmX - 20.0F * ts
       val ey: Float = fpmY - accelShift
@@ -496,7 +496,7 @@ internal object CockpitHudPainter {
          val it: Double = var10000.toDouble()
          val var36: Locale = Locale.ROOT
          val var38: Array<Any> = new Object[]{it}
-         val var10001: java.lang.String = java.lang.String.format(var36, "M %.2f", Arrays.copyOf(var38, var38.length))
+         val var10001: String = String.format(var36, "M %.2f", Arrays.copyOf(var38, var38.length))
          c.text(var10001, lx, var40, 1.35F * ts, col, DisplayDraw.Align.LEFT)
          var40 += line
       }
@@ -506,7 +506,7 @@ internal object CockpitHudPainter {
          val var43: Double = var10000.toDouble()
          val var49: Locale = Locale.ROOT
          val var55: Array<Any> = new Object[]{var43}
-         val var63: java.lang.String = java.lang.String.format(var49, "%.1fG", Arrays.copyOf(var55, var55.length))
+         val var63: String = String.format(var49, "%.1fG", Arrays.copyOf(var55, var55.length))
          c.text(var63, lx, var40, 1.35F * ts, col, DisplayDraw.Align.LEFT)
          var40 += line
       }
@@ -516,7 +516,7 @@ internal object CockpitHudPainter {
          val var44: Double = var10000.toDouble()
          val var50: Locale = Locale.ROOT
          val var56: Array<Any> = new Object[]{var44}
-         val var64: java.lang.String = java.lang.String.format(var50, "α %.1f", Arrays.copyOf(var56, var56.length))
+         val var64: String = String.format(var50, "α %.1f", Arrays.copyOf(var56, var56.length))
          c.text(var64, lx, var40, 1.35F * ts, col, DisplayDraw.Align.LEFT)
       }
 
@@ -526,22 +526,22 @@ internal object CockpitHudPainter {
          val it: Double = var10000.toDouble()
          val var54: Locale = Locale.ROOT
          val var39: Array<Any> = new Object[]{MathKt.roundToInt(it * 10.0)}
-         val var65: java.lang.String = java.lang.String.format(var54, "R %d", Arrays.copyOf(var39, var39.length))
+         val var65: String = String.format(var54, "R %d", Arrays.copyOf(var39, var39.length))
          c.text(var65, rx, var41, 1.35F * ts, col, DisplayDraw.Align.RIGHT)
          var41 += line
       }
 
-      val var66: java.lang.String
+      val var66: String
       if (s.getAfterburner()) {
          var66 = "AB MAX"
       } else {
-         val var67: java.lang.Double = s.getThrottle()
+         val var67: Double = s.getThrottle()
          var66 = "THR ${MathKt.roundToInt((var67 ?: 0.0) * 100.toDouble())}%"
       }
 
       c.text(var66, rx, var41, 1.3F * ts, col, DisplayDraw.Align.RIGHT)
       var41 = var41 + line
-      val var62: java.lang.String = this.ammoLabel(s)
+      val var62: String = this.ammoLabel(s)
       if (var62 != null) {
          c.text("M61 $var62", rx, var41, 1.3F * ts, col, DisplayDraw.Align.RIGHT)
       }
@@ -604,12 +604,12 @@ internal object CockpitHudPainter {
       val rx: Float = r - w * 0.05F
       val line: Float = 18.0F * ts
       var var37: Float = tapeY + h * 0.25F
-      var var10000: java.lang.Double = s.getMach()
+      var var10000: Double = s.getMach()
       if (var10000 != null) {
          val it: Double = var10000.toDouble()
          val var33: Locale = Locale.ROOT
          val var35: Array<Any> = new Object[]{it}
-         val var10001: java.lang.String = java.lang.String.format(var33, "M %.2f", Arrays.copyOf(var35, var35.length))
+         val var10001: String = String.format(var33, "M %.2f", Arrays.copyOf(var35, var35.length))
          c.text(var10001, lx, var37, 1.35F * ts, col, DisplayDraw.Align.LEFT)
          var37 += line
       }
@@ -619,7 +619,7 @@ internal object CockpitHudPainter {
          val var39: Double = var10000.toDouble()
          val var44: Locale = Locale.ROOT
          val var52: Array<Any> = new Object[]{var39}
-         val var61: java.lang.String = java.lang.String.format(var44, "G %.1f", Arrays.copyOf(var52, var52.length))
+         val var61: String = String.format(var44, "G %.1f", Arrays.copyOf(var52, var52.length))
          c.text(var61, lx, var37, 1.35F * ts, col, DisplayDraw.Align.LEFT)
          var37 += line
       }
@@ -629,7 +629,7 @@ internal object CockpitHudPainter {
          val var40: Double = var10000.toDouble()
          val var45: Locale = Locale.ROOT
          val var53: Array<Any> = new Object[]{var40}
-         val var62: java.lang.String = java.lang.String.format(var45, "α %.1f", Arrays.copyOf(var53, var53.length))
+         val var62: String = String.format(var45, "α %.1f", Arrays.copyOf(var53, var53.length))
          c.text(var62, lx, var37, 1.35F * ts, col, DisplayDraw.Align.LEFT)
       }
 
@@ -639,7 +639,7 @@ internal object CockpitHudPainter {
          val it: Double = var10000.toDouble()
          val var50: Locale = Locale.ROOT
          val var36: Array<Any> = new Object[]{MathKt.roundToInt(it * 10.0)}
-         val var63: java.lang.String = java.lang.String.format(var50, "RAD %d", Arrays.copyOf(var36, var36.length))
+         val var63: String = String.format(var50, "RAD %d", Arrays.copyOf(var36, var36.length))
          c.text(var63, rx, var38, 1.3F * ts, col, DisplayDraw.Align.RIGHT)
          var38 += line
       }
@@ -649,16 +649,16 @@ internal object CockpitHudPainter {
          val var41: Double = var10000.toDouble()
          val var51: Locale = Locale.ROOT
          val var56: Array<Any> = new Object[]{MathKt.roundToInt(var41)}
-         val var64: java.lang.String = java.lang.String.format(var51, "SWP %d°", Arrays.copyOf(var56, var56.length))
+         val var64: String = String.format(var51, "SWP %d°", Arrays.copyOf(var56, var56.length))
          c.text(var64, rx, var38, 1.3F * ts, col, DisplayDraw.Align.RIGHT)
          var38 += line
       }
 
-      val var65: java.lang.String
+      val var65: String
       if (s.getAfterburner()) {
          var65 = "REHEAT"
       } else {
-         val var66: java.lang.Double = s.getThrottle()
+         val var66: Double = s.getThrottle()
          var65 = "THR ${MathKt.roundToInt((var66 ?: 0.0) * 100.toDouble())}"
       }
 
@@ -696,7 +696,7 @@ internal object CockpitHudPainter {
       pitchLadder$default(this, c, s, f, fpmX, by, w * 0.46F, wMain, wThin, col, ts, false, false, true, 15, false, 16384, null)
       this.gunCross(c, bx, by, 7.0F * ts, wMain, col)
       this.fpmSymbol(c, fpmX, fpmY, 9.0F * ts, wMain, col, true)
-      var var10000: java.lang.Double = s.getThrottle()
+      var var10000: Double = s.getThrottle()
       val eOff: Float = (float)(((var10000 ?: 0.5) - 0.5) * 16.0F * ts)
       val chX: Float = 24.0F * ts
       val chS: Float = 5.5F * ts
@@ -711,7 +711,7 @@ internal object CockpitHudPainter {
          val botY: Double = var10000.toDouble()
          val var33: Locale = Locale.ROOT
          val var35: Array<Any> = new Object[]{botY}
-         val var10001: java.lang.String = java.lang.String.format(var33, "%.2f", Arrays.copyOf(var35, var35.length))
+         val var10001: String = String.format(var33, "%.2f", Arrays.copyOf(var35, var35.length))
          c.text(var10001, l + w * 0.12F, topY + 22.0F * ts, 1.45F * ts, col, DisplayDraw.Align.LEFT)
       }
 
@@ -721,7 +721,7 @@ internal object CockpitHudPainter {
          val var40: Double = var10000.toDouble()
          val var43: Locale = Locale.ROOT
          val var48: Array<Any> = new Object[]{MathKt.roundToInt(var40 * 10.0)}
-         val var59: java.lang.String = java.lang.String.format(var43, "%d H", Arrays.copyOf(var48, var48.length))
+         val var59: String = String.format(var43, "%d H", Arrays.copyOf(var48, var48.length))
          c.text(var59, r - w * 0.1F, topY + 22.0F * ts, 1.4F * ts, col, DisplayDraw.Align.RIGHT)
       }
 
@@ -734,7 +734,7 @@ internal object CockpitHudPainter {
          val var45: Double = var10000.toDouble()
          val var37: Locale = Locale.ROOT
          val var39: Array<Any> = new Object[]{var45}
-         val var60: java.lang.String = java.lang.String.format(var37, "α %.1f", Arrays.copyOf(var39, var39.length))
+         val var60: String = String.format(var37, "α %.1f", Arrays.copyOf(var39, var39.length))
          c.text(var60, lx, var41 - line, 1.35F * ts, col, DisplayDraw.Align.LEFT)
       }
 
@@ -743,20 +743,20 @@ internal object CockpitHudPainter {
          val var46: Double = var10000.toDouble()
          val var51: Locale = Locale.ROOT
          val var53: Array<Any> = new Object[]{var46}
-         val var61: java.lang.String = java.lang.String.format(var51, "%.1fG", Arrays.copyOf(var53, var53.length))
+         val var61: String = String.format(var51, "%.1fG", Arrays.copyOf(var53, var53.length))
          c.text(var61, lx, var41, 1.35F * ts, col, DisplayDraw.Align.LEFT)
       }
 
-      val var58: java.lang.String = this.ammoLabel(s)
+      val var58: String = this.ammoLabel(s)
       if (var58 != null) {
          c.text("CAN $var58", rx, var41 - line, 1.35F * ts, col, DisplayDraw.Align.RIGHT)
       }
 
-      val var62: java.lang.String
+      val var62: String
       if (s.getAfterburner()) {
          var62 = "PC"
       } else {
-         val var63: java.lang.Double = s.getThrottle()
+         val var63: Double = s.getThrottle()
          var62 = "GAZ ${MathKt.roundToInt((var63 ?: 0.0) * 100.toDouble())}"
       }
 
@@ -828,12 +828,12 @@ internal object CockpitHudPainter {
       val var41: Float = 19.0F * ts
       c.text(this.fmtInt(s.getSpeedKmh()), var40, var39, 1.85F * ts, col, DisplayDraw.Align.LEFT)
       var var42: Float = var39 + 28.0F * ts
-      var var10000: java.lang.Double = s.getMach()
+      var var10000: Double = s.getMach()
       if (var10000 != null) {
          val it: Double = var10000.toDouble()
          val var36: Locale = Locale.ROOT
          val var38: Array<Any> = new Object[]{it}
-         val var10001: java.lang.String = java.lang.String.format(var36, "M%.2f", Arrays.copyOf(var38, var38.length))
+         val var10001: String = String.format(var36, "M%.2f", Arrays.copyOf(var38, var38.length))
          c.text(var10001, var40, var42, 1.35F * ts, col, DisplayDraw.Align.LEFT)
          var42 += var41
       }
@@ -843,7 +843,7 @@ internal object CockpitHudPainter {
          val var43: Double = var10000.toDouble()
          val var47: Locale = Locale.ROOT
          val var51: Array<Any> = new Object[]{var43}
-         val var55: java.lang.String = java.lang.String.format(var47, "G%.1f", Arrays.copyOf(var51, var51.length))
+         val var55: String = String.format(var47, "G%.1f", Arrays.copyOf(var51, var51.length))
          c.text(var55, var40, var42, 1.35F * ts, col, DisplayDraw.Align.LEFT)
          var42 += var41
       }
@@ -853,15 +853,15 @@ internal object CockpitHudPainter {
          val var44: Double = var10000.toDouble()
          val var48: Locale = Locale.ROOT
          val var52: Array<Any> = new Object[]{var44}
-         val var56: java.lang.String = java.lang.String.format(var48, "α%.1f", Arrays.copyOf(var52, var52.length))
+         val var56: String = String.format(var48, "α%.1f", Arrays.copyOf(var52, var52.length))
          c.text(var56, var40, var42, 1.35F * ts, col, DisplayDraw.Align.LEFT)
       }
 
-      val var57: java.lang.String
+      val var57: String
       if (s.getAfterburner()) {
          var57 = "EBK"
       } else {
-         val var58: java.lang.Double = s.getThrottle()
+         val var58: Double = s.getThrottle()
          var57 = "THR ${MathKt.roundToInt((var58 ?: 0.0) * 100.toDouble())}"
       }
 
@@ -899,19 +899,19 @@ internal object CockpitHudPainter {
       val lx: Float = l + w * 0.15F
       val rx: Float = r - w * 0.15F
       this.digitalBox(c, lx, topY, 58.0F * ts, 24.0F * ts, this.fmtInt(s.getSpeedKmh()), wMain, col, 1.65F * ts)
-      var var10000: java.lang.Double = s.getMach()
+      var var10000: Double = s.getMach()
       if (var10000 != null) {
          val it: Double = var10000.toDouble()
          val horSpan: Locale = Locale.ROOT
          val pitchOff: Array<Any> = new Object[]{it}
-         val var10001: java.lang.String = java.lang.String.format(horSpan, "M %.2f", Arrays.copyOf(pitchOff, pitchOff.length))
+         val var10001: String = String.format(horSpan, "M %.2f", Arrays.copyOf(pitchOff, pitchOff.length))
          c.text(var10001, lx - 28.0F * ts, topY + 22.0F * ts, 1.3F * ts, col, DisplayDraw.Align.LEFT)
       }
 
       this.digitalBox(c, rx, topY, 62.0F * ts, 24.0F * ts, this.fmtInt(s.getAltitude() * 10.0), wMain, col, 1.65F * ts)
       val var62: Locale = Locale.ROOT
       val var64: Array<Any> = new Object[]{MathKt.roundToInt(s.getVerticalSpeed())}
-      val var91: java.lang.String = java.lang.String.format(var62, "%+d", Arrays.copyOf(var64, var64.length))
+      val var91: String = String.format(var62, "%+d", Arrays.copyOf(var64, var64.length))
       c.text(var91, rx + 30.0F * ts, topY + 22.0F * ts, 1.3F * ts, col, DisplayDraw.Align.RIGHT)
       this.russianBird(c, bx, by, 18.0F * ts, wBold, col)
       val rollRad: Double = Math.toRadians(f.ladderRotationDegrees(s.getRollRight()))
@@ -960,7 +960,7 @@ internal object CockpitHudPainter {
          val it: Double = var10000.toDouble()
          val var58: Locale = Locale.ROOT
          val var60: Array<Any> = new Object[]{it}
-         val var104: java.lang.String = java.lang.String.format(var58, "УА %.0f", Arrays.copyOf(var60, var60.length))
+         val var104: String = String.format(var58, "УА %.0f", Arrays.copyOf(var60, var60.length))
          c.text(var104, var71, var72 - var73 * 2.0F, 1.3F * ts, col, DisplayDraw.Align.LEFT)
       }
 
@@ -969,11 +969,11 @@ internal object CockpitHudPainter {
          val var75: Double = var10000.toDouble()
          val var80: Locale = Locale.ROOT
          val var86: Array<Any> = new Object[]{var75}
-         val var105: java.lang.String = java.lang.String.format(var80, "ny %.1f", Arrays.copyOf(var86, var86.length))
+         val var105: String = String.format(var80, "ny %.1f", Arrays.copyOf(var86, var86.length))
          c.text(var105, var71, var72 - var73, 1.3F * ts, col, DisplayDraw.Align.LEFT)
       }
 
-      val var96: java.lang.String
+      val var96: String
       if (s.getAfterburner()) {
          var96 = "Ф  100"
       } else {
@@ -988,7 +988,7 @@ internal object CockpitHudPainter {
          if (it < 150.0) {
             val var84: Locale = Locale.ROOT
             val var61: Array<Any> = new Object[]{MathKt.roundToInt(it * 10.0)}
-            val var106: java.lang.String = java.lang.String.format(var84, "РВ %d", Arrays.copyOf(var61, var61.length))
+            val var106: String = String.format(var84, "РВ %d", Arrays.copyOf(var61, var61.length))
             c.text(var106, r - w * 0.06F, var72 - var73 * 2.0F, 1.3F * ts, col, DisplayDraw.Align.RIGHT)
          }
       }
@@ -998,11 +998,11 @@ internal object CockpitHudPainter {
          val var76: Double = var10000.toDouble()
          val var85: Locale = Locale.ROOT
          val var89: Array<Any> = new Object[]{MathKt.roundToInt(var76)}
-         val var107: java.lang.String = java.lang.String.format(var85, "КР %d°", Arrays.copyOf(var89, var89.length))
+         val var107: String = String.format(var85, "КР %d°", Arrays.copyOf(var89, var89.length))
          c.text(var107, r - w * 0.06F, var72 - var73, 1.3F * ts, col, DisplayDraw.Align.RIGHT)
       }
 
-      val var102: java.lang.String = this.ammoLabel(s)
+      val var102: String = this.ammoLabel(s)
       if (var102 != null) {
          c.text("БП $var102", r - w * 0.06F, var72, 1.3F * ts, col, DisplayDraw.Align.RIGHT)
       }
@@ -1049,12 +1049,12 @@ internal object CockpitHudPainter {
       val rx: Float = r - w * 0.06F
       val botY: Float = b - h * 0.12F
       val line: Float = 17.5F * ts
-      var var10000: java.lang.Double = s.getMach()
+      var var10000: Double = s.getMach()
       if (var10000 != null) {
          val it: Double = var10000.toDouble()
          val var32: Locale = Locale.ROOT
          val var34: Array<Any> = new Object[]{it}
-         val var10001: java.lang.String = java.lang.String.format(var32, "M %.2f", Arrays.copyOf(var34, var34.length))
+         val var10001: String = String.format(var32, "M %.2f", Arrays.copyOf(var34, var34.length))
          c.text(var10001, lx, topY + 24.0F * ts, 1.35F * ts, col, DisplayDraw.Align.LEFT)
       }
 
@@ -1063,7 +1063,7 @@ internal object CockpitHudPainter {
          val var35: Double = var10000.toDouble()
          val var42: Locale = Locale.ROOT
          val var48: Array<Any> = new Object[]{var35}
-         val var55: java.lang.String = java.lang.String.format(var42, "УА %.1f", Arrays.copyOf(var48, var48.length))
+         val var55: String = String.format(var42, "УА %.1f", Arrays.copyOf(var48, var48.length))
          c.text(var55, lx, botY - line * 2.0F, 1.3F * ts, col, DisplayDraw.Align.LEFT)
       }
 
@@ -1072,15 +1072,15 @@ internal object CockpitHudPainter {
          val var36: Double = var10000.toDouble()
          val var43: Locale = Locale.ROOT
          val var49: Array<Any> = new Object[]{var36}
-         val var56: java.lang.String = java.lang.String.format(var43, "ny %.1f", Arrays.copyOf(var49, var49.length))
+         val var56: String = String.format(var43, "ny %.1f", Arrays.copyOf(var49, var49.length))
          c.text(var56, lx, botY - line, 1.3F * ts, col, DisplayDraw.Align.LEFT)
       }
 
-      var var57: java.lang.String
+      var var57: String
       if (s.getAfterburner()) {
          var57 = "Ф MAX"
       } else {
-         val var58: java.lang.Double = s.getThrottle()
+         val var58: Double = s.getThrottle()
          var57 = "ОБ ${MathKt.roundToInt((var58 ?: 0.0) * 100.toDouble())}"
       }
 
@@ -1090,11 +1090,11 @@ internal object CockpitHudPainter {
          val var37: Double = var10000.toDouble()
          val var44: Locale = Locale.ROOT
          val var50: Array<Any> = new Object[]{MathKt.roundToInt(var37 * 10.0)}
-         var57 = java.lang.String.format(var44, "РВ %d", Arrays.copyOf(var50, var50.length))
+         var57 = String.format(var44, "РВ %d", Arrays.copyOf(var50, var50.length))
          c.text(var57, rx, botY - line, 1.3F * ts, col, DisplayDraw.Align.RIGHT)
       }
 
-      val var54: java.lang.String = this.ammoLabel(s)
+      val var54: String = this.ammoLabel(s)
       if (var54 != null) {
          c.text("БП $var54", rx, botY, 1.3F * ts, col, DisplayDraw.Align.RIGHT)
       }
@@ -1144,12 +1144,12 @@ internal object CockpitHudPainter {
       val rx: Float = r - w * 0.05F
       val line: Float = 18.0F * ts
       var var37: Float = tapeY + h * 0.25F
-      var var10000: java.lang.Double = s.getMach()
+      var var10000: Double = s.getMach()
       if (var10000 != null) {
          val it: Double = var10000.toDouble()
          val var33: Locale = Locale.ROOT
          val var35: Array<Any> = new Object[]{it}
-         val var10001: java.lang.String = java.lang.String.format(var33, "M %.2f", Arrays.copyOf(var35, var35.length))
+         val var10001: String = String.format(var33, "M %.2f", Arrays.copyOf(var35, var35.length))
          c.text(var10001, lx, var37, 1.35F * ts, col, DisplayDraw.Align.LEFT)
          var37 += line
       }
@@ -1159,7 +1159,7 @@ internal object CockpitHudPainter {
          val var40: Double = var10000.toDouble()
          val var46: Locale = Locale.ROOT
          val var52: Array<Any> = new Object[]{var40}
-         val var59: java.lang.String = java.lang.String.format(var46, "G %.1f", Arrays.copyOf(var52, var52.length))
+         val var59: String = String.format(var46, "G %.1f", Arrays.copyOf(var52, var52.length))
          c.text(var59, lx, var37, 1.35F * ts, col, DisplayDraw.Align.LEFT)
          var37 += line
       }
@@ -1169,7 +1169,7 @@ internal object CockpitHudPainter {
          val var41: Double = var10000.toDouble()
          val var47: Locale = Locale.ROOT
          val var53: Array<Any> = new Object[]{var41}
-         val var60: java.lang.String = java.lang.String.format(var47, "α %.1f", Arrays.copyOf(var53, var53.length))
+         val var60: String = String.format(var47, "α %.1f", Arrays.copyOf(var53, var53.length))
          c.text(var60, lx, var37, 1.35F * ts, col, DisplayDraw.Align.LEFT)
       }
 
@@ -1179,22 +1179,22 @@ internal object CockpitHudPainter {
          val it: Double = var10000.toDouble()
          val var51: Locale = Locale.ROOT
          val var36: Array<Any> = new Object[]{MathKt.roundToInt(it * 10.0)}
-         val var61: java.lang.String = java.lang.String.format(var51, "R %d", Arrays.copyOf(var36, var36.length))
+         val var61: String = String.format(var51, "R %d", Arrays.copyOf(var36, var36.length))
          c.text(var61, rx, var38, 1.35F * ts, col, DisplayDraw.Align.RIGHT)
          var38 += line
       }
 
-      val var62: java.lang.String
+      val var62: String
       if (s.getAfterburner()) {
          var62 = "A/B"
       } else {
-         val var63: java.lang.Double = s.getThrottle()
+         val var63: Double = s.getThrottle()
          var62 = "THR ${MathKt.roundToInt((var63 ?: 0.0) * 100.toDouble())}"
       }
 
       c.text(var62, rx, var38, 1.3F * ts, col, DisplayDraw.Align.RIGHT)
       var38 = var38 + line
-      val var58: java.lang.String = this.ammoLabel(s)
+      val var58: String = this.ammoLabel(s)
       if (var58 != null) {
          c.text("GUN $var58", rx, var38, 1.3F * ts, col, DisplayDraw.Align.RIGHT)
       }
@@ -1235,12 +1235,12 @@ internal object CockpitHudPainter {
       c.line(bx, by - g1, bx, by - g0, wBold, col)
       c.line(bx, by + g0, bx, by + g1, wBold, col)
       this.hoverVelocityVector(c, s, bx, by, Math.min(w, h) * 0.22F, wBold, col, ts)
-      val var10000: java.lang.Double = s.getTorque()
+      val var10000: Double = s.getTorque()
       val var32: Double
       if (var10000 != null) {
          var32 = var10000
       } else {
-         val var33: java.lang.Double = s.getThrottle()
+         val var33: Double = s.getThrottle()
          var32 = var33 ?: 0.0
       }
 
@@ -1250,9 +1250,9 @@ internal object CockpitHudPainter {
       c.text("TRQ", lx, by - h * 0.1F - 20.0F * ts, 1.25F * ts, col, DisplayDraw.Align.CENTER)
       val ralt: Locale = Locale.ROOT
       val rx: Array<Any> = new Object[]{MathKt.roundToInt(s.getSpeedKmh())}
-      val var10001: java.lang.String = java.lang.String.format(ralt, "%d KM", Arrays.copyOf(rx, rx.length))
+      val var10001: String = String.format(ralt, "%d KM", Arrays.copyOf(rx, rx.length))
       c.text(var10001, lx, by + h * 0.12F, 1.45F * ts, col, DisplayDraw.Align.CENTER)
-      var var34: java.lang.Double = s.getRotorRpm()
+      var var34: Double = s.getRotorRpm()
       c.text(
          "NR ${RangesKt.coerceIn(MathKt.roundToInt((var34 ?: (if (s.getEngineRunning()) 1.0 else 0.0)) * 100.0), 0, 125)}%",
          lx,
@@ -1308,17 +1308,17 @@ internal object CockpitHudPainter {
       val topY: Float = t + h * 0.24F
       val line: Float = 19.0F * ts
       this.digitalBox(c, lx, topY, 54.0F * ts, 24.0F * ts, this.fmtInt(s.getSpeedKmh()), wMain, col, 1.6F * ts)
-      val var10000: java.lang.Double = s.getTorque()
+      val var10000: Double = s.getTorque()
       val var30: Double
       if (var10000 != null) {
          var30 = var10000
       } else {
-         val var31: java.lang.Double = s.getThrottle()
+         val var31: Double = s.getThrottle()
          var30 = var31 ?: 0.0
       }
 
       val collPct: Int = RangesKt.coerceIn(MathKt.roundToInt(var30 * 100.0), 0, 125)
-      var var32: java.lang.Double = s.getRotorRpm()
+      var var32: Double = s.getRotorRpm()
       val nrPct: Int = RangesKt.coerceIn(MathKt.roundToInt((var32 ?: (if (s.getEngineRunning()) 1.0 else 0.0)) * 100.0), 0, 125)
       c.text("ОШ $collPct%", lx - 24.0F * ts, topY + 26.0F * ts, 1.3F * ts, col, DisplayDraw.Align.LEFT)
       c.text("НВ $nrPct%", lx - 24.0F * ts, topY + 26.0F * ts + line, 1.3F * ts, col, DisplayDraw.Align.LEFT)
@@ -1365,17 +1365,17 @@ internal object CockpitHudPainter {
       this.hoverVelocityVector(c, s, bx, by, Math.min(w, h) * 0.22F, wBold, col, ts)
       val lx: Float = l + w * 0.13F
       val rx: Float = r - w * 0.13F
-      val var10000: java.lang.Double = s.getTorque()
+      val var10000: Double = s.getTorque()
       val var28: Double
       if (var10000 != null) {
          var28 = var10000
       } else {
-         val var29: java.lang.Double = s.getThrottle()
+         val var29: Double = s.getThrottle()
          var28 = var29 ?: 0.0
       }
 
       val trqPct: Int = RangesKt.coerceIn(MathKt.roundToInt(var28 * 100.0), 0, 125)
-      var var30: java.lang.Double = s.getRotorRpm()
+      var var30: Double = s.getRotorRpm()
       val nrPct: Int = RangesKt.coerceIn(MathKt.roundToInt((var30 ?: (if (s.getEngineRunning()) 1.0 else 0.0)) * 100.0), 0, 125)
       c.text("TRQ $trqPct%", lx, by - h * 0.12F, 1.35F * ts, col, DisplayDraw.Align.CENTER)
       c.text("SPD ${MathKt.roundToInt(s.getSpeedKmh())}", lx, by + h * 0.08F, 1.45F * ts, col, DisplayDraw.Align.CENTER)
@@ -1425,7 +1425,7 @@ internal object CockpitHudPainter {
                col
             )
             if (txt) {
-               var var10000: java.lang.String
+               var var10000: String
                switch (norm) {
                   case 0:
                      var10000 = if (tensOnly) "36" else "N"
@@ -1442,7 +1442,7 @@ internal object CockpitHudPainter {
                   default:
                      val var25: Locale = Locale.ROOT
                      val var27: Array<Any> = new Object[]{hdgInt / 10}
-                     var10000 = java.lang.String.format(var25, "%02d", Arrays.copyOf(var27, var27.length))
+                     var10000 = String.format(var25, "%02d", Arrays.copyOf(var27, var27.length))
                }
 
                c.text(var10000, caretY, y + dir * (17.0F * ts), 1.25F * ts, col, DisplayDraw.Align.CENTER)
@@ -1455,7 +1455,7 @@ internal object CockpitHudPainter {
          val var29: Int = (MathKt.roundToInt(headingDeg) % 360 + 360) % 360
          val var31: Locale = Locale.ROOT
          val var32: Array<Any> = new Object[]{if (var29 == 0) 360 else var29}
-         val var33: java.lang.String = java.lang.String.format(var31, "%03d", Arrays.copyOf(var32, var32.length))
+         val var33: String = String.format(var31, "%03d", Arrays.copyOf(var32, var32.length))
          this.digitalBox(c, cx, y - dir * 20.0F * ts, 40.0F * ts, 18.0F * ts, var33, wThin, col, 1.3F * ts)
       }
    }
@@ -1551,7 +1551,7 @@ internal object CockpitHudPainter {
                }
 
                if (showNumerals && deg % 10 == 0) {
-                  val var62: java.lang.String = java.lang.String.valueOf(Math.abs(deg))
+                  val var62: String = String.valueOf(Math.abs(deg))
                   val var64: Pair = pitchLadder$pt(anchorX, cr, sr, anchorY, -rungHalf - 11.0F * ts, dy - var50)
                   val var66: Float = (var64.component1() as java.lang.Number).toFloat()
                   val var68: Float = (var64.component2() as java.lang.Number).toFloat()
@@ -1595,7 +1595,7 @@ internal object CockpitHudPainter {
             c.line(x, bw, x - dir * ((if (bh) 10.0F else 5.5F) * ts), bw, if (bh) wMain else wThin, col)
             if (bh) {
                c.text(
-                  java.lang.String.valueOf(MathKt.roundToInt(v)),
+                  String.valueOf(MathKt.roundToInt(v)),
                   x - dir * (14.0F * ts),
                   bw,
                   1.15F * ts,
@@ -1702,7 +1702,7 @@ internal object CockpitHudPainter {
    }
 
    private fun hoverVelocityVector(c: HudCanvas, s: FlightDisplayState, bx: Float, by: Float, maxLen: Float, w: Float, col: Int, ts: Float) {
-      var var10000: java.lang.Double = s.getVelRightMps()
+      var var10000: Double = s.getVelRightMps()
       if (var10000 != null) {
          val vx: Double = var10000
          var10000 = s.getVelForwardMps()
@@ -1736,7 +1736,7 @@ internal object CockpitHudPainter {
       c.line(cx - width / 2.0F, y, cx + width / 2.0F, y, w * 0.8F, col)
       c.line(cx - 8.0F * ts, y - 7.0F * ts, cx - 8.0F * ts, y + 7.0F * ts, w, col)
       c.line(cx + 8.0F * ts, y - 7.0F * ts, cx + 8.0F * ts, y + 7.0F * ts, w, col)
-      val var10000: java.lang.Double = s.getPathRight()
+      val var10000: Double = s.getPathRight()
       c.disc(cx + RangesKt.coerceIn.toFloat()((var10000 ?: s.getYawRate() * 0.15) / 18.0, -1.0, 1.0) * (half - 6.0F * ts), y, 5.0F * ts, 0.0F, col, 18)
    }
 
@@ -1779,19 +1779,19 @@ internal object CockpitHudPainter {
                throw NoWhenBranchMatchedException()
          }
 
-         val var10000: java.lang.Double = target.getRangeMeters()
+         val var10000: Double = target.getRangeMeters()
          if (var10000 != null) {
             val var20: Double = var10000.toDouble()
             val km: Double = var20 / 1000.0
-            val var24: java.lang.String
+            val var24: String
             if (var20 / 1000.0 >= 1.0) {
                val var16: Locale = Locale.ROOT
                val var18: Array<Any> = new Object[]{km}
-               var24 = java.lang.String.format(var16, "%.1f", Arrays.copyOf(var18, var18.length))
+               var24 = String.format(var16, "%.1f", Arrays.copyOf(var18, var18.length))
             } else {
                val var21: Locale = Locale.ROOT
                val var23: Array<Any> = new Object[]{MathKt.roundToInt(var20)}
-               var24 = java.lang.String.format(var21, "%dM", Arrays.copyOf(var23, var23.length))
+               var24 = String.format(var21, "%dM", Arrays.copyOf(var23, var23.length))
             }
 
             c.text(var24, tx, ty + r + 11.0F * ts, 1.1F * ts, col, DisplayDraw.Align.CENTER)
@@ -1826,7 +1826,7 @@ internal object CockpitHudPainter {
    }
 
    private fun fmtInt(v: Double): String {
-      return java.lang.String.valueOf(MathKt.roundToInt(RangesKt.coerceAtLeast(v, 0.0)))
+      return String.valueOf(MathKt.roundToInt(RangesKt.coerceAtLeast(v, 0.0)))
    }
 
    private fun dimColor(argb: Int, factor: Float): Int {
@@ -1836,12 +1836,12 @@ internal object CockpitHudPainter {
    }
 
    @JvmStatic
-   fun `paintRuIls31$rotPt`(`$bx`: Float, cr: Float, sr: Float, `$by`: Float, dx: Float, dy: Float): Pair<java.lang.Float, java.lang.Float> {
+   fun `paintRuIls31$rotPt`(`$bx`: Float, cr: Float, sr: Float, `$by`: Float, dx: Float, dy: Float): Pair<Float, Float> {
       return TuplesKt.to(`$bx` + dx * cr - dy * sr, `$by` + dx * sr + dy * cr)
    }
 
    @JvmStatic
-   fun `pitchLadder$pt`(`$anchorX`: Float, cr: Float, sr: Float, `$anchorY`: Float, dx: Float, dy: Float): Pair<java.lang.Float, java.lang.Float> {
+   fun `pitchLadder$pt`(`$anchorX`: Float, cr: Float, sr: Float, `$anchorY`: Float, dx: Float, dy: Float): Pair<Float, Float> {
       return TuplesKt.to(`$anchorX` + dx * cr - dy * sr, `$anchorY` + dx * sr + dy * cr)
    }
 
@@ -1855,7 +1855,7 @@ internal object CockpitHudPainter {
       }
    }
 
-   public data class TargetCue(azDeg: Double, elDeg: Double, rangeMeters: Double? = null) {
+   public data class TargetCue(val azDeg: Double, val elDeg: Double, val rangeMeters: Double? = null) {
       public final val azDeg: Double
       public final val elDeg: Double
       public final val rangeMeters: Double?
@@ -1887,7 +1887,7 @@ internal object CockpitHudPainter {
       }
 
       public override fun hashCode(): Int {
-         return (java.lang.Double.hashCode(this.azDeg) * 31 + java.lang.Double.hashCode(this.elDeg)) * 31
+         return (Double.hashCode(this.azDeg) * 31 + Double.hashCode(this.elDeg)) * 31
             + (if (this.rangeMeters == null) 0 else this.rangeMeters.hashCode())
       }
 
@@ -1898,9 +1898,9 @@ internal object CockpitHudPainter {
             return false
          } else {
             val var2: CockpitHudPainter.TargetCue = other as CockpitHudPainter.TargetCue
-            if (java.lang.Double.compare(this.azDeg, (other as CockpitHudPainter.TargetCue).azDeg) != 0) {
+            if (Double.compare(this.azDeg, (other as CockpitHudPainter.TargetCue).azDeg) != 0) {
                return false
-            } else if (java.lang.Double.compare(this.elDeg, var2.elDeg) != 0) {
+            } else if (Double.compare(this.elDeg, var2.elDeg) != 0) {
                return false
             } else {
                return this.rangeMeters == var2.rangeMeters

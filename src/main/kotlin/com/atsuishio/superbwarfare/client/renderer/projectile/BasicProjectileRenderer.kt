@@ -46,8 +46,8 @@ public open class BasicProjectileRenderer<T>(manager: Context) : EntityRenderer<
    private fun recordRendered(entity: Any, partialTick: Float) {
       if (DIAGNOSTICS && EliteDiagnostics.isClientEnabled()) {
          val renderTick: Double = entity.level().getGameTime().toDouble() + partialTick
-         val var10001: java.lang.Double = this.diagnosticSamples.get(entity)
-         if (!(renderTick - (var10001 ?: java.lang.Double.NEGATIVE_INFINITY) < 0.25)) {
+         val var10001: Double = this.diagnosticSamples.get(entity)
+         if (!(renderTick - (var10001 ?: Double.NEGATIVE_INFINITY) < 0.25)) {
             this.diagnosticSamples.put(entity, renderTick)
             EliteDiagnostics.record(
                entity,
@@ -71,8 +71,8 @@ public open class BasicProjectileRenderer<T>(manager: Context) : EntityRenderer<
       var var9: Any
       if (`value$iv` == null) {
          var9 = Mod.Companion
-         val var10001: java.lang.String = entity.getType().getDescriptionId()
-         val var8: Any = var9.loc("textures/bedrock/projectile/${StringsKt.split$default(var10001, new java.lang.String[]{"."}, false, 0, 6, null).get(2)}.png")
+         val var10001: String = entity.getType().getDescriptionId()
+         val var8: Any = var9.loc("textures/bedrock/projectile/${StringsKt.split$default(var10001, new String[]{"."}, false, 0, 6, null).get(2)}.png")
          `$this$getOrPut$iv`.put(`key$iv`, var8)
          var9 = (Mod.Companion)var8
       } else {
@@ -118,7 +118,7 @@ public open class BasicProjectileRenderer<T>(manager: Context) : EntityRenderer<
                val var10001: Axis = Axis.YP
                poseStack.mulPose(var10001.rotationDegrees(VehicleVecUtils.getYRotFromVector(var23).toFloat()))
                poseStack.mulPose(Axis.XP.rotationDegrees(-(VehicleVecUtils.getXRotFromVector(var23).toFloat()) + 180.0F))
-               val var24: java.lang.String = EntityType.getKey(entity.getType()).toString()
+               val var24: String = EntityType.getKey(entity.getType()).toString()
                val var25: ProjectileModelScale = ProjectileModelScales.forType(var24)
                if (var25 != null) {
                   poseStack.scale(var25.getDiameterScale(), var25.getDiameterScale(), var25.getLengthScale())

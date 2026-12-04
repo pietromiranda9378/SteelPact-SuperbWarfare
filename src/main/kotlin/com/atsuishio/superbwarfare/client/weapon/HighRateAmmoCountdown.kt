@@ -6,7 +6,7 @@ internal class HighRateAmmoCountdown {
    private final var ammoType: Int = -1
    private final var balance: Int = -1
    private final var displayed: Int = -1
-   private final var previousFrame: Long = java.lang.Long.MIN_VALUE
+   private final var previousFrame: Long = Long.MIN_VALUE
    private final var interval: Long
    private final var nextDigit: Long
 
@@ -19,7 +19,7 @@ internal class HighRateAmmoCountdown {
    }
 
    public fun read(raw: Int, now: Long, reset: Boolean, rateOnDebit: () -> Long): Int {
-      val elapsed: Long = if (this.previousFrame == java.lang.Long.MIN_VALUE) java.lang.Long.MAX_VALUE else now - this.previousFrame
+      val elapsed: Long = if (this.previousFrame == Long.MIN_VALUE) Long.MAX_VALUE else now - this.previousFrame
       this.previousFrame = now
       if (!reset
          && raw >= 0

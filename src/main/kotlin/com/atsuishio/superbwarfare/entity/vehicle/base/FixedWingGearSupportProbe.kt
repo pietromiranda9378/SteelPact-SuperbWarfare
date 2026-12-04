@@ -126,7 +126,7 @@ internal class FixedWingGearSupportProbe(vehicle: VehicleEntity) {
             }
 
             return FixedWingGearSupportProbe.Result(
-               FixedWingGearSupport.INSTANCE.supportHeight(gear, FixedWingTerrainPrisms.INSTANCE.compact(terrain), movement, rotationLift), true, var26.size()
+               FixedWingGearSupport.supportHeight(gear, FixedWingTerrainPrisms.compact(terrain), movement, rotationLift), true, var26.size()
             )
          } else {
             return FixedWingGearSupportProbe.Result(null, false, 0)
@@ -134,7 +134,7 @@ internal class FixedWingGearSupportProbe(vehicle: VehicleEntity) {
       }
    }
 
-   public data class Result(height: Double?, complete: Boolean, cells: Int) {
+   public data class Result(val height: Double?, val complete: Boolean, val cells: Int) {
       public final val height: Double?
       public final val complete: Boolean
       public final val cells: Int
@@ -166,7 +166,7 @@ internal class FixedWingGearSupportProbe(vehicle: VehicleEntity) {
       }
 
       public override fun hashCode(): Int {
-         return ((if (this.height == null) 0 else this.height.hashCode()) * 31 + java.lang.Boolean.hashCode(this.complete)) * 31 + Integer.hashCode(this.cells)
+         return ((if (this.height == null) 0 else this.height.hashCode()) * 31 + Boolean.hashCode(this.complete)) * 31 + Integer.hashCode(this.cells)
       }
 
       public override operator fun equals(other: Any?): Boolean {

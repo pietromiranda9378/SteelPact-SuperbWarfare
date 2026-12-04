@@ -10,8 +10,8 @@ public object ProjectileExhaustPresentation {
       return if (previous.getStatus() === FlightRoundSampleStatus.ACTIVE
             && current.getStatus() === FlightRoundSampleStatus.ACTIVE
             && !(previous.getSimulationAge() > current.getSimulationAge())
-            && !java.lang.Double.isInfinite(centerHeight)
-            && !java.lang.Double.isNaN(centerHeight))
+            && !Double.isInfinite(centerHeight)
+            && !Double.isNaN(centerHeight))
          ProjectileExhaustPresentation.Segment(
             anchor(previous, centerHeight, localOffset),
             anchor(current, centerHeight, localOffset),
@@ -35,7 +35,7 @@ public object ProjectileExhaustPresentation {
       return var10000
    }
 
-   public data class Segment(start: Vec3, end: Vec3, velocity: Vec3, previousAge: Double, age: Double) {
+   public data class Segment(val start: Vec3, val end: Vec3, val velocity: Vec3, val previousAge: Double, val age: Double) {
       public final val start: Vec3
       public final val end: Vec3
       public final val velocity: Vec3
@@ -89,8 +89,8 @@ public object ProjectileExhaustPresentation {
       }
 
       public override fun hashCode(): Int {
-         return (((this.start.hashCode() * 31 + this.end.hashCode()) * 31 + this.velocity.hashCode()) * 31 + java.lang.Double.hashCode(this.previousAge)) * 31
-            + java.lang.Double.hashCode(this.age)
+         return (((this.start.hashCode() * 31 + this.end.hashCode()) * 31 + this.velocity.hashCode()) * 31 + Double.hashCode(this.previousAge)) * 31
+            + Double.hashCode(this.age)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -106,10 +106,10 @@ public object ProjectileExhaustPresentation {
                return false
             } else if (!(this.velocity == var2.velocity)) {
                return false
-            } else if (java.lang.Double.compare(this.previousAge, var2.previousAge) != 0) {
+            } else if (Double.compare(this.previousAge, var2.previousAge) != 0) {
                return false
             } else {
-               return java.lang.Double.compare(this.age, var2.age) == 0
+               return Double.compare(this.age, var2.age) == 0
             }
          }
       }

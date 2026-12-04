@@ -74,12 +74,12 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
 
             for (Object element$iv$iv : $this$filter$iv) {
                val it: Int = (`element$iv$iv` as java.lang.Number).toInt()
-               if (!java.lang.Float.isInfinite(z[it])
-                  && !java.lang.Float.isNaN(z[it])
-                  && !java.lang.Float.isInfinite(y[it])
-                  && !java.lang.Float.isNaN(y[it])
-                  && !java.lang.Float.isInfinite(radii[it])
-                  && !java.lang.Float.isNaN(radii[it])
+               if (!Float.isInfinite(z[it])
+                  && !Float.isNaN(z[it])
+                  && !Float.isInfinite(y[it])
+                  && !Float.isNaN(y[it])
+                  && !Float.isInfinite(radii[it])
+                  && !Float.isNaN(radii[it])
                   && radii[it] > 0.0F) {
                   `destination$iv$iv`.add(`element$iv$iv`)
                }
@@ -140,7 +140,7 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
                var44 = (java.util.Iterator)var24.get(var24.size() - 2)
                val var47: Triple = var44 as Triple
                val var10001: Any = var24.get(var24.size() - 1)
-               if (!(hull$cross(var47, var10001 as Triple<java.lang.Double, java.lang.Double, Integer>, var27) <= 0.0)) {
+               if (!(hull$cross(var47, var10001 as Triple<Double, Double, Integer>, var27) <= 0.0)) {
                   break
                }
 
@@ -157,7 +157,7 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
                var44 = (java.util.Iterator)var26.get(var26.size() - 2)
                val var49: Triple = var44 as Triple
                val var51: Any = var26.get(var26.size() - 1)
-               if (!(hull$cross(var49, var51 as Triple<java.lang.Double, java.lang.Double, Integer>, var30) <= 0.0)) {
+               if (!(hull$cross(var49, var51 as Triple<Double, Double, Integer>, var30) <= 0.0)) {
                   break
                }
 
@@ -204,7 +204,7 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
                do {
                   val var41: Any = var36.next()
                   val var43: Float = z[(var33.get((var41 as java.lang.Number).toInt()) as java.lang.Number).toInt()]
-                  if (java.lang.Float.compare(var39, var43) > 0) {
+                  if (Float.compare(var39, var43) > 0) {
                      var37 = var41
                      var39 = var43
                   }
@@ -315,9 +315,9 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
 
       @JvmStatic
       fun `hull$cross`(
-         o: Triple<java.lang.Double, java.lang.Double, Integer>,
-         a: Triple<java.lang.Double, java.lang.Double, Integer>,
-         b: Triple<java.lang.Double, java.lang.Double, Integer>
+         o: Triple<Double, Double, Integer>,
+         a: Triple<Double, Double, Integer>,
+         b: Triple<Double, Double, Integer>
       ): Double {
          return ((a.getFirst() as java.lang.Number).toDouble() - (o.getFirst() as java.lang.Number).toDouble())
                * ((b.getSecond() as java.lang.Number).toDouble() - (o.getSecond() as java.lang.Number).toDouble())
@@ -326,7 +326,7 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
       }
 
       @JvmStatic
-      fun `build$add`(pz: ArrayList<java.lang.Float>, py: ArrayList<java.lang.Float>, zv: Float, yv: Float) {
+      fun `build$add`(pz: ArrayList<Float>, py: ArrayList<Float>, zv: Float, yv: Float) {
          if (pz.isEmpty()
             || !(
                Math.hypot.toFloat()(

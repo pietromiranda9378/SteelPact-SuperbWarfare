@@ -46,7 +46,7 @@ public object AmmoBarOverlay : CommonOverlay("ammo_bar") {
    private final val REPLACE_FORMAT_CODE: Pattern
 
    public override fun shouldRender(): Boolean {
-      return super.shouldRender() && DisplayConfig.AMMO_HUD.get() as java.lang.Boolean
+      return super.shouldRender() && DisplayConfig.AMMO_HUD.get() as Boolean
    }
 
    public override fun RenderContext.render() {
@@ -66,14 +66,14 @@ public object AmmoBarOverlay : CommonOverlay("ammo_bar") {
          `$this$render`.getGuiGraphics().blit((item as GunItem).getGunIcon(data), x - 135, y - 40, 0.0F, 0.0F, 64, 16, 64, 16)
          val font: Font = Minecraft.getInstance().font
          if (item != ModItems.MINIGUN.get()) {
-            val fireMode: java.lang.String = "[${ModKeyMappings.FIRE_MODE.getKey().getDisplayName().getString()}]"
+            val fireMode: String = "[${ModKeyMappings.FIRE_MODE.getKey().getDisplayName().getString()}]"
             `$this$render`.getGuiGraphics().drawString(font, fireMode, x.toFloat() - 100.0F - font.width(fireMode).toFloat(), (y - 20).toFloat(), 16777215, false)
          }
 
          var var22: ResourceLocation = this.getFireMode(data)
          val selectedFireMode: Int = data.selectedFireMode.get()
          val fireModes: java.util.List = data.get(GunProp.AVAILABLE_FIRE_MODES)
-         if (DisplayConfig.ADVANCED_AMMO_HUD.get() as java.lang.Boolean && fireModes.size() > 3) {
+         if (DisplayConfig.ADVANCED_AMMO_HUD.get() as Boolean && fireModes.size() > 3) {
             `$this$render`.getGuiGraphics().drawCenteredString(font, "${selectedFireMode + 1}/${fireModes.size()}", x - 75, y - 20, 13421772)
          }
 
@@ -87,7 +87,7 @@ public object AmmoBarOverlay : CommonOverlay("ammo_bar") {
          }
 
          val size: Int = data.get(GunProp.AMMO_CONSUMER).size()
-         if (DisplayConfig.ADVANCED_AMMO_HUD.get() as java.lang.Boolean
+         if (DisplayConfig.ADVANCED_AMMO_HUD.get() as Boolean
             && (size > 1 || size == 1 && GunData.selectedAmmoConsumer$default(data, null, 1, null).getType() != AmmoConsumer.AmmoConsumeType.PLAYER_AMMO)) {
             val gunAmmoY: AmmoConsumer = GunData.selectedAmmoConsumer$default(data, null, 1, null)
             RenderHelper.preciseBlit(`$this$render`.getGuiGraphics(), AMMO_STACK, (x - 62).toFloat(), y.toFloat() - 20.5F, 0.0F, 0.0F, 24.0F, 8.5F, 24.0F, 24.0F)
@@ -180,9 +180,9 @@ public object AmmoBarOverlay : CommonOverlay("ammo_bar") {
          val var25: Boolean = data.useBackpackAmmo()
             && !data.meleeOnly()
             && GunData.selectedAmmoConsumer$default(data, null, 1, null).getType() != AmmoConsumer.AmmoConsumeType.ENERGY
-            && HighRateAmmoHud.INSTANCE.handRate(data) > 1800L
+            && HighRateAmmoHud.handRate(data) > 1800L
             && !data.hasInfiniteBackupAmmo(`$this$render`.getPlayer() as Entity)
-         val var26: java.lang.String = this.getGunAmmoString(data, `$this$render`.getPlayer() as Player, var25)
+         val var26: String = this.getGunAmmoString(data, `$this$render`.getPlayer() as Player, var25)
          `$this$render`.getGuiGraphics().drawString(font, var26, x.toFloat() / 1.5F - 42.666668F, var24.toFloat() / 1.5F, 16777215, true)
          poseStack.popPose()
          if (data.virtualAmmo.get() > 0 && !data.meleeOnly() && !var25) {
@@ -193,10 +193,10 @@ public object AmmoBarOverlay : CommonOverlay("ammo_bar") {
          `$this$render`.getGuiGraphics().drawString(font, this.getBackupAmmoString(data, `$this$render`.getPlayer() as Player), x - 64, y - 30, 13421772, true)
          poseStack.pushPose()
          poseStack.scale(0.9F, 0.9F, 1.0F)
-         val var29: java.lang.String = this.getGunDisplayName(stack)
+         val var29: String = this.getGunDisplayName(stack)
          `$this$render`.getGuiGraphics()
             .drawString(font, var29, x.toFloat() / 0.9F - (100.toFloat() + font.width(var29).toFloat() / 2.0F) / 0.9F, y.toFloat() / 0.9F - 66.66667F, 16777215, true)
-         val var37: java.lang.String = REPLACE_FORMAT_CODE.matcher(this.getAmmoDisplayName(data)).replaceAll("")
+         val var37: String = REPLACE_FORMAT_CODE.matcher(this.getAmmoDisplayName(data)).replaceAll("")
          `$this$render`.getGuiGraphics()
             .drawString(font, var37, x.toFloat() / 0.9F - (100.toFloat() + font.width(var37).toFloat() / 2.0F) / 0.9F, y.toFloat() / 0.9F - 56.666668F, 13149817, true)
          poseStack.popPose()
@@ -225,7 +225,7 @@ public object AmmoBarOverlay : CommonOverlay("ammo_bar") {
          }
       }
 
-      val var10000: java.lang.String = builder.toString()
+      val var10000: String = builder.toString()
       return var10000
    }
 
@@ -237,7 +237,7 @@ public object AmmoBarOverlay : CommonOverlay("ammo_bar") {
          )}%"
       } else {
          return if (!data.meleeOnly() && (!data.useBackpackAmmo() || !data.hasInfiniteBackupAmmo(player as Entity)))
-            java.lang.String.valueOf(
+            String.valueOf(
                HighRateAmmoHud.INSTANCE
                   .hand(
                      data,
@@ -263,9 +263,9 @@ public object AmmoBarOverlay : CommonOverlay("ammo_bar") {
    }
 
    private fun getGunDisplayName(stack: ItemStack): String {
-      val var10000: java.lang.String
+      val var10000: String
       if (!stack.isEmpty()) {
-         val var2: java.lang.String = ClientLanguageGetter.getEN_US().getOrDefault(stack.getDescriptionId())
+         val var2: String = ClientLanguageGetter.getEN_US().getOrDefault(stack.getDescriptionId())
          var10000 = var2
       } else {
          var10000 = ""
@@ -286,10 +286,10 @@ public object AmmoBarOverlay : CommonOverlay("ammo_bar") {
          } else if (!consumer.stack().isEmpty()) {
             val contents: ComponentContents = consumer.stack().getHoverName().getContents()
             if (contents is TranslatableContents) {
-               val var7: java.lang.String = ClientLanguageGetter.getEN_US().getOrDefault((contents as TranslatableContents).getKey())
+               val var7: String = ClientLanguageGetter.getEN_US().getOrDefault((contents as TranslatableContents).getKey())
                return var7
             } else {
-               val var6: java.lang.String = ClientLanguageGetter.getEN_US().getOrDefault(consumer.stack().getDescriptionId())
+               val var6: String = ClientLanguageGetter.getEN_US().getOrDefault(consumer.stack().getDescriptionId())
                return var6
             }
          } else {
@@ -302,12 +302,12 @@ public object AmmoBarOverlay : CommonOverlay("ammo_bar") {
    }
 
    @JvmStatic
-   fun `TO_RESOURCE_LOCATION$lambda$0`(str: java.lang.String): ResourceLocation {
+   fun `TO_RESOURCE_LOCATION$lambda$0`(str: String): ResourceLocation {
       return Mod.Companion.loc("textures/overlay/ammo_bar/fire_mode/$str.png")
    }
 
    @JvmStatic
-   fun `getGunAmmoString$lambda$1`(storage: IEnergyStorage): java.lang.Double {
+   fun `getGunAmmoString$lambda$1`(storage: IEnergyStorage): Double {
       return Mth.clamp(storage.getEnergyStored().toDouble() / Math.max.toDouble()(1, storage.getMaxEnergyStored()), 0.0, 1.0)
    }
 

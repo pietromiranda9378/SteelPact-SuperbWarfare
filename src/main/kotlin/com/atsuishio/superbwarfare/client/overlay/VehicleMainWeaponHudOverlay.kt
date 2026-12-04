@@ -115,7 +115,7 @@ public object VehicleMainWeaponHudOverlay : CommonOverlay("vehicle_main_weapon_h
    public override fun RenderContext.render() {
       val vehicle: Entity = `$this$render`.getPlayer().getVehicle()
       if (vehicle is VehicleEntity) {
-         val aircraft: Boolean = AircraftHudRouting.INSTANCE.isAircraft(vehicle as VehicleEntity)
+         val aircraft: Boolean = AircraftHudRouting.isAircraft(vehicle as VehicleEntity)
          val suiteHud: Boolean = aircraft
             && (
                HelicopterWtHud.render(
@@ -145,7 +145,7 @@ public object VehicleMainWeaponHudOverlay : CommonOverlay("vehicle_main_weapon_h
             )
          }
 
-         val type: java.lang.String = (vehicle as VehicleEntity).computed().getHudType()
+         val type: String = (vehicle as VehicleEntity).computed().getHudType()
          if (!(type == "@Empty")) {
             val gunData: GunData = (vehicle as VehicleEntity).getGunData(`$this$render`.getPlayer() as Entity)
             if (gunData != null || type == "@Aircraft") {
@@ -169,7 +169,7 @@ public object VehicleMainWeaponHudOverlay : CommonOverlay("vehicle_main_weapon_h
                      )
                }
 
-               if (!suiteHud && AircraftHudRouting.INSTANCE.legacyFlightHud(aircraft, `$this$render`.isFirstPerson())) {
+               if (!suiteHud && AircraftHudRouting.legacyFlightHud(aircraft, `$this$render`.isFirstPerson())) {
                   switch (type.hashCode()) {
                      case -1585305545:
                         if (type.equals("@Helicopter")) {
@@ -293,7 +293,7 @@ public object VehicleMainWeaponHudOverlay : CommonOverlay("vehicle_main_weapon_h
                                  lock = true
                                  poseStack.pushPose()
                                  poseStack.translate(x, y, 0.0F)
-                                 val var43: java.lang.String = "${var38.getDisplayName().getString()} [${FormatTool.format1D$default(
+                                 val var43: String = "${var38.getDisplayName().getString()} [${FormatTool.format1D$default(
                                     var38.distanceTo.toDouble()(`$this$render`.getPlayer() as Entity), null, 2, null
                                  )}m]"
                                  `$this$render`.getGuiGraphics()
@@ -357,7 +357,7 @@ public object VehicleMainWeaponHudOverlay : CommonOverlay("vehicle_main_weapon_h
                                  if (ClientEventHandler.seekingTimeVehicle == 0) {
                                     poseStack.pushPose()
                                     poseStack.translate(x, y, 0.0F)
-                                    val str: java.lang.String = "[${ModKeyMappings.VEHICLE_SEEK.getKey().getDisplayName().getString()}]"
+                                    val str: String = "[${ModKeyMappings.VEHICLE_SEEK.getKey().getDisplayName().getString()}]"
                                     `$this$render`.getGuiGraphics()
                                        .drawString(`$this$render`.getMc().font, str, -`$this$render`.getMc().font.width(str) / 2, 10, 16760191, false)
                                     poseStack.popPose()
@@ -365,7 +365,7 @@ public object VehicleMainWeaponHudOverlay : CommonOverlay("vehicle_main_weapon_h
 
                                  poseStack.pushPose()
                                  poseStack.translate(x, y, 0.0F)
-                                 val var44: java.lang.String = "${var38.getDisplayName().getString()} [${FormatTool.format1D$default(
+                                 val var44: String = "${var38.getDisplayName().getString()} [${FormatTool.format1D$default(
                                     var38.distanceTo.toDouble()(`$this$render`.getPlayer() as Entity), null, 2, null
                                  )}m]"
                                  `$this$render`.getGuiGraphics()
@@ -413,7 +413,7 @@ public object VehicleMainWeaponHudOverlay : CommonOverlay("vehicle_main_weapon_h
                            if (ClientEventHandler.seekingTimeVehicle == 0) {
                               poseStack.pushPose()
                               poseStack.translate(x, y, 0.0F)
-                              val string: java.lang.String = "[${ModKeyMappings.VEHICLE_SEEK.getKey().getDisplayName().getString()}]"
+                              val string: String = "[${ModKeyMappings.VEHICLE_SEEK.getKey().getDisplayName().getString()}]"
                               `$this$render`.getGuiGraphics()
                                  .drawString(`$this$render`.getMc().font, string, -`$this$render`.getMc().font.width(string) / 2, 10, 16760191, false)
                               poseStack.popPose()

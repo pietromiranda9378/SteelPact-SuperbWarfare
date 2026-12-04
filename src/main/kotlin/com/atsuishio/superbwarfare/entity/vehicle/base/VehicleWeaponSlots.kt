@@ -2,7 +2,7 @@ package com.atsuishio.superbwarfare.entity.vehicle.base
 
 import java.util.ArrayList
 
-internal data class VehicleWeaponSlots(primary: List<Int>, secondary: List<Int>) {
+internal data class VehicleWeaponSlots(val primary: List<Int>, val secondary: List<Int>) {
    public final val primary: List<Int>
    public final val secondary: List<Int>
 

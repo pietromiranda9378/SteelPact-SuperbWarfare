@@ -65,7 +65,7 @@ public object AircraftHud {
                   player,
                   screenWidth,
                   if (fixedWing) (if (flight != null) flight.getThrottle() else null) else vehicle.getPower().toDouble(),
-                  if (fixedWing) FixedWingHudMetrics.INSTANCE.speedKmh(flight) else vehicle.getAbsoluteSpeed() * 72.toDouble()
+                  if (fixedWing) FixedWingHudMetrics.speedKmh(flight) else vehicle.getAbsoluteSpeed() * 72.toDouble()
                )
          }
       }
@@ -81,8 +81,8 @@ public object AircraftHud {
    }
 
    private fun flightSnapshot(vehicle: VehicleEntity, partialTick: Float): VehicleFlightInstrumentSnapshot? {
-      return if (vehicle.isFixedWingFlightVehicle() && !java.lang.Float.isInfinite(partialTick) && !java.lang.Float.isNaN(partialTick))
-         FixedWingHudMetrics.INSTANCE.acceptedSnapshot(vehicle.getVehicleFlightPresentationSnapshot(partialTick))
+      return if (vehicle.isFixedWingFlightVehicle() && !Float.isInfinite(partialTick) && !Float.isNaN(partialTick))
+         FixedWingHudMetrics.acceptedSnapshot(vehicle.getVehicleFlightPresentationSnapshot(partialTick))
          else
          null
    }

@@ -41,7 +41,7 @@ import org.joml.Math
 public class TowEntity(type: EntityType<TowEntity>, world: Level) : GeoVehicleEntity(type, world) {
    public final var loaded: Boolean
       public final get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(LOADED, this, $$delegatedProperties[0])
+         return EntityUtilKt.<Boolean>getValue(LOADED, this, $$delegatedProperties[0])
       }
 
       public final set(<set-?>) {
@@ -208,7 +208,7 @@ public class TowEntity(type: EntityType<TowEntity>, world: Level) : GeoVehicleEn
 
    @JvmStatic
    fun `vehicleShootResult$lambda$3`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic

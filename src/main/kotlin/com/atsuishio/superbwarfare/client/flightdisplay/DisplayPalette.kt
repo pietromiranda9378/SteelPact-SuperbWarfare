@@ -108,7 +108,7 @@ internal class DisplayPalette(id: String,
 
       @JvmOverloads
       public fun of(style: String?, airlinerDefaultColorCrt: Boolean = false): DisplayPalette {
-         var var4: java.lang.String
+         var var4: String
          run label43@{
             if (style != null) {
                var4 = StringsKt.trim(style).toString()
@@ -155,7 +155,7 @@ internal class DisplayPalette(id: String,
       }
 
       @JvmOverloads
-      fun of(style: java.lang.String?): DisplayPalette {
+      fun of(style: String?): DisplayPalette {
          return of$default(this, style, false, 2, null)
       }
    }

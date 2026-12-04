@@ -74,7 +74,7 @@ internal object AircraftLoadoutFraming {
          val var35: java.util.Collection = var34
          val var10001: Any
          if (var34.isEmpty()) {
-            var10001 = CollectionsKt.listOf(fuselageCenter)
+            var10001 = listOf(fuselageCenter)
             var100 = fuselageCenter
          } else {
             var10001 = var35
@@ -165,7 +165,7 @@ internal object AircraftLoadoutFraming {
                if (!wingMounts.isEmpty())
                   wingMounts
                   else
-                  (if (!(`destination$iv$ivxxx` as java.util.List).isEmpty()) `destination$iv$ivxxx` as java.util.List else CollectionsKt.emptyList())
+                  (if (!(`destination$iv$ivxxx` as java.util.List).isEmpty()) `destination$iv$ivxxx` as java.util.List else emptyList())
             )
          val var68: Vec3 = if (!var61.isEmpty()) this.boundingMidpoint(var61) else fuselageCenter.add(sideSign * 2.5, 0.0, 0.0)
          val var77: java.util.List = CollectionsKt.createListBuilder()
@@ -235,12 +235,12 @@ internal object AircraftLoadoutFraming {
    }
 
    private fun boundingMidpoint(points: List<Vec3>): Vec3 {
-      var minX: Double = java.lang.Double.POSITIVE_INFINITY
-      var maxX: Double = java.lang.Double.NEGATIVE_INFINITY
-      var minY: Double = java.lang.Double.POSITIVE_INFINITY
-      var maxY: Double = java.lang.Double.NEGATIVE_INFINITY
-      var minZ: Double = java.lang.Double.POSITIVE_INFINITY
-      var maxZ: Double = java.lang.Double.NEGATIVE_INFINITY
+      var minX: Double = Double.POSITIVE_INFINITY
+      var maxX: Double = Double.NEGATIVE_INFINITY
+      var minY: Double = Double.POSITIVE_INFINITY
+      var maxY: Double = Double.NEGATIVE_INFINITY
+      var minZ: Double = Double.POSITIVE_INFINITY
+      var maxZ: Double = Double.NEGATIVE_INFINITY
 
       for (Vec3 p : points) {
          if (p.x < minX) {
@@ -352,7 +352,7 @@ internal object AircraftLoadoutFraming {
    ): com.atsuishio.superbwarfare.client.aircraft.AircraftLoadoutFraming.Fit {
       val targetY: Double = groundY + 0.5
       val highest: AircraftLoadoutFraming.Fit = fitFromGround$at(center, points, yaw, width, height, verticalFov, bayRows, leftInset, distanceScale, 12.0F)
-      if (!java.lang.Double.isInfinite(targetY) && !java.lang.Double.isNaN(targetY) && !(highest.getPosition().y <= targetY)) {
+      if (!Double.isInfinite(targetY) && !Double.isNaN(targetY) && !(highest.getPosition().y <= targetY)) {
          var var24: AircraftLoadoutFraming.Fit = fitFromGround$at(center, points, yaw, width, height, verticalFov, bayRows, leftInset, distanceScale, -35.0F)
          if (var24.getPosition().y >= targetY) {
             return var24
@@ -389,7 +389,7 @@ internal object AircraftLoadoutFraming {
       if (!(length > 1.0E-6)) {
          return fit
       } else {
-         val var10000: java.lang.Double = obstruction.invoke(fit.getPosition()) as java.lang.Double
+         val var10000: Double = obstruction.invoke(fit.getPosition()) as Double
          if (var10000 != null) {
             val var10001: Vec3 = center.add(offset.scale(RangesKt.coerceIn(var10000 - clearance, 0.0, length) / length))
             return AircraftLoadoutFraming.Fit.copy$default(fit, var10001, 0.0, 0.0F, 0.0F, 14, null)
@@ -415,7 +415,7 @@ internal object AircraftLoadoutFraming {
       return INSTANCE.fit(`$center`, `$points`, `$yaw`, `$width`, `$height`, `$verticalFov`, `$bayRows`, pitch, `$leftInset`, `$distanceScale`)
    }
 
-   public data class Fit(position: Vec3, distance: Double, pitch: Float = 12.0F, yaw: Float = 0.0F) {
+   public data class Fit(val position: Vec3, val distance: Double, val pitch: Float = 12.0F, val yaw: Float = 0.0F) {
       public final val position: Vec3
       public final val distance: Double
       public final val pitch: Float
@@ -453,8 +453,8 @@ internal object AircraftLoadoutFraming {
       }
 
       public override fun hashCode(): Int {
-         return ((this.position.hashCode() * 31 + java.lang.Double.hashCode(this.distance)) * 31 + java.lang.Float.hashCode(this.pitch)) * 31
-            + java.lang.Float.hashCode(this.yaw)
+         return ((this.position.hashCode() * 31 + Double.hashCode(this.distance)) * 31 + Float.hashCode(this.pitch)) * 31
+            + Float.hashCode(this.yaw)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -466,18 +466,18 @@ internal object AircraftLoadoutFraming {
             val var2: AircraftLoadoutFraming.Fit = other as AircraftLoadoutFraming.Fit
             if (!(this.position == (other as AircraftLoadoutFraming.Fit).position)) {
                return false
-            } else if (java.lang.Double.compare(this.distance, var2.distance) != 0) {
+            } else if (Double.compare(this.distance, var2.distance) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.pitch, var2.pitch) != 0) {
+            } else if (Float.compare(this.pitch, var2.pitch) != 0) {
                return false
             } else {
-               return java.lang.Float.compare(this.yaw, var2.yaw) == 0
+               return Float.compare(this.yaw, var2.yaw) == 0
             }
          }
       }
    }
 
-   public data class LocalBox(min: Vec3, max: Vec3, wingSide: Int = -1) {
+   public data class LocalBox(val min: Vec3, val max: Vec3, val wingSide: Int = -1) {
       public final val min: Vec3
       public final val max: Vec3
       public final val wingSide: Int
@@ -530,7 +530,7 @@ internal object AircraftLoadoutFraming {
       }
    }
 
-   public data class WingTarget(localCenter: Vec3, localPoints: List<Vec3>) {
+   public data class WingTarget(val localCenter: Vec3, val localPoints: List<Vec3>) {
       public final val localCenter: Vec3
       public final val localPoints: List<Vec3>
 

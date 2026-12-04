@@ -236,7 +236,7 @@ public open class VehicleAssemblingTableVehicleEntity(type: EntityType<*>, level
    }
 
    public override fun getRetrieveItems(): MutableList<ItemStack> {
-      return CollectionsKt.mutableListOf(new ItemStack[]{ItemStack(ModItems.VEHICLE_ASSEMBLING_TABLE.get() as ItemLike)})
+      return mutableListOf(new ItemStack[]{ItemStack(ModItems.VEHICLE_ASSEMBLING_TABLE.get() as ItemLike)})
    }
 
    public override fun openCustomInventoryScreen(player: Player) {

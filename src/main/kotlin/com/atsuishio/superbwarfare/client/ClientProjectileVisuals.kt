@@ -32,7 +32,7 @@ public object ClientProjectileVisuals {
    private final var renderer: ProjectileVisualRenderer?
    private final var world: ClientLevel?
    private final val flights: ProjectileVisualFlights = ProjectileVisualFlights()
-   private final var warnedAt: Long = java.lang.Long.MIN_VALUE
+   private final var warnedAt: Long = Long.MIN_VALUE
 
    @JvmStatic
    public fun setRenderer(value: ProjectileVisualRenderer) {
@@ -47,7 +47,7 @@ public object ClientProjectileVisuals {
       }
 
       world = null
-      warnedAt = java.lang.Long.MIN_VALUE
+      warnedAt = Long.MIN_VALUE
    }
 
    private fun attach(): ClientLevel? {
@@ -71,7 +71,7 @@ public object ClientProjectileVisuals {
          if (var9 != null) {
             if (var9.getUUID() == message.getId()
                && !var9.isRemoved()
-               && !ClientProjectileTerrainImpacts.INSTANCE.hasTerminal$superbwarfare(var9)
+               && !ClientProjectileTerrainImpacts.hasTerminal$superbwarfare(var9)
                && ((var9 as? SmoothedBallisticProjectile) == null || !(var9 as? SmoothedBallisticProjectile).clientImpactConfirmed())) {
                val bullet: ProjectileEntity = var9 as? ProjectileEntity
                val shell: SmallCannonShellEntity = var9 as? SmallCannonShellEntity
@@ -191,15 +191,15 @@ public object ClientProjectileVisuals {
             }
 
             if (saturated
-               && (var10000 == null || output !is ProjectileVisualBudget || !flights.reserveTransfer((Function1<UUID, java.lang.Boolean>(output) {
+               && (var10000 == null || output !is ProjectileVisualBudget || !flights.reserveTransfer((Function1<UUID, Boolean>(output) {
                   {
                      super(1, receiver, ProjectileVisualBudget::class.java, "canYield", "canYield(Ljava/util/UUID;)Z", 0)
                   }
 
-                  public final java.lang.Boolean invoke(UUID p0) {
+                  public final Boolean invoke(UUID p0) {
                      return (this.receiver as ProjectileVisualBudget).canYield(p0)
                   }
-               }) as (UUID?) -> java.lang.Boolean, (Function1<UUID, Unit>(this) {
+               }) as (UUID?) -> Boolean, (Function1<UUID, Unit>(this) {
                   {
                      super(1, receiver, ClientProjectileVisuals::class.java, "end", "end(Ljava/util/UUID;)V", 0)
                   }
@@ -214,7 +214,7 @@ public object ClientProjectileVisuals {
 
                val var24: ClientLevel = world
                val var22: Long = var24.getGameTime()
-               if (warnedAt == java.lang.Long.MIN_VALUE || var22 - warnedAt >= 200L) {
+               if (warnedAt == Long.MIN_VALUE || var22 - warnedAt >= 200L) {
                   Mod.LOGGER.warn("Projectile visual capacity reached at tick {} for {}", var22, id)
                   warnedAt = var22
                }
@@ -233,7 +233,7 @@ public object ClientProjectileVisuals {
    }
 
    private fun end(id: UUID) {
-      ClientProjectileTerrainImpacts.INSTANCE.visualEnded$superbwarfare(id)
+      ClientProjectileTerrainImpacts.visualEnded$superbwarfare(id)
       if (renderer != null) {
          renderer.end(id)
       }
@@ -303,12 +303,12 @@ public object ClientProjectileVisuals {
 
    @JvmStatic
    fun `tick$lambda$1`(`$level`: ClientLevel, from: Vec3, to: Vec3): Boolean {
-      return ClientProjectileTerrainImpacts.INSTANCE.crossesGap$superbwarfare(`$level`, from, to)
+      return ClientProjectileTerrainImpacts.crossesGap$superbwarfare(`$level`, from, to)
    }
 
    @JvmStatic
    fun `tick$lambda$2`(`$level`: ClientLevel, id: UUID, from: Vec3, to: Vec3, ticks: Int, fast: Boolean): Unit {
-      ClientProjectileTerrainImpacts.INSTANCE.visualStep$superbwarfare(`$level`, id, from, to, ticks, fast)
+      ClientProjectileTerrainImpacts.visualStep$superbwarfare(`$level`, id, from, to, ticks, fast)
       return Unit
    }
 }

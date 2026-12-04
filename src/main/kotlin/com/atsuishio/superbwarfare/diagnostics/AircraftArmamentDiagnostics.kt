@@ -164,7 +164,7 @@ object AircraftArmamentDiagnostics {
             val definition = json(
                 "{\"Schema\":1,\"Name\":\"PRIVATE ARMAMENT FIXTURE\",\"BuiltInWeapons\":[\"Cannon\"],\"SuspendedWeapons\":[\"FixtureRocket\"],\"Pairs\":[{\"Id\":\"outer\",\"Name\":\"Outer wing pair\",\"Left\":[-3,1,0],\"Right\":[3,1,0],\"AllowedStores\":[\"bvp_diagnostics:aam\",\"bvp_diagnostics:laser\"]}],\"Pod\":{\"Position\":[0,1,3.5],\"YawLimit\":170,\"PitchMin\":-20,\"PitchMax\":90,\"Source\":\"PRIVATE TEST FIXTURE — no public compatibility\"}}"
             )
-            restore = AircraftArmamentRegistry.INSTANCE.installDiagnosticFixture(id, definition, stores)
+            restore = AircraftArmamentRegistry.installDiagnosticFixture(id, definition, stores)
             aircraft = ForgeRegistries.ENTITY_TYPES.getValue(id)?.create(level) as? VehicleEntity
                 ?: error("Fixture aircraft unavailable")
 
@@ -186,7 +186,7 @@ object AircraftArmamentDiagnostics {
         }
 
         fun request(op: String, body: JsonObject = JsonObject(), stale: Boolean = false, wrongDimension: Boolean = false) {
-            AircraftArmamentManager.INSTANCE.diagnosticRequest(player, aircraft, op, body, stale, wrongDimension)
+            AircraftArmamentManager.diagnosticRequest(player, aircraft, op, body, stale, wrongDimension)
         }
 
         fun selections(): JsonObject = AircraftArmamentManager.snapshot(aircraft).getAsJsonObject("Selections")

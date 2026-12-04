@@ -80,7 +80,7 @@ public object HeadUpDisplay {
    private final var liveFit: com.atsuishio.superbwarfare.client.flightdisplay.HeadUpDisplay.Combiner?
    private final var liveFitFor: HeadUpDisplayResource?
    private final val liveFitEye: Vector3d = Vector3d()
-   private final val measuredEye: Vector3d = Vector3d(java.lang.Double.NaN, java.lang.Double.NaN, java.lang.Double.NaN)
+   private final val measuredEye: Vector3d = Vector3d(Double.NaN, Double.NaN, Double.NaN)
    private final var measuredFor: Int = -1
 
    private fun disposeTarget(entry: Pair<RenderTarget, ResourceLocation>) {
@@ -115,7 +115,7 @@ public object HeadUpDisplay {
       liveFit = null
       liveVehicleId = -1
       measuredFor = -1
-      measuredEye.set(java.lang.Double.NaN, java.lang.Double.NaN, java.lang.Double.NaN)
+      measuredEye.set(Double.NaN, Double.NaN, Double.NaN)
       failed = false
    }
 
@@ -795,7 +795,7 @@ public object HeadUpDisplay {
 
                               run label120@{
                                  if (r.style != null) {
-                                    val var91: java.lang.String = StringsKt.trim(r.style).toString()
+                                    val var91: String = StringsKt.trim(r.style).toString()
                                     if (var91 != null) {
                                        var92 = var91.toUpperCase(Locale.ROOT)
                                        if (var92 != null) {
@@ -847,17 +847,17 @@ public object HeadUpDisplay {
             } else {
                val delta: Vec3 = var18.subtract(vehicle.getPosition(partialTick))
                val dist: Double = delta.length()
-               if (!java.lang.Double.isInfinite(dist) && !java.lang.Double.isNaN(dist) && !(dist < 2.0)) {
+               if (!Double.isInfinite(dist) && !Double.isNaN(dist) && !(dist < 2.0)) {
                   val local: Vec3 = vehicle.worldDirectionToVehicleLocal(delta, partialTick)
                   if (local.z <= 0.1) {
                      return null
                   } else {
                      val az: Double = Math.toDegrees(Math.atan2(-local.x, local.z))
                      val el: Double = Math.toDegrees(Math.atan2(local.y, Math.sqrt(local.x * local.x + local.z * local.z)))
-                     return if (!java.lang.Double.isInfinite(az)
-                           && !java.lang.Double.isNaN(az)
-                           && !java.lang.Double.isInfinite(el)
-                           && !java.lang.Double.isNaN(el))
+                     return if (!Double.isInfinite(az)
+                           && !Double.isNaN(az)
+                           && !Double.isInfinite(el)
+                           && !Double.isNaN(el))
                         CockpitHudPainter.TargetCue(az, el, dist)
                         else
                         null
@@ -885,7 +885,7 @@ public object HeadUpDisplay {
                      break
                   }
 
-                  if (java.lang.Double.isInfinite(`$this$all$iv`[var7]) || java.lang.Double.isNaN(`$this$all$iv`[var7])) {
+                  if (Double.isInfinite(`$this$all$iv`[var7]) || Double.isNaN(`$this$all$iv`[var7])) {
                      var17 = false
                      break
                   }
@@ -970,9 +970,9 @@ public object HeadUpDisplay {
                graphics = GuiGraphics(mc, MultiBufferSource.immediate(Tesselator.getInstance().getBuilder()))
                f = c.getFrame()
                if (raster != null) {
-                  val gunsight: java.lang.Float = (float)(mc.getWindow().getGuiScale() / raster.getScreenPixelsPerTexel().toDouble())
+                  val gunsight: Float = (float)(mc.getWindow().getGuiScale() / raster.getScreenPixelsPerTexel().toDouble())
                   val var28: Float = gunsight.toFloat()
-                  val var10000: java.lang.Float = if (!java.lang.Float.isInfinite(var28) && !java.lang.Float.isNaN(var28) && var28 > 0.0F) gunsight else null
+                  val var10000: Float = if (!Float.isInfinite(var28) && !Float.isNaN(var28) && var28 > 0.0F) gunsight else null
                   if (var10000 != null) {
                      var30 = var10000
                      return@label94
@@ -1006,7 +1006,7 @@ public object HeadUpDisplay {
                GunsightPainter.INSTANCE
                   .paint(graphics, state, var29, c.getRgb(), gunsightStyle, state != FlightDisplayState.STILL, target.width, span, alerts.getLocked())
             } else if (cockpitHudStyle != null) {
-               CockpitHudPainter.INSTANCE.paint(graphics, state, var29, alerts, c.getRgb(), cockpitHudStyle, targetCue)
+               CockpitHudPainter.paint(graphics, state, var29, alerts, c.getRgb(), cockpitHudStyle, targetCue)
             } else {
                HudPainter.paint$default(HudPainter.INSTANCE, graphics, state, var29, alerts, c.getRgb(), false, 32, null)
             }

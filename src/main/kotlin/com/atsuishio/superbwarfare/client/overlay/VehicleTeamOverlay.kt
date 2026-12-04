@@ -49,7 +49,7 @@ public object VehicleTeamOverlay : CommonOverlay("vehicle_team") {
    private final val targetRenderers: OrderedProviderRegistry<ResourceLocation, VehicleTargetRenderer> = OrderedProviderRegistry()
 
    public override fun shouldRender(): Boolean {
-      return super.shouldRender() && DisplayConfig.VEHICLE_INFO.get() as java.lang.Boolean
+      return super.shouldRender() && DisplayConfig.VEHICLE_INFO.get() as Boolean
    }
 
    @JvmStatic
@@ -143,21 +143,21 @@ public object VehicleTeamOverlay : CommonOverlay("vehicle_team") {
                   if (lookingEntity is DroneEntity) {
                      val var10000: Level = lookingEntity.level()
                      val var10001: Any = lookingEntity.getEntityData().get(DroneEntity.CONTROLLER)
-                     val active: Player = EntityFindUtil.findPlayer(var10000, var10001 as java.lang.String)
+                     val active: Player = EntityFindUtil.findPlayer(var10000, var10001 as String)
                      if (active != null) {
                         color = active.getTeamColor()
                         val info: Team = active.getTeam()
                         if (info is PlayerTeam) {
-                           val component: java.lang.String = "${(lookingEntity as DroneEntity).getDisplayName().getString()} ${active.getDisplayName()
+                           val component: String = "${(lookingEntity as DroneEntity).getDisplayName().getString()} ${active.getDisplayName()
                               .getString()}${if (active.getTeam() == null) "" else " <${(info as PlayerTeam).getDisplayName().getString()}>"}"
                            `$this$render`.getGuiGraphics()
                               .drawString(owner, Component.literal(component) as Component, -owner.width(component) / 2, -13, color, false)
                         } else {
-                           val var38: java.lang.String = "${(lookingEntity as DroneEntity).getDisplayName().getString()} ${active.getDisplayName().getString()}"
+                           val var38: String = "${(lookingEntity as DroneEntity).getDisplayName().getString()} ${active.getDisplayName().getString()}"
                            `$this$render`.getGuiGraphics().drawString(owner, Component.literal(var38) as Component, -owner.width(var38) / 2, -13, color, false)
                         }
                      } else {
-                        val var31: java.lang.String = (lookingEntity as DroneEntity).getDisplayName().getString()
+                        val var31: String = (lookingEntity as DroneEntity).getDisplayName().getString()
                         `$this$render`.getGuiGraphics().drawString(owner, Component.literal(var31) as Component, -owner.width(var31) / 2, -13, -1, false)
                      }
                   } else if (lookingEntity is OwnableEntity) {
@@ -166,7 +166,7 @@ public object VehicleTeamOverlay : CommonOverlay("vehicle_team") {
                         color = (var27 as Player).getTeamColor()
                         val var32: Team = (var27 as Player).getTeam()
                         if (var32 is PlayerTeam) {
-                           val var39: java.lang.String = "${lookingEntity.getDisplayName().getString()} ${(var27 as Player).getDisplayName().getString()}${if ((var27 as Player)
+                           val var39: String = "${lookingEntity.getDisplayName().getString()} ${(var27 as Player).getDisplayName().getString()}${if ((var27 as Player)
                                     .getTeam()
                                  == null)
                               ""
@@ -174,11 +174,11 @@ public object VehicleTeamOverlay : CommonOverlay("vehicle_team") {
                               " <${(var32 as PlayerTeam).getDisplayName().getString()}>"}"
                            `$this$render`.getGuiGraphics().drawString(owner, Component.literal(var39) as Component, -owner.width(var39) / 2, -13, color, false)
                         } else {
-                           val var40: java.lang.String = "${lookingEntity.getDisplayName().getString()} ${(var27 as Player).getDisplayName().getString()}"
+                           val var40: String = "${lookingEntity.getDisplayName().getString()} ${(var27 as Player).getDisplayName().getString()}"
                            `$this$render`.getGuiGraphics().drawString(owner, Component.literal(var40) as Component, -owner.width(var40) / 2, -13, color, false)
                         }
                      } else {
-                        val var33: java.lang.String = lookingEntity.getDisplayName().getString()
+                        val var33: String = lookingEntity.getDisplayName().getString()
                         `$this$render`.getGuiGraphics().drawString(owner, Component.literal(var33) as Component, -owner.width(var33) / 2, -13, -1, false)
                      }
                   } else {
@@ -187,7 +187,7 @@ public object VehicleTeamOverlay : CommonOverlay("vehicle_team") {
                         color = (var28 as Player).getTeamColor()
                         val var35: Team = (var28 as Player).getTeam()
                         if (var35 is PlayerTeam) {
-                           val var41: java.lang.String = "${lookingEntity.getDisplayName().getString()} ${(var28 as Player).getDisplayName().getString()}${if ((var28 as Player)
+                           val var41: String = "${lookingEntity.getDisplayName().getString()} ${(var28 as Player).getDisplayName().getString()}${if ((var28 as Player)
                                     .getTeam()
                                  == null)
                               ""
@@ -195,16 +195,16 @@ public object VehicleTeamOverlay : CommonOverlay("vehicle_team") {
                               " <${(var35 as PlayerTeam).getDisplayName().getString()}>"}"
                            `$this$render`.getGuiGraphics().drawString(owner, Component.literal(var41) as Component, -owner.width(var41) / 2, -13, color, false)
                         } else {
-                           val var42: java.lang.String = "${lookingEntity.getDisplayName().getString()} ${(var28 as Player).getDisplayName().getString()}"
+                           val var42: String = "${lookingEntity.getDisplayName().getString()} ${(var28 as Player).getDisplayName().getString()}"
                            `$this$render`.getGuiGraphics().drawString(owner, Component.literal(var42) as Component, -owner.width(var42) / 2, -13, color, false)
                         }
                      } else {
-                        val var34: java.lang.String = lookingEntity.getDisplayName().getString()
+                        val var34: String = lookingEntity.getDisplayName().getString()
                         `$this$render`.getGuiGraphics().drawString(owner, Component.literal(var34) as Component, -owner.width(var34) / 2, -13, -1, false)
                      }
                   }
 
-                  val var29: java.lang.String = FormatTool.format1D(entityRange, "M")
+                  val var29: String = FormatTool.format1D(entityRange, "M")
                   val var36: Int = -16777216 or color
                   `$this$render`.getGuiGraphics().drawString(owner, Component.literal(var29) as Component, -owner.width(var29) / 2, 7, color, false)
                   RenderHelper.fill(`$this$render`.getGuiGraphics(), RenderType.guiOverlay(), -40.5F, -2.0F, 40.5F, 2.0F, 0.0F, Integer.MIN_VALUE)

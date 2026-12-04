@@ -165,7 +165,7 @@ object AircraftArmamentRegistry {
         definition: JsonObject,
         fixtureStores: Map<ResourceLocation, JsonObject>,
     ): () -> Unit {
-        check(java.lang.Boolean.getBoolean("bvp.diagnostics.scenarios"))
+        check(Boolean.getBoolean("bvp.diagnostics.scenarios"))
         validate(definition, false)
         for (store in fixtureStores.values) {
             validate(store, true)

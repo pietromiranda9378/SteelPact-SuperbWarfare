@@ -66,7 +66,7 @@ public open class ArtilleryEntity(type: EntityType<*>, world: Level) : GeoVehicl
 
    public open var depressed: Boolean
       public open get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(DEPRESSED, this, $$delegatedProperties[2])
+         return EntityUtilKt.<Boolean>getValue(DEPRESSED, this, $$delegatedProperties[2])
       }
 
       public open set(<set-?>) {
@@ -96,7 +96,7 @@ public open class ArtilleryEntity(type: EntityType<*>, world: Level) : GeoVehicl
 
    public open var lockTurret: Boolean
       public open get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(LOCK_TURRET, this, $$delegatedProperties[5])
+         return EntityUtilKt.<Boolean>getValue(LOCK_TURRET, this, $$delegatedProperties[5])
       }
 
       public open set(<set-?>) {
@@ -123,7 +123,7 @@ public open class ArtilleryEntity(type: EntityType<*>, world: Level) : GeoVehicl
       }
 
       this.setBarrelAnim(var4)
-      this.shootVecSavedYaw = java.lang.Float.NaN
+      this.shootVecSavedYaw = Float.NaN
    }
 
    @JvmStatic
@@ -193,7 +193,7 @@ public open class ArtilleryEntity(type: EntityType<*>, world: Level) : GeoVehicl
    public override fun onAddedToWorld() {
       super.onAddedToWorld()
       if (!this.shootVecInitialized) {
-         if (java.lang.Float.isNaN(this.shootVecSavedYaw) || java.lang.Math.abs(Mth.wrapDegrees(this.getYRot() - this.shootVecSavedYaw)) > 0.01F) {
+         if (Float.isNaN(this.shootVecSavedYaw) || java.lang.Math.abs(Mth.wrapDegrees(this.getYRot() - this.shootVecSavedYaw)) > 0.01F) {
             this.setShootVec(this.getForward().toVector3f())
          }
 
@@ -287,7 +287,7 @@ public open class ArtilleryEntity(type: EntityType<*>, world: Level) : GeoVehicl
             component = Component.translatable("tips.superbwarfare.mortar.out_of_range")
          } else {
             val var19: Float = -(VehicleVecUtils.getXRotFromVector(launchVector).toFloat())
-            val var22: java.lang.Float = if (launchVector2 != null) VehicleVecUtils.getXRotFromVector(launchVector2).toFloat() else null
+            val var22: Float = if (launchVector2 != null) VehicleVecUtils.getXRotFromVector(launchVector2).toFloat() else null
             val angle2: Float = -var22
             if (var19 < -this.getTurretMaxPitch() || var19 > -this.getTurretMinPitch()) {
                if (!(angle2 > -this.getTurretMaxPitch()) || !(angle2 < -this.getTurretMinPitch())) {
@@ -451,7 +451,7 @@ public open class ArtilleryEntity(type: EntityType<*>, world: Level) : GeoVehicl
       LOCK_TURRET = var10000
    }
 
-   private data class ArtilleryShotEffects(barrelIndex: Int, animationTime: Int, level: ServerLevel?, direction: Vec3?, position: Vec3?) {
+   private data class ArtilleryShotEffects(val barrelIndex: Int, val animationTime: Int, val level: ServerLevel?, val direction: Vec3?, val position: Vec3?) {
       public final val barrelIndex: Int
       public final val animationTime: Int
       public final val level: ServerLevel?

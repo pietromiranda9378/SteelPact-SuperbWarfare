@@ -85,11 +85,11 @@ public object JettisonedParts {
 
    private fun finite(v: Vec3): Boolean {
       var var2: Double = v.x
-      if (!java.lang.Double.isInfinite(v.x) && !java.lang.Double.isNaN(var2)) {
+      if (!Double.isInfinite(v.x) && !Double.isNaN(var2)) {
          var2 = v.y
-         if (!java.lang.Double.isInfinite(v.y) && !java.lang.Double.isNaN(var2)) {
+         if (!Double.isInfinite(v.y) && !Double.isNaN(var2)) {
             var2 = v.z
-            if (!java.lang.Double.isInfinite(v.z) && !java.lang.Double.isNaN(var2)) {
+            if (!Double.isInfinite(v.z) && !Double.isNaN(var2)) {
                return true
             }
          }
@@ -187,7 +187,7 @@ public object JettisonedParts {
    }
 
    @JvmStatic
-   fun `surface$lambda$1`(from: Vec3, depth: Double): java.lang.Double {
+   fun `surface$lambda$1`(from: Vec3, depth: Double): Double {
       return AircraftDebrisContact.INSTANCE
          .surface(
             from,
@@ -220,7 +220,7 @@ public object JettisonedParts {
 
    @JvmStatic
    fun `tick$lambda$3`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic

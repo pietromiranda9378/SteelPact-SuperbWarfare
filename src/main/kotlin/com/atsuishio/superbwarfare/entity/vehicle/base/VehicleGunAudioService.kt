@@ -59,9 +59,9 @@ internal class VehicleGunAudioService(vehicle: VehicleEntity) {
                )
                if (pos != null) {
                   val var10001: Entity = this.vehicle
-                  val var33: java.lang.Float = soundInfo.volume
+                  val var33: Float = soundInfo.volume
                   val var34: Float = var33.toFloat()
-                  val var38: Boolean = !java.lang.Float.isInfinite(var34) && !java.lang.Float.isNaN(var34) && var34 > 0.0F
+                  val var38: Boolean = !Float.isInfinite(var34) && !Float.isNaN(var34) && var34 > 0.0F
                   FireLoopFarCue.shot(
                      var10000, var10001, var28, pos, if ((if (var38) var33 else null) != null) if (var38) var33 else null else 1.0F, this.fireLoopFarCues
                   )
@@ -100,13 +100,13 @@ internal class VehicleGunAudioService(vehicle: VehicleEntity) {
                   for (Object var41 : soundsByLocation.values()) {
                      var sound: SoundEvent
                      var v: Float
-                     var var22: java.lang.String
+                     var var22: String
                      var var42: LivingEntity
                      run label107@{
                         val var19: Triple = var41 as Triple
                         sound = (var41 as Triple).component1() as SoundEvent
                         v = ((var41 as Triple).component2() as java.lang.Number).toFloat()
-                        var22 = var19.component3() as java.lang.String
+                        var22 = var19.component3() as String
                         var42 = var30 as LivingEntity
                         if (var30 as LivingEntity != null) {
                            var42 = var42.getUUID()
@@ -132,9 +132,9 @@ internal class VehicleGunAudioService(vehicle: VehicleEntity) {
                      (float)(soundRadius * 0.7F.toDouble() * soundInfo.fire3PFarGain.toDouble()),
                      (float)(soundRadius * soundInfo.getFire3PVeryFarGain().toDouble())
                   )
-                  val var37: java.lang.Float = soundInfo.volume
+                  val var37: Float = soundInfo.volume
                   val var39: Float = var37.toFloat()
-                  val var27: Boolean = !java.lang.Float.isInfinite(var39) && !java.lang.Float.isNaN(var39) && var39 > 0.0F
+                  val var27: Boolean = !Float.isInfinite(var39) && !Float.isNaN(var39) && var39 > 0.0F
                   val var10003: Float = if ((if (var27) var37 else null) != null) if (var27) var37 else null else 1.0F
                   val var10005: Entity = this.vehicle
                   var var10006: LivingEntity = living
@@ -164,13 +164,13 @@ internal class VehicleGunAudioService(vehicle: VehicleEntity) {
 
    @JvmStatic
    fun `play$addSound`(
-      soundsByLocation: LinkedHashMap<ResourceLocation, Triple<SoundEvent, java.lang.Float, java.lang.String>>,
+      soundsByLocation: LinkedHashMap<ResourceLocation, Triple<SoundEvent, Float, String>>,
       `this$0`: VehicleGunAudioService,
       `$living`: LivingEntity,
       `$gunData`: GunData,
       sound: SoundEvent,
       radius: Float,
-      channel: java.lang.String
+      channel: String
    ) {
       if (sound != null) {
          val existing: Triple = soundsByLocation.get(sound.getLocation()) as Triple
@@ -181,7 +181,7 @@ internal class VehicleGunAudioService(vehicle: VehicleEntity) {
                `this$0`.vehicle,
                `$living`,
                `$gunData`,
-               existing.getThird() as java.lang.String,
+               existing.getThird() as String,
                VehicleWeaponAudioDiagnostics.Disposition.DUPLICATE_SUPPRESSED,
                existing.getFirst() as SoundEvent,
                "same_event_as=$channel kept_radius=$radius suppressed_radius=${existing.getSecond()}"

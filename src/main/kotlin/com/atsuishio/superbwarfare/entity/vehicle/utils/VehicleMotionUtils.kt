@@ -285,8 +285,8 @@ public object VehicleMotionUtils {
          return var10000
       } else {
          val var11: java.util.List = vehicle.getOBBs()
-         val min: Vector3d = Vector3d(java.lang.Double.MAX_VALUE, java.lang.Double.MAX_VALUE, java.lang.Double.MAX_VALUE)
-         val max: Vector3d = Vector3d(-java.lang.Double.MAX_VALUE, -java.lang.Double.MAX_VALUE, -java.lang.Double.MAX_VALUE)
+         val min: Vector3d = Vector3d(Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE)
+         val max: Vector3d = Vector3d(-Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE)
 
          for (OBB obb : obbList) {
             for (Vector3d vertex : obb.getVertices()) {
@@ -304,19 +304,19 @@ public object VehicleMotionUtils {
    }
 
    public fun collideBlocks(vehicle: VehicleEntity) {
-      if (VehicleConfig.COLLISION_DESTROY_SOFT_BLOCKS.get() as java.lang.Boolean
-         || VehicleConfig.COLLISION_DESTROY_NORMAL_BLOCKS.get() as java.lang.Boolean
-         || VehicleConfig.COLLISION_DESTROY_HARD_BLOCKS.get() as java.lang.Boolean
-         || VehicleConfig.COLLISION_DESTROY_BLOCKS_BEASTLY.get() as java.lang.Boolean) {
+      if (VehicleConfig.COLLISION_DESTROY_SOFT_BLOCKS.get() as Boolean
+         || VehicleConfig.COLLISION_DESTROY_NORMAL_BLOCKS.get() as Boolean
+         || VehicleConfig.COLLISION_DESTROY_HARD_BLOCKS.get() as Boolean
+         || VehicleConfig.COLLISION_DESTROY_BLOCKS_BEASTLY.get() as Boolean) {
          val collisionLevel: CollisionLevel = vehicle.computed().getCollisionLevel()
          val limits: java.util.List = collisionLevel.getPowerLimits()
          val power: Float = vehicle.getPower()
          val motion: Double = vehicle.getDeltaMovement().horizontalDistance()
          val flags: BooleanArray = new boolean[]{
-            VehicleConfig.COLLISION_DESTROY_SOFT_BLOCKS.get() as java.lang.Boolean && collisionLevel.getLevel() >= 1,
-            VehicleConfig.COLLISION_DESTROY_NORMAL_BLOCKS.get() as java.lang.Boolean && collisionLevel.getLevel() >= 2,
-            VehicleConfig.COLLISION_DESTROY_HARD_BLOCKS.get() as java.lang.Boolean && collisionLevel.getLevel() >= 3,
-            VehicleConfig.COLLISION_DESTROY_BLOCKS_BEASTLY.get() as java.lang.Boolean && collisionLevel.getLevel() >= 4
+            VehicleConfig.COLLISION_DESTROY_SOFT_BLOCKS.get() as Boolean && collisionLevel.getLevel() >= 1,
+            VehicleConfig.COLLISION_DESTROY_NORMAL_BLOCKS.get() as Boolean && collisionLevel.getLevel() >= 2,
+            VehicleConfig.COLLISION_DESTROY_HARD_BLOCKS.get() as Boolean && collisionLevel.getLevel() >= 3,
+            VehicleConfig.COLLISION_DESTROY_BLOCKS_BEASTLY.get() as Boolean && collisionLevel.getLevel() >= 4
          }
 
          for (int i = 0; i < flags.length && i < limits.size(); i++) {
@@ -411,7 +411,7 @@ public object VehicleMotionUtils {
                      p.y - (shape.max(Axis.Y) + blockPos.getY())
                      else
                      (
-                        if (java.lang.Double.isNaN(deckTop) || res.getType() === Type.BLOCK && !(deckTop >= res.getLocation().y))
+                        if (Double.isNaN(deckTop) || res.getType() === Type.BLOCK && !(deckTop >= res.getLocation().y))
                            (if (res.getType() === Type.BLOCK && level.noCollision(AABB(p, p))) Mth.clamp(p.y - res.getLocation().y, 0.0, 20.0) else 0.0)
                            else
                            Mth.clamp(p.y - deckTop, 0.0, 20.0)
@@ -448,7 +448,7 @@ public object VehicleMotionUtils {
          )
          val deckTop: Double = DeckCollisions.surfaceBelow(level, point.x, point.y + 1.5, point.z, 4.5, vehicle)
          val var10000: Vec3
-         if (java.lang.Double.isNaN(deckTop) || hit.getType() === Type.BLOCK && !(deckTop >= hit.getLocation().y)) {
+         if (Double.isNaN(deckTop) || hit.getType() === Type.BLOCK && !(deckTop >= hit.getLocation().y)) {
             if (hit.getType() != Type.BLOCK) {
                var10000 = null
             } else {
@@ -472,7 +472,7 @@ public object VehicleMotionUtils {
       val samples: java.util.List = `destination$iv$iv` as java.util.List
       if (mutate) {
          vehicle.getTerrainSupportPose().setContacts(contacts)
-         val var30: Vec3 = TerrainSupportPlane.INSTANCE.fit(samples)
+         val var30: Vec3 = TerrainSupportPlane.fit(samples)
          if (var30 != null) {
             vehicle.setXRot(
                VehicleEngineUtils.lerpAngle(vehicle.getXRot(), RangesKt.coerceIn((float)(-Math.toDegrees(Math.atan2(var30.z, 1.0))), -40.0F, 40.0F), 0.15F)
@@ -559,7 +559,7 @@ public object VehicleMotionUtils {
 
    @JvmStatic
    fun `supportEntities$lambda$1`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
@@ -588,7 +588,7 @@ public object VehicleMotionUtils {
 
    @JvmStatic
    fun `supportEntities$lambda$3`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
@@ -604,7 +604,7 @@ public object VehicleMotionUtils {
 
    @JvmStatic
    fun `crushEntities$lambda$6`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
@@ -635,7 +635,7 @@ public object VehicleMotionUtils {
 
    @JvmStatic
    fun `crushEntities$lambda$8`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
@@ -651,7 +651,7 @@ public object VehicleMotionUtils {
 
    @JvmStatic
    fun `crushEntities$lambda$10`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
@@ -676,7 +676,7 @@ public object VehicleMotionUtils {
 
    @JvmStatic
    fun `crushEntities$lambda$12`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
@@ -729,8 +729,8 @@ public object VehicleMotionUtils {
                `$vehicle`.getDeltaMovement().horizontalDistanceSqr(),
                `$vehicle`.forwardInputDown() || `$vehicle`.backInputDown() || `$vehicle`.leftInputDown() || `$vehicle`.rightInputDown()
             )
-         `$vehicle`.setXRot(GroundRestPolicy.INSTANCE.settleAngle(previousPitch, `$vehicle`.getXRot(), atRest))
-         `$vehicle`.setZRot(GroundRestPolicy.INSTANCE.settleAngle(previousRoll, `$vehicle`.getRoll(), atRest))
+         `$vehicle`.setXRot(GroundRestPolicy.settleAngle(previousPitch, `$vehicle`.getXRot(), atRest))
+         `$vehicle`.setZRot(GroundRestPolicy.settleAngle(previousRoll, `$vehicle`.getRoll(), atRest))
       }
    }
 }

@@ -54,7 +54,7 @@ public object FixedWingMouseAimInput {
    private final var cameraType: CameraType?
    private final var frame: Long
    private final var frameNanos: Long
-   private final var sampledFrame: Long = java.lang.Long.MIN_VALUE
+   private final var sampledFrame: Long = Long.MIN_VALUE
    private final var presentedSuiteAim: FixedWingPilotIntent?
 
    private fun mappings(): Array<VehicleKeyMapping> {
@@ -146,7 +146,7 @@ public object FixedWingMouseAimInput {
 
    public fun clear(player: Player? = null) {
       held.clear()
-      FixedWingDynamicCamera.INSTANCE.reset()
+      FixedWingDynamicCamera.reset()
       sampling.reset()
       presentedSuiteAim = null
       owner = null
@@ -165,7 +165,7 @@ public object FixedWingMouseAimInput {
          held.clear()
          sampling.reset()
          presentedSuiteAim = null
-         FixedWingDynamicCamera.INSTANCE.reset()
+         FixedWingDynamicCamera.reset()
          owner = player
          vehicle = candidate
          epoch = controlEpoch
@@ -174,7 +174,7 @@ public object FixedWingMouseAimInput {
 
       if (cameraType != type) {
          sampling.reset()
-         FixedWingDynamicCamera.INSTANCE.reset()
+         FixedWingDynamicCamera.reset()
          cameraType = type
          guidanceReset = true
       }
@@ -286,7 +286,7 @@ public object FixedWingMouseAimInput {
                            this.renderedSuite(player as Player, var10000, var41, event.getPartialTick())
                         } else if (AircraftArmamentClient.sensorView(var10000)) {
                            sampling.reset()
-                           FixedWingDynamicCamera.INSTANCE.reset()
+                           FixedWingDynamicCamera.reset()
                            FixedWingPilotIntentClient.clearScreenGuidance(player as Player)
                         } else {
                            val var35: Matrix4f = ClientEventHandler.modelViewMatrix
@@ -294,7 +294,7 @@ public object FixedWingMouseAimInput {
                            if (ClientEventHandler.modelViewMatrix != null && ClientEventHandler.projectionMatrix != null) {
                               val basis: FixedWingMouseAimMath.Basis = FixedWingMouseAimMath.INSTANCE
                                  .cameraBasis(ClientEventHandler.modelViewMatrix as Matrix4fc)
-                              if (!FixedWingMouseAimMath.INSTANCE.validBasis(basis)) {
+                              if (!FixedWingMouseAimMath.validBasis(basis)) {
                                  sampling.reset()
                                  FixedWingPilotIntentClient.clearScreenGuidance(player as Player)
                               } else {
@@ -322,7 +322,7 @@ public object FixedWingMouseAimInput {
                                        sampling.constrainTargets(constrain)
                                     }
 
-                                    val cursor: Vec2 = MouseMovementHandler.INSTANCE.getMousePos()
+                                    val cursor: Vec2 = MouseMovementHandler.getMousePos()
                                     val nose: Vec3 = Vec3.directionFromRotation(
                                        var10000.getPitch(event.getPartialTick()), var10000.getResolvedChassisYaw(event.getPartialTick())
                                     )
@@ -366,7 +366,7 @@ public object FixedWingMouseAimInput {
                                              sampling.constrainTargets(constrain)
                                           }
 
-                                          val screenRoll: java.lang.Float = if (var41.getCenteringPending())
+                                          val screenRoll: Float = if (var41.getCenteringPending())
                                              null
                                              else
                                              FixedWingMouseAimMath.INSTANCE
@@ -447,7 +447,7 @@ public object FixedWingMouseAimInput {
                ),
                Vector3d(0.0, 1.0, 0.0)
             )
-            val cursor: Vec2 = MouseMovementHandler.INSTANCE.getMousePos()
+            val cursor: Vec2 = MouseMovementHandler.getMousePos()
             val sensitivity: Double = 0.6 * FixedWingJoystickSensitivity.get()
             val bound: Function1 = FixedWingMouseAimInput::renderedSuite$lambda$8
             var10000 = sampling.sample(
@@ -562,7 +562,7 @@ public object FixedWingMouseAimInput {
       return INSTANCE.boundSuite(PilotNoseCamera.boundAim(`$player`, `$candidate`, INSTANCE.boundSuite(it), `$partial`))
    }
 
-   private data class Press(key: Key, modifier: KeyModifier) {
+   private data class Press(val key: Key, val modifier: KeyModifier) {
       public final val key: Key
       public final val modifier: KeyModifier
 

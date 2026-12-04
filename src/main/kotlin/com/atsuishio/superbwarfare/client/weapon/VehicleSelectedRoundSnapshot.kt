@@ -12,7 +12,7 @@ import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.MutableComponent
 import net.minecraft.resources.ResourceLocation
 
-public data class VehicleSelectedRoundSnapshot(ammoIndex: Int, roundId: ResourceLocation?, type: ProjectileHullDamageClass?, designation: Component?) {
+public data class VehicleSelectedRoundSnapshot(val ammoIndex: Int, val roundId: ResourceLocation?, val type: ProjectileHullDamageClass?, val designation: Component?) {
    public final val ammoIndex: Int
    public final val roundId: ResourceLocation?
    public final val type: ProjectileHullDamageClass?
@@ -90,12 +90,12 @@ public data class VehicleSelectedRoundSnapshot(ammoIndex: Int, roundId: Resource
          if (var10000 == null) {
             return null
          } else {
-            var name: java.lang.String
+            var name: String
             run label35@{
-               name = VehicleSelectedRoundMetadata.INSTANCE.designationKey(var10000.getOverride(), data.getDefault().getName())
+               name = VehicleSelectedRoundMetadata.designationKey(var10000.getOverride(), data.getDefault().getName())
                val combat: NominalBallisticsDescriptor = data.get(GunProp.NOMINAL_BALLISTICS)
                if (combat != null) {
-                  val var8: java.lang.String = combat.getProjectileProfile()
+                  val var8: String = combat.getProjectileProfile()
                   if (var8 != null) {
                      var22 = ResourceLocation.tryParse(var8)
                      return@label35

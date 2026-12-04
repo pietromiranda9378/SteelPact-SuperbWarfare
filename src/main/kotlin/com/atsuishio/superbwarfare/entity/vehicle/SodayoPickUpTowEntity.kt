@@ -74,6 +74,6 @@ public class SodayoPickUpTowEntity(type: EntityType<SodayoPickUpTowEntity>, worl
 
    @JvmStatic
    fun `vehicleShootResult$lambda$2`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 }

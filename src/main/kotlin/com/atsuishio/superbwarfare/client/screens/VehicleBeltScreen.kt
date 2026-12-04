@@ -35,7 +35,7 @@ public class VehicleBeltScreen(vehicle: VehicleEntity, seat: Int) : Screen(Compo
    protected open fun init() {
       this.clearSetupInput()
       if (this.rows.isEmpty()) {
-         for (java.lang.String weapon : VehicleBeltSelection.beltGuns(this.vehicle, this.seat)) {
+         for (String weapon : VehicleBeltSelection.beltGuns(this.vehicle, this.seat)) {
             val var10000: GunData = this.vehicle.getGunData(left)
             if (var10000 != null) {
                val y: GunData = var10000
@@ -76,7 +76,7 @@ public class VehicleBeltScreen(vehicle: VehicleEntity, seat: Int) : Screen(Compo
                }
 
                run label83@{
-                  val var31: java.lang.String = y.getDefault().getName()
+                  val var31: String = y.getDefault().getName()
                   if (var31 != null) {
                      var32 = if (!StringsKt.isBlank(var31)) var31 else null
                      if (var32 != null) {
@@ -91,7 +91,7 @@ public class VehicleBeltScreen(vehicle: VehicleEntity, seat: Int) : Screen(Compo
                }
 
                val var33: ArrayList = this.rows
-               val var10004: java.lang.String = Component.translatable(var32).getString()
+               val var10004: String = Component.translatable(var32).getString()
                var33.add(VehicleBeltScreen.Row(left, var10004, bottom, checked, var30, checked, var30, VehicleBeltSelection.configured(y)))
             }
          }
@@ -248,7 +248,7 @@ public class VehicleBeltScreen(vehicle: VehicleEntity, seat: Int) : Screen(Compo
 
       for (VehicleBeltScreen.Row row : CollectionsKt.take(CollectionsKt.drop(this.rows, this.page * perPage), perPage)) {
          var s: VehicleBeltSelection.Belt
-         var var18: java.lang.String
+         var var18: String
          var var10000: GuiGraphics
          run label37@{
             graphics.drawString(this.font, row.getName(), left, y, 16777215)
@@ -262,7 +262,7 @@ public class VehicleBeltScreen(vehicle: VehicleEntity, seat: Int) : Screen(Compo
             if (s != null) {
                var18 = s.getName()
                if (var18 != null) {
-                  val var17: java.lang.String = this.display(var18)
+                  val var17: String = this.display(var18)
                   var10000 = graphics
                   var18 = var17
                   if (var17 != null) {
@@ -288,10 +288,10 @@ public class VehicleBeltScreen(vehicle: VehicleEntity, seat: Int) : Screen(Compo
    private fun display(name: String): String {
       val var10000: MatchResult = SUFFIX.matchEntire(name)
       if (var10000 == null) {
-         val var3: java.lang.String = Component.translatable(name).getString()
+         val var3: String = Component.translatable(name).getString()
          return var3
       } else {
-         return "${Component.translatable(var10000.getGroupValues().get(1) as java.lang.String).getString()}${var10000.getGroupValues().get(2)}"
+         return "${Component.translatable(var10000.getGroupValues().get(1) as String).getString()}${var10000.getGroupValues().get(2)}"
       }
    }
 

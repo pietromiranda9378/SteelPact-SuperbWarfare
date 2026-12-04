@@ -75,7 +75,7 @@ public object AfterburnerPlumes {
 
    @JvmStatic
    internal fun advanceStaging(active: Boolean, dtTicks: Double, chamberGlow: Double, plumeIntensity: Double): Pair<Double, Double> {
-      val dt: Double = if (!java.lang.Double.isInfinite(dtTicks) && !java.lang.Double.isNaN(dtTicks)) RangesKt.coerceIn(dtTicks, 0.0, 4.0) else 0.0
+      val dt: Double = if (!Double.isInfinite(dtTicks) && !Double.isNaN(dtTicks)) RangesKt.coerceIn(dtTicks, 0.0, 4.0) else 0.0
       var chamber: Double = RangesKt.coerceIn(chamberGlow, 0.0, 1.0)
       var plume: Double = RangesKt.coerceIn(plumeIntensity, 0.0, 1.0)
       if (active) {
@@ -93,12 +93,12 @@ public object AfterburnerPlumes {
 
    @JvmStatic
    internal fun isRecessedCavity(cavityDepth: Double): Boolean {
-      return java.lang.Double.isInfinite(cavityDepth) || java.lang.Double.isNaN(cavityDepth) || cavityDepth < 0.0 || cavityDepth >= 0.08
+      return Double.isInfinite(cavityDepth) || Double.isNaN(cavityDepth) || cavityDepth < 0.0 || cavityDepth >= 0.08
    }
 
    @JvmStatic
    internal fun chamberSpan(inset: Double, radius: Double, cavityDepth: Double): com.atsuishio.superbwarfare.client.particle.AfterburnerPlumes.ChamberSpan {
-      val a: Double = if (!java.lang.Double.isInfinite(inset) && !java.lang.Double.isNaN(inset)) RangesKt.coerceIn(inset, 0.0, 1.0) else 0.0
+      val a: Double = if (!Double.isInfinite(inset) && !Double.isNaN(inset)) RangesKt.coerceIn(inset, 0.0, 1.0) else 0.0
       val r: Double = RangesKt.coerceIn(radius, 0.1, 1.5)
       if (!isRecessedCavity$superbwarfare(cavityDepth)) {
          return AfterburnerPlumes.ChamberSpan(a + 0.015, a + 0.015, true)
@@ -107,9 +107,9 @@ public object AfterburnerPlumes {
          if (a > 0.02) {
             var10000 = a
          } else {
-            val var15: java.lang.Double = cavityDepth
+            val var15: Double = cavityDepth
             val it: Double = var15.toDouble()
-            val var24: java.lang.Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it) && it > 0.0) var15 else null
+            val var24: Double = if (!Double.isInfinite(it) && !Double.isNaN(it) && it > 0.0) var15 else null
             var10000 = Math.max(0.08, Math.min(var24 ?: r * 0.55, r * 0.85))
          }
 
@@ -131,7 +131,7 @@ public object AfterburnerPlumes {
          - 0.42
             * (
                (
-                     (if (!java.lang.Float.isInfinite(skyDarken) && !java.lang.Float.isNaN(skyDarken)) RangesKt.coerceIn(skyDarken.toDouble(), 0.2, 1.0) else 1.0)
+                     (if (!Float.isInfinite(skyDarken) && !Float.isNaN(skyDarken)) RangesKt.coerceIn(skyDarken.toDouble(), 0.2, 1.0) else 1.0)
                         - 0.2
                   )
                   / 0.8
@@ -199,7 +199,7 @@ public object AfterburnerPlumes {
    @JvmStatic
    internal fun shockCellModulation(sPastLip: Double, centers: DoubleArray, radius: Double): Double {
       if (centers.length != 0 && !(radius <= 0.0)) {
-         var nearest: Double = java.lang.Double.POSITIVE_INFINITY
+         var nearest: Double = Double.POSITIVE_INFINITY
 
          for (double c : centers) {
             val d: Double = Math.abs(sPastLip - proximity)
@@ -343,12 +343,12 @@ public object AfterburnerPlumes {
 
       val length: Double = Math.sqrt(dx * dx + dy * dy + dz * dz)
       if (length > 1.0E-6
-         && !java.lang.Double.isInfinite(x)
-         && !java.lang.Double.isNaN(x)
-         && !java.lang.Double.isInfinite(y)
-         && !java.lang.Double.isNaN(y)
-         && !java.lang.Double.isInfinite(z)
-         && !java.lang.Double.isNaN(z)) {
+         && !Double.isInfinite(x)
+         && !Double.isNaN(x)
+         && !Double.isInfinite(y)
+         && !Double.isNaN(y)
+         && !Double.isInfinite(z)
+         && !Double.isNaN(z)) {
          val key: Long = entityId.toLong() shl 8 or outlet and 255L
          var var10000: AfterburnerPlumes.Plume = plumes.get(entityId.toLong() shl 8 or outlet.toLong() and 255L)
          if (var10000 == null) {
@@ -369,14 +369,14 @@ public object AfterburnerPlumes {
          var10000.setDy(dy / length)
          var10000.setDz(dz / length)
          var10000.setRadius(RangesKt.coerceIn(nozzleRadius, 0.1, 1.5))
-         var10000.setInset(if (!java.lang.Double.isInfinite(exitInset) && !java.lang.Double.isNaN(exitInset)) RangesKt.coerceIn(exitInset, 0.0, 1.0) else 0.0)
-         var10000.setCavityDepth(if (!java.lang.Double.isInfinite(cavityDepth) && !java.lang.Double.isNaN(cavityDepth)) cavityDepth else -1.0)
+         var10000.setInset(if (!Double.isInfinite(exitInset) && !Double.isNaN(exitInset)) RangesKt.coerceIn(exitInset, 0.0, 1.0) else 0.0)
+         var10000.setCavityDepth(if (!Double.isInfinite(cavityDepth) && !Double.isNaN(cavityDepth)) cavityDepth else -1.0)
          if (active && !var10000.getActive() && var10000.getIntensity() < 0.35) {
             var10000.setIgnitedAt(time)
          }
 
          var10000.setActive(active)
-         val step: Double = if (java.lang.Double.isNaN(var10000.getClock())) 0.0 else RangesKt.coerceIn(time - var10000.getClock(), 0.0, 4.0)
+         val step: Double = if (Double.isNaN(var10000.getClock())) 0.0 else RangesKt.coerceIn(time - var10000.getClock(), 0.0, 4.0)
          var10000.setClock(time)
          val var50: Pair = advanceStaging$superbwarfare(active, step, var10000.getChamberGlow(), var10000.getIntensity())
          val nextPlume: Double = (var50.component2() as java.lang.Number).toDouble()
@@ -385,9 +385,9 @@ public object AfterburnerPlumes {
          var10000.setTier(if (0 <= eraTier && eraTier < 5) eraTier else -1)
          var10000.palette(palette, var10000.getTier())
          var10000.setHazeScale(
-            if (!java.lang.Double.isInfinite(hazeScale) && !java.lang.Double.isNaN(hazeScale)) RangesKt.coerceIn(hazeScale, 0.0, 2.0) else 1.0
+            if (!Double.isInfinite(hazeScale) && !Double.isNaN(hazeScale)) RangesKt.coerceIn(hazeScale, 0.0, 2.0) else 1.0
          )
-         val var52: Double = if (!java.lang.Double.isInfinite(throttle) && !java.lang.Double.isNaN(throttle)) RangesKt.coerceIn(throttle, 0.0, 1.0) else 0.0
+         val var52: Double = if (!Double.isInfinite(throttle) && !Double.isNaN(throttle)) RangesKt.coerceIn(throttle, 0.0, 1.0) else 0.0
          var10000.setThrottle(var52)
          var10000.setHazeTarget((0.25 + 0.75 * var52) * Math.pow(1.0 - Math.max(var10000.getIntensity(), var10000.getChamberGlow() * 0.4), 2.0))
          var10000.setHaze(var10000.getHaze() + (var10000.getHazeTarget() - var10000.getHaze()) * Math.min(1.0, step / 8.0))
@@ -446,7 +446,7 @@ public object AfterburnerPlumes {
 
                if (!orderedScratch.isEmpty()) {
                   CollectionsKt.sortWith(orderedScratch, DIST_DESC)
-                  val var15: Array<TextureAtlasSprite> = BlastSprites.INSTANCE.sootFrames()
+                  val var15: Array<TextureAtlasSprite> = BlastSprites.sootFrames()
                   val var16: Double = daylightScale$superbwarfare(world.getSkyDarken(event.getPartialTick()))
                   var k: Int = 0
 
@@ -1368,12 +1368,12 @@ public object AfterburnerPlumes {
 
    @JvmStatic
    fun `onRender$lambda$4`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
    fun `DIST_DESC$lambda$5`(a: AfterburnerPlumes.Plume, b: AfterburnerPlumes.Plume): Int {
-      return java.lang.Double.compare(b.getCamDistSq(), a.getCamDistSq())
+      return Double.compare(b.getCamDistSq(), a.getCamDistSq())
    }
 
    @JvmStatic
@@ -1411,7 +1411,7 @@ public object AfterburnerPlumes {
       DEFAULT_PALETTE = new float[]{0.95F, 0.78F, 0.5F, 1.0F, 0.7F, 0.32F, 1.0F, 0.36F, 0.1F, 1.0F, 0.76F, 0.46F}
    }
 
-   internal data class ChamberSpan(startS: Double, endS: Double, flatDisc: Boolean) {
+   internal data class ChamberSpan(val startS: Double, val endS: Double, val flatDisc: Boolean) {
       public final val startS: Double
       public final val endS: Double
       public final val flatDisc: Boolean
@@ -1443,7 +1443,7 @@ public object AfterburnerPlumes {
       }
 
       public override fun hashCode(): Int {
-         return (java.lang.Double.hashCode(this.startS) * 31 + java.lang.Double.hashCode(this.endS)) * 31 + java.lang.Boolean.hashCode(this.flatDisc)
+         return (Double.hashCode(this.startS) * 31 + Double.hashCode(this.endS)) * 31 + Boolean.hashCode(this.flatDisc)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -1453,9 +1453,9 @@ public object AfterburnerPlumes {
             return false
          } else {
             val var2: AfterburnerPlumes.ChamberSpan = other as AfterburnerPlumes.ChamberSpan
-            if (java.lang.Double.compare(this.startS, (other as AfterburnerPlumes.ChamberSpan).startS) != 0) {
+            if (Double.compare(this.startS, (other as AfterburnerPlumes.ChamberSpan).startS) != 0) {
                return false
-            } else if (java.lang.Double.compare(this.endS, var2.endS) != 0) {
+            } else if (Double.compare(this.endS, var2.endS) != 0) {
                return false
             } else {
                return this.flatDisc == var2.flatDisc
@@ -1744,7 +1744,7 @@ public object AfterburnerPlumes {
       public final var chamberGlow: Double
          internal set
 
-      public final var clock: Double = java.lang.Double.NaN
+      public final var clock: Double = Double.NaN
          internal set
 
       public final var ignitedAt: Double = -1.0E9

@@ -163,7 +163,7 @@ object PitchOnlyFireControl {
         var budgetExceeded = false
 
         fun evaluate(angle: Double): CandidateEvaluation? {
-            val key = java.lang.Double.doubleToRawLongBits(angle)
+            val key = Double.doubleToRawLongBits(angle)
             if (evaluations.containsKey(key)) {
                 return evaluations[key]
             }

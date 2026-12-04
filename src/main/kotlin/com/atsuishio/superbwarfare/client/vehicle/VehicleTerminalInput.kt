@@ -125,7 +125,7 @@ public object VehicleTerminalInput {
       return type
    }
 
-   private data class Api(canOpen: Method, requestOpen: Method) {
+   private data class Api(val canOpen: Method, val requestOpen: Method) {
       public final val canOpen: Method
       public final val requestOpen: Method
 

@@ -233,6 +233,6 @@ public object AircraftDamageEffects {
 
    @JvmStatic
    fun `tick$lambda$1`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 }

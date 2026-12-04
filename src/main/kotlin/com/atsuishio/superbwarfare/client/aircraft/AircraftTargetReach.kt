@@ -16,7 +16,7 @@ public object AircraftTargetReach {
       if (!reach.isEmpty() && !(nose.lengthSqr() < 1.0E-12)) {
          val line: Vec3 = target.subtract(origin)
          val distance: Double = line.length()
-         if (!java.lang.Double.isInfinite(distance) && !java.lang.Double.isNaN(distance) && !(distance < 1.0E-6)) {
+         if (!Double.isInfinite(distance) && !Double.isNaN(distance) && !(distance < 1.0E-6)) {
             val cosine: Double = nose.normalize().dot(line.scale(1.0 / distance))
             var inCone: Boolean = false
 
@@ -86,11 +86,11 @@ public object AircraftTargetReach {
    }
 
    @JvmStatic
-   fun `install$lambda$1$lambda$0`(`$this_runCatching`: AircraftTargetReach, position: Vec3, var2: java.lang.Double): java.lang.String {
+   fun `install$lambda$1$lambda$0`(`$this_runCatching`: AircraftTargetReach, position: Vec3, var2: Double): String {
       return `$this_runCatching`.note(position)
    }
 
-   public data class Reach(coneDegrees: Double, range: Double) {
+   public data class Reach(val coneDegrees: Double, val range: Double) {
       public final val coneDegrees: Double
       public final val range: Double
 
@@ -116,7 +116,7 @@ public object AircraftTargetReach {
       }
 
       public override fun hashCode(): Int {
-         return java.lang.Double.hashCode(this.coneDegrees) * 31 + java.lang.Double.hashCode(this.range)
+         return Double.hashCode(this.coneDegrees) * 31 + Double.hashCode(this.range)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -126,10 +126,10 @@ public object AircraftTargetReach {
             return false
          } else {
             val var2: AircraftTargetReach.Reach = other as AircraftTargetReach.Reach
-            if (java.lang.Double.compare(this.coneDegrees, (other as AircraftTargetReach.Reach).coneDegrees) != 0) {
+            if (Double.compare(this.coneDegrees, (other as AircraftTargetReach.Reach).coneDegrees) != 0) {
                return false
             } else {
-               return java.lang.Double.compare(this.range, var2.range) == 0
+               return Double.compare(this.range, var2.range) == 0
             }
          }
       }

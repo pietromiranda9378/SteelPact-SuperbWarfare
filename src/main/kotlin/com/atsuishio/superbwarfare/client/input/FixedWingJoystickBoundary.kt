@@ -20,8 +20,8 @@ public object FixedWingJoystickBoundary {
    }
 
    public fun heldAxes(target: FixedWingPilotIntent, body: Basis, width: Int, height: Int): com.atsuishio.superbwarfare.client.input.FixedWingJoystickBoundary.Axes? {
-      if (width >= 32 && height >= 32 && FixedWingMouseAimMath.INSTANCE.validBasis(body)) {
-         val local: Vector3d = FixedWingMouseAimMath.INSTANCE.localDirection(target, body)
+      if (width >= 32 && height >= 32 && FixedWingMouseAimMath.validBasis(body)) {
+         val local: Vector3d = FixedWingMouseAimMath.localDirection(target, body)
          val scale: Double = height / (2.0 * this.halfTravel(width, height) * Math.tan(Math.toRadians(35.0)))
          val divisor: Double = RangesKt.coerceAtLeast(Math.abs(local.z), 1.0E-8)
          val horizontal: Double = local.x * scale / divisor
@@ -38,8 +38,8 @@ public object FixedWingJoystickBoundary {
    }
 
    public fun constrainHeld(target: FixedWingPilotIntent, body: Basis, width: Int, height: Int): FixedWingPilotIntent {
-      if (width >= 32 && height >= 32 && FixedWingMouseAimMath.INSTANCE.validBasis(body)) {
-         val local: Vector3d = FixedWingMouseAimMath.INSTANCE.localDirection(target, body)
+      if (width >= 32 && height >= 32 && FixedWingMouseAimMath.validBasis(body)) {
+         val local: Vector3d = FixedWingMouseAimMath.localDirection(target, body)
          val limit: Double = 2.0 * this.halfTravel(width, height) / height * Math.tan(Math.toRadians(35.0))
          val radial: Double = Math.hypot(local.x, local.y)
          if (local.z > 0.0 && radial <= local.z * limit) {
@@ -75,10 +75,10 @@ public object FixedWingJoystickBoundary {
    public fun axes(target: FixedWingPilotIntent, nose: Vector3d, modelView: Matrix4fc, projection: Matrix4fc, width: Int, height: Int): com.atsuishio.superbwarfare.client.input.FixedWingJoystickBoundary.Axes? {
       if (width >= 32 && height >= 32) {
          val steering: Matrix4f = this.steeringProjection(projection, width, height)
-         var var10000: java.lang.Float = FixedWingMouseAimMath.INSTANCE.screenRollError(target, nose.x, nose.y, nose.z, modelView, steering as Matrix4fc)
+         var var10000: Float = FixedWingMouseAimMath.screenRollError(target, nose.x, nose.y, nose.z, modelView, steering as Matrix4fc)
          if (var10000 != null) {
             val x: Float = var10000
-            var10000 = FixedWingMouseAimMath.INSTANCE.screenVerticalError(target, nose.x, nose.y, nose.z, modelView, steering as Matrix4fc)
+            var10000 = FixedWingMouseAimMath.screenVerticalError(target, nose.x, nose.y, nose.z, modelView, steering as Matrix4fc)
             if (var10000 != null) {
                val y: Float = var10000
                val travel: Float = this.halfTravel(width, height)
@@ -147,7 +147,7 @@ public object FixedWingJoystickBoundary {
       }
    }
 
-   public data class Axes(horizontal: Float, vertical: Float) {
+   public data class Axes(val horizontal: Float, val vertical: Float) {
       public final val horizontal: Float
       public final val vertical: Float
 
@@ -173,7 +173,7 @@ public object FixedWingJoystickBoundary {
       }
 
       public override fun hashCode(): Int {
-         return java.lang.Float.hashCode(this.horizontal) * 31 + java.lang.Float.hashCode(this.vertical)
+         return Float.hashCode(this.horizontal) * 31 + Float.hashCode(this.vertical)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -183,10 +183,10 @@ public object FixedWingJoystickBoundary {
             return false
          } else {
             val var2: FixedWingJoystickBoundary.Axes = other as FixedWingJoystickBoundary.Axes
-            if (java.lang.Float.compare(this.horizontal, (other as FixedWingJoystickBoundary.Axes).horizontal) != 0) {
+            if (Float.compare(this.horizontal, (other as FixedWingJoystickBoundary.Axes).horizontal) != 0) {
                return false
             } else {
-               return java.lang.Float.compare(this.vertical, var2.vertical) == 0
+               return Float.compare(this.vertical, var2.vertical) == 0
             }
          }
       }

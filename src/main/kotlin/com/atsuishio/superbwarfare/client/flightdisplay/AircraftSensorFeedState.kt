@@ -67,7 +67,7 @@ internal class AircraftSensorFeedState<T> {
       }
    }
 
-   public data class Sample<T>(previous: Any, current: Any, fraction: Double) {
+   public data class Sample<T>(val previous: Any, val current: Any, val fraction: Double) {
       public final val previous: Any
       public final val current: Any
       public final val fraction: Double
@@ -102,7 +102,7 @@ internal class AircraftSensorFeedState<T> {
 
       public override fun hashCode(): Int {
          return ((if (this.previous == null) 0 else this.previous.hashCode()) * 31 + (if (this.current == null) 0 else this.current.hashCode())) * 31
-            + java.lang.Double.hashCode(this.fraction)
+            + Double.hashCode(this.fraction)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -117,7 +117,7 @@ internal class AircraftSensorFeedState<T> {
             } else if (!(this.current == var2.current)) {
                return false
             } else {
-               return java.lang.Double.compare(this.fraction, var2.fraction) == 0
+               return Double.compare(this.fraction, var2.fraction) == 0
             }
          }
       }

@@ -193,7 +193,7 @@ internal class VehicleGroundMotionService(vehicle: VehicleEntity) {
 
       val `steering$iv`: Float = GroundDriveCalculator.INSTANCE
          .trackRotation(`$this$stepTrack_u24lambda_u2410`.getDeltaRot(), `$this$stepTrack_u24lambda_u2410`.getDeltaMovement().horizontalDistance())
-      val var54: java.lang.Float = this.hullAimRotation(energyCost)
+      val var54: Float = this.hullAimRotation(energyCost)
       `$this$stepTrack_u24lambda_u2410`.setDeltaRot(
          var54 ?: GroundRestPolicy.INSTANCE
             .settleSteering(

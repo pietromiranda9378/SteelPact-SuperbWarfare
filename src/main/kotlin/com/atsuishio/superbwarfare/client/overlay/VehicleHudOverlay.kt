@@ -68,7 +68,7 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
    private final val KILL_MARKER_4: ResourceLocation = Mod.Companion.loc("textures/overlay/crosshair/kill_marker_4.png")
 
    public override fun RenderContext.render() {
-      VehicleHudScaleController.INSTANCE.sync(`$this$render`.getPlayer() as Player)
+      VehicleHudScaleController.sync(`$this$render`.getPlayer() as Player)
       if (this.shouldRenderHud(`$this$render`.getPlayer() as Player)) {
          val entity: Entity = `$this$render`.getPlayer().getVehicle()
          if (entity is VehicleEntity) {
@@ -200,7 +200,7 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
 
    private fun renderGroundSpeed(guiGraphics: GuiGraphics, vehicle: VehicleEntity, partialTick: Float, screenWidth: Int, screenHeight: Int) {
       if (vehicle.computed().getHudType() == "@Land") {
-         GroundVehicleStatusHud.INSTANCE.render(guiGraphics, vehicle, partialTick, screenWidth, screenHeight)
+         GroundVehicleStatusHud.render(guiGraphics, vehicle, partialTick, screenWidth, screenHeight)
       }
    }
 
@@ -208,19 +208,19 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
       if (vehicle.computed().getHudType() == "@Land") {
          val var10000: LocalPlayer = Minecraft.getInstance().player
          if (var10000 != null) {
-            val key: java.lang.String = ModKeyMappings.VEHICLE_CYCLE_SIGHT_ZERO.getKey().getDisplayName().getString()
+            val key: String = ModKeyMappings.VEHICLE_CYCLE_SIGHT_ZERO.getKey().getDisplayName().getString()
             val seat: Int = vehicle.getSeatIndex(var10000 as Entity)
-            var var21: java.lang.String
-            if (VehicleLaserRangefinder.INSTANCE.enabled(vehicle, seat, vehicle.getSelectedWeapon(seat))) {
+            var var21: String
+            if (VehicleLaserRangefinder.enabled(vehicle, seat, vehicle.getSelectedWeapon(seat))) {
                val distance: VehicleGeometricZeroDistanceClient.ActiveFcsView = VehicleGeometricZeroDistanceClient.activeFcsState(var10000 as Player)
                if ((if (distance != null) distance.getStatus() else null) === VehicleGeometricZeroWireStatus.SOLUTION) {
-                  val var19: java.lang.Double = distance.getMeasuredRangeBlocks()
+                  val var19: Double = distance.getMeasuredRangeBlocks()
                   if (var19 == null) {
                      return
                   }
 
                   val it: Double = var19.toDouble()
-                  val var20: java.lang.Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it) && it >= 0.0) var19 else null
+                  val var20: Double = if (!Double.isInfinite(it) && !Double.isNaN(it) && it >= 0.0) var19 else null
                   if (var20 == null) {
                      return
                   }
@@ -266,7 +266,7 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
       if (var10000 != null) {
          val text: MutableComponent = Component.literal("ZOOM ${FormatTool.format1DZ(var10000.getMagnification(), "×")}")
          if (vehicle.computed().getHudType() == "@Land") {
-            val var10002: java.lang.String = text.getString()
+            val var10002: String = text.getString()
             this.drawBounded(
                guiGraphics,
                var10002,
@@ -301,7 +301,7 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
          if (stack.getTag() != null) {
             val var10000: CompoundTag = stack.getTag()
             if (var10000.contains("ArmorPlate")) {
-               if (!DisplayConfig.ARMOR_PLATE_HUD.get() as java.lang.Boolean) {
+               if (!DisplayConfig.ARMOR_PLATE_HUD.get() as Boolean) {
                   return 0
                }
 
@@ -392,9 +392,9 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
             }
 
             guiGraphics.drawString(
-               font, if (ground) font.plainSubstrByWidth(name.element as java.lang.String, 72) else name.element as java.lang.String, 42, y, 6749952, true
+               font, if (ground) font.plainSubstrByWidth(name.element as String, 72) else name.element as String, 42, y, 6749952, true
             )
-            val num: java.lang.String = "[${i + 1}]"
+            val num: String = "[${i + 1}]"
             guiGraphics.drawString(font, num, 25 - font.width(num), y, 6749952, true)
             RenderHelper.preciseBlit(
                guiGraphics, if (index == passengers.size() - 1) DRIVER else PASSENGER, 30.0F, y.toFloat(), 100.0F, 0.0F, 0.0F, 8.0F, 8.0F, 8.0F, 8.0F
@@ -406,10 +406,10 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
    private fun renderWeaponInfo(guiGraphics: GuiGraphics, vehicle: VehicleEntity, w: Int, h: Int) {
       val var10000: LocalPlayer = Minecraft.getInstance().player
       if (var10000 != null) {
-         val aircraft: Boolean = AircraftHudRouting.INSTANCE.isAircraft(vehicle)
+         val aircraft: Boolean = AircraftHudRouting.isAircraft(vehicle)
          val groundScheme: Boolean = vehicle.usesGroundVehicleWeaponScheme()
-         if (VehicleWeaponHudRouting.INSTANCE.independentPanel(groundScheme, vehicle.banHand(var10000 as LivingEntity), aircraft)) {
-            VehicleSystemsHud.INSTANCE.ground(guiGraphics, vehicle, var10000 as Player, w, h, aircraft && !groundScheme)
+         if (VehicleWeaponHudRouting.independentPanel(groundScheme, vehicle.banHand(var10000 as LivingEntity), aircraft)) {
+            VehicleSystemsHud.ground(guiGraphics, vehicle, var10000 as Player, w, h, aircraft && !groundScheme)
          }
       }
    }
@@ -427,27 +427,27 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
             case 5:
                return this.displayKpvtBeltLabel(belt)
             default:
-               val resourceId: java.lang.String = belt.getName()
-               val consumer: java.lang.String = if (!StringsKt.isBlank(resourceId)) resourceId else null
+               val resourceId: String = belt.getName()
+               val consumer: String = if (!StringsKt.isBlank(resourceId)) resourceId else null
                if (consumer != null) {
                   return INSTANCE.sanitizeDisplayText(INSTANCE.stripDisplayCountSuffix(consumer))
                }
          }
       }
 
-      val selectedName: java.lang.String = data.get(GunProp.NAME)
+      val selectedName: String = data.get(GunProp.NAME)
       if (selectedName != null && !StringsKt.isBlank(selectedName) && !(selectedName == data.getDefault().getName()) && !this.isGenericDescriptor(selectedName)
          )
        {
-         val var10002: java.lang.String = Component.translatable(selectedName).getString()
-         val var13: java.lang.String = this.sanitizeDisplayText(this.stripDisplayCountSuffix(var10002))
+         val var10002: String = Component.translatable(selectedName).getString()
+         val var13: String = this.sanitizeDisplayText(this.stripDisplayCountSuffix(var10002))
          if (!this.isGenericDescriptor(var13)) {
             return var13
          }
       }
 
       val var14: AmmoConsumer = GunData.selectedAmmoConsumer$default(data, null, 1, null)
-      var var10000: java.lang.String
+      var var10000: String
       if (var14.getType() === AmmoConsumer.AmmoConsumeType.INFINITE) {
          var10000 = "Infinity"
       } else if (var14.getType() === AmmoConsumer.AmmoConsumeType.ENERGY) {
@@ -455,14 +455,14 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
       } else if (!var14.stack().isEmpty()) {
          var10000 = var14.stack().getDescriptionId()
          var10000 = var10000.toLowerCase(Locale.ROOT)
-         val display: java.lang.String = var14.stack().getHoverName().getString()
+         val display: String = var14.stack().getHoverName().getString()
          if (!StringsKt.contains$default(var10000, "level_", false, 2, null)
             && !StringsKt.contains$default(var10000, "anti_ground", false, 2, null)
             && !StringsKt.contains$default(var10000, "large_caliber", false, 2, null)
             && !StringsKt.endsWith$default(var10000, "_ammo", false, 2, null)
             && !this.isGenericDescriptor(var10000)
             && !this.isGenericDescriptor(display)) {
-            val var9: java.lang.String = this.sanitizeDisplayText(this.stripDisplayCountSuffix(display))
+            val var9: String = this.sanitizeDisplayText(this.stripDisplayCountSuffix(display))
             var10000 = if (!StringsKt.isBlank(var9)) var9 else null
             if (var10000 == null) {
                var10000 = ""
@@ -478,7 +478,7 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
    }
 
    private fun displayWeaponName(data: GunData): String {
-      var var7: java.lang.String
+      var var7: String
       run label44@{
          var7 = data.getDefault().getName()
          if (var7 != null) {
@@ -493,8 +493,8 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
 
       if (var7 != null && !this.isGenericDescriptor(var7)) {
          if (this.isKpvtBelt(data) || !(var7 == "weapon.superbwarfare.7_62mm_coax") && !this.isCoaxBelt(data)) {
-            val var10002: java.lang.String = Component.translatable(var7).getString()
-            val translated: java.lang.String = this.sanitizeDisplayText(this.stripDisplayCountSuffix(var10002))
+            val var10002: String = Component.translatable(var7).getString()
+            val translated: String = this.sanitizeDisplayText(this.stripDisplayCountSuffix(var10002))
             return if (this.isGenericDescriptor(translated)) "unavailable" else translated
          } else {
             return "7.62mm Coax"
@@ -506,7 +506,7 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
 
    private fun loadedAmmoLabel(vehicle: VehicleEntity, data: GunData): String {
       val available: Int = vehicle.getAmmo(data)
-      val count: java.lang.String = if (available == Integer.MAX_VALUE) "∞" else java.lang.String.valueOf(RangesKt.coerceAtLeast(available, 0))
+      val count: String = if (available == Integer.MAX_VALUE) "∞" else String.valueOf(RangesKt.coerceAtLeast(available, 0))
       if (data.reloading()) {
          return "$count · RELOADING"
       } else {
@@ -516,14 +516,14 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
    }
 
    private fun displayKpvtBeltLabel(belt: ProjectileBeltProfile): String {
-      var var10000: java.lang.String
+      var var10000: String
       run label38@{
-         var var4: java.lang.String = belt.getName()
-         val var3: java.lang.String = if (!StringsKt.isBlank(var4)) var4 else null
+         var var4: String = belt.getName()
+         val var3: String = if (!StringsKt.isBlank(var4)) var4 else null
          if (var3 != null) {
             var4 = INSTANCE.sanitizeDisplayText(INSTANCE.stripDisplayCountSuffix(var3))
             if (var4 != null) {
-               val it: java.lang.String = if (!StringsKt.isBlank(var4)) var4 else null
+               val it: String = if (!StringsKt.isBlank(var4)) var4 else null
                if (it != null) {
                   var10000 = it
                   return@label38
@@ -555,7 +555,7 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
    }
 
    private fun sanitizeDisplayText(value: String): String {
-      var result: java.lang.String = value
+      var result: String = value
       var marker: Int = StringsKt.indexOf$default(value, '%', 0, false, 6, null)
 
       while (marker >= 0 && marker + 3 < result.length()) {
@@ -566,8 +566,8 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
          }
 
          if (cursor > marker + 1 && cursor + 1 < result.length() && result.charAt(cursor) == '$' && Character.isLetter(result.charAt(cursor + 1))) {
-            val var10000: java.lang.String = result.substring(0, marker)
-            val var10001: java.lang.String = result.substring(cursor + 2)
+            val var10000: String = result.substring(0, marker)
+            val var10001: String = result.substring(cursor + 2)
             result = StringsKt.trim("$var10000$var10001").toString()
             marker = StringsKt.indexOf$default(result, '%', RangesKt.coerceAtMost(marker, result.length()), false, 4, null)
          } else {
@@ -609,7 +609,7 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
                   marker--
                }
 
-               val var10000: java.lang.String = value.substring(0, marker)
+               val var10000: String = value.substring(0, marker)
                return StringsKt.trimEnd(var10000).toString()
             } else {
                return StringsKt.trim(value).toString()
@@ -620,7 +620,7 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
 
    private fun isGenericDescriptor(value: String?): Boolean {
       if (value != null) {
-         var var10000: java.lang.String = value.toLowerCase(Locale.ROOT)
+         var var10000: String = value.toLowerCase(Locale.ROOT)
          if (var10000 != null) {
             var10000 = StringsKt.replace$default(var10000, '_', ' ', false, 4, null)
             if (var10000 != null) {
@@ -641,9 +641,9 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
    }
 
    private fun displayWeaponLine(data: GunData): String {
-      val platform: java.lang.String = this.displayWeaponName(data)
-      var var4: java.lang.String = INSTANCE.displayAmmoName(data)
-      val var7: java.lang.String = if (!StringsKt.isBlank(var4) && !StringsKt.equals(var4, platform, true)) var4 else null
+      val platform: String = this.displayWeaponName(data)
+      var var4: String = INSTANCE.displayAmmoName(data)
+      val var7: String = if (!StringsKt.isBlank(var4) && !StringsKt.equals(var4, platform, true)) var4 else null
       if (var7 != null) {
          var4 = "$platform · $var7"
          if (var4 != null) {
@@ -665,7 +665,7 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
    ) {
       val font: Font = Minecraft.getInstance().font
       val boundedWidth: Int = RangesKt.coerceAtLeast(maxWidth, 1)
-      val var10000: java.lang.String = if (font.width(text) <= boundedWidth)
+      val var10000: String = if (font.width(text) <= boundedWidth)
          text
          else
          "${font.plainSubstrByWidth(text, RangesKt.coerceAtLeast(boundedWidth - font.width("…"), 0))}…"

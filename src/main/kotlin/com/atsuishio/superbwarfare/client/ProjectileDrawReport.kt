@@ -21,9 +21,9 @@ internal object ProjectileDrawReport {
    private const val INFO_EVERY_NS: Long = 30000000000L
    public const val STALL_WINDOW_NS: Long = 1000000000L
    private final val tracker: DrawTracker = DrawTracker(0, 1, null)
-   private final var lastErrorNs: Long = java.lang.Long.MIN_VALUE
-   private final var lastStallNs: Long = java.lang.Long.MIN_VALUE
-   private final var lastInfoNs: Long = java.lang.Long.MIN_VALUE
+   private final var lastErrorNs: Long = Long.MIN_VALUE
+   private final var lastStallNs: Long = Long.MIN_VALUE
+   private final var lastInfoNs: Long = Long.MIN_VALUE
    private final var shownLate: Int
    private final var shownPartway: Int
    private final var originLate: Int
@@ -41,7 +41,7 @@ internal object ProjectileDrawReport {
          if (back > 0.05) {
             val var13: Logger = Mod.LOGGER
             val var12: Array<Any> = new Object[]{back}
-            val var10002: java.lang.String = java.lang.String.format("%.3f", Arrays.copyOf(var12, var12.length))
+            val var10002: String = String.format("%.3f", Arrays.copyOf(var12, var12.length))
             var13.debug(
                "[SBW PROJECTILE] Drawn back {} blocks: {} {} client tick {} at {} ns via {}; newest server stall ended {}",
                var10002,
@@ -50,7 +50,7 @@ internal object ProjectileDrawReport {
                entity.tickCount,
                nowNs,
                if (replay) "replay sample" else "entity",
-               if (stallEndNs == java.lang.Long.MIN_VALUE) "never" else "${(nowNs - stallEndNs) / 1000000.toLong()} ms before"
+               if (stallEndNs == Long.MIN_VALUE) "never" else "${(nowNs - stallEndNs) / 1000000.toLong()} ms before"
             )
          }
       }
@@ -74,12 +74,12 @@ internal object ProjectileDrawReport {
 
    @JvmStatic
    public fun tick(nowNs: Long) {
-      if (tracker.getBack().getFrames() > 0 && (lastErrorNs == java.lang.Long.MIN_VALUE || nowNs - lastErrorNs > 10000000000L)) {
+      if (tracker.getBack().getFrames() > 0 && (lastErrorNs == Long.MIN_VALUE || nowNs - lastErrorNs > 10000000000L)) {
          lastErrorNs = nowNs
          INSTANCE.logBack("")
       }
 
-      if (tracker.getStallOvershoot().getFrames() > 0 && (lastStallNs == java.lang.Long.MIN_VALUE || nowNs - lastStallNs > 10000000000L)) {
+      if (tracker.getStallOvershoot().getFrames() > 0 && (lastStallNs == Long.MIN_VALUE || nowNs - lastStallNs > 10000000000L)) {
          lastStallNs = nowNs
          INSTANCE.logStallOvershoot("")
       }
@@ -87,14 +87,14 @@ internal object ProjectileDrawReport {
       for (Entry var3 : tracker.getEased().entrySet()) {
          val kind: ContactEase.Kind = var3.getKey() as ContactEase.Kind
          val counts: DrawTracker.Counts = var3.getValue() as DrawTracker.Counts
-         val last: java.lang.Long = lastEasedNs.get(kind)
+         val last: Long = lastEasedNs.get(kind)
          if (counts.getFrames() > 0 && (last == null || nowNs - last > 10000000000L)) {
             lastEasedNs.put(kind, nowNs)
             INSTANCE.logEased(kind, counts, "")
          }
       }
 
-      if (shownLate + shownPartway + originLate > 0 && (lastInfoNs == java.lang.Long.MIN_VALUE || nowNs - lastInfoNs > 30000000000L)) {
+      if (shownLate + shownPartway + originLate > 0 && (lastInfoNs == Long.MIN_VALUE || nowNs - lastInfoNs > 30000000000L)) {
          lastInfoNs = nowNs
          INSTANCE.logShown("")
       }
@@ -128,11 +128,11 @@ internal object ProjectileDrawReport {
 
    private fun logEased(kind: Kind, c: Counts, suffix: String) {
       val var10000: Logger = Mod.LOGGER
-      val var10002: java.lang.String = kind.warning
+      val var10002: String = kind.warning
       val var10003: Int = c.getFrames()
       val var10004: Int = c.getRounds()
       val var5: Array<Any> = new Object[]{c.getWorst()}
-      val var10005: java.lang.String = java.lang.String.format("%.3f", Arrays.copyOf(var5, var5.length))
+      val var10005: String = String.format("%.3f", Arrays.copyOf(var5, var5.length))
       var10000.warn("[SBW PROJECTILE] {}: {} frame(s) on {} round(s), worst {} blocks: {}{}", var10002, var10003, var10004, var10005, c.getWorstLabel(), suffix)
       c.reset()
    }
@@ -145,7 +145,7 @@ internal object ProjectileDrawReport {
       val var10004: Int = b.getFrames() - b.getFramesReplay()
       val var10005: Int = b.getFramesReplay()
       val var4: Array<Any> = new Object[]{b.getWorst()}
-      val var10006: java.lang.String = java.lang.String.format("%.2f", Arrays.copyOf(var4, var4.length))
+      val var10006: String = String.format("%.2f", Arrays.copyOf(var4, var4.length))
       var10000.error(
          "[SBW PROJECTILE] Drawn rounds moved back along their flight: {} frame(s) on {} round(s) ({} drawn from the entity, {} from a replay sample), worst {} blocks: {}{}",
          var10002,
@@ -164,7 +164,7 @@ internal object ProjectileDrawReport {
       val var10000: Logger = Mod.LOGGER
       val var10002: Int = s.getRounds()
       val var4: Array<Any> = new Object[]{s.getWorst()}
-      val var10003: java.lang.String = java.lang.String.format("%.2f", Arrays.copyOf(var4, var4.length))
+      val var10003: String = String.format("%.2f", Arrays.copyOf(var4, var4.length))
       var10000.warn(
          "[SBW PROJECTILE] Stall overshoot corrected: {} round(s) moved back up to {} blocks right after a server stall ({} frame(s); they flew on up to {} steps ahead while the server stopped and then met their real contact behind): {}{}",
          var10002,
@@ -193,7 +193,7 @@ internal object ProjectileDrawReport {
    }
 
    @JvmStatic
-   fun `drawn$lambda$0`(`$entity`: Entity): java.lang.String {
+   fun `drawn$lambda$0`(`$entity`: Entity): String {
       return "${EntityType.getKey(`$entity`.getType())} ${`$entity`.getStringUUID()} (client tick ${`$entity`.tickCount})"
    }
 }

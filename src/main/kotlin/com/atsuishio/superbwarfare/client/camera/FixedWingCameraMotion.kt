@@ -6,7 +6,7 @@ import java.util.ArrayDeque
 public class FixedWingCameraMotion {
    private final val yaw: com.atsuishio.superbwarfare.client.camera.FixedWingCameraMotion.Axis = FixedWingCameraMotion.Axis()
    private final val pitch: com.atsuishio.superbwarfare.client.camera.FixedWingCameraMotion.Axis = FixedWingCameraMotion.Axis()
-   private final var frame: Long = java.lang.Long.MIN_VALUE
+   private final var frame: Long = Long.MIN_VALUE
    private final var nanos: Long
    private final var angles: Pair<Double, Double> = TuplesKt.to(0.0, 0.0)
    private final val targets: ArrayDeque<com.atsuishio.superbwarfare.client.camera.FixedWingCameraMotion.TargetSample> = ArrayDeque()
@@ -40,19 +40,19 @@ public class FixedWingCameraMotion {
 
    public fun advance(frameId: Long, nowNanos: Long, target: FixedWingPilotIntent?, baseYaw: Double, basePitch: Double, strength: Double, manual: Boolean) {
       if (this.frame != frameId) {
-         val seconds: Double = if (this.frame == java.lang.Long.MIN_VALUE) 0.0 else (nowNanos - this.nanos) * 1.0E-9
+         val seconds: Double = if (this.frame == Long.MIN_VALUE) 0.0 else (nowNanos - this.nanos) * 1.0E-9
          this.frame = frameId
          this.nanos = nowNanos
-         if (!java.lang.Double.isInfinite(baseYaw)
-            && !java.lang.Double.isNaN(baseYaw)
-            && !java.lang.Double.isInfinite(basePitch)
-            && !java.lang.Double.isNaN(basePitch)
-            && !java.lang.Double.isInfinite(strength)
-            && !java.lang.Double.isNaN(strength)
+         if (!Double.isInfinite(baseYaw)
+            && !Double.isNaN(baseYaw)
+            && !Double.isInfinite(basePitch)
+            && !Double.isNaN(basePitch)
+            && !Double.isInfinite(strength)
+            && !Double.isNaN(strength)
             && !(strength <= 0.0)
             && target != null
-            && !java.lang.Double.isInfinite(seconds)
-            && !java.lang.Double.isNaN(seconds)
+            && !Double.isInfinite(seconds)
+            && !Double.isNaN(seconds)
             && !(seconds < 0.0)) {
             val var10000: Double
             if (seconds > 0.25) {
@@ -100,7 +100,7 @@ public class FixedWingCameraMotion {
       this.pitch.reset()
       this.targets.clear()
       this.angles = TuplesKt.to(0.0, 0.0)
-      this.frame = java.lang.Long.MIN_VALUE
+      this.frame = Long.MIN_VALUE
       this.nanos = 0L
    }
 
@@ -148,7 +148,7 @@ public class FixedWingCameraMotion {
       }
    }
 
-   private data class TargetSample(nanos: Long, yaw: Double, pitch: Double) {
+   private data class TargetSample(val nanos: Long, val yaw: Double, val pitch: Double) {
       public final val nanos: Long
       public final val yaw: Double
       public final val pitch: Double
@@ -180,7 +180,7 @@ public class FixedWingCameraMotion {
       }
 
       public override fun hashCode(): Int {
-         return (java.lang.Long.hashCode(this.nanos) * 31 + java.lang.Double.hashCode(this.yaw)) * 31 + java.lang.Double.hashCode(this.pitch)
+         return (Long.hashCode(this.nanos) * 31 + Double.hashCode(this.yaw)) * 31 + Double.hashCode(this.pitch)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -192,10 +192,10 @@ public class FixedWingCameraMotion {
             val var2: FixedWingCameraMotion.TargetSample = other as FixedWingCameraMotion.TargetSample
             if (this.nanos != (other as FixedWingCameraMotion.TargetSample).nanos) {
                return false
-            } else if (java.lang.Double.compare(this.yaw, var2.yaw) != 0) {
+            } else if (Double.compare(this.yaw, var2.yaw) != 0) {
                return false
             } else {
-               return java.lang.Double.compare(this.pitch, var2.pitch) == 0
+               return Double.compare(this.pitch, var2.pitch) == 0
             }
          }
       }

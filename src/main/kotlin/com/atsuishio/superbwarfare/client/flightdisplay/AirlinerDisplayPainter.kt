@@ -15,7 +15,7 @@ internal object AirlinerDisplayPainter {
    private const val HELI_SPEED_SCALE: Double = 0.62
    private const val SEA_LEVEL: Double = 63.0
    private final var p: DisplayPalette = DisplayPalette.CRT
-   private final var lastKnots: Double = java.lang.Double.NaN
+   private final var lastKnots: Double = Double.NaN
    private final var lastNanos: Long
    private final var trend: Double
    private const val ADI_L: Int = 128
@@ -27,7 +27,7 @@ internal object AirlinerDisplayPainter {
    private const val PX_PER_DEG: Float = 7.2F
 
    public fun resetState() {
-      lastKnots = java.lang.Double.NaN
+      lastKnots = Double.NaN
       lastNanos = 0L
       trend = 0.0
    }
@@ -73,14 +73,14 @@ internal object AirlinerDisplayPainter {
    }
 
    private fun airborne(s: FlightDisplayState): Boolean {
-      val var10000: java.lang.Double = s.getRadarAltitude()
+      val var10000: Double = s.getRadarAltitude()
       return (var10000 ?: 99.0) > 1.5
    }
 
    private fun spool(s: FlightDisplayState): Double {
       val var2: Double
       if (s.getEngineRunning()) {
-         val var10000: java.lang.Double = s.getThrottle()
+         val var10000: Double = s.getThrottle()
          var2 = RangesKt.coerceIn(var10000 ?: 0.0, 0.0, 1.0)
       } else {
          var2 = 0.0
@@ -90,7 +90,7 @@ internal object AirlinerDisplayPainter {
    }
 
    private fun eadi(g: GuiGraphics, s: FlightDisplayState, scale: Int) {
-      DisplayDraw.INSTANCE.scissor(512, 128, 96, 392, 420, scale)
+      DisplayDraw.scissor(512, 128, 96, 392, 420, scale)
       val pose: PoseStack = g.pose()
       pose.pushPose()
       pose.translate(260.0F, 250.0F, 0.0F)
@@ -120,9 +120,9 @@ internal object AirlinerDisplayPainter {
       for (double degxx = -30.0; degxx <= 30.0; degxx += 10.0) {
          if (degxx != 0.0 && degxx % 10.0 == 0.0 && Math.abs(degxx - s.getPitchUp()) < 22.0) {
             val var25: Float = (-degxx * 7.2F).toFloat()
-            val var28: java.lang.String = java.lang.String.valueOf(MathKt.roundToInt(Math.abs(degxx)))
-            DisplayDraw.INSTANCE.text(g, var28, -70.0F, var25, 1.7F, p.getWhite(), DisplayDraw.Align.RIGHT)
-            DisplayDraw.INSTANCE.text(g, var28, 70.0F, var25, 1.7F, p.getWhite(), DisplayDraw.Align.LEFT)
+            val var28: String = String.valueOf(MathKt.roundToInt(Math.abs(degxx)))
+            DisplayDraw.text(g, var28, -70.0F, var25, 1.7F, p.getWhite(), DisplayDraw.Align.RIGHT)
+            DisplayDraw.text(g, var28, 70.0F, var25, 1.7F, p.getWhite(), DisplayDraw.Align.LEFT)
          }
       }
 
@@ -134,7 +134,7 @@ internal object AirlinerDisplayPainter {
       RenderSystem.disableScissor()
       val var27: Float = 186.0F
       val var30: Float = RangesKt.coerceIn.toFloat()(-s.getRollRight() * 3.0, -90.0, 90.0)
-      val var10001: java.lang.Double = s.getPathUp()
+      val var10001: Double = s.getPathUp()
       val var32: Float = RangesKt.coerceIn.toFloat()((s.getPitchUp() - (var10001 ?: s.getPitchUp())) * 7.2F.toDouble(), -90.0, 90.0)
       var `this_$ivxx`: DisplayDraw = DisplayDraw.INSTANCE
       var `s$ivxx`: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
@@ -190,16 +190,16 @@ internal object AirlinerDisplayPainter {
       pose.popPose()
       this.speedTape(g, s, scale)
       val var35: Double = s.getVerticalSpeed()
-      val var10000: java.lang.String
+      val var10000: String
       if (!this.airborne(s)) {
          var10000 = "TO"
       } else {
-         val var64: java.lang.Double = s.getThrottle()
+         val var64: Double = s.getThrottle()
          var10000 = if ((var64 ?: 0.0) > 0.97) "THR" else "SPD"
       }
 
-      val var49: java.util.Iterator = CollectionsKt.listOf(
-            new java.lang.String[]{
+      val var49: java.util.Iterator = listOf(
+            new String[]{
                var10000,
                if (!this.airborne(s)) "TO" else (if (Math.abs(s.getRollRight()) > 3.0) "HDG SEL" else "HDG HOLD"),
                if (!this.airborne(s)) "TO" else (if (Math.abs(var35) < 1.0) "ALT HOLD" else "V/S")
@@ -210,24 +210,24 @@ internal object AirlinerDisplayPainter {
 
       while (var49.hasNext()) {
          val var58: Int = var55++
-         DisplayDraw.INSTANCE.text(g, var49.next() as java.lang.String, 150.0F + var58.toFloat() * 112.0F, 38.0F, 1.9F, p.getGreen(), DisplayDraw.Align.CENTER)
+         DisplayDraw.text(g, var49.next() as String, 150.0F + var58.toFloat() * 112.0F, 38.0F, 1.9F, p.getGreen(), DisplayDraw.Align.CENTER)
          if (var58 > 0) {
             g.fill(150 + var58 * 112 - 56, 22, 150 + var58 * 112 - 54, 54, p.getWhite())
          }
       }
 
-      DisplayDraw.INSTANCE.text(g, "FD", 470.0F, 38.0F, 1.9F, p.getGreen(), DisplayDraw.Align.CENTER)
-      DisplayDraw.INSTANCE.text(g, "GS", 30.0F, 470.0F, 1.9F, p.getWhite(), DisplayDraw.Align.LEFT)
+      DisplayDraw.text(g, "FD", 470.0F, 38.0F, 1.9F, p.getGreen(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, "GS", 30.0F, 470.0F, 1.9F, p.getWhite(), DisplayDraw.Align.LEFT)
       DisplayDraw.INSTANCE
-         .text(g, java.lang.String.valueOf(MathKt.roundToInt(this.knots$superbwarfare(s))), 30.0F, 494.0F, 2.2F, p.getWhite(), DisplayDraw.Align.LEFT)
-      DisplayDraw.INSTANCE.text(g, "DH200", 488.0F, 418.0F, 1.8F, p.getGreen(), DisplayDraw.Align.RIGHT)
-      val var65: java.lang.Double = s.getRadarAltitude()
-      val var66: java.lang.Double = if (var65 != null) var65.toDouble() * 3.2808 else null
+         .text(g, String.valueOf(MathKt.roundToInt(this.knots$superbwarfare(s))), 30.0F, 494.0F, 2.2F, p.getWhite(), DisplayDraw.Align.LEFT)
+      DisplayDraw.text(g, "DH200", 488.0F, 418.0F, 1.8F, p.getGreen(), DisplayDraw.Align.RIGHT)
+      val var65: Double = s.getRadarAltitude()
+      val var66: Double = if (var65 != null) var65.toDouble() * 3.2808 else null
       if (var66 != null && var66 < 2500.0) {
          DisplayDraw.INSTANCE
             .text(
                g,
-               java.lang.String.valueOf(MathKt.roundToInt(Math.floor(var66 / 10.0) * 10.toDouble())),
+               String.valueOf(MathKt.roundToInt(Math.floor(var66 / 10.0) * 10.toDouble())),
                488.0F,
                446.0F,
                2.4F,
@@ -245,7 +245,7 @@ internal object AirlinerDisplayPainter {
          x0 = System.nanoTime()
          val cy: Double = lastKnots
          label48@
-         if (!java.lang.Double.isInfinite(lastKnots) && !java.lang.Double.isNaN(cy) && 1L <= x0 - lastNanos && x0 - lastNanos < 1000000001L) {
+         if (!Double.isInfinite(lastKnots) && !Double.isNaN(cy) && 1L <= x0 - lastNanos && x0 - lastNanos < 1000000001L) {
             trend = trend + ((kt - lastKnots) / ((x0 - lastNanos) / 1.0E9) * 10.0 - trend) * 0.15
             break@label48
          } else {
@@ -262,7 +262,7 @@ internal object AirlinerDisplayPainter {
       val x1: Int = 98
       val var19: Float = 250.0F
       val pxPerKt: Float = 3.0F
-      DisplayDraw.INSTANCE.scissor(512, 22, 96, 98 + 30, 420, scale)
+      DisplayDraw.scissor(512, 22, 96, 98 + 30, 420, scale)
       g.fill(98, 96, 98 + 3, 420, p.getWhite())
 
       for (int v = Math.floor.toInt()((kt - 60) / 10.0) * 10; v <= kt + 60; v += 10) {
@@ -276,14 +276,14 @@ internal object AirlinerDisplayPainter {
                p.getWhite()
             )
             if (v % 20 == 0) {
-               DisplayDraw.INSTANCE.text(g, java.lang.String.valueOf(v), x1.toFloat() - 20.0F, tip, 2.0F, p.getWhite(), DisplayDraw.Align.RIGHT)
+               DisplayDraw.text(g, String.valueOf(v), x1.toFloat() - 20.0F, tip, 2.0F, p.getWhite(), DisplayDraw.Align.RIGHT)
             }
          }
       }
 
       if (Math.abs(var10000) > 2.0) {
          val var20: Float = var19 - RangesKt.coerceIn((float)(var10000 * pxPerKt.toDouble()), -150.0F, 150.0F)
-         DisplayDraw.INSTANCE.line(g, x1.toFloat() + 12.0F, var19, x1.toFloat() + 12.0F, var20, 3.0F, p.getGreen())
+         DisplayDraw.line(g, x1.toFloat() + 12.0F, var19, x1.toFloat() + 12.0F, var20, 3.0F, p.getGreen())
          DisplayDraw.INSTANCE
             .triangle(
                g,
@@ -303,7 +303,7 @@ internal object AirlinerDisplayPainter {
       DisplayDraw.INSTANCE
          .text(
             g,
-            java.lang.String.valueOf(RangesKt.coerceAtLeast(MathKt.roundToInt(kt), 30)),
+            String.valueOf(RangesKt.coerceAtLeast(MathKt.roundToInt(kt), 30)),
             x1.toFloat() - 6.0F,
             var19,
             2.4F,
@@ -317,7 +317,7 @@ internal object AirlinerDisplayPainter {
       val cy: Float = 440.0F
       val r: Float = 360.0F
       val hdg: Double = s.getHeading()
-      DisplayDraw.INSTANCE.scissor(512, 8, 60, 504, 504, scale)
+      DisplayDraw.scissor(512, 8, 60, 504, 504, scale)
       val track: DisplayDraw = DisplayDraw.INSTANCE
       val ta: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       val `$this$ehsi_u24lambda_u245`: DisplayDraw.Shapes = ta
@@ -337,7 +337,7 @@ internal object AirlinerDisplayPainter {
          `$this$ehsi_u24lambda_u245`.tick(cx, cy, ty, r / 2.toFloat() - 1.5F, r / 2.toFloat() + 1.5F, 3.0F, p.getDim())
       }
 
-      var var10000: java.lang.Double = s.getPathRight()
+      var var10000: Double = s.getPathRight()
       `$this$ehsi_u24lambda_u245`.tick(cx, cy, var10000 ?: 0.0, 24.0F, r - 22.0F, 3.0F, p.getWhite())
       ta.draw()
       val var22: IntProgression = RangesKt.step(RangesKt.until(0, 360) as IntProgression, 30)
@@ -352,7 +352,7 @@ internal object AirlinerDisplayPainter {
                DisplayDraw.INSTANCE
                   .text(
                      g,
-                     java.lang.String.valueOf(dx / 10),
+                     String.valueOf(dx / 10),
                      cx + Math.sin(var33).toFloat() * (r - 40.0F),
                      cy - Math.cos(var33).toFloat() * (r - 40.0F),
                      2.1F,
@@ -392,28 +392,28 @@ internal object AirlinerDisplayPainter {
             DisplayDraw.Align.RIGHT
          )
       RenderSystem.disableScissor()
-      DisplayDraw.INSTANCE.triangle(g, cx, cy - 26.0F, cx - 16.0F, cy + 10.0F, cx + 16.0F, cy + 10.0F, p.getWhite())
-      DisplayDraw.INSTANCE.triangle(g, cx, cy - 18.0F, cx - 10.0F, cy + 5.0F, cx + 10.0F, cy + 5.0F, p.getBlack())
+      DisplayDraw.triangle(g, cx, cy - 26.0F, cx - 16.0F, cy + 10.0F, cx + 16.0F, cy + 10.0F, p.getWhite())
+      DisplayDraw.triangle(g, cx, cy - 18.0F, cx - 10.0F, cy + 5.0F, cx + 10.0F, cy + 5.0F, p.getBlack())
       val var29: Int = MathKt.roundToInt((hdg % 360.0 + 360.0) % 360.0) % 360
-      DisplayDraw.INSTANCE.outline(g, 206, 22, 306, 66, 3, p.getWhite())
+      DisplayDraw.outline(g, 206, 22, 306, 66, 3, p.getWhite())
       val var41: DisplayDraw = DisplayDraw.INSTANCE
       val var34: Array<Any> = new Object[]{if (var29 == 0) 360 else var29}
-      var var10002: java.lang.String = java.lang.String.format("%03d", Arrays.copyOf(var34, var34.length))
+      var var10002: String = String.format("%03d", Arrays.copyOf(var34, var34.length))
       var41.text(g, var10002, 256.0F, 46.0F, 2.8F, p.getWhite(), DisplayDraw.Align.CENTER)
-      DisplayDraw.INSTANCE.text(g, "HDG", 198.0F, 46.0F, 2.0F, p.getGreen(), DisplayDraw.Align.RIGHT)
-      DisplayDraw.INSTANCE.text(g, "M", 316.0F, 46.0F, 2.0F, p.getGreen(), DisplayDraw.Align.LEFT)
-      DisplayDraw.INSTANCE.triangle(g, 248.0F, 68.0F, 264.0F, 68.0F, 256.0F, 80.0F, p.getWhite())
+      DisplayDraw.text(g, "HDG", 198.0F, 46.0F, 2.0F, p.getGreen(), DisplayDraw.Align.RIGHT)
+      DisplayDraw.text(g, "M", 316.0F, 46.0F, 2.0F, p.getGreen(), DisplayDraw.Align.LEFT)
+      DisplayDraw.triangle(g, 248.0F, 68.0F, 264.0F, 68.0F, 256.0F, 80.0F, p.getWhite())
       val var31: Double = this.knots$superbwarfare(s)
       val var42: DisplayDraw = DisplayDraw.INSTANCE
       var var19: Array<Any> = new Object[]{MathKt.roundToInt(var31)}
-      var10002 = java.lang.String.format("GS%d", Arrays.copyOf(var19, var19.length))
+      var10002 = String.format("GS%d", Arrays.copyOf(var19, var19.length))
       var42.text(g, var10002, 18.0F, 30.0F, 1.8F, p.getWhite(), DisplayDraw.Align.LEFT)
       val var43: DisplayDraw = DisplayDraw.INSTANCE
       var19 = new Object[]{MathKt.roundToInt(var31)}
-      var10002 = java.lang.String.format("TAS%d", Arrays.copyOf(var19, var19.length))
+      var10002 = String.format("TAS%d", Arrays.copyOf(var19, var19.length))
       var43.text(g, var10002, 18.0F, 56.0F, 1.8F, p.getWhite(), DisplayDraw.Align.LEFT)
-      DisplayDraw.INSTANCE.text(g, "MAP", 18.0F, 490.0F, 2.0F, p.getGreen(), DisplayDraw.Align.LEFT)
-      DisplayDraw.INSTANCE.text(g, "20", 494.0F, 490.0F, 2.0F, p.getWhite(), DisplayDraw.Align.RIGHT)
+      DisplayDraw.text(g, "MAP", 18.0F, 490.0F, 2.0F, p.getGreen(), DisplayDraw.Align.LEFT)
+      DisplayDraw.text(g, "20", 494.0F, 490.0F, 2.0F, p.getWhite(), DisplayDraw.Align.RIGHT)
    }
 
    private fun Mth_wrap(d: Double): Double {
@@ -448,7 +448,7 @@ internal object AirlinerDisplayPainter {
       `$this$dial_u24lambda_u246`.tick(cx, cy, start + sweep * RangesKt.coerceIn(f, 0.0, 1.05), 0.0F, r - 2.0F, 3.6F, color)
       `$this$dial_u24lambda_u246`.outline(bx, by, bx + boxW, by + boxH, 2.5F, p.getWhite())
       `s$iv`.draw()
-      DisplayDraw.INSTANCE.text(g, text, bx + boxW - 5.0F, by + boxH * 0.54F, RangesKt.coerceIn(r / 21.0F, 1.55F, 2.3F), color, DisplayDraw.Align.RIGHT)
+      DisplayDraw.text(g, text, bx + boxW - 5.0F, by + boxH * 0.54F, RangesKt.coerceIn(r / 21.0F, 1.55F, 2.3F), color, DisplayDraw.Align.RIGHT)
    }
 
    private fun epr(t: Double): Double {
@@ -482,16 +482,16 @@ internal object AirlinerDisplayPainter {
       val vReal: Double = s.getSpeedKmh() / this.speedScale$superbwarfare(s) / 3.6
       val tat: Double = 15.0 - 0.0065 * altM + vReal * vReal / 2010.0
       val compact: Boolean = engineCount >= 3
-      DisplayDraw.INSTANCE.text(g, "TAT", if (engineCount >= 3) 180.0F else 230.0F, 26.0F, 1.75F, p.getCyan(), DisplayDraw.Align.LEFT)
+      DisplayDraw.text(g, "TAT", if (engineCount >= 3) 180.0F else 230.0F, 26.0F, 1.75F, p.getCyan(), DisplayDraw.Align.LEFT)
       var var10000: DisplayDraw = DisplayDraw.INSTANCE
       val msgScale: Array<Any> = new Object[]{MathKt.roundToInt(tat)}
-      var var10002: java.lang.String = java.lang.String.format("%+dc", Arrays.copyOf(msgScale, msgScale.length))
+      var var10002: String = String.format("%+dc", Arrays.copyOf(msgScale, msgScale.length))
       var10000.text(g, var10002, if (compact) 224.0F else 274.0F, 26.0F, 1.75F, p.getWhite(), DisplayDraw.Align.LEFT)
       val var28: ArrayList = ArrayList()
       if (airlinerFailures && s != FlightDisplayState.STILL) {
          for (AirlinerFailures.Message m : AirlinerFailures.shown$default(AirlinerFailures.INSTANCE, 0L, 1, null)) {
             val var18: java.util.Collection = var28
-            val var45: java.lang.String = tgt.getText()
+            val var45: String = tgt.getText()
             var var10001: Int
             switch (AirlinerDisplayPainter.WhenMappings.$EnumSwitchMapping$1[m.getLevel().ordinal()]) {
                case 1:
@@ -533,15 +533,15 @@ internal object AirlinerDisplayPainter {
          var28.add(TuplesKt.to("SPEEDBRAKE EXT", p.getAmber()))
       }
 
-      val var46: java.lang.Double = s.getGear()
+      val var46: Double = s.getGear()
       val var31: Double = var46 ?: 1.0
       if (0.01 <= var31 && var31 <= 0.99) {
          var28.add(TuplesKt.to("GEAR DISAGREE", p.getAmber()))
       }
 
-      val var47: java.lang.Double = s.getRadarAltitude()
+      val var47: Double = s.getRadarAltitude()
       if ((var47 ?: 9.0E9) * 3.2808 < 800.0 && this.airborne(s)) {
-         val var48: java.lang.Double = s.getGear()
+         val var48: Double = s.getGear()
          if ((var48 ?: 1.0) < 0.99) {
             var28.add(TuplesKt.to("GEAR NOT DOWN", p.getRed()))
          }
@@ -557,7 +557,7 @@ internal object AirlinerDisplayPainter {
          DisplayDraw.INSTANCE
             .text(
                g,
-               dialR.getFirst() as java.lang.String,
+               dialR.getFirst() as String,
                14.0F,
                30.0F + xs.toFloat() * 24.0F,
                var32,
@@ -600,21 +600,21 @@ internal object AirlinerDisplayPainter {
          val cx: Float = var36[var22]
          var10000 = DisplayDraw.INSTANCE
          var var27: Array<Any> = new Object[]{var34}
-         var10002 = java.lang.String.format("%.2f", Arrays.copyOf(var27, var27.length))
+         var10002 = String.format("%.2f", Arrays.copyOf(var27, var27.length))
          var10000.text(g, var10002, cx + var37 * 0.62F, 62.0F, if (compact) 1.5F else 1.9F, p.getGreen(), DisplayDraw.Align.CENTER)
          var var10005: Double = (this.epr(t) - 1.0) / 0.7
          var27 = new Object[]{this.epr(t)}
-         var var10007: java.lang.String = java.lang.String.format("%.2f", Arrays.copyOf(var27, var27.length))
+         var var10007: String = String.format("%.2f", Arrays.copyOf(var27, var27.length))
          this.dial(g, cx, 140.0F, var37, var10005, 0.92, var10007, p.getWhite())
          var10005 = this.n1(t, run) / 110.0
          var27 = new Object[]{this.n1(t, run)}
-         var10007 = java.lang.String.format("%.1f", Arrays.copyOf(var27, var27.length))
+         var10007 = String.format("%.1f", Arrays.copyOf(var27, var27.length))
          this.dial(g, cx, 284.0F, var37, var10005, 0.95, var10007, p.getWhite())
-         this.dial(g, cx, 428.0F, var37, this.egt(t, run) / 700.0, 0.93, java.lang.String.valueOf(MathKt.roundToInt(this.egt(t, run))), p.getWhite())
+         this.dial(g, cx, 428.0F, var37, this.egt(t, run) / 700.0, 0.93, String.valueOf(MathKt.roundToInt(this.egt(t, run))), p.getWhite())
          if (var22 == 0) {
-            DisplayDraw.INSTANCE.text(g, "EPR", var40, 198.0F, 1.75F, p.getCyan(), DisplayDraw.Align.CENTER)
-            DisplayDraw.INSTANCE.text(g, "N1", var40, 342.0F, 1.75F, p.getCyan(), DisplayDraw.Align.CENTER)
-            DisplayDraw.INSTANCE.text(g, "EGT", var40, 486.0F, 1.75F, p.getCyan(), DisplayDraw.Align.CENTER)
+            DisplayDraw.text(g, "EPR", var40, 198.0F, 1.75F, p.getCyan(), DisplayDraw.Align.CENTER)
+            DisplayDraw.text(g, "N1", var40, 342.0F, 1.75F, p.getCyan(), DisplayDraw.Align.CENTER)
+            DisplayDraw.text(g, "EGT", var40, 486.0F, 1.75F, p.getCyan(), DisplayDraw.Align.CENTER)
          }
       }
    }
@@ -660,19 +660,19 @@ internal object AirlinerDisplayPainter {
          val leftX: Float = xs[rows]
          var var10005: Double = n2 / 110.0
          var divX: Array<Any> = new Object[]{n2}
-         var var10007: java.lang.String = java.lang.String.format("%.1f", Arrays.copyOf(divX, divX.length))
+         var var10007: String = String.format("%.1f", Arrays.copyOf(divX, divX.length))
          this.dial(g, leftX, 150.0F, dialR, var10005, 0.95, var10007, p.getWhite())
          var10005 = ff / 6.0
          divX = new Object[]{ff}
-         var10007 = java.lang.String.format("%.1f", Arrays.copyOf(divX, divX.length))
+         var10007 = String.format("%.1f", Arrays.copyOf(divX, divX.length))
          this.dial(g, leftX, 326.0F, dialR, var10005, 0.99, var10007, p.getWhite())
          if (rows == 0) {
-            DisplayDraw.INSTANCE.text(g, "N2", var52, 206.0F, 1.75F, p.getCyan(), DisplayDraw.Align.CENTER)
-            DisplayDraw.INSTANCE.text(g, "FF", var52, 382.0F, 1.75F, p.getCyan(), DisplayDraw.Align.CENTER)
+            DisplayDraw.text(g, "N2", var52, 206.0F, 1.75F, p.getCyan(), DisplayDraw.Align.CENTER)
+            DisplayDraw.text(g, "FF", var52, 382.0F, 1.75F, p.getCyan(), DisplayDraw.Align.CENTER)
          }
       }
 
-      val var53: java.util.List = CollectionsKt.listOf(
+      val var53: java.util.List = listOf(
          new Triple[]{
             Triple("OIL PRESS", press, "%.0f"), Triple("OIL TEMP", temp, "%.0f"), Triple("OIL QTY", 18.0, "%.0f"), Triple("VIB", vib, "%.1f")
          }
@@ -704,32 +704,32 @@ internal object AirlinerDisplayPainter {
          val var68: Float = 70.0F + kx * 110.0F
          val var71: Float = if (var55) 1.65F else 2.1F
          val var102: DisplayDraw = DisplayDraw.INSTANCE
-         var var74: java.lang.String = var66.getThird() as java.lang.String
+         var var74: String = var66.getThird() as String
          var var78: Array<Any> = new Object[]{var66.getSecond()}
-         var var10002: java.lang.String = java.lang.String.format(var74, Arrays.copyOf(var78, var78.length))
+         var var10002: String = String.format(var74, Arrays.copyOf(var78, var78.length))
          var102.text(g, var10002, var56 + boxW - 5.0F, var68, var71, p.getWhite(), DisplayDraw.Align.RIGHT)
          val var103: DisplayDraw = DisplayDraw.INSTANCE
-         var74 = var66.getThird() as java.lang.String
+         var74 = var66.getThird() as String
          var78 = new Object[]{var66.getSecond()}
-         var10002 = java.lang.String.format(var74, Arrays.copyOf(var78, var78.length))
+         var10002 = String.format(var74, Arrays.copyOf(var78, var78.length))
          var103.text(g, var10002, var58 + boxW - 5.0F, var68, var71, p.getWhite(), DisplayDraw.Align.RIGHT)
          DisplayDraw.INSTANCE
-            .text(g, var66.getFirst() as java.lang.String, var60, var68 + 42.0F, if (var55) 1.35F else 1.6F, p.getCyan(), DisplayDraw.Align.CENTER)
+            .text(g, var66.getFirst() as String, var60, var68 + 42.0F, if (var55) 1.35F else 1.6F, p.getCyan(), DisplayDraw.Align.CENTER)
       }
 
-      DisplayDraw.INSTANCE.text(g, "x1000 KG/H", var52, 408.0F, 1.45F, p.getCyan(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, "x1000 KG/H", var52, 408.0F, 1.45F, p.getCyan(), DisplayDraw.Align.CENTER)
       val var62: Boolean = airlinerFailures && s != FlightDisplayState.STILL
-      val var10001: java.lang.Double = s.getFuel()
+      val var10001: Double = s.getFuel()
       val var64: Double = 33.5 * (var10001 ?: 0.8)
-      val var67: java.util.List = CollectionsKt.listOf(
-         new java.lang.Double[]{
+      val var67: java.util.List = listOf(
+         new Double[]{
             if (var62) AirlinerFailures.hydQuantity$default(AirlinerFailures.INSTANCE, 0, 0L, 2, null) else 1.0,
             1.0,
             if (var62) AirlinerFailures.hydQuantity$default(AirlinerFailures.INSTANCE, 1, 0L, 2, null) else 1.0
          }
       )
-      val var70: java.util.List = CollectionsKt.listOf(
-         new java.lang.Double[]{
+      val var70: java.util.List = listOf(
+         new Double[]{
             var64 * 0.39 * (if (var62) AirlinerFailures.fuelLeft$default(AirlinerFailures.INSTANCE, 0, 0L, 2, null) else 1.0),
             var64 * 0.22,
             var64 * 0.39 * (if (var62) AirlinerFailures.fuelLeft$default(AirlinerFailures.INSTANCE, 1, 0L, 2, null) else 1.0)
@@ -741,7 +741,7 @@ internal object AirlinerDisplayPainter {
 
       for (Object item$iv$iv : var80) {
          val var45: Array<Any> = new Object[]{(v as java.lang.Number).toDouble()}
-         val var104: java.lang.String = java.lang.String.format("%.2f", Arrays.copyOf(var45, var45.length))
+         val var104: String = String.format("%.2f", Arrays.copyOf(var45, var45.length))
          `destination$iv$iv`.add(var104)
       }
 
@@ -751,19 +751,19 @@ internal object AirlinerDisplayPainter {
 
       for (Object item$iv$iv : var80) {
          val var97: Array<Any> = new Object[]{(var91 as java.lang.Number).toDouble()}
-         val var105: java.lang.String = java.lang.String.format("%.1f", Arrays.copyOf(var97, var97.length))
+         val var105: String = String.format("%.1f", Arrays.copyOf(var97, var97.length))
          `destination$iv$iv`.add(var105)
       }
 
       var76[1] = TuplesKt.to("FUEL", `destination$iv$iv` as java.util.List)
-      val var73: java.util.Iterator = CollectionsKt.listOf(var76).iterator()
+      val var73: java.util.Iterator = listOf(var76).iterator()
       var var77: Int = 0
 
       while (var73.hasNext()) {
          val var82: Int = var77++
          val var84: Pair = var73.next() as Pair
          val y: Float = 450.0F + var82 * 34.0F
-         DisplayDraw.INSTANCE.text(g, var84.getFirst() as java.lang.String, 290.0F, 450.0F + var82.toFloat() * 34.0F, 1.6F, p.getCyan(), DisplayDraw.Align.RIGHT)
+         DisplayDraw.text(g, var84.getFirst() as String, 290.0F, 450.0F + var82.toFloat() * 34.0F, 1.6F, p.getCyan(), DisplayDraw.Align.RIGHT)
          val var86: java.util.Iterator = (var84.getSecond() as java.lang.Iterable).iterator()
          var var88: Int = 0
 
@@ -772,7 +772,7 @@ internal object AirlinerDisplayPainter {
             DisplayDraw.INSTANCE
                .text(
                   g,
-                  var86.next() as java.lang.String,
+                  var86.next() as String,
                   356.0F + kx.toFloat() * 66.0F,
                   y,
                   1.9F,

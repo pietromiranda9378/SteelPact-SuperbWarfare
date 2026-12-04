@@ -184,7 +184,7 @@ public object FixedWingPilotIntentClient {
 
    @JvmOverloads
    @JvmStatic
-   fun offer(player: Player, x: Double, y: Double, z: Double, manualMask: Int, centerAim: Boolean, screenRollInput: java.lang.Float?): Boolean {
+   fun offer(player: Player, x: Double, y: Double, z: Double, manualMask: Int, centerAim: Boolean, screenRollInput: Float?): Boolean {
       return offer$default(player, x, y, z, manualMask, centerAim, screenRollInput, false, 128, null)
    }
 

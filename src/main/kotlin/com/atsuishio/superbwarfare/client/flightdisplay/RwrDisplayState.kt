@@ -106,11 +106,11 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                         (
                                  (
                                           (
-                                                   (this.threats.hashCode() * 31 + java.lang.Boolean.hashCode(this.locked)) * 31
-                                                      + java.lang.Boolean.hashCode(this.launch)
+                                                   (this.threats.hashCode() * 31 + Boolean.hashCode(this.locked)) * 31
+                                                      + Boolean.hashCode(this.launch)
                                                 )
                                                 * 31
-                                             + java.lang.Boolean.hashCode(this.live)
+                                             + Boolean.hashCode(this.live)
                                        )
                                        * 31
                                     + (if (this.flares == null) 0 else this.flares.hashCode())
@@ -122,7 +122,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                   + this.cmProgram.hashCode()
             )
             * 31
-         + java.lang.Boolean.hashCode(this.ecmActive)
+         + Boolean.hashCode(this.ecmActive)
    }
 
    public override operator fun equals(other: Any?): Boolean {
@@ -154,7 +154,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
 
    @JvmOverloads
    fun RwrDisplayState(
-      threats: MutableList<RwrDisplayState.Threat>, locked: Boolean, launch: Boolean, live: Boolean, flares: Int?, chaff: Int?, cmProgram: java.lang.String
+      threats: MutableList<RwrDisplayState.Threat>, locked: Boolean, launch: Boolean, live: Boolean, flares: Int?, chaff: Int?, cmProgram: String
    ) {
       this(threats, locked, launch, live, flares, chaff, cmProgram, false, 128, null)
    }
@@ -210,12 +210,12 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                            val var32: JsonElement = obj.get("Z")
                            if (var32 != null) {
                               val z: Double = var32.getAsDouble()
-                              if (!java.lang.Double.isInfinite(x)
-                                 && !java.lang.Double.isNaN(x)
-                                 && !java.lang.Double.isInfinite(y)
-                                 && !java.lang.Double.isNaN(y)
-                                 && !java.lang.Double.isInfinite(z)
-                                 && !java.lang.Double.isNaN(z)) {
+                              if (!Double.isInfinite(x)
+                                 && !Double.isNaN(x)
+                                 && !Double.isInfinite(y)
+                                 && !Double.isNaN(y)
+                                 && !Double.isInfinite(z)
+                                 && !Double.isNaN(z)) {
                                  run label111@{
                                     val var33: JsonElement = obj.get("Kind")
                                     if (var33 != null) {
@@ -249,9 +249,9 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                                     entityId = if (var38 != null) var38.getAsInt() else 0
                                     val var39: JsonElement = obj.get("Range")
                                     if (var39 != null) {
-                                       val var21: java.lang.Double = var39.getAsDouble()
+                                       val var21: Double = var39.getAsDouble()
                                        val it: Double = var21.toDouble()
-                                       val var40: java.lang.Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it) && it > 0.0)
+                                       val var40: Double = if (!Double.isInfinite(it) && !Double.isNaN(it) && it > 0.0)
                                           var21
                                           else
                                           null
@@ -341,8 +341,8 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
 
                   val var48: Vec3 = cm.getPos().subtract(self)
                   val var56: Double = var48.length()
-                  if (!java.lang.Double.isInfinite(var56) && !java.lang.Double.isNaN(var56) && !(var56 < 1.0)) {
-                     val `e$iv`: java.lang.String = cm.getKind()
+                  if (!Double.isInfinite(var56) && !Double.isNaN(var56) && !(var56 < 1.0)) {
+                     val `e$iv`: String = cm.getKind()
                      var var106: Triple
                      switch (e$iv.hashCode()) {
                         case 1190677793:
@@ -381,7 +381,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
 
                      val var72: RwrDisplayState.Type = var106.component1() as RwrDisplayState.Type
                      val var81: Double = (var106.component2() as java.lang.Number).toDouble()
-                     val var24: Boolean = var106.component3() as java.lang.Boolean
+                     val var24: Boolean = var106.component3() as Boolean
                      val local: Vec3 = vehicle.worldDirectionToVehicleLocal(var48, partialTick)
                      candidates.add(
                         RwrDisplayState.Companion.Candidate(
@@ -403,7 +403,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                      }
                   } else {
                      if (var40 is VehicleEntity) {
-                        if (FarVehicleClient.INSTANCE.shouldUseRenderCopy(var40 as VehicleEntity)) {
+                        if (FarVehicleClient.shouldUseRenderCopy(var40 as VehicleEntity)) {
                            continue
                         }
 
@@ -417,7 +417,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                            label394@
                            if (var40 !is MissileProjectile) {
                               if (var40 is Projectile) {
-                                 val var107: java.lang.String = var40.getClass().getSimpleName()
+                                 val var107: String = var40.getClass().getSimpleName()
                                  if (StringsKt.contains(var107, "missile", true)) {
                                     break@label394
                                  }
@@ -490,8 +490,8 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                }
             }
 
-            if (FarVehicleClient.INSTANCE.currentLevel() === var10000) {
-               for (FarVehicleStore.Entry entry : FarVehicleClient.INSTANCE.getStore().values()) {
+            if (FarVehicleClient.currentLevel() === var10000) {
+               for (FarVehicleStore.Entry entry : FarVehicleClient.getStore().values()) {
                   val var50: FarVehicleSnapshot = var41.getCurrent()
                   if (!var50.getWreck()
                      && var50.getOccupied()
@@ -500,7 +500,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                      && FarVehicleCopies.isRadarEmitting(var50)) {
                      val var58: Vec3 = Vec3(var50.getX() - self.x, var50.getY() - self.y, var50.getZ() - self.z)
                      val `destination$iv$iv`: Double = var58.length()
-                     if (!java.lang.Double.isInfinite(`destination$iv$iv`) && !java.lang.Double.isNaN(`destination$iv$iv`) && !(`destination$iv$iv` < 2.0)) {
+                     if (!Double.isInfinite(`destination$iv$iv`) && !Double.isNaN(`destination$iv$iv`) && !(`destination$iv$iv` < 2.0)) {
                         val var75: Vec3 = var58.reverse()
                         val var110: Pair
                         if (!var50.getGrounded()) {
@@ -585,7 +585,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                         do {
                            val var78: Any = var60.next()
                            val var87: Double = (var78 as RwrDisplayState.Companion.Candidate).getThreat().getProximity()
-                           if (java.lang.Double.compare(var70, var87) < 0) {
+                           if (Double.compare(var70, var87) < 0) {
                               var64 = var78
                               var70 = var87
                            }
@@ -701,7 +701,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
             run label33@{
                if (snap.getParts().getAimPresentationValid()) {
                   val rad: Float = snap.getParts().getTurretWorldYawDegrees()
-                  if (!java.lang.Float.isInfinite(rad) && !java.lang.Float.isNaN(rad)) {
+                  if (!Float.isInfinite(rad) && !Float.isNaN(rad)) {
                      var10000 = snap.getParts().getTurretWorldYawDegrees()
                      return@label33
                   }
@@ -766,7 +766,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
          }
 
          public override fun hashCode(): Int {
-            return (Integer.hashCode(this.vehicleId) * 31 + java.lang.Long.hashCode(this.receivedAt)) * 31 + this.threats.hashCode()
+            return (Integer.hashCode(this.vehicleId) * 31 + Long.hashCode(this.receivedAt)) * 31 + this.threats.hashCode()
          }
 
          public override operator fun equals(other: Any?): Boolean {
@@ -787,7 +787,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
          }
       }
 
-      private data class ServerThreat(kind: String, mode: String, pitbull: Boolean, pos: Vec3, entityId: Int, range: Double) {
+      private data class ServerThreat(val kind: String, val mode: String, val pitbull: Boolean, val pos: Vec3, val entityId: Int, val range: Double) {
          public final val kind: String
          public final val mode: String
          public final val pitbull: Boolean
@@ -845,11 +845,11 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
 
          public override fun hashCode(): Int {
             return (
-                     (((this.kind.hashCode() * 31 + this.mode.hashCode()) * 31 + java.lang.Boolean.hashCode(this.pitbull)) * 31 + this.pos.hashCode()) * 31
+                     (((this.kind.hashCode() * 31 + this.mode.hashCode()) * 31 + Boolean.hashCode(this.pitbull)) * 31 + this.pos.hashCode()) * 31
                         + Integer.hashCode(this.entityId)
                   )
                   * 31
-               + java.lang.Double.hashCode(this.range)
+               + Double.hashCode(this.range)
          }
 
          public override operator fun equals(other: Any?): Boolean {
@@ -870,14 +870,14 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                } else if (this.entityId != var2.entityId) {
                   return false
                } else {
-                  return java.lang.Double.compare(this.range, var2.range) == 0
+                  return Double.compare(this.range, var2.range) == 0
                }
             }
          }
       }
    }
 
-   public data class Threat(bearing: Double, proximity: Double, type: com.atsuishio.superbwarfare.client.flightdisplay.RwrDisplayState.Type, tracking: Boolean) {
+   public data class Threat(val bearing: Double, val proximity: Double, val type: com.atsuishio.superbwarfare.client.flightdisplay.RwrDisplayState.Type, val tracking: Boolean) {
       public final val bearing: Double
       public final val proximity: Double
       public final val type: com.atsuishio.superbwarfare.client.flightdisplay.RwrDisplayState.Type
@@ -920,8 +920,8 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
       }
 
       public override fun hashCode(): Int {
-         return ((java.lang.Double.hashCode(this.bearing) * 31 + java.lang.Double.hashCode(this.proximity)) * 31 + this.type.hashCode()) * 31
-            + java.lang.Boolean.hashCode(this.tracking)
+         return ((Double.hashCode(this.bearing) * 31 + Double.hashCode(this.proximity)) * 31 + this.type.hashCode()) * 31
+            + Boolean.hashCode(this.tracking)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -931,9 +931,9 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
             return false
          } else {
             val var2: RwrDisplayState.Threat = other as RwrDisplayState.Threat
-            if (java.lang.Double.compare(this.bearing, (other as RwrDisplayState.Threat).bearing) != 0) {
+            if (Double.compare(this.bearing, (other as RwrDisplayState.Threat).bearing) != 0) {
                return false
-            } else if (java.lang.Double.compare(this.proximity, var2.proximity) != 0) {
+            } else if (Double.compare(this.proximity, var2.proximity) != 0) {
                return false
             } else if (this.type != var2.type) {
                return false

@@ -103,22 +103,22 @@ internal object GaugePainter {
             this.heading(g, s)
             break
          case 4:
-            val var22: java.lang.String = this.words("THROTTLE", "РУД")
-            val var24: java.lang.Double = s.getThrottle()
+            val var22: String = this.words("THROTTLE", "РУД")
+            val var24: Double = s.getThrottle()
             dial$default(this, g, var22, "%", 0.0, 100.0, 10.0, 20.0, (var24 ?: 0.0) * 100.0, null, null, 95.0, null, null, null, 0, 31488, null)
             break
          case 5:
             this.airspeed(g, s)
             break
          case 6:
-            val var21: java.lang.String = this.words("MACH", "ЧИСЛО М")
-            val var23: java.lang.Double = s.getMach()
+            val var21: String = this.words("MACH", "ЧИСЛО М")
+            val var23: Double = s.getMach()
             dial$default(this, g, var21, "M", 0.0, 2.0, 0.05, 0.5, var23 ?: 0.0, null, null, 1.85, null, null, null, 1, 15104, null)
             break
          case 7:
-            val var14: java.lang.String = this.words("AOA", "УГОЛ АТАКИ")
-            val `$this$paint_u24lambda_u240`: java.lang.String = this.words("DEG", "ГРАД")
-            val var17: java.lang.Double = s.getAngleOfAttack()
+            val var14: String = this.words("AOA", "УГОЛ АТАКИ")
+            val `$this$paint_u24lambda_u240`: String = this.words("DEG", "ГРАД")
+            val var17: Double = s.getAngleOfAttack()
             dial$default(this, g, var14, `$this$paint_u24lambda_u240`, -10.0, 40.0, 1.0, 10.0, var17 ?: 0.0, 0.0, 15.0, 25.0, null, 15.0, 25.0, 0, 18432, null)
             break
          case 8:
@@ -134,12 +134,12 @@ internal object GaugePainter {
             this.rotorRpm(g, s)
             break
          case 12:
-            val var20: java.lang.String = this.words("TORQUE", "МОМЕНТ")
-            val var10008: java.lang.Double = s.getTorque()
+            val var20: String = this.words("TORQUE", "МОМЕНТ")
+            val var10008: Double = s.getTorque()
             dial$default(this, g, var20, "%", 0.0, 120.0, 5.0, 20.0, (var10008 ?: 0.0) * 100.0, 0.0, 100.0, 100.0, null, null, null, 0, 30720, null)
             break
          case 13:
-            val var19: java.lang.Double = s.getFuel()
+            val var19: Double = s.getFuel()
             this.fuel(g, var19 ?: 0.72)
             break
          case 14:
@@ -156,7 +156,7 @@ internal object GaugePainter {
             if (!s.getEngineRunning()) {
                var16 = 0.0
             } else {
-               val var18: java.lang.Double = s.getThrottle()
+               val var18: Double = s.getThrottle()
                var16 = 58.0 + 42.0 * RangesKt.coerceIn(var18 ?: 0.0, 0.0, 1.0) + (if (s.getAfterburner()) 2.0 else 0.0)
             }
 
@@ -186,7 +186,7 @@ internal object GaugePainter {
             if (!s.getEngineRunning()) {
                var10000 = 20.0
             } else {
-               val var10002: java.lang.Double = s.getThrottle()
+               val var10002: Double = s.getThrottle()
                var10000 = 320.0 + 480.0 * RangesKt.coerceIn(var10002 ?: 0.0, 0.0, 1.0) + (if (s.getAfterburner()) 140.0 else 0.0)
             }
 
@@ -299,14 +299,14 @@ internal object GaugePainter {
 
       for (double vxx = lo; vxx <= hi + 1.0E-6; vxx += major) {
          val var31: Double = Math.toRadians(this.sweep(vxx, lo, hi))
-         val var10000: java.lang.String
+         val var10000: String
          if (digits > 0) {
             val var27: Locale = Locale.ROOT
-            val var33: java.lang.String = "%.$digitsf"
+            val var33: String = "%.$digitsf"
             val var29: Array<Any> = new Object[]{vxx}
-            var10000 = java.lang.String.format(var27, var33, Arrays.copyOf(var29, var29.length))
+            var10000 = String.format(var27, var33, Arrays.copyOf(var29, var29.length))
          } else {
-            var10000 = if (vxx == Math.floor(vxx)) java.lang.String.valueOf(vxx.toInt()) else java.lang.String.valueOf(vxx)
+            var10000 = if (vxx == Math.floor(vxx)) String.valueOf(vxx.toInt()) else String.valueOf(vxx)
          }
 
          DisplayDraw.INSTANCE
@@ -315,8 +315,8 @@ internal object GaugePainter {
             )
       }
 
-      DisplayDraw.INSTANCE.text(g, title, 128.0F, 170.0F, 1.5F, this.getLABEL(), DisplayDraw.Align.CENTER)
-      DisplayDraw.INSTANCE.text(g, unit, 128.0F, 90.0F, 1.4F, this.getLABEL(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, title, 128.0F, 170.0F, 1.5F, this.getLABEL(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, unit, 128.0F, 90.0F, 1.4F, this.getLABEL(), DisplayDraw.Align.CENTER)
       needle$default(this, g, this.sweep(value, lo, hi), 102.0F, 7.0F, 0, 0.0F, 48, null)
    }
 
@@ -381,7 +381,7 @@ internal object GaugePainter {
          DisplayDraw.INSTANCE
             .text(
                g,
-               java.lang.String.valueOf(var9),
+               String.valueOf(var9),
                128.0F + Math.sin(var11).toFloat() * 76.0F,
                128.0F - Math.cos(var11).toFloat() * 76.0F,
                2.4F,
@@ -391,17 +391,17 @@ internal object GaugePainter {
       }
 
       if (this.getRu()) {
-         DisplayDraw.INSTANCE.text(g, "Н", 128.0F, 92.0F, 1.8F, this.getLABEL(), DisplayDraw.Align.CENTER)
-         DisplayDraw.INSTANCE.text(g, "x100 М", 128.0F, 166.0F, 1.3F, this.getLABEL(), DisplayDraw.Align.CENTER)
+         DisplayDraw.text(g, "Н", 128.0F, 92.0F, 1.8F, this.getLABEL(), DisplayDraw.Align.CENTER)
+         DisplayDraw.text(g, "x100 М", 128.0F, 166.0F, 1.3F, this.getLABEL(), DisplayDraw.Align.CENTER)
          needle$default(this, g, altimeter$frac(s.getAltitude(), 10000.0), 66.0F, 13.0F, 0, 14.0F, 16, null)
          needle$default(this, g, altimeter$frac(s.getAltitude(), 1000.0), 106.0F, 7.0F, 0, 0.0F, 48, null)
       } else {
          val var10: Double = s.getAltitude() * 3.28084
-         DisplayDraw.INSTANCE.text(g, "ALT", 128.0F, 84.0F, 1.5F, this.getLABEL(), DisplayDraw.Align.CENTER)
-         DisplayDraw.INSTANCE.text(g, "100 FEET", 128.0F, 102.0F, 1.2F, this.getLABEL(), DisplayDraw.Align.CENTER)
+         DisplayDraw.text(g, "ALT", 128.0F, 84.0F, 1.5F, this.getLABEL(), DisplayDraw.Align.CENTER)
+         DisplayDraw.text(g, "100 FEET", 128.0F, 102.0F, 1.2F, this.getLABEL(), DisplayDraw.Align.CENTER)
          val var12: Locale = Locale.ROOT
          val var14: Array<Any> = new Object[]{RangesKt.coerceIn(var10, 0.0, 99999.0).toInt() / 10 * 10}
-         val var10002: java.lang.String = java.lang.String.format(var12, "%5d", Arrays.copyOf(var14, var14.length))
+         val var10002: String = String.format(var12, "%5d", Arrays.copyOf(var14, var14.length))
          this.drum(g, var10002)
          needle$default(this, g, altimeter$frac(var10, 1000.0), 106.0F, 7.0F, 0, 0.0F, 48, null)
       }
@@ -520,7 +520,7 @@ internal object GaugePainter {
       if (var18 > 0 && var16 <= var17 || var18 < 0 && var17 <= var16) {
          while (true) {
             val var19: Double = Math.toRadians(var16.toDouble() - h)
-            var var10000: java.lang.String
+            var var10000: String
             switch (d) {
                case 0:
                   var10000 = this.words("N", "С")
@@ -535,7 +535,7 @@ internal object GaugePainter {
                   var10000 = this.words("W", "З")
                   break
                default:
-                  var10000 = java.lang.String.valueOf(var16 / 10)
+                  var10000 = String.valueOf(var16 / 10)
             }
 
             DisplayDraw.INSTANCE
@@ -575,22 +575,22 @@ internal object GaugePainter {
       }
 
       `s$iv`.draw()
-      val var11: Array<java.lang.String>
-      val var10000: Array<java.lang.String> = var11 = if (this.getRu())
-         new java.lang.String[]{"0", "1", "2", "3", "4"}
+      val var11: Array<String>
+      val var10000: Array<String> = var11 = if (this.getRu())
+         new String[]{"0", "1", "2", "3", "4"}
          else
-         new java.lang.String[]{"0", "3", "6", "9", "12"}
+         new String[]{"0", "3", "6", "9", "12"}
       var var14: Int = 0
 
       for (int var15 = var10000.length; var14 < var15; var14++) {
-         val var16: java.lang.String = var11[var14]
+         val var16: String = var11[var14]
          val var17: Double = Math.toRadians(-90.0 + var14.toDouble() * 45.0)
          DisplayDraw.INSTANCE
             .text(g, var16, 128.0F + Math.sin(var17).toFloat() * 74.0F, 128.0F - Math.cos(var17).toFloat() * 74.0F, 1.9F, this.getLABEL(), DisplayDraw.Align.CENTER)
       }
 
-      DisplayDraw.INSTANCE.text(g, this.words("FUEL QTY", "ТОПЛИВО"), 128.0F, 168.0F, 1.5F, this.getLABEL(), DisplayDraw.Align.CENTER)
-      DisplayDraw.INSTANCE.text(g, this.words("LBS x1000", "Т"), 128.0F, 188.0F, 1.2F, this.getLABEL(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, this.words("FUEL QTY", "ТОПЛИВО"), 128.0F, 168.0F, 1.5F, this.getLABEL(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, this.words("LBS x1000", "Т"), 128.0F, 188.0F, 1.2F, this.getLABEL(), DisplayDraw.Align.CENTER)
       needle$default(this, g, -90.0 + RangesKt.coerceIn(fraction, 0.0, 1.0) * 180.0, 102.0F, 7.0F, 0, 0.0F, 48, null)
    }
 
@@ -612,7 +612,7 @@ internal object GaugePainter {
          DisplayDraw.INSTANCE
             .text(
                g,
-               java.lang.String.valueOf(var14),
+               String.valueOf(var14),
                128.0F + Math.sin(var16).toFloat() * 80.0F,
                128.0F - Math.cos(var16).toFloat() * 80.0F,
                2.0F,
@@ -696,9 +696,9 @@ internal object GaugePainter {
             .text(
                g,
                if (var40 >= 1000.0)
-                  "${StringsKt.removeSuffix(java.lang.String.valueOf(var40 / 1000.toDouble()), ".0")}k"
+                  "${StringsKt.removeSuffix(String.valueOf(var40 / 1000.toDouble()), ".0")}k"
                   else
-                  java.lang.String.valueOf(var40.toInt()),
+                  String.valueOf(var40.toInt()),
                128.0F + Math.sin(ax).toFloat() * 76.0F,
                128.0F - Math.cos(ax).toFloat() * 76.0F,
                1.8F,
@@ -707,9 +707,9 @@ internal object GaugePainter {
             )
       }
 
-      DisplayDraw.INSTANCE.text(g, this.words("RAD ALT", "РВ"), 128.0F, 84.0F, 1.5F, this.getLABEL(), DisplayDraw.Align.CENTER)
-      DisplayDraw.INSTANCE.text(g, this.words("FEET", "М"), 128.0F, 102.0F, 1.3F, this.getLABEL(), DisplayDraw.Align.CENTER)
-      var var10000: java.lang.Double = s.getRadarAltitude()
+      DisplayDraw.text(g, this.words("RAD ALT", "РВ"), 128.0F, 84.0F, 1.5F, this.getLABEL(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, this.words("FEET", "М"), 128.0F, 102.0F, 1.3F, this.getLABEL(), DisplayDraw.Align.CENTER)
+      var var10000: Double = s.getRadarAltitude()
       if (var10000 != null) {
          val var29: Double = var10000.toDouble()
          var10000 = if (INSTANCE.getRu()) var29 else var29 * 3.28084 / 5.toDouble()
@@ -720,7 +720,7 @@ internal object GaugePainter {
       if (var10000 != null && !(var10000 > 1000.0)) {
          val var27: Locale = Locale.ROOT
          val var32: Array<Any> = new Object[]{if (this.getRu()) var10000.toDouble().toInt() else (int)(var10000 * 5.toDouble())}
-         val var10002: java.lang.String = java.lang.String.format(var27, "%4d", Arrays.copyOf(var32, var32.length))
+         val var10002: String = String.format(var27, "%4d", Arrays.copyOf(var32, var32.length))
          this.drum(g, var10002)
          needle$default(this, g, this.raltAngle(var10000), 102.0F, 7.0F, 0, 0.0F, 48, null)
       } else {
@@ -728,7 +728,7 @@ internal object GaugePainter {
          `s$iv` = DisplayDraw.Shapes(g)
          `s$iv`.poly(new float[]{102.0F, 156.0F, 154.0F, 156.0F, 154.0F, 180.0F, 102.0F, 180.0F}, -2083798)
          `s$iv`.draw()
-         DisplayDraw.INSTANCE.text(g, this.words("OFF", "ОТКЛ"), 128.0F, 169.0F, 1.8F, this.getNEEDLE(), DisplayDraw.Align.CENTER)
+         DisplayDraw.text(g, this.words("OFF", "ОТКЛ"), 128.0F, 169.0F, 1.8F, this.getNEEDLE(), DisplayDraw.Align.CENTER)
          needle$default(this, g, 165.0, 102.0F, 7.0F, 0, 0.0F, 48, null)
       }
    }
@@ -768,9 +768,9 @@ internal object GaugePainter {
       `$this$turnSlip_u24lambda_u2412`.disc(128.0F + slip.toFloat() * 46.0F, 180.0F + Math.abs(slip).toFloat() * 3.0F, 11.0F, 0.0F, -15066598, 24)
       `$this$turnSlip_u24lambda_u2412`.disc(var22, 180.0F + Math.abs(slip).toFloat() * 3.0F, 9.0F, 0.0F, -1513248, 24)
       `s$iv`.draw()
-      DisplayDraw.INSTANCE.text(g, this.words("TURN", "ПОВОРОТ"), 128.0F, 84.0F, 1.5F, this.getLABEL(), DisplayDraw.Align.CENTER)
-      DisplayDraw.INSTANCE.text(g, this.words("L", "Л"), 78.0F, 118.0F, 1.6F, this.getLABEL(), DisplayDraw.Align.CENTER)
-      DisplayDraw.INSTANCE.text(g, this.words("R", "П"), 178.0F, 118.0F, 1.6F, this.getLABEL(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, this.words("TURN", "ПОВОРОТ"), 128.0F, 84.0F, 1.5F, this.getLABEL(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, this.words("L", "Л"), 78.0F, 118.0F, 1.6F, this.getLABEL(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, this.words("R", "П"), 178.0F, 118.0F, 1.6F, this.getLABEL(), DisplayDraw.Align.CENTER)
       needle$default(this, g, rate, 94.0F, 9.0F, 0, 10.0F, 16, null)
    }
 
@@ -783,7 +783,7 @@ internal object GaugePainter {
          128.0F, 190.0F, 12.0F, 0.0F, if (rounds != null && rounds != Integer.MAX_VALUE && IntRange(1, 49).contains(rounds)) -2083798 else -12578800, 24
       )
       `s$iv`.draw()
-      val var16: java.lang.String
+      val var16: String
       if (rounds == null) {
          var16 = "----"
       } else if (rounds == Integer.MAX_VALUE) {
@@ -791,7 +791,7 @@ internal object GaugePainter {
       } else {
          val var12: Locale = Locale.ROOT
          val var13: Array<Any> = new Object[]{RangesKt.coerceIn(rounds, 0, 9999)}
-         var16 = java.lang.String.format(var12, "%4d", Arrays.copyOf(var13, var13.length))
+         var16 = String.format(var12, "%4d", Arrays.copyOf(var13, var13.length))
       }
 
       var var10006: Int
@@ -808,8 +808,8 @@ internal object GaugePainter {
       }
 
       var17.text(g, var16, 128.0F, 130.0F, 4.2F, var10006, DisplayDraw.Align.CENTER)
-      DisplayDraw.INSTANCE.text(g, this.words("ROUNDS", "СНАРЯДЫ"), 128.0F, 68.0F, 1.7F, this.getLABEL(), DisplayDraw.Align.CENTER)
-      DisplayDraw.INSTANCE.text(g, this.words("LOW", "МАЛО"), 128.0F, 212.0F, 1.2F, this.getLABEL(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, this.words("ROUNDS", "СНАРЯДЫ"), 128.0F, 68.0F, 1.7F, this.getLABEL(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, this.words("LOW", "МАЛО"), 128.0F, 212.0F, 1.2F, this.getLABEL(), DisplayDraw.Align.CENTER)
    }
 
    private fun asiAngle(v: Double): Double {
@@ -850,7 +850,7 @@ internal object GaugePainter {
          DisplayDraw.INSTANCE
             .text(
                g,
-               java.lang.String.valueOf((int)(vxx / 100.toDouble())),
+               String.valueOf((int)(vxx / 100.toDouble())),
                128.0F + Math.sin(var26).toFloat() * 76.0F,
                128.0F - Math.cos(var26).toFloat() * 76.0F,
                2.1F,
@@ -859,12 +859,12 @@ internal object GaugePainter {
             )
       }
 
-      DisplayDraw.INSTANCE.text(g, this.words("AIRSPEED", "УС"), 128.0F, 84.0F, 1.5F, this.getLABEL(), DisplayDraw.Align.CENTER)
-      DisplayDraw.INSTANCE.text(g, this.words("KNOTS x100", "КМ/Ч x100"), 128.0F, 102.0F, 1.2F, this.getLABEL(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, this.words("AIRSPEED", "УС"), 128.0F, 84.0F, 1.5F, this.getLABEL(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, this.words("KNOTS x100", "КМ/Ч x100"), 128.0F, 102.0F, 1.2F, this.getLABEL(), DisplayDraw.Align.CENTER)
       if (!this.getRu()) {
          val var28: Locale = Locale.ROOT
          val var31: Array<Any> = new Object[]{RangesKt.coerceIn(value, 0.0, 999.0).toInt()}
-         val var10002: java.lang.String = java.lang.String.format(var28, "%3d", Arrays.copyOf(var31, var31.length))
+         val var10002: String = String.format(var28, "%3d", Arrays.copyOf(var31, var31.length))
          this.drum(g, var10002)
          val var27: Double = this.asiAngle(750.0)
          val `this_$ivx`: DisplayDraw = DisplayDraw.INSTANCE
@@ -919,7 +919,7 @@ internal object GaugePainter {
          -16448251
       )
       `s$iv`.draw()
-      DisplayDraw.INSTANCE.text(g, text, 128.0F, 168.0F + 1.0F, 2.2F, this.getNEEDLE(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, text, 128.0F, 168.0F + 1.0F, 2.2F, this.getNEEDLE(), DisplayDraw.Align.CENTER)
    }
 
    private fun vviAngle(v: Double): Double {
@@ -982,7 +982,7 @@ internal object GaugePainter {
                DisplayDraw.INSTANCE
                   .text(
                      g,
-                     if (mxxx == Math.floor(mxxx)) java.lang.String.valueOf(mxxx.toInt()) else ".5",
+                     if (mxxx == Math.floor(mxxx)) String.valueOf(mxxx.toInt()) else ".5",
                      128.0F + Math.sin(var42).toFloat() * 76.0F,
                      128.0F - Math.cos(var42).toFloat() * 76.0F,
                      1.9F,
@@ -993,10 +993,10 @@ internal object GaugePainter {
          }
       }
 
-      DisplayDraw.INSTANCE.text(g, this.words("UP", "ВВЕРХ"), 98.0F, 102.0F, 1.3F, this.getLABEL(), DisplayDraw.Align.CENTER)
-      DisplayDraw.INSTANCE.text(g, this.words("DN", "ВНИЗ"), 98.0F, 154.0F, 1.3F, this.getLABEL(), DisplayDraw.Align.CENTER)
-      DisplayDraw.INSTANCE.text(g, this.words("VERT", "ВАР"), 156.0F, 104.0F, 1.5F, this.getLABEL(), DisplayDraw.Align.CENTER)
-      DisplayDraw.INSTANCE.text(g, this.words("1000 FPM", "М/С"), 156.0F, 152.0F, 1.1F, this.getLABEL(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, this.words("UP", "ВВЕРХ"), 98.0F, 102.0F, 1.3F, this.getLABEL(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, this.words("DN", "ВНИЗ"), 98.0F, 154.0F, 1.3F, this.getLABEL(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, this.words("VERT", "ВАР"), 156.0F, 104.0F, 1.5F, this.getLABEL(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, this.words("1000 FPM", "М/С"), 156.0F, 152.0F, 1.1F, this.getLABEL(), DisplayDraw.Align.CENTER)
       needle$default(
          this, g, this.vviAngle(if (this.getRu()) s.getVerticalSpeed() else s.getVerticalSpeed() * 196.85 / 1000.0), 102.0F, 7.0F, 0, 0.0F, 48, null
       )
@@ -1008,7 +1008,7 @@ internal object GaugePainter {
    }
 
    private fun gMeter(g: GuiGraphics, s: FlightDisplayState) {
-      val var10000: java.lang.Double = s.getLiftG()
+      val var10000: Double = s.getLiftG()
       val load: Double = var10000 ?: 1.0
       if (s.getLiftG() != null) {
          peakHigh = Math.max(peakHigh, load)
@@ -1030,7 +1030,7 @@ internal object GaugePainter {
 
    private fun rwr(g: GuiGraphics, r: RwrDisplayState) {
       if (this.getRu()) {
-         AvionicsPagesPainter.INSTANCE.paintSpo15Gauge(g, r, 128.0F, 128.0F, 120.0F)
+         AvionicsPagesPainter.paintSpo15Gauge(g, r, 128.0F, 128.0F, 120.0F)
       } else {
          val outer: Float = 110.0F
          val blink: Boolean = System.currentTimeMillis() / 250L % 2L == 0L
@@ -1093,7 +1093,7 @@ internal object GaugePainter {
                }
 
                `s$ivx`.draw()
-               var var10000: java.lang.String
+               var var10000: String
                switch (GaugePainter.WhenMappings.$EnumSwitchMapping$1[t.getType().ordinal()]) {
                   case 1:
                      var10000 = "F"
@@ -1108,34 +1108,34 @@ internal object GaugePainter {
                      throw NoWhenBranchMatchedException()
                }
 
-               DisplayDraw.INSTANCE.text(g, var10000, var25, var26 + 1.0F, 2.0F, color, DisplayDraw.Align.CENTER)
+               DisplayDraw.text(g, var10000, var25, var26 + 1.0F, 2.0F, color, DisplayDraw.Align.CENTER)
             }
          }
 
          if (r.getLocked()) {
-            DisplayDraw.INSTANCE.text(g, "LOCK", 128.0F, 128.0F - outer * 0.45F, 1.7F, -867792, DisplayDraw.Align.CENTER)
+            DisplayDraw.text(g, "LOCK", 128.0F, 128.0F - outer * 0.45F, 1.7F, -867792, DisplayDraw.Align.CENTER)
          }
 
          if (r.getLaunch() && blink) {
-            DisplayDraw.INSTANCE.text(g, "LAUNCH", 128.0F, 128.0F + outer * 0.45F, 1.9F, -2083798, DisplayDraw.Align.CENTER)
+            DisplayDraw.text(g, "LAUNCH", 128.0F, 128.0F + outer * 0.45F, 1.9F, -2083798, DisplayDraw.Align.CENTER)
          }
 
          if (!r.getLive()) {
-            DisplayDraw.INSTANCE.text(g, this.words("RWR", "СПО"), 128.0F, 128.0F + outer * 0.45F, 1.5F, dimGreen, DisplayDraw.Align.CENTER)
+            DisplayDraw.text(g, this.words("RWR", "СПО"), 128.0F, 128.0F + outer * 0.45F, 1.5F, dimGreen, DisplayDraw.Align.CENTER)
          }
       }
    }
 
    private fun rotorRpm(g: GuiGraphics, s: FlightDisplayState) {
-      val var10000: java.lang.Double = s.getRotorRpm()
+      val var10000: Double = s.getRotorRpm()
       val n2: Double = (var10000 ?: 0.0) * 100.0
       val nr: Double = RangesKt.coerceAtLeast(n2 - 1.0, 0.0)
       dial$default(
          this, g, this.words("ROTOR", "НЕСУЩИЙ"), this.words("% RPM", "% ОБ"), 0.0, 110.0, 5.0, 10.0, n2, 95.0, 105.0, 105.0, null, null, null, 0, 30720, null
       )
       this.needle(g, this.sweep(nr, 0.0, 110.0), 90.0F, 6.0F, -30180, 14.0F)
-      DisplayDraw.INSTANCE.text(g, "N2", 88.0F, 194.0F, 1.3F, this.getNEEDLE(), DisplayDraw.Align.CENTER)
-      DisplayDraw.INSTANCE.text(g, "NR", 168.0F, 194.0F, 1.3F, -30180, DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, "N2", 88.0F, 194.0F, 1.3F, this.getNEEDLE(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, "NR", 168.0F, 194.0F, 1.3F, -30180, DisplayDraw.Align.CENTER)
    }
 
    private fun glass(g: GuiGraphics) {
@@ -1277,7 +1277,7 @@ internal object GaugePainter {
       @JvmStatic
       public GaugePainter.Kind.Companion Companion = GaugePainter.Kind.Companion(null);
       @JvmStatic
-      private java.util.Map<java.lang.String, GaugePainter.Kind> byName
+      private java.util.Map<String, GaugePainter.Kind> byName
 
       init {
          this.live = live
@@ -1305,7 +1305,7 @@ internal object GaugePainter {
 
          public fun of(name: String?): com.atsuishio.superbwarfare.client.flightdisplay.GaugePainter.Kind? {
             if (name != null) {
-               val var10000: java.lang.String = name.toUpperCase(Locale.ROOT)
+               val var10000: String = name.toUpperCase(Locale.ROOT)
                if (var10000 != null) {
                   return GaugePainter.Kind.access$getByName$cp().get(var10000) as GaugePainter.Kind
                }
@@ -1332,7 +1332,7 @@ internal object GaugePainter {
          private final val SOVIET_LINE: Regex
 
          public fun of(id: String): com.atsuishio.superbwarfare.client.flightdisplay.GaugePainter.Style {
-            val name: java.lang.String = StringsKt.removePrefix(StringsKt.substringAfter$default(id, ':', null, 2, null), "heli_")
+            val name: String = StringsKt.removePrefix(StringsKt.substringAfter$default(id, ':', null, 2, null), "heli_")
             if (name == "j_26") {
                return GaugePainter.Style.AMERICAN
             } else {

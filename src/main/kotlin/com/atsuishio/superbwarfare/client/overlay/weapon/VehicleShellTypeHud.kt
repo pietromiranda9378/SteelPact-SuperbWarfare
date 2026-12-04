@@ -30,13 +30,13 @@ public object VehicleShellTypeHud {
          if (var10000 != null) {
             val var42: VehicleSelectedRoundSnapshot = VehicleSelectedRoundSnapshot.Companion.capture(var10000)
             if (var42 != null) {
-               val var43: java.lang.String = this.typeKey$superbwarfare(var42.getType())
-               val var44: java.lang.String = if (var43 != null) Component.translatable(var43).getString() else null
+               val var43: String = this.typeKey$superbwarfare(var42.getType())
+               val var44: String = if (var43 != null) Component.translatable(var43).getString() else null
                val var45: VehicleSelectedRoundMetadata = VehicleSelectedRoundMetadata.INSTANCE
                val var10001: Component = var42.getDesignation()
-               val var31: java.lang.String = CollectionsKt.joinToString$default(
+               val var31: String = CollectionsKt.joinToString$default(
                   CollectionsKt.listOfNotNull(
-                     new java.lang.String[]{var44, var45.separateDesignation(if (var10001 != null) var10001.getString() else null, var44)}
+                     new String[]{var44, var45.separateDesignation(if (var10001 != null) var10001.getString() else null, var44)}
                   ),
                   " | ",
                   null,
@@ -47,7 +47,7 @@ public object VehicleShellTypeHud {
                   62,
                   null
                )
-               val var46: java.lang.String = if (!StringsKt.isBlank(var31)) var31 else null
+               val var46: String = if (!StringsKt.isBlank(var31)) var31 else null
                if (var46 != null) {
                   var var29: Font
                   run label82@{
@@ -69,14 +69,14 @@ public object VehicleShellTypeHud {
                   if (var50 != null) {
                      val var33: Int = var50
                      val available: Int = layout.getShellWidth()
-                     val first: java.lang.String = var29.plainSubstrByWidth(var46, available)
-                     val var51: java.lang.String = var46.substring(first.length())
-                     val rest: java.lang.String = StringsKt.trim(var51).toString()
+                     val first: String = var29.plainSubstrByWidth(var46, available)
+                     val var51: String = var46.substring(first.length())
+                     val rest: String = StringsKt.trim(var51).toString()
                      val var52: java.util.List = if (StringsKt.isBlank(rest))
-                        CollectionsKt.listOf(first)
+                        listOf(first)
                         else
-                        CollectionsKt.listOf(
-                           new java.lang.String[]{
+                        listOf(
+                           new String[]{
                               first, if (var29.width(rest) <= available) rest else "${var29.plainSubstrByWidth(rest, available - var29.width("…"))}…"
                            }
                         )
@@ -84,10 +84,10 @@ public object VehicleShellTypeHud {
                      if (!left.hasNext()) {
                         throw NoSuchElementException()
                      } else {
-                        var var36: Int = var29.width(left.next() as java.lang.String)
+                        var var36: Int = var29.width(left.next() as String)
 
                         while (left.hasNext()) {
-                           val var39: Int = var29.width(left.next() as java.lang.String)
+                           val var39: Int = var29.width(left.next() as String)
                            if (var36 < var39) {
                               var36 = var39
                            }
@@ -103,7 +103,7 @@ public object VehicleShellTypeHud {
 
                         while (var37.hasNext()) {
                            val var41: Int = var40++
-                           val line: java.lang.String = var37.next() as java.lang.String
+                           val line: String = var37.next() as String
                            graphics.drawString(var29, line, var35 + (var34 - var29.width(line)) / 2, var33 + var41 * var29.lineHeight, -920329, true)
                         }
                      }
@@ -122,7 +122,7 @@ public object VehicleShellTypeHud {
       } else {
          val var10000: NominalBallisticsDescriptor = data.get(GunProp.NOMINAL_BALLISTICS)
          if (var10000 != null) {
-            val var8: java.lang.String = var10000.getProjectileProfile()
+            val var8: String = var10000.getProjectileProfile()
             if (var8 != null) {
                val var9: ResourceLocation = ResourceLocation.tryParse(var8)
                if (var9 == null) {
@@ -144,7 +144,7 @@ public object VehicleShellTypeHud {
    }
 
    internal fun typeKey(type: ProjectileHullDamageClass?): String? {
-      var var10000: java.lang.String
+      var var10000: String
       switch (type == null ? -1 : VehicleShellTypeHud.WhenMappings.$EnumSwitchMapping$0[type.ordinal()]) {
          case -1:
          case 9:

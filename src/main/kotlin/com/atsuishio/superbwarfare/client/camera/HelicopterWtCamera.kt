@@ -187,7 +187,7 @@ public object HelicopterWtCamera {
                         .helicopterChaseFrame$superbwarfare(
                            request.getVehicle(),
                            request.getPartialTicks(),
-                           AircraftChaseCameraOffset.INSTANCE.chase(request.getVehicle().getVehicleType(), seat.getAircraftCameraPos())
+                           AircraftChaseCameraOffset.chase(request.getVehicle().getVehicleType(), seat.getAircraftCameraPos())
                         )
                      val pivot: Vec3 = chase.getCenter().add(0.0, chase.getRadius() * 0.22, 0.0)
                      val held: Vec2 = VehicleFreeCameraController.heldRotation(request.getPlayer(), request.getVehicle())
@@ -196,17 +196,17 @@ public object HelicopterWtCamera {
                         else
                         aimDirection(request.getPlayer(), request.getVehicle(), request.getPartialTicks())
                      var var10: Double = look.x
-                     if (java.lang.Double.isInfinite(look.x) || java.lang.Double.isNaN(var10)) {
+                     if (Double.isInfinite(look.x) || Double.isNaN(var10)) {
                         return@label76
                      }
 
                      var10 = look.y
-                     if (java.lang.Double.isInfinite(look.y) || java.lang.Double.isNaN(var10)) {
+                     if (Double.isInfinite(look.y) || Double.isNaN(var10)) {
                         return@label76
                      }
 
                      var10 = look.z
-                     if (java.lang.Double.isInfinite(look.z) || java.lang.Double.isNaN(var10)) {
+                     if (Double.isInfinite(look.z) || Double.isNaN(var10)) {
                         return@label76
                      }
 

@@ -74,14 +74,14 @@ public data class RunningGearRenderState(leftWheelRotation: Float,
       return (
                (
                         (
-                                 (java.lang.Float.hashCode(this.leftWheelRotation) * 31 + java.lang.Float.hashCode(this.rightWheelRotation)) * 31
-                                    + java.lang.Float.hashCode(this.leftTrackPhase)
+                                 (Float.hashCode(this.leftWheelRotation) * 31 + Float.hashCode(this.rightWheelRotation)) * 31
+                                    + Float.hashCode(this.leftTrackPhase)
                               )
                               * 31
-                           + java.lang.Float.hashCode(this.rightTrackPhase)
+                           + Float.hashCode(this.rightTrackPhase)
                      )
                      * 31
-                  + java.lang.Float.hashCode(this.rudderRotation)
+                  + Float.hashCode(this.rudderRotation)
             )
             * 31
          + Integer.hashCode(this.trackAnimationLength)
@@ -94,15 +94,15 @@ public data class RunningGearRenderState(leftWheelRotation: Float,
          return false
       } else {
          val var2: RunningGearRenderState = other as RunningGearRenderState
-         if (java.lang.Float.compare(this.leftWheelRotation, (other as RunningGearRenderState).leftWheelRotation) != 0) {
+         if (Float.compare(this.leftWheelRotation, (other as RunningGearRenderState).leftWheelRotation) != 0) {
             return false
-         } else if (java.lang.Float.compare(this.rightWheelRotation, var2.rightWheelRotation) != 0) {
+         } else if (Float.compare(this.rightWheelRotation, var2.rightWheelRotation) != 0) {
             return false
-         } else if (java.lang.Float.compare(this.leftTrackPhase, var2.leftTrackPhase) != 0) {
+         } else if (Float.compare(this.leftTrackPhase, var2.leftTrackPhase) != 0) {
             return false
-         } else if (java.lang.Float.compare(this.rightTrackPhase, var2.rightTrackPhase) != 0) {
+         } else if (Float.compare(this.rightTrackPhase, var2.rightTrackPhase) != 0) {
             return false
-         } else if (java.lang.Float.compare(this.rudderRotation, var2.rudderRotation) != 0) {
+         } else if (Float.compare(this.rudderRotation, var2.rudderRotation) != 0) {
             return false
          } else {
             return this.trackAnimationLength == var2.trackAnimationLength

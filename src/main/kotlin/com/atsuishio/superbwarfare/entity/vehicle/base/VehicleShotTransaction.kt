@@ -17,7 +17,7 @@ internal object VehicleShotTransaction {
          return ShotResult.Companion.rejected(ShotRejectionReason.WRECKED, weaponName)
       } else if (!serverAuthority) {
          return ShotResult.Companion.rejected(ShotRejectionReason.NOT_SERVER_AUTHORITY, weaponName)
-      } else if (!allowsFire.invoke() as java.lang.Boolean) {
+      } else if (!allowsFire.invoke() as Boolean) {
          return ShotResult.Companion.rejected(ShotRejectionReason.ACTION_BLOCKED, weaponName)
       } else {
          val var10000: Any = resolve.invoke()

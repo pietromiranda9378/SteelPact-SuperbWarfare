@@ -22,7 +22,7 @@ public object FarFlightPauseReport {
    private final var worstBack: Double
    private final var worstLabel: String = ""
    private final var inPlace: Int
-   private final var lastNs: Long = java.lang.Long.MIN_VALUE
+   private final var lastNs: Long = Long.MIN_VALUE
 
    @JvmStatic
    public fun paused(entity: Entity, from: Vec3, to: Vec3, velocity: Vec3) {
@@ -36,7 +36,7 @@ public object FarFlightPauseReport {
          val cameraDistance: Double = camera.distanceTo(from)
          val renderBlocks: Double = minecraft.options.getEffectiveRenderDistance() * 16.0
          val insideRender: Boolean = Math.sqrt((from.x - camera.x) * (from.x - camera.x) + (from.z - camera.z) * (from.z - camera.z)) <= renderBlocks
-         val var10000: java.lang.String = EntityType.getKey(entity.getType()).toString()
+         val var10000: String = EntityType.getKey(entity.getType()).toString()
          var now: Int = moved++
          if (insideRender) {
             now = inside++
@@ -46,24 +46,24 @@ public object FarFlightPauseReport {
             now = back++
             if (distance >= worstBack) {
                worstBack = distance
-               val var10001: java.lang.String = entity.getStringUUID()
+               val var10001: String = entity.getStringUUID()
                val var20: Locale = Locale.ROOT
                val var21: Array<Any> = new Object[]{cameraDistance}
-               val var10002: java.lang.String = java.lang.String.format(var20, "%.1f", Arrays.copyOf(var21, var21.length))
+               val var10002: String = String.format(var20, "%.1f", Arrays.copyOf(var21, var21.length))
                worstLabel = "$var10000 $var10001 $var10002 blocks from the camera"
             }
          }
 
          val var33: Logger = Mod.LOGGER
          val var34: Int = entity.getId()
-         val var10003: java.lang.String = entity.getStringUUID()
+         val var10003: String = entity.getStringUUID()
          var var29: Locale = Locale.ROOT
          var var31: Array<Any> = new Object[]{distance}
-         val var10005: java.lang.String = java.lang.String.format(var29, "%.3f", Arrays.copyOf(var31, var31.length))
-         val var10006: java.lang.Boolean = backwards
+         val var10005: String = String.format(var29, "%.3f", Arrays.copyOf(var31, var31.length))
+         val var10006: Boolean = backwards
          var29 = Locale.ROOT
          var31 = new Object[]{cameraDistance}
-         val var10007: java.lang.String = java.lang.String.format(var29, "%.1f", Arrays.copyOf(var31, var31.length))
+         val var10007: String = String.format(var29, "%.1f", Arrays.copyOf(var31, var31.length))
          var33.debug(
             "[SBW PROJECTILE] Far-flight pause move: id={} uuid={} type={} moved={} backwards={} camera_distance={} inside_render_distance={} render_blocks={} game_time={} ns={}",
             var34,
@@ -78,7 +78,7 @@ public object FarFlightPauseReport {
             System.nanoTime()
          )
          val var28: Long = System.nanoTime()
-         if (lastNs == java.lang.Long.MIN_VALUE || var28 - lastNs >= 10000000000L) {
+         if (lastNs == Long.MIN_VALUE || var28 - lastNs >= 10000000000L) {
             INSTANCE.log(var28, "")
          }
       }
@@ -87,12 +87,12 @@ public object FarFlightPauseReport {
    private fun log(now: Long, suffix: String) {
       lastNs = now
       val var10000: Logger = Mod.LOGGER
-      var var10001: java.lang.String = "[SBW PROJECTILE] Far-flight pause moved {} client round(s) to the server's held state ({} back along their flight, max {} blocks: {}; {} inside the render distance); {} paused where they were{}"
+      var var10001: String = "[SBW PROJECTILE] Far-flight pause moved {} client round(s) to the server's held state ({} back along their flight, max {} blocks: {}; {} inside the render distance); {} paused where they were{}"
       val var10002: Int = moved
       val var10003: Int = back
       val var5: Locale = Locale.ROOT
       val var6: Array<Any> = new Object[]{Math.max(0.0, worstBack)}
-      val var10004: java.lang.String = java.lang.String.format(var5, "%.2f", Arrays.copyOf(var6, var6.length))
+      val var10004: String = String.format(var5, "%.2f", Arrays.copyOf(var6, var6.length))
       val var13: java.lang.CharSequence = worstLabel
       val var10005: Any
       if (worstLabel.length() == 0) {
@@ -117,6 +117,6 @@ public object FarFlightPauseReport {
          this.log(System.nanoTime(), " (logged at disconnect)")
       }
 
-      lastNs = java.lang.Long.MIN_VALUE
+      lastNs = Long.MIN_VALUE
    }
 }

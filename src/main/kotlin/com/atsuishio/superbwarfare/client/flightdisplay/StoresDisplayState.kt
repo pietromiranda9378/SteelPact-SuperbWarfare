@@ -105,7 +105,7 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
    fun StoresDisplayState(
       planform: Array<DoubleArray>,
       stations: MutableList<StoresDisplayState.Station>,
-      guns: MutableList<java.lang.String>,
+      guns: MutableList<String>,
       payloadKg: Double,
       live: Boolean,
       flares: Int?,
@@ -118,7 +118,7 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
    fun StoresDisplayState(
       planform: Array<DoubleArray>,
       stations: MutableList<StoresDisplayState.Station>,
-      guns: MutableList<java.lang.String>,
+      guns: MutableList<String>,
       payloadKg: Double,
       live: Boolean,
       flares: Int?
@@ -128,7 +128,7 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
 
    @JvmOverloads
    fun StoresDisplayState(
-      planform: Array<DoubleArray>, stations: MutableList<StoresDisplayState.Station>, guns: MutableList<java.lang.String>, payloadKg: Double, live: Boolean
+      planform: Array<DoubleArray>, stations: MutableList<StoresDisplayState.Station>, guns: MutableList<String>, payloadKg: Double, live: Boolean
    ) {
       this(planform, stations, guns, payloadKg, live, null, null, null, 224, null)
    }
@@ -152,7 +152,7 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
             }
 
             var128./* $VF: Unable to resugar constructor */<init>(
-               var129, CollectionsKt.emptyList(), CollectionsKt.emptyList(), 0.0, true, null, null, null, 224, null
+               var129, emptyList(), emptyList(), 0.0, true, null, null, null, 224, null
             )
             return var128
          } else {
@@ -165,7 +165,7 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
             val itx: Int = cm.toInt()
             val var97: Int = if (itx >= 0) cm else null
             if ((if (itx >= 0) cm else null) != null) {
-               val var98: java.lang.String = vehicle.getGunName(seat, var97.toInt())
+               val var98: String = vehicle.getGunName(seat, var97.toInt())
                if (var98 != null) {
                   var36.add(var98)
                }
@@ -176,14 +176,14 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
                val itxx: Int = var99.toInt()
                val var100: Int = if (itxx >= 0) var99 else null
                if ((if (itxx >= 0) var99 else null) != null) {
-                  val var101: java.lang.String = vehicle.getGunName(seat, var100.toInt())
+                  val var101: String = vehicle.getGunName(seat, var100.toInt())
                   if (var101 != null) {
                      var36.add(var101)
                   }
                }
             }
 
-            val var102: java.lang.String = vehicle.getGunName(seat)
+            val var102: String = vehicle.getGunName(seat)
             if (var102 != null) {
                var36.add(var102)
             }
@@ -193,35 +193,35 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
             val var38: HashSet = HashSet()
             val var103: AircraftSeekView = var10000.getSeek()
             if (var103 != null) {
-               val var104: java.lang.String = var103.getWeaponId()
+               val var104: String = var103.getWeaponId()
                if (var104 != null) {
-                  val var105: java.lang.String = if (!StringsKt.isBlank(var104)) var104 else null
+                  val var105: String = if (!StringsKt.isBlank(var104)) var104 else null
                   if (var105 != null) {
                      var37.add(var105)
                   }
                }
             }
 
-            val var42: java.lang.String = var10000.getSeekPair()
-            val var106: java.lang.String = if (!StringsKt.isBlank(var42)) var42 else null
+            val var42: String = var10000.getSeekPair()
+            val var106: String = if (!StringsKt.isBlank(var42)) var42 else null
             if (var106 != null) {
-               val var107: java.lang.String = var10000.getSelections().get(var106)
+               val var107: String = var10000.getSelections().get(var106)
                if (var107 != null) {
                   var37.add(var107)
                }
             }
 
-            for (java.lang.String weapon : activeWeapons) {
-               val var108: java.lang.String = AircraftStoreWeapons.INSTANCE.mountId(var43)
+            for (String weapon : activeWeapons) {
+               val var108: String = AircraftStoreWeapons.mountId(var43)
                if (var108 != null) {
-                  val var109: java.lang.String = snap.getSelections().get(var108)
+                  val var109: String = snap.getSelections().get(var108)
                   if (var109 != null) {
                      var37.add(var109)
                   }
                }
 
-               if (AircraftGunPodGroups.INSTANCE.isAlias(var43)) {
-                  var38.addAll(AircraftGunPodGroups.INSTANCE.members(vehicle, var43))
+               if (AircraftGunPodGroups.isAlias(var43)) {
+                  var38.addAll(AircraftGunPodGroups.members(vehicle, var43))
                } else {
                   var38.add(var43)
                }
@@ -229,10 +229,10 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
                if (AircraftArmamentManager.groupMembers(vehicle, var43) != null) {
                   val var57: java.lang.Iterable
                   for (Object element$iv : var57) {
-                     val var77: java.lang.String = var75 as java.lang.String
-                     val var111: java.lang.String = AircraftStoreWeapons.INSTANCE.mountId(var75 as java.lang.String)
+                     val var77: String = var75 as String
+                     val var111: String = AircraftStoreWeapons.mountId(var75 as String)
                      if (var111 != null) {
-                        val var112: java.lang.String = snap.getSelections().get(var111)
+                        val var112: String = snap.getSelections().get(var111)
                         if (var112 != null) {
                            var37.add(var112)
                         }
@@ -277,10 +277,10 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
                if (var58 != null) {
                   var119 = mountx.getNativeWeaponIds().get(var58.getId())
                   if (var119 == null) {
-                     var119 = CollectionsKt.emptyList()
+                     var119 = emptyList()
                   }
                } else {
-                  var119 = CollectionsKt.emptyList()
+                  var119 = emptyList()
                }
 
                run label268@{
@@ -303,7 +303,7 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
                                  break
                               }
 
-                              if (var38.contains(`$this$mapNotNull$iv`.next() as java.lang.String)) {
+                              if (var38.contains(`$this$mapNotNull$iv`.next() as String)) {
                                  var120 = true
                                  break
                               }
@@ -327,12 +327,12 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
                var81 = var121
                var83 = var58 != null && this.getCONSUMABLE_CATEGORIES$superbwarfare().contains(var58.getCategory())
                label289@
-               if (var58 != null && SetsKt.setOf(new java.lang.String[]{"ROCKET_POD", "GUN_POD"}).contains(var58.getCategory()) && !var119.isEmpty()) {
+               if (var58 != null && SetsKt.setOf(new String[]{"ROCKET_POD", "GUN_POD"}).contains(var58.getCategory()) && !var119.isEmpty()) {
                   val var87: java.lang.Iterable = var119
                   val var92: java.util.Collection = ArrayList()
 
                   for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-                     val var123: GunData = vehicle.getGunDataMap().get(`element$iv$iv$iv` as java.lang.String)
+                     val var123: GunData = vehicle.getGunDataMap().get(`element$iv$iv$iv` as String)
                      val var125: Int = if (var123 != null && var123.ammo != null) var123.ammo.get() else null
                      if (var125 != null) {
                         var92.add(var125)
@@ -342,7 +342,7 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
                   var122 = var92 as java.util.List
                   break@label289
                } else {
-                  var122 = CollectionsKt.emptyList()
+                  var122 = emptyList()
                }
 
                val var85: java.util.List = var122
@@ -502,7 +502,7 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
                                     (
                                              (
                                                       (
-                                                               (java.lang.Double.hashCode(this.x) * 31 + java.lang.Double.hashCode(this.z)) * 31
+                                                               (Double.hashCode(this.x) * 31 + Double.hashCode(this.z)) * 31
                                                                   + this.mount.hashCode()
                                                             )
                                                             * 31
@@ -515,13 +515,13 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
                                        + Integer.hashCode(this.remaining)
                                  )
                                  * 31
-                              + java.lang.Boolean.hashCode(this.loaded)
+                              + Boolean.hashCode(this.loaded)
                         )
                         * 31
-                     + java.lang.Boolean.hashCode(this.internal)
+                     + Boolean.hashCode(this.internal)
                )
                * 31
-            + java.lang.Boolean.hashCode(this.selected)
+            + Boolean.hashCode(this.selected)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -531,9 +531,9 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
             return false
          } else {
             val var2: StoresDisplayState.Station = other as StoresDisplayState.Station
-            if (java.lang.Double.compare(this.x, (other as StoresDisplayState.Station).x) != 0) {
+            if (Double.compare(this.x, (other as StoresDisplayState.Station).x) != 0) {
                return false
-            } else if (java.lang.Double.compare(this.z, var2.z) != 0) {
+            } else if (Double.compare(this.z, var2.z) != 0) {
                return false
             } else if (!(this.mount == var2.mount)) {
                return false

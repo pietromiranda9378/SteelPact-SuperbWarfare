@@ -31,15 +31,15 @@ public object VehicleCcipPresentation {
    private final var activeGeneration: Long
    private final var pendingCursor: NominalPredictionCursor?
    private final var pendingSnapshot: NominalShotSnapshot?
-   private final var pendingGeneration: Long = java.lang.Long.MIN_VALUE
+   private final var pendingGeneration: Long = Long.MIN_VALUE
    private final var evaluationState: com.atsuishio.superbwarfare.client.VehicleCcipPresentation.EvaluationState = VehicleCcipPresentation.EvaluationState.IDLE
    private final var lastPredictionContext: com.atsuishio.superbwarfare.client.VehicleCcipPresentation.Context?
    private final var lastPredictionStatus: NominalShotStatus?
    private final var lastPredictionDiagnostic: NominalShotDiagnostic?
-   private final var nextPredictionLogGameTime: Long = java.lang.Long.MIN_VALUE
+   private final var nextPredictionLogGameTime: Long = Long.MIN_VALUE
    private final var lastProjectionContext: com.atsuishio.superbwarfare.client.VehicleCcipPresentation.Context?
    private final var lastProjectionDiagnostic: com.atsuishio.superbwarfare.client.VehicleCcipPresentation.ProjectionDiagnostic?
-   private final var nextProjectionLogGameTime: Long = java.lang.Long.MIN_VALUE
+   private final var nextProjectionLogGameTime: Long = Long.MIN_VALUE
    private final var lastAdmissionVehicleUuid: UUID?
    private final var lastAdmissionDiagnostic: com.atsuishio.superbwarfare.client.VehicleCcipPresentation.AdmissionDiagnostic?
    private const val PROJECTION_LOG_INTERVAL_TICKS: Long = 10L
@@ -207,10 +207,10 @@ public object VehicleCcipPresentation {
       lastPredictionContext = null
       lastPredictionStatus = null
       lastPredictionDiagnostic = null
-      nextPredictionLogGameTime = java.lang.Long.MIN_VALUE
+      nextPredictionLogGameTime = Long.MIN_VALUE
       lastProjectionContext = null
       lastProjectionDiagnostic = null
-      nextProjectionLogGameTime = java.lang.Long.MIN_VALUE
+      nextProjectionLogGameTime = Long.MIN_VALUE
       lastAdmissionVehicleUuid = null
       lastAdmissionDiagnostic = null
    }
@@ -226,10 +226,10 @@ public object VehicleCcipPresentation {
       lastPredictionContext = null
       lastPredictionStatus = null
       lastPredictionDiagnostic = null
-      nextPredictionLogGameTime = java.lang.Long.MIN_VALUE
+      nextPredictionLogGameTime = Long.MIN_VALUE
       lastProjectionContext = null
       lastProjectionDiagnostic = null
-      nextProjectionLogGameTime = java.lang.Long.MIN_VALUE
+      nextProjectionLogGameTime = Long.MIN_VALUE
       this.reportAdmissionTransition(vehicle, diagnostic)
    }
 
@@ -303,10 +303,10 @@ public object VehicleCcipPresentation {
       lastPredictionContext = null
       lastPredictionStatus = null
       lastPredictionDiagnostic = null
-      nextPredictionLogGameTime = java.lang.Long.MIN_VALUE
+      nextPredictionLogGameTime = Long.MIN_VALUE
       lastProjectionContext = null
       lastProjectionDiagnostic = null
-      nextProjectionLogGameTime = java.lang.Long.MIN_VALUE
+      nextProjectionLogGameTime = Long.MIN_VALUE
    }
 
    private fun beginPendingSnapshot(
@@ -438,11 +438,11 @@ public object VehicleCcipPresentation {
          run label58@{
             if (VISIBLE_IMPACT_STATUSES.contains(result.getStatus())) {
                var var9: Double = var10000.x
-               if (!java.lang.Double.isInfinite(var10000.x) && !java.lang.Double.isNaN(var9)) {
+               if (!Double.isInfinite(var10000.x) && !Double.isNaN(var9)) {
                   var9 = var10000.y
-                  if (!java.lang.Double.isInfinite(var10000.y) && !java.lang.Double.isNaN(var9)) {
+                  if (!Double.isInfinite(var10000.y) && !Double.isNaN(var9)) {
                      var9 = var10000.z
-                     if (!java.lang.Double.isInfinite(var10000.z) && !java.lang.Double.isNaN(var9)) {
+                     if (!Double.isInfinite(var10000.z) && !Double.isNaN(var9)) {
                         var13 = true
                         return@label58
                      }
@@ -535,7 +535,7 @@ public object VehicleCcipPresentation {
             return null
          } else {
             val selectedWeaponIndex: Int = vehicle.getPrimaryWeaponIndex(seatIndex)
-            val var10000: java.lang.String = vehicle.getGunName(seatIndex, selectedWeaponIndex)
+            val var10000: String = vehicle.getGunName(seatIndex, selectedWeaponIndex)
             if (var10000 == null) {
                return null
             } else {
@@ -735,7 +735,7 @@ public object VehicleCcipPresentation {
       }
    }
 
-   public data class View(vehicleUuid: UUID, seatIndex: Int, selectedWeaponIndex: Int, weaponName: String, result: NominalShotResult) {
+   public data class View(val vehicleUuid: UUID, val seatIndex: Int, val selectedWeaponIndex: Int, val weaponName: String, val result: NominalShotResult) {
       public final val vehicleUuid: UUID
       public final val seatIndex: Int
       public final val selectedWeaponIndex: Int

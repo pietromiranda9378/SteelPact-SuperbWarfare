@@ -202,7 +202,7 @@ public object OldAircraftHud {
                }
 
                poseStack.pushPose()
-               if (!AircraftHudRouting.INSTANCE.isAircraft(vehicle) && (!bomb || VehicleCcipPresentation.impactIndicatorsEnabled())) {
+               if (!AircraftHudRouting.isAircraft(vehicle) && (!bomb || VehicleCcipPresentation.impactIndicatorsEnabled())) {
                   if (VectorToolKt.canSee(posCross)) {
                      val var30: Float = var28.x.toFloat()
                      val var32: Float = var28.y.toFloat()
@@ -286,7 +286,7 @@ public object OldAircraftHud {
                poseStack.popPose()
             }
          } else {
-            AircraftHud.INSTANCE.render(vehicle, player, gui, guiGraphics, partialTick, screenWidth, screenHeight)
+            AircraftHud.render(vehicle, player, gui, guiGraphics, partialTick, screenWidth, screenHeight)
          }
       }
    }

@@ -25,7 +25,7 @@ internal object AircraftTerrainContactQuery {
          var lifted: Double = 0.0
 
          for (int axis = 0; axis < 3; axis++) {
-            for (boolean positive : CollectionsKt.listOf(new java.lang.Boolean[]{false, true})) {
+            for (boolean positive : listOf(new Boolean[]{false, true})) {
                val plane: Double = if (var52) var43[axis] else var41[axis]
                if (!(Math.abs(depth[axis] - (if (var52) var43[axis] else var41[axis])) > 1.0E-6)) {
                   val sign: Double = if (var52) 1.0 else -1.0
@@ -35,7 +35,7 @@ internal object AircraftTerrainContactQuery {
                      if (axis == 2) (if (var52) 1.0 else -1.0) else 0.0
                   )
                   val closing: Double = -movement.dot(candidate)
-                  if (!(closing <= 1.0E-9) && AircraftTerrainMotionSolver.INSTANCE.acceptsGearContact(candidate, box)) {
+                  if (!(closing <= 1.0E-9) && AircraftTerrainMotionSolver.acceptsGearContact(candidate, box)) {
                      var exposed: Boolean = true
 
                      for (AABB neighbor : terrain) {
@@ -108,7 +108,7 @@ internal object AircraftTerrainContactQuery {
             && obstacle.maxY - var39.y <= 0.5
             && movement.y <= 0.0
             && (obstacle.maxY - var39.y > 1.0E-7 || movement.y < -1.0E-9)
-            && AircraftTerrainMotionSolver.INSTANCE.acceptsGearContact(Vec3(0.0, 1.0, 0.0), box)
+            && AircraftTerrainMotionSolver.acceptsGearContact(Vec3(0.0, 1.0, 0.0), box)
          if (var45) {
             for (AABB neighborx : terrain) {
                if (neighborx != obstacle) {
@@ -137,9 +137,9 @@ internal object AircraftTerrainContactQuery {
          val var38: Double = obstacle.maxY - body.getBounds().minY
          val var42: Boolean = gear
             && raw.getInitiallyOverlapping()
-            && AircraftTerrainMotionSolver.INSTANCE.acceptsGearContact(Vec3(0.0, 1.0, 0.0), box)
+            && AircraftTerrainMotionSolver.acceptsGearContact(Vec3(0.0, 1.0, 0.0), box)
             && (-1.0E-7 <= var38 && var38 <= 0.15 || raw.getNormal().y > 0.5 && -1.0E-7 <= var38 && var38 <= 0.5)
-         val var44: FixedWingContactSurface.Result = FixedWingContactSurface.INSTANCE.resolve(body, movement, obstacle, raw, terrain, budget, gear, var42)
+         val var44: FixedWingContactSurface.Result = FixedWingContactSurface.resolve(body, movement, obstacle, raw, terrain, budget, gear, var42)
          val var56: Vec3 = var44.getNormal()
          if (var56 == null) {
             return AircraftTerrainMotionSolver.Query(null, gear, var44.getComplete())
@@ -147,7 +147,7 @@ internal object AircraftTerrainContactQuery {
             val var49: Boolean = var42 && var56.y > 0.5
             val depth: Double = if (var42 && var56.y > 0.5) RangesKt.coerceAtLeast(var38, 0.0) else raw.getPenetrationDepth()
             return AircraftTerrainMotionSolver.Query(
-               if ((!gear || AircraftTerrainMotionSolver.INSTANCE.acceptsGearContact(var56, box))
+               if ((!gear || AircraftTerrainMotionSolver.acceptsGearContact(var56, box))
                      && (!var49 || !(var38 <= 1.0E-4) || !(movement.dot(var56) >= -1.0E-9))
                      && (depth > 1.0E-7 || movement.dot(var56) < -1.0E-9))
                   FixedWingContactSweep.Contact.copy$default(raw, 0.0, var56, false, depth, 5, null)

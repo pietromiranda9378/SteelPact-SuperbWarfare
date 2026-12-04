@@ -24,7 +24,7 @@ import net/minecraftforge/fml/common/Mod.EventBusSubscriber.Bus
 public object AircraftArmamentKeys {
    private final val context: <unrepresentable> = IKeyConflictContext() {
       public boolean isActive() {
-         return AircraftArmamentClient.INSTANCE.controlsActive()
+         return AircraftArmamentClient.controlsActive()
       }
 
       public boolean conflicts(IKeyConflictContext other) {
@@ -34,7 +34,7 @@ public object AircraftArmamentKeys {
 
    private final val legacyStoreContext: <unrepresentable> = IKeyConflictContext() {
       public boolean isActive() {
-         return AircraftArmamentClient.INSTANCE.legacyStoreControlsActive()
+         return AircraftArmamentClient.legacyStoreControlsActive()
       }
 
       public boolean conflicts(IKeyConflictContext other) {
@@ -44,7 +44,7 @@ public object AircraftArmamentKeys {
 
    private final val rearmContext: <unrepresentable> = IKeyConflictContext() {
       public boolean isActive() {
-         return AircraftArmamentClient.INSTANCE.rearmControlsActive()
+         return AircraftArmamentClient.rearmControlsActive()
       }
 
       public boolean conflicts(IKeyConflictContext other) {
@@ -102,7 +102,7 @@ public object AircraftArmamentKeys {
    @JvmStatic
    fun `reload$lambda$1$lambda$0`() {
       AircraftStoreItemRenderer.clear()
-      AircraftSeekerHud.INSTANCE.reset()
+      AircraftSeekerHud.reset()
    }
 
    @JvmStatic

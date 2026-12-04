@@ -11,7 +11,7 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.phys.Vec3
 import org.joml.Vector3d
 
-public data class AircraftDesignationMark(position: Vec3, entityId: Int? = null, offset: Vec3? = null) {
+public data class AircraftDesignationMark(val position: Vec3, val entityId: Int? = null, val offset: Vec3? = null) {
    public final val position: Vec3
    public final val entityId: Int?
    public final val offset: Vec3?
@@ -35,17 +35,17 @@ public data class AircraftDesignationMark(position: Vec3, entityId: Int? = null,
             val var10000: VehicleEntity = var7 as? VehicleEntity
             if ((var7 as? VehicleEntity) == null) {
                return this.position
-            } else if (!var10000.isRemoved() && var10000.isAlive() && !java.lang.Float.isInfinite(partial) && !java.lang.Float.isNaN(partial)) {
+            } else if (!var10000.isRemoved() && var10000.isAlive() && !Float.isInfinite(partial) && !Float.isNaN(partial)) {
                var var8: Vec3
                run label72@{
                   val w: Vector3d = var10000.getVehicleTransform(partial).transformPosition(Vector3d(local.x, local.y, local.z))
                   var8 = Vec3(w.x, w.y, w.z)
                   var var11: Double = var8.x
-                  if (!java.lang.Double.isInfinite(var8.x) && !java.lang.Double.isNaN(var11)) {
+                  if (!Double.isInfinite(var8.x) && !Double.isNaN(var11)) {
                      var11 = var8.y
-                     if (!java.lang.Double.isInfinite(var8.y) && !java.lang.Double.isNaN(var11)) {
+                     if (!Double.isInfinite(var8.y) && !Double.isNaN(var11)) {
                         var11 = var8.z
-                        if (!java.lang.Double.isInfinite(var8.z) && !java.lang.Double.isNaN(var11)) {
+                        if (!Double.isInfinite(var8.z) && !Double.isNaN(var11)) {
                            var15 = true
                            return@label72
                         }
@@ -211,7 +211,7 @@ public data class AircraftDesignationMark(position: Vec3, entityId: Int? = null,
             }
          }
 
-         return CollectionsKt.emptyList()
+         return emptyList()
       }
    }
 }

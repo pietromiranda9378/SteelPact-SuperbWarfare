@@ -63,17 +63,17 @@ public object ImpactDebrisParticle {
          val state: BlockState = options.getState()
          if (!state.isAir() && !state.is(Blocks.MOVING_PISTON)) {
             val normal: Float = options.getSpeed()
-            if (!java.lang.Float.isInfinite(normal) && !java.lang.Float.isNaN(normal)) {
+            if (!Float.isInfinite(normal) && !Float.isNaN(normal)) {
                var px: Vec3
                var var10000: Boolean
                run label65@{
                   px = Vec3(options.getNx(), options.getNy(), options.getNz())
                   var var21: Double = px.x
-                  if (!java.lang.Double.isInfinite(px.x) && !java.lang.Double.isNaN(var21)) {
+                  if (!Double.isInfinite(px.x) && !Double.isNaN(var21)) {
                      var21 = px.y
-                     if (!java.lang.Double.isInfinite(px.y) && !java.lang.Double.isNaN(var21)) {
+                     if (!Double.isInfinite(px.y) && !Double.isNaN(var21)) {
                         var21 = px.z
-                        if (!java.lang.Double.isInfinite(px.z) && !java.lang.Double.isNaN(var21) && px.lengthSqr() > 1.0E-8) {
+                        if (!Double.isInfinite(px.z) && !Double.isNaN(var21) && px.lengthSqr() > 1.0E-8) {
                            var10000 = true
                            return@label65
                         }

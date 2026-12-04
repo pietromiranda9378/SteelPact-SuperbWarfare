@@ -15,7 +15,7 @@ import net/minecraftforge/fml/common/Mod.EventBusSubscriber.Bus
 public object VehicleTerminalKeys {
    private final val context: <unrepresentable> = IKeyConflictContext() {
       public boolean isActive() {
-         return VehicleTerminalInput.INSTANCE.controlsActive()
+         return VehicleTerminalInput.controlsActive()
       }
 
       public boolean conflicts(IKeyConflictContext other) {

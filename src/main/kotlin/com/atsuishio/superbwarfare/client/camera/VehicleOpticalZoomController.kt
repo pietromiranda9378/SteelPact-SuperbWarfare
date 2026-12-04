@@ -67,8 +67,8 @@ public object VehicleOpticalZoomController {
 
    @JvmStatic
    public fun adjustFromScroll(player: Player, scrollDelta: Double): Boolean {
-      if (!java.lang.Double.isInfinite(scrollDelta)
-         && !java.lang.Double.isNaN(scrollDelta)
+      if (!Double.isInfinite(scrollDelta)
+         && !Double.isNaN(scrollDelta)
          && scrollDelta != 0.0
          && !MinecraftUtil.getNotInGame()
          && !VehicleFreeCameraController.isActive(player)) {
@@ -134,10 +134,10 @@ public object VehicleOpticalZoomController {
    }
 
    private fun selected(profile: VehicleOpticalZoomProfile, bounds: ZoomBounds): Double {
-      var var10000: java.lang.Double = magnifications.get(profile)
-      val var8: java.lang.Double = var10000 ?: profile.getDefaultMagnification()
+      var var10000: Double = magnifications.get(profile)
+      val var8: Double = var10000 ?: profile.getDefaultMagnification()
       val it: Double = var8.toDouble()
-      var10000 = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) var8 else null
+      var10000 = if (!Double.isInfinite(it) && !Double.isNaN(it)) var8 else null
       val clamped: Double = RangesKt.coerceIn(var10000 ?: profile.getDefaultMagnification(), bounds.getMin(), bounds.getMax())
       magnifications.put(profile, clamped)
       return clamped
@@ -264,10 +264,10 @@ public object VehicleOpticalZoomController {
       } else {
          val min: Double = var10000.x
          val var12: Double = var10000.y
-         return if (!java.lang.Double.isInfinite(min)
-               && !java.lang.Double.isNaN(min)
-               && !java.lang.Double.isInfinite(var12)
-               && !java.lang.Double.isNaN(var12)
+         return if (!Double.isInfinite(min)
+               && !Double.isNaN(min)
+               && !Double.isInfinite(var12)
+               && !Double.isNaN(var12)
                && min > 0.0
                && var12 > min)
             ZoomBounds(min, var12)
@@ -292,7 +292,7 @@ public object VehicleOpticalZoomController {
       ARMORED_GROUND_TYPES = SetsKt.setOf(new VehicleType[]{VehicleType.TANK, VehicleType.APC, VehicleType.AA, VehicleType.DEFENSE})
    }
 
-   private data class Context(vehicle: VehicleEntity, seatIndex: Int, profile: VehicleOpticalZoomProfile, bounds: ZoomBounds) {
+   private data class Context(val vehicle: VehicleEntity, val seatIndex: Int, val profile: VehicleOpticalZoomProfile, val bounds: ZoomBounds) {
       public final val vehicle: VehicleEntity
       public final val seatIndex: Int
       public final val profile: VehicleOpticalZoomProfile
@@ -456,7 +456,7 @@ public object VehicleOpticalZoomController {
                      + this.pressedInput.hashCode()
                )
                * 31
-            + java.lang.Double.hashCode(this.scrollRemainder)
+            + Double.hashCode(this.scrollRemainder)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -481,7 +481,7 @@ public object VehicleOpticalZoomController {
             } else if (!(this.pressedInput == var2.pressedInput)) {
                return false
             } else {
-               return java.lang.Double.compare(this.scrollRemainder, var2.scrollRemainder) == 0
+               return Double.compare(this.scrollRemainder, var2.scrollRemainder) == 0
             }
          }
       }

@@ -64,6 +64,6 @@ internal object AircraftCollisionIndex {
          }
       }
 
-      return CollectionsKt.emptyList()
+      return emptyList()
    }
 }

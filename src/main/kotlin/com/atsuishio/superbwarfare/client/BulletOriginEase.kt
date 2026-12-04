@@ -7,7 +7,7 @@ internal object BulletOriginEase {
    public const val TICKS: Double = 5.0
 
    public fun offset(origin: Vec3, position: Vec3, age: Double): Vec3 {
-      if (java.lang.Double.isInfinite(age) || java.lang.Double.isNaN(age)) {
+      if (Double.isInfinite(age) || Double.isNaN(age)) {
          throw IllegalArgumentException(("Muzzle ease at a non-finite flight age $age").toString())
       } else if (age >= 5.0) {
          val var8: Vec3 = Vec3.ZERO

@@ -80,9 +80,9 @@ internal object DisplayDraw {
    public fun line(g: GuiGraphics, x0: Float, y0: Float, x1: Float, y1: Float, w: Float, color: Int) {
       val dx: Float = x1 - x0
       val dy: Float = y1 - y0
-      val ny: java.lang.Float = Math.sqrt.toFloat()((double)(dx * dx + (y1 - y0) * (y1 - y0)))
+      val ny: Float = Math.sqrt.toFloat()((double)(dx * dx + (y1 - y0) * (y1 - y0)))
       val it: Float = ny.toFloat()
-      val var10000: java.lang.Float = if (it > 1.0E-4F) ny else null
+      val var10000: Float = if (it > 1.0E-4F) ny else null
       if ((if (it > 1.0E-4F) ny else null) != null) {
          val len: Float = var10000
          this.quad(
@@ -265,9 +265,9 @@ internal object DisplayDraw {
       public fun line(x0: Float, y0: Float, x1: Float, y1: Float, w: Float, color: Int) {
          val dx: Float = x1 - x0
          val dy: Float = y1 - y0
-         val ny: java.lang.Float = Math.sqrt.toFloat()((double)(dx * dx + (y1 - y0) * (y1 - y0)))
+         val ny: Float = Math.sqrt.toFloat()((double)(dx * dx + (y1 - y0) * (y1 - y0)))
          val it: Float = ny.toFloat()
-         val var10000: java.lang.Float = if (it > 1.0E-4F) ny else null
+         val var10000: Float = if (it > 1.0E-4F) ny else null
          if ((if (it > 1.0E-4F) ny else null) != null) {
             val len: Float = var10000
             val nx: Float = -dy / len * w / 2

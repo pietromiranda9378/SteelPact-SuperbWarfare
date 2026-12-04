@@ -81,7 +81,7 @@ public object CockpitGauges {
          liveKinds.clear()
          failed = false
          lastLivePaint = 0L
-         GaugePainter.INSTANCE.resetPeaks()
+         GaugePainter.resetPeaks()
          if (old != null) {
             RenderSystem.assertOnRenderThread()
 
@@ -176,7 +176,7 @@ public object CockpitGauges {
                               else
                               RwrDisplayState.STILL
                            if (liveVehicleId != var48.getId()) {
-                              GaugePainter.INSTANCE.resetPeaks()
+                              GaugePainter.resetPeaks()
                            }
 
                            try {
@@ -486,7 +486,7 @@ public object CockpitGauges {
          g.pose().pushPose()
          g.pose().translate((float)`x$iv`, (float)`y$iv`, 0.0F)
          g.fill(0, 0, 256, 256, -16777216)
-         GaugePainter.INSTANCE.paint(g, kind, `$state`, `$rwr`, style)
+         GaugePainter.paint(g, kind, `$state`, `$rwr`, style)
          g.flush()
          g.pose().popPose()
          RenderSystem.disableScissor()
@@ -607,7 +607,7 @@ public object CockpitGauges {
                            break
                         }
 
-                        if (java.lang.Double.isInfinite(`$this$all$iv`[var8]) || java.lang.Double.isNaN(`$this$all$iv`[var8])) {
+                        if (Double.isInfinite(`$this$all$iv`[var8]) || Double.isNaN(`$this$all$iv`[var8])) {
                            var18 = false
                            break
                         }

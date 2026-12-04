@@ -48,7 +48,7 @@ public object VehicleGeometricZeroDistanceClient {
                return false
             } else if (var10.getPendingFcsSequence() != null) {
                return false
-            } else if (nextSequence == java.lang.Long.MAX_VALUE) {
+            } else if (nextSequence == Long.MAX_VALUE) {
                return false
             } else {
                nextSequence++
@@ -114,7 +114,7 @@ public object VehicleGeometricZeroDistanceClient {
                return null
             } else {
                if (var8.getStatus() != VehicleGeometricZeroWireStatus.INACTIVE) {
-                  val var9: java.lang.Long = var7.getPendingFcsSequence()
+                  val var9: Long = var7.getPendingFcsSequence()
                   if ((var9 == null || var8.getRequestSequence() >= var9.toLong()) && INSTANCE.matches(var8, var10000, var7)) {
                      return var8
                   }
@@ -168,7 +168,7 @@ public object VehicleGeometricZeroDistanceClient {
                               return
                            }
 
-                           val pending: java.lang.Long = var14.getPendingFcsSequence()
+                           val pending: Long = var14.getPendingFcsSequence()
                            if (pending != null && message.getRequestSequence() < pending) {
                               return
                            }
@@ -283,7 +283,7 @@ public object VehicleGeometricZeroDistanceClient {
                      seatIndex,
                      var11,
                      var7,
-                     VehicleLaserRangefinder.INSTANCE.enabled(var10000, seatIndex, var11)
+                     VehicleLaserRangefinder.enabled(var10000, seatIndex, var11)
                   )
                }
             }
@@ -378,18 +378,18 @@ public object VehicleGeometricZeroDistanceClient {
       } else if (message.getDistanceBlocks() != null && !VehicleAimProfile.Companion.isSupportedGeometricZeroDistance(message.getDistanceBlocks())) {
          return false
       } else {
-         val range: java.lang.Double = message.getMeasuredRangeBlocks()
+         val range: Double = message.getMeasuredRangeBlocks()
          if (range != null) {
             val elevation: Double = range
-            if (java.lang.Double.isInfinite(elevation) || java.lang.Double.isNaN(elevation) || range < 0.0 || range > 8192.0) {
+            if (Double.isInfinite(elevation) || Double.isNaN(elevation) || range < 0.0 || range > 8192.0) {
                return false
             }
          }
 
-         val var6: java.lang.Double = message.getElevationOffsetDegrees()
+         val var6: Double = message.getElevationOffsetDegrees()
          if (var6 != null) {
             val var4: Double = var6
-            if (java.lang.Double.isInfinite(var4) || java.lang.Double.isNaN(var4) || Math.abs(var6) > 180.0) {
+            if (Double.isInfinite(var4) || Double.isNaN(var4) || Math.abs(var6) > 180.0) {
                return false
             }
          }
@@ -638,16 +638,16 @@ public object VehicleGeometricZeroDistanceClient {
                                                                                              + Integer.hashCode(this.selectedWeaponIndex)
                                                                                        )
                                                                                        * 31
-                                                                                    + java.lang.Long.hashCode(this.requestSequence)
+                                                                                    + Long.hashCode(this.requestSequence)
                                                                               )
                                                                               * 31
-                                                                           + java.lang.Long.hashCode(this.revision)
+                                                                           + Long.hashCode(this.revision)
                                                                      )
                                                                      * 31
-                                                                  + java.lang.Long.hashCode(this.contextEpoch)
+                                                                  + Long.hashCode(this.contextEpoch)
                                                             )
                                                             * 31
-                                                         + java.lang.Long.hashCode(this.authoritativeServerTick)
+                                                         + Long.hashCode(this.authoritativeServerTick)
                                                    )
                                                    * 31
                                                 + this.status.hashCode()
@@ -662,7 +662,7 @@ public object VehicleGeometricZeroDistanceClient {
                      + Integer.hashCode(this.sourceTransformSequence)
                )
                * 31
-            + java.lang.Long.hashCode(this.sourceTransformServerTick)
+            + Long.hashCode(this.sourceTransformServerTick)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -817,7 +817,7 @@ public object VehicleGeometricZeroDistanceClient {
                      + this.profile.hashCode()
                )
                * 31
-            + java.lang.Boolean.hashCode(this.hasFcs)
+            + Boolean.hashCode(this.hasFcs)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -950,10 +950,10 @@ public object VehicleGeometricZeroDistanceClient {
                               + (if (this.pendingFcsSequence == null) 0 else this.pendingFcsSequence.hashCode())
                         )
                         * 31
-                     + java.lang.Long.hashCode(this.lastSentSequence)
+                     + Long.hashCode(this.lastSentSequence)
                )
                * 31
-            + java.lang.Long.hashCode(this.lastAcknowledgedSequence)
+            + Long.hashCode(this.lastAcknowledgedSequence)
       }
 
       public override operator fun equals(other: Any?): Boolean {

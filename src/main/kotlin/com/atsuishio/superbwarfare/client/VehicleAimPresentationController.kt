@@ -179,9 +179,9 @@ public object VehicleAimPresentationController {
          if ((controller as? Player) != null) {
             val var32: Player = if (groundTurret) var10000 else null
             if ((if (groundTurret) var10000 else null) != null) {
-               val var33: VehicleGunnerSightClient.Sight = VehicleGunnerSightClient.INSTANCE.tickSight(vehicle, var32)
+               val var33: VehicleGunnerSightClient.Sight = VehicleGunnerSightClient.tickSight(vehicle, var32)
                var34 = if (var33 != null)
-                  VehicleGunnerSightClient.INSTANCE.desiredBore(vehicle, var32, vehicle.getShootPos(var32 as Entity, 1.0F), var33)
+                  VehicleGunnerSightClient.desiredBore(vehicle, var32, vehicle.getShootPos(var32 as Entity, 1.0F), var33)
                   else
                   null
                if (var34 != null) {
@@ -212,24 +212,24 @@ public object VehicleAimPresentationController {
       val var30: Boolean = groundTurret
          && var28 > 0.0F
          && var29 > 0.0F
-         && VehicleAimMath.INSTANCE.shouldSnap(yawDelta, var26, this.opticalZoom(vehicle, controller))
+         && VehicleAimMath.shouldSnap(yawDelta, var26, this.opticalZoom(vehicle, controller))
       val var31: Float = if (var30) yawDelta else Mth.clamp(yawDelta, -var28, var28)
       val appliedPitch: Float = if (var30) var26 else Mth.clamp(var26, -var29, var29)
       val yawChange: Float = if (var30)
          -var31
          else
-         VehicleAimMath.INSTANCE.softenDeltaNearRange(state.getYaw(), -var31, profile.getMinYaw(), profile.getMaxYaw(), profile.getSoftYawLimitDegrees())
+         VehicleAimMath.softenDeltaNearRange(state.getYaw(), -var31, profile.getMinYaw(), profile.getMaxYaw(), profile.getSoftYawLimitDegrees())
       val pitchChange: Float = if (var30)
          appliedPitch
          else
          VehicleAimMath.INSTANCE
             .softenDeltaNearRange(state.getPitch(), appliedPitch, profile.getMinPitch(), profile.getMaxPitch(), profile.getSoftPitchLimitDegrees())
-      val nextYaw: Float = VehicleAimMath.INSTANCE.applyYawRange(state.getYaw() + yawChange, profile.getMinYaw(), profile.getMaxYaw())
+      val nextYaw: Float = VehicleAimMath.applyYawRange(state.getYaw() + yawChange, profile.getMinYaw(), profile.getMaxYaw())
       val nextPitch: Float = Mth.clamp(state.getPitch() + pitchChange, profile.getMinPitch(), profile.getMaxPitch())
       val locked: Boolean = Math.abs(
                yawDelta
                   - (
-                     if (VehicleAimMath.INSTANCE.isFullYawRange(profile.getMinYaw(), profile.getMaxYaw()))
+                     if (VehicleAimMath.isFullYawRange(profile.getMinYaw(), profile.getMaxYaw()))
                         Mth.wrapDegrees(state.getYaw() - nextYaw)
                         else
                         state.getYaw() - nextYaw
@@ -245,8 +245,8 @@ public object VehicleAimPresentationController {
 
    private fun closeAimGain(current: Vec3, desired: Vec3): Float {
       val lengths: Double = current.lengthSqr() * desired.lengthSqr()
-      return if (!java.lang.Double.isInfinite(lengths) && !java.lang.Double.isNaN(lengths) && !(lengths <= 1.0E-24))
-         VehicleAimMath.INSTANCE.closeAimMultiplier(Math.toDegrees(Math.acos(RangesKt.coerceIn(current.dot(desired) / Math.sqrt(lengths), -1.0, 1.0))))
+      return if (!Double.isInfinite(lengths) && !Double.isNaN(lengths) && !(lengths <= 1.0E-24))
+         VehicleAimMath.closeAimMultiplier(Math.toDegrees(Math.acos(RangesKt.coerceIn(current.dot(desired) / Math.sqrt(lengths), -1.0, 1.0))))
          else
          1.0F
    }
@@ -296,7 +296,7 @@ public object VehicleAimPresentationController {
    }
 
    private fun applyInactiveNeutral(vehicle: VehicleEntity, channel: VehicleAimChannel, profile: VehicleAimProfile) {
-      val neutralYaw: Float = VehicleAimMath.INSTANCE.applyYawRange(profile.getNeutralYaw(), profile.getMinYaw(), profile.getMaxYaw())
+      val neutralYaw: Float = VehicleAimMath.applyYawRange(profile.getNeutralYaw(), profile.getMinYaw(), profile.getMaxYaw())
       val neutralPitch: Float = Mth.clamp(profile.getNeutralPitch(), profile.getMinPitch(), profile.getMaxPitch())
       this.setPresentation(vehicle, channel, neutralYaw, neutralPitch, neutralYaw, neutralPitch, profile)
    }
@@ -332,7 +332,7 @@ public object VehicleAimPresentationController {
       nextPitch: Float,
       profile: VehicleAimProfile
    ) {
-      val interpolationYaw: Float = VehicleAimMath.INSTANCE.previousYawForInterpolation(previousYaw, nextYaw, profile.getMinYaw(), profile.getMaxYaw())
+      val interpolationYaw: Float = VehicleAimMath.previousYawForInterpolation(previousYaw, nextYaw, profile.getMinYaw(), profile.getMaxYaw())
       switch (VehicleAimPresentationController.WhenMappings.$EnumSwitchMapping$0[channel.ordinal()]) {
          case 1:
             vehicle.setTurretYRotO(interpolationYaw)
@@ -368,7 +368,7 @@ public object VehicleAimPresentationController {
       return var10000
    }
 
-   private data class Context(controllerId: UUID, seatIndex: Int, selectedWeaponIndex: Int) {
+   private data class Context(val controllerId: UUID, val seatIndex: Int, val selectedWeaponIndex: Int) {
       public final val controllerId: UUID
       public final val seatIndex: Int
       public final val selectedWeaponIndex: Int
@@ -421,7 +421,7 @@ public object VehicleAimPresentationController {
       }
    }
 
-   private data class State(context: com.atsuishio.superbwarfare.client.VehicleAimPresentationController.Context, yaw: Float, pitch: Float, locked: Boolean) {
+   private data class State(val context: com.atsuishio.superbwarfare.client.VehicleAimPresentationController.Context, val yaw: Float, val pitch: Float, val locked: Boolean) {
       public final val context: com.atsuishio.superbwarfare.client.VehicleAimPresentationController.Context
 
       public final var yaw: Float
@@ -470,8 +470,8 @@ public object VehicleAimPresentationController {
       }
 
       public override fun hashCode(): Int {
-         return ((this.context.hashCode() * 31 + java.lang.Float.hashCode(this.yaw)) * 31 + java.lang.Float.hashCode(this.pitch)) * 31
-            + java.lang.Boolean.hashCode(this.locked)
+         return ((this.context.hashCode() * 31 + Float.hashCode(this.yaw)) * 31 + Float.hashCode(this.pitch)) * 31
+            + Boolean.hashCode(this.locked)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -483,9 +483,9 @@ public object VehicleAimPresentationController {
             val var2: VehicleAimPresentationController.State = other as VehicleAimPresentationController.State
             if (!(this.context == (other as VehicleAimPresentationController.State).context)) {
                return false
-            } else if (java.lang.Float.compare(this.yaw, var2.yaw) != 0) {
+            } else if (Float.compare(this.yaw, var2.yaw) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.pitch, var2.pitch) != 0) {
+            } else if (Float.compare(this.pitch, var2.pitch) != 0) {
                return false
             } else {
                return this.locked == var2.locked

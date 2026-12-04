@@ -52,7 +52,7 @@ public object VehicleWeaponSlotCycleClient {
                         nextSequence = 0L
                      }
 
-                     if (nextSequence == java.lang.Long.MAX_VALUE) {
+                     if (nextSequence == Long.MAX_VALUE) {
                         return false
                      } else {
                         nextSequence++

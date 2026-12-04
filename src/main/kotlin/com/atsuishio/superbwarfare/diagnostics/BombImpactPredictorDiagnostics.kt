@@ -159,7 +159,7 @@ object BombImpactPredictorDiagnostics {
         var viaHud: Vec3? = null
         var viaTrace: Vec3? = null
         var failures: Int = 0
-        val store: JsonObject = AircraftArmamentRegistry.INSTANCE.stores[ResourceLocation(STORE)]
+        val store: JsonObject = AircraftArmamentRegistry.stores[ResourceLocation(STORE)]
             ?: error("Real authored bomb missing")
         val bombData: JsonObject = store.getAsJsonObject("Bomb")
         val drag: Double = bombData.get("DragMultiplier").asDouble
@@ -217,7 +217,7 @@ object BombImpactPredictorDiagnostics {
 
             val definition = AircraftArmamentManager.definition(plane)
                 ?: error("Carrier has no armament definition")
-            val mount = AircraftArmamentRegistry.INSTANCE.mounts(definition).firstOrNull { pair ->
+            val mount = AircraftArmamentRegistry.mounts(definition).firstOrNull { pair ->
                 pair.getAsJsonArray("AllowedStores")?.any { it.asString == STORE } == true
             } ?: error("No su_25 mount carries $STORE")
 
@@ -228,10 +228,10 @@ object BombImpactPredictorDiagnostics {
             val mountPoint = AircraftMountSweep.position(
                 mount,
                 0,
-                AircraftPylonRacks.INSTANCE.launchPosition(mount, store, 1, 0, STORE),
+                AircraftPylonRacks.launchPosition(mount, store, 1, 0, STORE),
                 plane.deltaMovement.length()
             )
-            val offset = AircraftPylonRacks.INSTANCE.launchOffset(mount, store, 1, 0, STORE)
+            val offset = AircraftPylonRacks.launchOffset(mount, store, 1, 0, STORE)
 
             viaHud = AircraftBombPredictor.predictImpact(plane, "AircraftStore:$key")
             val launchPoint = AircraftBombFlight.launchOrigin(plane, mountPoint.add(offset))

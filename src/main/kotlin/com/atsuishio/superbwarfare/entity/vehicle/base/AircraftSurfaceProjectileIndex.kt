@@ -45,7 +45,7 @@ public object AircraftSurfaceProjectileIndex {
    @JvmStatic
    public fun query(level: Level, bounds: AABB): List<VehicleEntity> {
       if (level.isClientSide) {
-         return CollectionsKt.emptyList()
+         return emptyList()
       } else {
          val var10000: PhysicalBoundsIndex = levels.get(level)
          if (var10000 != null) {
@@ -73,7 +73,7 @@ public object AircraftSurfaceProjectileIndex {
             }
          }
 
-         return CollectionsKt.emptyList()
+         return emptyList()
       }
    }
 }

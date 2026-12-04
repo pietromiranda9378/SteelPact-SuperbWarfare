@@ -41,12 +41,12 @@ internal object PrimaryFlightDisplayPainter {
       this.verticalSpeed(g, state, palette)
       this.headingTape(g, state, scale, palette, theme)
       this.headerAndStatus(g, state, palette, theme)
-      DisplayDraw.INSTANCE.outline(g, 2, 2, 510, 510, 2, palette.getBezelLine())
+      DisplayDraw.outline(g, 2, 2, 510, 510, 2, palette.getBezelLine())
       palette.finish(g, 512)
    }
 
    private fun attitude(g: GuiGraphics, s: FlightDisplayState, scale: Int, p: DisplayPalette, theme: DisplayTheme) {
-      DisplayDraw.INSTANCE.scissor(512, 128, 70, 384, 390, scale)
+      DisplayDraw.scissor(512, 128, 70, 384, 390, scale)
       val pose: PoseStack = g.pose()
       pose.pushPose()
       pose.translate(256.0F, 230.0F, 0.0F)
@@ -87,9 +87,9 @@ internal object PrimaryFlightDisplayPainter {
       for (double degxx = -90.0; degxx <= 90.0; degxx += 10.0) {
          if (degxx != 0.0 && degxx % 10.0 == 0.0 && Math.abs(degxx - s.getPitchUp()) < 26.0) {
             val yx: Float = (-degxx * 6.0).toFloat()
-            val var25: java.lang.String = java.lang.String.valueOf(MathKt.roundToInt(Math.abs(degxx)))
-            DisplayDraw.INSTANCE.text(g, var25, -72.0F, yx, 1.55F, p.getWhite(), DisplayDraw.Align.RIGHT)
-            DisplayDraw.INSTANCE.text(g, var25, 72.0F, yx, 1.55F, p.getWhite(), DisplayDraw.Align.LEFT)
+            val var25: String = String.valueOf(MathKt.roundToInt(Math.abs(degxx)))
+            DisplayDraw.text(g, var25, -72.0F, yx, 1.55F, p.getWhite(), DisplayDraw.Align.RIGHT)
+            DisplayDraw.text(g, var25, 72.0F, yx, 1.55F, p.getWhite(), DisplayDraw.Align.LEFT)
          }
       }
 
@@ -139,15 +139,15 @@ internal object PrimaryFlightDisplayPainter {
       `s$ivx`.rect(252.0F, 226.0F, 260.0F, 234.0F, p.getAmber())
       `s$ivx`.outline(128.0F, 70.0F, 384.0F, 390.0F, 2.0F, p.getFrame())
       `s$ivx`.draw()
-      var var10000: java.lang.Double = s.getAngleOfAttack()
+      var var10000: Double = s.getAngleOfAttack()
       if (var10000 != null) {
          val var38: Double = var10000.toDouble()
-         val var49: java.lang.String = if (theme.getCyrillic()) "УА" else "α"
+         val var49: String = if (theme.getCyrillic()) "УА" else "α"
          val var53: Int = if (Math.abs(var38) > 20.0) p.getRed() else (if (Math.abs(var38) > 14.0) p.getAmber() else p.getGreen())
          val var61: DisplayDraw = DisplayDraw.INSTANCE
          val var56: Locale = Locale.ROOT
          val var59: Array<Any> = new Object[]{var38}
-         val var10003: java.lang.String = java.lang.String.format(var56, "%.1f", Arrays.copyOf(var59, var59.length))
+         val var10003: String = String.format(var56, "%.1f", Arrays.copyOf(var59, var59.length))
          var61.text(g, "$var49 $var10003", 136.0F, 376.0F, 1.35F, var53, DisplayDraw.Align.LEFT)
       }
 
@@ -172,7 +172,7 @@ internal object PrimaryFlightDisplayPainter {
 
    private fun speedTape(g: GuiGraphics, s: FlightDisplayState, scale: Int, p: DisplayPalette, theme: DisplayTheme) {
       g.fill(22, 70, 112, 390, p.getTape())
-      DisplayDraw.INSTANCE.scissor(512, 22, 70, 112, 390, scale)
+      DisplayDraw.scissor(512, 22, 70, 112, 390, scale)
       val v: Double = theme.formatSpeed(s.getSpeedKmh())
       val step: Int = 10
       val majorMod: Int = 50
@@ -200,7 +200,7 @@ internal object PrimaryFlightDisplayPainter {
             DisplayDraw.INSTANCE
                .text(
                   g,
-                  java.lang.String.valueOf(markx),
+                  String.valueOf(markx),
                   91.0F,
                   (float)(230.toDouble() - (markx.toDouble() - v) * pxPerUnit),
                   1.6F,
@@ -222,12 +222,12 @@ internal object PrimaryFlightDisplayPainter {
             p.getCyan(),
             DisplayDraw.Align.CENTER
          )
-      DisplayDraw.INSTANCE.outline(g, 22, 70, 112, 390, 2, p.getFrame())
+      DisplayDraw.outline(g, 22, 70, 112, 390, 2, p.getFrame())
    }
 
    private fun altitudeTape(g: GuiGraphics, s: FlightDisplayState, scale: Int, p: DisplayPalette, theme: DisplayTheme) {
       g.fill(400, 70, 470, 390, p.getTape())
-      DisplayDraw.INSTANCE.scissor(512, 400, 70, 470, 390, scale)
+      DisplayDraw.scissor(512, 400, 70, 470, 390, scale)
       val a: Double = theme.formatAlt(s.getAltitude())
       val step: Int = if (theme.getMetric()) 100 else 200
       val majorMod: Int = if (theme.getMetric()) 500 else 1000
@@ -254,7 +254,7 @@ internal object PrimaryFlightDisplayPainter {
          if (mark % majorMod == 0) {
             DisplayDraw.INSTANCE
                .text(
-                  g, java.lang.String.valueOf(mark), 420.0F, (float)(230.toDouble() - (mark.toDouble() - a) * pxPerUnit), 1.45F, p.getWhite(), DisplayDraw.Align.LEFT
+                  g, String.valueOf(mark), 420.0F, (float)(230.toDouble() - (mark.toDouble() - a) * pxPerUnit), 1.45F, p.getWhite(), DisplayDraw.Align.LEFT
                )
          }
       }
@@ -271,7 +271,7 @@ internal object PrimaryFlightDisplayPainter {
             p.getCyan(),
             DisplayDraw.Align.CENTER
          )
-      DisplayDraw.INSTANCE.outline(g, 400, 70, 470, 390, 2, p.getFrame())
+      DisplayDraw.outline(g, 400, 70, 470, 390, 2, p.getFrame())
    }
 
    private fun verticalSpeed(g: GuiGraphics, s: FlightDisplayState, p: DisplayPalette) {
@@ -307,7 +307,7 @@ internal object PrimaryFlightDisplayPainter {
 
    private fun headingTape(g: GuiGraphics, s: FlightDisplayState, scale: Int, p: DisplayPalette, theme: DisplayTheme) {
       g.fill(128, 448, 384, 504, p.getTape())
-      DisplayDraw.INSTANCE.scissor(512, 128, 448, 384, 504, scale)
+      DisplayDraw.scissor(512, 128, 448, 384, 504, scale)
       val h: Double = s.getHeading()
       val start: Int = (int)(Math.floor((h - 40.toDouble()) / 5.0) * 5)
       val mark: DisplayDraw = DisplayDraw.INSTANCE
@@ -330,7 +330,7 @@ internal object PrimaryFlightDisplayPainter {
          val var19: Int = (markx % 360 + 360) % 360
          if ((markx % 360 + 360) % 360 % 10 == 0) {
             val var22: Float = (float)(256 + (markx - h) * 4.0)
-            var var10000: java.lang.String
+            var var10000: String
             switch (norm) {
                case 0:
                   var10000 = if (theme.getCyrillic()) "С" else "N"
@@ -345,10 +345,10 @@ internal object PrimaryFlightDisplayPainter {
                   var10000 = if (theme.getCyrillic()) "З" else "W"
                   break
                default:
-                  var10000 = StringsKt.padStart(java.lang.String.valueOf(var19 / 10), 2, '0')
+                  var10000 = StringsKt.padStart(String.valueOf(var19 / 10), 2, '0')
             }
 
-            DisplayDraw.INSTANCE.text(g, var10000, var22, 480.0F, 1.6F, if (var19 % 90 == 0) p.getCyan() else p.getWhite(), DisplayDraw.Align.CENTER)
+            DisplayDraw.text(g, var10000, var22, 480.0F, 1.6F, if (var19 % 90 == 0) p.getCyan() else p.getWhite(), DisplayDraw.Align.CENTER)
          }
       }
 
@@ -364,7 +364,7 @@ internal object PrimaryFlightDisplayPainter {
       DisplayDraw.INSTANCE
          .text(
             g,
-            StringsKt.padStart(java.lang.String.valueOf(if (var26 == 0) 360 else var26), 3, '0'),
+            StringsKt.padStart(String.valueOf(if (var26 == 0) 360 else var26), 3, '0'),
             256.0F,
             428.0F,
             1.7F,
@@ -374,24 +374,24 @@ internal object PrimaryFlightDisplayPainter {
    }
 
    private fun headerAndStatus(g: GuiGraphics, s: FlightDisplayState, p: DisplayPalette, theme: DisplayTheme) {
-      val mach: java.lang.Double = s.getMach()
-      val var10000: java.lang.String
+      val mach: Double = s.getMach()
+      val var10000: String
       if (mach == null) {
          var10000 = "---"
       } else if (mach < 1.0) {
-         var10000 = ".${StringsKt.padStart(java.lang.String.valueOf(RangesKt.coerceIn(MathKt.roundToInt(mach * 1000.toDouble()), 0, 999)), 3, '0')}"
+         var10000 = ".${StringsKt.padStart(String.valueOf(RangesKt.coerceIn(MathKt.roundToInt(mach * 1000.toDouble()), 0, 999)), 3, '0')}"
       } else {
          val deg: Locale = Locale.ROOT
          val fuel: Array<Any> = new Object[]{mach}
-         var10000 = java.lang.String.format(deg, "%.2f", Arrays.copyOf(fuel, fuel.length))
+         var10000 = String.format(deg, "%.2f", Arrays.copyOf(fuel, fuel.length))
       }
 
-      DisplayDraw.INSTANCE.text(g, var10000, 256.0F, 403.0F, 2.0F, p.getGreen(), DisplayDraw.Align.CENTER)
-      DisplayDraw.INSTANCE.text(g, "M", 216.0F, 404.0F, 1.4F, p.getGreen(), DisplayDraw.Align.RIGHT)
-      val var29: java.lang.Double = s.getThrottle()
+      DisplayDraw.text(g, var10000, 256.0F, 403.0F, 2.0F, p.getGreen(), DisplayDraw.Align.CENTER)
+      DisplayDraw.text(g, "M", 216.0F, 404.0F, 1.4F, p.getGreen(), DisplayDraw.Align.RIGHT)
+      val var29: Double = s.getThrottle()
       if (var29 != null) {
          val var17: Double = var29.toDouble()
-         val var12: java.lang.String = if (s.getAfterburner() && theme.getCyrillic())
+         val var12: String = if (s.getAfterburner() && theme.getCyrillic())
             "ФОРСАЖ"
             else
             (if (s.getAfterburner()) "AB" else (if (theme.getCyrillic()) "ТЯГА" else (if (theme.getFrench()) "GAZ" else "THR")))
@@ -407,14 +407,14 @@ internal object PrimaryFlightDisplayPainter {
             )
       }
 
-      val var30: java.lang.Double = s.getLiftG()
+      val var30: Double = s.getLiftG()
       if (var30 != null) {
          val var18: Double = var30.toDouble()
-         val var23: java.lang.String = if (theme.getCyrillic()) "ny" else "G"
+         val var23: String = if (theme.getCyrillic()) "ny" else "G"
          val var31: DisplayDraw = DisplayDraw.INSTANCE
          val var26: Locale = Locale.ROOT
          val var15: Array<Any> = new Object[]{var18}
-         val var10003: java.lang.String = java.lang.String.format(var26, "%.1f", Arrays.copyOf(var15, var15.length))
+         val var10003: String = String.format(var26, "%.1f", Arrays.copyOf(var15, var15.length))
          var31.text(g, "$var23 $var10003", 500.0F, 22.0F, 1.5F, p.getCyan(), DisplayDraw.Align.RIGHT)
       }
 
@@ -434,19 +434,19 @@ internal object PrimaryFlightDisplayPainter {
 
       if (var32 != null) {
          DisplayDraw.INSTANCE
-            .text(g, var32.component1() as java.lang.String, 256.0F, 22.0F, 1.5F, (var32.component2() as java.lang.Number).toInt(), DisplayDraw.Align.CENTER)
+            .text(g, var32.component1() as String, 256.0F, 22.0F, 1.5F, (var32.component2() as java.lang.Number).toInt(), DisplayDraw.Align.CENTER)
       }
 
-      val var33: java.lang.Double = s.getFuel()
+      val var33: Double = s.getFuel()
       if (var33 != null) {
          val var20: Double = var33.toDouble()
-         val var27: java.lang.String = if (theme.getCyrillic()) "ТОПЛ" else "FUEL"
+         val var27: String = if (theme.getCyrillic()) "ТОПЛ" else "FUEL"
          val var28: Int = RangesKt.coerceIn(MathKt.roundToInt(var20 * 100.0), 0, 100)
-         DisplayDraw.INSTANCE.text(g, "$var27 $var28%", 22.0F, 470.0F, 1.3F, if (var28 < 20) p.getAmber() else p.getGreen(), DisplayDraw.Align.LEFT)
+         DisplayDraw.text(g, "$var27 $var28%", 22.0F, 470.0F, 1.3F, if (var28 < 20) p.getAmber() else p.getGreen(), DisplayDraw.Align.LEFT)
       }
 
       if (s.getWingSweepDegrees() != null && s.getAirbrake() <= 0.1 && (s.getGear() == null || s.getGear() < 0.05)) {
-         DisplayDraw.INSTANCE.text(g, "${MathKt.roundToInt(s.getWingSweepDegrees())}°", 498.0F, 470.0F, 1.35F, p.getCyan(), DisplayDraw.Align.RIGHT)
+         DisplayDraw.text(g, "${MathKt.roundToInt(s.getWingSweepDegrees())}°", 498.0F, 470.0F, 1.35F, p.getCyan(), DisplayDraw.Align.RIGHT)
       }
    }
 
@@ -475,7 +475,7 @@ internal object PrimaryFlightDisplayPainter {
    }
 
    private fun formatInt(v: Double): String {
-      return if (!java.lang.Double.isInfinite(v) && !java.lang.Double.isNaN(v)) java.lang.String.valueOf(MathKt.roundToInt(v)) else "---"
+      return if (!Double.isInfinite(v) && !Double.isNaN(v)) String.valueOf(MathKt.roundToInt(v)) else "---"
    }
 
    @JvmStatic

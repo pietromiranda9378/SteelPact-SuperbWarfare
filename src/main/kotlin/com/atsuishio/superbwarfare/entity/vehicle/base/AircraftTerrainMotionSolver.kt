@@ -56,7 +56,7 @@ internal object AircraftTerrainMotionSolver {
             val impact: AircraftTerrainMotionSolver.Result = if (touchdown) direct else null
             val horizontal: Vec3 = Vec3(requested.x, 0.0, requested.z)
             val climbing: Boolean = requested.y > 0.0 || incoming.y > 0.0
-            val lowest: Double = if (requested.y > 0.0 || incoming.y > 0.0) direct.getMovement().y - 1.0E-6 else java.lang.Double.NEGATIVE_INFINITY
+            val lowest: Double = if (requested.y > 0.0 || incoming.y > 0.0) direct.getMovement().y - 1.0E-6 else Double.NEGATIVE_INFINITY
             if ((direct.getHorizontal() || !direct.getGearGroundContact() && !climbing) && horizontal.add(gearSupportReach).lengthSqr() > 1.0E-12) {
                val distance: Vec3 = Vec3(0.0, 1.000001, 0.0)
                val var10002: Vec3 = Vec3.ZERO
@@ -206,7 +206,7 @@ internal object AircraftTerrainMotionSolver {
       query: (Vec3, Vec3) -> com.atsuishio.superbwarfare.entity.vehicle.base.AircraftTerrainMotionSolver.Query
    ): com.atsuishio.superbwarfare.entity.vehicle.base.AircraftTerrainMotionSolver.Result? {
       val down: Vec3 = Vec3(0.0, -2.000002, 0.0)
-      var var10000: java.lang.Double = partialStepImpact$supportHeight(query, down, rise, raisedContact)
+      var var10000: Double = partialStepImpact$supportHeight(query, down, rise, raisedContact)
       if (var10000 == null) {
          return null
       } else {
@@ -370,7 +370,7 @@ internal object AircraftTerrainMotionSolver {
       val var32: Double = incoming.lengthSqr() * 400.0
       var var33: FixedWingImpactModel.Damage = FixedWingImpactModel.Damage(0.0, false)
       if (bodyContact) {
-         var33 = FixedWingImpactModel.INSTANCE.evaluate(RangesKt.coerceAtMost(normalSpeedSquared, var32), var32, false, groundRoll || gearGroundContact)
+         var33 = FixedWingImpactModel.evaluate(RangesKt.coerceAtMost(normalSpeedSquared, var32), var32, false, groundRoll || gearGroundContact)
       }
 
       if (gearGroundContact) {
@@ -390,7 +390,7 @@ internal object AircraftTerrainMotionSolver {
       }
 
       if (gearStrikeSpeedSquared > 0.0) {
-         var33 = FixedWingImpactModel.INSTANCE.strongest(var33, FixedWingImpactModel.INSTANCE.gearStrike(RangesKt.coerceAtMost(gearStrikeSpeedSquared, var32)))
+         var33 = FixedWingImpactModel.strongest(var33, FixedWingImpactModel.gearStrike(RangesKt.coerceAtMost(gearStrikeSpeedSquared, var32)))
       }
 
       val var35: Vec3 = if (complete) velocity else Vec3.ZERO
@@ -432,14 +432,14 @@ internal object AircraftTerrainMotionSolver {
    }
 
    @JvmStatic
-   fun `partialStepImpact$supportHeight`(`$query`: (Vec3?, Vec3?) -> AircraftTerrainMotionSolver.Query, down: Vec3, `$rise`: Vec3, destination: Vec3): java.lang.Double {
+   fun `partialStepImpact$supportHeight`(`$query`: (Vec3?, Vec3?) -> AircraftTerrainMotionSolver.Query, down: Vec3, `$rise`: Vec3, destination: Vec3): Double {
       val var10002: Vec3 = `$rise`.add(destination.x, 0.0, destination.z)
       val sample: AircraftTerrainMotionSolver.Query = `$query`.invoke(down, var10002) as AircraftTerrainMotionSolver.Query
       val var10000: FixedWingContactSweep.Contact = sample.getContact()
       if (var10000 == null) {
          return null
       } else if (sample.getComplete() && sample.getGear() && !(var10000.getNormal().y <= 0.5) && !(var10000.getPenetrationDepth() > 1.0E-6)) {
-         val var6: java.lang.Double = `$rise`.y + down.y * var10000.getFraction()
+         val var6: Double = `$rise`.y + down.y * var10000.getFraction()
          val it: Double = var6.toDouble()
          return if (it > 1.0E-6 && it <= 1.000001) var6 else null
       } else {
@@ -453,7 +453,7 @@ internal object AircraftTerrainMotionSolver {
       return `$query`.invoke(movement, var10002) as AircraftTerrainMotionSolver.Query
    }
 
-   public data class Query(contact: Contact?, gear: Boolean, complete: Boolean) {
+   public data class Query(val contact: Contact?, val gear: Boolean, val complete: Boolean) {
       public final val contact: Contact?
       public final val gear: Boolean
       public final val complete: Boolean
@@ -485,8 +485,8 @@ internal object AircraftTerrainMotionSolver {
       }
 
       public override fun hashCode(): Int {
-         return ((if (this.contact == null) 0 else this.contact.hashCode()) * 31 + java.lang.Boolean.hashCode(this.gear)) * 31
-            + java.lang.Boolean.hashCode(this.complete)
+         return ((if (this.contact == null) 0 else this.contact.hashCode()) * 31 + Boolean.hashCode(this.gear)) * 31
+            + Boolean.hashCode(this.complete)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -665,40 +665,40 @@ internal object AircraftTerrainMotionSolver {
                                                                                                                         + this.velocity.hashCode()
                                                                                                                   )
                                                                                                                   * 31
-                                                                                                               + java.lang.Boolean.hashCode(this.below)
+                                                                                                               + Boolean.hashCode(this.below)
                                                                                                          )
                                                                                                          * 31
-                                                                                                      + java.lang.Boolean.hashCode(this.horizontal)
+                                                                                                      + Boolean.hashCode(this.horizontal)
                                                                                                 )
                                                                                                 * 31
-                                                                                             + java.lang.Boolean.hashCode(this.vertical)
+                                                                                             + Boolean.hashCode(this.vertical)
                                                                                        )
                                                                                        * 31
-                                                                                    + java.lang.Boolean.hashCode(this.bodyContact)
+                                                                                    + Boolean.hashCode(this.bodyContact)
                                                                               )
                                                                               * 31
-                                                                           + java.lang.Boolean.hashCode(this.gearContact)
+                                                                           + Boolean.hashCode(this.gearContact)
                                                                      )
                                                                      * 31
-                                                                  + java.lang.Double.hashCode(this.normalSpeedSquared)
+                                                                  + Double.hashCode(this.normalSpeedSquared)
                                                             )
                                                             * 31
-                                                         + java.lang.Boolean.hashCode(this.complete)
+                                                         + Boolean.hashCode(this.complete)
                                                    )
                                                    * 31
                                                 + this.damage.hashCode()
                                           )
                                           * 31
-                                       + java.lang.Boolean.hashCode(this.gearGroundContact)
+                                       + Boolean.hashCode(this.gearGroundContact)
                                  )
                                  * 31
-                              + java.lang.Double.hashCode(this.gearImpactSpeedBlocksPerTick)
+                              + Double.hashCode(this.gearImpactSpeedBlocksPerTick)
                         )
                         * 31
-                     + java.lang.Double.hashCode(this.supportAdjustmentBlocks)
+                     + Double.hashCode(this.supportAdjustmentBlocks)
                )
                * 31
-            + java.lang.Boolean.hashCode(this.gearStepUsed)
+            + Boolean.hashCode(this.gearStepUsed)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -722,7 +722,7 @@ internal object AircraftTerrainMotionSolver {
                return false
             } else if (this.gearContact != var2.gearContact) {
                return false
-            } else if (java.lang.Double.compare(this.normalSpeedSquared, var2.normalSpeedSquared) != 0) {
+            } else if (Double.compare(this.normalSpeedSquared, var2.normalSpeedSquared) != 0) {
                return false
             } else if (this.complete != var2.complete) {
                return false
@@ -730,9 +730,9 @@ internal object AircraftTerrainMotionSolver {
                return false
             } else if (this.gearGroundContact != var2.gearGroundContact) {
                return false
-            } else if (java.lang.Double.compare(this.gearImpactSpeedBlocksPerTick, var2.gearImpactSpeedBlocksPerTick) != 0) {
+            } else if (Double.compare(this.gearImpactSpeedBlocksPerTick, var2.gearImpactSpeedBlocksPerTick) != 0) {
                return false
-            } else if (java.lang.Double.compare(this.supportAdjustmentBlocks, var2.supportAdjustmentBlocks) != 0) {
+            } else if (Double.compare(this.supportAdjustmentBlocks, var2.supportAdjustmentBlocks) != 0) {
                return false
             } else {
                return this.gearStepUsed == var2.gearStepUsed

@@ -116,7 +116,7 @@ public object VehicleDismountInput {
    }
 
    private fun send(active: com.atsuishio.superbwarfare.client.input.VehicleDismountInput.Context, edge: VehicleDismountEdge) {
-      if (connection === MinecraftUtil.getMc().getConnection() && connection != null && sequence != java.lang.Long.MAX_VALUE) {
+      if (connection === MinecraftUtil.getMc().getConnection() && connection != null && sequence != Long.MAX_VALUE) {
          val var10002: Int = active.getVehicle().getId()
          val var10003: UUID = active.getVehicleUuid()
          val var10004: ResourceLocation = active.getVehicle().level().dimension().location()
@@ -142,7 +142,7 @@ public object VehicleDismountInput {
       }
    }
 
-   private data class Context(player: Player, level: Level, vehicle: VehicleEntity, vehicleUuid: UUID, seat: Int, input: Key, modifier: KeyModifier) {
+   private data class Context(val player: Player, val level: Level, val vehicle: VehicleEntity, val vehicleUuid: UUID, val seat: Int, val input: Key, val modifier: KeyModifier) {
       public final val player: Player
       public final val level: Level
       public final val vehicle: VehicleEntity

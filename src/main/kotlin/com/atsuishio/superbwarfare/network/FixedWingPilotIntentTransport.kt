@@ -257,7 +257,7 @@ object FixedWingPilotIntentTransport {
     private fun privateOperator(player: ServerPlayer): Boolean {
         val server = player.server
         return FixedWingPilotInputDiagnostics.permitted(
-            enabled = java.lang.Boolean.getBoolean(SERVER_INPUT_DIAGNOSTICS_PROPERTY),
+            enabled = Boolean.getBoolean(SERVER_INPUT_DIAGNOSTICS_PROPERTY),
             dedicated = server.isDedicatedServer,
             authenticated = server.usesAuthentication(),
             bindAddress = server.localIp,

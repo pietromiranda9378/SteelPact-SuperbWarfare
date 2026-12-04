@@ -224,7 +224,7 @@ public open class VehicleModel<T> : GeoModel<T>() where T : VehicleEntity, T : G
          if (trackMatcher.matches()) {
             val var6: Boolean = trackMatcher.group("type") == "Rot"
             val var7: Boolean = trackMatcher.group("direction") == "L"
-            val var10000: java.lang.String = trackMatcher.group("id")
+            val var10000: String = trackMatcher.group("id")
             val index: Int = Integer.parseInt(var10000)
             return if (var6) VehicleModel::collectTransform$lambda$10 else VehicleModel::collectTransform$lambda$11
          } else {
@@ -280,7 +280,7 @@ public open class VehicleModel<T> : GeoModel<T>() where T : VehicleEntity, T : G
 
             val var51: java.lang.Iterable
             for (Object element$iv : var51) {
-               val `$i$f$forEach`: java.lang.String = (stationOpticalPolicy as CoreGeoBone).getName()
+               val `$i$f$forEach`: String = (stationOpticalPolicy as CoreGeoBone).getName()
 
                try {
                   val var25: VehicleModel.TransformContext = this.collectTransform(`$i$f$forEach`)
@@ -378,7 +378,7 @@ public open class VehicleModel<T> : GeoModel<T>() where T : VehicleEntity, T : G
 
       val var66: java.lang.Iterable
       for (Object element$iv : var66) {
-         val name: java.lang.String = (var72 as Pair).component1() as java.lang.String
+         val name: String = (var72 as Pair).component1() as String
          val transform: VehicleModel.TransformContext = (var72 as Pair).component2() as VehicleModel.TransformContext
          val bone: CoreGeoBone = this.getAnimationProcessor().getBone(name)
          if (bone != null) {
@@ -423,8 +423,8 @@ public open class VehicleModel<T> : GeoModel<T>() where T : VehicleEntity, T : G
             val phase: Float = RunningGearTrackEvaluator.normalizePhase(if (left) this.leftTrack else this.rightTrack, this.runningGearTrackAnimationLength)
                * var10000.side(side).getDirection()
             if (this.trackPoseCacheProfile != var10000) {
-               ArraysKt.fill$default(this.trackPoseCacheLeft, java.lang.Float.NaN, 0, 0, 6, null)
-               ArraysKt.fill$default(this.trackPoseCacheRight, java.lang.Float.NaN, 0, 0, 6, null)
+               ArraysKt.fill$default(this.trackPoseCacheLeft, Float.NaN, 0, 0, 6, null)
+               ArraysKt.fill$default(this.trackPoseCacheRight, Float.NaN, 0, 0, 6, null)
                this.trackPoseCacheProfile = var10000
             }
 
@@ -443,7 +443,7 @@ public open class VehicleModel<T> : GeoModel<T>() where T : VehicleEntity, T : G
 
                   val var11: FloatArray
                   for (var11 = new float[var10]; var9 < var10; var9++) {
-                     var11[var9] = java.lang.Float.NaN
+                     var11[var9] = Float.NaN
                   }
 
                   System.arraycopy(cache, 0, var11, 0, cache.length)

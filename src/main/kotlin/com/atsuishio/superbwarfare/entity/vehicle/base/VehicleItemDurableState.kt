@@ -8,7 +8,7 @@ internal object VehicleItemDurableState {
    public const val INITIAL_BOARDING_APPLIED: String = "InitialPassengerReloadProgressApplied"
    public final val keys: Set<String> =
       SetsKt.setOf(
-         new java.lang.String[]{
+         new String[]{
             "Override",
             "Health",
             "WeaponState",
@@ -53,7 +53,7 @@ internal object VehicleItemDurableState {
       val var2: CompoundTag = CompoundTag()
       val durable: CompoundTag = var2
 
-      for (java.lang.String key : keys) {
+      for (String key : keys) {
          val var10000: Tag = state.get(key)
          if (var10000 != null) {
             durable.put(key, var10000.copy())

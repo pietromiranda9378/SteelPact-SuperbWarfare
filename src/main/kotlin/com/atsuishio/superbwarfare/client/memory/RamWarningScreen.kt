@@ -33,7 +33,7 @@ public class RamWarningScreen(parent: Screen, maximumHeap: Long) : Screen(Compon
       this.controls.clear()
       val buttonWidth: Locale = Locale.ROOT
       val `$this$forEach$iv`: Array<Any> = new Object[]{this.maximumHeap.toDouble() / 1073741824L.toDouble()}
-      val var10000: java.lang.String = java.lang.String.format(buttonWidth, "%.1f", Arrays.copyOf(`$this$forEach$iv`, `$this$forEach$iv`.length))
+      val var10000: String = String.format(buttonWidth, "%.1f", Arrays.copyOf(`$this$forEach$iv`, `$this$forEach$iv`.length))
       this.message = MultiLineLabel.create(
          this.font,
          Component.literal(
@@ -114,7 +114,7 @@ public class RamWarningScreen(parent: Screen, maximumHeap: Long) : Screen(Compon
 
    @JvmStatic
    fun `init$lambda$0`(`this$0`: RamWarningScreen, it: Button) {
-      if (ClientRamWarning.INSTANCE.hide()) {
+      if (ClientRamWarning.hide()) {
          `this$0`.onClose()
       } else {
          `this$0`.status = "Could not save this preference. You can continue without saving."
@@ -135,7 +135,7 @@ public class RamWarningScreen(parent: Screen, maximumHeap: Long) : Screen(Compon
          `this$0`.cancelButton.setMessage(Component.literal("Cancel") as Component)
       }
 
-      `this$0`.attempt = ClientRamWarning.INSTANCE.restart(`this$0`)
+      `this$0`.attempt = ClientRamWarning.restart(`this$0`)
    }
 
    @JvmStatic

@@ -18,12 +18,12 @@ public object FriendlyVehicleMarker {
    private const val RIM: Float = 0.07F
    private final var level: Any?
    private final var expires: Long
-   private final var friendly: Set<UUID> = SetsKt.emptySet()
+   private final var friendly: Set<UUID> = emptySet()
 
    public fun clear() {
       level = null
       expires = 0L
-      friendly = SetsKt.emptySet()
+      friendly = emptySet()
    }
 
    public fun receive(dimension: String, ids: List<String>) {
@@ -34,7 +34,7 @@ public object FriendlyVehicleMarker {
             val `destination$iv$iv`: java.util.Collection = ArrayList()
 
             for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
-               val it: java.lang.String = `element$iv$iv$iv` as java.lang.String
+               val it: String = `element$iv$iv$iv` as String
                val var17: FriendlyVehicleMarker = INSTANCE
 
                var `$this$receive_u24lambda_u241_u24lambda_u240`: Any

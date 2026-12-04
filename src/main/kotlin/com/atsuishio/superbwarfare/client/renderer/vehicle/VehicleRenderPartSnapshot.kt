@@ -211,71 +211,71 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
                                                                                                                            (
                                                                                                                                     (
                                                                                                                                              (
-                                                                                                                                                      java.lang.Float.hashCode(
+                                                                                                                                                      Float.hashCode(
                                                                                                                                                                this.interpolatedHullYawDegrees
                                                                                                                                                             )
                                                                                                                                                             * 31
-                                                                                                                                                         + java.lang.Float.hashCode(
+                                                                                                                                                         + Float.hashCode(
                                                                                                                                                             this.hullPitchDegrees
                                                                                                                                                          )
                                                                                                                                                    )
                                                                                                                                                    * 31
-                                                                                                                                                + java.lang.Float.hashCode(
+                                                                                                                                                + Float.hashCode(
                                                                                                                                                    this.hullRollDegrees
                                                                                                                                                 )
                                                                                                                                           )
                                                                                                                                           * 31
-                                                                                                                                       + java.lang.Float.hashCode(
+                                                                                                                                       + Float.hashCode(
                                                                                                                                           this.turretWorldYawDegrees
                                                                                                                                        )
                                                                                                                                  )
                                                                                                                                  * 31
-                                                                                                                              + java.lang.Float.hashCode(
+                                                                                                                              + Float.hashCode(
                                                                                                                                  this.turretPitchDegrees
                                                                                                                               )
                                                                                                                         )
                                                                                                                         * 31
-                                                                                                                     + java.lang.Float.hashCode(
+                                                                                                                     + Float.hashCode(
                                                                                                                         this.turretYawFromRenderedHullDegrees
                                                                                                                      )
                                                                                                                )
                                                                                                                * 31
-                                                                                                            + java.lang.Float.hashCode(this.barrelPitchDegrees)
+                                                                                                            + Float.hashCode(this.barrelPitchDegrees)
                                                                                                       )
                                                                                                       * 31
-                                                                                                   + java.lang.Float.hashCode(
+                                                                                                   + Float.hashCode(
                                                                                                       this.stationYawRelativeToTurretDegrees
                                                                                                    )
                                                                                              )
                                                                                              * 31
-                                                                                          + java.lang.Float.hashCode(this.stationYawFromRenderedHullDegrees)
+                                                                                          + Float.hashCode(this.stationYawFromRenderedHullDegrees)
                                                                                     )
                                                                                     * 31
-                                                                                 + java.lang.Float.hashCode(this.stationPitchDegrees)
+                                                                                 + Float.hashCode(this.stationPitchDegrees)
                                                                            )
                                                                            * 31
-                                                                        + java.lang.Float.hashCode(this.stationPitchRadians)
+                                                                        + Float.hashCode(this.stationPitchRadians)
                                                                   )
                                                                   * 31
                                                                + (if (this.ags30PitchDegrees == null) 0 else this.ags30PitchDegrees.hashCode())
                                                          )
                                                          * 31
-                                                      + java.lang.Float.hashCode(this.recoilShake)
+                                                      + Float.hashCode(this.recoilShake)
                                                 )
                                                 * 31
                                              + Integer.hashCode(this.cannonRecoilTime)
                                        )
                                        * 31
-                                    + java.lang.Float.hashCode(this.cannonRecoilForce)
+                                    + Float.hashCode(this.cannonRecoilForce)
                               )
                               * 31
-                           + java.lang.Boolean.hashCode(this.aimPresentationValid)
+                           + Boolean.hashCode(this.aimPresentationValid)
                      )
                      * 31
-                  + java.lang.Boolean.hashCode(this.stationPresentationValid)
+                  + Boolean.hashCode(this.stationPresentationValid)
             )
             * 31
-         + java.lang.Boolean.hashCode(this.turretHiddenByVehicleState)
+         + Boolean.hashCode(this.turretHiddenByVehicleState)
    }
 
    public override operator fun equals(other: Any?): Boolean {
@@ -285,35 +285,35 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
          return false
       } else {
          val var2: VehicleRenderPartSnapshot = other as VehicleRenderPartSnapshot
-         if (java.lang.Float.compare(this.interpolatedHullYawDegrees, (other as VehicleRenderPartSnapshot).interpolatedHullYawDegrees) != 0) {
+         if (Float.compare(this.interpolatedHullYawDegrees, (other as VehicleRenderPartSnapshot).interpolatedHullYawDegrees) != 0) {
             return false
-         } else if (java.lang.Float.compare(this.hullPitchDegrees, var2.hullPitchDegrees) != 0) {
+         } else if (Float.compare(this.hullPitchDegrees, var2.hullPitchDegrees) != 0) {
             return false
-         } else if (java.lang.Float.compare(this.hullRollDegrees, var2.hullRollDegrees) != 0) {
+         } else if (Float.compare(this.hullRollDegrees, var2.hullRollDegrees) != 0) {
             return false
-         } else if (java.lang.Float.compare(this.turretWorldYawDegrees, var2.turretWorldYawDegrees) != 0) {
+         } else if (Float.compare(this.turretWorldYawDegrees, var2.turretWorldYawDegrees) != 0) {
             return false
-         } else if (java.lang.Float.compare(this.turretPitchDegrees, var2.turretPitchDegrees) != 0) {
+         } else if (Float.compare(this.turretPitchDegrees, var2.turretPitchDegrees) != 0) {
             return false
-         } else if (java.lang.Float.compare(this.turretYawFromRenderedHullDegrees, var2.turretYawFromRenderedHullDegrees) != 0) {
+         } else if (Float.compare(this.turretYawFromRenderedHullDegrees, var2.turretYawFromRenderedHullDegrees) != 0) {
             return false
-         } else if (java.lang.Float.compare(this.barrelPitchDegrees, var2.barrelPitchDegrees) != 0) {
+         } else if (Float.compare(this.barrelPitchDegrees, var2.barrelPitchDegrees) != 0) {
             return false
-         } else if (java.lang.Float.compare(this.stationYawRelativeToTurretDegrees, var2.stationYawRelativeToTurretDegrees) != 0) {
+         } else if (Float.compare(this.stationYawRelativeToTurretDegrees, var2.stationYawRelativeToTurretDegrees) != 0) {
             return false
-         } else if (java.lang.Float.compare(this.stationYawFromRenderedHullDegrees, var2.stationYawFromRenderedHullDegrees) != 0) {
+         } else if (Float.compare(this.stationYawFromRenderedHullDegrees, var2.stationYawFromRenderedHullDegrees) != 0) {
             return false
-         } else if (java.lang.Float.compare(this.stationPitchDegrees, var2.stationPitchDegrees) != 0) {
+         } else if (Float.compare(this.stationPitchDegrees, var2.stationPitchDegrees) != 0) {
             return false
-         } else if (java.lang.Float.compare(this.stationPitchRadians, var2.stationPitchRadians) != 0) {
+         } else if (Float.compare(this.stationPitchRadians, var2.stationPitchRadians) != 0) {
             return false
          } else if (!(this.ags30PitchDegrees == var2.ags30PitchDegrees)) {
             return false
-         } else if (java.lang.Float.compare(this.recoilShake, var2.recoilShake) != 0) {
+         } else if (Float.compare(this.recoilShake, var2.recoilShake) != 0) {
             return false
          } else if (this.cannonRecoilTime != var2.cannonRecoilTime) {
             return false
-         } else if (java.lang.Float.compare(this.cannonRecoilForce, var2.cannonRecoilForce) != 0) {
+         } else if (Float.compare(this.cannonRecoilForce, var2.cannonRecoilForce) != 0) {
             return false
          } else if (this.aimPresentationValid != var2.aimPresentationValid) {
             return false
@@ -422,9 +422,9 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
                && var98.getPresentedStationYaw() != null
                && var98.getPresentedStationPitch() != null) {
                val var100: java.util.Map = VehicleRenderPartSnapshot.access$getHELD_STATION_POSES$cp()
-               val var10007: java.lang.Float = var98.getPresentedStationYaw()
+               val var10007: Float = var98.getPresentedStationYaw()
                val var128: Float = var10007
-               val var10008: java.lang.Float = var98.getPresentedStationPitch()
+               val var10008: Float = var98.getPresentedStationPitch()
                var100.put(vehicle, VehicleRenderPartSnapshot.Companion.HeldStationPose(presentationEpoch, stationSeat, var93, var128, var10008, var58))
             }
 
@@ -472,17 +472,17 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
             var var60: Float
             var var61: Float
             var var63: Float
-            val var59: Float = VehicleRenderPartAngles.INSTANCE.yaw(vehicle.getTurretYRotO(), vehicle.getTurretYRot(), partialTick)
-            var60 = VehicleRenderPartAngles.INSTANCE.pitch(vehicle.getTurretXRotO(), vehicle.getTurretXRot(), partialTick)
-            var61 = VehicleRenderPartAngles.INSTANCE.yaw(vehicle.getGunYRotO(), vehicle.getGunYRot(), partialTick)
-            var63 = VehicleRenderPartAngles.INSTANCE.pitch(vehicle.getGunXRotO(), vehicle.getGunXRot(), partialTick)
+            val var59: Float = VehicleRenderPartAngles.yaw(vehicle.getTurretYRotO(), vehicle.getTurretYRot(), partialTick)
+            var60 = VehicleRenderPartAngles.pitch(vehicle.getTurretXRotO(), vehicle.getTurretXRot(), partialTick)
+            var61 = VehicleRenderPartAngles.yaw(vehicle.getGunYRotO(), vehicle.getGunYRot(), partialTick)
+            var63 = VehicleRenderPartAngles.pitch(vehicle.getGunXRotO(), vehicle.getGunXRot(), partialTick)
             stationPresentationValid = !var45 || var98 != null || var96 != null
             label513@
             if (var55) {
                if (var99 != null) {
-                  val stationWorldYaw: java.lang.Float = var99.getPresentedTurretYaw()
+                  val stationWorldYaw: Float = var99.getPresentedTurretYaw()
                   val stationPitch: Float = stationWorldYaw.toFloat()
-                  val var107: java.lang.Float = if (!java.lang.Float.isInfinite(stationPitch) && !java.lang.Float.isNaN(stationPitch))
+                  val var107: Float = if (!Float.isInfinite(stationPitch) && !Float.isNaN(stationPitch))
                      stationWorldYaw
                      else
                      null
@@ -492,13 +492,13 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
                   }
                }
 
-               val var108: java.lang.Float
+               val var108: Float
                if (var103 == null) {
                   var108 = null
                } else {
-                  val var68: java.lang.Float = var103.getYaw()
+                  val var68: Float = var103.getYaw()
                   val ags30PitchDegrees: Float = var68.toFloat()
-                  var108 = if (!java.lang.Float.isInfinite(ags30PitchDegrees) && !java.lang.Float.isNaN(ags30PitchDegrees)) var68 else null
+                  var108 = if (!Float.isInfinite(ags30PitchDegrees) && !Float.isNaN(ags30PitchDegrees)) var68 else null
                }
 
                var109 = var108 ?: 0.0F
@@ -509,22 +509,22 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
             label492@
             if (var55) {
                if (var99 != null) {
-                  val var66: java.lang.Float = var99.getPresentedTurretPitch()
+                  val var66: Float = var99.getPresentedTurretPitch()
                   val var69: Float = var66.toFloat()
-                  val var110: java.lang.Float = if (!java.lang.Float.isInfinite(var69) && !java.lang.Float.isNaN(var69)) var66 else null
+                  val var110: Float = if (!Float.isInfinite(var69) && !Float.isNaN(var69)) var66 else null
                   if (var110 != null) {
                      var112 = var110
                      break@label492
                   }
                }
 
-               val var111: java.lang.Float
+               val var111: Float
                if (var103 == null) {
                   var111 = null
                } else {
-                  val var72: java.lang.Float = var103.getPitch()
+                  val var72: Float = var103.getPitch()
                   val var76: Float = var72.toFloat()
-                  var111 = if (!java.lang.Float.isInfinite(var76) && !java.lang.Float.isNaN(var76)) var72 else null
+                  var111 = if (!Float.isInfinite(var76) && !Float.isNaN(var76)) var72 else null
                }
 
                var112 = var111 ?: 0.0F
@@ -537,7 +537,7 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
             label470@
             if (var45) {
                if (var98 != null) {
-                  val var113: java.lang.Float = var98.getPresentedStationYaw()
+                  val var113: Float = var98.getPresentedStationYaw()
                   if (var113 != null) {
                      var114 = var113
                      break@label470
@@ -549,10 +549,10 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
                label465@
                if (var54) {
                   if (var98 != null) {
-                     val var115: java.lang.Float = var98.getPresentedStationYaw()
+                     val var115: Float = var98.getPresentedStationYaw()
                      if (var115 != null) {
                         val var77: Float = var115.toFloat()
-                        val var116: java.lang.Float = if (!java.lang.Float.isInfinite(var77) && !java.lang.Float.isNaN(var77)) var115 else null
+                        val var116: Float = if (!Float.isInfinite(var77) && !Float.isNaN(var77)) var115 else null
                         if (var116 != null) {
                            var114 = var116
                            break@label465
@@ -560,13 +560,13 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
                      }
                   }
 
-                  val var117: java.lang.Float
+                  val var117: Float
                   if (var106 == null) {
                      var117 = null
                   } else {
-                     val var82: java.lang.Float = var106.getYaw()
+                     val var82: Float = var106.getYaw()
                      val var38: Float = var82.toFloat()
-                     var117 = if (!java.lang.Float.isInfinite(var38) && !java.lang.Float.isNaN(var38)) var82 else null
+                     var117 = if (!Float.isInfinite(var38) && !Float.isNaN(var38)) var82 else null
                   }
 
                   var114 = var117 ?: 0.0F
@@ -579,7 +579,7 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
             if (var45) {
                run label441@{
                   if (var98 != null) {
-                     val var118: java.lang.Float = var98.getPresentedStationPitch()
+                     val var118: Float = var98.getPresentedStationPitch()
                      if (var118 != null) {
                         var119 = var118
                         return@label441
@@ -593,10 +593,10 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
             } else if (var54) {
                run label620@{
                   if (var98 != null) {
-                     val var121: java.lang.Float = var98.getPresentedStationPitch()
+                     val var121: Float = var98.getPresentedStationPitch()
                      if (var121 != null) {
                         val var83: Float = var121.toFloat()
-                        val var122: java.lang.Float = if (!java.lang.Float.isInfinite(var83) && !java.lang.Float.isNaN(var83)) var121 else null
+                        val var122: Float = if (!Float.isInfinite(var83) && !Float.isNaN(var83)) var121 else null
                         if (var122 != null) {
                            var124 = var122
                            return@label620
@@ -604,11 +604,11 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
                      }
                   }
 
-                  val var123: java.lang.Float
+                  val var123: Float
                   if (var106 != null) {
-                     val var86: java.lang.Float = var106.getPitch()
+                     val var86: Float = var106.getPitch()
                      val var88: Float = var86.toFloat()
-                     var123 = if (!java.lang.Float.isInfinite(var88) && !java.lang.Float.isNaN(var88)) var86 else null
+                     var123 = if (!Float.isInfinite(var88) && !Float.isNaN(var88)) var86 else null
                   } else {
                      var123 = null
                   }
@@ -627,10 +627,10 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
                if (var53 && vehicle.getGunName(var42, var93) == "GrenadeLauncher") {
                   val var126: VehicleAimProfile = vehicle.resolveVehicleAimProfile(var42, var93)
                   if ((if (var126 != null) var126.getChannel() else null) === VehicleAimChannel.TURRET) {
-                     val var80: java.lang.Float = if (var99 != null) var99.getPresentedTurretPitch() else (if (var103 != null) var103.getPitch() else null)
+                     val var80: Float = if (var99 != null) var99.getPresentedTurretPitch() else (if (var103 != null) var103.getPitch() else null)
                      if (var80 != null) {
                         val var89: Float = var80.toFloat()
-                        val var84: java.lang.Float = if (!java.lang.Float.isInfinite(var89) && !java.lang.Float.isNaN(var89)) var80 else null
+                        val var84: Float = if (!Float.isInfinite(var89) && !Float.isNaN(var89)) var80 else null
                         if (var84 != null) {
                            var127 = Mth.clamp(-var84.toFloat(), vehicle.getTurretMinPitch(), vehicle.getTurretMaxPitch())
                            return@label415
@@ -706,13 +706,13 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
          epoch: Int,
          partialTick: Float
       ) {
-         if (NetworkTelemetry.INSTANCE.isAimPresentationTraceEnabled()) {
+         if (NetworkTelemetry.isAimPresentationTraceEnabled()) {
             var aim: VehicleAimPresentationSample
             var continuity: Boolean
-            var reason: java.lang.String
+            var reason: String
             var var71: Long
             var var10000: NetworkTelemetry
-            var var10001: java.lang.String
+            var var10001: String
             var var10002: Int
             var var10003: Int
             var var10004: Int
@@ -737,18 +737,18 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
                var10001 = "RENDERED"
                var10002 = vehicle.getId()
                var10003 = vehicle.tickCount
-               var10004 = java.lang.Float.floatToRawIntBits(RangesKt.coerceIn(partialTick, 0.0F, 1.0F))
+               var10004 = Float.floatToRawIntBits(RangesKt.coerceIn(partialTick, 0.0F, 1.0F))
                var10005 = channel.ordinal()
                var10006 = if (aim != null) aim.getSeatIndex() else -1
                var10007 = if (aim != null) aim.getSelectedWeaponIndex() else -1
                var10008 = if (aim != null) aim.getUpperSequence() else -1
                var10009 = if (aim != null) aim.getUpperSequence() else -1
                if (aim != null) {
-                  val var13: java.lang.Double = aim.getSourceServerTick()
+                  val var13: Double = aim.getSourceServerTick()
                   val it: Double = var13.toDouble()
-                  val var29: Boolean = !java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)
+                  val var29: Boolean = !Double.isInfinite(it) && !Double.isNaN(it)
                   var10001 = "RENDERED"
-                  val var10010: java.lang.Double = if (var29) var13 else null
+                  val var10010: Double = if (var29) var13 else null
                   if ((if (var29) var13 else null) != null) {
                      var71 = var10010.toDouble().toLong()
                      return@label198
@@ -761,10 +761,10 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
             var var72: Double
             run label187@{
                if (aim != null) {
-                  val var57: java.lang.Double = aim.getSourceServerTick()
+                  val var57: Double = aim.getSourceServerTick()
                   val var58: Double = var57.toDouble()
-                  val var31: Boolean = !java.lang.Double.isInfinite(var58) && !java.lang.Double.isNaN(var58)
-                  val var10011: java.lang.Double = if (var31) var57 else null
+                  val var31: Boolean = !Double.isInfinite(var58) && !Double.isNaN(var58)
+                  val var10011: Double = if (var31) var57 else null
                   if ((if (var31) var57 else null) != null) {
                      var72 = var10011
                      return@label187
@@ -794,10 +794,10 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
                   continuity,
                   aim != null && aim.getTailHeld() || heldFallback,
                   if (aim != null) aim.getAlpha() else 1.0F,
-                  !java.lang.Float.isInfinite(consumedYaw)
-                     && !java.lang.Float.isNaN(consumedYaw)
-                     && !java.lang.Float.isInfinite(consumedPitch)
-                     && !java.lang.Float.isNaN(consumedPitch),
+                  !Float.isInfinite(consumedYaw)
+                     && !Float.isNaN(consumedYaw)
+                     && !Float.isInfinite(consumedPitch)
+                     && !Float.isNaN(consumedPitch),
                   if (aim != null) aim.getActualYaw() else consumedYaw,
                   if (aim != null) aim.getActualPitch() else consumedPitch,
                   consumedYaw,
@@ -811,7 +811,7 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
          return VehicleRenderPartSnapshot.$serializer.INSTANCE as KSerializer<VehicleRenderPartSnapshot>
       }
 
-      private data class HeldStationPose(epoch: Int, seat: Int, weapon: Int, yaw: Float, pitch: Float, capturedGameTime: Long) {
+      private data class HeldStationPose(val epoch: Int, val seat: Int, val weapon: Int, val yaw: Float, val pitch: Float, val capturedGameTime: Long) {
          public final val epoch: Int
          public final val seat: Int
          public final val weapon: Int
@@ -871,13 +871,13 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
             return (
                      (
                               ((Integer.hashCode(this.epoch) * 31 + Integer.hashCode(this.seat)) * 31 + Integer.hashCode(this.weapon)) * 31
-                                 + java.lang.Float.hashCode(this.yaw)
+                                 + Float.hashCode(this.yaw)
                            )
                            * 31
-                        + java.lang.Float.hashCode(this.pitch)
+                        + Float.hashCode(this.pitch)
                   )
                   * 31
-               + java.lang.Long.hashCode(this.capturedGameTime)
+               + Long.hashCode(this.capturedGameTime)
          }
 
          public override operator fun equals(other: Any?): Boolean {
@@ -893,9 +893,9 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
                   return false
                } else if (this.weapon != var2.weapon) {
                   return false
-               } else if (java.lang.Float.compare(this.yaw, var2.yaw) != 0) {
+               } else if (Float.compare(this.yaw, var2.yaw) != 0) {
                   return false
-               } else if (java.lang.Float.compare(this.pitch, var2.pitch) != 0) {
+               } else if (Float.compare(this.pitch, var2.pitch) != 0) {
                   return false
                } else {
                   return this.capturedGameTime == var2.capturedGameTime
@@ -904,7 +904,7 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
          }
       }
 
-      private data class HeldTurretPose(epoch: Int, seat: Int, weapon: Int, yaw: Float, pitch: Float, capturedGameTime: Long) {
+      private data class HeldTurretPose(val epoch: Int, val seat: Int, val weapon: Int, val yaw: Float, val pitch: Float, val capturedGameTime: Long) {
          public final val epoch: Int
          public final val seat: Int
          public final val weapon: Int
@@ -964,13 +964,13 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
             return (
                      (
                               ((Integer.hashCode(this.epoch) * 31 + Integer.hashCode(this.seat)) * 31 + Integer.hashCode(this.weapon)) * 31
-                                 + java.lang.Float.hashCode(this.yaw)
+                                 + Float.hashCode(this.yaw)
                            )
                            * 31
-                        + java.lang.Float.hashCode(this.pitch)
+                        + Float.hashCode(this.pitch)
                   )
                   * 31
-               + java.lang.Long.hashCode(this.capturedGameTime)
+               + Long.hashCode(this.capturedGameTime)
          }
 
          public override operator fun equals(other: Any?): Boolean {
@@ -986,9 +986,9 @@ public data class VehicleRenderPartSnapshot(interpolatedHullYawDegrees: Float,
                   return false
                } else if (this.weapon != var2.weapon) {
                   return false
-               } else if (java.lang.Float.compare(this.yaw, var2.yaw) != 0) {
+               } else if (Float.compare(this.yaw, var2.yaw) != 0) {
                   return false
-               } else if (java.lang.Float.compare(this.pitch, var2.pitch) != 0) {
+               } else if (Float.compare(this.pitch, var2.pitch) != 0) {
                   return false
                } else {
                   return this.capturedGameTime == var2.capturedGameTime

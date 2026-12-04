@@ -288,11 +288,11 @@ public open class TurretWreckEntity(type: EntityType<TurretWreckEntity>, level: 
       compound.putFloat("Qz", (var10002 as java.lang.Number).toFloat())
       var10002 = this.entityData.get(QUATERNION_W)
       compound.putFloat("Qw", (var10002 as java.lang.Number).toFloat())
-      compound.putString("VehicleName", this.entityData.get(VEHICLE_NAME) as java.lang.String)
+      compound.putString("VehicleName", this.entityData.get(VEHICLE_NAME) as String)
       var10002 = this.entityData.get(HEALTH)
       compound.putFloat("Health", (var10002 as java.lang.Number).toFloat())
-      compound.putString("WreckVisualId", this.entityData.get(WRECK_VISUAL_ID) as java.lang.String)
-      compound.putString("CrushPolicyId", this.entityData.get(CRUSH_POLICY_ID) as java.lang.String)
+      compound.putString("WreckVisualId", this.entityData.get(WRECK_VISUAL_ID) as String)
+      compound.putString("CrushPolicyId", this.entityData.get(CRUSH_POLICY_ID) as String)
    }
 
    public open fun baseTick() {
@@ -363,7 +363,7 @@ public open class TurretWreckEntity(type: EntityType<TurretWreckEntity>, level: 
    }
 
    public open fun generateWreckageLoot() {
-      val var10000: WreckageLootData = WreckageLootDataManager.INSTANCE.getLootData(ResourceLocation(this.getVehicleName()))
+      val var10000: WreckageLootData = WreckageLootDataManager.getLootData(ResourceLocation(this.getVehicleName()))
       if (var10000 != null) {
          if (!var10000.getPools().isEmpty()) {
             val `$this$forEach$iv`: java.lang.Iterable
@@ -371,7 +371,7 @@ public open class TurretWreckEntity(type: EntityType<TurretWreckEntity>, level: 
                val pool: WreckageLootData.Pool = `element$iv` as WreckageLootData.Pool
                val type: WreckageLootData.Pool.Type = (`element$iv` as WreckageLootData.Pool).getType()
                if (type != WreckageLootData.Pool.Type.VEHICLE_ONLY && type != WreckageLootData.Pool.Type.COMPLETE && !pool.getEntries().isEmpty()) {
-                  val source: java.lang.String = pool.getSource()
+                  val source: String = pool.getSource()
                   if (!(source == "@Default")) {
                      val var32: DamageSource = this.getLastDamageSource()
                      if (var32 == null) {
@@ -664,7 +664,7 @@ public open class TurretWreckEntity(type: EntityType<TurretWreckEntity>, level: 
 
    @JvmStatic
    fun `crushEntities$lambda$6`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic

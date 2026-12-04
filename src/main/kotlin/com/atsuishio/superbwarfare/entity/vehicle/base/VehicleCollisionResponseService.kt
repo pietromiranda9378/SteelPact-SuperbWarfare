@@ -38,8 +38,8 @@ internal class VehicleCollisionResponseService(vehicle: VehicleEntity) {
       this.vehicle = vehicle
       this.resolvedTick = new HashMap<>()
       this.lastHit = new HashMap<>()
-      this.contactTick = java.lang.Long.MIN_VALUE
-      this.movedTick = java.lang.Long.MIN_VALUE
+      this.contactTick = Long.MIN_VALUE
+      this.movedTick = Long.MIN_VALUE
    }
 
    public fun touchedVehicleThisTick(): Boolean {
@@ -56,7 +56,7 @@ internal class VehicleCollisionResponseService(vehicle: VehicleEntity) {
                      this.prune(gameTime)
                   }
 
-                  val bounds: AABB = VehicleMotionUtils.INSTANCE.calculateCombinedAABBOptimized(this.vehicle)
+                  val bounds: AABB = VehicleMotionUtils.calculateCombinedAABBOptimized(this.vehicle)
                   val candidates: java.util.List = this.vehicle
                      .level()
                      .getEntitiesOfClass(
@@ -72,7 +72,7 @@ internal class VehicleCollisionResponseService(vehicle: VehicleEntity) {
                            return
                         }
 
-                        var var10000: java.lang.Long = this.resolvedTick.get(other.getId())
+                        var var10000: Long = this.resolvedTick.get(other.getId())
                         if (var10000 != null) {
                            if (var10000 == gameTime) {
                               continue
@@ -84,9 +84,9 @@ internal class VehicleCollisionResponseService(vehicle: VehicleEntity) {
                            if (var19.calculateCombinedAABBOptimized(other)
                               .expandTowards(other.getDeltaMovement())
                               .intersects(bounds.expandTowards(this.vehicle.getDeltaMovement()).inflate(0.05))) {
-                              var10000 = (java.lang.Long)own
+                              var10000 = (Long)own
                               if (own == null) {
-                                 val relative: java.util.List = VehicleEntityContacts.INSTANCE.parts(this.vehicle)
+                                 val relative: java.util.List = VehicleEntityContacts.parts(this.vehicle)
                                  own = relative
                                  var10000 = relative
                               }
@@ -101,7 +101,7 @@ internal class VehicleCollisionResponseService(vehicle: VehicleEntity) {
                                  other.getDeltaMovement()
                               val var17: Vec3 = this.vehicle.getDeltaMovement().subtract(otherMotion)
                               val var21: VehicleEntityContacts = VehicleEntityContacts.INSTANCE
-                              val var10002: java.util.List = VehicleEntityContacts.INSTANCE.parts(other)
+                              val var10002: java.util.List = VehicleEntityContacts.parts(other)
                               val var22: VehicleEntityContacts.Impact = var21.impact(var10000, var10002, var17)
                               if (var22 != null) {
                                  this.resolvedTick.put(other.getId(), gameTime)
@@ -236,7 +236,7 @@ internal class VehicleCollisionResponseService(vehicle: VehicleEntity) {
          if (shear && !zones.contains(VehicleImpactModel.Zone.BODY)) {
             val source: Int = this.wingSide(target, striker)
             if (source != 0) {
-               AircraftWreckBreakup.INSTANCE.detach(target, source, incoming)
+               AircraftWreckBreakup.detach(target, source, incoming)
             }
          }
 
@@ -260,7 +260,7 @@ internal class VehicleCollisionResponseService(vehicle: VehicleEntity) {
                   .getAccepted()
                && target.getHealth() <= 0.0F
                && Companion.isAircraft(target)) {
-               AircraftWreckBreakup.INSTANCE.detach(target, 3, incoming)
+               AircraftWreckBreakup.detach(target, 3, incoming)
             }
          }
       }
@@ -273,7 +273,7 @@ internal class VehicleCollisionResponseService(vehicle: VehicleEntity) {
       } else {
          val point: Vec3 = striker.position()
          var best: Int = 0
-         var bestDistance: Double = java.lang.Double.POSITIVE_INFINITY
+         var bestDistance: Double = Double.POSITIVE_INFINITY
 
          for (AircraftCollisionPart part : var10000.getParts()) {
             if (part.getActive() && part.getWingSide() != 0) {
@@ -320,17 +320,17 @@ internal class VehicleCollisionResponseService(vehicle: VehicleEntity) {
 
    @JvmStatic
    fun `tick$lambda$1`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
-   fun `prune$lambda$3`(`$gameTime`: Long, it: java.lang.Long): Boolean {
+   fun `prune$lambda$3`(`$gameTime`: Long, it: Long): Boolean {
       return `$gameTime` - it > 2L
    }
 
    @JvmStatic
    fun `prune$lambda$4`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
@@ -340,7 +340,7 @@ internal class VehicleCollisionResponseService(vehicle: VehicleEntity) {
 
    @JvmStatic
    fun `prune$lambda$6`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    public companion object {

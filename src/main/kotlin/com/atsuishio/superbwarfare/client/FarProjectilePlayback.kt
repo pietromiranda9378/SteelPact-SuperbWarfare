@@ -96,7 +96,7 @@ public object FarProjectilePlayback {
             if (!entity.isRemoved()) {
                if (entity is SmoothedBallisticProjectile
                   && (entity as SmoothedBallisticProjectile).smoothsBallisticFlight()
-                  && java.lang.Double.isNaN((entity as SmoothedBallisticProjectile).clientPresentedSteps())) {
+                  && Double.isNaN((entity as SmoothedBallisticProjectile).clientPresentedSteps())) {
                   throw IllegalStateException(
                      ("Far-projectile state for client-flown ${entity.getStringUUID()}: still no presentation at the client tick after its spawn").toString()
                   )
@@ -113,7 +113,7 @@ public object FarProjectilePlayback {
          if (!ClientProjectileTerrainImpacts.ended(entity)) {
             if (entity is SmoothedBallisticProjectile
                && (entity as SmoothedBallisticProjectile).smoothsBallisticFlight()
-               && java.lang.Double.isNaN((entity as SmoothedBallisticProjectile).clientPresentedSteps())) {
+               && Double.isNaN((entity as SmoothedBallisticProjectile).clientPresentedSteps())) {
                afterSpawn.add(TuplesKt.to(entity, message))
             } else {
                val position: Vec3 = Vec3(message.getX(), message.getY(), message.getZ())
@@ -214,7 +214,7 @@ public object FarProjectilePlayback {
       return false
    }
 
-   private data class PausedFlight(position: Vec3, velocity: Vec3) {
+   private data class PausedFlight(val position: Vec3, val velocity: Vec3) {
       public final val position: Vec3
       public final val velocity: Vec3
 

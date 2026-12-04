@@ -232,15 +232,15 @@ public object RunningGearTrackEvaluator {
    }
 
    private fun pack(y: Float, z: Float): Long {
-      return java.lang.Float.floatToRawIntBits(y).toLong() shl 32 or java.lang.Float.floatToRawIntBits(z) and 4294967295L
+      return Float.floatToRawIntBits(y).toLong() shl 32 or Float.floatToRawIntBits(z) and 4294967295L
    }
 
    private fun unpackY(packed: Long): Float {
-      return java.lang.Float.intBitsToFloat((packed ushr 32).toInt())
+      return Float.intBitsToFloat((packed ushr 32).toInt())
    }
 
    private fun unpackZ(packed: Long): Float {
-      return java.lang.Float.intBitsToFloat(packed.toInt())
+      return Float.intBitsToFloat(packed.toInt())
    }
 
    private fun jointExtension(fromDegrees: Float, toDegrees: Float, halfThickness: Float): Float {
@@ -283,7 +283,7 @@ public object RunningGearTrackEvaluator {
 
    internal fun segment(curve: List<TrackPathKeyframe>, wrapped: Float): Int {
       val last: Int = CollectionsKt.getLastIndex(curve)
-      if (last >= 1 && !java.lang.Float.isNaN(wrapped)) {
+      if (last >= 1 && !Float.isNaN(wrapped)) {
          val first: Float = (curve.get(0) as TrackPathKeyframe).getPhase()
          val span: Float = (curve.get(last) as TrackPathKeyframe).getPhase() - first
          if (!(span > 0.0F)) {

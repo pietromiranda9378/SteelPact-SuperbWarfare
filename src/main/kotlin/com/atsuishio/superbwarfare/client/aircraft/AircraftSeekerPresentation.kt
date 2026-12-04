@@ -4,13 +4,13 @@ import kotlin.enums.EnumEntries
 
 public class AircraftSeekerPresentation {
    private final var identity: String = ""
-   private final var lastTime: Double = java.lang.Double.NaN
+   private final var lastTime: Double = Double.NaN
 
    public final var convergence: Double
       private set
 
    private final var circle: com.atsuishio.superbwarfare.client.aircraft.AircraftSeekerPresentation.Circle?
-   private final var circleTime: Double = java.lang.Double.NaN
+   private final var circleTime: Double = Double.NaN
 
    public fun circle(seek: AircraftSeekView, seconds: Double, searchX: Double, searchY: Double, searchRadius: Double, target: Pair<Double, Double>?): com.atsuishio.superbwarfare.client.aircraft.AircraftSeekerPresentation.Circle {
       val progress: Double = this.sample(seek, seconds)
@@ -25,7 +25,7 @@ public class AircraftSeekerPresentation {
       )
       val previous: AircraftSeekerPresentation.Circle = this.circle
       val result: Double = this.circleTime
-      val alpha: Double = if (java.lang.Double.isInfinite(this.circleTime) || java.lang.Double.isNaN(result))
+      val alpha: Double = if (Double.isInfinite(this.circleTime) || Double.isNaN(result))
          1.0
          else
          1 - Math.exp(-RangesKt.coerceIn(seconds - this.circleTime, 0.0, 0.2) * 24.toDouble())
@@ -43,17 +43,17 @@ public class AircraftSeekerPresentation {
    }
 
    public fun sample(seek: AircraftSeekView, seconds: Double): Double {
-      val var10000: java.lang.String = seek.getWeaponId()
+      val var10000: String = seek.getWeaponId()
       var var10001: Any = seek.getTarget()
       if (var10001 == null) {
          var10001 = seek.getPosition()
       }
 
       run label48@{
-         val next: java.lang.String = "$var10000:$var10001"
-         if (this.identity == next && !java.lang.Double.isInfinite(seconds) && !java.lang.Double.isNaN(seconds)) {
+         val next: String = "$var10000:$var10001"
+         if (this.identity == next && !Double.isInfinite(seconds) && !Double.isNaN(seconds)) {
             val dt: Double = this.lastTime
-            if (!java.lang.Double.isInfinite(this.lastTime) && !java.lang.Double.isNaN(dt)) {
+            if (!Double.isInfinite(this.lastTime) && !Double.isNaN(dt)) {
                return@label48
             }
          }
@@ -76,13 +76,13 @@ public class AircraftSeekerPresentation {
 
    public fun reset() {
       this.identity = ""
-      this.lastTime = java.lang.Double.NaN
+      this.lastTime = Double.NaN
       this.convergence = 0.0
       this.circle = null
-      this.circleTime = java.lang.Double.NaN
+      this.circleTime = Double.NaN
    }
 
-   public data class Circle(x: Double, y: Double, radius: Double) {
+   public data class Circle(val x: Double, val y: Double, val radius: Double) {
       public final val x: Double
       public final val y: Double
       public final val radius: Double
@@ -118,7 +118,7 @@ public class AircraftSeekerPresentation {
       }
 
       public override fun hashCode(): Int {
-         return (java.lang.Double.hashCode(this.x) * 31 + java.lang.Double.hashCode(this.y)) * 31 + java.lang.Double.hashCode(this.radius)
+         return (Double.hashCode(this.x) * 31 + Double.hashCode(this.y)) * 31 + Double.hashCode(this.radius)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -128,12 +128,12 @@ public class AircraftSeekerPresentation {
             return false
          } else {
             val var2: AircraftSeekerPresentation.Circle = other as AircraftSeekerPresentation.Circle
-            if (java.lang.Double.compare(this.x, (other as AircraftSeekerPresentation.Circle).x) != 0) {
+            if (Double.compare(this.x, (other as AircraftSeekerPresentation.Circle).x) != 0) {
                return false
-            } else if (java.lang.Double.compare(this.y, var2.y) != 0) {
+            } else if (Double.compare(this.y, var2.y) != 0) {
                return false
             } else {
-               return java.lang.Double.compare(this.radius, var2.radius) == 0
+               return Double.compare(this.radius, var2.radius) == 0
             }
          }
       }

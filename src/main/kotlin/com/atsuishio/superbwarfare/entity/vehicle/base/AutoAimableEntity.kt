@@ -94,7 +94,7 @@ public open class AutoAimableEntity(type: EntityType<*>, world: Level) : GeoVehi
 
    public open var active: Boolean
       public open get() {
-         return EntityUtilKt.<java.lang.Boolean>getValue(ACTIVE, this, $$delegatedProperties[2])
+         return EntityUtilKt.<Boolean>getValue(ACTIVE, this, $$delegatedProperties[2])
       }
 
       public open set(<set-?>) {
@@ -183,7 +183,7 @@ public open class AutoAimableEntity(type: EntityType<*>, world: Level) : GeoVehi
       if (compound.hasUUID("Owner")) {
          var7 = compound.getUUID("Owner")
       } else {
-         val s: java.lang.String = compound.getString("Owner")
+         val s: String = compound.getString("Owner")
 
          try {
             val exception: MinecraftServer = this.getServer()
@@ -225,7 +225,7 @@ public open class AutoAimableEntity(type: EntityType<*>, world: Level) : GeoVehi
                   val seekIterative: Int = Math.max(1, var26.getSeekIterative())
                   val minTargetSize: Double = var26.getMinTargetSize()
                   if (this.hasOperationalPower(var26.getSeekEnergyCost())) {
-                     val var27: java.lang.String = StringsKt.trim(var10000.get(GunProp.PROJECTILE).getItemId()).toString().toLowerCase(Locale.ROOT)
+                     val var27: String = StringsKt.trim(var10000.get(GunProp.PROJECTILE).getItemId()).toString().toLowerCase(Locale.ROOT)
                      val rpm: Int = Math.ceil.toInt()(20.0F / (this.vehicleWeaponRpm("Main").toFloat() / 60.toFloat()))
                      if (var27 == "ray" && this.getChargeProgress() < 1.0F && this.getEnergy() > var10000.get(GunProp.AMMO_COST_PER_SHOOT).toInt()) {
                         this.setChargeProgress(Mth.clamp(this.getChargeProgress() + 1.0F / rpm.toFloat(), 0.0F, 1.0F))
@@ -535,7 +535,7 @@ public open class AutoAimableEntity(type: EntityType<*>, world: Level) : GeoVehi
 
    @JvmStatic
    fun `seekNearLivingEntity$lambda$4$lambda$2`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic

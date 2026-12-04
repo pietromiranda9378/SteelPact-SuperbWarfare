@@ -155,7 +155,7 @@ internal object ContactEaseClient {
 
    @JvmStatic
    fun `bodyAt$lambda$4`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    private class Seen(step: Int, bodyId: Int, velocity: Vec3, ticksAhead: Int) {

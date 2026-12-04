@@ -124,7 +124,7 @@ public object FixedWingWingSweepInput {
       }
    }
 
-   private data class Context(connection: ClientPacketListener, level: ClientLevel, player: Player, vehicle: VehicleEntity, key: Key, modifier: KeyModifier) {
+   private data class Context(val connection: ClientPacketListener, val level: ClientLevel, val player: Player, val vehicle: VehicleEntity, val key: Key, val modifier: KeyModifier) {
       public final val connection: ClientPacketListener
       public final val level: ClientLevel
       public final val player: Player

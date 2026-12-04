@@ -139,7 +139,7 @@ object FarVehicleDiagnostics {
     @JvmStatic
     fun modelRendered(vehicle: VehicleEntity, partialTick: Float, anchor: Vec3, fade: Float) {
         modelRendered(vehicle)
-        if (!EliteDiagnostics.isClientEnabled() || !java.lang.Boolean.getBoolean("bvp.diagnostics.scenarios")) return
+        if (!EliteDiagnostics.isClientEnabled() || !Boolean.getBoolean("bvp.diagnostics.scenarios")) return
         val tick = vehicle.level().gameTime.toDouble() + partialTick
         val presentationTick = FarVehicleClient.time(partialTick)
         val previous = lastSampleTick[vehicle]

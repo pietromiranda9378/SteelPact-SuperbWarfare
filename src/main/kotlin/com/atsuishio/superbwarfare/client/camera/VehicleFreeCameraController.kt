@@ -52,9 +52,9 @@ public object VehicleFreeCameraController {
                      if (seatIndex >= 0 && var13.allowFreeCam()) {
                         val var9: Camera = MinecraftUtil.getMc().gameRenderer.getMainCamera()
                         var head: Float = var9.getYRot()
-                        if (!java.lang.Float.isInfinite(head) && !java.lang.Float.isNaN(head)) {
+                        if (!Float.isInfinite(head) && !Float.isNaN(head)) {
                            head = var9.getXRot()
-                           if (!java.lang.Float.isInfinite(head) && !java.lang.Float.isNaN(head)) {
+                           if (!Float.isInfinite(head) && !Float.isNaN(head)) {
                               val var14: AircraftHeadLook.Angles
                               if (VehicleFreeCameraControllerKt.aircraftBodyReturn(var13.getVehicleType())
                                  && MinecraftUtil.getMc().options.getCameraType() === CameraType.FIRST_PERSON) {
@@ -204,7 +204,7 @@ public object VehicleFreeCameraController {
             if (restoreEntryView) {
                FixedWingDynamicCamera.onFreeCameraReleased(active.getVehicle())
             } else {
-               FixedWingDynamicCamera.INSTANCE.reset()
+               FixedWingDynamicCamera.reset()
             }
 
             VehicleCameraResolver.updateFreeCameraSession(active.getPlayerUuid(), false)
@@ -269,8 +269,8 @@ public object VehicleFreeCameraController {
          if (var10000 != null) {
             if (player != null
                && vehicle != null
-               && !java.lang.Float.isInfinite(partialTicks)
-               && !java.lang.Float.isNaN(partialTicks)
+               && !Float.isInfinite(partialTicks)
+               && !Float.isNaN(partialTicks)
                && INSTANCE.contextMatches(active, player)) {
                val var6: Vec2 = var10000.world(vehicle.getVehicleTransform(partialTicks))
                if (var6 != null) {
@@ -431,10 +431,10 @@ public object VehicleFreeCameraController {
                                        + Integer.hashCode(this.seatIndex)
                                  )
                                  * 31
-                              + java.lang.Float.hashCode(this.yaw)
+                              + Float.hashCode(this.yaw)
                         )
                         * 31
-                     + java.lang.Float.hashCode(this.pitch)
+                     + Float.hashCode(this.pitch)
                )
                * 31
             + Integer.hashCode(this.clientTicks)
@@ -457,9 +457,9 @@ public object VehicleFreeCameraController {
                return false
             } else if (this.seatIndex != var2.seatIndex) {
                return false
-            } else if (java.lang.Float.compare(this.yaw, var2.yaw) != 0) {
+            } else if (Float.compare(this.yaw, var2.yaw) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.pitch, var2.pitch) != 0) {
+            } else if (Float.compare(this.pitch, var2.pitch) != 0) {
                return false
             } else {
                return this.clientTicks == var2.clientTicks
@@ -648,22 +648,22 @@ public object VehicleFreeCameraController {
                                                                                     + this.pressedInput.hashCode()
                                                                               )
                                                                               * 31
-                                                                           + java.lang.Float.hashCode(this.entryYaw)
+                                                                           + Float.hashCode(this.entryYaw)
                                                                      )
                                                                      * 31
-                                                                  + java.lang.Float.hashCode(this.entryPitch)
+                                                                  + Float.hashCode(this.entryPitch)
                                                             )
                                                             * 31
-                                                         + java.lang.Double.hashCode(this.entryOffsetYaw)
+                                                         + Double.hashCode(this.entryOffsetYaw)
                                                    )
                                                    * 31
-                                                + java.lang.Double.hashCode(this.entryOffsetPitch)
+                                                + Double.hashCode(this.entryOffsetPitch)
                                           )
                                           * 31
-                                       + java.lang.Float.hashCode(this.yaw)
+                                       + Float.hashCode(this.yaw)
                                  )
                                  * 31
-                              + java.lang.Float.hashCode(this.pitch)
+                              + Float.hashCode(this.pitch)
                         )
                         * 31
                      + (if (this.head == null) 0 else this.head.hashCode())
@@ -691,17 +691,17 @@ public object VehicleFreeCameraController {
                return false
             } else if (!(this.pressedInput == var2.pressedInput)) {
                return false
-            } else if (java.lang.Float.compare(this.entryYaw, var2.entryYaw) != 0) {
+            } else if (Float.compare(this.entryYaw, var2.entryYaw) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.entryPitch, var2.entryPitch) != 0) {
+            } else if (Float.compare(this.entryPitch, var2.entryPitch) != 0) {
                return false
-            } else if (java.lang.Double.compare(this.entryOffsetYaw, var2.entryOffsetYaw) != 0) {
+            } else if (Double.compare(this.entryOffsetYaw, var2.entryOffsetYaw) != 0) {
                return false
-            } else if (java.lang.Double.compare(this.entryOffsetPitch, var2.entryOffsetPitch) != 0) {
+            } else if (Double.compare(this.entryOffsetPitch, var2.entryOffsetPitch) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.yaw, var2.yaw) != 0) {
+            } else if (Float.compare(this.yaw, var2.yaw) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.pitch, var2.pitch) != 0) {
+            } else if (Float.compare(this.pitch, var2.pitch) != 0) {
                return false
             } else if (!(this.head == var2.head)) {
                return false

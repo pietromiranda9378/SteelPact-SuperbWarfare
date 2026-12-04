@@ -85,7 +85,7 @@ object EliteAudioPlayback {
             return
         }
 
-        NetworkTelemetry.INSTANCE.tickClient()
+        NetworkTelemetry.tickClient()
         val client = Minecraft.getInstance()
         val now = client.level?.gameTime ?: 0L
         if (now % 20L == 0L && lastPerformanceTick != now) {

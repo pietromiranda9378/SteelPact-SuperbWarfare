@@ -15,7 +15,7 @@ internal object AircraftLoadoutHotbar {
    public const val PAGING_ARROW_GAP: Int = 3
    public const val CENTERLINE_EPSILON: Double = 0.15
    private final val SINGLE_ITEM_CATEGORIES: Set<String> =
-      SetsKt.setOf(new java.lang.String[]{"GUN_POD", "GUN_TURRET", "TARGETING_POD", "ECM_POD", "ELECTRONIC_SUPPORT", "FUEL_TANK", "VISUAL_ONLY"})
+      SetsKt.setOf(new String[]{"GUN_POD", "GUN_TURRET", "TARGETING_POD", "ECM_POD", "ELECTRONIC_SUPPORT", "FUEL_TANK", "VISUAL_ONLY"})
 
    public fun externalStations(definition: AircraftDefinitionView): List<com.atsuishio.superbwarfare.client.aircraft.AircraftLoadoutHotbar.Station> {
       var `$this$mapIndexed$iv`: java.lang.Iterable = definition.getMounts()
@@ -173,7 +173,7 @@ internal object AircraftLoadoutHotbar {
 
    public fun perPylonMassKg(state: AircraftArmamentSnapshot, mount: AircraftMountView, store: AircraftStoreView): Double {
       val copies: Int = this.perPylonCopies(state, mount, store)
-      val var10000: java.lang.Double = store.getSelectionMassKg()
+      val var10000: Double = store.getSelectionMassKg()
       val var5: Double
       if (var10000 != null) {
          var5 = var10000
@@ -328,7 +328,7 @@ internal object AircraftLoadoutHotbar {
    }
 
    public fun shortType(store: AircraftStoreView): String {
-      val var2: java.lang.String = store.getCategory()
+      val var2: String = store.getCategory()
       switch (var2.hashCode()) {
          case -1499952900:
             if (var2.equals("LASER_GUIDED")) {
@@ -368,7 +368,7 @@ internal object AircraftLoadoutHotbar {
          case 2044578:
             if (var2.equals("BOMB")) {
                val var4: ResourceLocation = store.getAmmoItem()
-               var var5: java.lang.String = if (var4 != null) var4.getPath() else null
+               var var5: String = if (var4 != null) var4.getPath() else null
                if (var5 == null) {
                   var5 = ""
                }
@@ -463,7 +463,7 @@ internal object AircraftLoadoutHotbar {
       for (Object item$iv$iv : $this$map$iv) {
          var station: AircraftLoadoutHotbar.Station
          var count: Int
-         var badgeText: java.lang.String
+         var badgeText: String
          var store: AircraftStoreView
          var var29: ResourceLocation
          run label53@{
@@ -483,7 +483,7 @@ internal object AircraftLoadoutHotbar {
                else
                null
             count = if (store != null) INSTANCE.perPylonCount(state, station.getMount(), store) else 0
-            badgeText = if (store != null) java.lang.String.valueOf(count) else null
+            badgeText = if (store != null) String.valueOf(count) else null
             var29 = if (store != null) INSTANCE.resolveIconItem(store) else null
             if (store != null) {
                var30 = INSTANCE.shortType(store)
@@ -877,7 +877,7 @@ internal object AircraftLoadoutHotbar {
       }
    }
 
-   public data class PositionedSlot(slot: com.atsuishio.superbwarfare.client.aircraft.AircraftLoadoutHotbar.Slot, x: Int, y: Int, size: Int = 18) {
+   public data class PositionedSlot(val slot: com.atsuishio.superbwarfare.client.aircraft.AircraftLoadoutHotbar.Slot, val x: Int, val y: Int, val size: Int = 18) {
       public final val slot: com.atsuishio.superbwarfare.client.aircraft.AircraftLoadoutHotbar.Slot
       public final val x: Int
       public final val y: Int
@@ -1056,10 +1056,10 @@ internal object AircraftLoadoutHotbar {
                               + this.shortType.hashCode()
                         )
                         * 31
-                     + java.lang.Double.hashCode(this.massKg)
+                     + Double.hashCode(this.massKg)
                )
                * 31
-            + java.lang.Boolean.hashCode(this.supportsSingleWingShift)
+            + Boolean.hashCode(this.supportsSingleWingShift)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -1081,7 +1081,7 @@ internal object AircraftLoadoutHotbar {
                return false
             } else if (!(this.shortType == var2.shortType)) {
                return false
-            } else if (java.lang.Double.compare(this.massKg, var2.massKg) != 0) {
+            } else if (Double.compare(this.massKg, var2.massKg) != 0) {
                return false
             } else {
                return this.supportsSingleWingShift == var2.supportsSingleWingShift
@@ -1090,7 +1090,7 @@ internal object AircraftLoadoutHotbar {
       }
    }
 
-   public data class Station(mount: AircraftMountView, position: Vec3, number: Int, positionIndex: Int) {
+   public data class Station(val mount: AircraftMountView, val position: Vec3, val number: Int, val positionIndex: Int) {
       public final val mount: AircraftMountView
       public final val position: Vec3
       public final val number: Int
@@ -1104,7 +1104,7 @@ internal object AircraftLoadoutHotbar {
 
       public final val badgeLabel: String
          public final get() {
-            return if (this.getInternal()) "B${this.number}" else java.lang.String.valueOf(this.number)
+            return if (this.getInternal()) "B${this.number}" else String.valueOf(this.number)
          }
 
 
@@ -1163,7 +1163,7 @@ internal object AircraftLoadoutHotbar {
       }
    }
 
-   public data class WingMass(leftKg: Double, rightKg: Double, centerKg: Double, hasMirrorMounts: Boolean, showBalance: Boolean) {
+   public data class WingMass(val leftKg: Double, val rightKg: Double, val centerKg: Double, val hasMirrorMounts: Boolean, val showBalance: Boolean) {
       public final val leftKg: Double
       public final val rightKg: Double
       public final val centerKg: Double
@@ -1214,12 +1214,12 @@ internal object AircraftLoadoutHotbar {
 
       public override fun hashCode(): Int {
          return (
-                  ((java.lang.Double.hashCode(this.leftKg) * 31 + java.lang.Double.hashCode(this.rightKg)) * 31 + java.lang.Double.hashCode(this.centerKg))
+                  ((Double.hashCode(this.leftKg) * 31 + Double.hashCode(this.rightKg)) * 31 + Double.hashCode(this.centerKg))
                         * 31
-                     + java.lang.Boolean.hashCode(this.hasMirrorMounts)
+                     + Boolean.hashCode(this.hasMirrorMounts)
                )
                * 31
-            + java.lang.Boolean.hashCode(this.showBalance)
+            + Boolean.hashCode(this.showBalance)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -1229,11 +1229,11 @@ internal object AircraftLoadoutHotbar {
             return false
          } else {
             val var2: AircraftLoadoutHotbar.WingMass = other as AircraftLoadoutHotbar.WingMass
-            if (java.lang.Double.compare(this.leftKg, (other as AircraftLoadoutHotbar.WingMass).leftKg) != 0) {
+            if (Double.compare(this.leftKg, (other as AircraftLoadoutHotbar.WingMass).leftKg) != 0) {
                return false
-            } else if (java.lang.Double.compare(this.rightKg, var2.rightKg) != 0) {
+            } else if (Double.compare(this.rightKg, var2.rightKg) != 0) {
                return false
-            } else if (java.lang.Double.compare(this.centerKg, var2.centerKg) != 0) {
+            } else if (Double.compare(this.centerKg, var2.centerKg) != 0) {
                return false
             } else if (this.hasMirrorMounts != var2.hasMirrorMounts) {
                return false

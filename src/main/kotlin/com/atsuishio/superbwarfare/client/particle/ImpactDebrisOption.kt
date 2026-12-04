@@ -56,22 +56,22 @@ public class ImpactDebrisOption(state: BlockState, nx: Float, ny: Float, nz: Flo
    }
 
    @JvmStatic
-   fun `CODEC$lambda$5$lambda$1`(it: ImpactDebrisOption): java.lang.Float {
+   fun `CODEC$lambda$5$lambda$1`(it: ImpactDebrisOption): Float {
       return it.nx
    }
 
    @JvmStatic
-   fun `CODEC$lambda$5$lambda$2`(it: ImpactDebrisOption): java.lang.Float {
+   fun `CODEC$lambda$5$lambda$2`(it: ImpactDebrisOption): Float {
       return it.ny
    }
 
    @JvmStatic
-   fun `CODEC$lambda$5$lambda$3`(it: ImpactDebrisOption): java.lang.Float {
+   fun `CODEC$lambda$5$lambda$3`(it: ImpactDebrisOption): Float {
       return it.nz
    }
 
    @JvmStatic
-   fun `CODEC$lambda$5$lambda$4`(it: ImpactDebrisOption): java.lang.Float {
+   fun `CODEC$lambda$5$lambda$4`(it: ImpactDebrisOption): Float {
       return it.speed
    }
 

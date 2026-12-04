@@ -102,7 +102,7 @@ public object RicochetTracers {
    @SubscribeEvent
    public fun render(event: RenderLevelStageEvent) {
       if (event.getStage() == Stage.AFTER_ENTITIES && !tracers.isEmpty()) {
-         var var10000: BedrockModel = BedrockModelLoader.getModel(BedrockModelLoader.INSTANCE.getPROJECTILE_MODEL())
+         var var10000: BedrockModel = BedrockModelLoader.getModel(BedrockModelLoader.getPROJECTILE_MODEL())
          if (var10000 != null) {
             run label59@{
                val model: BedrockModel = var10000
@@ -158,7 +158,7 @@ public object RicochetTracers {
 
    @JvmStatic
    fun `tick$lambda$2`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    private class Tracer(position: Vec3, velocity: Vec3, red: Float, green: Float, blue: Float, width: Float, gravity: Double) {

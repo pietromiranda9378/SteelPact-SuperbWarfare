@@ -224,7 +224,7 @@ public object SpatialAudioPlayer {
          val key: Long = message.getSourceId().toLong() shl 32 xor sound.hashCode()
          val now: Long = level.getGameTime()
          if (message.getSourceId() >= 0) {
-            val var10000: java.lang.Long = lastPlayed.put(key, now)
+            val var10000: Long = lastPlayed.put(key, now)
             if (var10000 != null) {
                if (var10000 == now) {
                   return
@@ -255,7 +255,7 @@ public object SpatialAudioPlayer {
                      do {
                         val var32: Any = `iterator$iv`.next()
                         val var33: Double = (var32 as SpatialAudioPlayer.OneShot).weight(instance)
-                        if (java.lang.Double.compare(var31, var33) > 0) {
+                        if (Double.compare(var31, var33) > 0) {
                            `minElem$iv` = var32
                            var31 = var33
                         }
@@ -303,7 +303,7 @@ public object SpatialAudioPlayer {
 
    @JvmStatic
    fun `play$lambda$5`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
@@ -313,7 +313,7 @@ public object SpatialAudioPlayer {
 
    @JvmStatic
    fun `play$lambda$7`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic

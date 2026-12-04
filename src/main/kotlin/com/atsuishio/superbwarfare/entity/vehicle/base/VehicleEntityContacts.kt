@@ -66,7 +66,7 @@ internal object VehicleEntityContacts {
          val var10005: Vec3 = var17.getCenter()
          val var32: Vector3d = var10004.vec3ToVector3d(var10005)
          val var33: Vector3d = Vector3d(var17.getXsize(), var17.getYsize(), var17.getZsize()).mul(0.5)
-         return CollectionsKt.listOf(VehicleEntityContacts.Part(OBB(var32, var33, Quaterniond(), OBB.Part.BODY), true, null, 4, null))
+         return listOf(VehicleEntityContacts.Part(OBB(var32, var33, Quaterniond(), OBB.Part.BODY), true, null, 4, null))
       }
    }
 
@@ -108,7 +108,7 @@ internal object VehicleEntityContacts {
       var overlapNormal: Vec3 = Vec3.ZERO
       val overlapOwn: HashSet = HashSet()
       val overlapOther: HashSet = HashSet()
-      var fraction: Double = java.lang.Double.POSITIVE_INFINITY
+      var fraction: Double = Double.POSITIVE_INFINITY
       var sweepNormal: Vec3 = Vec3.ZERO
       val sweepOwn: HashSet = HashSet()
       val sweepOther: HashSet = HashSet()
@@ -141,7 +141,7 @@ internal object VehicleEntityContacts {
 
       if (overlapDepth >= 0.0 && overlapNormal.lengthSqr() > 1.0E-12) {
          return VehicleEntityContacts.Impact(0.0, overlapNormal, RangesKt.coerceAtLeast(overlapDepth, 1.0E-4), overlapOwn, overlapOther)
-      } else if (!java.lang.Double.isInfinite(fraction) && !java.lang.Double.isNaN(fraction) && sweepNormal.lengthSqr() > 1.0E-12) {
+      } else if (!Double.isInfinite(fraction) && !Double.isNaN(fraction) && sweepNormal.lengthSqr() > 1.0E-12) {
          return VehicleEntityContacts.Impact(fraction, sweepNormal, 0.0, sweepOwn, sweepOther)
       } else {
          return null
@@ -166,7 +166,7 @@ internal object VehicleEntityContacts {
       }
    }
 
-   public data class Contact(fraction: Double, ownBody: Boolean, otherBody: Boolean) {
+   public data class Contact(val fraction: Double, val ownBody: Boolean, val otherBody: Boolean) {
       public final val fraction: Double
       public final val ownBody: Boolean
       public final val otherBody: Boolean
@@ -198,7 +198,7 @@ internal object VehicleEntityContacts {
       }
 
       public override fun hashCode(): Int {
-         return (java.lang.Double.hashCode(this.fraction) * 31 + java.lang.Boolean.hashCode(this.ownBody)) * 31 + java.lang.Boolean.hashCode(this.otherBody)
+         return (Double.hashCode(this.fraction) * 31 + Boolean.hashCode(this.ownBody)) * 31 + Boolean.hashCode(this.otherBody)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -208,7 +208,7 @@ internal object VehicleEntityContacts {
             return false
          } else {
             val var2: VehicleEntityContacts.Contact = other as VehicleEntityContacts.Contact
-            if (java.lang.Double.compare(this.fraction, (other as VehicleEntityContacts.Contact).fraction) != 0) {
+            if (Double.compare(this.fraction, (other as VehicleEntityContacts.Contact).fraction) != 0) {
                return false
             } else if (this.ownBody != var2.ownBody) {
                return false
@@ -219,7 +219,7 @@ internal object VehicleEntityContacts {
       }
    }
 
-   public data class Impact(fraction: Double, normal: Vec3, depth: Double, ownZones: Set<Zone>, otherZones: Set<Zone>) {
+   public data class Impact(val fraction: Double, val normal: Vec3, val depth: Double, val ownZones: Set<Zone>, val otherZones: Set<Zone>) {
       public final val fraction: Double
       public final val normal: Vec3
       public final val depth: Double
@@ -270,7 +270,7 @@ internal object VehicleEntityContacts {
 
       public override fun hashCode(): Int {
          return (
-                  ((java.lang.Double.hashCode(this.fraction) * 31 + this.normal.hashCode()) * 31 + java.lang.Double.hashCode(this.depth)) * 31
+                  ((Double.hashCode(this.fraction) * 31 + this.normal.hashCode()) * 31 + Double.hashCode(this.depth)) * 31
                      + this.ownZones.hashCode()
                )
                * 31
@@ -284,11 +284,11 @@ internal object VehicleEntityContacts {
             return false
          } else {
             val var2: VehicleEntityContacts.Impact = other as VehicleEntityContacts.Impact
-            if (java.lang.Double.compare(this.fraction, (other as VehicleEntityContacts.Impact).fraction) != 0) {
+            if (Double.compare(this.fraction, (other as VehicleEntityContacts.Impact).fraction) != 0) {
                return false
             } else if (!(this.normal == var2.normal)) {
                return false
-            } else if (java.lang.Double.compare(this.depth, var2.depth) != 0) {
+            } else if (Double.compare(this.depth, var2.depth) != 0) {
                return false
             } else if (!(this.ownZones == var2.ownZones)) {
                return false
@@ -299,7 +299,7 @@ internal object VehicleEntityContacts {
       }
    }
 
-   public data class Part(box: OBB, body: Boolean, zone: Zone = VehicleImpactModel.Zone.BODY) {
+   public data class Part(val box: OBB, val body: Boolean, val zone: Zone = VehicleImpactModel.Zone.BODY) {
       public final val box: OBB
       public final val body: Boolean
       public final val zone: Zone
@@ -331,7 +331,7 @@ internal object VehicleEntityContacts {
       }
 
       public override fun hashCode(): Int {
-         return (this.box.hashCode() * 31 + java.lang.Boolean.hashCode(this.body)) * 31 + this.zone.hashCode()
+         return (this.box.hashCode() * 31 + Boolean.hashCode(this.body)) * 31 + this.zone.hashCode()
       }
 
       public override operator fun equals(other: Any?): Boolean {

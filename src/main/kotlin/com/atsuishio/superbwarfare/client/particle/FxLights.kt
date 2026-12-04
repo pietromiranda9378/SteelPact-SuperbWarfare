@@ -150,7 +150,7 @@ public object FxLights {
          return lights[count++]
       } else {
          var var12: FxLights.Light = null
-         var var14: Double = java.lang.Double.MAX_VALUE
+         var var14: Double = Double.MAX_VALUE
          var i: Int = 0
 
          for (int var9 = count; i < var9; i++) {
@@ -196,12 +196,12 @@ public object FxLights {
 
    @JvmStatic
    public fun flash(x: Double, y: Double, z: Double, radius: Double, level: Double, ticks: Double, boost: Double, r: Float, g: Float, b: Float) {
-      if (!java.lang.Double.isInfinite(x)
-         && !java.lang.Double.isNaN(x)
-         && !java.lang.Double.isInfinite(y)
-         && !java.lang.Double.isNaN(y)
-         && !java.lang.Double.isInfinite(z)
-         && !java.lang.Double.isNaN(z)
+      if (!Double.isInfinite(x)
+         && !Double.isNaN(x)
+         && !Double.isInfinite(y)
+         && !Double.isNaN(y)
+         && !Double.isInfinite(z)
+         && !Double.isNaN(z)
          && !(radius <= 0.0)
          && !(level <= 0.0)) {
          val t: Double = INSTANCE.clock()
@@ -238,7 +238,7 @@ public object FxLights {
             var10000.setR(r)
             var10000.setG(g)
             var10000.setB(b)
-            var10000.setFaceKey(java.lang.Long.MIN_VALUE)
+            var10000.setFaceKey(Long.MIN_VALUE)
             var10000.setFaceCount(0)
          }
       }
@@ -251,19 +251,19 @@ public object FxLights {
 
    @JvmStatic
    public fun sustain(key: Long, x: Double, y: Double, z: Double, radius: Double, level: Double, boost: Double, r: Float, g: Float, b: Float) {
-      if (!java.lang.Double.isInfinite(x)
-         && !java.lang.Double.isNaN(x)
-         && !java.lang.Double.isInfinite(y)
-         && !java.lang.Double.isNaN(y)
-         && !java.lang.Double.isInfinite(z)
-         && !java.lang.Double.isNaN(z)
+      if (!Double.isInfinite(x)
+         && !Double.isNaN(x)
+         && !Double.isInfinite(y)
+         && !Double.isNaN(y)
+         && !Double.isInfinite(z)
+         && !Double.isNaN(z)
          && !(radius <= 0.0)
          && !(level <= 0.05)) {
          val t: Double = INSTANCE.clock()
          val var10000: FxLights.Light = INSTANCE.slot(key, t)
          if (var10000 != null) {
             if (var10000.getKey() != key) {
-               var10000.setFaceKey(java.lang.Long.MIN_VALUE)
+               var10000.setFaceKey(Long.MIN_VALUE)
                var10000.setFaceCount(0)
             }
 
@@ -902,12 +902,12 @@ public object FxLights {
       val stepX: Int = if (dx > 0.0) 1 else -1
       val stepY: Int = if (dy > 0.0) 1 else -1
       val stepZ: Int = if (dz > 0.0) 1 else -1
-      val tdx: Double = if (dx != 0.0) Math.abs(1.0 / dx) else java.lang.Double.MAX_VALUE
-      val tdy: Double = if (dy != 0.0) Math.abs(1.0 / dy) else java.lang.Double.MAX_VALUE
-      val tdz: Double = if (dz != 0.0) Math.abs(1.0 / dz) else java.lang.Double.MAX_VALUE
-      var tmx: Double = if (dx != 0.0) (if (dx > 0.0) ix + 1 - sx else sx - ix) * tdx else java.lang.Double.MAX_VALUE
-      var tmy: Double = if (dy != 0.0) (if (dy > 0.0) iy + 1 - sy else sy - iy) * tdy else java.lang.Double.MAX_VALUE
-      var tmz: Double = if (dz != 0.0) (if (dz > 0.0) iz + 1 - sz else sz - iz) * tdz else java.lang.Double.MAX_VALUE
+      val tdx: Double = if (dx != 0.0) Math.abs(1.0 / dx) else Double.MAX_VALUE
+      val tdy: Double = if (dy != 0.0) Math.abs(1.0 / dy) else Double.MAX_VALUE
+      val tdz: Double = if (dz != 0.0) Math.abs(1.0 / dz) else Double.MAX_VALUE
+      var tmx: Double = if (dx != 0.0) (if (dx > 0.0) ix + 1 - sx else sx - ix) * tdx else Double.MAX_VALUE
+      var tmy: Double = if (dy != 0.0) (if (dy > 0.0) iy + 1 - sy else sy - iy) * tdy else Double.MAX_VALUE
+      var tmz: Double = if (dz != 0.0) (if (dz > 0.0) iz + 1 - sz else sz - iz) * tdz else Double.MAX_VALUE
       val guard: Int = 0
 
       while ((ix != ex || iy != ey || iz != ez) && guard++ < n * 3) {
@@ -1185,7 +1185,7 @@ public object FxLights {
       public final var b: Float = 0.22F
          internal set
 
-      public final var faceKey: Long = java.lang.Long.MIN_VALUE
+      public final var faceKey: Long = Long.MIN_VALUE
          internal set
 
       public final var faces: FloatArray = new float[0]

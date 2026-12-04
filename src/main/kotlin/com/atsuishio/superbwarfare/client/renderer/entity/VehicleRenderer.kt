@@ -104,10 +104,10 @@ public abstract class VehicleRenderer<T> : GeoEntityRenderer<T> where T : Vehicl
 
    public open fun render(entityIn: Any, entityYaw: Float, partialTicks: Float, poseStack: PoseStack, bufferIn: MultiBufferSource, packedLightIn: Int) {
       run label20@{
-         FarVehicleRenderer.INSTANCE.markDrawn(entityIn)
-         AircraftSurfaceSmoke.INSTANCE.observe(entityIn)
-         AircraftWreckFire.INSTANCE.observe(entityIn)
-         AircraftCountermeasureEffects.INSTANCE.observe(entityIn)
+         FarVehicleRenderer.markDrawn(entityIn)
+         AircraftSurfaceSmoke.observe(entityIn)
+         AircraftWreckFire.observe(entityIn)
+         AircraftCountermeasureEffects.observe(entityIn)
          val previousEntity: VehicleEntity = this.currentRenderEntity
          val previousFrame: VehicleRenderer.RenderFrame = this.currentRenderFrame
          val previousPresentation: VehicleChassisPresentation = this.currentChassisPresentation
@@ -133,11 +133,11 @@ public abstract class VehicleRenderer<T> : GeoEntityRenderer<T> where T : Vehicl
          }
 
          var10000.currentRenderFrame = var10001
-         val farFog: FarVehicleRenderer.VehicleFog = FarVehicleRenderer.INSTANCE.beginVehicleFog(entityIn, bufferIn)
+         val farFog: FarVehicleRenderer.VehicleFog = FarVehicleRenderer.beginVehicleFog(entityIn, bufferIn)
 
          try {
             ClientChassisPresentationTelemetry.recordRender(entityIn, presentation, partialTicks)
-            FriendlyVehicleMarker.INSTANCE.render(entityIn, poseStack, bufferIn)
+            FriendlyVehicleMarker.render(entityIn, poseStack, bufferIn)
             FarVehicleDiagnostics.lighting(entityIn, packedLightIn)
             this.vehicleAxis((T)entityIn, poseStack, resolvedEntityYaw, partialTicks)
             super.m_7392_(entityIn, resolvedEntityYaw, partialTicks, poseStack, bufferIn, packedLightIn)
@@ -146,14 +146,14 @@ public abstract class VehicleRenderer<T> : GeoEntityRenderer<T> where T : Vehicl
             this.currentRenderFrame = previousFrame
             this.currentChassisPresentation = previousPresentation
             this.currentRenderEntity = previousEntity
-            FarVehicleRenderer.INSTANCE.endVehicleFog(farFog)
+            FarVehicleRenderer.endVehicleFog(farFog)
          }
 
          poseStack.popPose()
          this.currentRenderFrame = previousFrame
          this.currentChassisPresentation = previousPresentation
          this.currentRenderEntity = previousEntity
-         FarVehicleRenderer.INSTANCE.endVehicleFog(farFog)
+         FarVehicleRenderer.endVehicleFog(farFog)
       }
    }
 
@@ -318,7 +318,7 @@ public abstract class VehicleRenderer<T> : GeoEntityRenderer<T> where T : Vehicl
                      var10000 = (java.util.List)`value$iv`
                   }
 
-                  if (!var10000 as java.lang.Boolean) {
+                  if (!var10000 as Boolean) {
                      break@label32
                   }
                }
@@ -344,10 +344,10 @@ public abstract class VehicleRenderer<T> : GeoEntityRenderer<T> where T : Vehicl
          }
       }
 
-      val var22: java.lang.String = bone.getName()
+      val var22: String = bone.getName()
       if (StringsKt.endsWith$default(var22, "_dogTag", false, 2, null)) {
          bone.setHidden(true)
-         VehicleDogTagRenderer.INSTANCE.render(poseStack, animatable, bone, bufferSource, packedLight, this.getTextureLocation((T)animatable))
+         VehicleDogTagRenderer.render(poseStack, animatable, bone, bufferSource, packedLight, this.getTextureLocation((T)animatable))
       }
 
       super.renderRecursively(
@@ -370,7 +370,7 @@ public abstract class VehicleRenderer<T> : GeoEntityRenderer<T> where T : Vehicl
 
             run label24@{
                val it: GeoBone = var4.next() as GeoBone
-               val var10000: java.lang.String = it.getName()
+               val var10000: String = it.getName()
                if (!StringsKt.endsWith$default(var10000, "_dogTag", false, 2, null)) {
                   val var10001: java.util.List = it.getChildBones()
                   if (!this.hasDogTag(var10001)) {
@@ -406,10 +406,10 @@ public abstract class VehicleRenderer<T> : GeoEntityRenderer<T> where T : Vehicl
    ) {
       for (GeoBone bone : bones) {
          poseStack.pushPose()
-         val var10000: java.lang.String = bone.getName()
+         val var10000: String = bone.getName()
          if (StringsKt.endsWith$default(var10000, "_dogTag", false, 2, null)) {
             bone.setHidden(true)
-            VehicleDogTagRenderer.INSTANCE.render(poseStack, animatable, bone, bufferSource, packedLight, this.getTextureLocation((T)animatable))
+            VehicleDogTagRenderer.render(poseStack, animatable, bone, bufferSource, packedLight, this.getTextureLocation((T)animatable))
          }
 
          RenderUtils.prepMatrixForBone(poseStack, bone as CoreGeoBone)
@@ -513,7 +513,7 @@ public abstract class VehicleRenderer<T> : GeoEntityRenderer<T> where T : Vehicl
       }
    }
 
-   private data class BackendPass(context: VehicleRenderBackendContext, attempted: Boolean = false, handled: Boolean = false) {
+   private data class BackendPass(val context: VehicleRenderBackendContext, val attempted: Boolean = false, val handled: Boolean = false) {
       public final val context: VehicleRenderBackendContext
 
       public final var attempted: Boolean
@@ -549,7 +549,7 @@ public abstract class VehicleRenderer<T> : GeoEntityRenderer<T> where T : Vehicl
       }
 
       public override fun hashCode(): Int {
-         return (this.context.hashCode() * 31 + java.lang.Boolean.hashCode(this.attempted)) * 31 + java.lang.Boolean.hashCode(this.handled)
+         return (this.context.hashCode() * 31 + Boolean.hashCode(this.attempted)) * 31 + Boolean.hashCode(this.handled)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -636,7 +636,7 @@ public abstract class VehicleRenderer<T> : GeoEntityRenderer<T> where T : Vehicl
          return (
                   (
                            ((this.vehicle.hashCode() * 31 + this.backendId.hashCode()) * 31 + this.chassisPresentation.hashCode()) * 31
-                              + java.lang.Float.hashCode(this.entityYaw)
+                              + Float.hashCode(this.entityYaw)
                         )
                         * 31
                      + this.preVehicleAxisPose.hashCode()
@@ -658,7 +658,7 @@ public abstract class VehicleRenderer<T> : GeoEntityRenderer<T> where T : Vehicl
                return false
             } else if (!(this.chassisPresentation == var2.chassisPresentation)) {
                return false
-            } else if (java.lang.Float.compare(this.entityYaw, var2.entityYaw) != 0) {
+            } else if (Float.compare(this.entityYaw, var2.entityYaw) != 0) {
                return false
             } else if (!(this.preVehicleAxisPose == var2.preVehicleAxisPose)) {
                return false

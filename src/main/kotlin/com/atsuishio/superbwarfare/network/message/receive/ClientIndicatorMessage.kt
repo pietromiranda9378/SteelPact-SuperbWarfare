@@ -13,7 +13,7 @@ data class ClientIndicatorMessage(
 ) : ClientPacketPayload() {
 
     override fun PayloadContext.handler() {
-        if (java.lang.Boolean.getBoolean("bvp.diagnostics.scenarios")) {
+        if (Boolean.getBoolean("bvp.diagnostics.scenarios")) {
             val label = when (type) {
                 1 -> "headshot"
                 2 -> "kill"

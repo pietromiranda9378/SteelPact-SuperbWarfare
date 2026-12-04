@@ -3,11 +3,11 @@ package com.atsuishio.superbwarfare.entity.vehicle.base
 internal class VehicleWeaponStateCache<T> {
    private final var snapshotOwner: Map<String, Any>?
    private final var configurationOwner: Any?
-   private final var live: Map<String, Any> = MapsKt.emptyMap()
+   private final var live: Map<String, Any> = emptyMap()
 
    public fun resolve(snapshot: Map<String, Any>, configuration: Any, materialize: (Map<String, Any>) -> Map<String, Any>): Map<String, Any> {
       if (this.snapshotOwner === snapshot && this.configurationOwner === configuration) {
-         return (java.util.Map<java.lang.String, T>)this.live
+         return (java.util.Map<String, T>)this.live
       } else {
          val next: java.util.Map = materialize.invoke(this.live) as java.util.Map
          this.snapshotOwner = snapshot
@@ -28,6 +28,6 @@ internal class VehicleWeaponStateCache<T> {
    public fun clear() {
       this.snapshotOwner = null
       this.configurationOwner = null
-      this.live = MapsKt.emptyMap()
+      this.live = emptyMap()
    }
 }

@@ -7,7 +7,7 @@ import org.joml.Vector3d
 import org.joml.Vector3dc
 
 public class FixedWingMouseAimState {
-   private final var frame: Long = java.lang.Long.MIN_VALUE
+   private final var frame: Long = Long.MIN_VALUE
    private final var nanos: Long
    private final var mouseX: Double
    private final var mouseY: Double
@@ -21,11 +21,11 @@ public class FixedWingMouseAimState {
    private final var gestureStart: FixedWingPilotIntent?
    private final var gestureTarget: FixedWingPilotIntent?
    private final var gestureVertical: FixedWingPilotIntent?
-   private final var qualificationFrame: Long = java.lang.Long.MIN_VALUE
+   private final var qualificationFrame: Long = Long.MIN_VALUE
    private final var deliberateDown: Double
    private final var deliberateUp: Double
    private final var lowerTurnRequested: Boolean
-   private final var mouseGestureFrame: Long = java.lang.Long.MIN_VALUE
+   private final var mouseGestureFrame: Long = Long.MIN_VALUE
    private final var lastMouseGestureNanos: Long
 
    public fun consumedMouseGesture(frameId: Long): Boolean {
@@ -102,17 +102,17 @@ public class FixedWingMouseAimState {
       constrain: (FixedWingPilotIntent) -> FixedWingPilotIntent,
       directorBody: Basis? = null
    ): FixedWingPilotIntent? {
-      if (java.lang.Double.isInfinite(cursorX)
-         || java.lang.Double.isNaN(cursorX)
-         || java.lang.Double.isInfinite(cursorY)
-         || java.lang.Double.isNaN(cursorY)
-         || !FixedWingMouseAimMath.INSTANCE.validBasis(currentBasis)) {
+      if (Double.isInfinite(cursorX)
+         || Double.isNaN(cursorX)
+         || Double.isInfinite(cursorY)
+         || Double.isNaN(cursorY)
+         || !FixedWingMouseAimMath.validBasis(currentBasis)) {
          this.reset()
          return null
-      } else if (bodyBasis != null && !FixedWingMouseAimMath.INSTANCE.validBasis(bodyBasis)) {
+      } else if (bodyBasis != null && !FixedWingMouseAimMath.validBasis(bodyBasis)) {
          this.reset()
          return null
-      } else if (directorBody != null && !FixedWingMouseAimMath.INSTANCE.validBasis(directorBody)) {
+      } else if (directorBody != null && !FixedWingMouseAimMath.validBasis(directorBody)) {
          this.reset()
          return null
       } else if (this.frame == frameId) {
@@ -124,8 +124,8 @@ public class FixedWingMouseAimState {
          val elapsed: Double = (nowNanos - this.nanos) * 1.0E-9
          val baseline: Boolean = this.target == null
             || this.basis == null
-            || java.lang.Double.isInfinite((nowNanos - this.nanos).toDouble() * 1.0E-9)
-            || java.lang.Double.isNaN(elapsed)
+            || Double.isInfinite((nowNanos - this.nanos).toDouble() * 1.0E-9)
+            || Double.isNaN(elapsed)
             || elapsed < 0.0
             || centeringPending
             || this.centering
@@ -162,8 +162,8 @@ public class FixedWingMouseAimState {
             val dx: Double = cursorX - this.mouseX
             val dy: Double = cursorY - this.mouseY
             val userInput: Boolean = (bodyBasis == null || source.getManualMask() == 0)
-               && !java.lang.Double.isInfinite(sensitivity)
-               && !java.lang.Double.isNaN(sensitivity)
+               && !Double.isInfinite(sensitivity)
+               && !Double.isNaN(sensitivity)
                && sensitivity > 0.0
                && (dx != 0.0 || dy != 0.0)
             var var37: FixedWingMouseAimMath.Basis = bodyBasis
@@ -172,7 +172,7 @@ public class FixedWingMouseAimState {
             }
 
             if (bodyBasis != null && !userInput && source.getManualMask() == 0) {
-               raw = FixedWingMouseAimMath.INSTANCE.relax(raw, bodyBasis, elapsed)
+               raw = FixedWingMouseAimMath.relax(raw, bodyBasis, elapsed)
             }
 
             if (directorBody != null && !userInput && source.getManualMask() == 0) {
@@ -198,9 +198,9 @@ public class FixedWingMouseAimState {
                else
                (
                   if (directorBody != null && userInput)
-                     HelicopterDirectorSpring.INSTANCE.rotate(raw, var37, directorBody, dx, dy, sensitivity, inverted)
+                     HelicopterDirectorSpring.rotate(raw, var37, directorBody, dx, dy, sensitivity, inverted)
                      else
-                     FixedWingMouseAimMath.INSTANCE.rotate(raw, var37, dx, dy, sensitivity, inverted)
+                     FixedWingMouseAimMath.rotate(raw, var37, dx, dy, sensitivity, inverted)
                )
             if (var33 != null) {
                raw = if (userInput) constrain.invoke(var33) as FixedWingPilotIntent else var33
@@ -250,14 +250,14 @@ public class FixedWingMouseAimState {
          } else {
             val raw: FixedWingPilotIntent = this.target
             val noseLength: Double = Math.sqrt(noseX * noseX + noseY * noseY + noseZ * noseZ)
-            if (!java.lang.Double.isInfinite(noseLength) && !java.lang.Double.isNaN(noseLength) && !(noseLength < 1.0E-8)) {
+            if (!Double.isInfinite(noseLength) && !Double.isNaN(noseLength) && !(noseLength < 1.0E-8)) {
                if (this.lowerTurnRequested
                   && (raw.getDirectionX() * noseX + raw.getDirectionY() * noseY + raw.getDirectionZ() * noseZ) / noseLength >= 0.9998476951563913
                   && this.nanos - this.lastMouseGestureNanos >= 100000000L) {
                   this.clearInversionRequest()
                   return false
                } else {
-                  var var10000: java.lang.Double = if (this.target != null)
+                  var var10000: Double = if (this.target != null)
                      inversionRequested$down(this, noseX, noseY, noseZ, modelView, projection, this.target)
                      else
                      null
@@ -278,8 +278,8 @@ public class FixedWingMouseAimState {
 
                               return this.lowerTurnRequested
                            } else {
-                              val var25: java.lang.Double = inversionRequested$down(this, noseX, noseY, noseZ, modelView, projection, this.gestureStart)
-                              val var26: java.lang.Double = inversionRequested$down(this, noseX, noseY, noseZ, modelView, projection, var24)
+                              val var25: Double = inversionRequested$down(this, noseX, noseY, noseZ, modelView, projection, this.gestureStart)
+                              val var26: Double = inversionRequested$down(this, noseX, noseY, noseZ, modelView, projection, var24)
                               if (var25 != null && var26 != null) {
                                  val var27: Double = var26 - var25
                                  if (var27 > 0.0) {
@@ -336,16 +336,16 @@ public class FixedWingMouseAimState {
          .mul(Math.toRadians(-dx * pixelScale * sensitivity * 0.15))
          .fma(Math.toRadians(-dy * pixelScale * sensitivity * 0.15) * (if (inverted) -1.0 else 1.0), basis.getRight() as Vector3dc)
          .length()
-      return if (!java.lang.Double.isInfinite(angle) && !java.lang.Double.isNaN(angle) && angle != 0.0)
-         FixedWingMouseAimMath.INSTANCE.rotate(start, basis, 0.0, dy * pixelScale * Math.min(1.0, (Math.PI / 2) / angle), sensitivity, inverted)
+      return if (!Double.isInfinite(angle) && !Double.isNaN(angle) && angle != 0.0)
+         FixedWingMouseAimMath.rotate(start, basis, 0.0, dy * pixelScale * Math.min(1.0, (Math.PI / 2) / angle), sensitivity, inverted)
          else
          null
    }
 
    public fun reset() {
-      this.mouseGestureFrame = java.lang.Long.MIN_VALUE
+      this.mouseGestureFrame = Long.MIN_VALUE
       this.lastMouseGestureNanos = 0L
-      this.frame = java.lang.Long.MIN_VALUE
+      this.frame = Long.MIN_VALUE
       this.nanos = 0L
       this.basis = null
       this.body = null
@@ -354,7 +354,7 @@ public class FixedWingMouseAimState {
       this.target = null
       this.presented = null
       this.centering = false
-      this.qualificationFrame = java.lang.Long.MIN_VALUE
+      this.qualificationFrame = Long.MIN_VALUE
       this.clearInversionRequest()
    }
 
@@ -377,12 +377,12 @@ public class FixedWingMouseAimState {
       `$modelView`: Matrix4fc,
       `$projection`: Matrix4fc,
       intent: FixedWingPilotIntent
-   ): java.lang.Double {
+   ): Double {
       if (`this$0`.body != null) {
-         val var12: Vector3d = FixedWingMouseAimMath.INSTANCE.localDirection(intent, `this$0`.body)
+         val var12: Vector3d = FixedWingMouseAimMath.localDirection(intent, `this$0`.body)
          return RangesKt.coerceIn(-var12.y / Math.max(Math.abs(var12.z), 1.0E-8) / Math.tan(Math.toRadians(35.0)), -1.0, 1.0)
       } else {
-         val local: java.lang.Float = FixedWingMouseAimMath.INSTANCE.screenVerticalError(intent, `$noseX`, `$noseY`, `$noseZ`, `$modelView`, `$projection`)
+         val local: Float = FixedWingMouseAimMath.screenVerticalError(intent, `$noseX`, `$noseY`, `$noseZ`, `$modelView`, `$projection`)
          return if (local != null) local.toFloat().toDouble() else null
       }
    }

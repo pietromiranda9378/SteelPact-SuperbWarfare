@@ -38,14 +38,14 @@ public class VehicleSettingsScreen(parent: Screen) : Screen(Component.literal("V
 
    init {
       this.parent = parent
-      this.panel = CollectionsKt.emptyList()
+      this.panel = emptyList()
       this.seenRevision = -1
    }
 
    protected open fun init() {
-      VehicleSettings.INSTANCE.initialize()
-      this.seenRevision = VehicleSettings.INSTANCE.getRevision()
-      val status: VehicleSettings.Status = VehicleSettings.INSTANCE.getStatus()
+      VehicleSettings.initialize()
+      this.seenRevision = VehicleSettings.getRevision()
+      val status: VehicleSettings.Status = VehicleSettings.getStatus()
       val ready: Boolean = status is VehicleSettings.Status.Ready
       val var10001: java.util.List
       if (status is VehicleSettings.Status.Obsolete) {
@@ -65,11 +65,11 @@ public class VehicleSettingsScreen(parent: Screen) : Screen(Component.literal("V
                this.width - 32
             )
       } else {
-         var10001 = CollectionsKt.emptyList()
+         var10001 = emptyList()
       }
 
       this.panel = var10001
-      val layout: VehicleSettingsScreenLayout.Layout = VehicleSettingsScreenLayout.INSTANCE.place(this.width, this.height, this.panel.size(), ready)
+      val layout: VehicleSettingsScreenLayout.Layout = VehicleSettingsScreenLayout.place(this.width, this.height, this.panel.size(), ready)
       var var10000: VehicleSettingsMenuLayout.Box = layout.getAction()
       if (var10000 != null) {
          if (status is VehicleSettings.Status.Obsolete) {
@@ -101,7 +101,7 @@ public class VehicleSettingsScreen(parent: Screen) : Screen(Component.literal("V
          while (done.hasNext()) {
             val var14: Int = var5++
             val var16: VehicleSettingsCategory = done.next() as VehicleSettingsCategory
-            var var24: java.lang.String
+            var var24: String
             switch (VehicleSettingsScreen.WhenMappings.$EnumSwitchMapping$0[category.ordinal()]) {
                case 1:
                   var24 = "Land"
@@ -126,7 +126,7 @@ public class VehicleSettingsScreen(parent: Screen) : Screen(Component.literal("V
                      camera.getY(),
                      camera.getWidth(),
                      "$var24 Engine",
-                     VehicleSettings.INSTANCE.engineVolume(var16),
+                     VehicleSettings.engineVolume(var16),
                      VehicleSettingsScreen::init$lambda$4
                   )
                ) as GuiEventListener
@@ -138,7 +138,7 @@ public class VehicleSettingsScreen(parent: Screen) : Screen(Component.literal("V
                      firing.getY(),
                      firing.getWidth(),
                      "$var24 Firing",
-                     VehicleSettings.INSTANCE.firingVolume(var16),
+                     VehicleSettings.firingVolume(var16),
                      VehicleSettingsScreen::init$lambda$5
                   )
                ) as GuiEventListener
@@ -153,8 +153,8 @@ public class VehicleSettingsScreen(parent: Screen) : Screen(Component.literal("V
                      var10000.getY(),
                      var10000.getWidth(),
                      "Aircraft Effects",
-                     VehicleSettings.INSTANCE.aircraftEffectsVolume(),
-                     (Function1<java.lang.Float, Unit>(VehicleSettings.INSTANCE) {
+                     VehicleSettings.aircraftEffectsVolume(),
+                     (Function1<Float, Unit>(VehicleSettings.INSTANCE) {
                         {
                            super(1, receiver, VehicleSettings::class.java, "setAircraftEffectsVolume", "setAircraftEffectsVolume(F)V", 0)
                         }
@@ -162,7 +162,7 @@ public class VehicleSettingsScreen(parent: Screen) : Screen(Component.literal("V
                         public final void invoke(float p0) {
                            (this.receiver as VehicleSettings).setAircraftEffectsVolume(p0)
                         }
-                     }) as (java.lang.Float?) -> Unit
+                     }) as (Float?) -> Unit
                   )
                ) as GuiEventListener
             ) as LevelSlider)
@@ -231,7 +231,7 @@ public class VehicleSettingsScreen(parent: Screen) : Screen(Component.literal("V
                } else {
                   val var1: Locale = Locale.ROOT
                   val var3: Array<Any> = new Object[]{0.1 + super.value * 1.9}
-                  val var4: java.lang.String = java.lang.String.format(var1, "%.2f", Arrays.copyOf(var3, var3.length))
+                  val var4: String = String.format(var1, "%.2f", Arrays.copyOf(var3, var3.length))
                   var10001 = Component.literal("Plane: joystick sensitivity: $var4")
                }
 
@@ -250,20 +250,20 @@ public class VehicleSettingsScreen(parent: Screen) : Screen(Component.literal("V
    }
 
    public open fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
-      if (this.seenRevision != VehicleSettings.INSTANCE.getRevision()) {
+      if (this.seenRevision != VehicleSettings.getRevision()) {
          this.rebuildWidgets()
       }
 
       this.renderBackground(graphics)
       graphics.drawCenteredString(this.font, this.title, this.width / 2, 15, 16777215)
-      var y: Int = VehicleSettingsScreenLayout.INSTANCE.top(this.height)
+      var y: Int = VehicleSettingsScreenLayout.top(this.height)
 
       for (FormattedCharSequence line : this.panel) {
          graphics.drawCenteredString(this.font, line, this.width / 2, y, 16733525)
          y += 10
       }
 
-      val var10000: java.lang.String = VehicleSettings.INSTANCE.getSaveFailure()
+      val var10000: String = VehicleSettings.getSaveFailure()
       if (var10000 != null) {
          graphics.drawCenteredString(this.font, this.font.plainSubstrByWidth(var10000, this.width - 16), this.width / 2, this.height - 38, 16733525)
       }
@@ -272,7 +272,7 @@ public class VehicleSettingsScreen(parent: Screen) : Screen(Component.literal("V
    }
 
    public open fun removed() {
-      VehicleSettings.INSTANCE.saveLevelsIfChanged()
+      VehicleSettings.saveLevelsIfChanged()
    }
 
    public open fun onClose() {
@@ -288,25 +288,25 @@ public class VehicleSettingsScreen(parent: Screen) : Screen(Component.literal("V
 
    @JvmStatic
    fun `init$lambda$3$lambda$1`(`this$0`: VehicleSettingsScreen, it: Button) {
-      VehicleSettings.INSTANCE.discardObsoleteFiles()
+      VehicleSettings.discardObsoleteFiles()
       `this$0`.rebuildWidgets()
    }
 
    @JvmStatic
    fun `init$lambda$3$lambda$2`(`this$0`: VehicleSettingsScreen, it: Button) {
-      VehicleSettings.INSTANCE.retry()
+      VehicleSettings.retry()
       `this$0`.rebuildWidgets()
    }
 
    @JvmStatic
    fun `init$lambda$4`(`$category`: VehicleSettingsCategory, it: Float): Unit {
-      VehicleSettings.INSTANCE.setEngineVolume(`$category`, it)
+      VehicleSettings.setEngineVolume(`$category`, it)
       return Unit
    }
 
    @JvmStatic
    fun `init$lambda$5`(`$category`: VehicleSettingsCategory, it: Float): Unit {
-      VehicleSettings.INSTANCE.setFiringVolume(`$category`, it)
+      VehicleSettings.setFiringVolume(`$category`, it)
       return Unit
    }
 

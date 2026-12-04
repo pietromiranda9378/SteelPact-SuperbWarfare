@@ -38,7 +38,7 @@ internal object VehicleModuleFootprints {
                         break
                      }
 
-                     if (java.lang.Double.isInfinite(`$this$all$iv`[var10]) || java.lang.Double.isNaN(`$this$all$iv`[var10])) {
+                     if (Double.isInfinite(`$this$all$iv`[var10]) || Double.isNaN(`$this$all$iv`[var10])) {
                         var20 = false
                         break
                      }
@@ -149,7 +149,7 @@ internal object VehicleModuleFootprints {
                   break
                }
 
-               if (java.lang.Double.isInfinite(p[var12]) || java.lang.Double.isNaN(p[var12])) {
+               if (Double.isInfinite(p[var12]) || Double.isNaN(p[var12])) {
                   var10000 = false
                   break
                }
@@ -178,7 +178,7 @@ internal object VehicleModuleFootprints {
    }
 
    public fun label(marker: VehicleModuleHudMarker): String {
-      var var10000: java.lang.String = marker.getId().toLowerCase(Locale.ROOT)
+      var var10000: String = marker.getId().toLowerCase(Locale.ROOT)
       switch (VehicleModuleFootprints.WhenMappings.$EnumSwitchMapping$0[marker.getKind().ordinal()]) {
          case 1:
             var10000 = "ENG"
@@ -228,7 +228,7 @@ internal object VehicleModuleFootprints {
                   }
                }
 
-               val var14: java.lang.String = (`destination$iv$iv` as StringBuilder).toString()
+               val var14: String = (`destination$iv$iv` as StringBuilder).toString()
                var10000 = StringsKt.take(var14, 4).toUpperCase(Locale.ROOT)
             }
             break
@@ -275,8 +275,8 @@ internal object VehicleModuleFootprints {
 
    private fun scanFill(g: GuiGraphics, p: DoubleArray, color: Int) {
       val n: Int = p.length / 2
-      var y0: Double = java.lang.Double.POSITIVE_INFINITY
-      var y1: Double = java.lang.Double.NEGATIVE_INFINITY
+      var y0: Double = Double.POSITIVE_INFINITY
+      var y1: Double = Double.NEGATIVE_INFINITY
 
       for (int i = 0; i < n; i++) {
          y0 = Math.min(y0, p[2 * xs + 1])
@@ -288,8 +288,8 @@ internal object VehicleModuleFootprints {
          var y: Int = Math.floor(y0).toInt()
          val last: Int = Math.ceil(y1).toInt()
          if (last <= y) {
-            var var25: Double = java.lang.Double.POSITIVE_INFINITY
-            var var26: Double = java.lang.Double.NEGATIVE_INFINITY
+            var var25: Double = Double.POSITIVE_INFINITY
+            var var26: Double = Double.NEGATIVE_INFINITY
 
             for (int i = 0; i < n; i++) {
                var25 = Math.min(var25, p[2 * var29])

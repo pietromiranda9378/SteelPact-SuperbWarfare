@@ -103,7 +103,7 @@ public object ClientProjectileTerrainImpacts {
    private final var distanceIndex: Int
    private final var renderRadius: Int
    private final val columns: Long2ObjectOpenHashMap<LevelChunk?> = Long2ObjectOpenHashMap()
-   private final var columnTick: Long = java.lang.Long.MIN_VALUE
+   private final var columnTick: Long = Long.MIN_VALUE
 
    @JvmStatic
    public fun setImpactPresenter(presenter: Predicate<ClientTerrainImpact>) {
@@ -194,7 +194,7 @@ public object ClientProjectileTerrainImpacts {
    private fun reset() {
       contacts.clear()
       columns.clear()
-      columnTick = java.lang.Long.MIN_VALUE
+      columnTick = Long.MIN_VALUE
       tracking.clear()
       ArraysKt.fill$default(recentDistances, 0.0, 0, 0, 6, null)
       renderRadius = 0
@@ -318,7 +318,7 @@ public object ClientProjectileTerrainImpacts {
             } else if (!context.getVisualOnly()) {
                val var38: BlockHitResult = level.clip(context)
                val var39: Double = if (var38.getType() === Type.MISS)
-                  java.lang.Double.POSITIVE_INFINITY
+                  Double.POSITIVE_INFINITY
                   else
                   context.getFrom().distanceToSqr(var38.getLocation())
                return new ClientVisualTerrainContacts.Read<>(
@@ -394,7 +394,7 @@ public object ClientProjectileTerrainImpacts {
 
                val impact: ClientTerrainImpact = ClientTerrainImpact(var32, var34, var10002, var10003, var10004, var10005, var10006, var10007)
                if (impactPresenter == null || !impactPresenter.test(impact)) {
-                  BlastEffects.INSTANCE.onTerrainImpact$superbwarfare(impact)
+                  BlastEffects.onTerrainImpact$superbwarfare(impact)
                }
             }
          }
@@ -594,7 +594,7 @@ public object ClientProjectileTerrainImpacts {
    }
 
    internal fun visualStep(level: ClientLevel, id: UUID, from: Vec3, to: Vec3, ticks: Int, fast: Boolean) {
-      if (!ProjectileClearTerrain.INSTANCE.outsideTerrainHeight$superbwarfare(from, to, level.getMinBuildHeight(), level.getMaxBuildHeight())) {
+      if (!ProjectileClearTerrain.outsideTerrainHeight$superbwarfare(from, to, level.getMinBuildHeight(), level.getMaxBuildHeight())) {
          this.attach(level)
          contacts.step(id, ClientProjectileTerrainImpacts.Step(from, to, null, true, !fast, null, null, 96, null), level.getGameTime() + ticks.toLong() + 200L)
       }
@@ -615,7 +615,7 @@ public object ClientProjectileTerrainImpacts {
             val prior: Double = recentDistances[distanceIndex]
             recentDistances[distanceIndex] = 0.0
             if (prior > 0.0) {
-               val var10000: java.lang.Double = ArraysKt.maxOrNull(recentDistances)
+               val var10000: Double = ArraysKt.maxOrNull(recentDistances)
                val highest: Double = var10000 ?: 0.0
                renderRadius = if (highest == 0.0) 0 else Math.ceil.toInt()(Math.sqrt(highest)) + 32
             }

@@ -70,7 +70,7 @@ internal class PhysicalBoundsIndex<T> {
 
    public fun query(bounds: AABB): List<Any> {
       if (this.entries.isEmpty()) {
-         return CollectionsKt.emptyList()
+         return emptyList()
       } else {
          val minX: Int = Mth.floor(bounds.minX) shr 4
          val maxX: Int = Mth.floor(bounds.maxX) shr 4
@@ -139,7 +139,7 @@ internal class PhysicalBoundsIndex<T> {
             }
          }
 
-         return (java.util.List<T>)(if (out.element as ArrayList != null) out.element as ArrayList else CollectionsKt.emptyList())
+         return (java.util.List<T>)(if (out.element as ArrayList != null) out.element as ArrayList else emptyList())
       }
    }
 

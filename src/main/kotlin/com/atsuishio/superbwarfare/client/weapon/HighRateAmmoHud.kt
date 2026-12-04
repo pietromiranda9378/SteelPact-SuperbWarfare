@@ -119,7 +119,7 @@ internal object HighRateAmmoHud {
    }
 
    public fun hand(data: GunData, raw: Int): Int {
-      val var10000: UUID = GunsTool.INSTANCE.getGunUUID(data.stack)
+      val var10000: UUID = GunsTool.getGunUUID(data.stack)
       return if (var10000 == null)
          raw
          else
@@ -144,13 +144,13 @@ internal object HighRateAmmoHud {
       if (gun.vehicleWeaponIdentity == null) {
          return raw
       } else {
-         val name: java.lang.String = gun.vehicleWeaponIdentity
+         val name: String = gun.vehicleWeaponIdentity
          if (GunData.selectedAmmoConsumer$default(gun, null, 1, null).getType() === AmmoConsumer.AmmoConsumeType.ENERGY) {
             return raw
          } else {
             var var10000: java.util.List = group
             if (group == null) {
-               var10000 = if (AircraftGunPodGroups.INSTANCE.isAlias(name)) AircraftGunPodGroups.INSTANCE.members(vehicle, name) else null
+               var10000 = if (AircraftGunPodGroups.isAlias(name)) AircraftGunPodGroups.members(vehicle, name) else null
             }
 
             val channel: HighRateAmmoHud.Channel = HighRateAmmoHud.Channel(name, var10000, gun.useBackpackAmmo())
@@ -166,7 +166,7 @@ internal object HighRateAmmoHud {
    }
 
    @JvmStatic
-   fun `vehicle$lambda$1$rate`(names: MutableList<java.lang.String>, `$vehicle`: VehicleEntity, `$player`: Player, member: java.lang.String): Long {
+   fun `vehicle$lambda$1$rate`(names: MutableList<String>, `$vehicle`: VehicleEntity, `$player`: Player, member: String): Long {
       val index: Int = names.indexOf(member)
       val var6: VehicleWeaponScheduleProfile
       if (index >= 0) {
@@ -189,7 +189,7 @@ internal object HighRateAmmoHud {
    }
 
    @JvmStatic
-   fun `vehicle$lambda$1`(`$vehicle`: VehicleEntity, `$player`: Player, `$members`: java.util.List, `$name`: java.lang.String, `$gun`: GunData): Long {
+   fun `vehicle$lambda$1`(`$vehicle`: VehicleEntity, `$player`: Player, `$members`: java.util.List, `$name`: String, `$gun`: GunData): Long {
       val names: java.util.List = `$vehicle`.getWeaponIds(`$vehicle`.getSeatIndex(`$player` as Entity))
       val var10000: Long
       if (`$members` == null) {
@@ -199,7 +199,7 @@ internal object HighRateAmmoHud {
          var total: Long = 0L
          var highRate: Boolean = false
 
-         for (java.lang.String member : $members) {
+         for (String member : $members) {
             val rpm: Long = vehicle$lambda$1$rate(names, `$vehicle`, `$player`, member)
             if (rpm > 1800L) {
                highRate = true
@@ -215,7 +215,7 @@ internal object HighRateAmmoHud {
       return var10000
    }
 
-   private data class Channel(weapon: String?, group: List<String>?, reserve: Boolean) {
+   private data class Channel(val weapon: String?, val group: List<String>?, val reserve: Boolean) {
       public final val weapon: String?
       public final val group: List<String>?
       public final val reserve: Boolean
@@ -248,7 +248,7 @@ internal object HighRateAmmoHud {
 
       public override fun hashCode(): Int {
          return ((if (this.weapon == null) 0 else this.weapon.hashCode()) * 31 + (if (this.group == null) 0 else this.group.hashCode())) * 31
-            + java.lang.Boolean.hashCode(this.reserve)
+            + Boolean.hashCode(this.reserve)
       }
 
       public override operator fun equals(other: Any?): Boolean {

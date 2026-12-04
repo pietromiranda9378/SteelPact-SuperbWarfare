@@ -16,7 +16,7 @@ public class VehicleZoomSmoother(ratePerSecond: Double = 14.0) {
    init {
       this.ratePerSecond = ratePerSecond
       this.current = 1.0
-      this.lastTimeNanos = java.lang.Long.MIN_VALUE
+      this.lastTimeNanos = Long.MIN_VALUE
       this.contextVehicleId = Integer.MIN_VALUE
       this.contextSeatIndex = Integer.MIN_VALUE
       this.contextMode = VehicleZoomSmoother.Mode.NONE
@@ -24,7 +24,7 @@ public class VehicleZoomSmoother(ratePerSecond: Double = 14.0) {
 
    public fun reset() {
       this.current = 1.0
-      this.lastTimeNanos = java.lang.Long.MIN_VALUE
+      this.lastTimeNanos = Long.MIN_VALUE
       this.contextVehicleId = Integer.MIN_VALUE
       this.contextSeatIndex = Integer.MIN_VALUE
       this.contextMode = VehicleZoomSmoother.Mode.NONE
@@ -49,7 +49,7 @@ public class VehicleZoomSmoother(ratePerSecond: Double = 14.0) {
       } else if (!advance) {
          return this.current
       } else {
-         val dtSeconds: Double = if (this.lastTimeNanos == java.lang.Long.MIN_VALUE)
+         val dtSeconds: Double = if (this.lastTimeNanos == Long.MIN_VALUE)
             0.0
             else
             RangesKt.coerceIn((nowNanos - this.lastTimeNanos).toDouble() * 1.0E-9, 0.0, 0.25)
@@ -74,15 +74,15 @@ public class VehicleZoomSmoother(ratePerSecond: Double = 14.0) {
       private const val NO_CONTEXT: Int
 
       public fun sanitize(magnification: Double): Double {
-         return if (!java.lang.Double.isInfinite(magnification) && !java.lang.Double.isNaN(magnification) && magnification > 1.0) magnification else 1.0
+         return if (!Double.isInfinite(magnification) && !Double.isNaN(magnification) && magnification > 1.0) magnification else 1.0
       }
 
       public fun step(current: Double, target: Double, dtSeconds: Double, ratePerSecond: Double = 14.0): Double {
          val cur: Double = this.sanitize(current)
          val tgt: Double = this.sanitize(target)
-         if (dtSeconds <= 0.0 || java.lang.Double.isInfinite(dtSeconds) || java.lang.Double.isNaN(dtSeconds)) {
+         if (dtSeconds <= 0.0 || Double.isInfinite(dtSeconds) || Double.isNaN(dtSeconds)) {
             return cur
-         } else if (!java.lang.Double.isInfinite(ratePerSecond) && !java.lang.Double.isNaN(ratePerSecond) && !(ratePerSecond <= 0.0)) {
+         } else if (!Double.isInfinite(ratePerSecond) && !Double.isNaN(ratePerSecond) && !(ratePerSecond <= 0.0)) {
             val logCur: Double = Math.log(cur)
             val logTgt: Double = Math.log(tgt)
             val delta: Double = logTgt - logCur

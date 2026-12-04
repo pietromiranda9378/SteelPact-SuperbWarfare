@@ -57,7 +57,7 @@ public object FarVehicleClient {
 
       val `$this$forEach$iv`: java.lang.Iterable
       for (Object element$iv : $this$forEach$iv) {
-         FarVehicleCopies.INSTANCE.remove((`element$iv` as FarVehicleClient.Copy).getEntity())
+         FarVehicleCopies.remove((`element$iv` as FarVehicleClient.Copy).getEntity())
       }
 
       copies.clear()
@@ -83,7 +83,7 @@ public object FarVehicleClient {
          return presentation
       } else {
          val player: LocalPlayer = Minecraft.getInstance().player
-         if (FarVehicleRenderConfig.ENABLED.get() as java.lang.Boolean && (player == null || !vehicle.hasPassenger(player as Entity))) {
+         if (FarVehicleRenderConfig.ENABLED.get() as Boolean && (player == null || !vehicle.hasPassenger(player as Entity))) {
             var copy: Boolean
             var renderTick: Double
             var var19: FarVehicleHandoff.ClockOverlap
@@ -146,7 +146,7 @@ public object FarVehicleClient {
       val var10000: ClientLevel = this.currentLevel()
       if (var10000 != null) {
          if (message.getDimension() == var10000.dimension().location().toString()) {
-            if (FarTerrainClient.INSTANCE.acceptFrame(message.getTerrainToken(), message.getTerrainRevision())) {
+            if (FarTerrainClient.acceptFrame(message.getTerrainToken(), message.getTerrainRevision())) {
                if (store.accept(
                   message.getSession(),
                   message.getSequence(),
@@ -158,7 +158,7 @@ public object FarVehicleClient {
                   message.getVehicles(),
                   clock
                )) {
-                  FarTerrainClient.INSTANCE.frameCommitted(message.getTerrainRevision())
+                  FarTerrainClient.frameCommitted(message.getTerrainRevision())
                   this.prune()
                   EliteDiagnostics.recordClient(
                      var10000.getGameTime(),
@@ -210,7 +210,7 @@ public object FarVehicleClient {
             }
          }
 
-         FarVehicleCopies.INSTANCE.remove(copy.getEntity())
+         FarVehicleCopies.remove(copy.getEntity())
          iterator.remove()
       }
    }
@@ -221,7 +221,7 @@ public object FarVehicleClient {
          return false
       } else if (vehicle.level() === var10000
          && !FarVehicleCopies.isCopy(vehicle)
-         && FarVehicleRenderConfig.ENABLED.get() as java.lang.Boolean
+         && FarVehicleRenderConfig.ENABLED.get() as Boolean
          && FarTerrainClient.ready()) {
          val var12: FarVehicleStore.Entry = store.get(vehicle.getId())
          if (var12 != null) {
@@ -273,7 +273,7 @@ public object FarVehicleClient {
                if (real !is VehicleEntity || !((real as VehicleEntity).getUUID().toString() == snapshot.getUuid())) {
                   val var17: FarVehicleClient.Copy = copies.remove(snapshot.getId())
                   if (var17 != null) {
-                     FarVehicleCopies.INSTANCE.remove(var17.getEntity())
+                     FarVehicleCopies.remove(var17.getEntity())
                   }
 
                   return null
@@ -282,7 +282,7 @@ public object FarVehicleClient {
                if (!this.shouldUseRenderCopy(real as VehicleEntity)) {
                   val var16: FarVehicleClient.Copy = copies.remove(snapshot.getId())
                   if (var16 != null) {
-                     FarVehicleCopies.INSTANCE.remove(var16.getEntity())
+                     FarVehicleCopies.remove(var16.getEntity())
                   }
 
                   return real as VehicleEntity
@@ -291,7 +291,7 @@ public object FarVehicleClient {
 
             var copy: FarVehicleClient.Copy = copies.get(snapshot.getId())
             if (copy != null && !copy.getIdentity().sameIdentity(snapshot)) {
-               FarVehicleCopies.INSTANCE.remove(copy.getEntity())
+               FarVehicleCopies.remove(copy.getEntity())
                copies.remove(snapshot.getId())
                copy = null
             }
@@ -311,12 +311,12 @@ public object FarVehicleClient {
                var15.setId(snapshot.getId())
                var15.setUUID(UUID.fromString(snapshot.getUuid()))
                var15.setOverride(snapshot.getOverrideData())
-               FarVehicleCopies.INSTANCE.register(var15)
+               FarVehicleCopies.register(var15)
                copy = FarVehicleClient.Copy(snapshot, var15)
                copies.put(snapshot.getId(), copy)
             }
 
-            FarVehicleCopies.INSTANCE.apply(copy.getEntity(), entry, this.time(partialTick))
+            FarVehicleCopies.apply(copy.getEntity(), entry, this.time(partialTick))
             return copy.getEntity()
          }
       }
@@ -334,7 +334,7 @@ public object FarVehicleClient {
    public fun tick(event: ClientTickEvent) {
       if (event.phase === Phase.END && this.currentLevel() != null && !Minecraft.getInstance().isPaused()) {
          val var2: Int = clock++
-         FarTerrainClient.INSTANCE.tick()
+         FarTerrainClient.tick()
          store.expire(clock)
          this.prune()
       }
@@ -345,7 +345,7 @@ public object FarVehicleClient {
       this.clear()
    }
 
-   private data class Copy(identity: FarVehicleSnapshot, entity: VehicleEntity) {
+   private data class Copy(val identity: FarVehicleSnapshot, val entity: VehicleEntity) {
       public final val identity: FarVehicleSnapshot
       public final val entity: VehicleEntity
 

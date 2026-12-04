@@ -39,11 +39,11 @@ internal object RocketLaunchCloud {
 
          return var5
       } else {
-         return CollectionsKt.emptyList()
+         return emptyList()
       }
    }
 
-   public data class Particle(campfire: Boolean, position: Vec3, velocity: Vec3) {
+   public data class Particle(val campfire: Boolean, val position: Vec3, val velocity: Vec3) {
       public final val campfire: Boolean
       public final val position: Vec3
       public final val velocity: Vec3
@@ -75,7 +75,7 @@ internal object RocketLaunchCloud {
       }
 
       public override fun hashCode(): Int {
-         return (java.lang.Boolean.hashCode(this.campfire) * 31 + this.position.hashCode()) * 31 + this.velocity.hashCode()
+         return (Boolean.hashCode(this.campfire) * 31 + this.position.hashCode()) * 31 + this.velocity.hashCode()
       }
 
       public override operator fun equals(other: Any?): Boolean {

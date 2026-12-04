@@ -9,7 +9,7 @@ public object FixedWingJoystickSensitivity {
 
    @JvmStatic
    public fun normalize(value: Double): Double {
-      return if (!java.lang.Double.isInfinite(value) && !java.lang.Double.isNaN(value)) RangesKt.coerceIn(value, 0.1, 2.0) else 1.0
+      return if (!Double.isInfinite(value) && !Double.isNaN(value)) RangesKt.coerceIn(value, 0.1, 2.0) else 1.0
    }
 
    @JvmStatic
@@ -21,7 +21,7 @@ public object FixedWingJoystickSensitivity {
    @JvmStatic
    public fun setAndSave(value: Double) {
       val normalized: Double = normalize(value)
-      if (!(PlaneControlConfig.JOYSTICK_SENSITIVITY.get() as java.lang.Double == normalized)) {
+      if (!(PlaneControlConfig.JOYSTICK_SENSITIVITY.get() as Double == normalized)) {
          PlaneControlConfig.JOYSTICK_SENSITIVITY.set(normalized)
          PlaneControlConfig.JOYSTICK_SENSITIVITY.save()
       }

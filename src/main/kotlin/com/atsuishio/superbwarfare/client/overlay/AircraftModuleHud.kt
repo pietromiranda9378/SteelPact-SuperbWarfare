@@ -34,8 +34,8 @@ public object AircraftModuleHud {
    private const val RES: Int = 768
    private const val EMPTY: Int = -1
    private final val SKIP: List<String> =
-      CollectionsKt.listOf(
-         new java.lang.String[]{
+      listOf(
+         new String[]{
             "cockpit", "pilot", "control_stick", "throttle", "suspended", "rotor", "ropeller", "airscrew", "occluder", "wires", "landing_gear", "gear_"
          }
       )
@@ -48,7 +48,7 @@ public object AircraftModuleHud {
    public fun render(g: GuiGraphics, vehicle: VehicleEntity, width: Int, height: Int) {
       var var10000: AircraftDamageLayout = AircraftDamageSections.layout(vehicle)
       if (var10000 != null) {
-         val var60: ResourceLocation = GroundVehicleHullHud.INSTANCE.sourceOf(vehicle)
+         val var60: ResourceLocation = GroundVehicleHullHud.sourceOf(vehicle)
          if (var60 != null) {
             val raster: java.util.Map = cache
             var fractions: Any = var60.toString()
@@ -111,7 +111,7 @@ public object AircraftModuleHud {
                if (entry.getStateKey() != var48) {
                   val var66: DynamicTexture = entry.getTexture()
                   val var67: NativeImage = var66.getPixels()
-                  this.paint(var67, var64, (java.util.List<java.lang.Double>)fractions, var10000, var30)
+                  this.paint(var67, var64, (java.util.List<Double>)fractions, var10000, var30)
                   val var65: DynamicTexture = entry.getTexture()
                   var65.upload()
                   entry.setStateKey(var48)
@@ -363,7 +363,7 @@ public object AircraftModuleHud {
          return null
       } else {
          run label145@{
-            val var3: java.lang.String = surface.getKind()
+            val var3: String = surface.getKind()
             switch (var3.hashCode()) {
                case 2567248:
                   if (var3.equals("TAIL")) {
@@ -398,7 +398,7 @@ public object AircraftModuleHud {
                         return null
                      }
 
-                     return AircraftModuleHud.Cuts(2, java.lang.Double.POSITIVE_INFINITY, var25, true)
+                     return AircraftModuleHud.Cuts(2, Double.POSITIVE_INFINITY, var25, true)
                   }
 
                   return null
@@ -456,7 +456,7 @@ public object AircraftModuleHud {
                   if (surface.getKind() == "WING")
                      ArraysKt.first(spacing) - (var18 - ArraysKt.first(spacing)) / (boxes.size() - 1)
                      else
-                     java.lang.Double.NEGATIVE_INFINITY,
+                     Double.NEGATIVE_INFINITY,
                   spacing,
                   false
                )
@@ -487,7 +487,7 @@ public object AircraftModuleHud {
       val var59: ArrayList = ArrayList()
 
       for (JsonObject bonex : destination$iv$ivx.values()) {
-         var var65: java.lang.String = ""
+         var var65: String = ""
          var var68: JsonObject = bonex
 
          while (at != null) {
@@ -495,7 +495,7 @@ public object AircraftModuleHud {
                var65 = "$var65${var68.get("name").getAsString()} "
                val var126: JsonElement = var68.get("parent")
                if (var126 != null) {
-                  val var127: java.lang.String = var126.getAsString()
+                  val var127: String = var126.getAsString()
                   if (var127 != null) {
                      var128 = bones.get(var127) as JsonObject
                      return@label151
@@ -521,7 +521,7 @@ public object AircraftModuleHud {
                   break
                }
 
-               if (StringsKt.contains$default(var65, var77.next() as java.lang.String, false, 2, null)) {
+               if (StringsKt.contains$default(var65, var77.next() as String, false, 2, null)) {
                   var129 = true
                   break
                }
@@ -532,15 +532,15 @@ public object AircraftModuleHud {
             val var130: JsonObject = bonex.getAsJsonObject("poly_mesh")
             if (var130 != null) {
                run label211@{
-                  val var75: java.lang.String = bonex.get("name").getAsString()
+                  val var75: String = bonex.get("name").getAsString()
                   val var131: Regex = SECTION
                   val var82: MatchResult = Regex.find$default(var131, var75, 0, 2, null)
                   if (var82 != null) {
                      val var85: ResourceLocation = AircraftDamageSections.moduleId(
-                        var82.getGroupValues().get(1) as java.lang.String, Integer.parseInt(var82.getGroupValues().get(2) as java.lang.String)
+                        var82.getGroupValues().get(1) as String, Integer.parseInt(var82.getGroupValues().get(2) as String)
                      )
                      if (var85 != null) {
-                        val var132: java.lang.String = var85.getPath()
+                        val var132: String = var85.getPath()
                         val var89: ResourceLocation = if (!StringsKt.startsWith$default(var132, "sec_fuselage_", false, 2, null)) var85 else null
                         if (var89 != null) {
                            var133 = var89
@@ -570,7 +570,7 @@ public object AircraftModuleHud {
                   var var98: Int = 1
 
                   for (int var102 = corners.size() - 1; i < var102; i++) {
-                     val py: java.util.List = CollectionsKt.listOf(
+                     val py: java.util.List = listOf(
                         new JsonArray[]{(JsonArray)var94.get(0), (JsonArray)var94.get(var98), (JsonArray)var94.get(var98 + 1)}
                      )
                      `destination$iv$ivxx` = var59
@@ -601,10 +601,10 @@ public object AircraftModuleHud {
          }
       }
 
-      var var61: Double = java.lang.Double.POSITIVE_INFINITY
-      var var66: Double = java.lang.Double.NEGATIVE_INFINITY
-      var var72: Double = java.lang.Double.POSITIVE_INFINITY
-      var var79: Double = java.lang.Double.NEGATIVE_INFINITY
+      var var61: Double = Double.POSITIVE_INFINITY
+      var var66: Double = Double.NEGATIVE_INFINITY
+      var var72: Double = Double.POSITIVE_INFINITY
+      var var79: Double = Double.NEGATIVE_INFINITY
       val var137: java.util.Iterator = var59.iterator()
       val var87: java.util.Iterator = var137
 
@@ -777,7 +777,7 @@ public object AircraftModuleHud {
                   val it: InputStream = var3 as InputStream
                   val var10000: AircraftModuleHud = INSTANCE
                   val var10001: ByteArray = it.readAllBytes()
-                  val var16: JsonObject = JsonParser.parseString(new java.lang.String(var10001, Charsets.UTF_8)).getAsJsonObject()
+                  val var16: JsonObject = JsonParser.parseString(new String(var10001, Charsets.UTF_8)).getAsJsonObject()
                   val var15: AircraftModuleHud.Raster = var10000.build(var16, `$layout`)
                } catch (var9: java.lang.Throwable) {
                   failure = var9
@@ -871,7 +871,7 @@ public object AircraftModuleHud {
 
       init {
          this.future = future
-         this.stateKey = java.lang.Long.MIN_VALUE
+         this.stateKey = Long.MIN_VALUE
       }
    }
 

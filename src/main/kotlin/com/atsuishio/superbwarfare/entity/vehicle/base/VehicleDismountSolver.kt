@@ -39,11 +39,11 @@ public object VehicleDismountSolver {
       checkVehicleBox: Boolean = true
    ): Boolean {
       var playerBox: Double = candidate.x
-      if (!java.lang.Double.isInfinite(candidate.x) && !java.lang.Double.isNaN(playerBox)) {
+      if (!Double.isInfinite(candidate.x) && !Double.isNaN(playerBox)) {
          playerBox = candidate.y
-         if (!java.lang.Double.isInfinite(candidate.y) && !java.lang.Double.isNaN(playerBox)) {
+         if (!Double.isInfinite(candidate.y) && !Double.isNaN(playerBox)) {
             playerBox = candidate.z
-            if (!java.lang.Double.isInfinite(candidate.z) && !java.lang.Double.isNaN(playerBox)) {
+            if (!Double.isInfinite(candidate.z) && !Double.isNaN(playerBox)) {
                val var22: AABB = playerBoundsAt(candidate, playerWidth, playerHeight)
                if (!worldClear.test(var22)) {
                   return false
@@ -84,7 +84,7 @@ public object VehicleDismountSolver {
       val by: Int = Mth.floor(candidate.y)
       val bz: Int = Mth.floor(baseZ)
       var best: Vec3 = null
-      var bestDist: Double = java.lang.Double.POSITIVE_INFINITY
+      var bestDist: Double = Double.POSITIVE_INFINITY
 
       val var15: IntArray
       for (int dy : var15) {

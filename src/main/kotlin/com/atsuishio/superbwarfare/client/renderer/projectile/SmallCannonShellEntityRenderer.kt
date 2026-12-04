@@ -58,7 +58,7 @@ public class SmallCannonShellEntityRenderer(manager: Context) : EntityRenderer(m
          val renderAge: Double = if (historical) sample.getSimulationAge() else entity.tickCount
          if (!this.visualHost.render(entity as Entity, entityYaw, partialTick, poseStack, buffer, packedLight)) {
             if (!ProjectileTrailProviders.suppressesNativeLaunchFx(entity as Entity)) {
-               val var10000: BedrockModel = BedrockModelLoader.getModel(BedrockModelLoader.INSTANCE.getSMALL_CANNON_SHELL_MODEL())
+               val var10000: BedrockModel = BedrockModelLoader.getModel(BedrockModelLoader.getSMALL_CANNON_SHELL_MODEL())
                if (var10000 != null) {
                   run label116@{
                      val model: BedrockModel = var10000

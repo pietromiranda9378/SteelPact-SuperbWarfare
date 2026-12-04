@@ -128,7 +128,7 @@ public object BlastRadiusDebug {
                val player: LocalPlayer = mc.player
                if (mc.player.position().distanceTo(position) < 512.0) {
                   val var13: Array<Any> = new Object[]{kg, fireballRadius, severe, player.position().distanceTo(position)}
-                  val var10001: java.lang.String = java.lang.String.format(
+                  val var10001: String = String.format(
                      "Blast %.1f kg TNT: inner radius %.1f m, infantry radius %.1f m (%.0f m away)", Arrays.copyOf(var13, var13.length)
                   )
                   player.displayClientMessage(Component.literal(var10001) as Component, false)
@@ -219,7 +219,7 @@ public object BlastRadiusDebug {
 
    @JvmStatic
    fun `onRender$lambda$11$lambda$10`(`$tmp0`: Function1, p0: Any): Boolean {
-      return `$tmp0`.invoke(p0) as java.lang.Boolean
+      return `$tmp0`.invoke(p0) as Boolean
    }
 
    @JvmStatic
@@ -231,7 +231,7 @@ public object BlastRadiusDebug {
       `$blue`: Float,
       `$alpha`: Float,
       n: Matrix3f,
-      point: (java.lang.Double?) -> Triple<java.lang.Float, java.lang.Float, java.lang.Float>
+      point: (Double?) -> Triple<Float, Float, Float>
    ) {
       for (int i = 0; i < 48; i++) {
          val a: Triple = point.invoke((Math.PI * 2) * i.toDouble() / 48.toDouble()) as Triple

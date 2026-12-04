@@ -29,16 +29,16 @@ public object AircraftMountPresentation {
             }
 
             val var6: Double = var12.getThrottle()
-            if (java.lang.Double.isInfinite(var6) || java.lang.Double.isNaN(var6)) {
+            if (Double.isInfinite(var6) || Double.isNaN(var6)) {
                return 0.0
             }
 
             var10000 = var12.getMotion().length()
          }
 
-         val var13: java.lang.Double = var10000
+         val var13: Double = var10000
          val it: Double = var13.toDouble()
-         val var14: java.lang.Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) var13 else null
+         val var14: Double = if (!Double.isInfinite(it) && !Double.isNaN(it)) var13 else null
          return var14 ?: 0.0
       }
    }
@@ -46,7 +46,7 @@ public object AircraftMountPresentation {
    @JvmStatic
    public fun sweepFraction(vehicle: VehicleEntity, partialTick: Float): Double {
       if (!vehicle.hasVariableWingSweep()) {
-         return java.lang.Double.NaN
+         return Double.NaN
       } else {
          val far: FarVehiclePresentation = FarVehicleCopies.frame(vehicle)
          val var7: Double
@@ -54,13 +54,13 @@ public object AircraftMountPresentation {
             val var10000: FarFixedWingVisualState = far.getFixedWingControls()
             var7 = if (var10000 != null) var10000.getWingSweep() else vehicle.getSynchedWingSweep()
          } else {
-            var7 = if (!java.lang.Float.isInfinite(partialTick) && !java.lang.Float.isNaN(partialTick))
+            var7 = if (!Float.isInfinite(partialTick) && !Float.isNaN(partialTick))
                vehicle.wingSweep(partialTick)
                else
                vehicle.getSynchedWingSweep()
          }
 
-         return if (!java.lang.Double.isInfinite(var7) && !java.lang.Double.isNaN(var7)) RangesKt.coerceIn(var7, 0.0, 1.0) else 0.0
+         return if (!Double.isInfinite(var7) && !Double.isNaN(var7)) RangesKt.coerceIn(var7, 0.0, 1.0) else 0.0
       }
    }
 }

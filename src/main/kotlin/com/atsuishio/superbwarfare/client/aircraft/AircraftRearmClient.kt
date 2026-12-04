@@ -47,13 +47,13 @@ public object AircraftRearmClient {
                   val var10009: JsonElement = var10000.get("PartialPending")
                   val var20: Boolean = var10009 != null && var10009.getAsBoolean()
                   val var10010: JsonElement = var10000.get("Notice")
-                  var var21: java.lang.String = if (var10010 != null) var10010.getAsString() else null
+                  var var21: String = if (var10010 != null) var10010.getAsString() else null
                   if (var21 == null) {
                      var21 = ""
                   }
 
                   val var10011: JsonElement = var10000.get("Missing")
-                  var var22: java.lang.String = if (var10011 != null) var10011.getAsString() else null
+                  var var22: String = if (var10011 != null) var10011.getAsString() else null
                   if (var22 == null) {
                      var22 = ""
                   }
@@ -83,14 +83,14 @@ public object AircraftRearmClient {
             val cx: Int = width / 2
             val baseY: Int = height / 2 + 28
             val nextY: java.lang.CharSequence = AircraftArmamentKeys.REARM.getTranslatedKeyMessage().getString()
-            val keyLabel: java.lang.String = (if (StringsKt.isBlank(nextY)) "F" else nextY) as java.lang.String
+            val keyLabel: String = (if (StringsKt.isBlank(nextY)) "F" else nextY) as String
             if (current.getActive()) {
                val var25: Double = current.getTicksLeft() / 20.0
                val var30: Double = RangesKt.coerceIn(1.0 - current.getTicksLeft().toDouble() / current.getTotalTicks().toDouble(), 0.0, 1.0)
-               val var32: java.lang.String = if (current.getPartial()) "PARTIAL RE-ARMING" else "RE-ARMING"
+               val var32: String = if (current.getPartial()) "PARTIAL RE-ARMING" else "RE-ARMING"
                val left: Locale = Locale.ROOT
                val barW: Array<Any> = new Object[]{var32, var25}
-               val var38: java.lang.String = java.lang.String.format(left, "%s  %.1fs", Arrays.copyOf(barW, barW.length))
+               val var38: String = String.format(left, "%s  %.1fs", Arrays.copyOf(barW, barW.length))
                val boxW: Int = Math.max(164, font.width(var38) + 20)
                val var33: Int = cx - boxW / 2
                val var34: Int = boxW - 16
@@ -109,7 +109,7 @@ public object AircraftRearmClient {
             } else {
                var var24: Int = baseY
                if (current.getShowPrompt()) {
-                  val var26: java.lang.String = "[$keyLabel] Re-arm"
+                  val var26: String = "[$keyLabel] Re-arm"
                   val color: Int = font.width(var26) + 10 * 2
                   val left: Int = cx - color / 2
                   graphics.fill(cx - color / 2, baseY, cx - color / 2 + color, baseY + 15, -1441786854)
@@ -126,7 +126,7 @@ public object AircraftRearmClient {
                      var24 += 15
                   }
 
-                  val var28: java.lang.String = "Partial re-arm possible. Press [$keyLabel] again to partially load your munitions."
+                  val var28: String = "Partial re-arm possible. Press [$keyLabel] again to partially load your munitions."
                   val var36: AircraftRearmClient = INSTANCE
                   var36.drawNoticePill(graphics, font, INSTANCE.clipText(font, var28, width - 24), cx, var24, -6785)
                } else if (!StringsKt.isBlank(current.getNotice()) && System.currentTimeMillis() - current.getReceivedMs() < 7000L) {
@@ -267,13 +267,13 @@ public object AircraftRearmClient {
                                                                (
                                                                         (
                                                                                  (this.vehicleId.hashCode() * 31 + Integer.hashCode(this.entityId)) * 31
-                                                                                    + java.lang.Boolean.hashCode(this.showPrompt)
+                                                                                    + Boolean.hashCode(this.showPrompt)
                                                                               )
                                                                               * 31
-                                                                           + java.lang.Boolean.hashCode(this.active)
+                                                                           + Boolean.hashCode(this.active)
                                                                      )
                                                                      * 31
-                                                                  + java.lang.Boolean.hashCode(this.partial)
+                                                                  + Boolean.hashCode(this.partial)
                                                             )
                                                             * 31
                                                          + Integer.hashCode(this.ticksLeft)
@@ -282,7 +282,7 @@ public object AircraftRearmClient {
                                                 + Integer.hashCode(this.totalTicks)
                                           )
                                           * 31
-                                       + java.lang.Boolean.hashCode(this.partialPending)
+                                       + Boolean.hashCode(this.partialPending)
                                  )
                                  * 31
                               + this.notice.hashCode()
@@ -291,7 +291,7 @@ public object AircraftRearmClient {
                      + this.missing.hashCode()
                )
                * 31
-            + java.lang.Long.hashCode(this.receivedMs)
+            + Long.hashCode(this.receivedMs)
       }
 
       public override operator fun equals(other: Any?): Boolean {

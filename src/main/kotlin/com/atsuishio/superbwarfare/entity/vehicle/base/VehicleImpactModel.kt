@@ -61,22 +61,22 @@ internal object VehicleImpactModel {
             closing,
             damageA,
             damageB,
-            lethalA && java.lang.Double.isInfinite(capA),
-            lethalB && java.lang.Double.isInfinite(capB),
-            shearA && java.lang.Double.isInfinite(capA),
-            shearB && java.lang.Double.isInfinite(capB),
-            !java.lang.Double.isInfinite(capA) && !java.lang.Double.isNaN(capA),
-            !java.lang.Double.isInfinite(capB) && !java.lang.Double.isNaN(capB)
+            lethalA && Double.isInfinite(capA),
+            lethalB && Double.isInfinite(capB),
+            shearA && Double.isInfinite(capA),
+            shearB && Double.isInfinite(capB),
+            !Double.isInfinite(capA) && !Double.isNaN(capA),
+            !Double.isInfinite(capB) && !Double.isNaN(capB)
          )
       }
    }
 
    public fun heavyCap(own: Double, other: Double): Double {
-      return if (other / own >= 0.5) java.lang.Double.POSITIVE_INFINITY else 0.3 + 0.7 * RangesKt.coerceIn((other / own - 0.1) / 0.4, 0.0, 1.0)
+      return if (other / own >= 0.5) Double.POSITIVE_INFINITY else 0.3 + 0.7 * RangesKt.coerceIn((other / own - 0.1) / 0.4, 0.0, 1.0)
    }
 
    private fun zoneDamage(body: com.atsuishio.superbwarfare.entity.vehicle.base.VehicleImpactModel.Body, raw: Double): com.atsuishio.superbwarfare.entity.vehicle.base.VehicleImpactModel.ZoneDamage {
-      if (!(raw <= 0.0) && !java.lang.Double.isInfinite(raw) && !java.lang.Double.isNaN(raw)) {
+      if (!(raw <= 0.0) && !Double.isInfinite(raw) && !Double.isNaN(raw)) {
          val hull: java.util.Collection = body.getZones()
          val zones: java.util.Set = (if (hull.isEmpty()) SetsKt.setOf(VehicleImpactModel.Zone.BODY) else hull) as java.util.Set
          return if (zones.contains(VehicleImpactModel.Zone.BODY))
@@ -98,7 +98,7 @@ internal object VehicleImpactModel {
    }
 
    private fun safeMass(mass: Double): Double {
-      return if (!java.lang.Double.isInfinite(mass) && !java.lang.Double.isNaN(mass) && mass > 0.0) RangesKt.coerceAtLeast(mass, 0.05) else 1.0
+      return if (!Double.isInfinite(mass) && !Double.isNaN(mass) && mass > 0.0) RangesKt.coerceAtLeast(mass, 0.05) else 1.0
    }
 
    private fun cap(aircraft: Boolean): Double {
@@ -152,7 +152,7 @@ internal object VehicleImpactModel {
       }
 
       public override fun hashCode(): Int {
-         return ((java.lang.Double.hashCode(this.mass) * 31 + this.velocity.hashCode()) * 31 + java.lang.Boolean.hashCode(this.aircraft)) * 31
+         return ((Double.hashCode(this.mass) * 31 + this.velocity.hashCode()) * 31 + Boolean.hashCode(this.aircraft)) * 31
             + this.zones.hashCode()
       }
 
@@ -163,7 +163,7 @@ internal object VehicleImpactModel {
             return false
          } else {
             val var2: VehicleImpactModel.Body = other as VehicleImpactModel.Body
-            if (java.lang.Double.compare(this.mass, (other as VehicleImpactModel.Body).mass) != 0) {
+            if (Double.compare(this.mass, (other as VehicleImpactModel.Body).mass) != 0) {
                return false
             } else if (!(this.velocity == var2.velocity)) {
                return false
@@ -294,31 +294,31 @@ internal object VehicleImpactModel {
                                                                (
                                                                         (
                                                                                  (this.deltaA.hashCode() * 31 + this.deltaB.hashCode()) * 31
-                                                                                    + java.lang.Double.hashCode(this.closingSpeed)
+                                                                                    + Double.hashCode(this.closingSpeed)
                                                                               )
                                                                               * 31
-                                                                           + java.lang.Double.hashCode(this.damageA)
+                                                                           + Double.hashCode(this.damageA)
                                                                      )
                                                                      * 31
-                                                                  + java.lang.Double.hashCode(this.damageB)
+                                                                  + Double.hashCode(this.damageB)
                                                             )
                                                             * 31
-                                                         + java.lang.Boolean.hashCode(this.lethalA)
+                                                         + Boolean.hashCode(this.lethalA)
                                                    )
                                                    * 31
-                                                + java.lang.Boolean.hashCode(this.lethalB)
+                                                + Boolean.hashCode(this.lethalB)
                                           )
                                           * 31
-                                       + java.lang.Boolean.hashCode(this.shearA)
+                                       + Boolean.hashCode(this.shearA)
                                  )
                                  * 31
-                              + java.lang.Boolean.hashCode(this.shearB)
+                              + Boolean.hashCode(this.shearB)
                         )
                         * 31
-                     + java.lang.Boolean.hashCode(this.protectedA)
+                     + Boolean.hashCode(this.protectedA)
                )
                * 31
-            + java.lang.Boolean.hashCode(this.protectedB)
+            + Boolean.hashCode(this.protectedB)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -332,11 +332,11 @@ internal object VehicleImpactModel {
                return false
             } else if (!(this.deltaB == var2.deltaB)) {
                return false
-            } else if (java.lang.Double.compare(this.closingSpeed, var2.closingSpeed) != 0) {
+            } else if (Double.compare(this.closingSpeed, var2.closingSpeed) != 0) {
                return false
-            } else if (java.lang.Double.compare(this.damageA, var2.damageA) != 0) {
+            } else if (Double.compare(this.damageA, var2.damageA) != 0) {
                return false
-            } else if (java.lang.Double.compare(this.damageB, var2.damageB) != 0) {
+            } else if (Double.compare(this.damageB, var2.damageB) != 0) {
                return false
             } else if (this.lethalA != var2.lethalA) {
                return false
@@ -365,7 +365,7 @@ internal object VehicleImpactModel {
       }
    }
 
-   private data class ZoneDamage(fraction: Double, lethal: Boolean, shear: Boolean) {
+   private data class ZoneDamage(val fraction: Double, val lethal: Boolean, val shear: Boolean) {
       public final val fraction: Double
       public final val lethal: Boolean
       public final val shear: Boolean
@@ -397,7 +397,7 @@ internal object VehicleImpactModel {
       }
 
       public override fun hashCode(): Int {
-         return (java.lang.Double.hashCode(this.fraction) * 31 + java.lang.Boolean.hashCode(this.lethal)) * 31 + java.lang.Boolean.hashCode(this.shear)
+         return (Double.hashCode(this.fraction) * 31 + Boolean.hashCode(this.lethal)) * 31 + Boolean.hashCode(this.shear)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -407,7 +407,7 @@ internal object VehicleImpactModel {
             return false
          } else {
             val var2: VehicleImpactModel.ZoneDamage = other as VehicleImpactModel.ZoneDamage
-            if (java.lang.Double.compare(this.fraction, (other as VehicleImpactModel.ZoneDamage).fraction) != 0) {
+            if (Double.compare(this.fraction, (other as VehicleImpactModel.ZoneDamage).fraction) != 0) {
                return false
             } else if (this.lethal != var2.lethal) {
                return false

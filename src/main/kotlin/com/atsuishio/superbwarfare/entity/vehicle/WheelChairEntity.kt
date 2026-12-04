@@ -66,7 +66,7 @@ public open class WheelChairEntity(type: EntityType<WheelChairEntity>, level: Le
             (pPassenger as ServerPlayer).getMainHandItem().getItem() == ModItems.ELECTRIC_BATON.get()
                || (pPassenger as ServerPlayer).getOffhandItem().getItem() == ModItems.ELECTRIC_BATON.get()
          )) {
-         CriteriaRegister.INSTANCE.getOTTO_SPRINT().trigger(pPassenger as ServerPlayer)
+         CriteriaRegister.getOTTO_SPRINT().trigger(pPassenger as ServerPlayer)
       }
    }
 

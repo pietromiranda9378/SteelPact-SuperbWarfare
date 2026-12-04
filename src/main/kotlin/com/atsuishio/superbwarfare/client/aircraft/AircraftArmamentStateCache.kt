@@ -39,7 +39,7 @@ internal class AircraftArmamentStateCache {
          if (var40 != null) {
             var40 = if (var40.isJsonPrimitive() && var40.getAsJsonPrimitive().isString()) var40 else null
             if (var40 != null) {
-               val var42: java.lang.String = var40.getAsString()
+               val var42: String = var40.getAsString()
                if (var42 != null) {
                   val e: UUID = UUID.fromString(var42)
                   vehicleId = e
@@ -52,9 +52,9 @@ internal class AircraftArmamentStateCache {
                      }
 
                      var var27: AircraftArmamentSnapshot = (entityId as AircraftArmamentSnapshot.DecodeResult.Ok).getSnapshot()
-                     val var43: java.lang.Long = this.revision(json, "CatalogueRevision")
+                     val var43: Long = this.revision(json, "CatalogueRevision")
                      val it: Long = var43 ?: 0L
-                     val var44: java.lang.Long = this.revision(json, "PointRevision")
+                     val var44: Long = this.revision(json, "PointRevision")
                      var point: Long = var44 ?: 0L
                      if (var23 != null
                         && (it < var23.getCatalogueRevision() || it == var23.getCatalogueRevision() && var27.getRevision() < var23.getSnapshot().getRevision())
@@ -209,7 +209,7 @@ internal class AircraftArmamentStateCache {
                         return AircraftArmamentStateCache.ReceiveResult.Rejected(e, "thin update arrived before full snapshot")
                      }
 
-                     var var25: java.lang.Long
+                     var var25: Long
                      run label233@{
                         var25 = this.revision(json, "EntityId")
                         val var28: Long = var23.getSnapshot().getEntityId()
@@ -279,7 +279,7 @@ internal class AircraftArmamentStateCache {
                         return AircraftArmamentStateCache.ReceiveResult.Accepted(var37)
                      }
 
-                     val var52: java.lang.Long = this.revision(json, "PointRevision")
+                     val var52: Long = this.revision(json, "PointRevision")
                      if (var52 == null) {
                         return AircraftArmamentStateCache.ReceiveResult.Rejected(e, "thin point update missing PointRevision")
                      }
@@ -306,7 +306,7 @@ internal class AircraftArmamentStateCache {
                      }
 
                      val var35: Vec3 = if (var54) null else AircraftArmamentSnapshot.Companion.vector(json.get("Point"), 3.0E7)
-                     val marks: java.util.List = if (var54) CollectionsKt.emptyList() else AircraftDesignationMark.Companion.decode(json)
+                     val marks: java.util.List = if (var54) emptyList() else AircraftDesignationMark.Companion.decode(json)
                      val var38: JsonObject = this.copyHeader(var23.getJson())
                      if (var54) {
                         var38.remove("Point")
@@ -374,7 +374,7 @@ internal class AircraftArmamentStateCache {
 
          return AircraftArmamentStateCache.ReceiveResult.Rejected(null, "missing Vehicle UUID")
       } catch (var21: RuntimeException) {
-         var var58: java.lang.String
+         var var58: String
          var var10000: UUID
          run label173@{
             var10000 = vehicleId
@@ -400,7 +400,7 @@ internal class AircraftArmamentStateCache {
       val copy: JsonObject = var2
 
       for (java.util.Map.Entry var6 : source.entrySet()) {
-         copy.add(var6.getKey() as java.lang.String, var6.getValue() as JsonElement)
+         copy.add(var6.getKey() as String, var6.getValue() as JsonElement)
       }
 
       return var2
@@ -408,7 +408,7 @@ internal class AircraftArmamentStateCache {
 
    private fun revision(json: JsonObject, key: String): Long? {
       val var10000: JsonElement = json.get(key)
-      val var14: java.lang.Long
+      val var14: Long
       if (var10000 != null) {
          if (!var10000.isJsonPrimitive() || !var10000.getAsJsonPrimitive().isNumber()) {
             throw IllegalArgumentException(("$key must be an integer").toString())
@@ -496,10 +496,10 @@ internal class AircraftArmamentStateCache {
       public override fun hashCode(): Int {
          return (
                   (((this.snapshot.hashCode() * 31 + this.json.hashCode()) * 31 + this.allBones.hashCode()) * 31 + this.visibleBones.hashCode()) * 31
-                     + java.lang.Long.hashCode(this.catalogueRevision)
+                     + Long.hashCode(this.catalogueRevision)
                )
                * 31
-            + java.lang.Long.hashCode(this.pointRevision)
+            + Long.hashCode(this.pointRevision)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -527,7 +527,7 @@ internal class AircraftArmamentStateCache {
    }
 
    public sealed class ReceiveResult protected constructor() {
-      public data class Accepted(entry: com.atsuishio.superbwarfare.client.aircraft.AircraftArmamentStateCache.Entry) : AircraftArmamentStateCache.ReceiveResult() {
+      public data class Accepted(val entry: com.atsuishio.superbwarfare.client.aircraft.AircraftArmamentStateCache.Entry) : AircraftArmamentStateCache.ReceiveResult() {
          public final val entry: com.atsuishio.superbwarfare.client.aircraft.AircraftArmamentStateCache.Entry
 
          init {
@@ -561,7 +561,7 @@ internal class AircraftArmamentStateCache {
          }
       }
 
-      public data class Rejected(vehicle: UUID?, reason: String) : AircraftArmamentStateCache.ReceiveResult() {
+      public data class Rejected(val vehicle: UUID?, val reason: String) : AircraftArmamentStateCache.ReceiveResult() {
          public final val vehicle: UUID?
          public final val reason: String
 
@@ -606,7 +606,7 @@ internal class AircraftArmamentStateCache {
          }
       }
 
-      public data class Stale(vehicle: UUID?, reason: String) : AircraftArmamentStateCache.ReceiveResult() {
+      public data class Stale(val vehicle: UUID?, val reason: String) : AircraftArmamentStateCache.ReceiveResult() {
          public final val vehicle: UUID?
          public final val reason: String
 

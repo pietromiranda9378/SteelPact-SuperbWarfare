@@ -130,14 +130,14 @@ public class AircraftDebrisMotion(position: Vec3,
             }
          }
 
-         var10001 = CollectionsKt.listOf(Vec3.ZERO)
+         var10001 = listOf(Vec3.ZERO)
       }
 
       var var10002: java.lang.Iterable
       run label15@{
          var10000.supports = var10001
          var10000 = this
-         var10001 = CollectionsKt.listOf(Vec3.ZERO)
+         var10001 = listOf(Vec3.ZERO)
          if (this.halfExtents != null) {
             val var22: java.util.List = AircraftDebrisMotion.Companion.access$samples(Companion, this.halfExtents, 3)
             var10000 = this
@@ -147,7 +147,7 @@ public class AircraftDebrisMotion(position: Vec3,
             }
          }
 
-         var10002 = CollectionsKt.emptyList()
+         var10002 = emptyList()
       }
 
       var10000.sweepSamples = CollectionsKt.plus(var10001, var10002)
@@ -200,7 +200,7 @@ public class AircraftDebrisMotion(position: Vec3,
             do {
                val var31: Any = `iterator$iv`.next()
                val var33: Double = (var31 as AircraftDebrisMotion.Contact).fractionAlong(from, to)
-               if (java.lang.Double.compare(var30, var33) > 0) {
+               if (Double.compare(var30, var33) > 0) {
                   var28 = var31
                   var30 = var33
                }
@@ -246,7 +246,7 @@ public class AircraftDebrisMotion(position: Vec3,
       this.grounded = false
       this.velocity = this.velocity.scale(this.airDrag)
       if (var33) {
-         this.velocity = WreckDebrisPhysics.INSTANCE.slide(this.velocity, this.friction, this.gravity)
+         this.velocity = WreckDebrisPhysics.slide(this.velocity, this.friction, this.gravity)
       }
 
       this.velocity = this.velocity.add(0.0, -this.gravity, 0.0)
@@ -269,7 +269,7 @@ public class AircraftDebrisMotion(position: Vec3,
          val fraction: Double = turned.fractionAlong(this.position, target)
          val floor: Boolean = wobble.y > 0.5
          if (!(wobble.y > 0.5) && Math.abs(wobble.y) < 0.5 && surface != null && (var33 || this.grounded)) {
-            val it: java.lang.Double = this.stepRise(turned, wobble, surface)
+            val it: Double = this.stepRise(turned, wobble, surface)
             if (it != null) {
                this.position = turned.getPosition().add(wobble.scale(0.003)).add(0.0, it, 0.0)
                this.velocity = this.velocity.scale(0.9)
@@ -344,7 +344,7 @@ public class AircraftDebrisMotion(position: Vec3,
             var18 = Math.min(var18, offset$default(this, var39.next() as Vec3, null, 2, null).y)
          }
 
-         this.orientation.set(WreckDebrisPhysics.INSTANCE.settle(this.orientation, groundNormal, 0.12F, this.halfExtents, this.rest) as Quaternionfc)
+         this.orientation.set(WreckDebrisPhysics.settle(this.orientation, groundNormal, 0.12F, this.halfExtents, this.rest) as Quaternionfc)
          val var14: java.lang.Iterable = this.supports
          val var25: Vec3 = this.position
          var39 = var14.iterator()
@@ -405,10 +405,10 @@ public class AircraftDebrisMotion(position: Vec3,
 
             val lowest: Double = var17 + var11
             val var21: Vec3 = var10000.subtract(normal.scale(0.08))
-            val var24: java.lang.Double = surface.below(Vec3(var21.x, lowest + 0.18 + 1.05 + 0.05, var21.z), 1.4500000000000002)
+            val var24: Double = surface.below(Vec3(var21.x, lowest + 0.18 + 1.05 + 0.05, var21.z), 1.4500000000000002)
             if (var24 != null) {
                val var22: Double = var24
-               if (java.lang.Double.isInfinite(var22)) {
+               if (Double.isInfinite(var22)) {
                   return null
                } else {
                   return if (!(var22 - 0.18 - lowest > 1.05) && !(var22 - 0.18 - lowest < -0.05)) RangesKt.coerceAtLeast(var22 - 0.18 - lowest, 0.01) else null
@@ -457,14 +457,14 @@ public class AircraftDebrisMotion(position: Vec3,
             val var50: ArrayList = ArrayList()
             var var52: Double = 0.0
             var var55: Double = 0.0
-            var var57: Double = java.lang.Double.NEGATIVE_INFINITY
+            var var57: Double = Double.NEGATIVE_INFINITY
 
             for (Vec3 o : offsets) {
                if (!(o.y > var41 + 1.05)) {
-                  val var10000: java.lang.Double = surface.below(Vec3(this.position.x + o.x, top, this.position.z + o.z), var45)
+                  val var10000: Double = surface.below(Vec3(this.position.x + o.x, top, this.position.z + o.z), var45)
                   if (var10000 != null) {
                      val centerZ: Double = var10000
-                     if (!java.lang.Double.isInfinite(centerZ) && !(this.position.y + o.y - centerZ > 0.06)) {
+                     if (!Double.isInfinite(centerZ) && !(this.position.y + o.y - centerZ > 0.06)) {
                         var50.add(o)
                         var52 += o.x
                         var55 += o.z
@@ -495,7 +495,7 @@ public class AircraftDebrisMotion(position: Vec3,
 
                   this.scrapeRadius = RangesKt.coerceAtMost(axis, 3.0)
                   val var60: Vec3 = Vec3(0.0, 1.0, 0.0)
-                  if (!this.rolling && ArraysKt.contains(this.rest.getAxes(), WreckDebrisPhysics.INSTANCE.verticalAxis(this.orientation, var60))) {
+                  if (!this.rolling && ArraysKt.contains(this.rest.getAxes(), WreckDebrisPhysics.verticalAxis(this.orientation, var60))) {
                      val var64: WreckDebrisPhysics.Overhang = WreckDebrisPhysics.INSTANCE
                         .overhang(
                            var50,
@@ -547,7 +547,7 @@ public class AircraftDebrisMotion(position: Vec3,
                               do {
                                  val var74: Any = `iterator$iv`.next()
                                  val var75: Double = (var74 as Vec3).x * fall.x + (var74 as Vec3).z * fall.z
-                                 if (java.lang.Double.compare(var73, (var74 as Vec3).x * fall.x + (var74 as Vec3).z * fall.z) < 0) {
+                                 if (Double.compare(var73, (var74 as Vec3).x * fall.x + (var74 as Vec3).z * fall.z) < 0) {
                                     `maxElem$iv` = var74
                                     var73 = var75
                                  }
@@ -584,7 +584,7 @@ public class AircraftDebrisMotion(position: Vec3,
    private fun topple(pivot: Vec3, axis: Vec3, rate: Float) {
       val up: Vec3 = Vec3(0.0, 1.0, 0.0)
       val step: Quaternionf = Quaternionf().rotationAxis(rate, axis.x.toFloat(), axis.y.toFloat(), axis.z.toFloat())
-      val face: Int = WreckDebrisPhysics.INSTANCE.verticalAxis(this.orientation, up)
+      val face: Int = WreckDebrisPhysics.verticalAxis(this.orientation, up)
       val local: Vector3f = Vector3f(if (face == 0) 1.0F else 0.0F, if (face == 1) 1.0F else 0.0F, if (face == 2) 1.0F else 0.0F)
       val world: Vector3f = Quaternionf(this.orientation as Quaternionfc).transform(Vector3f(local as Vector3fc))
       if (world.y < 0.0F) {
@@ -660,7 +660,7 @@ public class AircraftDebrisMotion(position: Vec3,
 
             val var36: DoubleArray
             for (var36 = new double[var35]; var31 < var35; var31++) {
-               var36[var31] = java.lang.Double.NaN
+               var36[var31] = Double.NaN
             }
 
             val var29: DoubleArray = var36
@@ -672,7 +672,7 @@ public class AircraftDebrisMotion(position: Vec3,
                val var42: Int = var40++
                val var43: Vec3 = var37.next() as Vec3
                if (!(var43.y > var21 + 1.05)) {
-                  var height: java.lang.Double = null
+                  var height: Double = null
                   var needed: Int = 0
                   val var19: Int = RangesKt.coerceAtLeast(climb, 0)
                   if (0 <= var19) {
@@ -681,7 +681,7 @@ public class AircraftDebrisMotion(position: Vec3,
                            Vec3(this.position.x + var43.x, this.position.y + high + 0.3 + needed.toDouble(), this.position.z + var43.z),
                            high - var21 + 2.0 + needed.toDouble()
                         )
-                        if (height == null || !java.lang.Double.isInfinite(height) || needed == var19) {
+                        if (height == null || !Double.isInfinite(height) || needed == var19) {
                            break
                         }
 
@@ -689,7 +689,7 @@ public class AircraftDebrisMotion(position: Vec3,
                      }
                   }
 
-                  if (height != null && !java.lang.Double.isInfinite(height)) {
+                  if (height != null && !Double.isInfinite(height)) {
                      var29[var42] = height
                      val var44: Double = height - 0.18 - (this.position.y + var43.y)
                      if (var44 > var32 && var44 <= var24) {
@@ -709,7 +709,7 @@ public class AircraftDebrisMotion(position: Vec3,
             var var38: Int = 0
 
             for (int var41 = offsets.size(); index < var41; index++) {
-               if (!java.lang.Double.isNaN(var29[var38])) {
+               if (!Double.isNaN(var29[var38])) {
                   this.maxPenetration = Math.max(this.maxPenetration, var29[var38] - (this.position.y + (offsets.get(var38) as Vec3).y))
                }
             }
@@ -750,7 +750,7 @@ public class AircraftDebrisMotion(position: Vec3,
       }
    }
 
-      public data class Contact(position: Vec3, normal: Vec3, point: Vec3? = null, fraction: Double? = null) {
+      public data class Contact(val position: Vec3, val normal: Vec3, val point: Vec3? = null, val fraction: Double? = null) {
       public final val position: Vec3
       public final val normal: Vec3
       public final val point: Vec3?
@@ -764,10 +764,10 @@ public class AircraftDebrisMotion(position: Vec3,
       }
 
       public fun fractionAlong(from: Vec3, to: Vec3): Double {
-         val delta: java.lang.Double = this.fraction
+         val delta: Double = this.fraction
          if (this.fraction != null) {
             val it: Double = this.fraction.toDouble()
-            val var4: java.lang.Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) delta else null
+            val var4: Double = if (!Double.isInfinite(it) && !Double.isNaN(it)) delta else null
             if (var4 != null) {
                return RangesKt.coerceIn(var4.toDouble(), 0.0, 1.0)
             }

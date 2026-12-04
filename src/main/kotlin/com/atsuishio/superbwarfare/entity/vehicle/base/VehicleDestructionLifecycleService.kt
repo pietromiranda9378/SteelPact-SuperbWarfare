@@ -112,7 +112,7 @@ internal class VehicleDestructionLifecycleService(vehicle: VehicleEntity) {
             this.vehicle.generateWreckageLoot()
          } else {
             if (this.getAircraft()) {
-               AircraftWreckBreakup.INSTANCE.update(this.vehicle)
+               AircraftWreckBreakup.update(this.vehicle)
             }
 
             val aircraft: Boolean = this.vehicle.getVehicleType() === VehicleType.AIRPLANE || this.vehicle.getVehicleType() === VehicleType.HELICOPTER
@@ -300,14 +300,14 @@ internal class VehicleDestructionLifecycleService(vehicle: VehicleEntity) {
       turretWreckEntity.setPos(position.x, position.y, position.z)
       turretWreckEntity.setDeltaMovement(launch)
       val quaternion: Quaterniond = VectorTool.combineRotationsTurret(1.0F, this.vehicle)
-      turretWreckEntity.setVehicleName(java.lang.String.valueOf(vehicleId))
+      turretWreckEntity.setVehicleName(String.valueOf(vehicleId))
       var var10001: ResourceLocation = context.wreckVisualId()
       if (var10001 == null) {
          var10001 = vehicleId
       }
 
       run label14@{
-         turretWreckEntity.setWreckVisualId(java.lang.String.valueOf(var10001))
+         turretWreckEntity.setWreckVisualId(String.valueOf(var10001))
          var10001 = context.turretCrushPolicyId()
          if (var10001 != null) {
             var8 = var10001.toString()

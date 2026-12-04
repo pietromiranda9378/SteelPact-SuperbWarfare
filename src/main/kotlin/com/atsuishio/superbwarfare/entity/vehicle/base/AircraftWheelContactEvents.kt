@@ -19,12 +19,12 @@ internal class AircraftWheelContactEvents {
          val group: AircraftWheelContactGroup = `element$iv$iv$iv` as AircraftWheelContactGroup
          var var10000: java.util.List = contacts.get(`element$iv$iv$iv` as AircraftWheelContactGroup) as java.util.List
          if (var10000 == null) {
-            var10000 = CollectionsKt.emptyList()
+            var10000 = emptyList()
          }
 
          val var24: AircraftGearImpactGate = MapsKt.getValue(this.gates, group) as AircraftGearImpactGate
          val var10003: Boolean = !var10000.isEmpty()
-         val var10004: java.lang.Double = speeds.get(group) as java.lang.Double
+         val var10004: Double = speeds.get(group) as Double
          val speed: Double = var24.sample(tick, complete, var10003, var10004 ?: 0.0)
          val var25: AircraftWheelTouchdown
          if (speed <= 0.0) {

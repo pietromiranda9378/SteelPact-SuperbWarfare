@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.overlay
 
-public data class GroundHudLayout(width: Int, height: Int, systemCount: Int) {
+public data class GroundHudLayout(val width: Int, val height: Int, val systemCount: Int) {
    public final val width: Int
    public final val height: Int
    public final val systemCount: Int

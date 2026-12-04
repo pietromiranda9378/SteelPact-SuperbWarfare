@@ -57,7 +57,7 @@ import net.minecraftforge.network.simple.SimpleChannel
 public object FarTerrainClient : BlockAndTintGetter {
    private final val terrain: MutableMap<Long, com.atsuishio.superbwarfare.client.FarTerrainClient.Terrain> =
       (Long2ObjectLinkedOpenHashMap()) as java.util.Map
-      private final var desired: Set<Long> = SetsKt.emptySet()
+      private final var desired: Set<Long> = emptySet()
    private final var token: String
    private final val gate: FarTerrainFrameGate = FarTerrainFrameGate()
 
@@ -77,14 +77,14 @@ public object FarTerrainClient : BlockAndTintGetter {
    private final var enabled: Boolean
    private final var view: Int
    private final var radius: Int
-   private final var lastAcked: Set<Long> = SetsKt.emptySet()
+   private final var lastAcked: Set<Long> = emptySet()
    private final val pendingUpdates: LongOpenHashSet = LongOpenHashSet()
-   private final var visibleVehicles: List<String> = CollectionsKt.emptyList()
+   private final var visibleVehicles: List<String> = emptyList()
    private final val coverageCache: FarTerrainCoverageCache = FarTerrainCoverageCache(0, 0, 3, null)
    private final var radiusMemo: Int = Integer.MIN_VALUE
-   private final var radiusMemoX: Double = java.lang.Double.NaN
-   private final var radiusMemoY: Double = java.lang.Double.NaN
-   private final var radiusMemoZ: Double = java.lang.Double.NaN
+   private final var radiusMemoX: Double = Double.NaN
+   private final var radiusMemoY: Double = Double.NaN
+   private final var radiusMemoZ: Double = Double.NaN
    private final var radiusMemoRevision: Long = -1L
    private final var radiusMemoBase: Int = Integer.MIN_VALUE
    private final var radiusMemoStore: Any?
@@ -105,18 +105,18 @@ public object FarTerrainClient : BlockAndTintGetter {
       coverageCache.clear()
       FarEffectsClient.clear()
       FarTerrainMeshes.clear()
-      FarTerrainVoxy.INSTANCE.clear()
+      FarTerrainVoxy.clear()
       terrain.clear()
-      desired = SetsKt.emptySet()
+      desired = emptySet()
       token = UUID.randomUUID().toString()
       gate.clear()
       ticks = 0L
       radius = 0
       view = 0
       enabled = false
-      lastAcked = SetsKt.emptySet()
+      lastAcked = emptySet()
       pendingUpdates.clear()
-      visibleVehicles = CollectionsKt.emptyList()
+      visibleVehicles = emptyList()
    }
 
    public fun tick() {
@@ -126,11 +126,11 @@ public object FarTerrainClient : BlockAndTintGetter {
          var nextView: Int = ticks++
          var var10000: SimpleChannel = (SimpleChannel)mc.options.renderDistance().get()
          nextView = RangesKt.coerceIn((var10000 as java.lang.Number).toInt(), 2, 32)
-         val nextEnabled: java.lang.Boolean = FarVehicleRenderConfig.ENABLED.get() as java.lang.Boolean
+         val nextEnabled: Boolean = FarVehicleRenderConfig.ENABLED.get() as Boolean
          if (view != nextView || !(enabled == nextEnabled) || ticks % 5L == 1L) {
             if (view != nextView || !(enabled == nextEnabled)) {
                clear()
-               FarVehicleClient.INSTANCE.getStore().clear()
+               FarVehicleClient.getStore().clear()
             }
 
             view = nextView
@@ -140,8 +140,8 @@ public object FarTerrainClient : BlockAndTintGetter {
             val `$i$f$count`: Double = complete.z - (if (mc.player != null) mc.player.getZ() else complete.z)
             val `element$iv`: Double = Math.min(1.0, 128.0 / RangesKt.coerceAtLeast(Math.hypot(`$this$filterTo$iv`, `$i$f$count`), 0.001))
             var10000 = NetworkRegistry.PACKET_HANDLER
-            val var10003: java.lang.String = token
-            val var10004: java.lang.String = level.dimension().location().toString()
+            val var10003: String = token
+            val var10004: String = level.dimension().location().toString()
             var10000.sendToServer(
                FarTerrainRequest(var10003, var10004, view, enabled, visibleVehicles, `$this$filterTo$iv` * `element$iv`, `$i$f$count` * `element$iv`)
             )
@@ -150,7 +150,7 @@ public object FarTerrainClient : BlockAndTintGetter {
          if (!enabled) {
             FarTerrainMeshes.clear()
             terrain.clear()
-            desired = SetsKt.emptySet()
+            desired = emptySet()
             radius = 0
          } else if (ticks % 5L == 0L) {
             val var23: java.lang.Iterable = terrain.keySet()
@@ -192,7 +192,7 @@ public object FarTerrainClient : BlockAndTintGetter {
                   val var28: Int = 0
 
                   for (Object element$ivx : var25) {
-                     val it: java.lang.Long = `element$ivx` as java.lang.Long
+                     val it: Long = `element$ivx` as Long
                      if (FarTerrainMeshes.ready(it)) {
                         if (++var28 < 0) {
                            CollectionsKt.throwCountOverflow()
@@ -217,16 +217,16 @@ public object FarTerrainClient : BlockAndTintGetter {
                var24[28] = "ready"
                var24[29] = ready()
                var24[30] = "voxy"
-               var24[31] = FarTerrainVoxy.INSTANCE.status()
+               var24[31] = FarTerrainVoxy.status()
                EliteDiagnostics.recordClient(var34, "far_terrain", "CLIENT_STATE", var24)
             }
 
             if (this.getRevision() >= 0L && (this.getAcknowledged() != this.getRevision() || !(var22 == lastAcked)) && ticks % 5L == 0L) {
                gate.acknowledge()
-               lastAcked = var22 as MutableSet<java.lang.Long>
+               lastAcked = var22 as MutableSet<Long>
                var10000 = NetworkRegistry.PACKET_HANDLER
-               val var37: java.lang.String = token
-               val var38: java.lang.String = level.dimension().location().toString()
+               val var37: String = token
+               val var38: String = level.dimension().location().toString()
                var10000.sendToServer(FarTerrainAck(var37, var38, this.getRevision(), CollectionsKt.toList(var22 as java.lang.Iterable)))
             }
          }
@@ -268,7 +268,7 @@ public object FarTerrainClient : BlockAndTintGetter {
                   "invalidated",
                   message.getInvalidated().size()
                )
-               desired = requested as MutableSet<java.lang.Long>
+               desired = requested as MutableSet<Long>
                val `$this$forEach$iv`: java.lang.Iterable = terrain.keySet()
                val `element$iv`: java.util.Collection = ArrayList()
 
@@ -674,7 +674,7 @@ public object FarTerrainClient : BlockAndTintGetter {
          return 0
       } else {
          val camera: Vec3 = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()
-         val store: FarVehicleStore = FarVehicleClient.INSTANCE.getStore()
+         val store: FarVehicleStore = FarVehicleClient.getStore()
          if (radiusMemo != Integer.MIN_VALUE
             && camera.x == radiusMemoX
             && camera.y == radiusMemoY
@@ -685,7 +685,7 @@ public object FarTerrainClient : BlockAndTintGetter {
             return radiusMemo
          } else {
             val var5: java.util.Iterator = store.values().iterator()
-            val var10000: java.lang.Double
+            val var10000: Double
             if (!var5.hasNext()) {
                var10000 = null
             } else {
@@ -804,7 +804,7 @@ public object FarTerrainClient : BlockAndTintGetter {
 
    @JvmStatic
    public fun deferNative(vehicle: VehicleEntity): Boolean {
-      if (FarVehicleClient.INSTANCE.shouldUseRenderCopy(vehicle)) {
+      if (FarVehicleClient.shouldUseRenderCopy(vehicle)) {
          return true
       } else {
          val mc: Minecraft = Minecraft.getInstance()
@@ -818,7 +818,7 @@ public object FarTerrainClient : BlockAndTintGetter {
          val var10003: Double = Math.max(box.getXsize(), box.getZsize()) / 2.0
          val var10004: Any = FarVehicleRenderConfig.ENABLED.get()
          return var10000.deferNative(
-            var10001, var10002, var10003, var10004 as java.lang.Boolean, mc.player != null && vehicle.hasPassenger(mc.player as Entity)
+            var10001, var10002, var10003, var10004 as Boolean, mc.player != null && vehicle.hasPassenger(mc.player as Entity)
          )
       }
    }
@@ -890,7 +890,7 @@ public object FarTerrainClient : BlockAndTintGetter {
          return null
       } else {
          return if (ready() && var10000.getChunkSource().getChunkNow(pos.getX() shr 4, pos.getZ() shr 4) == null)
-            FarVehicleLighting.INSTANCE.unloaded(layer === LightLayer.SKY, var10000.dimensionType().hasSkyLight(), pos.getY(), var10000.getMinBuildHeight())
+            FarVehicleLighting.unloaded(layer === LightLayer.SKY, var10000.dimensionType().hasSkyLight(), pos.getY(), var10000.getMinBuildHeight())
             else
             null
       }
@@ -985,11 +985,11 @@ public object FarTerrainClient : BlockAndTintGetter {
 
    @JvmStatic
    fun {
-      val var10000: java.lang.String = UUID.randomUUID().toString()
+      val var10000: String = UUID.randomUUID().toString()
       token = var10000
    }
 
-   public data class Terrain(chunk: LevelChunk, sky: Map<Int, DataLayer>, block: Map<Int, DataLayer>) {
+   public data class Terrain(val chunk: LevelChunk, val sky: Map<Int, DataLayer>, val block: Map<Int, DataLayer>) {
       public final val chunk: LevelChunk
       public final val sky: Map<Int, DataLayer>
       public final val block: Map<Int, DataLayer>

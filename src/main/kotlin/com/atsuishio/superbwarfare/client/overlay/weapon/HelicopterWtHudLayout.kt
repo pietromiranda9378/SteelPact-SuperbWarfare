@@ -56,7 +56,7 @@ public class HelicopterWtHudLayout(width: Int, height: Int, guiScale: Double) {
       this.guiScale = guiScale
       if (this.width <= 0 || this.height <= 0) {
          throw IllegalArgumentException(("HUD layout: screen size ${this.width}x${this.height}").toString())
-      } else if (java.lang.Double.isInfinite(guiScale) || java.lang.Double.isNaN(guiScale) || !(guiScale > 0.0)) {
+      } else if (Double.isInfinite(guiScale) || Double.isNaN(guiScale) || !(guiScale > 0.0)) {
          throw IllegalArgumentException(("HUD layout: GUI scale $guiScale").toString())
       } else {
          this.centerX = this.width / 2.0F
@@ -106,12 +106,12 @@ public class HelicopterWtHudLayout(width: Int, height: Int, guiScale: Double) {
    }
 
    public fun arrow(forwardKmh: Double, rightKmh: Double, topSpeedKmh: Double): com.atsuishio.superbwarfare.client.overlay.weapon.HelicopterWtHudLayout.Arrow {
-      if (java.lang.Double.isInfinite(forwardKmh)
-         || java.lang.Double.isNaN(forwardKmh)
-         || java.lang.Double.isInfinite(rightKmh)
-         || java.lang.Double.isNaN(rightKmh)) {
+      if (Double.isInfinite(forwardKmh)
+         || Double.isNaN(forwardKmh)
+         || Double.isInfinite(rightKmh)
+         || Double.isNaN(rightKmh)) {
          throw IllegalArgumentException(("HUD arrow: speed $forwardKmh, $rightKmh km/h").toString())
-      } else if (java.lang.Double.isInfinite(topSpeedKmh) || java.lang.Double.isNaN(topSpeedKmh) || !(topSpeedKmh > 0.0)) {
+      } else if (Double.isInfinite(topSpeedKmh) || Double.isNaN(topSpeedKmh) || !(topSpeedKmh > 0.0)) {
          throw IllegalArgumentException(("HUD arrow: top speed $topSpeedKmh km/h").toString())
       } else {
          val speed: Double = Math.hypot(forwardKmh, rightKmh)
@@ -133,7 +133,7 @@ public class HelicopterWtHudLayout(width: Int, height: Int, guiScale: Double) {
    }
 
    public fun ladderCaretY(verticalSpeedMps: Double): Float {
-      if (java.lang.Double.isInfinite(verticalSpeedMps) || java.lang.Double.isNaN(verticalSpeedMps)) {
+      if (Double.isInfinite(verticalSpeedMps) || Double.isNaN(verticalSpeedMps)) {
          throw IllegalArgumentException(("HUD ladder: vertical speed $verticalSpeedMps m/s").toString())
       } else {
          return this.centerY - (float)(RangesKt.coerceIn(verticalSpeedMps / 20.0, -1.0, 1.0) * this.ladderHalfHeight)
@@ -153,7 +153,7 @@ public class HelicopterWtHudLayout(width: Int, height: Int, guiScale: Double) {
    }
 
    public fun boxMark(yaw: Double, pitch: Double, yawLimit: Double, pitchUp: Double, pitchDown: Double): com.atsuishio.superbwarfare.client.overlay.weapon.HelicopterWtHudLayout.Point {
-      if (java.lang.Double.isInfinite(yaw) || java.lang.Double.isNaN(yaw) || java.lang.Double.isInfinite(pitch) || java.lang.Double.isNaN(pitch)) {
+      if (Double.isInfinite(yaw) || Double.isNaN(yaw) || Double.isInfinite(pitch) || Double.isNaN(pitch)) {
          throw IllegalArgumentException(("HUD sight box: look $yaw, $pitch degrees").toString())
       } else if (!(yawLimit > 0.0) || !(pitchUp > 0.0) || !(pitchDown > 0.0)) {
          throw IllegalArgumentException(("HUD sight box: limits $yawLimit, $pitchUp, $pitchDown").toString())
@@ -167,7 +167,7 @@ public class HelicopterWtHudLayout(width: Int, height: Int, guiScale: Double) {
       }
    }
 
-   public data class Arrow(visible: Boolean, dx: Float, dy: Float, length: Float) {
+   public data class Arrow(val visible: Boolean, val dx: Float, val dy: Float, val length: Float) {
       public final val visible: Boolean
       public final val dx: Float
       public final val dy: Float
@@ -205,8 +205,8 @@ public class HelicopterWtHudLayout(width: Int, height: Int, guiScale: Double) {
       }
 
       public override fun hashCode(): Int {
-         return ((java.lang.Boolean.hashCode(this.visible) * 31 + java.lang.Float.hashCode(this.dx)) * 31 + java.lang.Float.hashCode(this.dy)) * 31
-            + java.lang.Float.hashCode(this.length)
+         return ((Boolean.hashCode(this.visible) * 31 + Float.hashCode(this.dx)) * 31 + Float.hashCode(this.dy)) * 31
+            + Float.hashCode(this.length)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -218,12 +218,12 @@ public class HelicopterWtHudLayout(width: Int, height: Int, guiScale: Double) {
             val var2: HelicopterWtHudLayout.Arrow = other as HelicopterWtHudLayout.Arrow
             if (this.visible != (other as HelicopterWtHudLayout.Arrow).visible) {
                return false
-            } else if (java.lang.Float.compare(this.dx, var2.dx) != 0) {
+            } else if (Float.compare(this.dx, var2.dx) != 0) {
                return false
-            } else if (java.lang.Float.compare(this.dy, var2.dy) != 0) {
+            } else if (Float.compare(this.dy, var2.dy) != 0) {
                return false
             } else {
-               return java.lang.Float.compare(this.length, var2.length) == 0
+               return Float.compare(this.length, var2.length) == 0
             }
          }
       }
@@ -274,7 +274,7 @@ public class HelicopterWtHudLayout(width: Int, height: Int, guiScale: Double) {
       public const val FRAME_BOTTOM: Float
 
       public fun headingLabel(degrees: Int): String {
-         var var10000: java.lang.String
+         var var10000: String
          switch (Math.floorMod(degrees, 360)) {
             case 0:
                var10000 = "N"
@@ -289,14 +289,14 @@ public class HelicopterWtHudLayout(width: Int, height: Int, guiScale: Double) {
                var10000 = "W"
                break
             default:
-               var10000 = java.lang.String.valueOf(Math.floorMod(degrees, 360))
+               var10000 = String.valueOf(Math.floorMod(degrees, 360))
          }
 
          return var10000
       }
 
       public fun whole(value: Double): Int {
-         if (java.lang.Double.isInfinite(value) || java.lang.Double.isNaN(value)) {
+         if (Double.isInfinite(value) || Double.isNaN(value)) {
             throw IllegalArgumentException(("HUD readout: $value is not a number").toString())
          } else {
             return MathKt.roundToInt(value)
@@ -304,7 +304,7 @@ public class HelicopterWtHudLayout(width: Int, height: Int, guiScale: Double) {
       }
 
       public fun collectivePercent(share: Double): Int {
-         if (java.lang.Double.isInfinite(share) || java.lang.Double.isNaN(share)) {
+         if (Double.isInfinite(share) || Double.isNaN(share)) {
             throw IllegalArgumentException(("HUD collective: $share is not a number").toString())
          } else {
             return if (share == 0.5)
@@ -328,7 +328,7 @@ public class HelicopterWtHudLayout(width: Int, height: Int, guiScale: Double) {
       }
    }
 
-   public data class Point(x: Float, y: Float) {
+   public data class Point(val x: Float, val y: Float) {
       public final val x: Float
       public final val y: Float
 
@@ -354,7 +354,7 @@ public class HelicopterWtHudLayout(width: Int, height: Int, guiScale: Double) {
       }
 
       public override fun hashCode(): Int {
-         return java.lang.Float.hashCode(this.x) * 31 + java.lang.Float.hashCode(this.y)
+         return Float.hashCode(this.x) * 31 + Float.hashCode(this.y)
       }
 
       public override operator fun equals(other: Any?): Boolean {
@@ -364,10 +364,10 @@ public class HelicopterWtHudLayout(width: Int, height: Int, guiScale: Double) {
             return false
          } else {
             val var2: HelicopterWtHudLayout.Point = other as HelicopterWtHudLayout.Point
-            if (java.lang.Float.compare(this.x, (other as HelicopterWtHudLayout.Point).x) != 0) {
+            if (Float.compare(this.x, (other as HelicopterWtHudLayout.Point).x) != 0) {
                return false
             } else {
-               return java.lang.Float.compare(this.y, var2.y) == 0
+               return Float.compare(this.y, var2.y) == 0
             }
          }
       }

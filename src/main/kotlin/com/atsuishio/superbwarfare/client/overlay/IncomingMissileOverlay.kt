@@ -57,7 +57,7 @@ public object IncomingMissileOverlay : CommonOverlay("incoming_missile") {
             if ((flags and 1) != 0) {
                val font: Font = `$this$render`.getMc().font
                val g: GuiGraphics = `$this$render`.getGuiGraphics()
-               val decoyKey: java.lang.String = ModKeyMappings.RELEASE_DECOY.getKey().getDisplayName().getString()
+               val decoyKey: String = ModKeyMappings.RELEASE_DECOY.getKey().getDisplayName().getString()
                val buttons: ArrayList = ArrayList(2)
                val missing: ArrayList = ArrayList(2)
                val needsSmoke: Boolean = (flags and 2) != 0
@@ -105,7 +105,7 @@ public object IncomingMissileOverlay : CommonOverlay("incoming_missile") {
                   }
                }
 
-               val var26: java.lang.String = "MISSILE"
+               val var26: String = "MISSILE"
                val var27: ArrayList = ArrayList()
                var27.add(TuplesKt.to(font.width("MISSILE") + 6, null))
                val var41: java.util.Iterator = buttons.iterator()
@@ -121,7 +121,7 @@ public object IncomingMissileOverlay : CommonOverlay("incoming_missile") {
                   )
                }
 
-               val var29: java.lang.String = CollectionsKt.joinToString$default(missing, "  ", null, null, 0, null, null, 62, null)
+               val var29: String = CollectionsKt.joinToString$default(missing, "  ", null, null, 0, null, null, 62, null)
                val var32: java.lang.Iterable = var27
                var var34: Int = 0
 
@@ -167,7 +167,7 @@ public object IncomingMissileOverlay : CommonOverlay("incoming_missile") {
    private fun RenderContext.aircraft(vehicle: VehicleEntity, flags: Int, flares: Boolean, chaff: Boolean) {
       val threat: Int = vehicle.getAircraftThreatLevel()
       val radarLock: Boolean = threat > 0
-      val incoming: Boolean = AircraftCountermeasureHud.INSTANCE.incoming(flags, threat)
+      val incoming: Boolean = AircraftCountermeasureHud.incoming(flags, threat)
       val now: Long = System.currentTimeMillis()
       if (!radarLock && !incoming) {
          warningSince = 0L
@@ -203,8 +203,8 @@ public object IncomingMissileOverlay : CommonOverlay("incoming_missile") {
       val var56: Int = vehicle.getFlareCooldownTicks()
       val var10007: Int = vehicle.getChaffCooldownTicks()
       val var10008: Boolean = vehicle.isChaffEmitting()
-      val var10009: java.lang.String = ModKeyMappings.RELEASE_DECOY.getTranslatedKeyMessage().getString()
-      val var10010: java.lang.String = ModKeyMappings.RELEASE_CHAFF.getTranslatedKeyMessage().getString()
+      val var10009: String = ModKeyMappings.RELEASE_DECOY.getTranslatedKeyMessage().getString()
+      val var10010: String = ModKeyMappings.RELEASE_CHAFF.getTranslatedKeyMessage().getString()
       val rows: java.util.List = AircraftCountermeasureHud.rows$default(
          var10000,
          flares,
@@ -217,8 +217,8 @@ public object IncomingMissileOverlay : CommonOverlay("incoming_missile") {
          var10008,
          var10009,
          var10010,
-         incoming && AircraftCountermeasureHud.INSTANCE.respondFlare(flags),
-         incoming && AircraftCountermeasureHud.INSTANCE.respondChaff(flags, threat),
+         incoming && AircraftCountermeasureHud.respondFlare(flags),
+         incoming && AircraftCountermeasureHud.respondChaff(flags, threat),
          if (cartridges != null) 1 else 2,
          0,
          8192,
@@ -244,7 +244,7 @@ public object IncomingMissileOverlay : CommonOverlay("incoming_missile") {
          val text: Int = var35 + 6
          val color: Int = `$this$aircraft`.getW() - 8
          val var33: Int = color - text
-         val var36: Boolean = AircraftCountermeasureHud.INSTANCE.flashOn(now)
+         val var36: Boolean = AircraftCountermeasureHud.flashOn(now)
          val var40: java.util.Iterator = rows.iterator()
          var var43: Int = 0
 
@@ -262,7 +262,7 @@ public object IncomingMissileOverlay : CommonOverlay("incoming_missile") {
             val textY: Int = `$this$aircraft_u24lambda_u243` + (12 - font.lineHeight) / 2 + 1
             g.drawString(font, progY1.getLabel(), var33 + 3, textY, if (progY1.getRespond()) -11731094 else -1380364, true)
             g.drawString(font, " [${progY1.getKeyLabel()}]", var33 + 3 + font.width(progY1.getLabel()), textY, if (progColor) -1380364 else -8551024, true)
-            var var54: java.lang.String = progY1.getCooldown()
+            var var54: String = progY1.getCooldown()
             if (var54 == null) {
                var54 = progY1.getStatus()
             }
@@ -277,19 +277,19 @@ public object IncomingMissileOverlay : CommonOverlay("incoming_missile") {
          }
 
          val var41: AircraftCountermeasures.Program = vehicle.getCountermeasureProgram()
-         val var44: java.lang.String = ModKeyMappings.CYCLE_COUNTERMEASURE_PROGRAM.getTranslatedKeyMessage().getString()
+         val var44: String = ModKeyMappings.CYCLE_COUNTERMEASURE_PROGRAM.getTranslatedKeyMessage().getString()
          val var46: Int = 8 + rows.size() * 13
          val var48: Int = var46 + 13 - 1
          val var50: Int = var46 + (12 - font.lineHeight) / 2 + 1
          g.fill(var33, var46, color, var48, -1944378320)
          g.drawString(font, "CM", var33 + 3, var50, -8551024, true)
          g.drawString(font, " [$var44]", var33 + 3 + font.width("CM"), var50, -8551024, true)
-         val var51: java.lang.String = var41.getShortLabel()
+         val var51: String = var41.getShortLabel()
          val var53: Int = if (var41 === AircraftCountermeasures.Program.SINGLE) -1380364 else -12443
          g.drawString(font, var51, color - 3 - font.width(var51), var50, var53, true)
       }
 
-      val var55: java.lang.String = AircraftCountermeasureHud.INSTANCE.warning(radarLock, incoming, now - warningSince)
+      val var55: String = AircraftCountermeasureHud.warning(radarLock, incoming, now - warningSince)
       if (var55 != null) {
          val var32: Int = if (var55 == "INCOMING") -46518 else -12443
          val var34: Float = font.width(var55) * 2.0F
@@ -304,15 +304,15 @@ public object IncomingMissileOverlay : CommonOverlay("incoming_missile") {
          g.drawString(font, var55, 0, 0, var32, true)
          g.pose().popPose()
          val var49: java.util.List = CollectionsKt.createListBuilder()
-         if (incoming && AircraftCountermeasureHud.INSTANCE.respondFlare(flags) && !flares) {
+         if (incoming && AircraftCountermeasureHud.respondFlare(flags) && !flares) {
             var49.add("NO FLARES")
          }
 
-         if (incoming && AircraftCountermeasureHud.INSTANCE.respondChaff(flags, threat) && !chaff) {
+         if (incoming && AircraftCountermeasureHud.respondChaff(flags, threat) && !chaff) {
             var49.add("NO CHAFF")
          }
 
-         val var47: java.lang.String = CollectionsKt.joinToString$default(CollectionsKt.build(var49), "  ", null, null, 0, null, null, 62, null)
+         val var47: String = CollectionsKt.joinToString$default(CollectionsKt.build(var49), "  ", null, null, 0, null, null, 62, null)
          if (var47.length() > 0) {
             g.drawString(
                font, var47, (int)(var37 - font.width(var47).toFloat() / 2.0F), (int)(var42 + (font.lineHeight + 3).toFloat() * 2.0F + 3.toFloat()), -46518, true
@@ -347,14 +347,14 @@ public object IncomingMissileOverlay : CommonOverlay("incoming_missile") {
    }
 
    @JvmStatic
-   fun `aircraft$left`(row: AircraftCountermeasureHud.Row): java.lang.String {
+   fun `aircraft$left`(row: AircraftCountermeasureHud.Row): String {
       return "${row.getLabel()} [${row.getKeyLabel()}]"
    }
 
    @JvmStatic
-   fun `aircraft$right`(row: AircraftCountermeasureHud.Row): java.lang.String {
-      val var10000: java.lang.String = row.getAmmo()
-      var var10001: java.lang.String = row.getCooldown()
+   fun `aircraft$right`(row: AircraftCountermeasureHud.Row): String {
+      val var10000: String = row.getAmmo()
+      var var10001: String = row.getCooldown()
       if (var10001 == null) {
          var10001 = row.getStatus()
       }

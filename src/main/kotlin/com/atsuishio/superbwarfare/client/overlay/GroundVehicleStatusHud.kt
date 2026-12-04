@@ -17,7 +17,7 @@ import net.minecraft.util.Mth
 
 public object GroundVehicleStatusHud {
    private final var lastDiagnosticVehicle: Int = -1
-   private final var lastDiagnosticTick: Long = java.lang.Long.MIN_VALUE
+   private final var lastDiagnosticTick: Long = Long.MIN_VALUE
 
    @JvmStatic
    public fun auxiliaryY(height: Int, row: Int): Int {
@@ -54,7 +54,7 @@ public object GroundVehicleStatusHud {
       var41.scale(size.toFloat() / 40.0F, size.toFloat() / 40.0F, 1.0F)
       var41.pushPose()
       var41.mulPose(Axis.ZP.rotationDegrees(Mth.rotLerp(partial, v.getTurretYRotO(), v.getTurretYRot())))
-      val hull: VehicleHullRaster.Image = GroundVehicleHullHud.INSTANCE.draw(g, v)
+      val hull: VehicleHullRaster.Image = GroundVehicleHullHud.draw(g, v)
       val labels: ArrayList = ArrayList()
       if (hull != null) {
          var var76: java.util.List
@@ -67,7 +67,7 @@ public object GroundVehicleStatusHud {
                }
             }
 
-            var76 = NativeVehicleModuleHudLayout.INSTANCE.sample(v, partial)
+            var76 = NativeVehicleModuleHudLayout.sample(v, partial)
          }
 
          val tick: Long = v.level().getGameTime()
@@ -83,7 +83,7 @@ public object GroundVehicleStatusHud {
          val x: java.util.Collection = ArrayList()
 
          for (Object element$iv$iv : $this$filter$iv) {
-            if (VehicleModuleFootprints.INSTANCE.hasFootprint(x as VehicleModuleHudMarker)) {
+            if (VehicleModuleFootprints.hasFootprint(x as VehicleModuleHudMarker)) {
                x.add(x)
             }
          }
@@ -92,11 +92,11 @@ public object GroundVehicleStatusHud {
             (java.util.List)destination$iv$iv, new GroundVehicleStatusHud$render$$inlined$sortedByDescending$1(hull)
          )) {
             val placed: VehicleModuleHudDamage = VehicleModuleHudDamage.Companion.from(var51.getHealth())
-            VehicleModuleFootprints.INSTANCE.draw(g, var51, hull, placed.getFill(), placed.getOutline(), placed.getDestroyed())
-            val var58: Pair = VehicleModuleFootprints.INSTANCE.centre(var51, hull)
+            VehicleModuleFootprints.draw(g, var51, hull, placed.getFill(), placed.getOutline(), placed.getDestroyed())
+            val var58: Pair = VehicleModuleFootprints.centre(var51, hull)
             val var61: Double = (var58.component1() as java.lang.Number).toDouble()
             val var68: Double = (var58.component2() as java.lang.Number).toDouble()
-            labels.add(Triple(VehicleModuleFootprints.INSTANCE.label(var51), var61, var68))
+            labels.add(Triple(VehicleModuleFootprints.label(var51), var61, var68))
             if (capture) {
                EliteDiagnostics.record(
                   v,
@@ -120,22 +120,22 @@ public object GroundVehicleStatusHud {
 
          val speed: java.util.List
          for (VehicleModuleHudMarker markerx : speed) {
-            if (!VehicleModuleFootprints.INSTANCE.hasFootprint(markerx)) {
+            if (!VehicleModuleFootprints.hasFootprint(markerx)) {
                var var54: Double = markerx.getModelX()
-               if (!java.lang.Double.isInfinite(var54) && !java.lang.Double.isNaN(var54)) {
+               if (!Double.isInfinite(var54) && !Double.isNaN(var54)) {
                   var54 = markerx.getModelZ()
-                  if (!java.lang.Double.isInfinite(var54) && !java.lang.Double.isNaN(var54)) {
-                     val var56: java.util.List = VehicleSystemGlyphs.INSTANCE.module(markerx.getKind())
-                     val var59: Int = MathKt.roundToInt(hull.hudX(markerx.getModelX())) - (var56.get(0) as java.lang.String).length() / 2
+                  if (!Double.isInfinite(var54) && !Double.isNaN(var54)) {
+                     val var56: java.util.List = VehicleSystemGlyphs.module(markerx.getKind())
+                     val var59: Int = MathKt.roundToInt(hull.hudX(markerx.getModelX())) - (var56.get(0) as String).length() / 2
                      val var62: Boolean = markerx.getKind() === VehicleModuleHudKind.TRACK
                      if (var62) {
                         var var64: Double = markerx.getModelMinZ()
-                        if (java.lang.Double.isInfinite(var64) || java.lang.Double.isNaN(var64)) {
+                        if (Double.isInfinite(var64) || Double.isNaN(var64)) {
                            continue
                         }
 
                         var64 = markerx.getModelMaxZ()
-                        if (java.lang.Double.isInfinite(var64) || java.lang.Double.isNaN(var64) || markerx.getModelMaxZ() <= markerx.getModelMinZ()) {
+                        if (Double.isInfinite(var64) || Double.isNaN(var64) || markerx.getModelMaxZ() <= markerx.getModelMinZ()) {
                            continue
                         }
                      }
@@ -147,9 +147,9 @@ public object GroundVehicleStatusHud {
                      val var69: Int = if (var62) Math.ceil.toInt()(hull.hudY(markerx.getModelMaxZ())) else yx + var56.size()
                      val var71: VehicleModuleHudDamage = VehicleModuleHudDamage.Companion.from(markerx.getHealth())
                      if (var62) {
-                        VehicleSystemGlyphs.INSTANCE.drawTrack(g, var59, yx, var69, var71.getFill(), var71.getOutline())
+                        VehicleSystemGlyphs.drawTrack(g, var59, yx, var69, var71.getFill(), var71.getOutline())
                      } else {
-                        VehicleSystemGlyphs.INSTANCE.drawModule(g, var56, var59, yx, var71.getFill(), var71.getOutline())
+                        VehicleSystemGlyphs.drawModule(g, var56, var59, yx, var71.getFill(), var71.getOutline())
                      }
 
                      if (capture) {
@@ -204,7 +204,7 @@ public object GroundVehicleStatusHud {
          while (var60.hasNext()) {
             var80 = (java.util.Iterator)var60.next()
             val var63: Triple = var80 as Triple
-            val var67: java.lang.String = (var80 as Triple).component1() as java.lang.String
+            val var67: String = (var80 as Triple).component1() as String
             val xx: Double = ((var80 as Triple).component2() as java.lang.Number).toDouble()
             val yxx: Double = (var63.component3() as java.lang.Number).toDouble()
             val rx: Float = (xx * c - yxx * var46).toFloat()

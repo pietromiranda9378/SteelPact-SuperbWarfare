@@ -48,7 +48,7 @@ public object VehicleActionInputClient {
          var15.invoke(var21)
       }
 
-      val var10003: java.lang.String = vehicle.level().dimension().location().toString()
+      val var10003: String = vehicle.level().dimension().location().toString()
       val var10004: Int = vehicle.getId()
       val var10005: UUID = vehicle.getUUID()
       val var14: VehicleActionInputClient.Context = VehicleActionInputClient.Context(levelIdentity, var10003, var10004, var10005, actionId, contextKey)
@@ -110,7 +110,7 @@ public object VehicleActionInputClient {
    private fun send(context: com.atsuishio.superbwarfare.client.VehicleActionInputClient.Context, held: Boolean) {
       sequence++
       val var10002: Int = context.getVehicleId()
-      val var10003: java.lang.String = context.getActionId().toString()
+      val var10003: String = context.getActionId().toString()
       MinecraftUtil.sendPacketToServer(VehicleActionInputMessage(var10002, var10003, sequence, held))
    }
 
@@ -120,7 +120,7 @@ public object VehicleActionInputClient {
       sync$default(vehicle, actionId, held, null, 8, null)
    }
 
-   private data class Context(levelIdentity: Int, dimension: String, vehicleId: Int, vehicleUuid: UUID, actionId: ResourceLocation, contextKey: String) {
+   private data class Context(val levelIdentity: Int, val dimension: String, val vehicleId: Int, val vehicleUuid: UUID, val actionId: ResourceLocation, val contextKey: String) {
       public final val levelIdentity: Int
       public final val dimension: String
       public final val vehicleId: Int
@@ -213,7 +213,7 @@ public object VehicleActionInputClient {
       }
    }
 
-   private data class ContextState(context: com.atsuishio.superbwarfare.client.VehicleActionInputClient.Context, lastHeld: Boolean) {
+   private data class ContextState(val context: com.atsuishio.superbwarfare.client.VehicleActionInputClient.Context, val lastHeld: Boolean) {
       public final val context: com.atsuishio.superbwarfare.client.VehicleActionInputClient.Context
 
       public final var lastHeld: Boolean
@@ -241,7 +241,7 @@ public object VehicleActionInputClient {
       }
 
       public override fun hashCode(): Int {
-         return this.context.hashCode() * 31 + java.lang.Boolean.hashCode(this.lastHeld)
+         return this.context.hashCode() * 31 + Boolean.hashCode(this.lastHeld)
       }
 
       public override operator fun equals(other: Any?): Boolean {

@@ -108,7 +108,7 @@ public object AircraftTvClient {
          }
 
          run label38@{
-            val point: Vec3 = AircraftArmamentRegistry.INSTANCE.vector(json.get("TvPoint"))
+            val point: Vec3 = AircraftArmamentRegistry.vector(json.get("TvPoint"))
             if (point != null) {
                val var15: Vec3 = point.subtract(var14)
                if (var15 != null) {
@@ -129,7 +129,7 @@ public object AircraftTvClient {
          yaw = Math.toDegrees(Math.atan2(-var17.x, var17.z))
          pitch = Math.toDegrees(Math.atan2(-var17.y, Math.hypot(var17.x, var17.z)))
          mc.options.setCameraType(CameraType.FIRST_PERSON)
-         FixedWingDynamicCamera.INSTANCE.reset()
+         FixedWingDynamicCamera.reset()
       }
    }
 
@@ -155,7 +155,7 @@ public object AircraftTvClient {
          }
 
          previousView = null
-         FixedWingDynamicCamera.INSTANCE.reset()
+         FixedWingDynamicCamera.reset()
       }
    }
 
@@ -232,11 +232,11 @@ public object AircraftTvClient {
    @JvmStatic
    public fun applyMouseDelta(yawDegrees: Double, pitchDegrees: Double) {
       if (active()
-         && !java.lang.Double.isInfinite(yawDegrees)
-         && !java.lang.Double.isNaN(yawDegrees)
-         && !java.lang.Double.isInfinite(pitchDegrees)
-         && !java.lang.Double.isNaN(pitchDegrees)) {
-         val next: TvCameraLook.Angles = TvCameraLook.INSTANCE.turn(yaw, pitch, yawDegrees, pitchDegrees, zoom)
+         && !Double.isInfinite(yawDegrees)
+         && !Double.isNaN(yawDegrees)
+         && !Double.isInfinite(pitchDegrees)
+         && !Double.isNaN(pitchDegrees)) {
+         val next: TvCameraLook.Angles = TvCameraLook.turn(yaw, pitch, yawDegrees, pitchDegrees, zoom)
          yaw = next.getYaw()
          pitch = next.getPitch()
          val var10000: Entity = INSTANCE.munition()
@@ -387,13 +387,13 @@ public object AircraftTvClient {
          graphics.fill(cx - 40, cy + 30, cx - 30, cy + 31, -1513240)
          graphics.fill(cx + 31, cy + 30, cx + 41, cy + 31, -1513240)
          val munition: Entity = this.munition()
-         var var10000: java.lang.String
+         var var10000: String
          if (munition == null) {
             var10000 = "LINK LOST"
          } else {
             val it: Locale = Locale.ROOT
             val range: Array<Any> = new Object[]{zoom}
-            var10000 = java.lang.String.format(it, "%.1fx", Arrays.copyOf(range, range.length))
+            var10000 = String.format(it, "%.1fx", Arrays.copyOf(range, range.length))
             var10000 = "TV  $var10000"
          }
 
@@ -424,12 +424,12 @@ public object AircraftTvClient {
             val var31: Font = mc.font
             var var16: Locale = Locale.ROOT
             var var18: Array<Any> = new Object[]{speed}
-            var var10002: java.lang.String = java.lang.String.format(var16, "%.0f km/h", Arrays.copyOf(var18, var18.length))
+            var var10002: String = String.format(var16, "%.0f km/h", Arrays.copyOf(var18, var18.length))
             graphics.drawString(var31, var10002, cx - 120, cy + 50, -1513240)
             val var32: Font = mc.font
             var16 = Locale.ROOT
             var18 = new Object[]{var22}
-            var10002 = java.lang.String.format(var16, "%.0f m from you", Arrays.copyOf(var18, var18.length))
+            var10002 = String.format(var16, "%.0f m from you", Arrays.copyOf(var18, var18.length))
             graphics.drawString(var32, var10002, cx + 60, cy + 50, -1513240)
             if (munition is WireGuideMissileEntity && (munition as WireGuideMissileEntity).hasPhysicalTvFlight()) {
                switch (AircraftTvClient.WhenMappings.$EnumSwitchMapping$0[((WireGuideMissileEntity)munition).guidedPropulsionPhase().ordinal()]) {
@@ -446,7 +446,7 @@ public object AircraftTvClient {
                val var33: Font = mc.font
                val var25: Locale = Locale.ROOT
                val var20: Array<Any> = new Object[]{var10000, (munition as WireGuideMissileEntity).tvFuelRemainingKg()}
-               var10002 = java.lang.String.format(var25, "%s  |  Fuel %.1f kg", Arrays.copyOf(var20, var20.length))
+               var10002 = String.format(var25, "%s  |  Fuel %.1f kg", Arrays.copyOf(var20, var20.length))
                graphics.drawCenteredString(var33, var10002, cx, cy + 66, -1513240)
             }
          }
@@ -454,7 +454,7 @@ public object AircraftTvClient {
    }
 
    @JvmStatic
-   fun `safeEyePosition$lambda$7`(`$level`: Level, `$munition`: Entity, start: Vec3, end: Vec3): java.lang.Double {
+   fun `safeEyePosition$lambda$7`(`$level`: Level, `$munition`: Entity, start: Vec3, end: Vec3): Double {
       val hit: BlockHitResult = `$level`.clip(ClipContext(start, end, Block.COLLIDER, Fluid.NONE, `$munition`))
       return if (hit.getType() != Type.MISS) hit.getLocation().distanceTo(start) else null
    }
