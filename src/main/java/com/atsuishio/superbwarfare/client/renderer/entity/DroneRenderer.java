@@ -179,12 +179,6 @@ public final class DroneRenderer extends GeoEntityRenderer<DroneEntity> {
 
    // $VF: synthetic method
    // $VF: bridge method
-   public RenderType getRenderType(GeoAnimatable p0, ResourceLocation p1, MultiBufferSource p2, float p3) {
-      return this.getRenderType((DroneEntity)p0, p1, p2, p3);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
    public void m_7392_(Entity p0, float p1, float p2, PoseStack p3, MultiBufferSource p4, int p5) {
       this.render((DroneEntity)p0, p1, p2, p3, p4, p5);
    }

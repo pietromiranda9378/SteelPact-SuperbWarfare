@@ -157,7 +157,7 @@ public final class SeekingWeaponWarningMessage extends ServerPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<SeekingWeaponWarningMessage> {
+      public static class $serializer implements GeneratedSerializer<SeekingWeaponWarningMessage> {
       @NotNull
       public static final SeekingWeaponWarningMessage.$serializer INSTANCE = new SeekingWeaponWarningMessage.$serializer();
       @NotNull

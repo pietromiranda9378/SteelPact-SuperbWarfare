@@ -85,6 +85,7 @@ public final class AircraftTerrainCollisionService {
       this.wheelSupport.pivotOnMainGear();
       AircraftCollisionSnapshot var10000 = this.vehicle.getAircraftCollisionSnapshot(1.0F);
       if (var10000 != null) {
+         boolean var131 = false;
          AircraftCollisionSnapshot snapshot = var10000;
          Vec3 incoming = this.vehicle.getDeltaMovement();
          var $this$any$iv = snapshot.getParts();
@@ -119,6 +120,7 @@ public final class AircraftTerrainCollisionService {
             if (gearDown) {
                int var48 = this.vehicle.tickCount - 1;
                if (this.lastGearSupportTick != null && this.lastGearSupportTick == var48) {
+                  boolean var130 = false;
                   label366: {
                      OBBInfo var128 = (OBBInfo)CollectionsKt.lastOrNull($this$any$iv);
                      if (var128 != null) {
@@ -166,7 +168,7 @@ public final class AircraftTerrainCollisionService {
          Vec3 var157 = this.vehicle.getDeltaMovement();
          Intrinsics.checkNotNullExpressionValue(var157, "getDeltaMovement(...)");
          Intrinsics.checkNotNull(gearReach);
-         AircraftTerrainMotionSolver.Result motion = var134.resolve(requested, var157, canFollowGear, gearReach, AircraftTerrainCollisionService::move$lambda$2);
+         AircraftTerrainMotionSolver.Result motion = var134.resolve(requested, var157, canFollowGear, gearReach, (_a0, _a1) -> AircraftTerrainCollisionService.move$lambda$2(this, sources, cells, _a0, _a1));
          Vec3 admitted = motion.getMovement();
          boolean bodyContact = motion.getBodyContact();
          boolean gearContact = motion.getGearContact();

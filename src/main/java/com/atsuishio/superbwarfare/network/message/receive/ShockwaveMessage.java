@@ -279,7 +279,7 @@ public final class ShockwaveMessage extends ClientPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<ShockwaveMessage> {
+      public static class $serializer implements GeneratedSerializer<ShockwaveMessage> {
       @NotNull
       public static final ShockwaveMessage.$serializer INSTANCE = new ShockwaveMessage.$serializer();
       @NotNull

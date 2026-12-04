@@ -371,6 +371,9 @@ public final class RwrDisplayState {
                                  && !Double.isNaN(y)
                                  && !Double.isInfinite(z)
                                  && !Double.isNaN(z)) {
+                                    String var34 = null;
+                                    String var36 = null;
+                                    double var41 = 0.0;
                                  label111: {
                                     JsonElement var33 = obj.get("Kind");
                                     if (var33 != null) {
@@ -449,6 +452,7 @@ public final class RwrDisplayState {
          if ((lockLevel instanceof ClientLevel ? (ClientLevel)lockLevel : null) == null) {
             return RwrDisplayState.STILL;
          } else {
+            Entity var102 = null;
             ClientLevel level;
             int flags;
             Vec3 self;
@@ -480,6 +484,7 @@ public final class RwrDisplayState {
             RwrDisplayState.Companion.ServerFeed var103 = RwrDisplayState.serverFeed;
             RwrDisplayState.Companion.ServerFeed var105;
             if (var103 != null) {
+               boolean var104 = false;
                RwrDisplayState.Companion.ServerFeed out;
                label449: {
                   out = var103;
@@ -573,6 +578,7 @@ public final class RwrDisplayState {
                      Vec3 offset = e.getPosition(partialTick).subtract(self);
                      double distance = offset.length();
                      if (!(distance < 2.0)) {
+                        Pair var109 = null;
                         label498: {
                            label394:
                            if (!(e instanceof MissileProjectile)) {

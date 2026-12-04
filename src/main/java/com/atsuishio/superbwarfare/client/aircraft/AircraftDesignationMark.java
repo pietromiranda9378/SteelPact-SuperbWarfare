@@ -75,6 +75,7 @@ public final class AircraftDesignationMark {
             } else {
                VehicleEntity vehicle = var10000;
                if (!vehicle.isRemoved() && vehicle.isAlive() && !Float.isInfinite(partial) && !Float.isNaN(partial)) {
+                  boolean var15 = false;
                   Vec3 var8;
                   label72: {
                      Vector3d w = vehicle.getVehicleTransform(partial).transformPosition(new Vector3d(local.x, local.y, local.z));
@@ -239,6 +240,8 @@ public final class AircraftDesignationMark {
                int $i$f$mapTo = 0;
 
                for (Object item$iv$iv : $this$map$iv) {
+                  Object var35 = null;
+                  Vec3 var38 = null;
                   JsonElement element = (JsonElement)item$iv$iv;
                   int $i$a$_map_AircraftDesignationMark$Companion$decode$1 = 0;
                   if (!element.isJsonObject()) {

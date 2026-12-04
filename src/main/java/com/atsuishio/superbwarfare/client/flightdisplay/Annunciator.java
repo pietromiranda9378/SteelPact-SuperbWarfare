@@ -229,6 +229,8 @@ public final class Annunciator {
    }
 
    private final Set<Annunciator.Condition> evaluate(FlightDisplayState s, RwrDisplayState rwr) {
+      boolean var18 = false;
+      boolean var21 = false;
       HashSet out = new HashSet();
       Annunciator.Condition var10001 = Annunciator.Condition.LOW_FUEL;
       Double var10002 = s.getFuel();

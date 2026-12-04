@@ -56,7 +56,7 @@ public final class Ztz99aEntity extends GeoVehicleEntity {
    @NotNull
    @Override
    public DamageModifier getDamageModifier() {
-      return super.getDamageModifier().custom(Ztz99aEntity::getDamageModifier$lambda$0);
+      return super.getDamageModifier().custom((_a0, _a1) -> Ztz99aEntity.getDamageModifier$lambda$0(this, _a0, _a1));
    }
 
    @Override

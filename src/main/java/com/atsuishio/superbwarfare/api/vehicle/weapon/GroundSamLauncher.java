@@ -268,6 +268,7 @@ public final class GroundSamLauncher {
          default -> null;
       };
       if (tone != null) {
+         String var24 = null;
          label54: {
             int $i$a$_let_GroundSamLauncher$hud$1 = 0;
             JsonElement var23 = store.get(tone);
@@ -319,6 +320,7 @@ public final class GroundSamLauncher {
          String var14 = "Schema must be 1";
          throw new IllegalArgumentException(var14.toString());
       } else {
+         Integer var29 = null;
          label107: {
             JsonObject var27 = obj.getAsJsonObject("Radar");
             if (var27 != null) {
@@ -577,7 +579,7 @@ public final class GroundSamLauncher {
          Intrinsics.checkNotNullParameter(profiler, "profiler");
          LinkedHashMap loaded = new LinkedHashMap();
 
-         for (Entry var6 : input.entrySet()) {
+         for (Entry var6 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)input.entrySet()) {
             ResourceLocation id = (ResourceLocation)var6.getKey();
             JsonElement value = (JsonElement)var6.getValue();
 
@@ -598,10 +600,5 @@ public final class GroundSamLauncher {
          GroundSamLauncher.revision = var12 + 1L;
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void apply(Object p0, ResourceManager p1, ProfilerFiller p2) {
-         this.apply((Map<ResourceLocation, ? extends JsonElement>)p0, p1, p2);
-      }
    }
 }

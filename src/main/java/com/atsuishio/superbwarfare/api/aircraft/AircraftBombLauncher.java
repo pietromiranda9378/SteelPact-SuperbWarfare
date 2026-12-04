@@ -98,6 +98,7 @@ public final class AircraftBombLauncher {
                      ? "BombletProfile"
                      : (Intrinsics.areEqual(var31, "SENSOR_FUZED") ? "SensorProjectileProfile" : null);
                   if (profileKey != null) {
+                     String var52 = null;
                      label247: {
                         JsonElement var51 = cluster.get(profileKey);
                         if (var51 != null) {

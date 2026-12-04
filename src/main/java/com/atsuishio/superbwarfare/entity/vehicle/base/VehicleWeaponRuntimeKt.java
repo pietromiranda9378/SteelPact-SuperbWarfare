@@ -32,7 +32,7 @@ public final class VehicleWeaponRuntimeKt {
       } else {
          int index = 0;
 
-         for (Entry var4 : live.entrySet()) {
+         for (Entry var4 : (java.util.Set<Entry>)(java.util.Set)live.entrySet()) {
             String name = (String)var4.getKey();
             GunData data = (GunData)var4.getValue();
             Pair expected = (Pair)snapshot.get(index++);

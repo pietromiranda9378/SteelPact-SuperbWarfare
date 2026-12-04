@@ -41,7 +41,7 @@ public final class VehicleItemLifecycleProviders {
    public static final ItemStack createFromEntity(@NotNull VehicleEntity vehicle) {
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
 
-      for (Entry var2 : providers.snapshot().entrySet()) {
+      for (Entry var2 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)providers.snapshot().entrySet()) {
          ResourceLocation id = (ResourceLocation)var2.getKey();
          VehicleItemLifecycleProvider provider = (VehicleItemLifecycleProvider)var2.getValue();
 

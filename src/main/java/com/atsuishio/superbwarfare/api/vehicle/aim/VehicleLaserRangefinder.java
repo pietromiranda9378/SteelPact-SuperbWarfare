@@ -66,6 +66,8 @@ public final class VehicleLaserRangefinder {
             if (var11 == null) {
                return false;
             } else {
+               ProjectileCombatData var13 = null;
+               Object var15 = null;
                NominalBallisticsDescriptor nominal;
                label53: {
                   GunData gun = var11;
@@ -190,7 +192,7 @@ public final class VehicleLaserRangefinder {
       Vec3 end = start.add(direction.normalize().scale(range));
       ClipContext context = new ClipContext(start, end, net.minecraft.world.level.ClipContext.Block.COLLIDER, Fluid.NONE, source);
       Intrinsics.checkNotNull(end);
-      VehicleLaserRangefinder.TerrainLimit terrain = this.traceTerrain$superbwarfare(start, end, VehicleLaserRangefinder::measureReturn$lambda$3);
+      VehicleLaserRangefinder.TerrainLimit terrain = this.traceTerrain$superbwarfare(start, end, _a0 -> VehicleLaserRangefinder.measureReturn$lambda$3(level, context, start, end, _a0));
       Pair var10000 = this.nearestSurfaceHit(level, source, start, end, terrain.getPoint(), terrain.getLimitSquared());
       if (var10000 == null) {
          return null;
@@ -228,6 +230,8 @@ public final class VehicleLaserRangefinder {
    public final CompletableFuture<VehicleLaserRangefinder.LaserReturn> measureReturnAsync(
       @NotNull ServerLevel level, @Nullable Entity source, @NotNull Vec3 start, @NotNull Vec3 direction, double range, boolean includeVehicles
    ) {
+      Double var25 = 0.0;
+      Object var23 = null;
       Intrinsics.checkNotNullParameter(level, "level");
       Intrinsics.checkNotNullParameter(start, "start");
       Intrinsics.checkNotNullParameter(direction, "direction");
@@ -261,7 +265,7 @@ public final class VehicleLaserRangefinder {
          ClipContext context = new ClipContext(start, end, net.minecraft.world.level.ClipContext.Block.COLLIDER, Fluid.NONE, source);
          missing = new LinkedHashMap();
          Intrinsics.checkNotNull(end);
-         terrain = this.traceTerrain$superbwarfare(start, end, VehicleLaserRangefinder::measureReturnAsync$lambda$7);
+         terrain = this.traceTerrain$superbwarfare(start, end, _a0 -> VehicleLaserRangefinder.measureReturnAsync$lambda$7(level, missing, context, start, end, _a0));
          if (entityHit != null) {
             Vec3 var24 = (Vec3)entityHit.getFirst();
             if (var24 != null) {
@@ -336,6 +340,7 @@ public final class VehicleLaserRangefinder {
    }
 
    private final Pair<Vec3, VehicleEntity> nearestEntityHit(ServerLevel level, Entity source, Vec3 start, Vec3 end, double maximumSquared, Vec3 known) {
+      AABB var21 = null;
       Pair closest = null;
       double var10000;
       if (known != null) {
@@ -557,6 +562,7 @@ public final class VehicleLaserRangefinder {
    ) {
       VehicleLaserRangefinder.LaserReturn var15;
       if (distance != null) {
+         double var10000 = 0.0;
          VehicleEntity var16;
          label29: {
             double it = distance.doubleValue();

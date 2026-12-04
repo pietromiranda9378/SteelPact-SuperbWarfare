@@ -174,6 +174,7 @@ public final class AircraftBombTargeting {
       if ((aircraft instanceof VehicleEntity ? (VehicleEntity)aircraft : null) == null) {
          return false;
       } else {
+         int var12 = 0;
          VehicleEntity vehicle = var10000;
          List $this$indexOfFirst$iv = gpsSlots(vehicle);
          int $i$f$indexOfFirst = 0;

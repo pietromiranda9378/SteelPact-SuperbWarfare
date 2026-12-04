@@ -475,6 +475,8 @@ public final class StoresDisplayState {
             ArrayList stations = new ArrayList();
 
             for (AircraftMountView mount : snap.getDefinition().getMounts()) {
+               List var122 = null;
+               boolean var121 = false;
                AircraftStoreView store = snap.getStores().get(snap.getSelections().get(mount.getId()));
                int var113;
                if (store == null) {

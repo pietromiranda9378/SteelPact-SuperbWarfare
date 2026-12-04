@@ -109,6 +109,8 @@ public final class FixedWingGroundContactService {
          int $i$a$_run_FixedWingGroundContactService$beginMove$minimum$1 = 0;
          $this$beginMove_u24lambda_u242.gear = CollectionsKt.emptyList();
       } else {
+         boolean var31 = false;
+         Object var15 = null;
          label82: {
             var15 = var29;
             if (this.previousPoseTick == this.vehicle.tickCount - 1) {
@@ -132,6 +134,7 @@ public final class FixedWingGroundContactService {
 
          boolean continuous = var31;
          if (this.vehicle.onGround()) {
+            double var32 = 0.0;
             label74: {
                if (continuous) {
                   double var22 = this.previousGearMinimum;
@@ -223,6 +226,7 @@ public final class FixedWingGroundContactService {
                double var15 = var19;
                Vec3 candidate = new Vec3(nativeResolved.x, Math.max(nativeResolved.y, var15), nativeResolved.z);
                if (candidate.y > 1.0E-7 && candidate.y > nativeResolved.y + 1.0E-7) {
+                  boolean var23 = false;
                   Vec3 lift = new Vec3(0.0, candidate.y, 0.0);
                   FixedWingWorldContactProbe var20 = this.probe;
                   Vec3 var10002 = Vec3.ZERO;
@@ -308,6 +312,7 @@ public final class FixedWingGroundContactService {
       Intrinsics.checkNotNullParameter(incomingVelocity, "incomingVelocity");
       Intrinsics.checkNotNullParameter(previousPosition, "previousPosition");
       if (!this.vehicle.level().isClientSide && !this.vehicle.isWreck() && this.vehicle.isFixedWingFlightVehicle()) {
+         Object var80 = null;
          Vec3 resolved = this.vehicle.position().subtract(previousPosition);
          boolean var10000;
          if (this.supportedMovement != null) {
@@ -464,6 +469,7 @@ public final class FixedWingGroundContactService {
             double authoredNormal = var86;
             double normalSquared = RangesKt.coerceAtMost(Math.max(clippedNormalSquared, authoredNormal * authoredNormal), speedSquared);
             if (!Double.isInfinite(speedSquared) && !Double.isNaN(speedSquared) && !Double.isInfinite(normalSquared) && !Double.isNaN(normalSquared)) {
+               boolean var87 = false;
                label269: {
                   boolean gearDown = !this.vehicle.hasFixedWingLandingGear() || this.vehicle.getSynchedGearRot() <= 0.15F;
                   if (gearDown && Math.abs(this.vehicle.getRoll()) <= 10.0F) {

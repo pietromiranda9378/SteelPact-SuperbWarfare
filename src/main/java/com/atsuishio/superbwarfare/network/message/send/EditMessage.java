@@ -83,7 +83,7 @@ public final class EditMessage extends ServerPacketPayload {
             return;
          }
 
-         ((VehicleEntity)vehicle).modifyGunData(((VehicleEntity)vehicle).getSeatIndex((Entity)player), EditMessage::handler$lambda$0);
+         ((VehicleEntity)vehicle).modifyGunData(((VehicleEntity)vehicle).getSeatIndex((Entity)player), _a0 -> EditMessage.handler$lambda$0(vehicle, this, player, _a0));
       } else {
          ItemStack stack = player.getMainHandItem();
          Item item = stack.getItem();
@@ -278,7 +278,7 @@ public final class EditMessage extends ServerPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<EditMessage> {
+      public static class $serializer implements GeneratedSerializer<EditMessage> {
       @NotNull
       public static final EditMessage.$serializer INSTANCE = new EditMessage.$serializer();
       @NotNull

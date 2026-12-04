@@ -54,16 +54,15 @@ public final class ModSellWarningScreen extends WarningScreen {
 
    protected void initButtons(int yOffset) {
       AbstractButton proceedButton = this.createProceedButton(yOffset);
-      this.addRenderableWidget((GuiEventListener)proceedButton);
-      this.addRenderableWidget(
-         (GuiEventListener)Button.builder(CommonComponents.GUI_BACK, ModSellWarningScreen::initButtons$lambda$0)
+      this.addRenderableWidget(proceedButton);
+      this.addRenderableWidget(Button.builder(CommonComponents.GUI_BACK, _a0 -> ModSellWarningScreen.initButtons$lambda$0(this, _a0))
             .bounds(super.width / 2 - 155 + 160, 100 + yOffset, 150, 20)
             .build()
       );
    }
 
    private final AbstractButton createProceedButton(int yOffset) {
-      Button var10000 = Button.builder(CommonComponents.GUI_PROCEED, ModSellWarningScreen::createProceedButton$lambda$1)
+      Button var10000 = Button.builder(CommonComponents.GUI_PROCEED, _a0 -> ModSellWarningScreen.createProceedButton$lambda$1(this, _a0))
          .bounds(super.width / 2 - 155, 100 + yOffset, 150, 20)
          .build();
       Intrinsics.checkNotNullExpressionValue(var10000, "build(...)");

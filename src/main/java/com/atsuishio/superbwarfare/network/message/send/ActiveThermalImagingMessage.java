@@ -46,7 +46,7 @@ public final class ActiveThermalImagingMessage extends ServerPacketPayload {
    public void handler(@NotNull Supplier<Context> $this$handler) {
       Intrinsics.checkNotNullParameter($this$handler, "this");
       ServerPlayer player = this.sender($this$handler);
-      PlayerVariable.Companion.modify((Entity)player, ActiveThermalImagingMessage::handler$lambda$0);
+      PlayerVariable.Companion.modify((Entity)player, _a0 -> ActiveThermalImagingMessage.handler$lambda$0(this, _a0));
    }
 
    public final boolean component1() {
@@ -112,7 +112,7 @@ public final class ActiveThermalImagingMessage extends ServerPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<ActiveThermalImagingMessage> {
+      public static class $serializer implements GeneratedSerializer<ActiveThermalImagingMessage> {
       @NotNull
       public static final ActiveThermalImagingMessage.$serializer INSTANCE = new ActiveThermalImagingMessage.$serializer();
       @NotNull

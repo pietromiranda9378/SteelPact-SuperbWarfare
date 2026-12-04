@@ -84,6 +84,7 @@ public final class RunningGearProfiles {
    private final RunningGearProfiles.Cached validate(RunningGearResource raw) {
       RunningGearProfiles.Cached kind;
       try {
+         List var34 = null;
          RunningGearProfiles exception = this;
          String leftWheels = raw.getType();
          String name$iv = "Type";
@@ -383,6 +384,9 @@ public final class RunningGearProfiles {
                      String var66 = "TrackRender.Sides must contain exactly LEFT and RIGHT";
                      throw new IllegalArgumentException(var66.toString());
                   } else {
+                     TrackRenderMode var100 = null;
+                     Object var97 = null;
+                     int var101 = 0;
                      Collection var92 = sides.values();
                      Intrinsics.checkNotNullExpressionValue(var92, "<get-values>(...)");
                      var $this$count$iv = var92;
@@ -550,11 +554,13 @@ public final class RunningGearProfiles {
                String var27 = "TrackRender.Auto.FarLinksBlocks must be >= 0";
                throw new IllegalArgumentException(var27.toString());
             } else {
+               boolean var41 = false;
                LinkedHashMap radiix = new LinkedHashMap();
                Map var10000 = raw.getRadii();
                Intrinsics.checkNotNullExpressionValue(var10000, "getRadii(...)");
 
-               for (Entry var4 : var10000.entrySet()) {
+               for (Entry var4 : (java.util.Set<Entry>)(java.util.Set)var10000.entrySet()) {
+                  boolean var40 = false;
                   String name;
                   Float value;
                   label84: {
@@ -670,6 +676,7 @@ public final class RunningGearProfiles {
 
       String movePrefix = var46;
       if (movePrefix != null) {
+         RunningGearSide var47 = null;
          label141: {
             label140: {
                switch (movePrefix.hashCode()) {
@@ -710,6 +717,7 @@ public final class RunningGearProfiles {
             String var43 = "TrackRender side " + raw.getSide() + " Direction must be -1 or 1";
             throw new IllegalArgumentException(var43.toString());
          } else {
+            boolean var48 = false;
             label116: {
                this.validateBounds(raw, "TrackRender side " + raw.getSide());
                float var32 = raw.getXCenter();

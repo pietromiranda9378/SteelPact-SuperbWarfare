@@ -154,7 +154,7 @@ public final class PlayerInfoSyncMessage extends ClientPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<PlayerInfoSyncMessage> {
+      public static class $serializer implements GeneratedSerializer<PlayerInfoSyncMessage> {
       @NotNull
       public static final PlayerInfoSyncMessage.$serializer INSTANCE = new PlayerInfoSyncMessage.$serializer();
       @NotNull
@@ -432,7 +432,7 @@ public final class PlayerInfoSyncMessage extends ClientPacketPayload {
       /** @deprecated */
       // $VF: synthetic class
       @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-            public class $serializer implements GeneratedSerializer<PlayerInfoSyncMessage.SyncedPlayerInfo> {
+            public static class $serializer implements GeneratedSerializer<PlayerInfoSyncMessage.SyncedPlayerInfo> {
          @NotNull
          public static final PlayerInfoSyncMessage.SyncedPlayerInfo.$serializer INSTANCE = new PlayerInfoSyncMessage.SyncedPlayerInfo.$serializer();
          @NotNull

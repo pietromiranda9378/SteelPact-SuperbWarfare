@@ -136,6 +136,7 @@ public final class AircraftLoadoutLoad {
       if (internal) {
          return TuplesKt.to(payload + rack, 0.0);
       } else {
+         Double var27 = 0.0;
          label75: {
             var10000 = store.get("DragAreaM2");
             if (var10000 != null) {

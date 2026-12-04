@@ -85,10 +85,5 @@ public class RisingSmokeParticle extends TextureSheetParticle {
          return (Particle)(new RisingSmokeParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, this.spriteSet));
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Particle createParticle(ParticleOptions p0, ClientLevel p1, double p2, double p3, double p4, double p5, double p6, double p7) {
-         return this.createParticle((SimpleParticleType)p0, p1, p2, p3, p4, p5, p6, p7);
-      }
    }
 }

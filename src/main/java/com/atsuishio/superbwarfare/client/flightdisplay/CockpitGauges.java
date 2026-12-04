@@ -287,6 +287,7 @@ public final class CockpitGauges {
             if (!staticPainted) {
                staticRequested = true;
             } else {
+               boolean var24 = false;
                label76: {
                   if (liveVehicleId == vehicle.getId()) {
                      LocalPlayer var23 = Minecraft.getInstance().player;

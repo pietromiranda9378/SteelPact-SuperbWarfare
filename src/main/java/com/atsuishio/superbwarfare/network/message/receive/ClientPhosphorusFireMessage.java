@@ -133,7 +133,7 @@ public final class ClientPhosphorusFireMessage extends ClientPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<ClientPhosphorusFireMessage> {
+      public static class $serializer implements GeneratedSerializer<ClientPhosphorusFireMessage> {
       @NotNull
       public static final ClientPhosphorusFireMessage.$serializer INSTANCE = new ClientPhosphorusFireMessage.$serializer();
       @NotNull

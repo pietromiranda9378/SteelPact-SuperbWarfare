@@ -271,6 +271,7 @@ public final class AircraftMountSweep {
                int $i$f$mapTo = 0;
 
                for (Object item$iv$iv : $this$map$iv) {
+                  boolean var67 = false;
                   JsonElement entry = (JsonElement)item$iv$iv;
                   int $i$a$_map_AircraftMountSweep$Companion$decode$1 = 0;
                   JsonObject frame = entry.getAsJsonObject();

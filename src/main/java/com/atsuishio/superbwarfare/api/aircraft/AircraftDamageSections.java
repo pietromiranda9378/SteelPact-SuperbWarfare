@@ -378,6 +378,7 @@ public final class AircraftDamageSections {
       } else if (Intrinsics.areEqual(part, "engine")) {
          var10000 = (0 <= index ? index < layout.getEngines().size() : false) ? layout.getBomber() ? 0.15 : 0.4 : null;
       } else {
+         Object var16 = null;
          Iterable $this$firstOrNull$iv = layout.getSurfaces();
          int $i$f$firstOrNull = 0;
          Iterator it = $this$firstOrNull$iv.iterator();
@@ -853,6 +854,7 @@ public final class AircraftDamageSections {
       if (var10000 == null) {
          return CollectionsKt.emptyList();
       } else {
+         Object var49 = null;
          AircraftDamageLayout layout = var10000;
          Vector3d local = new Matrix4d((Matrix4dc)vehicle.getVehicleTransform(1.0F)).invert().transformPosition(new Vector3d(center.x, center.y, center.z));
          ArrayList out = new ArrayList();
@@ -1018,7 +1020,7 @@ public final class AircraftDamageSections {
                Map destination$iv$ivx = new LinkedHashMap();
                int $i$f$filterTo = 0;
 
-               for (Entry element$iv$iv : destination$iv$iv.entrySet()) {
+               for (Entry element$iv$iv : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)destination$iv$iv.entrySet()) {
                   int $i$a$_filter_AircraftDamageSections$splash$1 = 0;
                   if (((Number)element$iv$iv.getValue()).doubleValue() > 0.0 && !struck.contains(element$iv$iv.getKey())) {
                      destination$iv$ivx.put(element$iv$iv.getKey(), element$iv$iv.getValue());
@@ -1078,7 +1080,7 @@ public final class AircraftDamageSections {
          Map shares = INSTANCE.splash$superbwarfare(INSTANCE.blastTargets$superbwarfare(vehicle, center), total, splashRadius(severeRadius), struck);
          double dealt = 0.0;
 
-         for (Entry var13 : shares.entrySet()) {
+         for (Entry var13 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)shares.entrySet()) {
             ResourceLocation id = (ResourceLocation)var13.getKey();
             double amount = ((Number)var13.getValue()).doubleValue();
             if (vehicle.isWreck()) {
@@ -1170,6 +1172,7 @@ public final class AircraftDamageSections {
          int segment = var35 != null ? var35 : 1;
          blast$default(vehicle, center, hull, severeRadius, source, null, 32, null);
          if (secondSection >= 0.0) {
+            Object var37 = null;
             Iterable $this$firstOrNull$iv = targets;
             int $i$f$firstOrNullx = 0;
 

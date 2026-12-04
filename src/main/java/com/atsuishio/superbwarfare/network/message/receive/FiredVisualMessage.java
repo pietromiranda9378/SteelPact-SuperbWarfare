@@ -111,7 +111,7 @@ public final class FiredVisualMessage extends ClientPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<FiredVisualMessage> {
+      public static class $serializer implements GeneratedSerializer<FiredVisualMessage> {
       @NotNull
       public static final FiredVisualMessage.$serializer INSTANCE = new FiredVisualMessage.$serializer();
       @NotNull

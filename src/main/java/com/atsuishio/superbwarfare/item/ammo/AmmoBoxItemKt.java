@@ -39,7 +39,7 @@ public final class AmmoBoxItemKt {
       $i$f$associateWith = 0;
       result$iv = new LinkedHashMap();
 
-      for (Entry entry$iv : var15.entrySet()) {
+      for (Entry entry$iv : (java.util.Set<Entry>)(java.util.Set)var15.entrySet()) {
          int it = ((Number)entry$iv.getValue()).intValue();
          int $i$a$_filterValues_AmmoBoxItemKt$ammoBoxData$map$2 = 0;
          if (it > 0) {
@@ -75,7 +75,7 @@ public final class AmmoBoxItemKt {
          Map $this$forEach$iv = value.getStoredAmmo();
          int $i$f$forEach = 0;
 
-         for (Entry element$iv : $this$forEach$iv.entrySet()) {
+         for (Entry element$iv : (java.util.Set<Entry>)(java.util.Set)$this$forEach$iv.entrySet()) {
             int $i$a$_forEach_AmmoBoxItemKt$ammoBoxData$1 = 0;
             Ammo ammo = (Ammo)element$iv.getKey();
             int count = ((Number)element$iv.getValue()).intValue();

@@ -98,6 +98,7 @@ public final class AircraftSeekerHud {
                      if (target != null) {
                         var10000 = VectorToolKt.worldToScreen(target);
                         if (var10000 != null) {
+                           boolean var72 = false;
                            Vec3 color;
                            label290: {
                               color = var10000;

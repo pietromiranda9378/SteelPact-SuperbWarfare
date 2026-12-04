@@ -325,6 +325,10 @@ public final class VehicleWeaponHudSnapshot {
                         null
                      );
                   } else {
+                     Object var140 = null;
+                     Object var143 = null;
+                     int var147 = 0;
+                     Object var146 = null;
                      NominalBallisticsDescriptor nominal;
                      DefaultGunData base;
                      label260: {

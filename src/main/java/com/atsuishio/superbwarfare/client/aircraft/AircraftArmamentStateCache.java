@@ -65,6 +65,7 @@ public final class AircraftArmamentStateCache {
                   AircraftArmamentStateCache.Entry previous = this.entries.get(id);
                   AircraftArmamentStateCache.Entry var50;
                   if (json.has("Definition")) {
+                     Object var48 = null;
                      AircraftArmamentSnapshot.DecodeResult decoded = AircraftArmamentSnapshot.Companion.decodeResult(json);
                      if (decoded instanceof AircraftArmamentSnapshot.DecodeResult.Invalid) {
                         return new AircraftArmamentStateCache.ReceiveResult.Rejected(id, ((AircraftArmamentSnapshot.DecodeResult.Invalid)decoded).getReason());
@@ -99,6 +100,7 @@ public final class AircraftArmamentStateCache {
 
                      JsonObject full = json.deepCopy();
                      if (!full.has("Epoch")) {
+                        boolean var46 = false;
                         label211: {
                            if (previous != null) {
                               JsonObject var45 = previous.getJson();
@@ -437,7 +439,7 @@ public final class AircraftArmamentStateCache {
       JsonObject copy = var2;
       int $i$a$_also_AircraftArmamentStateCache$copyHeader$1 = 0;
 
-      for (Map.Entry var6 : source.entrySet()) {
+      for (Map.Entry var6 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)source.entrySet()) {
          Intrinsics.checkNotNull(var6);
          String key = (String)var6.getKey();
          JsonElement value = (JsonElement)var6.getValue();

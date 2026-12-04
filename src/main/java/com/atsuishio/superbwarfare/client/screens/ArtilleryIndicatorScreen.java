@@ -131,7 +131,7 @@ public class ArtilleryIndicatorScreen extends Screen {
    }
 
    protected final void setImageWidth(int var1) {
-      this.imageWidth = i;
+      this.imageWidth = var1;
    }
 
    protected final int getImageHeight() {
@@ -139,7 +139,7 @@ public class ArtilleryIndicatorScreen extends Screen {
    }
 
    protected final void setImageHeight(int var1) {
-      this.imageHeight = i;
+      this.imageHeight = var1;
    }
 
    public void tick() {
@@ -208,9 +208,9 @@ public class ArtilleryIndicatorScreen extends Screen {
       int i = (super.width - this.imageWidth) / 2;
       int j = (super.height - this.imageHeight) / 2;
       ArtilleryIndicatorScreen.ModeButton modeButton = new ArtilleryIndicatorScreen.ModeButton(i + 99, j + 19, 64, 30);
-      this.addRenderableWidget((GuiEventListener)modeButton);
+      this.addRenderableWidget(modeButton);
       ArtilleryIndicatorScreen.DoneButton doneButton = new ArtilleryIndicatorScreen.DoneButton(i + 113, j + 54, 48, 15);
-      this.addRenderableWidget((GuiEventListener)doneButton);
+      this.addRenderableWidget(doneButton);
    }
 
    protected final void subInit() {

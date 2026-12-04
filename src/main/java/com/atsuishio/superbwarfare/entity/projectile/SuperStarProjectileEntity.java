@@ -113,7 +113,7 @@ public class SuperStarProjectileEntity extends FastThrowableProjectile {
          Intrinsics.checkNotNullExpressionValue(var10001, "registryAccess(...)");
          DamageHandlerKt.forceHurt(entity, ModDamageTypes.causeSuperStarHitDamage(var10001, (Entity)this, this.getOwner()), this.getDamageValue());
          entity.invulnerableTime = 0;
-         Mod.Companion.queueServerWork(2, _a0 -> SuperStarProjectileEntity.hitAndSlash$lambda$1(entity, level, _a0));
+         Mod.Companion.queueServerWork(2, () -> SuperStarProjectileEntity.hitAndSlash$lambda$1(entity, level, this));
       }
    }
 

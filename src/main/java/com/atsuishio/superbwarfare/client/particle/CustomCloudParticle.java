@@ -65,7 +65,7 @@ public class CustomCloudParticle extends TextureSheetParticle {
    }
 
    protected final void setCooldown(boolean var1) {
-      this.cooldown = b;
+      this.cooldown = var1;
    }
 
    protected final boolean getLight() {
@@ -73,7 +73,7 @@ public class CustomCloudParticle extends TextureSheetParticle {
    }
 
    protected final void setLight(boolean var1) {
-      this.light = b;
+      this.light = var1;
    }
 
    public int getLightColor(float partialTick) {
@@ -148,10 +148,5 @@ public class CustomCloudParticle extends TextureSheetParticle {
          );
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Particle createParticle(ParticleOptions p0, ClientLevel p1, double p2, double p3, double p4, double p5, double p6, double p7) {
-         return this.createParticle((CustomCloudOption)p0, p1, p2, p3, p4, p5, p6, p7);
-      }
    }
 }

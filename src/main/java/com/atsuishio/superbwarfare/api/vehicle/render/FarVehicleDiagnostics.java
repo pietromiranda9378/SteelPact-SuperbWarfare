@@ -246,6 +246,12 @@ public final class FarVehicleDiagnostics {
          double presentationTick = FarVehicleClient.INSTANCE.time(partialTick);
          Double previous = lastSampleTick.get(vehicle);
          if (previous == null || !(presentationTick >= previous) || !(presentationTick - previous < 0.25)) {
+            Object var36 = null;
+            Object var34 = null;
+            Object var32 = null;
+            Object var30 = null;
+            Object var38 = null;
+            Object var28 = null;
             Double segment = presentationTick;
             lastSampleTick.put(vehicle, segment);
             FarVehicleStore.Entry var10000 = FarVehicleClient.INSTANCE.getStore().get(vehicle.getId());

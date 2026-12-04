@@ -83,6 +83,7 @@ public final class AircraftMobileRadar {
             if (groundRange != null) {
                var10 = groundRange;
             } else {
+               Object var12 = null;
                label45: {
                   if (radar != null) {
                      JsonElement var11 = radar.get("Range");

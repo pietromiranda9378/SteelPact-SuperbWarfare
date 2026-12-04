@@ -90,6 +90,7 @@ public final class MissileSeekerClasses {
       if (var10000 == null) {
          return false;
       } else {
+         MissileMotorTable.Seeker var13 = null;
          MissileSeekerClasses.SeekerClass c;
          label44: {
             c = var10000;
@@ -492,6 +493,7 @@ public final class MissileSeekerClasses {
       }
 
       protected void apply(@NotNull Map<ResourceLocation, ? extends JsonElement> input, @NotNull ResourceManager resources, @NotNull ProfilerFiller profiler) {
+         Object var29 = null;
          Intrinsics.checkNotNullParameter(input, "input");
          Intrinsics.checkNotNullParameter(resources, "resources");
          Intrinsics.checkNotNullParameter(profiler, "profiler");
@@ -500,7 +502,7 @@ public final class MissileSeekerClasses {
          int $i$f$mapNotNullTo = 0;
          int $i$f$forEach = 0;
 
-         for (Entry element$iv$iv$iv : input.entrySet()) {
+         for (Entry element$iv$iv$iv : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)input.entrySet()) {
             int $i$a$_forEach_MapsKt___MapsKt$mapNotNullTo$1$iv$iv = 0;
             int $i$a$_mapNotNull_MissileSeekerClasses$Listener$apply$files$1 = 0;
             ResourceLocation id = (ResourceLocation)element$iv$iv$iv.getKey();
@@ -560,11 +562,6 @@ public final class MissileSeekerClasses {
          return Unit.INSTANCE;
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void apply(Object p0, ResourceManager p1, ProfilerFiller p2) {
-         this.apply((Map<ResourceLocation, ? extends JsonElement>)p0, p1, p2);
-      }
    }
 
          public static final class SeekerClass {
@@ -1185,6 +1182,7 @@ public final class MissileSeekerClasses {
             if (!MissileSeekerClasses.RESOLVABLE_MODES.contains(mode)) {
                return null;
             } else {
+               Object var35 = null;
                List var13 = CollectionsKt.createListBuilder();
                int $i$a$_buildList_MissileSeekerClasses$Table$resolve$keys$1 = 0;
                JsonElement var27 = store.get("MissileId");

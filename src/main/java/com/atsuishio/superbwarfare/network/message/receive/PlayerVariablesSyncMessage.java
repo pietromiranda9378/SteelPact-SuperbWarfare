@@ -78,7 +78,7 @@ public final class PlayerVariablesSyncMessage extends ClientPacketPayload {
             Entity entity = var11;
             PlayerVariable variables = (PlayerVariable)entity.getCapability(ModCapabilities.PLAYER_VARIABLE, null).orElse(new PlayerVariable());
 
-            for (Entry entry : this.data.entrySet()) {
+            for (Entry entry : (java.util.Set<Entry>)(java.util.Set)this.data.entrySet()) {
                byte type = ((Number)entry.getKey()).byteValue();
                if (type == -1) {
                   variables.setActiveThermalImaging(((Number)entry.getValue()).intValue() == 1);
@@ -175,7 +175,7 @@ public final class PlayerVariablesSyncMessage extends ClientPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<PlayerVariablesSyncMessage> {
+      public static class $serializer implements GeneratedSerializer<PlayerVariablesSyncMessage> {
       @NotNull
       public static final PlayerVariablesSyncMessage.$serializer INSTANCE = new PlayerVariablesSyncMessage.$serializer();
       @NotNull

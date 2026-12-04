@@ -68,6 +68,7 @@ public final class ModSoundInstances {
                if (var21 != null) {
                   ClientLevel level = var21;
                   if (projectile.level() == level) {
+                     boolean var25 = false;
                      label86: {
                         Entity var22 = projectile.getOwner();
                         if (!Intrinsics.areEqual(var22 != null ? var22.getUUID() : null, player.getUUID())) {

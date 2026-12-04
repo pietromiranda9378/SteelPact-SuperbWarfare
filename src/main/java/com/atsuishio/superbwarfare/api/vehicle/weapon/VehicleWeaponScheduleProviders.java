@@ -135,7 +135,7 @@ public final class VehicleWeaponScheduleProviders {
                GunData gunData = var14;
                VehicleWeaponSelection selection = new VehicleWeaponSelection(vehicle, controller, seatIndex, weaponIndex, weaponName, gunData);
 
-               for (Entry var9 : providers.snapshot().entrySet()) {
+               for (Entry var9 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)providers.snapshot().entrySet()) {
                   ResourceLocation providerId = (ResourceLocation)var9.getKey();
                   VehicleWeaponScheduleProvider provider = (VehicleWeaponScheduleProvider)var9.getValue();
 
@@ -186,6 +186,7 @@ public final class VehicleWeaponScheduleProviders {
    }
 
    private final VehicleWeaponScheduleProfile applyCadencePolicy(VehicleWeaponSelection selection, VehicleWeaponScheduleProfile profile) {
+      Object var24 = null;
       ProjectileBeltProfile belt = selection.getGunData().get(GunProp.PROJECTILE_BELT);
       ProjectileInfo projectile = selection.getGunData().get(GunProp.PROJECTILE);
       ResourceLocation var10000 = projectile.getProfile();

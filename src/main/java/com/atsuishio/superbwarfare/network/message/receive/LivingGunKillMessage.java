@@ -224,7 +224,7 @@ public final class LivingGunKillMessage extends ClientPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<LivingGunKillMessage> {
+      public static class $serializer implements GeneratedSerializer<LivingGunKillMessage> {
       @NotNull
       public static final LivingGunKillMessage.$serializer INSTANCE = new LivingGunKillMessage.$serializer();
       @NotNull

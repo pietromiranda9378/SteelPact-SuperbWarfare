@@ -133,11 +133,11 @@ public class TurretWreckEntity extends Entity {
    }
 
    public float getQuaternionX() {
-      return EntityUtilKt.<Number>getValue(QUATERNION_X, this, $$delegatedProperties[0]).floatValue();
+      return EntityUtilKt.getValue(QUATERNION_X, this, $$delegatedProperties[0]).floatValue();
    }
 
    public void setQuaternionX(float var1) {
-      EntityUtilKt.setValue(QUATERNION_X, this, $$delegatedProperties[0], f);
+      EntityUtilKt.setValue(QUATERNION_X, this, $$delegatedProperties[0], var1);
    }
 
    private static Object getQuaternionX$delegate(TurretWreckEntity var0) {
@@ -145,11 +145,11 @@ public class TurretWreckEntity extends Entity {
    }
 
    public float getQuaternionY() {
-      return EntityUtilKt.<Number>getValue(QUATERNION_Y, this, $$delegatedProperties[1]).floatValue();
+      return EntityUtilKt.getValue(QUATERNION_Y, this, $$delegatedProperties[1]).floatValue();
    }
 
    public void setQuaternionY(float var1) {
-      EntityUtilKt.setValue(QUATERNION_Y, this, $$delegatedProperties[1], f);
+      EntityUtilKt.setValue(QUATERNION_Y, this, $$delegatedProperties[1], var1);
    }
 
    private static Object getQuaternionY$delegate(TurretWreckEntity var0) {
@@ -157,11 +157,11 @@ public class TurretWreckEntity extends Entity {
    }
 
    public float getQuaternionZ() {
-      return EntityUtilKt.<Number>getValue(QUATERNION_Z, this, $$delegatedProperties[2]).floatValue();
+      return EntityUtilKt.getValue(QUATERNION_Z, this, $$delegatedProperties[2]).floatValue();
    }
 
    public void setQuaternionZ(float var1) {
-      EntityUtilKt.setValue(QUATERNION_Z, this, $$delegatedProperties[2], f);
+      EntityUtilKt.setValue(QUATERNION_Z, this, $$delegatedProperties[2], var1);
    }
 
    private static Object getQuaternionZ$delegate(TurretWreckEntity var0) {
@@ -169,11 +169,11 @@ public class TurretWreckEntity extends Entity {
    }
 
    public float getQuaternionW() {
-      return EntityUtilKt.<Number>getValue(QUATERNION_W, this, $$delegatedProperties[3]).floatValue();
+      return EntityUtilKt.getValue(QUATERNION_W, this, $$delegatedProperties[3]).floatValue();
    }
 
    public void setQuaternionW(float var1) {
-      EntityUtilKt.setValue(QUATERNION_W, this, $$delegatedProperties[3], f);
+      EntityUtilKt.setValue(QUATERNION_W, this, $$delegatedProperties[3], var1);
    }
 
    private static Object getQuaternionW$delegate(TurretWreckEntity var0) {
@@ -195,11 +195,11 @@ public class TurretWreckEntity extends Entity {
    }
 
    public float getHealth() {
-      return EntityUtilKt.<Number>getValue(HEALTH, this, $$delegatedProperties[5]).floatValue();
+      return EntityUtilKt.getValue(HEALTH, this, $$delegatedProperties[5]).floatValue();
    }
 
    public void setHealth(float var1) {
-      EntityUtilKt.setValue(HEALTH, this, $$delegatedProperties[5], f);
+      EntityUtilKt.setValue(HEALTH, this, $$delegatedProperties[5], var1);
    }
 
    private static Object getHealth$delegate(TurretWreckEntity var0) {

@@ -158,6 +158,7 @@ public final class VehicleFlightController {
    public final void acceptGroundContactPitch(float pitch) {
       if (!this.vehicle.level().isClientSide && this.hasSnapshot) {
          if (this.activeStrategy != null) {
+            FixedWingControlSurfaceSnapshot var19 = null;
             VehicleFlightStrategy strategy = this.activeStrategy;
             FixedWingFlightStrategy var10000 = strategy instanceof FixedWingFlightStrategy ? (FixedWingFlightStrategy)strategy : null;
             if ((strategy instanceof FixedWingFlightStrategy ? (FixedWingFlightStrategy)strategy : null) != null) {

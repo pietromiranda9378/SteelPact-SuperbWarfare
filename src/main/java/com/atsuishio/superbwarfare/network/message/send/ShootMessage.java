@@ -196,7 +196,7 @@ public final class ShootMessage extends ServerPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<ShootMessage> {
+      public static class $serializer implements GeneratedSerializer<ShootMessage> {
       @NotNull
       public static final ShootMessage.$serializer INSTANCE = new ShootMessage.$serializer();
       @NotNull

@@ -156,6 +156,7 @@ public final class ProjectileFactory {
                );
                return null;
             } else {
+               Object var30 = null;
                ProjectileProfiles.assign(entity, requestedProfileId);
                if (requestedProfileId == null && entity instanceof PresentedProjectile var52) {
                   String var10001 = this.presentationWeapon$superbwarfare(parameters);
@@ -345,6 +346,7 @@ public final class ProjectileFactory {
       if (prepared.getPhysicalRocket() != null || prepared.getPhysicalLaser() != null || prepared.getPhysicalTv() != null) {
          Vec3 var20;
          try {
+            boolean var33 = false;
             label191: {
                if (this.finite(parameters.shootDirection)) {
                   double projectileData = parameters.shootDirection.lengthSqr();

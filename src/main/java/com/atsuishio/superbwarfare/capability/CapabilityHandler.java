@@ -157,11 +157,6 @@ public final class CapabilityHandler {
             return (Tag)this.serializeNBT();
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public void deserializeNBT(Tag p0) {
-            this.deserializeNBT((CompoundTag)p0);
-         }
       };
    }
 

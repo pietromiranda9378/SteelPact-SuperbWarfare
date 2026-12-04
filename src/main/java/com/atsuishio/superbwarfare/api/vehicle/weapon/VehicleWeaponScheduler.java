@@ -72,7 +72,7 @@ public final class VehicleWeaponScheduler {
       super();
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       this.vehicle = vehicle;
-      this.triggerIntents = new VehicleWeaponTriggerIntents<>(VehicleWeaponScheduler::triggerIntents$lambda$1, VehicleWeaponScheduler::triggerIntents$lambda$3);
+      this.triggerIntents = new VehicleWeaponTriggerIntents<>(_a0 -> VehicleWeaponScheduler.triggerIntents$lambda$1(this, _a0), (_a0, _a1) -> VehicleWeaponScheduler.triggerIntents$lambda$3(this, _a0, _a1));
       this.states = new LinkedHashMap<>();
       this.activeTriggers = new LinkedHashMap<>();
       this.lastSeatHoldTicks = new HashMap<>();
@@ -172,7 +172,7 @@ public final class VehicleWeaponScheduler {
          this.releaseUnlessHeld(Companion.physicalWeapon$superbwarfare(this.scheduleKey(selection)));
       }
 
-      for (Entry it : this.activeTriggers.entrySet()) {
+      for (Entry it : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)this.activeTriggers.entrySet()) {
          VehicleWeaponScheduler.ScheduleKey key = (VehicleWeaponScheduler.ScheduleKey)it.getKey();
          VehicleWeaponScheduler.ActiveTrigger trigger = (VehicleWeaponScheduler.ActiveTrigger)it.getValue();
          if (trigger.getSlot() == slot && Intrinsics.areEqual(trigger.getOrigin().getController().getUUID(), controller.getUUID())) {
@@ -197,7 +197,7 @@ public final class VehicleWeaponScheduler {
          this.refreshActiveTriggers();
          Set var10000 = this.states.keySet();
          Intrinsics.checkNotNullExpressionValue(var10000, "<get-keys>(...)");
-         boolean removedStaleState = CollectionsKt.removeAll(var10000, VehicleWeaponScheduler::tick$lambda$7);
+         boolean removedStaleState = CollectionsKt.removeAll(var10000, _a0 -> VehicleWeaponScheduler.tick$lambda$7(this, _a0));
 
          for (Object var36 : this.activeTriggers.keySet()) {
             Intrinsics.checkNotNullExpressionValue(var36, "next(...)");
@@ -261,7 +261,7 @@ public final class VehicleWeaponScheduler {
          Map $this$forEach$iv = this.states;
          int $i$f$forEach = 0;
 
-         for (Entry element$iv : $this$forEach$iv.entrySet()) {
+         for (Entry element$iv : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)$this$forEach$iv.entrySet()) {
             int $i$a$_forEach_VehicleWeaponScheduler$tick$3 = 0;
             String weapon = (String)element$iv.getKey();
             VehicleWeaponScheduler.RuntimeState state = (VehicleWeaponScheduler.RuntimeState)element$iv.getValue();
@@ -272,7 +272,7 @@ public final class VehicleWeaponScheduler {
          Map $this$forEach$ivx = this.activeTriggers;
          $i$f$mapTo = 0;
 
-         for (Entry element$iv : $this$forEach$ivx.entrySet()) {
+         for (Entry element$iv : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)$this$forEach$ivx.entrySet()) {
             int $i$a$_forEach_VehicleWeaponScheduler$tick$4 = 0;
             VehicleWeaponScheduler.ScheduleKey key = (VehicleWeaponScheduler.ScheduleKey)element$iv.getKey();
             VehicleWeaponScheduler.ActiveTrigger trigger = (VehicleWeaponScheduler.ActiveTrigger)element$iv.getValue();
@@ -301,7 +301,7 @@ public final class VehicleWeaponScheduler {
                VehicleWeaponTriggerIntents var7 = this.triggerIntents;
                UUID var10001 = controller.getUUID();
                Intrinsics.checkNotNullExpressionValue(var10001, "getUUID(...)");
-               return var7.holds(var10001, seatIndex, VehicleWeaponScheduler::holdsCurrentWeapon$lambda$15);
+               return var7.holds(var10001, seatIndex, (_a0, _a1) -> VehicleWeaponScheduler.holdsCurrentWeapon$lambda$15(seatIndex, weaponIndex, name, _a0, _a1));
             }
          }
       } else {
@@ -311,7 +311,7 @@ public final class VehicleWeaponScheduler {
 
    public final boolean isWeaponTriggerActive(@NotNull String weaponName) {
       Intrinsics.checkNotNullParameter(weaponName, "weaponName");
-      return this.vehicle.level().isClientSide ? false : this.triggerIntents.anyHolding(VehicleWeaponScheduler::isWeaponTriggerActive$lambda$17);
+      return this.vehicle.level().isClientSide ? false : this.triggerIntents.anyHolding((_a0, _a1) -> VehicleWeaponScheduler.isWeaponTriggerActive$lambda$17(this, weaponName, _a0, _a1));
    }
 
    public final boolean firedWeaponThisTick(@NotNull String weaponName) {
@@ -334,7 +334,7 @@ public final class VehicleWeaponScheduler {
          this.triggerIntents
             .refresh(
                slot,
-               VehicleWeaponScheduler::refreshActiveTriggers$lambda$18,
+               _a0 -> VehicleWeaponScheduler.refreshActiveTriggers$lambda$18(this, slot, _a0),
                (Function3<? super ResolvedVehicleWeaponSchedule, ? super VehicleWeaponScheduler.TriggerIntent, ? super VehicleWeaponSlot, Boolean>)(
                   new Function3<ResolvedVehicleWeaponSchedule, VehicleWeaponScheduler.TriggerIntent, VehicleWeaponSlot, Boolean>() {
                      public final Boolean invoke(ResolvedVehicleWeaponSchedule p0, VehicleWeaponScheduler.TriggerIntent p1, VehicleWeaponSlot p2) {
@@ -602,7 +602,7 @@ public final class VehicleWeaponScheduler {
                .sanitize(this.vehicle, trigger.getResolved().getSelection(), trigger.getIntent().getTargetEntityUuid(), trigger.getIntent().getTargetPos());
             VehicleWeaponSelection selection = trigger.getResolved().getSelection();
             var8 = AircraftRoundConsolidation.INSTANCE
-               .withRequestedWeight(trigger.getResolved().getProfile().getRoundWeight(), VehicleWeaponScheduler::execute$lambda$23);
+               .withRequestedWeight(trigger.getResolved().getProfile().getRoundWeight(), () -> VehicleWeaponScheduler.execute$lambda$23(selection, this, target));
          } finally {
             this.executingSchedule = previous;
          }
@@ -630,7 +630,7 @@ public final class VehicleWeaponScheduler {
 
       List lists = var10000;
 
-      for (Entry var13 : this.states.entrySet()) {
+      for (Entry var13 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)this.states.entrySet()) {
          String weapon = (String)var13.getKey();
          VehicleWeaponScheduler.RuntimeState state = (VehicleWeaponScheduler.RuntimeState)var13.getValue();
          int seat = 0;

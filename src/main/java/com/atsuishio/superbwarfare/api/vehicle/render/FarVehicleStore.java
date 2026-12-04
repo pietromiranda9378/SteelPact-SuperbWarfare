@@ -133,6 +133,7 @@ public final class FarVehicleStore {
          }
 
          if (!var10000) {
+            Object var49 = null;
             FarVehicleStore var45 = this;
 
             try {

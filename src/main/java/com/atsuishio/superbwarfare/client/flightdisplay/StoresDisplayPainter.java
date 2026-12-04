@@ -307,6 +307,7 @@ public final class StoresDisplayPainter {
    }
 
    private final void footer(GuiGraphics g, StoresDisplayState s, DisplayPalette p, DisplayTheme theme) {
+      Object var32 = null;
       String gunTag = theme.getCyrillic() ? "ПШК" : "GUN";
       String gun = s.getGuns().isEmpty()
          ? gunTag + " ---"
@@ -366,6 +367,8 @@ public final class StoresDisplayPainter {
       }
 
       if (s.getFlares() != null || s.getChaff() != null) {
+         String var34 = null;
+         String var36 = null;
          label85: {
             Integer var33 = s.getFlares();
             if (var33 != null) {

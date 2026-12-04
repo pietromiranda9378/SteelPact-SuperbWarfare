@@ -783,6 +783,7 @@ public final class StressDiagnostics {
                         JsonObject store = var10000;
                         int copies = AircraftPylonRacks.INSTANCE.maxCopies(definition, mount, store);
                         if (copies >= 1) {
+                           boolean var29 = false;
                            label75: {
                               JsonElement var27 = store.get("Category");
                               if (Intrinsics.areEqual(var27 != null ? var27.getAsString() : null, "BOMB") && store.has("Bomb")) {
@@ -832,7 +833,7 @@ public final class StressDiagnostics {
       }
 
       public final void hold() {
-         for (Entry var2 : this.fleet.entrySet()) {
+         for (Entry var2 : (java.util.Set<Entry>)(java.util.Set)this.fleet.entrySet()) {
             VehicleEntity vehicle = (VehicleEntity)var2.getKey();
             Vec3 point = (Vec3)var2.getValue();
             if (!vehicle.isRemoved() && !vehicle.isWreck()) {
@@ -906,7 +907,7 @@ public final class StressDiagnostics {
       }
 
       public final void observeHits(boolean on) {
-         VehicleHitObserver.setListener(!on ? null : StressDiagnostics.Run::observeHits$lambda$9);
+         VehicleHitObserver.setListener(!on ? null : StressDiagnostics.(_a0, _a1, _a2, _a3) -> Run.observeHits$lambda$9(this, _a0, _a1, _a2, _a3));
       }
 
       public final void rearm() {
@@ -950,6 +951,7 @@ public final class StressDiagnostics {
                   if (var10000 == null) {
                      var34 = null;
                   } else {
+                     boolean var38 = false;
                      JsonObject store;
                      label73: {
                         store = var10000;

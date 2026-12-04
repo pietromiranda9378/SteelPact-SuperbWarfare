@@ -347,7 +347,7 @@ public final class PlayerStopRidingMessage extends ServerPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<PlayerStopRidingMessage> {
+      public static class $serializer implements GeneratedSerializer<PlayerStopRidingMessage> {
       @NotNull
       public static final PlayerStopRidingMessage.$serializer INSTANCE = new PlayerStopRidingMessage.$serializer();
       @NotNull

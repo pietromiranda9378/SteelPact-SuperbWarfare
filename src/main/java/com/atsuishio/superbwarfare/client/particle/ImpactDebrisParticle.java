@@ -77,6 +77,7 @@ public final class ImpactDebrisParticle {
          if (!state.isAir() && !state.is(Blocks.MOVING_PISTON)) {
             float normal = options.getSpeed();
             if (!Float.isInfinite(normal) && !Float.isNaN(normal)) {
+               Vec3 var37 = null;
                Vec3 px;
                boolean var10000;
                label65: {
@@ -132,10 +133,5 @@ public final class ImpactDebrisParticle {
          return null;
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Particle createParticle(ParticleOptions p0, ClientLevel p1, double p2, double p3, double p4, double p5, double p6, double p7) {
-         return this.createParticle((ImpactDebrisOption)p0, p1, p2, p3, p4, p5, p6, p7);
-      }
    }
 }

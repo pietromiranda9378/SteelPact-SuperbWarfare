@@ -722,7 +722,7 @@ public final class AircraftArmamentDiagnostics {
                this.player.startRiding(this.oldVehicle, true);
             }
 
-            for (Entry var19 : this.blocks.entrySet()) {
+            for (Entry var19 : (java.util.Set<Entry>)(java.util.Set)this.blocks.entrySet()) {
                BlockPos pos = (BlockPos)var19.getKey();
                BlockState state = (BlockState)var19.getValue();
                this.level.setBlock(pos, state, 3);

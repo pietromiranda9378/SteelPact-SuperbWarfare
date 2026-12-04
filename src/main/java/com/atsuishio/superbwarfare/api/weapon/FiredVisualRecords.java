@@ -36,6 +36,7 @@ public final class FiredVisualRecords {
       Intrinsics.checkNotNullParameter(parameters, "parameters");
       Intrinsics.checkNotNullParameter(result, "result");
       if (result.isAccepted()) {
+         ResourceLocation var12 = null;
          Entity shooter = parameters.shooter;
          Entity var10000 = parameters.ammoSupplier;
          if (parameters.ammoSupplier == null) {

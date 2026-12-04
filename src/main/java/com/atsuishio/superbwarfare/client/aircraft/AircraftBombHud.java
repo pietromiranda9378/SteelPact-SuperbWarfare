@@ -132,6 +132,7 @@ public final class AircraftBombHud {
                int var17;
                label46: {
                   if (mc.player != null) {
+                     Object var16 = null;
                      label43: {
                         LocalPlayer it = mc.player;
                         int $i$a$_let_AircraftBombHud$release$latencyMs$1 = 0;

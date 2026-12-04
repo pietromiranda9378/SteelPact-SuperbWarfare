@@ -62,6 +62,9 @@ public final class VehicleBeltScreen extends Screen {
          for (String weapon : VehicleBeltSelection.beltGuns(this.vehicle, this.seat)) {
             GunData var10000 = this.vehicle.getGunData(weapon);
             if (var10000 != null) {
+               int var30 = 0;
+               String var32 = null;
+               int var29 = 0;
                GunData data = var10000;
                List belts = VehicleBeltSelection.belts(data);
                int $i$f$indexOfFirst = 0;
@@ -141,31 +144,25 @@ public final class VehicleBeltScreen extends Screen {
       int y = 40;
 
       for (VehicleBeltScreen.Row row : CollectionsKt.take(CollectionsKt.drop(this.rows, this.page * perPage), perPage)) {
-         this.addRenderableWidget(
-            (GuiEventListener)Button.builder((Component)Component.literal("<"), VehicleBeltScreen::init$lambda$3).bounds(left + 70, y + 12, 20, 20).build()
+         this.addRenderableWidget(Button.builder((Component)Component.literal("<"), _a0 -> VehicleBeltScreen.init$lambda$3(this, row, _a0)).bounds(left + 70, y + 12, 20, 20).build()
          );
-         this.addRenderableWidget(
-            (GuiEventListener)Button.builder((Component)Component.literal(">"), VehicleBeltScreen::init$lambda$4).bounds(left + 300, y + 12, 20, 20).build()
+         this.addRenderableWidget(Button.builder((Component)Component.literal(">"), _a0 -> VehicleBeltScreen.init$lambda$4(this, row, _a0)).bounds(left + 300, y + 12, 20, 20).build()
          );
-         this.addRenderableWidget(
-            (GuiEventListener)Button.builder((Component)Component.literal("<"), VehicleBeltScreen::init$lambda$5).bounds(left + 70, y + 46, 20, 20).build()
+         this.addRenderableWidget(Button.builder((Component)Component.literal("<"), _a0 -> VehicleBeltScreen.init$lambda$5(this, row, _a0)).bounds(left + 70, y + 46, 20, 20).build()
          );
-         this.addRenderableWidget(
-            (GuiEventListener)Button.builder((Component)Component.literal(">"), VehicleBeltScreen::init$lambda$6).bounds(left + 300, y + 46, 20, 20).build()
+         this.addRenderableWidget(Button.builder((Component)Component.literal(">"), _a0 -> VehicleBeltScreen.init$lambda$6(this, row, _a0)).bounds(left + 300, y + 46, 20, 20).build()
          );
          y += 84;
       }
 
       int bottom = super.height - 30;
       if (this.rows.size() > perPage) {
-         ((Button)this.addRenderableWidget(
-               (GuiEventListener)Button.builder((Component)Component.literal("Previous guns"), VehicleBeltScreen::init$lambda$7)
+         ((Button)this.addRenderableWidget(Button.builder((Component)Component.literal("Previous guns"), _a0 -> VehicleBeltScreen.init$lambda$7(this, _a0))
                   .bounds(left, bottom - 26, 155, 20)
                   .build()
             ))
             .active = this.page > 0;
-         ((Button)this.addRenderableWidget(
-               (GuiEventListener)Button.builder((Component)Component.literal("More guns"), VehicleBeltScreen::init$lambda$8)
+         ((Button)this.addRenderableWidget(Button.builder((Component)Component.literal("More guns"), _a0 -> VehicleBeltScreen.init$lambda$8(this, _a0))
                   .bounds(left + 165, bottom - 26, 155, 20)
                   .build()
             ))
@@ -173,14 +170,11 @@ public final class VehicleBeltScreen extends Screen {
       }
 
       boolean checked = this.save != null ? this.save.selected() : false;
-      this.save = (Checkbox)this.addRenderableWidget(
-         (GuiEventListener)(new Checkbox(left, bottom - 2, 150, 20, (Component)Component.literal("Save for this vehicle"), checked))
+      this.save = (Checkbox)this.addRenderableWidget((new Checkbox(left, bottom - 2, 150, 20, (Component)Component.literal("Save for this vehicle"), checked))
       );
-      this.addRenderableWidget(
-         (GuiEventListener)Button.builder((Component)Component.literal("Apply"), VehicleBeltScreen::init$lambda$9).bounds(left + 165, bottom, 75, 20).build()
+      this.addRenderableWidget(Button.builder((Component)Component.literal("Apply"), _a0 -> VehicleBeltScreen.init$lambda$9(this, _a0)).bounds(left + 165, bottom, 75, 20).build()
       );
-      this.addRenderableWidget(
-         (GuiEventListener)Button.builder(CommonComponents.GUI_CANCEL, VehicleBeltScreen::init$lambda$10).bounds(left + 245, bottom, 75, 20).build()
+      this.addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, _a0 -> VehicleBeltScreen.init$lambda$10(this, _a0)).bounds(left + 245, bottom, 75, 20).build()
       );
    }
 

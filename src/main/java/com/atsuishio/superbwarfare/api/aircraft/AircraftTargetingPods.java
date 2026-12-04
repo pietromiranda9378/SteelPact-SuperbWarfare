@@ -102,6 +102,7 @@ public final class AircraftTargetingPods {
 
             var10000 = block.get("ExceptMounts");
             if (var10000 != null) {
+               boolean var54 = false;
                label141: {
                   JsonElement except = var10000;
                   int $i$a$_let_AircraftTargetingPods$validateStore$2$4 = 0;
@@ -117,6 +118,7 @@ public final class AircraftTargetingPods {
                         Iterator var14 = $this$all$ivx.iterator();
 
                         while (true) {
+                           boolean var52 = false;
                            if (!var14.hasNext()) {
                               var53 = true;
                               break;

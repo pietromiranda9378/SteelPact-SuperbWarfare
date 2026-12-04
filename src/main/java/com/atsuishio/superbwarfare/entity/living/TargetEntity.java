@@ -78,11 +78,11 @@ public class TargetEntity extends LivingEntity {
    }
 
    public int getDownTime() {
-      return EntityUtilKt.<Number>getValue(DOWN_TIME, this, $$delegatedProperties[0]).intValue();
+      return EntityUtilKt.getValue(DOWN_TIME, this, $$delegatedProperties[0]).intValue();
    }
 
    public void setDownTime(int var1) {
-      EntityUtilKt.setValue(DOWN_TIME, this, $$delegatedProperties[0], i);
+      EntityUtilKt.setValue(DOWN_TIME, this, $$delegatedProperties[0], var1);
    }
 
    private static Object getDownTime$delegate(TargetEntity var0) {

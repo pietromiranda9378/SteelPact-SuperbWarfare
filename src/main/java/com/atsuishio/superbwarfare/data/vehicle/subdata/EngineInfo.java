@@ -374,7 +374,7 @@ public abstract class EngineInfo {
       /** @deprecated */
       // $VF: synthetic class
       @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-            public class $serializer implements GeneratedSerializer<EngineInfo.Aircraft> {
+            public static class $serializer implements GeneratedSerializer<EngineInfo.Aircraft> {
          @NotNull
          public static final EngineInfo.Aircraft.$serializer INSTANCE = new EngineInfo.Aircraft.$serializer();
          @NotNull
@@ -831,7 +831,7 @@ public abstract class EngineInfo {
       /** @deprecated */
       // $VF: synthetic class
       @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-            public class $serializer implements GeneratedSerializer<EngineInfo.Helicopter> {
+            public static class $serializer implements GeneratedSerializer<EngineInfo.Helicopter> {
          @NotNull
          public static final EngineInfo.Helicopter.$serializer INSTANCE = new EngineInfo.Helicopter.$serializer();
          @NotNull
@@ -1153,7 +1153,7 @@ public abstract class EngineInfo {
       /** @deprecated */
       // $VF: synthetic class
       @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-            public class $serializer implements GeneratedSerializer<EngineInfo.Ship> {
+            public static class $serializer implements GeneratedSerializer<EngineInfo.Ship> {
          @NotNull
          public static final EngineInfo.Ship.$serializer INSTANCE = new EngineInfo.Ship.$serializer();
          @NotNull
@@ -1389,7 +1389,7 @@ public abstract class EngineInfo {
       /** @deprecated */
       // $VF: synthetic class
       @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-            public class $serializer implements GeneratedSerializer<EngineInfo.Tom6> {
+            public static class $serializer implements GeneratedSerializer<EngineInfo.Tom6> {
          @NotNull
          public static final EngineInfo.Tom6.$serializer INSTANCE = new EngineInfo.Tom6.$serializer();
          @NotNull
@@ -1724,7 +1724,7 @@ public abstract class EngineInfo {
       /** @deprecated */
       // $VF: synthetic class
       @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-            public class $serializer implements GeneratedSerializer<EngineInfo.Track> {
+            public static class $serializer implements GeneratedSerializer<EngineInfo.Track> {
          @NotNull
          public static final EngineInfo.Track.$serializer INSTANCE = new EngineInfo.Track.$serializer();
          @NotNull
@@ -2080,7 +2080,7 @@ public abstract class EngineInfo {
       /** @deprecated */
       // $VF: synthetic class
       @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-            public class $serializer implements GeneratedSerializer<EngineInfo.Wheel> {
+            public static class $serializer implements GeneratedSerializer<EngineInfo.Wheel> {
          @NotNull
          public static final EngineInfo.Wheel.$serializer INSTANCE = new EngineInfo.Wheel.$serializer();
          @NotNull
@@ -2411,7 +2411,7 @@ public abstract class EngineInfo {
       /** @deprecated */
       // $VF: synthetic class
       @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-            public class $serializer implements GeneratedSerializer<EngineInfo.WheelChair> {
+            public static class $serializer implements GeneratedSerializer<EngineInfo.WheelChair> {
          @NotNull
          public static final EngineInfo.WheelChair.$serializer INSTANCE = new EngineInfo.WheelChair.$serializer();
          @NotNull

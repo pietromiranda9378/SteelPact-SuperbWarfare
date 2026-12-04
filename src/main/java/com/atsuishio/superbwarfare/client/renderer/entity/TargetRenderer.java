@@ -84,18 +84,6 @@ public final class TargetRenderer extends EntityRenderer<TargetEntity> {
       return (PoseBuilder)(new ArrayPoseBuilder());
    }
 
-   // $VF: synthetic method
-   // $VF: bridge method
-   public ResourceLocation getTextureLocation(Entity p0) {
-      return this.getTextureLocation((TargetEntity)p0);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void render(Entity p0, float p1, float p2, PoseStack p3, MultiBufferSource p4, int p5) {
-      this.render((TargetEntity)p0, p1, p2, p3, p4, p5);
-   }
-
       public static final class Companion {
       private Companion() {
       }

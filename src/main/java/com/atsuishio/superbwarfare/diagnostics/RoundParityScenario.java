@@ -530,6 +530,7 @@ public final class RoundParityScenario {
    }
 
    private final void reseed(RoundParityScenario.Run r) {
+      Object var24 = null;
       long tick = r.getAge();
       r.getLevel().random.setSeed(5978658935923L + tick);
       Iterator var4 = r.getOrdered().iterator();
@@ -608,7 +609,7 @@ public final class RoundParityScenario {
             int s = var3++;
             VehicleEntity vehicle = (VehicleEntity)var2.next();
             if (!vehicle.isRemoved()) {
-               for (Entry var7 : vehicle.getGunDataMap().entrySet()) {
+               for (Entry var7 : (java.util.Set<Entry>)(java.util.Set)vehicle.getGunDataMap().entrySet()) {
                   String name = (String)var7.getKey();
                   GunData data = (GunData)var7.getValue();
                   if (GUN_ROUNDS.contains(data.get(GunProp.PROJECTILE).getItemId())) {

@@ -79,18 +79,6 @@ public final class BlueprintResearchTableBlockEntityRenderer implements BlockEnt
       return pBlockEntity.getBlockState().getValue((Property)BlueprintResearchTableBlock.PART) == BedPart.FOOT;
    }
 
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void render(BlockEntity p0, float p1, PoseStack p2, MultiBufferSource p3, int p4, int p5) {
-      this.render((BlueprintResearchTableBlockEntity)p0, p1, p2, p3, p4, p5);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public boolean shouldRender(BlockEntity p0, Vec3 p1) {
-      return this.shouldRender((BlueprintResearchTableBlockEntity)p0, p1);
-   }
-
       public static final class Companion {
       private Companion() {
       }

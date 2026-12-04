@@ -594,6 +594,7 @@ public final class FarProjectileTestScenario {
                            String var27 = "Target rejected";
                            throw new IllegalStateException(var27.toString());
                         } else {
+                           String var47 = null;
                            label140: {
                               label139: {
                                  String var18 = this.kind;
@@ -752,6 +753,8 @@ public final class FarProjectileTestScenario {
                if (this.ticks > 1800) {
                   this.finish("TIMEOUT");
                } else if (this.firedAt < 0) {
+                  boolean var51 = false;
+                  boolean var53 = false;
                   VehicleEntity var48 = this.target;
                   if (this.target == null) {
                      Intrinsics.throwUninitializedPropertyAccessException("target");
@@ -935,6 +938,7 @@ public final class FarProjectileTestScenario {
                      throw new IllegalStateException(var45.toString());
                   } else if (full && entitiesLoaded && leased && current != null && currentWeapon != null && ready) {
                      if (StringsKt.startsWith(this.kind, "aircraft_tracer", false)) {
+                        boolean var57 = false;
                         var48 = this.weapon;
                         if (this.weapon == null) {
                            Intrinsics.throwUninitializedPropertyAccessException("weapon");
@@ -1137,6 +1141,7 @@ public final class FarProjectileTestScenario {
       }
 
       private final void fire() {
+         boolean var44 = false;
          VehicleEntity var10000 = this.target;
          if (this.target == null) {
             Intrinsics.throwUninitializedPropertyAccessException("target");
@@ -1232,6 +1237,7 @@ public final class FarProjectileTestScenario {
                   String var26 = "Cold target OBB was not initialized in world space";
                   throw new IllegalStateException(var26.toString());
                } else {
+                  String var48 = null;
                   Object[] var21 = new Object[16];
                   var21[0] = "target";
                   VehicleEntity var10004 = this.target;
@@ -1349,7 +1355,7 @@ public final class FarProjectileTestScenario {
                      var10000 = null;
                   }
 
-                  var10000.modifyGunData(name, FarProjectileTestScenario.Run::fire$lambda$18);
+                  var10000.modifyGunData(name, FarProjectileTestScenario._a0 -> Run.fire$lambda$18(this, _a0));
                   var10000 = this.weapon;
                   if (this.weapon == null) {
                      Intrinsics.throwUninitializedPropertyAccessException("weapon");
@@ -1787,7 +1793,7 @@ public final class FarProjectileTestScenario {
                   Map $this$forEach$iv = this.saved;
                   int $i$f$forEach = 0;
 
-                  for (Entry element$iv : $this$forEach$iv.entrySet()) {
+                  for (Entry element$iv : (java.util.Set<Entry>)(java.util.Set)$this$forEach$iv.entrySet()) {
                      $i$f$mapTo = 0;
                      BlockPos pos = (BlockPos)element$iv.getKey();
                      BlockState state = (BlockState)element$iv.getValue();

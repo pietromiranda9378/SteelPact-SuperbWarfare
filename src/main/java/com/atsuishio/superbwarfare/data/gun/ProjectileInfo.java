@@ -184,7 +184,7 @@ public final class ProjectileInfo implements IDBasedData<ProjectileInfo>, Deseri
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<ProjectileInfo> {
+      public static class $serializer implements GeneratedSerializer<ProjectileInfo> {
       @NotNull
       public static final ProjectileInfo.$serializer INSTANCE = new ProjectileInfo.$serializer();
       @NotNull
@@ -286,45 +286,7 @@ public final class ProjectileInfo implements IDBasedData<ProjectileInfo>, Deseri
          var0.addElement("Profile", true);
          var0.addElement("CaliberMm", true);
          var0.pushClassAnnotation(
-            new STOFactory(Reflection.getOrCreateKotlinClass(ProjectileInfo.ProjectileInfoInstanceBuilder.class)) {
-               // $VF: synthetic field
-               private final Class<?> factory;
-
-               {
-                  Intrinsics.checkNotNullParameter(factory, "factory");
-                  this.factory = JvmClassMappingKt.getJavaClass(factory);
-               }
-
-               // $VF: synthetic method
-               @Override
-               public final Class factory() {
-                  return this.factory;
-               }
-
-               @Override
-               public final boolean equals(@Nullable Object other) {
-                  return !(other instanceof STOFactory var2)
-                     ? false
-                     : Intrinsics.areEqual(Reflection.getOrCreateKotlinClass(this.factory()), Reflection.getOrCreateKotlinClass(var2.factory()));
-               }
-
-               @Override
-               public final int hashCode() {
-                  return "factory".hashCode() * 127 ^ this.factory.hashCode();
-               }
-
-               @NotNull
-               @Override
-               public final String toString() {
-                  return "@com.atsuishio.superbwarfare.data.STOFactory(factory=" + this.factory + ")";
-               }
-
-               // $VF: synthetic method
-               @Override
-               public final Class annotationType() {
-                  return STOFactory.class;
-               }
-            }
+            new STOFactory.Impl(Reflection.getOrCreateKotlinClass(ProjectileInfo.ProjectileInfoInstanceBuilder.class))
          );
          descriptor = (SerialDescriptor)var0;
       }

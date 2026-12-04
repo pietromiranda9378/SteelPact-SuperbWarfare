@@ -88,11 +88,6 @@ public final class VehicleReticles {
             return ((VehicleReticles)(this)).current();
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public Object invoke() {
-            return this.invoke();
-         }
       }), (Function1<? super String, Boolean>)(new Function1<String, Boolean>() {
          public final Boolean invoke(String p0) {
             Intrinsics.checkNotNullParameter(p0, "p0");
@@ -135,7 +130,7 @@ public final class VehicleReticles {
 
       LinkedHashMap families = new LinkedHashMap();
 
-      for (Entry var6 : all.entrySet()) {
+      for (Entry var6 : (java.util.Set<Entry>)(java.util.Set)all.entrySet()) {
          ResourceLocation locationx = (ResourceLocation)var6.getKey();
          Resource resource = (Resource)var6.getValue();
          String var23 = locationx.getPath();
@@ -161,7 +156,7 @@ public final class VehicleReticles {
       } else {
          HashMap assignments = new HashMap();
 
-         for (Entry var18 : all.entrySet()) {
+         for (Entry var18 : (java.util.Set<Entry>)(java.util.Set)all.entrySet()) {
             ResourceLocation locationx = (ResourceLocation)var18.getKey();
             Resource resource = (Resource)var18.getValue();
             if (Intrinsics.areEqual(locationx.getPath(), "vehicle_reticles/assignments.json")) {
@@ -338,7 +333,7 @@ public final class VehicleReticles {
       var destination$iv$iv = new ArrayList(map.size());
       int $i$f$mapTo = 0;
 
-      for (Entry item$iv$iv : map.entrySet()) {
+      for (Entry item$iv$iv : (java.util.Set<Entry>)(java.util.Set)map.entrySet()) {
          int $i$a$_map_VehicleReticles$armedVehicles$1 = 0;
          String id = (String)item$iv$iv.getKey();
          Object data = item$iv$iv.getValue();

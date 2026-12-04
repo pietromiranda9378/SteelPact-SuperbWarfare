@@ -92,6 +92,7 @@ public final class TestAircraftPilot implements FixedWingExternalPilot {
          if ((handling instanceof ServerLevel ? (ServerLevel)handling : null) == null) {
             return null;
          } else {
+            TestAircraftTerrain var28 = null;
             ServerLevel level;
             label72: {
                level = var10000;

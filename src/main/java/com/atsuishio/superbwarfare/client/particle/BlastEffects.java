@@ -774,6 +774,7 @@ public final class BlastEffects {
 
          var68.chunkSprite = var10001;
          if (this.groundState != null) {
+            BlockPos var70 = null;
             label136: {
                if (contact != null) {
                   BlockHitResult var69 = contact.getHit();

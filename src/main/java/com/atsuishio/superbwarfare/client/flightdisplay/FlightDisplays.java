@@ -1023,6 +1023,7 @@ public final class FlightDisplays {
                                     useCrt = false;
                                     drawHousing = false;
                                  } else {
+                                    Object var84 = null;
                                     FlightDisplays.RenderSpec spec;
                                     spec = INSTANCE.specFor(i, display, geom, vid, isHeli, isAirliner, isLive && display.seat == liveSeat);
                                     label270:
@@ -1651,12 +1652,14 @@ public final class FlightDisplays {
             int var7 = 0;
 
             for (int var8 = $this$filter$iv.length; var7 < var8; var7++) {
+               boolean var25 = false;
                Object element$iv$iv;
                label52: {
                   element$iv$iv = thisCollection$iv[var7];
                   double[] it = (double[])element$iv$iv;
                   int $i$a$_filter_FlightDisplays$planform$1 = 0;
                   if (it.length >= 4) {
+                     boolean var10000 = false;
                      Intrinsics.checkNotNull(it);
                      double[] $this$all$iv = it;
                      int $i$f$all = 0;
@@ -2654,6 +2657,7 @@ public final class FlightDisplays {
                            if (var10000 != null) {
                               u = var10000;
                               if (d.width > 0.01 && d.width < 2.0) {
+                                 double var25 = 0.0;
                                  label65: {
                                     if (d.height != null) {
                                        Double var9 = d.height;

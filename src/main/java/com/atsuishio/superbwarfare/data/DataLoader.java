@@ -332,7 +332,7 @@ public final class DataLoader {
       Map destination$iv$iv = new LinkedHashMap();
       int $i$f$filterTo = 0;
 
-      for (Entry element$iv$iv : $this$filter$iv.entrySet()) {
+      for (Entry element$iv$iv : (java.util.Set<Entry>)(java.util.Set)$this$filter$iv.entrySet()) {
          int $i$a$_filter_DataLoader$onDataPackSync$1 = 0;
          if (((DataLoader.GeneralData)element$iv$iv.getValue()).getSynced()) {
             destination$iv$iv.put(element$iv$iv.getKey(), element$iv$iv.getValue());
@@ -341,7 +341,7 @@ public final class DataLoader {
 
       $i$f$filter = 0;
 
-      for (Entry element$iv : destination$iv$iv.entrySet()) {
+      for (Entry element$iv : (java.util.Set<Entry>)(java.util.Set)destination$iv$iv.entrySet()) {
          int $i$a$_forEach_DataLoader$onDataPackSync$2 = 0;
          String key = (String)element$iv.getKey();
          DataLoader.GeneralData data = (DataLoader.GeneralData)element$iv.getValue();
@@ -471,11 +471,6 @@ public final class DataLoader {
             return var10000x;
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public Object load(Object p0) {
-            return this.load(p0);
-         }
       });
       Intrinsics.checkNotNullExpressionValue(var0, "build(...)");
       JSON_OBJECT_CACHE = var0;
@@ -532,7 +527,7 @@ public final class DataLoader {
          this.synced = synced;
          this.isKtData = isKtData;
          this.onReload = onReload;
-         this.mapType$delegate = LazyKt.lazy(DataLoader.GeneralData::mapType_delegate$lambda$0);
+         this.mapType$delegate = LazyKt.lazy(DataLoader.() -> GeneralData.mapType_delegate$lambda$0(this));
       }
 
       // $VF: synthetic method

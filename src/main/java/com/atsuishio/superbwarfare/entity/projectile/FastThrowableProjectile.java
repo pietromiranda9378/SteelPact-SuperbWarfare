@@ -371,7 +371,7 @@ public abstract class FastThrowableProjectile
    }
 
    public final void setSyncedTick(int value) {
-      super.tickCount = i;
+      super.tickCount = value;
    }
 
    public FastThrowableProjectile(@NotNull EntityType<? extends ThrowableItemProjectile> pEntityType, @NotNull Level pLevel) {
@@ -414,7 +414,7 @@ public abstract class FastThrowableProjectile
 
          @Override
          public void setSteps(int value) {
-            FastThrowableProjectile.super.tickCount = i;
+            FastThrowableProjectile.super.tickCount = value;
          }
 
          @Override
@@ -471,7 +471,7 @@ public abstract class FastThrowableProjectile
 
          @Override
          public void setSteps(int value) {
-            FastThrowableProjectile.super.tickCount = i;
+            FastThrowableProjectile.super.tickCount = value;
          }
 
          @Override
@@ -528,7 +528,7 @@ public abstract class FastThrowableProjectile
 
          @Override
          public void setSteps(int value) {
-            FastThrowableProjectile.super.tickCount = i;
+            FastThrowableProjectile.super.tickCount = value;
          }
 
          @Override
@@ -877,7 +877,7 @@ public abstract class FastThrowableProjectile
          _a0 -> FastThrowableProjectile.clientContact$lambda$20(level, _a0),
          ClientImpactClip.BodyTest.SHELL,
          null,
-         (_a0, _a1, _a2, _a3) -> FastThrowableProjectile.clientContact$lambda$21(bodiesPass, _a0, _a1, _a2, _a3),
+         (_a0, _a1, _a2) -> FastThrowableProjectile.clientContact$lambda$21(bodiesPass, this, _a0, _a1, _a2),
          0
       );
    }
@@ -1302,11 +1302,6 @@ public abstract class FastThrowableProjectile
                   return ((FastThrowableProjectile)(this)).presentationLabel();
                }
 
-               // $VF: synthetic method
-               // $VF: bridge method
-               public Object invoke() {
-                  return this.invoke();
-               }
             })
          );
          StallHoldReport.presented(rate);
@@ -1660,7 +1655,7 @@ public abstract class FastThrowableProjectile
             if (pair == null) {
                this.onHitResolved(result);
             } else {
-               PairedGunImpact.resolve(pair, result, _a0 -> FastThrowableProjectile.onHit$lambda$38(result, _a0), FastThrowableProjectile::onHit$lambda$39);
+               PairedGunImpact.resolve(pair, result, _a0 -> FastThrowableProjectile.onHit$lambda$38(result, _a0), _a0 -> FastThrowableProjectile.onHit$lambda$39(this, _a0));
             }
          } finally {
             this.stampedPresentationImpact = previous;
@@ -1857,7 +1852,7 @@ public abstract class FastThrowableProjectile
                Intrinsics.checkNotNullExpressionValue(var10001, "getLocation(...)");
                this.causeExplode(var10001);
                this.firstHit = false;
-               Mod.Companion.queueServerWork(3, FastThrowableProjectile::destroyBlock$lambda$43);
+               Mod.Companion.queueServerWork(3, () -> FastThrowableProjectile.destroyBlock$lambda$43(this));
             }
 
             if ((Boolean)ExplosionConfig.EXTRA_EXPLOSION_EFFECT.get() && !ProjectileProfiles.suppressesVehicleBlockDamage((Entity)this)) {
@@ -2212,7 +2207,7 @@ public abstract class FastThrowableProjectile
                double dragProduct = 0.9999999607572647;
                RocketMotorFlight motor = this.rocketMotorFlight;
                Function2 unstep = (_a0, _a1) -> FastThrowableProjectile.acceptBallisticState$lambda$47(motor, gravity, dragProduct, _a0, _a1);
-               Function1 pathAt = FastThrowableProjectile::acceptBallisticState$lambda$48;
+               Function1 pathAt = _a0 -> FastThrowableProjectile.acceptBallisticState$lambda$48(tick, position, velocity, this, unstep, _a0);
                Pair aligned = BallisticSync.INSTANCE
                   .alignAt(
                      tick,
@@ -2234,11 +2229,6 @@ public abstract class FastThrowableProjectile
                         return ((FastThrowableProjectile)(this)).presentationLabel();
                      }
 
-                     // $VF: synthetic method
-                     // $VF: bridge method
-                     public Object invoke() {
-                        return this.invoke();
-                     }
                   }));
                   this.clientRebaseFlight(tick, position, velocity);
                } else {

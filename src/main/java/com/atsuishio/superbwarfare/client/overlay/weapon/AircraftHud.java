@@ -138,6 +138,7 @@ public final class AircraftHud {
    private final void renderFlightAim(
       VehicleEntity vehicle, Player player, GuiGraphics graphics, VehicleFlightInstrumentSnapshot flight, int width, int height, float partialTick
    ) {
+      float var40 = 0.0F;
       boolean var38;
       label84: {
          if (flight != null) {

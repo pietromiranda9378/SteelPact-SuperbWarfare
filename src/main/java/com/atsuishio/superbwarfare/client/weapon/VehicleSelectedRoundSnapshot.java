@@ -164,6 +164,7 @@ public final class VehicleSelectedRoundSnapshot {
          if (var10000 == null) {
             return null;
          } else {
+            ResourceLocation var22 = null;
             String name;
             label35: {
                AmmoConsumer selected = var10000;

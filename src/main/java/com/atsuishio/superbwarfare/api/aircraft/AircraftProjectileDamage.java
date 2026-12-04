@@ -420,6 +420,8 @@ public final class AircraftProjectileDamage {
          if ((var31 != null ? var31.getRootVehicle() : null) != vehicle) {
             Entity var32 = projectile.getOwner();
             if ((var32 != null ? var32.getRootVehicle() : null) != vehicle) {
+               Object var38 = null;
+               String var40 = null;
                AircraftProjectileDamageOverride caliber = projectile instanceof AircraftProjectileDamageOverride
                   ? (AircraftProjectileDamageOverride)projectile
                   : null;
@@ -521,6 +523,7 @@ public final class AircraftProjectileDamage {
                Level var34 = vehicle.level();
                Intrinsics.checkNotNullExpressionValue(var34, "level(...)");
                if (EliteDiagnostics.isEnabled(var34)) {
+                  Object var35 = null;
                   Object[] var26;
                   String var10005;
                   label120: {

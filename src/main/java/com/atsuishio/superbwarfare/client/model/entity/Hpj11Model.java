@@ -30,12 +30,12 @@ public final class Hpj11Model extends VehicleModel<Hpj11Entity> {
             break;
          case 112768:
             if (boneName.equals("rdr")) {
-               return Hpj11Model::collectTransform$lambda$1;
+               return (_a0, _a1, _a2) -> Hpj11Model.collectTransform$lambda$1(this, _a0, _a1, _a2);
             }
             break;
          case 3495858:
             if (boneName.equals("rdr2")) {
-               return Hpj11Model::collectTransform$lambda$1;
+               return (_a0, _a1, _a2) -> Hpj11Model.collectTransform$lambda$1(this, _a0, _a1, _a2);
             }
             break;
          case 97513422:

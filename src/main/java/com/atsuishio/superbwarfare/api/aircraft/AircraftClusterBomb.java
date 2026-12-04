@@ -337,6 +337,7 @@ public final class AircraftClusterBomb {
             if (profile != null) {
                ResolvedProjectileProfile var10000 = ProjectileProfiles.resolve(profile);
                if ((var10000 != null ? var10000.getCombat() : null) != null) {
+                  UUID var34 = null;
                   UUID dropId = tag.hasUUID("ClusterDropId") ? tag.getUUID("ClusterDropId") : null;
                   Map var29;
                   if (dropId != null) {

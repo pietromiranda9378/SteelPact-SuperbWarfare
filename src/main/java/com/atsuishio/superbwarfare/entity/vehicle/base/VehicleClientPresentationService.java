@@ -171,6 +171,7 @@ public final class VehicleClientPresentationService {
          }
 
          if (var32 == null) {
+            VehiclePoseSnapshot var38 = null;
             label68: {
                int $i$a$_run_VehicleClientPresentationService$resolveChassisPresentation$1$result$2 = 0;
                Vec3 var37 = this.state.getVehiclePoseCurrent().getAnchor();
@@ -286,7 +287,7 @@ public final class VehicleClientPresentationService {
                seatIndex,
                weaponIndex,
                $this$resolveAimPresentationFrame_u24lambda_u249.getVehicleAimPresentationMode(seatIndex, weaponIndex),
-               VehicleClientPresentationService::resolveAimPresentationFrame$lambda$9$lambda$4
+               _a0 -> VehicleClientPresentationService.resolveAimPresentationFrame$lambda$9$lambda$4(this_with, seatIndex, weaponIndex, _a0)
             );
          int liveEpoch = $this$resolveAimPresentationFrame_u24lambda_u249.getAimPresentationEpoch();
          if (this.state.getAimPresentationContinuityEpoch() != liveEpoch) {
@@ -328,6 +329,7 @@ public final class VehicleClientPresentationService {
                var10000 = this.state.getAimPresentationContinuity().get(key);
                label98:
                if (var10000 == null) {
+                  Object var34 = null;
                   Set var31 = this.state.getAimPresentationContinuity().entrySet();
                   Intrinsics.checkNotNullExpressionValue(var31, "<get-entries>(...)");
                   Iterable $this$firstOrNull$iv = var31;

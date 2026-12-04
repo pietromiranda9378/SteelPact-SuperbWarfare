@@ -106,7 +106,7 @@ public final class AircraftWreckFire {
             budget = 0;
             budget = 64;
 
-            for (Entry var5 : seen.entrySet()) {
+            for (Entry var5 : (java.util.Set<Entry>)(java.util.Set)seen.entrySet()) {
                UUID uuid;
                AircraftWreckFire.Seen value;
                VehicleEntity vehicle;
@@ -136,6 +136,7 @@ public final class AircraftWreckFire {
 
                boolean groundedWreck = var10000;
                if (groundedWreck) {
+                  AircraftTerrainBox var66 = null;
                   float flame;
                   label212: {
                      long age = RangesKt.coerceAtLeast(vehicle.level().getGameTime() - vehicle.getAircraftWreckStart(), 0L);
@@ -243,6 +244,7 @@ public final class AircraftWreckFire {
                   int localx = 0;
 
                   while (phasex.hasNext()) {
+                     Vec3 var61 = null;
                      Vec3 pointx;
                      label197: {
                         int indexx = localx++;
@@ -439,6 +441,7 @@ public final class AircraftWreckFire {
 
       List locals = var47;
       if (locals.isEmpty()) {
+         Object[] var50 = null;
          label69: {
             DefaultVehicleResource.EngineExhaustResource var48 = resource.getEngineExhaust();
             if (var48 != null) {

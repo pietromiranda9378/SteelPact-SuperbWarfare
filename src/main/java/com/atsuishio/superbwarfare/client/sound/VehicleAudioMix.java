@@ -114,11 +114,6 @@ public final class VehicleAudioMix {
                   return VehicleAudioMix.engine(p0);
                }
 
-               // $VF: synthetic method
-               // $VF: bridge method
-               public Object invoke(Object p1) {
-                  return this.invoke((VehicleSettingsCategory)p1);
-               }
             })).invoke(var1);
          }
       }
@@ -140,11 +135,6 @@ public final class VehicleAudioMix {
                   return VehicleAudioMix.firing(p0);
                }
 
-               // $VF: synthetic method
-               // $VF: bridge method
-               public Object invoke(Object p1) {
-                  return this.invoke((VehicleSettingsCategory)p1);
-               }
             })).invoke(var1);
          }
       }

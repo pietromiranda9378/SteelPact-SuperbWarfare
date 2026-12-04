@@ -1102,8 +1102,10 @@ public final class WarDiagnostics {
          if (var10000 != null) {
             String var6 = var10000.getAsString();
             if (var6 != null) {
+               String var7 = null;
                label101: {
                   label107: {
+                     String var13 = null;
                      String category = var6;
                      switch (category.hashCode()) {
                         case -1499952900:
@@ -1114,6 +1116,7 @@ public final class WarDiagnostics {
                            break label107;
                         case -1150626692:
                            if (category.equals("COMMAND_GUIDED")) {
+                              String var16 = null;
                               label85: {
                                  JsonObject var14 = store.getAsJsonObject("CommandGuidance");
                                  if (var14 != null) {
@@ -1145,6 +1148,7 @@ public final class WarDiagnostics {
                            break;
                         case 2044578:
                            if (category.equals("BOMB")) {
+                              String var10 = null;
                               label73: {
                                  JsonObject var8 = store.getAsJsonObject("Bomb");
                                  if (var8 != null) {
@@ -1792,7 +1796,7 @@ public final class WarDiagnostics {
          if ((this.age + unit.getSlot() * 13) % 100 == 0) {
             boolean cycle = (this.age / 100 + unit.getSlot()) % 2 == 0;
 
-            for (Entry var5 : vehicle.getGunDataMap().entrySet()) {
+            for (Entry var5 : (java.util.Set<Entry>)(java.util.Set)vehicle.getGunDataMap().entrySet()) {
                String name = (String)var5.getKey();
                GunData data = (GunData)var5.getValue();
                int magazine = RangesKt.coerceAtLeast(data.get(GunProp.MAGAZINE).intValue(), 1);
@@ -1806,7 +1810,7 @@ public final class WarDiagnostics {
       }
 
       public final void observeHits(boolean on) {
-         VehicleHitObserver.setListener(!on ? null : WarDiagnostics.Run::observeHits$lambda$35);
+         VehicleHitObserver.setListener(!on ? null : WarDiagnostics.(_a0, _a1, _a2, _a3) -> Run.observeHits$lambda$35(this, _a0, _a1, _a2, _a3));
       }
 
       public final void lifecycle(@NotNull WarDiagnostics.Unit unit) {
@@ -2086,6 +2090,7 @@ public final class WarDiagnostics {
             int $i$f$mapTo = 0;
 
             for (Object item$iv$iv : $this$sortedByDescending$iv) {
+               Object var99 = null;
                Pair[] element$iv;
                Pair[] var95;
                byte var10001;

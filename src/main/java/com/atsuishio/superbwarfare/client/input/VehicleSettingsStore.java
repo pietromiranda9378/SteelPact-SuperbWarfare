@@ -66,7 +66,7 @@ public final class VehicleSettingsStore {
    }
 
    public final void setAircraftEffectsVolume(float value) {
-      this.effects = Companion.level(f);
+      this.effects = Companion.level(value);
    }
 
    public final void save(@NotNull Path path) {
@@ -177,6 +177,8 @@ public final class VehicleSettingsStore {
             String var16 = path.getFileName() + " is larger than 1 MiB";
             throw new IllegalArgumentException(var16.toString());
          } else {
+            Object var29 = null;
+            boolean var30 = false;
             JsonObject root;
             String var26;
             label92: {

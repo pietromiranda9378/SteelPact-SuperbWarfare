@@ -43,7 +43,7 @@ public final class VehicleActionInputClient {
       int $i$f$filterValues = 0;
       LinkedHashMap result$iv = new LinkedHashMap();
 
-      for (Entry entry$iv : $this$filterValues$iv.entrySet()) {
+      for (Entry entry$iv : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)$this$filterValues$iv.entrySet()) {
          VehicleActionInputClient.ContextState it = (VehicleActionInputClient.ContextState)entry$iv.getValue();
          int $i$a$_filterValues_VehicleActionInputClient$sync$stale$1 = 0;
          if (it.getContext().getLevelIdentity() != levelIdentity
@@ -62,12 +62,6 @@ public final class VehicleActionInputClient {
             VehicleActionInputClient.clear(p0);
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public Object invoke(Object p1) {
-            this.invoke((ResourceLocation)p1);
-            return Unit.INSTANCE;
-         }
       });
       int $i$f$forEach = 0;
 
@@ -129,12 +123,6 @@ public final class VehicleActionInputClient {
             VehicleActionInputClient.clear(p0);
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public Object invoke(Object p1) {
-            this.invoke((ResourceLocation)p1);
-            return Unit.INSTANCE;
-         }
       });
       int $i$f$forEach = 0;
 

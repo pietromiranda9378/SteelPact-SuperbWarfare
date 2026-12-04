@@ -117,7 +117,7 @@ public final class RadarChangeModeMessage extends ServerPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<RadarChangeModeMessage> {
+      public static class $serializer implements GeneratedSerializer<RadarChangeModeMessage> {
       @NotNull
       public static final RadarChangeModeMessage.$serializer INSTANCE = new RadarChangeModeMessage.$serializer();
       @NotNull

@@ -68,7 +68,7 @@ public final class VehicleAudioProfiles extends SimplePreparableReloadListener<M
       Map var10000 = manager.listResources("sbw/vehicle_audio", VehicleAudioProfiles::prepare$lambda$0);
       Intrinsics.checkNotNullExpressionValue(var10000, "listResources(...)");
 
-      for (Entry var5 : var10000.entrySet()) {
+      for (Entry var5 : (java.util.Set<Entry>)(java.util.Set)var10000.entrySet()) {
          ResourceLocation file = (ResourceLocation)var5.getKey();
          Resource resource = (Resource)var5.getValue();
          String var24 = file.getPath();
@@ -175,6 +175,7 @@ public final class VehicleAudioProfiles extends SimplePreparableReloadListener<M
       if (var10000 == null) {
          return null;
       } else {
+         ResourceLocation var22 = null;
          JsonObject own;
          label57: {
             own = var10000;
@@ -201,7 +202,7 @@ public final class VehicleAudioProfiles extends SimplePreparableReloadListener<M
                JsonObject parent = var10000;
                JsonObject out = parent.deepCopy();
 
-               for (Entry var18 : own.entrySet()) {
+               for (Entry var18 : (java.util.Set<Entry>)(java.util.Set)own.entrySet()) {
                   Intrinsics.checkNotNull(var18);
                   String key = (String)var18.getKey();
                   JsonElement value = (JsonElement)var18.getValue();
@@ -210,7 +211,7 @@ public final class VehicleAudioProfiles extends SimplePreparableReloadListener<M
                      if (value.isJsonObject() && base != null && base.isJsonObject()) {
                         JsonObject section = base.getAsJsonObject().deepCopy();
 
-                        for (Entry var15 : value.getAsJsonObject().entrySet()) {
+                        for (Entry var15 : (java.util.Set<Entry>)(java.util.Set)value.getAsJsonObject().entrySet()) {
                            Intrinsics.checkNotNull(var15);
                            String k = (String)var15.getKey();
                            JsonElement v = (JsonElement)var15.getValue();
@@ -378,18 +379,6 @@ public final class VehicleAudioProfiles extends SimplePreparableReloadListener<M
       String var10000 = it.getPath();
       Intrinsics.checkNotNullExpressionValue(var10000, "getPath(...)");
       return StringsKt.endsWith(var10000, ".json", false);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public Object prepare(ResourceManager p0, ProfilerFiller p1) {
-      return this.prepare(p0, p1);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void apply(Object p0, ResourceManager p1, ProfilerFiller p2) {
-      this.apply((Map<ResourceLocation, JsonObject>)p0, p1, p2);
    }
 
       public static final class Engine {

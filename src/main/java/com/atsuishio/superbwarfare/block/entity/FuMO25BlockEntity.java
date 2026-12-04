@@ -470,7 +470,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
                Iterable var19 = level.getAllEntities();
                Intrinsics.checkNotNullExpressionValue(var19, "getAllEntities(...)");
                List hostileList = SequencesKt.toList(
-                  SequencesKt.mapNotNull(CollectionsKt.asSequence(var19), FuMO25BlockEntity.Companion::scanEntities$lambda$4)
+                  SequencesKt.mapNotNull(CollectionsKt.asSequence(var19), FuMO25BlockEntity._a0 -> Companion.scanEntities$lambda$4(candidates, range, pos, player, vec3, losChecks, level, _a0))
                );
                int recipients = 0;
                List var20 = level.players();
@@ -478,7 +478,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
                Sequence $this$forEach$iv = SequencesKt.filter(CollectionsKt.asSequence(var20), _a0 -> FuMO25BlockEntity.Companion.scanEntities$lambda$5(player, _a0));
                int $i$f$forEach = 0;
 
-               for (Object element$iv : $this$forEach$iv) {
+               for (Object element$iv : kotlin.sequences.SequencesKt.asIterable($this$forEach$iv)) {
                   ServerPlayer it = (ServerPlayer)element$iv;
                   int $i$a$_forEach_FuMO25BlockEntity$Companion$scanEntities$2 = 0;
                   recipients++;

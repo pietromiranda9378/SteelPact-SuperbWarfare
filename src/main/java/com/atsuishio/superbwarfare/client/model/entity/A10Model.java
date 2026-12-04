@@ -19,22 +19,22 @@ public final class A10Model extends VehicleModel<A10Entity> {
       switch (boneName.hashCode()) {
          case -1206803509:
             if (boneName.equals("missile1")) {
-               return A10Model::collectTransform$lambda$14;
+               return (_a0, _a1, _a2) -> A10Model.collectTransform$lambda$14(this, _a0, _a1, _a2);
             }
             break;
          case -1206803508:
             if (boneName.equals("missile2")) {
-               return A10Model::collectTransform$lambda$15;
+               return (_a0, _a1, _a2) -> A10Model.collectTransform$lambda$15(this, _a0, _a1, _a2);
             }
             break;
          case -1206803507:
             if (boneName.equals("missile3")) {
-               return A10Model::collectTransform$lambda$16;
+               return (_a0, _a1, _a2) -> A10Model.collectTransform$lambda$16(this, _a0, _a1, _a2);
             }
             break;
          case -1206803506:
             if (boneName.equals("missile4")) {
-               return A10Model::collectTransform$lambda$17;
+               return (_a0, _a1, _a2) -> A10Model.collectTransform$lambda$17(this, _a0, _a1, _a2);
             }
             break;
          case -791575039:
@@ -79,22 +79,22 @@ public final class A10Model extends VehicleModel<A10Entity> {
             break;
          case 3506402:
             if (boneName.equals("root")) {
-               return A10Model::collectTransform$lambda$0;
+               return (_a0, _a1, _a2) -> A10Model.collectTransform$lambda$0(this, _a0, _a1, _a2);
             }
             break;
          case 93919695:
             if (boneName.equals("bomb1")) {
-               return A10Model::collectTransform$lambda$11;
+               return (_a0, _a1, _a2) -> A10Model.collectTransform$lambda$11(this, _a0, _a1, _a2);
             }
             break;
          case 93919696:
             if (boneName.equals("bomb2")) {
-               return A10Model::collectTransform$lambda$12;
+               return (_a0, _a1, _a2) -> A10Model.collectTransform$lambda$12(this, _a0, _a1, _a2);
             }
             break;
          case 93919697:
             if (boneName.equals("bomb3")) {
-               return A10Model::collectTransform$lambda$13;
+               return (_a0, _a1, _a2) -> A10Model.collectTransform$lambda$13(this, _a0, _a1, _a2);
             }
             break;
          case 98228355:

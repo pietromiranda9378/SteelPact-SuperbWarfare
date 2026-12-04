@@ -61,22 +61,19 @@ public final class RamWarningScreen extends Screen {
       int yx = RangesKt.coerceAtLeast(super.height - 80, 110);
       this.controls
          .add(
-            this.addRenderableWidget(
-               (GuiEventListener)Button.builder((Component)Component.literal("Don’t show again"), RamWarningScreen::init$lambda$0)
+            this.addRenderableWidget(Button.builder((Component)Component.literal("Don’t show again"), _a0 -> RamWarningScreen.init$lambda$0(this, _a0))
                   .bounds(x, yx, buttonWidthx, 20)
                   .build()
             )
          );
       this.controls
          .add(
-            this.addRenderableWidget(
-               (GuiEventListener)Button.builder((Component)Component.literal("Allocate 16GB and restart"), RamWarningScreen::init$lambda$2)
+            this.addRenderableWidget(Button.builder((Component)Component.literal("Allocate 16GB and restart"), _a0 -> RamWarningScreen.init$lambda$2(this, _a0))
                   .bounds(x, yx + 24, buttonWidthx, 20)
                   .build()
             )
          );
-      this.cancelButton = (Button)this.addRenderableWidget(
-         (GuiEventListener)Button.builder((Component)Component.literal(this.busy ? "Cancel" : "Continue"), RamWarningScreen::init$lambda$3)
+      this.cancelButton = (Button)this.addRenderableWidget(Button.builder((Component)Component.literal(this.busy ? "Cancel" : "Continue"), _a0 -> RamWarningScreen.init$lambda$3(this, _a0))
             .bounds(x, yx + 48, buttonWidthx, 20)
             .build()
       );

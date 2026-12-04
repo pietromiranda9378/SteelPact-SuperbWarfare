@@ -226,7 +226,7 @@ public final class RunningGearRenderState {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<RunningGearRenderState> {
+      public static class $serializer implements GeneratedSerializer<RunningGearRenderState> {
       @NotNull
       public static final RunningGearRenderState.$serializer INSTANCE = new RunningGearRenderState.$serializer();
       @NotNull

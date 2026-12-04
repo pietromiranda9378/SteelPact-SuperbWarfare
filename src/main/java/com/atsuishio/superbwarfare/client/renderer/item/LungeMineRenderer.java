@@ -50,7 +50,7 @@ public class LungeMineRenderer extends GeoItemRenderer<LungeMine> {
    }
 
    protected final void setRenderArms(boolean var1) {
-      this.renderArms = b;
+      this.renderArms = var1;
    }
 
    @Nullable
@@ -190,12 +190,6 @@ public class LungeMineRenderer extends GeoItemRenderer<LungeMine> {
             stack, animatable, bone, type, buffer, bufferIn, isReRender, partialTick, packedLightIn, packedOverlayIn, red, green, blue, alpha
          );
       }
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public RenderType getRenderType(GeoAnimatable p0, ResourceLocation p1, MultiBufferSource p2, float p3) {
-      return this.getRenderType((LungeMine)p0, p1, p2, p3);
    }
 
    // $VF: synthetic method

@@ -82,7 +82,7 @@ public final class FireKeyMessage extends ServerPacketPayload {
                data.item.onFireKeyPress(data, (Player)player, this.zoom);
             } else if (this.type == 1) {
                data.item.onFireKeyRelease(data, (Player)player, Double.isNaN(this.power) ? 0.0 : RangesKt.coerceIn(this.power, 0.0, 1.0), this.zoom);
-               Mod.Companion.queueServerWork(4, FireKeyMessage::handler$lambda$0);
+               Mod.Companion.queueServerWork(4, () -> FireKeyMessage.handler$lambda$0(this, player, stack));
             }
 
             data.save();
@@ -197,7 +197,7 @@ public final class FireKeyMessage extends ServerPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<FireKeyMessage> {
+      public static class $serializer implements GeneratedSerializer<FireKeyMessage> {
       @NotNull
       public static final FireKeyMessage.$serializer INSTANCE = new FireKeyMessage.$serializer();
       @NotNull

@@ -123,6 +123,7 @@ public final class WarheadFragmentPolicy {
       } else {
          Vec3 var34;
          if (axis != null) {
+            boolean var10000 = false;
             label80: {
                int $i$a$_takeIf_WarheadFragmentPolicy$direction$validAxis$1 = 0;
                double v = axis.x;
@@ -312,6 +313,7 @@ public final class WarheadFragmentPolicy {
                if (var10000 != null) {
                   JsonObject var17 = var10000.getAsJsonObject();
                   if (var17 != null) {
+                     String var20 = null;
                      JsonObject j = var17;
                      double count = j.get("Count").getAsDouble();
                      double hits = j.get("MaxHitsPerTarget").getAsDouble();

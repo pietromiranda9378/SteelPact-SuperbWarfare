@@ -133,6 +133,7 @@ public final class AircraftStorePerformance {
    }
 
    private final AircraftStorePerformance.Stats motorStats(JsonObject store, JsonObject motor, JsonObject flight) {
+      boolean var28 = false;
       double corner;
       double mach;
       double var25;
@@ -252,6 +253,7 @@ public final class AircraftStorePerformance {
    }
 
    private final AircraftStorePerformance.Stats launched(JsonObject store, String category, AircraftStorePerformance.Sources sources) {
+      double var65 = 0.0;
       String[] profileId = new String[]{"GUN_POD", "ROCKET_POD"};
       String var10000 = SetsKt.setOf(profileId).contains(category) ? this.text(store, "GunProfile") : null;
       if (var10000 == null) {
@@ -350,6 +352,7 @@ public final class AircraftStorePerformance {
          AircraftStorePerformance.Figure var33 = var68;
          return new AircraftStorePerformance.Stats(var33, var32, var31, var30, var29, var28, var27);
       } else {
+         AircraftStorePerformance.Figure var66 = null;
          AircraftStorePerformance.Figure var73;
          AircraftStorePerformance.Figure var10001;
          AircraftStorePerformance.Figure var10002;
@@ -763,6 +766,7 @@ public final class AircraftStorePerformance {
 
                   AircraftStorePerformance.LoadedProfiles $this$propulsion_u24lambda_u245;
                   try {
+                     Object var44 = null;
                      label74: {
                         $this$propulsion_u24lambda_u245 = var30;
                         int $i$a$_runCatching_AircraftStorePerformance$LoadedProfiles$propulsion$4 = 0;

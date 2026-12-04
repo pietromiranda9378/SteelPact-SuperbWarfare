@@ -200,6 +200,7 @@ public final class FarVehicleRenderer {
 
                         Triple vehicle;
                         try {
+                           Object var99 = null;
                            label624: {
                               VehicleEntity var97 = FarVehicleClient.INSTANCE.resolve(entry, event.getPartialTick());
                               if (var97 != null) {

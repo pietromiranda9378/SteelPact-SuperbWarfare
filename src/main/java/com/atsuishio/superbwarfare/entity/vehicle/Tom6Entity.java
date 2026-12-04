@@ -110,7 +110,7 @@ public class Tom6Entity extends GeoVehicleEntity {
          }
 
          ServerLevel level = var10000;
-         this.modifyGunData("MelonBomb", Tom6Entity::afterVehicleTick$lambda$1);
+         this.modifyGunData("MelonBomb", _a0 -> Tom6Entity.afterVehicleTick$lambda$1(this, passenger, level, worldPosition, _a0));
          this.level().playSound(null, this.getOnPos(), SoundEvents.IRON_DOOR_OPEN, SoundSource.PLAYERS, 1.0F, 1.0F);
          this.setUpInputDown(false);
       }
@@ -178,10 +178,4 @@ public class Tom6Entity extends GeoVehicleEntity {
       );
    }
 
-   // $VF: synthetic method
-   // $VF: bridge method
-   @Override
-   public Object computeProperties(DefaultDataSupplier data, Object rawData) {
-      return this.computeProperties((VehicleData)data, (DefaultVehicleData)rawData);
-   }
 }

@@ -273,7 +273,7 @@ public final class VehicleSettings {
    }
 
    public final void setAircraftEffectsVolume(float value) {
-      this.store().setAircraftEffectsVolume(f);
+      this.store().setAircraftEffectsVolume(value);
       levelsDirty = true;
       this.pushLevels();
    }

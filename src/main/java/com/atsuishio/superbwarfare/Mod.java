@@ -110,10 +110,10 @@ public final class Mod {
       ModVillagers.INSTANCE.register(bus);
       ModRecipes.INSTANCE.register(bus);
       ModCommandArguments.COMMAND_ARGUMENT_TYPES.register(bus);
-      bus.addListener(Mod::_init_$lambda$1);
-      bus.addListener(Mod::_init_$lambda$2);
+      bus.addListener(_a0 -> Mod._init_$lambda$1(this, _a0));
+      bus.addListener(_a0 -> Mod._init_$lambda$2(this, _a0));
       bus.addListener(Mod::_init_$lambda$3);
-      bus.addListener(Mod::_init_$lambda$4);
+      bus.addListener(_a0 -> Mod._init_$lambda$4(this, _a0));
       if (TACZGunEventHandler.INSTANCE.compatCondition()) {
          MinecraftForge.EVENT_BUS.addListener(TACZGunEventHandler.INSTANCE::entityHurtByTACZGun);
       }

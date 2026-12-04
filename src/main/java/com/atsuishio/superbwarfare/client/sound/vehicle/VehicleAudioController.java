@@ -168,6 +168,7 @@ public final class VehicleAudioController {
                   VehicleEntity vehicle = (VehicleEntity)((Pair)var22.next()).component1();
                   VehicleAudioProfiles.Profile var33 = this.profile(vehicle);
                   if (var33 != null) {
+                     VehicleAudioController.State var35 = null;
                      label126: {
                         VehicleAudioProfiles.Profile profile = var33;
                         VehicleAudioController.State var34 = states.get(vehicle.getUUID());
@@ -950,6 +951,7 @@ public final class VehicleAudioController {
             if (var61 != null) {
                ResourceLocation sound = var61;
                if (!crew && now >= state.getFlybyQuietUntil()) {
+                  Vec3 var63 = null;
                   label63: {
                      if (mc.player != null) {
                         Entity var62 = mc.player.getRootVehicle();

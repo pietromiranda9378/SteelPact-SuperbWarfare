@@ -62,9 +62,9 @@ public final class BlueprintResearchTableScreen extends AbstractContainerScreen<
       super.init();
       int i = (super.width - super.imageWidth) / 2;
       int j = (super.height - super.imageHeight) / 2;
-      this.addRenderableWidget((GuiEventListener)(new BlueprintResearchTableScreen.CraftButton(i + 73, j + 75)));
-      this.addRenderableWidget((GuiEventListener)(new BlueprintResearchTableScreen.PageButton(i + 182, j + 160, false)));
-      this.addRenderableWidget((GuiEventListener)(new BlueprintResearchTableScreen.PageButton(i + 207, j + 160, true)));
+      this.addRenderableWidget((new BlueprintResearchTableScreen.CraftButton(i + 73, j + 75)));
+      this.addRenderableWidget((new BlueprintResearchTableScreen.PageButton(i + 182, j + 160, false)));
+      this.addRenderableWidget((new BlueprintResearchTableScreen.PageButton(i + 207, j + 160, true)));
    }
 
    protected void renderLabels(@NotNull GuiGraphics pGuiGraphics, int pMouseX, int pMouseY) {

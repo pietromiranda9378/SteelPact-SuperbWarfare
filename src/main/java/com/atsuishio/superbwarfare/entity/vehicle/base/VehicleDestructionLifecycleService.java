@@ -306,6 +306,7 @@ public final class VehicleDestructionLifecycleService {
    }
 
    private final void spawnTurretWreckEntity(Vec3 position, Vec3 launch, ResourceLocation vehicleId, VehicleDestructionContext context) {
+      String var8 = null;
       Object var10002 = ModEntities.TURRET_WRECK.get();
       Intrinsics.checkNotNullExpressionValue(var10002, "get(...)");
       var10002 = (EntityType)var10002;
@@ -348,9 +349,9 @@ public final class VehicleDestructionLifecycleService {
       if (charge > 0.0 && TntBlast.active(charge)) {
          ResourceLocation var10001 = context.explosionCauseId();
          double kg = charge * (Intrinsics.areEqual(var10001 != null ? var10001.getPath() : null, "ammo_rack") ? 2.0 : 1.0);
-         Mod.Companion.queueServerWork(1, VehicleDestructionLifecycleService::performVehicleExplosion$lambda$1);
+         Mod.Companion.queueServerWork(1, () -> VehicleDestructionLifecycleService.performVehicleExplosion$lambda$1(this, context, kg));
       } else if (!(radius <= 0.0F)) {
-         Mod.Companion.queueServerWork(1, VehicleDestructionLifecycleService::performVehicleExplosion$lambda$3);
+         Mod.Companion.queueServerWork(1, () -> VehicleDestructionLifecycleService.performVehicleExplosion$lambda$3(this, context, radius, destroyInfo));
       }
    }
 

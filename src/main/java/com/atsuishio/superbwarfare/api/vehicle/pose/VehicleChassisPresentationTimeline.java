@@ -652,6 +652,7 @@ public final class VehicleChassisPresentationTimeline {
       if (var10000 == null) {
          return true;
       } else {
+         int var19 = 0;
          VehiclePoseSnapshot newest = var10000;
          double target = newest.getServerTick() - 2.0;
          List $this$indexOfLast$iv = this.samples;

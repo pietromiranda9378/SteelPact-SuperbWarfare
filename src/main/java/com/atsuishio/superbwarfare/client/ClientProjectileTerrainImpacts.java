@@ -71,11 +71,6 @@ public final class ClientProjectileTerrainImpacts {
                return ((ClientProjectileTerrainImpacts)this.receiver).read(p0);
             }
 
-            // $VF: synthetic method
-            // $VF: bridge method
-            public Object invoke(Object p1) {
-               return this.invoke((ClientProjectileTerrainImpacts.Step)p1);
-            }
          }
       ),
       (Function2<? super UUID, ? super ClientProjectileTerrainImpacts.Contact, Unit>)(
@@ -86,12 +81,6 @@ public final class ClientProjectileTerrainImpacts {
                ((ClientProjectileTerrainImpacts)(INSTANCE)).emit(p0, p1);
             }
 
-            // $VF: synthetic method
-            // $VF: bridge method
-            public Object invoke(Object p1, Object p2) {
-               this.invoke((UUID)p1, (ClientProjectileTerrainImpacts.Contact)p2);
-               return Unit.INSTANCE;
-            }
          }
       ),
       ClientTerrainImpact::new

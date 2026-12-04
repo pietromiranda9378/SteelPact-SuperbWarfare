@@ -30,6 +30,7 @@ public final class TvCameraCollision {
       Intrinsics.checkNotNullParameter(clipHitDistance, "clipHitDistance");
       Intrinsics.checkNotNullParameter(isSolid, "isSolid");
       if (heading.lengthSqr() > 1.0E-8) {
+         Vec3 var17 = null;
          Vec3 dir = heading.normalize();
          double ahead = RangesKt.coerceAtLeast(eyeAhead, 0.0);
          Vec3 desired = base.add(dir.scale(ahead));

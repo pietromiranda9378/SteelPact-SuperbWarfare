@@ -144,7 +144,7 @@ public final class ClientIndicatorMessage extends ClientPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<ClientIndicatorMessage> {
+      public static class $serializer implements GeneratedSerializer<ClientIndicatorMessage> {
       @NotNull
       public static final ClientIndicatorMessage.$serializer INSTANCE = new ClientIndicatorMessage.$serializer();
       @NotNull

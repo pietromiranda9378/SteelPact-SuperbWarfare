@@ -168,7 +168,7 @@ public final class PassengerWeaponFireExclusion {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<PassengerWeaponFireExclusion> {
+      public static class $serializer implements GeneratedSerializer<PassengerWeaponFireExclusion> {
       @NotNull
       public static final PassengerWeaponFireExclusion.$serializer INSTANCE = new PassengerWeaponFireExclusion.$serializer();
       @NotNull

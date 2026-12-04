@@ -129,7 +129,7 @@ public class ArtilleryEntity extends GeoVehicleEntity {
    }
 
    public void setDepressed(boolean var1) {
-      EntityUtilKt.setValue(DEPRESSED, this, $$delegatedProperties[2], b);
+      EntityUtilKt.setValue(DEPRESSED, this, $$delegatedProperties[2], var1);
    }
 
    private static Object getDepressed$delegate(ArtilleryEntity var0) {
@@ -151,11 +151,11 @@ public class ArtilleryEntity extends GeoVehicleEntity {
    }
 
    public int getRadius() {
-      return EntityUtilKt.<Number>getValue(RADIUS, this, $$delegatedProperties[4]).intValue();
+      return EntityUtilKt.getValue(RADIUS, this, $$delegatedProperties[4]).intValue();
    }
 
    public void setRadius(int var1) {
-      EntityUtilKt.setValue(RADIUS, this, $$delegatedProperties[4], i);
+      EntityUtilKt.setValue(RADIUS, this, $$delegatedProperties[4], var1);
    }
 
    private static Object getRadius$delegate(ArtilleryEntity var0) {
@@ -167,7 +167,7 @@ public class ArtilleryEntity extends GeoVehicleEntity {
    }
 
    public void setLockTurret(boolean var1) {
-      EntityUtilKt.setValue(LOCK_TURRET, this, $$delegatedProperties[5], b);
+      EntityUtilKt.setValue(LOCK_TURRET, this, $$delegatedProperties[5], var1);
    }
 
    private static Object getLockTurret$delegate(ArtilleryEntity var0) {

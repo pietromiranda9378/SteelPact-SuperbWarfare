@@ -101,7 +101,7 @@ public class DogTagEditorScreen extends Screen {
    }
 
    protected final void setImageWidth(int var1) {
-      this.imageWidth = i;
+      this.imageWidth = var1;
    }
 
    protected final int getImageHeight() {
@@ -109,7 +109,7 @@ public class DogTagEditorScreen extends Screen {
    }
 
    protected final void setImageHeight(int var1) {
-      this.imageHeight = i;
+      this.imageHeight = var1;
    }
 
    public boolean isPauseScreen() {
@@ -196,13 +196,13 @@ public class DogTagEditorScreen extends Screen {
 
       for (int k = 0; k < 16; k++) {
          DogTagEditorScreen.ColorButton button = new DogTagEditorScreen.ColorButton((short)k, i + 6 + k % 2 * 22, j + 62 + k / 2 * 10, 18, 8);
-         this.addRenderableWidget((GuiEventListener)button);
+         this.addRenderableWidget(button);
       }
 
       DogTagEditorScreen.ColorButton eraserButton = new DogTagEditorScreen.ColorButton((short)-1, i + 17, j + 143, 18, 8);
-      this.addRenderableWidget((GuiEventListener)eraserButton);
+      this.addRenderableWidget(eraserButton);
       DogTagEditorScreen.FinishButton finishButton = new DogTagEditorScreen.FinishButton(i + 6, j + 167, 40, 13);
-      this.addRenderableWidget((GuiEventListener)finishButton);
+      this.addRenderableWidget(finishButton);
    }
 
    protected final void subInit() {
@@ -214,7 +214,7 @@ public class DogTagEditorScreen extends Screen {
       this.getName().setTextColorUneditable(-1);
       this.getName().setBordered(false);
       this.getName().setMaxLength(30);
-      this.getName().setResponder(DogTagEditorScreen::subInit$lambda$0);
+      this.getName().setResponder(_a0 -> DogTagEditorScreen.subInit$lambda$0(this, _a0));
       this.addWidget((GuiEventListener)this.getName());
       this.getName().setEditable(true);
    }

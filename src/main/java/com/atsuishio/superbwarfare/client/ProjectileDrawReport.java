@@ -99,7 +99,7 @@ public final class ProjectileDrawReport {
          INSTANCE.logStallOvershoot("");
       }
 
-      for (Entry var3 : tracker.getEased().entrySet()) {
+      for (Entry var3 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)tracker.getEased().entrySet()) {
          ContactEase.Kind kind = (ContactEase.Kind)var3.getKey();
          DrawTracker.Counts counts = (DrawTracker.Counts)var3.getValue();
          Long last = lastEasedNs.get(kind);
@@ -126,7 +126,7 @@ public final class ProjectileDrawReport {
          INSTANCE.logStallOvershoot(" (logged at disconnect)");
       }
 
-      for (Entry var1 : tracker.getEased().entrySet()) {
+      for (Entry var1 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)tracker.getEased().entrySet()) {
          ContactEase.Kind kind = (ContactEase.Kind)var1.getKey();
          DrawTracker.Counts counts = (DrawTracker.Counts)var1.getValue();
          if (counts.getFrames() > 0) {

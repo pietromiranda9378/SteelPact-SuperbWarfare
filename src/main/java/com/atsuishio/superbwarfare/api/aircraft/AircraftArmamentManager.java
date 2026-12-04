@@ -510,6 +510,7 @@ public final class AircraftArmamentManager {
          if (var34 == null) {
             return null;
          } else {
+            List var37 = null;
             JsonObject def = var34;
             AircraftWeaponGroups.Group var35 = INSTANCE.groupFor$superbwarfare(vehicle, gunName);
             AircraftWeaponGroups.Group var36;
@@ -580,6 +581,7 @@ public final class AircraftArmamentManager {
                   if (var42 == null) {
                      return null;
                   } else {
+                     int var47 = 0;
                      store = var42;
                      $i$f$firstOrNull = INSTANCE.rackCount(vehicle, activeMountId);
                      label111:
@@ -767,7 +769,7 @@ public final class AircraftArmamentManager {
       }
 
       if (definition != null) {
-         for (Entry var19 : AircraftGunTurrets.INSTANCE.defaults(definition).entrySet()) {
+         for (Entry var19 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)AircraftGunTurrets.INSTANCE.defaults(definition).entrySet()) {
             String station = (String)var19.getKey();
             String fit = (String)var19.getValue();
             if (!nbt.contains(station)) {
@@ -1000,6 +1002,7 @@ public final class AircraftArmamentManager {
             if (var10000 == null) {
                return 1;
             } else {
+               int var20 = 0;
                JsonObject store;
                store = var10000;
                label31:
@@ -1272,6 +1275,7 @@ public final class AircraftArmamentManager {
          int $i$f$forEach = 0;
 
          for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
+            Object var28 = null;
             label29: {
                int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                JsonObject pair = (JsonObject)element$iv$iv$iv;
@@ -1432,7 +1436,7 @@ public final class AircraftArmamentManager {
       if (!plan.getNet().isEmpty()) {
          LinkedHashMap items = new LinkedHashMap();
 
-         for (Entry var5 : plan.getNet().entrySet()) {
+         for (Entry var5 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)plan.getNet().entrySet()) {
             String id;
             int delta;
             Item var10000;
@@ -1509,6 +1513,7 @@ public final class AircraftArmamentManager {
 
          var16 = (List)destination$iv$iv;
       } else {
+         String var17 = null;
          label36: {
             if (mapped != null) {
                var17 = mapped.getAsString();
@@ -1532,6 +1537,7 @@ public final class AircraftArmamentManager {
       if (var10000 == null) {
          return CollectionsKt.emptyList();
       } else {
+         long var33 = 0L;
          JsonObject def;
          def = var10000;
          label91:
@@ -1578,6 +1584,7 @@ public final class AircraftArmamentManager {
             int $i$f$forEach = 0;
 
             for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
+               Object var39 = null;
                label82: {
                   int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
                   JsonObject mount = (JsonObject)element$iv$iv$iv;
@@ -1771,6 +1778,7 @@ public final class AircraftArmamentManager {
             int $i$a$_flatMap_AircraftArmamentManager$gunPodChannels$3 = 0;
             List var54;
             if (equippedOnly) {
+               String var56 = null;
                label90: {
                   if (chosen != null) {
                      JsonElement var55 = chosen.get(mount.get("Id").getAsString());
@@ -1811,6 +1819,7 @@ public final class AircraftArmamentManager {
             int $i$f$filterTo = 0;
 
             for (Object element$iv$ivx : $this$filter$iv) {
+               String var58 = null;
                label109: {
                   String id = (String)element$iv$ivx;
                   int $i$a$_filter_AircraftArmamentManager$gunPodChannels$3$1 = 0;
@@ -1874,6 +1883,7 @@ public final class AircraftArmamentManager {
          int $i$f$flatMapTo = 0;
 
          for (Object element$iv$iv : $this$flatMap$iv) {
+            Iterable var18 = null;
             label48: {
                JsonObject mount = (JsonObject)element$iv$iv;
                int $i$a$_flatMap_AircraftArmamentManager$rocketPodChannels$1 = 0;
@@ -1881,6 +1891,7 @@ public final class AircraftArmamentManager {
                if (var16 != null) {
                   String var17 = var16.getAsString();
                   if (var17 != null) {
+                     String var24 = null;
                      String id;
                      id = var17;
                      label42:
@@ -1992,6 +2003,7 @@ public final class AircraftArmamentManager {
                var10000 = store.get("Category");
                String var20 = var10000 != null ? var10000.getAsString() : null;
                if (var20 != null) {
+                  String var55 = null;
                   label140: {
                      switch (var20.hashCode()) {
                         case -1499952900:
@@ -2212,6 +2224,7 @@ public final class AircraftArmamentManager {
             while (var4.hasNext()) {
                int seat = ((Number)var4.next()).intValue();
                if (seat >= 0 && seat < vehicle.getMaxPassengers()) {
+                  int var24 = 0;
                   List $this$indexOfFirst$iv = vehicle.getWeaponIds(seat);
                   $i$f$map = 0;
                   int index$iv = 0;
@@ -2272,6 +2285,7 @@ public final class AircraftArmamentManager {
             && INSTANCE.operator(player, vehicle)
             && vehicle.isVehicleActionFireAllowed()
             && vehicle.seatWeaponAuthorized(seatIndex, weaponId)) {
+               List var24 = null;
             AircraftWeaponGroups.Group var22 = INSTANCE.groupFor$superbwarfare(vehicle, weaponId);
             AircraftWeaponGroups.Group var23;
             if (var22 != null) {
@@ -2449,6 +2463,7 @@ public final class AircraftArmamentManager {
                   var92 = false;
                } else {
                   for (Object element$iv : $this$any$iv) {
+                     boolean var91 = false;
                      label251: {
                         JsonObject pair = (JsonObject)element$iv;
                         int $i$a$_any_AircraftArmamentManager$allowsWeapon$3 = 0;
@@ -2480,11 +2495,16 @@ public final class AircraftArmamentManager {
                            }
 
                            if (var72) {
+                              boolean var75 = false;
                               label237: {
                                  JsonElement var73 = chosen.get(pair.get("Id").getAsString());
                                  if (var73 != null) {
                                     String var74 = var73.getAsString();
                                     if (var74 != null) {
+                                       boolean var90 = false;
+                                       Object var87 = null;
+                                       ResourceLocation var88 = null;
+                                       String var82 = null;
                                        String id;
                                        id = var74;
                                        int $i$a$_let_AircraftArmamentManager$allowsWeapon$3$2 = 0;
@@ -2755,7 +2775,7 @@ public final class AircraftArmamentManager {
       Intrinsics.checkNotNullParameter(stores, "stores");
       int left = budget;
 
-      for (Entry var5 : stores.entrySet()) {
+      for (Entry var5 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)stores.entrySet()) {
          Intrinsics.checkNotNull(var5);
          JsonElement value = (JsonElement)var5.getValue();
          JsonObject store = value.getAsJsonObject();
@@ -2785,6 +2805,7 @@ public final class AircraftArmamentManager {
    @JvmStatic
    @NotNull
    public static final JsonObject snapshot(@NotNull VehicleEntity vehicle) {
+      Object var55 = null;
       JsonObject var1;
       JsonObject var56;
       label89: {
@@ -2824,7 +2845,7 @@ public final class AircraftArmamentManager {
       var6 = "Counts";
       $i$a$_also_AircraftArmamentManager$snapshot$1$1 = 0;
 
-      for (Entry var37 : INSTANCE.selection(vehicle).entrySet()) {
+      for (Entry var37 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)INSTANCE.selection(vehicle).entrySet()) {
          Intrinsics.checkNotNull(var37);
          String key = (String)var37.getKey();
          AircraftArmamentManager var57 = INSTANCE;
@@ -3161,7 +3182,7 @@ public final class AircraftArmamentManager {
             Map $this$forEach$iv = var22.getNet();
             int $i$f$forEach = 0;
 
-            for (Entry element$iv : $this$forEach$iv.entrySet()) {
+            for (Entry element$iv : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)$this$forEach$iv.entrySet()) {
                int $i$a$_forEach_AircraftArmamentManager$reply$3$1$1 = 0;
                String ammo = (String)element$iv.getKey();
                int delta = ((Number)element$iv.getValue()).intValue();
@@ -3358,7 +3379,7 @@ public final class AircraftArmamentManager {
       if (!vehicle.level().isClientSide && seat >= 0) {
          boolean active = false;
 
-         for (Entry var4 : leases.entrySet()) {
+         for (Entry var4 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)leases.entrySet()) {
             ServerPlayer player = (ServerPlayer)var4.getKey();
             AircraftArmamentManager.Lease lease = (AircraftArmamentManager.Lease)var4.getValue();
             if (lease.getVehicle() == vehicle && lease.getSight()) {
@@ -3546,6 +3567,7 @@ public final class AircraftArmamentManager {
                   } else if (request.getEpoch() != lease.getEpoch()) {
                      reply$default(INSTANCE, player, lease, false, "Controls refreshed; try again.", true, 4, null);
                   } else {
+                     String var68 = null;
                      label403: {
                         label402: {
                            now = player.serverLevel().getGameTime();
@@ -3811,6 +3833,7 @@ public final class AircraftArmamentManager {
                                  break;
                               case 189790255:
                                  if (e.equals("STABILIZE")) {
+                                    boolean var76 = false;
                                     label343: {
                                        if (lease.getPod()) {
                                           JsonElement var75 = body.get("Pod");
@@ -3906,6 +3929,7 @@ public final class AircraftArmamentManager {
                                  }
                            }
                         } catch (IllegalArgumentException var22) {
+                           Object var70 = null;
                            String var91;
                            label318: {
                               var70 = INSTANCE;
@@ -3947,6 +3971,7 @@ public final class AircraftArmamentManager {
    }
 
    private final String presetName(JsonObject body) {
+      boolean var15 = false;
       String var13;
       label48: {
          JsonElement var10000 = body.get("Name");
@@ -3968,6 +3993,7 @@ public final class AircraftArmamentManager {
          name = var13;
          int $this$none$iv = name.length();
          if (1 <= $this$none$iv ? $this$none$iv < 33 : false) {
+            boolean var14 = false;
             CharSequence $this$none$ivx = name;
             int $i$f$none = 0;
             int var5 = 0;
@@ -4012,6 +4038,7 @@ public final class AircraftArmamentManager {
          String var39 = "Invalid loadout.";
          throw new IllegalArgumentException(var39.toString());
       } else {
+         boolean var134 = false;
          JsonObject var10001 = definition(vehicle);
          Intrinsics.checkNotNull(var10001);
          Iterable $this$associateBy$iv = this.mounts(var10001);
@@ -4033,7 +4060,7 @@ public final class AircraftArmamentManager {
          Intrinsics.checkNotNull(var10001);
          Set turrets = var10000.defaults(var10001).keySet();
 
-         for (Entry currentlySelected : choices.entrySet()) {
+         for (Entry currentlySelected : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)choices.entrySet()) {
             Intrinsics.checkNotNull(currentlySelected);
             String key = (String)currentlySelected.getKey();
             JsonElement entry = (JsonElement)currentlySelected.getValue();
@@ -4124,6 +4151,7 @@ public final class AircraftArmamentManager {
             throw new IllegalArgumentException(var60.toString());
          } else {
             for (String keyxx : nbt.getAllKeys()) {
+               Integer var137 = null;
                JsonObject store;
                label272: {
                   var10000 = AircraftArmamentRegistry.INSTANCE.getStores().get(new ResourceLocation(nbt.getString(keyxx)));
@@ -4163,6 +4191,8 @@ public final class AircraftArmamentManager {
 
                   var139 = var93;
                } else {
+                  Object var154 = null;
+                  Object var140 = null;
                   String var157;
                   boolean var159;
                   int var10003;
@@ -4236,6 +4266,7 @@ public final class AircraftArmamentManager {
                   Iterator var85 = $this$associateWith$iv.iterator();
 
                   while (true) {
+                     boolean var146 = false;
                      if (!var85.hasNext()) {
                         var147 = true;
                         break;
@@ -4602,6 +4633,7 @@ public final class AircraftArmamentManager {
                   String var54 = "A targeting pod is a sensor, not a weapon.";
                   throw new IllegalArgumentException(var54.toString());
                } else {
+                  boolean var78 = false;
                   label204: {
                      String[] weapon = new String[]{"VISUAL_ONLY", "TARGETING_POD", "ELECTRONIC_SUPPORT", "ECM_POD", "FUEL_TANK"};
                      if (!SetsKt.setOf(weapon).contains(categoryx)) {
@@ -4629,6 +4661,7 @@ public final class AircraftArmamentManager {
                      String weapon = (String)CollectionsKt.singleOrNull(this.nativeWeapons$superbwarfare(pair, id));
                      String[] weaponId = new String[]{"LASER_GUIDED", "COMMAND_GUIDED"};
                      if (SetsKt.setOf(weaponId).contains(categoryx) || guidedMissile || bomb || cruise) {
+                        String var81 = null;
                         String weaponIdx = "AircraftStore:" + pair.get("Id").getAsString();
                         int seat = AircraftMissileLaunchers.releasingSeat(definition(vehicle), this.effectiveSeat(player, vehicle));
                         String[] selectedGroup = new String[]{vehicle.getGunName(seat), null};
@@ -4669,6 +4702,7 @@ public final class AircraftArmamentManager {
                            String var62 = "Select this store in a weapon slot first.";
                            throw new IllegalArgumentException(var62.toString());
                         } else {
+                           boolean var82 = false;
                            if (guidedMissile) {
                               int lock = AircraftMissileLauncher.INSTANCE
                                  .update(vehicle, player, selectedGroupx, store, this.helmetLine(vehicle, player, selectedGroupx, store));
@@ -4739,7 +4773,7 @@ public final class AircraftArmamentManager {
                                  } else {
                                     Vec3 offset = AircraftPylonRacks.INSTANCE.launchOffset(pair, store, this.rackCount(vehicle, key), used, id);
                                     if (!AircraftSensorTelemetry.INSTANCE
-                                       .launch(vehicle, player, selectedGroupx, store, AircraftArmamentManager::fire$lambda$189)) {
+                                       .launch(vehicle, player, selectedGroupx, store, () -> AircraftArmamentManager.fire$lambda$189(guidedMissile, vehicle, player, selectedGroup, mount, store, offset, launchForward, bomb, cruise))) {
                                        int $i$a$_require_AircraftArmamentManager$fire$16 = 0;
                                        String var74 = "Munition release failed or launch conditions changed.";
                                        throw new IllegalArgumentException(var74.toString());
@@ -4777,6 +4811,9 @@ public final class AircraftArmamentManager {
             String var30 = "Laser is measuring terrain; please wait.";
             throw new IllegalArgumentException(var30.toString());
          } else {
+            boolean var82 = false;
+            Vec3 var79 = null;
+            Object var81 = null;
             long var66;
             if (stabilizeOnly) {
                JsonElement var10000 = body.get("StabilizeRequest");
@@ -4799,6 +4836,7 @@ public final class AircraftArmamentManager {
             Vec3 direction = null;
             double range = 0.0;
             if (podMode) {
+               boolean var70 = false;
                if (!lease.getPod()) {
                   int $i$a$_require_AircraftArmamentManager$designateAsync$2 = 0;
                   String var39 = "Activate the targeting pod first.";
@@ -4865,6 +4903,7 @@ public final class AircraftArmamentManager {
                JsonElement var74 = pod.get("Range");
                range = RangesKt.coerceIn(var74 != null ? var74.getAsDouble() : 8192.0, 1.0, 8192.0);
             } else {
+               Object var77 = null;
                label333: {
                   localPosition = new Vec3(0.0, vehicle.getBbHeight() * 0.5, 1.0);
                   Vector3d d = transform.transformDirection(new Vector3d(0.0, 0.0, 1.0)).normalize();
@@ -4872,6 +4911,7 @@ public final class AircraftArmamentManager {
                   JsonElement var75 = body.get("Camera");
                   Vec3 view = (var75 != null ? var75.getAsBoolean() : false) ? AircraftArmamentRegistry.INSTANCE.vector(body.get("Direction")) : null;
                   if (view != null) {
+                     boolean var76 = false;
                      label325: {
                         int $i$a$_takeIf_AircraftArmamentManager$designateAsync$5 = 0;
                         double level = view.x;
@@ -4927,6 +4967,7 @@ public final class AircraftArmamentManager {
                Vec3 clientOriginx = var79;
                double slack = 6.0 + vehicle.getDeltaMovement().length() * 3.0;
                if (clientOriginx != null) {
+                  boolean var80 = false;
                   label277: {
                      int $i$a$_takeIf_AircraftArmamentManager$designateAsync$origin$1 = 0;
                      double equipmentRevision = clientOriginx.x;
@@ -5191,6 +5232,9 @@ public final class AircraftArmamentManager {
          if ((designatorId instanceof ServerLevel ? (ServerLevel)designatorId : null) == null) {
             return new AircraftArmamentManager.LaserDesignation(point, null, null);
          } else {
+            UUID var32 = null;
+            VehicleEntity var33 = null;
+            VehicleEntity var28 = null;
             ServerLevel level;
             CompoundTag tag;
             label109: {
@@ -5373,6 +5417,7 @@ public final class AircraftArmamentManager {
                var120 = null;
             } else {
                label336: {
+                  List var118 = null;
                   JsonObject store;
                   label301: {
                      store = var115;
@@ -5476,6 +5521,7 @@ public final class AircraftArmamentManager {
       int $i$f$mapTox = 0;
 
       for (Object item$iv$iv : display) {
+         Object var121 = null;
          String weaponx;
          JsonObject storex;
          String var133;
@@ -5541,6 +5587,8 @@ public final class AircraftArmamentManager {
             ? AircraftMissileLauncher.INSTANCE.update(vehicle, player, weaponxx, storexx, this.helmetLine(vehicle, player, weaponxx, storexx))
             : this.sharedLockStatus(AircraftMissileLauncher.INSTANCE.state(vehicle, weaponxx));
          if (displayChannel != null && Intrinsics.areEqual(weaponxx, displayChannel.getWeaponId())) {
+            Object var100 = null;
+            String var127 = null;
             CompoundTag state = AircraftMissileLauncher.INSTANCE.state(vehicle, weaponxx);
             AircraftArmamentManager var99 = this;
 
@@ -5725,6 +5773,7 @@ public final class AircraftArmamentManager {
       Object var10000;
       while (true) {
          if (var6.hasNext()) {
+            boolean var16 = false;
             Object element$iv;
             label41: {
                label40: {
@@ -5800,6 +5849,7 @@ public final class AircraftArmamentManager {
                Vec3 var9 = (Vec3)((($this$helmetReport_u24lambda_u24233) instanceof kotlin.Result.Failure) ? null : $this$helmetReport_u24lambda_u24233);
                Vec3 var22;
                if (var9 != null) {
+                  boolean var10000 = false;
                   label82: {
                      int $i$a$_takeIf_AircraftArmamentManager$helmetReport$direction$2 = 0;
                      double var13 = var9.x;
@@ -5848,6 +5898,7 @@ public final class AircraftArmamentManager {
          if ((var6 instanceof ServerLevel ? (ServerLevel)var6 : null) == null) {
             return null;
          } else {
+            Vec3 var16 = null;
             label40: {
                ServerLevel level = var10000;
                Entity var13 = level.getEntity(state.getUUID("TargetUUID"));
@@ -5895,6 +5946,7 @@ public final class AircraftArmamentManager {
 
          var10000 = (Double)((($this$helmetLine_u24lambda_u24237) instanceof kotlin.Result.Failure) ? null : $this$helmetLine_u24lambda_u24237);
          if (var10000 != null) {
+            Vec3 var28 = null;
             double cone = var10000;
             AircraftArmamentManager.Lease var25 = leases.get(player);
             AircraftArmamentManager.Lease var26;
@@ -6598,7 +6650,7 @@ public final class AircraftArmamentManager {
       Intrinsics.checkNotNullParameter($origin, "$origin");
       Intrinsics.checkNotNullParameter($direction, "$direction");
       Double distance = laser != null ? laser.getDistance() : null;
-      $level.getServer().execute(AircraftArmamentManager::designateAsync$lambda$202$lambda$201);
+      $level.getServer().execute((_a0, _a1) -> AircraftArmamentManager.designateAsync$lambda$202(level, stabilizeOnly, lease, player, generation, vehicle, podMode, equipmentRevision, range, hold, origin, direction, stabilizeRequest, _a0, _a1)$lambda$201);
       return Unit.INSTANCE;
    }
 

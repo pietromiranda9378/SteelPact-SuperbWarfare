@@ -21,7 +21,7 @@ public @interface STOFactory {
    Class<? extends StringInstanceBuilder<?>> factory();
 
    // $VF: synthetic class
-      public class Impl implements STOFactory {
+      public static class Impl implements STOFactory {
       // $VF: synthetic field
       private final Class factory;
 
@@ -35,6 +35,11 @@ public @interface STOFactory {
       @Override
       public final Class factory() {
          return this.factory;
+      }
+
+      @Override
+      public Class<? extends java.lang.annotation.Annotation> annotationType() {
+         return STOFactory.class;
       }
    }
 }

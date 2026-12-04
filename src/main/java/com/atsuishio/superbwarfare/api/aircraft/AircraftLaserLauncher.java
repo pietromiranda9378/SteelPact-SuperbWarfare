@@ -79,6 +79,7 @@ public final class AircraftLaserLauncher {
                      int $i$a$_let_AircraftLaserLauncher$launch$profileId$1 = 0;
                      ResourceLocation var49 = ResourceLocation.tryParse(p0);
                      if (var49 != null) {
+                        Vec3 var52 = null;
                         ResourceLocation profileId = var49;
                         if (ProjectileProfiles.hasConflictingPhysicalPropulsion(profileId)) {
                            return false;
@@ -170,6 +171,7 @@ public final class AircraftLaserLauncher {
                                     if (!Double.isInfinite(commandMode) && !Double.isNaN(commandMode)) {
                                        commandMode = forward.z;
                                        if (!Double.isInfinite(commandMode) && !Double.isNaN(commandMode)) {
+                                          String var57 = null;
                                           label210: {
                                              JsonObject var55 = store.getAsJsonObject("CommandGuidance");
                                              if (var55 != null) {

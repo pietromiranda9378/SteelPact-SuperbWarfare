@@ -371,6 +371,7 @@ public final class ProjectileProfiles {
          if (this.hasConflictingPhysicalPropulsion$superbwarfare(data)) {
             return null;
          } else {
+            ResourceLocation var50 = null;
             ProjectileCombatData combatData = data.getCombat();
             ProjectileCombatDescriptor var47;
             if (combatData == null) {
@@ -818,6 +819,7 @@ public final class ProjectileProfiles {
             if ((entity instanceof ProfiledProjectile ? (ProfiledProjectile)entity : null) == null) {
                return false;
             } else {
+               Object var7 = null;
                ResourceLocation var9;
                ResourceLocation var10002;
                label35: {
@@ -942,6 +944,7 @@ public final class ProjectileProfiles {
       Intrinsics.checkNotNullParameter(projectile, "projectile");
       Intrinsics.checkNotNullParameter(buffer, "buffer");
       if (buffer.isReadable()) {
+         ResolvedProjectileProfile var25 = null;
          ResourceLocation var10000;
          if (buffer.readBoolean()) {
             if (!buffer.isReadable()) {

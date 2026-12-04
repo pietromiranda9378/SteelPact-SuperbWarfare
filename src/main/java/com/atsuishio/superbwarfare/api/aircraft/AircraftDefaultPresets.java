@@ -173,7 +173,7 @@ public final class AircraftDefaultPresets {
 
       Map available = destination$iv$iv;
 
-      for (Entry var21 : selections.entrySet()) {
+      for (Entry var21 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)selections.entrySet()) {
          String mountId = (String)var21.getKey();
          String storeId = (String)var21.getValue();
          JsonObject var10000 = (JsonObject)available.get(mountId);
@@ -348,7 +348,7 @@ public final class AircraftDefaultPresets {
          if (var23 != null) {
             JsonObject aircraftObj = var23;
 
-            for (Entry var5 : aircraftObj.entrySet()) {
+            for (Entry var5 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)aircraftObj.entrySet()) {
                Intrinsics.checkNotNull(var5);
                String vehKey = (String)var5.getKey();
                JsonElement presetsEl = (JsonElement)var5.getValue();
@@ -358,14 +358,14 @@ public final class AircraftDefaultPresets {
                   JsonObject presetsObj = presetsEl.getAsJsonObject();
                   LinkedHashMap presetMap = new LinkedHashMap();
 
-                  for (Entry var12 : presetsObj.entrySet()) {
+                  for (Entry var12 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)presetsObj.entrySet()) {
                      Intrinsics.checkNotNull(var12);
                      String presetName = (String)var12.getKey();
                      JsonElement selEl = (JsonElement)var12.getValue();
                      JsonObject selObj = selEl.getAsJsonObject();
                      LinkedHashMap choices = new LinkedHashMap();
 
-                     for (Entry var18 : selObj.entrySet()) {
+                     for (Entry var18 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)selObj.entrySet()) {
                         Intrinsics.checkNotNull(var18);
                         String mId = (String)var18.getKey();
                         JsonElement sId = (JsonElement)var18.getValue();

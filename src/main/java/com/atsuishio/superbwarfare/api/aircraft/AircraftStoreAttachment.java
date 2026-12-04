@@ -187,6 +187,7 @@ public final class AircraftStoreAttachment {
          String var65 = "Failed requirement.";
          throw new IllegalArgumentException(var65.toString());
       } else {
+         boolean var164 = false;
          AircraftStoreAttachment.PylonAdapter var10000;
          if (pylonAdapter != null) {
             int $i$a$_takeIf_AircraftStoreAttachment$layout$activePylon$1 = 0;
@@ -354,6 +355,8 @@ public final class AircraftStoreAttachment {
                if (only != null && $this$map$iv != only) {
                   var173 = null;
                } else {
+                  AircraftStoreAttachment.Face var168 = null;
+                  Object var167 = null;
                   List var166 = (List)CollectionsKt.getOrNull(stations, $this$map$iv);
                   if (var166 == null) {
                      var166 = CollectionsKt.emptyList();
@@ -662,6 +665,7 @@ public final class AircraftStoreAttachment {
          String var10 = what + " must be a finite [pitch, yaw, roll]";
          throw new IllegalArgumentException(var10.toString());
       } else {
+         boolean var11 = false;
          Vec3 v;
          label43: {
             v = var10000;
@@ -738,6 +742,7 @@ public final class AircraftStoreAttachment {
                String var47 = "Station Point is too far from its mount";
                throw new IllegalArgumentException(var47.toString());
             } else {
+               AircraftStoreAttachment.Face var71 = null;
                label119: {
                   JsonElement var69 = obj.get("Face");
                   if (var69 != null) {
@@ -1129,6 +1134,7 @@ public final class AircraftStoreAttachment {
                String var10 = "SideModels holds the Right model";
                throw new IllegalArgumentException(var10.toString());
             } else {
+               boolean var13 = false;
                JsonElement right;
                label28: {
                   right = sides.get("Right");
@@ -1268,7 +1274,7 @@ public final class AircraftStoreAttachment {
          } else {
             LinkedHashMap out = new LinkedHashMap();
 
-            for (Entry var5 : raw.getAsJsonObject().entrySet()) {
+            for (Entry var5 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)raw.getAsJsonObject().entrySet()) {
                Intrinsics.checkNotNull(var5);
                String name = (String)var5.getKey();
                JsonElement value = (JsonElement)var5.getValue();
@@ -1322,7 +1328,7 @@ public final class AircraftStoreAttachment {
          } else {
             LinkedHashMap out = new LinkedHashMap();
 
-            for (Entry var5 : raw.getAsJsonObject().entrySet()) {
+            for (Entry var5 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)raw.getAsJsonObject().entrySet()) {
                Intrinsics.checkNotNull(var5);
                String name = (String)var5.getKey();
                JsonElement value = (JsonElement)var5.getValue();
@@ -1387,7 +1393,7 @@ public final class AircraftStoreAttachment {
             merged.remove("SideModels");
          }
 
-         for (Entry var6 : override.entrySet()) {
+         for (Entry var6 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)override.entrySet()) {
             Intrinsics.checkNotNull(var6);
             String k = (String)var6.getKey();
             JsonElement v = (JsonElement)var6.getValue();
@@ -1446,7 +1452,7 @@ public final class AircraftStoreAttachment {
                               JsonObject template = (JsonObject)var10000;
                               JsonObject merged = template.deepCopy();
 
-                              for (Entry var17 : obj.entrySet()) {
+                              for (Entry var17 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)obj.entrySet()) {
                                  Intrinsics.checkNotNull(var17);
                                  String k = (String)var17.getKey();
                                  JsonElement v = (JsonElement)var17.getValue();
@@ -1465,6 +1471,7 @@ public final class AircraftStoreAttachment {
 
             JsonElement rawPylon = mount.get("PylonAdapter");
             if (rawPylon != null && !rawPylon.isJsonNull()) {
+               String var49 = null;
                label152: {
                   JsonElement var47 = mount.get("Id");
                   if (var47 != null) {
@@ -1554,6 +1561,7 @@ public final class AircraftStoreAttachment {
          if (raw.isJsonNull()) {
             return null;
          } else {
+            String var11 = null;
             label32: {
                var10000 = mount.get("Id");
                if (var10000 != null) {
@@ -1646,7 +1654,7 @@ public final class AircraftStoreAttachment {
             Set allowed = var25;
             LinkedHashMap result = new LinkedHashMap();
 
-            for (Entry var14 : raw.getAsJsonObject().entrySet()) {
+            for (Entry var14 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)raw.getAsJsonObject().entrySet()) {
                Intrinsics.checkNotNull(var14);
                String id = (String)var14.getKey();
                JsonElement value = (JsonElement)var14.getValue();
@@ -1814,6 +1822,8 @@ public final class AircraftStoreAttachment {
             ResourceLocation var14 = var33;
             var32 = new AircraftStoreAttachment.SideModel(var14, fallbackTexture);
          } else {
+            ResourceLocation var31 = null;
+            boolean var29 = false;
             label68: {
                if (rightEl.isJsonObject()) {
                   Set var10000 = rightEl.getAsJsonObject().keySet();
@@ -1933,6 +1943,7 @@ public final class AircraftStoreAttachment {
       JsonElement var10000 = effective.get(key);
       int var10;
       if (var10000 != null) {
+         boolean var9 = false;
          JsonElement el;
          label29: {
             el = var10000;
@@ -2095,6 +2106,8 @@ public final class AircraftStoreAttachment {
          String var46 = context + ": cannot combine SideModels with RightModel/RightTexture";
          throw new IllegalArgumentException(var46.toString());
       } else {
+         Vec3 var113 = null;
+         Set var125 = null;
          label236: {
             model = this.parseResourceLocation(effective.get("Model"), context + " Model");
             texture = this.parseResourceLocation(effective.get("Texture"), context + " Texture");
@@ -2174,6 +2187,8 @@ public final class AircraftStoreAttachment {
          } else if (!effective.has("RightModel") && !effective.has("RightTexture")) {
             var117 = null;
          } else {
+            Object var119 = null;
+            ResourceLocation var121 = null;
             label211: {
                JsonElement var118 = effective.get("RightModel");
                if (var118 != null) {
@@ -2361,6 +2376,8 @@ public final class AircraftStoreAttachment {
          String var22 = "Unknown RackAdapter key";
          throw new IllegalArgumentException(var22.toString());
       } else {
+         Vec3 var69 = null;
+         Object var67 = null;
          label133: {
             JsonElement var65 = raw.get("AdapterRef");
             if (var65 != null) {
@@ -2384,7 +2401,7 @@ public final class AircraftStoreAttachment {
                JsonObject merged = rot;
                int $i$a$_also_AircraftStoreAttachment$parseAdapter$effective$1$2 = 0;
 
-               for (Entry var14 : raw.entrySet()) {
+               for (Entry var14 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)raw.entrySet()) {
                   Intrinsics.checkNotNull(var14);
                   String k = (String)var14.getKey();
                   JsonElement v = (JsonElement)var14.getValue();
@@ -2548,6 +2565,7 @@ public final class AircraftStoreAttachment {
          }
 
          if (it.getAsBoolean()) {
+            boolean var47 = false;
             label182: {
                var10000 = store.get("Category");
                if (Intrinsics.areEqual(var10000 != null ? var10000.getAsString() : null, "ROCKET_POD")) {

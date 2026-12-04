@@ -98,7 +98,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setLeftWheelRot(float var1) {
-      this.leftWheelRot = f;
+      this.leftWheelRot = var1;
    }
 
    protected final float getRightWheelRot() {
@@ -106,7 +106,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setRightWheelRot(float var1) {
-      this.rightWheelRot = f;
+      this.rightWheelRot = var1;
    }
 
    protected final float getLeftTrack() {
@@ -114,7 +114,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setLeftTrack(float var1) {
-      this.leftTrack = f;
+      this.leftTrack = var1;
    }
 
    protected final float getRightTrack() {
@@ -122,7 +122,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setRightTrack(float var1) {
-      this.rightTrack = f;
+      this.rightTrack = var1;
    }
 
    protected final float getTurretYRot() {
@@ -130,7 +130,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setTurretYRot(float var1) {
-      this.turretYRot = f;
+      this.turretYRot = var1;
    }
 
    protected final float getTurretXRot() {
@@ -138,7 +138,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setTurretXRot(float var1) {
-      this.turretXRot = f;
+      this.turretXRot = var1;
    }
 
    protected final float getBarrelPitch() {
@@ -146,7 +146,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setBarrelPitch(float var1) {
-      this.barrelPitch = f;
+      this.barrelPitch = var1;
    }
 
    protected final float getRecoilShake() {
@@ -154,7 +154,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setRecoilShake(float var1) {
-      this.recoilShake = f;
+      this.recoilShake = var1;
    }
 
    protected final float getPassengerWeaponStationYaw() {
@@ -162,7 +162,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setPassengerWeaponStationYaw(float var1) {
-      this.passengerWeaponStationYaw = f;
+      this.passengerWeaponStationYaw = var1;
    }
 
    protected final float getPassengerWeaponStationPitchRadians() {
@@ -170,7 +170,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setPassengerWeaponStationPitchRadians(float var1) {
-      this.passengerWeaponStationPitchRadians = f;
+      this.passengerWeaponStationPitchRadians = var1;
    }
 
    protected final boolean getNativeTurretHidden() {
@@ -178,7 +178,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setNativeTurretHidden(boolean var1) {
-      this.nativeTurretHidden = b;
+      this.nativeTurretHidden = var1;
    }
 
    protected final float getRudderRotation() {
@@ -186,7 +186,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setRudderRotation(float var1) {
-      this.rudderRotation = f;
+      this.rudderRotation = var1;
    }
 
    protected final int getRunningGearTrackAnimationLength() {
@@ -194,7 +194,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setRunningGearTrackAnimationLength(int var1) {
-      this.runningGearTrackAnimationLength = i;
+      this.runningGearTrackAnimationLength = var1;
    }
 
    @Nullable
@@ -211,7 +211,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setHideForTurretControllerWhileZooming(boolean var1) {
-      this.hideForTurretControllerWhileZooming = b;
+      this.hideForTurretControllerWhileZooming = var1;
    }
 
    protected final boolean getHideForPassengerWeaponStationControllerWhileZooming() {
@@ -219,7 +219,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setHideForPassengerWeaponStationControllerWhileZooming(boolean var1) {
-      this.hideForPassengerWeaponStationControllerWhileZooming = b;
+      this.hideForPassengerWeaponStationControllerWhileZooming = var1;
    }
 
    @Nullable
@@ -335,36 +335,36 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    public VehicleModel.TransformContext<T> collectTransform(@NotNull String boneName) {
       Intrinsics.checkNotNullParameter(boneName, "boneName");
       if (Intrinsics.areEqual(boneName, "root")) {
-         return VehicleModel::collectTransform$lambda$2;
+         return (_a0, _a1, _a2) -> VehicleModel.collectTransform$lambda$2(this, _a0, _a1, _a2);
       } else if (Intrinsics.areEqual(boneName, "passengerWeaponStation")) {
-         return VehicleModel::collectTransform$lambda$3;
+         return (_a0, _a1, _a2) -> VehicleModel.collectTransform$lambda$3(this, _a0, _a1, _a2);
       } else if (Intrinsics.areEqual(boneName, "laser")) {
          return VehicleModel::collectTransform$lambda$4;
       } else {
          switch (boneName.hashCode()) {
             case -1737151343:
                if (boneName.equals("passengerWeaponStationYaw")) {
-                  return VehicleModel::collectTransform$lambda$8;
+                  return (_a0, _a1, _a2) -> VehicleModel.collectTransform$lambda$8(this, _a0, _a1, _a2);
                }
                break;
             case -1396219994:
                if (boneName.equals("barrel")) {
-                  return VehicleModel::collectTransform$lambda$7;
+                  return (_a0, _a1, _a2) -> VehicleModel.collectTransform$lambda$7(this, _a0, _a1, _a2);
                }
                break;
             case -862424848:
                if (boneName.equals("turret")) {
-                  return VehicleModel::collectTransform$lambda$6;
+                  return (_a0, _a1, _a2) -> VehicleModel.collectTransform$lambda$6(this, _a0, _a1, _a2);
                }
                break;
             case 3016401:
                if (boneName.equals("base")) {
-                  return VehicleModel::collectTransform$lambda$5;
+                  return (_a0, _a1, _a2) -> VehicleModel.collectTransform$lambda$5(this, _a0, _a1, _a2);
                }
                break;
             case 1331764450:
                if (boneName.equals("passengerWeaponStationPitch")) {
-                  return VehicleModel::collectTransform$lambda$9;
+                  return (_a0, _a1, _a2) -> VehicleModel.collectTransform$lambda$9(this, _a0, _a1, _a2);
                }
          }
 
@@ -375,14 +375,14 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
             String var10000 = trackMatcher.group("id");
             Intrinsics.checkNotNullExpressionValue(var10000, "group(...)");
             int index = Integer.parseInt(var10000);
-            return isRot ? VehicleModel::collectTransform$lambda$10 : VehicleModel::collectTransform$lambda$11;
+            return isRot ? (_a0, _a1, _a2) -> VehicleModel.collectTransform$lambda$10(this, isL, index, _a0, _a1, _a2) : (_a0, _a1, _a2) -> VehicleModel.collectTransform$lambda$11(this, isL, index, _a0, _a1, _a2);
          } else {
             Matcher wheelMatcher = WHEEL_PATTERN.matcher(boneName);
             if (wheelMatcher.matches()) {
                boolean isL = Intrinsics.areEqual(wheelMatcher.group("direction"), "L");
                return StringsKt.endsWith(boneName, "Turn", false)
-                  ? (_a0, _a1, _a2, _a3) -> VehicleModel.collectTransform$lambda$12(isL, _a0, _a1, _a2, _a3)
-                  : (_a0, _a1, _a2, _a3) -> VehicleModel.collectTransform$lambda$13(isL, _a0, _a1, _a2, _a3);
+                  ? (_a0, _a1, _a2) -> VehicleModel.collectTransform$lambda$12(isL, this, _a0, _a1, _a2)
+                  : (_a0, _a1, _a2) -> VehicleModel.collectTransform$lambda$13(isL, this, _a0, _a1, _a2);
             } else {
                return null;
             }
@@ -391,6 +391,9 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    public void setCustomAnimations(@NotNull T vehicle, long instanceId, @NotNull AnimationState<T> animationState) {
+      VehicleAimOpticalCameraPolicy var79 = null;
+      VehicleAimOpticalCameraPolicy var82 = null;
+      List var74 = null;
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       Intrinsics.checkNotNullParameter(animationState, "animationState");
       Collection registered = this.getAnimationProcessor().getRegisteredBones();

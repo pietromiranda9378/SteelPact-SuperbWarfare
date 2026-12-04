@@ -45,7 +45,7 @@ public final class WreckageLootDataManager extends SimpleJsonResourceReloadListe
       data.clear();
       int $i$f$forEach = 0;
 
-      for (Entry element$iv : pObject.entrySet()) {
+      for (Entry element$iv : (java.util.Set<Entry>)(java.util.Set)pObject.entrySet()) {
          int $i$a$_forEach_WreckageLootDataManager$apply$1 = 0;
          ResourceLocation id = (ResourceLocation)element$iv.getKey();
          JsonElement json = (JsonElement)element$iv.getValue();
@@ -85,9 +85,4 @@ public final class WreckageLootDataManager extends SimpleJsonResourceReloadListe
       event.addListener((PreparableReloadListener)this);
    }
 
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void apply(Object p0, ResourceManager p1, ProfilerFiller p2) {
-      this.apply((Map<ResourceLocation, ? extends JsonElement>)p0, p1, p2);
-   }
 }

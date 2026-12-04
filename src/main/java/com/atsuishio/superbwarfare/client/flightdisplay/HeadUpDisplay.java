@@ -86,12 +86,6 @@ public final class HeadUpDisplay {
             ((HeadUpDisplay)this.receiver).disposeTarget(p0);
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public Object invoke(Object p1) {
-            this.invoke((Pair<? extends RenderTarget, ? extends ResourceLocation>)p1);
-            return Unit.INSTANCE;
-         }
       })
    );
    @NotNull
@@ -669,6 +663,7 @@ public final class HeadUpDisplay {
                               }
 
                               label120: {
+                                 String var92 = null;
                                  if (r.style != null) {
                                     String var91 = StringsKt.trim(r.style).toString();
                                     if (var91 != null) {

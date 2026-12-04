@@ -536,6 +536,7 @@ public final class AircraftLoadoutHotbar {
       int $i$f$mapTo = 0;
 
       for (Object item$iv$iv : $this$map$iv) {
+         String var30 = null;
          AircraftLoadoutHotbar.Station station = (AircraftLoadoutHotbar.Station)item$iv$iv;
          int $i$a$_map_AircraftLoadoutHotbar$slots$1 = 0;
          AircraftStoreView chosen = state.getStores().get(state.getSelections().get(station.getMount().getId()));

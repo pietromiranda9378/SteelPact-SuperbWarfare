@@ -142,6 +142,7 @@ public final class AircraftArmamentClient {
             VehicleEntity vehicle = var10000;
             int $i$a$_takeIf_AircraftArmamentClient$pilot$1 = 0;
             if (player.isAlive() && !player.isSpectator() && !vehicle.isRemoved() && !vehicle.isWreck() && vehicle.level() == mc.level) {
+               boolean var11 = false;
                label73: {
                   int seat = vehicle.getSeatIndex((Entity)player);
                   int $i$a$_let_AircraftArmamentClient$pilot$1$1 = 0;
@@ -484,6 +485,7 @@ public final class AircraftArmamentClient {
                }
             }
          } else {
+            List var69 = null;
             boolean previousEntry;
             try {
                JsonElement var63 = json.get("Open");
@@ -1066,11 +1068,13 @@ public final class AircraftArmamentClient {
          AircraftPodViewState var26 = monitorView;
          VehicleEntity var10001;
          if (vehicle != null) {
+            boolean var29 = false;
             AircraftPodViewState var12;
             label134: {
                var12 = monitorView;
                int $i$a$_takeIf_AircraftArmamentClient$tick$1 = 0;
                if (monitor) {
+                  Object var28 = null;
                   label131: {
                      if (state != null) {
                         AircraftDefinitionView var27 = state.getDefinition();
@@ -1351,6 +1355,7 @@ public final class AircraftArmamentClient {
                   AircraftTvClient.INSTANCE.end();
                } else if (!AircraftTvClient.activeFor(vehiclex)) {
                   if (AircraftArmamentKeys.POD.isActiveAndMatches(key) && vehiclex.sightSeatIndex() >= 0) {
+                     Object var81 = null;
                      label253: {
                         AircraftArmamentSnapshot var79 = getVehicleSnapshot(vehiclex);
                         if (var79 != null) {
@@ -1417,6 +1422,7 @@ public final class AircraftArmamentClient {
                      boolean active = isPodActive(vehiclex) || monitor != null;
                      var36.addProperty("Pod", active);
                      if (active) {
+                        Vec3 var82 = null;
                         label209: {
                            if (monitor != null) {
                               var82 = monitor.getLook();
@@ -1443,6 +1449,7 @@ public final class AircraftArmamentClient {
                      }
 
                      if (active) {
+                        Vec3 var83 = null;
                         label200: {
                            if (monitor != null) {
                               var83 = monitor.getEye();
@@ -1541,6 +1548,7 @@ public final class AircraftArmamentClient {
                   } else if (AircraftArmamentKeys.CLEAR_EXTRA.isActiveAndMatches(key)) {
                      request$default(this, "CLEAR_EXTRA_POINTS", null, 2, null);
                   } else if (!vehiclex.usesGroundVehicleWeaponScheme() && AircraftArmamentKeys.CYCLE.isActiveAndMatches(key)) {
+                     List var92 = null;
                      label234: {
                         AircraftArmamentSnapshot var90 = getVehicleSnapshot(vehiclex);
                         if (var90 != null) {
@@ -1560,6 +1568,7 @@ public final class AircraftArmamentClient {
 
                      List pairs = var92;
                      if (!pairs.isEmpty()) {
+                        int var93 = 0;
                         int $i$f$indexOfFirst = 0;
                         int index$iv = 0;
                         Iterator var47 = pairs.iterator();
@@ -2016,6 +2025,7 @@ public final class AircraftArmamentClient {
                   AircraftSeekerHud.Search helmetx = AircraftHelmetSightClient.INSTANCE.render(graphics, vehicle, state.getSeek(), partial, width, height);
                   AircraftSeekView var39 = state.getSeek();
                   if (var39 != null) {
+                     Vec3 var42 = null;
                      AircraftSeekView seek = var39;
                      $i$f$mapTo = 0;
                      Entity var40;

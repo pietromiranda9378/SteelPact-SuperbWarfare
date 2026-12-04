@@ -160,7 +160,7 @@ public final class ContainerDataMessage extends ClientPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<ContainerDataMessage> {
+      public static class $serializer implements GeneratedSerializer<ContainerDataMessage> {
       @NotNull
       public static final ContainerDataMessage.$serializer INSTANCE = new ContainerDataMessage.$serializer();
       @NotNull

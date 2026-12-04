@@ -45,7 +45,7 @@ public final class VehicleCollisionEnvironmentService {
                   bounds,
                   allowAirborneStep || this.vehicle.onGround(),
                   this.vehicle.getStepHeight(),
-                  VehicleCollisionEnvironmentService::collide$lambda$1
+                  (_a0, _a1) -> VehicleCollisionEnvironmentService.collide$lambda$1(this, collisions, _a0, _a1)
                );
          }
       }

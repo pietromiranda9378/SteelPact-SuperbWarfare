@@ -504,7 +504,7 @@ public final class FlightRoundStateMessage extends ClientPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<FlightRoundStateMessage> {
+      public static class $serializer implements GeneratedSerializer<FlightRoundStateMessage> {
       @NotNull
       public static final FlightRoundStateMessage.$serializer INSTANCE = new FlightRoundStateMessage.$serializer();
       @NotNull

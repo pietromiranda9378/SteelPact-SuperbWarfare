@@ -298,7 +298,7 @@ public final class IFFOverlay extends CommonOverlay {
       Intrinsics.checkNotNullParameter(var2, "<unused var>");
       List var10000 = new SeekTool.Builder((Entity)$player).friendly().notPlayer().build();
       Intrinsics.checkNotNullExpressionValue(var10000, "build(...)");
-      List clientEntities = SequencesKt.toList(SequencesKt.map(CollectionsKt.asSequence(var10000), IFFOverlay::onIFFClientTick$lambda$3$lambda$1$lambda$0));
+      List clientEntities = SequencesKt.toList(SequencesKt.map(CollectionsKt.asSequence(var10000), _a0 -> IFFOverlay.onIFFClientTick$lambda$3(player, level, _a0)$lambda$1$lambda$0));
       ClientSyncedEntityHandler var4 = ClientSyncedEntityHandler.INSTANCE;
       ResourceLocation var10001 = $level.dimension().location();
       Intrinsics.checkNotNullExpressionValue(var10001, "location(...)");
@@ -362,7 +362,7 @@ public final class IFFOverlay extends CommonOverlay {
                RenderSystem.disableDepthTest();
                RenderSystem.depthMask(false);
                RenderSystem.enableBlend();
-               RenderSystem.setShader(IFFOverlay::render$lambda$10$lambda$8$lambda$5);
+               RenderSystem.setShader(_a0 -> IFFOverlay.render$lambda$10$lambda$8(level, this_render, poseStack, _a0)$lambda$5);
                RenderSystem.blendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ZERO);
                if (INSTANCE.checkNoClip((Player)$this_render.getPlayer(), teammate, $this_render.getCameraPos())) {
                   RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
@@ -419,7 +419,7 @@ public final class IFFOverlay extends CommonOverlay {
                RenderSystem.disableDepthTest();
                RenderSystem.depthMask(false);
                RenderSystem.enableBlend();
-               RenderSystem.setShader(IFFOverlay::render$lambda$10$lambda$8$lambda$6);
+               RenderSystem.setShader(_a0 -> IFFOverlay.render$lambda$10$lambda$8(level, this_render, poseStack, _a0)$lambda$6);
                RenderSystem.blendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ZERO);
                if (INSTANCE.checkNoClip((Player)$this_render.getPlayer(), pos, $this_render.getCameraPos())) {
                   RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
@@ -498,7 +498,7 @@ public final class IFFOverlay extends CommonOverlay {
                RenderSystem.disableDepthTest();
                RenderSystem.depthMask(false);
                RenderSystem.enableBlend();
-               RenderSystem.setShader(IFFOverlay::render$lambda$10$lambda$8$lambda$7);
+               RenderSystem.setShader(_a0 -> IFFOverlay.render$lambda$10$lambda$8(level, this_render, poseStack, _a0)$lambda$7);
                RenderSystem.blendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ZERO);
                if (INSTANCE.checkNoClip((Player)$this_render.getPlayer(), enemy, $this_render.getCameraPos())) {
                   RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);

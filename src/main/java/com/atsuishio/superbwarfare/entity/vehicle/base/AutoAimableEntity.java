@@ -147,7 +147,7 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
    }
 
    public void setActive(boolean var1) {
-      EntityUtilKt.setValue(ACTIVE, this, $$delegatedProperties[2], b);
+      EntityUtilKt.setValue(ACTIVE, this, $$delegatedProperties[2], var1);
    }
 
    private static Object getActive$delegate(AutoAimableEntity var0) {
@@ -440,6 +440,8 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
       Iterator var20 = var19.iterator();
 
       while (true) {
+         boolean var24 = false;
+         Object var21 = null;
          if (!var20.hasNext()) {
             var10000 = null;
             break;

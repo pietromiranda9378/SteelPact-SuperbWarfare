@@ -65,6 +65,7 @@ public final class ProjectileContactWithdrawnMessage extends ClientPacketPayload
             if (entityx instanceof SmoothedBallisticProjectile && ((SmoothedBallisticProjectile)entityx).smoothsBallisticFlight()) {
                ((SmoothedBallisticProjectile)entityx).withdrawPredictedContact(this.step);
             } else {
+               Object var11 = null;
                int var10001;
                String var10002;
                label33: {
@@ -162,7 +163,7 @@ public final class ProjectileContactWithdrawnMessage extends ClientPacketPayload
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<ProjectileContactWithdrawnMessage> {
+      public static class $serializer implements GeneratedSerializer<ProjectileContactWithdrawnMessage> {
       @NotNull
       public static final ProjectileContactWithdrawnMessage.$serializer INSTANCE = new ProjectileContactWithdrawnMessage.$serializer();
       @NotNull

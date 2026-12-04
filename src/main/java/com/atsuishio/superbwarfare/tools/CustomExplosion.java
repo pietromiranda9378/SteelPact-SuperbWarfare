@@ -983,6 +983,7 @@ public class CustomExplosion extends Explosion {
       if (var10000 == null) {
          return this.applyLegacyTntToVehicle(vehicle, plan, center, distance, cylinder, inCylinder, diagnostics);
       } else {
+         boolean var34 = false;
          VehicleDamageClass damageClass = var10000;
          BlastParameters parameters = plan.getParameters();
          BlastRadii radii = plan.getRadii();
@@ -1035,6 +1036,7 @@ public class CustomExplosion extends Explosion {
          }
 
          if (damage > 0.0 && sectioned) {
+            CompoundTag var36 = null;
             label121: {
                if (this.pSource != null) {
                   CompoundTag var35 = this.pSource.getPersistentData();
@@ -1765,12 +1767,6 @@ public class CustomExplosion extends Explosion {
                   ((CustomExplosion.Builder)(this)).explodeInScope();
                }
 
-               // $VF: synthetic method
-               // $VF: bridge method
-               public Object invoke() {
-                  this.invoke();
-                  return Unit.INSTANCE;
-               }
             }));
          }
       }

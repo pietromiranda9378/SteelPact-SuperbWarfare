@@ -129,7 +129,7 @@ public final class MeleeAttackMessage extends ServerPacketPayload {
                         SequencesKt.mapNotNull(
                            SequencesKt.take(SequencesKt.distinct(CollectionsKt.asSequence(this.uuidList)), 16), _a0 -> MeleeAttackMessage.handler$lambda$0(level, _a0)
                         ),
-                        MeleeAttackMessage::handler$lambda$1
+                        _a0 -> MeleeAttackMessage.handler$lambda$1(player, eye, maxDistanceSqr, rejectedByGeometry, look, minDot, level, _a0)
                      )
                   );
                   if (rejectedByGeometry.element > 0) {
@@ -345,7 +345,7 @@ public final class MeleeAttackMessage extends ServerPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<MeleeAttackMessage> {
+      public static class $serializer implements GeneratedSerializer<MeleeAttackMessage> {
       @NotNull
       public static final MeleeAttackMessage.$serializer INSTANCE = new MeleeAttackMessage.$serializer();
       @NotNull

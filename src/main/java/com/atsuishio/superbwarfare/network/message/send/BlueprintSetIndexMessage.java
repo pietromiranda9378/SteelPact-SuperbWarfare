@@ -116,7 +116,7 @@ public final class BlueprintSetIndexMessage extends ServerPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<BlueprintSetIndexMessage> {
+      public static class $serializer implements GeneratedSerializer<BlueprintSetIndexMessage> {
       @NotNull
       public static final BlueprintSetIndexMessage.$serializer INSTANCE = new BlueprintSetIndexMessage.$serializer();
       @NotNull

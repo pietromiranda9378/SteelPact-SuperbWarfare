@@ -133,7 +133,7 @@ public class FiringParametersScreen extends Screen {
    }
 
    protected final void setImageWidth(int var1) {
-      this.imageWidth = i;
+      this.imageWidth = var1;
    }
 
    protected final int getImageHeight() {
@@ -141,7 +141,7 @@ public class FiringParametersScreen extends Screen {
    }
 
    protected final void setImageHeight(int var1) {
-      this.imageHeight = i;
+      this.imageHeight = var1;
    }
 
    public boolean isPauseScreen() {
@@ -211,9 +211,9 @@ public class FiringParametersScreen extends Screen {
       int i = (super.width - this.imageWidth) / 2;
       int j = (super.height - this.imageHeight) / 2;
       FiringParametersScreen.ModeButton modeButton = new FiringParametersScreen.ModeButton(i + 12, j + 89, 35, 20);
-      this.addRenderableWidget((GuiEventListener)modeButton);
+      this.addRenderableWidget(modeButton);
       FiringParametersScreen.DoneButton doneButton = new FiringParametersScreen.DoneButton(i + 50, j + 94, 23, 14);
-      this.addRenderableWidget((GuiEventListener)doneButton);
+      this.addRenderableWidget(doneButton);
    }
 
    protected final void subInit() {

@@ -51,6 +51,7 @@ public final class AircraftManualCommand {
                   Iterator var11 = $this$any$iv.iterator();
 
                   while (true) {
+                     String var24 = null;
                      if (!var11.hasNext()) {
                         var25 = false;
                         break;

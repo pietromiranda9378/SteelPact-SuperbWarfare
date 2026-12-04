@@ -183,6 +183,8 @@ public final class TestAircraftManager {
                FixedWingFlightStrategy strategy = null;
 
                while (vehicle == null && !candidates.isEmpty()) {
+                  VehicleFlightStrategy var56 = null;
+                  Object var54 = null;
                   label173: {
                      String var53 = (String)CollectionsKt.getOrNull(picks, index);
                      if (var53 != null) {
@@ -304,6 +306,7 @@ public final class TestAircraftManager {
          boolean bomber = role == TestAircraftRoster.Role.BOMBER;
          Double var10000 = TestAircraftPlacement.INSTANCE.altitude(origin.y, terrain, bomber, index, amount, level.getMaxBuildHeight());
          if (var10000 != null) {
+            Object var46 = null;
             double y = var10000;
             float heading = (float)TestAircraftPlacement.INSTANCE.heading(bearing, distance, direction);
             double speed = TestAircraftPilotLogic.INSTANCE.cruiseSpeed(strategy.getHandling());

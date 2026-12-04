@@ -1659,6 +1659,7 @@ public final class AfterburnerPlumes {
             }
 
             if (n != 0) {
+               TextureTarget var98 = null;
                RenderTarget main;
                int w;
                int hgt;

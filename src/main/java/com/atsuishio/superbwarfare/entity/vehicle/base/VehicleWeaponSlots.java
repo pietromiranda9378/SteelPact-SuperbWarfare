@@ -126,6 +126,7 @@ public final class VehicleWeaponSlots {
          int var7 = 0;
 
          while (var6.hasNext()) {
+            ArrayList var28 = null;
             int seat;
             List ordered;
             int var27;
@@ -150,6 +151,7 @@ public final class VehicleWeaponSlots {
 
             int var32;
             label74: {
+               Object var29 = null;
                int selected = var27;
                p.add(selected);
                var28 = s;

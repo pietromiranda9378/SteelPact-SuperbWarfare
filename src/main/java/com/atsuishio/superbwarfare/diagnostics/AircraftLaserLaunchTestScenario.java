@@ -554,6 +554,10 @@ public final class AircraftLaserLaunchTestScenario {
                      if (var10000 != null) {
                         String var83 = var10000.getAsString();
                         if (var83 != null) {
+                           int var100 = 0;
+                           String var90 = null;
+                           String var97 = null;
+                           String var85 = null;
                            String gunId;
                            label264: {
                               gunId = var83;

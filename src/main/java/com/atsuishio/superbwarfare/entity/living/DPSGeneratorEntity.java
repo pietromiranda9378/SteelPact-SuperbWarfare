@@ -98,7 +98,7 @@ public class DPSGeneratorEntity extends LivingEntity {
       SynchedEntityData var10006 = super.entityData;
       Intrinsics.checkNotNullExpressionValue(super.entityData, "entityData");
       this.energyStorage = new SyncedEntityEnergyStorage(5120, 0, 2560, var10006, ENERGY);
-      LazyOptional var10001 = LazyOptional.of(DPSGeneratorEntity::energyCap$lambda$0);
+      LazyOptional var10001 = LazyOptional.of(() -> DPSGeneratorEntity.energyCap$lambda$0(this));
       Intrinsics.checkNotNullExpressionValue(var10001, "of(...)");
       this.energyCap = var10001;
       super.noCulling = true;
@@ -120,11 +120,11 @@ public class DPSGeneratorEntity extends LivingEntity {
    }
 
    public int getDownTime() {
-      return EntityUtilKt.<Number>getValue(DOWN_TIME, this, $$delegatedProperties[0]).intValue();
+      return EntityUtilKt.getValue(DOWN_TIME, this, $$delegatedProperties[0]).intValue();
    }
 
    public void setDownTime(int var1) {
-      EntityUtilKt.setValue(DOWN_TIME, this, $$delegatedProperties[0], i);
+      EntityUtilKt.setValue(DOWN_TIME, this, $$delegatedProperties[0], var1);
    }
 
    private static Object getDownTime$delegate(DPSGeneratorEntity var0) {
@@ -132,11 +132,11 @@ public class DPSGeneratorEntity extends LivingEntity {
    }
 
    public int getEnergy() {
-      return EntityUtilKt.<Number>getValue(ENERGY, this, $$delegatedProperties[1]).intValue();
+      return EntityUtilKt.getValue(ENERGY, this, $$delegatedProperties[1]).intValue();
    }
 
    public void setEnergy(int var1) {
-      EntityUtilKt.setValue(ENERGY, this, $$delegatedProperties[1], i);
+      EntityUtilKt.setValue(ENERGY, this, $$delegatedProperties[1], var1);
    }
 
    private static Object getEnergy$delegate(DPSGeneratorEntity var0) {
@@ -144,11 +144,11 @@ public class DPSGeneratorEntity extends LivingEntity {
    }
 
    public int getGeneratorLevel() {
-      return EntityUtilKt.<Number>getValue(LEVEL, this, $$delegatedProperties[2]).intValue();
+      return EntityUtilKt.getValue(LEVEL, this, $$delegatedProperties[2]).intValue();
    }
 
    public void setGeneratorLevel(int var1) {
-      EntityUtilKt.setValue(LEVEL, this, $$delegatedProperties[2], i);
+      EntityUtilKt.setValue(LEVEL, this, $$delegatedProperties[2], var1);
    }
 
    private static Object getGeneratorLevel$delegate(DPSGeneratorEntity var0) {
@@ -318,7 +318,7 @@ public class DPSGeneratorEntity extends LivingEntity {
          this.chargeBlockBelow();
          if (this.getHealth() < 0.01F) {
             this.setGeneratorLevel(RangesKt.coerceAtMost(this.getGeneratorLevel() + 1, 7));
-            entityCap.ifPresent(DPSGeneratorEntity::tick$lambda$4);
+            entityCap.ifPresent(_a0 -> DPSGeneratorEntity.tick$lambda$4(this, _a0));
             if (!this.level().isClientSide()) {
                this.level()
                   .playSound(

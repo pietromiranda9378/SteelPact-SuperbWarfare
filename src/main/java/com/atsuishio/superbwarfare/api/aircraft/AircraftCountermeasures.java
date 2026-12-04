@@ -138,7 +138,7 @@ public final class AircraftCountermeasures {
       this.state = new AircraftCountermeasureState();
       this.sentLevels = -1;
       this.unlimitedCheckedAt = Long.MIN_VALUE;
-      this.aircraftEntity$delegate = LazyKt.lazy(LazyThreadSafetyMode.NONE, AircraftCountermeasures::aircraftEntity_delegate$lambda$0);
+      this.aircraftEntity$delegate = LazyKt.lazy(LazyThreadSafetyMode.NONE, () -> AircraftCountermeasures.aircraftEntity_delegate$lambda$0(this));
       this.cachedPodRefreshAt = Long.MIN_VALUE;
       this.cachedLoadoutRevision = Long.MIN_VALUE;
       this.lastWireLevels = Integer.MIN_VALUE;
@@ -420,6 +420,7 @@ public final class AircraftCountermeasures {
                   this.vehicle.setDecoyReloadCoolDown(output.getFlareCooldown());
                }
             } else {
+               boolean var57 = false;
                int passive = this.guidanceLevel(level, ecmPods / 4, ecmPods % 4);
                if (this.sentLevels != passive << 8) {
                   AircraftFfaBridge.INSTANCE.levels(this.vehicle, passive, 0);

@@ -133,11 +133,6 @@ public class FuMO25Block extends BaseEntityBlock {
                this.$tmp0.serverTick(p0, p1, p2, p3);
             }
 
-            // $VF: synthetic method
-            // $VF: bridge method
-            public void tick(Level p0, BlockPos p1, BlockState p2, BlockEntity p3) {
-               this.tick(p0, p1, p2, (FuMO25BlockEntity)p3);
-            }
          });
       } else {
          return null;

@@ -42,12 +42,6 @@ public final class VehicleAssemblingTableBlockEntityRenderer extends GeoBlockRen
 
    // $VF: synthetic method
    // $VF: bridge method
-   public RenderType getRenderType(GeoAnimatable p0, ResourceLocation p1, MultiBufferSource p2, float p3) {
-      return this.getRenderType((VehicleAssemblingTableBlockEntity)p0, p1, p2, p3);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
    public boolean m_142756_(BlockEntity p0, Vec3 p1) {
       return this.shouldRender((VehicleAssemblingTableBlockEntity)p0, p1);
    }

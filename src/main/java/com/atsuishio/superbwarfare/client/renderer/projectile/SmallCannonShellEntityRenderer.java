@@ -135,30 +135,6 @@ public final class SmallCannonShellEntityRenderer extends EntityRenderer<SmallCa
       return RenderType.energySwirl(TEXTURE, 15.0F, 15.0F);
    }
 
-   // $VF: synthetic method
-   // $VF: bridge method
-   public ResourceLocation getTextureLocation(Entity p0) {
-      return this.getTextureLocation((SmallCannonShellEntity)p0);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public boolean shouldRender(Entity p0, Frustum p1, double p2, double p3, double p4) {
-      return this.shouldRender((SmallCannonShellEntity)p0, p1, p2, p3, p4);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void render(Entity p0, float p1, float p2, PoseStack p3, MultiBufferSource p4, int p5) {
-      this.render((SmallCannonShellEntity)p0, p1, p2, p3, p4, p5);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public int getBlockLightLevel(Entity p0, BlockPos p1) {
-      return this.getBlockLightLevel((SmallCannonShellEntity)p0, p1);
-   }
-
       public static final class Companion {
       private Companion() {
       }

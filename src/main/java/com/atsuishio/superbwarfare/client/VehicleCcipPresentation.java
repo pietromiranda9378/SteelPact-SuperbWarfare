@@ -192,10 +192,12 @@ public final class VehicleCcipPresentation {
                   if (!Intrinsics.areEqual(context, current)) {
                      return null;
                   } else {
+                     boolean var17 = false;
                      label80: {
                         label45:
                         if (evaluationState != VehicleCcipPresentation.EvaluationState.VALID_SOLUTION) {
                            if (evaluationState == VehicleCcipPresentation.EvaluationState.IN_PROGRESS && currentImpact != null) {
+                              Object var16 = null;
                               NominalShotStatus var18;
                               label53: {
                                  var16 = VISIBLE_IMPACT_STATUSES;
@@ -494,6 +496,7 @@ public final class VehicleCcipPresentation {
       evaluationState = this.evaluationState(result);
       Vec3 var10000 = result.getPoint();
       if (var10000 != null) {
+         boolean var13 = false;
          Vec3 it;
          label58: {
             it = var10000;

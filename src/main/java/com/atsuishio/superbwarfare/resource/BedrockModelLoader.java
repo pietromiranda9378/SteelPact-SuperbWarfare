@@ -417,7 +417,7 @@ public final class BedrockModelLoader {
       Map $this$forEach$ivx = COMMON_MODELS_AND_ANIMATIONS;
       $i$f$forEach = 0;
 
-      for (Entry element$iv : $this$forEach$ivx.entrySet()) {
+      for (Entry element$iv : (java.util.Set<Entry>)(java.util.Set)$this$forEach$ivx.entrySet()) {
          int $i$a$_forEach_BedrockModelLoader$onRegisterBedrockModels$1$2 = 0;
          $this$onRegisterBedrockModels_u24lambda_u243.register((ResourceLocation)element$iv.getKey(), COMMON_LOADER);
       }
@@ -440,7 +440,7 @@ public final class BedrockModelLoader {
       Map $this$forEach$iv = COMMON_MODELS_AND_ANIMATIONS;
       int $i$f$forEach = 0;
 
-      for (Entry element$iv : $this$forEach$iv.entrySet()) {
+      for (Entry element$iv : (java.util.Set<Entry>)(java.util.Set)$this$forEach$iv.entrySet()) {
          int $i$a$_forEach_BedrockModelLoader$onRegisterBedrockAnimations$1$1 = 0;
          $this$onRegisterBedrockAnimations_u24lambda_u245.register(
             (ResourceLocation)element$iv.getValue(), (ResourceLocation)element$iv.getKey(), COMMON_LOADER

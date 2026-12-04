@@ -110,6 +110,7 @@ public final class SoundBarrierCompat {
             if (var37 != null) {
                String var38 = var37.toString();
                if (var38 != null) {
+                  boolean var40 = false;
                   String id = var38;
                   SonicParticleBurst burst = new SonicParticleBurst(id, x, y, z, count, dx, dy, dz, speed);
                   int var39;

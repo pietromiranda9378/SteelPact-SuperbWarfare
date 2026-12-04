@@ -119,7 +119,7 @@ public final class ClientSyncedEntityHandler {
       int $i$f$filterKeys = 0;
       LinkedHashMap result$iv = new LinkedHashMap();
 
-      for (Entry entry$iv : $this$filterKeys$iv.entrySet()) {
+      for (Entry entry$iv : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)$this$filterKeys$iv.entrySet()) {
          ClientSyncedEntityHandler.SyncedKey it = (ClientSyncedEntityHandler.SyncedKey)entry$iv.getKey();
          int $i$a$_filterKeys_ClientSyncedEntityHandler$getSyncedFriendlyEntities$1 = 0;
          if (Intrinsics.areEqual(it.getDim(), level.dimension().location()) && it.getFriendly()) {
@@ -132,7 +132,7 @@ public final class ClientSyncedEntityHandler {
       var destination$iv$iv = new ArrayList($this$filterKeys$iv.size());
       int $i$f$mapTo = 0;
 
-      for (Entry item$iv$iv : $this$filterKeys$iv.entrySet()) {
+      for (Entry item$iv$iv : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)$this$filterKeys$iv.entrySet()) {
          int $i$a$_map_ClientSyncedEntityHandler$getSyncedFriendlyEntities$2 = 0;
          destination$iv$iv.add(((ClientSyncedEntityHandler.ClientSyncedEntity)item$iv$iv.getValue()).getEntity());
       }
@@ -148,7 +148,7 @@ public final class ClientSyncedEntityHandler {
       int $i$f$filterKeys = 0;
       LinkedHashMap result$iv = new LinkedHashMap();
 
-      for (Entry entry$iv : $this$filterKeys$iv.entrySet()) {
+      for (Entry entry$iv : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)$this$filterKeys$iv.entrySet()) {
          ClientSyncedEntityHandler.SyncedKey it = (ClientSyncedEntityHandler.SyncedKey)entry$iv.getKey();
          int $i$a$_filterKeys_ClientSyncedEntityHandler$getSyncedHostileEntities$1 = 0;
          if (Intrinsics.areEqual(it.getDim(), level.dimension().location()) && !it.getFriendly()) {
@@ -161,7 +161,7 @@ public final class ClientSyncedEntityHandler {
       var destination$iv$iv = new ArrayList($this$filterKeys$iv.size());
       int $i$f$mapTo = 0;
 
-      for (Entry item$iv$iv : $this$filterKeys$iv.entrySet()) {
+      for (Entry item$iv$iv : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)$this$filterKeys$iv.entrySet()) {
          int $i$a$_map_ClientSyncedEntityHandler$getSyncedHostileEntities$2 = 0;
          destination$iv$iv.add(((ClientSyncedEntityHandler.ClientSyncedEntity)item$iv$iv.getValue()).getEntity());
       }
@@ -177,7 +177,7 @@ public final class ClientSyncedEntityHandler {
       int $i$f$filterKeys = 0;
       LinkedHashMap result$iv = new LinkedHashMap();
 
-      for (Entry entry$iv : $this$filterKeys$iv.entrySet()) {
+      for (Entry entry$iv : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)$this$filterKeys$iv.entrySet()) {
          ClientSyncedEntityHandler.SyncedKey it = (ClientSyncedEntityHandler.SyncedKey)entry$iv.getKey();
          int $i$a$_filterKeys_ClientSyncedEntityHandler$getSyncedEntities$1 = 0;
          if (Intrinsics.areEqual(it.getDim(), level.dimension().location())) {
@@ -190,7 +190,7 @@ public final class ClientSyncedEntityHandler {
       var destination$iv$iv = new ArrayList($this$filterKeys$iv.size());
       int $i$f$mapTo = 0;
 
-      for (Entry item$iv$iv : $this$filterKeys$iv.entrySet()) {
+      for (Entry item$iv$iv : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)$this$filterKeys$iv.entrySet()) {
          int $i$a$_map_ClientSyncedEntityHandler$getSyncedEntities$2 = 0;
          destination$iv$iv.add(((ClientSyncedEntityHandler.ClientSyncedEntity)item$iv$iv.getValue()).getEntity());
       }
@@ -206,7 +206,7 @@ public final class ClientSyncedEntityHandler {
       int $i$f$filterKeys = 0;
       LinkedHashMap result$iv = new LinkedHashMap();
 
-      for (Entry entry$iv : $this$filterKeys$iv.entrySet()) {
+      for (Entry entry$iv : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)$this$filterKeys$iv.entrySet()) {
          ClientSyncedEntityHandler.SyncedPlayerKey it = (ClientSyncedEntityHandler.SyncedPlayerKey)entry$iv.getKey();
          int $i$a$_filterKeys_ClientSyncedEntityHandler$getSyncedPlayerInfo$1 = 0;
          if (Intrinsics.areEqual(it.getDim(), level.dimension().location())) {
@@ -219,7 +219,7 @@ public final class ClientSyncedEntityHandler {
       var destination$iv$iv = new ArrayList($this$filterKeys$iv.size());
       int $i$f$mapTo = 0;
 
-      for (Entry item$iv$iv : $this$filterKeys$iv.entrySet()) {
+      for (Entry item$iv$iv : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)$this$filterKeys$iv.entrySet()) {
          int $i$a$_map_ClientSyncedEntityHandler$getSyncedPlayerInfo$2 = 0;
          destination$iv$iv.add((ClientSyncedEntityHandler.ClientSyncedPlayer)item$iv$iv.getValue());
       }

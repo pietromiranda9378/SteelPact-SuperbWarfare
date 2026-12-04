@@ -195,12 +195,12 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
       while (var3.hasNext()) {
          int i = var4++;
          VehicleAssemblingRecipe.Category category = (VehicleAssemblingRecipe.Category)var3.next();
-         CategoryButton button = new CategoryButton(posX, posY + 21 + i * 23, category, VehicleAssemblingScreen::addCategoryButtons$lambda$2);
+         CategoryButton button = new CategoryButton(posX, posY + 21 + i * 23, category, _a0 -> VehicleAssemblingScreen.addCategoryButtons$lambda$2(this, category, _a0));
          if (this.currentCategory == category) {
             button.setSelected(true);
          }
 
-         this.addRenderableWidget((GuiEventListener)button);
+         this.addRenderableWidget(button);
       }
    }
 
@@ -350,9 +350,8 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
                }
 
                VehicleAssemblingRecipe recipe = var9;
-               RecipeButton button = (RecipeButton)this.addRenderableWidget(
-                  (GuiEventListener)(
-                     new RecipeButton(posX + 26, posY + 21 + i * 17, recipe.result.getResult(), VehicleAssemblingScreen::addRecipeButtons$lambda$5)
+               RecipeButton button = (RecipeButton)this.addRenderableWidget((
+                     new RecipeButton(posX + 26, posY + 21 + i * 17, recipe.result.getResult(), _a0 -> VehicleAssemblingScreen.addRecipeButtons$lambda$5(this, recipe, _a0))
                   )
                );
                if (this.currentRecipe != null) {
@@ -546,11 +545,9 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
    }
 
    public final void addPageButtons(int posX, int posY) {
-      PageButton left = (PageButton)this.addRenderableWidget(
-         (GuiEventListener)(new PageButton(posX + 95, posY - 1, true, VehicleAssemblingScreen::addPageButtons$lambda$7))
+      PageButton left = (PageButton)this.addRenderableWidget((new PageButton(posX + 95, posY - 1, true, _a0 -> VehicleAssemblingScreen.addPageButtons$lambda$7(this, _a0)))
       );
-      PageButton right = (PageButton)this.addRenderableWidget(
-         (GuiEventListener)(new PageButton(posX + 103, posY - 1, false, VehicleAssemblingScreen::addPageButtons$lambda$8))
+      PageButton right = (PageButton)this.addRenderableWidget((new PageButton(posX + 103, posY - 1, false, _a0 -> VehicleAssemblingScreen.addPageButtons$lambda$8(this, _a0)))
       );
       if (this.currentRecipes != null) {
          List var10000 = this.currentRecipes;
@@ -570,7 +567,7 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
    }
 
    public final void addAssembleButton(int posX, int posY) {
-      this.addRenderableWidget((GuiEventListener)(new AssembleButton(posX + 295, posY + 163, VehicleAssemblingScreen::addAssembleButton$lambda$9)));
+      this.addRenderableWidget((new AssembleButton(posX + 295, posY + 163, _a0 -> VehicleAssemblingScreen.addAssembleButton$lambda$9(this, _a0))));
    }
 
    public final void finishAssembling() {
@@ -582,14 +579,11 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
    }
 
    public final void addScaleButtons(int posX, int posY) {
-      this.addRenderableWidget(
-         (GuiEventListener)(new ImageButton(posX + 324, posY + 90, 9, 9, 149, 182, 10, TEXTURE, 356, 356, VehicleAssemblingScreen::addScaleButtons$lambda$10))
+      this.addRenderableWidget((new ImageButton(posX + 324, posY + 90, 9, 9, 149, 182, 10, TEXTURE, 356, 356, _a0 -> VehicleAssemblingScreen.addScaleButtons$lambda$10(this, _a0)))
       );
-      this.addRenderableWidget(
-         (GuiEventListener)(new ImageButton(posX + 334, posY + 90, 9, 9, 159, 182, 10, TEXTURE, 356, 356, VehicleAssemblingScreen::addScaleButtons$lambda$11))
+      this.addRenderableWidget((new ImageButton(posX + 334, posY + 90, 9, 9, 159, 182, 10, TEXTURE, 356, 356, _a0 -> VehicleAssemblingScreen.addScaleButtons$lambda$11(this, _a0)))
       );
-      this.addRenderableWidget(
-         (GuiEventListener)(new ImageButton(posX + 344, posY + 90, 9, 9, 169, 182, 10, TEXTURE, 356, 356, VehicleAssemblingScreen::addScaleButtons$lambda$12))
+      this.addRenderableWidget((new ImageButton(posX + 344, posY + 90, 9, 9, 169, 182, 10, TEXTURE, 356, 356, _a0 -> VehicleAssemblingScreen.addScaleButtons$lambda$12(this, _a0)))
       );
    }
 
@@ -782,6 +776,7 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
       if (var10000 != null) {
          String key;
          label95: {
+            Object var44 = null;
             key = var10000;
             CharSequence info = typeName;
             Regex infoComponents = new Regex(":");
@@ -808,6 +803,7 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
          int $i$f$toTypedArray = 0;
          if ($this$toTypedArray$iv.toArray(new String[0]).length >= 2) {
             label83: {
+               Object var45 = null;
                CharSequence var19 = typeName;
                Regex var27 = new Regex(":");
                byte var34 = 0;
@@ -831,6 +827,7 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
 
             String var13;
             label72: {
+               Object var47 = null;
                Collection var21 = var45;
                int $i$f$toTypedArrayx = 0;
                var10000 = ((String[])var21.toArray(new String[0]))[0];

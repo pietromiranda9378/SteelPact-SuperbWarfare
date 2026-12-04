@@ -20,7 +20,7 @@ public final class Plz05Model extends VehicleModel<Plz05Entity> {
          var10000 = Plz05Model::collectTransform$lambda$0;
       } else {
          if (Intrinsics.areEqual(boneName, "barrel")) {
-            return Plz05Model::collectTransform$lambda$1;
+            return (_a0, _a1, _a2) -> Plz05Model.collectTransform$lambda$1(this, _a0, _a1, _a2);
          }
 
          var10000 = super.collectTransform(boneName);

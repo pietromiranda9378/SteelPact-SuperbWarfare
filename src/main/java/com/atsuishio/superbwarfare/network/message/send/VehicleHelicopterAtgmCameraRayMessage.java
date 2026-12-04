@@ -380,7 +380,7 @@ public final class VehicleHelicopterAtgmCameraRayMessage extends ServerPacketPay
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<VehicleHelicopterAtgmCameraRayMessage> {
+      public static class $serializer implements GeneratedSerializer<VehicleHelicopterAtgmCameraRayMessage> {
       @NotNull
       public static final VehicleHelicopterAtgmCameraRayMessage.$serializer INSTANCE = new VehicleHelicopterAtgmCameraRayMessage.$serializer();
       @NotNull

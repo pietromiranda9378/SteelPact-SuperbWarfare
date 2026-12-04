@@ -270,6 +270,8 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                   VehicleHudOverlay.renderKillIndicator($this$render.getGuiGraphics(), $this$render.getScreenWidth(), $this$render.getScreenHeight());
                   this.resetScale();
                } else {
+                  Object var64 = null;
+                  Vec3 var65 = null;
                   int color = data.get(GunProp.CROSSHAIR_COLOR).get();
                   boolean groundCameraCommandAtCenter = showCrosshairA
                      && ((VehicleEntity)entity).resolveVehicleFlightStrategy() == null
@@ -628,6 +630,8 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
          } else {
             VehicleAimPresentationFrame frame = var10000;
             if (frame.getChannel() == VehicleAimChannel.TURRET && frame.getSeatIndex() == seatIndex && frame.getSelectedWeaponIndex() == weaponIndex) {
+               Object var33 = null;
+               Vec3 var34 = null;
                VehicleAttachmentSnapshot attachments;
                ShootPos shootPos;
                label142: {
@@ -1106,6 +1110,8 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
          if (VehicleWeaponGuidance.isAtgm(gunData) && !gunData.getDefault().getBarrelMarker()) {
             return VehicleCrosshairOverlay.BarrelAim.NoBarrel.INSTANCE;
          } else {
+            VehicleAimReticleProfile var103 = null;
+            VehicleMuzzleFrame var105 = null;
             label511: {
                if (provider != null) {
                   var103 = provider.getVehicleAimReticleProfile(seatIndex, weaponIndex);
@@ -1173,6 +1179,11 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                   if (!Double.isInfinite(actualDirection) && !Double.isNaN(actualDirection)) {
                      actualDirection = direction.z;
                      if (!Double.isInfinite(actualDirection) && !Double.isNaN(actualDirection)) {
+                        Object var108 = null;
+                        Object var107 = null;
+                        Vec3 var116 = null;
+                        Object var109 = null;
+                        Double var113 = 0.0;
                         Vec3 actualDirectionx = direction.normalize();
                         Camera camera = Minecraft.getInstance().gameRenderer.getMainCamera();
                         Vec3 cameraLook = new Vec3(camera.getLookVector());
@@ -1312,6 +1323,9 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                         double projectedX = projected.x;
                         double projectedY = projected.y;
                         if (!Double.isInfinite(projectedX) && !Double.isNaN(projectedX) && !Double.isInfinite(projectedY) && !Double.isNaN(projectedY)) {
+                           Object var118 = null;
+                           Vec3 var121 = null;
+                           Vec3 var124 = null;
                            if (projected.z <= 0.0) {
                               return this.behindBarrelAim($this$resolveBarrelAim, aimPoint, profile.getClampMarginPixels());
                            }
@@ -1362,6 +1376,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                                  if (var80 != null) {
                                     Vec3 cameraOrigin = VectorToolKt.worldToScreen(var80);
                                     if (cameraOrigin != null) {
+                                       boolean var120 = false;
                                        label379: {
                                           int $i$a$_takeIf_VehicleCrosshairOverlay$resolveBarrelAim$ledScreen$3 = 0;
                                           double var40 = cameraOrigin.x;
@@ -1429,6 +1444,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                                  if (var86 != null) {
                                     Vec3 var90 = VectorToolKt.worldToScreen(var86);
                                     if (var90 != null) {
+                                       boolean var125 = false;
                                        label343: {
                                           int $i$a$_takeIf_VehicleCrosshairOverlay$resolveBarrelAim$impactProjection$2 = 0;
                                           double reticleY = var90.x;

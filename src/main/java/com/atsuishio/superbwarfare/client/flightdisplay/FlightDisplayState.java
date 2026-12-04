@@ -1053,6 +1053,11 @@ public final class FlightDisplayState {
                         && !Float.isNaN(var130)
                         && !Float.isInfinite(var131)
                         && !Float.isNaN(var131)) {
+                           boolean var302 = false;
+                           Object var300 = null;
+                           Object var298 = null;
+                           boolean var297 = false;
+                           Object var299 = null;
                         double[] attitudex = this.attitude$superbwarfare(yaw, var130, var131);
                         double var290;
                         if (fixedWing) {
@@ -1112,6 +1117,7 @@ public final class FlightDisplayState {
                         if (fixedWing) {
                            var292 = snapshot != null ? snapshot.getThrottle() : null;
                         } else {
+                           Object var293 = null;
                            label784: {
                               if (rotor != null) {
                                  double var149 = rotor.getThrottle();

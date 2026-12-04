@@ -52,6 +52,7 @@ public final class FarVehicleHandoff {
       if (!Double.isInfinite(tick) && !Double.isNaN(tick) && this.finite(input.getAnchor())) {
          float old = input.getChassisYawDegrees();
          if (!Float.isInfinite(old) && !Float.isNaN(old)) {
+            Vec3 var37 = null;
             FarVehicleHandoff.State var10000 = this.states.get(id);
             if (var10000 != null) {
                FarVehicleHandoff.State yawOffset = var10000;
@@ -82,6 +83,8 @@ public final class FarVehicleHandoff {
             float yawOffset = old != null ? old.getYawOffset() : 0.0F;
             double started = old != null ? old.getStarted() : Double.NEGATIVE_INFINITY;
             if (old != null && old.getCopy() != copy) {
+               boolean var40 = false;
+               Vec3 var39 = null;
                Vec3 correction;
                float angle;
                FarVehicleHandoff.ClockOverlap incoming;
@@ -157,6 +160,7 @@ public final class FarVehicleHandoff {
             Vec3 velocity = var41;
             FarVehicleHandoff.ClockOverlap var43;
             if (overlap != null) {
+               boolean var42 = false;
                label118: {
                   int $i$a$_takeIf_FarVehicleHandoff$sample$admittedOverlap$1 = 0;
                   if (!copy && input.getMode() == VehicleChassisPresentation.Mode.LEGACY && this.finite(overlap.getFarAnchor())) {

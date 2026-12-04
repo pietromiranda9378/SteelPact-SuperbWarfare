@@ -451,7 +451,7 @@ public final class MissileMotorTable {
       Map $this$forEach$iv = ALIASES;
       int $i$f$forEach = 0;
 
-      for (Map.Entry element$iv : $this$forEach$iv.entrySet()) {
+      for (Map.Entry element$iv : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)$this$forEach$iv.entrySet()) {
          int $i$a$_forEach_MissileMotorTable$parse$2 = 0;
          String from = (String)element$iv.getKey();
          String to = (String)element$iv.getValue();
@@ -470,7 +470,7 @@ public final class MissileMotorTable {
 
          double speedScale = file.has("SpeedScale") ? this.bounded(file, "SpeedScale", RangesKt.rangeTo(1.0, 4.0)) : 1.0;
 
-         for (Map.Entry var27 : file.getAsJsonObject("Missiles").entrySet()) {
+         for (Map.Entry var27 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)file.getAsJsonObject("Missiles").entrySet()) {
             Intrinsics.checkNotNull(var27);
             String id = (String)var27.getKey();
             JsonElement value = (JsonElement)var27.getValue();
@@ -1305,6 +1305,7 @@ public final class MissileMotorTable {
       }
 
       protected void apply(@NotNull Map<ResourceLocation, ? extends JsonElement> input, @NotNull ResourceManager resources, @NotNull ProfilerFiller profiler) {
+         Object var29 = null;
          Intrinsics.checkNotNullParameter(input, "input");
          Intrinsics.checkNotNullParameter(resources, "resources");
          Intrinsics.checkNotNullParameter(profiler, "profiler");
@@ -1313,7 +1314,7 @@ public final class MissileMotorTable {
          int $i$f$mapNotNullTo = 0;
          int $i$f$forEach = 0;
 
-         for (Map.Entry element$iv$iv$iv : input.entrySet()) {
+         for (Map.Entry element$iv$iv$iv : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)input.entrySet()) {
             int $i$a$_forEach_MapsKt___MapsKt$mapNotNullTo$1$iv$iv = 0;
             int $i$a$_mapNotNull_MissileMotorTable$Listener$apply$files$1 = 0;
             ResourceLocation id = (ResourceLocation)element$iv$iv$iv.getKey();
@@ -1373,11 +1374,6 @@ public final class MissileMotorTable {
          return Unit.INSTANCE;
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void apply(Object p0, ResourceManager p1, ProfilerFiller p2) {
-         this.apply((Map<ResourceLocation, ? extends JsonElement>)p0, p1, p2);
-      }
    }
 
       public static final class Seeker {

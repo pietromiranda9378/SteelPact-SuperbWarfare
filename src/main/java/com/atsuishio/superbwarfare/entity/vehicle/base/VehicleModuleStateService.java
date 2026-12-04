@@ -236,6 +236,7 @@ public final class VehicleModuleStateService {
          for (String rawId : savedStates.getAllKeys()) {
             ResourceLocation var10000 = ResourceLocation.tryParse(rawId);
             if (var10000 != null) {
+               float var28 = 0.0F;
                ResourceLocation id = var10000;
                CompoundTag tag = savedStates.getCompound(rawId);
                Float healthValue = tag.getFloat("MaxHealth");
@@ -290,7 +291,7 @@ public final class VehicleModuleStateService {
       if (!this.states.isEmpty()) {
          CompoundTag savedStates = new CompoundTag();
 
-         for (Entry var4 : this.states.entrySet()) {
+         for (Entry var4 : (java.util.Set<Entry>)(java.util.Set)this.states.entrySet()) {
             ResourceLocation id = (ResourceLocation)var4.getKey();
             VehicleModuleStateService.StoredState state = (VehicleModuleStateService.StoredState)var4.getValue();
             if (!(state.getHealth() >= state.getMaxHealth()) || state.getDestroyed()) {

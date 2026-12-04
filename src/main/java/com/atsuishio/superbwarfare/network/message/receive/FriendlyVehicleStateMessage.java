@@ -173,7 +173,7 @@ public final class FriendlyVehicleStateMessage extends ClientPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<FriendlyVehicleStateMessage> {
+      public static class $serializer implements GeneratedSerializer<FriendlyVehicleStateMessage> {
       @NotNull
       public static final FriendlyVehicleStateMessage.$serializer INSTANCE = new FriendlyVehicleStateMessage.$serializer();
       @NotNull

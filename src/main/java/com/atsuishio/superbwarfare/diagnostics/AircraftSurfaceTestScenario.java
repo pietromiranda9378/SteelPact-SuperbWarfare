@@ -106,7 +106,7 @@ public final class AircraftSurfaceTestScenario {
          .requires(AircraftSurfaceTestScenario::register$lambda$1);
       Pair[] verb = new Pair[]{TuplesKt.to("start", "berts_vehicle_pack:mig_19s"), TuplesKt.to("start_native", "superbwarfare:a_10a")};
 
-      for (Entry var10 : MapsKt.mapOf(verb).entrySet()) {
+      for (Entry var10 : (java.util.Set<Entry>)(java.util.Set)MapsKt.mapOf(verb).entrySet()) {
          String name = (String)var10.getKey();
          String type = (String)var10.getValue();
          root.then(Commands.literal(name).executes(_a0 -> AircraftSurfaceTestScenario.register$lambda$2(type, _a0)));
@@ -395,6 +395,7 @@ public final class AircraftSurfaceTestScenario {
             String var18 = "Owned aircraft/weapon residency pending";
             throw new IllegalStateException(var18.toString());
          } else {
+            boolean var35 = false;
             VehicleEntity var10000 = this.target;
             if (this.target == null) {
                Intrinsics.throwUninitializedPropertyAccessException("target");
@@ -753,6 +754,7 @@ public final class AircraftSurfaceTestScenario {
                      break;
                   case 236932722:
                      if (command.equals("field_repair")) {
+                        boolean var38 = false;
                         Entity var36 = this.player.getVehicle();
                         VehicleEntity var10001 = this.target;
                         if (this.target == null) {
@@ -851,6 +853,7 @@ public final class AircraftSurfaceTestScenario {
             Vec3 var10001;
             Vec3 var10002;
             do {
+               Object var10000 = null;
                if (!direction.hasNext()) {
                   throw new NoSuchElementException("Collection contains no element matching the predicate.");
                }
@@ -1060,7 +1063,7 @@ public final class AircraftSurfaceTestScenario {
 
       private final String states() {
          return CollectionsKt.joinToString$default(
-            AircraftSurfaceModules.ids, ";", null, null, 0, null, AircraftSurfaceTestScenario.Run::states$lambda$12, 30, null
+            AircraftSurfaceModules.ids, ";", null, null, 0, null, AircraftSurfaceTestScenario._a0 -> Run.states$lambda$12(this, _a0), 30, null
          );
       }
 
@@ -1509,7 +1512,7 @@ public final class AircraftSurfaceTestScenario {
             Map $this$forEach$ivx = this.saved;
             int $i$f$forEach = 0;
 
-            for (Entry element$iv : $this$forEach$ivx.entrySet()) {
+            for (Entry element$iv : (java.util.Set<Entry>)(java.util.Set)$this$forEach$ivx.entrySet()) {
                int $i$a$_forEach_AircraftSurfaceTestScenario$Run$cleanup$1 = 0;
                BlockPos pos = (BlockPos)element$iv.getKey();
                BlockState state = (BlockState)element$iv.getValue();

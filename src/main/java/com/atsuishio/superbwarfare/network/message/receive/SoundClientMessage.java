@@ -481,7 +481,7 @@ public final class SoundClientMessage extends ClientPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<SoundClientMessage> {
+      public static class $serializer implements GeneratedSerializer<SoundClientMessage> {
       @NotNull
       public static final SoundClientMessage.$serializer INSTANCE = new SoundClientMessage.$serializer();
       @NotNull

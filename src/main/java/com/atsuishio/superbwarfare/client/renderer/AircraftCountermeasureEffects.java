@@ -206,6 +206,8 @@ public final class AircraftCountermeasureEffects {
                int var12 = var15;
                Integer var16 = StringsKt.toIntOrNull((String)cur.get(1));
                if (var16 != null) {
+                  Integer var21 = null;
+                  Object var19 = null;
                   int curChaffSeq;
                   float chaffStrength;
                   label54: {

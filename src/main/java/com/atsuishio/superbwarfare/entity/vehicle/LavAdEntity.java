@@ -46,7 +46,7 @@ public final class LavAdEntity extends GeoVehicleEntity {
    @NotNull
    @Override
    public DamageModifier getDamageModifier() {
-      return super.getDamageModifier().custom(LavAdEntity::getDamageModifier$lambda$0);
+      return super.getDamageModifier().custom((_a0, _a1) -> LavAdEntity.getDamageModifier$lambda$0(this, _a0, _a1));
    }
 
    @Override

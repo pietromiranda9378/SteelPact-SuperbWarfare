@@ -596,6 +596,7 @@ public final class VehicleShotPredictionService {
             if (var13 == null) {
                return new VehicleShotPredictionService.BallisticsResolution(null, NominalShotDiagnostic.CLIENT_DESCRIPTOR_INVALID_TYPE, 1, null);
             } else {
+               String var16 = null;
                ResourceLocation type;
                label56: {
                   type = var13;

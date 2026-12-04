@@ -1092,7 +1092,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
       } else {
          HashMap map = new HashMap();
 
-         for (Entry entry : this.weapons.entrySet()) {
+         for (Entry entry : (java.util.Set<Entry>)(java.util.Set)this.weapons.entrySet()) {
             JsonObject value = Companion.resolveWeaponTemplate(this.weapons, (JsonObject)entry.getValue());
 
             DefaultGunData var6;
@@ -2759,7 +2759,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<DefaultVehicleData> {
+      public static class $serializer implements GeneratedSerializer<DefaultVehicleData> {
       @NotNull
       public static final DefaultVehicleData.$serializer INSTANCE = new DefaultVehicleData.$serializer();
       @NotNull
@@ -3740,7 +3740,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
             if (templateValue != null) {
                JsonObject newValue = templateValue.deepCopy();
 
-               for (Entry kv : value.entrySet()) {
+               for (Entry kv : (java.util.Set<Entry>)(java.util.Set)value.entrySet()) {
                   newValue.add((String)kv.getKey(), (JsonElement)kv.getValue());
                }
 
@@ -3749,7 +3749,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
                if (templateSound instanceof JsonObject && ownSound instanceof JsonObject) {
                   JsonObject merged = ((JsonObject)templateSound).deepCopy();
 
-                  for (Entry kv : ((JsonObject)ownSound).entrySet()) {
+                  for (Entry kv : (java.util.Set<Entry>)(java.util.Set)((JsonObject)ownSound).entrySet()) {
                      merged.add((String)kv.getKey(), ((JsonElement)kv.getValue()).deepCopy());
                   }
 

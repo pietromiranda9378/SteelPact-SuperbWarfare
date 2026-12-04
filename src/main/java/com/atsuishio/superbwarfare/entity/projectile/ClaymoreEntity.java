@@ -282,7 +282,7 @@ public class ClaymoreEntity extends Entity implements OwnableEntity {
                Intrinsics.checkNotNullExpressionValue(var10001, "position(...)");
                ParticleTool.spawnMediumExplosionParticles$default(var17, var10001, false, 4, null);
                this.discard();
-               Mod.Companion.queueServerWork(1, _a0 -> ClaymoreEntity.tick$lambda$2(level, _a0));
+               Mod.Companion.queueServerWork(1, () -> ClaymoreEntity.tick$lambda$2(level, this));
                break;
             }
          }

@@ -31,7 +31,7 @@ public final class SpatialDoppler {
       if (!channels.isEmpty()) {
          Vec3 listener = listenerVelocity();
 
-         for (Entry var3 : channels.entrySet()) {
+         for (Entry var3 : (java.util.Set<Entry>)(java.util.Set)channels.entrySet()) {
             SoundInstance instance = (SoundInstance)var3.getKey();
             ChannelHandle handle = (ChannelHandle)var3.getValue();
             if (instance instanceof DopplerSound) {

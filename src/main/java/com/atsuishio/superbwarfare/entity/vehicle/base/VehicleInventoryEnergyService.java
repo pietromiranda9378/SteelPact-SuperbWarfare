@@ -35,8 +35,8 @@ public final class VehicleInventoryEnergyService {
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       this.vehicle = vehicle;
       this.inventory = new VehicleContainerHandler(102, this.vehicle);
-      this.itemHandler = LazyOptional.of(VehicleInventoryEnergyService::itemHandler$lambda$0);
-      LazyOptional var10001 = LazyOptional.of(VehicleInventoryEnergyService::energyHandler$lambda$1);
+      this.itemHandler = LazyOptional.of(() -> VehicleInventoryEnergyService.itemHandler$lambda$0(this));
+      LazyOptional var10001 = LazyOptional.of(() -> VehicleInventoryEnergyService.energyHandler$lambda$1(this));
       Intrinsics.checkNotNullExpressionValue(var10001, "of(...)");
       this.energyHandler = var10001;
    }
@@ -205,7 +205,7 @@ public final class VehicleInventoryEnergyService {
    }
 
    public final void reviveItemCapability() {
-      this.itemHandler = LazyOptional.of(VehicleInventoryEnergyService::reviveItemCapability$lambda$2);
+      this.itemHandler = LazyOptional.of(() -> VehicleInventoryEnergyService.reviveItemCapability$lambda$2(this));
    }
 
    public final void consumeEnergy(int amount) {
@@ -392,7 +392,7 @@ public final class VehicleInventoryEnergyService {
    }
 
    public final void reviveEnergyCapability() {
-      this.energyHandler = LazyOptional.of(VehicleInventoryEnergyService::reviveEnergyCapability$lambda$3);
+      this.energyHandler = LazyOptional.of(() -> VehicleInventoryEnergyService.reviveEnergyCapability$lambda$3(this));
    }
 
    private static final VehicleContainerHandler itemHandler$lambda$0(VehicleInventoryEnergyService this$0) {

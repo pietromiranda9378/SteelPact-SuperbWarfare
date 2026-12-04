@@ -517,7 +517,7 @@ public final class VehicleAimController {
    private final Vec3 solveRangeDirection(
       VehicleAimController.LiveTurretContext context, NominalShotSnapshot snapshot, VehicleTransformSnapshot base, Vec3 target
    ) {
-      VehicleRangeBallistics.Solution var5 = VehicleRangeBallistics.INSTANCE.solve(snapshot, target, VehicleAimController::solveRangeDirection$lambda$7);
+      VehicleRangeBallistics.Solution var5 = VehicleRangeBallistics.INSTANCE.solve(snapshot, target, _a0 -> VehicleAimController.solveRangeDirection$lambda$7(base, this, context, _a0));
       return var5 != null ? var5.getDirection() : null;
    }
 
@@ -661,7 +661,7 @@ public final class VehicleAimController {
                               it.getSelectedWeaponIndex(),
                               it.getMode(),
                               this.vehicle.tickCount,
-                              VehicleAimController::consumeClient$lambda$15$lambda$14
+                              _a0 -> VehicleAimController.consumeClient$lambda$15$lambda$14(this, it, _a0)
                            );
                         if (this.clientPresentationTimeline
                            .offer(
@@ -1060,6 +1060,8 @@ public final class VehicleAimController {
             float pitch = this.actualPitch(profile.getChannel());
             return this.snapshot(profile.getChannel(), seatIndex, weaponIndex, mode, yaw, pitch, yaw, pitch, false);
          } else {
+            float var85 = 0.0F;
+            VehicleAimController.StabilizerResidual var81 = null;
             Vec3 currentVector;
             boolean parentedToTurret;
             float previousWorldYaw;
@@ -1164,7 +1166,7 @@ public final class VehicleAimController {
                   : (
                      stabilizerResidual != null && stationBase != null
                         ? VehicleGunStabilizerMath.INSTANCE
-                           .closeAimDirection(desired, stabilizerResidual.getSpec(), targetYaw, pitchTarget, VehicleAimController::updateChannel$lambda$24)
+                           .closeAimDirection(desired, stabilizerResidual.getSpec(), targetYaw, pitchTarget, _a0 -> VehicleAimController.updateChannel$lambda$24(this, stationBase, _a0))
                         : desired
                   );
                closeAimReachable = this.isCommandReachable(profile, targetYaw, pitchTarget)
@@ -1317,10 +1319,10 @@ public final class VehicleAimController {
          Matrix4d inverse = new Matrix4d((Matrix4dc)base).invert();
          VehicleAimMath.DirectionAngles disturbance = VehicleGunStabilizerMath.INSTANCE
             .hullDisturbance(
-               VehicleAimController::stationStabilizerResidual$lambda$27, VehicleAimController::stationStabilizerResidual$lambda$28, previousYaw, previousPitch
+               _a0 -> VehicleAimController.stationStabilizerResidual$lambda$27(this, previousBase, _a0), _a0 -> VehicleAimController.stationStabilizerResidual$lambda$28(this, inverse, _a0), previousYaw, previousPitch
             );
          boolean operational = this.vehicle.isVehicleGunStabilizerOperational(VehicleAimChannel.PASSENGER_WEAPON)
-            && !VehicleGunStabilizerMath.INSTANCE.overturned(VehicleAimController::stationStabilizerResidual$lambda$29);
+            && !VehicleGunStabilizerMath.INSTANCE.overturned(_a0 -> VehicleAimController.stationStabilizerResidual$lambda$29(this, base, _a0));
          VehicleGunStabilizerState.step$default(this.stationStabilizer, specx, disturbance.getYaw(), disturbance.getPitch(), operational, 0.0F, 16, null);
          return new VehicleAimController.StabilizerResidual(this.stationStabilizer.getYawResidual(), this.stationStabilizer.getPitchResidual(), specx);
       } else {
@@ -1410,7 +1412,7 @@ public final class VehicleAimController {
                   double minReach = ray.getOrigin().distanceTo(pivot) + trunnion.length() + barrelMuzzle.length() + 1.0;
                   double near = Math.max(measured, ray.getOrigin().distanceTo(pivot) + 2.0);
                   double range = VehicleSightConvergence.INSTANCE
-                     .nearestLayableRange(near, Math.max(near, Math.min(minReach, 512.0)), VehicleAimController::resolveHelicopterStationConvergence$lambda$30);
+                     .nearestLayableRange(near, Math.max(near, Math.min(minReach, 512.0)), _a0 -> VehicleAimController.resolveHelicopterStationConvergence$lambda$30(geometry, ray, invBase, _a0));
                   VehicleSightConvergence.BoreAngles angles = VehicleSightConvergence.solveBoreAngles$default(
                      VehicleSightConvergence.INSTANCE, geometry, resolveHelicopterStationConvergence$localTarget(ray, invBase, range), 0.0, 4, null
                   );
@@ -1713,6 +1715,7 @@ public final class VehicleAimController {
                      if (var46 == null) {
                         return null;
                      } else {
+                        ResourceLocation var47 = null;
                         VehicleAimController.FcsNominalModel model;
                         label179: {
                            model = var46;
@@ -2312,6 +2315,7 @@ public final class VehicleAimController {
       if (seatIndex < 0) {
          return null;
       } else {
+         VehicleAimMode var21 = null;
          int weaponIndex = RangesKt.coerceAtLeast(this.vehicle.getSelectedWeapon(seatIndex), 0);
          Entity controller = this.controller(VehicleAimChannel.TURRET);
          VehicleAimProfile var20;
@@ -2460,6 +2464,7 @@ public final class VehicleAimController {
                if (this.controller(profile.getChannel()) != controller) {
                   return false;
                } else {
+                  float var20 = 0.0F;
                   float yaw = this.actualYaw(profile.getChannel());
                   float pitch = this.actualPitch(profile.getChannel());
                   VehicleAimSnapshot var18;

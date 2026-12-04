@@ -355,7 +355,7 @@ public final class FixedWingMouseAimInput {
                                     FixedWingPilotIntentClient.clearScreenGuidance((Player)player);
                                  } else {
                                     FixedWingPilotIntent source = var42;
-                                    Function1 constrain = FixedWingMouseAimInput::rendered$lambda$4;
+                                    Function1 constrain = _a0 -> FixedWingMouseAimInput.rendered$lambda$4(player, candidate, event, _a0);
                                     FixedWingPilotIntent initial = (FixedWingPilotIntent)constrain.invoke(source);
                                     if (candidate.getVehicleType() == VehicleType.HELICOPTER) {
                                        sampling.constrainTargets(constrain);

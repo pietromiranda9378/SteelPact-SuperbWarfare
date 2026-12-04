@@ -443,7 +443,7 @@ public final class FarVehicleFrameMessage extends ClientPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<FarVehicleFrameMessage> {
+      public static class $serializer implements GeneratedSerializer<FarVehicleFrameMessage> {
       @NotNull
       public static final FarVehicleFrameMessage.$serializer INSTANCE = new FarVehicleFrameMessage.$serializer();
       @NotNull

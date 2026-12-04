@@ -58,7 +58,7 @@ public class JavelinMissileEntity extends MissileProjectile implements BasicGeoP
    }
 
    public final void setTop(boolean var1) {
-      EntityUtilKt.setValue(TOP, this, $$delegatedProperties[0], b);
+      EntityUtilKt.setValue(TOP, this, $$delegatedProperties[0], var1);
    }
 
    private static Object isTop$delegate(JavelinMissileEntity var0) {

@@ -262,7 +262,7 @@ public final class FarTerrainPlan extends ClientPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<FarTerrainPlan> {
+      public static class $serializer implements GeneratedSerializer<FarTerrainPlan> {
       @NotNull
       public static final FarTerrainPlan.$serializer INSTANCE = new FarTerrainPlan.$serializer();
       @NotNull

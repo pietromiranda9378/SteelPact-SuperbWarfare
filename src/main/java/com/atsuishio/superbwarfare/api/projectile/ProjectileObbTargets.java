@@ -45,12 +45,6 @@ public final class ProjectileObbTargets {
             && Intrinsics.areEqual(type.getMethod("updateOBB").getDeclaringClass(), VehicleEntity.class);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      @Override
-      public Object computeValue(Class p0) {
-         return this.computeValue(p0);
-      }
    };
 
    private ProjectileObbTargets() {

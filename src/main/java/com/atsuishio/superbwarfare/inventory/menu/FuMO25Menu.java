@@ -224,7 +224,7 @@ public class FuMO25Menu extends EnergyMenu {
    public void removed(@NotNull Player pPlayer) {
       Intrinsics.checkNotNullParameter(pPlayer, "pPlayer");
       super.removed(pPlayer);
-      this.access.execute(FuMO25Menu::removed$lambda$2);
+      this.access.execute((_a0, _a1) -> FuMO25Menu.removed$lambda$2(this, pPlayer, _a0, _a1));
    }
 
    public final long getEnergy() {

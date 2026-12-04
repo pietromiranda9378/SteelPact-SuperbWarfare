@@ -337,7 +337,7 @@ public final class RicochetTracerMessage extends ClientPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<RicochetTracerMessage> {
+      public static class $serializer implements GeneratedSerializer<RicochetTracerMessage> {
       @NotNull
       public static final RicochetTracerMessage.$serializer INSTANCE = new RicochetTracerMessage.$serializer();
       @NotNull

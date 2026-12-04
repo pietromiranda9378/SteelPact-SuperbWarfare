@@ -199,6 +199,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
       float blue,
       float alpha
    ) {
+      ResourceLocation var32 = null;
       Intrinsics.checkNotNullParameter(poseStack, "poseStack");
       Intrinsics.checkNotNullParameter(animatable, "animatable");
       Intrinsics.checkNotNullParameter(model, "model");
@@ -238,6 +239,9 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
             this.currentBackendPass = previousPass;
          }
       } else {
+         Object var34 = null;
+         Object var33 = null;
+         VehicleChassisPresentation var35 = null;
          label145: {
             if (frame != null) {
                var33 = frame.getPreVehicleAxisPose();

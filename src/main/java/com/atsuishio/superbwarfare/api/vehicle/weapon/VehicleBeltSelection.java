@@ -175,7 +175,7 @@ public final class VehicleBeltSelection {
          $i$f$groupingBy = 0;
          LinkedHashMap result$iv = new LinkedHashMap();
 
-         for (Entry entry$iv : $this$filterValues$iv.entrySet()) {
+         for (Entry entry$iv : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)$this$filterValues$iv.entrySet()) {
             int it = ((Number)entry$iv.getValue()).intValue();
             int $i$a$_filterValues_VehicleBeltSelection$singleShells$repeated$2 = 0;
             if (it > 1) {
@@ -216,6 +216,7 @@ public final class VehicleBeltSelection {
          if (var10000 == null) {
             return null;
          } else {
+            String var35 = null;
             JsonObject belt = var10000;
             JsonArray var26 = belt.getAsJsonArray("Rounds");
             List var32;
@@ -235,6 +236,7 @@ public final class VehicleBeltSelection {
                   if ((e instanceof JsonObject ? (JsonObject)e : null) == null) {
                      var28 = null;
                   } else {
+                     String var30 = null;
                      JsonObject r;
                      label102: {
                         r = var10000;

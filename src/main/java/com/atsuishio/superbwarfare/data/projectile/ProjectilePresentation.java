@@ -294,7 +294,7 @@ public final class ProjectilePresentation {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<ProjectilePresentation> {
+      public static class $serializer implements GeneratedSerializer<ProjectilePresentation> {
       @NotNull
       public static final ProjectilePresentation.$serializer INSTANCE = new ProjectilePresentation.$serializer();
       @NotNull

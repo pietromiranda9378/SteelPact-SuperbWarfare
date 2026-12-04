@@ -78,24 +78,6 @@ public final class SuperStarProjectileRenderer extends EntityRenderer<SuperStarP
       return TEXTURE;
    }
 
-   // $VF: synthetic method
-   // $VF: bridge method
-   public int getBlockLightLevel(Entity p0, BlockPos p1) {
-      return this.getBlockLightLevel((SuperStarProjectileEntity)p0, p1);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void render(Entity p0, float p1, float p2, PoseStack p3, MultiBufferSource p4, int p5) {
-      this.render((SuperStarProjectileEntity)p0, p1, p2, p3, p4, p5);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public ResourceLocation getTextureLocation(Entity p0) {
-      return this.getTextureLocation((SuperStarProjectileEntity)p0);
-   }
-
       public static final class Companion {
       private Companion() {
       }

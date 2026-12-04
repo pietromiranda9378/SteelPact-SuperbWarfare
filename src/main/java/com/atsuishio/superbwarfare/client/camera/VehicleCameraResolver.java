@@ -83,6 +83,7 @@ public final class VehicleCameraResolver {
             int $i$a$_let_VehicleCameraResolver$rotation$1$2 = 0;
             return it;
          } else {
+            VehicleAimReticleRole var29 = null;
             int seatIndex;
             int selectedWeaponIndex;
             label202: {
@@ -255,6 +256,7 @@ public final class VehicleCameraResolver {
                int $i$a$_let_VehicleCameraResolver$position$1$3 = 0;
                return it;
             } else {
+               VehicleAimReticleRole var40 = null;
                int seatIndex;
                int selectedWeaponIndex;
                label164: {

@@ -101,54 +101,6 @@ public final class VehicleDamageLifecycleService {
             VehicleDamageLifecycleService.this.vehicle.destroy(context);
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         @Override
-         public boolean acceptsSource(Object source) {
-            return this.acceptsSource((DamageSource)source);
-         }
-
-         // $VF: synthetic method
-         // $VF: bridge method
-         @Override
-         public void reportDebug(Object source, float amount) {
-            this.reportDebug((DamageSource)source, amount);
-         }
-
-         // $VF: synthetic method
-         // $VF: bridge method
-         @Override
-         public float computeAfterModifiers(Object source, float amount) {
-            return this.computeAfterModifiers((DamageSource)source, amount);
-         }
-
-         // $VF: synthetic method
-         // $VF: bridge method
-         @Override
-         public void commit(Object source, float amount, ResolvedVehicleModulePolicy modulePolicy, boolean feedback) {
-            this.commit((DamageSource)source, amount, modulePolicy, feedback);
-         }
-
-         // $VF: synthetic method
-         // $VF: bridge method
-         @Override
-         public boolean invokeVanillaHurt(Object source, float amount) {
-            return this.invokeVanillaHurt((DamageSource)source, amount);
-         }
-
-         // $VF: synthetic method
-         // $VF: bridge method
-         @Override
-         public Object defaultDestructionContext() {
-            return this.defaultDestructionContext();
-         }
-
-         // $VF: synthetic method
-         // $VF: bridge method
-         @Override
-         public void destroy(Object context) {
-            this.destroy((VehicleDestructionContext)context);
-         }
       });
    }
 

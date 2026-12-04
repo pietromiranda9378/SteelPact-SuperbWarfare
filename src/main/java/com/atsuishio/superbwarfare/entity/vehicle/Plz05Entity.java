@@ -24,7 +24,7 @@ public final class Plz05Entity extends ArtilleryEntity {
    @NotNull
    @Override
    public DamageModifier getDamageModifier() {
-      return super.getDamageModifier().custom(Plz05Entity::getDamageModifier$lambda$0);
+      return super.getDamageModifier().custom((_a0, _a1) -> Plz05Entity.getDamageModifier$lambda$0(this, _a0, _a1));
    }
 
    @Override

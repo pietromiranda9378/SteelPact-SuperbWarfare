@@ -241,7 +241,7 @@ public final class RicochetCurve {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<RicochetCurve> {
+      public static class $serializer implements GeneratedSerializer<RicochetCurve> {
       @NotNull
       public static final RicochetCurve.$serializer INSTANCE = new RicochetCurve.$serializer();
       @NotNull

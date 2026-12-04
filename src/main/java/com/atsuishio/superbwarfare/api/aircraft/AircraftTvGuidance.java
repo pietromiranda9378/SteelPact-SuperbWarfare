@@ -272,6 +272,8 @@ public final class AircraftTvGuidance {
                      String var23 = "Invalid seeker direction.";
                      throw new IllegalArgumentException(var23.toString());
                   } else {
+                     Vec3 var33 = null;
+                     Vec3 var36 = null;
                      label123: {
                         Vec3 poweredTv = munition.getDeltaMovement();
                         int $i$a$_takeIf_AircraftTvGuidance$command$heading$1 = 0;
@@ -301,6 +303,7 @@ public final class AircraftTvGuidance {
                         double slack = 12.0 + munition.getDeltaMovement().length() * 7.0;
                         Vec3 var34 = AircraftArmamentRegistry.INSTANCE.vector(body.get("Origin"));
                         if (var34 != null) {
+                           boolean var35 = false;
                            Vec3 vehicle;
                            label109: {
                               vehicle = var34;

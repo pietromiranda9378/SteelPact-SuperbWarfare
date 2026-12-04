@@ -95,6 +95,7 @@ public final class SpatialAudioPlayer {
 
       for (int ix = 0; ix < 3; ix++) {
          if (!present[ix] && out[ix] != 0.0) {
+            int var18 = 0;
             int[] $this$firstOrNull$iv = order[ix];
             int $i$f$firstOrNull = 0;
             int var8 = 0;

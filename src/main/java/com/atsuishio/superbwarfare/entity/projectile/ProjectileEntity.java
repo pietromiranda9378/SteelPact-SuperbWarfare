@@ -318,7 +318,7 @@ public class ProjectileEntity
 
          @Override
          public void setSteps(int value) {
-            ProjectileEntity.super.tickCount = i;
+            ProjectileEntity.super.tickCount = value;
          }
 
          @Override
@@ -520,7 +520,7 @@ public class ProjectileEntity
    }
 
    protected final void setShooterId(int var1) {
-      this.shooterId = i;
+      this.shooterId = var1;
    }
 
    public final boolean isZoom() {
@@ -967,7 +967,7 @@ public class ProjectileEntity
                ClientFlightPresentation presentation = var10000;
                double gravity = this.gravity;
                Function1 unstep = _a0 -> ProjectileEntity.acceptBallisticState$lambda$27(gravity, _a0);
-               Function1 pathAt = ProjectileEntity::acceptBallisticState$lambda$28;
+               Function1 pathAt = _a0 -> ProjectileEntity.acceptBallisticState$lambda$28(tick, position, velocity, this, unstep, _a0);
                Pair aligned = BallisticSync.INSTANCE
                   .align(tick, super.tickCount, position, velocity, (Function1<? super Vec3, ? extends Vec3>)(new Function1<Vec3, Vec3>() {
                      public final Vec3 invoke(Vec3 p0) {
@@ -982,11 +982,6 @@ public class ProjectileEntity
                         return ((ProjectileEntity)(this)).presentationLabel();
                      }
 
-                     // $VF: synthetic method
-                     // $VF: bridge method
-                     public Object invoke() {
-                        return this.invoke();
-                     }
                   }));
                   this.clientRebaseFlight(tick, position, velocity);
                } else {
@@ -1643,11 +1638,6 @@ public class ProjectileEntity
                      return ((ProjectileEntity)(this)).presentationLabel();
                   }
 
-                  // $VF: synthetic method
-                  // $VF: bridge method
-                  public Object invoke() {
-                     return this.invoke();
-                  }
                })
             );
             StallHoldReport.presented(rate);
@@ -1765,7 +1755,7 @@ public class ProjectileEntity
                EliteDiagnostics.record(var44, "hitreg", "bullet_sweep", startPos);
             }
 
-            ProjectileSweepTraversal.visit(entityResults, ProjectileEntity::stepOnce$lambda$50, ProjectileEntity::stepOnce$lambda$51);
+            ProjectileSweepTraversal.visit(entityResults, _a0 -> ProjectileEntity.stepOnce$lambda$50(this, _a0), () -> ProjectileEntity.stepOnce$lambda$51(this, blockResult));
             Vec3 var10001 = fluidResult.getLocation();
             Intrinsics.checkNotNullExpressionValue(var10001, "getLocation(...)");
             this.onHitWater(var10001, fluidResult);
@@ -2032,7 +2022,7 @@ public class ProjectileEntity
             if (pair == null) {
                this.onHitResolved(result);
             } else {
-               PairedGunImpact.resolve(pair, result, _a0 -> ProjectileEntity.onHit$lambda$53(result, _a0), ProjectileEntity::onHit$lambda$54);
+               PairedGunImpact.resolve(pair, result, _a0 -> ProjectileEntity.onHit$lambda$53(result, _a0), _a0 -> ProjectileEntity.onHit$lambda$54(this, _a0));
             }
          } finally {
             this.presentationImpact = previous;

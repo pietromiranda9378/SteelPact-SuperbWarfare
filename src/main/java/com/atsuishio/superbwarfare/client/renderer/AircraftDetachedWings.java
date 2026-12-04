@@ -154,6 +154,7 @@ public final class AircraftDetachedWings {
          Iterator var7 = $this$any$iv.iterator();
 
          while (true) {
+            boolean var20 = false;
             if (!var7.hasNext()) {
                var21 = false;
                break;
@@ -193,6 +194,7 @@ public final class AircraftDetachedWings {
             Iterator var15 = $this$any$iv.iterator();
 
             while (true) {
+               boolean var23 = false;
                if (!var15.hasNext()) {
                   var24 = false;
                   break;
@@ -358,6 +360,7 @@ public final class AircraftDetachedWings {
       Intrinsics.checkNotNullParameter(halfExtents, "halfExtents");
       Intrinsics.checkNotNullParameter(visual, "visual");
       if (needsCapture(vehicle, side)) {
+         double var41 = 0.0;
          boolean fuselage = 4 <= side ? side < 32 : false;
          UUID var10002 = vehicle.getUUID();
          Intrinsics.checkNotNullExpressionValue(var10002, "getUUID(...)");
@@ -518,7 +521,7 @@ public final class AircraftDetachedWings {
                boolean diagnostics = EliteDiagnostics.isClientEnabled();
                pieces.entrySet().removeIf(_a0 -> AircraftDetachedWings.tick$lambda$10(tmp0, _a0));
 
-               for (Entry owners : pieces.entrySet()) {
+               for (Entry owners : (java.util.Set<Entry>)(java.util.Set)pieces.entrySet()) {
                   AircraftDetachedWings.Key key = (AircraftDetachedWings.Key)owners.getKey();
                   AircraftDetachedWings.Part part = (AircraftDetachedWings.Part)owners.getValue();
                   AircraftDebrisMotion motion = part.getMotion();
@@ -776,6 +779,7 @@ public final class AircraftDetachedWings {
 
                      VehicleEntity vehicle = (VehicleEntity)owners.get(a.getOwner());
                      if (vehicle != null && vehicle.getAircraftWreckImpactTime() >= 0L) {
+                        AircraftTerrainBox var114 = null;
                         label168: {
                            AircraftTerrainContact var112 = vehicle.computed().getAircraftTerrainContact();
                            if (var112 != null) {
@@ -966,7 +970,7 @@ public final class AircraftDetachedWings {
       Intrinsics.checkNotNullParameter($motion, "$motion");
       Intrinsics.checkNotNullParameter(from, "from");
       Intrinsics.checkNotNullParameter(to, "to");
-      return $motion.sweep(from, to, AircraftDetachedWings::tick$lambda$12$lambda$11);
+      return $motion.sweep(from, to, (_a0, _a1) -> AircraftDetachedWings.tick$lambda$12(motion, _a0, _a1)$lambda$11);
    }
 
    private static final void tick$push(

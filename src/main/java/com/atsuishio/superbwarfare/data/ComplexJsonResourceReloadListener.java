@@ -85,7 +85,7 @@ public final class ComplexJsonResourceReloadListener extends SimplePreparableRel
       var destination$iv$iv = new ArrayList($this$map$iv.size());
       int $i$f$mapTo = 0;
 
-      for (Entry item$iv$iv : $this$map$iv.entrySet()) {
+      for (Entry item$iv$iv : (java.util.Set<Entry>)(java.util.Set)$this$map$iv.entrySet()) {
          int $i$a$_map_ComplexJsonResourceReloadListener$prepareAll$prepared$1 = 0;
          String name = (String)item$iv$iv.getKey();
          DataLoader.GeneralData value = (DataLoader.GeneralData)item$iv$iv.getValue();
@@ -95,7 +95,7 @@ public final class ComplexJsonResourceReloadListener extends SimplePreparableRel
          fileMetaByDir.put(name, meta);
          FileToIdConverter converter = FileToIdConverter.json(name);
 
-         for (Entry entry : converter.listMatchingResources(resourceManager).entrySet()) {
+         for (Entry entry : (java.util.Set<Entry>)(java.util.Set)converter.listMatchingResources(resourceManager).entrySet()) {
             ResourceLocation location = (ResourceLocation)entry.getKey();
             ResourceLocation pathLocation = converter.fileToId(location);
             String var10000 = pathLocation.toString();
@@ -178,11 +178,6 @@ public final class ComplexJsonResourceReloadListener extends SimplePreparableRel
                return ((ComplexJsonResourceReloadListener)this.receiver).loadFile$superbwarfare(p0, p1, p2, p3);
             }
 
-            // $VF: synthetic method
-            // $VF: bridge method
-            public Object invoke(Object p1, Object p2, Object p3, Object p4) {
-               return this.invoke((DataLoader.GeneralData<?>)p1, (String)p2, (String)p3, (String)p4);
-            }
          });
       }
 
@@ -424,18 +419,6 @@ public final class ComplexJsonResourceReloadListener extends SimplePreparableRel
             var10000.accept(map);
          }
       }
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public Object prepare(ResourceManager p0, ProfilerFiller p1) {
-      return this.prepare(p0, p1);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void apply(Object p0, ResourceManager p1, ProfilerFiller p2) {
-      this.apply((List<ComplexJsonResourceReloadListener.PreparedData>)p0, p1, p2);
    }
 
       public static final class PreparedData {

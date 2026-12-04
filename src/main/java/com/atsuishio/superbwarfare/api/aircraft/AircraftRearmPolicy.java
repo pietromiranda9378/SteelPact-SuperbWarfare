@@ -301,6 +301,7 @@ public final class AircraftRearmPolicy {
       if (var19) {
          return false;
       } else {
+         String var22 = null;
          label52: {
             if (data != null) {
                ProjectileInfo var20 = data.get(GunProp.PROJECTILE);
@@ -441,7 +442,7 @@ public final class AircraftRearmPolicy {
          int $i$f$mapNotNullTo = 0;
          int $i$f$forEach = 0;
 
-         for (Entry element$iv$iv$iv : $this$mapNotNull$iv.entrySet()) {
+         for (Entry element$iv$iv$iv : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)$this$mapNotNull$iv.entrySet()) {
             int $i$a$_forEach_MapsKt___MapsKt$mapNotNullTo$1$iv$iv = 0;
             int $i$a$_mapNotNull_AircraftRearmPolicy$plan$shortfalls$1 = 0;
             String item = (String)element$iv$iv$iv.getKey();
@@ -459,7 +460,7 @@ public final class AircraftRearmPolicy {
          List shortfalls = (List)destination$iv$ivx;
          LinkedHashMap pool = new LinkedHashMap();
 
-         for (Entry var38 : availableItems.entrySet()) {
+         for (Entry var38 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)availableItems.entrySet()) {
             String item = (String)var38.getKey();
             $i$f$mapNotNullTo = ((Number)var38.getValue()).intValue();
             if ($i$f$mapNotNullTo > 0) {

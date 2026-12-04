@@ -33,7 +33,7 @@ public final class JsonUtil {
          Map $this$forEach$iv = (Map)kxJson;
          int $i$f$forEach = 0;
 
-         for (Entry element$iv : $this$forEach$iv.entrySet()) {
+         for (Entry element$iv : (java.util.Set<Entry>)(java.util.Set)$this$forEach$iv.entrySet()) {
             int $i$a$_forEach_JsonUtil$convertKxJsonToGson$1 = 0;
             String key = (String)element$iv.getKey();
             kotlinx.serialization.json.JsonElement value = (kotlinx.serialization.json.JsonElement)element$iv.getValue();
@@ -105,7 +105,7 @@ public final class JsonUtil {
          Map $this$convertGsonToKxJson_u24lambda_u242 = $i$f$map;
          int $i$a$_buildMap_JsonUtil$convertGsonToKxJson$1 = 0;
 
-         for (Entry var7 : ((com.google.gson.JsonObject)gson).entrySet()) {
+         for (Entry var7 : (java.util.Set<Entry>)(java.util.Set)((com.google.gson.JsonObject)gson).entrySet()) {
             Intrinsics.checkNotNull(var7);
             String key = (String)var7.getKey();
             JsonElement value = (JsonElement)var7.getValue();

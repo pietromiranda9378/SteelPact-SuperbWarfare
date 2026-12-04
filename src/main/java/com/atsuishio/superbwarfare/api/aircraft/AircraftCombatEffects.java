@@ -45,6 +45,7 @@ public final class AircraftCombatEffects {
       if ((point instanceof ServerLevel ? (ServerLevel)point : null) == null) {
          return false;
       } else {
+         AircraftTerrainBox var19 = null;
          ServerLevel level;
          level = var10000;
          label94:

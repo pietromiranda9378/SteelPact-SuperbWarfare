@@ -371,7 +371,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
                return ((Number)consumed).intValue();
             }
             default:
-               return InventoryTool.consumeItem(handler, AmmoConsumer::consume$lambda$4, count);
+               return InventoryTool.consumeItem(handler, _a0 -> AmmoConsumer.consume$lambda$4(this, _a0), count);
          }
       } else {
          return 0;
@@ -415,7 +415,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
       } else if (handler == null || this.type == AmmoConsumer.AmmoConsumeType.EMPTY) {
          return 0;
       } else if (this.type == AmmoConsumer.AmmoConsumeType.ITEM) {
-         return InventoryTool.countItem(handler, AmmoConsumer::count$lambda$7);
+         return InventoryTool.countItem(handler, _a0 -> AmmoConsumer.count$lambda$7(this, _a0));
       } else if (this.type == AmmoConsumer.AmmoConsumeType.ENERGY) {
          Object var10000 = data.stack.getCapability(ForgeCapabilities.ENERGY).map(_a0 -> AmmoConsumer.count$lambda$9(tmp0, _a0)).orElse(0);
          Intrinsics.checkNotNullExpressionValue(var10000, "orElse(...)");
@@ -529,7 +529,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
          JsonObject source = this.override;
          JsonObject filtered = new JsonObject();
 
-         for (Entry var5 : source.entrySet()) {
+         for (Entry var5 : (java.util.Set<Entry>)(java.util.Set)source.entrySet()) {
             Intrinsics.checkNotNull(var5);
             String key = (String)var5.getKey();
             JsonElement value = (JsonElement)var5.getValue();
@@ -622,6 +622,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
             String data = matcher.group("data");
             Intrinsics.checkNotNull($this$trim$iv);
             if (StringsKt.isBlank($this$trim$iv)) {
+               Object var43 = null;
                label153: {
                   label152: {
                      label151: {
@@ -965,7 +966,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<AmmoConsumer> {
+      public static class $serializer implements GeneratedSerializer<AmmoConsumer> {
       @NotNull
       public static final AmmoConsumer.$serializer INSTANCE = new AmmoConsumer.$serializer();
       @NotNull
@@ -1094,45 +1095,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
          var0.addElement("Icon", true);
          var0.addElement("ShouldUnload", true);
          var0.pushClassAnnotation(
-            new STOFactory(Reflection.getOrCreateKotlinClass(AmmoConsumer.AmmoConsumerInstanceBuilder.class)) {
-               // $VF: synthetic field
-               private final Class<?> factory;
-
-               {
-                  Intrinsics.checkNotNullParameter(factory, "factory");
-                  this.factory = JvmClassMappingKt.getJavaClass(factory);
-               }
-
-               // $VF: synthetic method
-               @Override
-               public final Class factory() {
-                  return this.factory;
-               }
-
-               @Override
-               public final boolean equals(@Nullable Object other) {
-                  return !(other instanceof STOFactory var2)
-                     ? false
-                     : Intrinsics.areEqual(Reflection.getOrCreateKotlinClass(this.factory()), Reflection.getOrCreateKotlinClass(var2.factory()));
-               }
-
-               @Override
-               public final int hashCode() {
-                  return "factory".hashCode() * 127 ^ this.factory.hashCode();
-               }
-
-               @NotNull
-               @Override
-               public final String toString() {
-                  return "@com.atsuishio.superbwarfare.data.STOFactory(factory=" + this.factory + ")";
-               }
-
-               // $VF: synthetic method
-               @Override
-               public final Class annotationType() {
-                  return STOFactory.class;
-               }
-            }
+            new STOFactory.Impl(Reflection.getOrCreateKotlinClass(AmmoConsumer.AmmoConsumerInstanceBuilder.class))
          );
          descriptor = (SerialDescriptor)var0;
       }

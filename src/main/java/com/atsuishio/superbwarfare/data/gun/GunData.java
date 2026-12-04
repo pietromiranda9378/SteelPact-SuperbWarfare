@@ -227,7 +227,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
          this.id = var10001.getRegistryId(var10002);
          Function0 var13 = initialDefaultDataSupplier;
          if (initialDefaultDataSupplier == null) {
-            var13 = _a0 -> GunData._init_$lambda$23(gunItem, _a0);
+            var13 = () -> GunData._init_$lambda$23(gunItem, this);
          }
 
          this.defaultDataSupplier = var13;
@@ -472,7 +472,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
       Collection var2 = consumers;
       return var2 == null || var2.isEmpty()
          ? AmmoConsumer.Companion.getINVALID()
-         : (AmmoConsumer)consumers.get(RangesKt.coerceIn(this.selectedAmmoType.get(), (ClosedRange)CollectionsKt.getIndices(consumers)));
+         : (AmmoConsumer)consumers.get(RangesKt.coerceIn(this.selectedAmmoType.get(), (ClosedRange<Integer>)CollectionsKt.getIndices(consumers)));
    }
 
    // $VF: synthetic method
@@ -546,6 +546,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
                   ProjectileBeltResolutionStatus var20 = var39;
                   return new ProjectileBeltResolution(var20, var19, (GunData)var18, var17, var16, var15, var14, (DefaultConstructorMarker)var13);
                } else {
+                  GunData var37 = null;
                   label41: {
                      if (ammoResolution != null) {
                         var37 = ammoResolution.getData();
@@ -667,7 +668,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
                         return new GunData.ProjectileBeltAmmoResolution(var25, null, 2, null);
                      }
 
-                     index = RangesKt.coerceIn(this.selectedAmmoType.get(), (ClosedRange)CollectionsKt.getIndices(consumers));
+                     index = RangesKt.coerceIn(this.selectedAmmoType.get(), (ClosedRange<Integer>)CollectionsKt.getIndices(consumers));
                      if (targetIndex == index) {
                         return new GunData.ProjectileBeltAmmoResolution(this, null, 2, null);
                      }
@@ -757,7 +758,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
       if (consumers.isEmpty()) {
          return this.unchangedAmmoConsumerResult(previousState, previousRemainingTicks, previousIndex);
       } else {
-         int targetIndex = RangesKt.coerceIn(index, (ClosedRange)CollectionsKt.getIndices(consumers));
+         int targetIndex = RangesKt.coerceIn(index, (ClosedRange<Integer>)CollectionsKt.getIndices(consumers));
          if (targetIndex == previousIndex) {
             return this.unchangedAmmoConsumerResult(previousState, previousRemainingTicks, previousIndex);
          } else {
@@ -924,7 +925,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
       Collection var2 = fireModes;
       return var2 == null || var2.isEmpty()
          ? new FireModeInfo()
-         : (FireModeInfo)fireModes.get(RangesKt.coerceIn(this.selectedFireMode.get(), (ClosedRange)CollectionsKt.getIndices(fireModes)));
+         : (FireModeInfo)fireModes.get(RangesKt.coerceIn(this.selectedFireMode.get(), (ClosedRange<Integer>)CollectionsKt.getIndices(fireModes)));
    }
 
    // $VF: synthetic method
@@ -1643,13 +1644,6 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
    }
 
    // $VF: synthetic method
-   // $VF: bridge method
-   @Override
-   public Object getDefault() {
-      return this.getDefault();
-   }
-
-   // $VF: synthetic method
    public GunData(ItemStack stack, Function0 initialDefaultDataSupplier, DefaultConstructorMarker $constructor_marker) {
       this(stack, initialDefaultDataSupplier);
    }
@@ -1661,11 +1655,6 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
             return new GunData(stack, null, 2, null);
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public Object load(Object p0) {
-            return this.load((ItemStack)p0);
-         }
       });
       Intrinsics.checkNotNullExpressionValue(var10000, "build(...)");
       DATA_CACHE = var10000;

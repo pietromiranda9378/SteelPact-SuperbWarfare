@@ -202,7 +202,7 @@ public final class VehicleWeaponRuntime {
                      int $i$a$_execute_VehicleWeaponRuntime$fireInternal$3 = 0;
                      ObjectRef result = new ObjectRef();
                      result.element = ShotResult.Companion.rejected(ShotRejectionReason.CANNOT_SHOOT, ((VehicleMuzzleFrame)context$iv).getWeaponName());
-                     this.vehicle.modifyGunData(((VehicleMuzzleFrame)context$iv).getWeaponName(), VehicleWeaponRuntime::fireInternal$lambda$3$lambda$2);
+                     this.vehicle.modifyGunData(((VehicleMuzzleFrame)context$iv).getWeaponName(), _a0 -> VehicleWeaponRuntime.fireInternal$lambda$3$lambda$2(result, this, living, serverLevel, muzzle, targetEntityUuid, targetPos, _a0));
                      ShotResult result$iv = (ShotResult)result.element;
                      if (result$iv.isAccepted()) {
                         int $i$a$_execute_VehicleWeaponRuntime$fireInternal$4 = 0;
@@ -343,7 +343,7 @@ public final class VehicleWeaponRuntime {
       List pods = AircraftArmamentManager.INSTANCE.gunPodChannels$superbwarfare(this.vehicle, false);
       Set fittedPods = pods.isEmpty() ? SetsKt.emptySet() : CollectionsKt.toHashSet(AircraftGunPodGroups.INSTANCE.equipped(this.vehicle));
 
-      for (Entry var6 : live.entrySet()) {
+      for (Entry var6 : (java.util.Set<Entry>)(java.util.Set)live.entrySet()) {
          String name = (String)var6.getKey();
          GunData data = (GunData)var6.getValue();
          if (!pods.contains(name) || fittedPods.contains(name)) {
@@ -518,7 +518,7 @@ public final class VehicleWeaponRuntime {
             var destination$iv$iv = new ArrayList(liveAmmo.size());
             int $i$f$mapTo = 0;
 
-            for (Entry item$iv$iv : liveAmmo.entrySet()) {
+            for (Entry item$iv$iv : (java.util.Set<Entry>)(java.util.Set)liveAmmo.entrySet()) {
                int $i$a$_map_VehicleWeaponRuntime$validWeaponIndicesUncached$ammo$1 = 0;
                String id = (String)item$iv$iv.getKey();
                GunData gun = (GunData)item$iv$iv.getValue();
@@ -917,7 +917,7 @@ public final class VehicleWeaponRuntime {
       Intrinsics.checkNotNullParameter(previous, "previous");
       LinkedHashMap newMap = new LinkedHashMap($config.weapons().size());
 
-      for (Entry kv : $config.weapons().entrySet()) {
+      for (Entry kv : (java.util.Set<Entry>)(java.util.Set)$config.weapons().entrySet()) {
          ItemStack var10000;
          label18: {
             GunData oldData = (GunData)$rawMap.get(kv.getKey());

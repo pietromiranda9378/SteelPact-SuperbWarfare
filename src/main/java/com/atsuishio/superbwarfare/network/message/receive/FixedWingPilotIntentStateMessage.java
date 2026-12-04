@@ -336,7 +336,7 @@ public final class FixedWingPilotIntentStateMessage extends ClientPacketPayload 
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<FixedWingPilotIntentStateMessage> {
+      public static class $serializer implements GeneratedSerializer<FixedWingPilotIntentStateMessage> {
       @NotNull
       public static final FixedWingPilotIntentStateMessage.$serializer INSTANCE = new FixedWingPilotIntentStateMessage.$serializer();
       @NotNull

@@ -716,7 +716,7 @@ public final class ClientRamWarning {
                Process process = this.helper;
                int $i$a$_let_ClientRamWarning$Attempt$cancel$1 = 0;
                process.destroy();
-               process.onExit().thenRun(ClientRamWarning.Attempt::cancel$lambda$1$lambda$0);
+               process.onExit().thenRun(ClientRamWarning.() -> Attempt.cancel$lambda$1$lambda$0(this));
             }
          }
       }

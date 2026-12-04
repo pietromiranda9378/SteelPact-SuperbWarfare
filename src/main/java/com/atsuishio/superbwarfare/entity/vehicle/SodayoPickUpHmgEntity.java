@@ -23,7 +23,7 @@ public final class SodayoPickUpHmgEntity extends GeoVehicleEntity {
    @NotNull
    @Override
    public DamageModifier getDamageModifier() {
-      return super.getDamageModifier().custom(SodayoPickUpHmgEntity::getDamageModifier$lambda$0);
+      return super.getDamageModifier().custom((_a0, _a1) -> SodayoPickUpHmgEntity.getDamageModifier$lambda$0(this, _a0, _a1));
    }
 
    @Override

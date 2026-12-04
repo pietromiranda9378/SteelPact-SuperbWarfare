@@ -314,6 +314,8 @@ public final class LoadedChunkBlockTrace {
          if (rejectContextSensitive && CONTEXT_SENSITIVE_BLOCKS.contains(state.getBlock())) {
             return new LoadedBlockTrace(LoadedTraceEvent.CONTEXT_SENSITIVE, null, frontierFraction, this.frontier(start, end, frontierFraction), 2, null);
          } else {
+            Object var31 = null;
+            double var33 = 0.0;
             BlockHitResult blockHit;
             BlockHitResult var29;
             label71: {

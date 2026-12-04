@@ -137,18 +137,6 @@ public final class GunPerksCategory implements IRecipeCategory<ItemStack> {
       return ((Number)$tmp0.invoke(p0, p1)).intValue();
    }
 
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void draw(Object p0, IRecipeSlotsView p1, GuiGraphics p2, double p3, double p4) {
-      this.draw((ItemStack)p0, p1, p2, p3, p4);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void setRecipe(IRecipeLayoutBuilder p0, Object p1, IFocusGroup p2) {
-      this.setRecipe(p0, (ItemStack)p1, p2);
-   }
-
    static {
       RecipeType var10000 = RecipeType.create("superbwarfare", "gun_perks", ItemStack.class);
       Intrinsics.checkNotNullExpressionValue(var10000, "create(...)");

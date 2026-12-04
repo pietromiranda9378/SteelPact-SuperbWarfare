@@ -96,7 +96,7 @@ public final class VehicleFireLoopAudio {
          HashMap infos = new HashMap();
          ArrayList weapons = new ArrayList();
 
-         for (Entry var47 : vehicle.getGunDataMap().entrySet()) {
+         for (Entry var47 : (java.util.Set<Entry>)(java.util.Set)vehicle.getGunDataMap().entrySet()) {
             String name = (String)var47.getKey();
             GunData data = (GunData)var47.getValue();
             var65 = data.get(GunProp.SOUND_INFO).getFireLoop();
@@ -206,7 +206,8 @@ public final class VehicleFireLoopAudio {
                   if ((entity instanceof VehicleEntity ? (VehicleEntity)entity : null) != null) {
                      VehicleEntity vehicle = var10000;
                      if (!vehicle.isRemoved()) {
-                        for (Entry var10 : this.loopChannelsOf(vehicle).entrySet()) {
+                        for (Entry var10 : (java.util.Set<Entry>)(java.util.Set)this.loopChannelsOf(vehicle).entrySet()) {
+                           VehicleFireLoopAudio.Burst var27 = null;
                            label93: {
                               FireLoopChannel id = (FireLoopChannel)var10.getKey();
                               VehicleFireLoopAudio.LoopChannel channel = (VehicleFireLoopAudio.LoopChannel)var10.getValue();

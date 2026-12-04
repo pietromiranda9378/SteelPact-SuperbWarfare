@@ -120,6 +120,7 @@ public final class AircraftSensorDisplay {
       DefaultVehicleResource.FlightDisplaysResource var10000 = VehicleResource.getDefault(vehicle).getFlightDisplays();
       boolean var13;
       if (var10000 != null) {
+         boolean var12 = false;
          label42: {
             DefaultVehicleResource.FlightDisplaysResource it = var10000;
             int $i$a$_let_AircraftSensorDisplay$has$1 = 0;
@@ -128,6 +129,7 @@ public final class AircraftSensorDisplay {
                if (it.displays == null) {
                   var11 = false;
                } else {
+                  boolean var10 = false;
                   Object[] $this$any$iv = it.displays;
                   int $i$f$any = 0;
                   int var5 = 0;
@@ -415,6 +417,7 @@ public final class AircraftSensorDisplay {
       } else {
          DefaultVehicleResource.FlightDisplaysResource var10000 = VehicleResource.getDefault(vehicle).getFlightDisplays();
          if (var10000 != null && var10000.displays != null) {
+            boolean var18 = false;
             DefaultVehicleResource.FlightDisplaysResource.Display[] displays = var10000.displays;
             Object[] $this$none$iv = displays;
             int $i$f$none = 0;
@@ -441,6 +444,7 @@ public final class AircraftSensorDisplay {
                return false;
             } else {
                if (0 <= seat ? seat >= 3 : true) {
+                  boolean var19 = false;
                   $this$none$iv = displays;
                   $i$f$none = 0;
                   var6 = 0;

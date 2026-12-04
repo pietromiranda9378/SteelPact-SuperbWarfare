@@ -20,10 +20,10 @@ public final class BradleyModel extends VehicleModel<BradleyEntity> {
       Intrinsics.checkNotNullParameter(boneName, "boneName");
       if (Intrinsics.areEqual(boneName, "base") || Intrinsics.areEqual(boneName, "Track")) {
          VehicleModel.TransformContext baseTransform = super.collectTransform(boneName);
-         return BradleyModel::collectTransform$lambda$0;
+         return (_a0, _a1, _a2) -> BradleyModel.collectTransform$lambda$0(baseTransform, _a0, _a1, _a2);
       } else if (Intrinsics.areEqual(boneName, "guangdian")) {
          VehicleModel.TransformContext baseTransform = super.collectTransform(boneName);
-         return BradleyModel::collectTransform$lambda$1;
+         return (_a0, _a1, _a2) -> BradleyModel.collectTransform$lambda$1(this, baseTransform, _a0, _a1, _a2);
       } else {
          return super.collectTransform(boneName);
       }

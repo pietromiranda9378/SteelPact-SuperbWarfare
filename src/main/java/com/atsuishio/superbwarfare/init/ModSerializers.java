@@ -160,7 +160,7 @@ public final class ModSerializers {
          int start = buf.writerIndex();
          buf.writeVarInt(map.size());
 
-         for (Entry kv : map.entrySet()) {
+         for (Entry kv : (java.util.Set<Entry>)(java.util.Set)map.entrySet()) {
             buf.writeUtf((String)kv.getKey(), 128);
             int tagStart = buf.writerIndex();
             buf.writeNbt(((GunData)kv.getValue()).stack.getShareTag());

@@ -68,6 +68,7 @@ public final class AircraftEcmPods {
       for (String key : CollectionsKt.listOf(var4)) {
          JsonElement var28 = store.get(key);
          if (var28 != null) {
+            boolean var29 = false;
             JsonElement raw = var28;
             int $i$a$_let_AircraftEcmPods$validateStore$1 = 0;
             if (!CollectionsKt.contains(EXTRA_CM_CATEGORIES, category)) {
@@ -250,6 +251,10 @@ public final class AircraftEcmPods {
                   int perPosFlares = 0;
                   int perPosChaff = 0;
                   if (CollectionsKt.contains(EXTRA_CM_CATEGORIES, category)) {
+                     int var81 = 0;
+                     int var78 = 0;
+                     Object var74 = null;
+                     Object var73 = null;
                      label187: {
                         var73 = perPosFlares;
                         JsonElement var76 = fitted.get("ExtraFlares");

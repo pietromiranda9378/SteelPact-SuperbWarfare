@@ -61,6 +61,7 @@ public final class HudSeats {
       if (seat < 0) {
          var10000 = null;
       } else {
+         Object var8 = null;
          Iterable $this$firstOrNull$iv = all;
          int $i$f$firstOrNull = 0;
 

@@ -123,6 +123,7 @@ public final class ProjectileImpactPointMessage extends ClientPacketPayload {
                   ((SmoothedBallisticProjectile)entity).acceptPredictedContact(this.step, new Vec3(this.x, this.y, this.z));
                }
             } else {
+               Object var9 = null;
                String var10001;
                label31: {
                   var9 = this;
@@ -275,6 +276,7 @@ public final class ProjectileImpactPointMessage extends ClientPacketPayload {
       }
 
       super();
+      Object var9 = null;
       this.id = id;
       this.x = x;
       this.y = y;
@@ -286,7 +288,7 @@ public final class ProjectileImpactPointMessage extends ClientPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<ProjectileImpactPointMessage> {
+      public static class $serializer implements GeneratedSerializer<ProjectileImpactPointMessage> {
       @NotNull
       public static final ProjectileImpactPointMessage.$serializer INSTANCE = new ProjectileImpactPointMessage.$serializer();
       @NotNull

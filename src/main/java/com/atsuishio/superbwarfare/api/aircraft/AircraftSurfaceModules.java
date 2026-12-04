@@ -444,7 +444,7 @@ public final class AircraftSurfaceModules {
             String var27 = "Failed requirement.";
             throw new IllegalArgumentException(var27.toString());
          } else {
-            for (Entry var25 : data.getAircraftSurfaceTransforms().entrySet()) {
+            for (Entry var25 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)data.getAircraftSurfaceTransforms().entrySet()) {
                String bone;
                boolean var10000;
                label264: {
@@ -1095,11 +1095,6 @@ public final class AircraftSurfaceModules {
             return AircraftSurfaceModules.boneMatrices$matrix(this.$matrices, this.$data, this.$partialTick, this.$vehicle, this.$controls, this.$flight, p0);
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public Object invoke(Object p1) {
-            return this.invoke((String)p1);
-         }
       });
    }
 

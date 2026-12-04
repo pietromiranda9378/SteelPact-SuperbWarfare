@@ -154,7 +154,7 @@ public final class ProjectileCollisionData {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<ProjectileCollisionData> {
+      public static class $serializer implements GeneratedSerializer<ProjectileCollisionData> {
       @NotNull
       public static final ProjectileCollisionData.$serializer INSTANCE = new ProjectileCollisionData.$serializer();
       @NotNull

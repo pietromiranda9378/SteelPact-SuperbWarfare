@@ -103,13 +103,13 @@ public class ReforgingTableScreen extends AbstractContainerScreen<ReforgingTable
       ReforgingTableScreen.DowngradeButton funcDowngrade = new ReforgingTableScreen.DowngradeButton(i + 69, j + 41, Perk.Type.FUNCTIONAL);
       ReforgingTableScreen.UpgradeButton damageUpgrade = new ReforgingTableScreen.UpgradeButton(i + 98, j + 61, Perk.Type.DAMAGE);
       ReforgingTableScreen.DowngradeButton damageDowngrade = new ReforgingTableScreen.DowngradeButton(i + 69, j + 61, Perk.Type.DAMAGE);
-      this.addRenderableWidget((GuiEventListener)button);
-      this.addRenderableWidget((GuiEventListener)ammoUpgrade);
-      this.addRenderableWidget((GuiEventListener)ammoDowngrade);
-      this.addRenderableWidget((GuiEventListener)funcUpgrade);
-      this.addRenderableWidget((GuiEventListener)funcDowngrade);
-      this.addRenderableWidget((GuiEventListener)damageUpgrade);
-      this.addRenderableWidget((GuiEventListener)damageDowngrade);
+      this.addRenderableWidget(button);
+      this.addRenderableWidget(ammoUpgrade);
+      this.addRenderableWidget(ammoDowngrade);
+      this.addRenderableWidget(funcUpgrade);
+      this.addRenderableWidget(funcDowngrade);
+      this.addRenderableWidget(damageUpgrade);
+      this.addRenderableWidget(damageDowngrade);
    }
 
    // $VF: synthetic method

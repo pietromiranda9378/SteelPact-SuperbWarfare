@@ -237,7 +237,7 @@ public final class FiringParametersEditMessage extends ServerPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<FiringParametersEditMessage> {
+      public static class $serializer implements GeneratedSerializer<FiringParametersEditMessage> {
       @NotNull
       public static final FiringParametersEditMessage.$serializer INSTANCE = new FiringParametersEditMessage.$serializer();
       @NotNull

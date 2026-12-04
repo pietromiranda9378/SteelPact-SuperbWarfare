@@ -383,6 +383,8 @@ public class WireGuideMissileEntity extends MissileProjectile implements BasicGe
 
    @Override
    public void tick() {
+      Object var130 = null;
+      double var134 = 0.0;
       GuidedPhysicalRocketFlight physical;
       TvPhysicalRocketFlight tvPhysical;
       GuidedManeuverPolicy var127;
@@ -493,7 +495,7 @@ public class WireGuideMissileEntity extends MissileProjectile implements BasicGe
                Vec3 var189 = this.position();
                Intrinsics.checkNotNullExpressionValue(var189, "position(...)");
                EntityHitResult guidedInheritedMotion = AircraftContactFuze.strike(
-                  var136, var10001, var189, 0.5 * Math.max((double)this.getBbWidth(), (double)this.getBbHeight()), WireGuideMissileEntity::tick$lambda$4
+                  var136, var10001, var189, 0.5 * Math.max((double)this.getBbWidth(), (double)this.getBbHeight()), _a0 -> WireGuideMissileEntity.tick$lambda$4(this, _a0)
                );
                if (guidedInheritedMotion != null) {
                   int $i$a$_let_WireGuideMissileEntity$tick$2 = 0;
@@ -660,6 +662,7 @@ public class WireGuideMissileEntity extends MissileProjectile implements BasicGe
                      if (designator == null) {
                         var179 = false;
                      } else {
+                        boolean var162 = false;
                         Vec3 origin = designator.getBoundingBox().getCenter();
                         LoadedProjectileFlight var100 = LoadedProjectileFlight.INSTANCE;
                         Intrinsics.checkNotNull(origin);
@@ -858,6 +861,7 @@ public class WireGuideMissileEntity extends MissileProjectile implements BasicGe
                   }
                } else if (vehicle instanceof VehicleEntity && Intrinsics.areEqual(this.launcherVehicleUUID, ((VehicleEntity)vehicle).getUUID())) {
                   if (!this.getPersistentData().getBoolean("SbwSightChecked")) {
+                     boolean var148 = false;
                      label480: {
                         this.getPersistentData().putBoolean("SbwSightChecked", true);
                         Level var73 = this.level();
@@ -1050,6 +1054,7 @@ public class WireGuideMissileEntity extends MissileProjectile implements BasicGe
       } else if (this.gliding()) {
          var10000 = 0.008F;
       } else if (this.guidedPropulsionPhase() == GuidedPropulsionPhase.EJECTION) {
+         Object var1 = null;
          label22: {
             if (this.propulsionState != null) {
                var1 = this.propulsionState.getProfile();
@@ -1411,9 +1416,11 @@ public class WireGuideMissileEntity extends MissileProjectile implements BasicGe
          && compound.contains("LauncherWeaponIndex")
          && compound.contains("LauncherWeaponName")
          && compound.contains("LauncherHelicopterAtgm")) {
+            Object var37 = null;
          WireGuideMissileEntity var32 = this;
 
          try {
+            Object var54 = null;
             label234: {
                WireGuideMissileEntity $this$readAdditionalSaveData_u24lambda_u2435 = var32;
                int $i$a$_runCatching_WireGuideMissileEntity$readAdditionalSaveData$3 = 0;
@@ -1730,7 +1737,7 @@ public class WireGuideMissileEntity extends MissileProjectile implements BasicGe
             ObjectRef bestAircraft = new ObjectRef();
             DoubleRef bestScore = new DoubleRef();
             bestScore.element = Double.POSITIVE_INFINITY;
-            AircraftProximityIndex.forEachAirborne(level, WireGuideMissileEntity.Companion::saclosAirLeadDirection$lambda$0);
+            AircraftProximityIndex.forEachAirborne(level, WireGuideMissileEntity._a0 -> Companion.saclosAirLeadDirection$lambda$0(launcher, rayOrigin, dir, minCos, bestScore, bestAircraft, _a0));
             VehicleEntity var10000 = (VehicleEntity)bestAircraft.element;
             if ((VehicleEntity)bestAircraft.element == null) {
                return null;

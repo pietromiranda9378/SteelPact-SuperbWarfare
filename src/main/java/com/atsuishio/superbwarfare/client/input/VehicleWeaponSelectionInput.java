@@ -66,6 +66,7 @@ public final class VehicleWeaponSelectionInput {
    public static final boolean handleInput(@NotNull Key input, int action) {
       Intrinsics.checkNotNullParameter(input, "input");
       if (action == 1 && eligible() && !seatModifierDown()) {
+         boolean var9 = false;
          KeyMapping[] var10000 = MinecraftUtil.getMc().options.keyHotbarSlots;
          Intrinsics.checkNotNullExpressionValue(var10000, "keyHotbarSlots");
          Object[] $this$any$iv = var10000;

@@ -338,7 +338,7 @@ public final class MixedFleetDiagnostics {
             String var7 = "Private observer context changed";
             throw new IllegalStateException(var7.toString());
          } else {
-            for (Entry var2 : this.fleet.entrySet()) {
+            for (Entry var2 : (java.util.Set<Entry>)(java.util.Set)this.fleet.entrySet()) {
                VehicleEntity vehicle = (VehicleEntity)var2.getKey();
                Vec3 position = (Vec3)var2.getValue();
                if (vehicle.isRemoved() || vehicle.isWreck()) {

@@ -46,7 +46,7 @@ public abstract class Prop<DATA extends DefaultDataSupplier<DEFAULT_DATA>, DEFAU
       this.prop = prop;
       this.transform = transform;
       this.type = TypesJVMKt.getJavaType(this.prop.getReturnType());
-      this.serializer$delegate = LazyKt.lazy(Prop::serializer_delegate$lambda$0);
+      this.serializer$delegate = LazyKt.lazy(() -> Prop.serializer_delegate$lambda$0(this));
       Iterable $this$filterIsInstance$iv = this.prop.getAnnotations();
       int $i$f$filterIsInstance = 0;
       var destination$iv$iv = new ArrayList();

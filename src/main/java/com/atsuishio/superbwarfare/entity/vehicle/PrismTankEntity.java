@@ -48,7 +48,7 @@ public final class PrismTankEntity extends GeoVehicleEntity {
    @NotNull
    @Override
    public DamageModifier getDamageModifier() {
-      return super.getDamageModifier().custom(PrismTankEntity::getDamageModifier$lambda$0);
+      return super.getDamageModifier().custom((_a0, _a1) -> PrismTankEntity.getDamageModifier$lambda$0(this, _a0, _a1));
    }
 
    public final void hitBlock(@NotNull Vec3 pos, @NotNull GunData gunData, @Nullable Entity shooter) {

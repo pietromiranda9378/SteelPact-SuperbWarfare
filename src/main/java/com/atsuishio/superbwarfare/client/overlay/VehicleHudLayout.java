@@ -573,18 +573,6 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
       return MapsKt.linkedMapOf(var1);
    }
 
-   // $VF: synthetic method
-   // $VF: bridge method
-   public Object prepare(ResourceManager p0, ProfilerFiller p1) {
-      return this.prepare(p0, p1);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void apply(Object p0, ResourceManager p1, ProfilerFiller p2) {
-      this.apply((JsonElement)p0, p1, p2);
-   }
-
    static {
       String[] var0 = new String[]{
          "upper_left", "upper_center", "upper_right", "middle_left", "middle_center", "middle_right", "lower_left", "lower_center", "lower_right"

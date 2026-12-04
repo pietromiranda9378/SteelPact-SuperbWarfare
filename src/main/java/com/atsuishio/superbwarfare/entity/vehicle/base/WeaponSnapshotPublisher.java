@@ -25,7 +25,7 @@ public final class WeaponSnapshotPublisher {
       Intrinsics.checkNotNullParameter(copy, "copy");
       Object changed = null;
 
-      for (Entry var6 : live.entrySet()) {
+      for (Entry var6 : (java.util.Set<Entry>)(java.util.Set)live.entrySet()) {
          String name = (String)var6.getKey();
          Object value = var6.getValue();
          if (!Intrinsics.areEqual(value, published.get(name))) {

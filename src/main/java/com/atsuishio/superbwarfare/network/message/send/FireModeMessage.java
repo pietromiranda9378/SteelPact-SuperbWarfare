@@ -175,7 +175,7 @@ public final class FireModeMessage extends ServerPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<FireModeMessage> {
+      public static class $serializer implements GeneratedSerializer<FireModeMessage> {
       @NotNull
       public static final FireModeMessage.$serializer INSTANCE = new FireModeMessage.$serializer();
       @NotNull

@@ -116,7 +116,7 @@ public final class SwitchScopeMessage extends ServerPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<SwitchScopeMessage> {
+      public static class $serializer implements GeneratedSerializer<SwitchScopeMessage> {
       @NotNull
       public static final SwitchScopeMessage.$serializer INSTANCE = new SwitchScopeMessage.$serializer();
       @NotNull

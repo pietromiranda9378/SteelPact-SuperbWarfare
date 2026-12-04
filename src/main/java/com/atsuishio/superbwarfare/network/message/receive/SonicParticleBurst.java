@@ -346,7 +346,7 @@ public final class SonicParticleBurst {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<SonicParticleBurst> {
+      public static class $serializer implements GeneratedSerializer<SonicParticleBurst> {
       @NotNull
       public static final SonicParticleBurst.$serializer INSTANCE = new SonicParticleBurst.$serializer();
       @NotNull

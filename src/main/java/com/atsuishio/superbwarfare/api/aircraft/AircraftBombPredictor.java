@@ -187,6 +187,7 @@ public final class AircraftBombPredictor {
                            if (var53 == null) {
                               return null;
                            } else {
+                              Vec3 var54 = null;
                               Vec3 neutral;
                               label176: {
                                  neutral = var53;

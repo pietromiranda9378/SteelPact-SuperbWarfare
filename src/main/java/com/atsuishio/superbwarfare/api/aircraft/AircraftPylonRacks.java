@@ -425,6 +425,7 @@ public final class AircraftPylonRacks {
          String var16 = "Failed requirement.";
          throw new IllegalArgumentException(var16.toString());
       } else {
+         boolean var21 = false;
          boolean isInternal;
          label101: {
             var10000 = mount.get("Internal");

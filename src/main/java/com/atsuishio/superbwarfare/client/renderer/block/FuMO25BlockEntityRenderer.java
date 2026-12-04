@@ -55,12 +55,6 @@ public final class FuMO25BlockEntityRenderer implements BlockEntityRenderer<FuMO
       return 256;
    }
 
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void render(BlockEntity p0, float p1, PoseStack p2, MultiBufferSource p3, int p4, int p5) {
-      this.render((FuMO25BlockEntity)p0, p1, p2, p3, p4, p5);
-   }
-
       public static final class Companion {
       private Companion() {
       }

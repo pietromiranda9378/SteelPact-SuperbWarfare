@@ -106,16 +106,5 @@ public final class StringToObject<T extends DeserializeFromString> {
          }
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void write(JsonWriter p0, Object p1) {
-         this.write(p0, (StringToObject<T>)p1);
-      }
-
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object read(JsonReader p0) {
-         return this.read(p0);
-      }
    }
 }

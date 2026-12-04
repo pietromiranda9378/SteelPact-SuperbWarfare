@@ -57,6 +57,8 @@ public final class AircraftTerminalAccess {
                Iterator var5 = $this$any$iv.iterator();
 
                while (true) {
+                  boolean var17 = false;
+                  String var14 = null;
                   if (!var5.hasNext()) {
                      var18 = false;
                      break;
@@ -87,6 +89,7 @@ public final class AircraftTerminalAccess {
 
                   label47: {
                      if (!Intrinsics.areEqual(var14, "GPS")) {
+                        String var16 = null;
                         label44: {
                            if (store != null) {
                               JsonElement var15 = store.get("Category");

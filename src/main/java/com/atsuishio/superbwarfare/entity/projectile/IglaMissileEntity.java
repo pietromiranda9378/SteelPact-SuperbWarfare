@@ -109,6 +109,7 @@ public class IglaMissileEntity extends MissileProjectile implements BasicGeoProj
          }
 
          if (entity != null && !Intrinsics.areEqual(this.getTargetUUID(), "none")) {
+            boolean var14 = false;
             label111:
             if (entity instanceof VehicleEntity) {
                if (CountermeasureConfig.strictWarningHardware()) {
@@ -151,6 +152,7 @@ public class IglaMissileEntity extends MissileProjectile implements BasicGeoProj
                this.lostTarget = VectorToolKt.angleTo(var10001, toVec) > 120.0 && !this.lostTarget;
                Entity owner = this.getOwner();
                if (owner instanceof Player && ((Player)owner).getMainHandItem().is((Item)ModItems.IGLA_9K38.get()) && !this.lost) {
+                  boolean var19 = false;
                   label88: {
                      ItemStack handItem = ((Player)owner).getMainHandItem();
                      GunData.Companion var17 = GunData.Companion;
@@ -250,6 +252,7 @@ public class IglaMissileEntity extends MissileProjectile implements BasicGeoProj
          if (!AircraftCountermeasures.Companion.isAircraft(vehicle)) {
             return TuplesKt.to(0.85, 1.0);
          } else {
+            double var18 = 0.0;
             double heat;
             label48: {
                boolean heli = vehicle.getVehicleType() == VehicleType.HELICOPTER;

@@ -172,6 +172,7 @@ public final class EliteDiagnostics {
 
    @NotNull
    public final String stop(@NotNull MinecraftServer server) {
+      String var18 = null;
       Intrinsics.checkNotNullParameter(server, "server");
       NetworkTelemetry.INSTANCE.flushElite(true);
       EliteDiagnosticSink previous = serverSink;
@@ -187,6 +188,7 @@ public final class EliteDiagnostics {
       int $i$f$forEach = 0;
 
       for (Object element$iv : $this$forEach$iv) {
+         Object var16 = null;
          EliteDiagnosticsStateMessage var10001;
          UUID var10003;
          label37: {
@@ -211,6 +213,7 @@ public final class EliteDiagnostics {
 
       label30: {
          if (previous != null) {
+            Path var17 = null;
             long var19;
             String var20;
             label27: {
@@ -316,6 +319,8 @@ public final class EliteDiagnostics {
    }
 
    private final EliteDiagnosticSink open(UUID session, String side, Set<UUID> entityIds) {
+      Pair[] var40 = null;
+      Path var63 = null;
       List var10000 = ModList.get().getMods();
       Intrinsics.checkNotNullExpressionValue(var10000, "getMods(...)");
       Iterable $this$filter$iv = var10000;

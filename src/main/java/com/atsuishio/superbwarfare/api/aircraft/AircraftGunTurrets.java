@@ -66,6 +66,7 @@ public final class AircraftGunTurrets {
             String var6 = "A GUN_TURRET fit is part of the airframe and carries no " + extra + ".";
             throw new IllegalArgumentException(var6.toString());
          } else {
+            boolean var9 = false;
             label36: {
                JsonElement var7 = store.get("Capacity");
                if (var7 != null ? var7.getAsInt() == 1 : false) {
@@ -151,7 +152,7 @@ public final class AircraftGunTurrets {
       Map mounts = destination$iv$iv;
       Set stations = new LinkedHashSet();
 
-      for (Entry var24 : destination$iv$iv.entrySet()) {
+      for (Entry var24 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)destination$iv$iv.entrySet()) {
          String id = (String)var24.getKey();
          JsonObject mount = (JsonObject)var24.getValue();
          JsonArray var10000 = mount.getAsJsonArray("AllowedStores");
@@ -187,6 +188,7 @@ public final class AircraftGunTurrets {
 
          List fits = (List)destination$iv$ivxx;
          if (!fits.isEmpty()) {
+            boolean var62 = false;
             stations.add(id);
             if (fits.size() != allowed.size()) {
                $i$f$filter = 0;
@@ -230,7 +232,7 @@ public final class AircraftGunTurrets {
          String var28 = "DefaultSelections must name exactly the turret stations " + stations + ", not " + defaults.keySet() + ".";
          throw new IllegalArgumentException(var28.toString());
       } else {
-         for (Entry var26 : defaults.entrySet()) {
+         for (Entry var26 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)defaults.entrySet()) {
             String station = (String)var26.getKey();
             String fitx = (String)var26.getValue();
             JsonArray var63 = ((JsonObject)MapsKt.getValue(mounts, station)).getAsJsonArray("AllowedStores");

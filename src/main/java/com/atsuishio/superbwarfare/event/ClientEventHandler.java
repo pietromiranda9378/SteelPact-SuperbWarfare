@@ -716,6 +716,7 @@ public final class ClientEventHandler {
          if (seatIndex < 0) {
             var26 = "-1:";
          } else {
+            Object var25 = null;
             String var10001;
             label208: {
                var25 = seatIndex;
@@ -2947,6 +2948,7 @@ public final class ClientEventHandler {
                   double seekRange = 32.0 + 8.0 * (intelligentChipLevel - 1);
                   if (intelligentChipLevel > 0) {
                      label148: {
+                        Object var37 = null;
                         if (lockedEntity != null) {
                            Entity var34 = lockedEntity;
                            Intrinsics.checkNotNull(lockedEntity);

@@ -68,7 +68,7 @@ public final class AircraftTargetReach {
             Class var10000 = Class.forName("dev.ballistics.client.VehicleRadarDisplay");
             Class[] var3 = new Class[]{BiFunction.class};
             Method var7 = var10000.getMethod("setMarkerNote", var3);
-            Object[] var6 = new Object[]{AircraftTargetReach::install$lambda$1$lambda$0};
+            Object[] var6 = new Object[]{(_a0, _a1) -> AircraftTargetReach.install$lambda$1$lambda$0(this_runCatching, _a0, _a1)};
             Object var5 = ((Object)(var7.invoke(null, var6)));
          } catch (Throwable var4) {
             Object $this$install_u24lambda_u241 = ((Object)(ResultKt.createFailure(var4)));

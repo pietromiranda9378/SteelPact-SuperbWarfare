@@ -28,15 +28,4 @@ public final class TransientLightRenderer extends EntityRenderer<TransientLightE
       return false;
    }
 
-   // $VF: synthetic method
-   // $VF: bridge method
-   public ResourceLocation getTextureLocation(Entity p0) {
-      return this.getTextureLocation((TransientLightEntity)p0);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public boolean shouldShowName(Entity p0) {
-      return this.shouldShowName((TransientLightEntity)p0);
-   }
 }

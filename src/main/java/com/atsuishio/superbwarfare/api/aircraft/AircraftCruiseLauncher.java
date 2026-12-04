@@ -117,7 +117,7 @@ public final class AircraftCruiseLauncher {
          double tnt = ExternalMunitionBlasts.storeCharge(store);
          Level var43 = vehicle.level();
          Intrinsics.checkNotNullExpressionValue(var43, "level(...)");
-         boolean launched = ExternalMunitionBlasts.<Boolean>launch(var43, tnt, AircraftCruiseLauncher::launch$lambda$7$lambda$6);
+         boolean launched = ExternalMunitionBlasts.<Boolean>launch(var43, tnt, () -> AircraftCruiseLauncher.launch$lambda$7$lambda$6(this_runCatching, vehicle, player, start, heading, gps, profile));
          if (launched && gpsStorex) {
             if (gpsPoint != null) {
                AircraftBombTargeting.consumeGpsTarget(vehicle, gpsPoint);

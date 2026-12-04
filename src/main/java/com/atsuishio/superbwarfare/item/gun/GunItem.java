@@ -700,7 +700,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
                boolean var44;
                if (sequence$iv <= 0L) {
                   int $i$a$_withProjectileShotSequence_GunItem$shootWithResult$successfulProjectiles$1$spawned$1 = 0;
-                  var44 = AircraftRoundConsolidation.INSTANCE.<Boolean>withLaunchWeight(roundWeight, GunItem::shootWithResult$lambda$17$lambda$16$lambda$15);
+                  var44 = AircraftRoundConsolidation.INSTANCE.<Boolean>withLaunchWeight(roundWeight, () -> GunItem.shootWithResult$lambda$17$lambda$16$lambda$15(this, parameters));
                } else {
                   Long previous$iv = (Long)GunItemKt.access$getActiveProjectileShotSequence$p().get();
                   GunItemKt.access$getActiveProjectileShotSequence$p().set(sequence$iv);
@@ -708,7 +708,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
                   boolean var28;
                   try {
                      int $i$a$_withProjectileShotSequence_GunItem$shootWithResult$successfulProjectiles$1$spawned$1 = 0;
-                     var28 = AircraftRoundConsolidation.INSTANCE.<Boolean>withLaunchWeight(roundWeight, GunItem::shootWithResult$lambda$17$lambda$16$lambda$15);
+                     var28 = AircraftRoundConsolidation.INSTANCE.<Boolean>withLaunchWeight(roundWeight, () -> GunItem.shootWithResult$lambda$17$lambda$16$lambda$15(this, parameters));
                   } finally {
                      if (previous$iv == null) {
                         GunItemKt.access$getActiveProjectileShotSequence$p().remove();

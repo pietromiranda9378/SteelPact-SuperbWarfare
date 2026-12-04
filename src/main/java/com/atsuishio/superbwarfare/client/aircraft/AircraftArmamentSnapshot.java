@@ -153,7 +153,7 @@ public final class AircraftArmamentSnapshot {
       this.paid = paid;
       this.presetCosts = presetCosts;
       this.helmetSight = helmetSight;
-      this.rackLayout$delegate = LazyKt.lazy(AircraftArmamentSnapshot::rackLayout_delegate$lambda$6);
+      this.rackLayout$delegate = LazyKt.lazy(() -> AircraftArmamentSnapshot.rackLayout_delegate$lambda$6(this));
    }
 
    // $VF: synthetic method
@@ -1754,6 +1754,7 @@ public final class AircraftArmamentSnapshot {
                                  String var205 = "Failed requirement.";
                                  throw new IllegalArgumentException(var205.toString());
                               } else {
+                                 Object var657 = null;
                                  label890: {
                                     JsonElement var202 = rawx.get("Pod");
                                     if (var202 != null) {
@@ -1804,6 +1805,7 @@ public final class AircraftArmamentSnapshot {
                                     if (pod != null) {
                                        String var203 = pod.getMount();
                                        if (var203 != null) {
+                                          int var666 = 0;
                                           String mountx = var203;
                                           $i$f$mapToxx = 0;
                                           Iterable $this$firstOrNull$iv = var190;
@@ -1942,6 +1944,8 @@ public final class AircraftArmamentSnapshot {
                                     int $i$f$associateTo = 0;
 
                                     for (Object element$iv$iv : $this$associate$iv) {
+                                       double var741 = 0.0;
+                                       Double var670 = 0.0;
                                        Entry var344 = (Entry)element$iv$iv;
                                        int $i$a$_associate_AircraftArmamentSnapshot$Companion$decodeResult$stores$1 = 0;
                                        Intrinsics.checkNotNull(var344);
@@ -2428,6 +2432,7 @@ public final class AircraftArmamentSnapshot {
                                        for (String idx : mountx.getAllowed()) {
                                           AircraftStoreView var280 = (AircraftStoreView)stores.get(idx);
                                           if (var280 != null ? var280.getNativePayloadModel() : false) {
+                                             boolean var673 = false;
                                              label707: {
                                                 if (mountx.getPositions().size() == 1) {
                                                    List var281 = mountx.getNativeWeaponIds().get(idx);
@@ -2603,6 +2608,7 @@ public final class AircraftArmamentSnapshot {
                                              String var328 = "Failed requirement.";
                                              throw new IllegalArgumentException(var328.toString());
                                           } else {
+                                             String var682 = null;
                                              Set var325 = rawPresets.entrySet();
                                              Intrinsics.checkNotNullExpressionValue(var325, "entrySet(...)");
                                              Iterable $this$associate$ivxxx = var325;
@@ -2652,6 +2658,13 @@ public final class AircraftArmamentSnapshot {
                                                 String var352 = "MessageError is required when Message is non-blank";
                                                 throw new IllegalArgumentException(var352.toString());
                                              } else {
+                                                UUID var689 = null;
+                                                Object var685 = null;
+                                                Vec3 var729 = null;
+                                                int var699 = 0;
+                                                Map var725 = null;
+                                                Object var688 = null;
+                                                Map var743 = null;
                                                 label637: {
                                                    messageError = hasMessageError ? this.readBoolean(json, "MessageError", false) : false;
                                                    ammoExempt = this.readBoolean(json, "AmmoExempt", false);
@@ -3113,6 +3126,8 @@ public final class AircraftArmamentSnapshot {
                      String var26 = "Failed requirement.";
                      throw new IllegalArgumentException(var26.toString());
                   } else {
+                     Object var41 = null;
+                     Vec3 var44 = null;
                      label169: {
                         var10000 = json.get("TargetUUID");
                         if (var10000 != null) {
@@ -3261,6 +3276,7 @@ public final class AircraftArmamentSnapshot {
          LinkedHashMap result = new LinkedHashMap();
          JsonElement var10000 = mount.get("WeaponId");
          if (var10000 != null) {
+            boolean var46 = false;
             JsonElement it;
             label134: {
                it = var10000;
@@ -3301,7 +3317,7 @@ public final class AircraftArmamentSnapshot {
                throw new IllegalArgumentException(var32.toString());
             }
 
-            for (Entry var31 : raw.getAsJsonObject().entrySet()) {
+            for (Entry var31 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)raw.getAsJsonObject().entrySet()) {
                Intrinsics.checkNotNull(var31);
                String id = (String)var31.getKey();
                JsonElement value = (JsonElement)var31.getValue();
@@ -3333,6 +3349,7 @@ public final class AircraftArmamentSnapshot {
                int $i$f$mapTo = 0;
 
                for (Object item$iv$iv : $this$map$iv) {
+                  boolean var52 = false;
                   JsonElement itx;
                   label107: {
                      itx = (JsonElement)item$iv$iv;
@@ -3340,6 +3357,7 @@ public final class AircraftArmamentSnapshot {
                      if (itx.isJsonPrimitive() && itx.getAsJsonPrimitive().isString()) {
                         int $this$none$iv = itx.getAsString().length();
                         if (1 <= $this$none$iv ? $this$none$iv < 129 : false) {
+                           boolean var51 = false;
                            String var50 = itx.getAsString();
                            Intrinsics.checkNotNullExpressionValue(var50, "getAsString(...)");
                            CharSequence $this$none$ivx = var50;
@@ -3402,7 +3420,7 @@ public final class AircraftArmamentSnapshot {
             String var16 = "Failed requirement.";
             throw new IllegalArgumentException(var16.toString());
          } else {
-            for (Entry var5 : raw.entrySet()) {
+            for (Entry var5 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)raw.entrySet()) {
                Intrinsics.checkNotNull(var5);
                String pairId = (String)var5.getKey();
                JsonElement value = (JsonElement)var5.getValue();
@@ -3627,6 +3645,7 @@ public final class AircraftArmamentSnapshot {
                String var10 = "Failed requirement.";
                throw new IllegalArgumentException(var10.toString());
             } else {
+               boolean var11 = false;
                String var6;
                label36: {
                   label35: {

@@ -68,7 +68,7 @@ public final class EliteAudioPlayback {
             );
             int $i$f$forEach = 0;
 
-            for (Object element$iv : $this$forEach$iv) {
+            for (Object element$iv : kotlin.sequences.SequencesKt.asIterable($this$forEach$iv)) {
                SoundInstance instance = (SoundInstance)element$iv;
                int $i$a$_forEach_EliteAudioPlayback$observeExisting$2 = 0;
                UUID var10002 = UUID.randomUUID();

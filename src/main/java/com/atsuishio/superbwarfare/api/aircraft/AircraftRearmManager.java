@@ -188,7 +188,7 @@ public final class AircraftRearmManager {
                }
             }
 
-            for (Entry var30 : AircraftGunTurrets.INSTANCE.defaults(def).entrySet()) {
+            for (Entry var30 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)AircraftGunTurrets.INSTANCE.defaults(def).entrySet()) {
                String station = (String)var30.getKey();
                String defaultFit = (String)var30.getValue();
                if (!selOut.contains(station)) {
@@ -1129,7 +1129,7 @@ public final class AircraftRearmManager {
       IItemHandler pInv = this.playerInventory(player);
       VehicleContainerHandler vInv = vehicle.getInventory();
 
-      for (Entry var8 : itemsToConsume.entrySet()) {
+      for (Entry var8 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)itemsToConsume.entrySet()) {
          String key = (String)var8.getKey();
          int amount = ((Number)var8.getValue()).intValue();
          if (amount > 0) {

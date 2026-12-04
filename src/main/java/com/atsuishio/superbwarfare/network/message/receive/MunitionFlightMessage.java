@@ -347,7 +347,7 @@ public final class MunitionFlightMessage extends ClientPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<MunitionFlightMessage> {
+      public static class $serializer implements GeneratedSerializer<MunitionFlightMessage> {
       @NotNull
       public static final MunitionFlightMessage.$serializer INSTANCE = new MunitionFlightMessage.$serializer();
       @NotNull

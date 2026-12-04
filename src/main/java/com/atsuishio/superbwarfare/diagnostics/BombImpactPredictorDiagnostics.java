@@ -550,6 +550,7 @@ public final class BombImpactPredictorDiagnostics {
                if (var70 == null) {
                   throw new IllegalStateException("Carrier has no armament definition".toString());
                } else {
+                  Object var74 = null;
                   JsonObject definition = var70;
                   Iterable $this$firstOrNull$iv = AircraftArmamentRegistry.INSTANCE.mounts(definition);
                   int $i$f$firstOrNull = 0;
@@ -606,6 +607,7 @@ public final class BombImpactPredictorDiagnostics {
                   if ((JsonObject)var74 == null) {
                      throw new IllegalStateException("No su_25 mount carries berts_vehicle_pack:fab_250".toString());
                   } else {
+                     Object var77 = null;
                      label193: {
                         JsonObject mountx = var75;
                         String key = mountx.get("Id").getAsString();

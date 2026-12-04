@@ -203,7 +203,7 @@ public final class FarTerrainAck extends ServerPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<FarTerrainAck> {
+      public static class $serializer implements GeneratedSerializer<FarTerrainAck> {
       @NotNull
       public static final FarTerrainAck.$serializer INSTANCE = new FarTerrainAck.$serializer();
       @NotNull

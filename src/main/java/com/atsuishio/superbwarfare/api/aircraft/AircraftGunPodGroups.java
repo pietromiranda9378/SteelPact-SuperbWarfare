@@ -343,6 +343,7 @@ public final class AircraftGunPodGroups {
             boolean var20 = false;
 
             for (Object element$iv$iv : $this$map$iv) {
+               boolean var27 = false;
                label33: {
                   String name = (String)element$iv$iv;
                   int $i$a$_filter_AircraftGunPodGroups$pilotBankTypes$bank$1 = 0;

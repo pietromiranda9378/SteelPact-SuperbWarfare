@@ -22,12 +22,6 @@ public final class VisiblePopulation {
          }
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      @Override
-      protected Object computeValue(Class var1) {
-         return this.computeValue(var1);
-      }
    };
 
    private VisiblePopulation() {

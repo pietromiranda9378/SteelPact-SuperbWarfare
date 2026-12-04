@@ -250,6 +250,8 @@ public final class VehicleFixedGunBanks {
 
                      boolean isPodChannelx = podBank != null && AircraftGunPodGroups.INSTANCE.isPod(vehicle, member.getWeaponName());
                      if (!isPodChannelx || member.getGunData().ammo.get() > 0) {
+                        Object var30 = null;
+                        boolean var42 = false;
                         ObjectRef invalid = new ObjectRef();
                         invalid.element = "";
                         if (!this.validGun(member, member.getGunData(), isPodChannelx, _a0 -> VehicleFixedGunBanks.expand$lambda$4(invalid, _a0))) {
@@ -365,6 +367,7 @@ public final class VehicleFixedGunBanks {
          GunData data = var10000;
          boolean isPod = AircraftGunPodGroups.INSTANCE.isPod(selection.getVehicle(), selection.getWeaponName());
          if (!isPod || data.ammo.get() > 0 && AircraftGunPodGroups.INSTANCE.equipped(selection.getVehicle()).contains(selection.getWeaponName())) {
+            boolean var10 = false;
             label66: {
                int authoredRpm = data.get(GunProp.RPM).intValue();
                boolean podRocket = this.allowsPodRocketChannel$superbwarfare(isPod, data.get(GunProp.PROJECTILE).getItemId());

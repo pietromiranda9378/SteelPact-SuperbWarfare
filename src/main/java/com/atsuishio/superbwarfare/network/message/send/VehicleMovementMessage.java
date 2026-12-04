@@ -178,7 +178,7 @@ public final class VehicleMovementMessage extends ServerPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<VehicleMovementMessage> {
+      public static class $serializer implements GeneratedSerializer<VehicleMovementMessage> {
       @NotNull
       public static final VehicleMovementMessage.$serializer INSTANCE = new VehicleMovementMessage.$serializer();
       @NotNull

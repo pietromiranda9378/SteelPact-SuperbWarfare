@@ -413,6 +413,7 @@ public class EDDEntity extends HangingEntity implements OwnableEntity {
    }
 
    public void tick() {
+      Object var11 = null;
       super.tick();
       Direction facing = this.getFacingDirection();
       AABB var10000 = this.getBoundingBox().expandTowards(this.getLookAngle().normalize().scale(0.5));
@@ -421,7 +422,7 @@ public class EDDEntity extends HangingEntity implements OwnableEntity {
       AABB aabb = var10000.expandTowards(VectorToolKt.toVec3(var10001).scale(((Number)ExplosionConfig.EDD_TRACE_RANGE.get()).intValue()));
       List $this$firstOrNull$iv = this.level().getEntitiesOfClass(Entity.class, aabb, _a0 -> EDDEntity.tick$lambda$1(tmp0, _a0));
       Intrinsics.checkNotNullExpressionValue($this$firstOrNull$iv, "getEntitiesOfClass(...)");
-      Iterable $this$firstOrNull$ivx = SequencesKt.toList(SequencesKt.filter(CollectionsKt.asSequence($this$firstOrNull$iv), EDDEntity::tick$lambda$2));
+      Iterable $this$firstOrNull$ivx = SequencesKt.toList(SequencesKt.filter(CollectionsKt.asSequence($this$firstOrNull$iv), _a0 -> EDDEntity.tick$lambda$2(this, _a0)));
       int $i$f$firstOrNull = 0;
       Iterator var6 = $this$firstOrNull$ivx.iterator();
 

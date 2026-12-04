@@ -217,7 +217,7 @@ public final class AircraftTerrainBox {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<AircraftTerrainBox> {
+      public static class $serializer implements GeneratedSerializer<AircraftTerrainBox> {
       @NotNull
       public static final AircraftTerrainBox.$serializer INSTANCE = new AircraftTerrainBox.$serializer();
       @NotNull

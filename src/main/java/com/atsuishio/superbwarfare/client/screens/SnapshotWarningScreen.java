@@ -61,7 +61,7 @@ public final class SnapshotWarningScreen extends Screen {
       this.button = this.createProceedButton(yOffset);
       AbstractButton var10001 = this.button;
       Intrinsics.checkNotNull(this.button);
-      this.addRenderableWidget((GuiEventListener)var10001);
+      this.addRenderableWidget(var10001);
       if (this.button != null) {
          this.button.active = false;
       }
@@ -89,7 +89,7 @@ public final class SnapshotWarningScreen extends Screen {
 
    private final AbstractButton createProceedButton(int yOffset) {
       Button var10000 = Button.builder(
-            (Component)Component.translatable("gui.proceed").append(" (" + this.freezeTicks / 20 + "s)"), SnapshotWarningScreen::createProceedButton$lambda$0
+            (Component)Component.translatable("gui.proceed").append(" (" + this.freezeTicks / 20 + "s)"), _a0 -> SnapshotWarningScreen.createProceedButton$lambda$0(this, _a0)
          )
          .bounds(super.width / 2 - 75, 100 + yOffset, 150, 20)
          .build();

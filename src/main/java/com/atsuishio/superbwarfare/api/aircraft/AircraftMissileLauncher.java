@@ -770,7 +770,7 @@ public final class AircraftMissileLauncher {
                         var23,
                         p.getMode(),
                         $this$launchAt_u24lambda_u2426.lockedTarget(vehicle, channel),
-                        AircraftMissileLauncher::launchAt$lambda$26$lambda$25
+                        () -> AircraftMissileLauncher.launchAt$lambda$26$lambda$25(vehicle, tnt, store, method, player, channel, origin, forward, p, this_runCatching, profile)
                      )));
                   break label50;
                }
@@ -809,6 +809,7 @@ public final class AircraftMissileLauncher {
 
          Object $this$launchMotor_u24lambda_u2430_u24lambda_u2429;
          try {
+            boolean var13 = false;
             label29: {
                int $i$a$_runCatching_AircraftMissileLauncher$launchMotor$1$1 = 0;
                AircraftMissileLauncher.Api var11 = var5.getApi();
@@ -919,6 +920,7 @@ public final class AircraftMissileLauncher {
       }
 
       if (usesTableMotor) {
+         String var38 = null;
          String category;
          label135: {
             Intrinsics.checkNotNull(motor);
@@ -958,6 +960,7 @@ public final class AircraftMissileLauncher {
          }
 
          if (!isAirToAir) {
+            double var41 = 0.0;
             label108: {
                if (flight != null) {
                   JsonElement var40 = flight.get("MaxLoadFactorG");
@@ -1018,6 +1021,8 @@ public final class AircraftMissileLauncher {
 
       AircraftMissileLauncher $this$launch_u24lambda_u2441;
       try {
+         double var56 = 0.0;
+         Vec3 var61 = null;
          $this$launch_u24lambda_u2441 = var8;
          int $i$a$_runCatching_AircraftMissileLauncher$launch$1 = 0;
          AircraftMissileLauncher.Guidance var10000 = $this$launch_u24lambda_u2441.guidance(store);
@@ -1094,6 +1099,7 @@ public final class AircraftMissileLauncher {
          label148: {
             method = var58;
             if (launchForward != null) {
+               boolean var60 = false;
                label140: {
                   int $i$a$_takeIf_AircraftMissileLauncher$launch$1$direction$1 = 0;
                   double var52 = launchForward.x;
@@ -1146,7 +1152,7 @@ public final class AircraftMissileLauncher {
          Level var63 = vehicle.level();
          Intrinsics.checkNotNullExpressionValue(var63, "level(...)");
          $this$launch_u24lambda_u2441 = (AircraftMissileLauncher)((Object)(IncomingMissileWarning.<Boolean>launch(
-               var63, p.getMode(), $this$launch_u24lambda_u2441.lockedTarget(vehicle, channel), AircraftMissileLauncher::launch$lambda$41$lambda$40
+               var63, p.getMode(), $this$launch_u24lambda_u2441.lockedTarget(vehicle, channel), () -> AircraftMissileLauncher.launch$lambda$41$lambda$40(vehicle, tnt, store, method, this_runCatching, args, profile)
             )));
       } catch (Throwable var40) {
          $this$launch_u24lambda_u2441 = (AircraftMissileLauncher)((Object)(ResultKt.createFailure(var40)));
@@ -1457,7 +1463,7 @@ public final class AircraftMissileLauncher {
          $tnt,
          ExternalMunitionBlasts.storeShapedBlast($store),
          ExternalMunitionBlasts.storeHitClass($store),
-         AircraftMissileLauncher::launchAt$lambda$26$lambda$25$lambda$24
+         () -> AircraftMissileLauncher.launchAt$lambda$26$lambda$25$lambda$24(method, vehicle, player, channel, origin, forward, p, this_runCatching, profile)
       );
    }
 
@@ -1500,7 +1506,7 @@ public final class AircraftMissileLauncher {
          $tnt,
          ExternalMunitionBlasts.storeShapedBlast($store),
          ExternalMunitionBlasts.storeHitClass($store),
-         AircraftMissileLauncher::launch$lambda$41$lambda$40$lambda$39
+         () -> AircraftMissileLauncher.launch$lambda$41$lambda$40$lambda$39(method, this_runCatching, args, profile)
       );
    }
 

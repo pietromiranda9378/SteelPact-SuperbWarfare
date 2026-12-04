@@ -386,7 +386,7 @@ public final class VehicleReloadSoundMessage extends ClientPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<VehicleReloadSoundMessage> {
+      public static class $serializer implements GeneratedSerializer<VehicleReloadSoundMessage> {
       @NotNull
       public static final VehicleReloadSoundMessage.$serializer INSTANCE = new VehicleReloadSoundMessage.$serializer();
       @NotNull

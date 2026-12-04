@@ -128,7 +128,7 @@ public final class AircraftArmamentStateMessage extends ClientPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<AircraftArmamentStateMessage> {
+      public static class $serializer implements GeneratedSerializer<AircraftArmamentStateMessage> {
       @NotNull
       public static final AircraftArmamentStateMessage.$serializer INSTANCE = new AircraftArmamentStateMessage.$serializer();
       @NotNull

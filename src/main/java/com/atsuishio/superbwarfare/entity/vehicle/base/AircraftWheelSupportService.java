@@ -74,7 +74,7 @@ public final class AircraftWheelSupportService {
       this.previousPoints = MapsKt.emptyMap();
       this.expectedPoints = MapsKt.emptyMap();
       this.events = new AircraftWheelContactEvents();
-      this.kernel = new AircraftWheelSupportKernel(AircraftWheelSupportService::kernel$lambda$0);
+      this.kernel = new AircraftWheelSupportKernel((_a0, _a1, _a2) -> AircraftWheelSupportService.kernel$lambda$0(this, _a0, _a1, _a2));
    }
 
    public final boolean getActive() {
@@ -264,6 +264,8 @@ public final class AircraftWheelSupportService {
    public final void afterMove(@NotNull AircraftTerrainMotionSolver.Result motion) {
       Intrinsics.checkNotNullParameter(motion, "motion");
       if (this.definition != null) {
+         Object var113 = null;
+         Object var107 = null;
          AircraftTerrainContact data = this.definition;
          Matrix4d frame = this.vehicle.getVehicleTransform(1.0F);
          List samples = AircraftWheelGeometry.INSTANCE.sample(data, frame);

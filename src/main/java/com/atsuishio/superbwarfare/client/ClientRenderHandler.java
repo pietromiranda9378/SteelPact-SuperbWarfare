@@ -664,6 +664,7 @@ public final class ClientRenderHandler {
                if (var37 != null) {
                   var38 = var37;
                } else {
+                  Vec3 var39 = null;
                   ClientRenderHandler $this$legacyVirtualRenderOffset_u24lambda_u243_u24lambda_u242 = INSTANCE;
                   int $i$a$_run_ClientRenderHandler$legacyVirtualRenderOffset$1$startAge$1 = 0;
                   if (rawAge > 3.0) {

@@ -94,7 +94,7 @@ public final class DataSyncMessageKt {
    }
 
    private static final void populateIds(Map<String, ? extends Object> map) {
-      for (Entry var2 : map.entrySet()) {
+      for (Entry var2 : (java.util.Set<Entry>)(java.util.Set)map.entrySet()) {
          String key = (String)var2.getKey();
          Object value = var2.getValue();
          if (value instanceof IDBasedData) {

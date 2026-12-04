@@ -194,6 +194,7 @@ public final class FarVehicleCopies {
          String var29 = "Failed requirement.";
          throw new IllegalArgumentException(var29.toString());
       } else {
+         Map var59 = null;
          VehiclePoseSnapshot pose;
          VehicleRenderPartSnapshot parts;
          Float var58;
@@ -317,6 +318,7 @@ public final class FarVehicleCopies {
             VehicleFlightInstrumentSnapshot flight = vehicle.getVehicleFlightPresentationSnapshot(1.0F);
             FixedWingControlSurfaceSnapshot controls = flight.getControlSurfaces();
             if (controls != null && controls.getServerTick() == flight.getServerTick()) {
+               float var66 = 0.0F;
                label123: {
                   if (vehicle.hasVariableWingSweep()) {
                      float var45 = vehicle.getSynchedWingSweep();

@@ -420,7 +420,7 @@ public final class NetworkTelemetry {
             Map $this$forEach$ivx = captured.getSystems();
             $i$f$forEach = 0;
 
-            for (Entry element$ivx : $this$forEach$ivx.entrySet()) {
+            for (Entry element$ivx : (java.util.Set<Entry>)(java.util.Set)$this$forEach$ivx.entrySet()) {
                int $i$a$_forEach_NetworkTelemetry$flushElite$2 = 0;
                String name = (String)element$ivx.getKey();
                SystemMetric m = (SystemMetric)element$ivx.getValue();
@@ -441,7 +441,7 @@ public final class NetworkTelemetry {
             Map $this$forEach$ivxx = captured.getEntityData();
             $i$f$forEach = 0;
 
-            for (Entry element$ivx : $this$forEach$ivxx.entrySet()) {
+            for (Entry element$ivx : (java.util.Set<Entry>)(java.util.Set)$this$forEach$ivxx.entrySet()) {
                int $i$a$_forEach_NetworkTelemetry$flushElite$3 = 0;
                String name = (String)element$ivx.getKey();
                EntityDataMetric m = (EntityDataMetric)element$ivx.getValue();
@@ -458,7 +458,7 @@ public final class NetworkTelemetry {
             Map $this$forEach$ivxxx = captured.getRejectReasons();
             $i$f$forEach = 0;
 
-            for (Entry element$ivx : $this$forEach$ivxxx.entrySet()) {
+            for (Entry element$ivx : (java.util.Set<Entry>)(java.util.Set)$this$forEach$ivxxx.entrySet()) {
                int $i$a$_forEach_NetworkTelemetry$flushElite$4 = 0;
                PacketRejectReason reason = (PacketRejectReason)element$ivx.getKey();
                LongAdder count = (LongAdder)element$ivx.getValue();

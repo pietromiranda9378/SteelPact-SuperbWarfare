@@ -111,6 +111,7 @@ public final class AircraftFuselageWreck {
       if (vehicle.getAircraftWreckImpactTime() < 0L) {
          return null;
       } else {
+         Vec3 var15 = null;
          boolean resting;
          Vec3 motion;
          int sign;

@@ -51,7 +51,7 @@ public final class TruckEntity extends GeoVehicleEntity {
    }
 
    public final void setGreen(boolean var1) {
-      EntityUtilKt.setValue(GREEN, this, $$delegatedProperties[0], b);
+      EntityUtilKt.setValue(GREEN, this, $$delegatedProperties[0], var1);
    }
 
    private static Object isGreen$delegate(TruckEntity var0) {
@@ -106,7 +106,7 @@ public final class TruckEntity extends GeoVehicleEntity {
    @NotNull
    @Override
    public DamageModifier getDamageModifier() {
-      return super.getDamageModifier().custom(TruckEntity::getDamageModifier$lambda$0);
+      return super.getDamageModifier().custom((_a0, _a1) -> TruckEntity.getDamageModifier$lambda$0(this, _a0, _a1));
    }
 
    @Override

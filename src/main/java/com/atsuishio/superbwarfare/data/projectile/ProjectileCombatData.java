@@ -770,7 +770,7 @@ public final class ProjectileCombatData {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<ProjectileCombatData> {
+      public static class $serializer implements GeneratedSerializer<ProjectileCombatData> {
       @NotNull
       public static final ProjectileCombatData.$serializer INSTANCE = new ProjectileCombatData.$serializer();
       @NotNull

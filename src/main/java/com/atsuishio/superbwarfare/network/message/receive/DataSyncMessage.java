@@ -157,7 +157,7 @@ public final class DataSyncMessage extends ClientPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<DataSyncMessage> {
+      public static class $serializer implements GeneratedSerializer<DataSyncMessage> {
       @NotNull
       public static final DataSyncMessage.$serializer INSTANCE = new DataSyncMessage.$serializer();
       @NotNull

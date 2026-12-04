@@ -471,6 +471,8 @@ public final class RadarDisplayState {
       public final RadarDisplayState sample(
          @NotNull VehicleEntity vehicle, float partialTick, @Nullable Double rangeOverride, @NotNull String modeOverride, boolean full360
       ) {
+         Object var141 = null;
+         double var140 = 0.0;
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");
          Intrinsics.checkNotNullParameter(modeOverride, "modeOverride");
          Level level = vehicle.level();
@@ -571,6 +573,10 @@ public final class RadarDisplayState {
                shownScale, heading, 0.0, CollectionsKt.emptyList(), false, status != RadarDisplayState.Status.NO_RADAR, false, modeOverride, ppiSweepDeg, range
             );
          } else {
+            double var154 = 0.0;
+            Object var150 = null;
+            Object var148 = null;
+            UUID var145 = null;
             double ox;
             double oy;
             double oz;
@@ -709,6 +715,7 @@ public final class RadarDisplayState {
 
             double sweep;
             label468: {
+               Object var153 = null;
                double phase = timex % 40.0 / 20.0;
                sweep = phase < 1.0 ? -60.0 + phase * 2 * 60.0 : 60.0 - (phase - 1.0) * 2 * 60.0;
                if (rangeOverride != null) {

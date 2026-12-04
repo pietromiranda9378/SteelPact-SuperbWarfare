@@ -69,6 +69,7 @@ public final class VehicleShellTypeHud {
                int $i$a$_takeIf_VehicleShellTypeHud$render$text$1 = 0;
                String var46 = !StringsKt.isBlank(var31) ? var31 : null;
                if (var46 != null) {
+                  int var49 = 0;
                   String text;
                   Font font;
                   label82: {

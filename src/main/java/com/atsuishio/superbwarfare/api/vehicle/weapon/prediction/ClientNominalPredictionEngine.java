@@ -71,6 +71,7 @@ public final class ClientNominalPredictionEngine {
             }
 
             if (!var65) {
+               Entity var66 = null;
                VehicleEntity sourceVehicle;
                label249: {
                   sourceVehicle = ((NominalPredictionCursor)current.element).getSourceVehicle$superbwarfare();

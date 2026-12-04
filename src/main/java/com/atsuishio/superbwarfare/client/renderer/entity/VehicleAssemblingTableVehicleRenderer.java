@@ -85,12 +85,6 @@ public final class VehicleAssemblingTableVehicleRenderer extends GeoEntityRender
 
    // $VF: synthetic method
    // $VF: bridge method
-   public RenderType getRenderType(GeoAnimatable p0, ResourceLocation p1, MultiBufferSource p2, float p3) {
-      return this.getRenderType((VehicleAssemblingTableVehicleEntity)p0, p1, p2, p3);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
    public void preRender(
       PoseStack p0,
       Entity p1,

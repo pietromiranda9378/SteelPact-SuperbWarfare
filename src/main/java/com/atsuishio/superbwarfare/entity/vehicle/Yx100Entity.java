@@ -25,7 +25,7 @@ public final class Yx100Entity extends GeoVehicleEntity {
    @NotNull
    @Override
    public DamageModifier getDamageModifier() {
-      return super.getDamageModifier().custom(Yx100Entity::getDamageModifier$lambda$0);
+      return super.getDamageModifier().custom((_a0, _a1) -> Yx100Entity.getDamageModifier$lambda$0(this, _a0, _a1));
    }
 
    @Override

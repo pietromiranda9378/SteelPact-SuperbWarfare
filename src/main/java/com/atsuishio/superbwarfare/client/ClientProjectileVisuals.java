@@ -239,12 +239,6 @@ public final class ClientProjectileVisuals {
                            ((ClientProjectileVisuals)(this)).end(p0);
                         }
 
-                        // $VF: synthetic method
-                        // $VF: bridge method
-                        public Object invoke(Object p1) {
-                           this.invoke((UUID)p1);
-                           return Unit.INSTANCE;
-                        }
                      }))
                )) {
                if (seed != null) {
@@ -309,12 +303,6 @@ public final class ClientProjectileVisuals {
                         ((ProjectileVisualRenderer)(output)).advance(p0, p1, p2, p3);
                      }
 
-                     // $VF: synthetic method
-                     // $VF: bridge method
-                     public Object invoke(Object p1, Object p2, Object p3, Object p4) {
-                        this.invoke((UUID)p1, (Vec3)p2, (Vec3)p3, (Vec3)p4);
-                        return Unit.INSTANCE;
-                     }
                   }),
                   (Function1<? super UUID, Unit>)(new Function1<UUID, Unit>() {
                      public final void invoke(UUID p0) {
@@ -322,12 +310,6 @@ public final class ClientProjectileVisuals {
                         ((ClientProjectileVisuals)(this)).end(p0);
                      }
 
-                     // $VF: synthetic method
-                     // $VF: bridge method
-                     public Object invoke(Object p1) {
-                        this.invoke((UUID)p1);
-                        return Unit.INSTANCE;
-                     }
                   })
                );
             }

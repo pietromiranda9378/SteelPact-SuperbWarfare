@@ -173,7 +173,7 @@ public final class EntitySyncMessage extends ClientPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<EntitySyncMessage> {
+      public static class $serializer implements GeneratedSerializer<EntitySyncMessage> {
       @NotNull
       public static final EntitySyncMessage.$serializer INSTANCE = new EntitySyncMessage.$serializer();
       @NotNull
@@ -454,7 +454,7 @@ public final class EntitySyncMessage extends ClientPacketPayload {
       /** @deprecated */
       // $VF: synthetic class
       @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-            public class $serializer implements GeneratedSerializer<EntitySyncMessage.SyncedEntity> {
+            public static class $serializer implements GeneratedSerializer<EntitySyncMessage.SyncedEntity> {
          @NotNull
          public static final EntitySyncMessage.SyncedEntity.$serializer INSTANCE = new EntitySyncMessage.SyncedEntity.$serializer();
          @NotNull

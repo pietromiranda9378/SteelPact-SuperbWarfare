@@ -281,7 +281,7 @@ public final class ServerImpactLookahead {
 
          ServerImpactLookahead.Prediction var11;
          try {
-            var11 = ProjectileCollisionQueries.INSTANCE.withLoadedColumns(level, round, ServerImpactLookahead::predict$lambda$10);
+            var11 = ProjectileCollisionQueries.INSTANCE.withLoadedColumns(level, round, () -> ServerImpactLookahead.predict$lambda$10(level, round, ballistic, shooterId, shooterRootId, work, blocks, bodies, passes, usedCache));
          } finally {
             if (usedCache.element == null) {
                blockClipCaches.remove(round);
@@ -780,7 +780,7 @@ public final class ServerImpactLookahead {
          Object value$iv = $this$getOrPut$iv.get($round);
          if (value$iv == null) {
             int $i$a$_getOrPut_ServerImpactLookahead$predict$1$1$1$cache$1 = 0;
-            Object answer$iv = new BlockClipCache(ServerImpactLookahead::predict$lambda$10$lambda$9$lambda$8$lambda$4$lambda$3);
+            Object answer$iv = new BlockClipCache(_a0 -> ServerImpactLookahead.predict$lambda$10$lambda$9$lambda$8(usedCache, round, level, work, clip, _a0)$lambda$4$lambda$3);
             $this$getOrPut$iv.put($round, answer$iv);
             var10000 = (BlockClipCache)answer$iv;
          } else {
@@ -844,7 +844,7 @@ public final class ServerImpactLookahead {
       if ($blocks != null) {
          ServerImpactLookahead var12 = var10000;
          int $i$a$_let_ServerImpactLookahead$predict$1$1 = 0;
-         Function1 var19 = ServerImpactLookahead::predict$lambda$10$lambda$9$lambda$8;
+         Function1 var19 = _a0 -> ServerImpactLookahead.predict$lambda$10$lambda$9$lambda$8(usedCache, round, level, work, clip, _a0);
          var10000 = var12;
          var10001 = $level;
          var10002 = $round;

@@ -181,18 +181,18 @@ public final class WeaponEditScreen extends Screen {
       int posY1 = 26;
       int posY2 = 56;
       int posY3 = 86;
-      this.addRenderableWidget((GuiEventListener)(new WeaponEditScreen.EditButton(posX1, posY1, 16, 16, 0, true)));
-      this.addRenderableWidget((GuiEventListener)(new WeaponEditScreen.EditButton(posX1 + 24, posY1, 16, 16, 0, false)));
-      this.addRenderableWidget((GuiEventListener)(new WeaponEditScreen.EditButton(posX2, posY1, 16, 16, 1, true)));
-      this.addRenderableWidget((GuiEventListener)(new WeaponEditScreen.EditButton(posX2 + 24, posY1, 16, 16, 1, false)));
-      this.addRenderableWidget((GuiEventListener)(new WeaponEditScreen.EditButton(posX1, posY2, 16, 16, 2, true)));
-      this.addRenderableWidget((GuiEventListener)(new WeaponEditScreen.EditButton(posX1 + 24, posY2, 16, 16, 2, false)));
-      this.addRenderableWidget((GuiEventListener)(new WeaponEditScreen.EditButton(posX2, posY2, 16, 16, 3, true)));
-      this.addRenderableWidget((GuiEventListener)(new WeaponEditScreen.EditButton(posX2 + 24, posY2, 16, 16, 3, false)));
-      this.addRenderableWidget((GuiEventListener)(new WeaponEditScreen.EditButton(posX1, posY3, 16, 16, 4, true)));
-      this.addRenderableWidget((GuiEventListener)(new WeaponEditScreen.EditButton(posX1 + 24, posY3, 16, 16, 4, false)));
-      this.addRenderableWidget((GuiEventListener)(new WeaponEditScreen.EditButton(posX2, posY3, 16, 16, 5, true)));
-      this.addRenderableWidget((GuiEventListener)(new WeaponEditScreen.EditButton(posX2 + 24, posY3, 16, 16, 5, false)));
+      this.addRenderableWidget((new WeaponEditScreen.EditButton(posX1, posY1, 16, 16, 0, true)));
+      this.addRenderableWidget((new WeaponEditScreen.EditButton(posX1 + 24, posY1, 16, 16, 0, false)));
+      this.addRenderableWidget((new WeaponEditScreen.EditButton(posX2, posY1, 16, 16, 1, true)));
+      this.addRenderableWidget((new WeaponEditScreen.EditButton(posX2 + 24, posY1, 16, 16, 1, false)));
+      this.addRenderableWidget((new WeaponEditScreen.EditButton(posX1, posY2, 16, 16, 2, true)));
+      this.addRenderableWidget((new WeaponEditScreen.EditButton(posX1 + 24, posY2, 16, 16, 2, false)));
+      this.addRenderableWidget((new WeaponEditScreen.EditButton(posX2, posY2, 16, 16, 3, true)));
+      this.addRenderableWidget((new WeaponEditScreen.EditButton(posX2 + 24, posY2, 16, 16, 3, false)));
+      this.addRenderableWidget((new WeaponEditScreen.EditButton(posX1, posY3, 16, 16, 4, true)));
+      this.addRenderableWidget((new WeaponEditScreen.EditButton(posX1 + 24, posY3, 16, 16, 4, false)));
+      this.addRenderableWidget((new WeaponEditScreen.EditButton(posX2, posY3, 16, 16, 5, true)));
+      this.addRenderableWidget((new WeaponEditScreen.EditButton(posX2 + 24, posY3, 16, 16, 5, false)));
    }
 
    public boolean mouseClicked(double pMouseX, double pMouseY, int pButton) {

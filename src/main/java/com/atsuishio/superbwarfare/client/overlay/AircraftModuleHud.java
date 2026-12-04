@@ -607,6 +607,7 @@ public final class AircraftModuleHud {
          JsonObject at = bone;
 
          while (at != null) {
+            Object var128 = null;
             label151: {
                var65 = var65 + at.get("name").getAsString() + " ";
                JsonElement var126 = at.get("parent");
@@ -653,6 +654,7 @@ public final class AircraftModuleHud {
          if (!var129) {
             JsonObject var130 = bone.getAsJsonObject("poly_mesh");
             if (var130 != null) {
+               ResourceLocation var133 = null;
                label211: {
                   mesh = var130;
                   String name = bone.get("name").getAsString();
@@ -843,11 +845,6 @@ public final class AircraftModuleHud {
             return AircraftModuleHud.build$label(this.$modules, p0);
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public Object invoke(Object p1) {
-            return this.invoke((ResourceLocation)p1);
-         }
       }));
       return raster;
    }

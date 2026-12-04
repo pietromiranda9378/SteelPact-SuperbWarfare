@@ -170,18 +170,6 @@ public final class ResearchingCategory implements IRecipeCategory<ResearchingRec
       builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 11, 3).addIngredients(Ingredient.of(ModTags.Items.RESEARCH_FUEL));
    }
 
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void draw(Object p0, IRecipeSlotsView p1, GuiGraphics p2, double p3, double p4) {
-      this.draw((ResearchingRecipe)p0, p1, p2, p3, p4);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void setRecipe(IRecipeLayoutBuilder p0, Object p1, IFocusGroup p2) {
-      this.setRecipe(p0, (ResearchingRecipe)p1, p2);
-   }
-
       public static final class Companion {
       private Companion() {
       }

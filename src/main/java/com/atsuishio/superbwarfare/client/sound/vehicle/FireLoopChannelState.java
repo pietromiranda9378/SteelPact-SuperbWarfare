@@ -29,7 +29,7 @@ public final class FireLoopChannelState {
       var destination$iv$iv = new ArrayList(holdTicks.size());
       int $i$f$mapTo = 0;
 
-      for (Entry item$iv$iv : holdTicks.entrySet()) {
+      for (Entry item$iv$iv : (java.util.Set<Entry>)(java.util.Set)holdTicks.entrySet()) {
          int $i$a$_map_FireLoopChannelState$latches$1 = 0;
          String name = (String)item$iv$iv.getKey();
          int hold = ((Number)item$iv$iv.getValue()).intValue();

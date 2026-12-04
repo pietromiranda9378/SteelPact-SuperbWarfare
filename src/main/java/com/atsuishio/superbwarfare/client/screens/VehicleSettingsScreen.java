@@ -91,9 +91,8 @@ public final class VehicleSettingsScreen extends Screen {
          VehicleSettingsMenuLayout.Box box = var10000;
          int $i$a$_let_VehicleSettingsScreen$init$2 = 0;
          if (status instanceof VehicleSettings.Status.Obsolete) {
-            Button var21 = (Button)this.addRenderableWidget(
-               (GuiEventListener)Button.builder(
-                     (Component)Component.literal("Discard old files and start from default sound levels"), VehicleSettingsScreen::init$lambda$3$lambda$1
+            Button var21 = (Button)this.addRenderableWidget(Button.builder(
+                     (Component)Component.literal("Discard old files and start from default sound levels"), _a0 -> VehicleSettingsScreen.init$lambda$3$lambda$1(this, _a0)
                   )
                   .bounds(box.getX(), box.getY(), box.getWidth(), box.getHeight())
                   .tooltip(
@@ -104,8 +103,7 @@ public final class VehicleSettingsScreen extends Screen {
                   .build()
             );
          } else {
-            Button var22 = (Button)this.addRenderableWidget(
-               (GuiEventListener)Button.builder((Component)Component.literal("Retry reading settings"), VehicleSettingsScreen::init$lambda$3$lambda$2)
+            Button var22 = (Button)this.addRenderableWidget(Button.builder((Component)Component.literal("Retry reading settings"), _a0 -> VehicleSettingsScreen.init$lambda$3$lambda$2(this, _a0))
                   .bounds(box.getX(), box.getY(), box.getWidth(), box.getHeight())
                   .build()
             );
@@ -131,8 +129,7 @@ public final class VehicleSettingsScreen extends Screen {
             Pair invert = layout.getLevels().get(index);
             VehicleSettingsMenuLayout.Box engine = (VehicleSettingsMenuLayout.Box)invert.component1();
             VehicleSettingsMenuLayout.Box firing = (VehicleSettingsMenuLayout.Box)invert.component2();
-            this.addRenderableWidget(
-               (GuiEventListener)(
+            this.addRenderableWidget((
                   new LevelSlider(
                      engine.getX(),
                      engine.getY(),
@@ -143,8 +140,7 @@ public final class VehicleSettingsScreen extends Screen {
                   )
                )
             );
-            this.addRenderableWidget(
-               (GuiEventListener)(
+            this.addRenderableWidget((
                   new LevelSlider(
                      firing.getX(),
                      firing.getY(),
@@ -160,8 +156,7 @@ public final class VehicleSettingsScreen extends Screen {
          var10000 = layout.getEffects();
          Intrinsics.checkNotNull(var10000);
          VehicleSettingsMenuLayout.Box effects = var10000;
-         ((LevelSlider)this.addRenderableWidget(
-               (GuiEventListener)(
+         ((LevelSlider)this.addRenderableWidget((
                   new LevelSlider(
                      effects.getX(),
                      effects.getY(),
@@ -173,12 +168,6 @@ public final class VehicleSettingsScreen extends Screen {
                            ((VehicleSettings)(VehicleSettings.INSTANCE)).setAircraftEffectsVolume(p0);
                         }
 
-                        // $VF: synthetic method
-                        // $VF: bridge method
-                        public Object invoke(Object p1) {
-                           this.invoke(((Number)p1).floatValue());
-                           return Unit.INSTANCE;
-                        }
                      })
                   )
                )
@@ -197,18 +186,16 @@ public final class VehicleSettingsScreen extends Screen {
          VehicleSettingsMenuLayout.Box sensitivity = (VehicleSettingsMenuLayout.Box)var15.component1();
          VehicleSettingsMenuLayout.Box invert = (VehicleSettingsMenuLayout.Box)var15.component2();
          VehicleSettingsMenuLayout.Box camera = (VehicleSettingsMenuLayout.Box)var15.component3();
-         this.addRenderableWidget((GuiEventListener)this.planeSlider(sensitivity, false));
-         this.addRenderableWidget(
-            (GuiEventListener)Button.builder(this.invertLabel(), VehicleSettingsScreen::init$lambda$7$lambda$6)
+         this.addRenderableWidget(this.planeSlider(sensitivity, false));
+         this.addRenderableWidget(Button.builder(this.invertLabel(), _a0 -> VehicleSettingsScreen.init$lambda$7$lambda$6(this, _a0))
                .bounds(invert.getX(), invert.getY(), invert.getWidth(), invert.getHeight())
                .build()
          );
-         AbstractWidget var27 = (AbstractWidget)this.addRenderableWidget((GuiEventListener)this.planeSlider(camera, true));
+         AbstractWidget var27 = (AbstractWidget)this.addRenderableWidget(this.planeSlider(camera, true));
       }
 
       VehicleSettingsMenuLayout.Box done = layout.getDone();
-      this.addRenderableWidget(
-         (GuiEventListener)Button.builder(CommonComponents.GUI_DONE, VehicleSettingsScreen::init$lambda$8)
+      this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, _a0 -> VehicleSettingsScreen.init$lambda$8(this, _a0))
             .bounds(done.getX(), done.getY(), done.getWidth(), done.getHeight())
             .build()
       );

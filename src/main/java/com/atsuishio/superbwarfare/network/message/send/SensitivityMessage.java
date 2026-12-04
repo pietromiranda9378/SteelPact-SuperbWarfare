@@ -122,7 +122,7 @@ public final class SensitivityMessage extends ServerPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<SensitivityMessage> {
+      public static class $serializer implements GeneratedSerializer<SensitivityMessage> {
       @NotNull
       public static final SensitivityMessage.$serializer INSTANCE = new SensitivityMessage.$serializer();
       @NotNull

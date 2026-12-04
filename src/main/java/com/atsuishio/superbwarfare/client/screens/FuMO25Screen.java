@@ -320,13 +320,13 @@ public final class FuMO25Screen extends AbstractContainerScreen<FuMO25Menu> {
       int i = (super.width - super.imageWidth) / 2;
       int j = (super.height - super.imageHeight) / 2;
       FuMO25Screen.LockButton lockButton = new FuMO25Screen.LockButton(i + 304, j + 61);
-      this.addRenderableWidget((GuiEventListener)lockButton);
+      this.addRenderableWidget(lockButton);
       FuMO25Screen.ModeButton widerButton = new FuMO25Screen.ModeButton(i + 171, j + 61, 1);
-      this.addRenderableWidget((GuiEventListener)widerButton);
+      this.addRenderableWidget(widerButton);
       FuMO25Screen.ModeButton glowButton = new FuMO25Screen.ModeButton(i + 201, j + 61, 2);
-      this.addRenderableWidget((GuiEventListener)glowButton);
+      this.addRenderableWidget(glowButton);
       FuMO25Screen.ModeButton guideButton = new FuMO25Screen.ModeButton(i + 231, j + 61, 3);
-      this.addRenderableWidget((GuiEventListener)guideButton);
+      this.addRenderableWidget(guideButton);
    }
 
    private static final ShaderInstance renderXLine$lambda$0() {

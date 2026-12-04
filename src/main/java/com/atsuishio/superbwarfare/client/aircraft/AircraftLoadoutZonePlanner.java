@@ -499,7 +499,7 @@ public final class AircraftLoadoutZonePlanner {
 
          LinkedHashMap counts = new LinkedHashMap();
 
-         for (Entry var33 : finalChoices.entrySet()) {
+         for (Entry var33 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)finalChoices.entrySet()) {
             String id = (String)var33.getKey();
             String chosen = (String)var33.getValue();
             Iterable $this$firstOrNull$iv = state.getDefinition().getMounts();
@@ -591,11 +591,6 @@ public final class AircraftLoadoutZonePlanner {
                   return ((AircraftLoadoutRules)this.receiver).planChange(p0, p1, p2);
                }
 
-               // $VF: synthetic method
-               // $VF: bridge method
-               public Object invoke(Object p1, Object p2, Object p3) {
-                  return this.invoke((Map<String, String>)p1, (String)p2, (String)p3);
-               }
             }
          );
       }
@@ -644,11 +639,6 @@ public final class AircraftLoadoutZonePlanner {
                   return ((AircraftLoadoutRules)this.receiver).planChange(p0, p1, p2);
                }
 
-               // $VF: synthetic method
-               // $VF: bridge method
-               public Object invoke(Object p1, Object p2, Object p3) {
-                  return this.invoke((Map<String, String>)p1, (String)p2, (String)p3);
-               }
             }
          );
       }
@@ -734,7 +724,7 @@ public final class AircraftLoadoutZonePlanner {
       Map destination$iv$ivx = new LinkedHashMap();
       int $i$f$filterTox = 0;
 
-      for (Entry element$iv$ivx : $this$filter$ivx.entrySet()) {
+      for (Entry element$iv$ivx : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)$this$filter$ivx.entrySet()) {
          int $i$a$_filter_AircraftLoadoutZonePlanner$buildSliderOption$protectedMounts$1 = 0;
          String id = (String)element$iv$ivx.getKey();
          String chosen = (String)element$iv$ivx.getValue();
@@ -1065,11 +1055,6 @@ public final class AircraftLoadoutZonePlanner {
                   return ((AircraftLoadoutRules)this.receiver).planChange(p0, p1, p2);
                }
 
-               // $VF: synthetic method
-               // $VF: bridge method
-               public Object invoke(Object p1, Object p2, Object p3) {
-                  return this.invoke((Map<String, String>)p1, (String)p2, (String)p3);
-               }
             }
          );
       }
@@ -1233,11 +1218,6 @@ public final class AircraftLoadoutZonePlanner {
                   return ((AircraftLoadoutRules)this.receiver).planChange(p0, p1, p2);
                }
 
-               // $VF: synthetic method
-               // $VF: bridge method
-               public Object invoke(Object p1, Object p2, Object p3) {
-                  return this.invoke((Map<String, String>)p1, (String)p2, (String)p3);
-               }
             }
          );
       }
@@ -1591,7 +1571,7 @@ public final class AircraftLoadoutZonePlanner {
 
          LinkedHashMap nextCounts = new LinkedHashMap();
 
-         for (Entry var34 : choices.entrySet()) {
+         for (Entry var34 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)choices.entrySet()) {
             String id = (String)var34.getKey();
             String chosen = (String)var34.getValue();
             Iterable $this$firstOrNull$ivx = state.getDefinition().getMounts();
@@ -1701,7 +1681,7 @@ public final class AircraftLoadoutZonePlanner {
    }
 
    private final String protectedConflictReason(AircraftArmamentSnapshot state, Map<String, String> var2, Map<String, String> proposed) {
-      for (Entry var5 : protectedVal.entrySet()) {
+      for (Entry var5 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)protectedVal.entrySet()) {
          String id = (String)var5.getKey();
          String expectedStoreId = (String)var5.getValue();
          if (!Intrinsics.areEqual(proposed.get(id), expectedStoreId)) {
@@ -1766,7 +1746,7 @@ public final class AircraftLoadoutZonePlanner {
    ) {
       LinkedHashMap out = new LinkedHashMap();
 
-      for (Entry var6 : choices.entrySet()) {
+      for (Entry var6 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)choices.entrySet()) {
          String id = (String)var6.getKey();
          String chosen = (String)var6.getValue();
          Iterable $this$firstOrNull$iv = state.getDefinition().getMounts();

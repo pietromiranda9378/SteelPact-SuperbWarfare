@@ -203,7 +203,7 @@ public final class AircraftDamageSurface {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<AircraftDamageSurface> {
+      public static class $serializer implements GeneratedSerializer<AircraftDamageSurface> {
       @NotNull
       public static final AircraftDamageSurface.$serializer INSTANCE = new AircraftDamageSurface.$serializer();
       @NotNull

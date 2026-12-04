@@ -102,6 +102,8 @@ public final class AircraftTvClient {
       Minecraft mc = Minecraft.getInstance();
       JsonElement var10000 = json.get("TvMunition");
       if (var10000 != null) {
+         Vec3 var17 = null;
+         Vec3 var14 = null;
          int id = var10000.getAsInt();
          if (!active()) {
             previousView = mc.options.getCameraType();
@@ -476,6 +478,7 @@ public final class AircraftTvClient {
             color
          );
          if (munition != null) {
+            Object var29 = null;
             Vec3 var10001;
             label32: {
                int $i$a$_let_AircraftTvClient$renderHud$1 = 0;

@@ -156,6 +156,8 @@ public final class PerfProbe {
                         CharSequence var12 = var23;
                         var10000 = new Regex("[A-Za-z0-9_-]{1,60}").matches(var12) ? var23 : null;
                         if (var10000 != null) {
+                           double var63 = 0.0;
+                           Object var69 = null;
                            label187: {
                               label = var10000;
                               var10000 = (String)CollectionsKt.getOrNull(parts, 1);
@@ -362,6 +364,8 @@ public final class PerfProbe {
    }
 
    private final void finish(Minecraft mc, PerfProbe.Capture active) {
+      Object var55 = null;
+      Object var53 = null;
       capture = null;
       FramePhases.active = false;
       Map breakdown = this.frameBreakdown(active);

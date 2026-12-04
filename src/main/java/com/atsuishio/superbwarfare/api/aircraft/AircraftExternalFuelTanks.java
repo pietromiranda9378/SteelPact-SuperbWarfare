@@ -98,6 +98,7 @@ public final class AircraftExternalFuelTanks {
             String[] var10 = new String[]{"Model", "Texture"};
 
             for (String key : CollectionsKt.listOf(var10)) {
+               boolean var37 = false;
                label128: {
                   JsonElement raw = store.get(key);
                   if (raw != null && raw.isJsonPrimitive() && raw.getAsJsonPrimitive().isString() && raw.getAsString().length() <= 128) {
@@ -207,7 +208,7 @@ public final class AircraftExternalFuelTanks {
       } else {
          double total = 0.0;
 
-         for (Entry var17 : storesByMount.entrySet()) {
+         for (Entry var17 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)storesByMount.entrySet()) {
             String mount = (String)var17.getKey();
             JsonObject store = (JsonObject)var17.getValue();
             double litres = capacityLitres(store);

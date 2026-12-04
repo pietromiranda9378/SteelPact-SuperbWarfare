@@ -69,17 +69,6 @@ public final class ImpactDebrisOption implements ParticleOptions {
          return var10000;
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public ParticleOptions fromCommand(ParticleType p0, StringReader p1) {
-         return this.fromCommand(p0, p1);
-      }
-
-      // $VF: synthetic method
-      // $VF: bridge method
-      public ParticleOptions fromNetwork(ParticleType p0, FriendlyByteBuf p1) {
-         return this.fromNetwork(p0, p1);
-      }
    };
 
    public ImpactDebrisOption(@NotNull BlockState state, float nx, float ny, float nz, float speed) {

@@ -80,7 +80,7 @@ public final class EliteVehicleDiagnostics {
       Intrinsics.checkNotNullExpressionValue(var10000, "level(...)");
       if (EliteDiagnostics.isEnabled(var10000)) {
          if ((vehicle.tickCount + vehicle.getId()) % 20 == 0) {
-            for (Entry instruments : vehicle.getGunDataMap().entrySet()) {
+            for (Entry instruments : (java.util.Set<Entry>)(java.util.Set)vehicle.getGunDataMap().entrySet()) {
                String name = (String)instruments.getKey();
                GunData data = (GunData)instruments.getValue();
                if (data.get(GunProp.BELT_FED)) {
@@ -258,6 +258,7 @@ public final class EliteVehicleDiagnostics {
       Level var10000 = projectile.level();
       Intrinsics.checkNotNullExpressionValue(var10000, "level(...)");
       if (EliteDiagnostics.isEnabled(var10000) && projectile.tickCount % 2 == 0) {
+         Object var4 = null;
          ResolvedProjectileProfile resolved;
          WireGuideMissileEntity guided;
          Object[] var3;

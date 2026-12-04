@@ -592,7 +592,7 @@ public final class VehicleRenderPartSnapshot {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<VehicleRenderPartSnapshot> {
+      public static class $serializer implements GeneratedSerializer<VehicleRenderPartSnapshot> {
       @NotNull
       public static final VehicleRenderPartSnapshot.$serializer INSTANCE = new VehicleRenderPartSnapshot.$serializer();
       @NotNull
@@ -838,6 +838,10 @@ public final class VehicleRenderPartSnapshot {
             int $i$a$_let_VehicleRenderPartSnapshot$Companion$capture$1 = 0;
             return turretSeat.getSnapshot().getParts();
          } else {
+            float var114 = 0.0F;
+            Float var127 = 0.0F;
+            Object var112 = null;
+            Object var109 = null;
             int turretSeatx = vehicle.getTurretControllerIndex();
             Integer stationWeapon = turretSeatx;
             int it = stationWeapon.intValue();
@@ -972,6 +976,7 @@ public final class VehicleRenderPartSnapshot {
             VehicleRenderPartSnapshot.Companion.HeldTurretPose var101 = VehicleRenderPartSnapshot.HELD_TURRET_POSES.get(vehicle);
             VehicleRenderPartSnapshot.Companion.HeldTurretPose var103;
             if (var101 != null) {
+               boolean var102 = false;
                VehicleRenderPartSnapshot.Companion.HeldTurretPose synchronizedTurretYaw;
                label537: {
                   synchronizedTurretYaw = var101;
@@ -998,6 +1003,7 @@ public final class VehicleRenderPartSnapshot {
             VehicleRenderPartSnapshot.Companion.HeldStationPose var104 = VehicleRenderPartSnapshot.HELD_STATION_POSES.get(vehicle);
             VehicleRenderPartSnapshot.Companion.HeldStationPose var106;
             if (var104 != null) {
+               boolean var105 = false;
                VehicleRenderPartSnapshot.Companion.HeldStationPose synchronizedTurretPitch;
                label527: {
                   synchronizedTurretPitch = var104;
@@ -1142,6 +1148,7 @@ public final class VehicleRenderPartSnapshot {
             float stationWorldYaw = var114;
             float var120;
             if (localStation) {
+               Object var119 = null;
                label441: {
                   if (resolvedStation != null) {
                      Float var118 = resolvedStation.getPresentedStationPitch();
@@ -1156,6 +1163,7 @@ public final class VehicleRenderPartSnapshot {
 
                var120 = -var119;
             } else if (coherentStation) {
+               float var124 = 0.0F;
                label620: {
                   if (resolvedStation != null) {
                      Float var121 = resolvedStation.getPresentedStationPitch();

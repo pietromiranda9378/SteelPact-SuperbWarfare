@@ -90,6 +90,7 @@ public final class FixedWingGunSight {
       Vec3 world = (Vec3)((($this$aimPoint_u24lambda_u241) instanceof kotlin.Result.Failure) ? null : $this$aimPoint_u24lambda_u241);
       Vec3 var25;
       if (world != null) {
+         boolean var24 = false;
          label69: {
             int $i$a$_takeIf_FixedWingGunSight$aimPoint$gunPoint$2 = 0;
             double var21 = world.x;
@@ -131,6 +132,7 @@ public final class FixedWingGunSight {
    public final FixedWingGunSight.Sight pilotBallisticSight(
       @NotNull VehicleEntity vehicle, @NotNull Player player, float partialTick, @NotNull Vec3 referenceOrigin, @NotNull Vec3 bodyForward
    ) {
+      Vec3 var39 = null;
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       Intrinsics.checkNotNullParameter(player, "player");
       Intrinsics.checkNotNullParameter(referenceOrigin, "referenceOrigin");
@@ -166,6 +168,7 @@ public final class FixedWingGunSight {
             if (var21 != null) {
                $this$pilotBallisticSight_u24lambda_u243 = var21.getDirection();
                if ($this$pilotBallisticSight_u24lambda_u243 != null) {
+                  boolean var38 = false;
                   label144: {
                      int $i$a$_takeIf_FixedWingGunSight$pilotBallisticSight$traceDirection$1 = 0;
                      double var15 = $this$pilotBallisticSight_u24lambda_u243.x;
@@ -223,6 +226,7 @@ public final class FixedWingGunSight {
       Vec3 world = (Vec3)((($this$pilotBallisticSight_u24lambda_u247) instanceof kotlin.Result.Failure) ? null : $this$pilotBallisticSight_u24lambda_u247);
       Vec3 var42;
       if (world != null) {
+         boolean var41 = false;
          label115: {
             int $i$a$_takeIf_FixedWingGunSight$pilotBallisticSight$gunPoint$2 = 0;
             double itx = world.x;
@@ -271,6 +275,7 @@ public final class FixedWingGunSight {
          if (!Intrinsics.areEqual(transformName, "Vehicle") && !Intrinsics.areEqual(transformName, "Default")) {
             return snapshot;
          } else {
+            boolean var43 = false;
             label130: {
                ArrayList positions = shootPos.getPositions();
                if (positions.size() >= 2) {

@@ -18,7 +18,7 @@ public final class SpeedboatModel extends VehicleModel<SpeedboatEntity> {
       if (Intrinsics.areEqual(boneName, "propeller")) {
          return SpeedboatModel::collectTransform$lambda$0;
       } else if (Intrinsics.areEqual(boneName, "turret")) {
-         return SpeedboatModel::collectTransform$lambda$1;
+         return (_a0, _a1, _a2) -> SpeedboatModel.collectTransform$lambda$1(this, _a0, _a1, _a2);
       } else if (Intrinsics.areEqual(boneName, "propeller2")) {
          return SpeedboatModel::collectTransform$lambda$2;
       } else if (Intrinsics.areEqual(boneName, "control")) {

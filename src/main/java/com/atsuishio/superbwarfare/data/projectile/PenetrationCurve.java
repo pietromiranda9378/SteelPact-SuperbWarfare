@@ -238,7 +238,7 @@ public final class PenetrationCurve {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<PenetrationCurve> {
+      public static class $serializer implements GeneratedSerializer<PenetrationCurve> {
       @NotNull
       public static final PenetrationCurve.$serializer INSTANCE = new PenetrationCurve.$serializer();
       @NotNull

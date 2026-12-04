@@ -94,6 +94,8 @@ public final class VehicleGunnerSightClient {
    private final VehicleGunnerSightClient.DesiredAim desiredAim(
       VehicleEntity vehicle, Player player, Vec3 muzzle, VehicleGunnerSightClient.Sight sight, float partialTicks
    ) {
+      Object var25 = null;
+      Double var27 = 0.0;
       VehicleGeometricZeroDistanceClient.ActiveFcsView lasedRange = VehicleGeometricZeroDistanceClient.activeFcsState(player);
       VehicleGeometricZeroDistanceClient.ActiveFcsView var10000;
       if (lasedRange != null) {
@@ -293,6 +295,7 @@ public final class VehicleGunnerSightClient {
                                  if (var46 == null) {
                                     return null;
                                  } else {
+                                    int var50 = 0;
                                     VehicleGunnerSightClient.DesiredAim aim = var46;
                                     VehicleSightConvergence.BoreAngles var47 = VehicleSightConvergence.solveBoreAngles$default(
                                        VehicleSightConvergence.INSTANCE, geometry, base.worldToLocal(aim.getPoint()), 0.0, 4, null

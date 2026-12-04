@@ -51,6 +51,7 @@ public final class VehicleHullRaster {
             if (var189 != null) {
                JsonObject var190 = var189.getAsJsonObject();
                if (var190 != null) {
+                  JsonObject var193 = null;
                   JsonObject geometry = var190;
                   var10000 = geometry.getAsJsonArray("bones");
                   if (var10000 == null) {

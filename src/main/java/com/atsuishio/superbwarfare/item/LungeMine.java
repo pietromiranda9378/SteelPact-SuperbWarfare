@@ -118,7 +118,7 @@ public class LungeMine extends Item implements GeoItem {
 
    public void registerControllers(@NotNull ControllerRegistrar data) {
       Intrinsics.checkNotNullParameter(data, "data");
-      AnimationController idleController = new AnimationController((GeoAnimatable)this, "idleController", 2, LungeMine::registerControllers$lambda$0);
+      AnimationController idleController = new AnimationController((GeoAnimatable)this, "idleController", 2, _a0 -> LungeMine.registerControllers$lambda$0(this, _a0));
       AnimationController[] var3 = new AnimationController[]{idleController};
       data.add(var3);
    }

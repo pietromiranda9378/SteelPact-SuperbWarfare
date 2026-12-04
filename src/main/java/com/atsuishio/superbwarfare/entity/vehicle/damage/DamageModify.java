@@ -490,7 +490,7 @@ public final class DamageModify implements DeserializeFromString {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<DamageModify> {
+      public static class $serializer implements GeneratedSerializer<DamageModify> {
       @NotNull
       public static final DamageModify.$serializer INSTANCE = new DamageModify.$serializer();
       @NotNull
@@ -581,45 +581,7 @@ public final class DamageModify implements DeserializeFromString {
          var0.addElement("Type", true);
          var0.addElement("Source", true);
          var0.pushClassAnnotation(
-            new STOFactory(Reflection.getOrCreateKotlinClass(DamageModify.DamageModifyInstanceBuilder.class)) {
-               // $VF: synthetic field
-               private final Class<?> factory;
-
-               {
-                  Intrinsics.checkNotNullParameter(factory, "factory");
-                  this.factory = JvmClassMappingKt.getJavaClass(factory);
-               }
-
-               // $VF: synthetic method
-               @Override
-               public final Class factory() {
-                  return this.factory;
-               }
-
-               @Override
-               public final boolean equals(@Nullable Object other) {
-                  return !(other instanceof STOFactory var2)
-                     ? false
-                     : Intrinsics.areEqual(Reflection.getOrCreateKotlinClass(this.factory()), Reflection.getOrCreateKotlinClass(var2.factory()));
-               }
-
-               @Override
-               public final int hashCode() {
-                  return "factory".hashCode() * 127 ^ this.factory.hashCode();
-               }
-
-               @NotNull
-               @Override
-               public final String toString() {
-                  return "@com.atsuishio.superbwarfare.data.STOFactory(factory=" + this.factory + ")";
-               }
-
-               // $VF: synthetic method
-               @Override
-               public final Class annotationType() {
-                  return STOFactory.class;
-               }
-            }
+            new STOFactory.Impl(Reflection.getOrCreateKotlinClass(DamageModify.DamageModifyInstanceBuilder.class))
          );
          descriptor = (SerialDescriptor)var0;
       }

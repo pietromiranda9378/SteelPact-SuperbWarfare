@@ -165,6 +165,7 @@ public final class CanopyGlass {
             if (!var19) {
                return null;
             } else {
+               Object var18 = null;
                $i$f$all = 0;
                var5 = local.length;
 
@@ -193,6 +194,7 @@ public final class CanopyGlass {
             double[][] spokes = r.spokes;
             int n = r.rings;
             if (n >= 1 && ((Object[])spokes).length >= 3) {
+               boolean var20 = false;
                Object[] $this$any$iv = (Object[])spokes;
                int $i$f$any = 0;
                $i$a$_takeIf_CanopyGlass$dome$apex$1 = 0;

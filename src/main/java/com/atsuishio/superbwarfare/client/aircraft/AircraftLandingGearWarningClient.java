@@ -50,6 +50,7 @@ public final class AircraftLandingGearWarningClient {
             VehicleEntity var6 = player.getVehicle();
             var10000 = var6 instanceof VehicleEntity ? var6 : null;
             if ((var6 instanceof VehicleEntity ? var6 : null) != null) {
+               boolean var20 = false;
                label96: {
                   var6 = var10000;
                   VehicleEntity it = var6;

@@ -792,7 +792,7 @@ public final class GuidedPropulsionData {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<GuidedPropulsionData> {
+      public static class $serializer implements GeneratedSerializer<GuidedPropulsionData> {
       @NotNull
       public static final GuidedPropulsionData.$serializer INSTANCE = new GuidedPropulsionData.$serializer();
       @NotNull

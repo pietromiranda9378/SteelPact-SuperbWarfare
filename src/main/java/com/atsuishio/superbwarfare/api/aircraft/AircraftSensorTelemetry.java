@@ -59,6 +59,7 @@ public final class AircraftSensorTelemetry {
    public final boolean launch(
       @NotNull VehicleEntity vehicle, @NotNull ServerPlayer player, @NotNull String channel, @NotNull JsonObject store, @NotNull Function0<Boolean> release
    ) {
+      UUID var36 = null;
       String var34;
       label175: {
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");

@@ -234,7 +234,7 @@ public final class LungeMineAttackMessage extends ServerPacketPayload {
    /** @deprecated */
    // $VF: synthetic class
    @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
-      public class $serializer implements GeneratedSerializer<LungeMineAttackMessage> {
+      public static class $serializer implements GeneratedSerializer<LungeMineAttackMessage> {
       @NotNull
       public static final LungeMineAttackMessage.$serializer INSTANCE = new LungeMineAttackMessage.$serializer();
       @NotNull
