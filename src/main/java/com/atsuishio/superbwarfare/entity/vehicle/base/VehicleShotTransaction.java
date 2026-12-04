@@ -38,14 +38,14 @@ public final class VehicleShotTransaction {
       } else if (!(Boolean)allowsFire.invoke()) {
          return ShotResult.Companion.rejected(ShotRejectionReason.ACTION_BLOCKED, weaponName);
       } else {
-         Object var10000 = resolve.invoke();
+         Object var10000 = ((kotlin.jvm.functions.Function1)resolve).invoke();
          if (var10000 == null) {
             return ShotResult.Companion.rejected(ShotRejectionReason.NO_WEAPON, weaponName);
          } else {
             Object context = var10000;
             ShotResult result = (ShotResult)shoot.invoke(context);
             if (result.isAccepted()) {
-               accepted.invoke(context);
+               ((kotlin.jvm.functions.Function1)accepted).invoke(context);
             }
 
             return result;

@@ -820,10 +820,10 @@ public final class AircraftClusterBomb {
          int sensorShots,
          @Nullable ResourceLocation sensorProjectileProfile
       ) {
+            super();
          boolean var10000;
          label226: {
             Intrinsics.checkNotNullParameter(mode, "mode");
-            super();
             this.count = count;
             this.releaseHeight = releaseHeight;
             this.spreadSpeed = spreadSpeed;

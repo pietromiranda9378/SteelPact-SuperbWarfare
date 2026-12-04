@@ -92,9 +92,7 @@ public final class HelicopterDirectorSpring {
          .mul(Math.sin(yaw) * Math.cos(pitch))
          .fma(-Math.sin(pitch), (Vector3dc)body.getUp())
          .fma(Math.cos(yaw) * Math.cos(pitch), (Vector3dc)forward);
-      FixedWingPilotIntent var10000 = FixedWingPilotIntent.Companion.normalized$default(
-         FixedWingPilotIntent.Companion, ray.x, ray.y, ray.z, proposed.getManualMask(), null, false, false, 112, null
-      );
+      FixedWingPilotIntent var10000 = FixedWingPilotIntent.Companion.normalized(ray.x, ray.y, ray.z, proposed.getManualMask(), null, false, false);
       if (var10000 == null) {
          var10000 = from;
       }

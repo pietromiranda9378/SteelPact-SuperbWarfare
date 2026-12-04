@@ -67,8 +67,9 @@ public final class FarVehicleHandoff {
                var10000 = null;
             }
 
+            FarVehicleHandoff.State old = null;
             label161: {
-               FarVehicleHandoff.State old = var10000;
+               old = var10000;
                if (old != null) {
                   var37 = old.getOffset();
                   if (var37 != null) {
@@ -200,7 +201,7 @@ public final class FarVehicleHandoff {
                var44.remove(CollectionsKt.first(var10001));
             }
 
-            VehiclePoseSnapshot var35 = VehiclePoseSnapshot.copy$default(input.getPose(), 0, 0L, yaw, 0.0F, 0.0F, 0.0F, 0.0F, 0.0, 0.0, 0.0, anchor, 1019, null);
+            VehiclePoseSnapshot var35 = (input.getPose()).copy(input.getPose().getSequence(), input.getPose().getServerTick(), yaw, input.getPose().getBasePitchDegrees(), input.getPose().getBaseRollDegrees(), input.getPose().getPitchDegrees(), input.getPose().getRollDegrees(), input.getPose().getGroundBias(), input.getPose().getCollisionStepOffset(), input.getPose().getCollisionStepVelocity(), anchor);
             return VehicleChassisPresentation.copy$default(input, var35, anchor, yaw, 0.0, 0.0F, 0, 0, 0, null, 0.0, 0.0, 0.0F, 4088, null);
          }
       }

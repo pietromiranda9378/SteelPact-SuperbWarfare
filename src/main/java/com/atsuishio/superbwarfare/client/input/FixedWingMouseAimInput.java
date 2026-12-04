@@ -113,7 +113,7 @@ public final class FixedWingMouseAimInput {
          return aim;
       } else {
          HelicopterWtAim.Direction direction = var10000;
-         return FixedWingPilotIntent.copy$default(aim, direction.getX(), direction.getY(), direction.getZ(), 0, null, false, false, 120, null);
+         return (aim).copy(direction.getX(), direction.getY(), direction.getZ(), aim.getManualMask(), aim.getScreenRollInput(), aim.getFirstPerson(), aim.getInversionRequested());
       }
    }
 
@@ -128,7 +128,7 @@ public final class FixedWingMouseAimInput {
 
       HelicopterWtAim.Direction direction = var10000;
       if (aim != null && direction != null) {
-         return FixedWingPilotIntent.copy$default(aim, direction.getX(), direction.getY(), direction.getZ(), 0, null, false, false, 120, null);
+         return (aim).copy(direction.getX(), direction.getY(), direction.getZ(), aim.getManualMask(), aim.getScreenRollInput(), aim.getFirstPerson(), aim.getInversionRequested());
       } else {
          HelicopterWtFaults.report(
             candidate,
@@ -162,7 +162,7 @@ public final class FixedWingMouseAimInput {
             return aim;
          } else {
             HelicopterJoystickEnvelope.Direction direction = var10000;
-            return FixedWingPilotIntent.copy$default(aim, direction.getX(), direction.getY(), direction.getZ(), 0, null, false, false, 120, null);
+            return (aim).copy(direction.getX(), direction.getY(), direction.getZ(), aim.getManualMask(), aim.getScreenRollInput(), aim.getFirstPerson(), aim.getInversionRequested());
          }
       }
    }
@@ -251,9 +251,7 @@ public final class FixedWingMouseAimInput {
 
             FixedWingPilotIntent var29;
             if (candidate.getVehicleType() == VehicleType.HELICOPTER) {
-               FixedWingPilotIntent var28 = FixedWingPilotIntent.Companion.normalized$default(
-                  FixedWingPilotIntent.Companion, view.getDirectionX(), view.getDirectionY(), view.getDirectionZ(), maskx, null, false, false, 112, null
-               );
+               FixedWingPilotIntent var28 = FixedWingPilotIntent.Companion.normalized(view.getDirectionX(), view.getDirectionY(), view.getDirectionZ(), maskx, null, false, false);
                if (var28 == null) {
                   return;
                }
@@ -336,18 +334,7 @@ public final class FixedWingMouseAimInput {
                                  FixedWingPilotIntentClient.clearScreenGuidance((Player)player);
                               } else {
                                  int mask = held.mask();
-                                 FixedWingPilotIntent var42 = FixedWingPilotIntent.Companion.normalized$default(
-                                    FixedWingPilotIntent.Companion,
-                                    view.getDirectionX(),
-                                    view.getDirectionY(),
-                                    view.getDirectionZ(),
-                                    mask,
-                                    null,
-                                    false,
-                                    false,
-                                    112,
-                                    null
-                                 );
+                                 FixedWingPilotIntent var42 = FixedWingPilotIntent.Companion.normalized(view.getDirectionX(), view.getDirectionY(), view.getDirectionZ(), mask, null, false, false);
                                  if (var42 == null) {
                                     FixedWingMouseAimInput $this$rendered_u24lambda_u243 = this;
                                     int $i$a$_run_FixedWingMouseAimInput$rendered$source$1 = 0;
@@ -476,9 +463,7 @@ public final class FixedWingMouseAimInput {
          FixedWingPilotIntent var10000 = this.checkedSuite(
             candidate,
             "before this frame",
-            FixedWingPilotIntent.Companion.normalized$default(
-               FixedWingPilotIntent.Companion, view.getDirectionX(), view.getDirectionY(), view.getDirectionZ(), mask, null, false, false, 112, null
-            ),
+            FixedWingPilotIntent.Companion.normalized(view.getDirectionX(), view.getDirectionY(), view.getDirectionZ(), mask, null, false, false),
             view.getDirectionX(),
             view.getDirectionY(),
             view.getDirectionZ()

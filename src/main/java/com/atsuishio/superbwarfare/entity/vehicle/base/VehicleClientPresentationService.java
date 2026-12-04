@@ -56,26 +56,9 @@ public final class VehicleClientPresentationService {
          Vec3 anchor = var10000;
          VehiclePoseSnapshot stationSeat = this.state.getVehiclePoseCurrent();
          float localStation = $this$resolveChassisPresentation_u24lambda_u243.getYRot();
-         VehiclePoseSnapshot pose = VehiclePoseSnapshot.copy$default(
-            stationSeat, 0, 0L, localStation, 0.0F, 0.0F, 0.0F, 0.0F, 0.0, 0.0, 0.0, anchor, 1019, null
-         );
+         VehiclePoseSnapshot pose = (stationSeat).copy(stationSeat.getSequence(), stationSeat.getServerTick(), localStation, stationSeat.getBasePitchDegrees(), stationSeat.getBaseRollDegrees(), stationSeat.getPitchDegrees(), stationSeat.getRollDegrees(), stationSeat.getGroundBias(), stationSeat.getCollisionStepOffset(), stationSeat.getCollisionStepVelocity(), anchor);
          Intrinsics.checkNotNull(anchor);
-         var32 = new VehicleChassisPresentation(
-            pose,
-            anchor,
-            $this$resolveChassisPresentation_u24lambda_u243.getYRot(),
-            $this$resolveChassisPresentation_u24lambda_u243.level().getGameTime(),
-            1.0F,
-            pose.getSequence(),
-            pose.getSequence(),
-            1,
-            VehicleChassisPresentation.Mode.AUTHORITATIVE,
-            0.0,
-            0.0,
-            0.0F,
-            3584,
-            null
-         );
+         var32 = new VehicleChassisPresentation(pose, anchor, $this$resolveChassisPresentation_u24lambda_u243.getYRot(), $this$resolveChassisPresentation_u24lambda_u243.level().getGameTime(), 1.0F, pose.getSequence(), pose.getSequence(), 1, VehicleChassisPresentation.Mode.AUTHORITATIVE, 0.0, 0.0, 0.0F);
       } else {
          float partial = RangesKt.coerceIn(partialTicks, 0.0F, 1.0F);
          int partialBits = Float.floatToRawIntBits(partial);
@@ -119,23 +102,8 @@ public final class VehicleClientPresentationService {
                VehiclePoseSnapshot var14 = this.state.getVehiclePoseCurrent();
                Vec3 it = pending.getTarget();
                float var16 = pending.getWireYaw();
-               VehiclePoseSnapshot pose = VehiclePoseSnapshot.copy$default(var14, 0, 0L, var16, 0.0F, 0.0F, 0.0F, 0.0F, 0.0, 0.0, 0.0, it, 1019, null);
-               var32 = new VehicleChassisPresentation(
-                  pose,
-                  pending.getTarget(),
-                  pending.getWireYaw(),
-                  pose.getServerTick(),
-                  1.0F,
-                  pose.getSequence(),
-                  pose.getSequence(),
-                  this.state.getVehicleChassisPresentationTimeline().getDepth(),
-                  VehicleChassisPresentation.Mode.DISCONTINUITY,
-                  0.0,
-                  0.0,
-                  0.0F,
-                  3584,
-                  null
-               );
+               VehiclePoseSnapshot pose = (var14).copy(var14.getSequence(), var14.getServerTick(), var16, var14.getBasePitchDegrees(), var14.getBaseRollDegrees(), var14.getPitchDegrees(), var14.getRollDegrees(), var14.getGroundBias(), var14.getCollisionStepOffset(), var14.getCollisionStepVelocity(), it);
+               var32 = new VehicleChassisPresentation(pose, pending.getTarget(), pending.getWireYaw(), pose.getServerTick(), 1.0F, pose.getSequence(), pose.getSequence(), this.state.getVehicleChassisPresentationTimeline().getDepth(), VehicleChassisPresentation.Mode.DISCONTINUITY, 0.0, 0.0, 0.0F);
             } else {
                var32 = this.state.getVehicleChassisPresentationTimeline().resolveOwned(partial, legacyAnchor, legacyYaw);
             }
@@ -152,22 +120,7 @@ public final class VehicleClientPresentationService {
                : legacyPose.withBasePose(
                   $this$resolveChassisPresentation_u24lambda_u243.getPitch(partial), $this$resolveChassisPresentation_u24lambda_u243.getRoll(partial)
                );
-            var32 = new VehicleChassisPresentation(
-               pose,
-               legacyAnchor,
-               legacyYaw,
-               (double)$this$resolveChassisPresentation_u24lambda_u243.level().getGameTime() + partial,
-               partial,
-               pose.getSequence(),
-               pose.getSequence(),
-               0,
-               VehicleChassisPresentation.Mode.LEGACY,
-               0.0,
-               0.0,
-               0.0F,
-               3584,
-               null
-            );
+            var32 = new VehicleChassisPresentation(pose, legacyAnchor, legacyYaw, (double)$this$resolveChassisPresentation_u24lambda_u243.level().getGameTime() + partial, partial, pose.getSequence(), pose.getSequence(), 0, VehicleChassisPresentation.Mode.LEGACY, 0.0, 0.0, 0.0F);
          }
 
          if (var32 == null) {
@@ -178,9 +131,7 @@ public final class VehicleClientPresentationService {
                if (var37 != null) {
                   Vec3 it = var37;
                   int $i$a$_let_VehicleClientPresentationService$resolveChassisPresentation$1$result$2$fallback$1 = 0;
-                  var38 = VehiclePoseSnapshot.copy$default(
-                     this.state.getVehiclePoseCurrent(), 0, 0L, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0, 0.0, 0.0, it, 1023, null
-                  );
+                  var38 = (this.state.getVehiclePoseCurrent()).copy(this.state.getVehiclePoseCurrent().getSequence(), this.state.getVehiclePoseCurrent().getServerTick(), this.state.getVehiclePoseCurrent().getChassisYawDegrees(), this.state.getVehiclePoseCurrent().getBasePitchDegrees(), this.state.getVehiclePoseCurrent().getBaseRollDegrees(), this.state.getVehiclePoseCurrent().getPitchDegrees(), this.state.getVehiclePoseCurrent().getRollDegrees(), this.state.getVehiclePoseCurrent().getGroundBias(), this.state.getVehiclePoseCurrent().getCollisionStepOffset(), this.state.getVehiclePoseCurrent().getCollisionStepVelocity(), it);
                   if (var38 != null) {
                      break label68;
                   }
@@ -197,22 +148,7 @@ public final class VehicleClientPresentationService {
             }
 
             Vec3 anchor = var39;
-            var32 = new VehicleChassisPresentation(
-               fallback,
-               anchor,
-               fallback.getChassisYawDegrees(),
-               fallback.getServerTick(),
-               1.0F,
-               fallback.getSequence(),
-               fallback.getSequence(),
-               this.state.getVehicleChassisPresentationTimeline().getDepth(),
-               VehicleChassisPresentation.Mode.REMOTE_BASELINE,
-               0.0,
-               0.0,
-               0.0F,
-               3584,
-               null
-            );
+            var32 = new VehicleChassisPresentation(fallback, anchor, fallback.getChassisYawDegrees(), fallback.getServerTick(), 1.0F, fallback.getSequence(), fallback.getSequence(), this.state.getVehicleChassisPresentationTimeline().getDepth(), VehicleChassisPresentation.Mode.REMOTE_BASELINE, 0.0, 0.0, 0.0F);
          }
 
          VehicleChassisPresentation result = var32;

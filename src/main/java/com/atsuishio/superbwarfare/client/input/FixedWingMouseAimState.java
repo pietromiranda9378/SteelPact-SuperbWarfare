@@ -297,7 +297,7 @@ public final class FixedWingMouseAimState {
             }
 
             smooth = FixedWingMouseAimMath.INSTANCE
-               .smooth(smooth, FixedWingPilotIntent.copy$default(raw, 0.0, 0.0, 0.0, source.getManualMask(), null, false, false, 119, null), elapsed);
+               .smooth(smooth, (raw).copy(raw.getDirectionX(), raw.getDirectionY(), raw.getDirectionZ(), source.getManualMask(), raw.getScreenRollInput(), raw.getFirstPerson(), raw.getInversionRequested()), elapsed);
          }
 
          if (bodyBasis != null && source.getManualMask() != 0) {
@@ -311,8 +311,8 @@ public final class FixedWingMouseAimState {
          this.basis = currentBasis;
          this.body = bodyBasis;
          this.director = directorBody;
-         this.target = FixedWingPilotIntent.copy$default(raw, 0.0, 0.0, 0.0, source.getManualMask(), null, false, false, 119, null);
-         this.presented = FixedWingPilotIntent.copy$default(smooth, 0.0, 0.0, 0.0, source.getManualMask(), null, false, false, 119, null);
+         this.target = (raw).copy(raw.getDirectionX(), raw.getDirectionY(), raw.getDirectionZ(), source.getManualMask(), raw.getScreenRollInput(), raw.getFirstPerson(), raw.getInversionRequested());
+         this.presented = (smooth).copy(smooth.getDirectionX(), smooth.getDirectionY(), smooth.getDirectionZ(), source.getManualMask(), smooth.getScreenRollInput(), smooth.getFirstPerson(), smooth.getInversionRequested());
          this.centering = centeringPending;
          return this.presented;
       }

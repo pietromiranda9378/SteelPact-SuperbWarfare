@@ -111,9 +111,7 @@ public final class FixedWingMouseAimMath {
             Vector3d result = new Vector3d(intent.getDirectionX(), intent.getDirectionY(), intent.getDirectionZ())
                .rotateAxis(Math.min(angle, Math.PI / 2), axis.x, axis.y, axis.z)
                .normalize();
-            return FixedWingPilotIntent.Companion.normalized$default(
-               FixedWingPilotIntent.Companion, result.x, result.y, result.z, intent.getManualMask(), null, false, false, 112, null
-            );
+            return FixedWingPilotIntent.Companion.normalized(result.x, result.y, result.z, intent.getManualMask(), null, false, false);
          }
       }
    }
@@ -141,9 +139,7 @@ public final class FixedWingMouseAimMath {
          .mul(ray.dot((Vector3dc)old.getRight()))
          .fma(ray.dot((Vector3dc)old.getUp()), (Vector3dc)next.getUp())
          .fma(ray.dot((Vector3dc)oldForward), (Vector3dc)nextForward);
-      FixedWingPilotIntent var10000 = FixedWingPilotIntent.Companion.normalized$default(
-         FixedWingPilotIntent.Companion, result.x, result.y, result.z, intent.getManualMask(), null, false, false, 112, null
-      );
+      FixedWingPilotIntent var10000 = FixedWingPilotIntent.Companion.normalized(result.x, result.y, result.z, intent.getManualMask(), null, false, false);
       if (var10000 == null) {
          var10000 = intent;
       }
@@ -173,9 +169,7 @@ public final class FixedWingMouseAimMath {
             } else {
                axis.normalize();
                a.rotateAxis(angle * blend, axis.x, axis.y, axis.z);
-               FixedWingPilotIntent var10000 = FixedWingPilotIntent.Companion.normalized$default(
-                  FixedWingPilotIntent.Companion, a.x, a.y, a.z, target.getManualMask(), null, false, false, 112, null
-               );
+               FixedWingPilotIntent var10000 = FixedWingPilotIntent.Companion.normalized(a.x, a.y, a.z, target.getManualMask(), null, false, false);
                if (var10000 == null) {
                   var10000 = target;
                }
@@ -210,9 +204,7 @@ public final class FixedWingMouseAimMath {
             axis.normalize();
             double fraction = 1.0 - Math.exp(-Math.log(2.0) * RangesKt.coerceIn(seconds, 0.0, 0.5) / halfLifeSeconds);
             ray.rotateAxis(angle * fraction, axis.x, axis.y, axis.z);
-            FixedWingPilotIntent var10000 = FixedWingPilotIntent.Companion.normalized$default(
-               FixedWingPilotIntent.Companion, ray.x, ray.y, ray.z, intent.getManualMask(), null, false, false, 112, null
-            );
+            FixedWingPilotIntent var10000 = FixedWingPilotIntent.Companion.normalized(ray.x, ray.y, ray.z, intent.getManualMask(), null, false, false);
             if (var10000 == null) {
                var10000 = intent;
             }

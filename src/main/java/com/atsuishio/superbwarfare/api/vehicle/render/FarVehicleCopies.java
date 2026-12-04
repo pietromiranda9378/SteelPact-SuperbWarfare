@@ -202,7 +202,7 @@ public final class FarVehicleCopies {
             VehiclePoseSnapshot partsx = vehicle.getVehiclePoseSnapshot(1.0F);
             Vec3 seat = vehicle.position();
             float weapon = vehicle.getYRot();
-            pose = VehiclePoseSnapshot.copy$default(partsx, 0, 0L, weapon, 0.0F, 0.0F, 0.0F, 0.0F, 0.0, 0.0, 0.0, seat, 1019, null);
+            pose = (partsx).copy(partsx.getSequence(), partsx.getServerTick(), weapon, partsx.getBasePitchDegrees(), partsx.getBaseRollDegrees(), partsx.getPitchDegrees(), partsx.getRollDegrees(), partsx.getGroundBias(), partsx.getCollisionStepOffset(), partsx.getCollisionStepVelocity(), seat);
             parts = VehicleRenderPartSnapshot.Companion.capture(vehicle, vehicle.getYRot(), 1.0F);
             int seatx = vehicle.getTurretControllerIndex();
             int weaponx = seatx >= 0 ? vehicle.getSelectedWeapon(seatx) : -1;
@@ -471,28 +471,13 @@ public final class FarVehicleCopies {
          Vec3 anchor = new Vec3(s.getX(), s.getY(), s.getZ());
          VehiclePoseSnapshot farControls = VehiclePoseSnapshot.Companion.interpolate(segment.getPreviousPose(), segment.getCurrentPose(), alpha);
          float farSweep = s.getYaw();
-         VehiclePoseSnapshot pose = VehiclePoseSnapshot.copy$default(farControls, 0, 0L, farSweep, 0.0F, 0.0F, 0.0F, 0.0F, 0.0, 0.0, 0.0, anchor, 1019, null);
+         VehiclePoseSnapshot pose = (farControls).copy(farControls.getSequence(), farControls.getServerTick(), farSweep, farControls.getBasePitchDegrees(), farControls.getBaseRollDegrees(), farControls.getPitchDegrees(), farControls.getRollDegrees(), farControls.getGroundBias(), farControls.getCollisionStepOffset(), farControls.getCollisionStepVelocity(), anchor);
          FarFixedWingVisualState farControlsx = FarVehicleStore.Companion.fixedWingControls(entry, segment, alpha);
          copies.update(
             vehicle,
             new FarVehiclePresentation(
                s,
-               new VehicleChassisPresentation(
-                  pose,
-                  anchor,
-                  s.getYaw(),
-                  pose.getServerTick(),
-                  alpha,
-                  segment.getPreviousPose().getSequence(),
-                  segment.getCurrentPose().getSequence(),
-                  2,
-                  VehicleChassisPresentation.Mode.REMOTE_INTERPOLATED,
-                  0.0,
-                  0.0,
-                  0.0F,
-                  3584,
-                  null
-               ),
+               new VehicleChassisPresentation(pose, anchor, s.getYaw(), pose.getServerTick(), alpha, segment.getPreviousPose().getSequence(), segment.getCurrentPose().getSequence(), 2, VehicleChassisPresentation.Mode.REMOTE_INTERPOLATED, 0.0, 0.0, 0.0F),
                farControlsx
             )
          );

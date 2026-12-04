@@ -388,7 +388,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
       GunData.VehiclePropertyKey key = this.vehiclePropertyKey();
       boolean unchanged = key != null ? Intrinsics.areEqual(key, this.vehiclePropertyKey) : MinecraftUtil.sameWith(this.stack, this.lastTimeStack);
       if (unchanged && this.resolvedDataRevision == revision && cached != null) {
-         return cached.get((T)((Prop)prop));
+         return cached.get(prop);
       } else {
          PMC pmc = new PMC<>(this);
          this.pmc = pmc;
@@ -398,8 +398,8 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
          this.jsonPropModifier.update(this.propertyOverrideString.get());
          this.jsonPropModifier.modifyProperty(pmc);
          this.item.modifyProperty(pmc);
-         this.selectedFireModeInfo(pmc.get((T)((Prop)GunProp.AVAILABLE_FIRE_MODES))).modifyProperty(pmc);
-         this.selectedAmmoConsumer(pmc.get((T)((Prop)GunProp.AMMO_CONSUMER))).modifyProperty(pmc);
+         this.selectedFireModeInfo(pmc.get(GunProp.AVAILABLE_FIRE_MODES)).modifyProperty(pmc);
+         this.selectedAmmoConsumer(pmc.get(GunProp.AMMO_CONSUMER)).modifyProperty(pmc);
          if (this.projectileBeltComponentOverride != null) {
             this.projectileBeltComponentOverride.modifyProjectileBeltProperties(pmc);
          }
@@ -421,21 +421,21 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
          if (this.item instanceof VehicleGun) {
             DefaultGunData installationx = this.getDefault();
             if (!installationx.getOverheatEnabled()) {
-               pmc.set((T)((Prop)GunProp.OVERHEAT_ENABLED), false);
-               pmc.set((T)((Prop)GunProp.HEAT_PER_SHOOT), 0.0);
+               pmc.set(GunProp.OVERHEAT_ENABLED, false);
+               pmc.set(GunProp.HEAT_PER_SHOOT, 0.0);
             }
 
             if (installationx.getBeltFed() && installationx.getMagazine() > 0) {
-               pmc.set((T)((Prop)GunProp.BELT_FED), true);
-               pmc.set((T)((Prop)GunProp.MAGAZINE), installationx.getMagazine());
-               pmc.set((T)((Prop)GunProp.NORMAL_RELOAD_TIME), installationx.getNormalReloadTime());
-               pmc.set((T)((Prop)GunProp.EMPTY_RELOAD_TIME), installationx.getEmptyReloadTime());
-               pmc.set((T)((Prop)GunProp.AMMO_COST_PER_SHOOT), installationx.getAmmoCostPerShoot());
-               pmc.set((T)((Prop)GunProp.PROJECTILE_AMOUNT), installationx.getProjectileAmount());
+               pmc.set(GunProp.BELT_FED, true);
+               pmc.set(GunProp.MAGAZINE, installationx.getMagazine());
+               pmc.set(GunProp.NORMAL_RELOAD_TIME, installationx.getNormalReloadTime());
+               pmc.set(GunProp.EMPTY_RELOAD_TIME, installationx.getEmptyReloadTime());
+               pmc.set(GunProp.AMMO_COST_PER_SHOOT, installationx.getAmmoCostPerShoot());
+               pmc.set(GunProp.PROJECTILE_AMOUNT, installationx.getProjectileAmount());
             }
          }
 
-         return pmc.get((T)((Prop)prop));
+         return pmc.get(prop);
       }
    }
 

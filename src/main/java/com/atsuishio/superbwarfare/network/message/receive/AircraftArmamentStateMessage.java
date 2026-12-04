@@ -52,12 +52,12 @@ public final class AircraftArmamentStateMessage extends ClientPacketPayload {
    public void handler(@NotNull Supplier<Context> $this$handler) {
       Intrinsics.checkNotNullParameter($this$handler, "this");
       if (this.body.length() <= 786432) {
-         JsonObject p0;
+         Object p0;
          try {
             int $i$a$_runCatching_AircraftArmamentStateMessage$handler$1 = 0;
-            p0 = (JsonObject)((Object)(JsonParser.parseString(this.body).getAsJsonObject()));
+            p0 = (Object)(JsonParser.parseString(this.body).getAsJsonObject()));
          } catch (Throwable var5) {
-            p0 = (JsonObject)((Object)(ResultKt.createFailure(var5)));
+            p0 = (Object)(ResultKt.createFailure(var5)));
          }
 
          JsonObject var10000 = ((p0) instanceof kotlin.Result.Failure) ? null : p0;

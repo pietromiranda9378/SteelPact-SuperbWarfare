@@ -40,7 +40,7 @@ public final class VehicleSeatingStateOwner<T> {
                int $i$f$forEach = 0;
 
                for (Object element$iv : $this$forEach$iv) {
-                  detach.invoke(element$iv);
+                  ((kotlin.jvm.functions.Function1)detach).invoke(element$iv);
                }
             }
 

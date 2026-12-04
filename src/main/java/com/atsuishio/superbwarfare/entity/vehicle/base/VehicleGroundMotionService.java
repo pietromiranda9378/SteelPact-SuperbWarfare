@@ -240,7 +240,7 @@ public final class VehicleGroundMotionService {
       );
       $i$a$_execute_VehicleGroundMotionService$stepTrack$1$1 = 0;
       double longitudinal$iv = $this$stepTrack_u24lambda_u2410.getDeltaMovement().dot($this$stepTrack_u24lambda_u2410.getViewVector(1.0F));
-      operationalPower = (boolean)0;
+      operationalPower = false;
       GroundDriveFinishResult nextx = GroundDriveCalculator.INSTANCE
          .finishTrack(
             new GroundDriveFinishInput(
@@ -492,7 +492,7 @@ public final class VehicleGroundMotionService {
       );
       $i$a$_execute_VehicleGroundMotionService$stepWheel$1$1 = 0;
       double longitudinal$iv = $this$stepWheel_u24lambda_u2420.getDeltaMovement().dot($this$stepWheel_u24lambda_u2420.getViewVector(1.0F));
-      operationalPower = (boolean)0;
+      operationalPower = false;
       GroundDriveFinishResult nextx = GroundDriveCalculator.INSTANCE
          .finishWheel(
             new GroundDriveFinishInput(

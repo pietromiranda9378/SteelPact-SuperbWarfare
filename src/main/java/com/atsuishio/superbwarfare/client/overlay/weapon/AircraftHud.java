@@ -181,9 +181,7 @@ public final class AircraftHud {
       FixedWingPilotIntentClientStream.View var41 = FixedWingPilotIntentClient.activeView(player);
       if (var41 != null) {
          FixedWingPilotIntentClientStream.View view = var41;
-         FixedWingPilotIntent var42 = FixedWingPilotIntent.Companion.normalized$default(
-            FixedWingPilotIntent.Companion, view.getDirectionX(), view.getDirectionY(), view.getDirectionZ(), 0, null, false, false, 112, null
-         );
+         FixedWingPilotIntent var42 = FixedWingPilotIntent.Companion.normalized(view.getDirectionX(), view.getDirectionY(), view.getDirectionZ(), 0, null, false, false);
          if (var42 != null) {
             FixedWingPilotIntent target = var42;
             if (ClientEventHandler.modelViewMatrix != null) {

@@ -38,7 +38,7 @@ public final class WeaponSnapshotPublisher {
             }
 
             Map next = (Map)var10000;
-            next.put(name, copy.invoke(value));
+            next.put(name, ((kotlin.jvm.functions.Function1)copy).invoke(value));
          }
       }
 

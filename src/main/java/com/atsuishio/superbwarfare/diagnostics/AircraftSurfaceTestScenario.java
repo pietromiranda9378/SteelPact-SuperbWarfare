@@ -1000,27 +1000,7 @@ public final class AircraftSurfaceTestScenario {
                ServerLevel var10005 = this.level;
                Intrinsics.checkNotNullExpressionValue(this.level, "level");
                Intrinsics.checkNotNull(direction);
-               var53 = new ShootParameters(
-                  var55,
-                  var56,
-                  var10005,
-                  muzzle,
-                  direction,
-                  gun,
-                  0.0,
-                  true,
-                  null,
-                  null,
-                  false,
-                  null,
-                  null,
-                  frame.getFrameReference(),
-                  null,
-                  null,
-                  null,
-                  121856,
-                  null
-               );
+               var53 = new ShootParameters(var55, var56, var10005, muzzle, direction, gun, 0.0, true, null, null, true, null, null, frame.getFrameReference(), null, null, null);
                ShotResult shot = gun.shootWithResult(var53);
                if (!shot.isAccepted()) {
                   int $i$a$_check_AircraftSurfaceTestScenario$Run$fire$2 = 0;

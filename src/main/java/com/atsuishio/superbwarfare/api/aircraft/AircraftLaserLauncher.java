@@ -214,27 +214,7 @@ public final class AircraftLaserLauncher {
                                           Entity var10003 = (Entity)player;
                                           ServerLevel var10004 = player.serverLevel();
                                           Intrinsics.checkNotNullExpressionValue(var10004, "serverLevel(...)");
-                                          ShootParameters parametersx = new ShootParameters(
-                                             var10002,
-                                             var10003,
-                                             var10004,
-                                             origin,
-                                             forward,
-                                             datax,
-                                             0.0,
-                                             false,
-                                             null,
-                                             null,
-                                             false,
-                                             null,
-                                             null,
-                                             null,
-                                             guidanceContext,
-                                             null,
-                                             null,
-                                             112640,
-                                             null
-                                          );
+                                          ShootParameters parametersx = new ShootParameters(var10002, var10003, var10004, origin, forward, datax, 0.0, false, null, null, false, null, null, null, guidanceContext, null, null);
                                           PreparedProjectile var59 = ProjectileFactory.INSTANCE.prepare$superbwarfare(parametersx);
                                           if (var59 == null) {
                                              return false;

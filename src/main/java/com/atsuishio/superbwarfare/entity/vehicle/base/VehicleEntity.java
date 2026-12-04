@@ -7823,7 +7823,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
             this.setWingSweepSwept(targetSwept);
             this.level().playSound(null, this, targetSwept ? SoundEvents.PISTON_EXTEND : SoundEvents.PISTON_CONTRACT, this.getSoundSource(), 0.65F, 0.72F);
             double targetDegrees = targetSwept ? profile.getMaxSweepDegrees() : profile.getMinSweepDegrees();
-            String var11;
+            Object var11;
             if (java.lang.Math.abs(targetDegrees - java.lang.Math.rint(targetDegrees)) < 0.05) {
                var11 = (int)java.lang.Math.rint(targetDegrees) + "°";
             } else {
@@ -8733,18 +8733,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                            presentedStationPitch = stationAngles.getPitch();
                         }
 
-                        VehicleAttachmentSnapshot var69 = VehicleAttachmentResolver.resolveAimPresentation$default(
-                           this.vehicleAttachmentResolver,
-                           this,
-                           presentedChassis,
-                           var32,
-                           presentedTurretPitch,
-                           presentedStationYaw,
-                           presentedStationPitch,
-                           false,
-                           64,
-                           null
-                        );
+                        VehicleAttachmentSnapshot var69 = (this.vehicleAttachmentResolver).resolveAimPresentation(this, presentedChassis, var32, presentedTurretPitch, presentedStationYaw, presentedStationPitch, true);
                         if (var69 == null) {
                            return null;
                         }
@@ -9110,18 +9099,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                            sourceStationPitch = channel == VehicleAimChannel.PASSENGER_WEAPON ? var54 : null;
                            float sourceTurretYaw = hullStation ? 0.0F : sourceTurretAim.getActualYaw();
                            float sourceTurretPitch = hullStation ? 0.0F : sourceTurretAim.getActualPitch();
-                           VehicleAttachmentSnapshot var96 = VehicleAttachmentResolver.resolveAimPresentation$default(
-                              this.vehicleAttachmentResolver,
-                              this,
-                              sourceChassis,
-                              sourceTurretYaw,
-                              sourceTurretPitch,
-                              sourceStationYaw,
-                              sourceStationPitch,
-                              false,
-                              64,
-                              null
-                           );
+                           VehicleAttachmentSnapshot var96 = (this.vehicleAttachmentResolver).resolveAimPresentation(this, sourceChassis, sourceTurretYaw, sourceTurretPitch, sourceStationYaw, sourceStationPitch, true);
                            if (var96 == null) {
                               return buildAimPresentationFrame$reject(this, key, AimPresentationAdmissionReason.REJECT_ATTACHMENTS);
                            } else {
@@ -9144,18 +9122,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                               String directionFrameName = var10000;
                               VehicleAttachmentSnapshot var99;
                               if (providerBacked && sourceChassis != presentedChassis) {
-                                 var99 = VehicleAttachmentResolver.resolveAimPresentation$default(
-                                    this.vehicleAttachmentResolver,
-                                    this,
-                                    presentedChassis,
-                                    sourceTurretYaw,
-                                    sourceTurretPitch,
-                                    sourceStationYaw,
-                                    sourceStationPitch,
-                                    false,
-                                    64,
-                                    null
-                                 );
+                                 var99 = (this.vehicleAttachmentResolver).resolveAimPresentation(this, presentedChassis, sourceTurretYaw, sourceTurretPitch, sourceStationYaw, sourceStationPitch, true);
                                  if (var99 == null) {
                                     return buildAimPresentationFrame$reject(this, key, AimPresentationAdmissionReason.REJECT_ATTACHMENTS);
                                  }
@@ -9252,18 +9219,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                                           && Intrinsics.areEqual(presentedStationPitch, sourceStationPitch)) {
                                           var103 = sourceAttachments;
                                        } else {
-                                          var103 = VehicleAttachmentResolver.resolveAimPresentation$default(
-                                             this.vehicleAttachmentResolver,
-                                             this,
-                                             presentedChassis,
-                                             var60,
-                                             var61,
-                                             var63,
-                                             presentedStationPitch,
-                                             false,
-                                             64,
-                                             null
-                                          );
+                                          var103 = (this.vehicleAttachmentResolver).resolveAimPresentation(this, presentedChassis, var60, var61, var63, presentedStationPitch, true);
                                           if (var103 == null) {
                                              return buildAimPresentationFrame$reject(this, key, AimPresentationAdmissionReason.REJECT_ATTACHMENTS);
                                           }
@@ -9485,7 +9441,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                int $i$a$_takeIf_VehicleEntity$prepareClientAimPresentationContext$profile$1 = 0;
                VehicleAimProfile var6 = mode.getChannel() == channel ? mode : null;
                if (var6 != null) {
-                  VehicleAimMode var11;
+                  Object var11;
                   label30: {
                      VehicleAimSnapshot var10000 = this.vehicleAimController.snapshot(seatIndex, weaponIndex);
                      if (var10000 != null) {
@@ -9608,7 +9564,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
             return this.vehicleAttachmentResolver.resolve(this, partialTicks);
          } else {
             this.refreshClientAimPresentationFromSyncedData$superbwarfare(partialTicks);
-            VehicleAimPresentationSample var11;
+            Object var11;
             if (this.hasTurret()) {
                VehicleAimPresentationSample station = this.vehicleAimController
                   .resolveClientChannelPresentationAt$superbwarfare(VehicleAimChannel.TURRET, time);
@@ -10397,7 +10353,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
             && VehicleChassisPresentationTimeline.Companion
                .isSpatialDiscontinuity(
                   this.getVehiclePoseCurrent(),
-                  VehiclePoseSnapshot.copy$default(this.getVehiclePoseCurrent(), 0, 0L, yaw, 0.0F, 0.0F, 0.0F, 0.0F, 0.0, 0.0, 0.0, target, 1019, null)
+                  (this.getVehiclePoseCurrent()).copy(this.getVehiclePoseCurrent().getSequence(), this.getVehiclePoseCurrent().getServerTick(), yaw, this.getVehiclePoseCurrent().getBasePitchDegrees(), this.getVehiclePoseCurrent().getBaseRollDegrees(), this.getVehiclePoseCurrent().getPitchDegrees(), this.getVehiclePoseCurrent().getRollDegrees(), this.getVehiclePoseCurrent().getGroundBias(), this.getVehiclePoseCurrent().getCollisionStepOffset(), this.getVehiclePoseCurrent().getCollisionStepVelocity(), target)
                );
          this.syncPacketPositionCodec(x, y, z);
          this.interpolationSteps = 0;

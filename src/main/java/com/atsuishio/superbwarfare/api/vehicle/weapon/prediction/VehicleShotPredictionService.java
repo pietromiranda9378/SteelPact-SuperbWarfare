@@ -99,7 +99,7 @@ public final class VehicleShotPredictionService {
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       Intrinsics.checkNotNullParameter(controller, "controller");
       return partialTicks != 1.0F
-         ? new NominalShotResult(NominalShotStatus.INVALID_CONTEXT, null, null, null, 0.0, 0, NominalShotDiagnostic.CLIENT_CONTEXT, 62, null)
+         ? new NominalShotResult(NominalShotStatus.INVALID_CONTEXT, null, null, null, 0.0, 0, NominalShotDiagnostic.CLIENT_CONTEXT)
          : predictClientSampledIfFiredNow(vehicle, controller, partialTicks);
    }
 
@@ -153,7 +153,7 @@ public final class VehicleShotPredictionService {
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       Intrinsics.checkNotNullParameter(controller, "controller");
       if (!vehicle.level().isClientSide || controller.getVehicle() != vehicle) {
-         return new NominalShotCaptureResult(NominalShotStatus.INVALID_CONTEXT, null, NominalShotDiagnostic.CLIENT_CONTEXT, 2, null);
+         return new NominalShotCaptureResult(NominalShotStatus.INVALID_CONTEXT, null, NominalShotDiagnostic.CLIENT_CONTEXT);
       } else if (!Float.isInfinite(partialTicks) && !Float.isNaN(partialTicks) && (0.0F <= partialTicks ? partialTicks <= 1.0F : false)) {
          int seatIndex = vehicle.getSeatIndex(controller);
          int weaponIndex = vehicle.getSelectedWeapon(seatIndex);
@@ -184,7 +184,7 @@ public final class VehicleShotPredictionService {
          VehicleMuzzleFrame muzzle = var16;
          return INSTANCE.captureSelected(vehicle, controller, muzzle, flightMotion);
       } else {
-         return new NominalShotCaptureResult(NominalShotStatus.INVALID_CONTEXT, null, NominalShotDiagnostic.CLIENT_SAMPLE_TIME_INVALID, 2, null);
+         return new NominalShotCaptureResult(NominalShotStatus.INVALID_CONTEXT, null, NominalShotDiagnostic.CLIENT_SAMPLE_TIME_INVALID);
       }
    }
 
@@ -199,7 +199,7 @@ public final class VehicleShotPredictionService {
          VehicleShotPredictionService $this$predictClientSampledIfFiredNow_u24lambda_u241 = INSTANCE;
          int $i$a$_run_VehicleShotPredictionService$predictClientSampledIfFiredNow$snapshot$1 = 0;
          ClientNominalCollisionResultCache.INSTANCE.invalidate();
-         return new NominalShotResult(capture.getStatus(), null, null, null, 0.0, 0, capture.getDiagnostic(), 62, null);
+         return new NominalShotResult(capture.getStatus(), null, null, null, 0.0, 0, capture.getDiagnostic());
       } else {
          NominalShotSnapshot snapshot = var10000;
          GunData var15 = vehicle.getGunData(snapshot.getSeatIndex(), snapshot.getSelectedWeaponIndex());
@@ -207,7 +207,7 @@ public final class VehicleShotPredictionService {
             VehicleShotPredictionService $this$predictClientSampledIfFiredNow_u24lambda_u242 = INSTANCE;
             int $i$a$_run_VehicleShotPredictionService$predictClientSampledIfFiredNow$gunData$1 = 0;
             ClientNominalCollisionResultCache.INSTANCE.invalidate();
-            return new NominalShotResult(NominalShotStatus.INVALID_CONTEXT, null, null, null, 0.0, 0, NominalShotDiagnostic.GUN_DATA_UNAVAILABLE, 62, null);
+            return new NominalShotResult(NominalShotStatus.INVALID_CONTEXT, null, null, null, 0.0, 0, NominalShotDiagnostic.GUN_DATA_UNAVAILABLE);
          } else {
             GunData gunData = var15;
             ClientNominalCollisionResultCache.GunState gunState = ClientNominalCollisionResultCache.INSTANCE.captureGunState(gunData);
@@ -256,14 +256,14 @@ public final class VehicleShotPredictionService {
                .advance(cursor, snapshot, level, new NominalPredictionSliceBudget(Integer.MAX_VALUE, Integer.MAX_VALUE, 0L));
             NominalShotResult var7 = completed.getResult();
             if (var7 == null) {
-               var7 = new NominalShotResult(NominalShotStatus.INVALID_CONTEXT, null, null, null, 0.0, 0, NominalShotDiagnostic.PREDICTION_CANCELLED, 62, null);
+               var7 = new NominalShotResult(NominalShotStatus.INVALID_CONTEXT, null, null, null, 0.0, 0, NominalShotDiagnostic.PREDICTION_CANCELLED);
             }
 
             return var7;
          }
       }
 
-      return new NominalShotResult(NominalShotStatus.NON_FINITE, null, null, null, 0.0, 0, NominalShotDiagnostic.LAUNCH_STATE_NON_FINITE, 62, null);
+      return new NominalShotResult(NominalShotStatus.NON_FINITE, null, null, null, 0.0, 0, NominalShotDiagnostic.LAUNCH_STATE_NON_FINITE);
    }
 
    @JvmStatic
@@ -292,7 +292,7 @@ public final class VehicleShotPredictionService {
       return new NominalPredictionSlice(
          NominalPredictionSliceStatus.CANCELLED,
          null,
-         new NominalShotResult(NominalShotStatus.INVALID_CONTEXT, null, null, null, 0.0, 0, NominalShotDiagnostic.PREDICTION_CANCELLED, 62, null),
+         new NominalShotResult(NominalShotStatus.INVALID_CONTEXT, null, null, null, 0.0, 0, NominalShotDiagnostic.PREDICTION_CANCELLED),
          0,
          0,
          26,
@@ -336,21 +336,21 @@ public final class VehicleShotPredictionService {
    private final NominalShotCaptureResult captureSelected(VehicleEntity vehicle, Entity controller, VehicleMuzzleFrame muzzle, Vec3 clientFlightMotion) {
       int seatIndex = vehicle.getSeatIndex(controller);
       if (seatIndex < 0) {
-         return new NominalShotCaptureResult(NominalShotStatus.INVALID_CONTEXT, null, NominalShotDiagnostic.SEAT_OR_WEAPON_CONTEXT, 2, null);
+         return new NominalShotCaptureResult(NominalShotStatus.INVALID_CONTEXT, null, NominalShotDiagnostic.SEAT_OR_WEAPON_CONTEXT);
       } else {
          int weaponIndex = vehicle.getSelectedWeapon(seatIndex);
          String var10000 = vehicle.getGunName(seatIndex, weaponIndex);
          if (var10000 == null) {
-            return new NominalShotCaptureResult(NominalShotStatus.INVALID_CONTEXT, null, NominalShotDiagnostic.SEAT_OR_WEAPON_CONTEXT, 2, null);
+            return new NominalShotCaptureResult(NominalShotStatus.INVALID_CONTEXT, null, NominalShotDiagnostic.SEAT_OR_WEAPON_CONTEXT);
          } else {
             String weaponName = var10000;
             GunData var41 = vehicle.getGunData(seatIndex, weaponIndex);
             if (var41 == null) {
-               return new NominalShotCaptureResult(NominalShotStatus.INVALID_CONTEXT, null, NominalShotDiagnostic.GUN_DATA_UNAVAILABLE, 2, null);
+               return new NominalShotCaptureResult(NominalShotStatus.INVALID_CONTEXT, null, NominalShotDiagnostic.GUN_DATA_UNAVAILABLE);
             } else {
                GunData data = var41;
                if (muzzle == null) {
-                  return new NominalShotCaptureResult(NominalShotStatus.INVALID_CONTEXT, null, NominalShotDiagnostic.MUZZLE_FRAME_UNAVAILABLE, 2, null);
+                  return new NominalShotCaptureResult(NominalShotStatus.INVALID_CONTEXT, null, NominalShotDiagnostic.MUZZLE_FRAME_UNAVAILABLE);
                } else if (Intrinsics.areEqual(muzzle.getWeaponName(), weaponName) && this.validMuzzle(muzzle)) {
                   Iterable $this$any$iv = (Iterable)Perk.Type.getEntries();
                   int $i$f$any = 0;
@@ -373,31 +373,27 @@ public final class VehicleShotPredictionService {
                   }
 
                   if (var42) {
-                     return new NominalShotCaptureResult(NominalShotStatus.UNSUPPORTED, null, NominalShotDiagnostic.ACTIVE_PROJECTILE_PERK, 2, null);
+                     return new NominalShotCaptureResult(NominalShotStatus.UNSUPPORTED, null, NominalShotDiagnostic.ACTIVE_PROJECTILE_PERK);
                   } else {
                      VehicleShotPredictionService.BallisticsResolution resolution = this.resolveClientBallistics(data);
                      VehicleShotPredictionService.ResolvedBallistics var43 = resolution.getBallistics();
                      if (var43 == null) {
-                        return new NominalShotCaptureResult(NominalShotStatus.UNSUPPORTED, null, resolution.getDiagnostic(), 2, null);
+                        return new NominalShotCaptureResult(NominalShotStatus.UNSUPPORTED, null, resolution.getDiagnostic());
                      } else {
                         VehicleShotPredictionService.ResolvedBallistics ballistics = var43;
                         NominalProjectileModels.Model var44 = NominalProjectileModels.INSTANCE.model$superbwarfare(ballistics.getProjectileTypeId());
                         if (var44 == null) {
-                           return new NominalShotCaptureResult(
-                              NominalShotStatus.UNSUPPORTED, null, NominalShotDiagnostic.PROJECTILE_MODEL_UNREGISTERED, 2, null
-                           );
+                           return new NominalShotCaptureResult(NominalShotStatus.UNSUPPORTED, null, NominalShotDiagnostic.PROJECTILE_MODEL_UNREGISTERED);
                         } else {
                            NominalProjectileModels.Model model = var44;
                            Level var45 = vehicle.level();
                            Intrinsics.checkNotNullExpressionValue(var45, "level(...)");
                            if (VectorTool.isInLiquid(var45, muzzle.getPosition())) {
-                              return new NominalShotCaptureResult(NominalShotStatus.UNSUPPORTED, null, NominalShotDiagnostic.MUZZLE_IN_LIQUID, 2, null);
+                              return new NominalShotCaptureResult(NominalShotStatus.UNSUPPORTED, null, NominalShotDiagnostic.MUZZLE_IN_LIQUID);
                            } else {
                               boolean addsPlatformMotion = data.get(GunProp.ADD_SHOOTER_DELTA_MOVEMENT);
                               if (addsPlatformMotion && vehicle.level().isClientSide && clientFlightMotion == null) {
-                                 return new NominalShotCaptureResult(
-                                    NominalShotStatus.UNSUPPORTED, null, NominalShotDiagnostic.CLIENT_PLATFORM_MOTION_UNAVAILABLE, 2, null
-                                 );
+                                 return new NominalShotCaptureResult(NominalShotStatus.UNSUPPORTED, null, NominalShotDiagnostic.CLIENT_PLATFORM_MOTION_UNAVAILABLE);
                               } else {
                                  Vec3 var46;
                                  if (!addsPlatformMotion) {
@@ -415,9 +411,7 @@ public final class VehicleShotPredictionService {
                                  Vec3 inheritedMotion = var46;
                                  Intrinsics.checkNotNull(inheritedMotion);
                                  if (!this.valid(inheritedMotion)) {
-                                    return new NominalShotCaptureResult(
-                                       NominalShotStatus.NON_FINITE, null, NominalShotDiagnostic.LAUNCH_STATE_NON_FINITE, 2, null
-                                    );
+                                    return new NominalShotCaptureResult(NominalShotStatus.NON_FINITE, null, NominalShotDiagnostic.LAUNCH_STATE_NON_FINITE);
                                  } else {
                                     ResourceLocation var47 = ballistics.getProjectileProfileId();
                                     RocketMotorFlight.Motor var48;
@@ -465,9 +459,7 @@ public final class VehicleShotPredictionService {
                                        && lifetime >= 0) {
                                        Vec3 initialMotion = NominalProjectileMotion.initialMotion(muzzle.getDirection(), launchSpeed, inheritedMotion);
                                        if (!this.valid(initialMotion)) {
-                                          return new NominalShotCaptureResult(
-                                             NominalShotStatus.NON_FINITE, null, NominalShotDiagnostic.LAUNCH_STATE_NON_FINITE, 2, null
-                                          );
+                                          return new NominalShotCaptureResult(NominalShotStatus.NON_FINITE, null, NominalShotDiagnostic.LAUNCH_STATE_NON_FINITE);
                                        } else {
                                           int horizon = (int)Math.min(lifetime + 1L, 480L);
                                           Double var51 = model.getOwnerDistanceLimitBlocks();
@@ -480,17 +472,13 @@ public final class VehicleShotPredictionService {
                                              VehicleShotPredictionService var52 = INSTANCE;
                                              Intrinsics.checkNotNull(ownerPosition);
                                              if (!var52.valid(ownerPosition)) {
-                                                return new NominalShotCaptureResult(
-                                                   NominalShotStatus.NON_FINITE, null, NominalShotDiagnostic.OWNER_STATE_NON_FINITE, 2, null
-                                                );
+                                                return new NominalShotCaptureResult(NominalShotStatus.NON_FINITE, null, NominalShotDiagnostic.OWNER_STATE_NON_FINITE);
                                              }
 
                                              VehicleShotPredictionService var53 = INSTANCE;
                                              Intrinsics.checkNotNull(ownerMotion);
                                              if (!var53.valid(ownerMotion)) {
-                                                return new NominalShotCaptureResult(
-                                                   NominalShotStatus.NON_FINITE, null, NominalShotDiagnostic.OWNER_STATE_NON_FINITE, 2, null
-                                                );
+                                                return new NominalShotCaptureResult(NominalShotStatus.NON_FINITE, null, NominalShotDiagnostic.OWNER_STATE_NON_FINITE);
                                              }
 
                                              var54 = new NominalOwnerKinematics(ownerPosition, ownerMotion, limit, vehicle.level().isClientSide ? 64.0 : 0.0);
@@ -546,17 +534,13 @@ public final class VehicleShotPredictionService {
                                                 253951,
                                                 null
                                              );
-                                             return new NominalShotCaptureResult(NominalShotStatus.READY, snapshot, null, 4, null);
+                                             return new NominalShotCaptureResult(NominalShotStatus.READY, snapshot, NominalShotDiagnostic.NONE);
                                           } else {
-                                             return new NominalShotCaptureResult(
-                                                NominalShotStatus.NON_FINITE, null, NominalShotDiagnostic.LAUNCH_STATE_NON_FINITE, 2, null
-                                             );
+                                             return new NominalShotCaptureResult(NominalShotStatus.NON_FINITE, null, NominalShotDiagnostic.LAUNCH_STATE_NON_FINITE);
                                           }
                                        }
                                     } else {
-                                       return new NominalShotCaptureResult(
-                                          NominalShotStatus.NON_FINITE, null, NominalShotDiagnostic.LAUNCH_STATE_NON_FINITE, 2, null
-                                       );
+                                       return new NominalShotCaptureResult(NominalShotStatus.NON_FINITE, null, NominalShotDiagnostic.LAUNCH_STATE_NON_FINITE);
                                     }
                                  }
                               }
@@ -565,7 +549,7 @@ public final class VehicleShotPredictionService {
                      }
                   }
                } else {
-                  return new NominalShotCaptureResult(NominalShotStatus.INVALID_CONTEXT, null, NominalShotDiagnostic.MUZZLE_FRAME_MISMATCH, 2, null);
+                  return new NominalShotCaptureResult(NominalShotStatus.INVALID_CONTEXT, null, NominalShotDiagnostic.MUZZLE_FRAME_MISMATCH);
                }
             }
          }

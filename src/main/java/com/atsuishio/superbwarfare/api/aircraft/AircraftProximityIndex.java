@@ -117,7 +117,7 @@ public final class AircraftProximityIndex {
             if (vehicle.isRemoved() || !vehicle.isAlive() || vehicle.level() != level) {
                iterator.remove();
             } else if (!vehicle.isWreck()) {
-               action.invoke(vehicle);
+               ((kotlin.jvm.functions.Function1)action).invoke(vehicle);
             }
          }
       }
@@ -138,7 +138,7 @@ public final class AircraftProximityIndex {
                if (aircraft.isRemoved() || !aircraft.isAlive() || aircraft.level() != level) {
                   iterator.remove();
                } else if (!aircraft.isWreck() && !aircraft.onGround()) {
-                  action.invoke(aircraft);
+                  ((kotlin.jvm.functions.Function1)action).invoke(aircraft);
                }
             }
          }
@@ -324,7 +324,7 @@ public final class AircraftProximityIndex {
             if ((Boolean)stale.invoke(entry)) {
                iterator.remove();
             } else if ((Boolean)airborne.invoke(entry)) {
-               action.invoke(entry);
+               ((kotlin.jvm.functions.Function1)action).invoke(entry);
             }
          }
       }

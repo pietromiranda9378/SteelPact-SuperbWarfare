@@ -218,7 +218,7 @@ public final class AircraftMissileLauncher {
          label32: {
             $this$state_u24lambda_u2410 = var3;
             int $i$a$_runCatching_AircraftMissileLauncher$state$1 = 0;
-            var13 = $this$state_u24lambda_u2410.getApi();
+            var13 = AircraftMissileLauncher.INSTANCE.getApi();
             if (var13 != null) {
                Method var12 = var13.getState();
                if (var12 != null) {
@@ -243,7 +243,7 @@ public final class AircraftMissileLauncher {
       }
 
       CompoundTag var11 = new CompoundTag();
-      return (CompoundTag)((($this$state_u24lambda_u2410) instanceof kotlin.Result.Failure) ? var11 : $this$state_u24lambda_u2410);
+      return (CompoundTag)(((AircraftMissileLauncher.INSTANCE) instanceof kotlin.Result.Failure) ? var11 : $this$state_u24lambda_u2410);
    }
 
    public final int update(
@@ -259,23 +259,23 @@ public final class AircraftMissileLauncher {
       try {
          $this$update_u24lambda_u2412 = var6;
          int $i$a$_runCatching_AircraftMissileLauncher$update$1 = 0;
-         AircraftMissileLauncher.Guidance var10000 = $this$update_u24lambda_u2412.guidance(store);
+         AircraftMissileLauncher.Guidance var10000 = AircraftMissileLauncher.INSTANCE.guidance(store);
          if (var10000 == null) {
             return -1;
          }
 
          AircraftMissileLauncher.Guidance p = var10000;
          if (!AircraftArmamentManager.INSTANCE.antiRadiationReceiverAvailable$superbwarfare(vehicle, store)
-            || !physicalFlightAvailable$superbwarfare$default($this$update_u24lambda_u2412, store, null, 2, null)) {
-            $this$update_u24lambda_u2412.clear(vehicle, channel);
+            || !physicalFlightAvailable$superbwarfare$default(AircraftMissileLauncher.INSTANCE, store, null, 2, null)) {
+            AircraftMissileLauncher.INSTANCE.clear(vehicle, channel);
             return -1;
          }
 
-         MissileMotorTable.Seeker seeker = seeker$superbwarfare$default($this$update_u24lambda_u2412, store, null, 2, null);
-         AircraftMissileLauncher.Api var30 = $this$update_u24lambda_u2412.getApi();
+         MissileMotorTable.Seeker seeker = seeker$superbwarfare$default(AircraftMissileLauncher.INSTANCE, store, null, 2, null);
+         AircraftMissileLauncher.Api var30 = AircraftMissileLauncher.INSTANCE.getApi();
          Method seekerMethod = var30 != null ? var30.getUpdateSeeker() : null;
          if (seeker != null && seekerMethod != null) {
-            Vec3 nose = $this$update_u24lambda_u2412.forward(vehicle);
+            Vec3 nose = AircraftMissileLauncher.INSTANCE.forward(vehicle);
             AircraftHelmetSight.Line var35;
             if (line != null) {
                int $i$a$_takeIf_AircraftMissileLauncher$update$1$cue$1 = 0;
@@ -292,9 +292,9 @@ public final class AircraftMissileLauncher {
             label94: {
                cue = var35;
                effectiveCone = RangesKt.coerceAtMost(
-                  $this$update_u24lambda_u2412.effectiveSeekerHalfCone$superbwarfare(store, seeker, vehicle), $this$update_u24lambda_u2412.ffaMaxCone()
+                  AircraftMissileLauncher.INSTANCE.effectiveSeekerHalfCone$superbwarfare(store, seeker, vehicle), AircraftMissileLauncher.INSTANCE.ffaMaxCone()
                );
-               seekerTag = effectiveSeekerTag$superbwarfare$default($this$update_u24lambda_u2412, store, seeker, vehicle, false, 8, null);
+               seekerTag = effectiveSeekerTag$superbwarfare$default(AircraftMissileLauncher.INSTANCE, store, seeker, vehicle, false, 8, null);
                var19 = new Object[11];
                var19[0] = vehicle;
                var19[1] = player;
@@ -322,7 +322,7 @@ public final class AircraftMissileLauncher {
          }
 
          label89: {
-            AircraftMissileLauncher.Api var31 = $this$update_u24lambda_u2412.getApi();
+            AircraftMissileLauncher.Api var31 = AircraftMissileLauncher.INSTANCE.getApi();
             if (var31 != null) {
                Method var32 = var31.getUpdate();
                if (var32 != null) {
@@ -340,14 +340,14 @@ public final class AircraftMissileLauncher {
                         }
                      }
 
-                     var10004 = $this$update_u24lambda_u2412.forward(vehicle);
+                     var10004 = AircraftMissileLauncher.INSTANCE.forward(vehicle);
                   }
 
                   seekerTagx[3] = var10004;
                   seekerTagx[4] = p.getMode();
                   seekerTagx[5] = p.getLockTicks();
                   seekerTagx[6] = p.getRange();
-                  seekerTagx[7] = RangesKt.coerceAtMost(line != null ? line.getConeDegrees() : p.getCone(), $this$update_u24lambda_u2412.ffaMaxCone());
+                  seekerTagx[7] = RangesKt.coerceAtMost(line != null ? line.getConeDegrees() : p.getCone(), AircraftMissileLauncher.INSTANCE.ffaMaxCone());
                   var10000 = (AircraftMissileLauncher.Guidance)var32.invoke(null, seekerTagx);
                   break label89;
                }
@@ -362,7 +362,7 @@ public final class AircraftMissileLauncher {
          $this$update_u24lambda_u2412 = (ResultKt.createFailure(var21));
       }
 
-      Throwable var34 = (($this$update_u24lambda_u2412) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$update_u24lambda_u2412)).exception : null);
+      Throwable var34 = ((AircraftMissileLauncher.INSTANCE) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)(AircraftMissileLauncher.INSTANCE)).exception : null);
       if (var34 != null) {
          Throwable var24 = var34;
          int $i$a$_onFailure_AircraftMissileLauncher$update$2 = 0;
@@ -370,7 +370,7 @@ public final class AircraftMissileLauncher {
       }
 
       Integer var25 = -1;
-      return ((Number)((($this$update_u24lambda_u2412) instanceof kotlin.Result.Failure) ? var25 : $this$update_u24lambda_u2412)).intValue();
+      return ((Number)(((AircraftMissileLauncher.INSTANCE) instanceof kotlin.Result.Failure) ? var25 : $this$update_u24lambda_u2412)).intValue();
    }
 
    // $VF: synthetic method
@@ -576,20 +576,20 @@ public final class AircraftMissileLauncher {
       try {
          $this$updateToward_u24lambda_u2418 = var6;
          int $i$a$_runCatching_AircraftMissileLauncher$updateToward$1 = 0;
-         AircraftMissileLauncher.Guidance var10000 = $this$updateToward_u24lambda_u2418.guidance(store);
+         AircraftMissileLauncher.Guidance var10000 = AircraftMissileLauncher.INSTANCE.guidance(store);
          if (var10000 == null) {
             return -1;
          }
 
          AircraftMissileLauncher.Guidance p = var10000;
          if (!AircraftArmamentManager.INSTANCE.antiRadiationReceiverAvailable$superbwarfare(vehicle, store)
-            || !physicalFlightAvailable$superbwarfare$default($this$updateToward_u24lambda_u2418, store, null, 2, null)) {
-            $this$updateToward_u24lambda_u2418.clear(vehicle, channel);
+            || !physicalFlightAvailable$superbwarfare$default(AircraftMissileLauncher.INSTANCE, store, null, 2, null)) {
+            AircraftMissileLauncher.INSTANCE.clear(vehicle, channel);
             return -1;
          }
 
          label44: {
-            AircraftMissileLauncher.Api var18 = $this$updateToward_u24lambda_u2418.getApi();
+            AircraftMissileLauncher.Api var18 = AircraftMissileLauncher.INSTANCE.getApi();
             if (var18 != null) {
                Method var19 = var18.getUpdate();
                if (var19 != null) {
@@ -601,7 +601,7 @@ public final class AircraftMissileLauncher {
                      p.getMode(),
                      p.getLockTicks(),
                      p.getRange(),
-                     RangesKt.coerceAtMost(p.getCone(), $this$updateToward_u24lambda_u2418.ffaMaxCone())
+                     RangesKt.coerceAtMost(p.getCone(), AircraftMissileLauncher.INSTANCE.ffaMaxCone())
                   };
                   var10000 = (AircraftMissileLauncher.Guidance)var19.invoke(null, var10);
                   break label44;
@@ -617,7 +617,7 @@ public final class AircraftMissileLauncher {
          $this$updateToward_u24lambda_u2418 = (ResultKt.createFailure(var12));
       }
 
-      Throwable var21 = (($this$updateToward_u24lambda_u2418) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$updateToward_u24lambda_u2418)).exception : null);
+      Throwable var21 = ((AircraftMissileLauncher.INSTANCE) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)(AircraftMissileLauncher.INSTANCE)).exception : null);
       if (var21 != null) {
          Throwable var15 = var21;
          int $i$a$_onFailure_AircraftMissileLauncher$updateToward$2 = 0;
@@ -625,7 +625,7 @@ public final class AircraftMissileLauncher {
       }
 
       Integer var16 = -1;
-      return ((Number)((($this$updateToward_u24lambda_u2418) instanceof kotlin.Result.Failure) ? var16 : $this$updateToward_u24lambda_u2418)).intValue();
+      return ((Number)(((AircraftMissileLauncher.INSTANCE) instanceof kotlin.Result.Failure) ? var16 : $this$updateToward_u24lambda_u2418)).intValue();
    }
 
    public final int updateTowardSeeker(
@@ -647,27 +647,27 @@ public final class AircraftMissileLauncher {
       try {
          $this$updateTowardSeeker_u24lambda_u2420 = var7;
          int $i$a$_runCatching_AircraftMissileLauncher$updateTowardSeeker$1 = 0;
-         AircraftMissileLauncher.Guidance var10000 = $this$updateTowardSeeker_u24lambda_u2420.guidance(store);
+         AircraftMissileLauncher.Guidance var10000 = AircraftMissileLauncher.INSTANCE.guidance(store);
          if (var10000 == null) {
             return -1;
          }
 
          AircraftMissileLauncher.Guidance p = var10000;
          if (!AircraftArmamentManager.INSTANCE.antiRadiationReceiverAvailable$superbwarfare(vehicle, store)
-            || !physicalFlightAvailable$superbwarfare$default($this$updateTowardSeeker_u24lambda_u2420, store, null, 2, null)) {
-            $this$updateTowardSeeker_u24lambda_u2420.clear(vehicle, channel);
+            || !physicalFlightAvailable$superbwarfare$default(AircraftMissileLauncher.INSTANCE, store, null, 2, null)) {
+            AircraftMissileLauncher.INSTANCE.clear(vehicle, channel);
             return -1;
          }
 
-         MissileMotorTable.Seeker seeker = seeker$superbwarfare$default($this$updateTowardSeeker_u24lambda_u2420, store, null, 2, null);
-         AircraftMissileLauncher.Api var24 = $this$updateTowardSeeker_u24lambda_u2420.getApi();
+         MissileMotorTable.Seeker seeker = seeker$superbwarfare$default(AircraftMissileLauncher.INSTANCE, store, null, 2, null);
+         AircraftMissileLauncher.Api var24 = AircraftMissileLauncher.INSTANCE.getApi();
          Method seekerMethod = var24 != null ? var24.getUpdateSeeker() : null;
          if (seeker != null && seekerMethod != null) {
             double effectiveCone = RangesKt.coerceAtMost(
-               $this$updateTowardSeeker_u24lambda_u2420.effectiveSeekerHalfCone$superbwarfare(store, seeker, vehicle),
-               $this$updateTowardSeeker_u24lambda_u2420.ffaMaxCone()
+               AircraftMissileLauncher.INSTANCE.effectiveSeekerHalfCone$superbwarfare(store, seeker, vehicle),
+               AircraftMissileLauncher.INSTANCE.ffaMaxCone()
             );
-            CompoundTag seekerTag = $this$updateTowardSeeker_u24lambda_u2420.effectiveSeekerTag$superbwarfare(store, seeker, vehicle, allowGroundSam);
+            CompoundTag seekerTag = AircraftMissileLauncher.INSTANCE.effectiveSeekerTag$superbwarfare(store, seeker, vehicle, allowGroundSam);
             Object[] var16 = new Object[]{
                vehicle, player, channel, forward, forward, 0.0, p.getMode(), p.getLockTicks(), p.getRange(), effectiveCone, seekerTag
             };
@@ -675,12 +675,12 @@ public final class AircraftMissileLauncher {
             return (var17 instanceof Integer ? (Integer)var17 : null) != null ? var17 instanceof Integer ? (Integer)var17 : null : -1;
          }
 
-         $this$updateTowardSeeker_u24lambda_u2420 = ($this$updateTowardSeeker_u24lambda_u2420.updateToward(vehicle, player, channel, forward, store));
+         $this$updateTowardSeeker_u24lambda_u2420 = (AircraftMissileLauncher.INSTANCE.updateToward(vehicle, player, channel, forward, store));
       } catch (Throwable var18) {
          $this$updateTowardSeeker_u24lambda_u2420 = (ResultKt.createFailure(var18));
       }
 
-      Throwable var25 = (($this$updateTowardSeeker_u24lambda_u2420) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$updateTowardSeeker_u24lambda_u2420)).exception : null);
+      Throwable var25 = ((AircraftMissileLauncher.INSTANCE) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)(AircraftMissileLauncher.INSTANCE)).exception : null);
       if (var25 != null) {
          Throwable var21 = var25;
          int $i$a$_onFailure_AircraftMissileLauncher$updateTowardSeeker$2 = 0;
@@ -688,7 +688,7 @@ public final class AircraftMissileLauncher {
       }
 
       Integer var22 = -1;
-      return ((Number)((($this$updateTowardSeeker_u24lambda_u2420) instanceof kotlin.Result.Failure) ? var22 : $this$updateTowardSeeker_u24lambda_u2420)).intValue();
+      return ((Number)(((AircraftMissileLauncher.INSTANCE) instanceof kotlin.Result.Failure) ? var22 : $this$updateTowardSeeker_u24lambda_u2420)).intValue();
    }
 
    // $VF: synthetic method
@@ -744,22 +744,22 @@ public final class AircraftMissileLauncher {
          label50: {
             $this$launchAt_u24lambda_u2426 = var7;
             int $i$a$_runCatching_AircraftMissileLauncher$launchAt$1 = 0;
-            AircraftMissileLauncher.Guidance var10000 = $this$launchAt_u24lambda_u2426.guidance(store);
+            AircraftMissileLauncher.Guidance var10000 = AircraftMissileLauncher.INSTANCE.guidance(store);
             if (var10000 == null) {
                return false;
             }
 
             AircraftMissileLauncher.Guidance p = var10000;
             if (!AircraftArmamentManager.INSTANCE.antiRadiationReceiverAvailable$superbwarfare(vehicle, store)
-               || !physicalFlightAvailable$superbwarfare$default($this$launchAt_u24lambda_u2426, store, null, 2, null)) {
+               || !physicalFlightAvailable$superbwarfare$default(AircraftMissileLauncher.INSTANCE, store, null, 2, null)) {
                return false;
             }
 
-            CompoundTag profile = $this$launchAt_u24lambda_u2426.flightProfile$superbwarfare(store, $this$launchAt_u24lambda_u2426.launchMotor(store));
+            CompoundTag profile = AircraftMissileLauncher.INSTANCE.flightProfile$superbwarfare(store, AircraftMissileLauncher.INSTANCE.launchMotor(store));
             profile.putDouble("LauncherRadarConeDeg", 180.0);
             MissileSeekerClasses.INSTANCE.writeIfKinematic(profile, store, MissileMotorTable.INSTANCE.resolve(store));
             double tnt = ExternalMunitionBlasts.storeCharge(store);
-            AircraftMissileLauncher.Api var21 = $this$launchAt_u24lambda_u2426.getApi();
+            AircraftMissileLauncher.Api var21 = AircraftMissileLauncher.INSTANCE.getApi();
             if (var21 != null) {
                Method var22 = var21.getLaunchProfile();
                if (var22 != null) {
@@ -769,7 +769,7 @@ public final class AircraftMissileLauncher {
                   $this$launchAt_u24lambda_u2426 = (IncomingMissileWarning.<Boolean>launch(
                         var23,
                         p.getMode(),
-                        $this$launchAt_u24lambda_u2426.lockedTarget(vehicle, channel),
+                        AircraftMissileLauncher.INSTANCE.lockedTarget(vehicle, channel),
                         () -> AircraftMissileLauncher.launchAt$lambda$26$lambda$25(vehicle, tnt, store, method, player, channel, origin, forward, p, this_runCatching, profile)
                      ));
                   break label50;
@@ -782,7 +782,7 @@ public final class AircraftMissileLauncher {
          $this$launchAt_u24lambda_u2426 = (ResultKt.createFailure(var15));
       }
 
-      Throwable var24 = (($this$launchAt_u24lambda_u2426) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$launchAt_u24lambda_u2426)).exception : null);
+      Throwable var24 = ((AircraftMissileLauncher.INSTANCE) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)(AircraftMissileLauncher.INSTANCE)).exception : null);
       if (var24 != null) {
          Throwable var18 = var24;
          int $i$a$_onFailure_AircraftMissileLauncher$launchAt$2 = 0;
@@ -790,7 +790,7 @@ public final class AircraftMissileLauncher {
       }
 
       Boolean var19 = false;
-      return (Boolean)((($this$launchAt_u24lambda_u2426) instanceof kotlin.Result.Failure) ? var19 : $this$launchAt_u24lambda_u2426);
+      return (Boolean)(((AircraftMissileLauncher.INSTANCE) instanceof kotlin.Result.Failure) ? var19 : $this$launchAt_u24lambda_u2426);
    }
 
    private final UUID lockedTarget(VehicleEntity vehicle, String channel) {

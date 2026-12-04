@@ -32,10 +32,10 @@ public final class WarheadFragmentPolicy {
 
    @JvmOverloads
    public WarheadFragmentPolicy(int count, double range, float damage, int maxHits, @NotNull WarheadFragmentPolicy.Pattern pattern) {
+         super();
       boolean var10000;
       label82: {
          Intrinsics.checkNotNullParameter(pattern, "pattern");
-         super();
          this.count = count;
          this.range = range;
          this.damage = damage;

@@ -99,7 +99,7 @@ public final class PilotNoseCamera {
                PilotNoseView.Direction heldx = var10000;
                return !heldx.getChanged()
                   ? aim
-                  : FixedWingPilotIntent.copy$default(aim, heldx.getX(), heldx.getY(), heldx.getZ(), 0, null, false, false, 120, null);
+                  : (aim).copy(heldx.getX(), heldx.getY(), heldx.getZ(), aim.getManualMask(), aim.getScreenRollInput(), aim.getFirstPerson(), aim.getInversionRequested());
             }
          }
       }

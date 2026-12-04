@@ -12,11 +12,11 @@ public final class VehicleHudAimRay {
    private final Vec3 direction;
 
    public VehicleHudAimRay(@NotNull Vec3 origin, @NotNull Vec3 direction) {
+         super();
       boolean var10000;
       label91: {
          Intrinsics.checkNotNullParameter(origin, "origin");
          Intrinsics.checkNotNullParameter(direction, "direction");
-         super();
          this.origin = origin;
          this.direction = direction;
          double var3 = this.origin.x;

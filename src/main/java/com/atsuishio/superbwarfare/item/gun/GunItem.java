@@ -621,9 +621,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
       Intrinsics.checkNotNullParameter(shootDirection, "shootDirection");
       Intrinsics.checkNotNullParameter(data, "data");
       this.shoot(
-         new ShootParameters(
-            null, null, level, shootPosition, shootDirection, data, spread, zoom, uuid, null, false, null, null, null, null, null, null, 130048, null
-         )
+         new ShootParameters(null, null, level, shootPosition, shootDirection, data, spread, zoom, uuid, null, true, null, null, null, null, null, null)
       );
    }
 
@@ -644,9 +642,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
          Vec3 var10007 = shooter.getLookAngle();
          Intrinsics.checkNotNullExpressionValue(var10007, "getLookAngle(...)");
          this.shoot(
-            new ShootParameters(
-               shooter, shooter, server, var10006, var10007, data, spread, zoom, uuid, pos, false, null, null, null, null, null, null, 130048, null
-            )
+            new ShootParameters(shooter, shooter, server, var10006, var10007, data, spread, zoom, uuid, pos, true, null, null, null, null, null, null)
          );
       }
    }

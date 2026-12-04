@@ -546,7 +546,7 @@ public final class VehicleCcipPresentation {
    private final void invalidateForCaptureFailure(
       VehicleEntity vehicle, Player player, VehicleCcipPresentation.Context current, NominalShotStatus status, NominalShotDiagnostic diagnostic
    ) {
-      NominalShotResult result = new NominalShotResult(status, null, null, null, 0.0, 0, diagnostic, 62, null);
+      NominalShotResult result = new NominalShotResult(status, null, null, null, 0.0, 0, diagnostic);
       latestSnapshot = null;
       activeGeneration = this.nextGeneration();
       this.clearDisplayedImpact();

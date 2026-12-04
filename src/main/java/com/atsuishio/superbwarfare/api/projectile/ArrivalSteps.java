@@ -35,9 +35,9 @@ public final class ArrivalSteps {
          try {
             for (Object item : batch) {
                try {
-                  step.invoke(item);
+                  ((kotlin.jvm.functions.Function1)step).invoke(item);
                } catch (Exception var14) {
-                  IllegalStateException named = new IllegalStateException("[SBW PROJECTILE] Arrival step of " + name.invoke(item) + " failed", var14);
+                  IllegalStateException named = new IllegalStateException("[SBW PROJECTILE] Arrival step of " + ((kotlin.jvm.functions.Function1)name).invoke(item) + " failed", var14);
                   if (failure == null) {
                      failure = named;
                   } else {

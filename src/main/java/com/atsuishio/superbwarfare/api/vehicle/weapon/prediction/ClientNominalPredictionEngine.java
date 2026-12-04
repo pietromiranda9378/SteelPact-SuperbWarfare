@@ -113,17 +113,7 @@ public final class ClientNominalPredictionEngine {
                         return advance$complete(
                            segments,
                            voxelVisits,
-                           new NominalShotResult(
-                              NominalShotStatus.INVALID_CONTEXT,
-                              ((NominalPredictionCursor)current.element).getPosition$superbwarfare(),
-                              null,
-                              null,
-                              0.0,
-                              0,
-                              NominalShotDiagnostic.VEHICLE_CONTEXT_UNAVAILABLE,
-                              60,
-                              null
-                           )
+                           new NominalShotResult(NominalShotStatus.INVALID_CONTEXT, ((NominalPredictionCursor)current.element).getPosition$superbwarfare(), null, null, 0.0, 0, NominalShotDiagnostic.VEHICLE_CONTEXT_UNAVAILABLE)
                         );
                      }
 
@@ -615,9 +605,7 @@ public final class ClientNominalPredictionEngine {
                                  return advance$complete(
                                     segments,
                                     voxelVisits,
-                                    new NominalShotResult(
-                                       NominalShotStatus.NON_FINITE, null, null, null, 0.0, step, NominalShotDiagnostic.LAUNCH_STATE_NON_FINITE, 30, null
-                                    )
+                                    new NominalShotResult(NominalShotStatus.NON_FINITE, null, null, null, 0.0, step, NominalShotDiagnostic.LAUNCH_STATE_NON_FINITE)
                                  );
                               }
                               break;
@@ -633,17 +621,7 @@ public final class ClientNominalPredictionEngine {
                return advance$complete(
                   segments,
                   voxelVisits,
-                  new NominalShotResult(
-                     NominalShotStatus.INVALID_CONTEXT,
-                     ((NominalPredictionCursor)current.element).getPosition$superbwarfare(),
-                     null,
-                     null,
-                     0.0,
-                     0,
-                     NominalShotDiagnostic.VEHICLE_CONTEXT_UNAVAILABLE,
-                     60,
-                     null
-                  )
+                  new NominalShotResult(NominalShotStatus.INVALID_CONTEXT, ((NominalPredictionCursor)current.element).getPosition$superbwarfare(), null, null, 0.0, 0, NominalShotDiagnostic.VEHICLE_CONTEXT_UNAVAILABLE)
                );
             }
          }
@@ -651,13 +629,13 @@ public final class ClientNominalPredictionEngine {
          return advance$complete(
             segments,
             voxelVisits,
-            new NominalShotResult(NominalShotStatus.NON_FINITE, null, null, null, 0.0, 0, NominalShotDiagnostic.LAUNCH_STATE_NON_FINITE, 62, null)
+            new NominalShotResult(NominalShotStatus.NON_FINITE, null, null, null, 0.0, 0, NominalShotDiagnostic.LAUNCH_STATE_NON_FINITE)
          );
       } else {
          return new NominalPredictionSlice(
             NominalPredictionSliceStatus.CANCELLED,
             null,
-            new NominalShotResult(NominalShotStatus.INVALID_CONTEXT, null, null, null, 0.0, 0, NominalShotDiagnostic.PREDICTION_CANCELLED, 62, null),
+            new NominalShotResult(NominalShotStatus.INVALID_CONTEXT, null, null, null, 0.0, 0, NominalShotDiagnostic.PREDICTION_CANCELLED),
             0,
             0,
             26,

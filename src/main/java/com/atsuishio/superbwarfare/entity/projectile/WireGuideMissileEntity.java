@@ -669,10 +669,10 @@ public class WireGuideMissileEntity extends MissileProjectile implements BasicGe
                         Vec3 var105 = origin;
                         int $i$f$crossesGap = 0;
                         int $i$f$visitColumns = 0;
-                        int x$iv$iv = LoadedProjectileFlight.access$column(var100, origin.x);
-                        int z$iv$iv = LoadedProjectileFlight.access$column(var100, origin.z);
-                        int lastX$iv$iv = LoadedProjectileFlight.access$column(var100, point.x);
-                        int lastZ$iv$iv = LoadedProjectileFlight.access$column(var100, point.z);
+                        int x$iv$iv = (int)Math.floor(Math.floor(origin.x) / 16.0);
+                        int z$iv$iv = (int)Math.floor(Math.floor(origin.z) / 16.0);
+                        int lastX$iv$iv = (int)Math.floor(Math.floor(point.x) / 16.0);
+                        int lastZ$iv$iv = (int)Math.floor(Math.floor(point.z) / 16.0);
                         int stepX$iv$iv = Intrinsics.compare(lastX$iv$iv, x$iv$iv);
                         int stepZ$iv$iv = Intrinsics.compare(lastZ$iv$iv, z$iv$iv);
                         double dx$iv$iv = Math.abs(point.x - origin.x);

@@ -495,6 +495,7 @@ public final class VehicleBeltSelection {
          int $i$f$firstOrNull = 0;
          Iterator var10 = $this$firstOrNull$iv.iterator();
 
+         VehicleBeltSelection.Belt var25 = null;
          while (true) {
             if (var10.hasNext()) {
                Object element$iv = var10.next();
@@ -504,16 +505,15 @@ public final class VehicleBeltSelection {
                   continue;
                }
 
-               var10000 = (GunData)element$iv;
+               var25 = it;
                break;
             }
 
-            var10000 = null;
+            var25 = null;
             break;
          }
 
-         VehicleBeltSelection.Belt var25 = (VehicleBeltSelection.Belt)var10000;
-         if ((VehicleBeltSelection.Belt)var10000 != null) {
+         if (var25 != null) {
             VehicleBeltSelection.Belt it = var25;
             int $i$a$_let_VehicleBeltSelection$save$2 = 0;
             tag.putString("Primary", it.getName());
@@ -523,6 +523,7 @@ public final class VehicleBeltSelection {
          $i$f$firstOrNull = 0;
          var10 = $this$firstOrNull$iv.iterator();
 
+         VehicleBeltSelection.Belt var27 = null;
          while (true) {
             if (var10.hasNext()) {
                Object element$iv = var10.next();
@@ -532,16 +533,15 @@ public final class VehicleBeltSelection {
                   continue;
                }
 
-               var10000 = (GunData)element$iv;
+               var27 = it;
                break;
             }
 
-            var10000 = null;
+            var27 = null;
             break;
          }
 
-         VehicleBeltSelection.Belt var27 = (VehicleBeltSelection.Belt)var10000;
-         if ((VehicleBeltSelection.Belt)var10000 != null) {
+         if (var27 != null) {
             VehicleBeltSelection.Belt it = var27;
             int $i$a$_let_VehicleBeltSelection$save$4 = 0;
             tag.putString("Secondary", it.getName());

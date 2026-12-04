@@ -1466,27 +1466,7 @@ public final class FarProjectileTestScenario {
                            Vec3 var78 = this.muzzle;
                            ShotFrameReference var10016 = frame.getFrameReference();
                            ProjectileBeltRound var10019 = beltx.getRound();
-                           var61 = new ShootParameters(
-                              var62,
-                              var68,
-                              var76,
-                              var78,
-                              direction,
-                              data,
-                              0.0,
-                              true,
-                              null,
-                              null,
-                              false,
-                              null,
-                              null,
-                              var10016,
-                              null,
-                              beltx.getProjectileData(),
-                              var10019 != null ? var10019.getTracer() : null,
-                              23552,
-                              null
-                           );
+                           var61 = new ShootParameters(var62, var68, var76, var78, direction, data, 0.0, true, null, null, true, null, null, var10016, null, beltx.getProjectileData(), var10019 != null ? var10019.getTracer() : null);
                            ShotResult result = data.shootWithResult(var61);
                            Object[] var14 = new Object[14];
                            var14[0] = "weapon";

@@ -101,8 +101,8 @@ public final class FixedWingPilotIntentClientStream {
                return true;
             } else {
                FixedWingPilotIntent value = this.centerQueued
-                  ? FixedWingPilotIntent.copy$default(current, 0.0, 0.0, 0.0, manualMask, null, firstPerson, false, 7, null)
-                  : (centerAim ? FixedWingPilotIntent.copy$default(next, 0.0, 0.0, 0.0, 0, null, false, false, 47, null) : next);
+                  ? (current).copy(current.getDirectionX(), current.getDirectionY(), current.getDirectionZ(), manualMask, null, firstPerson, false)
+                  : (centerAim ? (next).copy(next.getDirectionX(), next.getDirectionY(), next.getDirectionZ(), next.getManualMask(), null, next.getFirstPerson(), false) : next);
                if (!Intrinsics.areEqual(current, value)) {
                   this.intent = value;
                   this.dirty = true;
@@ -155,7 +155,7 @@ public final class FixedWingPilotIntentClientStream {
       if (this.intent != null) {
          FixedWingPilotIntent current = this.intent;
          if (current.getManualMask() != 0 || current.getScreenRollInput() != null || current.getFirstPerson() || current.getInversionRequested()) {
-            this.intent = FixedWingPilotIntent.copy$default(current, 0.0, 0.0, 0.0, 0, null, false, false, 7, null);
+            this.intent = (current).copy(current.getDirectionX(), current.getDirectionY(), current.getDirectionZ(), 0, null, false, false);
             this.dirty = true;
          }
       }
@@ -165,7 +165,7 @@ public final class FixedWingPilotIntentClientStream {
       if (this.intent != null) {
          FixedWingPilotIntent current = this.intent;
          if (current.getScreenRollInput() != null || current.getInversionRequested()) {
-            this.intent = FixedWingPilotIntent.copy$default(current, 0.0, 0.0, 0.0, 0, null, false, false, 47, null);
+            this.intent = (current).copy(current.getDirectionX(), current.getDirectionY(), current.getDirectionZ(), current.getManualMask(), null, current.getFirstPerson(), false);
             this.dirty = true;
          }
       }
@@ -176,7 +176,7 @@ public final class FixedWingPilotIntentClientStream {
       if (this.intent != null) {
          FixedWingPilotIntent current = this.intent;
          if (this.centerSequence < 0L && current.getFirstPerson() != firstPerson) {
-            this.intent = FixedWingPilotIntent.copy$default(current, 0.0, 0.0, 0.0, 0, null, firstPerson, false, 95, null);
+            this.intent = (current).copy(current.getDirectionX(), current.getDirectionY(), current.getDirectionZ(), current.getManualMask(), current.getScreenRollInput(), firstPerson, current.getInversionRequested());
             this.dirty = true;
          }
       }
@@ -280,9 +280,7 @@ public final class FixedWingPilotIntentClientStream {
                      this.acceptedSequence = value.getAcceptedSequence();
                      this.serverTick = message.getServerTick();
                      if (this.centerSequence >= 0L && value.getAcceptedSequence() >= this.centerSequence) {
-                        this.intent = FixedWingPilotIntent.copy$default(
-                           observed, 0.0, 0.0, 0.0, this.desiredManualMask, null, this.desiredFirstPerson, false, 7, null
-                        );
+                        this.intent = (observed).copy(observed.getDirectionX(), observed.getDirectionY(), observed.getDirectionZ(), this.desiredManualMask, null, this.desiredFirstPerson, false);
                         this.centerSequence = -1L;
                         this.dirty = true;
                      }

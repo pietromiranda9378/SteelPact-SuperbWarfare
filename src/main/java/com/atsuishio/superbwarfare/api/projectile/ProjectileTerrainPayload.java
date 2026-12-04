@@ -34,9 +34,9 @@ public final class ProjectileTerrainPayload {
    private static final String REPLAY_KEY = "SbwTerrainPayload";
 
    public ProjectileTerrainPayload(double tntKg, float blastRadius, boolean shell) {
+         super();
       boolean var10000;
       label33: {
-         super();
          this.tntKg = tntKg;
          this.blastRadius = blastRadius;
          this.shell = shell;

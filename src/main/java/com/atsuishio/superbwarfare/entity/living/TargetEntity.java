@@ -254,8 +254,8 @@ public class TargetEntity extends LivingEntity {
       DAMAGE_MODIFIER = var3.immuneTo(var10001);
    }
 
-   @EventBusSubscriber
       public static net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder createAttributes() { return Companion.createAttributes(); }
+   @EventBusSubscriber
    public static final class Companion {
       private Companion() {
       }

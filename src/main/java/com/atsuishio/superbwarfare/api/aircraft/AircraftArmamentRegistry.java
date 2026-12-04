@@ -788,12 +788,12 @@ public final class AircraftArmamentRegistry {
                            String var714 = var52.getAsString();
                            Intrinsics.checkNotNullExpressionValue(var714, "getAsString(...)");
                            if (var617.normalize(var714).length() > 0) {
-                              var10000 = (boolean)1;
+                              var10000 = true;
                               break label2192;
                            }
                         }
 
-                        var10000 = (boolean)0;
+                        var10000 = false;
                      }
 
                      if (!var10000) {
@@ -839,12 +839,12 @@ public final class AircraftArmamentRegistry {
                            if (presentation.isJsonPrimitive() && presentation.getAsJsonPrimitive().isString()) {
                               String[] var307 = new String[]{"FIRE_AND_FORGET", "TV"};
                               if (SetsKt.setOf(var307).contains(presentation.getAsString()) && Intrinsics.areEqual(guidance.getMode(), "GROUND_INFRARED")) {
-                                 var10000 = (boolean)1;
+                                 var10000 = true;
                                  break label2176;
                               }
                            }
 
-                           var10000 = (boolean)0;
+                           var10000 = false;
                         }
 
                         if (!var10000) {
@@ -916,12 +916,12 @@ public final class AircraftArmamentRegistry {
                            }
 
                            if (((List)destination$iv$iv).contains(var54.getAsString())) {
-                              var10000 = (boolean)1;
+                              var10000 = true;
                               break label2148;
                            }
                         }
 
-                        var10000 = (boolean)0;
+                        var10000 = false;
                      }
 
                      if (!var10000) {
@@ -948,12 +948,12 @@ public final class AircraftArmamentRegistry {
                         if (!json.has("Guidance")) {
                            JsonElement var634 = json.get("Category");
                            if (!Intrinsics.areEqual(var634 != null ? var634.getAsString() : null, "CRUISE")) {
-                              var10000 = (boolean)0;
+                              var10000 = false;
                               break label2130;
                            }
                         }
 
-                        var10000 = (boolean)1;
+                        var10000 = true;
                      }
 
                      if (!var10000) {
@@ -1168,12 +1168,12 @@ public final class AircraftArmamentRegistry {
                         if (!Double.isInfinite(var134) && !Double.isNaN(var134)) {
                            var134 = var56.getAsDouble();
                            if (0.01 <= var134 ? var134 <= 50000.0 : false) {
-                              var10000 = (boolean)1;
+                              var10000 = true;
                               break label1997;
                            }
                         }
 
-                        var10000 = (boolean)0;
+                        var10000 = false;
                      }
 
                      if (!var10000) {
@@ -1193,13 +1193,13 @@ public final class AircraftArmamentRegistry {
                            if (!Double.isInfinite(var136) && !Double.isNaN(var136)) {
                               var136 = var57.getAsDouble();
                               if (0.01 <= var136 ? var136 <= 50000.0 : false) {
-                                 var10000 = (boolean)1;
+                                 var10000 = true;
                                  break label1989;
                               }
                            }
                         }
 
-                        var10000 = (boolean)0;
+                        var10000 = false;
                      }
 
                      if (!var10000) {

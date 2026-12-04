@@ -128,10 +128,10 @@ public final class ClientProjectileTerrainImpacts {
       LoadedProjectileFlight this_$iv = LoadedProjectileFlight.INSTANCE;
       int $i$f$crossesGap = 0;
       int $i$f$visitColumns = 0;
-      int x$iv$iv = LoadedProjectileFlight.access$column(this_$iv, from.x);
-      int z$iv$iv = LoadedProjectileFlight.access$column(this_$iv, from.z);
-      int lastX$iv$iv = LoadedProjectileFlight.access$column(this_$iv, to.x);
-      int lastZ$iv$iv = LoadedProjectileFlight.access$column(this_$iv, to.z);
+      int x$iv$iv = (int)Math.floor(Math.floor(from.x) / 16.0);
+      int z$iv$iv = (int)Math.floor(Math.floor(from.z) / 16.0);
+      int lastX$iv$iv = (int)Math.floor(Math.floor(to.x) / 16.0);
+      int lastZ$iv$iv = (int)Math.floor(Math.floor(to.z) / 16.0);
       int stepX$iv$iv = Intrinsics.compare(lastX$iv$iv, x$iv$iv);
       int stepZ$iv$iv = Intrinsics.compare(lastZ$iv$iv, z$iv$iv);
       double dx$iv$iv = Math.abs(to.x - from.x);

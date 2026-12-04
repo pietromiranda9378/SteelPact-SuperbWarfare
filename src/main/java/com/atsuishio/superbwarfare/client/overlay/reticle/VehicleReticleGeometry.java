@@ -321,9 +321,9 @@ public final class VehicleReticleGeometry {
       private final double boreRiseUnits;
 
       public Frame(double centerX, double centerY, double pixelsPerUnit, double guiScale, double boreRiseUnits) {
+            super();
          boolean var10000;
          label86: {
-            super();
             this.centerX = centerX;
             this.centerY = centerY;
             this.pixelsPerUnit = pixelsPerUnit;

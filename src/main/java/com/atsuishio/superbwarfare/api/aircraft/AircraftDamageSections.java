@@ -1228,6 +1228,7 @@ public final class AircraftDamageSections {
          int $i$f$firstOrNull = 0;
          Iterator surface = $this$firstOrNull$iv.iterator();
 
+         AircraftDamageSections.BlastTarget var31 = null;
          while (true) {
             if (surface.hasNext()) {
                Object element$iv = surface.next();
@@ -1240,16 +1241,15 @@ public final class AircraftDamageSections {
                   continue;
                }
 
-               var10000 = (AircraftDamageLayout)element$iv;
+               var31 = t;
                break;
             }
 
-            var10000 = null;
+            var31 = null;
             break;
          }
 
-         AircraftDamageSections.BlastTarget var31 = (AircraftDamageSections.BlastTarget)var10000;
-         if ((AircraftDamageSections.BlastTarget)var10000 != null) {
+         if (var31 != null) {
             AircraftDamageSections.BlastTarget nearest = var31;
             if (!(nearest.getDistance() > reach)) {
                Pair var32 = this.split(nearest.getId());
@@ -1261,6 +1261,7 @@ public final class AircraftDamageSections {
                   int $i$f$firstOrNullx = 0;
                   Iterator var27 = $this$firstOrNull$ivx.iterator();
 
+                  AircraftDamageSurface var34 = null;
                   while (true) {
                      if (var27.hasNext()) {
                         Object element$iv = var27.next();
@@ -1270,16 +1271,15 @@ public final class AircraftDamageSections {
                            continue;
                         }
 
-                        var10000 = (AircraftDamageLayout)element$iv;
+                        var34 = it;
                         break;
                      }
 
-                     var10000 = null;
+                     var34 = null;
                      break;
                   }
 
-                  AircraftDamageSurface var34 = (AircraftDamageSurface)var10000;
-                  if ((AircraftDamageSurface)var10000 != null) {
+                  if (var34 != null) {
                      AircraftDamageSurface surfacex = var34;
                      int first = $i$f$firstOrNull > 0 && vehicle.level().random.nextDouble() < second ? $i$f$firstOrNull - 1 : $i$f$firstOrNull;
                      tear(vehicle, surfacex, first);

@@ -271,7 +271,7 @@ public final class VehicleChassisPresentationTimeline {
                if (safeChangedOnlyIdleGap) {
                   long heldTick = snapshot.getServerTick() - 1L;
                   if (heldTick > previousx.getServerTick()) {
-                     this.samples.add(VehiclePoseSnapshot.copy$default(previousx, 0, heldTick, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0, 0.0, 0.0, null, 2045, null));
+                     this.samples.add((previousx).copy(previousx.getSequence(), heldTick, previousx.getChassisYawDegrees(), previousx.getBasePitchDegrees(), previousx.getBaseRollDegrees(), previousx.getPitchDegrees(), previousx.getRollDegrees(), previousx.getGroundBias(), previousx.getCollisionStepOffset(), previousx.getCollisionStepVelocity(), previousx.getAnchor()));
                      this.remoteSoftRebasePending = true;
                   }
                }
@@ -607,9 +607,7 @@ public final class VehicleChassisPresentationTimeline {
       double composedWorldY = predictedAnchor.y + correction.y;
       Vec3 resolvedAnchor = new Vec3(predictedAnchor.x + correction.x, composedWorldY - pose.getVerticalOffset(), predictedAnchor.z + correction.z);
       float resolvedYaw = predictedYaw + yawCorrection;
-      VehiclePoseSnapshot resolvedPose = VehiclePoseSnapshot.copy$default(
-         pose, 0, 0L, resolvedYaw, 0.0F, 0.0F, 0.0F, 0.0F, 0.0, 0.0, 0.0, resolvedAnchor, 1019, null
-      );
+      VehiclePoseSnapshot resolvedPose = (pose).copy(pose.getSequence(), pose.getServerTick(), resolvedYaw, pose.getBasePitchDegrees(), pose.getBaseRollDegrees(), pose.getPitchDegrees(), pose.getRollDegrees(), pose.getGroundBias(), pose.getCollisionStepOffset(), pose.getCollisionStepVelocity(), resolvedAnchor);
       return new VehicleChassisPresentation(
          resolvedPose,
          resolvedAnchor,
@@ -720,22 +718,7 @@ public final class VehicleChassisPresentationTimeline {
 
       Vec3 anchor = var10000;
       Intrinsics.checkNotNull(anchor);
-      return new VehicleChassisPresentation(
-         pose,
-         anchor,
-         pose.getChassisYawDegrees(),
-         target,
-         alpha,
-         lower.getSequence(),
-         upper.getSequence(),
-         this.samples.size(),
-         mode,
-         0.0,
-         0.0,
-         0.0F,
-         3584,
-         null
-      );
+      return new VehicleChassisPresentation(pose, anchor, pose.getChassisYawDegrees(), target, alpha, lower.getSequence(), upper.getSequence(), this.samples.size(), mode, 0.0, 0.0, 0.0F);
    }
 
    private final boolean finite(Vec3 value) {

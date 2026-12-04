@@ -172,9 +172,7 @@ public class Tom6Entity extends GeoVehicleEntity {
       Vec3 var10007 = this$0.getDeltaMovement();
       Intrinsics.checkNotNullExpressionValue(var10007, "getDeltaMovement(...)");
       data.shoot(
-         new ShootParameters(
-            var10003, $passenger, $level, var10006, var10007, data, 0.0, false, null, null, false, null, null, null, null, null, null, 130048, null
-         )
+         new ShootParameters(var10003, $passenger, $level, var10006, var10007, data, 0.0, false, null, null, true, null, null, null, null, null, null)
       );
    }
 

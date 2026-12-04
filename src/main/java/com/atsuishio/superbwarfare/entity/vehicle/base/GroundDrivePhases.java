@@ -35,12 +35,12 @@ public final class GroundDrivePhases {
       Intrinsics.checkNotNullParameter(commitDrive, "commitDrive");
       Intrinsics.checkNotNullParameter(applyThrust, "applyThrust");
       int $i$f$execute = 0;
-      commitControls.invoke(advanceControls.invoke());
-      consumePower.invoke();
-      Object steering = prepareSteering.invoke();
-      commitSteering.invoke(steering);
+      ((kotlin.jvm.functions.Function1)commitControls).invoke(((kotlin.jvm.functions.Function1)advanceControls).invoke());
+      ((kotlin.jvm.functions.Function1)consumePower).invoke();
+      Object steering = ((kotlin.jvm.functions.Function1)prepareSteering).invoke();
+      ((kotlin.jvm.functions.Function1)commitSteering).invoke(steering);
       double longitudinal = ((Number)sampleLongitudinal.invoke()).doubleValue();
-      commitDrive.invoke(finishDrive.invoke(steering, longitudinal));
-      applyThrust.invoke();
+      ((kotlin.jvm.functions.Function1)commitDrive).invoke(((kotlin.jvm.functions.Function1)finishDrive).invoke(steering, longitudinal));
+      ((kotlin.jvm.functions.Function1)applyThrust).invoke();
    }
 }
