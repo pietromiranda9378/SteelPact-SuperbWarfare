@@ -2,24 +2,24 @@ package com.atsuishio.superbwarfare.init
 
 import com.atsuishio.superbwarfare.client.input.*
 
-import com.atsuishio.superbwarfare.client.input.DroneKeyConflictContext
-import com.atsuishio.superbwarfare.client.input.FixedWingLandingGearKeyConflictContext
+import com.atsuishio.superbwarfare.client.input.DroneKeyConflictContext.INSTANCE
+import com.atsuishio.superbwarfare.client.input.FixedWingLandingGearKeyConflictContext.INSTANCE
 import com.atsuishio.superbwarfare.client.input.FixedWingPilotKeyConflictContext.INSTANCE
-import com.atsuishio.superbwarfare.client.input.FixedWingWingSweepKeyConflictContext
-import com.atsuishio.superbwarfare.client.input.HelicopterPilotKeyConflictContext
+import com.atsuishio.superbwarfare.client.input.FixedWingWingSweepKeyConflictContext.INSTANCE
+import com.atsuishio.superbwarfare.client.input.HelicopterPilotKeyConflictContext.INSTANCE
 import com.atsuishio.superbwarfare.client.input.LandVehicleKeyConflictContext.INSTANCE
 import com.atsuishio.superbwarfare.client.input.NonVehicleKeyConflictContext.INSTANCE
 import com.atsuishio.superbwarfare.client.input.PlanePilotKeyConflictContext.INSTANCE
 import com.atsuishio.superbwarfare.client.input.VehicleControlBindings
-import com.atsuishio.superbwarfare.client.input.VehicleKeyConflictContext
+import com.atsuishio.superbwarfare.client.input.VehicleKeyConflictContext.INSTANCE
 import com.atsuishio.superbwarfare.client.input.VehicleKeyMapping
 import com.atsuishio.superbwarfare.client.input.VehicleWeaponSelectionKeyContext
 import com.mojang.blaze3d.platform.InputConstants
 import net.minecraft.client.KeyMapping
 import net.minecraftforge.api.distmarker.Dist
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent
-import net.minecraftforge.client.settings.IKeyConflictContext
-import net.minecraftforge.client.settings.KeyConflictContext
+import net.minecraftforge.client.settings.IKeyConflictContext.INSTANCE
+import net.minecraftforge.client.settings.KeyConflictContext.INSTANCE
 import net.minecraftforge.client.settings.KeyModifier
 import net.minecraftforge.eventbus.api.SubscribeEvent
 import net.minecraftforge.fml.common.Mod
@@ -154,7 +154,7 @@ object ModKeyMappings {
     val FIXED_WING_LANDING_GEAR = registerVehicleKey(
         "fixed_wing_landing_gear",
         GLFW.GLFW_KEY_G,
-        context = FixedWingLandingGearKeyConflictContext,
+        context = FixedWingLandingGearKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.PLANE_CATEGORY
     )
 
@@ -162,7 +162,7 @@ object ModKeyMappings {
     val FIXED_WING_WING_SWEEP = registerVehicleKey(
         "fixed_wing_wing_sweep",
         GLFW.GLFW_KEY_Q,
-        context = FixedWingWingSweepKeyConflictContext,
+        context = FixedWingWingSweepKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.PLANE_CATEGORY
     )
 
@@ -185,7 +185,7 @@ object ModKeyMappings {
     val HELICOPTER_COLLECTIVE_UP = registerVehicleKey(
         "helicopter_collective_up",
         GLFW.GLFW_KEY_W,
-        context = HelicopterPilotKeyConflictContext,
+        context = HelicopterPilotKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.HELICOPTER_CATEGORY
     )
 
@@ -193,7 +193,7 @@ object ModKeyMappings {
     val HELICOPTER_COLLECTIVE_DOWN = registerVehicleKey(
         "helicopter_collective_down",
         GLFW.GLFW_KEY_S,
-        context = HelicopterPilotKeyConflictContext,
+        context = HelicopterPilotKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.HELICOPTER_CATEGORY
     )
 
@@ -201,7 +201,7 @@ object ModKeyMappings {
     val HELICOPTER_ROLL_LEFT = registerVehicleKey(
         "helicopter_roll_left",
         GLFW.GLFW_KEY_A,
-        context = HelicopterPilotKeyConflictContext,
+        context = HelicopterPilotKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.HELICOPTER_CATEGORY
     )
 
@@ -209,7 +209,7 @@ object ModKeyMappings {
     val HELICOPTER_ROLL_RIGHT = registerVehicleKey(
         "helicopter_roll_right",
         GLFW.GLFW_KEY_D,
-        context = HelicopterPilotKeyConflictContext,
+        context = HelicopterPilotKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.HELICOPTER_CATEGORY
     )
 
@@ -217,7 +217,7 @@ object ModKeyMappings {
     val HELICOPTER_THRUST_UP = registerVehicleKey(
         "helicopter_thrust_up",
         GLFW.GLFW_KEY_LEFT_SHIFT,
-        context = HelicopterPilotKeyConflictContext,
+        context = HelicopterPilotKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.HELICOPTER_CATEGORY
     )
 
@@ -225,7 +225,7 @@ object ModKeyMappings {
     val HELICOPTER_THRUST_DOWN = registerVehicleKey(
         "helicopter_thrust_down",
         GLFW.GLFW_KEY_LEFT_CONTROL,
-        context = HelicopterPilotKeyConflictContext,
+        context = HelicopterPilotKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.HELICOPTER_CATEGORY
     )
 
@@ -233,7 +233,7 @@ object ModKeyMappings {
     val HELICOPTER_HOVER = registerVehicleKey(
         "helicopter_hover",
         GLFW.GLFW_KEY_H,
-        context = HelicopterPilotKeyConflictContext,
+        context = HelicopterPilotKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.HELICOPTER_CATEGORY
     )
 
@@ -241,7 +241,7 @@ object ModKeyMappings {
     val HELICOPTER_YAW_LEFT = registerVehicleKey(
         "helicopter_yaw_left",
         GLFW.GLFW_KEY_Q,
-        context = HelicopterPilotKeyConflictContext,
+        context = HelicopterPilotKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.HELICOPTER_CATEGORY
     )
 
@@ -249,7 +249,7 @@ object ModKeyMappings {
     val HELICOPTER_YAW_RIGHT = registerVehicleKey(
         "helicopter_yaw_right",
         GLFW.GLFW_KEY_E,
-        context = HelicopterPilotKeyConflictContext,
+        context = HelicopterPilotKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.HELICOPTER_CATEGORY
     )
 
@@ -257,7 +257,7 @@ object ModKeyMappings {
     val DRONE_FORWARD = registerVehicleKey(
         "drone_forward",
         GLFW.GLFW_KEY_W,
-        context = DroneKeyConflictContext,
+        context = DroneKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.DRONE_CATEGORY
     )
 
@@ -265,7 +265,7 @@ object ModKeyMappings {
     val DRONE_BACKWARD = registerVehicleKey(
         "drone_backward",
         GLFW.GLFW_KEY_S,
-        context = DroneKeyConflictContext,
+        context = DroneKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.DRONE_CATEGORY
     )
 
@@ -273,7 +273,7 @@ object ModKeyMappings {
     val DRONE_LEFT = registerVehicleKey(
         "drone_left",
         GLFW.GLFW_KEY_A,
-        context = DroneKeyConflictContext,
+        context = DroneKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.DRONE_CATEGORY
     )
 
@@ -281,7 +281,7 @@ object ModKeyMappings {
     val DRONE_RIGHT = registerVehicleKey(
         "drone_right",
         GLFW.GLFW_KEY_D,
-        context = DroneKeyConflictContext,
+        context = DroneKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.DRONE_CATEGORY
     )
 
@@ -289,7 +289,7 @@ object ModKeyMappings {
     val DRONE_ASCEND = registerVehicleKey(
         "drone_ascend",
         GLFW.GLFW_KEY_SPACE,
-        context = DroneKeyConflictContext,
+        context = DroneKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.DRONE_CATEGORY
     )
 
@@ -297,7 +297,7 @@ object ModKeyMappings {
     val DRONE_DESCEND = registerVehicleKey(
         "drone_descend",
         GLFW.GLFW_KEY_LEFT_SHIFT,
-        context = DroneKeyConflictContext,
+        context = DroneKeyConflictContext.INSTANCE,
         category = VehicleControlBindings.DRONE_CATEGORY
     )
 
@@ -364,7 +364,7 @@ object ModKeyMappings {
     val CONFIG = registerKey(
         "config",
         GLFW.GLFW_KEY_O,
-        KeyConflictContext.IN_GAME,
+        KeyConflictContext.INSTANCE.IN_GAME,
         KeyModifier.ALT
     )
 
@@ -494,7 +494,7 @@ object ModKeyMappings {
     private fun registerKey(
         name: String,
         code: Int,
-        conflictContext: IKeyConflictContext = KeyConflictContext.IN_GAME,
+        conflictContext: IKeyConflictContext.INSTANCE = KeyConflictContext.INSTANCE.IN_GAME,
         modifier: KeyModifier = KeyModifier.NONE,
         type: InputConstants.Type = InputConstants.Type.KEYSYM
     ): KeyMapping {
@@ -515,7 +515,7 @@ object ModKeyMappings {
         code: Int,
         modifier: KeyModifier = KeyModifier.NONE,
         type: InputConstants.Type = InputConstants.Type.KEYSYM,
-        context: IKeyConflictContext = VehicleKeyConflictContext,
+        context: IKeyConflictContext.INSTANCE = VehicleKeyConflictContext.INSTANCE,
         category: String = VEHICLE_CATEGORY
     ): VehicleKeyMapping {
         val key = VehicleControlBindings.register(
