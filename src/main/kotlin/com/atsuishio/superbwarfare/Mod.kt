@@ -3,6 +3,7 @@ package com.atsuishio.superbwarfare
 import com.atsuishio.superbwarfare.api.event.RegisterContainersEvent
 import com.atsuishio.superbwarfare.client.MouseMovementHandler
 import com.atsuishio.superbwarfare.client.molang.MolangVariable
+import com.atsuishio.superbwarfare.compat.SoundBarrierCompat
 import com.atsuishio.superbwarfare.compat.coldsweat.ColdSweatCompatHandler
 import com.atsuishio.superbwarfare.compat.tacz.TACZGunEventHandler
 import com.atsuishio.superbwarfare.config.CLIENT_CONFIG
@@ -108,6 +109,7 @@ class Mod {
 
     private fun onCommonSetup(event: FMLCommonSetupEvent) {
         NetworkRegistry.register()
+        SoundBarrierCompat.commonSetup()
         MOD_BUS.post(RegisterContainersEvent())
         event.enqueueWork { ModGameRules.bootstrap() }
     }

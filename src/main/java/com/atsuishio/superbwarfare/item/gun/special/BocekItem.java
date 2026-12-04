@@ -16,6 +16,7 @@ import com.atsuishio.superbwarfare.network.message.receive.ShootClientMessage;
 import com.atsuishio.superbwarfare.perk.AmmoPerk;
 import com.atsuishio.superbwarfare.perk.Perk;
 import com.atsuishio.superbwarfare.tools.SoundTool;
+import com.atsuishio.superbwarfare.tools.blast.TntEquivalents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.player.LocalPlayer;
@@ -206,6 +207,7 @@ public class BocekItem extends GunGeoItem {
 
         projectile.setExplosionDamage(explosionDamage);
         projectile.setExplosionRadius(explosionRadius);
+        TntEquivalents.stamp(projectile, data);
 
         for (Perk.Type type : Perk.Type.getEntries()) {
             var instance = data.perk.getInstances(type);

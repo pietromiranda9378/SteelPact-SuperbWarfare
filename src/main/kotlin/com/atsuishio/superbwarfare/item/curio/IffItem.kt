@@ -3,6 +3,7 @@ package com.atsuishio.superbwarfare.item.curio
 import com.atsuishio.superbwarfare.config.server.MiscConfig
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
 import com.atsuishio.superbwarfare.init.ModItems
+import com.atsuishio.superbwarfare.network.NetworkTelemetry
 import com.atsuishio.superbwarfare.network.message.receive.EntitySyncMessage
 import com.atsuishio.superbwarfare.network.message.receive.PlayerInfoSyncMessage
 import com.atsuishio.superbwarfare.tools.SeekTool
@@ -48,6 +49,7 @@ open class IffItem : Item(Properties().stacksTo(1)), ICurioItem {
             if (server.tickCount % MiscConfig.SYNC_ENTITY_INTERVAL.get() != 0) return
 
             for (level in server.allLevels) {
+                val scanStarted = if (NetworkTelemetry.isEnabled()) System.nanoTime() else 0L
                 val entities = level.allEntities
                     .asSequence()
                     .filter { it is VehicleEntity && SeekTool.NOT_IN_SMOKE.test(it) }
@@ -97,6 +99,14 @@ open class IffItem : Item(Properties().stacksTo(1)), ICurioItem {
                                     }
                                 }.toList()
                             sendPacketTo(player, PlayerInfoSyncMessage(level.dimension().location(), playerList))
+                            NetworkTelemetry.recordSystemWork(
+                                "contact.iff",
+                                entities.size + players.size,
+                                1,
+                                list.size,
+                                0,
+                                if (scanStarted == 0L) 0L else System.nanoTime() - scanStarted
+                            )
                         }
                     }
                 }

@@ -4,6 +4,8 @@ import com.atsuishio.superbwarfare.entity.projectile.MediumRocketEntity
 import com.atsuishio.superbwarfare.init.ModEntities
 import com.atsuishio.superbwarfare.init.ModSounds
 import com.atsuishio.superbwarfare.item.DispenserLaunchable
+import com.atsuishio.superbwarfare.tools.blast.TntBlast
+import com.atsuishio.superbwarfare.tools.blast.TntEquivalents
 import net.minecraft.core.BlockSource
 import net.minecraft.core.Position
 import net.minecraft.core.dispenser.AbstractProjectileDispenseBehavior
@@ -12,6 +14,7 @@ import net.minecraft.world.entity.projectile.Projectile
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
+import java.util.Locale
 
 class MediumRocketItem(
     private val damage: Float,
@@ -25,7 +28,7 @@ class MediumRocketItem(
     Properties().stacksTo(4)
 ), DispenserLaunchable {
     fun createProjectile(level: Level, pos: Position): MediumRocketEntity {
-        return MediumRocketEntity(
+        val projectile = MediumRocketEntity(
             ModEntities.MEDIUM_ROCKET.get(),
             pos.x(),
             pos.y(),
@@ -40,6 +43,13 @@ class MediumRocketItem(
             spreadAmount,
             15
         )
+        if (!level.isClientSide) {
+            TntEquivalents.set(
+                projectile,
+                TntBlast.tableCharge("superbwarfare:medium_rocket_${type.name.lowercase(Locale.ROOT)}")
+            )
+        }
+        return projectile
     }
 
     override fun getLaunchBehavior(): AbstractProjectileDispenseBehavior {

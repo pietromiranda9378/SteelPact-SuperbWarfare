@@ -6,6 +6,7 @@ import com.atsuishio.superbwarfare.init.ModEntities
 import com.atsuishio.superbwarfare.init.ModSounds
 import com.atsuishio.superbwarfare.tools.CustomExplosion
 import com.atsuishio.superbwarfare.tools.ParticleTool
+import com.atsuishio.superbwarfare.tools.blast.TntBlast
 import net.minecraft.core.BlockSource
 import net.minecraft.core.Position
 import net.minecraft.core.dispenser.AbstractProjectileDispenseBehavior
@@ -88,6 +89,7 @@ open class HandGrenade : Item(Properties().rarity(Rarity.UNCOMMON)), DispenserLa
                 .radius(ExplosionConfig.M67_GRENADE_EXPLOSION_RADIUS.get().toFloat())
                 .damageMultiplier(1.25f)
                 .withParticleType(ParticleTool.ParticleType.MEDIUM)
+                .tntEquivalent(TntBlast.configuredCharge(null, ExplosionConfig.M67_GRENADE_TNT_EQUIVALENT_KG, "superbwarfare:hand_grenade"))
                 .explode()
 
             if (pLivingEntity is Player) {

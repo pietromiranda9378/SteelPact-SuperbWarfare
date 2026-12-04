@@ -3,6 +3,12 @@ package com.atsuishio.superbwarfare.item.gun
 import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.Mod.Companion.loc
 import com.atsuishio.superbwarfare.api.event.ShootEvent
+import com.atsuishio.superbwarfare.api.vehicle.weapon.AircraftRoundConsolidation
+import com.atsuishio.superbwarfare.api.vehicle.weapon.GroundSamLauncher
+import com.atsuishio.superbwarfare.api.weapon.FiredVisualRecords
+import com.atsuishio.superbwarfare.api.weapon.ShotRejectionReason
+import com.atsuishio.superbwarfare.api.weapon.ShotResult
+import com.atsuishio.superbwarfare.api.weapon.ShotStatus
 import com.atsuishio.superbwarfare.capability.energy.ItemEnergyProvider
 import com.atsuishio.superbwarfare.capability.energy.ItemEnergyStorage
 import com.atsuishio.superbwarfare.client.particle.BulletDecalOption
@@ -17,6 +23,7 @@ import com.atsuishio.superbwarfare.data.gun.GunData.Companion.getDefault
 import com.atsuishio.superbwarfare.data.gun.value.AttachmentType
 import com.atsuishio.superbwarfare.data.launchable.LaunchableEntityTool
 import com.atsuishio.superbwarfare.data.launchable.ShootData
+import com.atsuishio.superbwarfare.diagnostics.VehicleWeaponAudioDiagnostics
 import com.atsuishio.superbwarfare.entity.mixin.ICustomKnockback
 import com.atsuishio.superbwarfare.entity.projectile.*
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
@@ -38,6 +45,7 @@ import net.minecraft.client.gui.screens.Screen
 import net.minecraft.core.BlockPos
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.protocol.game.ClientboundStopSoundPacket
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundEvent
@@ -78,6 +86,10 @@ import java.util.*
 import java.util.concurrent.atomic.AtomicReference
 import java.util.function.Consumer
 
+private val activeProjectileShotSequence = ThreadLocal<Long>()
+
+internal fun currentProjectileShotSequence(): Long = activeProjectileShotSequence.get() ?: 0L
+
 @EventBusSubscriber
 abstract class GunItem(properties: Properties) : Item(properties.stacksTo(1)), ItemScreenProvider,
     PropertyModifier<GunData, DefaultGunData> {
@@ -90,6 +102,7 @@ abstract class GunItem(properties: Properties) : Item(properties.stacksTo(1)), I
     val boltTimeBehaviors = mutableMapOf<Int, Consumer<GunData>?>()
 
     private var isDamageable = false
+    private val shotProjectileCollectors = ThreadLocal.withInitial { ArrayDeque<MutableList<UUID>>() }
 
     init {
         addReloadTimeBehavior(this.reloadTimeBehaviors)
@@ -429,8 +442,9 @@ abstract class GunItem(properties: Properties) : Item(properties.stacksTo(1)), I
      */
     open fun canShoot(data: GunData, shooter: Entity?): Boolean {
         return data.get(GunProp.PROJECTILE_AMOUNT) > 0
-                && !data.overHeat.get()
-                && data.get(GunProp.HEAT_PER_SHOOT) <= (100 + data.get(GunProp.HEAT_PER_SHOOT) - data.heat.get())
+                && (!data.get(GunProp.OVERHEAT_ENABLED)
+                || (!data.overHeat.get()
+                && data.get(GunProp.HEAT_PER_SHOOT) <= (100 + data.get(GunProp.HEAT_PER_SHOOT) - data.heat.get())))
                 && !data.reloading()
                 && !data.charging()
                 && !data.bolt.needed.get()
@@ -598,21 +612,76 @@ abstract class GunItem(properties: Properties) : Item(properties.stacksTo(1)), I
      * @param parameters 开火参数
      */
     open fun shoot(parameters: ShootParameters) {
+        shootWithResult(parameters)
+    }
+
+    open fun shootWithResult(parameters: ShootParameters): ShotResult {
         val data = parameters.data
         val shooter = parameters.shooter
         val ammoSupplier = parameters.ammoSupplier
         val zoom = parameters.zoom
 
-        if (!data.canShoot(ammoSupplier)) return
+        if (!data.canShoot(ammoSupplier)) {
+            return ShotResult.rejected(ShotRejectionReason.CANNOT_SHOOT)
+        }
+
+        val requestedWeight = AircraftRoundConsolidation.requestedWeight()
+        val launchWeight = if (requestedWeight <= 1) {
+            1
+        } else {
+            AircraftRoundConsolidation.affordableWeight(
+                requestedWeight,
+                data.get(GunProp.AMMO_COST_PER_SHOOT),
+                data.currentAvailableAmmo(ammoSupplier)
+            )
+        }
+
+        val boltNeededBefore = data.bolt.needed.get()
+        val hideBulletChainBefore = data.hideBulletChain.get()
 
         // 开火前事件
         data.item.beforeShoot(parameters)
 
         val projectileAmount = data.get(GunProp.PROJECTILE_AMOUNT)
+        val projectileData = parameters.projectileData ?: data
+        val projectileProfileId = resolvedProjectileProfileId(projectileData.get(GunProp.PROJECTILE))
+        val spawnedProjectiles = mutableListOf<UUID>()
 
-        // 生成所有子弹
-        repeat(projectileAmount) {
-            if (!shootBullet(parameters)) return
+        fun buildShotResult(status: ShotStatus, reason: ShotRejectionReason): ShotResult {
+            return ShotResult(
+                status,
+                reason,
+                null,
+                projectileProfileId,
+                parameters.shootPosition,
+                parameters.shootDirection,
+                spawnedProjectiles.toList()
+            )
+        }
+
+        val succeededCount = withProjectileCollector(spawnedProjectiles) {
+            var count = 0
+            for (i in 0 until projectileAmount) {
+                val reservation = reserveProjectileShotSequence(parameters, projectileProfileId)
+                val nextSequence = reservation?.next ?: 0L
+                val shotOk = withProjectileShotSequence(nextSequence) {
+                    AircraftRoundConsolidation.withLaunchWeight(launchWeight) {
+                        shootBullet(parameters)
+                    }
+                }
+                if (!shotOk) {
+                    rollbackProjectileShotSequence(reservation)
+                    break
+                }
+                count++
+            }
+            count
+        }
+
+        if (succeededCount == 0) {
+            data.bolt.needed.set(boltNeededBefore)
+            data.hideBulletChain.set(hideBulletChainBefore)
+            return buildShotResult(ShotStatus.REJECTED, ShotRejectionReason.PROJECTILE_CREATION_FAILED)
         }
 
         // n连发模式开火数据设置
@@ -621,8 +690,16 @@ abstract class GunItem(properties: Properties) : Item(properties.stacksTo(1)), I
             data.burstAmount.set(if (amount == 0) data.get(GunProp.BURST_AMOUNT) - 1 else Math.max(0, amount - 1))
         }
 
+        val ignoreHeat = data.get(GunProp.OVERHEAT_ENABLED) &&
+            (ammoSupplier as? VehicleEntity)?.isTankMountedHeavyMachineGun(data) == true
+
         // 添加热量
-        data.heat.set(Math.max(data.heat.get() + data.get(GunProp.HEAT_PER_SHOOT), 0.0))
+        if (ignoreHeat) {
+            data.heat.set(0.0)
+            data.overHeat.set(false)
+        } else {
+            data.heat.set(Math.max(data.heat.get() + data.get(GunProp.HEAT_PER_SHOOT) * launchWeight, 0.0))
+        }
 
         if (data.item.enableShootTimer()) {
             // 射击动画时长
@@ -632,19 +709,40 @@ abstract class GunItem(properties: Properties) : Item(properties.stacksTo(1)), I
         }
 
         // 过热
-        if (data.heat.get() >= 100 && !data.overHeat.get()) {
+        if (!ignoreHeat && data.heat.get() >= 100 && !data.overHeat.get()) {
             data.overHeat.set(true)
             if (shooter is ServerPlayer) {
                 shooter.playLocalSound(ModSounds.OVERHEAT.get(), 2f, 1f)
             }
         }
 
-        playFireSounds(data, shooter, zoom)
+        if (parameters.emitNativeSound) {
+            playFireSounds(data, shooter, zoom)
+        }
+
+        val extraAmmo = AircraftRoundConsolidation.extraAmmo(launchWeight, data.get(GunProp.AMMO_COST_PER_SHOOT))
+        if (extraAmmo > 0) {
+            if (!data.useBackpackAmmo()) {
+                data.ammo.set(data.ammo.get() - extraAmmo)
+            } else {
+                data.consumeBackupAmmo(ammoSupplier, extraAmmo)
+            }
+        }
+
+        GunShotPairing.accepted(parameters)
 
         // 开火后事件
         data.item.afterShoot(parameters)
 
         data.save()
+
+        val partial = succeededCount < projectileAmount
+        val result = buildShotResult(
+            if (partial) ShotStatus.PARTIAL else ShotStatus.ACCEPTED,
+            if (partial) ShotRejectionReason.PROJECTILE_CREATION_FAILED else ShotRejectionReason.NONE
+        )
+        FiredVisualRecords.publish(parameters, result)
+        return result
     }
 
     @Deprecated("")
@@ -680,19 +778,63 @@ abstract class GunItem(properties: Properties) : Item(properties.stacksTo(1)), I
 
         val sound3p = if (isSilent) soundInfo.fire3PSilent else soundInfo.fire3P
         if (sound3p != null) {
+            if (shooter is LivingEntity) {
+                val vehicle = shooter.vehicle
+                if (vehicle is VehicleEntity) {
+                    VehicleWeaponAudioDiagnostics.recordServer(
+                        vehicle,
+                        shooter,
+                        data,
+                        "NATIVE_FIRE_3P",
+                        VehicleWeaponAudioDiagnostics.Disposition.PLAYED,
+                        sound3p,
+                        "radius=${soundRadius * 0.4f} pitch=$pitch silent=$isSilent"
+                    )
+                }
+            }
             shooter.playSound(sound3p, soundRadius * 0.4f, pitch)
         }
 
         val soundFar = if (isSilent) soundInfo.fire3PFarSilent else soundInfo.fire3PFar
         if (soundFar != null) {
+            if (shooter is LivingEntity) {
+                val vehicle = shooter.vehicle
+                if (vehicle is VehicleEntity) {
+                    VehicleWeaponAudioDiagnostics.recordServer(
+                        vehicle,
+                        shooter,
+                        data,
+                        "NATIVE_FIRE_FAR",
+                        VehicleWeaponAudioDiagnostics.Disposition.PLAYED,
+                        soundFar,
+                        "radius=${soundRadius * 0.7f} pitch=$pitch silent=$isSilent"
+                    )
+                }
+            }
             shooter.playSound(soundFar, soundRadius * 0.7f, pitch)
         }
 
         val soundVeryFar = if (isSilent) soundInfo.fire3PVeryFarSilent else soundInfo.fire3PVeryFar
         if (soundVeryFar != null) {
+            if (shooter is LivingEntity) {
+                val vehicle = shooter.vehicle
+                if (vehicle is VehicleEntity) {
+                    VehicleWeaponAudioDiagnostics.recordServer(
+                        vehicle,
+                        shooter,
+                        data,
+                        "NATIVE_FIRE_VERY_FAR",
+                        VehicleWeaponAudioDiagnostics.Disposition.PLAYED,
+                        soundVeryFar,
+                        "radius=$soundRadius pitch=$pitch silent=$isSilent"
+                    )
+                }
+            }
             shooter.playSound(soundVeryFar, soundRadius, pitch)
         }
     }
+
+    open fun nativeFireSoundOwnsListener(data: GunData, shooter: Entity?): Boolean = true
 
     /**
      * 服务端处理按下开火按键时的额外行为
@@ -725,238 +867,85 @@ abstract class GunItem(properties: Properties) : Item(properties.stacksTo(1)), I
      * 服务端发射单发子弹
      */
     open fun shootBullet(parameters: ShootParameters): Boolean {
-        val data = parameters.data
-        val level = parameters.level
-        val shootPosition = parameters.shootPosition
-        val shootDirection = parameters.shootDirection
-        val shooter = parameters.shooter
-        val zoom = parameters.zoom
-        val spread = parameters.spread
-        val uuid = parameters.targetEntityUUID
-        val targetPos = parameters.targetPos
-
-        val stack = data.stack
-
-        val projectileInfo = data.get(GunProp.PROJECTILE)
-        val projectileType = projectileInfo.itemId
-        val projectileTypeStr = projectileType.trim { it <= ' ' }.lowercase()
-
-        if (projectileTypeStr == "empty") {
-            return true
-        } else if (projectileTypeStr == "ray") {
-            return this.shootRay(parameters)
+        val data = parameters.projectileData ?: parameters.data
+        val projectileType = data.get(GunProp.PROJECTILE).itemId.trim().lowercase(Locale.ROOT)
+        if (projectileType == "empty") return true
+        if (projectileType == "ray") return shootRay(parameters)
+        GroundSamLauncher.tryLaunch(parameters)?.let { return it }
+        val prepared = ProjectileFactory.prepare(parameters) ?: return false
+        if (!ProjectileFactory.spawn(prepared, parameters)) return false
+        if (!prepared.visualOnly) {
+            recordSpawnedProjectile(prepared.entity.uuid)
         }
-
-        val headshot = data.get(GunProp.HEADSHOT)
-        val damage = data.get(GunProp.DAMAGE)
-        var velocity = data.get(GunProp.VELOCITY).toFloat()
-        val bypassArmorRate = data.get(GunProp.BYPASSES_ARMOR)
-
-        if (isInLiquid(level, shootPosition)) {
-            velocity = 2 + 0.05f * velocity
-        }
-
-        val finalVelocity = velocity
-
-        val entityHolder = AtomicReference<Entity?>()
-
-        EntityType.byString(projectileType).ifPresent { entityType ->
-            val entity = entityType.create(level)
-            if (entity == null) {
-                Mod.LOGGER.warn("Failed to create projectile entity {}", projectileType)
-                return@ifPresent
-            }
-
-            if (entity is Projectile) {
-                entity.owner = shooter
-            }
-
-            // SBW子弹弹射物专属属性
-            if (entity is ProjectileEntity) {
-                entity.shooter(shooter)
-                    .damage(damage.toFloat())
-                    .headShot(headshot.toFloat())
-                    .zoom(zoom)
-                    .bypassArmorRate(bypassArmorRate.toFloat())
-                    .setGunItemId(stack)
-                    .velocity(finalVelocity)
-            }
-
-            // SBW弹射物专属属性
-            if (entity is CustomDamageProjectile) {
-                entity.setDamage(damage.toFloat())
-            }
-
-            if (entity is CustomGravityEntity) {
-                entity.setGravity(data.get(GunProp.GRAVITY).toFloat())
-            }
-
-            if (entity is ExplosiveProjectile) {
-                entity.setExplosionDamage(data.get(GunProp.EXPLOSION_DAMAGE).toFloat())
-                entity.setExplosionRadius(data.get(GunProp.EXPLOSION_RADIUS).toFloat())
-                entity.setLife(data.get(GunProp.PROJECTILE_LIFE))
-            }
-
-            if (entity is WireGuideMissileEntity && shooter != null && shooter.vehicle != null) {
-                entity.setLauncherVehicle(shooter.vehicle!!.getUUID())
-            }
-
-            if (entity is SmallCannonShellEntity && data.get(GunProp.SHELL_TYPE) == "AA") {
-                entity.antiAir(true)
-            }
-
-            if (entity is CannonShellEntity) {
-                val type = data.get(GunProp.SHELL_TYPE)
-                when (type) {
-                    "AP" -> {
-                        entity.setType(CannonShellEntity.Type.AP)
-                        entity.durability(data.get(GunProp.AP_DURABILITY))
-                    }
-
-                    "HE" -> {
-                        entity.setType(CannonShellEntity.Type.HE)
-                    }
-
-                    "CM" -> {
-                        entity.setType(CannonShellEntity.Type.CM)
-                        entity.setSpreadAmount(data.get(GunProp.SPREAD_AMOUNT))
-                        entity.setSpreadAngle(data.get(GunProp.SPREAD_ANGLE))
-                    }
-
-                    "WP" -> {
-                        entity.setType(CannonShellEntity.Type.WP)
-                        entity.setSpreadAmount(data.get(GunProp.SPREAD_AMOUNT))
-                        entity.setSpreadAngle(data.get(GunProp.SPREAD_ANGLE))
-                    }
-                }
-            }
-
-            if (entity is MediumRocketEntity) {
-                val type = data.get(GunProp.SHELL_TYPE)
-                when (type) {
-                    "AP" -> {
-                        entity.setType(MediumRocketEntity.Type.AP)
-                        entity.durability(data.get(GunProp.AP_DURABILITY))
-                    }
-
-                    "HE" -> {
-                        entity.setType(MediumRocketEntity.Type.HE)
-                    }
-
-                    "CM" -> {
-                        entity.setType(MediumRocketEntity.Type.CM)
-                        entity.setSpreadAmount(data.get(GunProp.SPREAD_AMOUNT))
-                        entity.setSpreadAngle(data.get(GunProp.SPREAD_ANGLE))
-                    }
-                }
-            }
-
-            if (entity is MissileProjectile && shooter != null) {
-                val target = EntityFindUtil.findEntity(shooter.level(), uuid.toString())
-                if (target != null) {
-                    entity.setGuideType(0)
-                    entity.setTargetUuid(uuid.toString())
-                } else if (targetPos != null) {
-                    entity.setGuideType(1)
-                    entity.setTargetVec(targetPos)
-                }
-            }
-
-            val vehicle = shooter?.vehicle as? VehicleEntity
-            if (entity is SwarmDroneEntity && vehicle != null) {
-                entity.setRotate(vehicle.getTurretVector(1f))
-            }
-
-            // 填充其他自定义NBT数据
-            if (projectileInfo.data != null) {
-                val tag = LaunchableEntityTool.getModifiedTag(
-                    projectileInfo,
-                    ShootData(
-                        shooter?.getUUID(),
-                        damage,
-                        data.get(GunProp.EXPLOSION_DAMAGE),
-                        data.get(GunProp.EXPLOSION_RADIUS),
-                        data.get(GunProp.SPREAD)
-                    )
-                )
-                if (tag != null) {
-                    entity.load(tag)
-                }
-            } else if (CustomData.LAUNCHABLE_ENTITY.containsKey(projectileType)) {
-                val newInfo = ProjectileInfo()
-                newInfo.data = CustomData.LAUNCHABLE_ENTITY[projectileType]!!.data
-                newInfo.itemId = projectileType
-
-                val tag = LaunchableEntityTool.getModifiedTag(
-                    newInfo,
-                    ShootData(
-                        shooter?.uuid,
-                        damage,
-                        data.get(GunProp.EXPLOSION_DAMAGE),
-                        data.get(GunProp.EXPLOSION_RADIUS),
-                        data.get(GunProp.SPREAD)
-                    )
-                )
-                if (tag != null) {
-                    entity.load(tag)
-                }
-            }
-            entityHolder.set(entity)
-        }
-
-        val entity = entityHolder.get()
-        if (entity == null) {
-            Mod.LOGGER.warn("Failed to create projectile entity {}", projectileType)
-            return false
-        }
-
-        for (type in Perk.Type.entries.toTypedArray()) {
-            val instance = data.perk.getInstances(type)
-            instance.forEach {
-                it.perk.modifyProjectile(data, it, entity)
-            }
-        }
-
-        val vehicle = shooter?.rootVehicle
-        if (vehicle != null && data.get(GunProp.ADD_SHOOTER_DELTA_MOVEMENT)) {
-            velocity = (vehicle.deltaMovement.length() * data.get(GunProp.VELOCITY)).toFloat()
-        }
-
-        // 发射任意实体
-        entity.setPos(
-            shootPosition.x,
-            shootPosition.y,
-            shootPosition.z
-        )
-
-        val x = shootDirection.x
-        val y = shootDirection.y
-        val z = shootDirection.z
-
-        if (entity is Projectile) {
-            entity.shoot(x, y, z, velocity, spread.toFloat())
-        } else {
-            val random = RandomSource.create()
-            val vec3 = Vec3(x, y, z)
-                .normalize()
-                .add(
-                    random.triangle(0.0, 0.0172275 * spread),
-                    random.triangle(0.0, 0.0172275 * spread),
-                    random.triangle(0.0, 0.0172275 * spread)
-                )
-                .scale(velocity.toDouble())
-
-            entity.deltaMovement = vec3
-            entity.hasImpulse = true
-            val d0 = vec3.horizontalDistance()
-            entity.yRot = (Mth.atan2(vec3.x, vec3.z) * 180f / Math.PI.toFloat()).toFloat()
-            entity.xRot = (Mth.atan2(vec3.y, d0) * 180f / Math.PI.toFloat()).toFloat()
-            entity.yRotO = entity.yRot
-            entity.xRotO = entity.xRot
-        }
-
-        level.addFreshEntity(entity)
         return true
+    }
+
+    private fun recordSpawnedProjectile(uuid: UUID) {
+        val collectors = shotProjectileCollectors.get()
+        collectors.peekLast()?.add(uuid)
+        if (collectors.isEmpty()) {
+            shotProjectileCollectors.remove()
+        }
+    }
+
+    private inline fun <T> withProjectileCollector(projectiles: MutableList<UUID>, action: () -> T): T {
+        val collectors = shotProjectileCollectors.get()
+        collectors.addLast(projectiles)
+        return try {
+            action()
+        } finally {
+            collectors.removeLast()
+            if (collectors.isEmpty()) {
+                shotProjectileCollectors.remove()
+            }
+        }
+    }
+
+    private inline fun <T> withProjectileShotSequence(sequence: Long, action: () -> T): T {
+        if (sequence <= 0L) return action()
+        val previous = activeProjectileShotSequence.get()
+        activeProjectileShotSequence.set(sequence)
+        return try {
+            action()
+        } finally {
+            if (previous == null) {
+                activeProjectileShotSequence.remove()
+            } else {
+                activeProjectileShotSequence.set(previous)
+            }
+        }
+    }
+
+    private fun reserveProjectileShotSequence(
+        parameters: ShootParameters,
+        profileId: ResourceLocation?
+    ): ShotSequenceReservation? {
+        val source = parameters.ammoSupplier ?: parameters.shooter ?: return null
+        if (profileId == null) return null
+        val sequences = source.persistentData.getCompound(PROJECTILE_SHOT_SEQUENCES_TAG)
+        val key = profileId.toString()
+        val previous = sequences.getLong(key).coerceAtLeast(0L)
+        val next = if (previous == Long.MAX_VALUE) 1L else previous + 1L
+        sequences.putLong(key, next)
+        source.persistentData.put(PROJECTILE_SHOT_SEQUENCES_TAG, sequences)
+        return ShotSequenceReservation(source, key, previous, next)
+    }
+
+    private fun rollbackProjectileShotSequence(reservation: ShotSequenceReservation?) {
+        if (reservation == null) return
+        val sequences = reservation.source.persistentData.getCompound(PROJECTILE_SHOT_SEQUENCES_TAG)
+        if (sequences.getLong(reservation.key) == reservation.next) {
+            if (reservation.previous > 0L) {
+                sequences.putLong(reservation.key, reservation.previous)
+            } else {
+                sequences.remove(reservation.key)
+            }
+            reservation.source.persistentData.put(PROJECTILE_SHOT_SEQUENCES_TAG, sequences)
+        }
+    }
+
+    private fun resolvedProjectileProfileId(projectileInfo: ProjectileInfo): ResourceLocation? {
+        return projectileInfo.resolvedProfileId()
     }
 
     @Deprecated("")
@@ -1215,6 +1204,9 @@ abstract class GunItem(properties: Properties) : Item(properties.stacksTo(1)), I
      * 在切枪之后触发
      */
     open fun onChangeSlot(data: GunData, ammoSupplier: Entity) {
+        if (ammoSupplier is ServerPlayer) {
+            GunShotPairing.release(ammoSupplier)
+        }
         if (data.get(GunProp.WITHDRAW_AMMO_WHEN_CHANGE_SLOT)) {
             data.withdrawAmmo(ammoSupplier)
         }
@@ -1240,6 +1232,8 @@ abstract class GunItem(properties: Properties) : Item(properties.stacksTo(1)), I
     }
 
     companion object {
+        private const val PROJECTILE_SHOT_SEQUENCES_TAG = "SBWProjectileShotSequences"
+
         protected fun getEntityResult(target: Entity, hitBoxPos: Vec3, hitPos: Vec3): EntityResult {
             var headshot = false
             var legShot = false
@@ -1258,4 +1252,11 @@ abstract class GunItem(properties: Properties) : Item(properties.stacksTo(1)), I
             return EntityResult(target, hitPos, headshot, legShot)
         }
     }
+
+    private data class ShotSequenceReservation(
+        val source: Entity,
+        val key: String,
+        val previous: Long,
+        val next: Long
+    )
 }

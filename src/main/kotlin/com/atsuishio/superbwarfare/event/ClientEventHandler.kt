@@ -1,20 +1,42 @@
 package com.atsuishio.superbwarfare.event
 
+import com.atsuishio.superbwarfare.api.aircraft.AircraftCountermeasures
+import com.atsuishio.superbwarfare.api.diagnostics.DebugFeaturePolicy
+import com.atsuishio.superbwarfare.api.vehicle.flight.HelicopterWtSuites
+import com.atsuishio.superbwarfare.api.vehicle.weapon.VehicleWeaponActionIds
 import com.atsuishio.superbwarfare.capability.ModCapabilities
 import com.atsuishio.superbwarfare.capability.player.PlayerVariable
 import com.atsuishio.superbwarfare.client.ClientSyncedEntityHandler
+import com.atsuishio.superbwarfare.client.VehicleActionInputClient
+import com.atsuishio.superbwarfare.client.VehicleCcipPresentation
+import com.atsuishio.superbwarfare.client.VehicleHelicopterAtgmCameraRayClient
+import com.atsuishio.superbwarfare.client.VehicleHudScaleController
+import com.atsuishio.superbwarfare.client.aircraft.AircraftArmamentClient
+import com.atsuishio.superbwarfare.client.aircraft.AircraftLoadoutScreen
 import com.atsuishio.superbwarfare.client.animation.AnimationCurves
+import com.atsuishio.superbwarfare.client.camera.PilotNoseCamera
+import com.atsuishio.superbwarfare.client.camera.ScreenShakeCameraEffect
+import com.atsuishio.superbwarfare.client.camera.VehicleFreeCameraController
+import com.atsuishio.superbwarfare.client.camera.VehicleOpticalZoomController
+import com.atsuishio.superbwarfare.client.camera.VehicleZoomSmoother
+import com.atsuishio.superbwarfare.client.input.VehicleControlBindings
+import com.atsuishio.superbwarfare.client.input.VehicleControlProfile
+import com.atsuishio.superbwarfare.client.input.VehicleDismountInput
 import com.atsuishio.superbwarfare.client.overlay.CrossHairOverlay
 import com.atsuishio.superbwarfare.client.overlay.VehicleMainWeaponHudOverlay
 import com.atsuishio.superbwarfare.client.shader.ThermalShaderHandler
+import com.atsuishio.superbwarfare.client.sound.VehicleNativeLoopSoundLifecycle
+import com.atsuishio.superbwarfare.client.sound.VehicleReloadSounds
 import com.atsuishio.superbwarfare.config.client.DisplayConfig
 import com.atsuishio.superbwarfare.data.gun.*
 import com.atsuishio.superbwarfare.data.gun.value.AttachmentType
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
 import com.atsuishio.superbwarfare.init.*
 import com.atsuishio.superbwarfare.item.gun.GunItem
+import com.atsuishio.superbwarfare.item.gun.GunShotPairing
 import com.atsuishio.superbwarfare.item.gun.launcher.SuperStarShooterItem
 import com.atsuishio.superbwarfare.item.misc.MonitorItem
+import com.atsuishio.superbwarfare.network.ClientPacketBudget
 import com.atsuishio.superbwarfare.network.message.send.*
 import com.atsuishio.superbwarfare.perk.Perk
 import com.atsuishio.superbwarfare.resource.gun.GunResource
@@ -52,6 +74,7 @@ import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay
 import net.minecraftforge.common.capabilities.ForgeCapabilities
 import net.minecraftforge.event.TickEvent
 import net.minecraftforge.event.entity.player.PlayerEvent
+import net.minecraftforge.event.level.LevelEvent
 import net.minecraftforge.eventbus.api.Event
 import net.minecraftforge.eventbus.api.EventPriority
 import net.minecraftforge.eventbus.api.SubscribeEvent
@@ -261,8 +284,19 @@ object ClientEventHandler {
     @JvmField
     var holdFireVehicle: Boolean = false
 
+    private var scheduledVehicleTriggerEntityId: Int = -1
+    private var scheduledVehicleTriggerSeatIndex: Int = -1
+    private var scheduledVehicleTriggerWeaponIndex: Int = -1
+    private var scheduledVehicleTriggerWeaponName: String? = null
+    private var scheduledVehicleTriggerHeld: Boolean = false
+    private var scheduledVehicleTargetUuid: UUID? = null
+    private var scheduledVehicleTargetPos: Vec3? = null
+
     @JvmField
     var zoomVehicle: Boolean = false
+
+    private val vehicleZoomSmoother = VehicleZoomSmoother()
+    private var cmProgramActionSequence: Int = 0
 
     @JvmField
     var burstFireAmount: Int = 0
@@ -413,6 +447,9 @@ object ClientEventHandler {
     @JvmField
     var keysCache: Short = 0
 
+    private var aimZoomCache: Float = 1.0f
+    private var aimZoomVehicleId: Int = -1
+
     @JvmField
     var tdmSavedData: TDMSavedData = TDMSavedData()
 
@@ -438,6 +475,13 @@ object ClientEventHandler {
     @JvmField
     var bombHitPos: Vec3 = Vec3.ZERO
 
+    @JvmStatic
+    fun currentVehicleZoomMagnification(vehicle: VehicleEntity, player: Player): Double {
+        if (player.vehicle != vehicle) return 1.0
+        val seatIndex = vehicle.getSeatIndex(player)
+        return if (seatIndex < 0) 1.0 else vehicleZoomSmoother.currentForSeat(vehicle.id, seatIndex)
+    }
+
     @SubscribeEvent
     fun handleWeaponTurn(event: RenderHandEvent) {
         val player = localPlayer ?: return
@@ -451,10 +495,7 @@ object ClientEventHandler {
     }
 
     @JvmStatic
-    fun isFreeCam(player: Player): Boolean {
-        val vehicle = player.vehicle
-        return vehicle is VehicleEntity && vehicle.allowFreeCam() && ModKeyMappings.FREE_CAMERA.isDown()
-    }
+    fun isFreeCam(player: Player): Boolean = VehicleFreeCameraController.isActive(player)
 
     private fun isMoving(): Boolean {
         val player = localPlayer ?: return false
@@ -467,8 +508,15 @@ object ClientEventHandler {
 
     @SubscribeEvent
     fun handleClientTick(event: TickEvent.ClientTickEvent) {
-        val player = localPlayer ?: return
         if (event.phase == TickEvent.Phase.START) return
+
+        VehicleDismountInput.tick()
+        VehicleCcipPresentation.tickClientEnd()
+        VehicleHelicopterAtgmCameraRayClient.tickClientEnd()
+        VehicleNativeLoopSoundLifecycle.tick()
+        VehicleHudScaleController.tick()
+
+        val player = localPlayer ?: return
 
         val stack = player.mainHandItem
         if (notInGame && !ClickEventHandler.switchZoom) {
@@ -638,55 +686,116 @@ object ClientEventHandler {
     fun handleControlVehicle(player: Player, stack: ItemStack) {
         var keys: Short = 0
         val vehicle = player.vehicle
+        val movementProfile = VehicleControlProfile.resolve(player)
+        val movement = movementProfile?.let { VehicleControlBindings.movementMappings(it) }
 
-        // 正在游戏内控制载具或无人机
-        if (!notInGame && (vehicle is VehicleEntity && vehicle.firstPassenger == player) ||
-            (stack.`is`(ModItems.MONITOR.get()) && stack.tag != null
-                    && stack.tag!!.getBoolean(MonitorItem.USING)
-                    && stack.tag!!.getBoolean(MonitorItem.LINKED))
-        ) {
-            if (ModKeyMappings.MOVE_LEFT.isDown) {
+        val weaponSeatSpaceOwned = vehicle is VehicleEntity && run {
+            val seatIndex = vehicle.getSeatIndex(player)
+            seatIndex >= 0 && vehicle.hasWeapon(seatIndex)
+        }
+        val secondarySpaceOwned = weaponSeatSpaceOwned && vehicle is VehicleEntity && run {
+            val seatIndex = vehicle.getSeatIndex(player)
+            seatIndex >= 0 && vehicle.hasSecondaryWeapon(seatIndex)
+        }
+
+        if (vehicle is VehicleEntity) {
+            val seatIndex = vehicle.getSeatIndex(player)
+            val secondaryIndex = if (seatIndex >= 0) vehicle.getSecondaryWeaponIndex(seatIndex) else null
+            val secondaryContextKey = if (seatIndex < 0) {
+                "-1:"
+            } else {
+                val gunName = secondaryIndex?.let { vehicle.getGunName(seatIndex, it) } ?: ""
+                "$seatIndex:$gunName"
+            }
+            VehicleActionInputClient.sync(
+                vehicle,
+                VehicleWeaponActionIds.FIRE_SECONDARY,
+                !notInGame && secondarySpaceOwned && ModKeyMappings.VEHICLE_FIRE_SECONDARY.isDown,
+                secondaryContextKey
+            )
+        } else {
+            VehicleActionInputClient.clear(VehicleWeaponActionIds.FIRE_SECONDARY)
+        }
+
+        if (!notInGame && movement != null) {
+            if (movement.left.isDown) {
                 keys = keys or 0b000000001
             }
-            if (ModKeyMappings.MOVE_RIGHT.isDown) {
+            if (movement.right.isDown) {
                 keys = keys or 0b000000010
             }
-            if (ModKeyMappings.MOVE_FORWARD.isDown) {
+            if (movement.forward.isDown) {
                 keys = keys or 0b000000100
             }
-            if (ModKeyMappings.MOVE_BACKWARD.isDown) {
+            if (movement.backward.isDown) {
                 keys = keys or 0b000001000
             }
-            if (ModKeyMappings.MOVE_SPACE.isDown) {
-                keys = keys or 0b000010000
-            }
-            if (ModKeyMappings.MOVE_SHIFT.isDown) {
+            if (movement.down.isDown) {
                 keys = keys or 0b000100000
             }
-            if (ModKeyMappings.RELEASE_DECOY.isDown) {
+            if (movementProfile == VehicleControlProfile.DRONE && !weaponSeatSpaceOwned && ModKeyMappings.DRONE_ASCEND.isDown) {
+                keys = keys or 0b000010000
+            }
+            if (movementProfile == VehicleControlProfile.HELICOPTER && ModKeyMappings.HELICOPTER_HOVER.isDown && HelicopterWtSuites.active(vehicle)) {
+                keys = keys or 0b000010000
+            }
+            if (movementProfile == VehicleControlProfile.HELICOPTER) {
+                if (ModKeyMappings.HELICOPTER_YAW_LEFT.isDown) {
+                    keys = (keys.toInt() or 1024).toShort()
+                }
+                if (ModKeyMappings.HELICOPTER_YAW_RIGHT.isDown) {
+                    keys = (keys.toInt() or 2048).toShort()
+                }
+            }
+            if (VehicleControlBindings.isPhysicallyHeld(ModKeyMappings.RELEASE_DECOY)) {
                 keys = keys or 0b001000000
+            }
+            if (VehicleControlBindings.isPhysicallyHeld(ModKeyMappings.RELEASE_CHAFF)) {
+                keys = (keys.toInt() or 512).toShort()
             }
             if (holdFireVehicle) {
                 keys = keys or 0b010000000
             }
-            if (ModKeyMappings.MOVE_CTRL.isDown) {
+            if (movement.auxiliary?.isDown == true) {
                 keys = keys or 0b100000000
             }
+            if (movementProfile == VehicleControlProfile.PLANE && ModKeyMappings.FIXED_WING_AOA_LIMIT_OVERRIDE.isDown) {
+                keys = (keys.toInt() or 16384).toShort()
+            }
+        } else if (!notInGame && vehicle is VehicleEntity && AircraftCountermeasures.isAircraft(vehicle)) {
+            if (VehicleControlBindings.isPhysicallyHeld(ModKeyMappings.RELEASE_DECOY)) {
+                keys = keys or 0b001000000
+            }
+            if (VehicleControlBindings.isPhysicallyHeld(ModKeyMappings.RELEASE_CHAFF)) {
+                keys = (keys.toInt() or 512).toShort()
+            }
         }
 
-        if (keys != keysCache) {
-            sendPacketToServer(VehicleMovementMessage(keys))
-            keysCache = keys
-        }
-
-        if (vehicle is VehicleEntity && vehicle.allowEjection(vehicle.getSeatIndex(player)) && ModKeyMappings.DISMOUNT.isDown()) {
-            holdToEjection = (holdToEjection + 1).coerceIn(0, 10)
-            if (holdToEjection >= 10) {
-                sendPacketToServer(PlayerStopRidingMessage(true))
-                stopVehicleReloadSound(player)
+        if (!notInGame && vehicle is VehicleEntity && AircraftCountermeasures.isAircraft(vehicle)) {
+            while (ModKeyMappings.CYCLE_COUNTERMEASURE_PROGRAM.consumeClick()) {
+                cmProgramActionSequence++
+                sendPacketToServer(
+                    VehicleActionInputMessage(vehicle.id, "superbwarfare:cycle_cm_program", cmProgramActionSequence, true)
+                )
             }
         } else {
-            holdToEjection = 0
+            while (ModKeyMappings.CYCLE_COUNTERMEASURE_PROGRAM.consumeClick()) {
+            }
+        }
+
+        val aimZoom = if (!notInGame && zoomVehicle && vehicle is VehicleEntity) {
+            VehicleOpticalZoomController.activeView(player)?.magnification?.toFloat()
+                ?: vehicle.getDefaultZoom(player).toFloat()
+        } else {
+            1.0f
+        }
+
+        val aimVehicleId = (vehicle as? VehicleEntity)?.id ?: -1
+        if (keys != keysCache || aimZoom != aimZoomCache || aimVehicleId != aimZoomVehicleId || (aimVehicleId != -1 && player.tickCount % 20 == 0)) {
+            sendPacketToServer(VehicleMovementMessage(keys, aimZoom))
+            keysCache = keys
+            aimZoomCache = aimZoom
+            aimZoomVehicleId = aimVehicleId
         }
     }
 
@@ -1500,14 +1609,7 @@ object ClientEventHandler {
             burstFireAmount--
         }
 
-        for (type in Perk.Type.entries) {
-            val instance = data.perk.getInstances(type)
-            customRpm = instance.maxOfOrNull { it.perk.getModifiedCustomRPM(customRpm, data, it) } ?: customRpm
-        }
-
-        if (stack.`is`(ModItems.DEVOTION.get())) {
-            customRpm = (customRpm + 15).coerceAtMost(500)
-        }
+        customRpm = GunShotPairing.nextHandheldBonus(customRpm, data)
 
         // 判断是否为栓动武器（BoltActionTime > 0），并在开火后给一个需要上膛的状态
         if (data.get(GunProp.BOLT_ACTION_TIME) > 0 && data.hasEnoughAmmoToShoot(player)) {
@@ -1665,63 +1767,63 @@ object ClientEventHandler {
         val player = localPlayer ?: return
 
         if (notInGame) {
-            clientTimerVehicle.stop()
             holdFireVehicle = false
         }
 
         val vehicle = player.vehicle
         if (vehicle is VehicleEntity && vehicle.hasWeapon(vehicle.getSeatIndex(player))) {
-            val gunData = vehicle.getGunData(vehicle.getSeatIndex(player)) ?: return
-
-            if (!vehicle.canShoot(player)) {
-                holdFireVehicle = false
+            val seatIndex = vehicle.getSeatIndex(player)
+            val weaponIndex = vehicle.getSelectedWeapon(seatIndex)
+            val weaponName = vehicle.getGunName(seatIndex, weaponIndex)
+            if (vehicle.getGunData(seatIndex, weaponIndex) == null) {
+                scheduledVehicleTriggerEntityId = -1
                 return
             }
 
-            var rpm = vehicle.vehicleWeaponRpm(player)
-            if (rpm == 0) {
-                rpm = 240
-            }
-
-            val rps = rpm / 60.0
-            val cooldown = (1000 / rps).roundToInt()
-
-            if (holdFireVehicle) {
-                if (!clientTimerVehicle.started()) {
-                    clientTimerVehicle.start()
-                    // 首发瞬间发射
-                    clientTimerVehicle.progress = (cooldown + 1).toLong()
-                }
-
-                if (clientTimerVehicle.progress >= cooldown) {
-                    var newProgress = clientTimerVehicle.progress
-
-                    // 低帧率下的开火次数补偿
-                    do {
-                        sendPacketToServer(
-                            VehicleFireMessage(
-                                if (lockingEntityVehicle != null) lockingEntityVehicle!!.getUUID() else null,
-                                if (lockingPosVehicle != null) lockingPosVehicle!!.toVector3f() else null
-                            )
-                        )
-                        if (mc.options.cameraType == CameraType.FIRST_PERSON || zoomVehicle) {
-                            playVehicleClientSounds(player, vehicle)
-                        }
-
-                        newProgress -= cooldown
-                    } while (newProgress - cooldown > 0)
-
-                    clientTimerVehicle.progress = newProgress
-                }
-                if (gunData.get(GunProp.DEFAULT_FIRE_MODE) == "Semi") {
-                    holdFireVehicle = false
-                }
-            } else if (clientTimerVehicle.progress >= cooldown) {
-                clientTimerVehicle.stop()
+            val held = holdFireVehicle
+            val targetUuid = lockingEntityVehicle?.uuid
+            val targetPos = lockingPosVehicle
+            if (scheduledVehicleTriggerChanged(vehicle.id, seatIndex, weaponIndex, weaponName, held, targetUuid, targetPos)) {
+                sendPacketToServer(VehicleFireMessage(targetUuid, targetPos?.toVector3f(), held))
+                scheduledVehicleTriggerEntityId = vehicle.id
+                scheduledVehicleTriggerSeatIndex = seatIndex
+                scheduledVehicleTriggerWeaponIndex = weaponIndex
+                scheduledVehicleTriggerWeaponName = weaponName
+                scheduledVehicleTriggerHeld = held
+                scheduledVehicleTargetUuid = targetUuid
+                scheduledVehicleTargetPos = targetPos
             }
         } else {
-            clientTimerVehicle.stop()
+            scheduledVehicleTriggerEntityId = -1
+            scheduledVehicleTriggerSeatIndex = -1
+            scheduledVehicleTriggerWeaponIndex = -1
+            scheduledVehicleTriggerWeaponName = null
+            scheduledVehicleTriggerHeld = false
+            scheduledVehicleTargetUuid = null
+            scheduledVehicleTargetPos = null
         }
+    }
+
+    @SubscribeEvent
+    fun captureHelicopterAtgmCameraRay(@Suppress("unused") event: RenderGuiEvent.Post) {
+        VehicleHelicopterAtgmCameraRayClient.capturePresented()
+    }
+
+    private fun scheduledVehicleTriggerChanged(
+        vehicleId: Int,
+        seatIndex: Int,
+        weaponIndex: Int,
+        weaponName: String?,
+        held: Boolean,
+        targetUuid: UUID?,
+        targetPos: Vec3?
+    ): Boolean {
+        return scheduledVehicleTriggerEntityId != vehicleId ||
+            scheduledVehicleTriggerSeatIndex != seatIndex ||
+            scheduledVehicleTriggerWeaponIndex != weaponIndex ||
+            scheduledVehicleTriggerWeaponName != weaponName ||
+            scheduledVehicleTriggerHeld != held ||
+            (held && (scheduledVehicleTargetUuid != targetUuid || scheduledVehicleTargetPos != targetPos))
     }
 
     fun playVehicleClientSounds(player: Player, vehicle: VehicleEntity) {
@@ -1804,10 +1906,6 @@ object ClientEventHandler {
             handleDroneCamera(event, entity)
         }
 
-        val yaw = event.yaw
-        val pitch = event.pitch
-        val roll = event.roll
-
         shakeTime = Mth.lerp(0.05 * getDelta(), shakeTime, 0.0)
 
         val vehicle = player.vehicle
@@ -1816,28 +1914,14 @@ object ClientEventHandler {
                 (1 - player.position().distanceTo(Vec3(shakePos[0], shakePos[1], shakePos[2])) / shakeRadius)
                     .toFloat().coerceIn(0f, 1f)
 
-            val onVehicle = vehicle != null
-            if (shakeType > 0) {
-                event.yaw =
-                    (yaw + (shakeTime * sin(0.5 * Math.PI * shakeTime) * shakeAmplitude * shakeRadiusAmplitude * shakeType *
-                            if (onVehicle) 0.1 else 1.0)).toFloat()
-                event.pitch =
-                    (pitch - (shakeTime * sin(0.5 * Math.PI * shakeTime) * shakeAmplitude * shakeRadiusAmplitude * shakeType *
-                            if (onVehicle) 0.1 else 1.0)).toFloat()
-                cameraRoll =
-                    (roll - (shakeTime * sin(0.5 * Math.PI * shakeTime) * shakeAmplitude * shakeRadiusAmplitude *
-                            if (onVehicle) 0.1 else 1.0)).toFloat()
-            } else {
-                event.yaw =
-                    (yaw - (shakeTime * sin(0.5 * Math.PI * shakeTime) * shakeAmplitude * shakeRadiusAmplitude * shakeType *
-                            if (onVehicle) 0.1 else 1.0)).toFloat()
-                event.pitch =
-                    (pitch + (shakeTime * sin(0.5 * Math.PI * shakeTime) * shakeAmplitude * shakeRadiusAmplitude * shakeType *
-                            if (onVehicle) 0.1 else 1.0)).toFloat()
-                cameraRoll =
-                    (roll + (shakeTime * sin(0.5 * Math.PI * shakeTime) * shakeAmplitude * shakeRadiusAmplitude *
-                            if (onVehicle) 0.1 else 1.0)).toFloat()
-            }
+            cameraRoll = ScreenShakeCameraEffect.apply(
+                event,
+                shakeTime,
+                shakeAmplitude,
+                shakeRadiusAmplitude,
+                shakeType,
+                vehicle != null
+            )
         }
 
         cameraPitch = event.pitch
@@ -2546,14 +2630,60 @@ object ClientEventHandler {
 
     @SubscribeEvent
     fun onFovUpdate(event: ComputeFov) {
-        val player = localPlayer ?: return
-        val times = getDelta().coerceAtMost(1.6f)
-
-        val vehicle = player.vehicle
-        if (vehicle is VehicleEntity && vehicle.banHand(player) && zoomVehicle) {
-            event.fov /= vehicle.getDefaultZoom(player)
+        val player = localPlayer
+        if (player == null) {
+            vehicleZoomSmoother.reset()
+            return
+        }
+        if (mc.screen is AircraftLoadoutScreen) {
+            vehicleZoomSmoother.reset()
+            event.fov = mc.options.fov().get().toDouble()
             currentFov = event.fov
             return
+        }
+
+        val times = getDelta().coerceAtMost(1.6f)
+        val nowNanos = System.nanoTime()
+        val advanceZoom = event.usedConfiguredFov()
+
+        val vehicle = player.vehicle
+        if (vehicle is VehicleEntity) {
+            val seatIndex = vehicle.getSeatIndex(player)
+            val podFactor = AircraftArmamentClient.podMagnification(vehicle)
+            if (podFactor != null) {
+                event.fov = VehicleZoomSmoother.applyPodFov(
+                    event.fov,
+                    vehicleZoomSmoother.sample(vehicle.id, seatIndex, VehicleZoomSmoother.Mode.POD, podFactor, nowNanos, advanceZoom)
+                )
+                currentFov = event.fov
+                return
+            }
+
+            if (vehicle.banHand(player)) {
+                val targetMagnification = if (zoomVehicle) {
+                    VehicleOpticalZoomController.activeView(player)?.magnification
+                        ?: vehicle.getDefaultZoom(player)
+                } else {
+                    1.0
+                }
+                val smoothed = vehicleZoomSmoother.sample(
+                    vehicle.id,
+                    seatIndex,
+                    VehicleZoomSmoother.Mode.OPTICAL,
+                    targetMagnification,
+                    nowNanos,
+                    advanceZoom
+                )
+                if (smoothed > 1.0 || zoomVehicle) {
+                    event.fov = VehicleZoomSmoother.applyOpticalFov(event.fov, smoothed)
+                    currentFov = event.fov
+                    return
+                }
+            } else {
+                vehicleZoomSmoother.reset()
+            }
+        } else {
+            vehicleZoomSmoother.reset()
         }
 
         val stack = player.mainHandItem
@@ -2679,7 +2809,15 @@ object ClientEventHandler {
     fun setPlayerInvisible(event: RenderPlayerEvent.Pre) {
         val otherPlayer = event.entity
         val vehicle = otherPlayer.vehicle
-        if (vehicle is VehicleEntity && vehicle.hidePassenger(otherPlayer)) {
+        if (vehicle is VehicleEntity &&
+            vehicle.hidePassenger(otherPlayer) &&
+            (!vehicle.isFixedWingFlightVehicle() ||
+                mc.options.cameraType.isFirstPerson ||
+                !DebugFeaturePolicy.isDiagnosticPropertyEnabled("bvp.diagnostics.showAircraftPilot"))
+        ) {
+            event.isCanceled = true
+        }
+        if (PilotNoseCamera.hidesAirframe(otherPlayer)) {
             event.isCanceled = true
         }
     }
@@ -2849,13 +2987,8 @@ object ClientEventHandler {
 
     @JvmStatic
     fun stopVehicleReloadSound(player: Player?) {
-        if (player == null) return
-        val vehicle = player.vehicle
-        if (vehicle is VehicleEntity) {
-            val gunData = vehicle.getGunData(player) ?: return
-            val location = gunData.get(GunProp.SOUND_INFO).vehicleReload.location
-            stopSoundEvent(location, SoundSource.PLAYERS)
-        }
+        val vehicle = player?.vehicle as? VehicleEntity ?: return
+        VehicleReloadSounds.detachListener(vehicle.uuid)
     }
 
     @SubscribeEvent
@@ -2894,6 +3027,23 @@ object ClientEventHandler {
             Component.translatable("tips.superbwarfare.vehicle_reset_kit_3")
                 .withStyle(ChatFormatting.AQUA).withStyle(ChatFormatting.UNDERLINE), false
         )
+    }
+
+    @SubscribeEvent
+    fun onClientLoggingOut(@Suppress("unused") event: ClientPlayerNetworkEvent.LoggingOut) {
+        ClientPacketBudget.reset()
+        ClickEventHandler.clearPendingScroll()
+        VehicleReloadSounds.clear()
+        VehicleHudScaleController.reset()
+        tdmSavedData = TDMSavedData()
+    }
+
+    @SubscribeEvent
+    fun onClientLevelUnload(event: LevelEvent.Unload) {
+        if (event.level.isClientSide) {
+            VehicleReloadSounds.clear()
+        }
+        VehicleHudScaleController.reset()
     }
 
     @SubscribeEvent
