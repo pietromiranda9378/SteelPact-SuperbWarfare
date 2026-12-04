@@ -1637,7 +1637,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
       if (output.shouldEncodeElementDefault(serialDesc, 2)) {
          var10000 = true;
       } else {
-         var10000 = var _v10000 = self.repairCooldown;
+         var _v10000 = self.repairCooldown;
          Object var10001 = Companion.getConfigOrDefault((ConfigValue)VehicleConfig.REPAIR_COOLDOWN);
          Intrinsics.checkNotNullExpressionValue(var10001, "access$getConfigOrDefault(...)");
          var10000 = _v10000 != ((Number)var10001).intValue();

@@ -5925,7 +5925,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       List ordered = this.vehicleWeaponRuntime.validWeaponIndices(seatIndex);
       int primary = this.vehicleWeaponRuntime.resolvedPrimaryIndex(seatIndex, ordered);
       Integer secondary = this.vehicleWeaponRuntime.resolvedSecondaryIndex(seatIndex, ordered, primary);
-      String ids = CollectionsKt.joinToString(ordered, ",", "", "", 0, "...", _a0 -> VehicleEntity.secondaryWeaponContextToken$lambda$79(this);
+      String ids = CollectionsKt.joinToString(ordered, ",", "", "", -1, "...", _a0 -> VehicleEntity.secondaryWeaponContextToken$lambda$79(this, seatIndex, ((Number)_a0).intValue()));
       StringBuilder var6 = new StringBuilder();
       int $i$a$_buildString_VehicleEntity$secondaryWeaponContextToken$1 = 0;
       var6.append(super.uuid).append('|');
