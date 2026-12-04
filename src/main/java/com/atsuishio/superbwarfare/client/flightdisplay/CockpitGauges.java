@@ -324,7 +324,7 @@ public final class CockpitGauges {
                   }
                }
 
-               VertexConsumer case = buffers.getBuffer(RenderType.entityCutoutNoCull(CASE_TEXTURE));
+               VertexConsumer caseConsumer = buffers.getBuffer(RenderType.entityCutoutNoCull(CASE_TEXTURE));
                int var19 = 0;
 
                for (int var20 = list.length; var19 < var20; var19++) {
@@ -333,9 +333,9 @@ public final class CockpitGauges {
                      CockpitGauges.Dial var27 = dials.get(gauge);
                      if (var27 != null) {
                         CockpitGauges.Dial dial = var27;
-                        Intrinsics.checkNotNull(case);
+                        Intrinsics.checkNotNull(caseConsumer);
                         Intrinsics.checkNotNull(pose);
-                        this.case(case, pose, dial, packedLight, segments, !lean);
+                        this.case(caseConsumer, pose, dial, packedLight, segments, !lean);
                      }
                   }
                }

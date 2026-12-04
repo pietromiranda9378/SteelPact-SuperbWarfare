@@ -2184,20 +2184,20 @@ public abstract class FastThrowableProjectile
    @Override
    public Vec3 ballisticStepAt(int tick, @NotNull Vec3 velocity) {
       Intrinsics.checkNotNullParameter(velocity, "velocity");
-      Vec3 native = this.ballisticStep(velocity);
+      Vec3 nativeVal = this.ballisticStep(velocity);
       if (this.rocketMotorFlight != null) {
          RocketMotorFlight var4 = this.rocketMotorFlight;
          int $i$a$_takeIf_FastThrowableProjectile$ballisticStepAt$1 = 0;
          RocketMotorFlight var10000 = tick >= 1 ? var4 : null;
          if ((tick >= 1 ? var4 : null) != null) {
-            Vec3 var7 = var10000.step(tick, native);
+            Vec3 var7 = var10000.step(tick, nativeVal);
             if (var7 != null) {
                return var7;
             }
          }
       }
 
-      return native;
+      return nativeVal;
    }
 
    @Override

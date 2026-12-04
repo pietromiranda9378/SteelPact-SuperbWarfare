@@ -1204,9 +1204,9 @@ public final class AircraftDamageSections {
             }
          }
 
-         double short = hull - (before - vehicle.getHealth());
-         if (!vehicle.isWreck() && short > 1.0E-6) {
-            damageFuselage(vehicle, segment, short, source);
+         double shortVal = hull - (before - vehicle.getHealth());
+         if (!vehicle.isWreck() && shortVal > 1.0E-6) {
+            damageFuselage(vehicle, segment, shortVal, source);
          }
 
          return vehicle.isWreck() ? before : before - vehicle.getHealth();

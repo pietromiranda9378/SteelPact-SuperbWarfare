@@ -301,8 +301,8 @@ public final class Annunciator {
 
    private final boolean isLit(Annunciator.Panel panel, Annunciator.Lamp lamp, Set<? extends Annunciator.Condition> live, boolean blink) {
       boolean on = switch (lamp.getCondition()) {
-         case NONE -> false;
-         case MASTER_CAUTION -> {
+         caseConsumer NONE -> false;
+         caseConsumer MASTER_CAUTION -> {
             var $this$any$iv = panel.getLamps();
             int $i$f$any = 0;
             if ($this$any$iv instanceof Collection && ((Collection)$this$any$iv).isEmpty()) {
@@ -322,7 +322,7 @@ public final class Annunciator {
                yield false;
             }
          }
-         case MASTER_WARNING -> {
+         caseConsumer MASTER_WARNING -> {
             var $this$any$iv = panel.getLamps();
             int $i$f$any = 0;
             if ($this$any$iv instanceof Collection && ((Collection)$this$any$iv).isEmpty()) {
@@ -383,12 +383,12 @@ public final class Annunciator {
          List panels = this.panels(vehicle);
          if (!panels.isEmpty()) {
             Pose pose = poseStack.last();
-            VertexConsumer case = buffers.getBuffer(RenderType.entityCutoutNoCull(CASE_TEXTURE));
+            VertexConsumer caseConsumer = buffers.getBuffer(RenderType.entityCutoutNoCull(CASE_TEXTURE));
 
             for (Annunciator.Panel panel : panels) {
-               Intrinsics.checkNotNull(case);
+               Intrinsics.checkNotNull(caseConsumer);
                Intrinsics.checkNotNull(pose);
-               this.housing(case, pose, panel, packedLight);
+               this.housing(caseConsumer, pose, panel, packedLight);
             }
 
             if (!whitePainted) {
@@ -959,22 +959,22 @@ public final class Annunciator {
             String var2 = var10000;
             if (var2 != null) {
                switch (var2.hashCode()) {
-                  case 112785:
+                  caseConsumer 112785:
                      if (var2.equals("red")) {
                         return Annunciator.Colour.RED;
                      }
                      break;
-                  case 3027034:
+                  caseConsumer 3027034:
                      if (var2.equals("blue")) {
                         return Annunciator.Colour.BLUE;
                      }
                      break;
-                  case 98619139:
+                  caseConsumer 98619139:
                      if (var2.equals("green")) {
                         return Annunciator.Colour.GREEN;
                      }
                      break;
-                  case 113101865:
+                  caseConsumer 113101865:
                      if (var2.equals("white")) {
                         return Annunciator.Colour.WHITE;
                      }

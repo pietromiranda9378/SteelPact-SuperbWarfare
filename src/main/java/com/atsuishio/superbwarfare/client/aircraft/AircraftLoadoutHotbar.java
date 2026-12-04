@@ -564,7 +564,7 @@ public final class AircraftLoadoutHotbar {
             iconItem = var29;
             if (store != null) {
                AircraftLoadoutHotbar var27 = INSTANCE;
-               int $i$a$_let_AircraftLoadoutHotbar$slots$1$short$1 = 0;
+               int $i$a$_let_AircraftLoadoutHotbar$slots$1$shortVal$1 = 0;
                var30 = var27.shortType(store);
                if (var30 != null) {
                   break label53;
@@ -574,10 +574,10 @@ public final class AircraftLoadoutHotbar {
             var30 = "";
          }
 
-         String short = var30;
+         String shortVal = var30;
          double massKg = store != null ? INSTANCE.perPylonMassKg(state, station.getMount(), store) : 0.0;
          boolean supportsShift = !station.getInternal() && station.getMount().getMirror() != null;
-         destination$iv$iv.add(new AircraftLoadoutHotbar.Slot(station, store, count, badgeText, iconItem, short, massKg, supportsShift));
+         destination$iv$iv.add(new AircraftLoadoutHotbar.Slot(station, store, count, badgeText, iconItem, shortVal, massKg, supportsShift));
       }
 
       return (List<AircraftLoadoutHotbar.Slot>)destination$iv$iv;

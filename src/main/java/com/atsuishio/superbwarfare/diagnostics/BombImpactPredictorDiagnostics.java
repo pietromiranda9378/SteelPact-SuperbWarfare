@@ -425,9 +425,9 @@ public final class BombImpactPredictorDiagnostics {
 
       @NotNull
       public final Vec3 direction(@NotNull BombImpactPredictorDiagnostics.Case var1) {
-         Intrinsics.checkNotNullParameter(case, "case");
-         double yaw = Math.toRadians(case.getYaw());
-         double pitch = Math.toRadians(case.getPitch());
+         Intrinsics.checkNotNullParameter(caseVal, "case");
+         double yaw = Math.toRadians(caseVal.getYaw());
+         double pitch = Math.toRadians(caseVal.getPitch());
          return new Vec3(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
       }
 
@@ -450,13 +450,13 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void prepare(@NotNull BombImpactPredictorDiagnostics.Case var1) {
-         Intrinsics.checkNotNullParameter(case, "case");
+         Intrinsics.checkNotNullParameter(caseVal, "case");
          BlockPos base = this.siteOf(this.index);
          this.force(new ChunkPos(base));
          this.ground = this.level.getChunk(base).getHeight(Types.MOTION_BLOCKING, base.getX(), base.getZ()) + 1.0;
-         Vec3 origin = new Vec3(base.getX() + 0.5, this.ground + case.getAgl(), base.getZ() + 0.5);
+         Vec3 origin = new Vec3(base.getX() + 0.5, this.ground + caseVal.getAgl(), base.getZ() + 0.5);
          AircraftBombPredictor $this$forEach$iv = AircraftBombPredictor.INSTANCE;
-         Vec3 var10000 = this.direction(case).scale(case.getSpeed());
+         Vec3 var10000 = this.direction(caseVal).scale(caseVal.getSpeed());
          Intrinsics.checkNotNullExpressionValue(var10000, "scale(...)");
          Vec3 $i$f$forEach = AircraftBombFlight.initialMotion(var10000);
          JsonObject var30 = this.bombData;
@@ -526,7 +526,7 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void release(@NotNull BombImpactPredictorDiagnostics.Case var1, @NotNull Vec3 origin) {
-         Intrinsics.checkNotNullParameter(case, "case");
+         Intrinsics.checkNotNullParameter(caseVal, "case");
          Intrinsics.checkNotNullParameter(origin, "origin");
          EntityType var10000 = (EntityType)ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation("berts_vehicle_pack:su_25"));
          Entity mount = var10000 != null ? var10000.create((Level)this.level) : null;
@@ -536,11 +536,11 @@ public final class BombImpactPredictorDiagnostics {
          } else {
             VehicleEntity plane = var69;
             plane.setPos(origin);
-            plane.setYRot((float)case.getYaw());
+            plane.setYRot((float)caseVal.getYaw());
             plane.yRotO = plane.getYRot();
-            plane.setXRot((float)(-case.getPitch()));
+            plane.setXRot((float)(-caseVal.getPitch()));
             plane.xRotO = plane.getXRot();
-            plane.setDeltaMovement(this.direction(case).scale(case.getSpeed()));
+            plane.setDeltaMovement(this.direction(caseVal).scale(caseVal.getSpeed()));
             if (!this.level.addFreshEntity(plane)) {
                int $i$a$_check_BombImpactPredictorDiagnostics$Run$release$1 = 0;
                String var33 = "Carrier refused";
@@ -750,11 +750,11 @@ public final class BombImpactPredictorDiagnostics {
          if (this.index >= BombImpactPredictorDiagnostics.CASES.size()) {
             return true;
          } else {
-            BombImpactPredictorDiagnostics.Case case = BombImpactPredictorDiagnostics.CASES.get(this.index);
+            BombImpactPredictorDiagnostics.Case caseVal = BombImpactPredictorDiagnostics.CASES.get(this.index);
             AerialBombEntity shot = this.bomb;
             if (shot == null) {
                if (this.site == null) {
-                  this.prepare(case);
+                  this.prepare(caseVal);
                   return false;
                } else {
                   var $this$all$iv = this.forced;
@@ -797,7 +797,7 @@ public final class BombImpactPredictorDiagnostics {
                      this.age = 0;
                      Vec3 var10002 = this.site;
                      Intrinsics.checkNotNull(this.site);
-                     this.release(case, var10002);
+                     this.release(caseVal, var10002);
                      return false;
                   }
                }
@@ -806,13 +806,13 @@ public final class BombImpactPredictorDiagnostics {
                if (!shot.isRemoved()) {
                   if (this.age >= 620) {
                      int $i$a$_check_BombImpactPredictorDiagnostics$Run$tick$2 = 0;
-                     String var12 = case.getName() + ": bomb outlived its 600-tick life";
+                     String var12 = caseVal.getName() + ": bomb outlived its 600-tick life";
                      throw new IllegalStateException(var12.toString());
                   } else {
                      return false;
                   }
                } else {
-                  this.record(case);
+                  this.record(caseVal);
                   this.bomb = null;
                   this.site = null;
                   ready = this.index++;
@@ -829,14 +829,14 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void record(@NotNull BombImpactPredictorDiagnostics.Case var1) {
-         Intrinsics.checkNotNullParameter(case, "case");
+         Intrinsics.checkNotNullParameter(caseVal, "case");
          Vec3 actual = this.impact;
          JsonObject out = new JsonObject();
-         out.addProperty("case", case.getName());
-         out.addProperty("speedBlocksPerTick", case.getSpeed());
-         out.addProperty("pitchDegrees", case.getPitch());
-         out.addProperty("yawDegrees", case.getYaw());
-         out.addProperty("releaseAgl", case.getAgl());
+         out.addProperty("case", caseVal.getName());
+         out.addProperty("speedBlocksPerTick", caseVal.getSpeed());
+         out.addProperty("pitchDegrees", caseVal.getPitch());
+         out.addProperty("yawDegrees", caseVal.getYaw());
+         out.addProperty("releaseAgl", caseVal.getAgl());
          out.addProperty("flightTicks", this.age);
          record$vec(out, "predictedPredictImpact", this.viaHud);
          record$vec(out, "predictedTrace", this.viaTrace);

@@ -42,16 +42,16 @@ public final class VehicleDeathEffects {
 
    public final void capture(@NotNull VehicleEntity vehicle) {
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
-      Set native = vehicle.level();
-      ServerLevel var10000 = native instanceof ServerLevel ? (ServerLevel)native : null;
-      if ((native instanceof ServerLevel ? (ServerLevel)native : null) != null) {
+      Set nativeVal = vehicle.level();
+      ServerLevel var10000 = nativeVal instanceof ServerLevel ? (ServerLevel)native : null;
+      if ((nativeVal instanceof ServerLevel ? (ServerLevel)native : null) != null) {
          ServerLevel level;
          label59: {
             level = var10000;
             ChunkMap var32 = level.getChunkSource().chunkMap;
             Intrinsics.checkNotNull(var32, "null cannot be cast to non-null type com.atsuishio.superbwarfare.mixins.FarProjectileChunkMapAccessor");
-            native = (Set)((FarProjectileChunkMapAccessor)var32).sbw$trackedEntities().get(vehicle.getId());
-            FarProjectileTrackedEntityAccessor tracked = native instanceof FarProjectileTrackedEntityAccessor
+            nativeVal = (Set)((FarProjectileChunkMapAccessor)var32).sbw$trackedEntities().get(vehicle.getId());
+            FarProjectileTrackedEntityAccessor tracked = nativeVal instanceof FarProjectileTrackedEntityAccessor
                ? (FarProjectileTrackedEntityAccessor)native
                : null;
             if (tracked != null) {
@@ -63,7 +63,7 @@ public final class VehicleDeathEffects {
 
                   for (Object item$iv : destination$iv) {
                      ServerPlayerConnection var12 = (ServerPlayerConnection)item$iv;
-                     int $i$a$_mapTo_VehicleDeathEffects$capture$native$1 = 0;
+                     int $i$a$_mapTo_VehicleDeathEffects$capture$nativeVal$1 = 0;
                      destination$ivx.add(var12.getPlayer().getUUID());
                   }
 
@@ -75,7 +75,7 @@ public final class VehicleDeathEffects {
             var10000 = SetsKt.emptySet();
          }
 
-         native = var10000;
+         nativeVal = var10000;
          List var35 = level.players();
          Intrinsics.checkNotNullExpressionValue(var35, "players(...)");
          Iterable $this$filter$iv = var35;
@@ -88,7 +88,7 @@ public final class VehicleDeathEffects {
             int $i$a$_filter_VehicleDeathEffects$capture$excluded$1 = 0;
             FarTerrainServer var36 = FarTerrainServer.INSTANCE;
             Intrinsics.checkNotNull(it);
-            if (var36.selected(it, vehicle) && !native.contains(it.getUUID())) {
+            if (var36.selected(it, vehicle) && !nativeVal.contains(it.getUUID())) {
                destination$iv$iv.add(element$iv$iv);
             }
          }
@@ -107,7 +107,7 @@ public final class VehicleDeathEffects {
          audiences.entrySet().removeIf(VehicleDeathEffects::capture$lambda$4);
          audiences.put(vehicle, new VehicleDeathEffects.Audience(level.getGameTime(), excluded));
          Entity var37 = vehicle;
-         Object[] var19 = new Object[]{"native", native.size(), "compact", excluded.size()};
+         Object[] var19 = new Object[]{"native", nativeVal.size(), "compact", excluded.size()};
          EliteDiagnostics.record(var37, "far_death", "AUDIENCE", var19);
       }
    }

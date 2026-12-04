@@ -351,8 +351,8 @@ public final class ClientProjectileTerrainImpacts {
             } else {
                BlockHitResult voxelx = var45;
                if (!context.getVisualOnly()) {
-                  BlockHitResult native = level.clip(context);
-                  double nativeDistance = native.getType() == Type.MISS ? Double.POSITIVE_INFINITY : context.getFrom().distanceToSqr(native.getLocation());
+                  BlockHitResult nativeVal = level.clip(context);
+                  double nativeDistance = nativeVal.getType() == Type.MISS ? Double.POSITIVE_INFINITY : context.getFrom().distanceToSqr(nativeVal.getLocation());
                   return new ClientVisualTerrainContacts.Read<>(
                      ClientVisualTerrainContacts.Companion.cachedFirst$superbwarfare(context.getFrom().distanceToSqr(voxelx.getLocation()), nativeDistance)
                         ? new ClientProjectileTerrainImpacts.Contact(voxelx, resultx.getState(), context)

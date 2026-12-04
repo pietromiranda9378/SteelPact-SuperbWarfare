@@ -685,7 +685,7 @@ public final class AircraftDetachedWings {
 
                   for (Object element$iv$ivxx : $this$filterIsInstance$iv) {
                      VehicleEntity it = (VehicleEntity)element$iv$ivxx;
-                     int $i$a$_filter_AircraftDetachedWings$tick$owners$native$1 = 0;
+                     int $i$a$_filter_AircraftDetachedWings$tick$owners$nativeVal$1 = 0;
                      if (ids.contains(it.getUUID())) {
                         destination$iv$ivxxx.add(element$iv$ivxx);
                      }
@@ -699,11 +699,11 @@ public final class AircraftDetachedWings {
 
                   for (Object element$iv$ivxxx : $this$filterIsInstance$iv) {
                      VehicleEntity var92 = (VehicleEntity)element$iv$ivxxx;
-                     int $i$a$_associateBy_AircraftDetachedWings$tick$owners$native$2 = 0;
+                     int $i$a$_associateBy_AircraftDetachedWings$tick$owners$nativeVal$2 = 0;
                      destination$iv$ivxxxx.put(var92.getUUID(), element$iv$ivxxx);
                   }
 
-                  Map native = destination$iv$ivxxxx;
+                  Map nativeVal = destination$iv$ivxxxx;
                   $this$filterIsInstance$iv = ids;
                   $i$f$filterTo = 0;
                   LinkedHashMap result$iv = new LinkedHashMap(
@@ -716,7 +716,7 @@ public final class AircraftDetachedWings {
                      UUID var88 = (UUID)element$iv$ivxxx;
                      Map var25 = var107;
                      int $i$a$_associateWith_AircraftDetachedWings$tick$owners$1 = 0;
-                     VehicleEntity var108 = (VehicleEntity)native.get(var88);
+                     VehicleEntity var108 = (VehicleEntity)nativeVal.get(var88);
                      if (var108 == null) {
                         var108 = FarVehicleCopies.INSTANCE.find(var88);
                      }

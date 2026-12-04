@@ -212,10 +212,10 @@ public final class AircraftGunTurrets {
                throw new IllegalArgumentException(var45.toString());
             }
 
-            JsonObject native = mount.getAsJsonObject("NativeWeaponIds");
+            JsonObject nativeVal = mount.getAsJsonObject("NativeWeaponIds");
 
             for (String fit : fits) {
-               if (native != null ? !native.has(fit) : true) {
+               if (nativeVal != null ? !nativeVal.has(fit) : true) {
                   $i$f$filterTo = 0;
                   String var56 = "Turret fit " + fit + " on " + id + " names no guns in NativeWeaponIds.";
                   throw new IllegalArgumentException(var56.toString());

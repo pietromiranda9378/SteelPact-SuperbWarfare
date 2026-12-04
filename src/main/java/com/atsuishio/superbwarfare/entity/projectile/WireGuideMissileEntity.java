@@ -293,8 +293,8 @@ public class WireGuideMissileEntity extends MissileProjectile implements BasicGe
 
    public final double guidedPropulsionSpeed() {
       if (this.physicalLaserFlight == null && this.physicalTvFlight == null) {
-         double synchronized = ((Number)super.entityData.get(GUIDED_PROPULSION_SPEED)).floatValue();
-         return this.level().isClientSide && !Double.isInfinite(synchronized) && !Double.isNaN(synchronized) && synchronized > 0.0
+         double syncSpeed = ((Number)super.entityData.get(GUIDED_PROPULSION_SPEED)).floatValue();
+         return this.level().isClientSide && !Double.isInfinite(syncSpeed) && !Double.isNaN(syncSpeed) && syncSpeed > 0.0
             ? synchronized
             : (this.propulsionState != null ? this.propulsionState.getSpeed() : 0.0);
       } else {
@@ -1102,14 +1102,14 @@ public class WireGuideMissileEntity extends MissileProjectile implements BasicGe
          Intrinsics.checkNotNullExpressionValue(this.inheritedPlatformMotion, "inheritedPlatformMotion");
          return var2;
       } else {
-         Vec3 synchronized = new Vec3(
+         Vec3 syncSpeed = new Vec3(
             ((Number)super.entityData.get(GUIDED_PROPULSION_INHERITED_X)).floatValue(),
             ((Number)super.entityData.get(GUIDED_PROPULSION_INHERITED_Y)).floatValue(),
             ((Number)super.entityData.get(GUIDED_PROPULSION_INHERITED_Z)).floatValue()
          );
          Vec3 var10000;
-         if (Companion.finite(synchronized)) {
-            var10000 = synchronized;
+         if (Companion.finite(syncSpeed)) {
+            var10000 = syncSpeed;
          } else {
             var10000 = Vec3.ZERO;
             Intrinsics.checkNotNullExpressionValue(Vec3.ZERO, "ZERO");

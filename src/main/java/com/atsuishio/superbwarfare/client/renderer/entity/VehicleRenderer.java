@@ -100,13 +100,13 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
       } else {
          Integer var10000 = VehicleLightSampling.INSTANCE
             .skyLightOverride(pos.getY(), level.getMinBuildHeight(), level.getMaxBuildHeight(), level.dimensionType().hasSkyLight());
-         int native = var10000 != null ? var10000 : super.m_114508_(vehicle, pos);
-         return native < 15
+         int nativeVal = var10000 != null ? var10000 : super.m_114508_(vehicle, pos);
+         return nativeVal < 15
                && level.dimensionType().hasSkyLight()
                && level.hasChunk(pos.getX() >> 4, pos.getZ() >> 4)
                && pos.getY() >= level.getHeight(Types.WORLD_SURFACE, pos.getX(), pos.getZ())
             ? 15
-            : native;
+            : nativeVal;
       }
    }
 

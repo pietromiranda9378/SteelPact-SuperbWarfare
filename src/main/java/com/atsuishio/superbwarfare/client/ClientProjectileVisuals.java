@@ -87,19 +87,19 @@ public final class ClientProjectileVisuals {
          ClientLevel level = var10000;
          Entity var9 = level.getEntity(message.getNativeId());
          if (var9 != null) {
-            Entity native = var9;
-            if (Intrinsics.areEqual(native.getUUID(), message.getId())
-               && !native.isRemoved()
-               && !ClientProjectileTerrainImpacts.INSTANCE.hasTerminal$superbwarfare(native)
+            Entity nativeVal = var9;
+            if (Intrinsics.areEqual(nativeVal.getUUID(), message.getId())
+               && !nativeVal.isRemoved()
+               && !ClientProjectileTerrainImpacts.INSTANCE.hasTerminal$superbwarfare(nativeVal)
                && (
-                  (native instanceof SmoothedBallisticProjectile ? (SmoothedBallisticProjectile)native : null) != null
-                     ? !(native instanceof SmoothedBallisticProjectile ? (SmoothedBallisticProjectile)native : null).clientImpactConfirmed()
+                  (nativeVal instanceof SmoothedBallisticProjectile ? (SmoothedBallisticProjectile)native : null) != null
+                     ? !(nativeVal instanceof SmoothedBallisticProjectile ? (SmoothedBallisticProjectile)native : null).clientImpactConfirmed()
                      : true
                )) {
-               ProjectileEntity bullet = native instanceof ProjectileEntity ? (ProjectileEntity)native : null;
-               SmallCannonShellEntity shell = native instanceof SmallCannonShellEntity ? (SmallCannonShellEntity)native : null;
+               ProjectileEntity bullet = nativeVal instanceof ProjectileEntity ? (ProjectileEntity)native : null;
+               SmallCannonShellEntity shell = nativeVal instanceof SmallCannonShellEntity ? (SmallCannonShellEntity)native : null;
                if (bullet != null || shell != null) {
-                  ResolvedProjectileProfile profile = ProjectileProfiles.resolve(native);
+                  ResolvedProjectileProfile profile = ProjectileProfiles.resolve(nativeVal);
                   float[] rgb = bullet != null ? bullet.tracerRgb() : null;
                   ProjectileVisualStyle style = new ProjectileVisualStyle(
                      shell != null,
@@ -107,17 +107,17 @@ public final class ClientProjectileVisuals {
                      rgb != null ? rgb[1] : 0.87058824F,
                      rgb != null ? rgb[2] : 0.15294118F,
                      profile != null ? profile.getRenderScale() : 1.0F,
-                     ProjectileTrailProviders.suppressesNativeLaunchFx(native)
+                     ProjectileTrailProviders.suppressesNativeLaunchFx(nativeVal)
                   );
-                  UUID var10001 = native.getUUID();
+                  UUID var10001 = nativeVal.getUUID();
                   Intrinsics.checkNotNullExpressionValue(var10001, "getUUID(...)");
-                  long var10004 = ProjectileProfiles.shotSequence(native);
-                  int var10005 = AircraftRoundConsolidation.weight(native);
-                  int var10006 = native.tickCount;
-                  Vec3 var10007 = new Vec3(native.xo, native.yo, native.zo);
-                  Vec3 var10008 = native.position();
+                  long var10004 = ProjectileProfiles.shotSequence(nativeVal);
+                  int var10005 = AircraftRoundConsolidation.weight(nativeVal);
+                  int var10006 = nativeVal.tickCount;
+                  Vec3 var10007 = new Vec3(nativeVal.xo, nativeVal.yo, nativeVal.zo);
+                  Vec3 var10008 = nativeVal.position();
                   Intrinsics.checkNotNullExpressionValue(var10008, "position(...)");
-                  Vec3 var10009 = native.getDeltaMovement();
+                  Vec3 var10009 = nativeVal.getDeltaMovement();
                   Intrinsics.checkNotNullExpressionValue(var10009, "getDeltaMovement(...)");
                   float var10011;
                   if (bullet != null) {
@@ -129,7 +129,7 @@ public final class ClientProjectileVisuals {
 
                   this.begin(
                      var10001,
-                     native,
+                     nativeVal,
                      profile,
                      var10004,
                      var10005,
@@ -139,7 +139,7 @@ public final class ClientProjectileVisuals {
                      var10009,
                      style,
                      var10011,
-                     message.getFlight() == 1 ? 12000 : RangesKt.coerceAtLeast((message.getFlight() >>> 1) - native.tickCount, 1),
+                     message.getFlight() == 1 ? 12000 : RangesKt.coerceAtLeast((message.getFlight() >>> 1) - nativeVal.tickCount, 1),
                      message.getFlight() != 1 && (message.getFlight() & 1) != 0,
                      bullet != null ? bullet.clipsClientVisualTerrain() : true
                   );
@@ -211,12 +211,12 @@ public final class ClientProjectileVisuals {
       if (!flights.contains(id)) {
          if (renderer != null) {
             ProjectileVisualRenderer output = renderer;
-            boolean saturated = !flights.room(native != null);
+            boolean saturated = !flights.room(nativeVal != null);
             ProjectileVisualSeed var10000;
-            if (saturated && native == null) {
+            if (saturated && nativeVal == null) {
                var10000 = null;
             } else {
-               var10000 = output.begin(id, native, profile, sequence, weight, age, previous, position, velocity, style);
+               var10000 = output.begin(id, nativeVal, profile, sequence, weight, age, previous, position, velocity, style);
                if (var10000 == null) {
                   return;
                }
@@ -270,7 +270,7 @@ public final class ClientProjectileVisuals {
                   String now = "Required value was null.";
                   throw new IllegalStateException(now.toString());
                } else {
-                  var10001 = new ProjectileVisualFlights.Flight(id, seed, style.getFast(), gravity, lifetime, terrain, native != null, mayExtend);
+                  var10001 = new ProjectileVisualFlights.Flight(id, seed, style.getFast(), gravity, lifetime, terrain, nativeVal != null, mayExtend);
                   var23.add(var10001);
                }
             }

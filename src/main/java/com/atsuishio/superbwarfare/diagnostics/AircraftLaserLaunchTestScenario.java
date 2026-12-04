@@ -530,22 +530,22 @@ public final class AircraftLaserLaunchTestScenario {
 
       private final void begin() {
          if (this.index < this.runCases.size()) {
-            AircraftLaserLaunchTestScenario.Case case = this.runCases.get(this.index);
+            AircraftLaserLaunchTestScenario.Case caseVal = this.runCases.get(this.index);
             this.age = 0;
             this.paintedPoint = null;
             this.previousMissilePoint = null;
             this.closestApproach = Double.POSITIVE_INFINITY;
             JsonObject store = new JsonObject();
             int $i$a$_also_AircraftLaserLaunchTestScenario$Run$begin$result$1 = 0;
-            store.addProperty("Aircraft", case.getAircraft());
-            store.addProperty("Store", case.getStore());
-            store.addProperty("Mount", case.getMount());
+            store.addProperty("Aircraft", caseVal.getAircraft());
+            store.addProperty("Store", caseVal.getStore());
+            store.addProperty("Mount", caseVal.getMount());
             this.output.add((JsonElement)store);
             JsonObject result = store;
             this.row = store;
 
             try {
-               JsonElement var10000 = AircraftArmamentRegistry.INSTANCE.getStores().get(new ResourceLocation(case.getStore()));
+               JsonElement var10000 = AircraftArmamentRegistry.INSTANCE.getStores().get(new ResourceLocation(caseVal.getStore()));
                if (var10000 == null) {
                   $i$a$_also_AircraftLaserLaunchTestScenario$Run$begin$result$1 = 0;
                   String var35 = "Authored store unavailable";
@@ -590,7 +590,7 @@ public final class AircraftLaserLaunchTestScenario {
                               throw new IllegalStateException(var37.toString());
                            }
 
-                           EntityType var87 = (EntityType)ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(case.getAircraft()));
+                           EntityType var87 = (EntityType)ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(caseVal.getAircraft()));
                            if (var87 == null) {
                               throw new IllegalStateException("Authored aircraft entity unavailable".toString());
                            }
@@ -677,7 +677,7 @@ public final class AircraftLaserLaunchTestScenario {
                               Object element$iv = weapon.next();
                               JsonObject it = (JsonObject)element$iv;
                               int $i$a$_firstOrNull_AircraftLaserLaunchTestScenario$Run$begin$pair$1 = 0;
-                              if (Intrinsics.areEqual(it.get("Id").getAsString(), case.getMount())) {
+                              if (Intrinsics.areEqual(it.get("Id").getAsString(), caseVal.getMount())) {
                                  var10000 = (JsonElement)element$iv;
                                  break;
                               }
@@ -711,13 +711,13 @@ public final class AircraftLaserLaunchTestScenario {
                               JsonObject var59 = new JsonObject();
                               String fired = "Selections";
                               int $i$a$_also_AircraftLaserLaunchTestScenario$Run$begin$apply$1$1 = 0;
-                              var59.addProperty(case.getMount(), case.getStore());
+                              var59.addProperty(caseVal.getMount(), caseVal.getStore());
                               Unit it = Unit.INSTANCE;
                               var47.add(fired, (JsonElement)var59);
                               var59 = new JsonObject();
                               fired = "Counts";
                               $i$a$_also_AircraftLaserLaunchTestScenario$Run$begin$apply$1$1 = 0;
-                              var59.addProperty(case.getMount(), 1);
+                              var59.addProperty(caseVal.getMount(), 1);
                               it = Unit.INSTANCE;
                               var47.add(fired, (JsonElement)var59);
                               AircraftArmamentManager.diagnosticRequest$superbwarfare$default(
@@ -725,7 +725,7 @@ public final class AircraftLaserLaunchTestScenario {
                               );
                               JsonObject var52 = AircraftArmamentManager.snapshot(vehicle).getAsJsonObject("Selections");
                               if (var52 != null) {
-                                 JsonElement var57 = var52.get(case.getMount());
+                                 JsonElement var57 = var52.get(caseVal.getMount());
                                  if (var57 != null) {
                                     var97 = var57.getAsString();
                                     break label223;
@@ -735,7 +735,7 @@ public final class AircraftLaserLaunchTestScenario {
                               var97 = null;
                            }
 
-                           boolean selected = Intrinsics.areEqual(var97, case.getStore());
+                           boolean selected = Intrinsics.areEqual(var97, caseVal.getStore());
                            result.addProperty("LoadoutApplied", selected);
                            result.addProperty("AmmoAfterFit", this.pilotCount(ammox));
                            result.addProperty("AmmoCharged", this.pilotCount(ammox) == 0 && this.ammoCount(vehicle, ammox) == 0);
@@ -745,7 +745,7 @@ public final class AircraftLaserLaunchTestScenario {
                               throw new IllegalStateException(var55.toString());
                            }
 
-                           String weaponx = "AircraftStore:" + case.getMount();
+                           String weaponx = "AircraftStore:" + caseVal.getMount();
                            int slot = vehicle.getWeaponIds(0).indexOf(weaponx);
                            if (slot < 0) {
                               int $i$a$_check_AircraftLaserLaunchTestScenario$Run$begin$9 = 0;
@@ -777,14 +777,14 @@ public final class AircraftLaserLaunchTestScenario {
                               result.addProperty("NoDesignationAtLaunch", (var108 != null ? var108.getPosition() : null) == null);
                               JsonObject after = new JsonObject();
                               int $i$a$_also_AircraftLaserLaunchTestScenario$Run$begin$fire$1 = 0;
-                              after.addProperty("Pair", case.getMount());
+                              after.addProperty("Pair", caseVal.getMount());
                               AircraftArmamentManager.diagnosticRequest$superbwarfare$default(
                                  AircraftArmamentManager.INSTANCE, this.player, vehicle, "FIRE", after, false, false, 48, null
                               );
                               after = AircraftArmamentManager.snapshot(vehicle);
                               JsonObject var98 = after.getAsJsonObject("Fired");
                               if (var98 != null) {
-                                 var10000 = var98.get(case.getMount());
+                                 var10000 = var98.get(caseVal.getMount());
                                  if (var10000 != null) {
                                     var100 = var10000.getAsInt();
                                     break label204;
