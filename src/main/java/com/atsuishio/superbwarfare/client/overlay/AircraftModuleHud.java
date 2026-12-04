@@ -644,7 +644,7 @@ public final class AircraftModuleHud {
                Object element$iv = var77.next();
                String it = (String)element$iv;
                int $i$a$_any_AircraftModuleHud$build$2 = 0;
-               if (StringsKt.contains(var65, it, false)) {
+               if (StringsKt.contains((CharSequence)var65, (CharSequence)it, false)) {
                   var129 = true;
                   break;
                }

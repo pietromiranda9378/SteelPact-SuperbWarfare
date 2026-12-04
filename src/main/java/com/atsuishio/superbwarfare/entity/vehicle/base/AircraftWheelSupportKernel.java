@@ -199,7 +199,7 @@ public final class AircraftWheelSupportKernel {
                }
             }
 
-            Double var179 = CollectionsKt.minOrNull((List)destination$iv$ivx);
+            Double var179 = CollectionsKt.minOrNull((Iterable<Double>)(List)destination$iv$ivx);
             if (var179 == null) {
                return unchanged;
             } else {

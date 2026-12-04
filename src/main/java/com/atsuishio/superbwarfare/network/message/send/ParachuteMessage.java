@@ -64,7 +64,7 @@ public final class ParachuteMessage extends ServerPacketPayload {
    private static final Unit handler$lambda$2(ServerPlayer $player, ICuriosItemHandler c) {
       Intrinsics.checkNotNullParameter($player, "$player");
       Intrinsics.checkNotNullParameter(c, "c");
-      c.findFirstCurio((Item)ModItems.PARACHUTE.get()).ifPresent(_a0 -> ParachuteMessage.handler$lambda$2$lambda$0(player, (SlotResult)_a0));
+      c.findFirstCurio((Item)ModItems.PARACHUTE.get()).ifPresent(_a0 -> ParachuteMessage.handler$lambda$2$lambda$0($player, (SlotResult)_a0));
       return Unit.INSTANCE;
    }
 

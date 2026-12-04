@@ -416,7 +416,7 @@ public final class AircraftWreckFire {
             var47 = new DefaultVehicleResource.AfterburnerResource.Outlet[0];
          }
 
-         $this$orEmpty$iv = ArraysKt.take(var47, 4);
+         $this$orEmpty$iv = CollectionsKt.take((Iterable)var47, 4);
          $i$f$orEmpty = 0;
          var destination$iv$iv = new ArrayList();
          int $i$f$mapNotNullTo = 0;
@@ -464,7 +464,7 @@ public final class AircraftWreckFire {
             var47 = new DefaultVehicleResource.EngineExhaustResource.Origin[0];
          }
 
-         $this$orEmpty$iv = ArraysKt.take(var47, 4);
+         $this$orEmpty$iv = CollectionsKt.take((Iterable)var47, 4);
          $i$f$orEmpty = 0;
          var destination$iv$iv = new ArrayList();
          int $i$f$mapNotNullTo = 0;

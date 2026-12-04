@@ -1289,7 +1289,7 @@ public final class VehicleAimController {
                }
 
             }));
-         VehicleGunStabilizerState.step$default(this.turretStabilizer, specx, disturbance.getYaw(), disturbance.getPitch(), operational, 0.0F, 16, null);
+         this.turretStabilizer.step(specx, disturbance.getYaw(), disturbance.getPitch(), operational, 0.05F);
          return new VehicleAimController.StabilizerResidual(this.turretStabilizer.getYawResidual(), this.turretStabilizer.getPitchResidual(), specx);
       } else {
          this.turretStabilizer.reset();
@@ -1323,7 +1323,7 @@ public final class VehicleAimController {
             );
          boolean operational = this.vehicle.isVehicleGunStabilizerOperational(VehicleAimChannel.PASSENGER_WEAPON)
             && !VehicleGunStabilizerMath.INSTANCE.overturned(_a0 -> VehicleAimController.stationStabilizerResidual$lambda$29(this, base, _a0));
-         VehicleGunStabilizerState.step$default(this.stationStabilizer, specx, disturbance.getYaw(), disturbance.getPitch(), operational, 0.0F, 16, null);
+         this.stationStabilizer.step(specx, disturbance.getYaw(), disturbance.getPitch(), operational, 0.05F);
          return new VehicleAimController.StabilizerResidual(this.stationStabilizer.getYawResidual(), this.stationStabilizer.getPitchResidual(), specx);
       } else {
          this.stationStabilizer.reset();

@@ -569,7 +569,7 @@ public final class RadarDisplayState {
          double timex = Util.getMillis() / 50.0;
          double ppiSweepDeg = timex * 9.0 % 360.0;
          if (status != RadarDisplayState.Status.ACTIVE) {
-            double shownScale = rangeOverride != null ? RangesKt.coerceIn(rangeOverride, 250.0, maxScale) : Math.min(1000.0, maxScale);
+            double shownScale = rangeOverride != null ? RangesKt.coerceIn((double)rangeOverride, 250.0, maxScale) : Math.min(1000.0, maxScale);
             return new RadarDisplayState(
                shownScale, heading, 0.0, CollectionsKt.emptyList(), false, status != RadarDisplayState.Status.NO_RADAR, false, modeOverride, ppiSweepDeg, range
             );
@@ -643,7 +643,7 @@ public final class RadarDisplayState {
                var150 = CollectionsKt.emptyList();
             }
 
-            for (Entity e : var150) {
+            for (Entity e : (List<Entity>)var150) {
                if (e != vehicle && !e.isRemoved()) {
                   if (e instanceof VehicleEntity) {
                      if (FarVehicleClient.INSTANCE.shouldUseRenderCopy((VehicleEntity)e)) {
@@ -722,7 +722,7 @@ public final class RadarDisplayState {
                if (rangeOverride != null) {
                   double $this$filter$iv = rangeOverride;
                   if (!Double.isInfinite($this$filter$iv) && !Double.isNaN($this$filter$iv) && rangeOverride > 0.0) {
-                     var154 = RangesKt.coerceIn(rangeOverride, 250.0, Math.max(maxScale, 4000.0));
+                     var154 = RangesKt.coerceIn((double)rangeOverride, 250.0, Math.max(maxScale, 4000.0));
                      break label468;
                   }
                }

@@ -18,9 +18,7 @@ public final class NativeProjectileEventRecords implements KSerializer<List<? ex
    @NotNull
    public static final NativeProjectileEventRecords INSTANCE = new NativeProjectileEventRecords();
    @NotNull
-   private static final SerialDescriptor descriptor = SerialDescriptorsKt.buildClassSerialDescriptor$default(
-      "NativeProjectileEventRecords", new SerialDescriptor[0], null, 4, null
-   );
+   private static final SerialDescriptor descriptor = SerialDescriptorsKt.buildClassSerialDescriptor("NativeProjectileEventRecords", new SerialDescriptor[0], _b -> kotlin.Unit.INSTANCE);
 
    private NativeProjectileEventRecords() {
    }

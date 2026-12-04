@@ -462,9 +462,7 @@ public final class AircraftTerrainMotionSolver {
          damage = FixedWingImpactModel.INSTANCE
             .strongest(
                damage,
-               FixedWingImpactModel.evaluate$default(
-                  FixedWingImpactModel.INSTANCE, RangesKt.coerceAtMost(sink * sink, totalSquared), totalSquared, true, false, 8, null
-               )
+               FixedWingImpactModel.INSTANCE.evaluate(RangesKt.coerceAtMost(sink * sink, totalSquared), totalSquared, true, false)
             );
       }
 

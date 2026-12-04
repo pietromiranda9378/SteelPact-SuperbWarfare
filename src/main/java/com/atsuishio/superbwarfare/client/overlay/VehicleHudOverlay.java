@@ -755,7 +755,7 @@ public final class VehicleHudOverlay extends CommonOverlay {
    private static final Unit renderPassengerInfo$lambda$5(ObjectRef $name, ICuriosItemHandler c) {
       Intrinsics.checkNotNullParameter($name, "$name");
       Intrinsics.checkNotNullParameter(c, "c");
-      c.findFirstCurio((Item)ModItems.DOG_TAG.get()).ifPresent(_a0 -> VehicleHudOverlay.renderPassengerInfo$lambda$5$lambda$3(name, (SlotResult)_a0));
+      c.findFirstCurio((Item)ModItems.DOG_TAG.get()).ifPresent(_a0 -> VehicleHudOverlay.renderPassengerInfo$lambda$5$lambda$3($name, (SlotResult)_a0));
       return Unit.INSTANCE;
    }
 

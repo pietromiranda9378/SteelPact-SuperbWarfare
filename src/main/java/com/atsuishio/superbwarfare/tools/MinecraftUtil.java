@@ -198,7 +198,7 @@ public final class MinecraftUtil {
 
    public static final void sendPacketToServer(@NotNull Object packet) {
       Intrinsics.checkNotNullParameter(packet, "packet");
-      if (ClientPacketBudget.admit$default(ClientPacketBudget.INSTANCE, packet, 0L, 2, null)) {
+      if (ClientPacketBudget.INSTANCE.admit(packet, System.nanoTime())) {
          NetworkTelemetry.recordSystemWork$default(NetworkTelemetry.INSTANCE, "dispatch.to_server", 0, 0, 0, 0, 0L, 62, null);
          NetworkRegistry.PACKET_HANDLER.sendToServer(packet);
       }

@@ -41,7 +41,7 @@ public final class FuMO25ScreenHelper {
       return pos;
    }
 
-   public static final void setPos(@Nullable BlockPos var0) {
+   public static final void setPos(@Nullable BlockPos value) {
       pos = value;
    }
 
@@ -56,7 +56,7 @@ public final class FuMO25ScreenHelper {
       return (List<Entity>)(Object)((List<Entity>)(Object)(entities));
    }
 
-   public static final void setEntities(@Nullable List<? extends Entity> var0) {
+   public static final void setEntities(@Nullable List<? extends Entity> value) {
       entities = value;
    }
 

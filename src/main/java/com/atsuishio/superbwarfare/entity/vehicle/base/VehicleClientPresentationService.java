@@ -309,30 +309,7 @@ public final class VehicleClientPresentationService {
                            var10000 = null;
                         } else {
                            String reboundWeaponName = var35;
-                           var10000 = VehicleAimPresentationFrame.copy$default(
-                              var24,
-                              null,
-                              0,
-                              null,
-                              0,
-                              weaponIndex,
-                              reboundWeaponName,
-                              null,
-                              var24.getAim().copy(var24.getAim().getChannel(), var24.getAim().getSeatIndex(), weaponIndex, var24.getAim().getMode(), var24.getAim().getActualYaw(), var24.getAim().getActualPitch(), var24.getAim().getPresentationServerTick(), var24.getAim().getSourceServerTick(), var24.getAim().getTailHeld(), var24.getAim().getContextRebound(), var24.getAim().getLowerSequence(), var24.getAim().getUpperSequence(), var24.getAim().getAlpha(), false, var24.getAim().getLaidRangeBlocks()),
-                              null,
-                              null,
-                              0.0F,
-                              0.0F,
-                              null,
-                              null,
-                              null,
-                              null,
-                              null,
-                              0,
-                              false,
-                              524111,
-                              null
-                           );
+                           var10000 = ((var24)).copy(((var24)).getVehicleUuid(), ((var24)).getPresentationEpoch(), ((var24)).getChannel(), ((var24)).getSeatIndex(), weaponIndex, reboundWeaponName, ((var24)).getSource(), var24.getAim().copy(var24.getAim().getChannel(), var24.getAim().getSeatIndex(), weaponIndex, var24.getAim().getMode(), var24.getAim().getActualYaw(), var24.getAim().getActualPitch(), var24.getAim().getPresentationServerTick(), var24.getAim().getSourceServerTick(), var24.getAim().getTailHeld(), var24.getAim().getContextRebound(), var24.getAim().getLowerSequence(), var24.getAim().getUpperSequence(), var24.getAim().getAlpha(), false, var24.getAim().getLaidRangeBlocks()), ((var24)).getSourceChassis(), ((var24)).getPresentedChassis(), ((var24)).getPresentedTurretYaw(), ((var24)).getPresentedTurretPitch(), ((var24)).getPresentedStationYaw(), ((var24)).getPresentedStationPitch(), ((var24)).getAuthoritativeWorldDirection(), ((var24)).getAttachments(), ((var24)).getMuzzle(), ((var24)).getCapturedClientTick(), ((var24)).getContinuityReprojected());
                         }
                         break label98;
                      }

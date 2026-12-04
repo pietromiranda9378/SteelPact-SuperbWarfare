@@ -2478,7 +2478,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       Intrinsics.checkNotNullParameter(reason, "reason");
       this.clearFlightPilotControls();
       if (!this.level().isClientSide) {
-         VehicleReloadAudio.cancel$default(this, null, "vehicle_removed", 2, null);
+         VehicleReloadAudio.cancel(this, null, "vehicle_removed");
       }
 
       if (!this.level().isClientSide && reason != RemovalReason.DISCARDED && reason != RemovalReason.UNLOADED_WITH_PLAYER) {
@@ -8816,32 +8816,9 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                                     presentedAttachments.getServerTick(),
                                     this.level().getGameTime()
                                  );
-                                 return VehicleAimPresentationFrame.copy$default(
-                                    previous,
-                                    null,
-                                    0,
-                                    null,
-                                    0,
-                                    0,
-                                    null,
-                                    null,
-                                    previous.getAim().copy(previous.getAim().getChannel(), previous.getAim().getSeatIndex(), previous.getAim().getSelectedWeaponIndex(), previous.getAim().getMode(), previous.getAim().getActualYaw(), previous.getAim().getActualPitch(), presentedChassis.getPresentationServerTick(), previous.getAim().getSourceServerTick(), true, previous.getAim().getContextRebound(), previous.getAim().getLowerSequence(), previous.getAim().getUpperSequence(), previous.getAim().getAlpha(), false, previous.getAim().getLaidRangeBlocks()),
-                                    null,
-                                    presentedChassis,
-                                    var32,
-                                    presentedTurretPitch,
-                                    presentedStationYaw,
-                                    presentedStationPitch,
-                                    presentedTurretYaw,
-                                    presentedAttachments,
-                                    new VehicleMuzzleFrame(
+                                 return ((previous)).copy(((previous)).getVehicleUuid(), ((previous)).getPresentationEpoch(), ((previous)).getChannel(), ((previous)).getSeatIndex(), ((previous)).getSelectedWeaponIndex(), ((previous)).getWeaponName(), ((previous)).getSource(), previous.getAim().copy(previous.getAim().getChannel(), previous.getAim().getSeatIndex(), previous.getAim().getSelectedWeaponIndex(), previous.getAim().getMode(), previous.getAim().getActualYaw(), previous.getAim().getActualPitch(), presentedChassis.getPresentationServerTick(), previous.getAim().getSourceServerTick(), true, previous.getAim().getContextRebound(), previous.getAim().getLowerSequence(), previous.getAim().getUpperSequence(), previous.getAim().getAlpha(), false, previous.getAim().getLaidRangeBlocks()), ((previous)).getSourceChassis(), presentedChassis, var32, presentedTurretPitch, presentedStationYaw, presentedStationPitch, presentedTurretYaw, presentedAttachments, new VehicleMuzzleFrame(
                                        previous.getWeaponName(), muzzlePositionx, presentedTurretYaw, effectPosition, effectDirection, frameReference
-                                    ),
-                                    0,
-                                    true,
-                                    131455,
-                                    null
-                                 );
+                                    ), ((previous)).getCapturedClientTick(), true);
                               }
                            }
                         }

@@ -199,7 +199,7 @@ public final class VehicleWeaponHudAmmo {
 
                List var43 = (List)destination$iv$ivx;
                var41 = var19;
-               var10001 = (Integer)CollectionsKt.maxOrNull(var43);
+               var10001 = (Integer)CollectionsKt.maxOrNull((Iterable<Integer>)(List)var43);
             }
 
             Integer var21 = var10001;

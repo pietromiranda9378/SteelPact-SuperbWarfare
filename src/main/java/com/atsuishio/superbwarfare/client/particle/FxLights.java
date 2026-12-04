@@ -144,7 +144,7 @@ public final class FxLights {
       return enabled;
    }
 
-   public static final void setEnabled(boolean var0) {
+   public static final void setEnabled(boolean value) {
       enabled = value;
    }
 

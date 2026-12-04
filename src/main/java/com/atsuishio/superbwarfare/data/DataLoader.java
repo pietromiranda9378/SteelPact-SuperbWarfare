@@ -68,7 +68,7 @@ public final class DataLoader {
    @NotNull
    public static final Gson GSON;
    @NotNull
-   private static final Json JSON = JsonKt.Json$default(null, DataLoader::JSON$lambda$0, 1, null);
+   private static final Json JSON = JsonKt.Json(kotlinx.serialization.json.Json.Default, DataLoader::JSON$lambda$0);
    @JvmField
    @NotNull
    public static final LoadingCache<Object, JsonObject> JSON_OBJECT_CACHE;

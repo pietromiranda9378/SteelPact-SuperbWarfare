@@ -38,7 +38,7 @@ public abstract non-sealed class ServerPacketPayload extends PacketPayload {
             NetworkTelemetry.INSTANCE.recordReject(registered, PacketRejectReason.MISSING_SENDER);
             networkContext.setPacketHandled(true);
          } else {
-            switch (NetworkPacketGuard.check$default(NetworkPacketGuard.INSTANCE, player, registered, 0L, 4, null)) {
+            switch (NetworkPacketGuard.INSTANCE.check(player, registered, System.nanoTime())) {
                case ADMIT:
                   if (!NetworkTelemetry.INSTANCE.tryEnqueue(registered)) {
                      player.connection.disconnect((Component)Component.literal("Superb Warfare network work queue is overloaded; reconnect after recovery."));

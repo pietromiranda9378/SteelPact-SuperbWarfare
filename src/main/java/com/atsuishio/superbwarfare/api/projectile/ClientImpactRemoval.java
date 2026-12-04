@@ -362,19 +362,7 @@ public final class ClientImpactRemoval {
          return null;
       } else {
          ClientLevel level = var10000;
-         ClientImpactClip.Contact var5 = ClientImpactClip.clip$default(
-            (Level)level,
-            null,
-            from,
-            to,
-            _a0 -> ClientImpactRemoval.replayContact$lambda$6(source, _a0),
-            _a0 -> ClientImpactRemoval.replayContact$lambda$7(level, _a0),
-            ClientImpactClip.BodyTest.SHELL,
-            null,
-            null,
-            384,
-            null
-         );
+         ClientImpactClip.Contact var5 = ClientImpactClip.INSTANCE.clip((Level)level, null, from, to, _a0 -> ClientImpactRemoval.replayContact$lambda$6(source, _a0), _a0 -> ClientImpactRemoval.replayContact$lambda$7(level, _a0), ClientImpactClip.BodyTest.SHELL, null, null);
          return var5 != null ? var5.getPoint() : null;
       }
    }

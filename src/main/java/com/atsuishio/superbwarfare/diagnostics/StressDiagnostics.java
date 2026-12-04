@@ -1028,7 +1028,7 @@ public final class StressDiagnostics {
                      var10000 = natives;
                   }
 
-                  for (String name : var10000) {
+                  for (String name : (List<String>)var10000) {
                      Pair key = TuplesKt.to(vehicle, name);
                      Map $this$getOrPut$iv = this.cadence;
                      int $i$f$getOrPut = 0;

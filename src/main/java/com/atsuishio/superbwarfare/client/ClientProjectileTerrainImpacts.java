@@ -464,7 +464,7 @@ public final class ClientProjectileTerrainImpacts {
    @JvmStatic
    public static final boolean hidden(@NotNull UUID id) {
       Intrinsics.checkNotNullParameter(id, "id");
-      return ClientVisualTerrainContacts.ended$default(contacts, id, 0L, 2, null);
+      return contacts.ended(id, Long.MIN_VALUE);
    }
 
    @JvmStatic
@@ -613,7 +613,7 @@ public final class ClientProjectileTerrainImpacts {
                   ClientVisualTerrainContacts var6 = contacts;
                   UUID var8 = entity.getUUID();
                   Intrinsics.checkNotNullExpressionValue(var8, "getUUID(...)");
-                  if (!ClientVisualTerrainContacts.ended$default(var6, var8, 0L, 2, null)) {
+                  if (!var6.ended(var8, Long.MIN_VALUE)) {
                      UUID var7 = entity.getUUID();
                      Intrinsics.checkNotNullExpressionValue(var7, "getUUID(...)");
                      if (FlightRoundVisuals.ownsClientPresentation(var7)) {

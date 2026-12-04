@@ -954,7 +954,7 @@ public abstract class FastThrowableProjectile
          throw new IllegalStateException(var4.toString());
       } else if (!this.isRemoved() && !this.clientImpact.getStopped() && !this.clientImpact.getPending()) {
          if (super.tickCount >= step) {
-            ClientImpactState.stop$default(this.clientImpact, point, false, step, true, 0, false, 48, null);
+            this.clientImpact.stop(point, false, step, true, -1, false);
             this.clientImpact.noteLinger(ClientServerClock.getLatest());
             this.ballisticCorrection.clear();
             ClientFlightPresentation var10000 = this.clientPresentation();

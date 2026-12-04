@@ -186,7 +186,7 @@ public final class AircraftStorePerformance {
             int $i$a$_let_AircraftStorePerformance$motorStats$turnRate$1 = 0;
             Double var29 = INSTANCE.number(flight, "TurnDegreesPerSecond");
             if (var29 != null) {
-               var25 = RangesKt.coerceAtMost(var29, corner);
+               var25 = RangesKt.coerceAtMost((double)var29, (double)corner);
                break label56;
             }
          }

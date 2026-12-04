@@ -894,7 +894,7 @@ public final class AircraftLaserLaunchTestScenario {
                   Intrinsics.checkNotNullExpressionValue(var37, "getUUID(...)");
                   Vec3 var10002 = this.paintedPoint;
                   Intrinsics.checkNotNull(this.paintedPoint);
-                  AircraftDesignationData.put$default(var31, var37, var10002, null, 4, null);
+                  var31.put(var37, var10002, null);
                   CompoundTag saved = new CompoundTag();
                   projectile.addAdditionalSaveData(saved);
                   result.addProperty("InheritedSidewaysSpeed", saved.getDouble("GuidedPropulsionInheritedX"));

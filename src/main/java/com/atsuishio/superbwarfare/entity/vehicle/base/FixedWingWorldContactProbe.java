@@ -390,19 +390,7 @@ public final class FixedWingWorldContactProbe {
                                           continue;
                                        }
                                     } else {
-                                       FixedWingContactSurface.Result surface = FixedWingContactSurface.resolve$default(
-                                          FixedWingContactSurface.INSTANCE,
-                                          body,
-                                          movement,
-                                          obstaclex,
-                                          rawx,
-                                          compactTerrain,
-                                          surfaceBudget,
-                                          false,
-                                          false,
-                                          192,
-                                          null
-                                       );
+                                       FixedWingContactSurface.Result surface = FixedWingContactSurface.INSTANCE.resolve(body, movement, obstaclex, rawx, compactTerrain, surfaceBudget, false, false);
                                        if (!surface.getComplete()) {
                                           complete = false;
                                        }

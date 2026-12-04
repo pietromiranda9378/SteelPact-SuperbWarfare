@@ -1595,7 +1595,7 @@ public final class FlightDisplayState {
                         $i$a$_takeIf_FlightDisplayState$Companion$sample$3 = 0;
                         boolean var82 = !Double.isInfinite(var211) && !Double.isNaN(var211);
                         var192 = var82 ? var201 : null;
-                        Double var10015 = var192 != null ? RangesKt.coerceAtLeast(var192, 0.0) : null;
+                        Double var10015 = var192 != null ? RangesKt.coerceAtLeast((double)var192, 0.0) : null;
                         var201 = Mth.wrapDegrees(vehicle.getYRot() - vehicle.yRotO) * 20.0;
                         var211 = var201.doubleValue();
                         Double var288 = var10015;

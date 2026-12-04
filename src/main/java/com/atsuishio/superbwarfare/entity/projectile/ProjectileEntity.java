@@ -1018,19 +1018,7 @@ public class ProjectileEntity
    private final ClientImpactClip.Contact clientContact(Vec3 from, Vec3 to) {
       Level level = this.level();
       Intrinsics.checkNotNull(level);
-      return ClientImpactClip.clip$default(
-         level,
-         (Entity)this,
-         from,
-         to,
-         this.clipShooterId,
-         this.clipShooterRootId,
-         this.isPenetrating ? null : _a0 -> ProjectileEntity.clientContact$lambda$30(level, _a0),
-         ClientImpactClip.BodyTest.BULLET,
-         null,
-         256,
-         null
-      );
+      return ClientImpactClip.INSTANCE.clip(level, (Entity)this, from, to, this.clipShooterId, this.clipShooterRootId, this.isPenetrating ? null : _a0 -> ProjectileEntity.clientContact$lambda$30(level, _a0), ClientImpactClip.BodyTest.BULLET, null);
    }
 
    @Override
@@ -1175,7 +1163,7 @@ public class ProjectileEntity
          throw new IllegalStateException(var4.toString());
       } else if (!this.isRemoved() && !this.clientImpact.getStopped() && !this.clientImpact.getPending()) {
          if (super.tickCount >= step) {
-            ClientImpactState.stop$default(this.clientImpact, point, false, step, true, 0, false, 48, null);
+            this.clientImpact.stop(point, false, step, true, -1, false);
             this.clientImpact.noteLinger(ClientServerClock.getLatest());
             this.ballisticCorrection.clear();
             ClientFlightPresentation var10000 = this.clientPresentation();

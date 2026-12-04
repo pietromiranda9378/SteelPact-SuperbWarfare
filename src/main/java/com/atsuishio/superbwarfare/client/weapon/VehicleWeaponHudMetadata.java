@@ -184,7 +184,7 @@ public final class VehicleWeaponHudMetadata {
             }
          }
 
-         Integer var27 = (Integer)CollectionsKt.minOrNull((List)destination$iv$iv);
+         Integer var27 = (Integer)CollectionsKt.minOrNull((Iterable<Integer>)(List)destination$iv$iv);
          return var27 != null ? var27 : 0;
       }
    }

@@ -64,7 +64,7 @@ public final class VehicleAudioMix {
             }
          }
 
-         ArraysKt.copyInto$default(values, levels, 0, 0, 0, 14, null);
+         ArraysKt.copyInto(values, levels, 0, 0, values.length);
       }
    }
 

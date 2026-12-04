@@ -1367,7 +1367,7 @@ public final class AfterburnerPlumes {
       return shader;
    }
 
-   public static final void setShader(@Nullable ShaderInstance var0) {
+   public static final void setShader(@Nullable ShaderInstance value) {
       shader = value;
    }
 
@@ -1382,7 +1382,7 @@ public final class AfterburnerPlumes {
       return afterburnerShader;
    }
 
-   public static final void setAfterburnerShader(@Nullable ShaderInstance var0) {
+   public static final void setAfterburnerShader(@Nullable ShaderInstance value) {
       afterburnerShader = value;
    }
 

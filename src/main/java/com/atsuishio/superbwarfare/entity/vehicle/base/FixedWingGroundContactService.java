@@ -491,9 +491,7 @@ if (var65 instanceof Collection && ((Collection)var65).isEmpty()) {
                   && safeAttitude
                   && safeAuthoredSupport
                   && (safeNativeSupport || authored != null && observed.getLandingGear() && authored.getNormal().y >= 0.7);
-               FixedWingImpactModel.Damage damage = FixedWingImpactModel.evaluate$default(
-                  FixedWingImpactModel.INSTANCE, normalSquared, speedSquared, safeGear, false, 8, null
-               );
+               FixedWingImpactModel.Damage damage = FixedWingImpactModel.INSTANCE.evaluate(normalSquared, speedSquared, safeGear, false);
                if (!(damage.getHealthFraction() <= 0.0) && (damage.getDestructive() || this.vehicle.getCollisionCoolDown() <= 0)) {
                   RegistryAccess var88 = this.vehicle.level().registryAccess();
                   Intrinsics.checkNotNullExpressionValue(var88, "registryAccess(...)");

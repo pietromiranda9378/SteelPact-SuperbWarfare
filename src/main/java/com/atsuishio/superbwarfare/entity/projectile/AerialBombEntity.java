@@ -430,7 +430,7 @@ public class AerialBombEntity extends DestroyableProjectile {
                            } else {
                               AircraftBombFlight.Glide.Companion var27 = AircraftBombFlight.Glide.Companion;
                               Intrinsics.checkNotNull(datax);
-                              AircraftBombFlight.Glide glide = AircraftBombFlight.Glide.Companion.of$default(var27, datax, null, 2, null);
+                              AircraftBombFlight.Glide glide = var27.of(datax, AircraftBombFlight.Glide.Companion.getDEFAULT());
                               if (target != null) {
                                  int $i$a$_let_AerialBombEntity$flightTick$desired$1 = 0;
                                  var25 = this.position();

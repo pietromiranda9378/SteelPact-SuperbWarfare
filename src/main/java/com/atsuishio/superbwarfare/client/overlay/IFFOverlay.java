@@ -315,7 +315,7 @@ public final class IFFOverlay extends CommonOverlay {
       Intrinsics.checkNotNullParameter($player, "$player");
       Intrinsics.checkNotNullParameter($level, "$level");
       Intrinsics.checkNotNullParameter(c, "c");
-      c.findFirstCurio((Item)ModItems.IFF.get()).ifPresent(_a0 -> IFFOverlay.onIFFClientTick$lambda$3$lambda$1(player, level, (SlotResult)_a0));
+      c.findFirstCurio((Item)ModItems.IFF.get()).ifPresent(_a0 -> IFFOverlay.onIFFClientTick$lambda$3$lambda$1($player, $level, (SlotResult)_a0));
       return Unit.INSTANCE;
    }
 

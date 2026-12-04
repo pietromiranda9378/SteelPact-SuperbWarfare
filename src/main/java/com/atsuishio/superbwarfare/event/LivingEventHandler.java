@@ -256,7 +256,7 @@ public final class LivingEventHandler {
 
                   Player var17 = (Player)sourceEntity;
                   Object[] var14 = new Object[]{
-                     FormatTool.format2D$default(damage, null, 2, null), FormatTool.format1D(entity.position().distanceTo(sourceEntity.position()), "m")
+                     FormatTool.format2D(damage, ""), FormatTool.format1D(entity.position().distanceTo(sourceEntity.position()), "m")
                   };
                   var17.displayClientMessage((Component)Component.translatable("tips.superbwarfare.target.damage", var14), false);
                }

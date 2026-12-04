@@ -152,7 +152,7 @@ public final class RadarSetTargetMessage extends ServerPacketPayload {
       $this$forEach$iv = SequencesKt.filter(var12, _a0 -> RadarSetTargetMessage.handler$lambda$2$lambda$0($player, ((AutoAimableEntity)_a0)));
       $i$f$filterIsInstance = 0;
 
-      for (Object element$iv : $this$forEach$iv) {
+      for (Object element$iv : SequencesKt.asIterable($this$forEach$iv)) {
          AutoAimableEntity itx = (AutoAimableEntity)element$iv;
          int $i$a$_forEach_RadarSetTargetMessage$handler$1$2 = 0;
          itx.setTargetUUID(this$0.target.toString());

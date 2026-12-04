@@ -452,7 +452,7 @@ public final class AircraftProjectileDamage {
                   case 2 -> sectioned ? AircraftHitRules.shell(caliber) : Math.max(maxHealth, (double)vehicle.getHealth());
                   case 3 -> AircraftHitRules.rocket(maxHealth);
                   case 4 -> AircraftHitRules.atgm(maxHealth);
-                  case 5 -> AircraftHitRules.missile$default(TntEquivalents.resolve((Entity)projectile), maxHealth, 0.0, 4, null);
+                  case 5 -> AircraftHitRules.missile(TntEquivalents.resolve((Entity)projectile), maxHealth, 1.0);
                };
                if (damage == null) {
                   Level var36 = vehicle.level();

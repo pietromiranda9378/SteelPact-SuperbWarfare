@@ -3909,7 +3909,7 @@ public final class AircraftArmamentManager {
                                     AircraftDesignationData var72 = var71.get(var82);
                                     UUID var83 = vehicle.getUUID();
                                     Intrinsics.checkNotNullExpressionValue(var83, "getUUID(...)");
-                                    if (!AircraftDesignationData.put$default(var72, var83, null, null, 4, null)) {
+                                    if (!var72.put(var83, null, null)) {
                                        int $i$a$_require_AircraftArmamentManager$handle$8 = 0;
                                        String var37 = "Designation storage is full.";
                                        throw new IllegalArgumentException(var37.toString());
@@ -5513,7 +5513,7 @@ public final class AircraftArmamentManager {
       var destination$iv$ivxxx = new ArrayList(CollectionsKt.collectionSizeOrDefault((Iterable)display, 10));
       int $i$f$mapTox = 0;
 
-      for (Object item$iv$iv : display) {
+      for (Object item$iv$iv : (Iterable)display) {
          Object var121 = null;
          String weaponx;
          JsonObject storex;

@@ -395,9 +395,9 @@ public final class KillMessageOverlay extends CommonOverlay {
    }
 
    public final boolean shouldRenderDogTagIcon(@Nullable LivingEntity living) {
-      boolean[] var3 = new boolean[]{false};
+      boolean[] flag = new boolean[]{false};
       CuriosApi.getCuriosInventory(living).ifPresent(_a0 -> KillMessageOverlay.shouldRenderDogTagIcon$lambda$14(flag, (ICuriosItemHandler)_a0));
-      return var3[0] && (Boolean)DisplayConfig.DOG_TAG_ICON_VISIBLE.get();
+      return flag[0] && (Boolean)DisplayConfig.DOG_TAG_ICON_VISIBLE.get();
    }
 
    public final void renderDogTagIcon(@NotNull GuiGraphics guiGraphics, @Nullable LivingEntity living, float x, float y) {
@@ -423,7 +423,7 @@ public final class KillMessageOverlay extends CommonOverlay {
    private static final Unit getEntityName$lambda$2(ObjectRef $name, String $entityName, ICuriosItemHandler c) {
       Intrinsics.checkNotNullParameter($name, "$name");
       Intrinsics.checkNotNullParameter(c, "c");
-      c.findFirstCurio((Item)ModItems.DOG_TAG.get()).ifPresent(_a0 -> KillMessageOverlay.getEntityName$lambda$2$lambda$0(name, entityName, (SlotResult)_a0));
+      c.findFirstCurio((Item)ModItems.DOG_TAG.get()).ifPresent(_a0 -> KillMessageOverlay.getEntityName$lambda$2$lambda$0($name, $entityName, (SlotResult)_a0));
       return Unit.INSTANCE;
    }
 
@@ -451,7 +451,7 @@ public final class KillMessageOverlay extends CommonOverlay {
    private static final Unit getEntityName$lambda$6(ObjectRef $name, ICuriosItemHandler c) {
       Intrinsics.checkNotNullParameter($name, "$name");
       Intrinsics.checkNotNullParameter(c, "c");
-      c.findFirstCurio((Item)ModItems.DOG_TAG.get()).ifPresent(_a0 -> KillMessageOverlay.getEntityName$lambda$6$lambda$4(name, (SlotResult)_a0));
+      c.findFirstCurio((Item)ModItems.DOG_TAG.get()).ifPresent(_a0 -> KillMessageOverlay.getEntityName$lambda$6$lambda$4($name, (SlotResult)_a0));
       return Unit.INSTANCE;
    }
 
@@ -479,7 +479,7 @@ public final class KillMessageOverlay extends CommonOverlay {
    private static final Unit getTargetName$lambda$10(ObjectRef $name, ICuriosItemHandler c) {
       Intrinsics.checkNotNullParameter($name, "$name");
       Intrinsics.checkNotNullParameter(c, "c");
-      c.findFirstCurio((Item)ModItems.DOG_TAG.get()).ifPresent(_a0 -> KillMessageOverlay.getTargetName$lambda$10$lambda$8(name, (SlotResult)_a0));
+      c.findFirstCurio((Item)ModItems.DOG_TAG.get()).ifPresent(_a0 -> KillMessageOverlay.getTargetName$lambda$10$lambda$8($name, (SlotResult)_a0));
       return Unit.INSTANCE;
    }
 
@@ -510,7 +510,7 @@ public final class KillMessageOverlay extends CommonOverlay {
    private static final Unit shouldRenderDogTagIcon$lambda$14(boolean[] $flag, ICuriosItemHandler c) {
       Intrinsics.checkNotNullParameter($flag, "$flag");
       Intrinsics.checkNotNullParameter(c, "c");
-      c.findFirstCurio((Item)ModItems.DOG_TAG.get()).ifPresent(_a0 -> KillMessageOverlay.shouldRenderDogTagIcon$lambda$14$lambda$12(flag, (SlotResult)_a0));
+      c.findFirstCurio((Item)ModItems.DOG_TAG.get()).ifPresent(_a0 -> KillMessageOverlay.shouldRenderDogTagIcon$lambda$14$lambda$12($flag, (SlotResult)_a0));
       return Unit.INSTANCE;
    }
 

@@ -115,7 +115,7 @@ public final class BlastEffects {
       return shader;
    }
 
-   public static final void setShader(@Nullable ShaderInstance var0) {
+   public static final void setShader(@Nullable ShaderInstance value) {
       shader = value;
    }
 
@@ -133,7 +133,7 @@ public final class BlastEffects {
 
    public final void onTerrainImpact$superbwarfare(@NotNull ClientTerrainImpact impact) {
       Intrinsics.checkNotNullParameter(impact, "impact");
-      TntBlast.Plan var10000 = TntBlast.plan$default(impact.getPayload().getTntKg(), null, 2, null);
+      TntBlast.Plan var10000 = TntBlast.plan(impact.getPayload().getTntKg(), null);
       if (var10000 != null) {
          TntBlast.Plan plan = var10000;
          Vec3 at = impact.getHit().getLocation();
@@ -702,7 +702,7 @@ public final class BlastEffects {
             this.y = y;
             this.z = z;
             this.start = start;
-            this.kg = BlastVisuals.chargeFromFireballRadius$default(fireballRadius, 0.0, 2, null);
+            this.kg = BlastVisuals.chargeFromFireballRadius(fireballRadius, BlastParameters.Companion.getDEFAULT().getFireballK());
             this.radius = BlastVisuals.visualRadius(fireballRadius);
             this.scale = BlastVisuals.scale(this.kg);
             this.mushroom = BlastVisuals.producesMushroom(this.kg);

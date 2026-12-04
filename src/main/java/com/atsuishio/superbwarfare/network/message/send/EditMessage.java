@@ -169,7 +169,7 @@ public final class EditMessage extends ServerPacketPayload {
          int[] var10000 = Arrays.copyOf(arr, arr.length);
          Intrinsics.checkNotNullExpressionValue(var10000, "copyOf(...)");
          List sorted = ArraysKt.sorted(var10000);
-         int index = CollectionsKt.binarySearch$default(sorted, value, 0, 0, 6, null);
+         int index = CollectionsKt.binarySearch(sorted, value, 0, sorted.size());
          if (index < 0) {
             index = -index - 1;
          }
