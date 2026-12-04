@@ -224,6 +224,7 @@ open class SuperStarProjectileEntity(type: EntityType<out SuperStarProjectileEnt
     override fun tick() {
         tickO = tick
         super.tick()
+        if (this.isRemoved) return
         tick++
 
         val level = this.level()

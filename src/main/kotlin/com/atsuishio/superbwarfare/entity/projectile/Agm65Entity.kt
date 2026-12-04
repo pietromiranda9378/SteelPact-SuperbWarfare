@@ -3,7 +3,6 @@ package com.atsuishio.superbwarfare.entity.projectile
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
 import com.atsuishio.superbwarfare.init.ModItems
 import com.atsuishio.superbwarfare.init.ModSounds
-import com.atsuishio.superbwarfare.init.ModTags
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader
 import com.atsuishio.superbwarfare.tools.EntityFindUtil
 import com.atsuishio.superbwarfare.tools.ParticleTool
@@ -28,8 +27,8 @@ open class Agm65Entity(type: EntityType<out Agm65Entity>, level: Level) : Missil
     BasicGeoProjectileEntity {
     init {
         this.noCulling = true
-        this.damageValue = 1100f
-        this.explosionDamageValue = 180f
+        this.damageValue = 825f
+        this.explosionDamageValue = 135f
         this.explosionRadiusValue = 12f
         this.distracted = false
         this.durability = 25
@@ -41,17 +40,15 @@ open class Agm65Entity(type: EntityType<out Agm65Entity>, level: Level) : Missil
 
     override fun tick() {
         super.tick()
+        if (this.isRemoved) return
 
         largeTrail()
 
         val entity = EntityFindUtil.findEntity(this.level(), this.targetUUID)
-        val decoy = SeekTool.seekLivingEntities(this, 32.0, 90.0)
-
-        for (e in decoy) {
-            if (e.type.`is`(ModTags.EntityTypes.DECOY) && !this.distracted) {
+        if (!this.distracted) {
+            SeekTool.seekDecoy(this, 32.0, 90.0)?.let { e ->
                 this.targetUUID = e.getStringUUID()
                 this.distracted = true
-                break
             }
         }
 
@@ -101,8 +98,7 @@ open class Agm65Entity(type: EntityType<out Agm65Entity>, level: Level) : Missil
         }
 
         if (this.tickCount > 8) {
-            this.deltaMovement = this.deltaMovement.scale(0.05).add(lookAngle.scale(8.0))
-            this.deltaMovement = this.deltaMovement.multiply(0.85, 0.85, 0.85)
+            this.deltaMovement = NativeMissileThrust.step(this.deltaMovement, lookAngle, this.tickCount, 6.8, 0.18)
             val lostTarget = lookAngle.angleTo(toVec) > 170
             if (!lostTarget) {
                 turn(toVec, ((tickCount - 8) * 0.5f).coerceIn(0f, 15f))

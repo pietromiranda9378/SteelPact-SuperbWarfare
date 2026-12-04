@@ -9,6 +9,7 @@ import com.atsuishio.superbwarfare.init.ModItems
 import com.atsuishio.superbwarfare.init.ModTags
 import com.atsuishio.superbwarfare.tools.CustomExplosion
 import com.atsuishio.superbwarfare.tools.ParticleTool
+import com.atsuishio.superbwarfare.tools.blast.TntBlast
 import com.atsuishio.superbwarfare.world.saveddata.TDMSavedData.Companion.enabledTDM
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataAccessor
@@ -254,6 +255,7 @@ open class Blu43Entity : Entity, OwnableEntity {
             .radius(ExplosionConfig.BLU_43_EXPLOSION_RADIUS.get().toFloat())
             .keepBlock()
             .withParticleType(ParticleTool.ParticleType.SMALL)
+            .tntEquivalent(TntBlast.configuredCharge(this, ExplosionConfig.BLU_43_TNT_EQUIVALENT_KG, "superbwarfare:blu_43"))
             .explode()
 
         this.discard()

@@ -1,5 +1,6 @@
 package com.atsuishio.superbwarfare.entity.projectile
 
+import com.atsuishio.superbwarfare.api.projectile.FarProjectileSimulation
 import com.atsuishio.superbwarfare.init.ModDamageTypes.causeBurnDamage
 import com.atsuishio.superbwarfare.init.ModEntities
 import com.atsuishio.superbwarfare.init.ModMobEffects
@@ -119,8 +120,15 @@ open class WhitePhosphorusProjectileEntity : FastThrowableProjectile {
 
     override fun tick() {
         super.tick()
+        if (this.isRemoved) return
+
         this.deltaMovement = this.deltaMovement.add(0.0, -0.02, 0.0)
         this.move(MoverType.SELF, this.deltaMovement)
+
+        if (FarProjectileSimulation.isBelowBedrock(this)) {
+            this.discard()
+            return
+        }
 
         if (level().isClientSide()) {
             level().addAlwaysVisibleParticle(ParticleTypes.END_ROD, true, this.xo, this.yo, this.zo, 0.0, 0.0, 0.0)

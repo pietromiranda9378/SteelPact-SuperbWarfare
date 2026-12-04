@@ -1,17 +1,18 @@
 package com.atsuishio.superbwarfare.entity.projectile
 
+import com.atsuishio.superbwarfare.api.projectile.ProjectileProfiles
 import com.atsuishio.superbwarfare.config.server.ExplosionConfig
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
 import com.atsuishio.superbwarfare.init.ModDamageTypes.causeProjectileHitDamage
 import com.atsuishio.superbwarfare.init.ModEntities
 import com.atsuishio.superbwarfare.init.ModItems
 import com.atsuishio.superbwarfare.init.ModSounds
-import com.atsuishio.superbwarfare.network.message.receive.ClientMotionSyncMessage
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader
 import com.atsuishio.superbwarfare.tools.ParticleTool
 import com.atsuishio.superbwarfare.tools.TraceTool
+import com.atsuishio.superbwarfare.tools.blast.TntDefaults
+import com.atsuishio.superbwarfare.tools.blast.TntEquivalents
 import com.atsuishio.superbwarfare.tools.forceHurt
-import com.atsuishio.superbwarfare.tools.sendPacketToTrackingThis
 import net.minecraft.core.BlockPos
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.level.ServerLevel
@@ -23,7 +24,6 @@ import net.minecraft.world.entity.projectile.ThrowableItemProjectile
 import net.minecraft.world.item.Item
 import net.minecraft.world.level.ClipContext
 import net.minecraft.world.level.Level
-import net.minecraft.world.level.block.SoundType
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.EntityHitResult
@@ -39,6 +39,12 @@ open class MediumRocketEntity : FastThrowableProjectile, BasicGeoProjectileEntit
     private var fireTime = 0
     private var spreadAmount = 50
     private var spreadAngle = 15
+
+    override fun farProjectileLookAheadTicks(): Int = when (this.type) {
+        Type.CM -> if (this.tickCount >= 3) 8 else 0
+        Type.AP -> 1
+        else -> 0
+    }
 
     constructor(type: EntityType<out MediumRocketEntity>, world: Level) : super(type, world) {
         this.noCulling = true
@@ -83,17 +89,21 @@ open class MediumRocketEntity : FastThrowableProjectile, BasicGeoProjectileEntit
         super.addAdditionalSaveData(compound)
         compound.putFloat("FireProbability", this.fireProbability)
         compound.putInt("FireTime", this.fireTime)
+        this.type?.let { compound.putString("Type", it.name) }
+        compound.putInt("SpreadAmount", this.spreadAmount)
+        compound.putInt("SpreadAngle", this.spreadAngle)
     }
 
     override fun readAdditionalSaveData(compound: CompoundTag) {
         super.readAdditionalSaveData(compound)
-        if (compound.contains("FireProbability")) {
-            this.fireProbability = compound.getFloat("FireProbability")
+        compound.readIfPresent("FireProbability") { this@MediumRocketEntity.fireProbability = getFloat(it) }
+        compound.readIfPresent("FireTime") { this@MediumRocketEntity.fireTime = getInt(it) }
+        compound.readIfPresent("Type") { key ->
+            val name = getString(key)
+            Type.entries.firstOrNull { it.name == name }?.let { this@MediumRocketEntity.type = it }
         }
-
-        if (compound.contains("FireTime")) {
-            this.fireTime = compound.getInt("FireTime")
-        }
+        compound.readIfPresent("SpreadAmount") { this@MediumRocketEntity.spreadAmount = getInt(it) }
+        compound.readIfPresent("SpreadAngle") { this@MediumRocketEntity.spreadAngle = getInt(it) }
     }
 
     override fun getDefaultItem(): Item {
@@ -105,64 +115,33 @@ open class MediumRocketEntity : FastThrowableProjectile, BasicGeoProjectileEntit
 
         val level = this.level()
         if (level is ServerLevel) {
-            val pos = result.blockPos
-            val blockState = level.getBlockState(pos)
             if (type == Type.HE || type == Type.CM) {
                 causeExplode(result.getLocation())
                 this.discard()
                 return
             }
-            if (ExplosionConfig.EXPLOSION_DESTROY.get()) {
-                val hardness = level.getBlockState(pos).block.defaultDestroyTime()
-
-                val resistance = 0.95 - (hardness / 100).coerceIn(0f, 1f)
-
-                if (blockState.canOcclude() || blockState.soundType === SoundType.GLASS) {
-                    durability -= 5 + (hardness).toInt()
-                }
-
-                if (blockState.soundType === SoundType.STONE) {
-                    durability -= 5
-                }
-
-                if (blockState.soundType === SoundType.METAL || blockState.soundType === SoundType.COPPER || blockState.soundType === SoundType.NETHERITE_BLOCK) {
-                    durability -= 25
-                }
-
-                if (hardness <= durability && hardness != -1f) {
-                    level.destroyBlock(pos, true)
-                }
-
-                if (hardness == -1f || hardness > durability || durability <= 0) {
-                    causeExplode(pos.center)
-                    discard()
-                } else {
-                    ParticleTool.cannonHitParticles(level, result.getLocation())
-                    val mediumRocket = MediumRocketEntity(ModEntities.MEDIUM_ROCKET.get(), level)
-                    mediumRocket.setPos(result.getLocation().add(deltaMovement.normalize().scale(0.99)))
-                    mediumRocket.shoot(
-                        deltaMovement.x,
-                        deltaMovement.y - gravityValue,
-                        deltaMovement.z,
-                        (deltaMovement.length() * resistance).toFloat(),
-                        0f
-                    )
-                    mediumRocket.owner = owner
-                    mediumRocket.durability(durability)
-                    mediumRocket.setType(Type.AP)
-                    mediumRocket.setGravity(gravityValue)
-                    mediumRocket.setLife(lifeValue - tickCount)
-                    mediumRocket.setDamage((damageValue * resistance).toFloat())
-                    mediumRocket.setExplosionDamage((explosionDamageValue * resistance).toFloat())
-                    mediumRocket.setExplosionRadius((explosionRadiusValue * resistance).toFloat())
-                    level.addFreshEntity(mediumRocket)
-                    discard()
-                }
-            } else {
-                destroyBlock(result)
+            val resistance = blockPenetrationResistance(result) ?: return
+            ParticleTool.cannonHitParticles(level, result.getLocation())
+            val mediumRocket = MediumRocketEntity(ModEntities.MEDIUM_ROCKET.get(), level)
+            mediumRocket.setPos(result.getLocation().add(deltaMovement.normalize().scale(0.99)))
+            mediumRocket.shoot(
+                deltaMovement.x,
+                deltaMovement.y - gravityValue,
+                deltaMovement.z,
+                (deltaMovement.length() * resistance).toFloat(),
+                0f
+            )
+            inheritPenetrationState(mediumRocket, resistance) {
+                setType(Type.AP)
             }
+            level.addFreshEntity(mediumRocket)
+            discard()
         }
     }
+
+    override fun endsFlightAt(entity: Entity): Boolean = entity is VehicleEntity
+
+    override fun bodiesPassOnStep(step: Int): Boolean = step < 2
 
     public override fun onHitEntity(result: EntityHitResult) {
         super.onHitEntity(result)
@@ -215,9 +194,10 @@ open class MediumRocketEntity : FastThrowableProjectile, BasicGeoProjectileEntit
 
     override fun tick() {
         super.tick()
+        if (this.isRemoved) return
         largeTrail()
 
-        if (type == Type.CM) {
+        if (type == Type.CM && this.tickCount > 3) {
             // 使用Minecraft内置的光线追踪进行碰撞检测
             val hitResult = level().clip(
                 ClipContext(
@@ -235,10 +215,9 @@ open class MediumRocketEntity : FastThrowableProjectile, BasicGeoProjectileEntit
         }
     }
 
-    override fun syncMotion() {
-        if (!this.level().isClientSide) {
-            sendPacketToTrackingThis(ClientMotionSyncMessage(this))
-        }
+    override fun motionSyncMode(): MotionSyncMode {
+        return if (!this.shouldSyncMotion()) MotionSyncMode.NONE
+        else ProjectileProfiles.motionSyncMode(this, MotionSyncMode.EVERY_TICK)
     }
 
     override fun discardAfterExplode(): Boolean {
@@ -256,6 +235,7 @@ open class MediumRocketEntity : FastThrowableProjectile, BasicGeoProjectileEntit
                     5 * explosionDamageValue / spreadAmount,
                     explosionRadiusValue / 2
                 )
+                TntEquivalents.set(gunGrenadeEntity, TntDefaults.get("superbwarfare:cannon_shell#cm_submunition") ?: 0.0)
 
                 gunGrenadeEntity.setPos(position().x, position().y, position().z)
                 gunGrenadeEntity.shoot(
@@ -279,8 +259,8 @@ open class MediumRocketEntity : FastThrowableProjectile, BasicGeoProjectileEntit
         return 0.7f
     }
 
-    override fun forceLoadChunk(): Boolean {
-        return true
+    fun getShellType(): Type? {
+        return this.type
     }
 
     fun setType(type: Type?) {
@@ -296,4 +276,8 @@ open class MediumRocketEntity : FastThrowableProjectile, BasicGeoProjectileEntit
     }
 
     override fun getModel() = BedrockModelLoader.MEDIUM_ROCKET_MODEL
+
+    override fun smoothsBallisticFlight(): Boolean {
+        return !this.hasPhysicalRocketMotor() && this.motionSyncMode() != MotionSyncMode.NONE
+    }
 }

@@ -3,7 +3,6 @@ package com.atsuishio.superbwarfare.entity.projectile
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
 import com.atsuishio.superbwarfare.init.ModItems
 import com.atsuishio.superbwarfare.init.ModSounds
-import com.atsuishio.superbwarfare.init.ModTags
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader
 import com.atsuishio.superbwarfare.tools.EntityFindUtil
 import com.atsuishio.superbwarfare.tools.RangeTool.calculateFiringSolution
@@ -34,17 +33,16 @@ open class Ru9m336MissileEntity(type: EntityType<out Ru9m336MissileEntity>, leve
 
     override fun tick() {
         super.tick()
+        if (this.isRemoved) return
 
         mediumTrail()
 
         val entity = EntityFindUtil.findEntity(this.level(), this.targetUUID)
-        val decoy = SeekTool.seekLivingEntities(this, 32.0, 90.0)
 
-        for (e in decoy) {
-            if (e.type.`is`(ModTags.EntityTypes.DECOY) && !this.distracted) {
+        if (!this.distracted) {
+            SeekTool.seekDecoy(this, 32.0, 90.0)?.let { e ->
                 this.targetUUID = e.getStringUUID()
                 this.distracted = true
-                break
             }
         }
 
@@ -80,7 +78,7 @@ open class Ru9m336MissileEntity(type: EntityType<out Ru9m336MissileEntity>, leve
 
                 if (!lostTarget) {
                     turn(toVec, ((tickCount - 1) * 0.5f).coerceIn(0f, 15f))
-                    this.deltaMovement = this.deltaMovement.scale(0.05).add(lookAngle.scale(8.0))
+                    this.deltaMovement = NativeMissileThrust.step(this.deltaMovement, lookAngle, this.tickCount, 8.4, 0.24)
                 }
 
                 if (lostTarget) {

@@ -1,0 +1,29 @@
+package com.atsuishio.superbwarfare.api.vehicle.action
+
+import com.atsuishio.superbwarfare.api.vehicle.flight.VehicleFlightActionIds
+
+class FixedWingWingSweepAction : VehicleAction {
+    override val requiresUnlockedControls: Boolean = true
+    private var handled: Boolean = false
+
+    override fun handleInput(context: VehicleActionContext, held: Boolean): VehicleActionUpdate {
+        if (held && !handled) {
+            handled = true
+            val operator = context.operator()
+            if (operator != null
+                && !operator.isSpectator
+                && !operator.isRemoved
+                && !context.vehicle.isRemoved
+                && context.vehicle.getNthEntity(0) === operator
+            ) {
+                context.vehicle.requestFixedWingWingSweepToggle(operator)
+            }
+        }
+        return VehicleActionUpdate.COMPLETE_COMMIT
+    }
+
+    override fun tick(context: VehicleActionContext): VehicleActionUpdate = VehicleActionUpdate.COMPLETE_COMMIT
+
+    override fun state(context: VehicleActionContext): VehicleActionState =
+        VehicleActionState(VehicleFlightActionIds.WING_SWEEP)
+}

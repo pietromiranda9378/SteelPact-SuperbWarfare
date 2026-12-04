@@ -8,6 +8,7 @@ import com.atsuishio.superbwarfare.init.ModItems
 import com.atsuishio.superbwarfare.init.ModTags
 import com.atsuishio.superbwarfare.tools.CustomExplosion
 import com.atsuishio.superbwarfare.tools.ParticleTool
+import com.atsuishio.superbwarfare.tools.blast.TntBlast
 import com.atsuishio.superbwarfare.tools.toVec3
 import com.atsuishio.superbwarfare.world.saveddata.TDMSavedData.Companion.enabledTDM
 import net.minecraft.core.BlockPos
@@ -303,6 +304,7 @@ open class EDDEntity : HangingEntity, OwnableEntity {
             .radius(ExplosionConfig.EDD_EXPLOSION_RADIUS.get().toFloat())
             .keepBlock()
             .withParticleType(ParticleTool.ParticleType.MINI)
+            .tntEquivalent(TntBlast.configuredCharge(this, ExplosionConfig.EDD_TNT_EQUIVALENT_KG, "superbwarfare:edd"))
             .explode()
 
         this.discard()

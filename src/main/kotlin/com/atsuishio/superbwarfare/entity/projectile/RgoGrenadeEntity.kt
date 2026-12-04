@@ -1,11 +1,15 @@
 package com.atsuishio.superbwarfare.entity.projectile
 
+import com.atsuishio.superbwarfare.api.projectile.FarProjectileSimulation
 import com.atsuishio.superbwarfare.config.server.ExplosionConfig
 import com.atsuishio.superbwarfare.entity.vehicle.DroneEntity
 import com.atsuishio.superbwarfare.init.ModEntities
 import com.atsuishio.superbwarfare.init.ModItems
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader
+import com.atsuishio.superbwarfare.tools.CustomExplosion
 import com.atsuishio.superbwarfare.tools.ParticleTool
+import com.atsuishio.superbwarfare.tools.blast.TntBlast
+import com.atsuishio.superbwarfare.tools.blast.TntEquivalents
 import com.atsuishio.superbwarfare.tools.customExplode
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.server.level.ServerLevel
@@ -17,6 +21,7 @@ import net.minecraft.world.level.block.BellBlock
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.EntityHitResult
 import net.minecraft.world.phys.HitResult
+import net.minecraft.world.phys.Vec3
 
 open class RgoGrenadeEntity : FastThrowableProjectile, BasicGeoProjectileEntity {
     constructor(type: EntityType<out RgoGrenadeEntity>, level: Level) : super(type, level) {
@@ -47,11 +52,24 @@ open class RgoGrenadeEntity : FastThrowableProjectile, BasicGeoProjectileEntity 
         this.lifeValue = life
     }
 
+    private fun stampConfiguredCharge() {
+        TntEquivalents.set(this, TntBlast.configuredCharge(this, ExplosionConfig.RGO_GRENADE_TNT_EQUIVALENT_KG, "superbwarfare:rgo_grenade"))
+    }
+
+    override fun buildExplosion(vec3: Vec3): CustomExplosion.Builder {
+        this.stampConfiguredCharge()
+        return super.buildExplosion(vec3)
+    }
+
     override fun getDefaultItem(): Item {
         return ModItems.RGO_GRENADE.get()
     }
 
     override fun onHit(result: HitResult) {
+        if (result.type != HitResult.Type.MISS && FarProjectileSimulation.isBelowBedrock(this.level(), result.location.y)) {
+            this.discard()
+            return
+        }
         if (level() is ServerLevel) {
             when (result.type) {
                 HitResult.Type.BLOCK -> {
@@ -62,6 +80,7 @@ open class RgoGrenadeEntity : FastThrowableProjectile, BasicGeoProjectileEntity 
                     if (block is BellBlock) {
                         block.attemptToRing(this.level(), resultPos, blockResult.direction)
                     }
+                    this.stampConfiguredCharge()
                     this.customExplode(this.explosionDamageValue, this.explosionRadiusValue, 1.2f)
                 }
 
@@ -70,6 +89,7 @@ open class RgoGrenadeEntity : FastThrowableProjectile, BasicGeoProjectileEntity 
                     val entity = entityResult.entity
                     if (this.owner != null && this.owner!!.vehicle != null && entity === this.owner!!.vehicle) return
                     if (entity !is DroneEntity) {
+                        this.stampConfiguredCharge()
                         this.customExplode(this.explosionDamageValue, this.explosionRadiusValue, 1.2f)
                     }
                 }
@@ -81,6 +101,7 @@ open class RgoGrenadeEntity : FastThrowableProjectile, BasicGeoProjectileEntity 
 
     override fun tick() {
         super.tick()
+        if (this.isRemoved) return
         val level = this.level() as? ServerLevel ?: return
 
         ParticleTool.sendParticle(

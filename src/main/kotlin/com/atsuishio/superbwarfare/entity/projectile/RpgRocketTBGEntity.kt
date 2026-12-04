@@ -76,8 +76,11 @@ open class RpgRocketTBGEntity : FastThrowableProjectile, BasicGeoProjectileEntit
         }
     }
 
+    override fun interpolatesFlight(): Boolean = true
+
     override fun tick() {
         super.tick()
+        if (this.isRemoved) return
         mediumTrail()
 
         if (this.tickCount == 3) {

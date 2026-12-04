@@ -1,7 +1,7 @@
 package com.atsuishio.superbwarfare.entity.projectile
 
+import com.atsuishio.superbwarfare.client.renderer.AircraftCountermeasureEffects
 import com.atsuishio.superbwarfare.init.ModEntities
-import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.protocol.Packet
 import net.minecraft.network.protocol.game.ClientGamePacketListener
@@ -14,6 +14,9 @@ import net.minecraft.world.phys.Vec3
 import net.minecraftforge.network.NetworkHooks
 
 open class FlareDecoyEntity : Entity {
+    var countermeasureLifetimeTicks: Int = 200
+        internal set
+
     constructor(type: EntityType<out FlareDecoyEntity>, world: Level) : super(type, world)
 
     constructor(level: Level) : super(ModEntities.FLARE_DECOY.get(), level)
@@ -31,16 +34,19 @@ open class FlareDecoyEntity : Entity {
     override fun defineSynchedData() {
     }
 
+    override fun shouldRenderAtSqrDistance(distance: Double): Boolean {
+        return distance <= MAX_RENDER_DISTANCE_SQR
+    }
+
     override fun tick() {
         super.tick()
-        this.deltaMovement = this.deltaMovement.add(0.0, -0.02, 0.0)
+        this.deltaMovement = stepMotion(this.deltaMovement)
         this.move(MoverType.SELF, this.deltaMovement)
 
         if (level().isClientSide()) {
-            level().addAlwaysVisibleParticle(ParticleTypes.END_ROD, true, this.xo, this.yo, this.zo, 0.0, 0.0, 0.0)
-            level().addAlwaysVisibleParticle(ParticleTypes.CLOUD, true, this.xo, this.yo, this.zo, 0.0, 0.0, 0.0)
+            AircraftCountermeasureEffects.flareTrail(this)
         }
-        if (this.tickCount > 200 || this.isInWater || this.onGround()) {
+        if (this.tickCount >= this.countermeasureLifetimeTicks.coerceIn(1, 200) || this.isInWater || this.onGround()) {
             this.discard()
         }
     }
@@ -57,5 +63,20 @@ open class FlareDecoyEntity : Entity {
         this.xRot = (Mth.atan2(vec3.y, d0) * 57.2957763671875).toFloat()
         this.yRotO = this.yRot
         this.xRotO = this.xRot
+    }
+
+    companion object {
+        const val AIR_DRAG_PER_TICK: Double = 0.89
+        const val GRAVITY_PER_TICK: Double = 0.018
+        const val MAX_RENDER_DISTANCE_SQR: Double = 1.024E7
+
+        @JvmStatic
+        fun stepMotion(velocity: Vec3): Vec3 {
+            return Vec3(
+                velocity.x * AIR_DRAG_PER_TICK,
+                velocity.y * AIR_DRAG_PER_TICK - GRAVITY_PER_TICK,
+                velocity.z * AIR_DRAG_PER_TICK
+            )
+        }
     }
 }

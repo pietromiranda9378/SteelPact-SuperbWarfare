@@ -14,6 +14,8 @@ import com.atsuishio.superbwarfare.tools.CustomExplosion
 import com.atsuishio.superbwarfare.tools.EntityFindUtil
 import com.atsuishio.superbwarfare.tools.ParticleTool
 import com.atsuishio.superbwarfare.tools.SeekTool
+import com.atsuishio.superbwarfare.tools.blast.TntBlast
+import com.atsuishio.superbwarfare.tools.blast.TntEquivalents
 import net.minecraft.commands.arguments.EntityAnchorArgument
 import net.minecraft.core.BlockPos
 import net.minecraft.core.particles.ParticleTypes
@@ -254,6 +256,10 @@ open class Ptkm1rEntity : Entity, OwnableEntity {
             ptkmProjectile.setDamage(ExplosionConfig.PTKM_1R_PROJECTILE_HIT_DAMAGE.get().toFloat())
             ptkmProjectile.setExplosionDamage(ExplosionConfig.PTKM_1R_PROJECTILE_EXPLOSION_DAMAGE.get().toFloat())
             ptkmProjectile.setExplosionRadius(ExplosionConfig.PTKM_1R_PROJECTILE_EXPLOSION_RADIUS.get().toFloat())
+            TntEquivalents.set(
+                ptkmProjectile,
+                TntBlast.configuredCharge(null, ExplosionConfig.PTKM_1R_PROJECTILE_TNT_EQUIVALENT_KG, "superbwarfare:ptkm_projectile")
+            )
             ptkmProjectile.setTarget(entity)
             ptkmProjectile.setShootTime((0.5f * distance).toInt())
             ptkmProjectile.setPos(position().x, eyePosition.y, position().z)
@@ -294,6 +300,7 @@ open class Ptkm1rEntity : Entity, OwnableEntity {
             .radius(ExplosionConfig.PTKM_1R_EXPLOSION_RADIUS.get().toFloat())
             .attacker(this.owner)
             .withParticleType(ParticleTool.ParticleType.HUGE)
+            .tntEquivalent(TntBlast.configuredCharge(this, ExplosionConfig.PTKM_1R_TNT_EQUIVALENT_KG, "superbwarfare:ptkm_1r"))
             .explode()
 
         this.discard()

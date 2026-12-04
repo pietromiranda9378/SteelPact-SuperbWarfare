@@ -173,6 +173,7 @@ open class GrapeshotEntity : FastThrowableProjectile {
 
     override fun tick() {
         super.tick()
+        if (this.isRemoved) return
 
         if (!this.level().isClientSide()) {
             val startVec = this.position()

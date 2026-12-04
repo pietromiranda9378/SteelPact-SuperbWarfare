@@ -1,12 +1,15 @@
 package com.atsuishio.superbwarfare.entity.projectile
 
+import com.atsuishio.superbwarfare.api.projectile.FarProjectileSimulation
 import com.atsuishio.superbwarfare.config.server.ExplosionConfig
 import com.atsuishio.superbwarfare.init.ModEntities
 import com.atsuishio.superbwarfare.init.ModItems
 import com.atsuishio.superbwarfare.init.ModSounds
 import com.atsuishio.superbwarfare.network.message.receive.ClientIndicatorMessage
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader
+import com.atsuishio.superbwarfare.tools.CustomExplosion
 import com.atsuishio.superbwarfare.tools.ParticleTool
+import com.atsuishio.superbwarfare.tools.blast.TntBlast
 import com.atsuishio.superbwarfare.tools.sendPacketTo
 import net.minecraft.core.Direction
 import net.minecraft.core.particles.ParticleTypes
@@ -21,6 +24,7 @@ import net.minecraft.world.level.block.BellBlock
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.EntityHitResult
 import net.minecraft.world.phys.HitResult
+import net.minecraft.world.phys.Vec3
 import kotlin.math.min
 
 open class HandGrenadeEntity : FastThrowableProjectile, BasicGeoProjectileEntity {
@@ -58,6 +62,10 @@ open class HandGrenadeEntity : FastThrowableProjectile, BasicGeoProjectileEntity
     }
 
     override fun onHit(result: HitResult) {
+        if (result.type != HitResult.Type.MISS && FarProjectileSimulation.isBelowBedrock(this.level(), result.location.y)) {
+            this.discard()
+            return
+        }
         when (result.type) {
             HitResult.Type.BLOCK -> {
                 val blockResult = result as BlockHitResult
@@ -139,6 +147,7 @@ open class HandGrenadeEntity : FastThrowableProjectile, BasicGeoProjectileEntity
 
     override fun tick() {
         super.tick()
+        if (this.isRemoved) return
         val level = this.level()
         if (level is ServerLevel) {
             ParticleTool.sendParticle(
@@ -153,5 +162,10 @@ open class HandGrenadeEntity : FastThrowableProjectile, BasicGeoProjectileEntity
 
     override fun isFastMoving(): Boolean {
         return false
+    }
+
+    override fun buildExplosion(vec3: Vec3): CustomExplosion.Builder {
+        return super.buildExplosion(vec3)
+            .tntEquivalent(TntBlast.configuredCharge(this, ExplosionConfig.M67_GRENADE_TNT_EQUIVALENT_KG, "superbwarfare:hand_grenade"))
     }
 }

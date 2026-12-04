@@ -1,6 +1,5 @@
 package com.atsuishio.superbwarfare.entity.projectile
 
-import com.atsuishio.superbwarfare.api.event.ProjectileHitEvent.HitEntity
 import com.atsuishio.superbwarfare.entity.getValue
 import com.atsuishio.superbwarfare.entity.setValue
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
@@ -8,7 +7,6 @@ import com.atsuishio.superbwarfare.init.ModDamageTypes.causeProjectileHitDamage
 import com.atsuishio.superbwarfare.init.ModEntities
 import com.atsuishio.superbwarfare.init.ModItems
 import com.atsuishio.superbwarfare.init.ModSounds
-import com.atsuishio.superbwarfare.init.ModTags
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader
 import com.atsuishio.superbwarfare.tools.*
 import com.atsuishio.superbwarfare.tools.VectorTool.calculateAngle
@@ -91,15 +89,6 @@ open class JavelinMissileEntity : MissileProjectile, BasicGeoProjectileEntity {
             causeExplode(result.getLocation())
             this.discard()
         }
-
-        postEvent(
-            HitEntity(
-                owner,
-                this,
-                entity,
-                result.getLocation()
-            )
-        )
     }
 
     override fun onHitBlock(blockHitResult: BlockHitResult) {
@@ -111,17 +100,15 @@ open class JavelinMissileEntity : MissileProjectile, BasicGeoProjectileEntity {
 
     override fun tick() {
         super.tick()
+        if (this.isRemoved) return
 
         mediumTrail()
 
         val entity = EntityFindUtil.findEntity(this.level(), targetUUID)
-        val decoy = SeekTool.seekLivingEntities(this, 32.0, 90.0)
-
-        for (e in decoy) {
-            if (e.type.`is`(ModTags.EntityTypes.DECOY) && !this.distracted) {
+        if (!this.distracted) {
+            SeekTool.seekDecoy(this, 32.0, 90.0)?.let { e ->
                 this.targetUUID = e.getStringUUID()
                 this.distracted = true
-                break
             }
         }
 
@@ -160,7 +147,6 @@ open class JavelinMissileEntity : MissileProjectile, BasicGeoProjectileEntity {
                             val lostTarget = this.y < entity.y
                             if (!lostTarget) {
                                 turn(toVec, 180f)
-                                this.deltaMovement = this.deltaMovement.scale(0.1).add(lookAngle.scale(8.0))
                             }
                         }
                     } else {
@@ -188,7 +174,6 @@ open class JavelinMissileEntity : MissileProjectile, BasicGeoProjectileEntity {
                         val lostTarget = this.y < targetPos!!.y
                         if (!lostTarget) {
                             turn(toVec, 180f)
-                            this.deltaMovement = this.deltaMovement.scale(0.1).add(lookAngle.scale(8.0))
                         }
                     }
                 } else {
@@ -200,11 +185,11 @@ open class JavelinMissileEntity : MissileProjectile, BasicGeoProjectileEntity {
             }
         }
 
-        if (this.tickCount > 3) {
-            this.deltaMovement = this.deltaMovement.add(lookAngle)
+        this.deltaMovement = if (this.tickCount > 3) {
+            NativeMissileThrust.step(this.deltaMovement, lookAngle, this.tickCount - 3, 6.4, 0.16)
+        } else {
+            this.deltaMovement.multiply(0.8, 0.8, 0.8)
         }
-
-        this.deltaMovement = this.deltaMovement.multiply(0.8, 0.8, 0.8)
     }
 
     override fun getSound(): SoundEvent {

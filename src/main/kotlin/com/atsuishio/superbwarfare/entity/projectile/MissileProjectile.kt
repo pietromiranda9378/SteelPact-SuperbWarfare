@@ -1,10 +1,13 @@
 package com.atsuishio.superbwarfare.entity.projectile
 
+import com.atsuishio.superbwarfare.api.projectile.ProjectileProfiles
+import com.atsuishio.superbwarfare.config.server.ExplosionConfig
 import com.atsuishio.superbwarfare.config.server.MiscConfig
 import com.atsuishio.superbwarfare.entity.getValue
 import com.atsuishio.superbwarfare.entity.setValue
 import com.atsuishio.superbwarfare.entity.vehicle.utils.VehicleVecUtils
 import com.atsuishio.superbwarfare.init.ModDamageTypes.causeProjectileHitDamage
+import com.atsuishio.superbwarfare.network.NetworkTelemetry
 import com.atsuishio.superbwarfare.network.message.receive.EntitySyncMessage
 import com.atsuishio.superbwarfare.tools.SeekTool
 import com.atsuishio.superbwarfare.tools.forceHurt
@@ -27,6 +30,9 @@ import net.minecraftforge.entity.IEntityAdditionalSpawnData
 import net.minecraftforge.registries.ForgeRegistries
 
 abstract class MissileProjectile : DestroyableProjectile, CustomSyncMotionEntity, IEntityAdditionalSpawnData {
+    private var friendlySyncPending: Boolean = false
+    private var pendingFriendlySyncTick: Int = 0
+
     @JvmField
     var targetPos: Vec3? = null
 
@@ -43,6 +49,22 @@ abstract class MissileProjectile : DestroyableProjectile, CustomSyncMotionEntity
     var lostTarget: Boolean = false
 
     open var targetUUID by TARGET_UUID
+
+    override fun farProjectileMaximumLifetimeTicks(): Int = 2400
+
+    override fun canHitEntity(target: Entity): Boolean {
+        val launcher = this.owner
+        if (target == launcher || (launcher != null && target == launcher.vehicle)) {
+            return false
+        }
+        if (persistentData.hasUUID("BvpLaserAircraft") && target.uuid == persistentData.getUUID("BvpLaserAircraft")) {
+            return false
+        }
+        if (persistentData.hasUUID("BvpTvAircraft") && target.uuid == persistentData.getUUID("BvpTvAircraft")) {
+            return false
+        }
+        return super.canHitEntity(target)
+    }
 
     constructor(pEntityType: EntityType<out ThrowableItemProjectile>, pLevel: Level) : super(pEntityType, pLevel)
 
@@ -88,15 +110,29 @@ abstract class MissileProjectile : DestroyableProjectile, CustomSyncMotionEntity
     public override fun onHitBlock(result: BlockHitResult) {
         super.onHitBlock(result)
         if (this.level() is ServerLevel) {
-            destroyBlock(result)
+            if (this.firstHit) {
+                this.firstHit = false
+                causeExplode(result.location)
+            }
+            val resultPos = result.blockPos
+            if (level().getBlockState(resultPos).block.defaultDestroyTime() != -1.0f &&
+                ExplosionConfig.explosionsBreakBlocks() &&
+                ExplosionConfig.EXTRA_EXPLOSION_EFFECT.get() &&
+                !ProjectileProfiles.suppressesVehicleBlockDamage(this)
+            ) {
+                level().destroyBlock(resultPos, true)
+            }
+            this.deltaMovement = Vec3.ZERO
+            this.setPos(result.location)
+            this.discard()
         }
     }
 
     override fun onHitEntity(result: EntityHitResult) {
-        super.onHitEntity(result)
         val entity = result.entity
         val owner = this.owner
-        if (owner != null && owner.vehicle != null && entity == owner.vehicle) return
+        if (!canHitEntity(entity)) return
+        super.onHitEntity(result)
         if (this.level() is ServerLevel) {
             entity.forceHurt(
                 causeProjectileHitDamage(this.level().registryAccess(), this, owner),
@@ -107,7 +143,7 @@ abstract class MissileProjectile : DestroyableProjectile, CustomSyncMotionEntity
                 entity.invulnerableTime = 0
             }
 
-            causeExplode(result.getLocation())
+            causeExplode(result.location)
             this.discard()
         }
     }
@@ -115,26 +151,22 @@ abstract class MissileProjectile : DestroyableProjectile, CustomSyncMotionEntity
     override fun updateRotation() {
     }
 
-    fun turn(vec3: Vec3, turnSpeed: Float) {
-        var vec3 = vec3
-        val v0 = deltaMovement.normalize()
-
-        vec3 = vec3.add(v0.scale(-0.4))
-
-        val d0 = vec3.horizontalDistance()
-        val targetAngleY = (-Mth.atan2(vec3.x, vec3.z) * (180f / Math.PI.toFloat()).toDouble()).toFloat()
-        val targetAngleX = (-Mth.atan2(vec3.y, d0) * (180f / Math.PI.toFloat()).toDouble()).toFloat()
-
-        val diffY = Mth.wrapDegrees(targetAngleY - this.yRot)
-        val diffX = Mth.wrapDegrees(targetAngleX - this.xRot)
-
-        deltaMovement = deltaMovement.scale(1 - 0.0004 * VehicleVecUtils.calculateAngle(vec3, v0))
-        this.yRot += (0.95f * diffY).coerceIn(-turnSpeed, turnSpeed)
-        this.xRot += (0.95f * diffX).coerceIn(-turnSpeed, turnSpeed)
+    override fun interpolatesFlight(): Boolean {
+        return true
     }
 
-    override fun forceLoadChunk(): Boolean {
-        return true
+    fun turn(vec3: Vec3, turnSpeed: Float) {
+        val v0 = deltaMovement.normalize()
+        val vec3x = vec3.add(v0.scale(-0.4))
+        deltaMovement = deltaMovement.scale(1 - 0.0004 * VehicleVecUtils.calculateAngle(vec3x, v0))
+        val turned = MissileTurn.rotateToward(lookAngle, vec3x, turnSpeed.toDouble())
+        if (turned != null) {
+            val horizontal = turned.horizontalDistance()
+            if (horizontal > MissileTurn.MIN_HORIZONTAL_FOR_YAW) {
+                this.yRot = (-Mth.atan2(turned.x, turned.z) * (180.0 / Math.PI)).toFloat()
+            }
+            this.xRot = (-Mth.atan2(turned.y, horizontal) * (180.0 / Math.PI)).toFloat()
+        }
     }
 
     override fun isNoGravity(): Boolean {
@@ -152,9 +184,29 @@ abstract class MissileProjectile : DestroyableProjectile, CustomSyncMotionEntity
     }
 
     override fun tick() {
+        this.friendlySyncPending = false
         super.tick()
-        // 给队友同步友方导弹位置
+        if (!this.isRemoved) {
+            if (this.deferTickSynchronization()) {
+                this.pendingFriendlySyncTick = this.tickCount
+                this.friendlySyncPending = true
+            } else {
+                this.syncFriendlyMissileState()
+            }
+        }
+    }
 
+    override fun commitTickSynchronization() {
+        val commitFriendly = this.friendlySyncPending && this.pendingFriendlySyncTick == this.tickCount
+        this.friendlySyncPending = false
+        super.commitTickSynchronization()
+        if (commitFriendly && !this.isRemoved) {
+            this.syncFriendlyMissileState()
+        }
+    }
+
+    private fun syncFriendlyMissileState() {
+        if (this.isRemoved) return
         val level = level()
         if (!MiscConfig.SYNC_ENTITY_OVER_RANGE.get()) return
         if (server != null && server!!.tickCount % MiscConfig.SYNC_ENTITY_INTERVAL.get() != 0) return
@@ -171,11 +223,15 @@ abstract class MissileProjectile : DestroyableProjectile, CustomSyncMotionEntity
 
             friendlyMissileList.add(synced)
 
-            for (player in server!!.playerList.players) {
+            val players = server!!.playerList.players
+            var recipients = 0
+            for (player in players) {
                 if (SeekTool.IS_FRIENDLY.test(player, this.owner)) {
+                    recipients++
                     sendPacketTo(player, EntitySyncMessage(level.dimension().location(), friendlyMissileList, true))
                 }
             }
+            NetworkTelemetry.recordSystemWork("contact.missile", players.size, recipients, 1)
         }
     }
 }

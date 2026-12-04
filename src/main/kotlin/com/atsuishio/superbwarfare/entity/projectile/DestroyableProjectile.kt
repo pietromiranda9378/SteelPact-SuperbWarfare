@@ -7,6 +7,7 @@ import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataAccessor
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.network.syncher.SynchedEntityData
+import net.minecraft.tags.DamageTypeTags
 import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
@@ -31,8 +32,12 @@ abstract class DestroyableProjectile : FastThrowableProjectile, CustomSyncMotion
     override fun isPickable() = !this.isRemoved
 
     override fun hurt(source: DamageSource, amount: Float): Boolean {
-        var amount = amount
-        amount = DAMAGE_MODIFIER.compute(source, amount)
+        if (this.ignoreExplosion()) {
+            if (source.`is`(DamageTypeTags.IS_EXPLOSION) || source.msgId.contains("explosion", ignoreCase = true)) {
+                return false
+            }
+        }
+        val amount = DAMAGE_MODIFIER.compute(source, amount)
         health -= amount
 
         return super.hurt(source, amount)
@@ -68,7 +73,7 @@ abstract class DestroyableProjectile : FastThrowableProjectile, CustomSyncMotion
     override fun tick() {
         super.tick()
 
-        if (health <= 0) {
+        if (!this.isRemoved && health <= 0) {
             if (!level().isClientSide) {
                 causeExplode(position())
             }

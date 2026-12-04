@@ -1,5 +1,6 @@
 package com.atsuishio.superbwarfare.entity.projectile
 
+import com.atsuishio.superbwarfare.api.projectile.FarProjectileSimulation
 import com.atsuishio.superbwarfare.init.ModDamageTypes.causeProjectileHitDamage
 import com.atsuishio.superbwarfare.init.ModEntities
 import com.atsuishio.superbwarfare.init.ModItems
@@ -44,6 +45,10 @@ open class MortarShellEntity : FastThrowableProjectile, BasicGeoProjectileEntity
     private var type: Type? = Type.NORMAL
     private var potion: Potion = Potions.EMPTY
     private val effects: MutableSet<MobEffectInstance> = hashSetOf()
+
+    override fun farProjectileUsesLoadedFlight(): Boolean = this.type === Type.NORMAL
+
+    override fun farProjectileLookAheadTicks(): Int = if (this.type === Type.WP) 8 else 0
 
     constructor(type: EntityType<out MortarShellEntity>, level: Level) : super(type, level) {
         this.noCulling = true
@@ -137,6 +142,8 @@ open class MortarShellEntity : FastThrowableProjectile, BasicGeoProjectileEntity
         return ModItems.MORTAR_SHELL.get()
     }
 
+    override fun bodiesPassOnStep(step: Int): Boolean = step <= 1
+
     public override fun onHitEntity(result: EntityHitResult) {
         super.onHitEntity(result)
         val entity = result.entity
@@ -221,6 +228,10 @@ open class MortarShellEntity : FastThrowableProjectile, BasicGeoProjectileEntity
 
     override fun tick() {
         val level = this.level()
+        if (FarProjectileSimulation.isBelowBedrock(this)) {
+            this.discard()
+            return
+        }
         if (tickCount > getLife()) {
             if (level is ServerLevel) {
                 this.createAreaCloud(level, position())
@@ -228,6 +239,7 @@ open class MortarShellEntity : FastThrowableProjectile, BasicGeoProjectileEntity
         }
 
         super.tick()
+        if (this.isRemoved) return
         if (deltaMovement.lengthSqr() > 25) {
             mediumTrail()
         }
@@ -296,9 +308,7 @@ open class MortarShellEntity : FastThrowableProjectile, BasicGeoProjectileEntity
         return 0.06f
     }
 
-    override fun forceLoadChunk(): Boolean {
-        return true
-    }
-
     override fun getModel() = BedrockModelLoader.MORTAR_SHELL_MODEL
+
+    override fun smoothsBallisticFlight(): Boolean = this.motionSyncMode() != MotionSyncMode.NONE
 }

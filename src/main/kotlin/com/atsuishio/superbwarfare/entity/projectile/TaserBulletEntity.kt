@@ -106,6 +106,7 @@ open class TaserBulletEntity(type: EntityType<out TaserBulletEntity>, level: Lev
 
     override fun tick() {
         super.tick()
+        if (this.isRemoved) return
 
         if (this.tickCount == 1) {
             initialPos = this.position()

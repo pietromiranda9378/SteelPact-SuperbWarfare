@@ -71,6 +71,7 @@ open class GunGrenadeEntity : FastThrowableProjectile, BasicGeoProjectileEntity 
 
     override fun tick() {
         super.tick()
+        if (this.isRemoved) return
         smallTrail()
     }
 

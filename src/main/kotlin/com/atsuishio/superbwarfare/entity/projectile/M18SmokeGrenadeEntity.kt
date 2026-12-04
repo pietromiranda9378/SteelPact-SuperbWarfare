@@ -1,5 +1,6 @@
 package com.atsuishio.superbwarfare.entity.projectile
 
+import com.atsuishio.superbwarfare.api.projectile.FarProjectileSimulation
 import com.atsuishio.superbwarfare.client.particle.CustomSmokeOption
 import com.atsuishio.superbwarfare.init.ModEntities
 import com.atsuishio.superbwarfare.init.ModItems
@@ -92,6 +93,10 @@ open class M18SmokeGrenadeEntity : FastThrowableProjectile, BasicGeoProjectileEn
     }
 
     override fun onHit(result: HitResult) {
+        if (result.type != HitResult.Type.MISS && FarProjectileSimulation.isBelowBedrock(this.level(), result.getLocation().y)) {
+            this.discard()
+            return
+        }
         when (result.type) {
             HitResult.Type.MISS -> {}
             HitResult.Type.BLOCK -> {
@@ -174,6 +179,7 @@ open class M18SmokeGrenadeEntity : FastThrowableProjectile, BasicGeoProjectileEn
 
     override fun tick() {
         super.tick()
+        if (this.isRemoved) return
         --this.fuse
 
         if (tickCount > 200) {

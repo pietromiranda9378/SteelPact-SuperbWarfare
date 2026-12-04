@@ -1,11 +1,15 @@
 package com.atsuishio.superbwarfare.entity.projectile
 
+import com.atsuishio.superbwarfare.api.aircraft.AircraftCartridges
+import com.atsuishio.superbwarfare.api.aircraft.AircraftCountermeasures
+import com.atsuishio.superbwarfare.api.aircraft.KinematicCountermeasureState
+import com.atsuishio.superbwarfare.config.server.CountermeasureConfig
 import com.atsuishio.superbwarfare.data.gun.GunData.Companion.from
+import com.atsuishio.superbwarfare.data.vehicle.subdata.VehicleType
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
 import com.atsuishio.superbwarfare.init.ModEntities
 import com.atsuishio.superbwarfare.init.ModItems
 import com.atsuishio.superbwarfare.init.ModSounds
-import com.atsuishio.superbwarfare.init.ModTags
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader
 import com.atsuishio.superbwarfare.tools.EntityFindUtil
 import com.atsuishio.superbwarfare.tools.RangeTool.calculateFiringSolution
@@ -23,7 +27,10 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
 import net.minecraft.world.level.Level
 import net.minecraft.world.phys.Vec3
+import kotlin.math.abs
+import kotlin.math.cos
 import kotlin.math.max
+import kotlin.math.sqrt
 
 open class IglaMissileEntity : MissileProjectile, BasicGeoProjectileEntity {
 
@@ -47,23 +54,38 @@ open class IglaMissileEntity : MissileProjectile, BasicGeoProjectileEntity {
 
     override fun tick() {
         super.tick()
+        if (this.isRemoved) return
 
         mediumTrail()
 
         val entity = EntityFindUtil.findEntity(this.level(), this.targetUUID)
-        val decoy = SeekTool.seekLivingEntities(this, 32.0, 90.0)
-
-        for (e in decoy) {
-            if (e.type.`is`(ModTags.EntityTypes.DECOY) && !this.distracted) {
-                this.targetUUID = e.getStringUUID()
-                this.distracted = true
-                break
+        if (!this.distracted && !this.level().isClientSide) {
+            if (CountermeasureConfig.kinematic()) {
+                if (this.tickCount % 2 == 0) {
+                    val decoyFlare = evaluateKinematicFlareDecoy(entity)
+                    if (decoyFlare != null) {
+                        this.targetUUID = decoyFlare.stringUUID
+                        this.distracted = true
+                    }
+                }
+            } else {
+                val decoy = SeekTool.seekDecoy(this, 32.0, 90.0)
+                if (decoy != null) {
+                    this.targetUUID = decoy.stringUUID
+                    this.distracted = true
+                }
             }
         }
 
         if (entity != null && this.targetUUID != "none") {
-            if ((!entity.getPassengers().isEmpty() || entity is VehicleEntity)
-                && entity.tickCount % (max(0.04 * this.distanceTo(entity), 2.0).toInt()) == 0
+            val shouldWarn = if (entity is VehicleEntity && CountermeasureConfig.strictWarningHardware()) {
+                AircraftCountermeasures.definition(entity)?.missileApproachWarning == true
+            } else {
+                true
+            }
+            if (shouldWarn &&
+                (!entity.passengers.isEmpty() || entity is VehicleEntity) &&
+                entity.tickCount % (max(0.04 * this.distanceTo(entity), 2.0).toInt()) == 0
             ) {
                 entity.level().playSound(
                     null,
@@ -100,7 +122,7 @@ open class IglaMissileEntity : MissileProjectile, BasicGeoProjectileEntity {
 
                 if (!lostTarget && !lost) {
                     turn(toVec, ((tickCount - 1) * 0.5f).coerceIn(0f, 15f))
-                    this.deltaMovement = this.deltaMovement.scale(0.05).add(lookAngle.scale(8.0))
+                    this.deltaMovement = NativeMissileThrust.step(this.deltaMovement, lookAngle, this.tickCount, 8.4, 0.24)
                 }
 
                 if (lostTarget) {
@@ -115,6 +137,61 @@ open class IglaMissileEntity : MissileProjectile, BasicGeoProjectileEntity {
         }
     }
 
+    private fun evaluateKinematicFlareDecoy(target: Entity?): FlareDecoyEntity? {
+        val velocity = this.deltaMovement
+        val dir = if (velocity.lengthSqr() > 1.0E-6) velocity.normalize() else this.lookAngle
+        val flares = this.level().getEntitiesOfClass(
+            FlareDecoyEntity::class.java,
+            this.boundingBox.inflate(FLARE_SCAN_RANGE)
+        ) { it.isAlive && !it.isRemoved }
+        if (flares.isEmpty()) return null
+
+        val gateCos = cos(Math.toRadians(FLARE_GATE_HALF_DEG))
+        var weightSum = 0.0
+        var bestFlare: FlareDecoyEntity? = null
+        var bestWeight = 0.0
+
+        for (flare in flares) {
+            val rel = flare.position().subtract(this.position())
+            val distSqr = rel.lengthSqr()
+            if (distSqr <= 1.0E-6 || distSqr > FLARE_SCAN_RANGE * FLARE_SCAN_RANGE) continue
+            val alignment = dir.dot(rel.scale(1.0 / sqrt(distSqr)))
+            if (alignment < gateCos) continue
+            val brightness = KinematicCountermeasureState.flareBrightness(flare.tickCount)
+            if (brightness <= 0.05) continue
+            val weight = brightness * (0.45 + 0.55 * ((alignment - gateCos) / (1.0 - gateCos)).coerceIn(0.0, 1.0))
+            weightSum += weight
+            if (weight > bestWeight) {
+                bestWeight = weight
+                bestFlare = flare
+            }
+        }
+
+        if (bestFlare == null || weightSum <= 0.0) return null
+        val (targetHeat, targetGLoad) = targetSignature(target)
+        val chance = kinematicFlareDistractionChance(weightSum, targetHeat, targetGLoad)
+        return if (chance > 0.0 && this.random.nextDouble() < chance) bestFlare else null
+    }
+
+    private fun targetSignature(target: Entity?): Pair<Double, Double> {
+        val vehicle = target as? VehicleEntity ?: return 0.85 to 1.0
+        if (!AircraftCountermeasures.isAircraft(vehicle)) return 0.85 to 1.0
+        val heli = vehicle.vehicleType === VehicleType.HELICOPTER
+        val snapshot = vehicle.getVehicleFlightInstrumentSnapshot(1.0f)
+        val heat = AircraftCartridges.heat(
+            heli,
+            vehicle.engineRunning(),
+            snapshot.controlSurfaces?.afterburnerActive == true,
+            snapshot.throttle
+        )
+        val gLoad = snapshot.fixedWingSignedLiftG?.takeIf { it.isFinite() } ?: vehicle.lastAircraftGLoad
+        return heat to gLoad
+    }
+
+    override fun isMotorProjectile(): Boolean = true
+
+    override fun isMotorBurning(): Boolean = this.tickCount in 2..120 && !this.lost
+
     override fun getSound(): SoundEvent {
         return ModSounds.ROCKET_FLY.get()
     }
@@ -124,4 +201,25 @@ open class IglaMissileEntity : MissileProjectile, BasicGeoProjectileEntity {
     }
 
     override fun getModel() = BedrockModelLoader.IGLA_9K38_MISSILE_MODEL
+
+    companion object {
+        private const val FLARE_SCAN_RANGE = 36.0
+        private const val FLARE_GATE_HALF_DEG = 30.0
+
+        internal fun manoeuvre(gLoad: Double): Double {
+            val clamped = if (gLoad.isFinite()) abs(gLoad) else 1.0
+            return 1.0 + (clamped - 1.0).coerceIn(0.0, 6.0) * 0.28
+        }
+
+        internal fun kinematicFlareDistractionChance(
+            flareWeightSum: Double,
+            targetHeat: Double,
+            targetGLoad: Double
+        ): Double {
+            if (!flareWeightSum.isFinite() || flareWeightSum <= 0.0) return 0.0
+            val denom = if (targetHeat.isFinite()) max(targetHeat, 0.15) else 1.0
+            val ratio = flareWeightSum * manoeuvre(targetGLoad) / denom
+            return if (ratio < 0.7) 0.0 else ((ratio - 0.7) / 3.0).coerceIn(0.0, 0.65)
+        }
+    }
 }

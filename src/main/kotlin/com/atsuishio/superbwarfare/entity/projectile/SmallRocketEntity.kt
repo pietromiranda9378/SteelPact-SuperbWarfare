@@ -1,5 +1,7 @@
 package com.atsuishio.superbwarfare.entity.projectile
 
+import com.atsuishio.superbwarfare.api.projectile.ProjectileTrailProviders
+import com.atsuishio.superbwarfare.api.weapon.FlightRoundVisuals
 import com.atsuishio.superbwarfare.init.ModDamageTypes.causeProjectileHitDamage
 import com.atsuishio.superbwarfare.init.ModItems
 import com.atsuishio.superbwarfare.init.ModSounds
@@ -71,10 +73,14 @@ open class SmallRocketEntity(type: EntityType<out SmallRocketEntity>, level: Lev
 
     override fun tick() {
         super.tick()
+        if (this.isRemoved) return
         mediumTrail()
 
         val level = this.level()
-        if (this.tickCount == 3) {
+        if (this.tickCount == 3 &&
+            !ProjectileTrailProviders.suppressesNativeLaunchFx(this) &&
+            !FlightRoundVisuals.isEnrolled(this)
+        ) {
             if (level is ServerLevel) {
                 ParticleTool.sendParticle(
                     level,
@@ -112,5 +118,9 @@ open class SmallRocketEntity(type: EntityType<out SmallRocketEntity>, level: Lev
 
     override fun getVolume(): Float {
         return 0.2f
+    }
+
+    override fun smoothsBallisticFlight(): Boolean {
+        return !this.hasPhysicalRocketMotor() && this.motionSyncMode() != MotionSyncMode.NONE
     }
 }

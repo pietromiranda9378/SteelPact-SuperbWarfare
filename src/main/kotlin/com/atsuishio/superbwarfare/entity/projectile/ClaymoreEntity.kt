@@ -10,6 +10,7 @@ import com.atsuishio.superbwarfare.init.*
 import com.atsuishio.superbwarfare.tools.CustomExplosion
 import com.atsuishio.superbwarfare.tools.EntityFindUtil
 import com.atsuishio.superbwarfare.tools.ParticleTool
+import com.atsuishio.superbwarfare.tools.blast.TntBlast
 import com.atsuishio.superbwarfare.world.saveddata.TDMSavedData.Companion.enabledTDM
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.syncher.EntityDataAccessor
@@ -230,6 +231,7 @@ open class ClaymoreEntity(type: EntityType<ClaymoreEntity>, level: Level) : Enti
                 .radius(ExplosionConfig.CLAYMORE_EXPLOSION_RADIUS.get().toFloat())
                 .position(this.position())
                 .withParticleType(ParticleTool.ParticleType.MEDIUM)
+                .tntEquivalent(TntBlast.configuredCharge(this, ExplosionConfig.CLAYMORE_TNT_EQUIVALENT_KG, "superbwarfare:claymore") * 0.2)
                 .explode()
 
             this.discard()
@@ -242,6 +244,7 @@ open class ClaymoreEntity(type: EntityType<ClaymoreEntity>, level: Level) : Enti
             .damage(ExplosionConfig.CLAYMORE_EXPLOSION_DAMAGE.get().toFloat())
             .radius(ExplosionConfig.CLAYMORE_EXPLOSION_RADIUS.get().toFloat())
             .withParticleType(ParticleTool.ParticleType.MEDIUM)
+            .tntEquivalent(TntBlast.configuredCharge(this, ExplosionConfig.CLAYMORE_TNT_EQUIVALENT_KG, "superbwarfare:claymore"))
             .explode()
     }
 

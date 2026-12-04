@@ -3,7 +3,6 @@ package com.atsuishio.superbwarfare.entity.projectile
 import com.atsuishio.superbwarfare.client.animation.entity.BasicProjectileAnimationInstance
 import com.atsuishio.superbwarfare.init.ModItems
 import com.atsuishio.superbwarfare.init.ModSounds
-import com.atsuishio.superbwarfare.init.ModTags
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader
 import com.atsuishio.superbwarfare.tools.EntityFindUtil
 import com.atsuishio.superbwarfare.tools.ParticleTool
@@ -64,12 +63,13 @@ open class SwarmDroneEntity(type: EntityType<out SwarmDroneEntity>, level: Level
 
     override fun tick() {
         super.tick()
+        if (this.isRemoved) return
+
         val entity = EntityFindUtil.findEntity(this.level(), entityData.get(TARGET_UUID))
-        SeekTool.seekLivingEntities(this, 32.0, 90.0).forEach {
-            if (it.type.`is`(ModTags.EntityTypes.DECOY) && !this.distracted) {
+        if (!this.distracted) {
+            SeekTool.seekDecoy(this, 32.0, 90.0)?.let {
                 this.entityData.set(TARGET_UUID, it.getStringUUID())
                 this.distracted = true
-                return@forEach
             }
         }
 

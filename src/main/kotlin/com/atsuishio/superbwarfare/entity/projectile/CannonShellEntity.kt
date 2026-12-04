@@ -1,17 +1,24 @@
 package com.atsuishio.superbwarfare.entity.projectile
 
-import com.atsuishio.superbwarfare.config.server.ExplosionConfig
+import com.atsuishio.superbwarfare.api.projectile.ProjectileCollisionQueries
+import com.atsuishio.superbwarfare.api.projectile.ProjectileProfiles
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
 import com.atsuishio.superbwarfare.init.ModDamageTypes.causeProjectileHitDamage
 import com.atsuishio.superbwarfare.init.ModEntities
 import com.atsuishio.superbwarfare.init.ModItems
 import com.atsuishio.superbwarfare.init.ModMobEffects
 import com.atsuishio.superbwarfare.init.ModSounds
-import com.atsuishio.superbwarfare.network.message.receive.ClientMotionSyncMessage
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader
-import com.atsuishio.superbwarfare.tools.*
+import com.atsuishio.superbwarfare.tools.ParticleTool
+import com.atsuishio.superbwarfare.tools.SeekTool
+import com.atsuishio.superbwarfare.tools.TraceTool
+import com.atsuishio.superbwarfare.tools.blast.TntDefaults
+import com.atsuishio.superbwarfare.tools.blast.TntEquivalents
+import com.atsuishio.superbwarfare.tools.checkNoClip
+import com.atsuishio.superbwarfare.tools.forceHurt
 import net.minecraft.core.BlockPos
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.network.FriendlyByteBuf
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvent
 import net.minecraft.world.effect.MobEffectInstance
@@ -22,7 +29,6 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
 import net.minecraft.world.level.ClipContext
 import net.minecraft.world.level.Level
-import net.minecraft.world.level.block.SoundType
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.EntityHitResult
@@ -48,9 +54,52 @@ open class CannonShellEntity(type: EntityType<out CannonShellEntity>, level: Lev
         this.noCulling = true
     }
 
+    override fun farProjectileUsesBulletTtl(): Boolean =
+        this.type === Type.AP || this.type === Type.HE
+
+    override fun farProjectileUsesLoadedFlight(): Boolean =
+        this.type === Type.AP || this.type === Type.HE
+
+    override fun farProjectileMaximumLifetimeTicks(): Int =
+        if (this.farProjectileUsesBulletTtl()) 160 else 140
+
+    override fun farProjectileLookAheadTicks(): Int = when (this.type) {
+        Type.CM, Type.WP -> if (this.tickCount >= 3) 8 else 0
+        Type.AP -> 1
+        else -> 0
+    }
+
     fun durability(durability: Int): CannonShellEntity {
         this.durability = durability
         return this
+    }
+
+    override fun endsFlightAt(entity: Entity): Boolean {
+        return this.type != Type.AP || entity is VehicleEntity
+    }
+
+    override fun passVelocityFactor(entity: Entity, stepStart: Vec3, velocity: Vec3): Double {
+        if (this.type === Type.AP && entity !is VehicleEntity) {
+            val shooter = this.owner
+            return if (shooter != null && entity == shooter.vehicle) 1.0
+            else apPassResistance(this, entity, stepStart, velocity)
+        }
+        return 1.0
+    }
+
+    override fun writeSpawnData(buffer: FriendlyByteBuf) {
+        super.writeSpawnData(buffer)
+        buffer.writeByte(this.type?.ordinal ?: -1)
+    }
+
+    override fun readSpawnData(additionalData: FriendlyByteBuf) {
+        super.readSpawnData(additionalData)
+        val ordinal = additionalData.readByte().toInt()
+        this.type = if (ordinal < 0) {
+            null
+        } else {
+            Type.values().getOrNull(ordinal) ?: error("Unknown cannon shell type $ordinal")
+        }
     }
 
     override fun isColliding(pPos: BlockPos, pState: BlockState): Boolean {
@@ -62,18 +111,22 @@ open class CannonShellEntity(type: EntityType<out CannonShellEntity>, level: Lev
 
         compound.putFloat("FireProbability", this.fireProbability)
         compound.putInt("FireTime", this.fireTime)
+        this.type?.let { compound.putString("Type", it.name) }
+        compound.putInt("SpreadAmount", this.spreadAmount)
+        compound.putInt("SpreadAngle", this.spreadAngle)
     }
 
     override fun readAdditionalSaveData(compound: CompoundTag) {
         super.readAdditionalSaveData(compound)
 
-        if (compound.contains("FireProbability")) {
-            this.fireProbability = compound.getFloat("FireProbability")
+        compound.readIfPresent("FireProbability") { this@CannonShellEntity.fireProbability = getFloat(it) }
+        compound.readIfPresent("FireTime") { this@CannonShellEntity.fireTime = getInt(it) }
+        compound.readIfPresent("Type") { key ->
+            val name = getString(key)
+            Type.entries.firstOrNull { it.name == name }?.let { this@CannonShellEntity.type = it }
         }
-
-        if (compound.contains("FireTime")) {
-            this.fireTime = compound.getInt("FireTime")
-        }
+        compound.readIfPresent("SpreadAmount") { this@CannonShellEntity.spreadAmount = getInt(it) }
+        compound.readIfPresent("SpreadAngle") { this@CannonShellEntity.spreadAngle = getInt(it) }
     }
 
     override fun getDefaultItem(): Item {
@@ -84,11 +137,8 @@ open class CannonShellEntity(type: EntityType<out CannonShellEntity>, level: Lev
         super.onHitBlock(result)
         val level = this.level()
         if (level is ServerLevel) {
-            val pos = result.blockPos
-            val blockState = level().getBlockState(pos)
-
             if (type == Type.WP) {
-                findNearEntity(result.location, owner!!)
+                owner?.let { findNearEntity(result.location, it) }
                 causeExplode(result.location)
                 this.discard()
             }
@@ -96,56 +146,24 @@ open class CannonShellEntity(type: EntityType<out CannonShellEntity>, level: Lev
                 causeExplode(result.location)
                 this.discard()
             } else {
-                if (ExplosionConfig.EXPLOSION_DESTROY.get()) {
-                    val hardness = level.getBlockState(pos).block.defaultDestroyTime()
-
-                    val resistance = 0.95 - (hardness / 100).coerceIn(0f, 1f)
-
-                    if (blockState.canOcclude() || blockState.soundType == SoundType.GLASS) {
-                        durability -= 5 + (hardness).toInt()
-                    }
-
-                    if (blockState.soundType == SoundType.STONE) {
-                        durability -= 5
-                    }
-
-                    if (blockState.soundType == SoundType.METAL || blockState.soundType == SoundType.COPPER || blockState.soundType == SoundType.NETHERITE_BLOCK) {
-                        durability -= 25
-                    }
-
-                    if (hardness <= durability && hardness != -1f) {
-                        level.destroyBlock(pos, true)
-                    }
-
-                    if (hardness == -1f || hardness > durability || durability <= 0) {
-                        causeExplode(pos.center)
-                        discard()
-                    } else {
-                        ParticleTool.cannonHitParticles(level, result.location)
-                        val cannonShell = CannonShellEntity(ModEntities.CANNON_SHELL.get(), level)
-                        cannonShell.setPos(result.location.add(deltaMovement.normalize().scale(0.99)))
-                        cannonShell.shoot(
-                            deltaMovement.x,
-                            deltaMovement.y,
-                            deltaMovement.z,
-                            (deltaMovement.length() * resistance).toFloat(),
-                            0f
-                        )
-                        cannonShell.owner = owner
-                        cannonShell.durability(durability)
-                        cannonShell.setType(Type.AP)
-                        cannonShell.gravity = gravityValue
-                        cannonShell.setLife(lifeValue - tickCount)
-                        cannonShell.setDamage((damageValue * resistance).toFloat())
-                        cannonShell.setExplosionDamage((explosionDamageValue * resistance).toFloat())
-                        cannonShell.setExplosionRadius((explosionRadiusValue * resistance).toFloat())
-                        level.addFreshEntity(cannonShell)
-
-                        this.discard()
-                    }
-                } else {
-                    destroyBlock(result)
+                val resistance = blockPenetrationResistance(result) ?: return
+                if (this.shouldEmitDefaultImpactFx()) {
+                    ParticleTool.cannonHitParticles(level, result.location)
                 }
+                val cannonShell = CannonShellEntity(ModEntities.CANNON_SHELL.get(), level)
+                cannonShell.setPos(result.location.add(deltaMovement.normalize().scale(0.99)))
+                cannonShell.shoot(
+                    deltaMovement.x,
+                    deltaMovement.y,
+                    deltaMovement.z,
+                    (deltaMovement.length() * resistance).toFloat(),
+                    0f
+                )
+                inheritPenetrationState(cannonShell, resistance) {
+                    setType(Type.AP)
+                }
+                level.addFreshEntity(cannonShell)
+                this.discard()
             }
         }
     }
@@ -167,9 +185,8 @@ open class CannonShellEntity(type: EntityType<out CannonShellEntity>, level: Lev
             }
 
             if (type == Type.WP) {
-                findNearEntity(result.location, owner!!)
+                owner?.let { findNearEntity(result.location, it) }
             }
-
 
             if (entity is VehicleEntity) {
                 causeExplode(result.location)
@@ -240,6 +257,7 @@ open class CannonShellEntity(type: EntityType<out CannonShellEntity>, level: Lev
 
     override fun tick() {
         super.tick()
+        if (this.isRemoved) return
 
         mediumTrail()
 
@@ -262,6 +280,7 @@ open class CannonShellEntity(type: EntityType<out CannonShellEntity>, level: Lev
                 } else {
                     releaseWp(owner)
                 }
+                return
             }
 
             val target = TraceTool.findLookingEntity(this, deltaMovement.scale(spreadTime.toDouble()).length())
@@ -286,7 +305,7 @@ open class CannonShellEntity(type: EntityType<out CannonShellEntity>, level: Lev
                     5 * explosionDamageValue / spreadAmount,
                     explosionRadiusValue / 2
                 )
-
+                TntEquivalents.set(gunGrenadeEntity, TntDefaults.get("superbwarfare:cannon_shell#cm_submunition") ?: 0.0)
                 gunGrenadeEntity.setPos(position().x, position().y, position().z)
                 gunGrenadeEntity.shoot(
                     deltaMovement.x,
@@ -322,14 +341,17 @@ open class CannonShellEntity(type: EntityType<out CannonShellEntity>, level: Lev
         }
     }
 
-    override fun syncMotion() {
-        if (!this.level().isClientSide) {
-            sendPacketToTrackingThis(ClientMotionSyncMessage(this))
-        }
+    override fun motionSyncMode(): MotionSyncMode {
+        return if (!this.shouldSyncMotion()) MotionSyncMode.NONE
+        else ProjectileProfiles.motionSyncMode(this, MotionSyncMode.EVERY_TICK)
     }
 
     override fun discardAfterExplode(): Boolean {
         return true
+    }
+
+    override fun detonatesOnExpiry(): Boolean {
+        return false
     }
 
     override fun getSound(): SoundEvent {
@@ -340,8 +362,8 @@ open class CannonShellEntity(type: EntityType<out CannonShellEntity>, level: Lev
         return 0.07f
     }
 
-    override fun forceLoadChunk(): Boolean {
-        return true
+    fun getShellType(): Type? {
+        return this.type
     }
 
     fun setType(type: Type?) {
@@ -359,4 +381,28 @@ open class CannonShellEntity(type: EntityType<out CannonShellEntity>, level: Lev
     override fun getModel() = BedrockModelLoader.CANNON_SHELL_MODEL
 
     override fun getHiddenTicks() = 1
+
+    override fun smoothsBallisticFlight(): Boolean {
+        return this.motionSyncMode() != MotionSyncMode.NONE
+    }
+
+    companion object {
+        const val AP_PASS_RESISTANCE: Double = 0.95
+
+        fun apPassResistance(round: Entity, body: Entity, stepStart: Vec3, velocity: Vec3): Double {
+            val start = body.boundingBox.center
+            var resistance = 1.0
+            for (hit in TraceTool.getEntitiesAlongVector(round.level(), start, velocity) { it != round }) {
+                if (hit.entity != null) {
+                    resistance *= AP_PASS_RESISTANCE
+                }
+            }
+            if (ProjectileCollisionQueries.allowsInteraction(round.level(), stepStart.x, stepStart.z) &&
+                TraceTool.onVector(start, velocity, round.boundingBox.move(stepStart.subtract(round.position())))
+            ) {
+                resistance *= AP_PASS_RESISTANCE
+            }
+            return resistance
+        }
+    }
 }

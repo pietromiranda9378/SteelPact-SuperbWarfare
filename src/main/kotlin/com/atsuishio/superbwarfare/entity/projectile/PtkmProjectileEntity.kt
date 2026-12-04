@@ -10,6 +10,7 @@ import com.atsuishio.superbwarfare.resource.BedrockModelLoader
 import com.atsuishio.superbwarfare.tools.CustomExplosion
 import com.atsuishio.superbwarfare.tools.ParticleTool
 import com.atsuishio.superbwarfare.tools.RangeTool.calculateFiringSolution
+import com.atsuishio.superbwarfare.tools.blast.TntBlast
 import com.atsuishio.superbwarfare.tools.forceHurt
 import net.minecraft.core.BlockPos
 import net.minecraft.core.particles.ParticleTypes
@@ -83,6 +84,7 @@ open class PtkmProjectileEntity : FastThrowableProjectile, BasicGeoProjectileEnt
 
     override fun tick() {
         super.tick()
+        if (this.isRemoved) return
 
         largeTrail()
 
@@ -166,6 +168,7 @@ open class PtkmProjectileEntity : FastThrowableProjectile, BasicGeoProjectileEnt
             .position(pos)
             .withParticleType(ParticleTool.ParticleType.MEDIUM)
             .particlePosition(pos)
+            .tntEquivalent(TntBlast.configuredCharge(this, ExplosionConfig.PTKM_1R_PROJECTILE_TNT_EQUIVALENT_KG, "superbwarfare:ptkm_projectile"))
             .explode()
     }
 
