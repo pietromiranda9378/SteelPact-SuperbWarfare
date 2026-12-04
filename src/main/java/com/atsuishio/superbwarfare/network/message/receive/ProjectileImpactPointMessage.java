@@ -174,7 +174,7 @@ public final class ProjectileImpactPointMessage extends ClientPacketPayload {
 
    @NotNull
    public final ProjectileImpactPointMessage copy(int id, double x, double y, double z, int step, boolean var9) {
-      return new ProjectileImpactPointMessage(id, x, y, z, step, finalFlag);
+      return new ProjectileImpactPointMessage(id, x, y, z, step, var9);
    }
 
    // $VF: synthetic method
