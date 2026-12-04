@@ -33,7 +33,7 @@ internal object AircraftLoadoutHotbar {
       for (Object element$iv$ivx : $this$filterNot$iv) {
          val var40: AircraftMountView = `element$iv$ivx` as AircraftMountView
          val `$this$mapIndexed$ivx`: java.lang.Iterable = (`element$iv$ivx` as AircraftMountView).getPositions()
-         val `destination$iv$ivx`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(`$this$mapIndexed$ivx`, 10))
+         val `destination$iv$ivx`: java.util.Collection = ArrayList(10)
          var pos: Int = 0
 
          for (Object item$iv$iv : $this$mapIndexed$ivx) {
@@ -48,17 +48,14 @@ internal object AircraftLoadoutHotbar {
          CollectionsKt.addAll(`destination$iv$iv`, `destination$iv$ivx` as java.util.List)
       }
 
-      `$this$mapIndexed$iv` = CollectionsKt.sortedWith(
-         `destination$iv$iv` as java.util.List,
-         new AircraftLoadoutHotbar$externalStations$$inlined$thenBy$2(
+      `$this$mapIndexed$iv` = (`destination$iv$iv` as java.util.List).sortedWith(new AircraftLoadoutHotbar$externalStations$$inlined$thenBy$2(
             new AircraftLoadoutHotbar$externalStations$$inlined$thenBy$1(
                new AircraftLoadoutHotbar$externalStations$$inlined$thenByDescending$1(
                   new AircraftLoadoutHotbar$externalStations$$inlined$compareByDescending$1()
                )
             )
-         )
-      )
-      `destination$iv$iv` = ArrayList(CollectionsKt.collectionSizeOrDefault(`$this$mapIndexed$iv`, 10))
+         ))
+      `destination$iv$iv` = ArrayList(10)
       var var37: Int = 0
 
       for (Object item$iv$iv : $this$filterNot$iv) {
@@ -96,7 +93,7 @@ internal object AircraftLoadoutHotbar {
       for (Object element$iv$ivx : $this$filter$iv) {
          val var40: AircraftMountView = `element$iv$ivx` as AircraftMountView
          val `$this$mapIndexed$ivx`: java.lang.Iterable = (`element$iv$ivx` as AircraftMountView).getPositions()
-         val `destination$iv$ivx`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(`$this$mapIndexed$ivx`, 10))
+         val `destination$iv$ivx`: java.util.Collection = ArrayList(10)
          var pos: Int = 0
 
          for (Object item$iv$iv : $this$mapIndexed$ivx) {
@@ -111,17 +108,14 @@ internal object AircraftLoadoutHotbar {
          CollectionsKt.addAll(`destination$iv$iv`, `destination$iv$ivx` as java.util.List)
       }
 
-      `$this$mapIndexed$iv` = CollectionsKt.sortedWith(
-         `destination$iv$iv` as java.util.List,
-         new AircraftLoadoutHotbar$internalStations$$inlined$thenBy$2(
+      `$this$mapIndexed$iv` = (`destination$iv$iv` as java.util.List).sortedWith(new AircraftLoadoutHotbar$internalStations$$inlined$thenBy$2(
             new AircraftLoadoutHotbar$internalStations$$inlined$thenBy$1(
                new AircraftLoadoutHotbar$internalStations$$inlined$thenByDescending$1(
                   new AircraftLoadoutHotbar$internalStations$$inlined$compareByDescending$1()
                )
             )
-         )
-      )
-      `destination$iv$iv` = ArrayList(CollectionsKt.collectionSizeOrDefault(`$this$mapIndexed$iv`, 10))
+         ))
+      `destination$iv$iv` = ArrayList(10)
       var var37: Int = 0
 
       for (Object item$iv$iv : $this$filter$iv) {
@@ -167,7 +161,7 @@ internal object AircraftLoadoutHotbar {
       } else {
          val copies: Int = this.perPylonCopies(state, mount, store)
          val var10000: Int = store.getCapacity()
-         return RangesKt.coerceAtLeast(var10000 ?: 1, 1) * copies
+         return (var10000 ?: 1).coerceAtLeast(1) * copies
       }
    }
 
@@ -373,21 +367,21 @@ internal object AircraftLoadoutHotbar {
                   var5 = ""
                }
 
-               return if (StringsKt.contains$default(var5, "extra_small", false, 2, null)
-                     || StringsKt.contains$default(var5, "tiny", false, 2, null)
-                     || StringsKt.contains$default(var5, "small", false, 2, null))
+               return if ((var5).contains("extra_small")
+                     || (var5).contains("tiny")
+                     || (var5).contains("small"))
                   "Small Bomb"
                   else
                   (
-                     if (StringsKt.contains$default(var5, "medium", false, 2, null))
+                     if ((var5).contains("medium"))
                         "Medium Bomb"
                         else
                         (
-                           if (StringsKt.contains$default(var5, "large", false, 2, null))
+                           if ((var5).contains("large"))
                               "Large Bomb"
                               else
                               (
-                                 if (!StringsKt.contains$default(var5, "huge", false, 2, null) && !StringsKt.contains$default(var5, "massive", false, 2, null))
+                                 if (!(var5).contains("huge") && !(var5).contains("massive"))
                                     (
                                        if (store.getMassKg() > 0.0 && store.getMassKg() <= 350.0)
                                           "Small Bomb"
@@ -458,7 +452,7 @@ internal object AircraftLoadoutHotbar {
 
    public fun slots(state: AircraftArmamentSnapshot): List<com.atsuishio.superbwarfare.client.aircraft.AircraftLoadoutHotbar.Slot> {
       val `$this$map$iv`: java.lang.Iterable = CollectionsKt.plus(this.externalStations(state.getDefinition()), this.internalStations(state.getDefinition()))
-      val `destination$iv$iv`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(`$this$map$iv`, 10))
+      val `destination$iv$iv`: java.util.Collection = ArrayList(10)
 
       for (Object item$iv$iv : $this$map$iv) {
          var station: AircraftLoadoutHotbar.Station
@@ -483,7 +477,7 @@ internal object AircraftLoadoutHotbar {
                else
                null
             count = if (store != null) INSTANCE.perPylonCount(state, station.getMount(), store) else 0
-            badgeText = if (store != null) String.valueOf(count) else null
+            badgeText = if (store != null) java.lang.String.valueOf(count) else null
             var29 = if (store != null) INSTANCE.resolveIconItem(store) else null
             if (store != null) {
                var30 = INSTANCE.shortType(store)
@@ -536,7 +530,7 @@ internal object AircraftLoadoutHotbar {
          val var10000: AircraftStoreView = state.getStores().get(state.getSelections().get(mount.getId()))
          if (var10000 != null) {
             val perPosMass: Double = this.perPylonMassKg(state, mount, var10000)
-            val var15: java.util.Iterator = mount.storePositions(var10000).iterator()
+            val var15 = mount.storePositions(var10000).iterator()
 
             while (var15.hasNext()) {
                val x: Double = mount.getPositions().get((var15.next() as java.lang.Number).toInt()).x
@@ -563,8 +557,8 @@ internal object AircraftLoadoutHotbar {
       if (slots.isEmpty()) {
          return null
       } else {
-         val barY: Int = RangesKt.coerceAtLeast(screenHeight - 44, 52)
-         val maxBarWidth: Int = RangesKt.coerceAtLeast(screenWidth - 16, 24)
+         val barY: Int = (screenHeight - 44).coerceAtLeast(52)
+         val maxBarWidth: Int = (screenWidth - 16).coerceAtLeast(24)
          var fullWidth: java.lang.Iterable = slots
          var var10000: Boolean
          if (slots is java.util.Collection && (slots as java.util.Collection).isEmpty()) {
@@ -588,7 +582,7 @@ internal object AircraftLoadoutHotbar {
                if (slots is java.util.Collection && (slots as java.util.Collection).isEmpty()) {
                   var10000 = false
                } else {
-                  val var27: java.util.Iterator = fullWidth.iterator()
+                  val var27 = fullWidth.iterator()
 
                   while (true) {
                      if (!var27.hasNext()) {
@@ -628,9 +622,9 @@ internal object AircraftLoadoutHotbar {
                null
             )
          } else {
-            val var31: Int = RangesKt.coerceAtLeast(RangesKt.coerceAtLeast(screenWidth - 16 - 17 * 2 - 6 - 6, 18) / 18, 1)
+            val var31: Int = (RangesKt.coerceAtLeast(screenWidth - 16 - 17 * 2 - 6 - 6, 18) / 18).coerceAtLeast(1)
             val var34: Int = (slots.size() + var31 - 1) / var31
-            val var37: Int = RangesKt.coerceIn(requestedPage, 0, var34 - 1)
+            val var37: Int = (requestedPage).coerceIn(0, var34 - 1)
             val visible: java.util.List = CollectionsKt.take(CollectionsKt.drop(slots, var37 * var31), var31)
             var `$this$any$ivx`: java.lang.Iterable = visible
             if (visible is java.util.Collection && (visible as java.util.Collection).isEmpty()) {
@@ -654,7 +648,7 @@ internal object AircraftLoadoutHotbar {
                   if (visible is java.util.Collection && (visible as java.util.Collection).isEmpty()) {
                      var10000 = false
                   } else {
-                     val var42: java.util.Iterator = `$this$any$ivx`.iterator()
+                     val var42 = `$this$any$ivx`.iterator()
 
                      while (true) {
                         if (!var42.hasNext()) {
@@ -1081,7 +1075,7 @@ internal object AircraftLoadoutHotbar {
                return false
             } else if (!(this.shortType == var2.shortType)) {
                return false
-            } else if (Double.compare(this.massKg, var2.massKg) != 0) {
+            } else if (java.lang.Double.compare(this.massKg, var2.massKg) != 0) {
                return false
             } else {
                return this.supportsSingleWingShift == var2.supportsSingleWingShift
@@ -1104,7 +1098,7 @@ internal object AircraftLoadoutHotbar {
 
       public final val badgeLabel: String
          public final get() {
-            return if (this.getInternal()) "B${this.number}" else String.valueOf(this.number)
+            return if (this.getInternal()) "B${this.number}" else java.lang.String.valueOf(this.number)
          }
 
 
@@ -1229,11 +1223,11 @@ internal object AircraftLoadoutHotbar {
             return false
          } else {
             val var2: AircraftLoadoutHotbar.WingMass = other as AircraftLoadoutHotbar.WingMass
-            if (Double.compare(this.leftKg, (other as AircraftLoadoutHotbar.WingMass).leftKg) != 0) {
+            if (java.lang.Double.compare(this.leftKg, (other as AircraftLoadoutHotbar.WingMass).leftKg) != 0) {
                return false
-            } else if (Double.compare(this.rightKg, var2.rightKg) != 0) {
+            } else if (java.lang.Double.compare(this.rightKg, var2.rightKg) != 0) {
                return false
-            } else if (Double.compare(this.centerKg, var2.centerKg) != 0) {
+            } else if (java.lang.Double.compare(this.centerKg, var2.centerKg) != 0) {
                return false
             } else if (this.hasMirrorMounts != var2.hasMirrorMounts) {
                return false

@@ -111,7 +111,7 @@ public object GroundVehicleHullHud {
       // 05d: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
       // 060: checkcast java/util/Map$Entry
       // 063: astore 11
-      // 065: getstatic com/atsuishio/superbwarfare/client/overlay/GroundVehicleHullHud.INSTANCE Lcom/atsuishio/superbwarfare/client/overlay/GroundVehicleHullHud
+      // 065: getstatic com/atsuishio/superbwarfare/client/overlay/GroundVehicleHullHud Lcom/atsuishio/superbwarfare/client/overlay/GroundVehicleHullHud
       // 068: aload 11
       // 06a: invokeinterface java/util/Map$Entry.getValue ()Ljava/lang/Object; 1
       // 06f: dup
@@ -358,7 +358,7 @@ public object GroundVehicleHullHud {
                      throw IllegalArgumentException("Hull source exceeds size bound".toString())
                   }
 
-                  val var10000: VehicleHullRaster = VehicleHullRaster.INSTANCE
+                  val var10000: VehicleHullRaster = VehicleHullRaster
                   val var10001: JsonObject = JsonParser.parseString(new String(bytes, Charsets.UTF_8)).getAsJsonObject()
                   val var14: VehicleHullRaster.Image = VehicleHullRaster.create$default(var10000, var10001, 0, 2, null)
                } catch (var8: java.lang.Throwable) {

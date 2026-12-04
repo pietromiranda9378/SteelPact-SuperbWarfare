@@ -61,7 +61,7 @@ public object BlastSprites {
          var var5: Int = 0
 
          val var6: Array<TextureAtlasSprite>
-         for (var6 = new TextureAtlasSprite[count]; var5 < count; var5++) {
+         for (var6 = arrayOfNulls<TextureAtlasSprite>(count); var5 < count; var5++) {
             val var10002: TextureAtlasSprite = set.get(var5, lifetime)
             var6[var5] = var10002
          }

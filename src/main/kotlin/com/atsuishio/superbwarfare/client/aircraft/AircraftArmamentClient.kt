@@ -209,7 +209,7 @@ public object AircraftArmamentClient {
    @JvmStatic
    public fun sightMagnification(vehicle: VehicleEntity): Double? {
       return if (isSightActive(vehicle))
-         RangesKt.coerceIn(sightZoom, 2.0, RangesKt.coerceAtLeast(AircraftSightPolicy.zoomLimit(vehicle.sightMaxZoom()), 2.0))
+         (sightZoom).coerceIn(2.0, (AircraftSightPolicy.zoomLimit(vehicle.sightMaxZoom())).coerceAtLeast(2.0))
          else
          null
    }
@@ -281,7 +281,7 @@ public object AircraftArmamentClient {
    public fun getAllStoreBones(id: UUID): Set<String> {
       val var10000: AircraftArmamentStateCache.Entry = cache.get(id)
       if (var10000 != null) {
-         val var1: java.util.Set = var10000.getAllBones()
+         val var1 = var10000.getAllBones()
          if (var1 != null) {
             return var1
          }
@@ -294,7 +294,7 @@ public object AircraftArmamentClient {
    public fun getVisibleStoreBones(id: UUID): Set<String> {
       val var10000: AircraftArmamentStateCache.Entry = cache.get(id)
       if (var10000 != null) {
-         val var1: java.util.Set = var10000.getVisibleBones()
+         val var1 = var10000.getVisibleBones()
          if (var1 != null) {
             return var1
          }
@@ -514,7 +514,7 @@ public object AircraftArmamentClient {
                            }
                         }
 
-                        podMark = RangesKt.coerceIn(podMark, 0, RangesKt.coerceAtLeast(marks.size() - 1, 0))
+                        podMark = (podMark).coerceIn(0, (marks.size() - 1).coerceAtLeast(0))
                         if (var77 && !podSlewedSinceDesignate) {
                            val var79: AircraftDesignationMark = CollectionsKt.getOrNull(marks, podMark) as AircraftDesignationMark
                            if (var79 != null && !INSTANCE.followedLocally(var79)) {
@@ -545,7 +545,7 @@ public object AircraftArmamentClient {
                      if (var41 is java.util.Collection && (var41 as java.util.Collection).isEmpty()) {
                         var83 = true
                      } else {
-                        val var50: java.util.Iterator = var41.iterator()
+                        val var50 = var41.iterator()
 
                         while (true) {
                            if (!var50.hasNext()) {
@@ -561,7 +561,7 @@ public object AircraftArmamentClient {
                      }
 
                      if (var83) {
-                        val var84: AircraftMountView = CollectionsKt.firstOrNull(var38.getDefinition().getMounts()) as AircraftMountView
+                        val var84: AircraftMountView = (var38.getDefinition().getMounts()).firstOrNull() as AircraftMountView
                         selectedPair = if (var84 != null) var84.getId() else null
                      }
 
@@ -587,13 +587,13 @@ public object AircraftArmamentClient {
                            INSTANCE.leavePod()
                            val var47: AircraftLoadoutScreen = AircraftLoadoutScreen(var38)
                            mc.setScreen(var47)
-                           if (!StringsKt.isBlank(var38.getMessage())) {
+                           if (!(var38.getMessage()).isBlank()) {
                               var47.notify(var38.getMessage(), var38.getMessageError())
                            }
-                        } else if (!StringsKt.isBlank(var38.getMessage())) {
+                        } else if (!(var38.getMessage()).isBlank()) {
                            var42.notify(var38.getMessage(), var38.getMessageError())
                         }
-                     } else if (!StringsKt.isBlank(var38.getMessage()) && json.has("Definition")) {
+                     } else if (!(var38.getMessage()).isBlank() && json.has("Definition")) {
                         if (var42 != null) {
                            var42.notify(var38.getMessage(), var38.getMessageError())
                         } else if (mc.player != null) {
@@ -757,7 +757,7 @@ public object AircraftArmamentClient {
                if (var14 != null) {
                   val var15: Vec3 = INSTANCE.podOrigin(vehicle, mc.getFrameTime())
                   if (var15 != null) {
-                     AircraftSensorDisplay.INSTANCE
+                     AircraftSensorDisplay
                         .rememberPodLine(vehicle, aim.direction(var14, vehicle.getVehicleTransform(mc.getFrameTime()), var15), mc.getFrameTime())
                   }
                }
@@ -873,7 +873,7 @@ public object AircraftArmamentClient {
             lockTargetEntity = null
          }
 
-         AircraftSeekerSounds.INSTANCE
+         AircraftSeekerSounds
             .update(if (vehicle != null && mc.screen == null && mc.isWindowActive()) (if (state != null) state.getSeek() else null) else null)
          val var15: Boolean = vehicle != null && AircraftSensorDisplay.has(vehicle)
          var var26: AircraftPodViewState = monitorView
@@ -1006,7 +1006,7 @@ public object AircraftArmamentClient {
                            if (aim.sample(
                               mc.mouseHandler.xpos(),
                               mc.mouseHandler.ypos(),
-                              RangesKt.coerceIn(vehicle.getMouseSensitivity(), 0.01, 2.0),
+                              (vehicle.getMouseSensitivity()).coerceIn(0.01, 2.0),
                               podZoom,
                               var12,
                               vehicle.getVehicleTransform(event.renderTickTime),
@@ -1103,7 +1103,7 @@ public object AircraftArmamentClient {
                      var var10001: String = "KeyLabel"
                      val var10: java.lang.CharSequence = AircraftArmamentKeys.REARM.getTranslatedKeyMessage().getString()
                      val var10002: Any
-                     if (StringsKt.isBlank(var10)) {
+                     if ((var10).isBlank()) {
                         var78 = pairs
                         var10001 = "KeyLabel"
                         var10002 = "F"
@@ -1297,7 +1297,7 @@ public object AircraftArmamentClient {
 
                      if (!var92.isEmpty()) {
                         var var44: Int = 0
-                        val var47: java.util.Iterator = var92.iterator()
+                        val var47 = var92.iterator()
 
                         while (true) {
                            if (!var47.hasNext()) {
@@ -1366,9 +1366,7 @@ public object AircraftArmamentClient {
          var var10000: VehicleEntity = this.pilot()
          var10000 = if (var10000 != null) (if (isSightActive(var10000)) var10000 else null) else null
          if (var10000 != null && this.controlsActive()) {
-            sightZoom = RangesKt.coerceIn(
-               sightZoom * Math.pow(1.25, event.getScrollDelta()), 2.0, RangesKt.coerceAtLeast(AircraftSightPolicy.zoomLimit(var10000.sightMaxZoom()), 2.0)
-            )
+            sightZoom = (sightZoom * Math.pow(1.25, event.getScrollDelta())).coerceIn(2.0, (AircraftSightPolicy.zoomLimit(var10000.sightMaxZoom())).coerceAtLeast(2.0))
             event.setCanceled(true)
          } else if (podVehicle != null) {
             val vehicle: VehicleEntity = podVehicle
@@ -1379,7 +1377,7 @@ public object AircraftArmamentClient {
                   if (var11 != null) {
                      val var12: AircraftPodView = var11.getPod()
                      if (var12 != null) {
-                        podZoom = RangesKt.coerceIn(podZoom * Math.pow(1.25, event.getScrollDelta()), 1.0, var12.getMaxZoom())
+                        podZoom = (podZoom * Math.pow(1.25, event.getScrollDelta())).coerceIn(1.0, var12.getMaxZoom())
                         event.setCanceled(true)
                         return
                      }
@@ -1391,17 +1389,17 @@ public object AircraftArmamentClient {
    }
 
    private fun laserNose(vehicle: VehicleEntity, partial: Float): Vec3? {
-      if (Float.isInfinite(partial) || Float.isNaN(partial)) {
+      if (java.lang.Float.isInfinite(partial) || java.lang.Float.isNaN(partial)) {
          return null
       } else {
          val p: Vector3d = vehicle.getVehicleTransform(partial).transformPosition(Vector3d(0.0, vehicle.getBbHeight().toDouble() * 0.5, 1.0))
          val var4: Vec3 = Vec3(p.x, p.y, p.z)
          var var7: Double = var4.x
-         if (!Double.isInfinite(var4.x) && !Double.isNaN(var7)) {
+         if (!java.lang.Double.isInfinite(var4.x) && !java.lang.Double.isNaN(var7)) {
             var7 = var4.y
-            if (!Double.isInfinite(var4.y) && !Double.isNaN(var7)) {
+            if (!java.lang.Double.isInfinite(var4.y) && !java.lang.Double.isNaN(var7)) {
                var7 = var4.z
-               if (!Double.isInfinite(var4.z) && !Double.isNaN(var7)) {
+               if (!java.lang.Double.isInfinite(var4.z) && !java.lang.Double.isNaN(var7)) {
                   return if (true) var4 else null
                }
             }
@@ -1421,14 +1419,14 @@ public object AircraftArmamentClient {
          val look: Vec3 = Vec3(it.x(), it.y(), it.z())
          val length: Double = look.length()
          var var8: Double = origin.x
-         if (!Double.isInfinite(origin.x) && !Double.isNaN(var8)) {
+         if (!java.lang.Double.isInfinite(origin.x) && !java.lang.Double.isNaN(var8)) {
             var8 = origin.y
-            if (!Double.isInfinite(origin.y) && !Double.isNaN(var8)) {
+            if (!java.lang.Double.isInfinite(origin.y) && !java.lang.Double.isNaN(var8)) {
                var8 = origin.z
-               if (!Double.isInfinite(origin.z)
-                  && !Double.isNaN(var8)
-                  && !Double.isInfinite(length)
-                  && !Double.isNaN(length)
+               if (!java.lang.Double.isInfinite(origin.z)
+                  && !java.lang.Double.isNaN(var8)
+                  && !java.lang.Double.isInfinite(length)
+                  && !java.lang.Double.isNaN(length)
                   && !(length < 1.0E-6)) {
                   return TuplesKt.to(origin, look.scale(1.0 / length))
                }
@@ -1467,14 +1465,14 @@ public object AircraftArmamentClient {
       if (var7 != null) {
          return var7
       } else {
-         if (!Float.isInfinite(partial) && !Float.isNaN(partial) && isSightActive(vehicle)) {
+         if (!java.lang.Float.isInfinite(partial) && !java.lang.Float.isNaN(partial) && isSightActive(vehicle)) {
             val var8: Vec3 = vehicle.sightEyePosition(partial)
             if (var8 != null) {
                return var8
             }
          }
 
-         return if (isPodActive(vehicle) && !Float.isInfinite(partial) && !Float.isNaN(partial))
+         return if (isPodActive(vehicle) && !java.lang.Float.isInfinite(partial) && !java.lang.Float.isNaN(partial))
             INSTANCE.podOrigin(vehicle, partial)
             else
             null
@@ -1482,7 +1480,7 @@ public object AircraftArmamentClient {
    }
 
    public fun podOrigin(vehicle: VehicleEntity, partial: Float): Vec3? {
-      if (Float.isInfinite(partial) || Float.isNaN(partial)) {
+      if (java.lang.Float.isInfinite(partial) || java.lang.Float.isNaN(partial)) {
          return null
       } else {
          val var10000: AircraftArmamentSnapshot = getVehicleSnapshot(vehicle)
@@ -1497,11 +1495,11 @@ public object AircraftArmamentClient {
                val position: Vector4d = vehicle.transformPosition(vehicle.getVehicleTransform(partial), point.x, point.y, point.z)
                val var7: Vec3 = Vec3(position.x, position.y, position.z)
                var var10: Double = var7.x
-               if (!Double.isInfinite(var7.x) && !Double.isNaN(var10)) {
+               if (!java.lang.Double.isInfinite(var7.x) && !java.lang.Double.isNaN(var10)) {
                   var10 = var7.y
-                  if (!Double.isInfinite(var7.y) && !Double.isNaN(var10)) {
+                  if (!java.lang.Double.isInfinite(var7.y) && !java.lang.Double.isNaN(var10)) {
                      var10 = var7.z
-                     if (!Double.isInfinite(var7.z) && !Double.isNaN(var10)) {
+                     if (!java.lang.Double.isInfinite(var7.z) && !java.lang.Double.isNaN(var10)) {
                         return if (true) var7 else null
                      }
                   }
@@ -1517,7 +1515,7 @@ public object AircraftArmamentClient {
       var var10000: String = pod.getMount()
       if (var10000 != null) {
          val swept: String = var10000
-         val var13: java.util.Iterator = snapshot.getDefinition().getMounts().iterator()
+         val var13 = snapshot.getDefinition().getMounts().iterator()
 
          while (true) {
             if (!var13.hasNext()) {
@@ -1542,7 +1540,7 @@ public object AircraftArmamentClient {
                   val var18: Double = AircraftMountPresentation.sweepFraction(vehicle, partial)
                   val var22: Vec3 = pod.getPosition()
                      .add(
-                        (if (!Double.isInfinite(var18) && !Double.isNaN(var18))
+                        (if (!java.lang.Double.isInfinite(var18) && !java.lang.Double.isNaN(var18))
                               var21.positionAtFraction(index, var18)
                               else
                               var21.position(index, AircraftMountPresentation.speed(vehicle, partial)))
@@ -1575,7 +1573,7 @@ public object AircraftArmamentClient {
          return var7
       } else {
          run label45@{
-            if (!Float.isInfinite(partial) && !Float.isNaN(partial) && isSightActive(vehicle)) {
+            if (!java.lang.Float.isInfinite(partial) && !java.lang.Float.isNaN(partial) && isSightActive(vehicle)) {
                val var8: LocalPlayer = Minecraft.getInstance().player
                if (var8 != null) {
                   return Vec2(var8.getViewYRot(partial), var8.getViewXRot(partial))
@@ -1595,7 +1593,7 @@ public object AircraftArmamentClient {
    }
 
    private fun podDirection(vehicle: VehicleEntity, partial: Float): Vec3? {
-      if (isPodActive(vehicle) && !Float.isInfinite(partial) && !Float.isNaN(partial)) {
+      if (isPodActive(vehicle) && !java.lang.Float.isInfinite(partial) && !java.lang.Float.isNaN(partial)) {
          val var10000: AircraftArmamentSnapshot = getVehicleSnapshot(vehicle)
          if (var10000 != null) {
             val var4: AircraftDefinitionView = var10000.getDefinition()
@@ -1629,15 +1627,15 @@ public object AircraftArmamentClient {
 
    public fun renderHud(graphics: GuiGraphics, partial: Float, width: Int, height: Int) {
       val mc: Minecraft = Minecraft.getInstance()
-      if (!mc.options.hideGui && mc.screen == null && !Float.isInfinite(partial) && !Float.isNaN(partial)) {
+      if (!mc.options.hideGui && mc.screen == null && !java.lang.Float.isInfinite(partial) && !java.lang.Float.isNaN(partial)) {
          val var10000: VehicleEntity = this.pilot()
          if (var10000 != null) {
             AircraftRearmClient.renderHud(graphics, var10000, width, height)
             val var35: AircraftArmamentSnapshot = getVehicleSnapshot(var10000)
             if (var35 != null) {
-               val var36: AircraftDesignationHud = AircraftDesignationHud.INSTANCE
+               val var36: AircraftDesignationHud = AircraftDesignationHud
                val helmet: java.lang.Iterable = var35.getDesignationMarks()
-               val seek: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(helmet, 10))
+               val seek: java.util.Collection = ArrayList(10)
 
                for (Object item$iv$iv : helmet) {
                   seek.add((it as AircraftDesignationMark).display(mc.level as Level, partial))
@@ -1650,7 +1648,7 @@ public object AircraftArmamentClient {
                   if (isPodActive(var10000)) {
                      val `$this$mapTo$iv$iv`: Locale = Locale.ROOT
                      val var29: Array<Any> = new Object[]{podZoom}
-                     val var37: String = String.format(`$this$mapTo$iv$iv`, "%.1fx", Arrays.copyOf(var29, var29.length))
+                     val var37: String = java.lang.String.format(`$this$mapTo$iv$iv`, "%.1fx", Arrays.copyOf(var29, var29.length))
                      graphics.drawCenteredString(
                         mc.font,
                         "TARGETING POD  $var37  |  [${AircraftArmamentKeys.DESIGNATE.getTranslatedKeyMessage().getString()}] Designate, hold: add point",
@@ -1667,10 +1665,10 @@ public object AircraftArmamentClient {
 
                   if (isSightActive(var10000)) {
                      val var25: Locale = Locale.ROOT
-                     val var30: Array<Any> = new Object[1]
+                     val var30: Array<Any> = arrayOfNulls<Object>(1)
                      val var10002: Double = sightMagnification(var10000)
                      var30[0] = var10002 ?: 1.0
-                     val var38: String = String.format(var25, "%.1fx", Arrays.copyOf(var30, var30.length))
+                     val var38: String = java.lang.String.format(var25, "%.1fx", Arrays.copyOf(var30, var30.length))
                      graphics.drawCenteredString(
                         mc.font,
                         "TARGETING SIGHT  $var38  |  [${AircraftArmamentKeys.DESIGNATE.getTranslatedKeyMessage().getString()}] Designate, hold: add point  |  [${AircraftArmamentKeys.POD

@@ -21,7 +21,7 @@ internal class AircraftPodStabilizer {
    }
 
    public fun begin(pod: AircraftPodView, hull: Matrix4d, origin: Vec3) {
-      val local: Vec3 = this.preciseDirection(RangesKt.coerceIn(30.0, pod.getPitchMin().toDouble(), pod.getPitchMax().toDouble()), 0.0)
+      val local: Vec3 = this.preciseDirection((30.0).coerceIn(pod.getPitchMin().toDouble(), pod.getPitchMax().toDouble()), 0.0)
       val world: Vector3d = hull.transformDirection(Vector3d(local.x, local.y, local.z)).normalize()
       this.anchor = origin.add(Vec3(world.x, world.y, world.z).scale(pod.getRange()))
       this.resetCursor()
@@ -43,15 +43,15 @@ internal class AircraftPodStabilizer {
             val local: Vector3d = Matrix4d(hull as Matrix4dc).invert().transformDirection(Vector3d(wanted.x, wanted.y, wanted.z)).normalize()
             val yaw: Double = Math.toDegrees(Math.atan2(-local.x, local.z))
             val pitch: Double = Math.toDegrees(Math.atan2(-local.y, Math.hypot(local.x, local.z)))
-            val boundedYaw: Double = RangesKt.coerceIn(yaw, -(pod.getYawLimit().toDouble()), pod.getYawLimit().toDouble())
-            val boundedPitch: Double = RangesKt.coerceIn(pitch, pod.getPitchMin().toDouble(), pod.getPitchMax().toDouble())
+            val boundedYaw: Double = (yaw).coerceIn(-(pod.getYawLimit().toDouble()), pod.getYawLimit().toDouble())
+            val boundedPitch: Double = (pitch).coerceIn(pod.getPitchMin().toDouble(), pod.getPitchMax().toDouble())
             if (Math.abs(yaw - boundedYaw) < 1.0E-5 && Math.abs(pitch - boundedPitch) < 1.0E-5) {
                return wanted
             } else {
                val constrained: Vec3 = this.preciseDirection(boundedPitch, boundedYaw)
                val world: Vector3d = hull.transformDirection(Vector3d(constrained.x, constrained.y, constrained.z)).normalize()
                val result: Vec3 = Vec3(world.x, world.y, world.z)
-               this.anchor = origin.add(result.scale(RangesKt.coerceIn(delta.length(), 1.0, pod.getRange())))
+               this.anchor = origin.add(result.scale((delta.length()).coerceIn(1.0, pod.getRange())))
                return result
             }
          } else {
@@ -61,31 +61,27 @@ internal class AircraftPodStabilizer {
    }
 
    public fun sample(x: Double, y: Double, sensitivity: Double, zoom: Double, pod: AircraftPodView, hull: Matrix4d, origin: Vec3): Boolean {
-      if (!Double.isInfinite(x)
-         && !Double.isNaN(x)
-         && !Double.isInfinite(y)
-         && !Double.isNaN(y)
-         && !Double.isInfinite(sensitivity)
-         && !Double.isNaN(sensitivity)) {
+      if (!java.lang.Double.isInfinite(x)
+         && !java.lang.Double.isNaN(x)
+         && !java.lang.Double.isInfinite(y)
+         && !java.lang.Double.isNaN(y)
+         && !java.lang.Double.isInfinite(sensitivity)
+         && !java.lang.Double.isNaN(sensitivity)) {
          var var10000: Vec3 = this.direction(pod, hull, origin)
          if (var10000 == null) {
             return false
          } else {
             var moved: Boolean = false
             var scale: Double = this.cursorX
-            if (!Double.isInfinite(this.cursorX) && !Double.isNaN(scale)) {
+            if (!java.lang.Double.isInfinite(this.cursorX) && !java.lang.Double.isNaN(scale)) {
                scale = this.cursorY
-               if (!Double.isInfinite(this.cursorY) && !Double.isNaN(scale) && (x != this.cursorX || y != this.cursorY)) {
+               if (!java.lang.Double.isInfinite(this.cursorY) && !java.lang.Double.isNaN(scale) && (x != this.cursorX || y != this.cursorY)) {
                   moved = true
-                  scale = RangesKt.coerceIn(sensitivity, 0.01, 2.0) / RangesKt.coerceIn(zoom, 1.0, pod.getMaxZoom())
-                  val yaw: Double = Math.toDegrees(Math.atan2(-var10000.x, var10000.z)) + RangesKt.coerceIn(x - this.cursorX, -256.0, 256.0) * scale
-                  val pitch: Double = RangesKt.coerceIn(
-                     Math.toDegrees(Math.atan2(-var10000.y, Math.hypot(var10000.x, var10000.z))) + RangesKt.coerceIn(y - this.cursorY, -256.0, 256.0) * scale,
-                     -89.99,
-                     89.99
-                  )
+                  scale = (sensitivity).coerceIn(0.01, 2.0) / (zoom).coerceIn(1.0, pod.getMaxZoom())
+                  val yaw: Double = Math.toDegrees(Math.atan2(-var10000.x, var10000.z)) + (x - this.cursorX).coerceIn(-256.0, 256.0) * scale
+                  val pitch: Double = (Math.toDegrees(Math.atan2(-var10000.y, Math.hypot(var10000.x, var10000.z))) + RangesKt.coerceIn(y - this.cursorY, -256.0, 256.0) * scale).coerceIn(-89.99, 89.99)
                   var10000 = this.anchor
-                  this.anchor = origin.add(this.preciseDirection(pitch, yaw).scale(RangesKt.coerceIn(var10000.distanceTo(origin), 1.0, pod.getRange())))
+                  this.anchor = origin.add(this.preciseDirection(pitch, yaw).scale((var10000.distanceTo(origin)).coerceIn(1.0, pod.getRange())))
                   this.direction(pod, hull, origin)
                }
             }
@@ -102,11 +98,11 @@ internal class AircraftPodStabilizer {
 
    private fun finite(v: Vec3): Boolean {
       var var2: Double = v.x
-      if (!Double.isInfinite(v.x) && !Double.isNaN(var2)) {
+      if (!java.lang.Double.isInfinite(v.x) && !java.lang.Double.isNaN(var2)) {
          var2 = v.y
-         if (!Double.isInfinite(v.y) && !Double.isNaN(var2)) {
+         if (!java.lang.Double.isInfinite(v.y) && !java.lang.Double.isNaN(var2)) {
             var2 = v.z
-            if (!Double.isInfinite(v.z) && !Double.isNaN(var2)) {
+            if (!java.lang.Double.isInfinite(v.z) && !java.lang.Double.isNaN(var2)) {
                return true
             }
          }

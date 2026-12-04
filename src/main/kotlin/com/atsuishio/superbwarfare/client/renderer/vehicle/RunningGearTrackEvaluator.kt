@@ -48,14 +48,14 @@ public object RunningGearTrackEvaluator {
 
    @JvmStatic
    public fun linkPose(profile: TrackRenderProfile, linkIndex: Int, trackPhase: Float): RunningGearTrackLinkPose {
-      val output: FloatArray = new float[4]
+      val output: FloatArray = FloatArray(4)
       linkPoseInto(profile, linkIndex, trackPhase, output, 0)
       return RunningGearTrackLinkPose(output[0], output[1], output[2], output[3])
    }
 
    @JvmStatic
    public fun linkPose(profile: TrackRenderProfile, side: RunningGearSide, linkIndex: Int, trackPhase: Float): RunningGearTrackLinkPose {
-      val output: FloatArray = new float[4]
+      val output: FloatArray = FloatArray(4)
       linkPoseInto(profile, side, linkIndex, trackPhase, output, 0)
       return RunningGearTrackLinkPose(output[0], output[1], output[2], output[3])
    }
@@ -117,7 +117,7 @@ public object RunningGearTrackEvaluator {
          if (bases != null && linkIndex >= 0 && linkIndex * 4 < bases.length) {
             var10000 = bases
          } else {
-            val b: FloatArray = new float[4]
+            val b: FloatArray = FloatArray(4)
             INSTANCE.baseInto(path, bounds, phaseDistance, linkFit, linkIndex, b, 0)
             var10000 = b
          }
@@ -176,8 +176,8 @@ public object RunningGearTrackEvaluator {
       if (count != null) {
          return count
       } else {
-         val var8: Int = RangesKt.coerceIn(profile.getLinkCount(), 0, 4096)
-         val table: FloatArray = new float[var8 * 4]
+         val var8: Int = (profile.getLinkCount()).coerceIn(0, 4096)
+         val table: FloatArray = FloatArray(var8 * 4)
 
          for (int index = 0; index < count; index++) {
             this.baseInto(path, profile.getEvaluationLayout(), profile.getPhaseDistance(), profile.getLinkFit(), index, table, index * 4)
@@ -232,19 +232,19 @@ public object RunningGearTrackEvaluator {
    }
 
    private fun pack(y: Float, z: Float): Long {
-      return Float.floatToRawIntBits(y).toLong() shl 32 or Float.floatToRawIntBits(z) and 4294967295L
+      return java.lang.Float.floatToRawIntBits(y).toLong() shl 32 or java.lang.Float.floatToRawIntBits(z) and 4294967295L
    }
 
    private fun unpackY(packed: Long): Float {
-      return Float.intBitsToFloat((packed ushr 32).toInt())
+      return java.lang.Float.intBitsToFloat((packed ushr 32).toInt())
    }
 
    private fun unpackZ(packed: Long): Float {
-      return Float.intBitsToFloat(packed.toInt())
+      return java.lang.Float.intBitsToFloat(packed.toInt())
    }
 
    private fun jointExtension(fromDegrees: Float, toDegrees: Float, halfThickness: Float): Float {
-      return (float)(halfThickness * RangesKt.coerceAtMost(Math.tan(Math.toRadians(Math.abs.toDouble()(Mth.wrapDegrees(toDegrees - fromDegrees)) * 0.5)), 4.0))
+      return (float)(halfThickness * (Math.tan(Math.toRadians(Math.abs.toDouble()(Mth.wrapDegrees(toDegrees - fromDegrees)) * 0.5))).coerceAtMost(4.0))
    }
 
    private fun chordRotationDegrees(deltaY: Float, deltaZ: Float): Float {
@@ -283,13 +283,13 @@ public object RunningGearTrackEvaluator {
 
    internal fun segment(curve: List<TrackPathKeyframe>, wrapped: Float): Int {
       val last: Int = CollectionsKt.getLastIndex(curve)
-      if (last >= 1 && !Float.isNaN(wrapped)) {
+      if (last >= 1 && !java.lang.Float.isNaN(wrapped)) {
          val first: Float = (curve.get(0) as TrackPathKeyframe).getPhase()
          val span: Float = (curve.get(last) as TrackPathKeyframe).getPhase() - first
          if (!(span > 0.0F)) {
             return this.binarySegment$superbwarfare(curve, wrapped)
          } else {
-            var index: Int = RangesKt.coerceIn((int)(Math.ceil.toFloat()((double)((wrapped - first) / span * last.toFloat()))), 1, last)
+            var index: Int = ((int)(Math.ceil.toFloat()((double)((wrapped - first) / span * last.toFloat())))).coerceIn(1, last)
 
             while (index > 1 && wrapped <= ((TrackPathKeyframe)curve.get(index - 1)).getPhase()) {
                index--

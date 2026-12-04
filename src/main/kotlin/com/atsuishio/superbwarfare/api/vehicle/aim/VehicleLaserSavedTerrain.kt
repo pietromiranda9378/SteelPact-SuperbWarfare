@@ -153,7 +153,7 @@ internal object VehicleLaserSavedTerrain {
         for (index in 0 until list.size) {
             val section = list.getCompound(index)
             if (section.contains("block_states", 10)) {
-                val palette = blockCodec.parse(NbtOps.INSTANCE, section.getCompound("block_states"))
+                val palette = blockCodec.parse(NbtOps, section.getCompound("block_states"))
                     .result()
                     .orElse(null) ?: return null
                 sections[section.getByte("Y").toInt()] = palette

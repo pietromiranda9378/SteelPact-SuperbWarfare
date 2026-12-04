@@ -205,7 +205,7 @@ object ClientImpactRemoval {
     }
 
     private fun step(value: Double): String {
-        return if (value.isNaN()) "unknown" else String.format(Locale.ROOT, "%.2f", value)
+        return if (value.isNaN()) "unknown" else java.lang.String.format(Locale.ROOT, "%.2f", value)
     }
 
     private fun reportStalls(now: Long, force: Boolean) {

@@ -77,9 +77,9 @@ object VehicleImpactOutcomes {
                 EntityType.getKey(projectile.type),
                 projectile.stringUUID,
                 EntityType.getKey(target.type),
-                String.format("%.2f", hitVec.x),
-                String.format("%.2f", hitVec.y),
-                String.format("%.2f", hitVec.z),
+                java.lang.String.format("%.2f", hitVec.x),
+                java.lang.String.format("%.2f", hitVec.y),
+                java.lang.String.format("%.2f", hitVec.z),
                 if (predicted) "ends" else "passes",
                 if (endedFlight) "ends" else "passes"
             )

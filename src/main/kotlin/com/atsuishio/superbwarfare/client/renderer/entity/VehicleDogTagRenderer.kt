@@ -68,8 +68,8 @@ internal object VehicleDogTagRenderer {
             }
 
             if (!var27) {
-               val var28: java.util.List = bone.getCubes()
-               val var29: GeoCube = CollectionsKt.firstOrNull(var28) as GeoCube
+               val var28 = bone.getCubes()
+               val var29: GeoCube = (var28).firstOrNull() as GeoCube
                if (var29 == null) {
                   return
                }
@@ -87,7 +87,7 @@ internal object VehicleDogTagRenderer {
                   poseStack.mulPose(Axis.YP.rotationDegrees(180.0F))
                   poseStack.mulPose(Axis.XP.rotationDegrees(90.0F))
                   val var23: Pose = poseStack.last()
-                  val var10001: SpritePixelHelper = SpritePixelHelper.INSTANCE
+                  val var10001: SpritePixelHelper = SpritePixelHelper
                   val var10003: String = vehicle.getUUID().toString()
                   val var24: VertexConsumer = bufferSource.getBuffer(RenderType.entityCutoutNoCull(var10001.getDogTagIcon(icon, var10003)))
                   val var25: Float = var22.size().x.toFloat() / 16

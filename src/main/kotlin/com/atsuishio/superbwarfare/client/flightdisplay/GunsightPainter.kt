@@ -188,7 +188,7 @@ internal object GunsightPainter {
                   px,
                   py,
                   var62 + wMain / 2.0F,
-                  RangesKt.coerceAtLeast(var62 - wMain / 2.0F, 0.0F),
+                  (var62 - wMain / 2.0F).coerceAtLeast(0.0F),
                   var96.toDouble() * 60.0 + 10.0,
                   var96.toDouble() * 60.0 + 10.0 + 40.0,
                   color,
@@ -233,7 +233,7 @@ internal object GunsightPainter {
             paintCanvas$solidPipper$default(c, pipR, color, px, py, 0.0F, 32, null)
             this.diamondRing(c, px, py, paintCanvas$mil(k, 46.0), 6, Math.max(stroke.width(13.0F), stroke.guiSize(4.8F, 13.0F)) / 2.0F, color, 0.0)
             val var143: Float = paintCanvas$mil(k, 60.0)
-            c.arc(px, py, var143 + wThin / 2.0F, RangesKt.coerceAtLeast(var143 - wThin / 2.0F, 0.0F), 125.0, 235.0, dimColor, 24)
+            c.arc(px, py, var143 + wThin / 2.0F, (var143 - wThin / 2.0F).coerceAtLeast(0.0F), 125.0, 235.0, dimColor, 24)
 
             val var215: DoubleArray
             for (double deg : var215) {
@@ -266,7 +266,7 @@ internal object GunsightPainter {
                   px,
                   py,
                   var57 + wMain / 2.0F,
-                  RangesKt.coerceAtLeast(var57 - wMain / 2.0F, 0.0F),
+                  (var57 - wMain / 2.0F).coerceAtLeast(0.0F),
                   var91.toDouble() * 90.0 - 32.0,
                   var91.toDouble() * 90.0 + 32.0,
                   color,
@@ -328,7 +328,7 @@ internal object GunsightPainter {
             for (int i = 0; i < 6; i++) {
                val var134: Double = var88 * 60.0
                c.tick(px, py, var88.toDouble() * 60.0, var54 - paintCanvas$mil(k, 14.0), var54 + paintCanvas$mil(k, 4.0), wMain, color)
-               c.arc(px, py, var54 + wThin / 2.0F, RangesKt.coerceAtLeast(var54 - wThin / 2.0F, 0.0F), var134 + 12.0, var134 + 48.0, dimColor, 12)
+               c.arc(px, py, var54 + wThin / 2.0F, (var54 - wThin / 2.0F).coerceAtLeast(0.0F), var134 + 12.0, var134 + 48.0, dimColor, 12)
             }
 
             val var135: DoubleArray
@@ -362,7 +362,7 @@ internal object GunsightPainter {
                   px,
                   py,
                   var52 + wThin / 2.0F,
-                  RangesKt.coerceAtLeast(var52 - wThin / 2.0F, 0.0F),
+                  (var52 - wThin / 2.0F).coerceAtLeast(0.0F),
                   var84.toDouble() * 45.0 + 8.0,
                   var84.toDouble() * 45.0 + 37.0,
                   color,
@@ -390,7 +390,7 @@ internal object GunsightPainter {
                   var51,
                   var83,
                   var129 + wMain / 2.0F,
-                  RangesKt.coerceAtLeast(var129 - wMain / 2.0F, 0.0F),
+                  (var129 - wMain / 2.0F).coerceAtLeast(0.0F),
                   var173.toDouble() * 90.0 + 12.0,
                   var173.toDouble() * 90.0 + 12.0 + 66.0,
                   color,
@@ -492,7 +492,7 @@ internal object GunsightPainter {
                   px,
                   py,
                   var47 + wMain / 2.0F,
-                  RangesKt.coerceAtLeast(var47 - wMain / 2.0F, 0.0F),
+                  (var47 - wMain / 2.0F).coerceAtLeast(0.0F),
                   var77.toDouble() * 60.0 + 10.0,
                   var77.toDouble() * 60.0 + 50.0,
                   color,
@@ -521,7 +521,7 @@ internal object GunsightPainter {
             c.line(bx + var46, by + var46 * 0.6F, bx, by, wThin, dimColor)
             val var76: Float = paintCanvas$mil(k, 48.0)
             c.ring(px, py, var76, baseStroke, color, paintCanvas$segs(targetSize, logicalSpan, var76))
-            c.arc(px, py, var76 - paintCanvas$mil(k, 4.0), RangesKt.coerceAtLeast(var76 - paintCanvas$mil(k, 4.0) - wBold, 0.0F), 0.0, 225.0, color, 40)
+            c.arc(px, py, var76 - paintCanvas$mil(k, 4.0), (var76 - paintCanvas$mil(k, 4.0) - wBold).coerceAtLeast(0.0F), 0.0, 225.0, color, 40)
 
             val var162: DoubleArray
             for (double deg : var162) {
@@ -547,7 +547,7 @@ internal object GunsightPainter {
                   px,
                   py,
                   var45 - paintCanvas$mil(k, 4.5),
-                  RangesKt.coerceAtLeast(var45 - paintCanvas$mil(k, 4.5) - wMain, 0.0F),
+                  (var45 - paintCanvas$mil(k, 4.5) - wMain).coerceAtLeast(0.0F),
                   var73.toDouble() * 30.0 + 4.0,
                   var73.toDouble() * 30.0 + 26.0,
                   color,
@@ -618,7 +618,7 @@ internal object GunsightPainter {
             this.brokenCross(c, bx, by, paintCanvas$mil(k, 5.0), paintCanvas$mil(k, 15.0), wThin, dimColor)
             val var42: Float = paintCanvas$mil(k, 45.0)
             c.ring(px, py, var42, baseStroke, color, paintCanvas$segs(targetSize, logicalSpan, var42))
-            c.arc(px, py, var42 - paintCanvas$mil(k, 4.0), RangesKt.coerceAtLeast(var42 - paintCanvas$mil(k, 4.0) - baseStroke, 0.0F), 0.0, 240.0, color, 32)
+            c.arc(px, py, var42 - paintCanvas$mil(k, 4.0), (var42 - paintCanvas$mil(k, 4.0) - baseStroke).coerceAtLeast(0.0F), 0.0, 240.0, color, 32)
             c.line(px - paintCanvas$mil(k, 78.0), py, px - var42 - paintCanvas$mil(k, 5.0), py, wBold, color)
             c.line(px + var42 + paintCanvas$mil(k, 5.0), py, px + paintCanvas$mil(k, 78.0), py, wBold, color)
 
@@ -673,8 +673,8 @@ internal object GunsightPainter {
 
             val degPerSec: Double = Math.toDegrees(2.0) / dt
             val pitchUpRate: Double = -d.x * degPerSec
-            val wantRight: Double = RangesKt.coerceIn(-(-d.y * degPerSec) * 0.7, -9.0, 9.0)
-            val wantUp: Double = RangesKt.coerceIn(-pitchUpRate * 0.7 - 0.6, -9.0, 9.0)
+            val wantRight: Double = (-(-d.y * degPerSec) * 0.7).coerceIn(-9.0, 9.0)
+            val wantUp: Double = (-pitchUpRate * 0.7 - 0.6).coerceIn(-9.0, 9.0)
             leadRight = leadRight + (wantRight - leadRight) * (dt / (0.25 + dt))
             leadUp = leadUp + (wantUp - leadUp) * (dt / (0.25 + dt))
             val l: Double = Math.sqrt(leadRight * leadRight + leadUp * leadUp)
@@ -712,13 +712,11 @@ internal object GunsightPainter {
    }
 
    private fun scaleBrightness(argb: Int, factor: Float): Int {
-      return (argb ushr 24 and 255) shl 24 or RangesKt.coerceIn((int)((argb shr 16 and 255).toFloat() * factor), 0, 255) shl 16 or RangesKt.coerceIn(
-         (int)((argb shr 8 and 255).toFloat() * factor), 0, 255
-      ) shl 8 or RangesKt.coerceIn((int)((argb and 255).toFloat() * factor), 0, 255)
+      return (argb ushr 24 and 255) shl 24 or ((int)((argb shr 16 and 255).toFloat() * factor)).coerceIn(0, 255) shl 16 or ((int)((argb shr 8 and 255).toFloat() * factor)).coerceIn(0, 255) shl 8 or ((int)((argb and 255).toFloat() * factor)).coerceIn(0, 255)
    }
 
    private fun keepOn(v: Float, lo: Float, hi: Float): Float {
-      return if (lo <= hi) RangesKt.coerceIn(v, lo, hi) else (lo + hi) / 2.0F
+      return if (lo <= hi) (v).coerceIn(lo, hi) else (lo + hi) / 2.0F
    }
 
    @JvmStatic

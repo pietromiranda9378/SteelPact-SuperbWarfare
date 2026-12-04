@@ -48,7 +48,7 @@ internal class FixedWingWorldContactProbe(vehicle: VehicleEntity) {
          return FixedWingWorldContactProbe.Result(null, false, false, 0, 0, false, 32, null)
       } else {
          val level: ServerLevel = var10000
-         var var99: java.util.List = terrainBoxes
+         var var99 = terrainBoxes
          if (terrainBoxes == null) {
             var99 = this.vehicle.getObb()
          }
@@ -99,7 +99,7 @@ internal class FixedWingWorldContactProbe(vehicle: VehicleEntity) {
             val block: MutableBlockPos = MutableBlockPos()
             val context: CollisionContext = CollisionContext.of(this.vehicle)
             val surfaceBudget: FixedWingContactSurface.Budget = FixedWingContactSurface.Budget(0, 1, null)
-            val var24: java.util.Iterator = var99.iterator()
+            val var24 = var99.iterator()
             var var25: Int = 0
 
             while (true) {
@@ -254,8 +254,8 @@ internal class FixedWingWorldContactProbe(vehicle: VehicleEntity) {
                                                                               (var10000 as java.util.Map).put(key, loaded)
                                                                            }
 
-                                                                           val var102: java.util.Iterator = loaded.iterator()
-                                                                           val var94: java.util.Iterator = var102
+                                                                           val var102 = loaded.iterator()
+                                                                           val var94 = var102
 
                                                                            while (var94.hasNext()) {
                                                                               var10000 = (ServerLevel)var94.next()
@@ -327,7 +327,7 @@ internal class FixedWingWorldContactProbe(vehicle: VehicleEntity) {
                         }
                      }
 
-                     val var78: java.util.List = FixedWingTerrainPrisms.compact(terrain, solidCells)
+                     val var78 = FixedWingTerrainPrisms.compact(terrain, solidCells)
 
                      for (AABB obstaclexx : compactTerrain) {
                         if (var76.intersects(obstaclexx)) {
@@ -337,7 +337,7 @@ internal class FixedWingWorldContactProbe(vehicle: VehicleEntity) {
 
                            val var106: FixedWingContactSweep.Contact = body.sweep(movement, obstaclexx)
                            if (var106 != null) {
-                              if (!FixedWingGearSupport.INSTANCE
+                              if (!FixedWingGearSupport
                                  .rotationCreatedFloorOverlap(
                                     body,
                                     if (previousBodies != null) CollectionsKt.getOrNull(previousBodies, index) as FixedWingContactSweep.Body else null,
@@ -353,7 +353,7 @@ internal class FixedWingWorldContactProbe(vehicle: VehicleEntity) {
                                  if (terrainComplete) {
                                     val var107: FixedWingContactSweep.Contact
                                     if (terrainBoxes != null) {
-                                       val var84: AircraftTerrainMotionSolver.Query = AircraftTerrainContactQuery.INSTANCE
+                                       val var84: AircraftTerrainMotionSolver.Query = AircraftTerrainContactQuery
                                           .resolve(body, info.getOBB(), info.getLandingGear(), movement, obstaclexx, var106, var78, surfaceBudget)
                                        if (!var84.getComplete()) {
                                           complete = false
@@ -365,7 +365,7 @@ internal class FixedWingWorldContactProbe(vehicle: VehicleEntity) {
                                        }
                                     } else {
                                        val var85: FixedWingContactSurface.Result = FixedWingContactSurface.resolve$default(
-                                          FixedWingContactSurface.INSTANCE, body, movement, obstaclexx, var106, var78, surfaceBudget, false, false, 192, null
+                                          FixedWingContactSurface, body, movement, obstaclexx, var106, var78, surfaceBudget, false, false, 192, null
                                        )
                                        if (!var85.getComplete()) {
                                           complete = false
@@ -383,7 +383,7 @@ internal class FixedWingWorldContactProbe(vehicle: VehicleEntity) {
                                     val var88: Double = if (var87 >= 0.3)
                                        2.0 + var87
                                        else
-                                       (if (info.getLandingGear()) 0.0 else 1.0) + RangesKt.coerceIn(var87, 0.0, 0.3)
+                                       (if (info.getLandingGear()) 0.0 else 1.0) + (var87).coerceIn(0.0, 0.3)
                                     if (best == null
                                        || (
                                           if (terrainBoxes == null)

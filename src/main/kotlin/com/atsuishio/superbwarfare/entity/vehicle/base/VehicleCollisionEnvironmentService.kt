@@ -23,9 +23,9 @@ internal class VehicleCollisionEnvironmentService(vehicle: VehicleEntity) {
          return requestedMovement
       } else {
          val bounds: AABB = this.vehicle.getMovementCollisionBounds()
-         val collisions: Vec3 = AircraftEntityCollisionService.INSTANCE
+         val collisions: Vec3 = AircraftEntityCollisionService
             .tryCollide(this.vehicle, requestedMovement, bounds, allowAirborneStep || this.vehicle.onGround(), this.vehicle.getStepHeight().toDouble())
-         return collisions ?: VehicleCollisionSolver.INSTANCE
+         return collisions ?: VehicleCollisionSolver
             .collide(
                requestedMovement,
                bounds,

@@ -29,7 +29,7 @@ object C4InfoProvider : IEntityComponentProvider {
             tooltip.add(
                 Component.translatable(
                     "des.jade_plugin_superbwarfare.c4.time_left",
-                    String.format("%.2f", timeLeft / 20.0)
+                    java.lang.String.format("%.2f", timeLeft / 20.0)
                 ).withStyle(ChatFormatting.YELLOW)
             )
         }

@@ -76,7 +76,7 @@ public object AircraftModuleHud {
             val var64: AircraftModuleHud.Raster = (var10000 as AircraftModuleHud.Entry).getFuture().getNow(null)
             if (var64 != null) {
                val var29: java.lang.Iterable = var64.getModules()
-               val var34: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var29, 10))
+               val var34 = ArrayList(10)
 
                for (Object item$iv$iv : $this$map$iv) {
                   var34.add(INSTANCE.moduleFraction(vehicle, var46 as ResourceLocation))
@@ -84,8 +84,8 @@ public object AircraftModuleHud {
 
                fractions = var34 as java.util.List
                key = CollectionsKt.getIndices(var10000.getEngines()) as java.lang.Iterable
-               val `destination$iv$ivx`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault((java.lang.Iterable)key, 10))
-               val var47: java.util.Iterator = key.iterator()
+               val `destination$iv$ivx`: java.util.Collection = ArrayList(10)
+               val var47 = key.iterator()
 
                while (var47.hasNext()) {
                   `destination$iv$ivx`.add(
@@ -93,7 +93,7 @@ public object AircraftModuleHud {
                   )
                }
 
-               val var30: java.util.List = `destination$iv$ivx` as java.util.List
+               val var30 = `destination$iv$ivx` as java.util.List
                val var35: java.lang.Iterable = CollectionsKt.plus(fractions as java.util.Collection, `destination$iv$ivx` as java.util.List)
                var var48: Long = 17L
 
@@ -117,7 +117,7 @@ public object AircraftModuleHud {
                   entry.setStateKey(var48)
                }
 
-               val var37: Int = RangesKt.coerceIn((int)(height.toFloat() * 0.24F), 72, 112)
+               val var37: Int = ((int)(height.toFloat() * 0.24F)).coerceIn(72, 112)
                val var41: Int = 12 + var37 / 2
                val var45: Int = height - 40 - var37 / 2
                val var49: Int = var37 / 2
@@ -141,7 +141,7 @@ public object AircraftModuleHud {
                RenderSystem.enableBlend()
                val var68: ResourceLocation = entry.getLocation()
                g.blit(var68, var57, var59, 0.0F, 0.0F, var53, var53, var53, var53)
-               this.drawRudders(g, vehicle, var10000, var41 + var49 + 4, var45, RangesKt.coerceAtLeast((int)(var53.toFloat() * 0.38F), 18))
+               this.drawRudders(g, vehicle, var10000, var41 + var49 + 4, var45, ((int)(var53.toFloat() * 0.38F)).coerceAtLeast(18))
             }
          }
       }
@@ -164,14 +164,14 @@ public object AircraftModuleHud {
          }
       }
 
-      val var21: java.util.Iterator = (rudder as java.util.List).iterator()
+      val var21 = (rudder as java.util.List).iterator()
       var var22: Int = 0
 
       while (var21.hasNext()) {
          val n: Int = var22++
          val var23: AircraftDamageSurface = var21.next() as AircraftDamageSurface
          val var24: Int = x + n * 7
-         val var25: Int = RangesKt.coerceAtLeast(var23.getSections().size(), 1)
+         val var25: Int = (var23.getSections().size()).coerceAtLeast(1)
          val var26: Int = cy - h / 2
          g.fill(var24 - 1, cy - h / 2 - 1, var24 + 5, cy - h / 2 + h + 1, OUTLINE)
 
@@ -203,7 +203,7 @@ public object AircraftModuleHud {
    }
 
    internal fun sectionColour(fraction: Double): Int {
-      val f: Double = RangesKt.coerceIn(fraction, 0.0, 1.0)
+      val f: Double = (fraction).coerceIn(0.0, 1.0)
       val var10000: Triple = if (f > 0.5)
          this.blend(new int[]{232, 214, 64}, new int[]{196, 206, 214}, (f - 0.5) / 0.5)
          else
@@ -216,7 +216,7 @@ public object AircraftModuleHud {
       if (fraction <= 0.0) {
          return -16777216
       } else {
-         val f: Double = RangesKt.coerceIn(fraction, 0.0, 1.0)
+         val f: Double = (fraction).coerceIn(0.0, 1.0)
          val var10000: Triple = if (f > 0.5)
             this.blend(new int[]{255, 214, 0}, new int[]{40, 200, 60}, (f - 0.5) / 0.5)
             else
@@ -248,7 +248,7 @@ public object AircraftModuleHud {
       var colours: Int = 0
 
       var full: IntArray
-      for (full = new int[589824]; colours < 589824; colours++) {
+      for (full = IntArray(589824); colours < 589824; colours++) {
          val a: Int = raster.getLabels()[colours]
          full[colours] = if (a != -1 && !((fractions.get(a) as java.lang.Number).toDouble() <= 0.0)) a else -1
       }
@@ -258,12 +258,12 @@ public object AircraftModuleHud {
       val ty: Int = fractions.size()
 
       val tx: IntArray
-      for (tx = new int[ty]; var34 < ty; var34++) {
+      for (tx = IntArray(ty); var34 < ty; var34++) {
          tx[var34] = INSTANCE.sectionColour$superbwarfare((fractions.get(var34) as java.lang.Number).toDouble())
       }
 
       val var33: IntArray = tx
-      full = new int[589824]
+      full = IntArray(589824)
 
       for (int y = 0; y < 768; y++) {
          for (int x = 0; x < 768; x++) {
@@ -274,7 +274,7 @@ public object AircraftModuleHud {
          }
       }
 
-      val var37: java.util.Iterator = layout.getEngines().iterator()
+      val var37 = layout.getEngines().iterator()
       var var40: Int = 0
 
       while (var37.hasNext()) {
@@ -371,7 +371,7 @@ public object AircraftModuleHud {
                      val var21: Int = boxes.size() - 1
 
                      val var25: DoubleArray
-                     for (var25 = new double[var21]; var19 < var21; var19++) {
+                     for (var25 = DoubleArray(var21); var19 < var21; var19++) {
                         var25[var19] = ((boxes.get(var19) as AircraftTerrainBox).getMinimum().z + (boxes.get(var19 + 1) as AircraftTerrainBox).getMaximum().z)
                            / 2.0
                      }
@@ -420,7 +420,7 @@ public object AircraftModuleHud {
             val `$i$f$any`: Int = boxes.size() - 1
 
             val spacing: DoubleArray
-            for (spacing = new double[$i$f$any]; $this$any$iv < $i$f$any; $this$any$iv++) {
+            for (spacing = DoubleArray($i$f$any); $this$any$iv < $i$f$any; $this$any$iv++) {
                spacing[`$this$any$iv`] = (cuts$outer(boxes, `$this$any$iv`) + cuts$inner(boxes, `$this$any$iv` + 1)) / 2.0
             }
 
@@ -467,7 +467,7 @@ public object AircraftModuleHud {
    private fun build(file: JsonObject, layout: AircraftDamageLayout): com.atsuishio.superbwarfare.client.overlay.AircraftModuleHud.Raster {
       var var10000: JsonArray = file.getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject().getAsJsonArray("bones")
       var modules: java.lang.Iterable = var10000 as java.lang.Iterable
-      val bone: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var10000 as java.lang.Iterable, 10))
+      val bone: java.util.Collection = ArrayList(10)
 
       for (Object item$iv$iv : $this$map$iv) {
          bone.add((minZ as JsonElement).getAsJsonObject())
@@ -475,7 +475,7 @@ public object AircraftModuleHud {
 
       modules = bone as java.util.List
       val `destination$iv$ivx`: java.util.Map = LinkedHashMap(
-         RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(bone as java.util.List, 10)), 16)
+         (MapsKt.mapCapacity(10)).coerceAtLeast(16)
       )
 
       for (Object element$iv$iv : $this$map$iv) {
@@ -483,8 +483,8 @@ public object AircraftModuleHud {
       }
 
       val bones: java.util.Map = `destination$iv$ivx`
-      val var57: ArrayList = ArrayList()
-      val var59: ArrayList = ArrayList()
+      val var57 = ArrayList()
+      val var59 = ArrayList()
 
       for (JsonObject bonex : destination$iv$ivx.values()) {
          var var65: String = ""
@@ -513,7 +513,7 @@ public object AircraftModuleHud {
          if (SKIP is java.util.Collection && SKIP.isEmpty()) {
             var129 = false
          } else {
-            val var77: java.util.Iterator = var70.iterator()
+            val var77 = var70.iterator()
 
             while (true) {
                if (!var77.hasNext()) {
@@ -521,7 +521,7 @@ public object AircraftModuleHud {
                   break
                }
 
-               if (StringsKt.contains$default(var65, var77.next() as String, false, 2, null)) {
+               if ((var65).contains(var77.next() as String)) {
                   var129 = true
                   break
                }
@@ -541,7 +541,7 @@ public object AircraftModuleHud {
                      )
                      if (var85 != null) {
                         val var132: String = var85.getPath()
-                        val var89: ResourceLocation = if (!StringsKt.startsWith$default(var132, "sec_fuselage_", false, 2, null)) var85 else null
+                        val var89: ResourceLocation = if (!(var132).startsWith("sec_fuselage_")) var85 else null
                         if (var89 != null) {
                            var133 = var89
                            return@label211
@@ -554,19 +554,19 @@ public object AircraftModuleHud {
 
                val var83: Int = build$label(var57, var133)
                val var86: JsonArray = var130.getAsJsonArray("positions")
-               val var134: java.util.Iterator = var130.getAsJsonArray("polys").iterator()
-               val var90: java.util.Iterator = var134
+               val var134 = var130.getAsJsonArray("polys").iterator()
+               val var90 = var134
 
                while (var90.hasNext()) {
                   var10000 = (var90.next() as JsonElement).getAsJsonArray()
                   val `$this$map$ivx`: java.lang.Iterable = var10000 as java.lang.Iterable
-                  var `destination$iv$ivxx`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var10000 as java.lang.Iterable, 10))
+                  var `destination$iv$ivxx`: java.util.Collection = ArrayList(10)
 
                   for (Object item$iv$iv : $this$map$ivx) {
                      `destination$iv$ivxx`.add(var86.get((`item$iv$iv` as JsonElement).getAsJsonArray().get(0).getAsInt()).getAsJsonArray())
                   }
 
-                  val var94: java.util.List = `destination$iv$ivxx` as java.util.List
+                  val var94 = `destination$iv$ivxx` as java.util.List
                   var var98: Int = 1
 
                   for (int var102 = corners.size() - 1; i < var102; i++) {
@@ -577,13 +577,13 @@ public object AircraftModuleHud {
                      var var112: Int = 0
 
                      var var116: DoubleArray
-                     for (var116 = new double[3]; var112 < 3; var112++) {
+                     for (var116 = DoubleArray(3); var112 < 3; var112++) {
                         var116[var112] = (py.get(var112) as JsonArray).get(0).getAsDouble() / 16
                      }
 
                      var112 = 0
 
-                     for (var116 = new double[3]; var112 < 3; var112++) {
+                     for (var116 = DoubleArray(3); var112 < 3; var112++) {
                         var116[var112] = -(py.get(var112) as JsonArray).get(2).getAsDouble() / 16
                      }
 
@@ -605,8 +605,8 @@ public object AircraftModuleHud {
       var var66: Double = Double.NEGATIVE_INFINITY
       var var72: Double = Double.POSITIVE_INFINITY
       var var79: Double = Double.NEGATIVE_INFINITY
-      val var137: java.util.Iterator = var59.iterator()
-      val var87: java.util.Iterator = var137
+      val var137 = var59.iterator()
+      val var87 = var137
 
       while (var87.hasNext()) {
          var10000 = (JsonArray)var87.next()
@@ -624,17 +624,17 @@ public object AircraftModuleHud {
       var var95: Int = 0
 
       val var99: IntArray
-      for (var99 = new int[589824]; var95 < 589824; var95++) {
+      for (var99 = IntArray(589824); var95 < 589824; var95++) {
          var99[var95] = -1
       }
 
       val var93: AircraftModuleHud.Raster = AircraftModuleHud.Raster(var99, var57, (var61 + var66) / 2, (var72 + var79) / 2, var88)
 
-      for (Tri t : CollectionsKt.sortedWith(tris, new AircraftModuleHud$build$$inlined$sortedBy$1())) {
+      for (Tri t : (tris).sortedWith(new AircraftModuleHud$build$$inlined$sortedBy$1())) {
          var var105: Int = 0
 
          val var109: DoubleArray
-         for (var109 = new double[3]; var105 < 3; var105++) {
+         for (var109 = DoubleArray(3); var105 < 3; var105++) {
             var109[var105] = INSTANCE.project(var93, -var101.getXs()[var105], true)
          }
 
@@ -642,7 +642,7 @@ public object AircraftModuleHud {
          var var110: Int = 0
 
          val var115: DoubleArray
-         for (var115 = new double[3]; var110 < 3; var110++) {
+         for (var115 = DoubleArray(3); var110 < 3; var110++) {
             var115[var110] = INSTANCE.project(var93, var101.getZs()[var110], false)
          }
 
@@ -714,7 +714,7 @@ public object AircraftModuleHud {
          if (var10000 != null) {
             val cuts: AircraftModuleHud.Cuts = var10000
             var relabel: java.lang.Iterable = CollectionsKt.getIndices(surface.getSections()) as java.lang.Iterable
-            var at: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(relabel, 10))
+            var at: java.util.Collection = ArrayList(10)
             val `$i$f$mapTo`: java.util.Iterator = relabel.iterator()
 
             while ($i$f$mapTo.hasNext()) {
@@ -730,11 +730,11 @@ public object AircraftModuleHud {
                }
             }
 
-            val own: java.util.Set = CollectionsKt.toSet(at as java.util.List)
+            val own: java.util.Set = (at as java.util.List).toSet()
             if (!own.isEmpty()) {
                val `$this$map$ivx`: java.lang.Iterable = CollectionsKt.getIndices(surface.getSections()) as java.lang.Iterable
-               val `destination$iv$ivx`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(`$this$map$ivx`, 10))
-               val var34: java.util.Iterator = `$this$map$ivx`.iterator()
+               val `destination$iv$ivx`: java.util.Collection = ArrayList(10)
+               val var34 = `$this$map$ivx`.iterator()
 
                while (var34.hasNext()) {
                   `destination$iv$ivx`.add(
@@ -742,7 +742,7 @@ public object AircraftModuleHud {
                   )
                }
 
-               val var21: java.util.List = `destination$iv$ivx` as java.util.List
+               val var21 = `destination$iv$ivx` as java.util.List
 
                for (int y = 0; y < 768; y++) {
                   for (int x = 0; x < 768; x++) {
@@ -755,7 +755,7 @@ public object AircraftModuleHud {
                         raster.getLabels()[var27] = if (!cuts.inside(var30))
                            fuselage
                            else
-                           (var21.get(RangesKt.coerceAtMost(cuts.section(var30), CollectionsKt.getLastIndex(var21))) as java.lang.Number).toInt()
+                           (var21.get((cuts.section(var30)).coerceAtMost(CollectionsKt.getLastIndex(var21))) as java.lang.Number).toInt()
                      }
                   }
                }

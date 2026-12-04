@@ -75,9 +75,9 @@ public object AfterburnerPlumes {
 
    @JvmStatic
    internal fun advanceStaging(active: Boolean, dtTicks: Double, chamberGlow: Double, plumeIntensity: Double): Pair<Double, Double> {
-      val dt: Double = if (!Double.isInfinite(dtTicks) && !Double.isNaN(dtTicks)) RangesKt.coerceIn(dtTicks, 0.0, 4.0) else 0.0
-      var chamber: Double = RangesKt.coerceIn(chamberGlow, 0.0, 1.0)
-      var plume: Double = RangesKt.coerceIn(plumeIntensity, 0.0, 1.0)
+      val dt: Double = if (!java.lang.Double.isInfinite(dtTicks) && !java.lang.Double.isNaN(dtTicks)) (dtTicks).coerceIn(0.0, 4.0) else 0.0
+      var chamber: Double = (chamberGlow).coerceIn(0.0, 1.0)
+      var plume: Double = (plumeIntensity).coerceIn(0.0, 1.0)
       if (active) {
          chamber = Math.min(1.0, chamber + dt / 3.0)
          if (chamber >= 0.35) {
@@ -93,13 +93,13 @@ public object AfterburnerPlumes {
 
    @JvmStatic
    internal fun isRecessedCavity(cavityDepth: Double): Boolean {
-      return Double.isInfinite(cavityDepth) || Double.isNaN(cavityDepth) || cavityDepth < 0.0 || cavityDepth >= 0.08
+      return java.lang.Double.isInfinite(cavityDepth) || java.lang.Double.isNaN(cavityDepth) || cavityDepth < 0.0 || cavityDepth >= 0.08
    }
 
    @JvmStatic
    internal fun chamberSpan(inset: Double, radius: Double, cavityDepth: Double): com.atsuishio.superbwarfare.client.particle.AfterburnerPlumes.ChamberSpan {
-      val a: Double = if (!Double.isInfinite(inset) && !Double.isNaN(inset)) RangesKt.coerceIn(inset, 0.0, 1.0) else 0.0
-      val r: Double = RangesKt.coerceIn(radius, 0.1, 1.5)
+      val a: Double = if (!java.lang.Double.isInfinite(inset) && !java.lang.Double.isNaN(inset)) (inset).coerceIn(0.0, 1.0) else 0.0
+      val r: Double = (radius).coerceIn(0.1, 1.5)
       if (!isRecessedCavity$superbwarfare(cavityDepth)) {
          return AfterburnerPlumes.ChamberSpan(a + 0.015, a + 0.015, true)
       } else {
@@ -109,7 +109,7 @@ public object AfterburnerPlumes {
          } else {
             val var15: Double = cavityDepth
             val it: Double = var15.toDouble()
-            val var24: Double = if (!Double.isInfinite(it) && !Double.isNaN(it) && it > 0.0) var15 else null
+            val var24: Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it) && it > 0.0) var15 else null
             var10000 = Math.max(0.08, Math.min(var24 ?: r * 0.55, r * 0.85))
          }
 
@@ -122,7 +122,7 @@ public object AfterburnerPlumes {
       return if (tier == 0)
          0
          else
-         (if (tier == 1) 3 else (if (tier == 2) 5 else (if (tier == 3) 6 else (if (tier >= 4) 7 else RangesKt.coerceIn(styleDiamonds ?: 5, 0, 7)))))
+         (if (tier == 1) 3 else (if (tier == 2) 5 else (if (tier == 3) 6 else (if (tier >= 4) 7 else (styleDiamonds ?: 5).coerceIn(0, 7)))))
    }
 
    @JvmStatic
@@ -131,7 +131,7 @@ public object AfterburnerPlumes {
          - 0.42
             * (
                (
-                     (if (!Float.isInfinite(skyDarken) && !Float.isNaN(skyDarken)) RangesKt.coerceIn(skyDarken.toDouble(), 0.2, 1.0) else 1.0)
+                     (if (!java.lang.Float.isInfinite(skyDarken) && !java.lang.Float.isNaN(skyDarken)) (skyDarken.toDouble()).coerceIn(0.2, 1.0) else 1.0)
                         - 0.2
                   )
                   / 0.8
@@ -140,20 +140,20 @@ public object AfterburnerPlumes {
 
    @JvmStatic
    internal fun sheathRadiusAt(radius: Double, t: Double, spread: Double): Double {
-      val u: Double = RangesKt.coerceIn(t, 0.0, 1.0)
+      val u: Double = (t).coerceIn(0.0, 1.0)
       return radius
          * Math.max(
             0.035,
-            (if (u < 0.08) 0.88 + 0.08 * (u / 0.08) else 0.96 * Math.pow(RangesKt.coerceAtLeast(1.0 - (u - 0.08) / 0.92, 0.0), 0.82))
-               + RangesKt.coerceIn(spread, 0.0, 0.8) * 0.28 * u * (1.0 - u)
+            (if (u < 0.08) 0.88 + 0.08 * (u / 0.08) else 0.96 * Math.pow((1.0 - (u - 0.08) / 0.92).coerceAtLeast(0.0), 0.82))
+               + (spread).coerceIn(0.0, 0.8) * 0.28 * u * (1.0 - u)
          )
    }
 
    @JvmStatic
    internal fun thrusterWaveFactor(t: Double, diamondCount: Int, time: Double, seed: Double): Double {
-      val u: Double = RangesKt.coerceIn(t, 0.0, 1.0)
+      val u: Double = (t).coerceIn(0.0, 1.0)
       return 1.0
-         + RangesKt.coerceAtLeast(Math.sin(Math.PI * u), 0.0)
+         + (Math.sin(Math.PI * u)).coerceAtLeast(0.0)
             * (1.0 - 0.45 * u)
             * (
                (if (diamondCount > 0) Math.sin(u * diamondCount.toDouble() * 2.0 * Math.PI) * 0.065 else 0.0)
@@ -165,11 +165,9 @@ public object AfterburnerPlumes {
    internal fun diamondCenters(radius: Double, length: Double, count: Int, regularity: Double, time: Double, seed: Double): DoubleArray {
       if (count > 0 && !(length <= radius * 0.8)) {
          val first: Double = radius * 0.82
-         val baseStep: Double = RangesKt.coerceIn(
-               RangesKt.coerceAtLeast(length * 0.84 - radius * 0.82, 0.0) / Math.max(1, count - 1).toDouble(), radius * 0.95, radius * 1.62
-            )
+         val baseStep: Double = ((length * 0.84 - radius * 0.82).coerceAtLeast(0.0) / Math.max(1, count - 1).toDouble()).coerceIn(radius * 0.95, radius * 1.62)
             * (1.0 + 0.03 * (1.0 - regularity) * Math.sin(time * 0.9 + seed))
-         val out: DoubleArray = new double[count]
+         val out: DoubleArray = DoubleArray(count)
          var written: Int = 0
          var cursor: Double = first
 
@@ -192,7 +190,7 @@ public object AfterburnerPlumes {
 
          return var10000
       } else {
-         return new double[0]
+         return DoubleArray(0)
       }
    }
 
@@ -208,7 +206,7 @@ public object AfterburnerPlumes {
             }
          }
 
-         val var14: Double = 1.0 - RangesKt.coerceIn(nearest / (radius * 0.56), 0.0, 1.0)
+         val var14: Double = 1.0 - (nearest / (radius * 0.56)).coerceIn(0.0, 1.0)
          return 0.66 + 0.42 * var14 * var14
       } else {
          return 1.0
@@ -217,10 +215,8 @@ public object AfterburnerPlumes {
 
    @JvmStatic
    internal fun diamondDimensions(radius: Double, sheathRadius: Double, step: Double, crisp: Double, index: Int): Pair<Double, Double> {
-      val waist: Double = RangesKt.coerceAtLeast(
-         Math.min(radius * (0.74 - 0.03 * crisp) * RangesKt.coerceAtLeast(1.0 - 0.065 * index.toDouble(), 0.45), sheathRadius * 0.88), radius * 0.14
-      )
-      return TuplesKt.to(waist, RangesKt.coerceAtLeast(Math.min(step * 0.92, waist * 1.72), radius * 0.28))
+      val waist: Double = (Math.min(radius * (0.74 - 0.03 * crisp) * RangesKt.coerceAtLeast(1.0 - 0.065 * index.toDouble(), 0.45), sheathRadius * 0.88)).coerceAtLeast(radius * 0.14)
+      return TuplesKt.to(waist, (Math.min(step * 0.92, waist * 1.72)).coerceAtLeast(radius * 0.28))
    }
 
    @JvmStatic
@@ -343,12 +339,12 @@ public object AfterburnerPlumes {
 
       val length: Double = Math.sqrt(dx * dx + dy * dy + dz * dz)
       if (length > 1.0E-6
-         && !Double.isInfinite(x)
-         && !Double.isNaN(x)
-         && !Double.isInfinite(y)
-         && !Double.isNaN(y)
-         && !Double.isInfinite(z)
-         && !Double.isNaN(z)) {
+         && !java.lang.Double.isInfinite(x)
+         && !java.lang.Double.isNaN(x)
+         && !java.lang.Double.isInfinite(y)
+         && !java.lang.Double.isNaN(y)
+         && !java.lang.Double.isInfinite(z)
+         && !java.lang.Double.isNaN(z)) {
          val key: Long = entityId.toLong() shl 8 or outlet and 255L
          var var10000: AfterburnerPlumes.Plume = plumes.get(entityId.toLong() shl 8 or outlet.toLong() and 255L)
          if (var10000 == null) {
@@ -368,15 +364,15 @@ public object AfterburnerPlumes {
          var10000.setDx(dx / length)
          var10000.setDy(dy / length)
          var10000.setDz(dz / length)
-         var10000.setRadius(RangesKt.coerceIn(nozzleRadius, 0.1, 1.5))
-         var10000.setInset(if (!Double.isInfinite(exitInset) && !Double.isNaN(exitInset)) RangesKt.coerceIn(exitInset, 0.0, 1.0) else 0.0)
-         var10000.setCavityDepth(if (!Double.isInfinite(cavityDepth) && !Double.isNaN(cavityDepth)) cavityDepth else -1.0)
+         var10000.setRadius((nozzleRadius).coerceIn(0.1, 1.5))
+         var10000.setInset(if (!java.lang.Double.isInfinite(exitInset) && !java.lang.Double.isNaN(exitInset)) (exitInset).coerceIn(0.0, 1.0) else 0.0)
+         var10000.setCavityDepth(if (!java.lang.Double.isInfinite(cavityDepth) && !java.lang.Double.isNaN(cavityDepth)) cavityDepth else -1.0)
          if (active && !var10000.getActive() && var10000.getIntensity() < 0.35) {
             var10000.setIgnitedAt(time)
          }
 
          var10000.setActive(active)
-         val step: Double = if (Double.isNaN(var10000.getClock())) 0.0 else RangesKt.coerceIn(time - var10000.getClock(), 0.0, 4.0)
+         val step: Double = if (java.lang.Double.isNaN(var10000.getClock())) 0.0 else (time - var10000.getClock()).coerceIn(0.0, 4.0)
          var10000.setClock(time)
          val var50: Pair = advanceStaging$superbwarfare(active, step, var10000.getChamberGlow(), var10000.getIntensity())
          val nextPlume: Double = (var50.component2() as java.lang.Number).toDouble()
@@ -385,9 +381,9 @@ public object AfterburnerPlumes {
          var10000.setTier(if (0 <= eraTier && eraTier < 5) eraTier else -1)
          var10000.palette(palette, var10000.getTier())
          var10000.setHazeScale(
-            if (!Double.isInfinite(hazeScale) && !Double.isNaN(hazeScale)) RangesKt.coerceIn(hazeScale, 0.0, 2.0) else 1.0
+            if (!java.lang.Double.isInfinite(hazeScale) && !java.lang.Double.isNaN(hazeScale)) (hazeScale).coerceIn(0.0, 2.0) else 1.0
          )
-         val var52: Double = if (!Double.isInfinite(throttle) && !Double.isNaN(throttle)) RangesKt.coerceIn(throttle, 0.0, 1.0) else 0.0
+         val var52: Double = if (!java.lang.Double.isInfinite(throttle) && !java.lang.Double.isNaN(throttle)) (throttle).coerceIn(0.0, 1.0) else 0.0
          var10000.setThrottle(var52)
          var10000.setHazeTarget((0.25 + 0.75 * var52) * Math.pow(1.0 - Math.max(var10000.getIntensity(), var10000.getChamberGlow() * 0.4), 2.0))
          var10000.setHaze(var10000.getHaze() + (var10000.getHazeTarget() - var10000.getHaze()) * Math.min(1.0, step / 8.0))
@@ -427,7 +423,7 @@ public object AfterburnerPlumes {
                volQuadCount = 0
                smokeQuadCount = 0
                val var10000: AfterburnerPlumes.HeatHaze = AfterburnerPlumes.HeatHaze.INSTANCE
-               val var10003: java.util.Collection = plumes.values()
+               val var10003 = plumes.values()
                var10000.render(mc, event, var10003, time)
                orderedScratch.clear()
 
@@ -499,7 +495,7 @@ public object AfterburnerPlumes {
          var185 = dy
       }
 
-      val rl: Double = RangesKt.coerceAtLeast(Math.sqrt(var181 * var181 + var183 * var183 + var185 * var185), 1.0E-6)
+      val rl: Double = (Math.sqrt(var181 * var181 + var183 * var183 + var185 * var185)).coerceAtLeast(1.0E-6)
       var181 = var181 / rl
       var183 = var183 / rl
       val var186: Double = var185 / rl
@@ -539,9 +535,9 @@ public object AfterburnerPlumes {
          val ringLevel: AfterburnerPlumes.ChamberSpan = chamberSpan$superbwarfare(a, r, p.getCavityDepth())
          val ember: Double = this.smooth(chamber) * chamberDay
          val sheathStart: Double = 0.45 + 0.55 * i
-         val sheathEnd: Double = RangesKt.coerceIn(1.0 * ember, 0.0, 1.0)
-         val sheathSpan: Double = RangesKt.coerceIn((0.3 + 0.42 * sheathStart) * ember, 0.0, 1.0)
-         val spread: Double = RangesKt.coerceIn((0.06 + 0.24 * sheathStart) * ember, 0.0, 1.0)
+         val sheathEnd: Double = (1.0 * ember).coerceIn(0.0, 1.0)
+         val sheathSpan: Double = ((0.3 + 0.42 * sheathStart) * ember).coerceIn(0.0, 1.0)
+         val spread: Double = ((0.06 + 0.24 * sheathStart) * ember).coerceIn(0.0, 1.0)
          if (ringLevel.getFlatDisc()) {
             emitDisc$default(
                this,
@@ -702,11 +698,11 @@ public object AfterburnerPlumes {
       }
 
       if (!(i <= 0.005)) {
-         val var188: Double = RangesKt.coerceIn((i - 0.35) / 0.5, 0.0, 1.0)
+         val var188: Double = ((i - 0.35) / 0.5).coerceIn(0.0, 1.0)
          val var189: DoubleArray = if (var188 > 0.01 && dCount > 0)
             diamondCenters$superbwarfare(r, length, dCount, regular, time, p.getSeed())
             else
-            new double[0]
+            DoubleArray(0)
          val var190: Double = Math.max(0.0, a - r * 0.15)
          val var192: Double = Math.max(0.05, a + length - var190)
          val var193: Double = if (st != null) st.spread else 0.0
@@ -717,7 +713,7 @@ public object AfterburnerPlumes {
          val shR1: Double = if (modernBlue) pal[6] * 0.76 + 0.14 else pal[6]
          val shG1: Double = if (modernBlue) pal[7] * 0.68 + 0.08 else pal[7]
          val shB1: Double = if (modernBlue) Math.min(1.0, pal.toDouble()[8] * 1.05 + 0.18) else pal[8]
-         val dayAlphaBoost: Double = 0.032 + 0.024 * RangesKt.coerceIn((1.0 - dayScale) / 0.42, 0.0, 1.0)
+         val dayAlphaBoost: Double = 0.032 + 0.024 * ((1.0 - dayScale) / 0.42).coerceIn(0.0, 1.0)
 
          for (int b = 0; b < 24; b++) {
             val t0: Double = coreStart.toDouble() / 24
@@ -756,18 +752,18 @@ public object AfterburnerPlumes {
                (shR1 + (var195 - shR1) * (1.0 - t0)) * haloB,
                (shG1 + (shG0 - shG1) * (1.0 - t0)) * haloB,
                (shB1 + (shB0 - shB1) * (1.0 - t0)) * haloB,
-               RangesKt.coerceIn(dayAlphaBoost * Math.pow(1.0 - t0, 1.3) * i, 0.0, 0.075),
+               (dayAlphaBoost * Math.pow(1.0 - t0, 1.3) * i).coerceIn(0.0, 0.075),
                (shR1 + (var195 - shR1) * (1.0 - dmDay)) * hotR,
                (shG1 + (shG0 - shG1) * (1.0 - dmDay)) * hotR,
                (shB1 + (shB0 - shB1) * (1.0 - dmDay)) * hotR,
-               RangesKt.coerceIn(dayAlphaBoost * Math.pow(1.0 - dmDay, 1.3) * i, 0.0, 0.075),
+               (dayAlphaBoost * Math.pow(1.0 - dmDay, 1.3) * i).coerceIn(0.0, 0.075),
                0.05
             )
          }
 
          val var196: Double = Math.max(0.0, a - r * 0.1)
          val hasDiamonds: Boolean = var189.length != 0
-         val var197: Double = 0.5 + 0.5 * RangesKt.coerceIn((dayScale - 0.58) / 0.42, 0.0, 1.0)
+         val var197: Double = 0.5 + 0.5 * ((dayScale - 0.58) / 0.42).coerceIn(0.0, 1.0)
          val var198: Double = if (hasDiamonds) length * 0.74 else length * 0.54
          val var199: Double = if (modernBlue) 0.88 else pal[0]
          val var200: Double = if (modernBlue) 0.44 else pal[1] * 0.78
@@ -830,11 +826,11 @@ public object AfterburnerPlumes {
             for (int var213 = centers.length; n < var213; n += 1) {
                val var214: Double = var189[var212]
                val var215: Double = if (var212 + 1 < var189.length)
-                  RangesKt.coerceAtLeast(var189[var212 + 1] - var189[var212], r * 0.75)
+                  (var189[var212 + 1] - var189[var212]).coerceAtLeast(r * 0.75)
                   else
-                  (if (var212 > 0) RangesKt.coerceAtLeast(var189[var212] - var189[var212 - 1], r * 0.75) else r * 1.2)
-               val var216: Double = RangesKt.coerceIn(var189[var212] / length, 0.0, 1.0)
-               val decay: Double = RangesKt.coerceAtLeast(1.0 - 0.105 * var212.toDouble(), 0.24) * (1.0 - var216 * 0.34)
+                  (if (var212 > 0) (var189[var212] - var189[var212 - 1]).coerceAtLeast(r * 0.75) else r * 1.2)
+               val var216: Double = (var189[var212] / length).coerceIn(0.0, 1.0)
+               val decay: Double = (1.0 - 0.105 * var212.toDouble()).coerceAtLeast(0.24) * (1.0 - var216 * 0.34)
                val shimmer: Double = 0.96
                   + 0.04 * Math.sin(time * 8.4 + var212.toDouble() * 2.3 + p.getSeed() * 0.7)
                   - 0.12 * (1.0 - regular) * (0.5 - 0.5 * Math.sin(time * 4.7 + var212.toDouble() * 1.9 + p.getSeed()))
@@ -851,8 +847,8 @@ public object AfterburnerPlumes {
                   val cWaist: Double = var211[cLen + 1]
                   val j: Double = waist * diamondProfile$superbwarfare(cStart)
                   val u0: Double = waist * diamondProfile$superbwarfare(cWaist)
-                  val u1: Double = 0.35 + 0.65 * Math.pow(RangesKt.coerceAtLeast(Math.sin(cStart * Math.PI), 0.0), 0.65)
-                  val rad0: Double = 0.35 + 0.65 * Math.pow(RangesKt.coerceAtLeast(Math.sin(cWaist * Math.PI), 0.0), 0.65)
+                  val u1: Double = 0.35 + 0.65 * Math.pow((Math.sin(cStart * Math.PI)).coerceAtLeast(0.0), 0.65)
+                  val rad0: Double = 0.35 + 0.65 * Math.pow((Math.sin(cWaist * Math.PI)).coerceAtLeast(0.0), 0.65)
                   this.emitFrustum(
                      ox,
                      oy,
@@ -894,8 +890,8 @@ public object AfterburnerPlumes {
                   val var222: Double = var211[jx + 1]
                   val var223: Double = var219 * diamondProfile$superbwarfare(var221)
                   val rad1: Double = var219 * diamondProfile$superbwarfare(var222)
-                  val g0: Double = 0.42 + 0.58 * Math.pow(RangesKt.coerceAtLeast(Math.sin(var221 * Math.PI), 0.0), 0.65)
-                  val g1: Double = 0.42 + 0.58 * Math.pow(RangesKt.coerceAtLeast(Math.sin(var222 * Math.PI), 0.0), 0.65)
+                  val g0: Double = 0.42 + 0.58 * Math.pow((Math.sin(var221 * Math.PI)).coerceAtLeast(0.0), 0.65)
+                  val g1: Double = 0.42 + 0.58 * Math.pow((Math.sin(var222 * Math.PI)).coerceAtLeast(0.0), 0.65)
                   this.emitFrustum(
                      ox,
                      oy,
@@ -984,7 +980,7 @@ public object AfterburnerPlumes {
    ) {
       if (volQuadCount + 12 <= 16000) {
          if (!(r0 + g0 + b0 + a0 + r1 + g1 + b1 + a1 < 0.004)) {
-            val slope: Double = (rad0 - rad1) / RangesKt.coerceAtLeast(s1 - s0, 1.0E-4)
+            val slope: Double = (rad0 - rad1) / (s1 - s0).coerceAtLeast(1.0E-4)
             val invNormLen: Double = 1.0 / Math.sqrt(1.0 + slope * slope)
             val ax: Double = ox + dx * s0
             val ay: Double = oy + dy * s0
@@ -992,14 +988,14 @@ public object AfterburnerPlumes {
             val bx: Double = ox + dx * s1
             val by: Double = oy + dy * s1
             val bz: Double = oz + dz * s1
-            val fr0: Float = RangesKt.coerceIn(r0.toFloat(), 0.0F, 1.0F)
-            val fg0: Float = RangesKt.coerceIn(g0.toFloat(), 0.0F, 1.0F)
-            val fb0: Float = RangesKt.coerceIn(b0.toFloat(), 0.0F, 1.0F)
-            val fa0: Float = RangesKt.coerceIn(a0.toFloat(), 0.0F, 1.0F)
-            val fr1: Float = RangesKt.coerceIn(r1.toFloat(), 0.0F, 1.0F)
-            val fg1: Float = RangesKt.coerceIn(g1.toFloat(), 0.0F, 1.0F)
-            val fb1: Float = RangesKt.coerceIn(b1.toFloat(), 0.0F, 1.0F)
-            val fa1: Float = RangesKt.coerceIn(a1.toFloat(), 0.0F, 1.0F)
+            val fr0: Float = (r0.toFloat()).coerceIn(0.0F, 1.0F)
+            val fg0: Float = (g0.toFloat()).coerceIn(0.0F, 1.0F)
+            val fb0: Float = (b0.toFloat()).coerceIn(0.0F, 1.0F)
+            val fa0: Float = (a0.toFloat()).coerceIn(0.0F, 1.0F)
+            val fr1: Float = (r1.toFloat()).coerceIn(0.0F, 1.0F)
+            val fg1: Float = (g1.toFloat()).coerceIn(0.0F, 1.0F)
+            val fb1: Float = (b1.toFloat()).coerceIn(0.0F, 1.0F)
+            val fa1: Float = (a1.toFloat()).coerceIn(0.0F, 1.0F)
             val q: FloatArray = volQuads
 
             for (int k = 0; k < 12; k++) {
@@ -1072,10 +1068,10 @@ public object AfterburnerPlumes {
             val cx: Double = ox + dx * s
             val cy: Double = oy + dy * s
             val cz: Double = oz + dz * s
-            val fr: Float = RangesKt.coerceIn(r.toFloat(), 0.0F, 1.0F)
-            val fg: Float = RangesKt.coerceIn(g.toFloat(), 0.0F, 1.0F)
-            val fb: Float = RangesKt.coerceIn(b.toFloat(), 0.0F, 1.0F)
-            val fa: Float = RangesKt.coerceIn(a.toFloat(), 0.0F, 1.0F)
+            val fr: Float = (r.toFloat()).coerceIn(0.0F, 1.0F)
+            val fg: Float = (g.toFloat()).coerceIn(0.0F, 1.0F)
+            val fb: Float = (b.toFloat()).coerceIn(0.0F, 1.0F)
+            val fa: Float = (a.toFloat()).coerceIn(0.0F, 1.0F)
             val q: FloatArray = volQuads
             val innerR: Double = radius * 0.04
 
@@ -1127,10 +1123,10 @@ public object AfterburnerPlumes {
             val cx: Double = ox + dx * s
             val cy: Double = oy + dy * s
             val cz: Double = oz + dz * s
-            val fr: Float = RangesKt.coerceIn(r.toFloat(), 0.0F, 1.0F)
-            val fg: Float = RangesKt.coerceIn(g.toFloat(), 0.0F, 1.0F)
-            val fb: Float = RangesKt.coerceIn(b.toFloat(), 0.0F, 1.0F)
-            val fa: Float = RangesKt.coerceIn(a.toFloat(), 0.0F, 1.0F)
+            val fr: Float = (r.toFloat()).coerceIn(0.0F, 1.0F)
+            val fg: Float = (g.toFloat()).coerceIn(0.0F, 1.0F)
+            val fb: Float = (b.toFloat()).coerceIn(0.0F, 1.0F)
+            val fa: Float = (a.toFloat()).coerceIn(0.0F, 1.0F)
             val q: FloatArray = volQuads
 
             for (int k = 0; k < 12; k++) {
@@ -1156,22 +1152,18 @@ public object AfterburnerPlumes {
    }
 
    private fun fresnelUv(vx: Double, vy: Double, vz: Double, nx: Double, ny: Double, nz: Double, bias: Double): Float {
-      return RangesKt.coerceIn(
-         (float)(
+      return ((float)(
             0.5
                * (
                   bias
                      + (1.0 - bias)
                         * RangesKt.coerceIn(
-                           Math.abs((nx * -vx + ny * -vy + nz * -vz) * (1.0 / RangesKt.coerceAtLeast(Math.sqrt(vx * vx + vy * vy + vz * vz), 1.0E-6))),
+                           Math.abs((nx * -vx + ny * -vy + nz * -vz) * (1.0 / (Math.sqrt(vx * vx + vy * vy + vz * vz)).coerceAtLeast(1.0E-6))),
                            0.0,
                            1.0
                         )
                )
-         ),
-         0.0F,
-         0.5F
-      )
+         )).coerceIn(0.0F, 0.5F)
    }
 
    private fun putVolVertex(q: FloatArray, o: Int, x: Double, y: Double, z: Double, u: Float, v: Float, r: Float, g: Float, b: Float, a: Float) {
@@ -1202,7 +1194,7 @@ public object AfterburnerPlumes {
       val vx: Double = -ox
       val vy: Double = -oy
       val vz: Double = -oz
-      val vl: Double = RangesKt.coerceAtLeast(Math.sqrt(vx * vx + vy * vy + -oz * -oz), 1.0E-6)
+      val vl: Double = (Math.sqrt(vx * vx + vy * vy + -oz * -oz)).coerceAtLeast(1.0E-6)
       var sx: Double = p.getDy() * -oz - p.getDz() * vy
       var sy: Double = p.getDz() * vx - p.getDx() * vz
       var sz: Double = p.getDx() * vy - p.getDy() * vx
@@ -1212,7 +1204,7 @@ public object AfterburnerPlumes {
          sy = sy / sl
          sz = sz / sl
          val alongView: Double = Math.abs((p.getDx() * vx + p.getDy() * vy + p.getDz() * vz) / vl)
-         val side: Double = RangesKt.coerceIn(1.0 - alongView * alongView, 0.0, 1.0)
+         val side: Double = (1.0 - alongView * alongView).coerceIn(0.0, 1.0)
          if (!(side <= 0.04)) {
             val puffs: Int = 5
             val drift: Double = (time / 10.0 + p.getSeed() * 0.37) % 1.0
@@ -1253,10 +1245,10 @@ public object AfterburnerPlumes {
                   smokeQuads[o + 9] = (bx - sx * w1).toFloat()
                   smokeQuads[o + 10] = (by - sy * w1).toFloat()
                   smokeQuads[o + 11] = (bz - sz * w1).toFloat()
-                  smokeQuads[o + 12] = RangesKt.coerceIn(grey.toFloat(), 0.0F, 1.0F)
-                  q[o + 13] = RangesKt.coerceIn((grey * 0.95).toFloat(), 0.0F, 1.0F)
-                  q[o + 14] = RangesKt.coerceIn((grey * 0.9).toFloat(), 0.0F, 1.0F)
-                  q[o + 15] = RangesKt.coerceIn(cover.toFloat(), 0.0F, 1.0F)
+                  smokeQuads[o + 12] = (grey.toFloat()).coerceIn(0.0F, 1.0F)
+                  q[o + 13] = ((grey * 0.95).toFloat()).coerceIn(0.0F, 1.0F)
+                  q[o + 14] = ((grey * 0.9).toFloat()).coerceIn(0.0F, 1.0F)
+                  q[o + 15] = (cover.toFloat()).coerceIn(0.0F, 1.0F)
                   q[o + 16] = sprite.getU0()
                   q[o + 17] = sprite.getU1()
                   q[o + 18] = sprite.getV0()
@@ -1269,7 +1261,7 @@ public object AfterburnerPlumes {
    }
 
    private fun smooth(x: Double): Double {
-      val t: Double = RangesKt.coerceIn(x, 0.0, 1.0)
+      val t: Double = (x).coerceIn(0.0, 1.0)
       return t * t * (3.0 - 2.0 * t)
    }
 
@@ -1373,7 +1365,7 @@ public object AfterburnerPlumes {
 
    @JvmStatic
    fun `DIST_DESC$lambda$5`(a: AfterburnerPlumes.Plume, b: AfterburnerPlumes.Plume): Int {
-      return Double.compare(b.getCamDistSq(), a.getCamDistSq())
+      return java.lang.Double.compare(b.getCamDistSq(), a.getCamDistSq())
    }
 
    @JvmStatic
@@ -1391,22 +1383,22 @@ public object AfterburnerPlumes {
       var var3: Int = 0
 
       var var1: DoubleArray
-      for (var1 = new double[13]; var3 < 13; var3++) {
+      for (var1 = DoubleArray(13); var3 < 13; var3++) {
          var1[var3] = Math.cos(var3.toDouble() * 2.0 * Math.PI / 12.toDouble())
       }
 
       COS_RING = var1
       var3 = 0
 
-      for (var1 = new double[13]; var3 < 13; var3++) {
+      for (var1 = DoubleArray(13); var3 < 13; var3++) {
          var1[var3] = Math.sin(var3.toDouble() * 2.0 * Math.PI / 12.toDouble())
       }
 
       SIN_RING = var1
       plumes = new HashMap<>()
       orderedScratch = new ArrayList<>(128)
-      volQuads = new float[576000]
-      smokeQuads = new float[20480]
+      volQuads = FloatArray(576000)
+      smokeQuads = FloatArray(20480)
       DIST_DESC = AfterburnerPlumes::DIST_DESC$lambda$5
       DEFAULT_PALETTE = new float[]{0.95F, 0.78F, 0.5F, 1.0F, 0.7F, 0.32F, 1.0F, 0.36F, 0.1F, 1.0F, 0.76F, 0.46F}
    }
@@ -1453,9 +1445,9 @@ public object AfterburnerPlumes {
             return false
          } else {
             val var2: AfterburnerPlumes.ChamberSpan = other as AfterburnerPlumes.ChamberSpan
-            if (Double.compare(this.startS, (other as AfterburnerPlumes.ChamberSpan).startS) != 0) {
+            if (java.lang.Double.compare(this.startS, (other as AfterburnerPlumes.ChamberSpan).startS) != 0) {
                return false
-            } else if (Double.compare(this.endS, var2.endS) != 0) {
+            } else if (java.lang.Double.compare(this.endS, var2.endS) != 0) {
                return false
             } else {
                return this.flatDisc == var2.flatDisc
@@ -1466,7 +1458,7 @@ public object AfterburnerPlumes {
 
       private object HeatHaze {
       private final var copy: TextureTarget?
-      private final val q: FloatArray = new float[12288]
+      private final val q: FloatArray = FloatArray(12288)
       private final var n: Int
 
       public fun render(
@@ -1495,13 +1487,13 @@ public object AfterburnerPlumes {
                   val b: Double = modelView * modelView + k * k + o * o
                   if (!(modelView * modelView + k * k + o * o > 25600.0)) {
                      val r: Double = w.getRadius()
-                     val vl: Double = RangesKt.coerceAtLeast(Math.sqrt(b), 1.0E-6)
+                     val vl: Double = (Math.sqrt(b)).coerceAtLeast(1.0E-6)
                      var sx: Double = w.getDy() * -o - w.getDz() * -k
                      var sy: Double = w.getDz() * -modelView - w.getDx() * -o
                      var sz: Double = w.getDx() * -k - w.getDy() * -modelView
                      val sl: Double = Math.sqrt(sx * sx + sy * sy + sz * sz)
                      val along: Double = Math.abs((w.getDx() * -modelView + w.getDy() * -k + w.getDz() * -o) / vl)
-                     val side: Double = RangesKt.coerceIn(1.0 - along * along, 0.0, 1.0)
+                     val side: Double = (1.0 - along * along).coerceIn(0.0, 1.0)
                      if (sl > 1.0E-4 * vl && side > 0.02) {
                         sx = sx / sl
                         sy = sy / sl
@@ -1641,7 +1633,7 @@ public object AfterburnerPlumes {
                   for (int v = 0; v < 4; v++) {
                      builder.vertex(q.toDouble()[var85 + var86 * 6], q.toDouble()[var85 + var86 * 6 + 1], q.toDouble()[var85 + var86 * 6 + 2])
                         .uv(q[var85 + var86 * 6 + 3], q[var85 + var86 * 6 + 4])
-                        .color(1.0F, 1.0F, 1.0F, RangesKt.coerceIn(q[var85 + var86 * 6 + 5], 0.0F, 1.0F))
+                        .color(1.0F, 1.0F, 1.0F, (q[var85 + var86 * 6 + 5]).coerceIn(0.0F, 1.0F))
                         .endVertex()
                   }
                }

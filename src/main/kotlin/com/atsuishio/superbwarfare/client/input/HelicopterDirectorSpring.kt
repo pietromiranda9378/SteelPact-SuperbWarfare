@@ -12,26 +12,26 @@ public object HelicopterDirectorSpring {
    private const val EDGE_STIFFNESS: Double = 4.0
 
    public fun rotate(from: FixedWingPilotIntent, input: Basis, body: Basis, dx: Double, dy: Double, sensitivity: Double, inverted: Boolean): FixedWingPilotIntent? {
-      if (!Double.isInfinite(dx)
-         && !Double.isNaN(dx)
-         && !Double.isInfinite(dy)
-         && !Double.isNaN(dy)
-         && !Double.isInfinite(sensitivity)
-         && !Double.isNaN(sensitivity)
+      if (!java.lang.Double.isInfinite(dx)
+         && !java.lang.Double.isNaN(dx)
+         && !java.lang.Double.isInfinite(dy)
+         && !java.lang.Double.isNaN(dy)
+         && !java.lang.Double.isInfinite(sensitivity)
+         && !java.lang.Double.isNaN(sensitivity)
          && !(sensitivity < 0.0)) {
          val length: Double = Math.hypot(dx, dy)
          if (length != 0.0 && sensitivity != 0.0) {
             var var24: Double = Math.min(1.0, 256.0 / length)
             val degrees: Double = length * var24 * sensitivity * 0.15
-            if (Double.isInfinite(length * var24 * sensitivity * 0.15) || Double.isNaN(length * var24 * sensitivity * 0.15)) {
+            if (java.lang.Double.isInfinite(length * var24 * sensitivity * 0.15) || java.lang.Double.isNaN(length * var24 * sensitivity * 0.15)) {
                return null
             } else {
                var24 = var24 * Math.min(1.0, Math.toDegrees(Math.PI / 2) / degrees)
-               val steps: Int = RangesKt.coerceAtLeast(Math.ceil.toInt()(Math.min(degrees, 90.0)), 1)
+               val steps: Int = (Math.ceil.toInt()(Math.min(degrees, 90.0))).coerceAtLeast(1)
                var var23: FixedWingPilotIntent = from
 
                for (int var17 = 0; var17 < steps; var17++) {
-                  val var10000: FixedWingPilotIntent = FixedWingMouseAimMath.INSTANCE
+                  val var10000: FixedWingPilotIntent = FixedWingMouseAimMath
                      .rotate(var23, input, dx * var24 / steps.toDouble(), dy * var24 / steps.toDouble(), sensitivity, inverted)
                   if (var10000 == null) {
                      return null
@@ -79,11 +79,11 @@ public object HelicopterDirectorSpring {
 
    private fun resistAxis(from: Double, proposed: Double, limit: Double): Double {
       if (Math.abs(proposed) <= Math.abs(from) && from * proposed >= 0.0) {
-         return RangesKt.coerceIn(proposed, -limit, limit)
+         return (proposed).coerceIn(-limit, limit)
       } else {
-         val start: Double = if (from * proposed > 0.0) RangesKt.coerceAtMost(Math.abs(from), limit) else 0.0
+         val start: Double = if (from * proposed > 0.0) (Math.abs(from)).coerceAtMost(limit) else 0.0
          val wanted: Double = this.extension(start, limit)
-            + RangesKt.coerceAtLeast(if (from * proposed > 0.0) Math.abs(proposed) - start else Math.abs(proposed), 0.0)
+            + (if (from * proposed > 0.0) Math.abs(proposed) - start else Math.abs(proposed)).coerceAtLeast(0.0)
          if (wanted <= 30.0) {
             return Math.copySign(wanted, proposed)
          } else if (wanted >= this.extension(limit, limit)) {
@@ -108,7 +108,7 @@ public object HelicopterDirectorSpring {
    }
 
    private fun extension(angle: Double, limit: Double): Double {
-      val d: Double = RangesKt.coerceAtLeast(angle - 30.0, 0.0)
+      val d: Double = (angle - 30.0).coerceAtLeast(0.0)
       return angle + 4.0 * d * d * d / (3.0 * (limit - 30.0) * (limit - 30.0))
    }
 }

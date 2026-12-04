@@ -63,17 +63,17 @@ public object ImpactDebrisParticle {
          val state: BlockState = options.getState()
          if (!state.isAir() && !state.is(Blocks.MOVING_PISTON)) {
             val normal: Float = options.getSpeed()
-            if (!Float.isInfinite(normal) && !Float.isNaN(normal)) {
+            if (!java.lang.Float.isInfinite(normal) && !java.lang.Float.isNaN(normal)) {
                var px: Vec3
                var var10000: Boolean
                run label65@{
                   px = Vec3(options.getNx(), options.getNy(), options.getNz())
                   var var21: Double = px.x
-                  if (!Double.isInfinite(px.x) && !Double.isNaN(var21)) {
+                  if (!java.lang.Double.isInfinite(px.x) && !java.lang.Double.isNaN(var21)) {
                      var21 = px.y
-                     if (!Double.isInfinite(px.y) && !Double.isNaN(var21)) {
+                     if (!java.lang.Double.isInfinite(px.y) && !java.lang.Double.isNaN(var21)) {
                         var21 = px.z
-                        if (!Double.isInfinite(px.z) && !Double.isNaN(var21) && px.lengthSqr() > 1.0E-8) {
+                        if (!java.lang.Double.isInfinite(px.z) && !java.lang.Double.isNaN(var21) && px.lengthSqr() > 1.0E-8) {
                            var10000 = true
                            return@label65
                         }
@@ -104,7 +104,7 @@ public object ImpactDebrisParticle {
                val s: Vec3 = Vec3(var30.nextGaussian(), var30.nextGaussian(), var30.nextGaussian())
                val unit: Vec3 = if (s.lengthSqr() > 1.0E-8) s.normalize() else s
                val d: Vec3 = ImpactDebrisParticle.direction(var37, unit)
-               val var36: Double = RangesKt.coerceIn(options.getSpeed().toDouble(), 0.0, 1.0) * (0.45 + 0.8 * var30.nextDouble())
+               val var36: Double = (options.getSpeed().toDouble()).coerceIn(0.0, 1.0) * (0.45 + 0.8 * var30.nextDouble())
                particle.setParticleSpeed(d.x * var36, d.y * var36, d.z * var36)
                particle.setLifetime(14 + var30.nextInt(18))
                return particle

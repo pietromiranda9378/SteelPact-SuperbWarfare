@@ -49,7 +49,7 @@ public object VehicleReticleSpec {
          }
 
          val `$this$mapIndexed$iv`: java.lang.Iterable = this.array(root, "Readouts", where) as java.lang.Iterable
-         val `destination$iv$iv`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(`$this$mapIndexed$iv`, 10))
+         val `destination$iv$iv`: java.util.Collection = ArrayList(10)
          var `index$iv$iv`: Int = 0
 
          for (Object item$iv$iv : $this$mapIndexed$iv) {
@@ -66,7 +66,7 @@ public object VehicleReticleSpec {
             }
 
             INSTANCE.keys(var29, at, SetsKt.setOf(new String[]{"At", "Size", "Align", "Format"}), SetsKt.setOf("Ink"))
-            val var28: java.util.List = INSTANCE.numbers(var29, "At", at, 2)
+            val var28 = INSTANCE.numbers(var29, "At", at, 2)
             val format: String = INSTANCE.string(var29, "Format")
             val unknown: java.util.List = SequencesKt.toList(
                SequencesKt.filter(
@@ -141,9 +141,9 @@ public object VehicleReticleSpec {
       val root: JsonObject = this.rootObject(reader)
       keys$default(this, root, "assignments", SetsKt.setOf(new String[]{"Schema", "Vehicles"}), null, 8, null)
       this.schema(root, 3)
-      val var39: HashSet = HashSet()
+      val var39 = HashSet()
       val `$this$mapIndexed$iv`: java.lang.Iterable = this.array(root, "Vehicles", "assignments") as java.lang.Iterable
-      val `destination$iv$iv`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(`$this$mapIndexed$iv`, 10))
+      val `destination$iv$iv`: java.util.Collection = ArrayList(10)
       var `index$iv$iv`: Int = 0
 
       for (Object item$iv$iv : $this$mapIndexed$iv) {
@@ -175,7 +175,7 @@ public object VehicleReticleSpec {
          }
 
          val seats: LinkedHashMap = LinkedHashMap()
-         val var22: java.util.Iterator = (seatArray as java.lang.Iterable).iterator()
+         val var22 = (seatArray as java.lang.Iterable).iterator()
          var var23: Int = 0
 
          while (var22.hasNext()) {
@@ -196,7 +196,7 @@ public object VehicleReticleSpec {
                   throw VehicleReticleFormatException("$at: Weapons is empty (leave it out instead)")
                }
 
-               val var31: java.util.Iterator = (list as java.lang.Iterable).iterator()
+               val var31 = (list as java.lang.Iterable).iterator()
                var var32: Int = 0
 
                while (var31.hasNext()) {
@@ -263,12 +263,12 @@ public object VehicleReticleSpec {
    }
 
    private fun keys(o: JsonObject, where: String, required: Set<String>, optional: Set<String> = emptySet()) {
-      val var10000: java.util.Set = o.keySet()
+      val var10000 = o.keySet()
       val unknown: java.util.Set = SetsKt.minus(SetsKt.minus(var10000, required), optional)
       if (!unknown.isEmpty()) {
          throw VehicleReticleFormatException("$where: unknown key(s) ${CollectionsKt.sorted(unknown)}")
       } else {
-         val var10001: java.util.Set = o.keySet()
+         val var10001 = o.keySet()
          val missing: java.util.Set = SetsKt.minus(required, var10001)
          if (!missing.isEmpty()) {
             throw VehicleReticleFormatException("$where: missing key(s) ${CollectionsKt.sorted(missing)}")
@@ -294,7 +294,7 @@ public object VehicleReticleSpec {
          throw VehicleReticleFormatException("$key is not a string")
       } else {
          val var4: String = p.getAsString()
-         val var10000: String = if (!StringsKt.isBlank(var4)) var4 else null
+         val var10000: String = if (!(var4).isBlank()) var4 else null
          if (var10000 == null) {
             throw VehicleReticleFormatException("$key is blank")
          } else {
@@ -324,7 +324,7 @@ public object VehicleReticleSpec {
    private fun finite(v: Double, what: String): Double {
       val var4: Double = v
       val it: Double = var4.toDouble()
-      val var10000: Double = if (!Double.isInfinite(it) && !Double.isNaN(it)) var4 else null
+      val var10000: Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) var4 else null
       if (var10000 != null) {
          return var10000
       } else {
@@ -354,7 +354,7 @@ public object VehicleReticleSpec {
 
    private fun numbers(o: JsonObject, key: String, where: String, count: Int? = null): List<Double> {
       val `$this$map$iv`: java.lang.Iterable = this.array(o, key, where) as java.lang.Iterable
-      val `destination$iv$iv`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(`$this$map$iv`, 10))
+      val `destination$iv$iv`: java.util.Collection = ArrayList(10)
 
       for (Object item$iv$iv : $this$map$iv) {
          val it: JsonElement = `item$iv$iv` as JsonElement
@@ -401,7 +401,7 @@ public object VehicleReticleSpec {
 
    private fun marks(array: JsonArray, where: String, angular: Boolean): List<ReticleMark> {
       val `$this$mapIndexed$iv`: java.lang.Iterable = array as java.lang.Iterable
-      val `destination$iv$iv`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(array as java.lang.Iterable, 10))
+      val `destination$iv$iv`: java.util.Collection = ArrayList(10)
       var `index$iv$iv`: Int = 0
 
       for (Object item$iv$iv : $this$mapIndexed$iv) {
@@ -422,7 +422,7 @@ public object VehicleReticleSpec {
          val var39: ReticleMark
          if (var10000.has("Line")) {
             INSTANCE.keys(var10000, at, SetsKt.setOf("Line"), SetsKt.setOf(new String[]{"Weight", "Ink", "Anchor"}))
-            val var28: java.util.List = INSTANCE.numbers(var10000, "Line", at, 4)
+            val var28 = INSTANCE.numbers(var10000, "Line", at, 4)
             if ((var28.get(0) as java.lang.Number).toDouble() == (var28.get(2) as java.lang.Number).toDouble()
                && (var28.get(1) as java.lang.Number).toDouble() == (var28.get(3) as java.lang.Number).toDouble()) {
                throw VehicleReticleFormatException("$at: Line has zero length")
@@ -439,7 +439,7 @@ public object VehicleReticleSpec {
             )
          } else if (var10000.has("Path")) {
             INSTANCE.keys(var10000, at, SetsKt.setOf("Path"), SetsKt.setOf(new String[]{"Weight", "Ink", "Anchor"}))
-            val var30: java.util.List = numbers$default(INSTANCE, var10000, "Path", at, null, 8, null)
+            val var30 = numbers$default(INSTANCE, var10000, "Path", at, null, 8, null)
             if (var30.size() < 4 || var30.size() % 2 != 0) {
                throw VehicleReticleFormatException("$at: Path needs an even count of at least 4 numbers")
             }
@@ -499,7 +499,7 @@ public object VehicleReticleSpec {
             INSTANCE.keys(
                var10000, at, SetsKt.setOf(new String[]{"Text", "At", "Size", "Align"}), SetsKt.setOf(new String[]{"Ink", "Anchor"})
             )
-            val var37: java.util.List = INSTANCE.numbers(var10000, "At", at, 2)
+            val var37 = INSTANCE.numbers(var10000, "At", at, 2)
             var39 = ReticleMark.Text(
                INSTANCE.string(var10000, "Text"),
                (var37.get(0) as java.lang.Number).toDouble(),

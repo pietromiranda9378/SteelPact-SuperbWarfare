@@ -50,7 +50,7 @@ public object AircraftBombHud {
       }
 
       var10000[var10001] = var19
-      val var4: java.util.Iterator = SequencesKt.filterNotNull(SequencesKt.sequenceOf(`$this$firstOrNull$iv`)).iterator()
+      val var4 = SequencesKt.filterNotNull(SequencesKt.sequenceOf(`$this$firstOrNull$iv`)).iterator()
 
       while (true) {
          if (var4.hasNext()) {
@@ -93,11 +93,11 @@ public object AircraftBombHud {
          else
          current.getDeltaMovement()
       var latencyMs: Double = motion.x
-      if (!Double.isInfinite(motion.x) && !Double.isNaN(latencyMs)) {
+      if (!java.lang.Double.isInfinite(motion.x) && !java.lang.Double.isNaN(latencyMs)) {
          latencyMs = motion.y
-         if (!Double.isInfinite(motion.y) && !Double.isNaN(latencyMs)) {
+         if (!java.lang.Double.isInfinite(motion.y) && !java.lang.Double.isNaN(latencyMs)) {
             latencyMs = motion.z
-            if (!Double.isInfinite(motion.z) && !Double.isNaN(latencyMs) && !(base.distanceToSqr(current.position()) > 4096.0)) {
+            if (!java.lang.Double.isInfinite(motion.z) && !java.lang.Double.isNaN(latencyMs) && !(base.distanceToSqr(current.position()) > 4096.0)) {
                var var17: Int
                run label46@{
                   if (mc.player != null) {
@@ -125,7 +125,7 @@ public object AircraftBombHud {
                }
 
                val var18: Vec3 = base.add(
-                  motion.scale(RangesKt.coerceIn.toDouble()(trackerAge + Math.round.toInt()(RangesKt.coerceAtLeast(var17, 0).toDouble() / 50.0), 0, 20))
+                  motion.scale(RangesKt.coerceIn.toDouble()(trackerAge + Math.round.toInt()((var17).coerceAtLeast(0).toDouble() / 50.0), 0, 20))
                )
                return AircraftBombPredictor.Release(var18, motion)
             }
@@ -175,16 +175,16 @@ public object AircraftBombHud {
                   var26 = point
                }
 
-               val var27: Vec3 = var26.lerp(point, RangesKt.coerceIn(event.getPartialTick().toDouble(), 0.0, 1.0))
+               val var27: Vec3 = var26.lerp(point, (event.getPartialTick().toDouble()).coerceIn(0.0, 1.0))
                val center: Vec3 = VectorToolKt.worldToScreen(var27)
                val width: Int = mc.getWindow().getGuiScaledWidth()
                val height: Int = mc.getWindow().getGuiScaledHeight()
                if (!(center.z <= 0.0)) {
                   var g: Double = center.x
-                  if (!Double.isInfinite(center.x) && !Double.isNaN(g)) {
+                  if (!java.lang.Double.isInfinite(center.x) && !java.lang.Double.isNaN(g)) {
                      g = center.y
-                     if (!Double.isInfinite(center.y)
-                        && !Double.isNaN(g)
+                     if (!java.lang.Double.isInfinite(center.y)
+                        && !java.lang.Double.isNaN(g)
                         && 0.0 <= center.x
                         && center.x <= width
                         && 0.0 <= center.y

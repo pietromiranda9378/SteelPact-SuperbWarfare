@@ -53,8 +53,8 @@ public object AircraftWreckFire {
             old.setObserved(tick)
          } else {
             if (seen.size() >= 32) {
-               val var10000: LinkedHashMap = seen
-               val var10001: java.util.Set = seen.keySet()
+               val var10000 = seen
+               val var10001 = seen.keySet()
                var10000.remove(CollectionsKt.first(var10001))
             }
 
@@ -92,13 +92,13 @@ public object AircraftWreckFire {
                   var var35: Float
                   var var66: AircraftTerrainBox
                   run label212@{
-                     var35 = WreckDebrisPhysics.INSTANCE
+                     var35 = WreckDebrisPhysics
                         .flameStrength(
-                           RangesKt.coerceAtLeast(vehicle.level().getGameTime() - vehicle.getAircraftWreckStart(), 0L), uuid.getLeastSignificantBits()
+                           (vehicle.level().getGameTime() - vehicle.getAircraftWreckStart()).coerceAtLeast(0L), uuid.getLeastSignificantBits()
                         )
                      val var64: AircraftTerrainContact = vehicle.computed().getAircraftTerrainContact()
                      if (var64 != null) {
-                        val var65: java.util.List = var64.getWreckSections()
+                        val var65 = var64.getWreckSections()
                         if (var65 != null) {
                            var66 = CollectionsKt.getOrNull(var65, 1) as AircraftTerrainBox
                            return@label212
@@ -124,7 +124,7 @@ public object AircraftWreckFire {
                      var67 = vehicle.getBoundingBox().maxY
                   } else {
                      val var47: Matrix4d = vehicle.getVehicleTransform(1.0F)
-                     val var52: java.util.Iterator = ((IntRange(0, 7)) as java.lang.Iterable).iterator()
+                     val var52 = ((IntRange(0, 7)) as java.lang.Iterable).iterator()
                      if (!var52.hasNext()) {
                         throw NoSuchElementException()
                      }
@@ -170,7 +170,7 @@ public object AircraftWreckFire {
 
                   if (budget > 0 && Math.floorMod(var49, 2L * var56.toLong()) == 0L) {
                      val var57: Float = if (var53) 2.7F + (1 - var35) * 1.2F else 1.8F + (1 - var35) * 0.8F
-                     val var68: AircraftCombatParticles = AircraftCombatParticles.INSTANCE
+                     val var68: AircraftCombatParticles = AircraftCombatParticles
                      val var69: Vec3 = var48.add(0.0, 0.2, 0.0)
                      var68.wreckSmoke(var69, var57 * smokeLodScale(var56))
                      budget += -1
@@ -183,7 +183,7 @@ public object AircraftWreckFire {
                      else
                      null
                   if (var59 != null) {
-                     val var70: AircraftCombatParticles = AircraftCombatParticles.INSTANCE
+                     val var70: AircraftCombatParticles = AircraftCombatParticles
                      val var10002: Vec3 = value.getScrape()
                      val var10003: Vec3 = var59.getFirst() as Vec3
                      budget -= var70.scrape(var10002, var10003, motion, (var59.getSecond() as java.lang.Number).toDouble(), Math.min(8, budget), tick)
@@ -219,7 +219,7 @@ public object AircraftWreckFire {
 
                      for (int index = 0; index < segments; index++) {
                         if (budget > 0) {
-                           val var62: AircraftCombatParticles = AircraftCombatParticles.INSTANCE
+                           val var62: AircraftCombatParticles = AircraftCombatParticles
                            val var10001: Vec3 = previous.lerp(pointx, (index + 1).toDouble() / segments.toDouble())
                            var62.fire(var10001, 1.4F * flameScale, false)
                            budget += -1
@@ -235,7 +235,7 @@ public object AircraftWreckFire {
                   value.setPrevious(points)
                   val phasex: Long = (tick + (uuid.getLeastSignificantBits() and 15L)) % 16
                   val var40: Int = AircraftWreckBreakup.mask(vehicle)
-                  val var42: java.util.Iterator = listOf(
+                  val var42 = listOf(
                         new ResourceLocation[]{AircraftSurfaceModules.WING_LEFT, AircraftSurfaceModules.WING_RIGHT}
                      )
                      .iterator()
@@ -277,7 +277,7 @@ public object AircraftWreckFire {
    private fun belly(vehicle: VehicleEntity, minimum: Vec3, maximum: Vec3): Pair<Vec3, Double> {
       val transform: Matrix4d = vehicle.getVehicleTransform(1.0F)
       val low: java.lang.Iterable = (IntRange(0, 7)) as java.lang.Iterable
-      val center: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(low, 10))
+      val center: java.util.Collection = ArrayList(10)
       val `initial$iv`: java.util.Iterator = low.iterator()
 
       while (initial$iv.hasNext()) {
@@ -293,7 +293,7 @@ public object AircraftWreckFire {
       }
 
       val corners: java.util.List = center as java.util.List
-      val var24: java.util.Iterator = (center as java.util.List).iterator()
+      val var24 = (center as java.util.List).iterator()
       if (!var24.hasNext()) {
          throw NoSuchElementException()
       } else {
@@ -322,7 +322,7 @@ public object AircraftWreckFire {
          }
 
          val var26: Vec3 = var35.scale(1.0 / touching.size().toDouble())
-         val var36: java.util.Iterator = touching.iterator()
+         val var36 = touching.iterator()
          if (!var36.hasNext()) {
             throw NoSuchElementException()
          } else {
@@ -385,7 +385,7 @@ public object AircraftWreckFire {
          }
 
          val var23: java.lang.Iterable = ArraysKt.take(var47, 4)
-         val var30: java.util.Collection = ArrayList()
+         val var30 = ArrayList()
 
          for (Object element$iv$iv$ivx : $this$mapNotNull$iv) {
             val var52: Vec3 = INSTANCE.vector((`element$iv$iv$ivx` as DefaultVehicleResource.EngineExhaustResource.Origin).getPosition(), true)
@@ -403,7 +403,7 @@ public object AircraftWreckFire {
 
       val var24: Matrix4d = vehicle.getVehicleTransform(1.0F)
       val var28: java.lang.Iterable = locals
-      val var33: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(locals, 10))
+      val var33 = ArrayList(10)
 
       for (Object item$iv$iv : $this$map$iv) {
          val var41: Vector3d = var24.transformPosition(Vector3d((var37 as Vec3).x, (var37 as Vec3).y, (var37 as Vec3).z))
@@ -429,8 +429,8 @@ public object AircraftWreckFire {
                   }
 
                   val `element$iv`: Double = `$this$all$iv`[var9]
-                  if (Double.isInfinite(`$this$all$iv`[var9])
-                     || Double.isNaN(`$this$all$iv`[var9])
+                  if (java.lang.Double.isInfinite(`$this$all$iv`[var9])
+                     || java.lang.Double.isNaN(`$this$all$iv`[var9])
                      || !(Math.abs(`$this$all$iv`[var9]) <= 64.0)) {
                      var19 = false
                      break

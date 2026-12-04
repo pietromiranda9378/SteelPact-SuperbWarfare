@@ -40,12 +40,12 @@ public class ChaffBurstParticle(level: ClientLevel, x: Double, y: Double, z: Dou
    }
 
    public open fun getRenderType(): ParticleRenderType {
-      return SoftParticleRenderType.INSTANCE
+      return SoftParticleRenderType
    }
 
    public open fun render(buffer: VertexConsumer, camera: Camera, partialTicks: Float) {
       val t: Float = this.age + partialTicks
-      val progress: Float = RangesKt.coerceIn((this.age.toFloat() + partialTicks) / this.lifetime.toFloat(), 0.0F, 1.0F)
+      val progress: Float = ((this.age.toFloat() + partialTicks) / this.lifetime.toFloat()).coerceIn(0.0F, 1.0F)
       val spread: Float = (1.0F - Math.exp.toFloat()((-t * 0.1F).toDouble())) * (2.0F + this.strength * 1.6F)
       val center: Vector3f = Vector3f(
          (float)(Mth.lerp(partialTicks.toDouble(), this.xo, this.x) - camera.getPosition().x),

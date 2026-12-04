@@ -110,11 +110,11 @@ public object LandVehicleHud {
       alignment: com.atsuishio.superbwarfare.client.overlay.weapon.LandVehicleHud.TextAlignment,
       shadow: Boolean = true
    ) {
-      val boundedWidth: Int = RangesKt.coerceAtLeast(zone.maxTextWidth, 1)
+      val boundedWidth: Int = (zone.maxTextWidth).coerceAtLeast(1)
       val var10000: String = if (font.width(text) <= boundedWidth)
          text
          else
-         "${font.plainSubstrByWidth(text, RangesKt.coerceAtLeast(boundedWidth - font.width("…"), 0))}…"
+         "${font.plainSubstrByWidth(text, (boundedWidth - font.width("…")).coerceAtLeast(0))}…"
       val var16: Int = font.width(var10000)
       var var18: Int
       switch (LandVehicleHud.WhenMappings.$EnumSwitchMapping$0[alignment.ordinal()]) {
@@ -131,7 +131,7 @@ public object LandVehicleHud {
             throw NoWhenBranchMatchedException()
       }
 
-      val boundedY: Int = RangesKt.coerceIn(y, zone.top, java.lang.Math.max(zone.top, zone.bottom - font.lineHeight))
+      val boundedY: Int = (y).coerceIn(zone.top, java.lang.Math.max(zone.top, zone.bottom - font.lineHeight))
       val pose: PoseStack = guiGraphics.pose()
       pose.pushPose()
       pose.translate(anchorX.toFloat(), boundedY.toFloat(), 0.0F)

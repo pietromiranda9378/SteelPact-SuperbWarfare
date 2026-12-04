@@ -22,12 +22,12 @@ internal class AircraftGearImpactGate(minimumImpactSpeedBlocksPerTick: Double = 
             this.clearTicks = 0
          }
 
-         if (!complete || Double.isInfinite(speedBlocksPerTick) || Double.isNaN(speedBlocksPerTick) || speedBlocksPerTick < 0.0) {
+         if (!complete || java.lang.Double.isInfinite(speedBlocksPerTick) || java.lang.Double.isNaN(speedBlocksPerTick) || speedBlocksPerTick < 0.0) {
             this.armed = false
             this.clearTicks = 0
             return 0.0
          } else if (!gearGroundContact) {
-            this.clearTicks = RangesKt.coerceAtMost(this.clearTicks + 1, 2)
+            this.clearTicks = (this.clearTicks + 1).coerceAtMost(2)
             if (this.clearTicks == 2) {
                this.armed = true
             }

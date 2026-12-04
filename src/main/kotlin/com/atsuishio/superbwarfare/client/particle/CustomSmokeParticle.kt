@@ -41,7 +41,7 @@ public open class CustomSmokeParticle protected constructor(level: ClientLevel,
    }
 
    public open fun getRenderType(): ParticleRenderType {
-      return SoftParticleRenderType.INSTANCE
+      return SoftParticleRenderType
    }
 
    public open fun tick() {

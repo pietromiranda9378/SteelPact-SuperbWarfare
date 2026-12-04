@@ -208,7 +208,7 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
             if (data == null) {
                var62 = null
             } else {
-               val var63: VehicleReticles = VehicleReticles.INSTANCE
+               val var63: VehicleReticles = VehicleReticles
                val var10001: ResourceLocation = BuiltInRegistries.ENTITY_TYPE.getKey((entity as VehicleEntity).getType())
                var62 = var63.choose(var10001, index, (entity as VehicleEntity).getGunName(index, weaponIndex))
             }
@@ -337,7 +337,7 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
                         val var53: ResourceLocation
                         if (var62 !is VehicleReticles.Choice.Authored) {
                            var53 = CROSSHAIR_MAP.get("@NoCross")
-                        } else if (StringsKt.startsWith$default(crosshairPath, "@", false, 2, null)) {
+                        } else if ((crosshairPath).startsWith("@")) {
                            var53 = CROSSHAIR_MAP.get(crosshairPath)
                         } else {
                            var53 = ResourceLocation.tryParse(crosshairPath)
@@ -375,7 +375,7 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
                                  )
                               } else if (var62 is VehicleReticles.Choice.Unassigned && commandPointVisible) {
                                  VehicleReticles.reportUnassigned((var62 as VehicleReticles.Choice.Unassigned).getStation())
-                                 VehicleReticleRenderer.INSTANCE
+                                 VehicleReticleRenderer
                                     .drawUnassigned(`$this$render`.getGuiGraphics(), x, y, (var62 as VehicleReticles.Choice.Unassigned).getStation())
                                  VehicleHudOverlay.renderKillIndicator(
                                     `$this$render`.getGuiGraphics(), (float)`$this$render`.getScreenWidth(), (float)`$this$render`.getScreenHeight()
@@ -645,7 +645,7 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
                shootPos = data.get(GunProp.SHOOT_POS)
                val hudDirection: String = shootPos.getHudOriginAttachment()
                if (hudDirection != null) {
-                  val hudDirectionString: String = if (!StringsKt.isBlank(hudDirection)) hudDirection else null
+                  val hudDirectionString: String = if (!(hudDirection).isBlank()) hudDirection else null
                   if (hudDirectionString != null) {
                      val var10002: Vec3 = Vec3.ZERO
                      val hudDirectionVec: Vec3 = attachments.point(hudDirectionString, var10002)
@@ -668,7 +668,7 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
                val var24: Vec3 = if (var22 != null) var22.getVec3() else null
                val var25: String = shootPos.getHudDirectionAttachment()
                if (var25 != null) {
-                  val var29: String = if (!StringsKt.isBlank(var25)) var25 else null
+                  val var29: String = if (!(var25).isBlank()) var25 else null
                   if (var29 != null) {
                      val var16: Vec3 = attachments.direction(var29, Vec3(0.0, 0.0, 1.0))
                      if (var16 != null) {
@@ -689,7 +689,7 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
                   run label165@{
                      if (shootPos.getViewDirection() == null) {
                         val var30: java.lang.CharSequence = shootPos.getViewDirectionAttachment()
-                        if (var30 == null || StringsKt.isBlank(var30)) {
+                        if (var30 == null || (var30).isBlank()) {
                            var34 = var10000.getMuzzle().getDirection()
                            return@label165
                         }
@@ -705,11 +705,11 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
             }
 
             var var26: Double = var33.x
-            if (!Double.isInfinite(var33.x) && !Double.isNaN(var26)) {
+            if (!java.lang.Double.isInfinite(var33.x) && !java.lang.Double.isNaN(var26)) {
                var26 = var33.y
-               if (!Double.isInfinite(var33.y) && !Double.isNaN(var26)) {
+               if (!java.lang.Double.isInfinite(var33.y) && !java.lang.Double.isNaN(var26)) {
                   var26 = var33.z
-                  if (!Double.isInfinite(var33.z) && !Double.isNaN(var26) && this.finiteDirection(var34)) {
+                  if (!java.lang.Double.isInfinite(var33.z) && !java.lang.Double.isNaN(var26) && this.finiteDirection(var34)) {
                      val var10003: Vec3 = var34.normalize()
                      return VehicleCrosshairOverlay.HudRay(var33, var10003)
                   }
@@ -728,14 +728,14 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
    private fun RenderContext.drawSightReticle(entity: VehicleEntity, family: VehicleReticleFamily, x: Double, y: Double, solutionElevationDegrees: Double?) {
       val minecraft: Minecraft = Minecraft.getInstance()
       val channel: ReticleChannel = if (ClientEventHandler.activeThermalImaging) ReticleChannel.THERMAL else ReticleChannel.DAY
-      VehicleReticleRenderer.INSTANCE
+      VehicleReticleRenderer
          .draw(
             `$this$drawSightReticle`.getGuiGraphics(),
             family,
             channel,
             x,
             y,
-            VehicleReticleGeometry.INSTANCE
+            VehicleReticleGeometry
                .pixelsPerUnit(
                   family.getScale(),
                   (double)`$this$drawSightReticle`.getScreenWidth(),
@@ -760,12 +760,12 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
          var10000 = if (var11 != null) var11.getMagnification() else entity.getDefaultZoom(`$this$sightZoomText`.getPlayer() as Entity)
       }
 
-      if (Double.isInfinite(var10000) || Double.isNaN(var10000) || !(var10000 > 0.0)) {
+      if (java.lang.Double.isInfinite(var10000) || java.lang.Double.isNaN(var10000) || !(var10000 > 0.0)) {
          throw IllegalStateException(("sight magnification is $var10000").toString())
       } else {
          val var6: Locale = Locale.ROOT
          val var8: Array<Any> = new Object[]{var10000}
-         val var12: String = String.format(var6, "%.1f", Arrays.copyOf(var8, var8.length))
+         val var12: String = java.lang.String.format(var6, "%.1f", Arrays.copyOf(var8, var8.length))
          return var12
       }
    }
@@ -782,10 +782,10 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
          val range: Double = var10000.getMeasuredRangeBlocks()
          if (range != null) {
             val var4: Double = range
-            if (!Double.isInfinite(var4) && !Double.isNaN(var4) && !(range < 0.0)) {
+            if (!java.lang.Double.isInfinite(var4) && !java.lang.Double.isNaN(var4) && !(range < 0.0)) {
                val var5: Locale = Locale.ROOT
-               val var7: Array<Any> = new Object[]{MathKt.roundToInt(range)}
-               val var8: String = String.format(var5, "%04d", Arrays.copyOf(var7, var7.length))
+               val var7: Array<Any> = new Object[]{kotlin.math.round(range).toInt()}
+               val var8: String = java.lang.String.format(var5, "%04d", Arrays.copyOf(var7, var7.length))
                return var8
             }
          }
@@ -798,9 +798,9 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
    private fun drawThirdPersonCross(guiGraphics: GuiGraphics, x: Float, y: Float) {
       val gap: Float = Minecraft.getInstance().getWindow().getGuiScale().toFloat()
       val reach: Float = gap.toFloat()
-      val var10000: Float = if (!Float.isInfinite(reach) && !Float.isNaN(reach) && reach > 0.0F) gap else null
+      val var10000: Float = if (!java.lang.Float.isInfinite(reach) && !java.lang.Float.isNaN(reach) && reach > 0.0F) gap else null
       val scale: Float = var10000 ?: 1.0F
-      val core: Int = RangesKt.coerceAtLeast(Math.round(scale * 0.56F), 1)
+      val core: Int = (Math.round(scale * 0.56F)).coerceAtLeast(1)
       val var15: Int = Math.round(scale * 4.0F)
       val var16: Int = Math.round(scale * 10.5F)
       val var17: Int = -(core / 2)
@@ -944,7 +944,7 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
                val var19: Camera = Minecraft.getInstance().gameRenderer.getMainCamera()
                val var20: Vec3 = Vec3(var19.getLookVector())
                if (this.finiteDirection(var20)) {
-                  val var22: FixedWingGunSight = FixedWingGunSight.INSTANCE
+                  val var22: FixedWingGunSight = FixedWingGunSight
                   val var10002: Player = `$this$renderHelicopterBarrelCross`.getPlayer() as Player
                   val var10003: Float = `$this$renderHelicopterBarrelCross`.getPartialTick()
                   val var10004: Vec3 = var19.getPosition()
@@ -954,9 +954,9 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
                      val screen: Vec3 = VectorToolKt.worldToScreen(ballistic.getPoint())
                      if (screen.z > 0.0) {
                         var var14: Double = screen.x
-                        if (!Double.isInfinite(screen.x) && !Double.isNaN(var14)) {
+                        if (!java.lang.Double.isInfinite(screen.x) && !java.lang.Double.isNaN(var14)) {
                            var14 = screen.y
-                           if (!Double.isInfinite(screen.y) && !Double.isNaN(var14)) {
+                           if (!java.lang.Double.isInfinite(screen.y) && !java.lang.Double.isNaN(var14)) {
                               this.drawPodCross(`$this$renderHelicopterBarrelCross`, screen.x.toFloat(), screen.y.toFloat(), ballistic.getGunSolved())
                            }
                         }
@@ -975,9 +975,9 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
    private fun RenderContext.drawPodCross(x: Float, y: Float, laid: Boolean) {
       val gap: Float = Minecraft.getInstance().getWindow().getGuiScale().toFloat()
       val reach: Float = gap.toFloat()
-      val var10000: Float = if (!Float.isInfinite(reach) && !Float.isNaN(reach) && reach > 0.0F) gap else null
+      val var10000: Float = if (!java.lang.Float.isInfinite(reach) && !java.lang.Float.isNaN(reach) && reach > 0.0F) gap else null
       val scale: Float = var10000 ?: 1.0F
-      val core: Int = RangesKt.coerceAtLeast(Math.round(scale * 0.7F), 1)
+      val core: Int = (Math.round(scale * 0.7F)).coerceAtLeast(1)
       val var17: Int = Math.round(scale * 2.5F)
       val var18: Int = Math.round(scale * 9.0F)
       val var19: Int = -(core / 2)
@@ -1003,7 +1003,7 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
    private fun RenderContext.drawSightCentre(x: Float, y: Float) {
       val near: Float = Minecraft.getInstance().getWindow().getGuiScale().toFloat()
       val far: Float = near.toFloat()
-      val var10000: Float = if (!Float.isInfinite(far) && !Float.isNaN(far) && far > 0.0F) near else null
+      val var10000: Float = if (!java.lang.Float.isInfinite(far) && !java.lang.Float.isNaN(far) && far > 0.0F) near else null
       val scale: Float = var10000 ?: 1.0F
       val pose: PoseStack = `$this$drawSightCentre`.getGuiGraphics().pose()
       pose.pushPose()
@@ -1084,11 +1084,11 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
          val var59: Vec3 = var105.getDirection()
          if (!(var59.lengthSqr() < 1.0E-6)) {
             var actualDirection: Double = var59.x
-            if (!Double.isInfinite(var59.x) && !Double.isNaN(actualDirection)) {
+            if (!java.lang.Double.isInfinite(var59.x) && !java.lang.Double.isNaN(actualDirection)) {
                actualDirection = var59.y
-               if (!Double.isInfinite(var59.y) && !Double.isNaN(actualDirection)) {
+               if (!java.lang.Double.isInfinite(var59.y) && !java.lang.Double.isNaN(actualDirection)) {
                   actualDirection = var59.z
-                  if (!Double.isInfinite(var59.z) && !Double.isNaN(actualDirection)) {
+                  if (!java.lang.Double.isInfinite(var59.z) && !java.lang.Double.isNaN(actualDirection)) {
                      val var62: Vec3 = var59.normalize()
                      val camera: Camera = Minecraft.getInstance().gameRenderer.getMainCamera()
                      val var63: Vec3 = Vec3(camera.getLookVector())
@@ -1102,7 +1102,7 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
                         var64 = if (entity.resolveVehicleFlightStrategy() != null && !throughSight)
                            null
                            else
-                           VehicleGunnerSightClient.INSTANCE
+                           VehicleGunnerSightClient
                               .frameSight(entity, `$this$resolveBarrelAim`.getPlayer() as Player, `$this$resolveBarrelAim`.getPartialTick())
                         zero = VehicleGeometricZeroDistanceClient.activeFcsState(`$this$resolveBarrelAim`.getPlayer() as Player)
                         if (zero != null) {
@@ -1167,7 +1167,7 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
                         if (frame != null) {
                            val var71: Float = frame.getLaidRangeBlocks()
                            val var74: Float = var71.toFloat()
-                           val var112: Float = if (!Float.isInfinite(var74) && !Float.isNaN(var74) && var74 > 0.0F)
+                           val var112: Float = if (!java.lang.Float.isInfinite(var74) && !java.lang.Float.isNaN(var74) && var74 > 0.0F)
                               var71
                               else
                               null
@@ -1195,7 +1195,7 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
                            else
                            null
                         if (var114 != null) {
-                           val var115: VehicleSightConvergence = VehicleSightConvergence.INSTANCE
+                           val var115: VehicleSightConvergence = VehicleSightConvergence
                            var116 = var115.borePointNear(origin, var62, var114)
                            if (var116 != null) {
                               return@label418
@@ -1212,22 +1212,22 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
                      val var72: Vec3 = VectorToolKt.worldToScreen(var116)
                      val var76: Double = var72.x
                      val var78: Double = var72.y
-                     if (!Double.isInfinite(var72.x)
-                        && !Double.isNaN(var76)
-                        && !Double.isInfinite(var78)
-                        && !Double.isNaN(var78)) {
+                     if (!java.lang.Double.isInfinite(var72.x)
+                        && !java.lang.Double.isNaN(var76)
+                        && !java.lang.Double.isInfinite(var78)
+                        && !java.lang.Double.isNaN(var78)) {
                         if (var72.z <= 0.0) {
                            return this.behindBarrelAim(`$this$resolveBarrelAim`, var116, var103.getClampMarginPixels())
                         }
 
                         val lead: VehicleAimLead.Lead = if (var64 != null)
-                           VehicleGunnerSightClient.INSTANCE
+                           VehicleGunnerSightClient
                               .ledBore(entity, `$this$resolveBarrelAim`.getPlayer() as Player, frame, var64, `$this$resolveBarrelAim`.getPartialTick())
                            else
                            null
                         label395@
                         if (var64 != null && lead != null) {
-                           val var119: VehicleSightConvergence = VehicleSightConvergence.INSTANCE
+                           val var119: VehicleSightConvergence = VehicleSightConvergence
                            val var10001: Vec3 = lead.getMuzzle()
                            val var10002: Vec3 = lead.getDirection()
                            val var131: Vec3 = var64.getOrigin()
@@ -1248,9 +1248,9 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
                                  if (cameraOrigin != null) {
                                     run label379@{
                                        var var40: Double = cameraOrigin.x
-                                       if (!Double.isInfinite(cameraOrigin.x) && !Double.isNaN(var40)) {
+                                       if (!java.lang.Double.isInfinite(cameraOrigin.x) && !java.lang.Double.isNaN(var40)) {
                                           var40 = cameraOrigin.y
-                                          if (!Double.isInfinite(cameraOrigin.y) && !Double.isNaN(var40)) {
+                                          if (!java.lang.Double.isInfinite(cameraOrigin.y) && !java.lang.Double.isNaN(var40)) {
                                              var120 = true
                                              return@label379
                                           }
@@ -1271,7 +1271,7 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
                         }
 
                         var121 = if (var64 != null)
-                           VehicleSightConvergence.INSTANCE
+                           VehicleSightConvergence
                               .direction(
                                  origin,
                                  var64.getOrigin(),
@@ -1298,7 +1298,7 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
                         run label355@{
                            var81 = var121 != null
                               && aimProfile != null
-                              && java.lang.Math.toDegrees(java.lang.Math.acos(RangesKt.coerceIn(var62.dot(var121), -1.0, 1.0)))
+                              && java.lang.Math.toDegrees(java.lang.Math.acos((var62.dot(var121)).coerceIn(-1.0, 1.0)))
                                  <= aimProfile.getLockToleranceDegrees()
                            val var82: Vec3 = camera.getPosition()
                            val cameraDirection: Vec3 = var63.normalize()
@@ -1309,9 +1309,9 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
                                  if (var90 != null) {
                                     run label343@{
                                        var reticleY: Double = var90.x
-                                       if (!Double.isInfinite(var90.x) && !Double.isNaN(reticleY)) {
+                                       if (!java.lang.Double.isInfinite(var90.x) && !java.lang.Double.isNaN(reticleY)) {
                                           reticleY = var90.y
-                                          if (!Double.isInfinite(var90.y) && !Double.isNaN(reticleY)) {
+                                          if (!java.lang.Double.isInfinite(var90.y) && !java.lang.Double.isNaN(reticleY)) {
                                              var125 = true
                                              return@label343
                                           }
@@ -1419,12 +1419,12 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
             val right: Double = clip.x * `$this$behindBarrelAim`.getScreenWidth()
             val up: Double = clip.y * `$this$behindBarrelAim`.getScreenHeight()
             val forward: Double = clip.w * `$this$behindBarrelAim`.getScreenHeight() * projection.m11()
-            if (!Double.isInfinite(right)
-               && !Double.isNaN(right)
-               && !Double.isInfinite(up)
-               && !Double.isNaN(up)
-               && !Double.isInfinite(forward)
-               && !Double.isNaN(forward)) {
+            if (!java.lang.Double.isInfinite(right)
+               && !java.lang.Double.isNaN(right)
+               && !java.lang.Double.isInfinite(up)
+               && !java.lang.Double.isNaN(up)
+               && !java.lang.Double.isInfinite(forward)
+               && !java.lang.Double.isNaN(forward)) {
                val var10000: Double = VehicleReticleEdge.edgeAngle(
                   right,
                   up,
@@ -1469,19 +1469,19 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
                val impact: Vec3 = VehicleCcipPresentation.presentationPoint()
                if (impact != null) {
                   var toPoint: Double = impact.x
-                  if (!Double.isInfinite(impact.x) && !Double.isNaN(toPoint)) {
+                  if (!java.lang.Double.isInfinite(impact.x) && !java.lang.Double.isNaN(toPoint)) {
                      toPoint = impact.y
-                     if (!Double.isInfinite(impact.y) && !Double.isNaN(toPoint)) {
+                     if (!java.lang.Double.isInfinite(impact.y) && !java.lang.Double.isNaN(toPoint)) {
                         toPoint = impact.z
-                        if (!Double.isInfinite(impact.z) && !Double.isNaN(toPoint)) {
+                        if (!java.lang.Double.isInfinite(impact.z) && !java.lang.Double.isNaN(toPoint)) {
                            val var14: Vec3 = impact.subtract(`$this$renderCcipIndicator`.getCameraPos())
                            val look: Vec3 = Vec3(`$this$renderCcipIndicator`.getCamera().getLookVector())
                            if (!(look.lengthSqr() <= 1.0E-8) && !(var14.dot(look.normalize()) <= 0.0)) {
                               val projected: Vec3 = VectorToolKt.worldToScreen(impact)
                               var x: Double = projected.x
-                              if (!Double.isInfinite(projected.x) && !Double.isNaN(x)) {
+                              if (!java.lang.Double.isInfinite(projected.x) && !java.lang.Double.isNaN(x)) {
                                  x = projected.y
-                                 if (!Double.isInfinite(projected.y) && !Double.isNaN(x)) {
+                                 if (!java.lang.Double.isInfinite(projected.y) && !java.lang.Double.isNaN(x)) {
                                     if (!(projected.x < 0.0)
                                        && !(projected.x >= `$this$renderCcipIndicator`.getScreenWidth())
                                        && !(projected.y < 0.0)
@@ -1506,7 +1506,7 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
                                              result.getStatus(),
                                              projected.x,
                                              projected.y,
-                                             RangesKt.coerceIn((double)`$this$renderCcipIndicator`.getMc().getDeltaFrameTime() / 20.0, 0.0, 0.25)
+                                             ((double)`$this$renderCcipIndicator`.getMc().getDeltaFrameTime() / 20.0).coerceIn(0.0, 0.25)
                                           )) {
                                              VehicleCcipPresentation.reportProjection(
                                                 `$this$renderCcipIndicator`.getPlayer() as Player, VehicleCcipPresentation.ProjectionDiagnostic.NON_FINITE
@@ -1514,8 +1514,8 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
                                              return
                                           }
 
-                                          val var17: Int = MathKt.roundToInt(ccipScreenSmoother.getX())
-                                          val y: Int = MathKt.roundToInt(ccipScreenSmoother.getY())
+                                          val var17: Int = kotlin.math.round(ccipScreenSmoother.getX()).toInt()
+                                          val y: Int = kotlin.math.round(ccipScreenSmoother.getY()).toInt()
                                           if (8 <= var17
                                              && var17 < `$this$renderCcipIndicator`.getScreenWidth() - 8
                                              && 8 <= y
@@ -1581,11 +1581,11 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
 
    private fun finiteDirection(direction: Vec3): Boolean {
       var var2: Double = direction.x
-      if (!Double.isInfinite(direction.x) && !Double.isNaN(var2)) {
+      if (!java.lang.Double.isInfinite(direction.x) && !java.lang.Double.isNaN(var2)) {
          var2 = direction.y
-         if (!Double.isInfinite(direction.y) && !Double.isNaN(var2)) {
+         if (!java.lang.Double.isInfinite(direction.y) && !java.lang.Double.isNaN(var2)) {
             var2 = direction.z
-            if (!Double.isInfinite(direction.z) && !Double.isNaN(var2) && direction.lengthSqr() > 1.0E-8) {
+            if (!java.lang.Double.isInfinite(direction.z) && !java.lang.Double.isNaN(var2) && direction.lengthSqr() > 1.0E-8) {
                return true
             }
          }
@@ -1622,15 +1622,15 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
 
    private fun RenderContext.drawFineLine(x: Double, y: Double, endX: Double, endY: Double, color: Int) {
       val length: Double = java.lang.Math.hypot(endX - x, endY - y)
-      if (!Double.isInfinite(length)
-         && !Double.isNaN(length)
+      if (!java.lang.Double.isInfinite(length)
+         && !java.lang.Double.isNaN(length)
          && !(length > 4.0 * (`$this$drawFineLine`.getScreenWidth() + `$this$drawFineLine`.getScreenHeight()))) {
          val pose: PoseStack = `$this$drawFineLine`.getGuiGraphics().pose()
          pose.pushPose()
          pose.translate(x, y, 0.0)
          pose.mulPose(Axis.ZP.rotation(java.lang.Math.atan2(endY - y, endX - x).toFloat()))
          pose.scale(0.25F, 0.25F, 1.0F)
-         `$this$drawFineLine`.getGuiGraphics().fill(0, -1, RangesKt.coerceAtLeast(MathKt.roundToInt(length * 4.toDouble()), 1), 1, color)
+         `$this$drawFineLine`.getGuiGraphics().fill(0, -1, (kotlin.math.round(length * 4.toDouble()).toInt()).coerceAtLeast(1), 1, color)
          pose.popPose()
       }
    }
@@ -1646,7 +1646,7 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
          val var14: Int = (radius * 4).toInt()
          if (b <= a.toInt()) {
             while (true) {
-               val half: Int = MathKt.roundToInt(java.lang.Math.sqrt(RangesKt.coerceAtLeast(a * a - (b * b).toDouble(), 0.0)))
+               val half: Int = kotlin.math.round(java.lang.Math.sqrt((a * a - (b * b).toDouble()).coerceAtLeast(0.0))).toInt()
                `$this$drawFineCircle`.getGuiGraphics().fill(-half, b, half + 1, b + 1, color)
                if (b == var14) {
                   break
@@ -1745,7 +1745,7 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
       sight: VehicleGunnerSightClient.Sight, turretMuzzle: Vec3, `$entity`: VehicleEntity, `$this_resolveBarrelAim`: RenderContext, range: Double
    ): Double {
       return if (sight != null && turretMuzzle != null)
-         VehicleSightConvergence.INSTANCE
+         VehicleSightConvergence
             .turretConvergenceRange(`$entity`, turretMuzzle, sight.getOrigin(), sight.getDirection(), range, `$this_resolveBarrelAim`.getPartialTick())
          else
          range
@@ -1870,10 +1870,10 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
          targetY: Double,
          deltaSeconds: Double
       ): Boolean {
-         if (!Double.isInfinite(targetX)
-            && !Double.isNaN(targetX)
-            && !Double.isInfinite(targetY)
-            && !Double.isNaN(targetY)) {
+         if (!java.lang.Double.isInfinite(targetX)
+            && !java.lang.Double.isNaN(targetX)
+            && !java.lang.Double.isInfinite(targetY)
+            && !java.lang.Double.isNaN(targetY)) {
             if (!this.initialized
                || this.levelReference != level
                || !(this.playerUuid == nextPlayerUuid)
@@ -1897,8 +1897,8 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
                return true
             } else {
                val distance: Double = java.lang.Math.hypot(targetX - this.x, targetY - this.y)
-               if (!Double.isInfinite(distance) && !Double.isNaN(distance) && !(distance >= 96.0)) {
-                  val alpha: Double = RangesKt.coerceIn(1.0 - java.lang.Math.exp(-18.0 * RangesKt.coerceIn(deltaSeconds, 0.0, 0.25)), 0.0, 1.0)
+               if (!java.lang.Double.isInfinite(distance) && !java.lang.Double.isNaN(distance) && !(distance >= 96.0)) {
+                  val alpha: Double = (1.0 - java.lang.Math.exp(-18.0 * RangesKt.coerceIn(deltaSeconds, 0.0, 0.25))).coerceIn(0.0, 1.0)
                   this.x = this.x + (targetX - this.x) * alpha
                   this.y = this.y + (targetY - this.y) * alpha
                   if (java.lang.Math.hypot(targetX - this.x, targetY - this.y) <= 0.25) {
@@ -1907,9 +1907,9 @@ public object VehicleCrosshairOverlay : CommonOverlay("vehicle_crosshair") {
                   }
 
                   var var20: Double = this.x
-                  if (!Double.isInfinite(this.x) && !Double.isNaN(var20)) {
+                  if (!java.lang.Double.isInfinite(this.x) && !java.lang.Double.isNaN(var20)) {
                      var20 = this.y
-                     if (!Double.isInfinite(this.y) && !Double.isNaN(var20)) {
+                     if (!java.lang.Double.isInfinite(this.y) && !java.lang.Double.isNaN(var20)) {
                         return true
                      }
                   }

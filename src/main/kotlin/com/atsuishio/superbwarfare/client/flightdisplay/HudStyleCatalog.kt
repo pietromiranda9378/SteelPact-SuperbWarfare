@@ -19,7 +19,7 @@ public object HudStyleCatalog {
    @JvmStatic
    public fun isKnownStyle(style: String?): Boolean {
       if (style != null) {
-         var var10000: String = StringsKt.trim(style).toString()
+         var var10000: String = (style).trim().toString()
          if (var10000 != null) {
             var10000 = var10000.toUpperCase(Locale.ROOT)
             if (var10000 != null) {
@@ -83,7 +83,7 @@ public object HudStyleCatalog {
       @JvmStatic
       fun {
          val `$this$associateBy$iv`: Array<Any> = values()
-         val `destination$iv$iv`: java.util.Map = LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(`$this$associateBy$iv`.length), 16))
+         val `destination$iv$iv`: java.util.Map = LinkedHashMap((MapsKt.mapCapacity(`$this$associateBy$iv`.length)).coerceAtLeast(16))
 
          for (Object element$iv$iv : $this$associateBy$iv) {
             `destination$iv$iv`.put(((HudStyleCatalog.CockpitHudStyle)`element$iv$iv`).name(), `element$iv$iv`)
@@ -97,7 +97,7 @@ public object HudStyleCatalog {
 
          public fun find(style: String?): com.atsuishio.superbwarfare.client.flightdisplay.HudStyleCatalog.CockpitHudStyle? {
             if (style != null) {
-               var var10000: String = StringsKt.trim(style).toString()
+               var var10000: String = (style).trim().toString()
                if (var10000 != null) {
                   var10000 = var10000.toUpperCase(Locale.ROOT)
                   if (var10000 != null) {
@@ -168,7 +168,7 @@ public object HudStyleCatalog {
       @JvmStatic
       fun {
          var `$this$filterNot$iv`: Array<Any> = values()
-         val `$i$f$filterNotTo`: java.util.Map = LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(`$this$filterNot$iv`.length), 16))
+         val `$i$f$filterNotTo`: java.util.Map = LinkedHashMap((MapsKt.mapCapacity(`$this$filterNot$iv`.length)).coerceAtLeast(16))
 
          for (Object element$iv$iv : $this$associateBy$iv) {
             `$i$f$filterNotTo`.put(((HudStyleCatalog.GunsightStyle)it).name(), it)
@@ -193,7 +193,7 @@ public object HudStyleCatalog {
 
          public fun find(style: String?): com.atsuishio.superbwarfare.client.flightdisplay.HudStyleCatalog.GunsightStyle? {
             if (style != null) {
-               var var10000: String = StringsKt.trim(style).toString()
+               var var10000: String = (style).trim().toString()
                if (var10000 != null) {
                   var10000 = var10000.toUpperCase(Locale.ROOT)
                   if (var10000 != null) {

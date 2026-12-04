@@ -362,8 +362,8 @@ internal class AircraftArmamentStateCache {
                   this.entries.put(e, var50)
 
                   while (this.entries.size() > 512) {
-                     val var55: LinkedHashMap = this.entries
-                     val var59: java.util.Set = this.entries.keySet()
+                     val var55 = this.entries
+                     val var59 = this.entries.keySet()
                      var55.remove(CollectionsKt.first(var59))
                   }
 
@@ -380,7 +380,7 @@ internal class AircraftArmamentStateCache {
             var10000 = vehicleId
             var58 = var21.getMessage()
             if (var58 != null) {
-               val var18: Boolean = !StringsKt.isBlank(var58)
+               val var18: Boolean = !(var58).isBlank()
                var10000 = vehicleId
                var58 = if (var18) var58 else null
                if ((if (var18) var58 else null) != null) {

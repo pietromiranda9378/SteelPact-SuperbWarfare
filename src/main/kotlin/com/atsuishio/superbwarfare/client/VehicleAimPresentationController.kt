@@ -62,7 +62,7 @@ public object VehicleAimPresentationController {
 
                         for (VehicleAimChannel channel : VehicleAimChannel.getEntries()) {
                            val var17: Boolean = var14 === VehicleAimChannel.TURRET
-                              && vehicle.isVehicleAimChannelReloadStowed(RangesKt.coerceAtLeast(vehicle.getSelectedWeapon(seatIndex), 0))
+                              && vehicle.isVehicleAimChannelReloadStowed((vehicle.getSelectedWeapon(seatIndex)).coerceAtLeast(0))
                            if (!vehicle.isVehicleAimChannelStowed(var14) && !var17) {
                               var profile: VehicleAimProfile
                               run label80@{
@@ -121,9 +121,9 @@ public object VehicleAimPresentationController {
    public fun localLock(vehicle: VehicleEntity, seatIndex: Int, selectedWeaponIndex: Int): Boolean? {
       val var3: EnumMap = states.get(vehicle)
       if (var3 != null) {
-         val var4: java.util.Collection = var3.values()
+         val var4 = var3.values()
          if (var4 != null) {
-            val var8: java.util.Iterator = var4.iterator()
+            val var8 = var4.iterator()
 
             var var10000: Any
             while (true) {
@@ -222,7 +222,7 @@ public object VehicleAimPresentationController {
       val pitchChange: Float = if (var30)
          appliedPitch
          else
-         VehicleAimMath.INSTANCE
+         VehicleAimMath
             .softenDeltaNearRange(state.getPitch(), appliedPitch, profile.getMinPitch(), profile.getMaxPitch(), profile.getSoftPitchLimitDegrees())
       val nextYaw: Float = VehicleAimMath.applyYawRange(state.getYaw() + yawChange, profile.getMinYaw(), profile.getMaxYaw())
       val nextPitch: Float = Mth.clamp(state.getPitch() + pitchChange, profile.getMinPitch(), profile.getMaxPitch())
@@ -245,8 +245,8 @@ public object VehicleAimPresentationController {
 
    private fun closeAimGain(current: Vec3, desired: Vec3): Float {
       val lengths: Double = current.lengthSqr() * desired.lengthSqr()
-      return if (!Double.isInfinite(lengths) && !Double.isNaN(lengths) && !(lengths <= 1.0E-24))
-         VehicleAimMath.closeAimMultiplier(Math.toDegrees(Math.acos(RangesKt.coerceIn(current.dot(desired) / Math.sqrt(lengths), -1.0, 1.0))))
+      return if (!java.lang.Double.isInfinite(lengths) && !java.lang.Double.isNaN(lengths) && !(lengths <= 1.0E-24))
+         VehicleAimMath.closeAimMultiplier(Math.toDegrees(Math.acos((current.dot(desired) / Math.sqrt(lengths)).coerceIn(-1.0, 1.0))))
          else
          1.0F
    }
@@ -483,9 +483,9 @@ public object VehicleAimPresentationController {
             val var2: VehicleAimPresentationController.State = other as VehicleAimPresentationController.State
             if (!(this.context == (other as VehicleAimPresentationController.State).context)) {
                return false
-            } else if (Float.compare(this.yaw, var2.yaw) != 0) {
+            } else if (java.lang.Float.compare(this.yaw, var2.yaw) != 0) {
                return false
-            } else if (Float.compare(this.pitch, var2.pitch) != 0) {
+            } else if (java.lang.Float.compare(this.pitch, var2.pitch) != 0) {
                return false
             } else {
                return this.locked == var2.locked

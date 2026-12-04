@@ -30,13 +30,13 @@ internal object RadarDisplayPainter {
       DisplayDraw.scissor(512, 70, 70, 442, 432, scale)
       if (s.getStatus() === RadarDisplayState.Status.ACTIVE) {
          val x: Float = this.xOf(s.getSweep())
-         val `this_$iv`: DisplayDraw = DisplayDraw.INSTANCE
+         val `this_$iv`: DisplayDraw = DisplayDraw
          val `$i$f$sortedBy`: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
          `$i$f$sortedBy`.rect(x - 1.5F, 70.0F, x + 1.5F, 432.0F, p.getGreen() and 16777215 or -1610612736)
          `$i$f$sortedBy`.rect(x - 9.0F, 70.0F, x + 9.0F, 432.0F, p.getGreen() and 16777215 or 570425344)
          `$i$f$sortedBy`.draw()
 
-         for (RadarDisplayState.Contact c : CollectionsKt.sortedWith(s.getContacts(), new RadarDisplayPainter$paint$$inlined$sortedBy$1())) {
+         for (RadarDisplayState.Contact c : (s.getContacts()).sortedWith(new RadarDisplayPainter$paint$$inlined$sortedBy$1())) {
             this.contactBScope(g, var14, s, p, theme)
          }
       }
@@ -55,7 +55,7 @@ internal object RadarDisplayPainter {
       val cx: Float = 256.0F
       val cy: Float = 256.0F
       val rad: Float = 180.0F
-      val q: DisplayDraw = DisplayDraw.INSTANCE
+      val q: DisplayDraw = DisplayDraw
       val a: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       val `$this$paintPpi_u24lambda_u242`: DisplayDraw.Shapes = a
       a.disc(256.0F, 256.0F, 180.0F + 3.0F, 0.0F, p.getBlack(), 64)
@@ -100,7 +100,7 @@ internal object RadarDisplayPainter {
                cy - Math.cos(a0).toFloat() * (rad - 2.0F),
                cx + Math.sin(a1).toFloat() * (rad - 2.0F),
                cy - Math.cos(a1).toFloat() * (rad - 2.0F),
-               p.getGreen() and 16777215 or RangesKt.coerceIn((int)((1.0F - w.toFloat() / wedges.toFloat()) * 88.toFloat()), 4, 88) shl 24
+               p.getGreen() and 16777215 or ((int)((1.0F - w.toFloat() / wedges.toFloat()) * 88.toFloat())).coerceIn(4, 88) shl 24
             )
          }
 
@@ -112,7 +112,7 @@ internal object RadarDisplayPainter {
       a.draw()
 
       for (int qx = 1; qx < 4; qx++) {
-         DisplayDraw.INSTANCE
+         DisplayDraw
             .text(
                g,
                this.formatRangeValue(s.getRangeScale() * qx.toDouble() / 4.0, theme),
@@ -125,9 +125,9 @@ internal object RadarDisplayPainter {
       }
 
       if (s.getStatus() === RadarDisplayState.Status.ACTIVE) {
-         for (RadarDisplayState.Contact c : CollectionsKt.sortedWith(s.getContacts(), new RadarDisplayPainter$paintPpi$$inlined$sortedBy$1())) {
+         for (RadarDisplayState.Contact c : (s.getContacts()).sortedWith(new RadarDisplayPainter$paintPpi$$inlined$sortedBy$1())) {
             val var36: Double = Math.toRadians(var34.getBearing())
-            val var37: Float = RangesKt.coerceIn((float)(var34.getRange() / s.getRangeScale() * (rad - 8.0F).toDouble()), 10.0F, rad - 8.0F)
+            val var37: Float = ((float)(var34.getRange() / s.getRangeScale() * (rad - 8.0F).toDouble())).coerceIn(10.0F, rad - 8.0F)
             this.drawContactSymbol(g, cx + Math.sin(var36).toFloat() * var37, cy - Math.cos(var36).toFloat() * var37, var34, p)
          }
       }
@@ -155,7 +155,7 @@ internal object RadarDisplayPainter {
          }
 
          val color: Int = if (s.getStatus() === RadarDisplayState.Status.NO_RADAR) p.getAmber() else p.getDim()
-         val `this_$iv`: DisplayDraw = DisplayDraw.INSTANCE
+         val `this_$iv`: DisplayDraw = DisplayDraw
          val `s$iv`: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
          `s$iv`.rect(cx - 88.0F, cy - 20.0F, cx + 88.0F, cy + 20.0F, p.getBlack())
          `s$iv`.outline(cx - 88.0F, cy - 20.0F, cx + 88.0F, cy + 20.0F, 2.0F, color)
@@ -189,14 +189,14 @@ internal object RadarDisplayPainter {
       if (theme.getMetric()) {
          val km: Double = rangeBlocks / 100.0
          if (rangeBlocks / 100.0 >= 10.0) {
-            var10000 = String.valueOf(MathKt.roundToInt(km))
+            var10000 = java.lang.String.valueOf(kotlin.math.round(km).toInt())
          } else {
             val var6: Locale = Locale.ROOT
             val var8: Array<Any> = new Object[]{km}
-            var10000 = String.format(var6, "%.1f", Arrays.copyOf(var8, var8.length))
+            var10000 = java.lang.String.format(var6, "%.1f", Arrays.copyOf(var8, var8.length))
          }
       } else {
-         var10000 = String.valueOf(RangesKt.coerceAtLeast(MathKt.roundToInt(rangeBlocks / 50.0), 5))
+         var10000 = java.lang.String.valueOf((kotlin.math.round(rangeBlocks / 50.0).toInt()).coerceAtLeast(5))
       }
 
       return var10000
@@ -231,8 +231,8 @@ internal object RadarDisplayPainter {
          val var12: Boolean = bottom == var17 && s.getStatus() === RadarDisplayState.Status.ACTIVE
          DisplayDraw.text(g, it, this.buttonX(bottom), 18.0F, 1.55F, if (var12) p.getWhite() else p.getCyan(), DisplayDraw.Align.CENTER)
          if (var12) {
-            DisplayDraw.INSTANCE
-               .outline(g, MathKt.roundToInt(this.buttonX(bottom) - 26.toFloat()), 8, MathKt.roundToInt(this.buttonX(bottom) + 26.toFloat()), 29, 2, p.getWhite())
+            DisplayDraw
+               .outline(g, kotlin.math.round(this.buttonX(bottom) - 26.toFloat()).toInt(), 8, kotlin.math.round(this.buttonX(bottom) + 26.toFloat()).toInt(), 29, 2, p.getWhite())
          }
       }
 
@@ -258,17 +258,17 @@ internal object RadarDisplayPainter {
       }
 
       DisplayDraw.text(g, "▲", 14.0F, this.buttonY(0), 1.5F, p.getCyan(), DisplayDraw.Align.LEFT)
-      DisplayDraw.INSTANCE
+      DisplayDraw
          .text(g, this.formatRangeLabel$superbwarfare(s.getRangeScale(), theme), 10.0F, this.buttonY(1), 1.35F, p.getWhite(), DisplayDraw.Align.LEFT)
       DisplayDraw.text(g, "▼", 14.0F, this.buttonY(2), 1.5F, p.getCyan(), DisplayDraw.Align.LEFT)
       DisplayDraw.text(g, if (ppi) "360°" else "A6", 14.0F, this.buttonY(4), 1.45F, p.getCyan(), DisplayDraw.Align.LEFT)
       DisplayDraw.text(g, "4B", 14.0F, this.buttonY(5), 1.45F, p.getCyan(), DisplayDraw.Align.LEFT)
       DisplayDraw.text(g, if (theme.getCyrillic()) "КРС" else "HDG", 498.0F, this.buttonY(0), 1.4F, p.getCyan(), DisplayDraw.Align.RIGHT)
-      val var25: Int = MathKt.roundToInt(s.getHeading()) % 360
-      DisplayDraw.INSTANCE
+      val var25: Int = kotlin.math.round(s.getHeading()).toInt() % 360
+      DisplayDraw
          .text(
             g,
-            StringsKt.padStart(String.valueOf(if (var25 == 0) 360 else var25), 3, '0'),
+            StringsKt.padStart(java.lang.String.valueOf(if (var25 == 0) 360 else var25), 3, '0'),
             498.0F,
             this.buttonY(1),
             1.55F,
@@ -276,11 +276,11 @@ internal object RadarDisplayPainter {
             DisplayDraw.Align.RIGHT
          )
       DisplayDraw.text(g, if (theme.getCyrillic()) "ЦЕЛ" else "TGT", 498.0F, this.buttonY(3), 1.4F, p.getCyan(), DisplayDraw.Align.RIGHT)
-      DisplayDraw.text(g, String.valueOf(s.getContacts().size()), 498.0F, this.buttonY(4), 1.55F, p.getWhite(), DisplayDraw.Align.RIGHT)
+      DisplayDraw.text(g, java.lang.String.valueOf(s.getContacts().size()), 498.0F, this.buttonY(4), 1.55F, p.getWhite(), DisplayDraw.Align.RIGHT)
    }
 
    private fun grid(g: GuiGraphics, s: RadarDisplayState, p: DisplayPalette, theme: DisplayTheme) {
-      val q: DisplayDraw = DisplayDraw.INSTANCE
+      val q: DisplayDraw = DisplayDraw
       val label: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       val `$this$grid_u24lambda_u246`: DisplayDraw.Shapes = label
       label.rect(70.0F, 70.0F, 442.0F, 432.0F, p.getBlack())
@@ -308,7 +308,7 @@ internal object RadarDisplayPainter {
       label.draw()
 
       for (int qx = 1; qx < 4; qx++) {
-         DisplayDraw.INSTANCE
+         DisplayDraw
             .text(
                g,
                this.formatRangeValue(s.getRangeScale() * (4 - qx).toDouble() / 4.0, theme),
@@ -327,10 +327,10 @@ internal object RadarDisplayPainter {
       this.drawContactSymbol(g, x, y, c, p)
       if (c.getAir()) {
          val alt: Int = if (theme.getMetric())
-            MathKt.roundToInt(c.getRelativeAltitude() / 10.0)
+            kotlin.math.round(c.getRelativeAltitude() / 10.0).toInt()
             else
-            MathKt.roundToInt(c.getRelativeAltitude() * 3.28084 / 100.0)
-         DisplayDraw.INSTANCE
+            kotlin.math.round(c.getRelativeAltitude() * 3.28084 / 100.0).toInt()
+         DisplayDraw
             .text(
                g,
                "${if (alt > 0) "+" else ""}$alt",
@@ -345,7 +345,7 @@ internal object RadarDisplayPainter {
 
    private fun drawContactSymbol(g: GuiGraphics, x: Float, y: Float, c: Contact, p: DisplayPalette) {
       val color: Int = if (c.getLocked()) p.getAmber() else (if (c.getFriendly()) p.getGreen() else (if (c.getAir()) p.getWhite() else p.getCyan()))
-      val `this_$iv`: DisplayDraw = DisplayDraw.INSTANCE
+      val `this_$iv`: DisplayDraw = DisplayDraw
       val `s$iv`: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       if (c.getFriendly()) {
          `s$iv`.disc(x, y, 9.5F, 7.0F, color, 20)
@@ -386,15 +386,11 @@ internal object RadarDisplayPainter {
       if (var10000 as RadarDisplayState.Contact != null) {
          val dist: String = this.formatRangeValue(((RadarDisplayState.Contact)var10000).getRange(), theme)
          if (theme.getCyrillic()) {
-            val var14: Int = MathKt.roundToInt(((RadarDisplayState.Contact)var10000).getBearing())
-            var10000 = "П${if (var14 >= 0) "+$var14" else String.valueOf(var14)}  Д$dist  V${MathKt.roundToInt(
-               ((RadarDisplayState.Contact)var10000).getClosing()
-            )}"
+            val var14: Int = kotlin.math.round(((RadarDisplayState.Contact)var10000).getBearing()).toInt()
+            var10000 = "П${if (var14 >= 0) "+$var14" else java.lang.String.valueOf(var14)}  Д$dist  V${kotlin.math.round(((RadarDisplayState.Contact)var10000).getClosing()).toInt()}"
          } else {
-            val var15: Int = MathKt.roundToInt(((RadarDisplayState.Contact)var10000).getBearing())
-            var10000 = "B${if (var15 >= 0) "R$var15" else "L${Math.abs(var15)}"}  R$dist  Vc${MathKt.roundToInt(
-               ((RadarDisplayState.Contact)var10000).getClosing()
-            )}"
+            val var15: Int = kotlin.math.round(((RadarDisplayState.Contact)var10000).getBearing()).toInt()
+            var10000 = "B${if (var15 >= 0) "R$var15" else "L${Math.abs(var15)}"}  R$dist  Vc${kotlin.math.round(((RadarDisplayState.Contact)var10000).getClosing()).toInt()}"
          }
 
          DisplayDraw.text(g, (String)var10000, 256.0F, 54.0F, 1.5F, p.getAmber(), DisplayDraw.Align.CENTER)

@@ -154,7 +154,7 @@ public class VehicleSettingsScreen(parent: Screen) : Screen(Component.literal("V
                      var10000.getWidth(),
                      "Aircraft Effects",
                      VehicleSettings.aircraftEffectsVolume(),
-                     (Function1<Float, Unit>(VehicleSettings.INSTANCE) {
+                     (Function1<Float, Unit>(VehicleSettings) {
                         {
                            super(1, receiver, VehicleSettings::class.java, "setAircraftEffectsVolume", "setAircraftEffectsVolume(F)V", 0)
                         }
@@ -227,11 +227,11 @@ public class VehicleSettingsScreen(parent: Screen) : Screen(Component.literal("V
             protected void updateMessage() {
                val var10001: MutableComponent
                if (this.$camera) {
-                  var10001 = Component.literal("Plane: dynamic camera: ${MathKt.roundToInt(super.value * 100.toDouble())}%")
+                  var10001 = Component.literal("Plane: dynamic camera: ${kotlin.math.round(super.value * 100.toDouble()).toInt()}%")
                } else {
                   val var1: Locale = Locale.ROOT
                   val var3: Array<Any> = new Object[]{0.1 + super.value * 1.9}
-                  val var4: String = String.format(var1, "%.2f", Arrays.copyOf(var3, var3.length))
+                  val var4: String = java.lang.String.format(var1, "%.2f", Arrays.copyOf(var3, var3.length))
                   var10001 = Component.literal("Plane: joystick sensitivity: $var4")
                }
 
@@ -328,7 +328,7 @@ public class VehicleSettingsScreen(parent: Screen) : Screen(Component.literal("V
          val placement: Screen = event.getScreen()
          val var10000: OptionsScreen = placement as? OptionsScreen
          if ((placement as? OptionsScreen) != null) {
-            val var25: java.util.List = event.getListenersList()
+            val var25 = event.getListenersList()
             val var18: java.lang.Iterable = var25
             val `$this$mapTo$iv$iv`: java.util.Collection = ArrayList()
 
@@ -341,8 +341,8 @@ public class VehicleSettingsScreen(parent: Screen) : Screen(Component.literal("V
             val var20: java.lang.Iterable = `$this$mapTo$iv$iv` as java.util.List
             val var16: Int = var10000.height
             val var15: Int = var10000.width
-            val var14: VehicleSettingsMenuLayout = VehicleSettingsMenuLayout.INSTANCE
-            val `destination$iv$ivx`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var20, 10))
+            val var14: VehicleSettingsMenuLayout = VehicleSettingsMenuLayout
+            val `destination$iv$ivx`: java.util.Collection = ArrayList(10)
 
             for (Object item$iv$iv : var20) {
                `destination$iv$ivx`.add(

@@ -75,8 +75,8 @@ internal object AirlinerFailures {
             state = AirlinerFailures.State()
          }
 
-         val var21: java.util.Iterator = state.getMessages().iterator()
-         val var17: java.util.Iterator = var21
+         val var21 = state.getMessages().iterator()
+         val var17 = var21
 
          while (var17.hasNext()) {
             var10000 = (AircraftDamageLayout)var17.next()
@@ -107,7 +107,7 @@ internal object AirlinerFailures {
          picks.add(2)
       }
 
-      val var12: java.util.Iterator = picks.iterator()
+      val var12 = picks.iterator()
 
       while (var12.hasNext()) {
          switch (((java.lang.Number)var12.next()).toInt()) {
@@ -168,7 +168,7 @@ internal object AirlinerFailures {
       if (`$this$none$iv` is java.util.Collection && (`$this$none$iv` as java.util.Collection).isEmpty()) {
          var10000 = true
       } else {
-         val var7: java.util.Iterator = `$this$none$iv`.iterator()
+         val var7 = `$this$none$iv`.iterator()
 
          while (true) {
             if (!var7.hasNext()) {
@@ -198,19 +198,17 @@ internal object AirlinerFailures {
          }
       }
 
-      return CollectionsKt.sortedWith(
-         `destination$iv$iv` as java.util.List, new AirlinerFailures$shown$$inlined$thenByDescending$1(new AirlinerFailures$shown$$inlined$compareBy$1())
-      )
+      return (`destination$iv$iv` as java.util.List).sortedWith(new AirlinerFailures$shown$$inlined$thenByDescending$1(new AirlinerFailures$shown$$inlined$compareBy$1()))
    }
 
    public fun hydQuantity(side: Int, now: Long = System.nanoTime()): Double {
       val t: Long = state.getHydLeak()[side]
-      return if (t == 0L) 1.0 else RangesKt.coerceIn(1.0 - (now - t).toDouble() / 20000000000L.toDouble(), 0.0, 1.0)
+      return if (t == 0L) 1.0 else (1.0 - (now - t).toDouble() / 20000000000L.toDouble()).coerceIn(0.0, 1.0)
    }
 
    public fun fuelLeft(side: Int, now: Long = System.nanoTime()): Double {
       val t: Long = state.getFuelLeak()[side]
-      return if (t == 0L) 1.0 else RangesKt.coerceIn(1.0 - (now - t).toDouble() / 120000000000L.toDouble(), 0.0, 1.0)
+      return if (t == 0L) 1.0 else (1.0 - (now - t).toDouble() / 120000000000L.toDouble()).coerceIn(0.0, 1.0)
    }
 
    public fun masterWarning(now: Long = System.nanoTime()): Boolean {

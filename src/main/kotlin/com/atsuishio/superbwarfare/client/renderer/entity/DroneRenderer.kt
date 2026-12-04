@@ -92,7 +92,7 @@ public class DroneRenderer(renderManager: Context) : GeoEntityRenderer(renderMan
             this.attachedTick = entity.tickCount
          }
 
-         val var24: java.util.List = data.get(DroneEntity.DISPLAY_DATA) as java.util.List
+         val var24 = data.get(DroneEntity.DISPLAY_DATA) as java.util.List
          var23.tickCount = if ((var24.get(11) as java.lang.Number).toFloat() >= 0.0F)
             (int)(var24.get(11) as java.lang.Number).toFloat()
             else

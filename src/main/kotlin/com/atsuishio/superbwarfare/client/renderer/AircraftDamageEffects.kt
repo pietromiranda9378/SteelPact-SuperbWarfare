@@ -38,8 +38,8 @@ public object AircraftDamageEffects {
    public fun observe(vehicle: VehicleEntity) {
       if (vehicle.level() === Minecraft.getInstance().level && AircraftDamageSections.segmented(vehicle)) {
          if (seen.size() >= 32 && !seen.containsKey(vehicle)) {
-            val var10000: LinkedHashMap = seen
-            val var10001: java.util.Set = seen.keySet()
+            val var10000 = seen
+            val var10001 = seen.keySet()
             var10000.remove(CollectionsKt.first(var10001))
          }
 
@@ -112,7 +112,7 @@ public object AircraftDamageEffects {
       }
 
       val died: java.util.Map = var10000 as java.util.Map
-      val var22: java.util.Iterator = layout.getEngines().iterator()
+      val var22 = layout.getEngines().iterator()
       var var23: Int = 0
 
       while (var22.hasNext()) {

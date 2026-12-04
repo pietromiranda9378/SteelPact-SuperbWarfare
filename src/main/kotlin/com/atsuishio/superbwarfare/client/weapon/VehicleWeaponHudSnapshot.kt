@@ -121,7 +121,7 @@ public data class VehicleWeaponHudSnapshot(val seatIndex: Int, val systems: List
                CollectionsKt.addAll(primary, CollectionsKt.drop(vehicleTypeId as java.util.List, 1))
             }
 
-            val var90: java.util.List = VehicleWeaponHudMetadata.equippedIndices(names, VehicleWeaponHudSnapshot.Companion::capture$lambda$1)
+            val var90 = VehicleWeaponHudMetadata.equippedIndices(names, VehicleWeaponHudSnapshot.Companion::capture$lambda$1)
             val var91: Int = vehicle.getPrimaryWeaponIndex(seat)
             val var92: Int = vehicle.getSecondaryWeaponIndex(seat)
             val var93: PassengerWeaponStationBinding = vehicle.computed().getPassengerWeaponStationBinding()
@@ -146,9 +146,9 @@ public data class VehicleWeaponHudSnapshot(val seatIndex: Int, val systems: List
                } else {
                   val displayNumber: Int = if (groupedAircraft) var24 + 1 else index + 1
                   val store: AircraftWeaponPresentation = AircraftArmamentManager.weaponPresentation(vehicle, name)
-                  val var133: java.util.List = bankTypes.get(name) as java.util.List
-                  val var134: java.util.List = if (var133 != null) (if (var133.size() > 1) var133 else null) else null
-                  var var135: java.util.List = AircraftArmamentManager.groupMembers(vehicle, name)
+                  val var133 = bankTypes.get(name) as java.util.List
+                  val var134 = if (var133 != null) (if (var133.size() > 1) var133 else null) else null
+                  var var135 = AircraftArmamentManager.groupMembers(vehicle, name)
                   if (var135 == null) {
                      var135 = var134
                   }
@@ -156,7 +156,7 @@ public data class VehicleWeaponHudSnapshot(val seatIndex: Int, val systems: List
                   val var138: Int
                   if (var135 != null) {
                      val ammo: java.lang.Iterable = var135
-                     val var42: VehicleWeaponHudMetadata = VehicleWeaponHudMetadata.INSTANCE
+                     val var42: VehicleWeaponHudMetadata = VehicleWeaponHudMetadata
                      val `destination$iv$ivx`: java.util.Collection = ArrayList()
 
                      for (Object element$iv$iv$iv : ammo) {
@@ -169,7 +169,7 @@ public data class VehicleWeaponHudSnapshot(val seatIndex: Int, val systems: List
 
                      var138 = var42.groupReloadTicks(`destination$iv$ivx` as MutableList<Pair<Integer, Integer>>)
                   } else {
-                     var138 = RangesKt.coerceAtLeast(var132.reload.time(), 0)
+                     var138 = (var132.reload.time()).coerceAtLeast(0)
                   }
 
                   if (store != null) {
@@ -184,7 +184,7 @@ public data class VehicleWeaponHudSnapshot(val seatIndex: Int, val systems: List
                         var156 = var155 as Component
                         var159 = VehicleWeaponHudKind.UNKNOWN
                         var161 = if (AircraftGunPodGroups.isAlias(name))
-                           HighRateAmmoHud.vehicle$default(HighRateAmmoHud.INSTANCE, vehicle, player, var132, store.getAmmo(), null, var138 > 0, 16, null)
+                           HighRateAmmoHud.vehicle$default(HighRateAmmoHud, vehicle, player, var132, store.getAmmo(), null, var138 > 0, 16, null)
                            else
                            store.getAmmo()
                         var162 = index == var91
@@ -292,7 +292,7 @@ public data class VehicleWeaponHudSnapshot(val seatIndex: Int, val systems: List
                         var10001 = name
                         val var10002: String = var98.getName()
                         if (var10002 != null) {
-                           val var67: Boolean = !StringsKt.isBlank(var10002)
+                           val var67: Boolean = !(var10002).isBlank()
                            var147 = index
                            var10001 = name
                            val var149: String = if (var67) var10002 else null
@@ -311,7 +311,7 @@ public data class VehicleWeaponHudSnapshot(val seatIndex: Int, val systems: List
                      }
 
                      val var151: Component = var150 as Component
-                     val var153: VehicleWeaponHudKind = VehicleWeaponHudMetadata.INSTANCE
+                     val var153: VehicleWeaponHudKind = VehicleWeaponHudMetadata
                         .kind(
                            var143,
                            if (var140 != null) var140.getHullDamageClass() else null,
@@ -384,7 +384,7 @@ public data class VehicleWeaponHudSnapshot(val seatIndex: Int, val systems: List
                }
             }
 
-            val var96: java.util.List = `destination$iv$iv` as java.util.List
+            val var96 = `destination$iv$iv` as java.util.List
             val var157: Float = VehicleWeaponSelectionInput.holdProgress(vehicle, player)
             val var160: MutableComponent = ModKeyMappings.VEHICLE_CYCLE_AMMO.getTranslatedKeyMessage().copy()
             return VehicleWeaponHudSnapshot(seat, var96, var157, var160 as Component)

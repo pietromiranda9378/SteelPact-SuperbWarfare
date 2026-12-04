@@ -313,8 +313,8 @@ internal class VehicleInventoryEnergyService(vehicle: VehicleEntity) {
 
    public fun chargeFromInventory() {
       if (this.vehicle.hasEnergyStorage() && this.vehicle.tickCount % 20 == 0) {
-         var var10000: java.util.Iterator = this.inventory.getItems().iterator()
-         val var1: java.util.Iterator = var10000
+         var var10000 = this.inventory.getItems().iterator()
+         val var1 = var10000
 
          while (var1.hasNext()) {
             val stack: ItemStack = var1.next() as ItemStack

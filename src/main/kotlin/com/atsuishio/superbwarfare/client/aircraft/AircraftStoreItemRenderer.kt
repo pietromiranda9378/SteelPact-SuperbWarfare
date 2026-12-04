@@ -40,7 +40,7 @@ public object AircraftStoreItemRenderer {
          val asset: Item = ForgeRegistries.ITEMS.getValue(id) as Item
          val stack: ItemStack = if (asset != null && asset != Items.AIR) ItemStack(asset as ItemLike) else ItemStack.EMPTY
          val model: BakedModel = if (stack.isEmpty()) null else mc.getItemRenderer().getModel(stack, mc.level as Level, null, 0)
-         val var10000: java.util.Map = assets
+         val var10000 = assets
          val var10002: AircraftStoreItemRenderer.Asset
          if (model != null && !model.isCustomRenderer()) {
             var10002 = AircraftStoreItemRenderer.Asset(stack, model)

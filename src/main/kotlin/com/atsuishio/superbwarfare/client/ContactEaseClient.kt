@@ -69,7 +69,7 @@ internal object ContactEaseClient {
             if (atPrediction != null) atPrediction.getTicksAhead() else 1
          )
          if (var17 != null) {
-            val var18: ProjectileDrawReport = ProjectileDrawReport.INSTANCE
+            val var18: ProjectileDrawReport = ProjectileDrawReport
             val var10001: UUID = round.getUUID()
             var18.expectEase(var10001, var17, System.nanoTime())
          }

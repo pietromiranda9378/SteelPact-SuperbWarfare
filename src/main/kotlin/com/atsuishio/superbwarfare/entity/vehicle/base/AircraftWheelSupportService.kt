@@ -96,7 +96,7 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
                            do {
                               val var37: Any = `iterator$iv`.next()
                               val var39: Double = (var37 as AircraftWheelGeometry.Wheel).getWorld().y
-                              if (Double.compare(var35, var39) > 0) {
+                              if (java.lang.Double.compare(var35, var39) > 0) {
                                  var33 = var37
                                  var35 = var39
                               }
@@ -110,14 +110,14 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
                      if (var10000 as AircraftWheelGeometry.Wheel != null) {
                         val var27: Vec3 = pivoted.getLocalSupport()
                         if (var27 != null) {
-                           val var28: Vec3 = AircraftWheelGeometry.INSTANCE
+                           val var28: Vec3 = AircraftWheelGeometry
                               .originCorrection(before, AircraftWheelGeometry.pitchAround(before, var27, roll, var24), pivot, roll, var24)
                            var var30: Double = var28.x
-                           if (!Double.isInfinite(var28.x) && !Double.isNaN(var30)) {
+                           if (!java.lang.Double.isInfinite(var28.x) && !java.lang.Double.isNaN(var30)) {
                               var30 = var28.y
-                              if (!Double.isInfinite(var28.y) && !Double.isNaN(var30)) {
+                              if (!java.lang.Double.isInfinite(var28.y) && !java.lang.Double.isNaN(var30)) {
                                  var30 = var28.z
-                                 if (!Double.isInfinite(var28.z) && !Double.isNaN(var30)) {
+                                 if (!java.lang.Double.isInfinite(var28.z) && !java.lang.Double.isNaN(var30)) {
                                     this.vehicle.setPos(this.vehicle.getX() + var28.x, this.vehicle.getY() + var28.y, this.vehicle.getZ() + var28.z)
                                     return
                                  }
@@ -178,7 +178,7 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
 
          var var18: java.lang.Iterable = this.wheels
          val `$i$f$mapTo`: java.util.Map = LinkedHashMap(
-            RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(this.wheels, 10)), 16)
+            (MapsKt.mapCapacity(10)).coerceAtLeast(16)
          )
 
          for (Object element$iv$iv : $this$filterNot$iv) {
@@ -196,9 +196,9 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
             }
          }
 
-         val var37: java.util.Collection = `destination$iv$ivx` as java.util.List
+         val var37 = `destination$iv$ivx` as java.util.List
          var18 = this.wheels
-         `destination$iv$ivx` = ArrayList(CollectionsKt.collectionSizeOrDefault(this.wheels, 10))
+         `destination$iv$ivx` = ArrayList(10)
 
          for (Object item$iv$iv : $this$filterNot$iv) {
             `destination$iv$ivx`.add((var32 as AircraftWheelGeometry.Wheel).terrainInfo())
@@ -266,11 +266,11 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
             )
          var var50: AircraftWheelSupportKernel.Contacts = var49.getContacts()
          if (var49.getDeltaPitch() != 0.0 || !(var49.getFrame() == frame)) {
-            val var51: Vec3 = AircraftWheelGeometry.INSTANCE
+            val var51: Vec3 = AircraftWheelGeometry
                .originCorrection(frame, var49.getFrame(), this.vehicle.getRotateOffsetHeight(), this.vehicle.getRoll().toDouble(), var49.getDeltaPitch())
             this.vehicle.setPos(this.vehicle.getX() + var51.x, this.vehicle.getY() + var51.y, this.vehicle.getZ() + var51.z)
             this.vehicle.acceptWheelSupportPitch$superbwarfare((float)(this.vehicle.getXRot().toDouble() + var49.getDeltaPitch()))
-            val var53: java.util.List = AircraftWheelGeometry.sample(data, this.vehicle.getVehicleTransform(1.0F))
+            val var53 = AircraftWheelGeometry.sample(data, this.vehicle.getVehicleTransform(1.0F))
             this.expectedPoints = AircraftWheelGeometry.addRotation(this.expectedPoints, samples, var53)
             samples = var53
             var50 = this.kernel.contacts(var53)
@@ -300,12 +300,12 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
             (var104 as java.util.List).add(it)
          }
 
-         val var105: AircraftWheelGeometry = AircraftWheelGeometry.INSTANCE
-         var var10001: java.util.List = var50.getRows()
+         val var105: AircraftWheelGeometry = AircraftWheelGeometry
+         var var10001 = var50.getRows()
          val var57: java.lang.Iterable = this.wheels
-         val var43: java.util.Map = this.previousPoints
+         val var43 = this.previousPoints
          var `destination$iv$ivx`: java.util.Map = LinkedHashMap(
-            RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(var57, 10)), 16)
+            (MapsKt.mapCapacity(10)).coerceAtLeast(16)
          )
 
          for (Object element$iv$iv : var57) {
@@ -313,7 +313,7 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
             `destination$iv$ivx`.put(var92.getFirst(), var92.getSecond())
          }
 
-         val var55: java.util.Map = var105.closingSpeeds(var10001, var43, `destination$iv$ivx`, this.expectedPoints)
+         val var55 = var105.closingSpeeds(var10001, var43, `destination$iv$ivx`, this.expectedPoints)
          val var106: AircraftWheelContactEvents = this.events
          val var111: Long = this.vehicle.level().getGameTime()
          val var44: Boolean = motion.getComplete() && var50.getComplete()
@@ -323,7 +323,7 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
          for (Object element$iv$iv$iv : var83) {
             var10001 = (java.util.List)(var93 as Entry).getKey()
             val `$this$map$iv`: java.lang.Iterable = (var93 as Entry).getValue() as java.util.List
-            val `destination$iv$ivxx`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(`$this$map$iv`, 10))
+            val `destination$iv$ivxx`: java.util.Collection = ArrayList(10)
 
             for (Object item$iv$iv : $this$map$iv) {
                `destination$iv$ivxx`.add((`item$iv$iv` as AircraftWheelSupportKernel.Contact).getPoint())
@@ -332,7 +332,7 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
             `destination$iv$ivx`.put(var10001, `destination$iv$ivxx` as java.util.List)
          }
 
-         val var58: java.util.List = var106.sample(var111, var44, `destination$iv$ivx`, var55)
+         val var58 = var106.sample(var111, var44, `destination$iv$ivx`, var55)
          if (!this.vehicle.isWreck() && !motion.getBodyContact()) {
             val var60: java.lang.Iterable
             for (Object element$ivx : var60) {
@@ -342,7 +342,7 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
 
          var var61: java.lang.Iterable = samples
          val `destination$iv$ivxx`: java.util.Map = LinkedHashMap(
-            RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(samples, 10)), 16)
+            (MapsKt.mapCapacity(10)).coerceAtLeast(16)
          )
 
          for (Object element$iv$iv : var61) {
@@ -386,9 +386,9 @@ internal class AircraftWheelSupportService(vehicle: VehicleEntity, probe: FixedW
          val var109: Level = this.vehicle.level()
          if (EliteDiagnostics.isEnabled(var109) && (var49.getDeltaPitch() != 0.0 || !var58.isEmpty() || this.vehicle.tickCount % 20 == 0)) {
             val var110: Entity = this.vehicle
-            val var63: Array<Any> = new Object[12]
+            val var63: Array<Any> = arrayOfNulls<Object>(12)
             var63[0] = "main"
-            var var10005: java.util.List = `$i$f$any`.get(AircraftWheelContactGroup.MAIN) as java.util.List
+            var var10005 = `$i$f$any`.get(AircraftWheelContactGroup.MAIN) as java.util.List
             var63[1] = if (var10005 != null) var10005.size() else 0
             var63[2] = "nose"
             var10005 = `$i$f$any`.get(AircraftWheelContactGroup.NOSE) as java.util.List

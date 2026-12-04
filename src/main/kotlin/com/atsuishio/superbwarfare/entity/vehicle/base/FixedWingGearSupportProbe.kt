@@ -36,7 +36,7 @@ internal class FixedWingGearSupportProbe(vehicle: VehicleEntity) {
          val level: ServerLevel = var10000
          if (!gear.isEmpty() && gear.size() <= 32 && !(movement.lengthSqr() > 64.0)) {
             val terrain: ArrayList = ArrayList()
-            val var26: HashSet = HashSet()
+            val var26 = HashSet()
             val position: MutableBlockPos = MutableBlockPos()
             val context: CollisionContext = CollisionContext.of(this.vehicle)
 

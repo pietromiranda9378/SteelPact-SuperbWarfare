@@ -52,14 +52,14 @@ internal class AircraftSensorFeedState<T> {
          val value: Any = this.current
          val elapsed: Long = now - this.receivedAt
          if (now - this.receivedAt >= 0L && now - this.receivedAt < 1000000000L) {
-            val interval: Double = RangesKt.coerceIn(this.tick - this.previousTick, 1L, 10L) * 5.0E7
+            val interval: Double = (this.tick - this.previousTick).coerceIn(1L, 10L) * 5.0E7
             val var10000: AircraftSensorFeedState.Sample = new AircraftSensorFeedState.Sample
             var var10002: Any = this.previous
             if (this.previous == null) {
                var10002 = value
             }
 
-            var10000./* $VF: Unable to resugar constructor */<init>(var10002, value, RangesKt.coerceIn(elapsed.toDouble() / interval, 0.0, 1.0))
+            var10000./* $VF: Unable to resugar constructor */<init>(var10002, value, (elapsed.toDouble() / interval).coerceIn(0.0, 1.0))
             return var10000
          } else {
             return null
@@ -117,7 +117,7 @@ internal class AircraftSensorFeedState<T> {
             } else if (!(this.current == var2.current)) {
                return false
             } else {
-               return Double.compare(this.fraction, var2.fraction) == 0
+               return java.lang.Double.compare(this.fraction, var2.fraction) == 0
             }
          }
       }

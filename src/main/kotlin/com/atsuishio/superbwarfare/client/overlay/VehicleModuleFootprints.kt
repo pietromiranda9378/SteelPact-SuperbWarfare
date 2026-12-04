@@ -17,7 +17,7 @@ internal object VehicleModuleFootprints {
       if (`$this$any$iv` is java.util.Collection && (`$this$any$iv` as java.util.Collection).isEmpty()) {
          var20 = false
       } else {
-         val var4: java.util.Iterator = `$this$any$iv`.iterator()
+         val var4 = `$this$any$iv`.iterator()
 
          while (true) {
             if (!var4.hasNext()) {
@@ -38,7 +38,7 @@ internal object VehicleModuleFootprints {
                         break
                      }
 
-                     if (Double.isInfinite(`$this$all$iv`[var10]) || Double.isNaN(`$this$all$iv`[var10])) {
+                     if (java.lang.Double.isInfinite(`$this$all$iv`[var10]) || java.lang.Double.isNaN(`$this$all$iv`[var10])) {
                         var20 = false
                         break
                      }
@@ -97,7 +97,7 @@ internal object VehicleModuleFootprints {
       val var4: Int = flat.length
 
       val var5: DoubleArray
-      for (var5 = new double[flat.length]; var3 < var4; var3++) {
+      for (var5 = DoubleArray(flat.length); var3 < var4; var3++) {
          var5[var3] = if (var3 % 2 == 0) hull.hudX(flat[var3]) else hull.hudY(flat[var3])
       }
 
@@ -149,7 +149,7 @@ internal object VehicleModuleFootprints {
                   break
                }
 
-               if (Double.isInfinite(p[var12]) || Double.isNaN(p[var12])) {
+               if (java.lang.Double.isInfinite(p[var12]) || java.lang.Double.isNaN(p[var12])) {
                   var10000 = false
                   break
                }
@@ -190,31 +190,31 @@ internal object VehicleModuleFootprints {
             var10000 = "GUN"
             break
          case 4:
-            var10000 = if (StringsKt.startsWith$default(var10000, "left", false, 2, null))
+            var10000 = if ((var10000).startsWith("left"))
                "L TRK"
                else
-               (if (StringsKt.startsWith$default(var10000, "right", false, 2, null)) "R TRK" else "TRK")
+               (if ((var10000).startsWith("right")) "R TRK" else "TRK")
             break
          case 5:
             var10000 = "WHL"
             break
          case 6:
-            if (StringsKt.contains$default(var10000, "fuel", false, 2, null)) {
+            if ((var10000).contains("fuel")) {
                var10000 = "FUEL"
-            } else if (StringsKt.contains$default(var10000, "optic", false, 2, null) || StringsKt.contains$default(var10000, "sight", false, 2, null)) {
+            } else if ((var10000).contains("optic") || (var10000).contains("sight")) {
                var10000 = "OPT"
-            } else if (StringsKt.contains$default(var10000, "radio", false, 2, null)) {
+            } else if ((var10000).contains("radio")) {
                var10000 = "RAD"
-            } else if (StringsKt.contains$default(var10000, "crew", false, 2, null)
-               || StringsKt.contains$default(var10000, "driver", false, 2, null)
-               || StringsKt.contains$default(var10000, "gunner", false, 2, null)
-               || StringsKt.contains$default(var10000, "commander", false, 2, null)) {
+            } else if ((var10000).contains("crew")
+               || (var10000).contains("driver")
+               || (var10000).contains("gunner")
+               || (var10000).contains("commander")) {
                var10000 = "CREW"
-            } else if (StringsKt.contains$default(var10000, "trans", false, 2, null) || StringsKt.contains$default(var10000, "gearbox", false, 2, null)) {
+            } else if ((var10000).contains("trans") || (var10000).contains("gearbox")) {
                var10000 = "TRANS"
-            } else if (StringsKt.contains$default(var10000, "turret", false, 2, null) || StringsKt.contains$default(var10000, "drive", false, 2, null)) {
+            } else if ((var10000).contains("turret") || (var10000).contains("drive")) {
                var10000 = "TUR"
-            } else if (StringsKt.contains$default(var10000, "rotor", false, 2, null)) {
+            } else if ((var10000).contains("rotor")) {
                var10000 = "ROTOR"
             } else {
                val `$this$filterTo$iv$iv`: java.lang.CharSequence = StringsKt.substringBefore$default(var10000, ':', null, 2, null)
@@ -265,7 +265,7 @@ internal object VehicleModuleFootprints {
          val var14: Int = p.length
 
          val var15: DoubleArray
-         for (var15 = new double[p.length]; var13 < var14; var13++) {
+         for (var15 = DoubleArray(p.length); var13 < var14; var13++) {
             var15[var13] = if (var13 % 2 == 0) cx + (p[var13] - cx) * var20 else cy + (p[var13] - cy) * var20
          }
 
@@ -284,7 +284,7 @@ internal object VehicleModuleFootprints {
       }
 
       if (!(y1 - y0 > 400.0)) {
-         val var24: DoubleArray = new double[n]
+         val var24: DoubleArray = DoubleArray(n)
          var y: Int = Math.floor(y0).toInt()
          val last: Int = Math.ceil(y1).toInt()
          if (last <= y) {
@@ -296,7 +296,7 @@ internal object VehicleModuleFootprints {
                var26 = Math.max(var26, p[2 * var29])
             }
 
-            g.fill(MathKt.roundToInt(var25), y, Math.max(MathKt.roundToInt(var26), MathKt.roundToInt(var25) + 1), y + 1, color)
+            g.fill(kotlin.math.round(var25).toInt(), y, Math.max(kotlin.math.round(var26).toInt(), kotlin.math.round(var25).toInt() + 1), y + 1, color)
          } else {
             while (y < last) {
                val yc: Double = y + 0.5
@@ -315,8 +315,8 @@ internal object VehicleModuleFootprints {
                ArraysKt.sort(var24, 0, count)
 
                for (int k = 0; k + 1 < count; k += 2) {
-                  val var28: Int = MathKt.roundToInt(var24[var27])
-                  g.fill(var28, y, Math.max(MathKt.roundToInt(var24[var27 + 1]), var28 + 1), y + 1, color)
+                  val var28: Int = kotlin.math.round(var24[var27]).toInt()
+                  g.fill(var28, y, Math.max(kotlin.math.round(var24[var27 + 1]).toInt(), var28 + 1), y + 1, color)
                }
 
                y++

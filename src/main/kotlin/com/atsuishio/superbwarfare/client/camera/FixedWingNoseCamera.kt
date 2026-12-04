@@ -109,7 +109,7 @@ public object FixedWingNoseCamera {
       val var10000: PilotNoseView.Point
       if (contact != null) {
          val `$this$map$iv`: java.lang.Iterable = contact.getBodyParts()
-         val `destination$iv$iv`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(`$this$map$iv`, 10))
+         val `destination$iv$iv`: java.util.Collection = ArrayList(10)
 
          for (Object item$iv$iv : $this$map$iv) {
             `destination$iv$iv`.add(

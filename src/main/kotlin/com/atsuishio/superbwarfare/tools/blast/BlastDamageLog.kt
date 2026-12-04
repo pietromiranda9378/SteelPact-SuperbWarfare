@@ -35,5 +35,5 @@ object BlastDamageLog {
         )
     }
 
-    private fun f(v: Double): String = String.format(Locale.ROOT, "%.2f", v)
+    private fun f(v: Double): String = java.lang.String.format(Locale.ROOT, "%.2f", v)
 }

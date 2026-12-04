@@ -33,7 +33,7 @@ public object ClientChassisPresentationTelemetry {
             var12 = null
          }
 
-         val var13: OBBInfo = CollectionsKt.firstOrNull(vehicle.getObb()) as OBBInfo
+         val var13: OBBInfo = (vehicle.getObb()).firstOrNull() as OBBInfo
          val var14: Vec3
          if (var13 != null) {
             val v: Vector4d = vehicle.transformPosition(

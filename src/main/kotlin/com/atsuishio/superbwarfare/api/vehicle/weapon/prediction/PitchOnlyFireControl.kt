@@ -85,7 +85,7 @@ object PitchOnlyFireControl {
         maxElevationDegrees: Double,
         acquisition: HasFcsGAcquisition?,
     ): PitchOnlyFireControlResult {
-        if (acquisition != HasFcsGAcquisition.INSTANCE) {
+        if (acquisition != HasFcsGAcquisition) {
             return failure(PitchOnlySolveStatus.UNSUPPORTED, PitchOnlySolveDiagnostic.ACQUISITION_REQUIRED)
         }
         val owner = snapshot.ownerKinematics
@@ -163,7 +163,7 @@ object PitchOnlyFireControl {
         var budgetExceeded = false
 
         fun evaluate(angle: Double): CandidateEvaluation? {
-            val key = Double.doubleToRawLongBits(angle)
+            val key = java.lang.Double.doubleToRawLongBits(angle)
             if (evaluations.containsKey(key)) {
                 return evaluations[key]
             }

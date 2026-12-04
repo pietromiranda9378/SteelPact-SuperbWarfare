@@ -11,8 +11,8 @@ internal object GroundRestPolicy {
       return onGround
          && !inFluid
          && !hasDriveInput
-         && !Double.isInfinite(horizontalSpeedSquared)
-         && !Double.isNaN(horizontalSpeedSquared)
+         && !java.lang.Double.isInfinite(horizontalSpeedSquared)
+         && !java.lang.Double.isNaN(horizontalSpeedSquared)
          && horizontalSpeedSquared <= 2.5E-5
    }
 
@@ -26,10 +26,10 @@ internal object GroundRestPolicy {
 
    public fun reconcileYaw(clientYaw: Float, serverYaw: Float, atRest: Boolean): Float {
       if (atRest
-         && !Float.isInfinite(clientYaw)
-         && !Float.isNaN(clientYaw)
-         && !Float.isInfinite(serverYaw)
-         && !Float.isNaN(serverYaw)) {
+         && !java.lang.Float.isInfinite(clientYaw)
+         && !java.lang.Float.isNaN(clientYaw)
+         && !java.lang.Float.isInfinite(serverYaw)
+         && !java.lang.Float.isNaN(serverYaw)) {
          val gap: Float = Mth.wrapDegrees(serverYaw - clientYaw)
          return if (!(Math.abs(gap) <= 0.02F) && !(Math.abs(gap) >= 10.0F)) clientYaw + gap * 0.5F else clientYaw + gap
       } else {

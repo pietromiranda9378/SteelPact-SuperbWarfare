@@ -54,7 +54,7 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
       }
 
       val t: Float = if ((if (low + 1 < this.start.length) this.start[low + 1] else this.length) - this.start[low] > 1.0E-6F)
-         RangesKt.coerceIn((d - this.start[low]) / ((if (low + 1 < this.start.length) this.start[low + 1] else this.length) - this.start[low]), 0.0F, 1.0F)
+         ((d - this.start[low]) / ((if (low + 1 < this.start.length) this.start[low + 1] else this.length) - this.start[low])).coerceIn(0.0F, 1.0F)
          else
          0.0F
       out[offset] = this.segZ0[low] + (this.segZ1[low] - this.segZ0[low]) * t
@@ -74,12 +74,12 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
 
             for (Object element$iv$iv : $this$filter$iv) {
                val it: Int = (`element$iv$iv` as java.lang.Number).toInt()
-               if (!Float.isInfinite(z[it])
-                  && !Float.isNaN(z[it])
-                  && !Float.isInfinite(y[it])
-                  && !Float.isNaN(y[it])
-                  && !Float.isInfinite(radii[it])
-                  && !Float.isNaN(radii[it])
+               if (!java.lang.Float.isInfinite(z[it])
+                  && !java.lang.Float.isNaN(z[it])
+                  && !java.lang.Float.isInfinite(y[it])
+                  && !java.lang.Float.isNaN(y[it])
+                  && !java.lang.Float.isInfinite(radii[it])
+                  && !java.lang.Float.isNaN(radii[it])
                   && radii[it] > 0.0F) {
                   `destination$iv$iv`.add(`element$iv$iv`)
                }
@@ -89,7 +89,7 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
             if ((`destination$iv$iv` as java.util.List).size() < 2) {
                return null
             } else {
-               val var17: java.util.List = if (ordered) this.orientClockwise(usable, z, y) else this.hull(usable, z, y, radii)
+               val var17 = if (ordered) this.orientClockwise(usable, z, y) else this.hull(usable, z, y, radii)
                return if (var17.size() < 2) null else this.build(var17, z, y, radii)
             }
          }
@@ -128,9 +128,9 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
          }
 
          CollectionsKt.sortWith(points, new TrackBeltPath$Companion$hull$$inlined$thenBy$1(new TrackBeltPath$Companion$hull$$inlined$compareBy$1()))
-         val var24: ArrayList = ArrayList()
-         var var44: java.util.Iterator = points.iterator()
-         val var25: java.util.Iterator = var44
+         val var24 = ArrayList()
+         var var44 = points.iterator()
+         val var25 = var44
 
          while (var25.hasNext()) {
             var44 = (java.util.Iterator)var25.next()
@@ -150,7 +150,7 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
             var24.add(var27)
          }
 
-         val var26: ArrayList = ArrayList()
+         val var26 = ArrayList()
 
          for (Triple p : CollectionsKt.asReversedMutable(points)) {
             while (upper.size() >= 2) {
@@ -167,8 +167,8 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
             var26.add(var30)
          }
 
-         val var29: java.util.List = CollectionsKt.plus(CollectionsKt.dropLast(var24, 1), CollectionsKt.dropLast(var26, 1))
-         val var31: ArrayList = ArrayList()
+         val var29 = CollectionsKt.plus(CollectionsKt.dropLast(var24, 1), CollectionsKt.dropLast(var26, 1))
+         val var31 = ArrayList()
 
          for (Triple p : CollectionsKt.asReversed(ccw)) {
             if (var31.isEmpty() || (CollectionsKt.last(var31) as java.lang.Number).toInt() != (unique.getThird() as java.lang.Number).toInt()) {
@@ -180,7 +180,7 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
             var31.remove(var31.size() - 1)
          }
 
-         val var32: HashSet = HashSet()
+         val var32 = HashSet()
          val front: java.lang.Iterable = var31
          val `$i$f$minByOrNull`: java.util.Collection = ArrayList()
 
@@ -190,8 +190,8 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
             }
          }
 
-         val var33: java.util.List = `$i$f$minByOrNull` as java.util.List
-         val var36: java.util.Iterator = (CollectionsKt.getIndices(`$i$f$minByOrNull` as java.util.List) as java.lang.Iterable).iterator()
+         val var33 = `$i$f$minByOrNull` as java.util.List
+         val var36 = (CollectionsKt.getIndices(`$i$f$minByOrNull` as java.util.List) as java.lang.Iterable).iterator()
          if (!var36.hasNext()) {
             var44 = null
          } else {
@@ -204,7 +204,7 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
                do {
                   val var41: Any = var36.next()
                   val var43: Float = z[(var33.get((var41 as java.lang.Number).toInt()) as java.lang.Number).toInt()]
-                  if (Float.compare(var39, var43) > 0) {
+                  if (java.lang.Float.compare(var39, var43) > 0) {
                      var37 = var41
                      var39 = var43
                   }
@@ -220,10 +220,10 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
 
       private fun build(loop: List<Int>, z: FloatArray, y: FloatArray, r: FloatArray): TrackBeltPath? {
          val m: Int = loop.size()
-         val tz0: FloatArray = new float[m]
-         val ty0: FloatArray = new float[m]
-         val tz1: FloatArray = new float[m]
-         val ty1: FloatArray = new float[m]
+         val tz0: FloatArray = FloatArray(m)
+         val ty0: FloatArray = FloatArray(m)
+         val tz1: FloatArray = FloatArray(m)
+         val ty1: FloatArray = FloatArray(m)
 
          for (int k = 0; k < m; k++) {
             val py: Int = (loop.get(pz) as java.lang.Number).toInt()
@@ -244,8 +244,8 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
             ty1[pz] = y[count] + Math.sin.toFloat()(total.toDouble()) * r[count]
          }
 
-         val var21: ArrayList = ArrayList()
-         val var22: ArrayList = ArrayList()
+         val var21 = ArrayList()
+         val var22 = ArrayList()
 
          for (int k = 0; k < m; k++) {
             build$add(var21, var22, tz0[var23], ty0[var23])
@@ -288,11 +288,11 @@ public class TrackBeltPath private constructor(segZ0: FloatArray,
          if (var24 < 3) {
             return null
          } else {
-            val var26: FloatArray = new float[var24]
-            val var28: FloatArray = new float[var24]
-            val var30: FloatArray = new float[var24]
-            val var32: FloatArray = new float[var24]
-            val var34: FloatArray = new float[var24]
+            val var26: FloatArray = FloatArray(var24)
+            val var28: FloatArray = FloatArray(var24)
+            val var30: FloatArray = FloatArray(var24)
+            val var32: FloatArray = FloatArray(var24)
+            val var34: FloatArray = FloatArray(var24)
             var var36: Float = 0.0F
 
             for (int i = 0; i < count; i++) {

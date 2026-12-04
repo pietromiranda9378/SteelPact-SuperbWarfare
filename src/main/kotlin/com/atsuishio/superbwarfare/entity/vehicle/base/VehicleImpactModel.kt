@@ -61,22 +61,22 @@ internal object VehicleImpactModel {
             closing,
             damageA,
             damageB,
-            lethalA && Double.isInfinite(capA),
-            lethalB && Double.isInfinite(capB),
-            shearA && Double.isInfinite(capA),
-            shearB && Double.isInfinite(capB),
-            !Double.isInfinite(capA) && !Double.isNaN(capA),
-            !Double.isInfinite(capB) && !Double.isNaN(capB)
+            lethalA && java.lang.Double.isInfinite(capA),
+            lethalB && java.lang.Double.isInfinite(capB),
+            shearA && java.lang.Double.isInfinite(capA),
+            shearB && java.lang.Double.isInfinite(capB),
+            !java.lang.Double.isInfinite(capA) && !java.lang.Double.isNaN(capA),
+            !java.lang.Double.isInfinite(capB) && !java.lang.Double.isNaN(capB)
          )
       }
    }
 
    public fun heavyCap(own: Double, other: Double): Double {
-      return if (other / own >= 0.5) Double.POSITIVE_INFINITY else 0.3 + 0.7 * RangesKt.coerceIn((other / own - 0.1) / 0.4, 0.0, 1.0)
+      return if (other / own >= 0.5) Double.POSITIVE_INFINITY else 0.3 + 0.7 * ((other / own - 0.1) / 0.4).coerceIn(0.0, 1.0)
    }
 
    private fun zoneDamage(body: com.atsuishio.superbwarfare.entity.vehicle.base.VehicleImpactModel.Body, raw: Double): com.atsuishio.superbwarfare.entity.vehicle.base.VehicleImpactModel.ZoneDamage {
-      if (!(raw <= 0.0) && !Double.isInfinite(raw) && !Double.isNaN(raw)) {
+      if (!(raw <= 0.0) && !java.lang.Double.isInfinite(raw) && !java.lang.Double.isNaN(raw)) {
          val hull: java.util.Collection = body.getZones()
          val zones: java.util.Set = (if (hull.isEmpty()) SetsKt.setOf(VehicleImpactModel.Zone.BODY) else hull) as java.util.Set
          return if (zones.contains(VehicleImpactModel.Zone.BODY))
@@ -98,7 +98,7 @@ internal object VehicleImpactModel {
    }
 
    private fun safeMass(mass: Double): Double {
-      return if (!Double.isInfinite(mass) && !Double.isNaN(mass) && mass > 0.0) RangesKt.coerceAtLeast(mass, 0.05) else 1.0
+      return if (!java.lang.Double.isInfinite(mass) && !java.lang.Double.isNaN(mass) && mass > 0.0) (mass).coerceAtLeast(0.05) else 1.0
    }
 
    private fun cap(aircraft: Boolean): Double {
@@ -163,7 +163,7 @@ internal object VehicleImpactModel {
             return false
          } else {
             val var2: VehicleImpactModel.Body = other as VehicleImpactModel.Body
-            if (Double.compare(this.mass, (other as VehicleImpactModel.Body).mass) != 0) {
+            if (java.lang.Double.compare(this.mass, (other as VehicleImpactModel.Body).mass) != 0) {
                return false
             } else if (!(this.velocity == var2.velocity)) {
                return false
@@ -332,11 +332,11 @@ internal object VehicleImpactModel {
                return false
             } else if (!(this.deltaB == var2.deltaB)) {
                return false
-            } else if (Double.compare(this.closingSpeed, var2.closingSpeed) != 0) {
+            } else if (java.lang.Double.compare(this.closingSpeed, var2.closingSpeed) != 0) {
                return false
-            } else if (Double.compare(this.damageA, var2.damageA) != 0) {
+            } else if (java.lang.Double.compare(this.damageA, var2.damageA) != 0) {
                return false
-            } else if (Double.compare(this.damageB, var2.damageB) != 0) {
+            } else if (java.lang.Double.compare(this.damageB, var2.damageB) != 0) {
                return false
             } else if (this.lethalA != var2.lethalA) {
                return false
@@ -407,7 +407,7 @@ internal object VehicleImpactModel {
             return false
          } else {
             val var2: VehicleImpactModel.ZoneDamage = other as VehicleImpactModel.ZoneDamage
-            if (Double.compare(this.fraction, (other as VehicleImpactModel.ZoneDamage).fraction) != 0) {
+            if (java.lang.Double.compare(this.fraction, (other as VehicleImpactModel.ZoneDamage).fraction) != 0) {
                return false
             } else if (this.lethal != var2.lethal) {
                return false

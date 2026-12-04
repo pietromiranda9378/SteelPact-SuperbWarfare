@@ -67,8 +67,8 @@ public object VehicleOpticalZoomController {
 
    @JvmStatic
    public fun adjustFromScroll(player: Player, scrollDelta: Double): Boolean {
-      if (!Double.isInfinite(scrollDelta)
-         && !Double.isNaN(scrollDelta)
+      if (!java.lang.Double.isInfinite(scrollDelta)
+         && !java.lang.Double.isNaN(scrollDelta)
          && scrollDelta != 0.0
          && !MinecraftUtil.getNotInGame()
          && !VehicleFreeCameraController.isActive(player)) {
@@ -85,7 +85,7 @@ public object VehicleOpticalZoomController {
                   val wholeNotches: Int = var10000.getScrollRemainder().toInt()
                   if (wholeNotches != 0) {
                      var10000.setScrollRemainder(var10000.getScrollRemainder() - wholeNotches.toDouble())
-                     magnifications.put(profile, RangesKt.coerceIn(INSTANCE.selected(profile, var8) + wholeNotches.toDouble() * 0.5, var8.getMin(), var8.getMax()))
+                     magnifications.put(profile, (INSTANCE.selected(profile, var8) + wholeNotches.toDouble() * 0.5).coerceIn(var8.getMin(), var8.getMax()))
                   }
 
                   return true
@@ -137,8 +137,8 @@ public object VehicleOpticalZoomController {
       var var10000: Double = magnifications.get(profile)
       val var8: Double = var10000 ?: profile.getDefaultMagnification()
       val it: Double = var8.toDouble()
-      var10000 = if (!Double.isInfinite(it) && !Double.isNaN(it)) var8 else null
-      val clamped: Double = RangesKt.coerceIn(var10000 ?: profile.getDefaultMagnification(), bounds.getMin(), bounds.getMax())
+      var10000 = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) var8 else null
+      val clamped: Double = (var10000 ?: profile.getDefaultMagnification()).coerceIn(bounds.getMin(), bounds.getMax())
       magnifications.put(profile, clamped)
       return clamped
    }
@@ -264,10 +264,10 @@ public object VehicleOpticalZoomController {
       } else {
          val min: Double = var10000.x
          val var12: Double = var10000.y
-         return if (!Double.isInfinite(min)
-               && !Double.isNaN(min)
-               && !Double.isInfinite(var12)
-               && !Double.isNaN(var12)
+         return if (!java.lang.Double.isInfinite(min)
+               && !java.lang.Double.isNaN(min)
+               && !java.lang.Double.isInfinite(var12)
+               && !java.lang.Double.isNaN(var12)
                && min > 0.0
                && var12 > min)
             ZoomBounds(min, var12)
@@ -481,7 +481,7 @@ public object VehicleOpticalZoomController {
             } else if (!(this.pressedInput == var2.pressedInput)) {
                return false
             } else {
-               return Double.compare(this.scrollRemainder, var2.scrollRemainder) == 0
+               return java.lang.Double.compare(this.scrollRemainder, var2.scrollRemainder) == 0
             }
          }
       }

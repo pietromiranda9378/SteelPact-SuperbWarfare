@@ -107,12 +107,12 @@ public object HelicopterWtHud {
       } else {
          val var22: Vec3 = this.onScreen$superbwarfare(aimPoint, l)
          if (var22 != null) {
-            DisplayDraw.INSTANCE
+            DisplayDraw
                .disc(g, var22.x.toFloat(), var22.y.toFloat(), l.getAimRingRadius() + l.getStroke() / 2.0F, l.getAimRingRadius() - l.getStroke() / 2.0F, -11731094, 48)
          }
       }
 
-      val var23: FixedWingGunSight = FixedWingGunSight.INSTANCE
+      val var23: FixedWingGunSight = FixedWingGunSight
       val var20: FixedWingGunSight.Sight = var23.pilotBallisticSight(vehicle, player, partial, nose, forward)
       if (!this.numbers$superbwarfare(var20.getPoint())) {
          this.fault$superbwarfare(vehicle, "gun sight", "sight point ${var20.getPoint()}")
@@ -145,8 +145,8 @@ public object HelicopterWtHud {
    }
 
    private fun thrust(vehicle: VehicleEntity, share: Double): String {
-      if (Double.isInfinite(share) || Double.isNaN(share)) {
-         this.fault$superbwarfare(vehicle, "thrust", String.valueOf(share))
+      if (java.lang.Double.isInfinite(share) || java.lang.Double.isNaN(share)) {
+         this.fault$superbwarfare(vehicle, "thrust", java.lang.String.valueOf(share))
          return "ERR"
       } else {
          return "${HelicopterWtHudLayout.Companion.collectivePercent(share)} %"
@@ -160,8 +160,8 @@ public object HelicopterWtHud {
    }
 
    internal fun readout(vehicle: VehicleEntity, instrument: String, value: Double, unit: String): String {
-      if (Double.isInfinite(value) || Double.isNaN(value)) {
-         this.fault$superbwarfare(vehicle, instrument, String.valueOf(value))
+      if (java.lang.Double.isInfinite(value) || java.lang.Double.isNaN(value)) {
+         this.fault$superbwarfare(vehicle, instrument, java.lang.String.valueOf(value))
          return "ERR"
       } else {
          return "${HelicopterWtHudLayout.Companion.whole(value)}$unit"
@@ -170,11 +170,11 @@ public object HelicopterWtHud {
 
    internal fun numbers(point: Vec3): Boolean {
       var var2: Double = point.x
-      if (!Double.isInfinite(point.x) && !Double.isNaN(var2)) {
+      if (!java.lang.Double.isInfinite(point.x) && !java.lang.Double.isNaN(var2)) {
          var2 = point.y
-         if (!Double.isInfinite(point.y) && !Double.isNaN(var2)) {
+         if (!java.lang.Double.isInfinite(point.y) && !java.lang.Double.isNaN(var2)) {
             var2 = point.z
-            if (!Double.isInfinite(point.z) && !Double.isNaN(var2)) {
+            if (!java.lang.Double.isInfinite(point.z) && !java.lang.Double.isNaN(var2)) {
                return true
             }
          }
@@ -184,7 +184,7 @@ public object HelicopterWtHud {
    }
 
    internal fun block(g: GuiGraphics, l: HelicopterWtHudLayout, lines: List<Pair<String, String>>, topInset: Int) {
-      val var5: java.util.Iterator = lines.iterator()
+      val var5 = lines.iterator()
       var var6: Int = 0
 
       while (var5.hasNext()) {
@@ -200,7 +200,7 @@ public object HelicopterWtHud {
       DisplayDraw.line(g, cx - l.getCrosshairLineOuter(), cy, cx - l.getCrosshairLineInner(), cy, l.getStroke(), -11731094)
       DisplayDraw.line(g, cx + l.getCrosshairLineInner(), cy, cx + l.getCrosshairLineOuter(), cy, l.getStroke(), -11731094)
       val half: Float = l.getCrosshairSquare() / 2.0F
-      this.box$superbwarfare(g, cx - half, cy - half, cx + half, cy + half, RangesKt.coerceAtMost(l.getStroke() * 0.75F, half * 0.66F), -11731094)
+      this.box$superbwarfare(g, cx - half, cy - half, cx + half, cy + half, (l.getStroke() * 0.75F).coerceAtMost(half * 0.66F), -11731094)
    }
 
    internal fun hardpoint(g: GuiGraphics, l: HelicopterWtHudLayout, x: Float, y: Float) {
@@ -217,7 +217,7 @@ public object HelicopterWtHud {
       val motion: Vec3 = vehicle.getDeltaMovement()
       val forward: Double = (motion.x * -Math.sin(yaw) + motion.z * Math.cos(yaw)) * 72.0
       val right: Double = (motion.x * -Math.cos(yaw) + motion.z * -Math.sin(yaw)) * 72.0
-      if (!Double.isInfinite(forward) && !Double.isNaN(forward) && !Double.isInfinite(right) && !Double.isNaN(right)) {
+      if (!java.lang.Double.isInfinite(forward) && !java.lang.Double.isNaN(forward) && !java.lang.Double.isInfinite(right) && !java.lang.Double.isNaN(right)) {
          val arrow: HelicopterWtHudLayout.Arrow = l.arrow(forward, right, data.getTopSpeedKmh())
          if (arrow.getVisible()) {
             val tipX: Float = l.getCenterX() + arrow.getDx()
@@ -225,12 +225,12 @@ public object HelicopterWtHud {
             DisplayDraw.line(g, l.getCenterX(), l.getCenterY(), tipX, tipY, l.getStroke(), -11731094)
             val ux: Float = arrow.getDx() / arrow.getLength()
             val uy: Float = arrow.getDy() / arrow.getLength()
-            val head: Float = RangesKt.coerceAtMost(l.getArrowHead(), arrow.getLength())
+            val head: Float = (l.getArrowHead()).coerceAtMost(arrow.getLength())
 
             val var20: IntArray
             for (int side : var20) {
                val angle: Double = Math.toRadians(150.0 * side.toDouble())
-               DisplayDraw.INSTANCE
+               DisplayDraw
                   .line(
                      g,
                      tipX,
@@ -255,7 +255,7 @@ public object HelicopterWtHud {
 
       for (int index = 0; index < 17; index++) {
          val c: Float = l.ladderTickY(tip)
-         DisplayDraw.INSTANCE
+         DisplayDraw
             .line(
                g,
                l.getLadderX() - (if (l.ladderTickLong(tip)) l.getLadderLongTick() else l.getLadderShortTick()),
@@ -273,36 +273,36 @@ public object HelicopterWtHud {
          var17 = l.getLadderCaret()
          if (vertical != null) {
             val var18: Double = vertical
-            if (!Double.isInfinite(var18) && !Double.isNaN(var18)) {
+            if (!java.lang.Double.isInfinite(var18) && !java.lang.Double.isNaN(var18)) {
                val var19: Float = l.ladderCaretY(vertical)
                DisplayDraw.line(g, var16, var19, var16 + var17 * 1.6F, var19 - var17 * 0.6F, l.getStroke(), -11731094)
                DisplayDraw.line(g, var16, var19, var16 + var17 * 1.6F, var19 + var17 * 0.6F, l.getStroke(), -11731094)
                DisplayDraw.line(g, var16 + var17 * 1.6F, var19 - var17 * 0.6F, var16 + var17 * 1.6F, var19 + var17 * 0.6F, l.getStroke(), -11731094)
                val shown: Double = if (Math.abs(vertical) < 0.05) 0.0 else vertical
-               val var10000: DisplayDraw = DisplayDraw.INSTANCE
+               val var10000: DisplayDraw = DisplayDraw
                val var13: Locale = Locale.ROOT
                val var15: Array<Any> = new Object[]{shown}
-               val var10002: String = String.format(var13, "%.1f m/s", Arrays.copyOf(var15, var15.length))
+               val var10002: String = java.lang.String.format(var13, "%.1f m/s", Arrays.copyOf(var15, var15.length))
                var10000.text(g, var10002, var16 + var17 * 3.2F, var19, l.getTextScale(), -11731094, DisplayDraw.Align.LEFT)
                return@label62
             }
          }
 
-         this.fault$superbwarfare(vehicle, "climb readout", String.valueOf(vertical))
+         this.fault$superbwarfare(vehicle, "climb readout", java.lang.String.valueOf(vertical))
          DisplayDraw.text(g, "ERR", var16 + var17 * 3.2F, l.getCenterY(), l.getTextScale(), -49088, DisplayDraw.Align.LEFT)
       }
 
       val var20: Float = l.getLadderX() - l.getLadderLongTick() - var17
       if (altitude != null) {
          val var21: Double = altitude
-         if (!Double.isInfinite(var21) && !Double.isNaN(var21)) {
-            DisplayDraw.INSTANCE
+         if (!java.lang.Double.isInfinite(var21) && !java.lang.Double.isNaN(var21)) {
+            DisplayDraw
                .text(g, "${HelicopterWtHudLayout.Companion.whole(altitude)} m", var20, l.getCenterY(), l.getTextScale(), -11731094, DisplayDraw.Align.RIGHT)
             return
          }
       }
 
-      this.fault$superbwarfare(vehicle, "altitude readout", String.valueOf(altitude))
+      this.fault$superbwarfare(vehicle, "altitude readout", java.lang.String.valueOf(altitude))
       DisplayDraw.text(g, "ERR", var20, l.getCenterY(), l.getTextScale(), -49088, DisplayDraw.Align.RIGHT)
    }
 
@@ -320,7 +320,7 @@ public object HelicopterWtHud {
                val major: Boolean = Math.floorMod(caretTop, 2) == 0
                DisplayDraw.line(g, c, tickTop, c, tickTop + (if (major) l.getTapeLongTick() else l.getTapeShortTick()), l.getStroke(), -11731094)
                if (major) {
-                  DisplayDraw.INSTANCE
+                  DisplayDraw
                      .text(
                         g,
                         HelicopterWtHudLayout.Companion.headingLabel(caretTop / 2 * 5),
@@ -386,7 +386,7 @@ public object HelicopterWtHud {
 
          val var13: IntArray
          for (int other : var13) {
-            DisplayDraw.INSTANCE
+            DisplayDraw
                .line(
                   g,
                   cx + sign.toFloat() * 0.70710677F * l.getSightDiagonalStart(),
@@ -465,7 +465,7 @@ public object HelicopterWtHud {
             }
 
             val primary: VehicleWeaponHudSystem = var10000 as VehicleWeaponHudSystem
-            val var21: java.util.Iterator = var10000.getSystems().iterator()
+            val var21 = var10000.getSystems().iterator()
 
             while (true) {
                if (!var21.hasNext()) {
@@ -491,10 +491,10 @@ public object HelicopterWtHud {
             }
 
             val var29: String = var19.toString()
-            if (!StringsKt.isBlank(var29)) {
+            if (!(var29).isBlank()) {
                val var20: Font = Minecraft.getInstance().font
                val var22: GroundHudLayout = GroundHudLayout(width, height, var10000.getSystems().size())
-               val var25: String = var20.plainSubstrByWidth(var29, RangesKt.coerceAtLeast(width - 148, 40))
+               val var25: String = var20.plainSubstrByWidth(var29, (width - 148).coerceAtLeast(40))
                g.drawString(var20, var25, var22.getPanelRight() - var20.width(var25), var22.getFirstRowTop() - 35, -7347201, true)
             }
          }
@@ -504,9 +504,9 @@ public object HelicopterWtHud {
    internal fun onScreen(point: Vec3, l: HelicopterWtHudLayout): Vec3? {
       val screen: Vec3 = VectorToolKt.worldToScreen(point)
       var var4: Double = screen.x
-      if (!Double.isInfinite(screen.x) && !Double.isNaN(var4)) {
+      if (!java.lang.Double.isInfinite(screen.x) && !java.lang.Double.isNaN(var4)) {
          var4 = screen.y
-         if (!Double.isInfinite(screen.y) && !Double.isNaN(var4) && screen.z > 0.0) {
+         if (!java.lang.Double.isInfinite(screen.y) && !java.lang.Double.isNaN(var4) && screen.z > 0.0) {
             if (!(screen.x < 0.0) && !(screen.y < 0.0) && !(screen.x > l.getWidth()) && !(screen.y > l.getHeight())) {
                return screen
             }

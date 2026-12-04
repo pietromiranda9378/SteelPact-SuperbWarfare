@@ -139,7 +139,7 @@ public class AircraftDebrisMotion(position: Vec3,
          var10000 = this
          var10001 = listOf(Vec3.ZERO)
          if (this.halfExtents != null) {
-            val var22: java.util.List = AircraftDebrisMotion.Companion.access$samples(Companion, this.halfExtents, 3)
+            val var22 = AircraftDebrisMotion.Companion.access$samples(Companion, this.halfExtents, 3)
             var10000 = this
             if (var22 != null) {
                var10002 = var22
@@ -200,7 +200,7 @@ public class AircraftDebrisMotion(position: Vec3,
             do {
                val var31: Any = `iterator$iv`.next()
                val var33: Double = (var31 as AircraftDebrisMotion.Contact).fractionAlong(from, to)
-               if (Double.compare(var30, var33) > 0) {
+               if (java.lang.Double.compare(var30, var33) > 0) {
                   var28 = var31
                   var30 = var33
                }
@@ -285,7 +285,7 @@ public class AircraftDebrisMotion(position: Vec3,
          this.position = turned.getPosition().add(wobble.scale(if (floor) -0.18 else 0.003))
          if (var41 < 0.0) {
             if (!floor || !var33 && !this.grounded) {
-               val var50: WreckDebrisPhysics = WreckDebrisPhysics.INSTANCE
+               val var50: WreckDebrisPhysics = WreckDebrisPhysics
                val var10002: Vec3 = this.velocity
                var10001 = var50.deflect(var10002, wobble)
             } else {
@@ -333,7 +333,7 @@ public class AircraftDebrisMotion(position: Vec3,
             .normalize()
          var36 = true
       } else if (surface == null) {
-         var var39: java.util.Iterator = this.supports.iterator()
+         var var39 = this.supports.iterator()
          if (!var39.hasNext()) {
             throw NoSuchElementException()
          }
@@ -408,10 +408,10 @@ public class AircraftDebrisMotion(position: Vec3,
             val var24: Double = surface.below(Vec3(var21.x, lowest + 0.18 + 1.05 + 0.05, var21.z), 1.4500000000000002)
             if (var24 != null) {
                val var22: Double = var24
-               if (Double.isInfinite(var22)) {
+               if (java.lang.Double.isInfinite(var22)) {
                   return null
                } else {
-                  return if (!(var22 - 0.18 - lowest > 1.05) && !(var22 - 0.18 - lowest < -0.05)) RangesKt.coerceAtLeast(var22 - 0.18 - lowest, 0.01) else null
+                  return if (!(var22 - 0.18 - lowest > 1.05) && !(var22 - 0.18 - lowest < -0.05)) (var22 - 0.18 - lowest).coerceAtLeast(0.01) else null
                }
             } else {
                return null
@@ -422,14 +422,14 @@ public class AircraftDebrisMotion(position: Vec3,
 
    private fun restOnSupports(surface: com.atsuishio.superbwarfare.client.renderer.AircraftDebrisMotion.Surface): Boolean {
       val low: java.lang.Iterable = this.supports
-      val `destination$iv$iv`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(this.supports, 10))
+      val `destination$iv$iv`: java.util.Collection = ArrayList(10)
 
       for (Object item$iv$iv : $this$map$iv) {
          `destination$iv$iv`.add(offset$default(this, contacts as Vec3, null, 2, null))
       }
 
       val offsets: java.util.List = `destination$iv$iv` as java.util.List
-      val var42: java.util.Iterator = (`destination$iv$iv` as java.util.List).iterator()
+      val var42 = (`destination$iv$iv` as java.util.List).iterator()
       if (!var42.hasNext()) {
          throw NoSuchElementException()
       } else {
@@ -442,7 +442,7 @@ public class AircraftDebrisMotion(position: Vec3,
          val var41: Double = var48
          val var44: java.lang.Iterable = offsets
          val var37: Double = this.position.y
-         val var47: java.util.Iterator = var44.iterator()
+         val var47 = var44.iterator()
          if (!var47.hasNext()) {
             throw NoSuchElementException()
          } else {
@@ -454,7 +454,7 @@ public class AircraftDebrisMotion(position: Vec3,
 
             val top: Double = var37 + var54 + 0.3
             val var45: Double = var37 + var54 + 0.3 - (this.position.y + var48) + 1.05
-            val var50: ArrayList = ArrayList()
+            val var50 = ArrayList()
             var var52: Double = 0.0
             var var55: Double = 0.0
             var var57: Double = Double.NEGATIVE_INFINITY
@@ -464,7 +464,7 @@ public class AircraftDebrisMotion(position: Vec3,
                   val var10000: Double = surface.below(Vec3(this.position.x + o.x, top, this.position.z + o.z), var45)
                   if (var10000 != null) {
                      val centerZ: Double = var10000
-                     if (!Double.isInfinite(centerZ) && !(this.position.y + o.y - centerZ > 0.06)) {
+                     if (!java.lang.Double.isInfinite(centerZ) && !(this.position.y + o.y - centerZ > 0.06)) {
                         var50.add(o)
                         var52 += o.x
                         var55 += o.z
@@ -493,10 +493,10 @@ public class AircraftDebrisMotion(position: Vec3,
                      axis = Math.max(axis, Math.hypot(itx.x - var58, itx.z - var59))
                   }
 
-                  this.scrapeRadius = RangesKt.coerceAtMost(axis, 3.0)
+                  this.scrapeRadius = (axis).coerceAtMost(3.0)
                   val var60: Vec3 = Vec3(0.0, 1.0, 0.0)
                   if (!this.rolling && ArraysKt.contains(this.rest.getAxes(), WreckDebrisPhysics.verticalAxis(this.orientation, var60))) {
-                     val var64: WreckDebrisPhysics.Overhang = WreckDebrisPhysics.INSTANCE
+                     val var64: WreckDebrisPhysics.Overhang = WreckDebrisPhysics
                         .overhang(
                            var50,
                            0.03,
@@ -521,15 +521,15 @@ public class AircraftDebrisMotion(position: Vec3,
                   } else {
                      this.lastLean = null
                      this.rolling = true
-                     val var61: Quaternionf = WreckDebrisPhysics.INSTANCE
+                     val var61: Quaternionf = WreckDebrisPhysics
                         .restTarget(this.orientation, var60, this.halfExtents, this.rest)
                         .mul(Quaternionf(this.orientation as Quaternionfc).conjugate() as Quaternionfc)
                      if (var61.w < 0.0F) {
                         var61.set(-var61.x, -var61.y, -var61.z, -var61.w)
                      }
 
-                     val var63: Float = 2.0F * Math.acos.toFloat()(RangesKt.coerceIn(var61.w, -1.0F, 1.0F).toDouble())
-                     val var65: Float = Math.sqrt.toFloat()(RangesKt.coerceAtLeast(1.0F - var61.w * var61.w, 0.0F).toDouble())
+                     val var63: Float = 2.0F * Math.acos.toFloat()((var61.w).coerceIn(-1.0F, 1.0F).toDouble())
+                     val var65: Float = Math.sqrt.toFloat()((1.0F - var61.w * var61.w).coerceAtLeast(0.0F).toDouble())
                      if (!(var63 < 0.001F) && !(var65 < 1.0E-6F)) {
                         val var66: Vec3 = Vec3(var61.x / var65, var61.y / var65, var61.z / var65)
                         val fall: Vec3 = var66.cross(var60)
@@ -547,7 +547,7 @@ public class AircraftDebrisMotion(position: Vec3,
                               do {
                                  val var74: Any = `iterator$iv`.next()
                                  val var75: Double = (var74 as Vec3).x * fall.x + (var74 as Vec3).z * fall.z
-                                 if (Double.compare(var73, (var74 as Vec3).x * fall.x + (var74 as Vec3).z * fall.z) < 0) {
+                                 if (java.lang.Double.compare(var73, (var74 as Vec3).x * fall.x + (var74 as Vec3).z * fall.z) < 0) {
                                     `maxElem$iv` = var74
                                     var73 = var75
                                  }
@@ -591,7 +591,7 @@ public class AircraftDebrisMotion(position: Vec3,
          world.negate()
       }
 
-      val before: Float = Math.acos.toFloat()(RangesKt.coerceIn(world.y, -1.0F, 1.0F).toDouble())
+      val before: Float = Math.acos.toFloat()((world.y).coerceIn(-1.0F, 1.0F).toDouble())
       if (ArraysKt.contains(this.rest.getAxes(), face)
          && Math.acos.toFloat()(
                RangesKt.coerceIn.toDouble()(
@@ -625,14 +625,14 @@ public class AircraftDebrisMotion(position: Vec3,
 
    public fun depenetrate(surface: com.atsuishio.superbwarfare.client.renderer.AircraftDebrisMotion.Surface, climb: Int = 0): Double {
       val low: java.lang.Iterable = this.supports
-      val `destination$iv$iv`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(this.supports, 10))
+      val `destination$iv$iv`: java.util.Collection = ArrayList(10)
 
       for (Object item$iv$iv : $this$map$iv) {
          `destination$iv$iv`.add(offset$default(this, heights as Vec3, null, 2, null))
       }
 
       val offsets: java.util.List = `destination$iv$iv` as java.util.List
-      val var22: java.util.Iterator = (`destination$iv$iv` as java.util.List).iterator()
+      val var22 = (`destination$iv$iv` as java.util.List).iterator()
       if (!var22.hasNext()) {
          throw NoSuchElementException()
       } else {
@@ -643,7 +643,7 @@ public class AircraftDebrisMotion(position: Vec3,
          }
 
          val var21: Double = var27
-         val var26: java.util.Iterator = offsets.iterator()
+         val var26 = offsets.iterator()
          if (!var26.hasNext()) {
             throw NoSuchElementException()
          } else {
@@ -659,13 +659,13 @@ public class AircraftDebrisMotion(position: Vec3,
             val var35: Int = offsets.size()
 
             val var36: DoubleArray
-            for (var36 = new double[var35]; var31 < var35; var31++) {
+            for (var36 = DoubleArray(var35); var31 < var35; var31++) {
                var36[var31] = Double.NaN
             }
 
             val var29: DoubleArray = var36
             var var32: Double = 0.0
-            val var37: java.util.Iterator = offsets.iterator()
+            val var37 = offsets.iterator()
             var var40: Int = 0
 
             while (var37.hasNext()) {
@@ -674,14 +674,14 @@ public class AircraftDebrisMotion(position: Vec3,
                if (!(var43.y > var21 + 1.05)) {
                   var height: Double = null
                   var needed: Int = 0
-                  val var19: Int = RangesKt.coerceAtLeast(climb, 0)
+                  val var19: Int = (climb).coerceAtLeast(0)
                   if (0 <= var19) {
                      while (true) {
                         height = surface.below(
                            Vec3(this.position.x + var43.x, this.position.y + high + 0.3 + needed.toDouble(), this.position.z + var43.z),
                            high - var21 + 2.0 + needed.toDouble()
                         )
-                        if (height == null || !Double.isInfinite(height) || needed == var19) {
+                        if (height == null || !java.lang.Double.isInfinite(height) || needed == var19) {
                            break
                         }
 
@@ -689,7 +689,7 @@ public class AircraftDebrisMotion(position: Vec3,
                      }
                   }
 
-                  if (height != null && !Double.isInfinite(height)) {
+                  if (height != null && !java.lang.Double.isInfinite(height)) {
                      var29[var42] = height
                      val var44: Double = height - 0.18 - (this.position.y + var43.y)
                      if (var44 > var32 && var44 <= var24) {
@@ -709,7 +709,7 @@ public class AircraftDebrisMotion(position: Vec3,
             var var38: Int = 0
 
             for (int var41 = offsets.size(); index < var41; index++) {
-               if (!Double.isNaN(var29[var38])) {
+               if (!java.lang.Double.isNaN(var29[var38])) {
                   this.maxPenetration = Math.max(this.maxPenetration, var29[var38] - (this.position.y + (offsets.get(var38) as Vec3).y))
                }
             }
@@ -733,7 +733,7 @@ public class AircraftDebrisMotion(position: Vec3,
       public const val BURIED: Double
 
       private fun samples(half: Vec3, nonZero: Int): List<Vec3> {
-         val var3: java.util.List = CollectionsKt.createListBuilder()
+         val var3 = CollectionsKt.createListBuilder()
          val `$this$samples_u24lambda_u240`: java.util.List = var3
 
          for (int i = -1; i < 2; i++) {
@@ -767,14 +767,14 @@ public class AircraftDebrisMotion(position: Vec3,
          val delta: Double = this.fraction
          if (this.fraction != null) {
             val it: Double = this.fraction.toDouble()
-            val var4: Double = if (!Double.isInfinite(it) && !Double.isNaN(it)) delta else null
+            val var4: Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) delta else null
             if (var4 != null) {
-               return RangesKt.coerceIn(var4.toDouble(), 0.0, 1.0)
+               return (var4.toDouble()).coerceIn(0.0, 1.0)
             }
          }
 
          val var11: Vec3 = to.subtract(from)
-         return if (var11.lengthSqr() > 1.0E-18) RangesKt.coerceIn(this.position.subtract(from).dot(var11) / var11.lengthSqr(), 0.0, 1.0) else 0.0
+         return if (var11.lengthSqr() > 1.0E-18) (this.position.subtract(from).dot(var11) / var11.lengthSqr()).coerceIn(0.0, 1.0) else 0.0
       }
 
       public operator fun component1(): Vec3 {

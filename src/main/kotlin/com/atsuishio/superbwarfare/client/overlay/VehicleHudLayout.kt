@@ -67,7 +67,7 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
             val var27: Optional = resourceManager.getResource(layoutResource)
             val var10000: Any
             if (var27.isEmpty()) {
-               var10000 = JsonNull.INSTANCE as JsonElement
+               var10000 = JsonNull as JsonElement
             } else {
                val var4: Closeable = (var27.get() as Resource).open()
                var var5: java.lang.Throwable = null
@@ -103,7 +103,7 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
 
             resource = var10000
          } catch (var16: Exception) {
-            resource = JsonNull.INSTANCE as JsonElement
+            resource = JsonNull as JsonElement
          }
 
          return (JsonElement)resource
@@ -197,7 +197,7 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
                         val var69: JsonArray = var10000.getAsJsonArray()
                         if (var69 != null) {
                            val zones: LinkedHashMap = LinkedHashMap(requiredZones.size())
-                           val var70: java.util.Iterator = var69.iterator()
+                           val var70 = var69.iterator()
                            val zoneValues: java.util.Iterator = var70
 
                            while (zoneValues.hasNext()) {
@@ -278,17 +278,17 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
                               return null
                            }
 
-                           if (!(zones.keySet() == CollectionsKt.toSet(requiredZones))) {
+                           if (!(zones.keySet() == (requiredZones).toSet())) {
                               return null
                            }
 
-                           val var83: java.util.Collection = zones.values()
+                           val var83 = zones.values()
                            val var20: java.lang.Iterable = var83
                            var var84: Boolean
                            if ((var83 as java.util.Collection).isEmpty()) {
                               var84 = false
                            } else {
-                              val var31: java.util.Iterator = var20.iterator()
+                              val var31 = var20.iterator()
 
                               while (true) {
                                  if (!var31.hasNext()) {
@@ -308,13 +308,13 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
                               return null
                            }
 
-                           val var85: java.util.Collection = zones.values()
+                           val var85 = zones.values()
                            val `$this$any$ivx`: java.lang.Iterable = var85
                            var var86: Boolean
                            if ((var85 as java.util.Collection).isEmpty()) {
                               var86 = false
                            } else {
-                              val var32: java.util.Iterator = `$this$any$ivx`.iterator()
+                              val var32 = `$this$any$ivx`.iterator()
 
                               while (true) {
                                  if (!var32.hasNext()) {
@@ -337,13 +337,13 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
                               return null
                            }
 
-                           val var87: java.util.Collection = zones.values()
+                           val var87 = zones.values()
                            val `$this$any$ivxx`: java.lang.Iterable = var87
                            var var88: Boolean
                            if ((var87 as java.util.Collection).isEmpty()) {
                               var88 = false
                            } else {
-                              val var33: java.util.Iterator = `$this$any$ivxx`.iterator()
+                              val var33 = `$this$any$ivxx`.iterator()
 
                               while (true) {
                                  if (!var33.hasNext()) {
@@ -363,8 +363,8 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
                               return null
                            }
 
-                           val var89: java.util.Collection = zones.values()
-                           val var23: java.util.List = CollectionsKt.toList(var89)
+                           val var89 = zones.values()
+                           val var23 = (var89).toList()
                            var var29: Int = 0
 
                            for (int var34 = zoneValues.size(); i < var34; i++) {
@@ -386,7 +386,7 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
                                  val var93: JsonObject = var10000.getAsJsonObject()
                                  if (var93 != null) {
                                     val var30: JsonObject = var93
-                                    val var35: LinkedHashMap = LinkedHashMap(requiredElements.size())
+                                    val var35 = LinkedHashMap(requiredElements.size())
 
                                     for (String element : requiredElements) {
                                        val var56: JsonElement = var30.get(var48)
@@ -408,15 +408,15 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
                                        return null
                                     }
 
-                                    val var94: java.util.Set = var30.entrySet()
+                                    val var94 = var30.entrySet()
                                     val var42: java.lang.Iterable = var94
-                                    val var57: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var94, 10))
+                                    val var57 = ArrayList(10)
 
                                     for (Object item$iv$iv : $this$map$iv) {
                                        var57.add((var63 as Entry).getKey() as String)
                                     }
 
-                                    if (!(CollectionsKt.toSet(var57 as java.util.List) == CollectionsKt.toSet(requiredElements))) {
+                                    if (!((var57 as java.util.List).toSet() == (requiredElements).toSet())) {
                                        return null
                                     }
 
@@ -448,7 +448,7 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
       } else if (var10000.isJsonPrimitive() && var10000.getAsJsonPrimitive().isNumber()) {
          val var6: Double = var10000.getAsDouble()
          val it: Double = var6.toDouble()
-         return if (!Double.isInfinite(it) && !Double.isNaN(it)) var6 else null
+         return if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) var6 else null
       } else {
          return null
       }
@@ -530,7 +530,7 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
             )
          }
 
-         val var24: java.util.Map = Collections.unmodifiableMap(`destination$iv$iv`)
+         val var24 = Collections.unmodifiableMap(`destination$iv$iv`)
          this.scaledZones = var24
       }
 
@@ -574,10 +574,10 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
 
       init {
          this.lineHeight = lineHeight
-         this.left = MathKt.roundToInt((spec.x + spec.safePadding) * viewportWidth.toFloat())
-         this.top = MathKt.roundToInt((spec.y + spec.safePadding) * viewportHeight.toFloat())
-         this.right = MathKt.roundToInt((spec.x + spec.width - spec.safePadding) * viewportWidth.toFloat())
-         this.bottom = MathKt.roundToInt((spec.y + spec.height - spec.safePadding) * viewportHeight.toFloat())
+         this.left = kotlin.math.round((spec.x + spec.safePadding) * viewportWidth.toFloat()).toInt()
+         this.top = kotlin.math.round((spec.y + spec.safePadding) * viewportHeight.toFloat()).toInt()
+         this.right = kotlin.math.round((spec.x + spec.width - spec.safePadding) * viewportWidth.toFloat()).toInt()
+         this.bottom = kotlin.math.round((spec.y + spec.height - spec.safePadding) * viewportHeight.toFloat()).toInt()
          this.width = Math.max(1, this.right - this.left)
          this.height = Math.max(1, this.bottom - this.top)
          this.centerX = (this.left + this.right) / 2
@@ -585,21 +585,15 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
          this.maxTextWidth = this.width
          this.minTextScale = spec.minTextScale
          this.baselineLimit = Math.max(this.top, this.bottom - this.lineHeight)
-         this.baseline = RangesKt.coerceAtMost(this.top + Math.max(2, this.lineHeight / 3), this.baselineLimit)
+         this.baseline = (this.top + Math.max(2, this.lineHeight / 3)).coerceAtMost(this.baselineLimit)
       }
 
       public fun baseline(offset: Int): Int {
-         return RangesKt.coerceAtLeast(RangesKt.coerceAtMost(this.baseline + offset * this.lineHeight, this.baselineLimit), this.top)
+         return ((this.baseline + offset * this.lineHeight).coerceAtMost(this.baselineLimit)).coerceAtLeast(this.top)
       }
 
       public fun panelBaseline(offset: Int): Int {
-         return RangesKt.coerceAtLeast(
-            RangesKt.coerceAtMost(
-               this.baseline + MathKt.roundToInt(1.15F * this.lineHeight.toFloat()) + MathKt.roundToInt((offset * this.lineHeight).toFloat() * 1.1F),
-               this.baselineLimit
-            ),
-            this.top
-         )
+         return ((this.baseline + kotlin.math.round(1.15F * this.lineHeight.toFloat()).toInt() + kotlin.math.round((offset * this.lineHeight).toFloat() * 1.1F).toInt()).coerceAtMost(this.baselineLimit)).coerceAtLeast(this.top)
       }
    }
 
@@ -610,7 +604,7 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
       public final val assignments: Map<String, String>
 
       init {
-         var var10001: java.util.Map = Collections.unmodifiableMap(LinkedHashMap(zones))
+         var var10001 = Collections.unmodifiableMap(LinkedHashMap(zones))
          this.zones = var10001
          var10001 = Collections.unmodifiableMap(LinkedHashMap(assignments))
          this.assignments = var10001
@@ -659,18 +653,18 @@ public object VehicleHudLayout : SimplePreparableReloadListener<JsonElement> {
 
       public fun isValid(): Boolean {
          var var1: Float = this.x
-         if (!Float.isInfinite(this.x) && !Float.isNaN(var1)) {
+         if (!java.lang.Float.isInfinite(this.x) && !java.lang.Float.isNaN(var1)) {
             var1 = this.y
-            if (!Float.isInfinite(this.y) && !Float.isNaN(var1)) {
+            if (!java.lang.Float.isInfinite(this.y) && !java.lang.Float.isNaN(var1)) {
                var1 = this.width
-               if (!Float.isInfinite(this.width) && !Float.isNaN(var1)) {
+               if (!java.lang.Float.isInfinite(this.width) && !java.lang.Float.isNaN(var1)) {
                   var1 = this.height
-                  if (!Float.isInfinite(this.height) && !Float.isNaN(var1)) {
+                  if (!java.lang.Float.isInfinite(this.height) && !java.lang.Float.isNaN(var1)) {
                      var1 = this.safePadding
-                     if (!Float.isInfinite(this.safePadding) && !Float.isNaN(var1)) {
+                     if (!java.lang.Float.isInfinite(this.safePadding) && !java.lang.Float.isNaN(var1)) {
                         var1 = this.minTextScale
-                        if (!Float.isInfinite(this.minTextScale)
-                           && !Float.isNaN(var1)
+                        if (!java.lang.Float.isInfinite(this.minTextScale)
+                           && !java.lang.Float.isNaN(var1)
                            && this.width > 0.0F
                            && this.height > 0.0F
                            && this.safePadding >= 0.0F

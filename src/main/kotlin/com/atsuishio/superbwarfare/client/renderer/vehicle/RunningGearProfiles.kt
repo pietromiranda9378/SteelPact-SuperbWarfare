@@ -83,9 +83,9 @@ public object RunningGearProfiles {
 
          val var17: RunningGearResource.WheelBones = raw.getWheelBones()
          var var10001: Array<String> = var17.getLeft()
-         val var18: java.util.List = this.validateNames(var10001, "WheelBones.Left")
+         val var18 = this.validateNames(var10001, "WheelBones.Left")
          var10001 = var17.getRight()
-         val var21: java.util.List = this.validateNames(var10001, "WheelBones.Right")
+         val var21 = this.validateNames(var10001, "WheelBones.Right")
          if (var18.isEmpty() || var21.isEmpty()) {
             throw IllegalArgumentException("both wheel-bone lists must be non-empty".toString())
          }
@@ -150,7 +150,7 @@ public object RunningGearProfiles {
          } else if (1 > var52.length || var52.length >= 17) {
             throw IllegalArgumentException("Steering.Wheels must contain 1..16 entries".toString())
          } else {
-            val var28: java.util.Set = CollectionsKt.toSet(CollectionsKt.plus(leftWheels, rightWheels))
+            val var28 = (CollectionsKt.plus(leftWheels, rightWheels)).toSet()
             if (var28.size() != leftWheels.size() + rightWheels.size()) {
                throw IllegalArgumentException("Steering requires distinct WheelBones identities".toString())
             } else {
@@ -184,7 +184,7 @@ public object RunningGearProfiles {
                   }
 
                   val maximum: Float = var53.toFloat()
-                  if (Float.isInfinite(maximum) || Float.isNaN(maximum) || !(maximum > 0.0F) || !(maximum <= 90.0F)) {
+                  if (java.lang.Float.isInfinite(maximum) || java.lang.Float.isNaN(maximum) || !(maximum > 0.0F) || !(maximum <= 90.0F)) {
                      throw IllegalArgumentException("MaxAngleDegrees must be finite and in (0,90]".toString())
                   }
 
@@ -201,7 +201,7 @@ public object RunningGearProfiles {
                   `destination$iv$iv`.add(WheelSteeringProfile(steeringBone, wheelBone, maximum, sign))
                }
 
-               val var55: java.util.List = java.util.List.copyOf(`destination$iv$iv` as java.util.List)
+               val var55 = java.util.List.copyOf(`destination$iv$iv` as java.util.List)
                return var55
             }
          }
@@ -601,7 +601,7 @@ public object RunningGearProfiles {
       // 310: astore 10
       // 312: bipush 0
       // 313: istore 11
-      // 315: getstatic com/atsuishio/superbwarfare/client/renderer/vehicle/RunningGearProfiles.INSTANCE Lcom/atsuishio/superbwarfare/client/renderer/vehicle/RunningGearProfiles
+      // 315: getstatic com/atsuishio/superbwarfare/client/renderer/vehicle/RunningGearProfiles Lcom/atsuishio/superbwarfare/client/renderer/vehicle/RunningGearProfiles
       // 318: aload 10
       // 31a: aconst_null
       // 31b: bipush 2
@@ -793,19 +793,19 @@ public object RunningGearProfiles {
 
    private fun validateAuto(raw: TrackAuto): TrackAutoProfile {
       var radii: Float = raw.getOffsetX()
-      if (Float.isInfinite(radii) || Float.isNaN(radii) || !(Math.abs(raw.getOffsetX()) <= 64.0F)) {
+      if (java.lang.Float.isInfinite(radii) || java.lang.Float.isNaN(radii) || !(Math.abs(raw.getOffsetX()) <= 64.0F)) {
          throw IllegalArgumentException("TrackRender.Auto.OffsetX must be finite, |x| <= 64".toString())
       } else {
          radii = raw.getOffsetY()
-         if (Float.isInfinite(radii) || Float.isNaN(radii) || !(Math.abs(raw.getOffsetY()) <= 64.0F)) {
+         if (java.lang.Float.isInfinite(radii) || java.lang.Float.isNaN(radii) || !(Math.abs(raw.getOffsetY()) <= 64.0F)) {
             throw IllegalArgumentException("TrackRender.Auto.OffsetY must be finite, |y| <= 64".toString())
          } else {
             radii = raw.getFarLinksBlocks()
-            if (Float.isInfinite(radii) || Float.isNaN(radii) || !(raw.getFarLinksBlocks() >= 0.0F)) {
+            if (java.lang.Float.isInfinite(radii) || java.lang.Float.isNaN(radii) || !(raw.getFarLinksBlocks() >= 0.0F)) {
                throw IllegalArgumentException("TrackRender.Auto.FarLinksBlocks must be >= 0".toString())
             } else {
-               val var24: LinkedHashMap = LinkedHashMap()
-               val var10000: java.util.Map = raw.getRadii()
+               val var24 = LinkedHashMap()
+               val var10000 = raw.getRadii()
 
                for (Entry var4 : var10000.entrySet()) {
                   var name: String
@@ -816,7 +816,7 @@ public object RunningGearProfiles {
                      this.requireName(name, "TrackRender.Auto.Radii bone")
                      if (it != null) {
                         val var7: Float = it
-                        if (!Float.isInfinite(var7) && !Float.isNaN(var7) && it > 0.0F && it <= 256.0F) {
+                        if (!java.lang.Float.isInfinite(var7) && !java.lang.Float.isNaN(var7) && it > 0.0F && it <= 256.0F) {
                            var40 = true
                            return@label84
                         }
@@ -846,7 +846,7 @@ public object RunningGearProfiles {
                   if (var25 != null) {
                      val var42: RunningGearProfiles = INSTANCE
                      val var44: Array<String> = var25.getLeft()
-                     val var13: java.util.List = var42.validateNames(var44, "TrackRender.Auto.Order.Left")
+                     val var13 = var42.validateNames(var44, "TrackRender.Auto.Order.Left")
                      var10004 = var13
                      if (var13 != null) {
                         return@label70
@@ -861,7 +861,7 @@ public object RunningGearProfiles {
                   if (var25 != null) {
                      val var43: RunningGearProfiles = INSTANCE
                      val var45: Array<String> = var25.getRight()
-                     val var14: java.util.List = var43.validateNames(var45, "TrackRender.Auto.Order.Right")
+                     val var14 = var43.validateNames(var45, "TrackRender.Auto.Order.Right")
                      var10005 = var14
                      if (var14 != null) {
                         return@label65
@@ -928,11 +928,11 @@ public object RunningGearProfiles {
             run label116@{
                this.validateBounds(raw, "TrackRender side ${raw.getSide()}")
                var var32: Float = raw.getXCenter()
-               if (!Float.isInfinite(var32) && !Float.isNaN(var32)) {
+               if (!java.lang.Float.isInfinite(var32) && !java.lang.Float.isNaN(var32)) {
                   var32 = raw.getYBottom()
-                  if (!Float.isInfinite(var32) && !Float.isNaN(var32)) {
+                  if (!java.lang.Float.isInfinite(var32) && !java.lang.Float.isNaN(var32)) {
                      var32 = raw.getYTop()
-                     if (!Float.isInfinite(var32) && !Float.isNaN(var32)) {
+                     if (!java.lang.Float.isInfinite(var32) && !java.lang.Float.isNaN(var32)) {
                         var48 = true
                         return@label116
                      }
@@ -949,7 +949,7 @@ public object RunningGearProfiles {
             } else {
                val var35: FloatArray
                for (float element$iv : var35) {
-                  if (Float.isInfinite(it) || Float.isNaN(it)) {
+                  if (java.lang.Float.isInfinite(it) || java.lang.Float.isNaN(it)) {
                      throw IllegalArgumentException(("TrackRender side ${raw.getSide()} RoadCenters must be finite").toString())
                   }
                }
@@ -1006,16 +1006,16 @@ public object RunningGearProfiles {
 
    private fun validateBounds(raw: TrackBounds, name: String): TrackBoundsProfile {
       var var3: Float = raw.getYCenter()
-      if (Float.isInfinite(var3) || Float.isNaN(var3)) {
+      if (java.lang.Float.isInfinite(var3) || java.lang.Float.isNaN(var3)) {
          throw IllegalArgumentException(("$name YCenter must be finite").toString())
       } else {
          var var10000: Boolean
          run label38@{
             this.requireFinitePositive(raw.getRadius(), "$name Radius")
             var3 = raw.getZRear()
-            if (!Float.isInfinite(var3) && !Float.isNaN(var3)) {
+            if (!java.lang.Float.isInfinite(var3) && !java.lang.Float.isNaN(var3)) {
                var3 = raw.getZFront()
-               if (!Float.isInfinite(var3) && !Float.isNaN(var3) && raw.getZFront() > raw.getZRear()) {
+               if (!java.lang.Float.isInfinite(var3) && !java.lang.Float.isNaN(var3) && raw.getZFront() > raw.getZRear()) {
                   var10000 = true
                   return@label38
                }
@@ -1036,9 +1036,9 @@ public object RunningGearProfiles {
       var var10000: Boolean
       run label64@{
          var var3: Float = raw.getSourceYMin()
-         if (!Float.isInfinite(var3) && !Float.isNaN(var3)) {
+         if (!java.lang.Float.isInfinite(var3) && !java.lang.Float.isNaN(var3)) {
             var3 = raw.getSourceYMax()
-            if (!Float.isInfinite(var3) && !Float.isNaN(var3) && raw.getSourceYMax() > raw.getSourceYMin()) {
+            if (!java.lang.Float.isInfinite(var3) && !java.lang.Float.isNaN(var3) && raw.getSourceYMax() > raw.getSourceYMin()) {
                var10000 = true
                return@label64
             }
@@ -1052,9 +1052,9 @@ public object RunningGearProfiles {
       } else {
          run label47@{
             var var6: Float = raw.getSourceZMin()
-            if (!Float.isInfinite(var6) && !Float.isNaN(var6)) {
+            if (!java.lang.Float.isInfinite(var6) && !java.lang.Float.isNaN(var6)) {
                var6 = raw.getSourceZMax()
-               if (!Float.isInfinite(var6) && !Float.isNaN(var6) && raw.getSourceZMax() > raw.getSourceZMin()) {
+               if (!java.lang.Float.isInfinite(var6) && !java.lang.Float.isNaN(var6) && raw.getSourceZMax() > raw.getSourceZMin()) {
                   var10000 = true
                   return@label47
                }
@@ -1071,9 +1071,9 @@ public object RunningGearProfiles {
             val var10004: Float = raw.getSourceZMin()
             val var10005: Float = raw.getSourceZMax()
             val var10007: Array<FloatArray> = raw.getMoveY()
-            val var10006: java.util.List = this.validateCurve(var10007, "$namePrefix.MoveY")
+            val var10006 = this.validateCurve(var10007, "$namePrefix.MoveY")
             val var10008: Array<FloatArray> = raw.getMoveZ()
-            val var12: java.util.List = this.validateCurve(var10008, "$namePrefix.MoveZ")
+            val var12 = this.validateCurve(var10008, "$namePrefix.MoveZ")
             val var10009: Array<FloatArray> = raw.getRotationX()
             return TrackPathProfile(var10002, var10003, var10004, var10005, var10006, var12, this.validateCurve(var10009, "$namePrefix.RotationX"))
          }
@@ -1085,7 +1085,7 @@ public object RunningGearProfiles {
          throw IllegalArgumentException(("$name must contain at least two keyframes").toString())
       } else {
          val index: Array<Any> = raw as Array<Any>
-         val var7: java.util.Collection = ArrayList((raw as Array<Any>).length)
+         val var7 = ArrayList((raw as Array<Any>).length)
          var `index$iv$iv`: Int = 0
 
          for (Object item$iv$iv : $this$mapIndexed$iv) {
@@ -1096,10 +1096,10 @@ public object RunningGearProfiles {
             }
 
             if (rawValues.length != 2
-               || Float.isInfinite(rawValues[0])
-               || Float.isNaN(rawValues[0])
-               || Float.isInfinite(rawValues[1])
-               || Float.isNaN(rawValues[1])) {
+               || java.lang.Float.isInfinite(rawValues[0])
+               || java.lang.Float.isNaN(rawValues[0])
+               || java.lang.Float.isInfinite(rawValues[1])
+               || java.lang.Float.isNaN(rawValues[1])) {
                throw IllegalArgumentException(("$name keyframe $var10001 must be [finite phase, finite value]").toString())
             }
 
@@ -1136,7 +1136,7 @@ public object RunningGearProfiles {
    }
 
    private fun requireName(value: String?, name: String): String {
-      if (value == null || StringsKt.isBlank(value)) {
+      if (value == null || (value).isBlank()) {
          throw IllegalArgumentException(("$name must be non-empty").toString())
       } else {
          return value
@@ -1144,7 +1144,7 @@ public object RunningGearProfiles {
    }
 
    private fun requireFinitePositive(value: Float, name: String) {
-      if (Float.isInfinite(value) || Float.isNaN(value) || !(value > 0.0F)) {
+      if (java.lang.Float.isInfinite(value) || java.lang.Float.isNaN(value) || !(value > 0.0F)) {
          throw IllegalArgumentException(("$name must be finite and positive").toString())
       }
    }

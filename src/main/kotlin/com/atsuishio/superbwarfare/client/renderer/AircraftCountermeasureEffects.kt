@@ -66,21 +66,21 @@ public object AircraftCountermeasureEffects {
       val point: Vec3 = flare.position()
       if (!(previous.distanceToSqr(point) > 256.0)) {
          val distSqr: Double = point.distanceToSqr(mc.gameRenderer.getMainCamera().getPosition())
-         val brightness: Float = RangesKt.coerceIn(KinematicCountermeasureState.Companion.flareBrightness(flare.tickCount).toFloat(), 0.15F, 1.0F)
+         val brightness: Float = (KinematicCountermeasureState.Companion.flareBrightness(flare.tickCount).toFloat()).coerceIn(0.15F, 1.0F)
          val samples: Int = if (distSqr < 25600.0) 4 else (if (distSqr < 302500.0) 2 else 1)
          if (this.admit((if (distSqr < 25600.0) 4 else (if (distSqr < 302500.0) 2 else 1)) + 1)) {
             val flameDiameter: Float = 0.85F + 0.55F * brightness
 
             for (int smokeSize = 0; smokeSize < samples; smokeSize++) {
                val t: Double = smokeSize.toDouble() / samples
-               val var10000: AircraftCombatParticles = AircraftCombatParticles.INSTANCE
+               val var10000: AircraftCombatParticles = AircraftCombatParticles
                val var10001: Vec3 = previous.lerp(point, t)
                var10000.fire(var10001, flameDiameter, false)
             }
 
-            val var16: Float = 1.25F + RangesKt.coerceAtMost(flare.tickCount, 40) / 40.0F * 0.9F
+            val var16: Float = 1.25F + (flare.tickCount).coerceAtMost(40) / 40.0F * 0.9F
             val smokeDrift: Vec3 = Vec3(0.0, 0.008, 0.0)
-            val var17: AircraftCombatParticles = AircraftCombatParticles.INSTANCE
+            val var17: AircraftCombatParticles = AircraftCombatParticles
             val var18: ParticleOptions = CustomCloudOption(0.95F, 0.94F, 0.9F, 52, var16, 0.0F, false, false)
             AircraftCombatParticles.emit$default(var17, var18, point, smokeDrift, null, 8, null)
          }
@@ -105,8 +105,8 @@ public object AircraftCountermeasureEffects {
                   old.setObserved(now)
                } else {
                   if (seen.size() >= 48) {
-                     val var10000: LinkedHashMap = seen
-                     val var10001: java.util.Set = seen.keySet()
+                     val var10000 = seen
+                     val var10001 = seen.keySet()
                      var10000.remove(CollectionsKt.first(var10001))
                   }
 
@@ -155,7 +155,7 @@ public object AircraftCountermeasureEffects {
       if (mc.level != null && !mc.isPaused()) {
          val cur: java.util.List = StringsKt.split$default(current, new char[]{','}, false, 0, 6, null)
          if (cur.size() >= 5) {
-            val var14: java.util.List = if (previous != null) StringsKt.split$default(previous, new char[]{','}, false, 0, 6, null) else null
+            val var14 = if (previous != null) StringsKt.split$default(previous, new char[]{','}, false, 0, 6, null) else null
             val var15: Int = StringsKt.toIntOrNull(cur.get(0) as String)
             if (var15 != null) {
                val var12: Int = var15
@@ -166,7 +166,7 @@ public object AircraftCountermeasureEffects {
                   run label54@{
                      curChaffSeq = var16
                      val var17: Int = StringsKt.toIntOrNull(cur.get(4) as String)
-                     chaffStrength = RangesKt.coerceIn((var17 ?: 4).toInt(), 1, 12) / 12.0F
+                     chaffStrength = ((var17 ?: 4).toInt()).coerceIn(1, 12) / 12.0F
                      if (var14 != null) {
                         val var18: String = CollectionsKt.getOrNull(var14, 0) as String
                         if (var18 != null) {
@@ -208,7 +208,7 @@ public object AircraftCountermeasureEffects {
       val var10000: AircraftCountermeasureDefinition = AircraftCountermeasures.Companion.definition(vehicle)
       if (var10000 != null) {
          val transform: Matrix4d = vehicle.getVehicleTransform(1.0F)
-         val var4: java.util.Iterator = listOf(new Vec3[]{var10000.getFlareLeftPos(), var10000.getFlareRightPos()}).iterator()
+         val var4 = listOf(new Vec3[]{var10000.getFlareLeftPos(), var10000.getFlareRightPos()}).iterator()
          var var12: Int = 0
 
          while (var4.hasNext()) {
@@ -222,11 +222,11 @@ public object AircraftCountermeasureEffects {
             val localDir: Vec3 = AircraftCountermeasures.Companion.ejectionLocalDirection(local, index)
             val worldDir: Vector3d = transform.transformDirection(Vector3d(localDir.x, localDir.y, localDir.z)).normalize()
             val drift: Vec3 = vehicle.getDeltaMovement().scale(0.35).add(worldDir.x * 0.45, worldDir.y * 0.45 - 0.05, worldDir.z * 0.45)
-            val var13: AircraftCombatParticles = AircraftCombatParticles.INSTANCE
+            val var13: AircraftCombatParticles = AircraftCombatParticles
             var var10001: ParticleOptions = CustomCloudOption(1.0F, 0.9F, 0.55F, 22, 3.2F, 0.0F, true, true)
             var var10002: Vec3 = Vec3(point.x, point.y, point.z)
             AircraftCombatParticles.emit$default(var13, var10001, var10002, drift, null, 8, null)
-            val var14: AircraftCombatParticles = AircraftCombatParticles.INSTANCE
+            val var14: AircraftCombatParticles = AircraftCombatParticles
             var10001 = CustomCloudOption(0.95F, 0.94F, 0.9F, 44, 2.4F, 0.0F, false, false)
             var10002 = Vec3(point.x - worldDir.x * 0.4, point.y - worldDir.y * 0.4, point.z - worldDir.z * 0.4)
             val var10003: Vec3 = drift.scale(0.4)
@@ -239,7 +239,7 @@ public object AircraftCountermeasureEffects {
       val var10000: AircraftCountermeasureDefinition = AircraftCountermeasures.Companion.definition(vehicle)
       if (var10000 != null) {
          val transform: Matrix4d = vehicle.getVehicleTransform(1.0F)
-         val var6: java.util.Iterator = listOf(new Vec3[]{var10000.getFlareLeftPos(), var10000.getFlareRightPos()}).iterator()
+         val var6 = listOf(new Vec3[]{var10000.getFlareLeftPos(), var10000.getFlareRightPos()}).iterator()
          var var24: Int = 0
 
          while (var6.hasNext()) {
@@ -258,7 +258,7 @@ public object AircraftCountermeasureEffects {
             val foil: ChaffBurstParticle = var16 as? ChaffBurstParticle
             if ((var16 as? ChaffBurstParticle) != null) {
                foil.setStrength(strength)
-               FarEffectsClient.retainParticle$default(FarEffectsClient.INSTANCE, foil as Particle, false, 2, null)
+               FarEffectsClient.retainParticle$default(FarEffectsClient, foil as Particle, false, 2, null)
             }
 
             val var25: Byte = 3
@@ -268,7 +268,7 @@ public object AircraftCountermeasureEffects {
                   point.x + worldDir.x * (0.65 + var17 * 0.55), point.y + worldDir.y * (0.65 + var17 * 0.55), point.z + worldDir.z * (0.65 + var17 * 0.55)
                )
                val puffMotion: Vec3 = drift.scale(0.55 + var17.toDouble() * 0.15)
-               val var26: AircraftCombatParticles = AircraftCombatParticles.INSTANCE
+               val var26: AircraftCombatParticles = AircraftCombatParticles
                val var10001: ParticleOptions = CustomCloudOption(0.78F, 0.8F, 0.84F, 34 + var17 * 6, 2.1F + strength * 2.2F, 0.0F, false, false)
                AircraftCombatParticles.emit$default(var26, var10001, puffPos, puffMotion, null, 8, null)
             }

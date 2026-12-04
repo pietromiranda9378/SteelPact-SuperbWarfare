@@ -22,7 +22,7 @@ import software.bernie.geckolib.core.object.PlayState
 public class M1A2Entity(type: EntityType<M1A2Entity>, world: Level) : GeoVehicleEntity(type, world) {
    public open val customTurretMinPitch: Float
       public open get() {
-         return if (Mth.abs(this.getTurretYRot()) > 135.0F) RangesKt.coerceAtMost((Mth.abs(this.getTurretYRot()) - 135.toFloat()) * 0.4F, 7.0F) else 0.0F
+         return if (Mth.abs(this.getTurretYRot()) > 135.0F) ((Mth.abs(this.getTurretYRot()) - 135.toFloat()) * 0.4F).coerceAtMost(7.0F) else 0.0F
       }
 
 

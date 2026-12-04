@@ -17,7 +17,7 @@ internal class AircraftWheelContactEvents {
 
       for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
          val group: AircraftWheelContactGroup = `element$iv$iv$iv` as AircraftWheelContactGroup
-         var var10000: java.util.List = contacts.get(`element$iv$iv$iv` as AircraftWheelContactGroup) as java.util.List
+         var var10000 = contacts.get(`element$iv$iv$iv` as AircraftWheelContactGroup) as java.util.List
          if (var10000 == null) {
             var10000 = emptyList()
          }

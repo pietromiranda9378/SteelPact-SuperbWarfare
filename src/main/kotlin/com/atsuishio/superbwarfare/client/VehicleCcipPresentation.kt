@@ -438,11 +438,11 @@ public object VehicleCcipPresentation {
          run label58@{
             if (VISIBLE_IMPACT_STATUSES.contains(result.getStatus())) {
                var var9: Double = var10000.x
-               if (!Double.isInfinite(var10000.x) && !Double.isNaN(var9)) {
+               if (!java.lang.Double.isInfinite(var10000.x) && !java.lang.Double.isNaN(var9)) {
                   var9 = var10000.y
-                  if (!Double.isInfinite(var10000.y) && !Double.isNaN(var9)) {
+                  if (!java.lang.Double.isInfinite(var10000.y) && !java.lang.Double.isNaN(var9)) {
                      var9 = var10000.z
-                     if (!Double.isInfinite(var10000.z) && !Double.isNaN(var9)) {
+                     if (!java.lang.Double.isInfinite(var10000.z) && !java.lang.Double.isNaN(var9)) {
                         var13 = true
                         return@label58
                      }

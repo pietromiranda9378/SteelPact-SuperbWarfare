@@ -26,7 +26,7 @@ internal object ThirdPersonHudProjection {
                }
 
                val hudHeight: Double = (hudWidth.next() as java.lang.Number).toDouble()
-               if (Double.isInfinite(hudHeight) || Double.isNaN(hudHeight)) {
+               if (java.lang.Double.isInfinite(hudHeight) || java.lang.Double.isNaN(hudHeight)) {
                   var10000 = false
                   break
                }
@@ -42,8 +42,8 @@ internal object ThirdPersonHudProjection {
             val var27: Double = Math.min(width.toDouble() * 0.6, height.toDouble() * 0.9)
             val var28: Double = var27 * 368.0F / 512.0F
             val var29: Double = var26 * 512.0F / var27
-            if (!Double.isInfinite(var26 * 512.0F.toDouble() / var27)
-               && !Double.isNaN(var26 * 512.0F.toDouble() / var27)
+            if (!java.lang.Double.isInfinite(var26 * 512.0F.toDouble() / var27)
+               && !java.lang.Double.isNaN(var26 * 512.0F.toDouble() / var27)
                && !(var26 * 512.0F / var27 > Float.MAX_VALUE)) {
                return ThirdPersonHudProjection.Placement((x - var27 / 2).toFloat(), (y - var28 / 2).toFloat(), var27.toFloat(), var28.toFloat(), var29.toFloat())
             }
@@ -56,7 +56,7 @@ internal object ThirdPersonHudProjection {
    }
 
    public fun clipBottom(height: Int): Int {
-      return RangesKt.coerceAtLeast(height - 60, 0)
+      return (height - 60).coerceAtLeast(0)
    }
 
    public data class Placement(val left: Float, val top: Float, val width: Float, val height: Float, val texelsPerDegree: Float) {
@@ -130,16 +130,16 @@ internal object ThirdPersonHudProjection {
             return false
          } else {
             val var2: ThirdPersonHudProjection.Placement = other as ThirdPersonHudProjection.Placement
-            if (Float.compare(this.left, (other as ThirdPersonHudProjection.Placement).left) != 0) {
+            if (java.lang.Float.compare(this.left, (other as ThirdPersonHudProjection.Placement).left) != 0) {
                return false
-            } else if (Float.compare(this.top, var2.top) != 0) {
+            } else if (java.lang.Float.compare(this.top, var2.top) != 0) {
                return false
-            } else if (Float.compare(this.width, var2.width) != 0) {
+            } else if (java.lang.Float.compare(this.width, var2.width) != 0) {
                return false
-            } else if (Float.compare(this.height, var2.height) != 0) {
+            } else if (java.lang.Float.compare(this.height, var2.height) != 0) {
                return false
             } else {
-               return Float.compare(this.texelsPerDegree, var2.texelsPerDegree) == 0
+               return java.lang.Float.compare(this.texelsPerDegree, var2.texelsPerDegree) == 0
             }
          }
       }

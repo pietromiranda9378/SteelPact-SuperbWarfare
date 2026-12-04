@@ -134,7 +134,7 @@ public object FarEffectsClient {
          this.refreshView()
       }
 
-      return FarTerrainPolicy.INSTANCE
+      return FarTerrainPolicy
          .deferNative((x - viewX) * (x - viewX) + (z - viewZ) * (z - viewZ), viewDistance, halfWidth, viewEnabled || terrainImpact, false)
    }
 
@@ -202,14 +202,14 @@ public object FarEffectsClient {
       } else {
          val pos: BlockPos = BlockPos.containing(particle.getBoundingBox().getCenter() as Position)
          val var10000: LightLayer = LightLayer.SKY
-         return if (FarTerrainClient.lightOverride(var10000, pos) != null) LevelRenderer.getLightColor(FarTerrainClient.INSTANCE, pos) else null
+         return if (FarTerrainClient.lightOverride(var10000, pos) != null) LevelRenderer.getLightColor(FarTerrainClient, pos) else null
       }
    }
 
    @SubscribeEvent
    public fun pruneRetained(event: ClientTickEvent) {
       if (event.phase === Phase.END) {
-         val var10000: java.util.Set = retainedParticles
+         val var10000 = retainedParticles
          if (!var10000.isEmpty()) {
             retainedParticles.removeIf(FarEffectsClient::pruneRetained$lambda$2)
             terrainImpacts.removeIf(FarEffectsClient::pruneRetained$lambda$4)
@@ -227,7 +227,7 @@ public object FarEffectsClient {
          return 0
       } else {
          val var18: Int = FarTerrainClient.renderRadius()
-         val var19: java.util.Iterator = particles.iterator()
+         val var19 = particles.iterator()
 
          while (iterator.hasNext()) {
             val particle: Particle = var19.next() as Particle
@@ -292,9 +292,9 @@ public object FarEffectsClient {
                && !ClientProjectileTerrainImpacts.hidden(entity)
                && deferProjectile(entity)
                && FarTerrainPolicy.inside(origin.x, origin.z, entity.getX(), entity.getZ(), radius)) {
-               var var10000: java.util.List = projectiles as java.util.List
+               var var10000 = projectiles as java.util.List
                if (projectiles as java.util.List == null) {
-                  val var8: ArrayList = ArrayList()
+                  val var8 = ArrayList()
                   projectiles = var8
                   var10000 = var8
                }
@@ -308,7 +308,7 @@ public object FarEffectsClient {
             var19 = projectiles as java.util.List
             if (projectiles as java.util.List != null) {
                if (var19.size() > 512) {
-                  var19 = CollectionsKt.take(CollectionsKt.sortedWith(var19, new FarEffectsClient$frame$lambda$10$$inlined$sortedBy$1(origin)), 512)
+                  var19 = CollectionsKt.take((var19).sortedWith(new FarEffectsClient$frame$lambda$10$$inlined$sortedBy$1(origin)), 512)
                } else {
                   if (var19.size() > 1) {
                      CollectionsKt.sortWith(var19, new FarEffectsClient$frame$lambda$10$lambda$9$$inlined$sortBy$1(origin))
@@ -325,7 +325,7 @@ public object FarEffectsClient {
             var19 = emptyList()
          }
 
-         val var10003: java.util.Set = particles
+         val var10003 = particles
          return FarEffectsClient.Frame(var19, !var10003.isEmpty())
       }
    }

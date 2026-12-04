@@ -15,10 +15,10 @@ internal object AircraftDesignationHud {
    public fun geometry(guiScale: Double): com.atsuishio.superbwarfare.client.aircraft.AircraftDesignationHud.Geometry {
       val var6: Double = guiScale
       val it: Double = var6.toDouble()
-      val var10000: Double = if (!Double.isInfinite(it) && !Double.isNaN(it) && it >= 1.0) var6 else null
+      val var10000: Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it) && it >= 1.0) var6 else null
       val scale: Double = var10000 ?: 1.0
-      val frame: Int = RangesKt.coerceAtLeast((scale / 2.0).toInt(), 1)
-      return AircraftDesignationHud.Geometry(MathKt.roundToInt(5.0 * scale), frame, frame)
+      val frame: Int = ((scale / 2.0).toInt()).coerceAtLeast(1)
+      return AircraftDesignationHud.Geometry(kotlin.math.round(5.0 * scale).toInt(), frame, frame)
    }
 
    public fun render(graphics: GuiGraphics, points: List<Vec3>, width: Int, height: Int) {
@@ -38,12 +38,12 @@ internal object AircraftDesignationHud {
 
             val p: Vec3 = VectorToolKt.worldToScreen(`item$iv` as Vec3)
             var var20: Double = p.x
-            if (!Double.isInfinite(p.x) && !Double.isNaN(var20)) {
+            if (!java.lang.Double.isInfinite(p.x) && !java.lang.Double.isNaN(var20)) {
                var20 = p.y
-               if (!Double.isInfinite(p.y) && !Double.isNaN(var20)) {
+               if (!java.lang.Double.isInfinite(p.y) && !java.lang.Double.isNaN(var20)) {
                   var20 = p.z
-                  if (!Double.isInfinite(p.z)
-                     && !Double.isNaN(var20)
+                  if (!java.lang.Double.isInfinite(p.z)
+                     && !java.lang.Double.isNaN(var20)
                      && !(p.z <= 1.0E-4)
                      && 8.0 <= p.x
                      && p.x <= width - 8.0
@@ -64,7 +64,7 @@ internal object AircraftDesignationHud {
                      if (numbered) {
                         pose.pushPose()
                         pose.translate(p.x, p.y - g.getHalf().toDouble() / scale - 2.0 - mc.font.lineHeight.toDouble(), 0.0)
-                        graphics.drawCenteredString(mc.font, String.valueOf(var15 + 1), 0, 0, -54485)
+                        graphics.drawCenteredString(mc.font, java.lang.String.valueOf(var15 + 1), 0, 0, -54485)
                         pose.popPose()
                      }
                   }

@@ -138,7 +138,7 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
       internal final val CONSUMABLE_CATEGORIES: Set<String>
 
       internal fun goneAtPosition(fired: Int, carryingIndex: Int, carryingCount: Int): Int {
-         val slots: Int = RangesKt.coerceAtLeast(carryingCount, 1)
+         val slots: Int = (carryingCount).coerceAtLeast(1)
          return if (fired > carryingIndex) (fired - carryingIndex + slots - 1) / slots else 0
       }
 
@@ -148,7 +148,7 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
             val var128: StoresDisplayState = new StoresDisplayState
             var var129: Array<DoubleArray> = planform
             if (planform == null) {
-               var129 = new double[0][]
+               var129 = DoubleArray(0)[]
             }
 
             var128./* $VF: Unable to resugar constructor */<init>(
@@ -160,7 +160,7 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
             val selectedStoreIds: Int = FlightDisplayState.Companion.crewSeat(vehicle)
             val selectedNativeIds: Int = selectedStoreIds.toInt()
             val seat: Int = if ((if (selectedNativeIds >= 0) selectedStoreIds else null) != null) if (selectedNativeIds >= 0) selectedStoreIds else null else 0
-            val var36: java.util.Set = SetsKt.createSetBuilder()
+            val var36 = SetsKt.createSetBuilder()
             val cm: Int = vehicle.getPrimaryWeaponIndex(seat)
             val itx: Int = cm.toInt()
             val var97: Int = if (itx >= 0) cm else null
@@ -189,13 +189,13 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
             }
 
             val activeWeapons: java.util.Set = SetsKt.build(var36)
-            val var37: HashSet = HashSet()
-            val var38: HashSet = HashSet()
+            val var37 = HashSet()
+            val var38 = HashSet()
             val var103: AircraftSeekView = var10000.getSeek()
             if (var103 != null) {
                val var104: String = var103.getWeaponId()
                if (var104 != null) {
-                  val var105: String = if (!StringsKt.isBlank(var104)) var104 else null
+                  val var105: String = if (!(var104).isBlank()) var104 else null
                   if (var105 != null) {
                      var37.add(var105)
                   }
@@ -203,7 +203,7 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
             }
 
             val var42: String = var10000.getSeekPair()
-            val var106: String = if (!StringsKt.isBlank(var42)) var42 else null
+            val var106: String = if (!(var42).isBlank()) var42 else null
             if (var106 != null) {
                val var107: String = var10000.getSelections().get(var106)
                if (var107 != null) {
@@ -243,7 +243,7 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
                }
             }
 
-            val var41: ArrayList = ArrayList()
+            val var41 = ArrayList()
 
             for (AircraftMountView mountx : snap.getDefinition().getMounts()) {
                val var58: AircraftStoreView = snap.getStores().get(snap.getSelections().get(mountx.getId()))
@@ -271,8 +271,8 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
                val var74: Int = var116
                val var118: Int = snap.getFired().get(mountx.getId())
                val var76: Int = (var118 ?: 0).toInt()
-               val var78: java.util.List = mountx.storePositions(var58)
-               val var79: Int = RangesKt.coerceAtLeast(var78.size(), 1)
+               val var78 = mountx.storePositions(var58)
+               val var79: Int = (var78.size()).coerceAtLeast(1)
                var var119: java.util.List
                if (var58 != null) {
                   var119 = mountx.getNativeWeaponIds().get(var58.getId())
@@ -329,7 +329,7 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
                label289@
                if (var58 != null && SetsKt.setOf(new String[]{"ROCKET_POD", "GUN_POD"}).contains(var58.getCategory()) && !var119.isEmpty()) {
                   val var87: java.lang.Iterable = var119
-                  val var92: java.util.Collection = ArrayList()
+                  val var92 = ArrayList()
 
                   for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
                      val var123: GunData = vehicle.getGunDataMap().get(`element$iv$iv$iv` as String)
@@ -345,8 +345,8 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
                   var122 = emptyList()
                }
 
-               val var85: java.util.List = var122
-               val var88: java.util.Iterator = mountx.getPositions().iterator()
+               val var85 = var122
+               val var88 = mountx.getPositions().iterator()
                var var90: Int = 0
 
                while (var88.hasNext()) {
@@ -361,13 +361,13 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
                         else
                         (
                            if (var85.size() == var79)
-                              RangesKt.coerceAtLeast((var85.get(var94) as java.lang.Number).toInt(), 0)
+                              ((var85.get(var94) as java.lang.Number).toInt()).coerceAtLeast(0)
                               else
                               (
                                  if (!var85.isEmpty())
-                                    (RangesKt.coerceAtLeast(CollectionsKt.sumOfInt(var85), 0) + var79 - 1 - var94) / var79
+                                    ((CollectionsKt.sumOfInt(var85)).coerceAtLeast(0) + var79 - 1 - var94) / var79
                                     else
-                                    (if (var83) RangesKt.coerceAtLeast(var74 - this.goneAtPosition$superbwarfare(var76, var94, var79), 0) else var74)
+                                    (if (var83) (var74 - this.goneAtPosition$superbwarfare(var76, var94, var79)).coerceAtLeast(0) else var74)
                               )
                         )
                      var41.add(
@@ -391,7 +391,7 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
             val var127: StoresDisplayState = new StoresDisplayState
             var var10002: Array<DoubleArray> = planform
             if (planform == null) {
-               var10002 = new double[0][]
+               var10002 = DoubleArray(0)[]
             }
 
             var127./* $VF: Unable to resugar constructor */<init>(
@@ -531,9 +531,9 @@ public data class StoresDisplayState @JvmOverloads  public constructor(vararg pl
             return false
          } else {
             val var2: StoresDisplayState.Station = other as StoresDisplayState.Station
-            if (Double.compare(this.x, (other as StoresDisplayState.Station).x) != 0) {
+            if (java.lang.Double.compare(this.x, (other as StoresDisplayState.Station).x) != 0) {
                return false
-            } else if (Double.compare(this.z, var2.z) != 0) {
+            } else if (java.lang.Double.compare(this.z, var2.z) != 0) {
                return false
             } else if (!(this.mount == var2.mount)) {
                return false

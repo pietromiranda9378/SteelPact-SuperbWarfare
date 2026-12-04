@@ -83,7 +83,7 @@ internal object GaugePainter {
       faces: com.atsuishio.superbwarfare.client.flightdisplay.GaugePainter.Style = GaugePainter.Style.AMERICAN
    ) {
       style = faces
-      val `this_$iv`: DisplayDraw = DisplayDraw.INSTANCE
+      val `this_$iv`: DisplayDraw = DisplayDraw
       val egt: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       DisplayDraw.Shapes.disc$default(egt, 128.0F, 128.0F, 128.0F, 0.0F, -16448251, 0, 32, null)
       DisplayDraw.Shapes.disc$default(egt, 128.0F, 128.0F, 120.0F, 0.0F, INSTANCE.getFACE(), 0, 32, null)
@@ -157,7 +157,7 @@ internal object GaugePainter {
                var16 = 0.0
             } else {
                val var18: Double = s.getThrottle()
-               var16 = 58.0 + 42.0 * RangesKt.coerceIn(var18 ?: 0.0, 0.0, 1.0) + (if (s.getAfterburner()) 2.0 else 0.0)
+               var16 = 58.0 + 42.0 * (var18 ?: 0.0).coerceIn(0.0, 1.0) + (if (s.getAfterburner()) 2.0 else 0.0)
             }
 
             dial$default(
@@ -187,7 +187,7 @@ internal object GaugePainter {
                var10000 = 20.0
             } else {
                val var10002: Double = s.getThrottle()
-               var10000 = 320.0 + 480.0 * RangesKt.coerceIn(var10002 ?: 0.0, 0.0, 1.0) + (if (s.getAfterburner()) 140.0 else 0.0)
+               var10000 = 320.0 + 480.0 * (var10002 ?: 0.0).coerceIn(0.0, 1.0) + (if (s.getAfterburner()) 140.0 else 0.0)
             }
 
             dial$default(
@@ -250,7 +250,7 @@ internal object GaugePainter {
    }
 
    private fun sweep(v: Double, lo: Double, hi: Double): Double {
-      return -135.0 + (RangesKt.coerceIn(v, lo, hi) - lo) / (hi - lo) * 270.0
+      return -135.0 + ((v).coerceIn(lo, hi) - lo) / (hi - lo) * 270.0
    }
 
    private fun dial(
@@ -270,7 +270,7 @@ internal object GaugePainter {
       amberTo: Double? = null,
       digits: Int = 0
    ) {
-      val v: DisplayDraw = DisplayDraw.INSTANCE
+      val v: DisplayDraw = DisplayDraw
       val a: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       val `$this$dial_u24lambda_u241`: DisplayDraw.Shapes = a
       if (greenFrom != null) {
@@ -288,7 +288,7 @@ internal object GaugePainter {
       var vx: Double = lo
 
       while (vx <= hi + 1.0E-6) {
-         val isMajor: Boolean = Math.abs(vx / major - MathKt.roundToInt(vx / major).toDouble()) < 1.0E-6
+         val isMajor: Boolean = Math.abs(vx / major - kotlin.math.round(vx / major).toInt().toDouble()) < 1.0E-6
          `$this$dial_u24lambda_u241`.tick(
             128.0F, 128.0F, INSTANCE.sweep(vx, lo, hi), 120.0F - (float)(if (isMajor) 26 else 14), 118.0F, if (isMajor) 5.0F else 2.5F, INSTANCE.getMARK()
          )
@@ -304,12 +304,12 @@ internal object GaugePainter {
             val var27: Locale = Locale.ROOT
             val var33: String = "%.$digitsf"
             val var29: Array<Any> = new Object[]{vxx}
-            var10000 = String.format(var27, var33, Arrays.copyOf(var29, var29.length))
+            var10000 = java.lang.String.format(var27, var33, Arrays.copyOf(var29, var29.length))
          } else {
-            var10000 = if (vxx == Math.floor(vxx)) String.valueOf(vxx.toInt()) else String.valueOf(vxx)
+            var10000 = if (vxx == Math.floor(vxx)) java.lang.String.valueOf(vxx.toInt()) else java.lang.String.valueOf(vxx)
          }
 
-         DisplayDraw.INSTANCE
+         DisplayDraw
             .text(
                g, var10000, 128.0F + Math.sin(var31).toFloat() * 76.0F, 128.0F - Math.cos(var31).toFloat() * 76.0F, 1.9F, this.getLABEL(), DisplayDraw.Align.CENTER
             )
@@ -325,7 +325,7 @@ internal object GaugePainter {
       val sx: Float = Math.sin(a).toFloat()
       val sy: Float = -(Math.cos(a).toFloat())
       val px: Float = -sy
-      val `this_$iv`: DisplayDraw = DisplayDraw.INSTANCE
+      val `this_$iv`: DisplayDraw = DisplayDraw
       val `s$iv`: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       val w: Float = width / 2
       val tipX: Float = 128.0F + sx * length
@@ -364,7 +364,7 @@ internal object GaugePainter {
    }
 
    private fun altimeter(g: GuiGraphics, s: FlightDisplayState) {
-      val feet: DisplayDraw = DisplayDraw.INSTANCE
+      val feet: DisplayDraw = DisplayDraw
       val `s$iv`: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       val `$this$altimeter_u24lambda_u243`: DisplayDraw.Shapes = `s$iv`
 
@@ -378,10 +378,10 @@ internal object GaugePainter {
 
       for (int k = 0; k < 10; k++) {
          val var11: Double = Math.toRadians(var9.toDouble() * 36.0)
-         DisplayDraw.INSTANCE
+         DisplayDraw
             .text(
                g,
-               String.valueOf(var9),
+               java.lang.String.valueOf(var9),
                128.0F + Math.sin(var11).toFloat() * 76.0F,
                128.0F - Math.cos(var11).toFloat() * 76.0F,
                2.4F,
@@ -400,8 +400,8 @@ internal object GaugePainter {
          DisplayDraw.text(g, "ALT", 128.0F, 84.0F, 1.5F, this.getLABEL(), DisplayDraw.Align.CENTER)
          DisplayDraw.text(g, "100 FEET", 128.0F, 102.0F, 1.2F, this.getLABEL(), DisplayDraw.Align.CENTER)
          val var12: Locale = Locale.ROOT
-         val var14: Array<Any> = new Object[]{RangesKt.coerceIn(var10, 0.0, 99999.0).toInt() / 10 * 10}
-         val var10002: String = String.format(var12, "%5d", Arrays.copyOf(var14, var14.length))
+         val var14: Array<Any> = new Object[]{(var10).coerceIn(0.0, 99999.0).toInt() / 10 * 10}
+         val var10002: String = java.lang.String.format(var12, "%5d", Arrays.copyOf(var14, var14.length))
          this.drum(g, var10002)
          needle$default(this, g, altimeter$frac(var10, 1000.0), 106.0F, 7.0F, 0, 0.0F, 48, null)
       }
@@ -411,13 +411,13 @@ internal object GaugePainter {
       val inner: Float = 104.0F
       val bank: Double = Math.toRadians(s.getRollRight())
       val roll: Double = if (this.getRu()) 0.0 else bank
-      val pitchPx: Float = (float)(RangesKt.coerceIn(s.getPitchUp(), -40.0, 40.0) * 2.4)
+      val pitchPx: Float = (float)((s.getPitchUp()).coerceIn(-40.0, 40.0) * 2.4)
       val cr: Float = Math.cos(-roll).toFloat()
       val sr: Float = Math.sin(-roll).toFloat()
       var nx: Int = 0
 
       val ny: FloatArray
-      for (ny = new float[128]; nx < 128; nx++) {
+      for (ny = FloatArray(128); nx < 128; nx++) {
          ny[nx] = if (nx % 2 == 0)
             128.0F + Math.cos.toFloat()((nx / 2 * 2).toDouble() * Math.PI / 64.toDouble()) * inner
             else
@@ -425,7 +425,7 @@ internal object GaugePainter {
       }
 
       val var31: Float = -sr
-      val `this_$iv`: DisplayDraw = DisplayDraw.INSTANCE
+      val `this_$iv`: DisplayDraw = DisplayDraw
       val var33: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       val `$this$attitude_u24lambda_u244`: DisplayDraw.Shapes = var33
       DisplayDraw.Shapes.disc$default(var33, 128.0F, 128.0F, 120.0F, inner, -14803426, 0, 32, null)
@@ -492,7 +492,7 @@ internal object GaugePainter {
 
    private fun heading(g: GuiGraphics, s: FlightDisplayState) {
       val h: Double = s.getHeading()
-      val `this_$iv`: DisplayDraw = DisplayDraw.INSTANCE
+      val `this_$iv`: DisplayDraw = DisplayDraw
       val `s$iv`: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       val `$this$heading_u24lambda_u245`: DisplayDraw.Shapes = `s$iv`
 
@@ -535,10 +535,10 @@ internal object GaugePainter {
                   var10000 = this.words("W", "З")
                   break
                default:
-                  var10000 = String.valueOf(var16 / 10)
+                  var10000 = java.lang.String.valueOf(var16 / 10)
             }
 
-            DisplayDraw.INSTANCE
+            DisplayDraw
                .text(
                   g,
                   var10000,
@@ -558,7 +558,7 @@ internal object GaugePainter {
    }
 
    private fun fuel(g: GuiGraphics, fraction: Double) {
-      val `this_$iv`: DisplayDraw = DisplayDraw.INSTANCE
+      val `this_$iv`: DisplayDraw = DisplayDraw
       val `s$iv`: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       val k: DisplayDraw.Shapes = `s$iv`
 
@@ -585,17 +585,17 @@ internal object GaugePainter {
       for (int var15 = var10000.length; var14 < var15; var14++) {
          val var16: String = var11[var14]
          val var17: Double = Math.toRadians(-90.0 + var14.toDouble() * 45.0)
-         DisplayDraw.INSTANCE
+         DisplayDraw
             .text(g, var16, 128.0F + Math.sin(var17).toFloat() * 74.0F, 128.0F - Math.cos(var17).toFloat() * 74.0F, 1.9F, this.getLABEL(), DisplayDraw.Align.CENTER)
       }
 
       DisplayDraw.text(g, this.words("FUEL QTY", "ТОПЛИВО"), 128.0F, 168.0F, 1.5F, this.getLABEL(), DisplayDraw.Align.CENTER)
       DisplayDraw.text(g, this.words("LBS x1000", "Т"), 128.0F, 188.0F, 1.2F, this.getLABEL(), DisplayDraw.Align.CENTER)
-      needle$default(this, g, -90.0 + RangesKt.coerceIn(fraction, 0.0, 1.0) * 180.0, 102.0F, 7.0F, 0, 0.0F, 48, null)
+      needle$default(this, g, -90.0 + (fraction).coerceIn(0.0, 1.0) * 180.0, 102.0F, 7.0F, 0, 0.0F, 48, null)
    }
 
    private fun clock(g: GuiGraphics, dayTime: Long?) {
-      val minutes: DisplayDraw = DisplayDraw.INSTANCE
+      val minutes: DisplayDraw = DisplayDraw
       val seconds: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       val `$this$clock_u24lambda_u247`: DisplayDraw.Shapes = seconds
 
@@ -609,10 +609,10 @@ internal object GaugePainter {
 
       for (int k = 1; k < 13; k++) {
          val var16: Double = Math.toRadians(var14.toDouble() * 30.0)
-         DisplayDraw.INSTANCE
+         DisplayDraw
             .text(
                g,
-               String.valueOf(var14),
+               java.lang.String.valueOf(var14),
                128.0F + Math.sin(var16).toFloat() * 80.0F,
                128.0F - Math.cos(var16).toFloat() * 80.0F,
                2.0F,
@@ -630,7 +630,7 @@ internal object GaugePainter {
          needle$default(this, g, var15 / 60.0 * 30.0, 66.0F, 10.0F, 0, 12.0F, 16, null)
          needle$default(this, g, var15 % 60.0 * 6.0, 104.0F, 6.0F, 0, 0.0F, 48, null)
          val var18: Double = Math.toRadians(var17 * 6.0)
-         val `this_$ivx`: DisplayDraw = DisplayDraw.INSTANCE
+         val `this_$ivx`: DisplayDraw = DisplayDraw
          val `s$ivx`: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
          `s$ivx`.line(
             128.0F - Math.sin(var18).toFloat() * 20.toFloat(),
@@ -645,7 +645,7 @@ internal object GaugePainter {
    }
 
    private fun raltAngle(h: Double): Double {
-      val c: Double = RangesKt.coerceIn(h, 0.0, 1000.0)
+      val c: Double = (h).coerceIn(0.0, 1000.0)
       return if (c <= 100.0) -150.0 + c / 100.0 * 150.0 else 0.0 + (c - 100.0) / 900.0 * 150.0
    }
 
@@ -653,7 +653,7 @@ internal object GaugePainter {
       val h: DoubleArray = new double[]{
          0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 200.0, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0
       }
-      val var19: DisplayDraw = DisplayDraw.INSTANCE
+      val var19: DisplayDraw = DisplayDraw
       val `$i$f$shapes`: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       var `s$iv`: DisplayDraw.Shapes = `$i$f$shapes`
 
@@ -692,13 +692,13 @@ internal object GaugePainter {
       for (double m : var22) {
          val ax: Double = Math.toRadians(this.raltAngle(var28))
          val var40: Double = if (this.getRu()) var28 else var28 * 5
-         DisplayDraw.INSTANCE
+         DisplayDraw
             .text(
                g,
                if (var40 >= 1000.0)
-                  "${StringsKt.removeSuffix(String.valueOf(var40 / 1000.toDouble()), ".0")}k"
+                  "${StringsKt.removeSuffix(java.lang.String.valueOf(var40 / 1000.toDouble()), ".0")}k"
                   else
-                  String.valueOf(var40.toInt()),
+                  java.lang.String.valueOf(var40.toInt()),
                128.0F + Math.sin(ax).toFloat() * 76.0F,
                128.0F - Math.cos(ax).toFloat() * 76.0F,
                1.8F,
@@ -720,11 +720,11 @@ internal object GaugePainter {
       if (var10000 != null && !(var10000 > 1000.0)) {
          val var27: Locale = Locale.ROOT
          val var32: Array<Any> = new Object[]{if (this.getRu()) var10000.toDouble().toInt() else (int)(var10000 * 5.toDouble())}
-         val var10002: String = String.format(var27, "%4d", Arrays.copyOf(var32, var32.length))
+         val var10002: String = java.lang.String.format(var27, "%4d", Arrays.copyOf(var32, var32.length))
          this.drum(g, var10002)
          needle$default(this, g, this.raltAngle(var10000), 102.0F, 7.0F, 0, 0.0F, 48, null)
       } else {
-         val `this_$ivx`: DisplayDraw = DisplayDraw.INSTANCE
+         val `this_$ivx`: DisplayDraw = DisplayDraw
          `s$iv` = DisplayDraw.Shapes(g)
          `s$iv`.poly(new float[]{102.0F, 156.0F, 154.0F, 156.0F, 154.0F, 180.0F, 102.0F, 180.0F}, -2083798)
          `s$iv`.draw()
@@ -734,13 +734,13 @@ internal object GaugePainter {
    }
 
    internal fun slipFraction(pathRight: Double?): Double {
-      return RangesKt.coerceIn((pathRight ?: 0.0) / 10.0, -1.0, 1.0)
+      return ((pathRight ?: 0.0) / 10.0).coerceIn(-1.0, 1.0)
    }
 
    private fun turnSlip(g: GuiGraphics, s: FlightDisplayState) {
-      val rate: Double = 25.0 * RangesKt.coerceIn(s.getYawRate() / 9.0, -1.6, 1.6)
+      val rate: Double = 25.0 * (s.getYawRate() / 9.0).coerceIn(-1.6, 1.6)
       val slip: Double = this.slipFraction$superbwarfare(s.getPathRight())
-      val `this_$iv`: DisplayDraw = DisplayDraw.INSTANCE
+      val `this_$iv`: DisplayDraw = DisplayDraw
       val `s$iv`: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       val `$this$turnSlip_u24lambda_u2412`: DisplayDraw.Shapes = `s$iv`
 
@@ -775,7 +775,7 @@ internal object GaugePainter {
    }
 
    private fun ammo(g: GuiGraphics, rounds: Int?) {
-      val text: DisplayDraw = DisplayDraw.INSTANCE
+      val text: DisplayDraw = DisplayDraw
       val `s$iv`: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       `s$iv`.poly(new float[]{54.0F, 94.0F, 202.0F, 94.0F, 202.0F, 162.0F, 54.0F, 162.0F}, -12961222)
       `s$iv`.poly(new float[]{58.0F, 98.0F, 198.0F, 98.0F, 198.0F, 158.0F, 58.0F, 158.0F}, -16448251)
@@ -790,13 +790,13 @@ internal object GaugePainter {
          var16 = "∞"
       } else {
          val var12: Locale = Locale.ROOT
-         val var13: Array<Any> = new Object[]{RangesKt.coerceIn(rounds, 0, 9999)}
-         var16 = String.format(var12, "%4d", Arrays.copyOf(var13, var13.length))
+         val var13: Array<Any> = new Object[]{(rounds).coerceIn(0, 9999)}
+         var16 = java.lang.String.format(var12, "%4d", Arrays.copyOf(var13, var13.length))
       }
 
       var var10006: Int
       run label30@{
-         var17 = DisplayDraw.INSTANCE
+         var17 = DisplayDraw
          if (rounds != null) {
             if (rounds == 0) {
                var10006 = -2083798
@@ -815,7 +815,7 @@ internal object GaugePainter {
    private fun asiAngle(v: Double): Double {
       val top: Double = if (this.getRu()) 1600.0 else 850.0
       val knee: Double = if (this.getRu()) 400.0 else 250.0
-      val c: Double = RangesKt.coerceIn(v, 0.0, top)
+      val c: Double = (v).coerceIn(0.0, top)
       return if (c <= knee) -150.0 + c / knee * 130.0 else -20.0 + (c - knee) / (top - knee) * 170.0
    }
 
@@ -824,7 +824,7 @@ internal object GaugePainter {
       val minor: Double = if (this.getRu()) 20.0 else 10.0
       val major: Double = if (this.getRu()) 200.0 else 100.0
       val value: Double = if (this.getRu()) s.getSpeedKmh() else s.getSpeedKmh() / 1.852
-      val v: DisplayDraw = DisplayDraw.INSTANCE
+      val v: DisplayDraw = DisplayDraw
       val a: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       val `$this$airspeed_u24lambda_u2414`: DisplayDraw.Shapes = a
 
@@ -847,10 +847,10 @@ internal object GaugePainter {
 
       for (double vxx = 0.0; vxx <= top + 1.0E-6; vxx += major) {
          val var26: Double = Math.toRadians(this.asiAngle(vxx))
-         DisplayDraw.INSTANCE
+         DisplayDraw
             .text(
                g,
-               String.valueOf((int)(vxx / 100.toDouble())),
+               java.lang.String.valueOf((int)(vxx / 100.toDouble())),
                128.0F + Math.sin(var26).toFloat() * 76.0F,
                128.0F - Math.cos(var26).toFloat() * 76.0F,
                2.1F,
@@ -863,11 +863,11 @@ internal object GaugePainter {
       DisplayDraw.text(g, this.words("KNOTS x100", "КМ/Ч x100"), 128.0F, 102.0F, 1.2F, this.getLABEL(), DisplayDraw.Align.CENTER)
       if (!this.getRu()) {
          val var28: Locale = Locale.ROOT
-         val var31: Array<Any> = new Object[]{RangesKt.coerceIn(value, 0.0, 999.0).toInt()}
-         val var10002: String = String.format(var28, "%3d", Arrays.copyOf(var31, var31.length))
+         val var31: Array<Any> = new Object[]{(value).coerceIn(0.0, 999.0).toInt()}
+         val var10002: String = java.lang.String.format(var28, "%3d", Arrays.copyOf(var31, var31.length))
          this.drum(g, var10002)
          val var27: Double = this.asiAngle(750.0)
-         val `this_$ivx`: DisplayDraw = DisplayDraw.INSTANCE
+         val `this_$ivx`: DisplayDraw = DisplayDraw
          val `s$ivx`: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
          val var33: DisplayDraw.Shapes = `s$ivx`
 
@@ -890,7 +890,7 @@ internal object GaugePainter {
    }
 
    private fun drum(g: GuiGraphics, text: String) {
-      val `this_$iv`: DisplayDraw = DisplayDraw.INSTANCE
+      val `this_$iv`: DisplayDraw = DisplayDraw
       val `s$iv`: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       `s$iv`.poly(
          new float[]{
@@ -924,7 +924,7 @@ internal object GaugePainter {
 
    private fun vviAngle(v: Double): Double {
       val top: Double = if (this.getRu()) 100.0 else 6.0
-      val c: Double = RangesKt.coerceIn(v, -top, top)
+      val c: Double = (v).coerceIn(-top, top)
       return -90.0 + Math.signum(c) * 180.0 * Math.sqrt(Math.abs(c) / top)
    }
 
@@ -949,7 +949,7 @@ internal object GaugePainter {
       }
 
       val var27: Double = if (this.getRu()) 100.0 else 6.0
-      val `this_$iv`: DisplayDraw = DisplayDraw.INSTANCE
+      val `this_$iv`: DisplayDraw = DisplayDraw
       val m: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       val `$this$vvi_u24lambda_u2417`: DisplayDraw.Shapes = m
 
@@ -979,10 +979,10 @@ internal object GaugePainter {
          for (double signx : var33) {
             if (mxxx != 0.0 && mxxx != var27 || !(signx < 0.0)) {
                val var42: Double = Math.toRadians(this.vviAngle(mxxx * signx))
-               DisplayDraw.INSTANCE
+               DisplayDraw
                   .text(
                      g,
-                     if (mxxx == Math.floor(mxxx)) String.valueOf(mxxx.toInt()) else ".5",
+                     if (mxxx == Math.floor(mxxx)) java.lang.String.valueOf(mxxx.toInt()) else ".5",
                      128.0F + Math.sin(var42).toFloat() * 76.0F,
                      128.0F - Math.cos(var42).toFloat() * 76.0F,
                      1.9F,
@@ -1020,7 +1020,7 @@ internal object GaugePainter {
       )
       val hi: Double = Math.toRadians(this.sweep(peakHigh, -3.0, 9.0))
       val lo: Double = Math.toRadians(this.sweep(peakLow, -3.0, 9.0))
-      val `this_$iv`: DisplayDraw = DisplayDraw.INSTANCE
+      val `this_$iv`: DisplayDraw = DisplayDraw
       val `s$iv`: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       `s$iv`.line(128.0F, 128.0F, 128.0F + Math.sin(hi).toFloat() * 90.0F, 128.0F - Math.cos(hi).toFloat() * 90.0F, 3.0F, -30180)
       `s$iv`.line(128.0F, 128.0F, 128.0F + Math.sin(lo).toFloat() * 90.0F, 128.0F - Math.cos(lo).toFloat() * 90.0F, 3.0F, -30180)
@@ -1036,7 +1036,7 @@ internal object GaugePainter {
          val blink: Boolean = System.currentTimeMillis() / 250L % 2L == 0L
          val green: Int = -12128150
          val dimGreen: Int = -14783954
-         val `this_$iv`: DisplayDraw = DisplayDraw.INSTANCE
+         val `this_$iv`: DisplayDraw = DisplayDraw
          val a: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
          val `$this$rwr_u24lambda_u2419`: DisplayDraw.Shapes = a
          DisplayDraw.Shapes.disc$default(a, 128.0F, 128.0F, 120.0F, 0.0F, -16381433, 0, 32, null)
@@ -1065,12 +1065,12 @@ internal object GaugePainter {
 
          for (RwrDisplayState.Threat t : r.getThreats()) {
             val ax: Double = Math.toRadians(var22.getBearing())
-            val var24: Float = RangesKt.coerceIn((float)(outer.toDouble() * (0.92 - 0.62 * var22.getProximity())), outer * 0.3F, outer * 0.92F)
+            val var24: Float = ((float)(outer.toDouble() * (0.92 - 0.62 * var22.getProximity()))).coerceIn(outer * 0.3F, outer * 0.92F)
             val var25: Float = 128.0F + Math.sin(ax).toFloat() * var24
             val var26: Float = 128.0F - Math.cos(ax).toFloat() * var24
             color = if (var22.getType() === RwrDisplayState.Type.MISSILE) -2083798 else (if (var22.getTracking()) -867792 else green)
             if (var22.getType() != RwrDisplayState.Type.MISSILE || blink) {
-               val `this_$ivx`: DisplayDraw = DisplayDraw.INSTANCE
+               val `this_$ivx`: DisplayDraw = DisplayDraw
                val `s$ivx`: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
                switch (GaugePainter.WhenMappings.$EnumSwitchMapping$1[t.getType().ordinal()]) {
                   case 1:
@@ -1129,7 +1129,7 @@ internal object GaugePainter {
    private fun rotorRpm(g: GuiGraphics, s: FlightDisplayState) {
       val var10000: Double = s.getRotorRpm()
       val n2: Double = (var10000 ?: 0.0) * 100.0
-      val nr: Double = RangesKt.coerceAtLeast(n2 - 1.0, 0.0)
+      val nr: Double = (n2 - 1.0).coerceAtLeast(0.0)
       dial$default(
          this, g, this.words("ROTOR", "НЕСУЩИЙ"), this.words("% RPM", "% ОБ"), 0.0, 110.0, 5.0, 10.0, n2, 95.0, 105.0, 105.0, null, null, null, 0, 30720, null
       )
@@ -1139,7 +1139,7 @@ internal object GaugePainter {
    }
 
    private fun glass(g: GuiGraphics) {
-      val `this_$iv`: DisplayDraw = DisplayDraw.INSTANCE
+      val `this_$iv`: DisplayDraw = DisplayDraw
       val `s$iv`: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       val `$this$glass_u24lambda_u2421`: DisplayDraw.Shapes = `s$iv`
       val steps: Int = 24
@@ -1291,7 +1291,7 @@ internal object GaugePainter {
       @JvmStatic
       fun {
          val `$this$associateBy$iv`: Array<Any> = values()
-         val `destination$iv$iv`: java.util.Map = LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(`$this$associateBy$iv`.length), 16))
+         val `destination$iv$iv`: java.util.Map = LinkedHashMap((MapsKt.mapCapacity(`$this$associateBy$iv`.length)).coerceAtLeast(16))
 
          for (Object element$iv$iv : $this$associateBy$iv) {
             `destination$iv$iv`.put(((GaugePainter.Kind)`element$iv$iv`).name(), `element$iv$iv`)

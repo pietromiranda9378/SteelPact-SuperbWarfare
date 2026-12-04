@@ -70,7 +70,7 @@ internal class DisplayPalette(id: String,
 
    public fun finish(g: GuiGraphics, size: Int) {
       if (this.crt) {
-         val `this_$iv`: DisplayDraw = DisplayDraw.INSTANCE
+         val `this_$iv`: DisplayDraw = DisplayDraw
          val `s$iv`: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
          val `$this$finish_u24lambda_u240`: DisplayDraw.Shapes = `s$iv`
          var y: Float = 0.0F
@@ -82,7 +82,7 @@ internal class DisplayPalette(id: String,
 
          for (int k = 0; k < 8; k++) {
             val inset: Float = k * 6
-            val alpha: Int = RangesKt.coerceAtLeast(48 - k * 6, 0)
+            val alpha: Int = (48 - k * 6).coerceAtLeast(0)
             if (alpha == 0) {
                break
             }
@@ -111,7 +111,7 @@ internal class DisplayPalette(id: String,
          var var4: String
          run label43@{
             if (style != null) {
-               var4 = StringsKt.trim(style).toString()
+               var4 = (style).trim().toString()
                if (var4 != null) {
                   var4 = var4.toUpperCase(Locale.ROOT)
                   return@label43

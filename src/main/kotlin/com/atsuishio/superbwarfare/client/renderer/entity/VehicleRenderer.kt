@@ -73,7 +73,7 @@ public abstract class VehicleRenderer<T> : GeoEntityRenderer<T> where T : Vehicl
       if (var4 != null) {
          return var4.toInt()
       } else {
-         val var10000: Int = VehicleLightSampling.INSTANCE
+         val var10000: Int = VehicleLightSampling
             .skyLightOverride(pos.getY(), level.getMinBuildHeight(), level.getMaxBuildHeight(), level.dimensionType().hasSkyLight())
          val var7: Int = var10000 ?: super.m_114508_(vehicle, pos)
          return if (var7 < 15
@@ -95,7 +95,7 @@ public abstract class VehicleRenderer<T> : GeoEntityRenderer<T> where T : Vehicl
          if (var4 != null) {
             return var4.toInt()
          } else {
-            val var10000: Int = VehicleLightSampling.INSTANCE
+            val var10000: Int = VehicleLightSampling
                .blockLightOverride(pos.getY(), level.getMinBuildHeight(), level.getMaxBuildHeight(), vehicle.isOnFire())
             return var10000 ?: super.m_6086_(vehicle, pos)
          }
@@ -114,7 +114,7 @@ public abstract class VehicleRenderer<T> : GeoEntityRenderer<T> where T : Vehicl
          this.currentRenderEntity = entityIn
          val backendId: ResourceLocation = VehicleResource.getDefault(entityIn).getModel().getGeometryBackend()
          poseStack.pushPose()
-         val presentation: VehicleChassisPresentation = FarVehicleClient.INSTANCE
+         val presentation: VehicleChassisPresentation = FarVehicleClient
             .renderPresentation(entityIn, partialTicks, entityIn.resolveChassisPresentation(partialTicks))
          this.currentChassisPresentation = presentation
          val chassisOffset: Vec3 = presentation.getAnchor().subtract(entityIn.getLegacyInterpolatedPosition(partialTicks))
@@ -304,13 +304,13 @@ public abstract class VehicleRenderer<T> : GeoEntityRenderer<T> where T : Vehicl
             backendPass.setHandled(this.vehicleRenderBackendHost.render(backendPass.getContext()))
             label32@
             if (backendPass.getHandled()) {
-               var var10000: java.util.List = this.getRenderLayers()
+               var var10000 = this.getRenderLayers()
                if (var10000.isEmpty()) {
                   val name: java.util.Map = this.dogTagModels
                   val `key$iv`: Any = backendPass.getContext().getNativeModel()
                   val `value$iv`: Any = name.get(`key$iv`)
                   if (`value$iv` == null) {
-                     val var10001: java.util.List = backendPass.getContext().getNativeModel().topLevelBones()
+                     val var10001 = backendPass.getContext().getNativeModel().topLevelBones()
                      val `answer$iv`: Any = this.hasDogTag(var10001)
                      name.put(`key$iv`, `answer$iv`)
                      var10000 = (java.util.List)`answer$iv`
@@ -323,7 +323,7 @@ public abstract class VehicleRenderer<T> : GeoEntityRenderer<T> where T : Vehicl
                   }
                }
 
-               val var10003: java.util.List = backendPass.getContext().getNativeModel().topLevelBones()
+               val var10003 = backendPass.getContext().getNativeModel().topLevelBones()
                this.renderNativeBoneLifecycleOnly(
                   poseStack,
                   (T)animatable,
@@ -345,7 +345,7 @@ public abstract class VehicleRenderer<T> : GeoEntityRenderer<T> where T : Vehicl
       }
 
       val var22: String = bone.getName()
-      if (StringsKt.endsWith$default(var22, "_dogTag", false, 2, null)) {
+      if ((var22).endsWith("_dogTag")) {
          bone.setHidden(true)
          VehicleDogTagRenderer.render(poseStack, animatable, bone, bufferSource, packedLight, this.getTextureLocation((T)animatable))
       }
@@ -360,7 +360,7 @@ public abstract class VehicleRenderer<T> : GeoEntityRenderer<T> where T : Vehicl
       if (bones is java.util.Collection && (bones as java.util.Collection).isEmpty()) {
          var9 = false
       } else {
-         val var4: java.util.Iterator = bones.iterator()
+         val var4 = bones.iterator()
 
          while (true) {
             if (!var4.hasNext()) {
@@ -371,8 +371,8 @@ public abstract class VehicleRenderer<T> : GeoEntityRenderer<T> where T : Vehicl
             run label24@{
                val it: GeoBone = var4.next() as GeoBone
                val var10000: String = it.getName()
-               if (!StringsKt.endsWith$default(var10000, "_dogTag", false, 2, null)) {
-                  val var10001: java.util.List = it.getChildBones()
+               if (!(var10000).endsWith("_dogTag")) {
+                  val var10001 = it.getChildBones()
                   if (!this.hasDogTag(var10001)) {
                      var9 = false
                      return@label24
@@ -407,7 +407,7 @@ public abstract class VehicleRenderer<T> : GeoEntityRenderer<T> where T : Vehicl
       for (GeoBone bone : bones) {
          poseStack.pushPose()
          val var10000: String = bone.getName()
-         if (StringsKt.endsWith$default(var10000, "_dogTag", false, 2, null)) {
+         if ((var10000).endsWith("_dogTag")) {
             bone.setHidden(true)
             VehicleDogTagRenderer.render(poseStack, animatable, bone, bufferSource, packedLight, this.getTextureLocation((T)animatable))
          }
@@ -420,7 +420,7 @@ public abstract class VehicleRenderer<T> : GeoEntityRenderer<T> where T : Vehicl
          }
 
          if (!bone.isHidingChildren()) {
-            val var10003: java.util.List = bone.getChildBones()
+            val var10003 = bone.getChildBones()
             this.renderNativeBoneLifecycleOnly(
                poseStack, (T)animatable, var10003, renderType, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay
             )
@@ -498,10 +498,10 @@ public abstract class VehicleRenderer<T> : GeoEntityRenderer<T> where T : Vehicl
          return SmartTextureBrightener.getSmartBrightenedTexture(var10000, 3.0F)
       } else if (darkWreck && explicitWreckTexture == null) {
          if (animatable.getVehicleType() != VehicleType.AIRPLANE && animatable.getVehicleType() != VehicleType.HELICOPTER) {
-            val var9: TextureBrightnessHandler = TextureBrightnessHandler.INSTANCE
+            val var9: TextureBrightnessHandler = TextureBrightnessHandler
             var10000 = var9.getBrightenedTexture(var10000, 0.3F)
          } else if (animatable.getSympatheticDetonated()) {
-            val var7: TextureBrightnessHandler = TextureBrightnessHandler.INSTANCE
+            val var7: TextureBrightnessHandler = TextureBrightnessHandler
             var10000 = var7.getBrightenedTexture(var10000, 0.7F)
          } else {
             var10000 = var10000
@@ -658,7 +658,7 @@ public abstract class VehicleRenderer<T> : GeoEntityRenderer<T> where T : Vehicl
                return false
             } else if (!(this.chassisPresentation == var2.chassisPresentation)) {
                return false
-            } else if (Float.compare(this.entityYaw, var2.entityYaw) != 0) {
+            } else if (java.lang.Float.compare(this.entityYaw, var2.entityYaw) != 0) {
                return false
             } else if (!(this.preVehicleAxisPose == var2.preVehicleAxisPose)) {
                return false

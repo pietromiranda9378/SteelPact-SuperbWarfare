@@ -169,7 +169,7 @@ internal object VehicleSystemGlyphs {
 
    public fun draw(g: GuiGraphics, rows: List<String>, x: Int, y: Int, pixel: Int, fill: Int, outline: Int = fill) {
       if (fill != outline) {
-         val var8: java.util.Iterator = rows.iterator()
+         val var8 = rows.iterator()
          var var9: Int = 0
 
          while (var8.hasNext()) {
@@ -185,7 +185,7 @@ internal object VehicleSystemGlyphs {
          }
       }
 
-      val var16: java.util.Iterator = rows.iterator()
+      val var16 = rows.iterator()
       var var17: Int = 0
 
       while (var16.hasNext()) {

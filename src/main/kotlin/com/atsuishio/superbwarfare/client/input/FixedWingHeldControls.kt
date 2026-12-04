@@ -43,7 +43,7 @@ public class FixedWingHeldControls<K> {
    public fun mask(): Int {
       val `$this$fold$iv`: java.lang.Iterable = (IntRange(0, 3)) as java.lang.Iterable
       var `accumulator$iv`: Int = 0
-      val var5: java.util.Iterator = `$this$fold$iv`.iterator()
+      val var5 = `$this$fold$iv`.iterator()
 
       while (var5.hasNext()) {
          val `element$iv`: Int = (var5 as IntIterator).nextInt()

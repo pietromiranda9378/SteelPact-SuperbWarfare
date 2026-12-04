@@ -25,7 +25,7 @@ internal object AircraftCountermeasureHud {
       flareNeeded: Int = 2,
       chaffNeeded: Int = 1
    ): List<com.atsuishio.superbwarfare.client.overlay.AircraftCountermeasureHud.Row> {
-      val var15: java.util.List = CollectionsKt.createListBuilder()
+      val var15 = CollectionsKt.createListBuilder()
       if (flares) {
          var15.add(rows$lambda$2$row(unlimited, "FLARES", flareStock, flareNeeded, flareCooldown, false, flareKey, respondFlare))
       }
@@ -51,7 +51,7 @@ internal object AircraftCountermeasureHud {
 
    public fun warning(radarLock: Boolean, incoming: Boolean, elapsedMillis: Long): String? {
       return if (radarLock && incoming)
-         (if (RangesKt.coerceAtLeast(elapsedMillis, 0L) / 700L % 2L == 0L) "RADAR LOCK" else "INCOMING")
+         (if ((elapsedMillis).coerceAtLeast(0L) / 700L % 2L == 0L) "RADAR LOCK" else "INCOMING")
          else
          (if (incoming) "INCOMING" else (if (radarLock) "RADAR LOCK" else null))
    }
@@ -64,7 +64,7 @@ internal object AircraftCountermeasureHud {
    fun `rows$lambda$2$row`(
       `$unlimited`: Boolean, label: String, count: Int, needed: Int, ticks: Int, active: Boolean, key: String, respond: Boolean
    ): AircraftCountermeasureHud.Row {
-      var var10001: String = if (`$unlimited`) "∞" else String.valueOf(RangesKt.coerceAtLeast(count, 0))
+      var var10001: String = if (`$unlimited`) "∞" else java.lang.String.valueOf((count).coerceAtLeast(0))
       val var8: Int = ticks
       val var17: Boolean = var8.toInt() > 0
       var var10000: String = label
@@ -76,7 +76,7 @@ internal object AircraftCountermeasureHud {
          val var24: Int = var10003.toInt()
          val var11: Locale = Locale.ROOT
          val var13: Array<Any> = new Object[]{var24.toDouble() / 20.0}
-         var10000 = String.format(var11, "%.1fs", Arrays.copyOf(var13, var13.length))
+         var10000 = java.lang.String.format(var11, "%.1fs", Arrays.copyOf(var13, var13.length))
          var10000 = label
          var10001 = var10001
          var10002 = key

@@ -15,14 +15,14 @@ internal object AircraftLoadoutLayout {
       bottomClearance: Int = 48,
       leftClearance: Int = 2
    ): List<com.atsuishio.superbwarfare.client.aircraft.AircraftLoadoutLayout.Placement> {
-      val left: Int = RangesKt.coerceIn(leftClearance, 2, RangesKt.coerceAtLeast(width - 20 - 2, 2))
-      val right: Int = RangesKt.coerceAtLeast(width - 20 - 2, left)
-      val bottom: Int = RangesKt.coerceAtLeast(height - bottomClearance - 14 - bayRows * 23, 52)
+      val left: Int = (leftClearance).coerceIn(2, (width - 20 - 2).coerceAtLeast(2))
+      val right: Int = (width - 20 - 2).coerceAtLeast(left)
+      val bottom: Int = (height - bottomClearance - 14 - bayRows * 23).coerceAtLeast(52)
       val assigned: ArrayList = ArrayList()
 
-      for (AircraftLoadoutLayout.Anchor anchor : CollectionsKt.sortedWith(anchors, new AircraftLoadoutLayout$place$$inlined$sortedBy$1())) {
-         val var38: Pair = TuplesKt.to(RangesKt.coerceIn(var37.getX() - 10, left, right), RangesKt.coerceIn(var37.getY() + 12, 52, bottom))
-         var var10000: java.util.Collection = listOf(var38)
+      for (AircraftLoadoutLayout.Anchor anchor : (anchors).sortedWith(new AircraftLoadoutLayout$place$$inlined$sortedBy$1())) {
+         val var38: Pair = TuplesKt.to((var37.getX() - 10).coerceIn(left, right), (var37.getY() + 12).coerceIn(52, bottom))
+         var var10000 = listOf(var38)
          val position: java.lang.Iterable = RangesKt.step((IntRange(52, bottom)) as IntProgression, 18) as java.lang.Iterable
          val `$i$f$minByOrNull`: java.util.Collection = ArrayList()
          var `minElem$iv`: Any = position.iterator()
@@ -30,7 +30,7 @@ internal object AircraftLoadoutLayout {
          while (minElem$iv.hasNext()) {
             val `e$iv`: Int = (`minElem$iv` as IntIterator).nextInt()
             val var26: java.lang.Iterable = RangesKt.step((IntRange(left, right)) as IntProgression, 24) as java.lang.Iterable
-            val `destination$iv$ivx`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var26, 10))
+            val `destination$iv$ivx`: java.util.Collection = ArrayList(10)
             val `$i$f$none`: java.util.Iterator = var26.iterator()
 
             while ($i$f$none.hasNext()) {
@@ -51,7 +51,7 @@ internal object AircraftLoadoutLayout {
             if (assigned is java.util.Collection && (assigned as java.util.Collection).isEmpty()) {
                var68 = true
             } else {
-               val var66: java.util.Iterator = var64.iterator()
+               val var66 = var64.iterator()
 
                while (true) {
                   if (!var66.hasNext()) {
@@ -72,7 +72,7 @@ internal object AircraftLoadoutLayout {
             }
          }
 
-         val var43: java.util.Iterator = (`destination$iv$ivx` as java.util.List).iterator()
+         val var43 = (`destination$iv$ivx` as java.util.List).iterator()
          if (!var43.hasNext()) {
             var10000 = null
          } else {
@@ -97,7 +97,7 @@ internal object AircraftLoadoutLayout {
                      + Math.pow(
                         (double)(((var52 as Pair).component2() as java.lang.Number).toInt() - (var38.getSecond() as java.lang.Number).toInt()), 2.toDouble()
                      )
-                  if (Double.compare(var48, var56) > 0) {
+                  if (java.lang.Double.compare(var48, var56) > 0) {
                      `minElem$iv` = var52
                      var48 = var56
                   }

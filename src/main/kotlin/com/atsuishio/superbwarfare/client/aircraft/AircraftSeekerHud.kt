@@ -23,13 +23,13 @@ public object AircraftSeekerHud {
    }
 
    internal fun angularRadiusPixels(halfAngleDeg: Double, fovYDeg: Double, screenHeight: Int): Double {
-      return if (!Double.isInfinite(halfAngleDeg)
-            && !Double.isNaN(halfAngleDeg)
-            && !Double.isInfinite(fovYDeg)
-            && !Double.isNaN(fovYDeg)
+      return if (!java.lang.Double.isInfinite(halfAngleDeg)
+            && !java.lang.Double.isNaN(halfAngleDeg)
+            && !java.lang.Double.isInfinite(fovYDeg)
+            && !java.lang.Double.isNaN(fovYDeg)
             && screenHeight > 0)
-         Math.tan(Math.toRadians(RangesKt.coerceIn(halfAngleDeg, 0.25, 85.0)))
-            / Math.tan(Math.toRadians(RangesKt.coerceIn(fovYDeg, 5.0, 170.0) * 0.5))
+         Math.tan(Math.toRadians((halfAngleDeg).coerceIn(0.25, 85.0)))
+            / Math.tan(Math.toRadians((fovYDeg).coerceIn(5.0, 170.0) * 0.5))
             * (screenHeight * 0.5)
          else
          0.0
@@ -63,22 +63,20 @@ public object AircraftSeekerHud {
             val projectedCentre: Vec3 = var10000
             if (!(var10000.z <= 0.01)) {
                var fovYDeg: Double = var10000.x
-               if (!Double.isInfinite(var10000.x) && !Double.isNaN(fovYDeg)) {
+               if (!java.lang.Double.isInfinite(var10000.x) && !java.lang.Double.isNaN(fovYDeg)) {
                   fovYDeg = var10000.y
-                  if (!Double.isInfinite(var10000.y) && !Double.isNaN(fovYDeg)) {
+                  if (!java.lang.Double.isInfinite(var10000.y) && !java.lang.Double.isNaN(fovYDeg)) {
                      var fittedRadius: Double
                      var innerTrackerRadius: Double
                      run label184@{
-                        fovYDeg = RangesKt.coerceIn((double)(mc.options.fov().get() as java.lang.Number).toInt(), 30.0, 110.0)
+                        fovYDeg = ((double)(mc.options.fov().get() as java.lang.Number).toInt()).coerceIn(30.0, 110.0)
                         fittedRadius = if (search != null)
                            search.getRadius()
                            else
-                           RangesKt.coerceIn(
-                              this.angularRadiusPixels$superbwarfare(seek.getConeDegrees(), fovYDeg, height), 8.0, Math.max(width, height).toDouble() * 1.5
-                           )
+                           (this.angularRadiusPixels$superbwarfare(seek.getConeDegrees(), fovYDeg, height)).coerceIn(8.0, Math.max(width, height).toDouble() * 1.5)
                         val trackerHalfAngle: Double = if (seek.getFovDegrees() > 0.0) seek.getFovDegrees() * 0.5 else 0.0
                         innerTrackerRadius = if (trackerHalfAngle > 0.0 && trackerHalfAngle < seek.getConeDegrees() * 0.85)
-                           RangesKt.coerceIn(this.angularRadiusPixels$superbwarfare(trackerHalfAngle, fovYDeg, height), 5.0, fittedRadius * 0.85)
+                           (this.angularRadiusPixels$superbwarfare(trackerHalfAngle, fovYDeg, height)).coerceIn(5.0, fittedRadius * 0.85)
                            else
                            0.0
                         if (target != null) {
@@ -87,9 +85,9 @@ public object AircraftSeekerHud {
                               run label179@{
                                  if (var10000.z > 0.01) {
                                     var i: Double = var10000.x
-                                    if (!Double.isInfinite(var10000.x) && !Double.isNaN(i)) {
+                                    if (!java.lang.Double.isInfinite(var10000.x) && !java.lang.Double.isNaN(i)) {
                                        i = var10000.y
-                                       if (!Double.isInfinite(var10000.y) && !Double.isNaN(i)) {
+                                       if (!java.lang.Double.isInfinite(var10000.y) && !java.lang.Double.isNaN(i)) {
                                           var72 = true
                                           return@label179
                                        }
@@ -136,7 +134,7 @@ public object AircraftSeekerHud {
                      try {
                         if (SetsKt.setOf(new String[]{"ANTI_RADIATION", "GROUND_INFRARED"}).contains(seek.getGuidanceMode())) {
                            val var59: Double = circle.getRadius()
-                           val var63: java.util.List = listOf(
+                           val var63 = listOf(
                               new Vec3[]{
                                  Vec3(circle.getX() - var59, circle.getY() - var59, 1.0),
                                  Vec3(circle.getX() + var59, circle.getY() - var59, 1.0),
@@ -304,12 +302,12 @@ public object AircraftSeekerHud {
             return false
          } else {
             val var2: AircraftSeekerHud.Search = other as AircraftSeekerHud.Search
-            if (Double.compare(this.x, (other as AircraftSeekerHud.Search).x) != 0) {
+            if (java.lang.Double.compare(this.x, (other as AircraftSeekerHud.Search).x) != 0) {
                return false
-            } else if (Double.compare(this.y, var2.y) != 0) {
+            } else if (java.lang.Double.compare(this.y, var2.y) != 0) {
                return false
             } else {
-               return Double.compare(this.radius, var2.radius) == 0
+               return java.lang.Double.compare(this.radius, var2.radius) == 0
             }
          }
       }

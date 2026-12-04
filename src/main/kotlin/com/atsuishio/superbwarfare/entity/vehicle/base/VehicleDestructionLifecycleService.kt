@@ -201,7 +201,7 @@ internal class VehicleDestructionLifecycleService(vehicle: VehicleEntity) {
       this.vehicle.setWreck(true)
       val destroyInfo: DestroyInfo = this.vehicle.computed().getDestroyInfo()
       if (!this.getAircraft() && !destroyInfo.getNoWreck() && this.vehicle.getHealth() <= -this.vehicle.getMaxHealth()) {
-         this.vehicle.setHealth(RangesKt.coerceAtMost(-this.vehicle.getMaxHealth() + 1.0F, 0.0F))
+         this.vehicle.setHealth((-this.vehicle.getMaxHealth() + 1.0F).coerceAtMost(0.0F))
       }
 
       if (this.vehicle.getVehicleType() != VehicleType.AIRPLANE && this.vehicle.getVehicleType() != VehicleType.HELICOPTER) {
@@ -280,12 +280,12 @@ internal class VehicleDestructionLifecycleService(vehicle: VehicleEntity) {
       if (!VehicleDestructionContexts.cosmeticTurret(vehicleId)) {
          this.spawnTurretWreckEntity(var10000, var10000, vehicleId, context)
       } else {
-         this.vehicle.setAircraftWreckMotionX(RangesKt.coerceIn(var10000.x, -99.0, 99.0).toFloat())
-         this.vehicle.setAircraftWreckMotionY(RangesKt.coerceIn(var10000.y, -99.0, 99.0).toFloat())
-         this.vehicle.setAircraftWreckMotionZ(RangesKt.coerceIn(var10000.z, -99.0, 99.0).toFloat())
+         this.vehicle.setAircraftWreckMotionX((var10000.x).coerceIn(-99.0, 99.0).toFloat())
+         this.vehicle.setAircraftWreckMotionY((var10000.y).coerceIn(-99.0, 99.0).toFloat())
+         this.vehicle.setAircraftWreckMotionZ((var10000.z).coerceIn(-99.0, 99.0).toFloat())
          val var14: ResourceLocation = context.turretCrushPolicyId()
          if (var14 != null) {
-            val var15: TurretLandingCrush = TurretLandingCrush.INSTANCE
+            val var15: TurretLandingCrush = TurretLandingCrush
             val var10001: VehicleEntity = this.vehicle
             var15.start(var10001, var10000, var10000, var14)
          }
@@ -300,14 +300,14 @@ internal class VehicleDestructionLifecycleService(vehicle: VehicleEntity) {
       turretWreckEntity.setPos(position.x, position.y, position.z)
       turretWreckEntity.setDeltaMovement(launch)
       val quaternion: Quaterniond = VectorTool.combineRotationsTurret(1.0F, this.vehicle)
-      turretWreckEntity.setVehicleName(String.valueOf(vehicleId))
+      turretWreckEntity.setVehicleName(java.lang.String.valueOf(vehicleId))
       var var10001: ResourceLocation = context.wreckVisualId()
       if (var10001 == null) {
          var10001 = vehicleId
       }
 
       run label14@{
-         turretWreckEntity.setWreckVisualId(String.valueOf(var10001))
+         turretWreckEntity.setWreckVisualId(java.lang.String.valueOf(var10001))
          var10001 = context.turretCrushPolicyId()
          if (var10001 != null) {
             var8 = var10001.toString()

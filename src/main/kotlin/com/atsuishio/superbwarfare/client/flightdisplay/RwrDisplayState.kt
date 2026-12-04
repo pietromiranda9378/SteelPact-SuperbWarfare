@@ -193,9 +193,9 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
          if ((list as? ClientLevel) != null) {
             val var28: JsonArray = json.getAsJsonArray("RwrThreats")
             if (var28 != null) {
-               val var27: ArrayList = ArrayList(var28.size())
-               val var29: java.util.Iterator = var28.iterator()
-               val var6: java.util.Iterator = var29
+               val var27 = ArrayList(var28.size())
+               val var29 = var28.iterator()
+               val var6 = var29
 
                while (var6.hasNext()) {
                   val elem: JsonElement = var6.next() as JsonElement
@@ -210,12 +210,12 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                            val var32: JsonElement = obj.get("Z")
                            if (var32 != null) {
                               val z: Double = var32.getAsDouble()
-                              if (!Double.isInfinite(x)
-                                 && !Double.isNaN(x)
-                                 && !Double.isInfinite(y)
-                                 && !Double.isNaN(y)
-                                 && !Double.isInfinite(z)
-                                 && !Double.isNaN(z)) {
+                              if (!java.lang.Double.isInfinite(x)
+                                 && !java.lang.Double.isNaN(x)
+                                 && !java.lang.Double.isInfinite(y)
+                                 && !java.lang.Double.isNaN(y)
+                                 && !java.lang.Double.isInfinite(z)
+                                 && !java.lang.Double.isNaN(z)) {
                                  run label111@{
                                     val var33: JsonElement = obj.get("Kind")
                                     if (var33 != null) {
@@ -251,7 +251,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                                     if (var39 != null) {
                                        val var21: Double = var39.getAsDouble()
                                        val it: Double = var21.toDouble()
-                                       val var40: Double = if (!Double.isInfinite(it) && !Double.isNaN(it) && it > 0.0)
+                                       val var40: Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it) && it > 0.0)
                                           var21
                                           else
                                           null
@@ -309,7 +309,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
             val selfCrew: Entity = var102
             val candidates: ArrayList = ArrayList()
             val seen: HashSet = HashSet()
-            val var32: HashSet = HashSet()
+            val var32 = HashSet()
             seen.add(vehicle.getUUID().toString())
             var32.add(vehicle.getId())
             val var103: RwrDisplayState.Companion.ServerFeed = RwrDisplayState.access$getServerFeed$cp()
@@ -341,7 +341,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
 
                   val var48: Vec3 = cm.getPos().subtract(self)
                   val var56: Double = var48.length()
-                  if (!Double.isInfinite(var56) && !Double.isNaN(var56) && !(var56 < 1.0)) {
+                  if (!java.lang.Double.isInfinite(var56) && !java.lang.Double.isNaN(var56) && !(var56 < 1.0)) {
                      val `e$iv`: String = cm.getKind()
                      var var106: Triple
                      switch (e$iv.hashCode()) {
@@ -386,7 +386,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                      candidates.add(
                         RwrDisplayState.Companion.Candidate(
                            RwrDisplayState.Threat(
-                              Math.toDegrees(Math.atan2(-local.x, local.z)), RangesKt.coerceIn(1.0 - var56 / var81, 0.05, 1.0), var72, var24
+                              Math.toDegrees(Math.atan2(-local.x, local.z)), (1.0 - var56 / var81).coerceIn(0.05, 1.0), var72, var24
                            ),
                            false
                         )
@@ -448,7 +448,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                                  continue
                               }
 
-                              val var108: java.util.List = (var40 as VehicleEntity).getPassengers()
+                              val var108 = (var40 as VehicleEntity).getPassengers()
                               if (var108.isEmpty()
                                  || !(var40 as VehicleEntity).onGround()
                                  || var57 > 1500.0
@@ -478,7 +478,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                            RwrDisplayState.Companion.Candidate(
                               RwrDisplayState.Threat(
                                  Math.toDegrees(Math.atan2(-var74.x, var74.z)),
-                                 RangesKt.coerceIn(1.0 - (var109.getSecond() as java.lang.Number).toDouble(), 0.0, 1.0),
+                                 (1.0 - (var109.getSecond() as java.lang.Number).toDouble()).coerceIn(0.0, 1.0),
                                  var109.getFirst() as RwrDisplayState.Type,
                                  var109.getFirst() === RwrDisplayState.Type.MISSILE
                               ),
@@ -500,7 +500,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                      && FarVehicleCopies.isRadarEmitting(var50)) {
                      val var58: Vec3 = Vec3(var50.getX() - self.x, var50.getY() - self.y, var50.getZ() - self.z)
                      val `destination$iv$iv`: Double = var58.length()
-                     if (!Double.isInfinite(`destination$iv$iv`) && !Double.isNaN(`destination$iv$iv`) && !(`destination$iv$iv` < 2.0)) {
+                     if (!java.lang.Double.isInfinite(`destination$iv$iv`) && !java.lang.Double.isNaN(`destination$iv$iv`) && !(`destination$iv$iv` < 2.0)) {
                         val var75: Vec3 = var58.reverse()
                         val var110: Pair
                         if (!var50.getGrounded()) {
@@ -526,7 +526,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                            RwrDisplayState.Companion.Candidate(
                               RwrDisplayState.Threat(
                                  Math.toDegrees(Math.atan2(-var90.x, var90.z)),
-                                 RangesKt.coerceIn(1.0 - (var110.getSecond() as java.lang.Number).toDouble(), 0.0, 1.0),
+                                 (1.0 - (var110.getSecond() as java.lang.Number).toDouble()).coerceIn(0.0, 1.0),
                                  var110.getFirst() as RwrDisplayState.Type,
                                  false
                               ),
@@ -544,7 +544,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                if (candidates is java.util.Collection && (candidates as java.util.Collection).isEmpty()) {
                   var111 = true
                } else {
-                  val var51: java.util.Iterator = var37.iterator()
+                  val var51 = var37.iterator()
 
                   while (true) {
                      if (!var51.hasNext()) {
@@ -562,7 +562,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
 
                if (var111) {
                   val var43: java.lang.Iterable = candidates
-                  val var63: java.util.Collection = ArrayList()
+                  val var63 = ArrayList()
 
                   for (Object element$iv$iv : $this$filter$iv) {
                      if ((var85 as RwrDisplayState.Companion.Candidate).getThreat().getType() != RwrDisplayState.Type.MISSILE
@@ -571,7 +571,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                      }
                   }
 
-                  val var60: java.util.Iterator = (var63 as java.util.List).iterator()
+                  val var60 = (var63 as java.util.List).iterator()
                   val var112: Any
                   if (!var60.hasNext()) {
                      var112 = null
@@ -585,7 +585,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                         do {
                            val var78: Any = var60.next()
                            val var87: Double = (var78 as RwrDisplayState.Companion.Candidate).getThreat().getProximity()
-                           if (Double.compare(var70, var87) < 0) {
+                           if (java.lang.Double.compare(var70, var87) < 0) {
                               var64 = var78
                               var70 = var87
                            }
@@ -603,16 +603,13 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
             }
 
             val var45: java.lang.Iterable = candidates
-            val var65: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(candidates, 10))
+            val var65 = ArrayList(10)
 
             for (Object item$iv$iv : $this$map$iv) {
                var65.add((var88 as RwrDisplayState.Companion.Candidate).getThreat())
             }
 
-            val var39: java.util.List = CollectionsKt.sortedWith(
-               var65 as java.util.List,
-               new RwrDisplayState$Companion$sample$$inlined$thenByDescending$1(new RwrDisplayState$Companion$sample$$inlined$compareByDescending$1())
-            )
+            val var39 = (var65 as java.util.List).sortedWith(new RwrDisplayState$Companion$sample$$inlined$thenByDescending$1(new RwrDisplayState$Companion$sample$$inlined$compareByDescending$1()))
             val var47: Pair = vehicle.getCountermeasureCartridges()
             return RwrDisplayState(
                CollectionsKt.take(var39, 12),
@@ -642,7 +639,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                if (var10000 as java.lang.Iterable is java.util.Collection && ((var10000 as java.lang.Iterable) as java.util.Collection).isEmpty()) {
                   var10 = false
                } else {
-                  val var6: java.util.Iterator = `$this$any$iv`.iterator()
+                  val var6 = `$this$any$iv`.iterator()
 
                   while (true) {
                      if (!var6.hasNext()) {
@@ -701,7 +698,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
             run label33@{
                if (snap.getParts().getAimPresentationValid()) {
                   val rad: Float = snap.getParts().getTurretWorldYawDegrees()
-                  if (!Float.isInfinite(rad) && !Float.isNaN(rad)) {
+                  if (!java.lang.Float.isInfinite(rad) && !java.lang.Float.isNaN(rad)) {
                      var10000 = snap.getParts().getTurretWorldYawDegrees()
                      return@label33
                   }
@@ -870,7 +867,7 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
                } else if (this.entityId != var2.entityId) {
                   return false
                } else {
-                  return Double.compare(this.range, var2.range) == 0
+                  return java.lang.Double.compare(this.range, var2.range) == 0
                }
             }
          }
@@ -931,9 +928,9 @@ public data class RwrDisplayState @JvmOverloads  public constructor(threats: Lis
             return false
          } else {
             val var2: RwrDisplayState.Threat = other as RwrDisplayState.Threat
-            if (Double.compare(this.bearing, (other as RwrDisplayState.Threat).bearing) != 0) {
+            if (java.lang.Double.compare(this.bearing, (other as RwrDisplayState.Threat).bearing) != 0) {
                return false
-            } else if (Double.compare(this.proximity, var2.proximity) != 0) {
+            } else if (java.lang.Double.compare(this.proximity, var2.proximity) != 0) {
                return false
             } else if (this.type != var2.type) {
                return false

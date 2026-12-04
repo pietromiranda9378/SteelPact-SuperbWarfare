@@ -52,7 +52,7 @@ public object FriendlyVehicleMarker {
                }
             }
 
-            friendly = CollectionsKt.toSet(`destination$iv$iv` as java.util.List)
+            friendly = (`destination$iv$iv` as java.util.List).toSet()
             level = var10000
             expires = var10000.getGameTime() + 30
          }
@@ -77,7 +77,7 @@ public object FriendlyVehicleMarker {
          poses.pushPose()
 
          try {
-            poses.translate(0.0, RangesKt.coerceIn(vehicle.getBoundingBox().maxY - vehicle.getY(), 0.7, 16.0) + (size * 0.3F).toDouble() + 0.25, 0.0)
+            poses.translate(0.0, (vehicle.getBoundingBox().maxY - vehicle.getY()).coerceIn(0.7, 16.0) + (size * 0.3F).toDouble() + 0.25, 0.0)
             poses.mulPose(mc.gameRenderer.getMainCamera().rotation())
             poses.scale(size, size, size)
             val matrix: Matrix4f = poses.last().pose()

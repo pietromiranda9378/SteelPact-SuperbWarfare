@@ -9,7 +9,7 @@ public object FixedWingJoystickSensitivity {
 
    @JvmStatic
    public fun normalize(value: Double): Double {
-      return if (!Double.isInfinite(value) && !Double.isNaN(value)) RangesKt.coerceIn(value, 0.1, 2.0) else 1.0
+      return if (!java.lang.Double.isInfinite(value) && !java.lang.Double.isNaN(value)) (value).coerceIn(0.1, 2.0) else 1.0
    }
 
    @JvmStatic

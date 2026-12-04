@@ -90,7 +90,7 @@ internal class ProjectileVisualFlights {
                val startVelocity: Vec3 = f.getVelocity()
                val motion: Vec3 = f.displacement()
                val next: Vec3 = previous.add(motion)
-               var10000 = LoadedProjectileFlight.INSTANCE
+               var10000 = LoadedProjectileFlight
                val floorPoint: Vec3 = var10000.floorPoint(previous, next, floor)
                if (f.getMayExtend()) {
                   var var10002: Vec3 = floorPoint

@@ -99,7 +99,7 @@ public object ClientProjectileTerrainImpacts {
 
    private final var impactPresenter: Predicate<ClientTerrainImpact>?
    private final val tracking: HashMap<UUID, Int> = HashMap()
-   private final val recentDistances: DoubleArray = new double[32]
+   private final val recentDistances: DoubleArray = DoubleArray(32)
    private final var distanceIndex: Int
    private final var renderRadius: Int
    private final val columns: Long2ObjectOpenHashMap<LevelChunk?> = Long2ObjectOpenHashMap()
@@ -132,8 +132,8 @@ public object ClientProjectileTerrainImpacts {
 
    internal fun crossesGap(level: ClientLevel, from: Vec3, to: Vec3): Boolean {
       this.attach(level)
-      val `this_$iv`: LoadedProjectileFlight = LoadedProjectileFlight.INSTANCE
-      var `x$iv$iv`: Int = LoadedProjectileFlight.access$column(LoadedProjectileFlight.INSTANCE, from.x)
+      val `this_$iv`: LoadedProjectileFlight = LoadedProjectileFlight
+      var `x$iv$iv`: Int = LoadedProjectileFlight.access$column(LoadedProjectileFlight, from.x)
       var `z$iv$iv`: Int = LoadedProjectileFlight.access$column(`this_$iv`, from.z)
       val `lastX$iv$iv`: Int = LoadedProjectileFlight.access$column(`this_$iv`, to.x)
       val `lastZ$iv$iv`: Int = LoadedProjectileFlight.access$column(`this_$iv`, to.z)
@@ -179,7 +179,7 @@ public object ClientProjectileTerrainImpacts {
    private fun observe(point: Vec3) {
       val mc: Minecraft = Minecraft.getInstance()
       val distance: Double = point.distanceToSqr(mc.gameRenderer.getMainCamera().getPosition())
-      val nativeRange: Double = RangesKt.coerceAtLeast(mc.options.getEffectiveRenderDistance() - 1, 1) * 16.0
+      val nativeRange: Double = (mc.options.getEffectiveRenderDistance() - 1).coerceAtLeast(1) * 16.0
       if (!(distance <= nativeRange * nativeRange) && !(distance <= recentDistances[distanceIndex])) {
          recentDistances[distanceIndex] = distance
          renderRadius = Math.max(renderRadius, Math.ceil.toInt()(Math.sqrt(distance)) + 32)
@@ -211,7 +211,7 @@ public object ClientProjectileTerrainImpacts {
          run label130@{
             level = world
             if (context.getVisualOnly()) {
-               val result: ProjectileClearTerrain = ProjectileClearTerrain.INSTANCE
+               val result: ProjectileClearTerrain = ProjectileClearTerrain
                val var10000: Vec3 = context.getFrom()
                val var42: Vec3 = context.getTo()
                var var43: ProjectileClearTerrain.Coverage
@@ -349,7 +349,7 @@ public object ClientProjectileTerrainImpacts {
       val hit: BlockHitResult = contact.getHit()
       val step: ClientProjectileTerrainImpacts.Step = contact.getStep()
       if (step.getVisualOnly()) {
-         val var33: ClientProjectileVisuals = ClientProjectileVisuals.INSTANCE
+         val var33: ClientProjectileVisuals = ClientProjectileVisuals
          val var35: Vec3 = hit.getLocation()
          var33.terrainContact$superbwarfare(id, var35)
       } else if (world != null) {
@@ -466,7 +466,7 @@ public object ClientProjectileTerrainImpacts {
          val id: UUID = entity.getUUID()
          val var10000: ClientVisualTerrainContacts = contacts
          if (var10000.hasPending(id) || ClientVoxyProjectileTerrain.available(level as Level)) {
-            contacts.confirmedNative(id, level.getGameTime() + RangesKt.coerceAtLeast(step.toLong() - entity.tickCount.toLong(), 0L) + 200L)
+            contacts.confirmedNative(id, level.getGameTime() + (step.toLong() - entity.tickCount.toLong()).coerceAtLeast(0L) + 200L)
          }
       }
    }
@@ -582,9 +582,9 @@ public object ClientProjectileTerrainImpacts {
             this.observe(var10001)
          }
 
-         contacts.step(id, context, level.getGameTime() + RangesKt.coerceIn(lifetime, 1, 12000).toLong() + 200L)
+         contacts.step(id, context, level.getGameTime() + (lifetime).coerceIn(1, 12000).toLong() + 200L)
          if (!contacts.hasTerminal(id)) {
-            val var10000: ClientVoxyProjectileTerrain = ClientVoxyProjectileTerrain.INSTANCE
+            val var10000: ClientVoxyProjectileTerrain = ClientVoxyProjectileTerrain
             val var5: Level = level as Level
             val var10002: Vec3 = context.getFrom()
             val var10003: Vec3 = context.getTo()

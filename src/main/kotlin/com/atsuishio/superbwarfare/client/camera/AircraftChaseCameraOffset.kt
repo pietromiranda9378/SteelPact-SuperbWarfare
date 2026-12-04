@@ -15,7 +15,7 @@ public object AircraftChaseCameraOffset {
    public const val DEFAULT_FREELOOK_MAX: Double = 8.0
 
    public fun freeLookDistance(type: VehicleType?, current: Double, delta: Double): Double {
-      return if (type === VehicleType.HELICOPTER) RangesKt.coerceIn(current - delta * 2.0, -3.0, 48.0) else RangesKt.coerceIn(current - delta, -3.0, 8.0)
+      return if (type === VehicleType.HELICOPTER) (current - delta * 2.0).coerceIn(-3.0, 48.0) else (current - delta).coerceIn(-3.0, 8.0)
    }
 
    public fun chase(type: VehicleType?, authored: Vec3): Vec3 {
@@ -26,7 +26,7 @@ public object AircraftChaseCameraOffset {
             break
          case 2:
             val back: Double = -authored.z * 1.45
-            var10000 = Vec3(authored.x + 0.0 * RangesKt.coerceAtLeast(-authored.z * 1.45, 0.0), authored.y * 1.45 + 1.5, -back)
+            var10000 = Vec3(authored.x + 0.0 * (-authored.z * 1.45).coerceAtLeast(0.0), authored.y * 1.45 + 1.5, -back)
             break
          default:
             var10000 = authored

@@ -33,7 +33,7 @@ public object VehicleAudioMix {
          throw IllegalArgumentException(("Expected ${levels.length} vehicle sound levels, got ${values.length}").toString())
       } else {
          for (float value : values) {
-            if (Float.isInfinite(value) || Float.isNaN(value) || !(0.0F <= value) || !(value <= 2.0F)) {
+            if (java.lang.Float.isInfinite(value) || java.lang.Float.isNaN(value) || !(0.0F <= value) || !(value <= 2.0F)) {
                throw IllegalArgumentException(("Vehicle sound level $value").toString())
             }
          }
@@ -213,7 +213,7 @@ public object VehicleAudioMix {
          } else {
             if (id.getNamespace() == "supersonic") {
                val var1: String = id.getPath()
-               if (StringsKt.startsWith$default(var1, "sonic_boom", false, 2, null)) {
+               if ((var1).startsWith("sonic_boom")) {
                   return VehicleAudioMix.Category.AIRCRAFT_EFFECTS
                }
             }
@@ -229,22 +229,22 @@ public object VehicleAudioMix {
    public fun isVehicleEngineId(id: ResourceLocation): Boolean {
       if (id.getNamespace() == "bvp_audio") {
          var var10000: String = id.getPath()
-         if (StringsKt.startsWith$default(var10000, "air/", false, 2, null)) {
+         if ((var10000).startsWith("air/")) {
             return true
          }
 
          var10000 = id.getPath()
-         if (StringsKt.startsWith$default(var10000, "engine/", false, 2, null)) {
+         if ((var10000).startsWith("engine/")) {
             return true
          }
 
          var10000 = id.getPath()
-         if (StringsKt.startsWith$default(var10000, "tracks/", false, 2, null)) {
+         if ((var10000).startsWith("tracks/")) {
             return true
          }
 
          var10000 = id.getPath()
-         if (StringsKt.startsWith$default(var10000, "turret/", false, 2, null)) {
+         if ((var10000).startsWith("turret/")) {
             return true
          }
       }
@@ -269,7 +269,7 @@ public object VehicleAudioMix {
       val var1: Int = VehicleAudioMix.Category.getEntries().size()
 
       val var2: FloatArray
-      for (var2 = new float[var1]; var0 < var1; var0++) {
+      for (var2 = FloatArray(var1); var0 < var1; var0++) {
          var2[var0] = 1.0F
       }
 

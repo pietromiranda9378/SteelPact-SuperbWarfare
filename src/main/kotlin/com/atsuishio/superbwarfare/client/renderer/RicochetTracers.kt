@@ -73,8 +73,8 @@ public object RicochetTracers {
          if (mc.level != null) {
             val level: ClientLevel = mc.level
             if (!mc.isPaused() && !tracers.isEmpty()) {
-               var var10000: java.util.Iterator = tracers.iterator()
-               val var4: java.util.Iterator = var10000
+               var var10000 = tracers.iterator()
+               val var4 = var10000
 
                while (var4.hasNext()) {
                   var10000 = (java.util.Iterator)var4.next()
@@ -111,8 +111,8 @@ public object RicochetTracers {
                val buffers: BufferSource = mc.renderBuffers().bufferSource()
                val pose: PoseStack = event.getPoseStack()
                val consumer: VertexConsumer = buffers.getBuffer(this.getRENDER_TYPE())
-               val var16: java.util.Iterator = tracers.iterator()
-               val var8: java.util.Iterator = var16
+               val var16 = tracers.iterator()
+               val var8 = var16
 
                while (var8.hasNext()) {
                   var10000 = (BedrockModel)var8.next()

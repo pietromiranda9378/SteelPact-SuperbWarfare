@@ -113,7 +113,7 @@ public object VehicleHelicopterAtgmCameraRayClient {
                   if (var14.isFinite(origin) && INSTANCE.isFinite(direction)) {
                      if (!(origin.distanceToSqr(var10000.position()) > 4096.0)) {
                         val lengthSquared: Double = direction.lengthSqr()
-                        if (!(lengthSquared < 1.0E-8) && !Double.isInfinite(lengthSquared) && !Double.isNaN(lengthSquared)) {
+                        if (!(lengthSquared < 1.0E-8) && !java.lang.Double.isInfinite(lengthSquared) && !java.lang.Double.isNaN(lengthSquared)) {
                            val var10004: Vec3 = direction.normalize()
                            pending = VehicleHelicopterAtgmCameraRayClient.PendingSample(var12, origin, var10004)
                         }
@@ -200,11 +200,11 @@ public object VehicleHelicopterAtgmCameraRayClient {
 
    private fun Vec3.isFinite(): Boolean {
       var var2: Double = `$this$isFinite`.x
-      if (!Double.isInfinite(`$this$isFinite`.x) && !Double.isNaN(var2)) {
+      if (!java.lang.Double.isInfinite(`$this$isFinite`.x) && !java.lang.Double.isNaN(var2)) {
          var2 = `$this$isFinite`.y
-         if (!Double.isInfinite(`$this$isFinite`.y) && !Double.isNaN(var2)) {
+         if (!java.lang.Double.isInfinite(`$this$isFinite`.y) && !java.lang.Double.isNaN(var2)) {
             var2 = `$this$isFinite`.z
-            if (!Double.isInfinite(`$this$isFinite`.z) && !Double.isNaN(var2)) {
+            if (!java.lang.Double.isInfinite(`$this$isFinite`.z) && !java.lang.Double.isNaN(var2)) {
                return true
             }
          }

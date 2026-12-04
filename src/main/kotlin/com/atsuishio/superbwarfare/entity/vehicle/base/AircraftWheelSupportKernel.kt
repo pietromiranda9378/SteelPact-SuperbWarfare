@@ -78,7 +78,7 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
       // 006: aload 2
       // 007: ldc "frame"
       // 009: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V
-      // 00c: getstatic com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry.INSTANCE Lcom/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry
+      // 00c: getstatic com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry Lcom/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry
       // 00f: aload 1
       // 010: aload 2
       // 011: invokevirtual com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry.sample (Lcom/atsuishio/superbwarfare/data/vehicle/subdata/AircraftTerrainContact;Lorg/joml/Matrix4d;)Ljava/util/List
@@ -890,7 +890,7 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
       // 773: astore 21
       // 775: dconst_0
       // 776: dstore 37
-      // 778: getstatic com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry.INSTANCE Lcom/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry
+      // 778: getstatic com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry Lcom/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry
       // 77b: aload 2
       // 77c: aload 21
       // 77e: aload 17
@@ -912,14 +912,14 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
       // 7a4: invokevirtual com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry$Wheel.getDefinition ()Lcom/atsuishio/superbwarfare/data/vehicle/subdata/AircraftWheelContact
       // 7a7: invokevirtual com/atsuishio/superbwarfare/data/vehicle/subdata/AircraftWheelContact.getBounds ()Lcom/atsuishio/superbwarfare/data/vehicle/subdata/AircraftTerrainBox
       // 7aa: ifnull 8f2
-      // 7ad: getstatic com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry.INSTANCE Lcom/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry
+      // 7ad: getstatic com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry Lcom/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry
       // 7b0: aload 2
       // 7b1: aload 21
       // 7b3: dload 3
       // 7b4: dload 37
       // 7b6: invokevirtual com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry.pitchAround (Lorg/joml/Matrix4d;Lnet/minecraft/world/phys/Vec3;DD)Lorg/joml/Matrix4d
       // 7b9: astore 23
-      // 7bb: getstatic com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry.INSTANCE Lcom/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry
+      // 7bb: getstatic com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry Lcom/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry
       // 7be: aload 1
       // 7bf: aload 23
       // 7c1: invokevirtual com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry.sample (Lcom/atsuishio/superbwarfare/data/vehicle/subdata/AircraftTerrainContact;Lorg/joml/Matrix4d;)Ljava/util/List
@@ -958,7 +958,7 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
       // 815: checkcast com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry$Wheel
       // 818: invokevirtual com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry$Wheel.getLocalSupport ()Lnet/minecraft/world/phys/Vec3
       // 81b: astore 24
-      // 81d: getstatic com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry.INSTANCE Lcom/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry
+      // 81d: getstatic com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry Lcom/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry
       // 820: aload 2
       // 821: aload 24
       // 823: invokevirtual com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry.transform (Lorg/joml/Matrix4d;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3
@@ -1002,7 +1002,7 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
       // 871: ldc2_w 0.5
       // 874: dmul
       // 875: dstore 33
-      // 877: getstatic com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry.INSTANCE Lcom/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry
+      // 877: getstatic com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry Lcom/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry
       // 87a: aload 2
       // 87b: aload 21
       // 87d: dload 3
@@ -1011,7 +1011,7 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
       // 882: dmul
       // 883: invokevirtual com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry.pitchAround (Lorg/joml/Matrix4d;Lnet/minecraft/world/phys/Vec3;DD)Lorg/joml/Matrix4d
       // 886: astore 35
-      // 888: getstatic com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry.INSTANCE Lcom/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry
+      // 888: getstatic com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry Lcom/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry
       // 88b: aload 35
       // 88d: aload 24
       // 88f: invokevirtual com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry.transform (Lorg/joml/Matrix4d;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3
@@ -1041,7 +1041,7 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
       // 8c4: goto 8e6
       // 8c7: aload 24
       // 8c9: astore 21
-      // 8cb: getstatic com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry.INSTANCE Lcom/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry
+      // 8cb: getstatic com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry Lcom/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry
       // 8ce: aload 2
       // 8cf: aload 21
       // 8d1: aload 17
@@ -1058,14 +1058,14 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
       // 8eb: ldc2_w 1.0E-7
       // 8ee: dcmpg
       // 8ef: ifle 752
-      // 8f2: getstatic com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry.INSTANCE Lcom/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry
+      // 8f2: getstatic com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry Lcom/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry
       // 8f5: aload 2
       // 8f6: aload 21
       // 8f8: dload 3
       // 8f9: dload 37
       // 8fb: invokevirtual com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry.pitchAround (Lorg/joml/Matrix4d;Lnet/minecraft/world/phys/Vec3;DD)Lorg/joml/Matrix4d
       // 8fe: astore 23
-      // 900: getstatic com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry.INSTANCE Lcom/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry
+      // 900: getstatic com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry Lcom/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry
       // 903: aload 1
       // 904: aload 23
       // 906: invokevirtual com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry.sample (Lcom/atsuishio/superbwarfare/data/vehicle/subdata/AircraftTerrainContact;Lorg/joml/Matrix4d;)Ljava/util/List
@@ -1181,7 +1181,7 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
       // a09: invokespecial com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelSupportKernel.clearSettlingPath (Lcom/atsuishio/superbwarfare/data/vehicle/subdata/AircraftTerrainContact;Lorg/joml/Matrix4d;Lorg/joml/Matrix4d;Ljava/util/List;Lnet/minecraft/world/phys/Vec3;DDLkotlin/jvm/functions/Function1;)Z
       // a0c: ifeq 752
       // a0f: aload 0
-      // a10: getstatic com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry.INSTANCE Lcom/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry
+      // a10: getstatic com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry Lcom/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry
       // a13: aload 1
       // a14: aload 23
       // a16: invokevirtual com/atsuishio/superbwarfare/entity/vehicle/base/AircraftWheelGeometry.sample (Lcom/atsuishio/superbwarfare/data/vehicle/subdata/AircraftTerrainContact;Lorg/joml/Matrix4d;)Ljava/util/List
@@ -1252,25 +1252,25 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
       if (var30.getComplete() && !var30.getBodyOverlap() && var30.getContact() == null) {
          val var33: java.lang.Iterable = AircraftWheelGeometry.sample(data, next)
          val `destination$iv$ivx`: java.util.Map = LinkedHashMap(
-            RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(var33, 10)), 16)
+            (MapsKt.mapCapacity(10)).coerceAtLeast(16)
          )
 
          for (Object element$iv$ivx : $this$associateBy$iv) {
             `destination$iv$ivx`.put((`element$iv$ivx` as AircraftWheelGeometry.Wheel).getId(), `element$iv$ivx`)
          }
 
-         val var32: java.util.Map = `destination$iv$ivx`
+         val var32 = `destination$iv$ivx`
          if (data.hasWheelVolumes()) {
             for (Matrix4d pose : listOf(new Matrix4d[]{midpoint, next})) {
                var10000 = this.query
                val var47: java.lang.Iterable = AircraftWheelGeometry.sample(data, var39)
-               val `destination$iv$ivxx`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var47, 10))
+               val `destination$iv$ivxx`: java.util.Collection = ArrayList(10)
 
                for (Object item$iv$iv : var47) {
                   `destination$iv$ivxx`.add((var62 as AircraftWheelGeometry.Wheel).terrainInfo())
                }
 
-               val var10001: java.util.List = `destination$iv$ivxx` as java.util.List
+               val var10001 = `destination$iv$ivxx` as java.util.List
                var10002 = Vec3.ZERO
                var10003 = Vec3.ZERO
                val var43: AircraftWheelSupportKernel.Probe = var10000.invoke(var10001, var10002, var10003) as AircraftWheelSupportKernel.Probe
@@ -1285,7 +1285,7 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
             }
          }
 
-         val var35: java.util.Iterator = samples.iterator()
+         val var35 = samples.iterator()
 
          while (true) {
             if (!var35.hasNext()) {
@@ -1296,7 +1296,7 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
             val var44: Vec3 = (MapsKt.getValue(var32, var40.getId()) as AircraftWheelGeometry.Wheel).getWorld().subtract(var40.getWorld())
             if (!(var44.lengthSqr() <= 1.0E-14)) {
                var10000 = this.query
-               val var69: java.util.List = listOf(AircraftWheelGeometry.pointInfo(var40.getWorld(), var40.getOrientation()))
+               val var69 = listOf(AircraftWheelGeometry.pointInfo(var40.getWorld(), var40.getOrientation()))
                var10003 = Vec3.ZERO
                val var48: AircraftWheelSupportKernel.Probe = var10000.invoke(var69, var44, var10003) as AircraftWheelSupportKernel.Probe
                if (!var48.getComplete()) {
@@ -1506,7 +1506,7 @@ internal class AircraftWheelSupportKernel(query: (List<OBBInfo>, Vec3, Vec3) -> 
             val var2: AircraftWheelSupportKernel.Plan = other as AircraftWheelSupportKernel.Plan
             if (!(this.frame == (other as AircraftWheelSupportKernel.Plan).frame)) {
                return false
-            } else if (Double.compare(this.deltaPitch, var2.deltaPitch) != 0) {
+            } else if (java.lang.Double.compare(this.deltaPitch, var2.deltaPitch) != 0) {
                return false
             } else {
                return this.contacts == var2.contacts

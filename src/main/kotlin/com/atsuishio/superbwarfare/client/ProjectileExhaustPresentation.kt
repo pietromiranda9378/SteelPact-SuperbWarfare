@@ -10,8 +10,8 @@ public object ProjectileExhaustPresentation {
       return if (previous.getStatus() === FlightRoundSampleStatus.ACTIVE
             && current.getStatus() === FlightRoundSampleStatus.ACTIVE
             && !(previous.getSimulationAge() > current.getSimulationAge())
-            && !Double.isInfinite(centerHeight)
-            && !Double.isNaN(centerHeight))
+            && !java.lang.Double.isInfinite(centerHeight)
+            && !java.lang.Double.isNaN(centerHeight))
          ProjectileExhaustPresentation.Segment(
             anchor(previous, centerHeight, localOffset),
             anchor(current, centerHeight, localOffset),
@@ -51,7 +51,7 @@ public object ProjectileExhaustPresentation {
       }
 
       public fun ageAt(fraction: Double): Double {
-         return this.previousAge + (this.age - this.previousAge) * RangesKt.coerceIn(fraction, 0.0, 1.0)
+         return this.previousAge + (this.age - this.previousAge) * (fraction).coerceIn(0.0, 1.0)
       }
 
       public operator fun component1(): Vec3 {
@@ -106,10 +106,10 @@ public object ProjectileExhaustPresentation {
                return false
             } else if (!(this.velocity == var2.velocity)) {
                return false
-            } else if (Double.compare(this.previousAge, var2.previousAge) != 0) {
+            } else if (java.lang.Double.compare(this.previousAge, var2.previousAge) != 0) {
                return false
             } else {
-               return Double.compare(this.age, var2.age) == 0
+               return java.lang.Double.compare(this.age, var2.age) == 0
             }
          }
       }

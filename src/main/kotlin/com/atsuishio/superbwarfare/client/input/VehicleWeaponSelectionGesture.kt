@@ -86,9 +86,9 @@ public class VehicleWeaponSelectionGesture {
       public fun feedbackProgress(fullHoldProgress: Float?): Float? {
          if (fullHoldProgress != null) {
             val it: Float = fullHoldProgress.toFloat()
-            val var10000: Float = if (!Float.isInfinite(it) && !Float.isNaN(it) && it >= 0.25F) fullHoldProgress else null
+            val var10000: Float = if (!java.lang.Float.isInfinite(it) && !java.lang.Float.isNaN(it) && it >= 0.25F) fullHoldProgress else null
             if (var10000 != null) {
-               return RangesKt.coerceIn((var10000 - 0.25F) / 0.75F, 0.0F, 1.0F)
+               return ((var10000 - 0.25F) / 0.75F).coerceIn(0.0F, 1.0F)
             }
          }
 

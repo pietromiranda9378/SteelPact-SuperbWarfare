@@ -34,7 +34,7 @@ internal object AircraftStorePerformanceText {
       }
 
       var10000[var10001] = var21
-      val var18: java.util.Collection = listOf(var2)
+      val var18 = listOf(var2)
       var2 = new AircraftStorePerformanceText.Line[2]
       var var19: Array<AircraftStorePerformanceText.Line> = var2
       var var22: Byte = 0
@@ -94,16 +94,16 @@ internal object AircraftStorePerformanceText {
       if (value >= 100.0) {
          val var4: Locale = Locale.ROOT
          val var6: Array<Any> = new Object[]{value}
-         var10000 = String.format(var4, "%.0f", Arrays.copyOf(var6, var6.length))
+         var10000 = java.lang.String.format(var4, "%.0f", Arrays.copyOf(var6, var6.length))
       } else if (value >= 10.0) {
          val var7: Locale = Locale.ROOT
          val var11: Array<Any> = new Object[]{value}
-         var10000 = String.format(var7, "%.1f", Arrays.copyOf(var11, var11.length))
+         var10000 = java.lang.String.format(var7, "%.1f", Arrays.copyOf(var11, var11.length))
          var10000 = StringsKt.removeSuffix(var10000, ".0")
       } else {
          val var8: Locale = Locale.ROOT
          val var12: Array<Any> = new Object[]{value}
-         var10000 = String.format(var8, "%.2f", Arrays.copyOf(var12, var12.length))
+         var10000 = java.lang.String.format(var8, "%.2f", Arrays.copyOf(var12, var12.length))
          var10000 = StringsKt.removeSuffix(StringsKt.trimEnd(var10000, new char[]{'0'}), ".")
       }
 

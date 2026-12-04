@@ -148,7 +148,7 @@ internal object HighRateAmmoHud {
          if (GunData.selectedAmmoConsumer$default(gun, null, 1, null).getType() === AmmoConsumer.AmmoConsumeType.ENERGY) {
             return raw
          } else {
-            var var10000: java.util.List = group
+            var var10000 = group
             if (group == null) {
                var10000 = if (AircraftGunPodGroups.isAlias(name)) AircraftGunPodGroups.members(vehicle, name) else null
             }
@@ -170,7 +170,7 @@ internal object HighRateAmmoHud {
       val index: Int = names.indexOf(member)
       val var6: VehicleWeaponScheduleProfile
       if (index >= 0) {
-         val var10000: ResolvedVehicleWeaponSchedule = VehicleWeaponScheduleProviders.INSTANCE
+         val var10000: ResolvedVehicleWeaponSchedule = VehicleWeaponScheduleProviders
             .resolve$superbwarfare(`$vehicle`, `$player` as LivingEntity, index)
          var6 = if (var10000 != null) var10000.getProfile() else null
       } else {

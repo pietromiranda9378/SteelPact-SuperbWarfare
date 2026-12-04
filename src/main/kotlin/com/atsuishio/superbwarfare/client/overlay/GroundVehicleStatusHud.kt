@@ -31,7 +31,7 @@ public object GroundVehicleStatusHud {
 
    public fun render(g: GuiGraphics, v: VehicleEntity, partial: Float, width: Int, height: Int) {
       val font: Font = Minecraft.getInstance().font
-      val size: Int = RangesKt.coerceIn((int)(height.toFloat() * 0.18F), 52, 84)
+      val size: Int = ((int)(height.toFloat() * 0.18F)).coerceIn(52, 84)
       val cx: Int = 12 + size / 2
       val cy: Int = height - 68 - size / 2
       val radius: Int = size / 2
@@ -88,9 +88,7 @@ public object GroundVehicleStatusHud {
             }
          }
 
-         for (VehicleModuleHudMarker marker : CollectionsKt.sortedWith(
-            (java.util.List)destination$iv$iv, new GroundVehicleStatusHud$render$$inlined$sortedByDescending$1(hull)
-         )) {
+         for (VehicleModuleHudMarker marker : ((java.util.List)destination$iv$iv).sortedWith(new GroundVehicleStatusHud$render$$inlined$sortedByDescending$1(hull))) {
             val placed: VehicleModuleHudDamage = VehicleModuleHudDamage.Companion.from(var51.getHealth())
             VehicleModuleFootprints.draw(g, var51, hull, placed.getFill(), placed.getOutline(), placed.getDestroyed())
             val var58: Pair = VehicleModuleFootprints.centre(var51, hull)
@@ -122,20 +120,20 @@ public object GroundVehicleStatusHud {
          for (VehicleModuleHudMarker markerx : speed) {
             if (!VehicleModuleFootprints.hasFootprint(markerx)) {
                var var54: Double = markerx.getModelX()
-               if (!Double.isInfinite(var54) && !Double.isNaN(var54)) {
+               if (!java.lang.Double.isInfinite(var54) && !java.lang.Double.isNaN(var54)) {
                   var54 = markerx.getModelZ()
-                  if (!Double.isInfinite(var54) && !Double.isNaN(var54)) {
-                     val var56: java.util.List = VehicleSystemGlyphs.module(markerx.getKind())
-                     val var59: Int = MathKt.roundToInt(hull.hudX(markerx.getModelX())) - (var56.get(0) as String).length() / 2
+                  if (!java.lang.Double.isInfinite(var54) && !java.lang.Double.isNaN(var54)) {
+                     val var56 = VehicleSystemGlyphs.module(markerx.getKind())
+                     val var59: Int = kotlin.math.round(hull.hudX(markerx.getModelX())).toInt() - (var56.get(0) as String).length() / 2
                      val var62: Boolean = markerx.getKind() === VehicleModuleHudKind.TRACK
                      if (var62) {
                         var var64: Double = markerx.getModelMinZ()
-                        if (Double.isInfinite(var64) || Double.isNaN(var64)) {
+                        if (java.lang.Double.isInfinite(var64) || java.lang.Double.isNaN(var64)) {
                            continue
                         }
 
                         var64 = markerx.getModelMaxZ()
-                        if (Double.isInfinite(var64) || Double.isNaN(var64) || markerx.getModelMaxZ() <= markerx.getModelMinZ()) {
+                        if (java.lang.Double.isInfinite(var64) || java.lang.Double.isNaN(var64) || markerx.getModelMaxZ() <= markerx.getModelMinZ()) {
                            continue
                         }
                      }
@@ -143,7 +141,7 @@ public object GroundVehicleStatusHud {
                      val yx: Int = if (var62)
                         Math.floor.toInt()(hull.hudY(markerx.getModelMinZ()))
                         else
-                        MathKt.roundToInt(hull.hudY(markerx.getModelZ())) - var56.size() / 2
+                        kotlin.math.round(hull.hudY(markerx.getModelZ())).toInt() - var56.size() / 2
                      val var69: Int = if (var62) Math.ceil.toInt()(hull.hudY(markerx.getModelMaxZ())) else yx + var56.size()
                      val var71: VehicleModuleHudDamage = VehicleModuleHudDamage.Companion.from(markerx.getHealth())
                      if (var62) {
@@ -197,9 +195,9 @@ public object GroundVehicleStatusHud {
          val c: Double = Math.cos(var43)
          val var46: Double = Math.sin(var43)
          val var53: Float = 0.42F
-         val var57: ArrayList = ArrayList()
-         var var80: java.util.Iterator = labels.iterator()
-         val var60: java.util.Iterator = var80
+         val var57 = ArrayList()
+         var var80 = labels.iterator()
+         val var60 = var80
 
          while (var60.hasNext()) {
             var80 = (java.util.Iterator)var60.next()
@@ -216,7 +214,7 @@ public object GroundVehicleStatusHud {
             if (var57 is java.util.Collection && (var57 as java.util.Collection).isEmpty()) {
                var82 = false
             } else {
-               val var37: java.util.Iterator = var75.iterator()
+               val var37 = var75.iterator()
 
                while (true) {
                   if (!var37.hasNext()) {

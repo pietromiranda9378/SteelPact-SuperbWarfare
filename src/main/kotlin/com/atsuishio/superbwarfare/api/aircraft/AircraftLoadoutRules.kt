@@ -27,13 +27,13 @@ class AircraftLoadoutRules private constructor(
         val errors = ArrayList<String>()
         sideMassStatus(massPerMount)?.let { status ->
             if (status.leftKg > status.maxSideKg + MASS_EPSILON) {
-                errors.add(String.format(Locale.ROOT, "Left wing load (%.0f kg) exceeds %.0f kg limit.", status.leftKg, status.maxSideKg))
+                errors.add(java.lang.String.format(Locale.ROOT, "Left wing load (%.0f kg) exceeds %.0f kg limit.", status.leftKg, status.maxSideKg))
             }
             if (status.rightKg > status.maxSideKg + MASS_EPSILON) {
-                errors.add(String.format(Locale.ROOT, "Right wing load (%.0f kg) exceeds %.0f kg limit.", status.rightKg, status.maxSideKg))
+                errors.add(java.lang.String.format(Locale.ROOT, "Right wing load (%.0f kg) exceeds %.0f kg limit.", status.rightKg, status.maxSideKg))
             }
             if (status.differenceKg > status.maxDifferenceKg + MASS_EPSILON) {
-                errors.add(String.format(Locale.ROOT, "Wing mass imbalance (%.0f kg) exceeds %.0f kg limit.", status.differenceKg, status.maxDifferenceKg))
+                errors.add(java.lang.String.format(Locale.ROOT, "Wing mass imbalance (%.0f kg) exceeds %.0f kg limit.", status.differenceKg, status.maxDifferenceKg))
             }
         }
         for (rule in requires) {

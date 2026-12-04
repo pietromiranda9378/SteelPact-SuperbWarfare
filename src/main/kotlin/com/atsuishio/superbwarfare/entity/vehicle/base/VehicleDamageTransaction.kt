@@ -25,7 +25,7 @@ internal class VehicleDamageTransaction<Source, Destruction>(access: VehicleDama
    public fun applyResolved(source: Any, amount: Float, lethal: Boolean, modulePolicy: ResolvedVehicleModulePolicy, feedback: Boolean, destructionContext: Any?): ResolvedVehicleDamageResult {
       if (!this.access.isServerAuthority()) {
          return ResolvedVehicleDamageResult.Companion.rejected(ResolvedVehicleDamageRejection.NOT_SERVER_AUTHORITY)
-      } else if (!Float.isInfinite(amount) && !Float.isNaN(amount) && !(amount <= 0.0F)) {
+      } else if (!java.lang.Float.isInfinite(amount) && !java.lang.Float.isNaN(amount) && !(amount <= 0.0F)) {
          if (this.access.isWreck() || this.access.getHealth() <= 0.0F || !this.access.isAlive()) {
             return ResolvedVehicleDamageResult.Companion.rejected(ResolvedVehicleDamageRejection.ALREADY_DESTROYED)
          } else if (!this.access.acceptsSource((Source)source)) {
@@ -35,7 +35,7 @@ internal class VehicleDamageTransaction<Source, Destruction>(access: VehicleDama
             val commitAmount: Float = Math.min(if (lethal) Math.max(amount, this.access.getHealth()) else amount, this.access.getMaxHealth() + 1.0F)
             val healthBefore: Float = this.access.getHealth()
             this.access.commit((Source)source, commitAmount, modulePolicy, feedback)
-            val appliedAmount: Float = RangesKt.coerceAtLeast(healthBefore - this.access.getHealth(), 0.0F)
+            val appliedAmount: Float = (healthBefore - this.access.getHealth()).coerceAtLeast(0.0F)
             var destroyed: Boolean = false
             if (this.access.getHealth() <= 0.0F && !this.access.isWreck()) {
                var var10001: Any = destructionContext

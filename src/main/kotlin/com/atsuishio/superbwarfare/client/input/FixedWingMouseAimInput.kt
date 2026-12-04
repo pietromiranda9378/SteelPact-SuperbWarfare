@@ -292,7 +292,7 @@ public object FixedWingMouseAimInput {
                            val var35: Matrix4f = ClientEventHandler.modelViewMatrix
                            val projection: Matrix4f = ClientEventHandler.projectionMatrix
                            if (ClientEventHandler.modelViewMatrix != null && ClientEventHandler.projectionMatrix != null) {
-                              val basis: FixedWingMouseAimMath.Basis = FixedWingMouseAimMath.INSTANCE
+                              val basis: FixedWingMouseAimMath.Basis = FixedWingMouseAimMath
                                  .cameraBasis(ClientEventHandler.modelViewMatrix as Matrix4fc)
                               if (!FixedWingMouseAimMath.validBasis(basis)) {
                                  sampling.reset()
@@ -333,7 +333,7 @@ public object FixedWingMouseAimInput {
                                           frameNanos,
                                           initial,
                                           basis,
-                                          FixedWingMouseAimMath.INSTANCE
+                                          FixedWingMouseAimMath
                                              .aircraftBasis(
                                                 var10000.getResolvedChassisYaw(event.getPartialTick()),
                                                 var10000.getPitch(event.getPartialTick()),
@@ -369,7 +369,7 @@ public object FixedWingMouseAimInput {
                                           val screenRoll: Float = if (var41.getCenteringPending())
                                              null
                                              else
-                                             FixedWingMouseAimMath.INSTANCE
+                                             FixedWingMouseAimMath
                                                 .screenRollError(var43, nose.x, nose.y, nose.z, var35 as Matrix4fc, projection as Matrix4fc)
                                           val validGuidance: Boolean = screenRoll != null
                                           val var44: Boolean
@@ -394,7 +394,7 @@ public object FixedWingMouseAimInput {
                                              FixedWingDynamicCamera.rearmFromMouseGesture(var10000, frame, frameNanos)
                                           }
 
-                                          FixedWingDynamicCamera.INSTANCE
+                                          FixedWingDynamicCamera
                                              .observe(
                                                 var10000,
                                                 frame,

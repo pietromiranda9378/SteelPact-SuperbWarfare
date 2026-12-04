@@ -86,12 +86,12 @@ public object VehicleReticles {
    }
 
    public fun load(manager: ResourceManager, registered: (String) -> Boolean): com.atsuishio.superbwarfare.client.overlay.reticle.VehicleReticles.Loaded {
-      val var10000: java.util.Map = manager.listResources("vehicle_reticles", VehicleReticles::load$lambda$3)
+      val var10000 = manager.listResources("vehicle_reticles", VehicleReticles::load$lambda$3)
       val all: SortedMap = MapsKt.toSortedMap(var10000)
 
       for (ResourceLocation location : all.keySet()) {
          val var22: String = assignments.getPath()
-         if (!StringsKt.startsWith$default(var22, "vehicle_reticles/families/", false, 2, null)
+         if (!(var22).startsWith("vehicle_reticles/families/")
             && !(assignments.getPath() == "vehicle_reticles/assignments.json")) {
             throw IllegalStateException(
                "Unknown vehicle reticle file $assignments: families go in <namespace>:vehicle_reticles/families/<id>.json, assignments in <namespace>:vehicle_reticles/assignments.json"
@@ -99,13 +99,13 @@ public object VehicleReticles {
          }
       }
 
-      val var14: LinkedHashMap = LinkedHashMap()
+      val var14 = LinkedHashMap()
 
       for (Entry var6 : all.entrySet()) {
          val locationx: ResourceLocation = var6.getKey() as ResourceLocation
          val locationxx: Resource = var6.getValue() as Resource
          val var23: String = locationx.getPath()
-         if (StringsKt.startsWith$default(var23, "vehicle_reticles/families/", false, 2, null)) {
+         if ((var23).startsWith("vehicle_reticles/families/")) {
             val resource: VehicleReticleFamily = this.parse(locationx, VehicleReticles::load$lambda$4)
             val var24: String = locationx.getPath()
             if (!(resource.getId() == StringsKt.removeSuffix(StringsKt.substringAfterLast$default(var24, '/', null, 2, null), ".json"))) {
@@ -121,7 +121,7 @@ public object VehicleReticles {
       if (var14.isEmpty()) {
          throw IllegalStateException("No vehicle reticle families under vehicle_reticles/families")
       } else {
-         val var16: HashMap = HashMap()
+         val var16 = HashMap()
 
          for (Entry var18 : all.entrySet()) {
             val locationx: ResourceLocation = var18.getKey() as ResourceLocation
@@ -208,7 +208,7 @@ public object VehicleReticles {
 
       `$this$associateBy$iv` = `$this$associateByTo$iv$iv` as java.util.List
       val `destination$iv$ivx`: java.util.Map = LinkedHashMap(
-         RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(`$this$associateByTo$iv$iv` as java.util.List, 10)), 16)
+         (MapsKt.mapCapacity(10)).coerceAtLeast(16)
       )
 
       for (Object element$iv$ivx : $this$filter$iv) {
@@ -217,10 +217,8 @@ public object VehicleReticles {
 
       val inScope: java.util.Map = `destination$iv$ivx`
 
-      for (VehicleReticles.ArmedVehicle vehicle : CollectionsKt.sortedWith(
-         destination$iv$ivx.values(), new VehicleReticles$coverageProblems$$inlined$sortedBy$1()
-      )) {
-         val var26: java.util.Iterator = var22.getSeats().iterator()
+      for (VehicleReticles.ArmedVehicle vehicle : (destination$iv$ivx.values()).sortedWith(new VehicleReticles$coverageProblems$$inlined$sortedBy$1())) {
+         val var26 = var22.getSeats().iterator()
          var var29: Int = 0
 
          while (var26.hasNext()) {
@@ -235,19 +233,17 @@ public object VehicleReticles {
          }
       }
 
-      for (VehicleReticleAssignment assignment : CollectionsKt.sortedWith(
-         state.getAssignments().values(), new VehicleReticles$coverageProblems$$inlined$sortedBy$2()
-      )) {
+      for (VehicleReticleAssignment assignment : (state.getAssignments().values()).sortedWith(new VehicleReticles$coverageProblems$$inlined$sortedBy$2())) {
          val var28: VehicleReticles.ArmedVehicle = inScope.get(var24.getVehicleId()) as VehicleReticles.ArmedVehicle
          if (var28 == null) {
             problems.add("${var24.getVehicleId()} has a reticle assignment but no loaded vehicle data of a type that aims through the vehicle sight")
          } else {
             for (VehicleReticleSeat seat : assignment.getSeats().values()) {
-               val var36: java.util.List = CollectionsKt.getOrNull(var28.getSeats(), var33.getSeat()) as java.util.List
+               val var36 = CollectionsKt.getOrNull(var28.getSeats(), var33.getSeat()) as java.util.List
                if (var36 == null || var36.isEmpty()) {
                   problems.add("${var24.getVehicleId()} assigns seat ${var33.getSeat()}, which has no weapon")
                } else {
-                  for (String name : SetsKt.minus(seat.getWeapons().keySet(), CollectionsKt.toSet(weapons))) {
+                  for (String name : SetsKt.minus(seat.getWeapons().keySet(), (weapons).toSet())) {
                      problems.add("${var24.getVehicleId()} seat ${var33.getSeat()} assigns weapon '$var43', which that seat does not have")
                   }
                }
@@ -301,10 +297,10 @@ public object VehicleReticles {
 
          val `$this$map$iv`: java.lang.Iterable = var10000.seats()
          val var15: VehicleType = var10000.getType()
-         val `destination$iv$ivx`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(`$this$map$iv`, 10))
+         val `destination$iv$ivx`: java.util.Collection = ArrayList(10)
 
          for (Object item$iv$ivx : $this$map$iv) {
-            `destination$iv$ivx`.add(CollectionsKt.toList((`item$iv$ivx` as SeatInfo).weapons()))
+            `destination$iv$ivx`.add(((`item$iv$ivx` as SeatInfo).weapons()).toList())
          }
 
          `destination$iv$iv`.add(VehicleReticles.ArmedVehicle(id, var15, `destination$iv$ivx` as MutableList<MutableList<String>>))
@@ -344,7 +340,7 @@ public object VehicleReticles {
          }
       }) as (String?) -> Boolean)
       loaded = state
-      val var4: java.util.List = INSTANCE.loadedVehicleData()
+      val var4 = INSTANCE.loadedVehicleData()
       if (var4 != null) {
          INSTANCE.checkCoverage(state, var4, (Function1<String, Boolean>(INSTANCE) {
             {
@@ -366,14 +362,14 @@ public object VehicleReticles {
    @JvmStatic
    fun `load$lambda$3`(it: ResourceLocation): Boolean {
       val var10000: String = it.getPath()
-      return StringsKt.endsWith$default(var10000, ".json", false, 2, null)
+      return (var10000).endsWith(".json")
    }
 
    @JvmStatic
    fun `load$lambda$4`(`$resource`: Resource): VehicleReticleFamily {
       run label19@{
          val var1: Closeable = `$resource`.openAsReader()
-         val var2: VehicleReticleSpec = VehicleReticleSpec.INSTANCE
+         val var2: VehicleReticleSpec = VehicleReticleSpec
          var var3: java.lang.Throwable = null
 
          try {
@@ -400,10 +396,10 @@ public object VehicleReticles {
          try {
             try {
                val it: BufferedReader = var2 as BufferedReader
-               val var10000: VehicleReticleSpec = VehicleReticleSpec.INSTANCE
+               val var10000: VehicleReticleSpec = VehicleReticleSpec
                val var10001: Reader = it
-               val var10002: java.util.Set = `$families`.keySet()
-               val var10: java.util.List = var10000.parseAssignments(var10001, var10002)
+               val var10002 = `$families`.keySet()
+               val var10 = var10000.parseAssignments(var10001, var10002)
             } catch (var6: java.lang.Throwable) {
                var3 = var6
                throw var6

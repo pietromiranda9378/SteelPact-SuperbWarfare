@@ -183,7 +183,7 @@ public object HelicopterWtCamera {
                         return null
                      }
 
-                     val chase: VehicleCameraResolver.ChaseFrame = VehicleCameraResolver.INSTANCE
+                     val chase: VehicleCameraResolver.ChaseFrame = VehicleCameraResolver
                         .helicopterChaseFrame$superbwarfare(
                            request.getVehicle(),
                            request.getPartialTicks(),
@@ -196,17 +196,17 @@ public object HelicopterWtCamera {
                         else
                         aimDirection(request.getPlayer(), request.getVehicle(), request.getPartialTicks())
                      var var10: Double = look.x
-                     if (Double.isInfinite(look.x) || Double.isNaN(var10)) {
+                     if (java.lang.Double.isInfinite(look.x) || java.lang.Double.isNaN(var10)) {
                         return@label76
                      }
 
                      var10 = look.y
-                     if (Double.isInfinite(look.y) || Double.isNaN(var10)) {
+                     if (java.lang.Double.isInfinite(look.y) || java.lang.Double.isNaN(var10)) {
                         return@label76
                      }
 
                      var10 = look.z
-                     if (Double.isInfinite(look.z) || Double.isNaN(var10)) {
+                     if (java.lang.Double.isInfinite(look.z) || java.lang.Double.isNaN(var10)) {
                         return@label76
                      }
 

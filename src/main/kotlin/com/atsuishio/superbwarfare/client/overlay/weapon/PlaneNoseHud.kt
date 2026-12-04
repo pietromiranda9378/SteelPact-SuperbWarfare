@@ -35,7 +35,7 @@ public object PlaneNoseHud {
             val camera: Vec3 = mc.gameRenderer.getMainCamera().getPosition()
             val forward: Vec3 = Vec3.directionFromRotation(vehicle.getPitch(partialTick), vehicle.getResolvedChassisYaw(partialTick))
             val boresight: Vec3 = camera.add(forward.scale(1000.0))
-            var var10000: HelicopterWtHud = HelicopterWtHud.INSTANCE
+            var var10000: HelicopterWtHud = HelicopterWtHud
             if (!var10000.numbers$superbwarfare(boresight)) {
                HelicopterWtHud.fault$superbwarfare(vehicle, "boresight", "point $boresight")
             } else {
@@ -50,13 +50,13 @@ public object PlaneNoseHud {
                HelicopterWtHud.fault$superbwarfare(vehicle, "aim circle", "no mouse aim for this frame")
             } else {
                val sight: Vec3 = camera.add(Vec3(view.getDirectionX(), view.getDirectionY(), view.getDirectionZ()).normalize().scale(1000.0))
-               var10000 = HelicopterWtHud.INSTANCE
+               var10000 = HelicopterWtHud
                if (!var10000.numbers$superbwarfare(sight)) {
                   HelicopterWtHud.fault$superbwarfare(vehicle, "aim circle", "aim point $sight")
                } else {
                   val var25: Vec3 = HelicopterWtHud.onScreen$superbwarfare(sight, l)
                   if (var25 != null) {
-                     DisplayDraw.INSTANCE
+                     DisplayDraw
                         .disc(
                            g,
                            var25.x.toFloat(),
@@ -70,7 +70,7 @@ public object PlaneNoseHud {
                }
             }
 
-            val var26: FixedWingGunSight = FixedWingGunSight.INSTANCE
+            val var26: FixedWingGunSight = FixedWingGunSight
             val var19: FixedWingGunSight.Sight = var26.pilotBallisticSight(vehicle, player, partialTick, camera, forward)
             if (!HelicopterWtHud.numbers$superbwarfare(var19.getPoint())) {
                HelicopterWtHud.fault$superbwarfare(vehicle, "gun sight", "point ${var19.getPoint()}")
@@ -99,13 +99,13 @@ public object PlaneNoseHud {
 
    private fun flightPath(g: GuiGraphics, l: HelicopterWtHudLayout, vehicle: VehicleEntity, camera: Vec3, range: Double) {
       val motion: Vec3 = vehicle.getDeltaMovement()
-      var var10000: HelicopterWtHud = HelicopterWtHud.INSTANCE
+      var var10000: HelicopterWtHud = HelicopterWtHud
       if (!var10000.numbers$superbwarfare(motion)) {
          HelicopterWtHud.fault$superbwarfare(vehicle, "flight path marker", "motion $motion")
          DisplayDraw.text(g, "ERR", l.getCenterX(), l.getCenterY() + l.getAimRingRadius() * 2.0F, l.getTextScale(), -49088, DisplayDraw.Align.CENTER)
       } else if (!(motion.lengthSqr() < 1.0E-6)) {
          val point: Vec3 = camera.add(motion.normalize().scale(range))
-         var10000 = HelicopterWtHud.INSTANCE
+         var10000 = HelicopterWtHud
          val var14: Vec3 = var10000.onScreen$superbwarfare(point, l)
          if (var14 != null) {
             val x: Float = var14.x.toFloat()
@@ -230,25 +230,25 @@ public object PlaneNoseHud {
    }
 
    private fun mach(vehicle: VehicleEntity, value: Double): String {
-      if (Double.isInfinite(value) || Double.isNaN(value)) {
-         HelicopterWtHud.fault$superbwarfare(vehicle, "Mach", String.valueOf(value))
+      if (java.lang.Double.isInfinite(value) || java.lang.Double.isNaN(value)) {
+         HelicopterWtHud.fault$superbwarfare(vehicle, "Mach", java.lang.String.valueOf(value))
          return "ERR"
       } else {
          val var5: Locale = Locale.ROOT
          val var7: Array<Any> = new Object[]{value}
-         val var10000: String = String.format(var5, "%.2f", Arrays.copyOf(var7, var7.length))
+         val var10000: String = java.lang.String.format(var5, "%.2f", Arrays.copyOf(var7, var7.length))
          return var10000
       }
    }
 
    private fun decimal(vehicle: VehicleEntity, instrument: String, value: Double): String {
-      if (Double.isInfinite(value) || Double.isNaN(value)) {
-         HelicopterWtHud.fault$superbwarfare(vehicle, instrument, String.valueOf(value))
+      if (java.lang.Double.isInfinite(value) || java.lang.Double.isNaN(value)) {
+         HelicopterWtHud.fault$superbwarfare(vehicle, instrument, java.lang.String.valueOf(value))
          return "ERR"
       } else {
          val var6: Locale = Locale.ROOT
          val var8: Array<Any> = new Object[]{value}
-         val var10000: String = String.format(var6, "%.1f", Arrays.copyOf(var8, var8.length))
+         val var10000: String = java.lang.String.format(var6, "%.1f", Arrays.copyOf(var8, var8.length))
          return var10000
       }
    }

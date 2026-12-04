@@ -58,7 +58,7 @@ public object DistantVehicleAudio {
       if (event.phase === Phase.END) {
          val mc: Minecraft = Minecraft.getInstance()
          if (level != mc.level) {
-            val var10000: java.util.Collection = loops.values()
+            val var10000 = loops.values()
             val world: java.lang.Iterable = var10000
             val eye: SoundManager = mc.getSoundManager()
 
@@ -74,7 +74,7 @@ public object DistantVehicleAudio {
             val var21: ClientLevel = mc.level
             if (!mc.isPaused()) {
                val var22: Vec3 = mc.gameRenderer.getMainCamera().getPosition()
-               val var23: HashSet = HashSet()
+               val var23 = HashSet()
 
                for (FarVehicleStore.Entry entry : SequencesKt.take(
                   SequencesKt.sortedWith(
@@ -120,8 +120,8 @@ public object DistantVehicleAudio {
                               continue
                            }
 
-                           val var47: java.util.Collection = providers.values()
-                           val var35: java.util.Iterator = var47.iterator()
+                           val var47 = providers.values()
+                           val var35 = var47.iterator()
 
                            while (true) {
                               if (!var35.hasNext()) {
@@ -263,14 +263,14 @@ public object DistantVehicleAudio {
             this.z = this.vehicle.getZ()
             val distance: Double = this.vehicle.position().subtract(mc.gameRenderer.getMainCamera().getPosition()).length()
             val speed: Double = this.vehicle.getDeltaMovement().length()
-            val nearFade: Double = RangesKt.coerceIn((distance - 64.toDouble()) / 96.toDouble(), 0.0, 1.0)
-            val rangeFade: Double = RangesKt.coerceIn(1.toDouble() - distance / (double)(if (this.jet) 1600 else 512), 0.0, 1.0)
+            val nearFade: Double = ((distance - 64.toDouble()) / 96.toDouble()).coerceIn(0.0, 1.0)
+            val rangeFade: Double = (1.toDouble() - distance / (double)(if (this.jet) 1600 else 512)).coerceIn(0.0, 1.0)
             this.volume = if (this.authoredRange != null)
                (float)(SpatialAudioPlayer.gainAt(distance, this.authoredRange.toFloat().toDouble()) * 0.85)
                else
                (float)(
                   (if (this.jet) 0.24 else 0.16) * nearFade * rangeFade * rangeFade
-                     + (if (this.jet && speed > 1.5) 0.35 * RangesKt.coerceIn(1.toDouble() - distance / 128.toDouble(), 0.0, 1.0) else 0.0)
+                     + (if (this.jet && speed > 1.5) 0.35 * (1.toDouble() - distance / 128.toDouble()).coerceIn(0.0, 1.0) else 0.0)
                )
             this.pitch = (float)(0.75 + Math.min(0.3, speed * 0.08))
          } else {

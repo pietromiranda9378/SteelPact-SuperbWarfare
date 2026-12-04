@@ -69,8 +69,8 @@ internal class VehicleClientPresentationService(vehicle: VehicleEntity, state: V
             null
          )
       } else {
-         val var19: Float = RangesKt.coerceIn(partialTicks, 0.0F, 1.0F)
-         val var22: Int = Float.floatToRawIntBits(var19)
+         val var19: Float = (partialTicks).coerceIn(0.0F, 1.0F)
+         val var22: Int = java.lang.Float.floatToRawIntBits(var19)
          val var20: Int = `$this$resolveChassisPresentation_u24lambda_u243`.getPassengerWeaponStationControllerIndex()
          val var21: Boolean = var20 >= 0
             && `$this$resolveChassisPresentation_u24lambda_u243`.isPassengerStationLocalAim(
@@ -250,8 +250,8 @@ internal class VehicleClientPresentationService(vehicle: VehicleEntity, state: V
          )
          && seatIndex >= 0
          && weaponIndex >= 0) {
-         val partial: Float = RangesKt.coerceIn(partialTicks, 0.0F, 1.0F)
-         val partialBits: Int = Float.floatToRawIntBits(partial)
+         val partial: Float = (partialTicks).coerceIn(0.0F, 1.0F)
+         val partialBits: Int = java.lang.Float.floatToRawIntBits(partial)
          this.aimController
             .rebindCompatibleClientPresentation$superbwarfare(
                channel,
@@ -300,7 +300,7 @@ internal class VehicleClientPresentationService(vehicle: VehicleEntity, state: V
                var10000 = this.state.getAimPresentationContinuity().get(key)
                label98@
                if (var10000 == null) {
-                  val var31: java.util.Set = this.state.getAimPresentationContinuity().entrySet()
+                  val var31 = this.state.getAimPresentationContinuity().entrySet()
                   val previous: java.util.Iterator = var31.iterator()
 
                   while (true) {
@@ -384,7 +384,7 @@ internal class VehicleClientPresentationService(vehicle: VehicleEntity, state: V
                   }
 
                   this.state.getAimPresentationResolvedSequences().put(key, var10000.getAim().getUpperSequence())
-                  NetworkTelemetry.recordSystemWork$default(NetworkTelemetry.INSTANCE, "aim.snapshot.resolved", 0, 0, 0, 0, 0L, 62, null)
+                  NetworkTelemetry.recordSystemWork$default(NetworkTelemetry, "aim.snapshot.resolved", 0, 0, 0, 0, 0L, 62, null)
                }
             }
 

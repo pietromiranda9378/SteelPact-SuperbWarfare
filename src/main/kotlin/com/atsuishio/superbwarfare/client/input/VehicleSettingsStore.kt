@@ -80,7 +80,7 @@ public class VehicleSettingsStore private constructor(engine: EnumMap<VehicleSet
       public const val MAX_LEVEL: Float
 
       private fun level(value: Float): Float {
-         if (Float.isInfinite(value) || Float.isNaN(value) || !(0.0F <= value) || !(value <= 2.0F)) {
+         if (java.lang.Float.isInfinite(value) || java.lang.Float.isNaN(value) || !(0.0F <= value) || !(value <= 2.0F)) {
             throw IllegalArgumentException(("Sound level $value is outside 0..2.0").toString())
          } else {
             return value
@@ -188,7 +188,7 @@ public class VehicleSettingsStore private constructor(engine: EnumMap<VehicleSet
                      val var33: JsonObject = var32.getAsJsonObject()
                      if (var33 != null) {
                         val var18: JsonObject = var33
-                        val var21: java.util.Iterator = VehicleSettingsCategory.getEntries().iterator()
+                        val var21 = VehicleSettingsCategory.getEntries().iterator()
 
                         val var22: VehicleSettingsCategory
                         while (true) {

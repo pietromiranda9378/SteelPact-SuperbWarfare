@@ -21,9 +21,9 @@ public data class GroundHudLayout(val width: Int, val height: Int, val systemCou
       this.slotWidth = 40
       this.slotHeight = 38
       this.panelRight = this.width - 12
-      this.shellWidth = RangesKt.coerceIn(this.width - 136, 64, 220)
-      this.perRow = RangesKt.coerceIn((this.shellWidth + 4) / 44, 1, 6)
-      this.rows = (RangesKt.coerceAtLeast(this.systemCount, 1) + this.perRow - 1) / this.perRow
+      this.shellWidth = (this.width - 136).coerceIn(64, 220)
+      this.perRow = ((this.shellWidth + 4) / 44).coerceIn(1, 6)
+      this.rows = ((this.systemCount).coerceAtLeast(1) + this.perRow - 1) / this.perRow
       this.firstRowTop = this.height - 58 - (this.rows - 1) * 76
       this.amberLineY = this.firstRowTop - 47
       this.shellCenterX = this.panelRight - this.shellWidth / 2
@@ -80,7 +80,7 @@ public data class GroundHudLayout(val width: Int, val height: Int, val systemCou
 
    public companion object {
       public fun passengerRowY(height: Int, reverseIndex: Int): Int {
-         return height - 82 - RangesKt.coerceIn((int)(height.toFloat() * 0.18F), 52, 84) - reverseIndex * 12
+         return height - 82 - ((int)(height.toFloat() * 0.18F)).coerceIn(52, 84) - reverseIndex * 12
       }
 
       public fun alertLeft(height: Int, passengerCount: Int, top: Int, bottom: Int, fontHeight: Int): Int {

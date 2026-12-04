@@ -82,17 +82,17 @@ public object ClientRamWarning {
       val info: Info = ProcessHandle.current().info()
       val direct: Optional = info.arguments()
       if (direct.isPresent() && info.command().isPresent()) {
-         val var16: java.util.Collection = listOf(info.command().get())
+         val var16 = listOf(info.command().get())
          val var10001: Any = direct.get()
          return CollectionsKt.plus(var16, var10001 as Array<Any>)
       } else {
          var var10000: String = System.getProperty("os.name")
          val var13: Locale = Locale.ROOT
          var10000 = var10000.toLowerCase(var13)
-         if (!StringsKt.contains$default(var10000, "win", false, 2, null)) {
+         if (!(var10000).contains("win")) {
             throw IllegalStateException("Original Java arguments are unavailable".toString())
          } else {
-            val var15: Pointer = Function.getFunction("kernel32", "GetCommandLineW", 63).invokePointer(new Object[0])
+            val var15: Pointer = Function.getFunction("kernel32", "GetCommandLineW", 63).invokePointer(arrayOfNulls<Object>(0))
             if (var15 == null) {
                throw IllegalStateException("Original Java arguments are unavailable".toString())
             } else {
@@ -115,7 +115,7 @@ public object ClientRamWarning {
       var var10000: String = System.getProperty("os.name")
       val var8: Locale = Locale.ROOT
       var10000 = var10000.toLowerCase(var8)
-      if (StringsKt.contains$default(var10000, "win", false, 2, null)) {
+      if ((var10000).contains("win")) {
          val var6: CharArray = new char[32768]
          val count: Int = Function.getFunction("kernel32", "GetCurrentDirectoryW", 63).invokeInt(new Serializable[]{var6.length, var6})
          if (1 > count || count >= var6.length) {
@@ -144,7 +144,7 @@ public object ClientRamWarning {
          val `destination$iv$iv`: java.util.Collection = ArrayList()
 
          for (Object element$iv$iv : $this$flatMap$iv) {
-            val var10000: java.util.Collection = listOf(var12 as Class)
+            val var10000 = listOf(var12 as Class)
             val var10001: Array<Class> = (var12 as Class).getDeclaredClasses()
             CollectionsKt.addAll(`destination$iv$iv`, CollectionsKt.plus(var10000, ArraysKt.toList(var10001)))
          }
@@ -666,10 +666,10 @@ public object ClientRamWarning {
          val var4: String = path.getFileName().toString()
          val var10000: Locale = Locale.ROOT
          val var5: String = var4.toLowerCase(var10000)
-         if (StringsKt.endsWith$default(var5, ".dll", false, 2, null)
-            || StringsKt.endsWith$default(var5, ".so", false, 2, null)
-            || StringsKt.endsWith$default(var5, ".dylib", false, 2, null)
-            || StringsKt.endsWith$default(var5, ".jnilib", false, 2, null)) {
+         if ((var5).endsWith(".dll")
+            || (var5).endsWith(".so")
+            || (var5).endsWith(".dylib")
+            || (var5).endsWith(".jnilib")) {
             return true
          }
       }

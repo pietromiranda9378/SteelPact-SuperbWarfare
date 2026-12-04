@@ -57,9 +57,9 @@ public class VehicleBeltScreen(vehicle: VehicleEntity, seat: Int) : Screen(Compo
                   `$i$f$indexOfFirst`++
                }
 
-               val checked: Int = RangesKt.coerceAtLeast(var29, 0)
+               val checked: Int = (var29).coerceAtLeast(0)
                var `index$ivx`: Int = 0
-               val var24: java.util.Iterator = bottom.iterator()
+               val var24 = bottom.iterator()
 
                while (true) {
                   if (!var24.hasNext()) {
@@ -78,7 +78,7 @@ public class VehicleBeltScreen(vehicle: VehicleEntity, seat: Int) : Screen(Compo
                run label83@{
                   val var31: String = y.getDefault().getName()
                   if (var31 != null) {
-                     var32 = if (!StringsKt.isBlank(var31)) var31 else null
+                     var32 = if (!(var31).isBlank()) var31 else null
                      if (var32 != null) {
                         return@label83
                      }
@@ -90,7 +90,7 @@ public class VehicleBeltScreen(vehicle: VehicleEntity, seat: Int) : Screen(Compo
                   }
                }
 
-               val var33: ArrayList = this.rows
+               val var33 = this.rows
                val var10004: String = Component.translatable(var32).getString()
                var33.add(VehicleBeltScreen.Row(left, var10004, bottom, checked, var30, checked, var30, VehicleBeltSelection.configured(y)))
             }
@@ -98,7 +98,7 @@ public class VehicleBeltScreen(vehicle: VehicleEntity, seat: Int) : Screen(Compo
       }
 
       val var14: Int = this.rowsPerPage()
-      this.page = RangesKt.coerceIn(this.page, 0, Math.max(0, (this.rows.size() - 1) / var14))
+      this.page = (this.page).coerceIn(0, Math.max(0, (this.rows.size() - 1) / var14))
       val var15: Int = this.width / 2 - 160
       var var16: Int = 40
 
@@ -186,8 +186,8 @@ public class VehicleBeltScreen(vehicle: VehicleEntity, seat: Int) : Screen(Compo
                }
 
                val var8: Boolean = this.save != null && this.save.selected()
-               val var12: java.util.Iterator = this.rows.iterator()
-               val var9: java.util.Iterator = var12
+               val var12 = this.rows.iterator()
+               val var9 = var12
 
                while (var9.hasNext()) {
                   val var13: Any = var9.next()
@@ -297,7 +297,7 @@ public class VehicleBeltScreen(vehicle: VehicleEntity, seat: Int) : Screen(Compo
 
    private fun sequence(belt: Belt): String {
       val `$this$map$iv`: java.lang.Iterable = belt.getRounds()
-      val `destination$iv$iv`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(`$this$map$iv`, 10))
+      val `destination$iv$iv`: java.util.Collection = ArrayList(10)
 
       for (Object item$iv$iv : $this$map$iv) {
          `destination$iv$iv`.add(

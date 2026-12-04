@@ -158,7 +158,7 @@ public object VehicleMainWeaponHudOverlay : CommonOverlay("vehicle_main_weapon_h
                RenderSystem.blendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ZERO)
                RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F)
                if (aircraft && !suiteHud && (!`$this$render`.isFirstPerson() || !(vehicle as VehicleEntity).isFixedWingFlightVehicle())) {
-                  AircraftHud.INSTANCE
+                  AircraftHud
                      .renderFlightControls(
                         vehicle as VehicleEntity,
                         `$this$render`.getPlayer() as Player,
@@ -173,7 +173,7 @@ public object VehicleMainWeaponHudOverlay : CommonOverlay("vehicle_main_weapon_h
                   switch (type.hashCode()) {
                      case -1585305545:
                         if (type.equals("@Helicopter")) {
-                           HelicopterHud.INSTANCE
+                           HelicopterHud
                               .render(
                                  vehicle as VehicleEntity,
                                  `$this$render`.getPlayer() as Player,
@@ -187,7 +187,7 @@ public object VehicleMainWeaponHudOverlay : CommonOverlay("vehicle_main_weapon_h
                         break
                      case -1415139098:
                         if (type.equals("@Artillery")) {
-                           ArtilleryHud.INSTANCE
+                           ArtilleryHud
                               .render(
                                  vehicle as VehicleEntity,
                                  `$this$render`.getPlayer() as Player,
@@ -201,7 +201,7 @@ public object VehicleMainWeaponHudOverlay : CommonOverlay("vehicle_main_weapon_h
                         break
                      case -1283513859:
                         if (type.equals("@OldAircraft")) {
-                           OldAircraftHud.INSTANCE
+                           OldAircraftHud
                               .render(
                                  vehicle as VehicleEntity,
                                  `$this$render`.getPlayer() as Player,
@@ -215,7 +215,7 @@ public object VehicleMainWeaponHudOverlay : CommonOverlay("vehicle_main_weapon_h
                         break
                      case -337163402:
                         if (type.equals("@Aircraft")) {
-                           AircraftHud.INSTANCE
+                           AircraftHud
                               .render(
                                  vehicle as VehicleEntity,
                                  `$this$render`.getPlayer() as Player,
@@ -229,7 +229,7 @@ public object VehicleMainWeaponHudOverlay : CommonOverlay("vehicle_main_weapon_h
                         break
                      case 61466187:
                         if (type.equals("@Land")) {
-                           LandVehicleHud.INSTANCE
+                           LandVehicleHud
                               .render(
                                  vehicle as VehicleEntity,
                                  `$this$render`.getPlayer() as Player,
@@ -252,7 +252,7 @@ public object VehicleMainWeaponHudOverlay : CommonOverlay("vehicle_main_weapon_h
                   if (seekInfo.getOnlyLockEntity() && entities != null) {
                      val var35: Entity = ClientEventHandler.lockingEntityVehicle
                      var var36: Entity = ClientEventHandler.nearestEntityVehicle
-                     val var10000: java.util.List = entities
+                     val var10000 = entities
 
                      for (Entity e : var10000) {
                         if (!var38.getType().is(ModTags.EntityTypes.DECOY)) {
@@ -346,7 +346,7 @@ public object VehicleMainWeaponHudOverlay : CommonOverlay("vehicle_main_weapon_h
                                  }
                               } else if (var49 && !lock) {
                                  lerpLock = Mth.lerp(`$this$render`.getPartialTick(), lerpLock, ClientEventHandler.seekingTimeVehicle.toFloat())
-                                 val lockTime: Float = RangesKt.coerceIn((seekTime.toFloat() - lerpLock) * (20.0F / seekTime.toFloat()), 0.0F, 20.0F)
+                                 val lockTime: Float = ((seekTime.toFloat() - lerpLock) * (20.0F / seekTime.toFloat())).coerceIn(0.0F, 20.0F)
                                  if (ClientEventHandler.seekingTimeVehicle > 0) {
                                     RenderHelper.blit(poseStack, IND_1, x - 12.toFloat(), y - 12.toFloat() - lockTime, 0.0F, 0.0F, 24.0F, 24.0F, 24.0F, 24.0F, 1.0F)
                                     RenderHelper.blit(poseStack, IND_2, x - 12.toFloat(), y - 12.toFloat() + lockTime, 0.0F, 0.0F, 24.0F, 24.0F, 24.0F, 24.0F, 1.0F)
@@ -402,7 +402,7 @@ public object VehicleMainWeaponHudOverlay : CommonOverlay("vehicle_main_weapon_h
                            val x: Float = pointx.x.toFloat()
                            val y: Float = pointx.y.toFloat()
                            lerpLock = Mth.lerp(`$this$render`.getPartialTick(), lerpLock, ClientEventHandler.seekingTimeVehicle.toFloat())
-                           val lockTimex: Float = RangesKt.coerceIn((seekTime.toFloat() - lerpLock) * (20.0F / seekTime.toFloat()), 0.0F, 20.0F)
+                           val lockTimex: Float = ((seekTime.toFloat() - lerpLock) * (20.0F / seekTime.toFloat())).coerceIn(0.0F, 20.0F)
                            if (ClientEventHandler.seekingTimeVehicle > 0 && !lockOnx) {
                               RenderHelper.blit(poseStack, IND_1, x - 12.toFloat(), y - 12.toFloat() - lockTimex, 0.0F, 0.0F, 24.0F, 24.0F, 24.0F, 24.0F, 1.0F)
                               RenderHelper.blit(poseStack, IND_2, x - 12.toFloat(), y - 12.toFloat() + lockTimex, 0.0F, 0.0F, 24.0F, 24.0F, 24.0F, 24.0F, 1.0F)

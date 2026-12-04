@@ -12,7 +12,7 @@ typealias GsonNull = com.google.gson.JsonNull
 
 fun convertKxJsonToGson(kxJson: JsonElement): GsonElement {
     return when (kxJson) {
-        is JsonNull -> GsonNull.INSTANCE
+        is JsonNull -> GsonNull
         is JsonObject -> {
             val gsonObj = GsonObject()
             kxJson.forEach { (key, value) ->

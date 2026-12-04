@@ -97,7 +97,7 @@ public object BlastEffects {
          val at: Vec3 = impact.getHit().getLocation()
          val seed: Long = impact.getId().getMostSignificantBits() xor impact.getId().getLeastSignificantBits()
          if (BlastConfig.fireballVisible()) {
-            this.fireball(FireballMessage(at, RangesKt.coerceAtMost(var10000.getRadii().getFireball().toFloat(), 64.0F), seed), impact)
+            this.fireball(FireballMessage(at, (var10000.getRadii().getFireball().toFloat()).coerceAtMost(64.0F), seed), impact)
          }
 
          val budget: Int = BlastConfig.shockwaveMaxParticles()
@@ -106,9 +106,9 @@ public object BlastEffects {
                ShockwaveMessage(
                   at,
                   var10000.getRadii().getFireball().toFloat(),
-                  RangesKt.coerceAtMost(var10000.getRadii().getModerate().toFloat(), 512.0F),
+                  (var10000.getRadii().getModerate().toFloat()).coerceAtMost(512.0F),
                   BlastConfig.shockwaveDurationTicks(),
-                  RangesKt.coerceAtMost(budget, 4000),
+                  (budget).coerceAtMost(4000),
                   seed.inv()
                )
             )
@@ -140,7 +140,7 @@ public object BlastEffects {
             val p: Vec3 = message.getPosition()
             val blast: BlastEffects.Blast = BlastEffects.Blast(var10000, p.x, p.y, p.z, message.getRadius(), message.getSeed(), effectTicks, var17, surface)
             blasts.add(blast)
-            FxLights.flash(p.x, p.y + blast.getRadius() * 0.5, p.z, RangesKt.coerceIn(blast.getRadius() * 7.0, 12.0, 32.0), 15.0, 4.0, 2.0, 1.0F, 0.9F, 0.7F)
+            FxLights.flash(p.x, p.y + blast.getRadius() * 0.5, p.z, (blast.getRadius() * 7.0).coerceIn(12.0, 32.0), 15.0, 4.0, 2.0, 1.0F, 0.9F, 0.7F)
             FxLights.flash(
                p.x,
                p.y + blast.getRadius() * 0.5,
@@ -158,11 +158,11 @@ public object BlastEffects {
                lastLogAt = clock
                val var18: Logger = Mod.LOGGER
                var var11: Array<Any> = new Object[]{blast.getKg()}
-               val var10002: String = String.format("%.1f", Arrays.copyOf(var11, var11.length))
+               val var10002: String = java.lang.String.format("%.1f", Arrays.copyOf(var11, var11.length))
                var11 = new Object[]{blast.getRadius()}
-               val var10003: String = String.format("%.2f", Arrays.copyOf(var11, var11.length))
+               val var10003: String = java.lang.String.format("%.2f", Arrays.copyOf(var11, var11.length))
                var11 = new Object[]{BlastVisuals.expansionTicks(blast.getKg())}
-               val var10004: String = String.format("%.1f", Arrays.copyOf(var11, var11.length))
+               val var10004: String = java.lang.String.format("%.1f", Arrays.copyOf(var11, var11.length))
                var18.info(
                   "TNT blast presented: {} kg, fireball {} m, expansion {} ticks, {} fire / {} smoke / {} chunks{}{}",
                   var10002,
@@ -195,9 +195,9 @@ public object BlastEffects {
             )
             val var10000: Logger = Mod.LOGGER
             var var4: Array<Any> = new Object[]{message.getFromRadius()}
-            val var10002: String = String.format("%.1f", Arrays.copyOf(var4, var4.length))
+            val var10002: String = java.lang.String.format("%.1f", Arrays.copyOf(var4, var4.length))
             var4 = new Object[]{message.getToRadius()}
-            val var10003: String = String.format("%.1f", Arrays.copyOf(var4, var4.length))
+            val var10003: String = java.lang.String.format("%.1f", Arrays.copyOf(var4, var4.length))
             var10000.info("TNT shockwave presented: {} -> {} m, {} ticks", var10002, var10003, message.getDurationTicks())
          }
       }
@@ -252,15 +252,15 @@ public object BlastEffects {
                            val sprites: BlastEffects.Sprites = BlastEffects.Sprites(var16, var17, var18[0], var18[1])
                            quads.clear()
                            quads.setPuffs(sprites.getPuffs())
-                           val var19: java.util.Iterator = blasts.iterator()
-                           var var12: java.util.Iterator = var19
+                           val var19 = blasts.iterator()
+                           var var12 = var19
 
                            while (var12.hasNext()) {
                               var10000 = (ClientLevel)var12.next()
                               (var10000 as BlastEffects.Blast).emit(quads, sprites, level, time, cam.x, cam.y, cam.z)
                            }
 
-                           val var21: java.util.Iterator = shockwaves.iterator()
+                           val var21 = shockwaves.iterator()
                            var12 = var21
 
                            while (var12.hasNext()) {
@@ -368,8 +368,8 @@ public object BlastEffects {
          val var47: Quaternionf = Quaternionf()
          val var48: Vector3f = Vector3f()
          val var49: Vector3f = Vector3f()
-         val var50: java.util.Iterator = blasts.iterator()
-         val var19: java.util.Iterator = var50
+         val var50 = blasts.iterator()
+         val var19 = var50
 
          while (var19.hasNext()) {
             val var51: Any = var19.next()
@@ -377,8 +377,8 @@ public object BlastEffects {
             val var52: TextureAtlasSprite = (var51 as BlastEffects.Blast).getChunkSprite()
             if (var52 != null) {
                val sprite: TextureAtlasSprite = var52
-               val var53: java.util.Iterator = blast.getChunks().iterator()
-               val var22: java.util.Iterator = var53
+               val var53 = blast.getChunks().iterator()
+               val var22 = var53
 
                while (var22.hasNext()) {
                   val var54: Any = var22.next()
@@ -434,12 +434,12 @@ public object BlastEffects {
    }
 
    private fun smoothstep(edge0: Double, edge1: Double, x: Double): Double {
-      val t: Double = RangesKt.coerceIn((x - edge0) / (edge1 - edge0), 0.0, 1.0)
+      val t: Double = ((x - edge0) / (edge1 - edge0)).coerceIn(0.0, 1.0)
       return t * t * (3.0 - 2.0 * t)
    }
 
    private fun fireColor(temperature: Double, intensity: Double, out: DoubleArray) {
-      val t: Double = RangesKt.coerceIn(temperature, 0.0, 2.0)
+      val t: Double = (temperature).coerceIn(0.0, 2.0)
       if (t <= 1.0) {
          out[0] = 1.0
          out[1] = 0.95 - 0.42 * t
@@ -545,7 +545,7 @@ public object BlastEffects {
             this.chunkBlue = 1.0F
             this.end = this.start + BlastVisuals.totalTicks(this.kg)
             this.chunks = new ArrayList<>()
-            this.color = new double[3]
+            this.color = DoubleArray(3)
             random = Random(seed)
             if (contact != null) {
                val var10000: BlockHitResult = contact.getHit()
@@ -587,8 +587,8 @@ public object BlastEffects {
             }
          }
 
-         this.groundY = if (Double.isNaN(surface)) this.y else surface
-         this.groundBurst = !Double.isNaN(surface) && this.y - surface <= Math.max(1.0, 0.6 * this.radius)
+         this.groundY = if (java.lang.Double.isNaN(surface)) this.y else surface
+         this.groundBurst = !java.lang.Double.isNaN(surface) && this.y - surface <= Math.max(1.0, 0.6 * this.radius)
          this.groundState = if (this.groundBurst) state else null
          val var37: BlockPos = BlockPos.containing(this.x, this.y + 0.5, this.z)
          this.light = if (contact == null)
@@ -642,8 +642,8 @@ public object BlastEffects {
             this.dustB = 0.43
          }
 
-         val var40: Int = RangesKt.coerceAtLeast((int)(BlastVisuals.firePuffCount(this.radius).toDouble() * quality), 6)
-         this.fire = new double[var40 * 8]
+         val var40: Int = ((int)(BlastVisuals.firePuffCount(this.radius).toDouble() * quality)).coerceAtLeast(6)
+         this.fire = DoubleArray(var40 * 8)
 
          for (int i = 0; i < nFire; i++) {
             val var46: Int = var42 * 8
@@ -662,8 +662,8 @@ public object BlastEffects {
             this.fire[var46 + 7] = random.nextInt(8)
          }
 
-         val var43: Int = RangesKt.coerceAtLeast((int)(BlastVisuals.smokePuffCount(this.radius).toDouble() * quality), 6)
-         this.smoke = new double[var43 * 8]
+         val var43: Int = ((int)(BlastVisuals.smokePuffCount(this.radius).toDouble() * quality)).coerceAtLeast(6)
+         this.smoke = DoubleArray(var43 * 8)
 
          for (int i = 0; i < nSmoke; i++) {
             val var51: Int = var47 * 8
@@ -682,8 +682,8 @@ public object BlastEffects {
             this.smoke[var51 + 7] = random.nextInt(6)
          }
 
-         val var48: Int = if (this.groundBurst) RangesKt.coerceAtLeast((int)(BlastVisuals.dustPuffCount(this.radius).toDouble() * quality), 6) else 0
-         this.dust = new double[var48 * 4]
+         val var48: Int = if (this.groundBurst) ((int)(BlastVisuals.dustPuffCount(this.radius).toDouble() * quality)).coerceAtLeast(6) else 0
+         this.dust = DoubleArray(var48 * 4)
 
          for (int i = 0; i < nDust; i++) {
             val var56: Int = var52 * 4
@@ -694,8 +694,8 @@ public object BlastEffects {
          }
 
          if (this.mushroom) {
-            val var53: Int = RangesKt.coerceAtLeast((int)(Math.min(120.0, 40.0 + 3.0 * this.scale) * quality), 24)
-            this.cap = new double[var53 * 5]
+            val var53: Int = ((int)(Math.min(120.0, 40.0 + 3.0 * this.scale) * quality)).coerceAtLeast(24)
+            this.cap = DoubleArray(var53 * 5)
 
             for (int i = 0; i < nCap; i++) {
                val var61: Int = var57 * 5
@@ -706,8 +706,8 @@ public object BlastEffects {
                this.cap[var61 + 4] = random.nextInt(6)
             }
 
-            val var58: Int = RangesKt.coerceAtLeast((int)(Math.min(70.0, 20.0 + 2.0 * this.scale) * quality), 12)
-            this.stem = new double[var58 * 4]
+            val var58: Int = ((int)(Math.min(70.0, 20.0 + 2.0 * this.scale) * quality)).coerceAtLeast(12)
+            this.stem = DoubleArray(var58 * 4)
 
             for (int i = 0; i < nStem; i++) {
                val var64: Int = var62 * 4
@@ -717,15 +717,15 @@ public object BlastEffects {
                this.stem[var64 + 3] = random.nextInt(6)
             }
          } else {
-            this.cap = new double[0]
-            this.stem = new double[0]
+            this.cap = DoubleArray(0)
+            this.stem = DoubleArray(0)
          }
 
          val var54: Int = if (this.groundState != null)
-            RangesKt.coerceIn((int)(BlastVisuals.chunkCount(this.kg).toDouble() / 3.0 * Math.max(0.5, quality)), 5, 16)
+            ((int)(BlastVisuals.chunkCount(this.kg).toDouble() / 3.0 * Math.max(0.5, quality))).coerceIn(5, 16)
             else
             0
-         this.ejecta = new double[var54 * 6]
+         this.ejecta = DoubleArray(var54 * 6)
 
          for (int i = 0; i < nEjecta; i++) {
             val var63: Int = var59 * 6
@@ -755,8 +755,8 @@ public object BlastEffects {
 
       public fun tick(level: ClientLevel, now: Long): Boolean {
          val cursor: MutableBlockPos = MutableBlockPos()
-         var var10000: java.util.Iterator = this.chunks.iterator()
-         val var5: java.util.Iterator = var10000
+         var var10000 = this.chunks.iterator()
+         val var5 = var10000
 
          while (var5.hasNext()) {
             var10000 = (java.util.Iterator)var5.next()
@@ -831,7 +831,7 @@ public object BlastEffects {
             }
 
             if (age < expansion + hold + fade + 2) {
-               val smokeLife: Double = RangesKt.coerceIn((age - expansion - hold) / fade, 0.0, 1.0)
+               val smokeLife: Double = ((age - expansion - hold) / fade).coerceIn(0.0, 1.0)
                val t: Double = if (age < expansion + hold) 1.0 else Math.pow(1.0 - smokeLife, 1.3)
                val life: Double = if (age < expansion)
                   0.35 * age / expansion
@@ -850,7 +850,7 @@ public object BlastEffects {
                      val py: Double = oz + this.fire[fadeIn + 2] * fireRadius * ix
                      val half: Double = this.fire[fadeIn + 3] * fireRadius * reach * (1.0 + 0.3 * smokeLife)
                      BlastEffects.access$fireColor(
-                        BlastEffects.INSTANCE, life + 0.25 * (1.0 - Math.abs(this.fire[fadeIn + 1])) * smokeLife, 1.15 * t, this.color
+                        BlastEffects, life + 0.25 * (1.0 - Math.abs(this.fire[fadeIn + 1])) * smokeLife, 1.15 * t, this.color
                      )
                      val baseY: Double = 0.35 * t * (1.0 - smokeLife)
                      val stemTop: Int = (this.fire[fadeIn + 7] + smokeLife * 3).toInt() % 8
@@ -881,8 +881,8 @@ public object BlastEffects {
                if (!(age - ix.smoke[ixx * 8 + 4] <= 0.0) && !(age - ix.smoke[ixx * 8 + 4] >= var80)) {
                   val var98: Double = var94 / var80
                   val minor: Double = 0.6
-                     * BlastEffects.access$smoothstep(BlastEffects.INSTANCE, 0.0, 12.0, var94)
-                     * (1.0 - BlastEffects.access$smoothstep(BlastEffects.INSTANCE, 0.35, 1.0, var94 / var80))
+                     * BlastEffects.access$smoothstep(BlastEffects, 0.0, 12.0, var94)
+                     * (1.0 - BlastEffects.access$smoothstep(BlastEffects, 0.35, 1.0, var94 / var80))
                   if (!(minor <= 0.01)) {
                      val roll: Double = var94 / 20.0
                      val glow: Double = (0.35 + 0.06 * ix.radius) * ix.smoke[vy + 6]
@@ -913,16 +913,16 @@ public object BlastEffects {
                   val var93: Double = this.ejecta[ixxx * 6 + 2] * Math.sin(this.ejecta[ixxx * 6 + 1])
                   val var97: Double = var89 * Math.cos(this.ejecta[var86 + 1])
                   val var101: Double = 2.0 * var93 / 0.04
-                  val var105: Double = RangesKt.coerceAtMost(age, 2.0 * var93 / 0.04 * 1.15)
+                  val var105: Double = (age).coerceAtMost(2.0 * var93 / 0.04 * 1.15)
                   if (!(age > var101 * 1.6)) {
-                     val var108: Double = RangesKt.coerceAtLeast(var93 * var105 - 0.02 * var105 * var105, 0.0)
+                     val var108: Double = (var93 * var105 - 0.02 * var105 * var105).coerceAtLeast(0.0)
                      val var111: Double = ox + Math.cos(this.ejecta[var86]) * (var97 * var105 + this.radius * 0.2)
                      val var114: Double = oz + Math.sin(this.ejecta[var86]) * (var97 * var105 + this.radius * 0.2)
                      val var117: Double = this.groundY - cy + var108 + this.ejecta[var86 + 3] * 0.5
-                     val var120: Double = RangesKt.coerceIn(age / (var101 * 1.6), 0.0, 1.0)
+                     val var120: Double = (age / (var101 * 1.6)).coerceIn(0.0, 1.0)
                      val var122: Double = 0.7
-                        * BlastEffects.access$smoothstep(BlastEffects.INSTANCE, 0.0, 0.05, var120)
-                        * (1.0 - BlastEffects.access$smoothstep(BlastEffects.INSTANCE, 0.55, 1.0, var120))
+                        * BlastEffects.access$smoothstep(BlastEffects, 0.0, 0.05, var120)
+                        * (1.0 - BlastEffects.access$smoothstep(BlastEffects, 0.55, 1.0, var120))
                      out.add(
                         var111,
                         var117,
@@ -943,10 +943,10 @@ public object BlastEffects {
             if (this.dust.length != 0) {
                val var82: Double = BlastVisuals.dustTicks(this.kg)
                if (age < var82) {
-                  val var91: Double = 1.0 - Math.pow(1.0 - BlastEffects.access$smoothstep(BlastEffects.INSTANCE, 0.0, 0.35, age / var82), 2.0)
+                  val var91: Double = 1.0 - Math.pow(1.0 - BlastEffects.access$smoothstep(BlastEffects, 0.0, 0.35, age / var82), 2.0)
                   val var95: Double = 0.55
-                     * BlastEffects.access$smoothstep(BlastEffects.INSTANCE, 0.0, 0.04, age / var82)
-                     * (1.0 - BlastEffects.access$smoothstep(BlastEffects.INSTANCE, 0.45, 1.0, age / var82))
+                     * BlastEffects.access$smoothstep(BlastEffects, 0.0, 0.04, age / var82)
+                     * (1.0 - BlastEffects.access$smoothstep(BlastEffects, 0.45, 1.0, age / var82))
                   val countx: Int = this.dust.length / 4
 
                   for (int ixxxx = 0; ixxxx < countx; ixxxx++) {
@@ -973,13 +973,13 @@ public object BlastEffects {
                val var88: Double = BlastVisuals.mushroomTicks(this.kg)
                if (var83 < var88) {
                   val var92: Double = BlastVisuals.mushroomRiseAt(var83, this.kg)
-                  val var96: Double = 1.0 - BlastEffects.access$smoothstep(BlastEffects.INSTANCE, 0.65, 1.0, var83 / var88)
-                  val var100: Double = BlastEffects.access$smoothstep(BlastEffects.INSTANCE, 0.0, 6.0, var83)
+                  val var96: Double = 1.0 - BlastEffects.access$smoothstep(BlastEffects, 0.65, 1.0, var83 / var88)
+                  val var100: Double = BlastEffects.access$smoothstep(BlastEffects, 0.0, 6.0, var83)
                   val var104: Double = this.radius * (0.6 + 5.0 * var92)
                   val var107: Double = this.radius * (0.8 + 0.8 * var92)
                   val var110: Double = this.radius * 0.55 * (1.0 + 0.45 * var92)
                   val var113: Double = var83 / 20.0 * 0.6
-                  val var116: Double = 1.0 - BlastEffects.access$smoothstep(BlastEffects.INSTANCE, 0.0, 40.0 + 2.0 * this.scale, var83)
+                  val var116: Double = 1.0 - BlastEffects.access$smoothstep(BlastEffects, 0.0, 40.0 + 2.0 * this.scale, var83)
                   val countx: Int = this.cap.length / 5
                   val var121: Double = this.groundY - cy
 
@@ -995,7 +995,7 @@ public object BlastEffects {
                      val top: Double = 0.5 + 0.5 * Math.sin(o)
                      val alpha: Double = 0.8 * var100 * var96
                      val grey: Double = (0.42 + 0.18 * top) * (0.8 * var100 * var96)
-                     BlastEffects.access$fireColor(BlastEffects.INSTANCE, 1.0 + (1.0 - var116), var116 * 0.9, this.color)
+                     BlastEffects.access$fireColor(BlastEffects, 1.0 + (1.0 - var116), var116 * 0.9, this.color)
                      out.add(
                         px,
                         py,
@@ -1017,12 +1017,12 @@ public object BlastEffects {
                   for (int ixxxx = 0; ixxxx < stemCount; ixxxx++) {
                      val var129: Int = ixxxx * 4
                      val var130: Double = this.stem[ixxxx * 4]
-                     val var131: Double = var124 * this.stem[ixxxx * 4] * RangesKt.coerceAtLeast(var92, 0.15)
+                     val var131: Double = var124 * this.stem[ixxxx * 4] * (var92).coerceAtLeast(0.15)
                      val width: Double = this.radius * (0.3 + 0.4 * (1.0 - var130) * (1.0 - var130))
                      val a: Double = this.stem[var129 + 1] + var83 / 20.0 * 0.25
                      val px: Double = ox + Math.cos(this.stem[var129 + 1] + var83 / 20.0 * 0.25) * width * 0.6
                      val pz: Double = oz + Math.sin(a) * width * 0.6
-                     val alpha: Double = 0.7 * var100 * var96 * BlastEffects.access$smoothstep(BlastEffects.INSTANCE, 0.0, 0.08, var130 + 0.05)
+                     val alpha: Double = 0.7 * var100 * var96 * BlastEffects.access$smoothstep(BlastEffects, 0.0, 0.08, var130 + 0.05)
                      out.add(
                         px,
                         var121 + var131,
@@ -1137,7 +1137,7 @@ public object BlastEffects {
          if (this.landedAt < 0.0) {
             return 1.0
          } else {
-            return if (time - this.landedAt < this.restTicks) 1.0 else RangesKt.coerceIn(1.0 - (time - this.landedAt - this.restTicks) / 20.0, 0.0, 1.0)
+            return if (time - this.landedAt < this.restTicks) 1.0 else (1.0 - (time - this.landedAt - this.restTicks) / 20.0).coerceIn(0.0, 1.0)
          }
       }
    }
@@ -1165,12 +1165,12 @@ public object BlastEffects {
 
       init {
          this.capacity = capacity
-         this.data = new double[this.capacity * 13]
-         this.lights = new int[this.capacity]
-         this.order = new int[this.capacity]
-         this.depth = new double[this.capacity]
+         this.data = DoubleArray(this.capacity * 13)
+         this.lights = IntArray(this.capacity)
+         this.order = IntArray(this.capacity)
+         this.depth = DoubleArray(this.capacity)
          this.puffs = emptySet()
-         this.keys = new long[0]
+         this.keys = LongArray(0)
       }
 
       public fun clear() {
@@ -1192,7 +1192,7 @@ public object BlastEffects {
          light: Int
       ) {
          if (this.size < this.capacity && !(half <= 0.0)) {
-            val a: Double = RangesKt.coerceIn(cover, 0.0, 1.0)
+            val a: Double = (cover).coerceIn(0.0, 1.0)
             if (!(r + g + b + a < 0.004)) {
                val o: Int = this.size * 13
                this.data[this.size * 13] = x
@@ -1222,17 +1222,17 @@ public object BlastEffects {
 
       public fun sortBackToFront() {
          if (this.order.length < this.size) {
-            this.order = new int[this.capacity]
+            this.order = IntArray(this.capacity)
          }
 
          if (this.keys.length < this.size) {
-            this.keys = new long[this.capacity]
+            this.keys = LongArray(this.capacity)
          }
 
          var i: Int = 0
 
          for (int var2 = this.size; i < var2; i++) {
-            this.keys[i] = 2147483647L - (Float.floatToRawIntBits(this.depth.toFloat()[i]) and 2147483647L) shl 32 or i
+            this.keys[i] = 2147483647L - (java.lang.Float.floatToRawIntBits(this.depth.toFloat()[i]) and 2147483647L) shl 32 or i
          }
 
          Arrays.sort(this.keys, 0, this.size)
@@ -1261,9 +1261,9 @@ public object BlastEffects {
             val bx: Double = ux * c - lx * s
             val by: Double = uy * c - ly * s
             val bz: Double = uz * c - lz * s
-            val r: Float = RangesKt.coerceAtMost(this.data.toFloat()[o + 5], 4.0F)
-            val g: Float = RangesKt.coerceAtMost(this.data.toFloat()[o + 6], 4.0F)
-            val bl: Float = RangesKt.coerceAtMost(this.data.toFloat()[o + 7], 4.0F)
+            val r: Float = (this.data.toFloat()[o + 5]).coerceAtMost(4.0F)
+            val g: Float = (this.data.toFloat()[o + 6]).coerceAtMost(4.0F)
+            val bl: Float = (this.data.toFloat()[o + 7]).coerceAtMost(4.0F)
             val a: Float = this.data.toFloat()[o + 8]
             val u0: Float = this.data.toFloat()[o + 9]
             val u1: Float = this.data.toFloat()[o + 10]
@@ -1272,22 +1272,22 @@ public object BlastEffects {
             val light: Int = this.lights[q]
             builder.vertex(x - ax - bx, y - ay - by, z - az - bz)
                .uv(u1, v1)
-               .color(RangesKt.coerceAtMost(r, 1.0F), RangesKt.coerceAtMost(g, 1.0F), RangesKt.coerceAtMost(bl, 1.0F), a)
+               .color((r).coerceAtMost(1.0F), (g).coerceAtMost(1.0F), (bl).coerceAtMost(1.0F), a)
                .uv2(light)
                .endVertex()
             builder.vertex(x - ax + bx, y - ay + by, z - az + bz)
                .uv(u1, v0)
-               .color(RangesKt.coerceAtMost(r, 1.0F), RangesKt.coerceAtMost(g, 1.0F), RangesKt.coerceAtMost(bl, 1.0F), a)
+               .color((r).coerceAtMost(1.0F), (g).coerceAtMost(1.0F), (bl).coerceAtMost(1.0F), a)
                .uv2(light)
                .endVertex()
             builder.vertex(x + ax + bx, y + ay + by, z + az + bz)
                .uv(u0, v0)
-               .color(RangesKt.coerceAtMost(r, 1.0F), RangesKt.coerceAtMost(g, 1.0F), RangesKt.coerceAtMost(bl, 1.0F), a)
+               .color((r).coerceAtMost(1.0F), (g).coerceAtMost(1.0F), (bl).coerceAtMost(1.0F), a)
                .uv2(light)
                .endVertex()
             builder.vertex(x + ax - bx, y + ay - by, z + az - bz)
                .uv(u0, v1)
-               .color(RangesKt.coerceAtMost(r, 1.0F), RangesKt.coerceAtMost(g, 1.0F), RangesKt.coerceAtMost(bl, 1.0F), a)
+               .color((r).coerceAtMost(1.0F), (g).coerceAtMost(1.0F), (bl).coerceAtMost(1.0F), a)
                .uv2(light)
                .endVertex()
          }
@@ -1392,7 +1392,7 @@ public object BlastEffects {
          this.smoke = smoke
          this.flash = flash
          this.ring = ring
-         val var5: java.util.Set = Collections.newSetFromMap(IdentityHashMap())
+         val var5 = Collections.newSetFromMap(IdentityHashMap())
          CollectionsKt.addAll(var5, this.fire)
          CollectionsKt.addAll(var5, this.smoke)
          this.puffs = var5

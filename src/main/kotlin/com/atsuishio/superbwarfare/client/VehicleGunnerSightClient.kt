@@ -77,7 +77,7 @@ public object VehicleGunnerSightClient {
             var25 = fcs.getMeasuredRangeBlocks()
             if (var25 != null) {
                val var19: Double = var25.toDouble()
-               var25 = if (!Double.isInfinite(var19) && !Double.isNaN(var19) && var19 > 0.0) var25 else null
+               var25 = if (!java.lang.Double.isInfinite(var19) && !java.lang.Double.isNaN(var19) && var19 > 0.0) var25 else null
                return@label76
             }
          }
@@ -90,7 +90,7 @@ public object VehicleGunnerSightClient {
             var25 = fcs.getElevationOffsetDegrees()
             if (var25 != null) {
                val target: Double = var25.toDouble()
-               var25 = if (!Double.isInfinite(target) && !Double.isNaN(target)) var25 else null
+               var25 = if (!java.lang.Double.isInfinite(target) && !java.lang.Double.isNaN(target)) var25 else null
                return@label61
             }
          }
@@ -99,7 +99,7 @@ public object VehicleGunnerSightClient {
       }
 
       if (var25 != null && var25 != null) {
-         val var18: Double = VehicleSightConvergence.INSTANCE
+         val var18: Double = VehicleSightConvergence
             .turretConvergenceRange(vehicle, muzzle, sight.getOrigin(), sight.getDirection(), var25, partialTicks)
          val var21: Vec3 = sight.getOrigin().add(sight.getDirection().scale(var18))
          val var28: Vec3 = VehicleSightConvergence.direction(muzzle, sight.getOrigin(), sight.getDirection(), var18)
@@ -111,7 +111,7 @@ public object VehicleGunnerSightClient {
             return VehicleGunnerSightClient.DesiredAim(var29, var23, Double.NaN)
          }
       } else {
-         val var17: Double = VehicleSightConvergence.INSTANCE
+         val var17: Double = VehicleSightConvergence
             .turretConvergenceRange(vehicle, muzzle, sight.getOrigin(), sight.getDirection(), sight.getRange(), partialTicks)
          val var10002: Vec3 = sight.getOrigin().add(sight.getDirection().scale(var17))
          return VehicleGunnerSightClient.DesiredAim(var10002, sight.getDirection(), var17)
@@ -155,7 +155,7 @@ public object VehicleGunnerSightClient {
                      vehicle.getPassengerWeaponStationControllerIndex()
                   if (seatIndex >= 0 && frame.getSeatIndex() == seatIndex && seatIndex == controllerSeat && vehicle.getNthEntity(controllerSeat) === player) {
                      val reloadStowed: Boolean = channel === VehicleAimChannel.TURRET
-                        && vehicle.isVehicleAimChannelReloadStowed(RangesKt.coerceAtLeast(frame.getSelectedWeaponIndex(), 0))
+                        && vehicle.isVehicleAimChannelReloadStowed((frame.getSelectedWeaponIndex()).coerceAtLeast(0))
                      if ((channel != VehicleAimChannel.TURRET || !vehicle.isPassengerStationLocalAim(seatIndex, frame.getSelectedWeaponIndex()))
                         && !vehicle.isVehicleAimChannelStowed(channel)
                         && !reloadStowed) {
@@ -227,7 +227,7 @@ public object VehicleGunnerSightClient {
                            val var37: VehicleSightConvergence.TurretBoreGeometry = VehicleSightConvergence.TurretBoreGeometry(
                               var33.worldToLocal(var34.localToWorld(var10004)), var34.worldToLocal(var36), var35.worldToLocal(frame.getMuzzle().getPosition())
                            )
-                           val var45: VehicleSightConvergence.BoreAngles = VehicleAimLead.INSTANCE
+                           val var45: VehicleSightConvergence.BoreAngles = VehicleAimLead
                               .angles(var33.worldDirectionToLocal(var35.localDirectionToWorld(Vec3(0.0, 0.0, 1.0))))
                            if (var45 == null) {
                               return null
@@ -239,7 +239,7 @@ public object VehicleGunnerSightClient {
                                  return null
                               } else {
                                  var var47: VehicleSightConvergence.BoreAngles = VehicleSightConvergence.solveBoreAngles$default(
-                                    VehicleSightConvergence.INSTANCE, var37, var33.worldToLocal(var46.getPoint()), 0.0, 4, null
+                                    VehicleSightConvergence, var37, var33.worldToLocal(var46.getPoint()), 0.0, 4, null
                                  )
                                  if (var47 == null) {
                                     var47 = VehicleAimLead.angles(var33.worldDirectionToLocal(var46.getFallback()))
@@ -261,7 +261,7 @@ public object VehicleGunnerSightClient {
                                     var50 = 0
                                  }
 
-                                 val var51: VehicleAimLead.Lead = VehicleAimLead.INSTANCE
+                                 val var51: VehicleAimLead.Lead = VehicleAimLead
                                     .lead(
                                        var37,
                                        var45,
@@ -360,7 +360,7 @@ public object VehicleGunnerSightClient {
       }
 
       val windowStart: Double = now - age
-      val var20: ArrayList = ArrayList(history.getTimes().size() + 1)
+      val var20 = ArrayList(history.getTimes().size() + 1)
       var i: Int = 1
 
       for (int var22 = history.getTimes().size(); i < var22; i++) {
@@ -386,7 +386,7 @@ public object VehicleGunnerSightClient {
             return null
          } else {
             val unit: Vec3 = direction.normalize()
-            val var8: VehicleSightConvergence = VehicleSightConvergence.INSTANCE
+            val var8: VehicleSightConvergence = VehicleSightConvergence
             val var10001: Level = var10000 as Level
             val var10005: java.lang.Iterable = var10000.entitiesForRendering()
             return VehicleGunnerSightClient.Sight(origin, unit, var8.measure(var10001, vehicle, origin, unit, var10005))
@@ -398,11 +398,11 @@ public object VehicleGunnerSightClient {
 
    private fun finite(value: Vec3): Boolean {
       var var2: Double = value.x
-      if (!Double.isInfinite(value.x) && !Double.isNaN(var2)) {
+      if (!java.lang.Double.isInfinite(value.x) && !java.lang.Double.isNaN(var2)) {
          var2 = value.y
-         if (!Double.isInfinite(value.y) && !Double.isNaN(var2)) {
+         if (!java.lang.Double.isInfinite(value.y) && !java.lang.Double.isNaN(var2)) {
             var2 = value.z
-            if (!Double.isInfinite(value.z) && !Double.isNaN(var2)) {
+            if (!java.lang.Double.isInfinite(value.z) && !java.lang.Double.isNaN(var2)) {
                return true
             }
          }
@@ -493,7 +493,7 @@ public object VehicleGunnerSightClient {
             } else if (!(this.direction == var2.direction)) {
                return false
             } else {
-               return Double.compare(this.range, var2.range) == 0
+               return java.lang.Double.compare(this.range, var2.range) == 0
             }
          }
       }

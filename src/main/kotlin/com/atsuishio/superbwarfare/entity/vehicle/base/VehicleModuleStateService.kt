@@ -52,7 +52,7 @@ internal class VehicleModuleStateService(access: VehicleModuleStateAccess) {
             var5 = VehicleModuleState(
                id,
                stored.getMaxHealth(),
-               RangesKt.coerceIn(stored.getHealth(), 0.0F, stored.getMaxHealth()),
+               (stored.getHealth()).coerceIn(0.0F, stored.getMaxHealth()),
                stored.getDestroyed() || stored.getHealth() <= 0.0F
             )
          }
@@ -64,7 +64,7 @@ internal class VehicleModuleStateService(access: VehicleModuleStateAccess) {
    public fun getStates(): List<VehicleModuleState> {
       this.ensureClientSnapshot()
       val result: ArrayList = ArrayList(this.states.size() + LEGACY_MODULES.size())
-      var var10000: java.util.Set = LEGACY_MODULES.keySet()
+      var var10000 = LEGACY_MODULES.keySet()
       var `$this$mapNotNullTo$iv`: java.lang.Iterable = var10000
       var var3: VehicleModuleStateAccess = this.access
 
@@ -86,7 +86,7 @@ internal class VehicleModuleStateService(access: VehicleModuleStateAccess) {
          }
       }
 
-      return CollectionsKt.toList(result)
+      return (result).toList()
    }
 
    public fun damage(id: ResourceLocation, damage: Double): VehicleModuleState? {
@@ -97,8 +97,8 @@ internal class VehicleModuleStateService(access: VehicleModuleStateAccess) {
          val nextHealth: Float = RangesKt.coerceAtLeast.toFloat()(
             var10000.getHealth().toDouble()
                - (
-                  if (!Double.isInfinite(damage) && !Double.isNaN(damage))
-                     RangesKt.coerceAtLeast(damage, 0.0)
+                  if (!java.lang.Double.isInfinite(damage) && !java.lang.Double.isNaN(damage))
+                     (damage).coerceAtLeast(0.0)
                      else
                      Double.MAX_VALUE
                ),
@@ -117,7 +117,7 @@ internal class VehicleModuleStateService(access: VehicleModuleStateAccess) {
       } else {
          val var7: Float = var10000.getMaxHealth()
          val it: Float = var7.toFloat()
-         val var14: Boolean = !Float.isInfinite(it) && !Float.isNaN(it) && it >= 0.0F
+         val var14: Boolean = !java.lang.Float.isInfinite(it) && !java.lang.Float.isNaN(it) && it >= 0.0F
          val boundedHealth: Float = this.boundedHealth(health, if ((if (var14) var7 else null) != null) if (var14) var7 else null else 1.0F)
          return this.access
             .setState(id, boundedHealth.toDouble(), !(boundedHealth >= var10000.getMaxHealth()) && (var10000.getDestroyed() || boundedHealth <= 0.0F))
@@ -146,7 +146,7 @@ internal class VehicleModuleStateService(access: VehicleModuleStateAccess) {
                this.access
                   .writeLegacyState(
                      var10000.getAdapter(),
-                     RangesKt.coerceIn(healthValue / this.maximum(var10000.getMaxHealth()) * rawMaximum, 0.0F, rawMaximum),
+                     (healthValue / this.maximum(var10000.getMaxHealth()) * rawMaximum).coerceIn(0.0F, rawMaximum),
                      effectiveDestroyed
                   )
             }
@@ -171,7 +171,7 @@ internal class VehicleModuleStateService(access: VehicleModuleStateAccess) {
                val tag: CompoundTag = savedStates.getCompound(rawId)
                val healthValue: Float = tag.getFloat("MaxHealth")
                val var11: Float = healthValue.toFloat()
-               val var21: Float = if (!Float.isInfinite(var11) && !Float.isNaN(var11) && var11 > 0.0F) healthValue else null
+               val var21: Float = if (!java.lang.Float.isInfinite(var11) && !java.lang.Float.isNaN(var11) && var11 > 0.0F) healthValue else null
                val var22: Float
                if (var21 != null) {
                   var22 = var21
@@ -186,14 +186,14 @@ internal class VehicleModuleStateService(access: VehicleModuleStateAccess) {
                run label104@{
                   val current: Float = var22
                   val itx: Float = current.toFloat()
-                  val var25: Float = if (!Float.isInfinite(itx) && !Float.isNaN(itx) && itx > 0.0F) current else null
+                  val var25: Float = if (!java.lang.Float.isInfinite(itx) && !java.lang.Float.isNaN(itx) && itx > 0.0F) current else null
                   maxHealth = var25 ?: 1.0F
                   storedHealth = this.boundedHealth(tag.getFloat("Health").toDouble(), maxHealth)
                   val var26: VehicleModuleDefinition = this.access.definition(var10000)
                   if (var26 != null) {
                      val var13: Float = var26.getMaxHealth()
                      val itxx: Float = var13.toFloat()
-                     val var27: Float = if (!Float.isInfinite(itxx) && !Float.isNaN(itxx) && itxx > 0.0F) var13 else null
+                     val var27: Float = if (!java.lang.Float.isInfinite(itxx) && !java.lang.Float.isNaN(itxx) && itxx > 0.0F) var13 else null
                      if (var27 != null) {
                         var28 = var27
                         return@label104
@@ -245,7 +245,7 @@ internal class VehicleModuleStateService(access: VehicleModuleStateAccess) {
       val raw: LegacyVehicleModuleState = this.access.legacyState(definition.getAdapter())
       val rawMaximum: Float = this.maximum(this.access.legacyMaximum(definition.getAdapter()))
       val logicalMaximum: Float = definition.getMaxHealth()
-      val logicalHealth: Float = RangesKt.coerceIn(this.boundedHealth(raw.getHealth().toDouble(), rawMaximum) / rawMaximum * logicalMaximum, 0.0F, logicalMaximum)
+      val logicalHealth: Float = (this.boundedHealth(raw.getHealth().toDouble(), rawMaximum) / rawMaximum * logicalMaximum).coerceIn(0.0F, logicalMaximum)
       return VehicleModuleState(definition.getId(), logicalMaximum, logicalHealth, raw.getDestroyed() || logicalHealth <= 0.0F)
    }
 
@@ -254,7 +254,7 @@ internal class VehicleModuleStateService(access: VehicleModuleStateAccess) {
          val payload: String = this.access.snapshot()
          if (!(this.snapshotCache == payload)) {
             this.states.clear()
-            if (!StringsKt.isBlank(payload)) {
+            if (!(payload).isBlank()) {
                for (String encoded : StringsKt.split$default(payload, new char[]{';'}, false, 0, 6, null)) {
                   val fields: java.util.List = StringsKt.split$default(var14, new char[]{','}, false, 4, 2, null)
                   if (fields.size() == 4) {
@@ -263,15 +263,15 @@ internal class VehicleModuleStateService(access: VehicleModuleStateAccess) {
                         val var20: Float = StringsKt.toFloatOrNull(fields.get(1) as String)
                         if (var20 != null) {
                            val it: Float = var20.toFloat()
-                           val var21: Float = if (!Float.isInfinite(it) && !Float.isNaN(it) && it > 0.0F) var20 else null
+                           val var21: Float = if (!java.lang.Float.isInfinite(it) && !java.lang.Float.isNaN(it) && it > 0.0F) var20 else null
                            if (var21 != null) {
                               val maxHealth: Float = var21
                               val var8: Float = StringsKt.toFloatOrNull(fields.get(2) as String)
                               if (var8 != null) {
                                  val itx: Float = var8.toFloat()
-                                 val var16: Float = if (!Float.isInfinite(itx) && !Float.isNaN(itx)) var8 else null
+                                 val var16: Float = if (!java.lang.Float.isInfinite(itx) && !java.lang.Float.isNaN(itx)) var8 else null
                                  if (var16 != null) {
-                                    val healthValue: Float = RangesKt.coerceIn(var16, 0.0F, maxHealth)
+                                    val healthValue: Float = (var16).coerceIn(0.0F, maxHealth)
                                     this.states
                                        .put(
                                           var19, VehicleModuleStateService.StoredState(maxHealth, healthValue, fields.get(3) == "1" || healthValue <= 0.0F)
@@ -292,9 +292,9 @@ internal class VehicleModuleStateService(access: VehicleModuleStateAccess) {
 
    private fun syncGenericStates() {
       if (!this.access.isClientSide()) {
-         val var10000: java.util.Set = this.states.entrySet()
+         val var10000 = this.states.entrySet()
          val payload: String = CollectionsKt.joinToString$default(
-            CollectionsKt.sortedWith(var10000, new VehicleModuleStateService$syncGenericStates$$inlined$sortedBy$1()),
+            (var10000).sortedWith(new VehicleModuleStateService$syncGenericStates$$inlined$sortedBy$1()),
             ";",
             null,
             null,
@@ -310,11 +310,11 @@ internal class VehicleModuleStateService(access: VehicleModuleStateAccess) {
    }
 
    private fun maximum(value: Float): Float {
-      return if (!Float.isInfinite(value) && !Float.isNaN(value)) RangesKt.coerceAtLeast(value, 1.0F) else 1.0F
+      return if (!java.lang.Float.isInfinite(value) && !java.lang.Float.isNaN(value)) (value).coerceAtLeast(1.0F) else 1.0F
    }
 
    private fun boundedHealth(value: Double, maximum: Float): Float {
-      return if (!Double.isInfinite(value) && !Double.isNaN(value)) RangesKt.coerceIn.toFloat()(value, 0.0, maximum.toDouble()) else 0.0F
+      return if (!java.lang.Double.isInfinite(value) && !java.lang.Double.isNaN(value)) RangesKt.coerceIn.toFloat()(value, 0.0, maximum.toDouble()) else 0.0F
    }
 
    @JvmStatic
@@ -379,9 +379,9 @@ internal class VehicleModuleStateService(access: VehicleModuleStateAccess) {
             return false
          } else {
             val var2: VehicleModuleStateService.StoredState = other as VehicleModuleStateService.StoredState
-            if (Float.compare(this.maxHealth, (other as VehicleModuleStateService.StoredState).maxHealth) != 0) {
+            if (java.lang.Float.compare(this.maxHealth, (other as VehicleModuleStateService.StoredState).maxHealth) != 0) {
                return false
-            } else if (Float.compare(this.health, var2.health) != 0) {
+            } else if (java.lang.Float.compare(this.health, var2.health) != 0) {
                return false
             } else {
                return this.destroyed == var2.destroyed

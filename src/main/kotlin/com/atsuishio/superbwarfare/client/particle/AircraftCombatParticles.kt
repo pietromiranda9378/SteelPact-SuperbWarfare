@@ -58,7 +58,7 @@ public object AircraftCombatParticles {
             }
          }
 
-         FarEffectsClient.retainParticle$default(FarEffectsClient.INSTANCE, var10000, false, 2, null)
+         FarEffectsClient.retainParticle$default(FarEffectsClient, var10000, false, 2, null)
       }
    }
 
@@ -78,7 +78,7 @@ public object AircraftCombatParticles {
    }
 
    public fun grindingSmoke(point: Vec3, speed: Double) {
-      val intensity: Float = RangesKt.coerceIn(speed / 0.8, 0.0, 1.0).toFloat()
+      val intensity: Float = (speed / 0.8).coerceIn(0.0, 1.0).toFloat()
       val var10000: SimpleParticleType = this.packParticle("impact_smoke")
       this.emit(
          if (var10000 != null) var10000 as ParticleOptions else CustomCloudOption(0.4F, 0.38F, 0.35F, 18, 1.2F, 0.0F, false, false),
@@ -97,7 +97,7 @@ public object AircraftCombatParticles {
          var var10000: Vec3
          run label59@{
             speed = velocity.horizontalDistance()
-            intensity = RangesKt.coerceIn((speed - 0.02) / 0.8, 0.0, 1.0)
+            intensity = ((speed - 0.02) / 0.8).coerceIn(0.0, 1.0)
             if (previous != null) {
                var10000 = if (previous.distanceToSqr(contact) < 64.0) previous else null
                if (var10000 != null) {
@@ -111,9 +111,9 @@ public object AircraftCombatParticles {
          val start: Vec3 = var10000
          val backward: Vec3 = if (speed > 1.0E-6) Vec3(-velocity.x / speed, 0.0, -velocity.z / speed) else Vec3.ZERO
          val lateral: Vec3 = Vec3(-backward.z, 0.0, backward.x)
-         val width: Double = RangesKt.coerceIn(spread, 0.0, 3.0)
+         val width: Double = (spread).coerceIn(0.0, 3.0)
          var used: Int = 0
-         val segments: Int = RangesKt.coerceAtMost(1 + MathKt.roundToInt(intensity * 3.toDouble()), budget)
+         val segments: Int = (1 + kotlin.math.round(intensity * 3.toDouble()).toInt()).coerceAtMost(budget)
          var sparks: Int = 1
          if (1 <= segments) {
             while (true) {
@@ -128,7 +128,7 @@ public object AircraftCombatParticles {
             }
          }
 
-         sparks = RangesKt.coerceAtMost(if (intensity > 0.15) 2 else 1, budget - used)
+         sparks = (if (intensity > 0.15) 2 else 1).coerceAtMost(budget - used)
 
          for (int var26 = 0; var26 < segment; var26++) {
             val thrown: Vec3 = backward.scale(0.1 + (0.08 + 0.3 * intensity) * random.nextDouble())
@@ -164,7 +164,7 @@ public object AircraftCombatParticles {
 
    public fun wreckFlame(point: Vec3, strength: Float) {
       if (!(strength <= 0.01F)) {
-         this.fire(point, 1.1F * RangesKt.coerceIn(strength, 0.0F, 1.0F), false)
+         this.fire(point, 1.1F * (strength).coerceIn(0.0F, 1.0F), false)
       }
    }
 

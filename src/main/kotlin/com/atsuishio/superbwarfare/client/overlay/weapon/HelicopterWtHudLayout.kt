@@ -56,7 +56,7 @@ public class HelicopterWtHudLayout(width: Int, height: Int, guiScale: Double) {
       this.guiScale = guiScale
       if (this.width <= 0 || this.height <= 0) {
          throw IllegalArgumentException(("HUD layout: screen size ${this.width}x${this.height}").toString())
-      } else if (Double.isInfinite(guiScale) || Double.isNaN(guiScale) || !(guiScale > 0.0)) {
+      } else if (java.lang.Double.isInfinite(guiScale) || java.lang.Double.isNaN(guiScale) || !(guiScale > 0.0)) {
          throw IllegalArgumentException(("HUD layout: GUI scale $guiScale").toString())
       } else {
          this.centerX = this.width / 2.0F
@@ -106,12 +106,12 @@ public class HelicopterWtHudLayout(width: Int, height: Int, guiScale: Double) {
    }
 
    public fun arrow(forwardKmh: Double, rightKmh: Double, topSpeedKmh: Double): com.atsuishio.superbwarfare.client.overlay.weapon.HelicopterWtHudLayout.Arrow {
-      if (Double.isInfinite(forwardKmh)
-         || Double.isNaN(forwardKmh)
-         || Double.isInfinite(rightKmh)
-         || Double.isNaN(rightKmh)) {
+      if (java.lang.Double.isInfinite(forwardKmh)
+         || java.lang.Double.isNaN(forwardKmh)
+         || java.lang.Double.isInfinite(rightKmh)
+         || java.lang.Double.isNaN(rightKmh)) {
          throw IllegalArgumentException(("HUD arrow: speed $forwardKmh, $rightKmh km/h").toString())
-      } else if (Double.isInfinite(topSpeedKmh) || Double.isNaN(topSpeedKmh) || !(topSpeedKmh > 0.0)) {
+      } else if (java.lang.Double.isInfinite(topSpeedKmh) || java.lang.Double.isNaN(topSpeedKmh) || !(topSpeedKmh > 0.0)) {
          throw IllegalArgumentException(("HUD arrow: top speed $topSpeedKmh km/h").toString())
       } else {
          val speed: Double = Math.hypot(forwardKmh, rightKmh)
@@ -133,10 +133,10 @@ public class HelicopterWtHudLayout(width: Int, height: Int, guiScale: Double) {
    }
 
    public fun ladderCaretY(verticalSpeedMps: Double): Float {
-      if (Double.isInfinite(verticalSpeedMps) || Double.isNaN(verticalSpeedMps)) {
+      if (java.lang.Double.isInfinite(verticalSpeedMps) || java.lang.Double.isNaN(verticalSpeedMps)) {
          throw IllegalArgumentException(("HUD ladder: vertical speed $verticalSpeedMps m/s").toString())
       } else {
-         return this.centerY - (float)(RangesKt.coerceIn(verticalSpeedMps / 20.0, -1.0, 1.0) * this.ladderHalfHeight)
+         return this.centerY - (float)((verticalSpeedMps / 20.0).coerceIn(-1.0, 1.0) * this.ladderHalfHeight)
       }
    }
 
@@ -153,16 +153,16 @@ public class HelicopterWtHudLayout(width: Int, height: Int, guiScale: Double) {
    }
 
    public fun boxMark(yaw: Double, pitch: Double, yawLimit: Double, pitchUp: Double, pitchDown: Double): com.atsuishio.superbwarfare.client.overlay.weapon.HelicopterWtHudLayout.Point {
-      if (Double.isInfinite(yaw) || Double.isNaN(yaw) || Double.isInfinite(pitch) || Double.isNaN(pitch)) {
+      if (java.lang.Double.isInfinite(yaw) || java.lang.Double.isNaN(yaw) || java.lang.Double.isInfinite(pitch) || java.lang.Double.isNaN(pitch)) {
          throw IllegalArgumentException(("HUD sight box: look $yaw, $pitch degrees").toString())
       } else if (!(yawLimit > 0.0) || !(pitchUp > 0.0) || !(pitchDown > 0.0)) {
          throw IllegalArgumentException(("HUD sight box: limits $yawLimit, $pitchUp, $pitchDown").toString())
       } else {
          return HelicopterWtHudLayout.Point(
-            this.centerX + (float)(RangesKt.coerceIn(yaw / yawLimit, -1.0, 1.0) * (this.boxHalfWidth - this.boxMarkHalfWidth)),
+            this.centerX + (float)((yaw / yawLimit).coerceIn(-1.0, 1.0) * (this.boxHalfWidth - this.boxMarkHalfWidth)),
             this.boxTop
                + this.boxMarkHalfHeight
-               + (float)(RangesKt.coerceIn((pitch + pitchUp) / (pitchUp + pitchDown), 0.0, 1.0) * (this.boxHeight - 2.0F * this.boxMarkHalfHeight))
+               + (float)(((pitch + pitchUp) / (pitchUp + pitchDown)).coerceIn(0.0, 1.0) * (this.boxHeight - 2.0F * this.boxMarkHalfHeight))
          )
       }
    }
@@ -218,12 +218,12 @@ public class HelicopterWtHudLayout(width: Int, height: Int, guiScale: Double) {
             val var2: HelicopterWtHudLayout.Arrow = other as HelicopterWtHudLayout.Arrow
             if (this.visible != (other as HelicopterWtHudLayout.Arrow).visible) {
                return false
-            } else if (Float.compare(this.dx, var2.dx) != 0) {
+            } else if (java.lang.Float.compare(this.dx, var2.dx) != 0) {
                return false
-            } else if (Float.compare(this.dy, var2.dy) != 0) {
+            } else if (java.lang.Float.compare(this.dy, var2.dy) != 0) {
                return false
             } else {
-               return Float.compare(this.length, var2.length) == 0
+               return java.lang.Float.compare(this.length, var2.length) == 0
             }
          }
       }
@@ -289,22 +289,22 @@ public class HelicopterWtHudLayout(width: Int, height: Int, guiScale: Double) {
                var10000 = "W"
                break
             default:
-               var10000 = String.valueOf(Math.floorMod(degrees, 360))
+               var10000 = java.lang.String.valueOf(Math.floorMod(degrees, 360))
          }
 
          return var10000
       }
 
       public fun whole(value: Double): Int {
-         if (Double.isInfinite(value) || Double.isNaN(value)) {
+         if (java.lang.Double.isInfinite(value) || java.lang.Double.isNaN(value)) {
             throw IllegalArgumentException(("HUD readout: $value is not a number").toString())
          } else {
-            return MathKt.roundToInt(value)
+            return kotlin.math.round(value).toInt()
          }
       }
 
       public fun collectivePercent(share: Double): Int {
-         if (Double.isInfinite(share) || Double.isNaN(share)) {
+         if (java.lang.Double.isInfinite(share) || java.lang.Double.isNaN(share)) {
             throw IllegalArgumentException(("HUD collective: $share is not a number").toString())
          } else {
             return if (share == 0.5)
@@ -364,10 +364,10 @@ public class HelicopterWtHudLayout(width: Int, height: Int, guiScale: Double) {
             return false
          } else {
             val var2: HelicopterWtHudLayout.Point = other as HelicopterWtHudLayout.Point
-            if (Float.compare(this.x, (other as HelicopterWtHudLayout.Point).x) != 0) {
+            if (java.lang.Float.compare(this.x, (other as HelicopterWtHudLayout.Point).x) != 0) {
                return false
             } else {
-               return Float.compare(this.y, var2.y) == 0
+               return java.lang.Float.compare(this.y, var2.y) == 0
             }
          }
       }

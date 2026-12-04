@@ -52,14 +52,14 @@ public object VehicleFreeCameraController {
                      if (seatIndex >= 0 && var13.allowFreeCam()) {
                         val var9: Camera = MinecraftUtil.getMc().gameRenderer.getMainCamera()
                         var head: Float = var9.getYRot()
-                        if (!Float.isInfinite(head) && !Float.isNaN(head)) {
+                        if (!java.lang.Float.isInfinite(head) && !java.lang.Float.isNaN(head)) {
                            head = var9.getXRot()
-                           if (!Float.isInfinite(head) && !Float.isNaN(head)) {
+                           if (!java.lang.Float.isInfinite(head) && !java.lang.Float.isNaN(head)) {
                               val var14: AircraftHeadLook.Angles
                               if (VehicleFreeCameraControllerKt.aircraftBodyReturn(var13.getVehicleType())
                                  && MinecraftUtil.getMc().options.getCameraType() === CameraType.FIRST_PERSON) {
                                  val look: Vector3f = var9.getLookVector()
-                                 var14 = AircraftHeadLook.INSTANCE
+                                 var14 = AircraftHeadLook
                                     .fromWorld(
                                        var13.getVehicleTransform(MinecraftUtil.getMc().getFrameTime()),
                                        Vector3d(look.x().toDouble(), look.y().toDouble(), look.z().toDouble())
@@ -269,8 +269,8 @@ public object VehicleFreeCameraController {
          if (var10000 != null) {
             if (player != null
                && vehicle != null
-               && !Float.isInfinite(partialTicks)
-               && !Float.isNaN(partialTicks)
+               && !java.lang.Float.isInfinite(partialTicks)
+               && !java.lang.Float.isNaN(partialTicks)
                && INSTANCE.contextMatches(active, player)) {
                val var6: Vec2 = var10000.world(vehicle.getVehicleTransform(partialTicks))
                if (var6 != null) {
@@ -457,9 +457,9 @@ public object VehicleFreeCameraController {
                return false
             } else if (this.seatIndex != var2.seatIndex) {
                return false
-            } else if (Float.compare(this.yaw, var2.yaw) != 0) {
+            } else if (java.lang.Float.compare(this.yaw, var2.yaw) != 0) {
                return false
-            } else if (Float.compare(this.pitch, var2.pitch) != 0) {
+            } else if (java.lang.Float.compare(this.pitch, var2.pitch) != 0) {
                return false
             } else {
                return this.clientTicks == var2.clientTicks
@@ -691,17 +691,17 @@ public object VehicleFreeCameraController {
                return false
             } else if (!(this.pressedInput == var2.pressedInput)) {
                return false
-            } else if (Float.compare(this.entryYaw, var2.entryYaw) != 0) {
+            } else if (java.lang.Float.compare(this.entryYaw, var2.entryYaw) != 0) {
                return false
-            } else if (Float.compare(this.entryPitch, var2.entryPitch) != 0) {
+            } else if (java.lang.Float.compare(this.entryPitch, var2.entryPitch) != 0) {
                return false
-            } else if (Double.compare(this.entryOffsetYaw, var2.entryOffsetYaw) != 0) {
+            } else if (java.lang.Double.compare(this.entryOffsetYaw, var2.entryOffsetYaw) != 0) {
                return false
-            } else if (Double.compare(this.entryOffsetPitch, var2.entryOffsetPitch) != 0) {
+            } else if (java.lang.Double.compare(this.entryOffsetPitch, var2.entryOffsetPitch) != 0) {
                return false
-            } else if (Float.compare(this.yaw, var2.yaw) != 0) {
+            } else if (java.lang.Float.compare(this.yaw, var2.yaw) != 0) {
                return false
-            } else if (Float.compare(this.pitch, var2.pitch) != 0) {
+            } else if (java.lang.Float.compare(this.pitch, var2.pitch) != 0) {
                return false
             } else if (!(this.head == var2.head)) {
                return false

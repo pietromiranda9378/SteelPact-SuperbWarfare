@@ -33,7 +33,7 @@ public object VehicleActionInputClient {
          }
       }
 
-      val var13: java.lang.Iterable = CollectionsKt.toList(state.keySet())
+      val var13: java.lang.Iterable = (state.keySet()).toList()
       val var15: Function1 = (Function1<ResourceLocation, Unit>(INSTANCE) {
          {
             super(1, receiver, VehicleActionInputClient::class.java, "clear", "clear(Lnet/minecraft/resources/ResourceLocation;)V", 0)
@@ -60,7 +60,7 @@ public object VehicleActionInputClient {
          }
       }
 
-      val var20: java.util.Map = contexts
+      val var20 = contexts
       val var23: Any = contexts.get(actionId)
       val var10000: Any
       if (var23 == null) {
@@ -80,8 +80,8 @@ public object VehicleActionInputClient {
 
    @JvmStatic
    public fun clear() {
-      val var10000: java.util.Set = contexts.keySet()
-      val `$this$forEach$iv`: java.lang.Iterable = CollectionsKt.toList(var10000)
+      val var10000 = contexts.keySet()
+      val `$this$forEach$iv`: java.lang.Iterable = (var10000).toList()
       val `action$iv`: Function1 = (Function1<ResourceLocation, Unit>(INSTANCE) {
          {
             super(1, receiver, VehicleActionInputClient::class.java, "clear", "clear(Lnet/minecraft/resources/ResourceLocation;)V", 0)

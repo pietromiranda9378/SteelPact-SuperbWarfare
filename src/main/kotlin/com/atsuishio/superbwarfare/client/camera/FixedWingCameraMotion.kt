@@ -43,16 +43,16 @@ public class FixedWingCameraMotion {
          val seconds: Double = if (this.frame == Long.MIN_VALUE) 0.0 else (nowNanos - this.nanos) * 1.0E-9
          this.frame = frameId
          this.nanos = nowNanos
-         if (!Double.isInfinite(baseYaw)
-            && !Double.isNaN(baseYaw)
-            && !Double.isInfinite(basePitch)
-            && !Double.isNaN(basePitch)
-            && !Double.isInfinite(strength)
-            && !Double.isNaN(strength)
+         if (!java.lang.Double.isInfinite(baseYaw)
+            && !java.lang.Double.isNaN(baseYaw)
+            && !java.lang.Double.isInfinite(basePitch)
+            && !java.lang.Double.isNaN(basePitch)
+            && !java.lang.Double.isInfinite(strength)
+            && !java.lang.Double.isNaN(strength)
             && !(strength <= 0.0)
             && target != null
-            && !Double.isInfinite(seconds)
-            && !Double.isNaN(seconds)
+            && !java.lang.Double.isInfinite(seconds)
+            && !java.lang.Double.isNaN(seconds)
             && !(seconds < 0.0)) {
             val var10000: Double
             if (seconds > 0.25) {
@@ -61,7 +61,7 @@ public class FixedWingCameraMotion {
                this.targets.clear()
                var10000 = 0.0
             } else {
-               var10000 = RangesKt.coerceAtMost(seconds, 0.1)
+               var10000 = (seconds).coerceAtMost(0.1)
             }
 
             var aimYaw: Double = Math.toDegrees(Math.atan2(-target.getDirectionX(), target.getDirectionZ()))
@@ -78,7 +78,7 @@ public class FixedWingCameraMotion {
                + FixedWingCameraMotion.Companion.access$wrap(Companion, delayed.getYaw() - baseYaw - this.yaw.getValue())
             val desiredPitch: Double = this.pitch.getValue()
                + FixedWingCameraMotion.Companion.access$wrap(Companion, delayed.getPitch() - basePitch - this.pitch.getValue())
-            val frequency: Double = 12.0 + 24.0 * RangesKt.coerceIn(strength, 0.0, 1.0)
+            val frequency: Double = 12.0 + 24.0 * (strength).coerceIn(0.0, 1.0)
             this.yaw.advance(desiredYaw, var10000, frequency)
             this.pitch.advance(desiredPitch, var10000, frequency)
             this.angles = TuplesKt.to(this.yaw.getValue(), this.pitch.getValue())
@@ -192,10 +192,10 @@ public class FixedWingCameraMotion {
             val var2: FixedWingCameraMotion.TargetSample = other as FixedWingCameraMotion.TargetSample
             if (this.nanos != (other as FixedWingCameraMotion.TargetSample).nanos) {
                return false
-            } else if (Double.compare(this.yaw, var2.yaw) != 0) {
+            } else if (java.lang.Double.compare(this.yaw, var2.yaw) != 0) {
                return false
             } else {
-               return Double.compare(this.pitch, var2.pitch) == 0
+               return java.lang.Double.compare(this.pitch, var2.pitch) == 0
             }
          }
       }

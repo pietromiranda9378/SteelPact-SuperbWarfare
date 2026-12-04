@@ -37,8 +37,8 @@ internal object AircraftLoadoutFraming {
 
    public fun boxCorners(box: com.atsuishio.superbwarfare.client.aircraft.AircraftLoadoutFraming.LocalBox): List<Vec3> {
       val `$this$map$iv`: java.lang.Iterable = (IntRange(0, 7)) as java.lang.Iterable
-      val `destination$iv$iv`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(`$this$map$iv`, 10))
-      val var7: java.util.Iterator = `$this$map$iv`.iterator()
+      val `destination$iv$iv`: java.util.Collection = ArrayList(10)
+      val var7 = `$this$map$iv`.iterator()
 
       while (var7.hasNext()) {
          val `item$iv$iv`: Int = (var7 as IntIterator).nextInt()
@@ -61,17 +61,17 @@ internal object AircraftLoadoutFraming {
       fuselageCenter: Vec3
    ): com.atsuishio.superbwarfare.client.aircraft.AircraftLoadoutFraming.WingTarget {
       if (view === AircraftLoadoutFraming.WingView.FULL_AIRCRAFT) {
-         val var99: java.util.Collection = mountPoints
+         val var99 = mountPoints
          val `$this$flatMap$iv`: java.lang.Iterable = boxes
-         val var39: java.util.Collection = ArrayList()
+         val var39 = ArrayList()
 
          for (Object element$iv$iv : $this$flatMap$iv) {
             CollectionsKt.addAll(var39, this.boxCorners(var49 as AircraftLoadoutFraming.LocalBox))
          }
 
-         val var34: java.util.List = CollectionsKt.plus(var99, var39 as java.util.List)
+         val var34 = CollectionsKt.plus(var99, var39 as java.util.List)
          var var100: Vec3 = fuselageCenter
-         val var35: java.util.Collection = var34
+         val var35 = var34
          val var10001: Any
          if (var34.isEmpty()) {
             var10001 = listOf(fuselageCenter)
@@ -103,7 +103,7 @@ internal object AircraftLoadoutFraming {
             }
          }
 
-         val var38: java.util.List = `destination$iv$ivx` as java.util.List
+         val var38 = `destination$iv$ivx` as java.util.List
          val `$this$filter$ivxx`: java.lang.Iterable = boxes
          val `destination$iv$ivxx`: java.util.Collection = ArrayList()
 
@@ -157,8 +157,8 @@ internal object AircraftLoadoutFraming {
             CollectionsKt.addAll(`destination$iv$ivxxx`, this.boxCorners(`element$iv$ivxxxx` as AircraftLoadoutFraming.LocalBox))
          }
 
-         val var53: java.util.List = `destination$iv$ivxxx` as java.util.List
-         val var61: java.util.List = if (!wingMounts.isEmpty() && !(`destination$iv$ivxxx` as java.util.List).isEmpty())
+         val var53 = `destination$iv$ivxxx` as java.util.List
+         val var61 = if (!wingMounts.isEmpty() && !(`destination$iv$ivxxx` as java.util.List).isEmpty())
             CollectionsKt.plus(wingMounts, `destination$iv$ivxxx` as java.util.List)
             else
             (
@@ -168,8 +168,8 @@ internal object AircraftLoadoutFraming {
                   (if (!(`destination$iv$ivxxx` as java.util.List).isEmpty()) `destination$iv$ivxxx` as java.util.List else emptyList())
             )
          val var68: Vec3 = if (!var61.isEmpty()) this.boundingMidpoint(var61) else fuselageCenter.add(sideSign * 2.5, 0.0, 0.0)
-         val var77: java.util.List = CollectionsKt.createListBuilder()
-         val var82: java.util.List = var77
+         val var77 = CollectionsKt.createListBuilder()
+         val var82 = var77
          var77.addAll(wingMounts)
 
          for (Vec3 m : wingMounts) {
@@ -187,13 +187,13 @@ internal object AircraftLoadoutFraming {
             var82.add(var68)
          }
 
-         val var72: java.util.List = CollectionsKt.build(var77)
+         val var72 = CollectionsKt.build(var77)
          return AircraftLoadoutFraming.WingTarget(var68, var72)
       }
    }
 
    public fun smoothStep(t: Double): Double {
-      val u: Double = RangesKt.coerceIn(t, 0.0, 1.0)
+      val u: Double = (t).coerceIn(0.0, 1.0)
       return u * u * (3.0 - 2.0 * u)
    }
 
@@ -296,21 +296,21 @@ internal object AircraftLoadoutFraming {
       leftInset: Int = 0,
       distanceScale: Double = 1.0
    ): com.atsuishio.superbwarfare.client.aircraft.AircraftLoadoutFraming.Fit {
-      val w: Double = RangesKt.coerceAtLeast(width, 1)
-      val h: Double = RangesKt.coerceAtLeast(height, 1)
+      val w: Double = (width).coerceAtLeast(1)
+      val h: Double = (height).coerceAtLeast(1)
       val forward: Vec3 = Vec3.directionFromRotation(pitch, yaw).normalize()
       val right: Vec3 = forward.cross(Vec3(0.0, 1.0, 0.0)).normalize()
       val up: Vec3 = right.cross(forward).normalize()
-      val tangent: Double = Math.tan(Math.toRadians(RangesKt.coerceIn(verticalFov, 30.0, 110.0) * 0.5))
+      val tangent: Double = Math.tan(Math.toRadians((verticalFov).coerceIn(30.0, 110.0) * 0.5))
       val aspect: Double = w / h
       val rightMargin: Double = Math.min(24.0, w * 0.1)
-      val leftMargin: Double = if (leftInset > 0) RangesKt.coerceAtMost(Math.max(rightMargin, leftInset.toDouble() + 12.0), w * 0.56) else rightMargin
-      val rightEdge: Double = RangesKt.coerceAtLeast(w - rightMargin, leftMargin + w * 0.25)
+      val leftMargin: Double = if (leftInset > 0) (Math.max(rightMargin, leftInset.toDouble() + 12.0)).coerceAtMost(w * 0.56) else rightMargin
+      val rightEdge: Double = (w - rightMargin).coerceAtLeast(leftMargin + w * 0.25)
       val leftSlope: Double = (1.0 - 2.0 * leftMargin / w) * tangent * aspect
       val rightSlope: Double = (2.0 * rightEdge / w - 1.0) * tangent * aspect
       val horizOffsetSlope: Double = ((leftMargin + rightEdge) / w - 1.0) * tangent * aspect
       val top: Double = Math.min(66.0, h * 0.3)
-      val bottom: Double = RangesKt.coerceAtMost(Math.max(top + h * 0.25, h - 46.0 - bayRows.toDouble() * 23.0), h - 16.0)
+      val bottom: Double = (Math.max(top + h * 0.25, h - 46.0 - bayRows.toDouble() * 23.0)).coerceAtMost(h - 16.0)
       val upperSlope: Double = (1.0 - 2.0 * top / h) * tangent
       val lowerSlope: Double = (2.0 * bottom / h - 1.0) * tangent
       val offsetSlope: Double = ((top + bottom) / h - 1.0) * tangent
@@ -333,7 +333,7 @@ internal object AircraftLoadoutFraming {
          )
       }
 
-      distance = RangesKt.coerceAtLeast((distance + 0.35) * RangesKt.coerceIn(distanceScale, 0.45, 1.65), 2.0)
+      distance = ((distance + 0.35) * (distanceScale).coerceIn(0.45, 1.65)).coerceAtLeast(2.0)
       val var10002: Vec3 = center.subtract(forward.scale(distance)).add(up.scale(offsetSlope * distance)).subtract(right.scale(horizOffsetSlope * distance))
       return AircraftLoadoutFraming.Fit(var10002, distance, pitch, yaw)
    }
@@ -352,7 +352,7 @@ internal object AircraftLoadoutFraming {
    ): com.atsuishio.superbwarfare.client.aircraft.AircraftLoadoutFraming.Fit {
       val targetY: Double = groundY + 0.5
       val highest: AircraftLoadoutFraming.Fit = fitFromGround$at(center, points, yaw, width, height, verticalFov, bayRows, leftInset, distanceScale, 12.0F)
-      if (!Double.isInfinite(targetY) && !Double.isNaN(targetY) && !(highest.getPosition().y <= targetY)) {
+      if (!java.lang.Double.isInfinite(targetY) && !java.lang.Double.isNaN(targetY) && !(highest.getPosition().y <= targetY)) {
          var var24: AircraftLoadoutFraming.Fit = fitFromGround$at(center, points, yaw, width, height, verticalFov, bayRows, leftInset, distanceScale, -35.0F)
          if (var24.getPosition().y >= targetY) {
             return var24
@@ -391,7 +391,7 @@ internal object AircraftLoadoutFraming {
       } else {
          val var10000: Double = obstruction.invoke(fit.getPosition()) as Double
          if (var10000 != null) {
-            val var10001: Vec3 = center.add(offset.scale(RangesKt.coerceIn(var10000 - clearance, 0.0, length) / length))
+            val var10001: Vec3 = center.add(offset.scale((var10000 - clearance).coerceIn(0.0, length) / length))
             return AircraftLoadoutFraming.Fit.copy$default(fit, var10001, 0.0, 0.0F, 0.0F, 14, null)
          } else {
             return fit
@@ -466,12 +466,12 @@ internal object AircraftLoadoutFraming {
             val var2: AircraftLoadoutFraming.Fit = other as AircraftLoadoutFraming.Fit
             if (!(this.position == (other as AircraftLoadoutFraming.Fit).position)) {
                return false
-            } else if (Double.compare(this.distance, var2.distance) != 0) {
+            } else if (java.lang.Double.compare(this.distance, var2.distance) != 0) {
                return false
-            } else if (Float.compare(this.pitch, var2.pitch) != 0) {
+            } else if (java.lang.Float.compare(this.pitch, var2.pitch) != 0) {
                return false
             } else {
-               return Float.compare(this.yaw, var2.yaw) == 0
+               return java.lang.Float.compare(this.yaw, var2.yaw) == 0
             }
          }
       }

@@ -91,7 +91,7 @@ public object FarTerrainClient : BlockAndTintGetter {
 
    public fun prioritize(vehicles: List<VehicleEntity>) {
       val `$this$map$iv`: java.lang.Iterable = CollectionsKt.take(vehicles, 256)
-      val `destination$iv$iv`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(`$this$map$iv`, 10))
+      val `destination$iv$iv`: java.util.Collection = ArrayList(10)
 
       for (Object item$iv$iv : $this$map$iv) {
          `destination$iv$iv`.add((`item$iv$iv` as VehicleEntity).getStringUUID())
@@ -125,7 +125,7 @@ public object FarTerrainClient : BlockAndTintGetter {
          val level: ClientLevel = mc.level
          var nextView: Int = ticks++
          var var10000: SimpleChannel = (SimpleChannel)mc.options.renderDistance().get()
-         nextView = RangesKt.coerceIn((var10000 as java.lang.Number).toInt(), 2, 32)
+         nextView = ((var10000 as java.lang.Number).toInt()).coerceIn(2, 32)
          val nextEnabled: Boolean = FarVehicleRenderConfig.ENABLED.get() as Boolean
          if (view != nextView || !(enabled == nextEnabled) || ticks % 5L == 1L) {
             if (view != nextView || !(enabled == nextEnabled)) {
@@ -138,7 +138,7 @@ public object FarTerrainClient : BlockAndTintGetter {
             val complete: Vec3 = mc.gameRenderer.getMainCamera().getPosition()
             val `$this$filterTo$iv`: Double = complete.x - (if (mc.player != null) mc.player.getX() else complete.x)
             val `$i$f$count`: Double = complete.z - (if (mc.player != null) mc.player.getZ() else complete.z)
-            val `element$iv`: Double = Math.min(1.0, 128.0 / RangesKt.coerceAtLeast(Math.hypot(`$this$filterTo$iv`, `$i$f$count`), 0.001))
+            val `element$iv`: Double = Math.min(1.0, 128.0 / (Math.hypot(`$this$filterTo$iv`, `$i$f$count`)).coerceAtLeast(0.001))
             var10000 = NetworkRegistry.PACKET_HANDLER
             val var10003: String = token
             val var10004: String = level.dimension().location().toString()
@@ -166,7 +166,7 @@ public object FarTerrainClient : BlockAndTintGetter {
             val var22: LongOpenHashSet = `$this$count$iv` as LongOpenHashSet
             if (ticks % 20L == 0L && EliteDiagnostics.isClientEnabled()) {
                val var34: Long = level.getGameTime()
-               val var24: Array<Any> = new Object[32]
+               val var24: Array<Any> = arrayOfNulls<Object>(32)
                var24[0] = "token"
                var24[1] = token
                var24[2] = "revision"
@@ -227,7 +227,7 @@ public object FarTerrainClient : BlockAndTintGetter {
                var10000 = NetworkRegistry.PACKET_HANDLER
                val var37: String = token
                val var38: String = level.dimension().location().toString()
-               var10000.sendToServer(FarTerrainAck(var37, var38, this.getRevision(), CollectionsKt.toList(var22 as java.lang.Iterable)))
+               var10000.sendToServer(FarTerrainAck(var37, var38, this.getRevision(), (var22 as java.lang.Iterable).toList()))
             }
          }
       }
@@ -560,7 +560,7 @@ public object FarTerrainClient : BlockAndTintGetter {
       // 225: iload 16
       // 227: bipush 2
       // 228: if_icmpge 24f
-      // 22b: getstatic com/atsuishio/superbwarfare/api/vehicle/render/FarTerrainPolicy.INSTANCE Lcom/atsuishio/superbwarfare/api/vehicle/render/FarTerrainPolicy
+      // 22b: getstatic com/atsuishio/superbwarfare/api/vehicle/render/FarTerrainPolicy Lcom/atsuishio/superbwarfare/api/vehicle/render/FarTerrainPolicy
       // 22e: aload 4
       // 230: invokevirtual net/minecraft/network/protocol/game/ClientboundLevelChunkWithLightPacket.getX ()I
       // 233: iload 14
@@ -582,7 +582,7 @@ public object FarTerrainClient : BlockAndTintGetter {
       // 258: goto 213
       // 25b: iinc 11 1
       // 25e: goto 1d2
-      // 261: getstatic com/atsuishio/superbwarfare/compat/voxy/FarTerrainVoxy.INSTANCE Lcom/atsuishio/superbwarfare/compat/voxy/FarTerrainVoxy
+      // 261: getstatic com/atsuishio/superbwarfare/compat/voxy/FarTerrainVoxy Lcom/atsuishio/superbwarfare/compat/voxy/FarTerrainVoxy
       // 264: aload 8
       // 266: invokevirtual com/atsuishio/superbwarfare/compat/voxy/FarTerrainVoxy.ingest (Lcom/atsuishio/superbwarfare/client/FarTerrainClient$Terrain;)V
       // 269: aload 3
@@ -604,7 +604,7 @@ public object FarTerrainClient : BlockAndTintGetter {
          if (a.isEmpty()) {
             var10000 = true
          } else {
-            val var5: java.util.Iterator = a.entrySet().iterator()
+            val var5 = a.entrySet().iterator()
 
             while (true) {
                if (!var5.hasNext()) {
@@ -684,7 +684,7 @@ public object FarTerrainClient : BlockAndTintGetter {
             && radius == radiusMemoBase) {
             return radiusMemo
          } else {
-            val var5: java.util.Iterator = store.values().iterator()
+            val var5 = store.values().iterator()
             val var10000: Double
             if (!var5.hasNext()) {
                var10000 = null
@@ -746,7 +746,7 @@ public object FarTerrainClient : BlockAndTintGetter {
             if (`$this$all$iv` is java.util.Collection && (`$this$all$iv` as java.util.Collection).isEmpty()) {
                var10000 = true
             } else {
-               val var7: java.util.Iterator = `$this$all$iv`.iterator()
+               val var7 = `$this$all$iv`.iterator()
 
                while (true) {
                   if (!var7.hasNext()) {
@@ -763,7 +763,7 @@ public object FarTerrainClient : BlockAndTintGetter {
             }
 
             if (var10000) {
-               var var17: java.util.Set = prepared
+               var var17 = prepared
                if (prepared == null) {
                   var17 = coverage.getSections()
                }
@@ -772,7 +772,7 @@ public object FarTerrainClient : BlockAndTintGetter {
                if (var17 is java.util.Collection && (var17 as java.util.Collection).isEmpty()) {
                   var10000 = true
                } else {
-                  val var14: java.util.Iterator = `$this$all$iv`.iterator()
+                  val var14 = `$this$all$iv`.iterator()
 
                   while (true) {
                      if (!var14.hasNext()) {
@@ -812,7 +812,7 @@ public object FarTerrainClient : BlockAndTintGetter {
          val dx: Double = vehicle.getX() - camera.x
          val dz: Double = vehicle.getZ() - camera.z
          val box: AABB = vehicle.getBoundingBox()
-         val var10000: FarTerrainPolicy = FarTerrainPolicy.INSTANCE
+         val var10000: FarTerrainPolicy = FarTerrainPolicy
          val var10001: Double = dx * dx + dz * dz
          val var10002: Int = mc.options.getEffectiveRenderDistance()
          val var10003: Double = Math.max(box.getXsize(), box.getZsize()) / 2.0
@@ -915,7 +915,7 @@ public object FarTerrainClient : BlockAndTintGetter {
             val var6: DataLayer = var10000.getBlock().get(section)
             return if (var6 != null) var6.get(pos.getX() and 15, pos.getY() and 15, pos.getZ() and 15) else 0
          } else {
-            val var5: FarTerrainLight = FarTerrainLight.INSTANCE
+            val var5: FarTerrainLight = FarTerrainLight
             val var10001: ClientLevel = Minecraft.getInstance().level
             if (var10001 != null) {
                val var10: DimensionType = var10001.dimensionType()

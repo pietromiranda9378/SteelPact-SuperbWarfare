@@ -149,8 +149,8 @@ internal class VehicleGroundMotionService(vehicle: VehicleEntity) {
          )
       }
 
-      val var40: GroundDrivePhases = GroundDrivePhases.INSTANCE
-      val var41: GroundDriveControlResult = GroundDriveCalculator.INSTANCE
+      val var40: GroundDrivePhases = GroundDrivePhases
+      val var41: GroundDriveControlResult = GroundDriveCalculator
          .advanceTrackControls(
             GroundDriveControlInput(
                GroundDriveControls(
@@ -191,14 +191,14 @@ internal class VehicleGroundMotionService(vehicle: VehicleEntity) {
          var37 = var37 * 3.4F
       }
 
-      val `steering$iv`: Float = GroundDriveCalculator.INSTANCE
+      val `steering$iv`: Float = GroundDriveCalculator
          .trackRotation(`$this$stepTrack_u24lambda_u2410`.getDeltaRot(), `$this$stepTrack_u24lambda_u2410`.getDeltaMovement().horizontalDistance())
       val var54: Float = this.hullAimRotation(energyCost)
       `$this$stepTrack_u24lambda_u2410`.setDeltaRot(
-         var54 ?: GroundRestPolicy.INSTANCE
+         var54 ?: GroundRestPolicy
             .settleSteering(
                `steering$iv`,
-               GroundRestPolicy.INSTANCE
+               GroundRestPolicy
                   .isAtRest(
                      `$this$stepTrack_u24lambda_u2410`.onGround(),
                      `$this$stepTrack_u24lambda_u2410`.isInFluidType(),
@@ -210,7 +210,7 @@ internal class VehicleGroundMotionService(vehicle: VehicleEntity) {
                   )
             )
       )
-      val nextx: GroundDriveFinishResult = GroundDriveCalculator.INSTANCE
+      val nextx: GroundDriveFinishResult = GroundDriveCalculator
          .finishTrack(
             GroundDriveFinishInput(
                `$this$stepTrack_u24lambda_u2410`.getPower(),
@@ -366,8 +366,8 @@ internal class VehicleGroundMotionService(vehicle: VehicleEntity) {
          }
       }
 
-      val var37: GroundDrivePhases = GroundDrivePhases.INSTANCE
-      val var40: GroundDriveControlResult = GroundDriveCalculator.INSTANCE
+      val var37: GroundDrivePhases = GroundDrivePhases
+      val var40: GroundDriveControlResult = GroundDriveCalculator
          .advanceWheelControls(
             GroundDriveControlInput(
                GroundDriveControls(
@@ -404,7 +404,7 @@ internal class VehicleGroundMotionService(vehicle: VehicleEntity) {
          `$this$stepWheel_u24lambda_u2420`.consumeOperationalPower(energyCost)
       }
 
-      val `steering$iv`: Any = GroundDriveCalculator.INSTANCE
+      val `steering$iv`: Any = GroundDriveCalculator
          .prepareWheelSteering(
             GroundDriveSteeringInput(
                GroundDriveControls(
@@ -428,10 +428,10 @@ internal class VehicleGroundMotionService(vehicle: VehicleEntity) {
       `$this$stepWheel_u24lambda_u2420`.setPower(((GroundDriveSteeringResult)`steering$iv`).getPower())
       `$this$stepWheel_u24lambda_u2420`.setHoldTick(((GroundDriveSteeringResult)`steering$iv`).getHoldTicks())
       `$this$stepWheel_u24lambda_u2420`.setDeltaRot(
-         GroundRestPolicy.INSTANCE
+         GroundRestPolicy
             .settleSteering(
                ((GroundDriveSteeringResult)`steering$iv`).getRotation(),
-               GroundRestPolicy.INSTANCE
+               GroundRestPolicy
                   .isAtRest(
                      `$this$stepWheel_u24lambda_u2420`.onGround(),
                      `$this$stepWheel_u24lambda_u2420`.isInFluidType(),
@@ -443,7 +443,7 @@ internal class VehicleGroundMotionService(vehicle: VehicleEntity) {
                   )
             )
       )
-      val nextx: GroundDriveFinishResult = GroundDriveCalculator.INSTANCE
+      val nextx: GroundDriveFinishResult = GroundDriveCalculator
          .finishWheel(
             GroundDriveFinishInput(
                `$this$stepWheel_u24lambda_u2420`.getPower(),

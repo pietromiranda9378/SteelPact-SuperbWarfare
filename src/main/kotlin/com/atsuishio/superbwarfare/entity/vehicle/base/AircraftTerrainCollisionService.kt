@@ -94,7 +94,7 @@ internal class AircraftTerrainCollisionService(vehicle: VehicleEntity) {
                if (this.lastGearSupportTick != null) {
                   if (this.lastGearSupportTick == var48) {
                      run label366@{
-                        val var128: OBBInfo = CollectionsKt.lastOrNull(sources) as OBBInfo
+                        val var128: OBBInfo = (sources).lastOrNull() as OBBInfo
                         if (var128 != null) {
                            val var129: OBB = var128.getOBB()
                            if (var129 != null) {
@@ -123,7 +123,7 @@ internal class AircraftTerrainCollisionService(vehicle: VehicleEntity) {
 
          val var133: Vec3
          if (var131) {
-            val var132: AircraftTerrainMotionSolver = AircraftTerrainMotionSolver.INSTANCE
+            val var132: AircraftTerrainMotionSolver = AircraftTerrainMotionSolver
             val var10001: OBB = (CollectionsKt.first(sources) as OBBInfo).getOBB()
             val var10002: OBB = if (this.wheelSupport.getActive()) this.wheelSupport.gearEnvelope() else (CollectionsKt.last(sources) as OBBInfo).getOBB()
             val var10003: Vec3 = this.gearTravelDirection
@@ -132,7 +132,7 @@ internal class AircraftTerrainCollisionService(vehicle: VehicleEntity) {
             var133 = Vec3.ZERO
          }
 
-         val var134: AircraftTerrainMotionSolver = AircraftTerrainMotionSolver.INSTANCE
+         val var134: AircraftTerrainMotionSolver = AircraftTerrainMotionSolver
          var var157: Vec3 = this.vehicle.getDeltaMovement()
          val var50: AircraftTerrainMotionSolver.Result = var134.resolve(requested, var157, var131, var133, AircraftTerrainCollisionService::move$lambda$2)
          val var51: Vec3 = var50.getMovement()
@@ -155,7 +155,7 @@ internal class AircraftTerrainCollisionService(vehicle: VehicleEntity) {
             }
 
             coreHit = damage as java.util.List
-            damage = ArrayList(CollectionsKt.collectionSizeOrDefault(damage as java.util.List, 10))
+            damage = ArrayList(10)
 
             for (Object item$iv$iv : $this$filter$iv) {
                damage.add((var97 as AircraftCollisionPart).toTerrainInfo$superbwarfare())
@@ -173,7 +173,7 @@ internal class AircraftTerrainCollisionService(vehicle: VehicleEntity) {
                val var71: Quaterniond = destructive.getNormalizedRotation(Quaterniond())
 
                for (AircraftDamageSurface surface : sectioned.getSurfaces()) {
-                  val var28: java.util.Iterator = (CollectionsKt.getIndices(var89.getSections()) as java.lang.Iterable).iterator()
+                  val var28 = (CollectionsKt.getIndices(var89.getSections()) as java.lang.Iterable).iterator()
 
                   while (true) {
                      if (!var28.hasNext()) {
@@ -203,7 +203,7 @@ internal class AircraftTerrainCollisionService(vehicle: VehicleEntity) {
                            val var138: FixedWingContactSweep.Contact = var126.getContact()
                            val normal: Vec3 = if (var138 != null) var138.getNormal() else null
                            if (var126.getComplete() && normal != null) {
-                              val var139: FixedWingImpactModel = FixedWingImpactModel.INSTANCE
+                              val var139: FixedWingImpactModel = FixedWingImpactModel
                               if (var139.shearsWing(incoming, normal)) {
                                  var136 = true
                                  return@label399
@@ -248,7 +248,7 @@ internal class AircraftTerrainCollisionService(vehicle: VehicleEntity) {
 
          if (var52 && complete && !this.vehicle.isWreck() && sectioned == null) {
             var var58: java.lang.Iterable = var10000.getParts()
-            var var72: java.util.Collection = ArrayList()
+            var var72 = ArrayList()
 
             for (Object element$iv$ivx : $this$filter$iv) {
                if ((`element$iv$ivx` as AircraftCollisionPart).getActive()
@@ -259,13 +259,13 @@ internal class AircraftTerrainCollisionService(vehicle: VehicleEntity) {
             }
 
             var58 = var72 as java.util.List
-            var72 = ArrayList(CollectionsKt.collectionSizeOrDefault(var72 as java.util.List, 10))
+            var72 = ArrayList(10)
 
             for (Object item$iv$iv : $this$filter$iv) {
                var72.add((var100 as AircraftCollisionPart).toTerrainInfo$superbwarfare())
             }
 
-            val var54: java.util.List = var72 as java.util.List
+            val var54 = var72 as java.util.List
             val var143: FixedWingWorldContactProbe = this.probe
             var157 = Vec3.ZERO
             val var60: FixedWingWorldContactProbe.Result = FixedWingWorldContactProbe.sample$default(var143, requested, var157, null, null, var54, 12, null)
@@ -283,13 +283,13 @@ internal class AircraftTerrainCollisionService(vehicle: VehicleEntity) {
                   }
 
                   `$this$filter$ivx` = `destination$iv$ivx` as java.util.List
-                  `destination$iv$ivx` = ArrayList(CollectionsKt.collectionSizeOrDefault(`destination$iv$ivx` as java.util.List, 10))
+                  `destination$iv$ivx` = ArrayList(10)
 
                   for (Object item$iv$iv : $this$filter$ivx) {
                      `destination$iv$ivx`.add((var120 as AircraftCollisionPart).toTerrainInfo$superbwarfare())
                   }
 
-                  val var74: java.util.List = `destination$iv$ivx` as java.util.List
+                  val var74 = `destination$iv$ivx` as java.util.List
                   if (!(`destination$iv$ivx` as java.util.List).isEmpty()) {
                      val var144: FixedWingWorldContactProbe = this.probe
                      var157 = Vec3.ZERO
@@ -298,7 +298,7 @@ internal class AircraftTerrainCollisionService(vehicle: VehicleEntity) {
                      )
                      val var94: FixedWingContactSweep.Contact = var84.getContact()
                      if (var84.getComplete() && var94 != null) {
-                        val var145: FixedWingImpactModel = FixedWingImpactModel.INSTANCE
+                        val var145: FixedWingImpactModel = FixedWingImpactModel
                         if (var145.shearsWing(incoming, var94.getNormal())) {
                            var65 |= var67
                         }
@@ -307,7 +307,7 @@ internal class AircraftTerrainCollisionService(vehicle: VehicleEntity) {
                }
 
                if (var65 != 0) {
-                  val var68: AircraftWreckBreakup = AircraftWreckBreakup.INSTANCE
+                  val var68: AircraftWreckBreakup = AircraftWreckBreakup
                   val var75: Int = AircraftWreckBreakup.mask(this.vehicle)
                   val var153: VehicleEntity = this.vehicle
                   var68.detach(var153, var65, incoming)
@@ -360,7 +360,7 @@ internal class AircraftTerrainCollisionService(vehicle: VehicleEntity) {
          var var66: Float = 0.0F
          var var69: Boolean = false
          if ((var52 || var53) && !this.vehicle.isWreck()) {
-            val var76: FixedWingImpactModel.Damage = FixedWingImpactModel.INSTANCE
+            val var76: FixedWingImpactModel.Damage = FixedWingImpactModel
                .afterWingLoss(
                   AircraftWreckBreakup.mask(this.vehicle),
                   complete,
@@ -395,7 +395,7 @@ internal class AircraftTerrainCollisionService(vehicle: VehicleEntity) {
                   var66 = var95.getAppliedDamage()
                   this.vehicle.setCollisionCoolDown(4)
                   if (this.vehicle.getHealth() <= 0.0F) {
-                     val var147: AircraftWreckBreakup = AircraftWreckBreakup.INSTANCE
+                     val var147: AircraftWreckBreakup = AircraftWreckBreakup
                      val var155: VehicleEntity = this.vehicle
                      var147.detach(var155, 3, incoming)
                   }
@@ -404,7 +404,7 @@ internal class AircraftTerrainCollisionService(vehicle: VehicleEntity) {
          }
 
          if (complete && (var52 || var50.getGearGroundContact())) {
-            val var148: AircraftFuselageWreck = AircraftFuselageWreck.INSTANCE
+            val var148: AircraftFuselageWreck = AircraftFuselageWreck
             val var156: VehicleEntity = this.vehicle
             var148.contact(var156, incoming, var50.getBelow())
          }
@@ -412,7 +412,7 @@ internal class AircraftTerrainCollisionService(vehicle: VehicleEntity) {
          val var149: Level = this.vehicle.level()
          if (EliteDiagnostics.isEnabled(var149) && (var52 || var53 || !complete || this.vehicle.tickCount % 20 == 0)) {
             val var150: Entity = this.vehicle
-            val var77: Array<Any> = new Object[46]
+            val var77: Array<Any> = arrayOfNulls<Object>(46)
             var77[0] = "defined_boxes"
             var77[1] = snapshot.getParts().size()
             var77[2] = "active_boxes"

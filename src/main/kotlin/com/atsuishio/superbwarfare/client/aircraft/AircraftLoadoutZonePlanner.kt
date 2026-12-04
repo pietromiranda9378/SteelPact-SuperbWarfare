@@ -62,7 +62,7 @@ internal object AircraftLoadoutZonePlanner {
             if (WING_KEYWORDS is java.util.Collection && WING_KEYWORDS.isEmpty()) {
                var34 = false
             } else {
-               val var21: java.util.Iterator = var15.iterator()
+               val var21 = var15.iterator()
 
                while (true) {
                   if (!var21.hasNext()) {
@@ -70,7 +70,7 @@ internal object AircraftLoadoutZonePlanner {
                      break
                   }
 
-                  if (StringsKt.contains$default(text, var21.next() as String, false, 2, null)) {
+                  if ((text).contains(var21.next() as String)) {
                      var34 = true
                      break
                   }
@@ -85,7 +85,7 @@ internal object AircraftLoadoutZonePlanner {
                if (FUSELAGE_KEYWORDS is java.util.Collection && FUSELAGE_KEYWORDS.isEmpty()) {
                   var35 = false
                } else {
-                  val var22: java.util.Iterator = `$this$any$ivx`.iterator()
+                  val var22 = `$this$any$ivx`.iterator()
 
                   while (true) {
                      if (!var22.hasNext()) {
@@ -93,7 +93,7 @@ internal object AircraftLoadoutZonePlanner {
                         break
                      }
 
-                     if (StringsKt.contains$default(text, var22.next() as String, false, 2, null)) {
+                     if ((text).contains(var22.next() as String)) {
                         var35 = true
                         break
                      }
@@ -109,7 +109,7 @@ internal object AircraftLoadoutZonePlanner {
                      if (NON_FUSELAGE_NEAR_HINTS is java.util.Collection && NON_FUSELAGE_NEAR_HINTS.isEmpty()) {
                         var36 = true
                      } else {
-                        val var23: java.util.Iterator = var17.iterator()
+                        val var23 = var17.iterator()
 
                         while (true) {
                            if (!var23.hasNext()) {
@@ -117,7 +117,7 @@ internal object AircraftLoadoutZonePlanner {
                               break
                            }
 
-                           if (StringsKt.contains$default(text, var23.next() as String, false, 2, null)) {
+                           if ((text).contains(var23.next() as String)) {
                               var36 = false
                               break
                            }
@@ -233,7 +233,7 @@ internal object AircraftLoadoutZonePlanner {
             throw IllegalArgumentException(("Copy count $var10000 exceeds the limit of $max on ${mount.getName()}").toString())
          } else {
             val var12: Int = store.getCapacity()
-            return RangesKt.coerceAtLeast(var12 ?: 1, 1) * var10000 * positions
+            return (var12 ?: 1).coerceAtLeast(1) * var10000 * positions
          }
       }
    }
@@ -282,7 +282,7 @@ internal object AircraftLoadoutZonePlanner {
             return "$targetCount exceeds the limit of $max on ${mount.getName()}"
          } else {
             val counts: java.util.Map = MapsKt.plus(state.getCounts(), TuplesKt.to(mount.getId(), targetCount))
-            var var8: String = CollectionsKt.firstOrNull(state.loadoutErrors(state.getSelections(), counts)) as String
+            var var8: String = (state.loadoutErrors(state.getSelections(), counts)).firstOrNull() as String
             label18@
             if (var8 != null) {
                return var8
@@ -421,12 +421,12 @@ internal object AircraftLoadoutZonePlanner {
             }
          }
 
-         val var30: LinkedHashMap = LinkedHashMap()
+         val var30 = LinkedHashMap()
 
          for (Entry var33 : var27.entrySet()) {
             val var34: String = var33.getKey() as String
             val chosen: String = var33.getValue() as String
-            val var19: java.util.Iterator = state.getDefinition().getMounts().iterator()
+            val var19 = state.getDefinition().getMounts().iterator()
 
             while (true) {
                if (!var19.hasNext()) {
@@ -514,7 +514,7 @@ internal object AircraftLoadoutZonePlanner {
          return emptyList()
       } else {
          val `$this$map$iv`: java.lang.Iterable = this.allowedStoresInZone(state, zone)
-         val `destination$iv$iv`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(`$this$map$iv`, 10))
+         val `destination$iv$iv`: java.util.Collection = ArrayList(10)
 
          for (Object item$iv$iv : $this$map$iv) {
             `destination$iv$iv`.add(INSTANCE.buildSliderOption(state, zone, zoneMounts, `item$iv$iv` as AircraftStoreView, planChange))
@@ -573,7 +573,7 @@ internal object AircraftLoadoutZonePlanner {
 
       val zoneMountIds: HashSet = currentTotal as HashSet
       val var57: java.lang.Iterable = zoneMounts
-      var var65: java.util.Collection = ArrayList()
+      var var65 = ArrayList()
 
       for (Object element$iv$iv : $this$filter$iv) {
          if (state.getSelections().get((baseAffected as AircraftMountView).getId()) == store.getId()) {
@@ -581,7 +581,7 @@ internal object AircraftLoadoutZonePlanner {
          }
       }
 
-      val var56: java.util.List = var65 as java.util.List
+      val var56 = var65 as java.util.List
       val var60: java.lang.Iterable = var65 as java.util.List
       var var62: Int = 0
 
@@ -597,7 +597,7 @@ internal object AircraftLoadoutZonePlanner {
          var65.add((var80 as AircraftMountView).getId())
       }
 
-      val var61: LinkedHashSet = var65 as LinkedHashSet
+      val var61 = var65 as LinkedHashSet
       val `$this$filter$ivx`: java.util.Map = state.getSelections()
       val `destination$iv$ivx`: java.util.Map = LinkedHashMap()
 
@@ -607,15 +607,15 @@ internal object AircraftLoadoutZonePlanner {
          }
       }
 
-      val var64: java.util.Map = `destination$iv$ivx`
-      var var69: java.util.Map = state.getSelections()
-      var var74: java.util.Map = state.getCounts()
+      val var64 = `destination$iv$ivx`
+      var var69 = state.getSelections()
+      var var74 = state.getCounts()
       var var78: Int = var62
-      var var82: java.util.Set = var61
+      var var82 = var61
       var var85: String = null
       if (!isTurret && !var56.isEmpty()) {
          val var90: java.lang.Iterable = var56
-         val `destination$iv$ivxx`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var56, 10))
+         val `destination$iv$ivxx`: java.util.Collection = ArrayList(10)
 
          for (Object item$iv$iv : var90) {
             `destination$iv$ivxx`.add((orderedSteps as AircraftMountView).getId())
@@ -638,19 +638,19 @@ internal object AircraftLoadoutZonePlanner {
          }
       }
 
-      val var89: LinkedHashMap = LinkedHashMap()
+      val var89 = LinkedHashMap()
       var89.put(var78, AircraftLoadoutZonePlanner.SliderStep(var78, var69, var74, var82))
       var89.putIfAbsent(var62, AircraftLoadoutZonePlanner.SliderStep(var62, state.getSelections(), state.getCounts(), var61))
       val var93: java.lang.Iterable = var56
-      val var96: java.util.Collection = HashSet()
+      val var96 = HashSet()
 
       for (Object item$iv : var93) {
          var96.add((var104 as AircraftMountView).getId())
       }
 
-      val var91: java.util.List = this.buildLoadUnits(zone, zoneMounts, store, var96 as MutableSet<String>)
-      var var95: java.util.Map = var69
-      var var97: java.util.Map = var74
+      val var91 = this.buildLoadUnits(zone, zoneMounts, store, var96 as MutableSet<String>)
+      var var95 = var69
+      var var97 = var74
       var var100: Int = 0
       var var103: String = null
       var var105: String = null
@@ -685,7 +685,7 @@ internal object AircraftLoadoutZonePlanner {
             if (var120 is java.util.Collection && (var120 as java.util.Collection).isEmpty()) {
                var163 = true
             } else {
-               val var128: java.util.Iterator = var120.iterator()
+               val var128 = var120.iterator()
 
                while (true) {
                   if (!var128.hasNext()) {
@@ -700,7 +700,7 @@ internal object AircraftLoadoutZonePlanner {
                }
             }
 
-            val var133: java.util.Iterator = var110.getMounts().iterator()
+            val var133 = var110.getMounts().iterator()
             val var164: java.lang.Comparable
             if (!var133.hasNext()) {
                var164 = null
@@ -720,16 +720,16 @@ internal object AircraftLoadoutZonePlanner {
             val var121: Int = if (var164 as Int != null) var164 as Int else 1
             val var165: java.util.List
             if (var163) {
-               var165 = CollectionsKt.toList((IntRange(1, var121)) as java.lang.Iterable)
+               var165 = ((IntRange(1, var121)) as java.lang.Iterable).toList()
             } else {
                val var166: Int = store.getFixedRackCount()
                var165 = listOf(Integer.valueOf((var166 ?: 1).toInt()))
             }
 
-            var var130: java.util.Map = var95
-            var var135: java.util.Map = var97
+            var var130 = var95
+            var var135 = var97
             var var140: Boolean = false
-            val var146: java.util.Iterator = var165.iterator()
+            val var146 = var165.iterator()
 
             while (true) {
                if (var146.hasNext()) {
@@ -794,10 +794,10 @@ internal object AircraftLoadoutZonePlanner {
          }
       }
 
-      val var168: java.util.Collection = var89.values()
-      val var108: java.util.List = CollectionsKt.sortedWith(var168, new AircraftLoadoutZonePlanner$buildSliderOption$$inlined$sortedBy$1())
+      val var168 = var89.values()
+      val var108 = (var168).sortedWith(new AircraftLoadoutZonePlanner$buildSliderOption$$inlined$sortedBy$1())
       var var122: Int = 0
-      val var127: java.util.Iterator = var108.iterator()
+      val var127 = var108.iterator()
 
       while (true) {
          if (!var127.hasNext()) {
@@ -813,8 +813,8 @@ internal object AircraftLoadoutZonePlanner {
          var122++
       }
 
-      val var112: Int = RangesKt.coerceAtLeast(var169, 0)
-      val var170: AircraftLoadoutZonePlanner.SliderStep = CollectionsKt.lastOrNull(var108) as AircraftLoadoutZonePlanner.SliderStep
+      val var112: Int = (var169).coerceAtLeast(0)
+      val var170: AircraftLoadoutZonePlanner.SliderStep = (var108).lastOrNull() as AircraftLoadoutZonePlanner.SliderStep
       val var115: Int = if (var170 != null) var170.getTotal() else var58
       val var119: String
       val var124: String
@@ -889,7 +889,7 @@ internal object AircraftLoadoutZonePlanner {
 
       val zoneIds: HashSet = choices as HashSet
       val var39: java.lang.Iterable = zoneMounts
-      val var49: java.util.Collection = ArrayList()
+      val var49 = ArrayList()
 
       for (Object element$iv$iv : $this$filter$iv) {
          val var10000: String = state.getSelections().get((`destination$iv$iv` as AircraftMountView).getId())
@@ -906,11 +906,11 @@ internal object AircraftLoadoutZonePlanner {
          }
       }
 
-      val var38: java.util.List = var49 as java.util.List
+      val var38 = var49 as java.util.List
       if ((var49 as java.util.List).isEmpty()) {
          return AircraftLoadoutZonePlanner.ClearZoneResult.AlreadyEmpty.INSTANCE
       } else {
-         var var41: java.util.Map = state.getSelections()
+         var var41 = state.getSelections()
 
          for (AircraftMountView mount : clearable) {
             if (var41.containsKey(var45.getId())) {
@@ -929,8 +929,8 @@ internal object AircraftLoadoutZonePlanner {
 
          val var46: AircraftLoadoutZonePlanner.CountsResult = this.normalizeCounts(state, var41, state.getCounts())
          if (var46 is AircraftLoadoutZonePlanner.CountsResult.Ok) {
-            val var44: java.util.Map = (var46 as AircraftLoadoutZonePlanner.CountsResult.Ok).getCounts()
-            val var47: String = CollectionsKt.firstOrNull(state.loadoutErrors(var41, var44)) as String
+            val var44 = (var46 as AircraftLoadoutZonePlanner.CountsResult.Ok).getCounts()
+            val var47: String = (state.loadoutErrors(var41, var44)).firstOrNull() as String
             if (var47 != null) {
                return AircraftLoadoutZonePlanner.ClearZoneResult.Refused(var47)
             } else {
@@ -1020,7 +1020,7 @@ internal object AircraftLoadoutZonePlanner {
          run label50@{
             val var25: String = var16.getMessage()
             if (var25 != null) {
-               var26 = if (!StringsKt.isBlank(var25)) var25 else null
+               var26 = if (!(var25).isBlank()) var25 else null
                if (var26 != null) {
                   return@label50
                }
@@ -1061,15 +1061,15 @@ internal object AircraftLoadoutZonePlanner {
       loadedIds: Set<String>
    ): List<com.atsuishio.superbwarfare.client.aircraft.AircraftLoadoutZonePlanner.LoadUnit> {
       val visited: java.lang.Iterable = zoneMounts
-      val mount: java.util.Map = LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(zoneMounts, 10)), 16))
+      val mount: java.util.Map = LinkedHashMap((MapsKt.mapCapacity(10)).coerceAtLeast(16))
 
       for (Object element$iv$iv : $this$associateBy$iv) {
          mount.put((wasLoaded as AircraftMountView).getId(), wasLoaded)
       }
 
       val byId: java.util.Map = mount
-      val var28: HashSet = HashSet()
-      val var29: ArrayList = ArrayList()
+      val var28 = HashSet()
+      val var29 = ArrayList()
       val var30: Boolean = zone === AircraftLoadoutZonePlanner.LoadoutZone.WINGS && store.getCategory() == "AIR_TO_AIR"
 
       for (AircraftMountView mountx : zoneMounts) {
@@ -1128,7 +1128,7 @@ internal object AircraftLoadoutZonePlanner {
             }
 
             var50 = `destination$iv$ivx` as java.util.List
-            `destination$iv$ivx` = ArrayList(CollectionsKt.collectionSizeOrDefault(`destination$iv$ivx` as java.util.List, 10))
+            `destination$iv$ivx` = ArrayList(10)
 
             for (Object item$iv$iv : $this$flatMap$iv) {
                `destination$iv$ivx`.add(Math.abs((var65 as Vec3).x))
@@ -1143,7 +1143,7 @@ internal object AircraftLoadoutZonePlanner {
             }
 
             `$this$flatMap$ivx` = `destination$iv$ivxx` as java.util.List
-            `destination$iv$ivxx` = ArrayList(CollectionsKt.collectionSizeOrDefault(`destination$iv$ivxx` as java.util.List, 10))
+            `destination$iv$ivxx` = ArrayList(10)
 
             for (Object item$iv$iv : $this$flatMap$ivx) {
                `destination$iv$ivxx`.add((var74 as Vec3).z)
@@ -1162,9 +1162,7 @@ internal object AircraftLoadoutZonePlanner {
       }
 
       val var34: Comparator = new AircraftLoadoutZonePlanner$buildLoadUnits$$inlined$compareByDescending$1()
-      return CollectionsKt.sortedWith(
-         var29,
-         if (zone === AircraftLoadoutZonePlanner.LoadoutZone.BOMB_BAY)
+      return (var29).sortedWith(if (zone === AircraftLoadoutZonePlanner.LoadoutZone.BOMB_BAY)
             new AircraftLoadoutZonePlanner$buildLoadUnits$lambda$52$$inlined$thenBy$2(
                new AircraftLoadoutZonePlanner$buildLoadUnits$lambda$52$$inlined$thenBy$1(
                   new AircraftLoadoutZonePlanner$buildLoadUnits$lambda$52$$inlined$thenByDescending$1(var34)
@@ -1184,8 +1182,7 @@ internal object AircraftLoadoutZonePlanner {
                         new AircraftLoadoutZonePlanner$buildLoadUnits$lambda$52$$inlined$thenBy$4(var34)
                      )
                   )
-            )
-      )
+            ))
    }
 
    private fun clearMountsIfSafe(
@@ -1218,8 +1215,8 @@ internal object AircraftLoadoutZonePlanner {
          } else {
             val var13: AircraftLoadoutZonePlanner.CountsResult = this.normalizeCounts(state, choices, state.getCounts())
             if (var13 is AircraftLoadoutZonePlanner.CountsResult.Ok) {
-               val var12: java.util.Map = (var13 as AircraftLoadoutZonePlanner.CountsResult.Ok).getCounts()
-               val var14: String = CollectionsKt.firstOrNull(state.loadoutErrors(choices, var12)) as String
+               val var12 = (var13 as AircraftLoadoutZonePlanner.CountsResult.Ok).getCounts()
+               val var14: String = (state.loadoutErrors(choices, var12)).firstOrNull() as String
                return if (var14 != null)
                   AircraftLoadoutZonePlanner.PlanOutcome.Refused(var14)
                   else
@@ -1244,7 +1241,7 @@ internal object AircraftLoadoutZonePlanner {
       isTurret: Boolean,
       planChange: (Map<String, String>, String, String?) -> Map<String, String>
    ): com.atsuishio.superbwarfare.client.aircraft.AircraftLoadoutZonePlanner.PlanOutcome {
-      var var26: java.util.Map = currentChoices
+      var var26 = currentChoices
 
       for (AircraftMountView m : mounts) {
          val it: AircraftLoadoutZonePlanner.RuleChange = this.invokePlanChange(state, var26, `$this$firstOrNull$iv`.getId(), store.getId(), planChange)
@@ -1288,7 +1285,7 @@ internal object AircraftLoadoutZonePlanner {
             }
          }
 
-         val var29: LinkedHashMap = LinkedHashMap()
+         val var29 = LinkedHashMap()
 
          for (Entry var34 : var26.entrySet()) {
             val var35: String = var34.getKey() as String
@@ -1328,7 +1325,7 @@ internal object AircraftLoadoutZonePlanner {
             if (mounts is java.util.Collection && (mounts as java.util.Collection).isEmpty()) {
                var53 = false
             } else {
-               val var48: java.util.Iterator = var44.iterator()
+               val var48 = var44.iterator()
 
                while (true) {
                   if (!var48.hasNext()) {
@@ -1377,7 +1374,7 @@ internal object AircraftLoadoutZonePlanner {
             var29.put(var35, var54)
          }
 
-         val var32: String = CollectionsKt.firstOrNull(state.loadoutErrors(var26, var29)) as String
+         val var32: String = (state.loadoutErrors(var26, var29)).firstOrNull() as String
          return if (var32 != null)
             AircraftLoadoutZonePlanner.PlanOutcome.Refused(var32)
             else
@@ -1390,7 +1387,7 @@ internal object AircraftLoadoutZonePlanner {
          val id: String = var5.getKey() as String
          val expectedStoreId: String = var5.getValue() as String
          if (!(proposed.get(id) == expectedStoreId)) {
-            val var12: java.util.Iterator = state.getDefinition().getMounts().iterator()
+            val var12 = state.getDefinition().getMounts().iterator()
 
             var var10000: Any
             while (true) {
@@ -1445,7 +1442,7 @@ internal object AircraftLoadoutZonePlanner {
       for (Entry var6 : choices.entrySet()) {
          val id: String = var6.getKey() as String
          val chosen: String = var6.getValue() as String
-         val var13: java.util.Iterator = state.getDefinition().getMounts().iterator()
+         val var13 = state.getDefinition().getMounts().iterator()
 
          var var10000: Any
          while (true) {
@@ -1785,9 +1782,9 @@ internal object AircraftLoadoutZonePlanner {
                return false
             } else if (this.priorityWasLoaded != var2.priorityWasLoaded) {
                return false
-            } else if (Double.compare(this.radialX, var2.radialX) != 0) {
+            } else if (java.lang.Double.compare(this.radialX, var2.radialX) != 0) {
                return false
-            } else if (Double.compare(this.zCoord, var2.zCoord) != 0) {
+            } else if (java.lang.Double.compare(this.zCoord, var2.zCoord) != 0) {
                return false
             } else {
                return this.idKey == var2.idKey
@@ -2342,7 +2339,7 @@ internal object AircraftLoadoutZonePlanner {
                return false
             } else if (this.maxTotal != var2.maxTotal) {
                return false
-            } else if (Double.compare(this.perUnitMassKg, var2.perUnitMassKg) != 0) {
+            } else if (java.lang.Double.compare(this.perUnitMassKg, var2.perUnitMassKg) != 0) {
                return false
             } else if (this.lockedTurret != var2.lockedTurret) {
                return false

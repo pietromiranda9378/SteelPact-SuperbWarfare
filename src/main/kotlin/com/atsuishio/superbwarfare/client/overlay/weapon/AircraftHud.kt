@@ -58,7 +58,7 @@ public object AircraftHud {
                this.renderFlightAim(vehicle, player, guiGraphics, flight, screenWidth, screenHeight, partialTick)
             }
 
-            VehicleSystemsHud.INSTANCE
+            VehicleSystemsHud
                .aircraft(
                   guiGraphics,
                   vehicle,
@@ -81,7 +81,7 @@ public object AircraftHud {
    }
 
    private fun flightSnapshot(vehicle: VehicleEntity, partialTick: Float): VehicleFlightInstrumentSnapshot? {
-      return if (vehicle.isFixedWingFlightVehicle() && !Float.isInfinite(partialTick) && !Float.isNaN(partialTick))
+      return if (vehicle.isFixedWingFlightVehicle() && !java.lang.Float.isInfinite(partialTick) && !java.lang.Float.isNaN(partialTick))
          FixedWingHudMetrics.acceptedSnapshot(vehicle.getVehicleFlightPresentationSnapshot(partialTick))
          else
          null
@@ -145,7 +145,7 @@ public object AircraftHud {
                val matrix: Matrix4f = ClientEventHandler.modelViewMatrix
                if (ClientEventHandler.projectionMatrix != null) {
                   val projection: Matrix4f = ClientEventHandler.projectionMatrix
-                  val var43: FixedWingMouseAimMath.Marker = FixedWingMouseAimMath.INSTANCE
+                  val var43: FixedWingMouseAimMath.Marker = FixedWingMouseAimMath
                      .project(var42.getDirectionX(), var42.getDirectionY(), var42.getDirectionZ(), matrix as Matrix4fc, projection as Matrix4fc, width, height)
                   if (var43 != null) {
                      val marker: FixedWingMouseAimMath.Marker = var43
@@ -153,12 +153,12 @@ public object AircraftHud {
                      pose.pushPose()
                      pose.translate(var43.getX(), var43.getY(), 0.0F)
                      val buffer: VertexConsumer = graphics.bufferSource().getBuffer(RenderType.gui())
-                     val var44: FixedWingJoystickRing = FixedWingJoystickRing.INSTANCE
+                     val var44: FixedWingJoystickRing = FixedWingJoystickRing
                      val var10001: Matrix4f = pose.last().pose()
                      var44.emit(var10001, buffer, -21184)
                      pose.popPose()
                      val nose: Vec3 = Vec3.directionFromRotation(vehicle.getPitch(partialTick), vehicle.getResolvedChassisYaw(partialTick))
-                     val noseMarker: FixedWingMouseAimMath.Marker = FixedWingMouseAimMath.INSTANCE
+                     val noseMarker: FixedWingMouseAimMath.Marker = FixedWingMouseAimMath
                         .project(nose.x, nose.y, nose.z, matrix as Matrix4fc, projection as Matrix4fc, width, height)
                      if (noseMarker != null) {
                         val boost: Float = noseMarker.getX() - var43.getX()

@@ -39,7 +39,7 @@ public object AircraftSurfaceSmoke {
          if (index != null) {
             val var5: FarVehicleSnapshot = index.getSnapshot()
             if (var5 != null) {
-               val var6: java.util.Map = var5.getVisualData()
+               val var6 = var5.getVisualData()
                if (var6 != null) {
                   val var7: String = var6.get("sbw_surface_damage") as String
                   if (var7 != null) {
@@ -93,8 +93,8 @@ public object AircraftSurfaceSmoke {
          if (vehicle.level() === Minecraft.getInstance().level && vehicle.isFixedWingFlightVehicle()) {
             if (this.damaged(vehicle, AircraftSurfaceModules.WING_LEFT) || this.damaged(vehicle, AircraftSurfaceModules.WING_RIGHT)) {
                if (seen.size() >= 64 && !seen.containsKey(vehicle)) {
-                  val var5: LinkedHashMap = seen
-                  val var10001: java.util.Set = seen.keySet()
+                  val var5 = seen
+                  val var10001 = seen.keySet()
                   var5.remove(CollectionsKt.first(var10001))
                }
 

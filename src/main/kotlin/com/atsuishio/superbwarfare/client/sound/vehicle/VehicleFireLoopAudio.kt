@@ -78,8 +78,8 @@ public object VehicleFireLoopAudio {
             }
          }
 
-         val var43: HashMap = HashMap()
-         val var44: ArrayList = ArrayList()
+         val var43 = HashMap()
+         val var44 = ArrayList()
 
          for (Entry var47 : vehicle.getGunDataMap().entrySet()) {
             val var49: String = var47.getKey() as String
@@ -90,7 +90,7 @@ public object VehicleFireLoopAudio {
                   val var62: ResourceLocation = var61.getLocation()
                   if (var62 != null) {
                      var43.put(var49, var65)
-                     val var56: java.util.Collection = var44
+                     val var56 = var44
                      val var10003: Int = seats.get(var49) as Int
                      var56.add(Triple(var49, Integer.valueOf((var10003 ?: -1).toInt()), var62))
                   }
@@ -98,7 +98,7 @@ public object VehicleFireLoopAudio {
             }
          }
 
-         val var51: java.util.Map = LinkedHashMap(MapsKt.mapCapacity(FireLoopChannelState.Companion.channels(var44).size()))
+         val var51 = LinkedHashMap(MapsKt.mapCapacity(FireLoopChannelState.Companion.channels(var44).size()))
 
          val var55: java.lang.Iterable
          for (Object element$iv$iv$iv : var55) {
@@ -106,7 +106,7 @@ public object VehicleFireLoopAudio {
             val names: java.util.List = (var59 as Entry).getValue() as java.util.List
             var65 = MapsKt.getValue(var43, CollectionsKt.first(names)) as FireLoopInfo
             val `$this$associateWith$iv`: java.lang.Iterable = names
-            val `result$iv`: LinkedHashMap = LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(names, 10)), 16))
+            val `result$iv`: LinkedHashMap = LinkedHashMap((MapsKt.mapCapacity(10)).coerceAtLeast(16))
 
             for (Object element$iv$iv : $this$associateWith$iv) {
                `result$iv`.put(`element$iv$iv`, (MapsKt.getValue(var43, `element$iv$iv` as String) as FireLoopInfo).getHoldTicks())
@@ -194,7 +194,7 @@ public object VehicleFireLoopAudio {
                   }
                }
 
-               val var22: java.util.Iterator = bursts.values().iterator()
+               val var22 = bursts.values().iterator()
 
                while (iterator.hasNext()) {
                   val var29: Any = var22.next()
@@ -224,9 +224,9 @@ public object VehicleFireLoopAudio {
          val lag: Int = if (crew) 0 else (distance / 17.165).toInt()
          val firstPersonView: Boolean = crew && (mc.options.getCameraType().isFirstPerson() || ClientEventHandler.zoomVehicle)
          val gain: Float = if (crew)
-            RangesKt.coerceAtMost(info.getVolume(), 1.0F)
+            (info.getVolume()).coerceAtMost(1.0F)
             else
-            RangesKt.coerceAtMost((float)(SpatialAudioPlayer.gainAt(distance, info.getMaxRange().toDouble()) * info.getVolume().toDouble()), 1.0F)
+            ((float)(SpatialAudioPlayer.gainAt(distance, info.getMaxRange().toDouble()) * info.getVolume().toDouble())).coerceAtMost(1.0F)
          val var10000: DoubleArray = if (crew)
             new double[]{1.0, 0.0, 0.0}
             else
@@ -267,7 +267,7 @@ public object VehicleFireLoopAudio {
             if (EliteDiagnostics.isClientEnabled()) {
                val var33: Entity = vehicle
                val var41: String = "FIRE_LOOP_$cue"
-               val var30: Array<Any> = new Object[8]
+               val var30: Array<Any> = arrayOfNulls<Object>(8)
                var30[0] = "seat"
                var30[1] = vehicle.getSeatIndex(mc.player as Entity)
                var30[2] = "loop"
@@ -347,7 +347,7 @@ public object VehicleFireLoopAudio {
       if (sound == null) {
          return null
       } else {
-         val var7: VehicleFireLoopAudio.Voice = VehicleFireLoopAudio.Voice(sound, vehicle, true, RangesKt.coerceIn(gain, 0.0F, 1.0F), lag, relative)
+         val var7: VehicleFireLoopAudio.Voice = VehicleFireLoopAudio.Voice(sound, vehicle, true, (gain).coerceIn(0.0F, 1.0F), lag, relative)
          mc.getSoundManager().play(var7 as SoundInstance)
          return var7
       }
@@ -361,7 +361,7 @@ public object VehicleFireLoopAudio {
          return 1.0
       } else {
          val var10000: Vec3 = SpatialDoppler.relativeVelocity(SpatialDoppler.entityVelocity(vehicle), SpatialDoppler.listenerVelocity())
-         return if (var10000 == null) 1.0 else RangesKt.coerceIn(343.29999999999995 / (343.29999999999995 - var10000.dot(toListener) / distance), 1.0, 4.0)
+         return if (var10000 == null) 1.0 else (343.29999999999995 / (343.29999999999995 - var10000.dot(toListener) / distance)).coerceIn(1.0, 4.0)
       }
    }
 
@@ -436,7 +436,7 @@ public object VehicleFireLoopAudio {
       }
 
       public fun target(level: Float, lag: Int) {
-         this.targetVolume = RangesKt.coerceIn(level, 0.0F, 1.0F)
+         this.targetVolume = (level).coerceIn(0.0F, 1.0F)
          this.lag = lag
       }
 

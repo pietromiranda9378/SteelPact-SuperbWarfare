@@ -43,7 +43,7 @@ public object AircraftRearmClient {
                   val var10007: JsonElement = var10000.get("TicksLeft")
                   val var18: Int = if (var10007 != null) var10007.getAsInt() else 0
                   val var10008: JsonElement = var10000.get("TotalTicks")
-                  val var19: Int = RangesKt.coerceAtLeast(if (var10008 != null) var10008.getAsInt() else 300, 1)
+                  val var19: Int = (if (var10008 != null) var10008.getAsInt() else 300).coerceAtLeast(1)
                   val var10009: JsonElement = var10000.get("PartialPending")
                   val var20: Boolean = var10009 != null && var10009.getAsBoolean()
                   val var10010: JsonElement = var10000.get("Notice")
@@ -83,14 +83,14 @@ public object AircraftRearmClient {
             val cx: Int = width / 2
             val baseY: Int = height / 2 + 28
             val nextY: java.lang.CharSequence = AircraftArmamentKeys.REARM.getTranslatedKeyMessage().getString()
-            val keyLabel: String = (if (StringsKt.isBlank(nextY)) "F" else nextY) as String
+            val keyLabel: String = (if ((nextY).isBlank()) "F" else nextY) as String
             if (current.getActive()) {
                val var25: Double = current.getTicksLeft() / 20.0
-               val var30: Double = RangesKt.coerceIn(1.0 - current.getTicksLeft().toDouble() / current.getTotalTicks().toDouble(), 0.0, 1.0)
+               val var30: Double = (1.0 - current.getTicksLeft().toDouble() / current.getTotalTicks().toDouble()).coerceIn(0.0, 1.0)
                val var32: String = if (current.getPartial()) "PARTIAL RE-ARMING" else "RE-ARMING"
                val left: Locale = Locale.ROOT
                val barW: Array<Any> = new Object[]{var32, var25}
-               val var38: String = String.format(left, "%s  %.1fs", Arrays.copyOf(barW, barW.length))
+               val var38: String = java.lang.String.format(left, "%s  %.1fs", Arrays.copyOf(barW, barW.length))
                val boxW: Int = Math.max(164, font.width(var38) + 20)
                val var33: Int = cx - boxW / 2
                val var34: Int = boxW - 16
@@ -101,7 +101,7 @@ public object AircraftRearmClient {
                val barX: Int = var33 + 8
                val barY: Int = baseY + 16
                graphics.fill(barX, baseY + 16, barX + var34, baseY + 16 + 5, -1725551562)
-               val fillW: Int = RangesKt.coerceIn((int)(var34.toDouble() * var30), 0, var34)
+               val fillW: Int = ((int)(var34.toDouble() * var30)).coerceIn(0, var34)
                val fillColor: Int = if (current.getPartial()) -1726148 else -10038918
                if (fillW > 0) {
                   graphics.fill(barX, barY, barX + fillW, barY + 5, fillColor)
@@ -120,7 +120,7 @@ public object AircraftRearmClient {
                }
 
                if (current.getPartialPending()) {
-                  if (!StringsKt.isBlank(current.getMissing())) {
+                  if (!(current.getMissing()).isBlank()) {
                      val var35: AircraftRearmClient = INSTANCE
                      INSTANCE.drawNoticePill(graphics, font, var35.clipText(font, current.getMissing(), width - 32), cx, var24, -20364)
                      var24 += 15
@@ -129,10 +129,10 @@ public object AircraftRearmClient {
                   val var28: String = "Partial re-arm possible. Press [$keyLabel] again to partially load your munitions."
                   val var36: AircraftRearmClient = INSTANCE
                   var36.drawNoticePill(graphics, font, INSTANCE.clipText(font, var28, width - 24), cx, var24, -6785)
-               } else if (!StringsKt.isBlank(current.getNotice()) && System.currentTimeMillis() - current.getReceivedMs() < 7000L) {
-                  val var31: Int = if (!StringsKt.startsWith$default(current.getNotice(), "Re-arm complete", false, 2, null)
-                        && !StringsKt.startsWith$default(current.getNotice(), "Partial re-arm complete", false, 2, null))
-                     (if (StringsKt.startsWith$default(current.getNotice(), "Re-arm cancelled", false, 2, null)) -30080 else -13960)
+               } else if (!(current.getNotice()).isBlank() && System.currentTimeMillis() - current.getReceivedMs() < 7000L) {
+                  val var31: Int = if (!(current.getNotice()).startsWith("Re-arm complete")
+                        && !(current.getNotice()).startsWith("Partial re-arm complete"))
+                     (if ((current.getNotice()).startsWith("Re-arm cancelled")) -30080 else -13960)
                      else
                      -8656756
                   val var37: AircraftRearmClient = INSTANCE

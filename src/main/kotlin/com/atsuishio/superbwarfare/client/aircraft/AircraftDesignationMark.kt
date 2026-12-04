@@ -35,17 +35,17 @@ public data class AircraftDesignationMark(val position: Vec3, val entityId: Int?
             val var10000: VehicleEntity = var7 as? VehicleEntity
             if ((var7 as? VehicleEntity) == null) {
                return this.position
-            } else if (!var10000.isRemoved() && var10000.isAlive() && !Float.isInfinite(partial) && !Float.isNaN(partial)) {
+            } else if (!var10000.isRemoved() && var10000.isAlive() && !java.lang.Float.isInfinite(partial) && !java.lang.Float.isNaN(partial)) {
                var var8: Vec3
                run label72@{
                   val w: Vector3d = var10000.getVehicleTransform(partial).transformPosition(Vector3d(local.x, local.y, local.z))
                   var8 = Vec3(w.x, w.y, w.z)
                   var var11: Double = var8.x
-                  if (!Double.isInfinite(var8.x) && !Double.isNaN(var11)) {
+                  if (!java.lang.Double.isInfinite(var8.x) && !java.lang.Double.isNaN(var11)) {
                      var11 = var8.y
-                     if (!Double.isInfinite(var8.y) && !Double.isNaN(var11)) {
+                     if (!java.lang.Double.isInfinite(var8.y) && !java.lang.Double.isNaN(var11)) {
                         var11 = var8.z
-                        if (!Double.isInfinite(var8.z) && !Double.isNaN(var11)) {
+                        if (!java.lang.Double.isInfinite(var8.z) && !java.lang.Double.isNaN(var11)) {
                            var15 = true
                            return@label72
                         }
@@ -123,7 +123,7 @@ public data class AircraftDesignationMark(val position: Vec3, val entityId: Int?
          } else if (after.size() < before.size()) {
             return null
          } else {
-            val var5: java.util.Iterator = (CollectionsKt.getIndices(after) as java.lang.Iterable).iterator()
+            val var5 = (CollectionsKt.getIndices(after) as java.lang.Iterable).iterator()
 
             var var10000: Any
             while (true) {
@@ -157,7 +157,7 @@ public data class AircraftDesignationMark(val position: Vec3, val entityId: Int?
 
                val var32: JsonArray = var10000.getAsJsonArray()
                val `$this$map$iv`: java.lang.Iterable = var32 as java.lang.Iterable
-               val var23: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var32 as java.lang.Iterable, 10))
+               val var23 = ArrayList(10)
 
                for (Object item$iv$iv : $this$map$iv) {
                   val element: JsonElement = `item$iv$iv` as JsonElement
@@ -206,7 +206,7 @@ public data class AircraftDesignationMark(val position: Vec3, val entityId: Int?
                   var23.add(AircraftDesignationMark(position, var35, var38))
                }
 
-               val var39: java.util.List = Collections.unmodifiableList(var23 as java.util.List)
+               val var39 = Collections.unmodifiableList(var23 as java.util.List)
                return var39
             }
          }

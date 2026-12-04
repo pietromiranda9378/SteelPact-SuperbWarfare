@@ -128,7 +128,7 @@ public object BlastRadiusDebug {
                val player: LocalPlayer = mc.player
                if (mc.player.position().distanceTo(position) < 512.0) {
                   val var13: Array<Any> = new Object[]{kg, fireballRadius, severe, player.position().distanceTo(position)}
-                  val var10001: String = String.format(
+                  val var10001: String = java.lang.String.format(
                      "Blast %.1f kg TNT: inner radius %.1f m, infantry radius %.1f m (%.0f m away)", Arrays.copyOf(var13, var13.length)
                   )
                   player.displayClientMessage(Component.literal(var10001) as Component, false)
@@ -152,7 +152,7 @@ public object BlastRadiusDebug {
             val var10000: java.util.List
             synchronized (blasts) {
                blasts.removeIf(BlastRadiusDebug::onRender$lambda$11$lambda$10)
-               var10000 = CollectionsKt.toList(blasts)
+               var10000 = (blasts).toList()
             }
 
             if (!var10000.isEmpty()) {
@@ -239,7 +239,7 @@ public object BlastRadiusDebug {
          val dx: Float = (b.getFirst() as java.lang.Number).toFloat() - (a.getFirst() as java.lang.Number).toFloat()
          val dy: Float = (b.getSecond() as java.lang.Number).toFloat() - (a.getSecond() as java.lang.Number).toFloat()
          val dz: Float = (b.getThird() as java.lang.Number).toFloat() - (a.getThird() as java.lang.Number).toFloat()
-         val len: Float = RangesKt.coerceAtLeast(Math.sqrt.toFloat()((dx * dx + dy * dy + dz * dz).toDouble()), 1.0E-6F)
+         val len: Float = (Math.sqrt.toFloat()((dx * dx + dy * dy + dz * dz).toDouble())).coerceAtLeast(1.0E-6F)
          `$c`.vertex(
                m,
                (a.getFirst() as java.lang.Number).toFloat(),

@@ -63,7 +63,7 @@ public open class CustomCloudParticle protected constructor(world: ClientLevel,
    }
 
    public open fun getRenderType(): ParticleRenderType {
-      return if (this.light) SoftGlowParticleRenderType.INSTANCE else SoftParticleRenderType.INSTANCE
+      return if (this.light) SoftGlowParticleRenderType else SoftParticleRenderType
    }
 
    public open fun tick() {

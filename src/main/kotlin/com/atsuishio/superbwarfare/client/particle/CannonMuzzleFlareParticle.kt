@@ -63,13 +63,13 @@ public open class CannonMuzzleFlareParticle protected constructor(world: ClientL
    }
 
    public open fun getRenderType(): ParticleRenderType {
-      return SoftParticleRenderType.INSTANCE
+      return SoftParticleRenderType
    }
 
    public open fun tick() {
       super.tick()
       if (!this.removed) {
-         this.setSprite(this.spriteSet.get(RangesKt.coerceIn(this.age / this.animationSpeed % 12 + 1, 0, 12), 12))
+         this.setSprite(this.spriteSet.get((this.age / this.animationSpeed % 12 + 1).coerceIn(0, 12), 12))
       }
 
       this.quadSize = this.quadSize + this.sizeAdd

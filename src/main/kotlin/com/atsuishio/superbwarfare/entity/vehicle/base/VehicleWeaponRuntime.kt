@@ -62,7 +62,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
       this.landingGearFireNotice = LandingGearFireNotice()
       this.normalizationFingerprint = Integer.MIN_VALUE
       this.selectionCache = new LinkedHashMap<>()
-      this.clientSelection = new Pair[8]
+      this.clientSelection = arrayOfNulls<Pair>(8)
    }
 
    public fun fire(living: LivingEntity?, weaponName: String?, targetEntityUuid: UUID?, targetPos: Vec3?, permitsSelectedAttempt: () -> Boolean): ShotResult {
@@ -138,7 +138,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
                return var32
             }
          } else {
-            val `this_$iv`: VehicleShotTransaction = VehicleShotTransaction.INSTANCE
+            val `this_$iv`: VehicleShotTransaction = VehicleShotTransaction
             val `wrecked$iv`: Boolean = this.vehicle.isWreck()
             val `serverAuthority$iv`: Boolean = serverLevel != null
             val var29: ShotResult
@@ -256,7 +256,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
                   belt.getProjectileData(),
                   if (var10018 != null) var10018.getTracer() else null
                )
-               val result: ShotResult = GunShotPairing.INSTANCE
+               val result: ShotResult = GunShotPairing
                   .<ShotResult>withScheduledRate(
                      parameters, this.executingEventRpm.invoke(muzzle.getWeaponName()) as Int, VehicleWeaponRuntime::performShot$lambda$5
                   )
@@ -313,7 +313,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
                if (capacity > 0) {
                   val var10: Int = data.ammo.get()
                   if (0 > var10 || var10 > capacity) {
-                     data.ammo.set(RangesKt.coerceIn(data.ammo.get(), 0, capacity))
+                     data.ammo.set((data.ammo.get()).coerceIn(0, capacity))
                   }
                }
             }
@@ -322,7 +322,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
          }
       }
 
-      val var10000: java.util.Map = WeaponSnapshotPublisher.changedSnapshot(live, published, <unrepresentable>.INSTANCE)
+      val var10000 = WeaponSnapshotPublisher.changedSnapshot(live, published, <unrepresentable>.INSTANCE)
       if (var10000 != null) {
          this.vehicle.publishWeaponRuntimeSnapshot$superbwarfare(var10000)
          this.weaponState.published(var10000)
@@ -342,7 +342,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
          var10000.vehicleWeaponIdentity = name
          consumer.accept(var10000)
          var10000.save()
-         val var7: java.util.Map = WeaponSnapshotPublisher.INSTANCE
+         val var7 = WeaponSnapshotPublisher
             .changedSnapshot(live, this.vehicle.publishedGunDataSnapshot$superbwarfare(), <unrepresentable>.INSTANCE)
          if (var7 == null) {
             return true
@@ -389,7 +389,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
             var8 = null
          }
 
-         if (var8 == null || StringsKt.isBlank(var8)) {
+         if (var8 == null || (var8).isBlank()) {
             return false
          } else {
             var8 = this.vehicle.getGunName(seat)
@@ -434,7 +434,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
             }
          }
 
-         val var5: java.util.List = this.validWeaponIndicesUncached(seatIndex)
+         val var5 = this.validWeaponIndicesUncached(seatIndex)
          this.clientSelection[seatIndex] = TuplesKt.to(time, var5)
          return var5
       } else {
@@ -472,12 +472,12 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
 
          val twins: java.util.Set = if (aircraft && seatIndex == 0) AircraftGunPodGroups.pilotBankTwins(this.vehicle) else emptySet()
          val `$this$filter$iv`: java.lang.Iterable = CollectionsKt.getIndices(weapons) as java.lang.Iterable
-         val var26: java.util.Collection = ArrayList()
+         val var26 = ArrayList()
 
          for (Object element$iv$iv : $this$filter$iv) {
             val name: String = CollectionsKt.getOrNull(weapons, (var28 as java.lang.Number).toInt()) as String
             if (name != null
-               && !StringsKt.isBlank(name)
+               && !(name).isBlank()
                && !twins.contains(name)
                && this.vehicle.getGunData(name) != null
                && this.vehicle.seatWeaponAuthorized(seatIndex, name)
@@ -486,7 +486,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
             }
          }
 
-         val var23: java.util.List = var26 as java.util.List
+         val var23 = var26 as java.util.List
          if (0 <= seatIndex && seatIndex < this.vehicle.getMaxPassengers()) {
             this.selectionCache.put(seatIndex, VehicleWeaponRuntime.SelectionCache(this.vehicle.tickCount, revision, owner, var10000, weapons, var23))
          }
@@ -546,7 +546,7 @@ internal class VehicleWeaponRuntime(vehicle: VehicleEntity, shouldEmitNativeSoun
             if (var10 as java.lang.Iterable is java.util.Collection && ((var10 as java.lang.Iterable) as java.util.Collection).isEmpty()) {
                var11 = true
             } else {
-               val var5: java.util.Iterator = `$this$none$iv`.iterator()
+               val var5 = `$this$none$iv`.iterator()
 
                while (true) {
                   if (!var5.hasNext()) {

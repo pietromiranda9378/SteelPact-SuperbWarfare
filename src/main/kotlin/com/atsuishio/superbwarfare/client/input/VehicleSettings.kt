@@ -81,7 +81,7 @@ public object VehicleSettings {
    private fun load() {
       var obsolete: VehicleSettings.Status
       try {
-         val var5: java.util.List = this.obsoleteFiles$superbwarfare(this.getConfigDir())
+         val var5 = this.obsoleteFiles$superbwarfare(this.getConfigDir())
          val var8: VehicleSettings.Status
          if (var5.isEmpty()) {
             if (Files.exists(this.getFile())) {
@@ -134,7 +134,7 @@ public object VehicleSettings {
          }
       }
 
-      val found: java.util.List = CollectionsKt.toMutableList(`destination$iv$iv` as java.util.List)
+      val found: java.util.List = (`destination$iv$iv` as java.util.List).toMutableList()
       val var12: Path = directory.resolve("berts_vehicle_pack_vehicle_settings.json")
       if (Files.exists(var12)) {
          val var10000: VehicleSettingsStore.Companion = VehicleSettingsStore.Companion
@@ -170,7 +170,7 @@ public object VehicleSettings {
             saveFailure = "Could not discard an old file: $var17"
             val var18: Logger = Mod.LOGGER
             val var16: java.lang.Iterable = var10000.getFiles()
-            val `destination$iv$iv`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var16, 10))
+            val `destination$iv$iv`: java.util.Collection = ArrayList(10)
 
             for (Object item$iv$iv : var16) {
                `destination$iv$iv`.add((`item$iv$iv` as VehicleSettings.ObsoleteFile).getName())
@@ -265,7 +265,7 @@ public object VehicleSettings {
       val var3: Int = VehicleAudioMix.Category.getEntries().size()
 
       val category: FloatArray
-      for (category = new float[var3]; store < var3; store++) {
+      for (category = FloatArray(var3); store < var3; store++) {
          category[store] = 1.0F
       }
 

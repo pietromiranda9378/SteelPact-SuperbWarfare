@@ -36,7 +36,7 @@ internal object HudPainter {
       val h: Float = f.getBottom() - f.getTop()
       this.horizonLine(g, s, f)
       this.boresightPoint(g, f.getBoreX(), f.getBoreY(), !clearBackground)
-      val tapeY: Float = RangesKt.coerceIn(f.getBoreY(), f.getTop() + h * 0.3F, f.getBottom() - h * 0.3F)
+      val tapeY: Float = (f.getBoreY()).coerceIn(f.getTop() + h * 0.3F, f.getBottom() - h * 0.3F)
       this.speedTape(g, s.getSpeedKmh(), f.getLeft() + w * 0.1F, tapeY, h)
       this.altitudeTape(g, s.getAltitude(), f.getRight() - w * 0.1F, tapeY, h)
       val lx: Float = f.getLeft() + w * 0.03F
@@ -48,7 +48,7 @@ internal object HudPainter {
          val var45: HudPainter = INSTANCE
          val var19: Locale = Locale.ROOT
          val var21: Array<Any> = new Object[]{it}
-         val var10002: String = String.format(var19, "M %.2f", Arrays.copyOf(var21, var21.length))
+         val var10002: String = java.lang.String.format(var19, "M %.2f", Arrays.copyOf(var21, var21.length))
          var45.text(g, var10002, lx, var23, 1.5F, DisplayDraw.Align.LEFT)
          var23 += line
       }
@@ -59,7 +59,7 @@ internal object HudPainter {
          val var47: HudPainter = INSTANCE
          val var32: Locale = Locale.ROOT
          val var40: Array<Any> = new Object[]{var24}
-         val var54: String = String.format(var32, "G %.1f", Arrays.copyOf(var40, var40.length))
+         val var54: String = java.lang.String.format(var32, "G %.1f", Arrays.copyOf(var40, var40.length))
          var47.text(g, var54, lx, var23, 1.5F, DisplayDraw.Align.LEFT)
          var23 += line
       }
@@ -70,22 +70,22 @@ internal object HudPainter {
          val var49: HudPainter = INSTANCE
          val var33: Locale = Locale.ROOT
          val var41: Array<Any> = new Object[]{var25}
-         val var55: String = String.format(var33, "α %.1f", Arrays.copyOf(var41, var41.length))
+         val var55: String = java.lang.String.format(var33, "α %.1f", Arrays.copyOf(var41, var41.length))
          var49.text(g, var55, lx, var23, 1.5F, DisplayDraw.Align.LEFT)
       }
 
       val rx: Float = f.getRight() - w * 0.03F
       val var26: Locale = Locale.ROOT
-      val var31: Array<Any> = new Object[]{MathKt.roundToInt(s.getVerticalSpeed())}
-      var var56: String = String.format(var26, "%+d VS", Arrays.copyOf(var31, var31.length))
+      val var31: Array<Any> = new Object[]{kotlin.math.round(s.getVerticalSpeed()).toInt()}
+      var var56: String = java.lang.String.format(var26, "%+d VS", Arrays.copyOf(var31, var31.length))
       this.text(g, var56, rx, tapeY + h * 0.28F, 1.5F, DisplayDraw.Align.RIGHT)
       var10000 = s.getThrottle()
       if (var10000 != null) {
          val var27: Double = var10000.toDouble()
          val var51: HudPainter = INSTANCE
          val var38: Locale = Locale.ROOT
-         val var22: Array<Any> = new Object[]{MathKt.roundToInt(var27 * 100.toDouble())}
-         var56 = String.format(var38, "THR %d", Arrays.copyOf(var22, var22.length))
+         val var22: Array<Any> = new Object[]{kotlin.math.round(var27 * 100.toDouble()).toInt()}
+         var56 = java.lang.String.format(var38, "THR %d", Arrays.copyOf(var22, var22.length))
          var51.text(g, var56, rx, tapeY + h * 0.28F + line, 1.5F, DisplayDraw.Align.RIGHT)
       }
 
@@ -94,8 +94,8 @@ internal object HudPainter {
          val var28: Double = var10000.toDouble()
          val var53: HudPainter = INSTANCE
          val var39: Locale = Locale.ROOT
-         val var44: Array<Any> = new Object[]{MathKt.roundToInt(var28)}
-         var56 = String.format(var39, "SWP %d°", Arrays.copyOf(var44, var44.length))
+         val var44: Array<Any> = new Object[]{kotlin.math.round(var28).toInt()}
+         var56 = java.lang.String.format(var39, "SWP %d°", Arrays.copyOf(var44, var44.length))
          var53.text(g, var56, rx, tapeY + h * 0.28F + line * 2.0F, 1.5F, DisplayDraw.Align.RIGHT)
       }
 
@@ -111,7 +111,7 @@ internal object HudPainter {
    }
 
    private fun boresightPoint(g: GuiGraphics, x: Float, y: Float, outlined: Boolean) {
-      val `this_$iv`: DisplayDraw = DisplayDraw.INSTANCE
+      val `this_$iv`: DisplayDraw = DisplayDraw
       val `s$iv`: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       val var10: Pair = INSTANCE.pointRing$superbwarfare(stroke)
       val radius: Float = (var10.component1() as java.lang.Number).toFloat()
@@ -119,7 +119,7 @@ internal object HudPainter {
       if (outlined) {
          val rim: Float = stroke.ringSize(1.0F, 2.0F)
          val dark: Int = color and -16777216 or ((color and 16579836) ushr 2) + ((color and 16316664) ushr 3)
-         `s$iv`.disc(x, y, radius + rim, RangesKt.coerceAtLeast(inner - rim, 0.0F), dark, stroke.circleSegments(radius + rim))
+         `s$iv`.disc(x, y, radius + rim, (inner - rim).coerceAtLeast(0.0F), dark, stroke.circleSegments(radius + rim))
       }
 
       `s$iv`.disc(x, y, radius, inner, color, stroke.circleSegments(radius))
@@ -128,7 +128,7 @@ internal object HudPainter {
 
    internal fun pointRing(style: com.atsuishio.superbwarfare.client.flightdisplay.HudPainter.StrokeStyle): Pair<Float, Float> {
       val radius: Float = style.guiSize(5.0F, 10.0F) / 2
-      return TuplesKt.to(radius, RangesKt.coerceAtLeast(radius - style.ringSize(1.0F, 3.0F), 0.0F))
+      return TuplesKt.to(radius, (radius - style.ringSize(1.0F, 3.0F)).coerceAtLeast(0.0F))
    }
 
    private fun horizonLine(g: GuiGraphics, s: FlightDisplayState, f: com.atsuishio.superbwarfare.client.flightdisplay.HudPainter.Frame) {
@@ -137,10 +137,10 @@ internal object HudPainter {
          val roll: Double = Math.toRadians(f.ladderRotationDegrees(s.getRollRight()))
          val cr: Float = Math.cos(roll).toFloat()
          val sr: Float = Math.sin(roll).toFloat()
-         val gap: Float = RangesKt.coerceIn(0.8F * k, 18.0F, 40.0F) * 1.6F
-         val horizon: Float = RangesKt.coerceAtMost(RangesKt.coerceIn(7.0F * k, 140.0F, 220.0F), (f.getRight() - f.getLeft()) * 0.36F)
+         val gap: Float = (0.8F * k).coerceIn(18.0F, 40.0F) * 1.6F
+         val horizon: Float = ((7.0F * k).coerceIn(140.0F, 220.0F)).coerceAtMost((f.getRight() - f.getLeft()) * 0.36F)
          val y: Float = (float)(s.getPitchUp() * k)
-         val `this_$iv`: DisplayDraw = DisplayDraw.INSTANCE
+         val `this_$iv`: DisplayDraw = DisplayDraw
          val `s$iv`: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
          val a: FloatArray = horizonLine$at(f, cr, sr, -horizon, y)
          val b: FloatArray = horizonLine$at(f, cr, sr, -gap, y)
@@ -167,7 +167,7 @@ internal object HudPainter {
    ) {
       val span: Float = height * 0.22F
       val dir: Float = if (rightSide) 1.0F else -1.0F
-      val v: DisplayDraw = DisplayDraw.INSTANCE
+      val v: DisplayDraw = DisplayDraw
       val bw: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       val bx: DisplayDraw.Shapes = bw
 
@@ -177,7 +177,7 @@ internal object HudPainter {
             bx.line(
                x,
                `$this$tape_u24lambda_u248`,
-               x + dir * (if (Math.abs(vx / labelEvery - MathKt.roundToInt(vx / labelEvery).toDouble()) < 1.0E-6) 14.0F else 8.0F),
+               x + dir * (if (Math.abs(vx / labelEvery - kotlin.math.round(vx / labelEvery).toInt().toDouble()) < 1.0E-6) 14.0F else 8.0F),
                `$this$tape_u24lambda_u248`,
                stroke.width(3.0F),
                color
@@ -200,7 +200,7 @@ internal object HudPainter {
       }
 
       val var31: Float = x - dir * 6.0F
-      val `this_$ivx`: DisplayDraw = DisplayDraw.INSTANCE
+      val `this_$ivx`: DisplayDraw = DisplayDraw
       val `s$ivx`: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       val x0: Float = if (rightSide) var31 else var31 - 46.0F
       val x1: Float = if (rightSide) var31 + 46.0F else var31
@@ -224,7 +224,7 @@ internal object HudPainter {
          1.6F,
          false,
          HudPainter::speedTape$lambda$9,
-         String.valueOf(MathKt.roundToInt(RangesKt.coerceAtLeast(kmh, 0.0)))
+         java.lang.String.valueOf(kotlin.math.round((kmh).coerceAtLeast(0.0)).toInt())
       )
    }
 
@@ -240,7 +240,7 @@ internal object HudPainter {
          0.16F,
          true,
          HudPainter::altitudeTape$lambda$10,
-         String.valueOf(MathKt.roundToInt(blocks * 10.0))
+         java.lang.String.valueOf(kotlin.math.round(blocks * 10.0).toInt())
       )
    }
 
@@ -251,12 +251,12 @@ internal object HudPainter {
 
    @JvmStatic
    fun `speedTape$lambda$9`(it: Double): String {
-      return String.valueOf(MathKt.roundToInt(it))
+      return java.lang.String.valueOf(kotlin.math.round(it).toInt())
    }
 
    @JvmStatic
    fun `altitudeTape$lambda$10`(it: Double): String {
-      return String.valueOf(MathKt.roundToInt(it))
+      return java.lang.String.valueOf(kotlin.math.round(it).toInt())
    }
 
    public class Alerts(locked: Boolean, launch: Boolean) {
@@ -338,7 +338,7 @@ internal object HudPainter {
       public fun guiSize(guiPixels: Float, authored: Float): Float {
          if (this.guiPixelTexels > 0.0F) {
             val var3: Float = this.guiPixelTexels
-            if (!Float.isInfinite(this.guiPixelTexels) && !Float.isNaN(var3)) {
+            if (!java.lang.Float.isInfinite(this.guiPixelTexels) && !java.lang.Float.isNaN(var3)) {
                return guiPixels * this.guiPixelTexels
             }
          }
@@ -347,7 +347,7 @@ internal object HudPainter {
       }
 
       public fun circleSegments(radius: Float): Int {
-         return RangesKt.coerceIn(Math.ceil.toInt()(Math.PI * Math.sqrt((radius * this.rasterPixelsPerTexel).toDouble() / 0.5)), 28, 1024)
+         return (Math.ceil.toInt()(Math.PI * Math.sqrt((radius * this.rasterPixelsPerTexel).toDouble() / 0.5))).coerceIn(28, 1024)
       }
 
       fun StrokeStyle() {

@@ -192,11 +192,11 @@ internal object DisplayDraw {
    }
 
    public fun scissor(size: Int, x0: Int, y0: Int, x1: Int, y1: Int, scale: Int) {
-      val sx0: Int = RangesKt.coerceIn((int)((x0.toFloat() * scissorScaleX + scissorOffsetX) * scale.toFloat()), 0, size * scale)
-      val sx1: Int = RangesKt.coerceIn((int)((x1.toFloat() * scissorScaleX + scissorOffsetX) * scale.toFloat()), sx0, size * scale)
-      val sy0: Int = RangesKt.coerceIn((int)((y0.toFloat() * scissorScaleY + scissorOffsetY) * scale.toFloat()), 0, size * scale)
-      val sy1: Int = RangesKt.coerceIn((int)((y1.toFloat() * scissorScaleY + scissorOffsetY) * scale.toFloat()), sy0, size * scale)
-      RenderSystem.enableScissor(sx0, RangesKt.coerceAtLeast(size * scale - sy1, 0), RangesKt.coerceAtLeast(sx1 - sx0, 0), RangesKt.coerceAtLeast(sy1 - sy0, 0))
+      val sx0: Int = ((int)((x0.toFloat() * scissorScaleX + scissorOffsetX) * scale.toFloat())).coerceIn(0, size * scale)
+      val sx1: Int = ((int)((x1.toFloat() * scissorScaleX + scissorOffsetX) * scale.toFloat())).coerceIn(sx0, size * scale)
+      val sy0: Int = ((int)((y0.toFloat() * scissorScaleY + scissorOffsetY) * scale.toFloat())).coerceIn(0, size * scale)
+      val sy1: Int = ((int)((y1.toFloat() * scissorScaleY + scissorOffsetY) * scale.toFloat())).coerceIn(sy0, size * scale)
+      RenderSystem.enableScissor(sx0, (size * scale - sy1).coerceAtLeast(0), (sx1 - sx0).coerceAtLeast(0), (sy1 - sy0).coerceAtLeast(0))
    }
 
    @JvmStatic

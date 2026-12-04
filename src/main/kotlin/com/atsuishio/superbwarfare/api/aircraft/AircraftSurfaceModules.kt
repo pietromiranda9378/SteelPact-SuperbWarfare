@@ -441,7 +441,7 @@ object AircraftSurfaceModules {
         if (off && !vehicle.isWreck) {
             AircraftWreckBreakup.detach(vehicle, side)
         }
-        val detail = String.format(
+        val detail = java.lang.String.format(
             Locale.ROOT,
             "wing=%s via=%s damage=%.1f wing_hp=%.1f->%.1f/%.0f%s%s",
             id.path,

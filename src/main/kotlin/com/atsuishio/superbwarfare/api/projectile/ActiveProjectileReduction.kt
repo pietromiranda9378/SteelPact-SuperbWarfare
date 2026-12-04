@@ -143,7 +143,7 @@ object ActiveProjectileReduction {
                 Mod.LOGGER.info(
                     "[SBW APR] Server load eased (pool_size={}, avg_tick_ms={}); stepping bullet/shell TTL up {} -> {} ticks",
                     change.poolSize,
-                    String.format(Locale.ROOT, "%.1f", change.averageTickMillis),
+                    java.lang.String.format(Locale.ROOT, "%.1f", change.averageTickMillis),
                     change.previousTtl,
                     change.newTtl
                 )

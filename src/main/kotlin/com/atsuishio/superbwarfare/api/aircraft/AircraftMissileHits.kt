@@ -75,7 +75,7 @@ object AircraftMissileHits {
                 ResolvedVehicleDamageRequest(source, hull.toFloat(), ResolvedVehicleModulePolicy.SKIP_NATIVE)
             )
         }
-        val detail = String.format(
+        val detail = java.lang.String.format(
             Locale.ROOT,
             "class=%s tnt_kg=%.1f distance=%.1f proximity=%.2f hit=%.1f hull=%.1f->%.1f/%.0f",
             missileClass.name,

@@ -39,11 +39,11 @@ public object VehicleDismountSolver {
       checkVehicleBox: Boolean = true
    ): Boolean {
       var playerBox: Double = candidate.x
-      if (!Double.isInfinite(candidate.x) && !Double.isNaN(playerBox)) {
+      if (!java.lang.Double.isInfinite(candidate.x) && !java.lang.Double.isNaN(playerBox)) {
          playerBox = candidate.y
-         if (!Double.isInfinite(candidate.y) && !Double.isNaN(playerBox)) {
+         if (!java.lang.Double.isInfinite(candidate.y) && !java.lang.Double.isNaN(playerBox)) {
             playerBox = candidate.z
-            if (!Double.isInfinite(candidate.z) && !Double.isNaN(playerBox)) {
+            if (!java.lang.Double.isInfinite(candidate.z) && !java.lang.Double.isNaN(playerBox)) {
                val var22: AABB = playerBoundsAt(candidate, playerWidth, playerHeight)
                if (!worldClear.test(var22)) {
                   return false
@@ -57,7 +57,7 @@ public object VehicleDismountSolver {
                val inflateXZ: Double = playerWidth * 0.5 + 0.05
                val inflateY: Double = if (walkableDeck) 0.0 else playerWidth * 0.5 + 0.05
                val obbProbeBox: AABB = if (walkableDeck)
-                  AABB(var22.minX, RangesKt.coerceAtMost(candidate.y + 0.15, var22.maxY - 0.05), var22.minZ, var22.maxX, var22.maxY, var22.maxZ)
+                  AABB(var22.minX, (candidate.y + 0.15).coerceAtMost(var22.maxY - 0.05), var22.minZ, var22.maxX, var22.maxY, var22.maxZ)
                   else
                   var22
 

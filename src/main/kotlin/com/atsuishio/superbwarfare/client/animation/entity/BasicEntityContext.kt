@@ -61,6 +61,6 @@ open class BasicEntityContext<T : Entity>(val entity: T, location: ResourceLocat
     }
 
     fun getPose(): Pose {
-        return animationRunner?.evaluate() ?: DummyPose.INSTANCE
+        return animationRunner?.evaluate() ?: DummyPose
     }
 }

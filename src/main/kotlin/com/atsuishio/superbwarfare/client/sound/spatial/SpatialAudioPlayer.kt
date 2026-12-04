@@ -46,7 +46,7 @@ public object SpatialAudioPlayer {
    public fun bandWeights(distance: Double, nearRange: Double, farRange: Double, maxRange: Double): DoubleArray {
       val near: Double = 1.0 - INSTANCE.smoothstep(nearRange - 0.15 * maxRange / 2.toDouble(), nearRange + 0.15 * maxRange / 2.toDouble(), distance)
       val veryFar: Double = INSTANCE.smoothstep(farRange - 0.15 * maxRange / 2.toDouble(), farRange + 0.15 * maxRange / 2.toDouble(), distance)
-      return new double[]{near, RangesKt.coerceAtLeast(1.0 - near - veryFar, 0.0), veryFar}
+      return new double[]{near, (1.0 - near - veryFar).coerceAtLeast(0.0), veryFar}
    }
 
    @JvmStatic
@@ -91,7 +91,7 @@ public object SpatialAudioPlayer {
       if (b <= a) {
          return if (x >= b) 1.0 else 0.0
       } else {
-         val t: Double = RangesKt.coerceIn((x - a) / (b - a), 0.0, 1.0)
+         val t: Double = ((x - a) / (b - a)).coerceIn(0.0, 1.0)
          return t * t * (3 - 2 * t)
       }
    }
@@ -131,7 +131,7 @@ public object SpatialAudioPlayer {
                      val slots: Array<ResourceLocation> = new ResourceLocation[]{message.getNear(), message.getFar(), message.getVeryFar()}
                      val var39: DoubleArray = bandWeights(var30, message.getNearRange().toDouble(), message.getFarRange().toDouble(), message.getMaxRange().toDouble())
                      var velocity: Int = 0
-                     val delay: BooleanArray = new boolean[3]
+                     val delay: BooleanArray = BooleanArray(3)
 
                      for (; velocity < 3; velocity++) {
                         delay[velocity] = slots[velocity] != null
@@ -194,7 +194,7 @@ public object SpatialAudioPlayer {
                      category,
                      var38,
                      pos,
-                     RangesKt.coerceAtMost(message.getGain(), 1.0F),
+                     (message.getGain()).coerceAtMost(1.0F),
                      message.getPitch(),
                      null,
                      var28 && message.getFirstPerson() != null,
@@ -255,7 +255,7 @@ public object SpatialAudioPlayer {
                      do {
                         val var32: Any = `iterator$iv`.next()
                         val var33: Double = (var32 as SpatialAudioPlayer.OneShot).weight(instance)
-                        if (Double.compare(var31, var33) > 0) {
+                        if (java.lang.Double.compare(var31, var33) > 0) {
                            `minElem$iv` = var32
                            var31 = var33
                         }
@@ -322,7 +322,7 @@ public object SpatialAudioPlayer {
       val var1: Int = SpatialAudio.Category.getEntries().size()
 
       val var2: Array<ArrayList>
-      for (var2 = new ArrayList[var1]; var0 < var1; var0++) {
+      for (var2 = arrayOfNulls<ArrayList>(var1); var0 < var1; var0++) {
          var2[var0] = ArrayList()
       }
 

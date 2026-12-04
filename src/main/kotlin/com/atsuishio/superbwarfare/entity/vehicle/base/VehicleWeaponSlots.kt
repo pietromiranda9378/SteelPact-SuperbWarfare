@@ -22,11 +22,11 @@ internal data class VehicleWeaponSlots(val primary: List<Int>, val secondary: Li
             }
 
             if (secondaryIndex == null || ordered.contains(secondaryIndex)) {
-               val s: java.util.List = CollectionsKt.toMutableList(this.primary)
+               val s: java.util.List = (this.primary).toMutableList()
                s.set(seat, primaryIndex)
-               val it: java.util.List = CollectionsKt.toMutableList(this.secondary)
+               val it: java.util.List = (this.secondary).toMutableList()
                it.set(seat, Integer.valueOf((secondaryIndex ?: -1).toInt()))
-               return VehicleWeaponSlots(CollectionsKt.toList(s), CollectionsKt.toList(it))
+               return VehicleWeaponSlots((s).toList(), (it).toList())
             }
          }
 
@@ -75,7 +75,7 @@ internal data class VehicleWeaponSlots(val primary: List<Int>, val secondary: Li
       public fun normalize(valid: List<List<Int>>, primary: List<Int>, secondary: List<Int>): VehicleWeaponSlots {
          val p: ArrayList = ArrayList(valid.size())
          val s: ArrayList = ArrayList(valid.size())
-         val var6: java.util.Iterator = valid.iterator()
+         val var6 = valid.iterator()
          var var7: Int = 0
 
          while (var6.hasNext()) {
@@ -94,7 +94,7 @@ internal data class VehicleWeaponSlots(val primary: List<Int>, val secondary: Li
                   }
                }
 
-               var10000 = CollectionsKt.firstOrNull(ordered) as Int
+               var10000 = (ordered).firstOrNull() as Int
                var27 = (var10000 ?: -1).toInt()
             }
 
@@ -115,7 +115,7 @@ internal data class VehicleWeaponSlots(val primary: List<Int>, val secondary: Li
                   }
                }
 
-               val var14: java.util.Iterator = ordered.iterator()
+               val var14 = ordered.iterator()
 
                while (true) {
                   if (var14.hasNext()) {
@@ -138,7 +138,7 @@ internal data class VehicleWeaponSlots(val primary: List<Int>, val secondary: Li
             var28.add(var32)
          }
 
-         return VehicleWeaponSlots(CollectionsKt.toList(p), CollectionsKt.toList(s))
+         return VehicleWeaponSlots((p).toList(), (s).toList())
       }
    }
 }

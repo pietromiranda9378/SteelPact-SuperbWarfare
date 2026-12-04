@@ -27,13 +27,13 @@ object ContactEase {
                 Allowance(
                     Kind.LAG_COMPENSATED,
                     targetSpeed * (otherPlayerPingTicks + 2) + FLOAT_ALLOWANCE,
-                    "shooter ping $otherPlayerPingTicks tick(s), target speed ${String.format(Locale.ROOT, "%.3f", targetSpeed)} blocks/tick"
+                    "shooter ping $otherPlayerPingTicks tick(s), target speed ${java.lang.String.format(Locale.ROOT, "%.3f", targetSpeed)} blocks/tick"
                 )
             } else {
                 Allowance(
                     Kind.BEFORE_PREDICTION,
                     targetSpeed * 2 + FLOAT_ALLOWANCE,
-                    "target speed ${String.format(Locale.ROOT, "%.3f", targetSpeed)} blocks/tick, step ${stop.step}"
+                    "target speed ${java.lang.String.format(Locale.ROOT, "%.3f", targetSpeed)} blocks/tick, step ${stop.step}"
                 )
             }
         }
@@ -48,7 +48,7 @@ object ContactEase {
         return Allowance(
             Kind.COURSE_CHANGE,
             change * (ticksAhead + 1) + FLOAT_ALLOWANCE,
-            "target velocity changed by ${String.format(Locale.ROOT, "%.3f", change)} blocks/tick, prediction made $ticksAhead tick(s) ahead"
+            "target velocity changed by ${java.lang.String.format(Locale.ROOT, "%.3f", change)} blocks/tick, prediction made $ticksAhead tick(s) ahead"
         )
     }
 

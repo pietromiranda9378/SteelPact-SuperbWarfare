@@ -33,7 +33,7 @@ internal object AircraftDebrisContact {
       if (var10000 == null) {
          return null
       } else if (var10000.isInside()) {
-         val var10001: Vec3 = from.add(0.0, RangesKt.coerceAtLeast(probe, 0.5), 0.0)
+         val var10001: Vec3 = from.add(0.0, (probe).coerceAtLeast(0.5), 0.0)
          var var11: Vec3 = from.add(0.0, -0.003, 0.0)
          val var10: BlockHitResult = clip.invoke(var10001, var11) as BlockHitResult
          if (var10 != null && !var10.isInside() && var10.getDirection() === Direction.UP) {
@@ -45,7 +45,7 @@ internal object AircraftDebrisContact {
       } else {
          val delta: Vec3 = to.subtract(from)
          val fraction: Double = if (delta.lengthSqr() > 1.0E-18)
-            RangesKt.coerceIn(var10000.getLocation().subtract(from).dot(delta) / delta.lengthSqr(), 0.0, 1.0)
+            (var10000.getLocation().subtract(from).dot(delta) / delta.lengthSqr()).coerceIn(0.0, 1.0)
             else
             0.0
          val var10002: Vec3 = var10000.getLocation()
@@ -73,18 +73,18 @@ internal object AircraftDebrisContact {
          return null
       } else {
          val aa: java.util.List = separation$axes(aq)
-         val var39: java.util.List = separation$axes(bq)
+         val var39 = separation$axes(bq)
          val delta: Vec3 = a.subtract(b)
          var var40: Double = Double.POSITIVE_INFINITY
          var normal: Vec3 = Vec3.ZERO
-         val var46: java.util.Collection = CollectionsKt.plus(aa, var39)
+         val var46 = CollectionsKt.plus(aa, var39)
          val candidate: java.lang.Iterable = aa
          val `destination$iv$iv`: java.util.Collection = ArrayList()
 
          for (Object element$iv$iv : candidate) {
             val `list$iv$iv`: Vec3 = `element$iv$iv` as Vec3
             val `$this$map$iv`: java.lang.Iterable = var39
-            val `destination$iv$ivx`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var39, 10))
+            val `destination$iv$ivx`: java.util.Collection = ArrayList(10)
 
             for (Object item$iv$iv : $this$map$iv) {
                `destination$iv$ivx`.add(`list$iv$iv`.cross(`item$iv$iv` as Vec3))
@@ -119,7 +119,7 @@ internal object AircraftDebrisContact {
       val var11: java.lang.Iterable = listOf(
          new Vector3f[]{Vector3f(1.0F, 0.0F, 0.0F), Vector3f(0.0F, 1.0F, 0.0F), Vector3f(0.0F, 0.0F, 1.0F)}
       )
-      val `destination$iv$iv`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var11, 10))
+      val `destination$iv$iv`: java.util.Collection = ArrayList(10)
 
       for (Object item$iv$iv : var11) {
          val it: Vector3f = `item$iv$iv` as Vector3f

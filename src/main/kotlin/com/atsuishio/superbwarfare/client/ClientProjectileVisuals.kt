@@ -112,7 +112,7 @@ public object ClientProjectileVisuals {
                      var10009,
                      style,
                      var10011.toDouble(),
-                     if (message.getFlight() == 1) 12000 else RangesKt.coerceAtLeast((message.getFlight() ushr 1) - var9.tickCount, 1),
+                     if (message.getFlight() == 1) 12000 else ((message.getFlight() ushr 1) - var9.tickCount).coerceAtLeast(1),
                      message.getFlight() != 1 && (message.getFlight() and 1) != 0,
                      bullet == null || bullet.clipsClientVisualTerrain()
                   )

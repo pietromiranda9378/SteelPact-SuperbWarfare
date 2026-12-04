@@ -49,13 +49,13 @@ public object ThirdPersonFlightHud {
                   .mul(Math.cos(oneDegree))
                   .add(Vector3d(orientation.transform(Vector3d(-1.0, 0.0, 0.0)) as Vector3dc).mul(Math.sin(oneDegree)) as Vector3dc)
                val rightAdjacent: Vec3 = render$project(camera, var10001)
-               val var39: Double = ThirdPersonHudAttitude.INSTANCE
+               val var39: Double = ThirdPersonHudAttitude
                   .bankDegrees(nose.x, nose.y, nose.z, rightAdjacent.x, rightAdjacent.y, rightAdjacent.z)
                if (var39 == null) {
                   return false
                } else {
                   val screenBank: Double = var39
-                  val var40: ThirdPersonHudProjection.Placement = ThirdPersonHudProjection.INSTANCE
+                  val var40: ThirdPersonHudProjection.Placement = ThirdPersonHudProjection
                      .fit(width, height, nose.x, nose.y, nose.z, adjacent.x, adjacent.y, adjacent.z)
                   if (var40 == null) {
                      return false
@@ -66,7 +66,7 @@ public object ThirdPersonFlightHud {
                      )
                      val frame: Double = mc.getWindow().getGuiScale()
                      val clipTop: Double = frame.toDouble()
-                     val var41: Double = if (!Double.isInfinite(clipTop) && !Double.isNaN(clipTop) && clipTop > 0.0)
+                     val var41: Double = if (!java.lang.Double.isInfinite(clipTop) && !java.lang.Double.isNaN(clipTop) && clipTop > 0.0)
                         frame
                         else
                         null
@@ -81,19 +81,17 @@ public object ThirdPersonFlightHud {
                         HudPainter.StrokeStyle(0.0F, (float)(2.0 / ((var41 ?: 1.0) * var40.getScale())), 0.0F, 1.0F / var40.getScale(), 0.5F, 4, null),
                         screenBank
                      )
-                     val var36: Int = RangesKt.coerceAtLeast((int)(Math.floor.toFloat()(var40.getTop().toDouble())), 0)
-                     val clipBottom: Int = RangesKt.coerceAtMost(
-                        (int)(Math.ceil.toFloat()((double)(var40.getTop() + var40.getHeight()))), ThirdPersonHudProjection.clipBottom(height)
-                     )
+                     val var36: Int = ((int)(Math.floor.toFloat()(var40.getTop().toDouble()))).coerceAtLeast(0)
+                     val clipBottom: Int = ((int)(Math.ceil.toFloat()((double)(var40.getTop() + var40.getHeight())))).coerceAtMost(ThirdPersonHudProjection.clipBottom(height))
                      if (clipBottom <= var36) {
                         return false
                      } else {
                         run label187@{
                            g.flush()
                            g.enableScissor(
-                              RangesKt.coerceAtLeast((int)(Math.floor.toFloat()(var40.getLeft().toDouble())), 0),
+                              ((int)(Math.floor.toFloat()(var40.getLeft().toDouble()))).coerceAtLeast(0),
                               var36,
-                              RangesKt.coerceAtMost((int)(Math.ceil.toFloat()((double)(var40.getLeft() + var40.getWidth()))), width),
+                              ((int)(Math.ceil.toFloat()((double)(var40.getLeft() + var40.getWidth())))).coerceAtMost(width),
                               clipBottom
                            )
                            g.pose().pushPose()

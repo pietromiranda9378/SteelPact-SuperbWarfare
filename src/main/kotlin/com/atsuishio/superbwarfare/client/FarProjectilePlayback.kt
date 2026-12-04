@@ -44,7 +44,7 @@ public object FarProjectilePlayback {
 
             val queue: LinkedHashMap = var10 as LinkedHashMap
             if ((var10 as LinkedHashMap).size() >= 4096) {
-               val var10001: java.util.Set = queue.keySet()
+               val var10001 = queue.keySet()
                queue.remove(CollectionsKt.first(var10001))
             }
 
@@ -58,7 +58,7 @@ public object FarProjectilePlayback {
    @SubscribeEvent
    public fun joined(event: EntityJoinLevelEvent) {
       if (event.getLevel().isClientSide) {
-         val var10000: LinkedHashMap = pending.get(event.getLevel())
+         val var10000 = pending.get(event.getLevel())
          if (var10000 != null) {
             val var4: FarProjectileStateMessage = var10000.remove(event.getEntity().getId()) as FarProjectileStateMessage
             if (var4 != null) {
@@ -74,7 +74,7 @@ public object FarProjectilePlayback {
    public fun left(event: EntityLeaveLevelEvent) {
       if (event.getLevel().isClientSide) {
          paused.remove(event.getEntity())
-         val var10000: LinkedHashMap = pending.get(event.getLevel())
+         val var10000 = pending.get(event.getLevel())
          if (var10000 != null) {
             val var2: FarProjectileStateMessage = var10000.remove(event.getEntity().getId()) as FarProjectileStateMessage
          }
@@ -86,8 +86,8 @@ public object FarProjectilePlayback {
       if (event.phase === Phase.START && !afterSpawn.isEmpty()) {
          val ready: ArrayList = new ArrayList<>(afterSpawn)
          afterSpawn.clear()
-         val var10000: java.util.Iterator = ready.iterator()
-         val var3: java.util.Iterator = var10000
+         val var10000 = ready.iterator()
+         val var3 = var10000
 
          while (var3.hasNext()) {
             val var4: Pair = var3.next() as Pair
@@ -96,7 +96,7 @@ public object FarProjectilePlayback {
             if (!entity.isRemoved()) {
                if (entity is SmoothedBallisticProjectile
                   && (entity as SmoothedBallisticProjectile).smoothsBallisticFlight()
-                  && Double.isNaN((entity as SmoothedBallisticProjectile).clientPresentedSteps())) {
+                  && java.lang.Double.isNaN((entity as SmoothedBallisticProjectile).clientPresentedSteps())) {
                   throw IllegalStateException(
                      ("Far-projectile state for client-flown ${entity.getStringUUID()}: still no presentation at the client tick after its spawn").toString()
                   )
@@ -113,7 +113,7 @@ public object FarProjectilePlayback {
          if (!ClientProjectileTerrainImpacts.ended(entity)) {
             if (entity is SmoothedBallisticProjectile
                && (entity as SmoothedBallisticProjectile).smoothsBallisticFlight()
-               && Double.isNaN((entity as SmoothedBallisticProjectile).clientPresentedSteps())) {
+               && java.lang.Double.isNaN((entity as SmoothedBallisticProjectile).clientPresentedSteps())) {
                afterSpawn.add(TuplesKt.to(entity, message))
             } else {
                val position: Vec3 = Vec3(message.getX(), message.getY(), message.getZ())

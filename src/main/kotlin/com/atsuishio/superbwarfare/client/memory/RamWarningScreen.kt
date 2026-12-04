@@ -33,7 +33,7 @@ public class RamWarningScreen(parent: Screen, maximumHeap: Long) : Screen(Compon
       this.controls.clear()
       val buttonWidth: Locale = Locale.ROOT
       val `$this$forEach$iv`: Array<Any> = new Object[]{this.maximumHeap.toDouble() / 1073741824L.toDouble()}
-      val var10000: String = String.format(buttonWidth, "%.1f", Arrays.copyOf(`$this$forEach$iv`, `$this$forEach$iv`.length))
+      val var10000: String = java.lang.String.format(buttonWidth, "%.1f", Arrays.copyOf(`$this$forEach$iv`, `$this$forEach$iv`.length))
       this.message = MultiLineLabel.create(
          this.font,
          Component.literal(
@@ -43,7 +43,7 @@ public class RamWarningScreen(parent: Screen, maximumHeap: Long) : Screen(Compon
       )
       val x: Int = this.width / 2 - Math.min(150, (this.width - 24) / 2)
       val var11: Int = Math.min(300, this.width - 24)
-      val var12: Int = RangesKt.coerceAtLeast(this.height - 80, 110)
+      val var12: Int = (this.height - 80).coerceAtLeast(110)
       this.controls
          .add(
             this.addRenderableWidget(
@@ -105,7 +105,7 @@ public class RamWarningScreen(parent: Screen, maximumHeap: Long) : Screen(Compon
       this.message.renderCentered(graphics, this.width / 2, 43, 11, 16777215)
       if (this.status != null) {
          graphics.drawCenteredString(
-            this.font, this.font.plainSubstrByWidth(this.status, this.width - 24), this.width / 2, RangesKt.coerceAtLeast(this.height - 95, 96), 16764006
+            this.font, this.font.plainSubstrByWidth(this.status, this.width - 24), this.width / 2, (this.height - 95).coerceAtLeast(96), 16764006
          )
       }
 

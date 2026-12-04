@@ -148,24 +148,24 @@ internal object NativeVehicleModuleHudLayout {
       }
 
       `$this$map$iv` = `destination$iv$ivx`.values()
-      `destination$iv$iv` = ArrayList(CollectionsKt.collectionSizeOrDefault(`$this$map$iv`, 10))
+      `destination$iv$iv` = ArrayList(10)
 
       for (Object item$iv$iv : $this$mapIndexedNotNull$iv) {
-         val var54: java.util.List = var51 as java.util.List
+         val var54 = var51 as java.util.List
          val var58: VehicleModuleHudMarker = CollectionsKt.first(var51 as java.util.List) as VehicleModuleHudMarker
          val var94: VehicleModuleHudMarker
          if (var54.size() == 1) {
             var94 = var58
          } else {
             val var59: java.lang.Iterable = var54
-            val `destination$iv$ivxx`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var54, 10))
+            val `destination$iv$ivxx`: java.util.Collection = ArrayList(10)
 
             for (Object item$iv$ivx : var59) {
                `destination$iv$ivxx`.add((`item$iv$ivx` as VehicleModuleHudMarker).getModelX())
             }
 
             val var10003: Double = CollectionsKt.averageOfDouble(`destination$iv$ivxx` as java.util.List)
-            var var67: java.util.Iterator = var54.iterator()
+            var var67 = var54.iterator()
             if (!var67.hasNext()) {
                throw NoSuchElementException()
             }

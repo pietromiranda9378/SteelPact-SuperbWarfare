@@ -12,8 +12,8 @@ internal object FixedWingJoystickArc {
       if (radius <= 0.75F) {
          return 0.0F
       } else {
-         val proximity: Float = RangesKt.coerceIn((radius - 0.75F) / 0.25F, 0.0F, 1.0F)
-         val alignment: Float = RangesKt.coerceIn(((x * edgeX + y * edgeY) / radius - 0.8F) / 0.2F, 0.0F, 1.0F)
+         val proximity: Float = ((radius - 0.75F) / 0.25F).coerceIn(0.0F, 1.0F)
+         val alignment: Float = (((x * edgeX + y * edgeY) / radius - 0.8F) / 0.2F).coerceIn(0.0F, 1.0F)
          return proximity * proximity * (3.0F - 2.0F * proximity) * alignment * alignment
       }
    }
@@ -58,7 +58,7 @@ internal object FixedWingJoystickArc {
       var var0: Int = 0
 
       val var1: Array<Pair>
-      for (var1 = new Pair[129]; var0 < 129; var0++) {
+      for (var1 = arrayOfNulls<Pair>(129); var0 < 129; var0++) {
          var1[var0] = TuplesKt.to(Math.cos.toFloat()(var0.toDouble() * 2.0 * Math.PI / 128.toDouble()), Math.sin.toFloat()(var0.toDouble() * 2.0 * Math.PI / 128.toDouble()))
       }
 

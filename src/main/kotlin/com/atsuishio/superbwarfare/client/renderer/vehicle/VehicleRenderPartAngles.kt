@@ -12,25 +12,25 @@ internal object VehicleRenderPartAngles {
    }
 
    private fun sample(previous: Float, current: Float, partialTick: Float, angular: Boolean): Float {
-      if (!Float.isInfinite(previous)
-         && !Float.isNaN(previous)
-         && !Float.isInfinite(current)
-         && !Float.isNaN(current)
-         && !Float.isInfinite(partialTick)
-         && !Float.isNaN(partialTick)) {
-         val alpha: Float = RangesKt.coerceIn(partialTick, 0.0F, 1.0F)
+      if (!java.lang.Float.isInfinite(previous)
+         && !java.lang.Float.isNaN(previous)
+         && !java.lang.Float.isInfinite(current)
+         && !java.lang.Float.isNaN(current)
+         && !java.lang.Float.isInfinite(partialTick)
+         && !java.lang.Float.isNaN(partialTick)) {
+         val alpha: Float = (partialTick).coerceIn(0.0F, 1.0F)
          return if (angular) Mth.rotLerp(alpha, previous, current) else Mth.lerp(alpha, previous, current)
       } else {
          val var6: Float = current
          val p0: Float = var6.toFloat()
-         val var10000: Float = if (!Float.isInfinite(p0) && !Float.isNaN(p0)) var6 else null
+         val var10000: Float = if (!java.lang.Float.isInfinite(p0) && !java.lang.Float.isNaN(p0)) var6 else null
          val var13: Float
          if (var10000 != null) {
             var13 = var10000
          } else {
             val var11: Float = previous
             val p0x: Float = var11.toFloat()
-            val var14: Float = if (!Float.isInfinite(p0x) && !Float.isNaN(p0x)) var11 else null
+            val var14: Float = if (!java.lang.Float.isInfinite(p0x) && !java.lang.Float.isNaN(p0x)) var11 else null
             var13 = var14 ?: 0.0F
          }
 

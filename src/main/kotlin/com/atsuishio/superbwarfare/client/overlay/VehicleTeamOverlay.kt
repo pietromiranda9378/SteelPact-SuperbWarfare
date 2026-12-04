@@ -135,7 +135,7 @@ public object VehicleTeamOverlay : CommonOverlay("vehicle_team") {
                   poseStack.pushPose()
                   poseStack.translate(x, y - 12.toFloat(), 0.0F)
                   val font: Float = (float)(
-                     50 / ClientEventHandler.fov * 0.9F * RangesKt.coerceIn(Math.max((512.toDouble() - entityRange) / 512.toDouble(), 0.1), 0.4, 1.0)
+                     50 / ClientEventHandler.fov * 0.9F * (Math.max((512.toDouble() - entityRange) / 512.toDouble(), 0.1)).coerceIn(0.4, 1.0)
                   )
                   poseStack.scale(font, font, font)
                   val owner: Font = `$this$render`.getGui().getMinecraft().font

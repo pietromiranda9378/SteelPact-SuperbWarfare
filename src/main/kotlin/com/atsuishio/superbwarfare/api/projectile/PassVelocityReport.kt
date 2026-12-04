@@ -44,7 +44,7 @@ object PassVelocityReport {
         } else {
             0.0
         }
-        worst[key] = "modeled factor ${String.format(Locale.ROOT, "%.4f", modeledFactor)}, actual speed ratio ${String.format(Locale.ROOT, "%.4f", ratio)}, turned ${String.format(Locale.ROOT, "%.2f", turned)} deg"
+        worst[key] = "modeled factor ${java.lang.String.format(Locale.ROOT, "%.4f", modeledFactor)}, actual speed ratio ${java.lang.String.format(Locale.ROOT, "%.4f", ratio)}, turned ${java.lang.String.format(Locale.ROOT, "%.2f", turned)} deg"
     }
 
     @JvmStatic

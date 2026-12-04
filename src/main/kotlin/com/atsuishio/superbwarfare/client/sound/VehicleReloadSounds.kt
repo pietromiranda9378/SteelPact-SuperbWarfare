@@ -200,7 +200,7 @@ public object VehicleReloadSounds {
             this.remaining = 0
             this.stop()
             Minecraft.getInstance().getSoundManager().stop(this as SoundInstance)
-            VehicleReloadSounds.access$trace(VehicleReloadSounds.INSTANCE, this.origin, "CLIENT_CANCELLED")
+            VehicleReloadSounds.access$trace(VehicleReloadSounds, this.origin, "CLIENT_CANCELLED")
          }
       }
 
@@ -219,7 +219,7 @@ public object VehicleReloadSounds {
 
             val var8: GunData = this.vehicle.getGunData(this.origin.getWeaponIdentity())
             val revision: Int = if (var8 != null && var8.reload != null) var8.reload.soundCycleRevision() else 0
-            val decision: ReloadPlaybackWindow.Decision = ReloadPlaybackWindow.INSTANCE
+            val decision: ReloadPlaybackWindow.Decision = ReloadPlaybackWindow
                .evaluate(
                   this.origin.getReloadRevision(),
                   revision,
@@ -235,12 +235,12 @@ public object VehicleReloadSounds {
             if (decision === ReloadPlaybackWindow.Decision.STOP) {
                this.cancelPlayback()
                VehicleReloadSounds.access$getInstances$p().retire(this.origin.getCycleId())
-               VehicleReloadSounds.access$trace(VehicleReloadSounds.INSTANCE, this.origin, "CLIENT_FINISHED")
+               VehicleReloadSounds.access$trace(VehicleReloadSounds, this.origin, "CLIENT_FINISHED")
             } else {
                if (active && !this.played) {
                   this.played = true
                   client.getSoundManager().play(this as SoundInstance)
-                  VehicleReloadSounds.access$trace(VehicleReloadSounds.INSTANCE, this.origin, "CLIENT_START")
+                  VehicleReloadSounds.access$trace(VehicleReloadSounds, this.origin, "CLIENT_START")
                }
 
                if (this.played && EliteDiagnostics.isClientEnabled()) {

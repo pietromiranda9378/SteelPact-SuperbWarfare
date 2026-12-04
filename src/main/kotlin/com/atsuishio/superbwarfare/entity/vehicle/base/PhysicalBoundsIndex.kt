@@ -28,13 +28,13 @@ internal class PhysicalBoundsIndex<T> {
          if (cells == null) {
             this.oversized.add(entry)
          } else {
-            val var6: java.util.Iterator = cells.iterator()
+            val var6 = cells.iterator()
 
             while (var6.hasNext()) {
                val cell: Long = (var6.next() as java.lang.Number).toLong()
-               var var10000: java.util.Set = this.sections.get(cell) as java.util.Set
+               var var10000 = this.sections.get(cell) as java.util.Set
                if (var10000 == null) {
-                  val var11: HashSet = HashSet()
+                  val var11 = HashSet()
                   this.sections.put(cell, var11)
                   var10000 = var11
                }
@@ -52,11 +52,11 @@ internal class PhysicalBoundsIndex<T> {
          if (var10000.getCells() == null) {
             this.oversized.remove(var10000)
          } else {
-            val var3: java.util.Iterator = var10000.getCells().iterator()
+            val var3 = var10000.getCells().iterator()
 
             while (var3.hasNext()) {
                val cell: Long = (var3.next() as java.lang.Number).toLong()
-               val var10: java.util.Set = this.sections.get(cell) as java.util.Set
+               val var10 = this.sections.get(cell) as java.util.Set
                if (var10 != null) {
                   var10.remove(entry)
                   if (var10.isEmpty()) {
@@ -84,8 +84,8 @@ internal class PhysicalBoundsIndex<T> {
          val out: ObjectRef = ObjectRef()
          val seen: ObjectRef = ObjectRef()
          if (nx <= 4096L && ny <= 4096L && nz <= 4096L && nx * ny * nz <= 4096L) {
-            var var27: java.util.Iterator = this.oversized.iterator()
-            val var23: java.util.Iterator = var27
+            var var27 = this.oversized.iterator()
+            val var23 = var27
 
             while (var23.hasNext()) {
                var27 = (java.util.Iterator)var23.next()
@@ -132,9 +132,9 @@ internal class PhysicalBoundsIndex<T> {
                }
             }
          } else {
-            val var10000: java.util.Collection = this.entries.values()
+            val var10000 = this.entries.values()
 
-            for (PhysicalBoundsIndex.Entry entry : CollectionsKt.toList(var10000)) {
+            for (PhysicalBoundsIndex.Entry entry : (var10000).toList()) {
                query$offer(bounds, seen, out, y)
             }
          }
@@ -157,7 +157,7 @@ internal class PhysicalBoundsIndex<T> {
          if (nx * ny * nz > 4096L) {
             return null
          } else {
-            val var16: java.util.Set = SetsKt.createSetBuilder()
+            val var16 = SetsKt.createSetBuilder()
             val `$this$cells_u24lambda_u245`: java.util.Set = var16
             var x: Int = minX
             if (minX <= maxX) {
@@ -204,12 +204,12 @@ internal class PhysicalBoundsIndex<T> {
    fun <T> `query$offer`(
       `$bounds`: AABB, seen: ObjectRef<HashSet<PhysicalBoundsIndexEntry<T>>>, out: ObjectRef<ArrayList<T>>, entry: PhysicalBoundsIndexEntry<T>
    ) {
-      var var10000: ArrayList = (ArrayList)entry.getOwner().get()
+      var var10000 = (ArrayList)entry.getOwner().get()
       if (var10000 != null) {
          if (entry.getBounds().intersects(`$bounds`)) {
             var10000 = seen.element as HashSet
             if (seen.element as HashSet == null) {
-               val var6: HashSet = HashSet()
+               val var6 = HashSet()
                seen.element = var6
                var10000 = var6
             }
@@ -217,7 +217,7 @@ internal class PhysicalBoundsIndex<T> {
             if (var10000.add(entry)) {
                var10000 = out.element as ArrayList
                if (out.element as ArrayList == null) {
-                  val var9: ArrayList = ArrayList()
+                  val var9 = ArrayList()
                   out.element = var9
                   var10000 = var9
                }

@@ -69,7 +69,7 @@ public object VehicleSystemsHud {
                VehicleShellTypeHud.render(g, p, v, w, h, layout.getAmberLineY())
             }
 
-            val var10: java.util.Iterator = var10000.getSystems().iterator()
+            val var10 = var10000.getSystems().iterator()
             var var11: Int = 0
 
             while (var10.hasNext()) {
@@ -127,12 +127,12 @@ public object VehicleSystemsHud {
                      }
                   }
 
-                  val var28: Int = RangesKt.coerceAtLeast((int)(Math.ceil.toFloat()((double)((1.0F - var27) * 400L.toFloat()))), 0)
+                  val var28: Int = ((int)(Math.ceil.toFloat()((double)((1.0F - var27) * 400L.toFloat())))).coerceAtLeast(0)
                   val var30: String = if (var28 == 0) "SELECTED" else "HOLD $var28ms"
                   g.drawString(
                      font,
                      var30,
-                     RangesKt.coerceIn(x + 20 - font.width(var30) / 2, 124, RangesKt.coerceAtLeast(w - 12 - font.width(var30), 124)),
+                     (x + 20 - font.width(var30) / 2).coerceIn(124, (w - 12 - font.width(var30)).coerceAtLeast(124)),
                      y - 23,
                      -12443,
                      true
@@ -169,11 +169,11 @@ public object VehicleSystemsHud {
                if (system.getReloadRemainingTicks() > 0) {
                   val var37: Locale = Locale.ROOT
                   val var26: Array<Any> = new Object[]{system.getReloadRemainingTicks().toDouble() / 20.0}
-                  val var40: String = String.format(var37, "%.1fs", Arrays.copyOf(var26, var26.length))
+                  val var40: String = java.lang.String.format(var37, "%.1fs", Arrays.copyOf(var26, var26.length))
                   g.drawCenteredString(font, var40, x + 20, y + 27, -12443)
                }
 
-               if (!StringsKt.isBlank(system.getGuidance())) {
+               if (!(system.getGuidance()).isBlank()) {
                   g.drawCenteredString(font, system.getGuidance(), x + 20, y + layout.getSlotHeight() + 3, -1380364)
                }
 
@@ -210,7 +210,7 @@ public object VehicleSystemsHud {
          var10004 = "THR"
          if (throttle != null) {
             val it: Double = throttle.toDouble()
-            val var33: Boolean = !Double.isInfinite(it) && !Double.isNaN(it)
+            val var33: Boolean = !java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)
             var10000 = g
             var10001 = font
             var10002 = x
@@ -243,7 +243,7 @@ public object VehicleSystemsHud {
          var10004 = "SPD"
          if (speed != null) {
             val var34: Double = speed.toDouble()
-            val var50: Boolean = !Double.isInfinite(var34) && !Double.isNaN(var34)
+            val var50: Boolean = !java.lang.Double.isInfinite(var34) && !java.lang.Double.isNaN(var34)
             var10000 = g
             var10001 = font
             var10002 = x
@@ -271,7 +271,7 @@ public object VehicleSystemsHud {
          aircraft$line$default(var10000, var10001, var10002, var10003, var10004, var65, "km/h", top + 12, 0, 256, null)
          val var36: Double = v.getResolvedChassisWorldY(Minecraft.getInstance().getFrameTime())
          val var38: Double = var36.toDouble()
-         val var52: Boolean = !Double.isInfinite(var38) && !Double.isNaN(var38)
+         val var52: Boolean = !java.lang.Double.isInfinite(var38) && !java.lang.Double.isNaN(var38)
          var10000 = g
          var10001 = font
          var10002 = x
@@ -299,8 +299,8 @@ public object VehicleSystemsHud {
       if (var56 != null) {
          val var43: Double = v.wingSweep.toDouble()(Minecraft.getInstance().getFrameTime())
          val var45: Double = var43.toDouble()
-         val swept: Double = if (!Double.isInfinite(var45) && !Double.isNaN(var45)) var43 else null
-         val sweep: Double = if (swept != null) RangesKt.coerceIn(swept, 0.0, 1.0) else 0.0
+         val swept: Double = if (!java.lang.Double.isInfinite(var45) && !java.lang.Double.isNaN(var45)) var43 else null
+         val sweep: Double = if (swept != null) (swept).coerceIn(0.0, 1.0) else 0.0
          val var46: Boolean = v.isWingSweepSwept()
          aircraft$line(
             g,
@@ -322,6 +322,6 @@ public object VehicleSystemsHud {
    ) {
       `$g`.drawString(font, label, x, y, color, true)
       `$g`.drawString(font, value, x + 34, y, color, true)
-      `$g`.drawString(font, font.plainSubstrByWidth(detail, RangesKt.coerceAtLeast(width - 92, 1)), x + 92, y, color, true)
+      `$g`.drawString(font, font.plainSubstrByWidth(detail, (width - 92).coerceAtLeast(1)), x + 92, y, color, true)
    }
 }

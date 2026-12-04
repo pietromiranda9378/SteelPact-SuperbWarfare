@@ -49,7 +49,7 @@ public object FarFlightPauseReport {
                val var10001: String = entity.getStringUUID()
                val var20: Locale = Locale.ROOT
                val var21: Array<Any> = new Object[]{cameraDistance}
-               val var10002: String = String.format(var20, "%.1f", Arrays.copyOf(var21, var21.length))
+               val var10002: String = java.lang.String.format(var20, "%.1f", Arrays.copyOf(var21, var21.length))
                worstLabel = "$var10000 $var10001 $var10002 blocks from the camera"
             }
          }
@@ -59,11 +59,11 @@ public object FarFlightPauseReport {
          val var10003: String = entity.getStringUUID()
          var var29: Locale = Locale.ROOT
          var var31: Array<Any> = new Object[]{distance}
-         val var10005: String = String.format(var29, "%.3f", Arrays.copyOf(var31, var31.length))
+         val var10005: String = java.lang.String.format(var29, "%.3f", Arrays.copyOf(var31, var31.length))
          val var10006: Boolean = backwards
          var29 = Locale.ROOT
          var31 = new Object[]{cameraDistance}
-         val var10007: String = String.format(var29, "%.1f", Arrays.copyOf(var31, var31.length))
+         val var10007: String = java.lang.String.format(var29, "%.1f", Arrays.copyOf(var31, var31.length))
          var33.debug(
             "[SBW PROJECTILE] Far-flight pause move: id={} uuid={} type={} moved={} backwards={} camera_distance={} inside_render_distance={} render_blocks={} game_time={} ns={}",
             var34,
@@ -92,7 +92,7 @@ public object FarFlightPauseReport {
       val var10003: Int = back
       val var5: Locale = Locale.ROOT
       val var6: Array<Any> = new Object[]{Math.max(0.0, worstBack)}
-      val var10004: String = String.format(var5, "%.2f", Arrays.copyOf(var6, var6.length))
+      val var10004: String = java.lang.String.format(var5, "%.2f", Arrays.copyOf(var6, var6.length))
       val var13: java.lang.CharSequence = worstLabel
       val var10005: Any
       if (worstLabel.length() == 0) {

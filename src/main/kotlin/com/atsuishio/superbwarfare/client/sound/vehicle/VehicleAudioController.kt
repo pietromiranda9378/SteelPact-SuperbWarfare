@@ -131,12 +131,12 @@ public object VehicleAudioController {
                   }
                }
 
-               val var21: java.util.List = candidates
+               val var21 = candidates
                if (candidates.size() > 1) {
                   CollectionsKt.sortWith(var21, new VehicleAudioController$tick$$inlined$sortBy$1())
                }
 
-               val var22: java.util.Iterator = CollectionsKt.take(candidates, 12).iterator()
+               val var22 = CollectionsKt.take(candidates, 12).iterator()
 
                while (var22.hasNext()) {
                   val var26: VehicleEntity = (var22.next() as Pair).component1() as VehicleEntity
@@ -167,7 +167,7 @@ public object VehicleAudioController {
                   }
                }
 
-               val var23: java.util.Iterator = states.values().iterator()
+               val var23 = states.values().iterator()
 
                while (iterator.hasNext()) {
                   val var38: Any = var23.next()
@@ -197,15 +197,15 @@ public object VehicleAudioController {
    private fun load(vehicle: VehicleEntity): Float {
       label25@
       if (vehicle.isFixedWingFlightVehicle()) {
-         return RangesKt.coerceIn(vehicle.getVehicleFlightInstrumentSnapshot(1.0F).getThrottle().toFloat(), 0.0F, 1.0F)
+         return (vehicle.getVehicleFlightInstrumentSnapshot(1.0F).getThrottle().toFloat()).coerceIn(0.0F, 1.0F)
       } else {
          val computed: DefaultVehicleData = vehicle.computed()
          return if ((if (computed != null) computed.getEngineType() else null) === EngineType.HELICOPTER)
-            RangesKt.coerceIn(vehicle.helicopterEngineLoad(), 0.0F, 1.0F)
+            (vehicle.helicopterEngineLoad()).coerceIn(0.0F, 1.0F)
             else
             Math.max(
                if (!vehicle.forwardInputDown() && !vehicle.backInputDown()) 0.0F else 0.55F,
-               RangesKt.coerceIn(vehicle.getDeltaMovement().horizontalDistance().toFloat() / 0.5F, 0.0F, 1.0F)
+               (vehicle.getDeltaMovement().horizontalDistance().toFloat() / 0.5F).coerceIn(0.0F, 1.0F)
             )
       }
    }
@@ -230,7 +230,7 @@ public object VehicleAudioController {
          return if (Math.abs(target - rpm) <= 1.0F / (seconds * 20.0F) * 1.0001F)
             target
             else
-            rpm + RangesKt.coerceIn(target - rpm, -(1.0F / (seconds * 20.0F)), 1.0F / (seconds * 20.0F))
+            rpm + (target - rpm).coerceIn(-(1.0F / (seconds * 20.0F)), 1.0F / (seconds * 20.0F))
       }
    }
 
@@ -242,7 +242,7 @@ public object VehicleAudioController {
          }
       }
 
-      return RangesKt.coerceAtLeast(samples - 1, 0)
+      return (samples - 1).coerceAtLeast(0)
    }
 
    @JvmStatic
@@ -252,13 +252,13 @@ public object VehicleAudioController {
 
    @JvmStatic
    public fun burnerPitch(level: Float): Float {
-      return 0.9F + 0.1F * RangesKt.coerceIn(level, 0.0F, 1.0F)
+      return 0.9F + 0.1F * (level).coerceIn(0.0F, 1.0F)
    }
 
    @JvmStatic
    internal fun smoothstepEdge(edge0: Float, edge1: Float, x: Float): Float {
-      if (!Float.isInfinite(x) && !Float.isNaN(x) && edge0 != edge1) {
-         val t: Float = RangesKt.coerceIn((x - edge0) / (edge1 - edge0), 0.0F, 1.0F)
+      if (!java.lang.Float.isInfinite(x) && !java.lang.Float.isNaN(x) && edge0 != edge1) {
+         val t: Float = ((x - edge0) / (edge1 - edge0)).coerceIn(0.0F, 1.0F)
          return t * t * (3.0F - 2.0F * t)
       } else {
          return if (x >= edge1) 1.0F else 0.0F
@@ -267,7 +267,7 @@ public object VehicleAudioController {
 
    @JvmStatic
    public fun jetAspectGains(cosAspect: Float): com.atsuishio.superbwarfare.client.sound.vehicle.VehicleAudioController.JetAspectGains {
-      val c: Float = if (!Float.isInfinite(cosAspect) && !Float.isNaN(cosAspect)) RangesKt.coerceIn(cosAspect, -1.0F, 1.0F) else 0.0F
+      val c: Float = if (!java.lang.Float.isInfinite(cosAspect) && !java.lang.Float.isNaN(cosAspect)) (cosAspect).coerceIn(-1.0F, 1.0F) else 0.0F
       val behind: Float = smoothstepEdge$superbwarfare(-0.15F, -0.85F, c)
       val front: Float = smoothstepEdge$superbwarfare(-0.35F, 0.65F, c)
       return VehicleAudioController.JetAspectGains(
@@ -282,23 +282,23 @@ public object VehicleAudioController {
    @JvmStatic
    public fun jetCompressorPitch(rpm: Float, authoredRange: FloatArray): Float {
       return Mth.lerp(
-         RangesKt.coerceIn(rpm, 0.0F, 1.0F),
-         RangesKt.coerceIn(Math.min(authoredRange[0], 0.65F), 0.55F, 0.85F),
-         RangesKt.coerceIn(Math.max(authoredRange[1], 1.18F), 1.05F, 1.35F)
+         (rpm).coerceIn(0.0F, 1.0F),
+         (Math.min(authoredRange[0], 0.65F)).coerceIn(0.55F, 0.85F),
+         (Math.max(authoredRange[1], 1.18F)).coerceIn(1.05F, 1.35F)
       )
    }
 
    @JvmStatic
    public fun stepBurnerLevel(current: Float, lit: Boolean): Float {
-      val cur: Float = if (!Float.isInfinite(current) && !Float.isNaN(current)) RangesKt.coerceIn(current, 0.0F, 1.0F) else 0.0F
-      return RangesKt.coerceIn(cur + ((if (lit) 1.0F else 0.0F) - cur) * (if ((if (lit) 1.0F else 0.0F) > cur) 0.4F else 0.22F), 0.0F, 1.0F)
+      val cur: Float = if (!java.lang.Float.isInfinite(current) && !java.lang.Float.isNaN(current)) (current).coerceIn(0.0F, 1.0F) else 0.0F
+      return (cur + ((if (lit) 1.0F else 0.0F) - cur) * (if ((if (lit) 1.0F else 0.0F) > cur) 0.4F else 0.22F)).coerceIn(0.0F, 1.0F)
    }
 
    private fun smoothstep(a: Float, b: Float, x: Float): Float {
       if (b <= a) {
          return if (x >= b) 1.0F else 0.0F
       } else {
-         val t: Float = RangesKt.coerceIn((x - a) / (b - a), 0.0F, 1.0F)
+         val t: Float = ((x - a) / (b - a)).coerceIn(0.0F, 1.0F)
          return t * t * (3 - 2 * t)
       }
    }
@@ -312,11 +312,11 @@ public object VehicleAudioController {
       val ry: Double = camera.y - sy
       val rz: Double = camera.z - sz
       val dist: Double = Math.sqrt(rx * rx + ry * ry + (camera.z - sz) * (camera.z - sz))
-      if (!Double.isInfinite(dist) && !Double.isNaN(dist) && !(dist < 1.0E-4)) {
+      if (!java.lang.Double.isInfinite(dist) && !java.lang.Double.isNaN(dist) && !(dist < 1.0E-4)) {
          val fwd: Vector3d = vehicle.getVehicleTransform(1.0F).transformDirection(Vector3d(0.0, 0.0, 1.0))
          val fl: Double = Math.sqrt(fwd.x * fwd.x + fwd.y * fwd.y + fwd.z * fwd.z)
-         return if (!Double.isInfinite(fl) && !Double.isNaN(fl) && !(fl < 1.0E-4))
-            RangesKt.coerceIn((float)((rx * fwd.x + ry * fwd.y + rz * fwd.z) / (dist * fl)), -1.0F, 1.0F)
+         return if (!java.lang.Double.isInfinite(fl) && !java.lang.Double.isNaN(fl) && !(fl < 1.0E-4))
+            ((float)((rx * fwd.x + ry * fwd.y + rz * fwd.z) / (dist * fl))).coerceIn(-1.0F, 1.0F)
             else
             0.0F
       } else {
@@ -369,7 +369,7 @@ public object VehicleAudioController {
          else
          null
       if (engine != null) {
-         val var35: Float = if (engine.getInteriorVolume() > 0.0F) RangesKt.coerceIn(engine.getInteriorVolume(), 0.42F, 0.48F) else 0.0F
+         val var35: Float = if (engine.getInteriorVolume() > 0.0F) (engine.getInteriorVolume()).coerceIn(0.42F, 0.48F) else 0.0F
          val rate: Float = if (firstPersonCockpit) var35 else (float)(SpatialAudioPlayer.gainAt(distance, engine.getRange().toDouble()) * engine.getVolume())
          if (!state.getKnown()) {
             state.setKnown(true)
@@ -433,7 +433,7 @@ public object VehicleAudioController {
          if (state.getRunning() || state.getReleaseAt() != Long.MIN_VALUE) {
             val var79: Float = engine.getStartSeconds() * 20.0F
             val var76: Float = if (state.getStartTick() != Long.MIN_VALUE && engine.getStart() != null && heard >= state.getStopTick())
-               RangesKt.coerceIn(((float)(heard - state.getStartTick()) - 0.6F * var79) / RangesKt.coerceAtLeast(0.4F * var79, 1.0F), 0.0F, 1.0F)
+               (((float)(heard - state.getStartTick()) - 0.6F * var79) / (0.4F * var79).coerceAtLeast(1.0F)).coerceIn(0.0F, 1.0F)
                else
                1.0F
             val var68: VehicleAudioProfiles.Layer = profile.getDistant()
@@ -455,12 +455,9 @@ public object VehicleAudioController {
                         if (firstPersonCockpit)
                            var35 * 1.05F
                            else
-                           RangesKt.coerceAtMost(
-                              SpatialAudioPlayer.gainAt.toFloat()(distance, var119.getRange().toDouble())
+                           (SpatialAudioPlayer.gainAt.toFloat()(distance, var119.getRange().toDouble())
                                  * (if (jetAspect != null) jetAspect.getAfterburnerGain() else 1.0F)
-                                 * 1.3F,
-                              1.45F
-                           ),
+                                 * 1.3F).coerceAtMost(1.45F),
                         0,
                         0.0F,
                         null,
@@ -642,7 +639,7 @@ public object VehicleAudioController {
 
       val var139: VehicleAudioProfiles.Tracks = profile.getTracks()
       if (var139 != null) {
-         val var69: Float = RangesKt.coerceIn(vehicle.getDeltaMovement().horizontalDistance().toFloat() / var139.getFullSpeed(), 0.0F, 1.0F)
+         val var69: Float = (vehicle.getDeltaMovement().horizontalDistance().toFloat() / var139.getFullSpeed()).coerceIn(0.0F, 1.0F)
          if (var69 > 0.03F && !vehicle.isWreck()) {
             val gainx: Float = if (firstPersonCockpit)
                var139.getVolume() * 0.8F
@@ -673,7 +670,7 @@ public object VehicleAudioController {
          )
          state.setLastYaw(vehicle.getTurretYRot())
          state.setLastPitch(vehicle.getTurretXRot())
-         val var70: Float = RangesKt.coerceIn(var66 * 20.0F / var144.getFullRate(), 0.0F, 1.0F)
+         val var70: Float = (var66 * 20.0F / var144.getFullRate()).coerceIn(0.0F, 1.0F)
          val gainx: Float = if (firstPersonCockpit)
             var144.getVolume()
             else
@@ -793,7 +790,7 @@ public object VehicleAudioController {
       if (!(gain < 0.01F)) {
          val var10002: SoundEvent = SoundEvent.createVariableRangeEvent(sound)
          val voice: VehicleAudioController.Voice = VehicleAudioController.Voice(
-            var10002, vehicle, false, RangesKt.coerceIn(gain, 0.0F, 1.45F), rideVehicle, mix
+            var10002, vehicle, false, (gain).coerceIn(0.0F, 1.45F), rideVehicle, mix
          )
          if (!rideVehicle) {
             voice.place(x, y, z)
@@ -820,7 +817,7 @@ public object VehicleAudioController {
       crew: Boolean
    ) {
       val profile: VehicleAudioProfiles.Profile = state.getProfile()
-      val span: Int = RangesKt.coerceAtMost(4, state.getFilled() - 1 - lag)
+      val span: Int = (4).coerceAtMost(state.getFilled() - 1 - lag)
       if (span >= 1) {
          val back: Int = state.ago(lag + span)
          val vx: Double = (state.getHx()[at] - state.getHx()[back]) / span
@@ -887,8 +884,8 @@ public object VehicleAudioController {
                         )
                         if (!(miss > var10000.getRange())) {
                            state.setFlybyQuietUntil(now + 70L)
-                           val near: Double = RangesKt.coerceIn(1.0 - miss / var10000.getRange().toDouble(), 0.0, 1.0)
-                           val fast: Double = RangesKt.coerceIn(relative / (var10000.getFullSpeed().toDouble() * 3.0), 0.0, 1.0)
+                           val near: Double = (1.0 - miss / var10000.getRange().toDouble()).coerceIn(0.0, 1.0)
+                           val fast: Double = (relative / (var10000.getFullSpeed().toDouble() * 3.0)).coerceIn(0.0, 1.0)
                            oneShot$default(
                               this,
                               mc,
@@ -992,16 +989,16 @@ public object VehicleAudioController {
             return false
          } else {
             val var2: VehicleAudioController.JetAspectGains = other as VehicleAudioController.JetAspectGains
-            if (Float.compare(this.behindFactor, (other as VehicleAudioController.JetAspectGains).behindFactor) != 0) {
+            if (java.lang.Float.compare(this.behindFactor, (other as VehicleAudioController.JetAspectGains).behindFactor) != 0) {
                return false
-            } else if (Float.compare(this.frontFactor, var2.frontFactor) != 0) {
+            } else if (java.lang.Float.compare(this.frontFactor, var2.frontFactor) != 0) {
                return false
-            } else if (Float.compare(this.afterburnerGain, var2.afterburnerGain) != 0) {
+            } else if (java.lang.Float.compare(this.afterburnerGain, var2.afterburnerGain) != 0) {
                return false
-            } else if (Float.compare(this.intakeGain, var2.intakeGain) != 0) {
+            } else if (java.lang.Float.compare(this.intakeGain, var2.intakeGain) != 0) {
                return false
             } else {
-               return Float.compare(this.boostGain, var2.boostGain) == 0
+               return java.lang.Float.compare(this.boostGain, var2.boostGain) == 0
             }
          }
       }
@@ -1126,11 +1123,11 @@ public object VehicleAudioController {
          this.flybyQuietUntil = Long.MIN_VALUE
          this.lastYaw = this.vehicle.getTurretYRot()
          this.lastPitch = this.vehicle.getTurretXRot()
-         this.hx = new double[100]
-         this.hy = new double[100]
-         this.hz = new double[100]
-         this.hrpm = new float[100]
-         this.hburner = new boolean[100]
+         this.hx = DoubleArray(100)
+         this.hy = DoubleArray(100)
+         this.hz = DoubleArray(100)
+         this.hrpm = FloatArray(100)
+         this.hburner = BooleanArray(100)
          this.head = -1
       }
 
@@ -1213,8 +1210,8 @@ public object VehicleAudioController {
       }
 
       public fun target(level: Float, pitch: Float) {
-         this.targetVolume = RangesKt.coerceIn(level, 0.0F, 1.45F)
-         this.targetPitch = RangesKt.coerceIn(pitch, 0.5F, 2.0F)
+         this.targetVolume = (level).coerceIn(0.0F, 1.45F)
+         this.targetPitch = (pitch).coerceIn(0.5F, 2.0F)
       }
 
       public fun place(x: Double, y: Double, z: Double) {
@@ -1224,7 +1221,7 @@ public object VehicleAudioController {
       }
 
       public fun pitchNow(value: Float) {
-         this.pitch = RangesKt.coerceIn(value, 0.5F, 2.0F)
+         this.pitch = (value).coerceIn(0.5F, 2.0F)
          this.targetPitch = this.pitch
       }
 

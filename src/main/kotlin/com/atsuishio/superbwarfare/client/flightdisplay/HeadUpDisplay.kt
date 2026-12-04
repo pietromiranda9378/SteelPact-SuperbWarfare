@@ -323,7 +323,7 @@ public object HeadUpDisplay {
       // 123: astore 8
       // 125: invokestatic net/minecraft/client/Minecraft.getInstance ()Lnet/minecraft/client/Minecraft
       // 128: astore 9
-      // 12a: getstatic com/atsuishio/superbwarfare/client/flightdisplay/HudRasterPolicy.INSTANCE Lcom/atsuishio/superbwarfare/client/flightdisplay/HudRasterPolicy
+      // 12a: getstatic com/atsuishio/superbwarfare/client/flightdisplay/HudRasterPolicy Lcom/atsuishio/superbwarfare/client/flightdisplay/HudRasterPolicy
       // 12d: aload 9
       // 12f: invokevirtual net/minecraft/client/Minecraft.getWindow ()Lcom/mojang/blaze3d/platform/Window
       // 132: invokevirtual com/mojang/blaze3d/platform/Window.getHeight ()I
@@ -376,7 +376,7 @@ public object HeadUpDisplay {
       // 1a7: astore 14
       // 1a9: bipush 0
       // 1aa: istore 15
-      // 1ac: getstatic com/atsuishio/superbwarfare/client/flightdisplay/HeadUpDisplay.INSTANCE Lcom/atsuishio/superbwarfare/client/flightdisplay/HeadUpDisplay
+      // 1ac: getstatic com/atsuishio/superbwarfare/client/flightdisplay/HeadUpDisplay Lcom/atsuishio/superbwarfare/client/flightdisplay/HeadUpDisplay
       // 1af: pop
       // 1b0: aload 14
       // 1b2: putstatic com/atsuishio/superbwarfare/client/flightdisplay/HeadUpDisplay.live Lcom/mojang/blaze3d/pipeline/RenderTarget
@@ -658,12 +658,12 @@ public object HeadUpDisplay {
                            var var42: Int = 0
 
                            val var44: Array<Array<Vector3d>>
-                           for (var44 = new Vector3d[9][]; var42 < 9; var42++) {
+                           for (var44 = arrayOfNulls<Vector3d>(9)[]; var42 < 9; var42++) {
                               val azMin: Int = var42
                               var var13: Int = 0
 
                               val azMax: Array<Vector3d>
-                              for (azMax = new Vector3d[9]; var13 < 9; var13++) {
+                              for (azMax = arrayOfNulls<Vector3d>(9); var13 < 9; var13++) {
                                  azMax[var13] = Vector3d(centre as Vector3dc)
                                     .add(Vector3d(var40 as Vector3dc).mul((azMin.toDouble() / 8.toDouble() - 0.5) * r.width) as Vector3dc)
                                     .add(Vector3d(up as Vector3dc).mul((var13.toDouble() / 8.toDouble() - 0.5) * r.height) as Vector3dc)
@@ -676,12 +676,12 @@ public object HeadUpDisplay {
                            var var45: Int = 0
 
                            val var47: Array<Array<DoubleArray>>
-                           for (var47 = new double[9][][]; var45 < 9; var45++) {
+                           for (var47 = DoubleArray(9)[][]; var45 < 9; var45++) {
                               val var49: Int = var45
                               var var50: Int = 0
 
                               val var15: Array<DoubleArray>
-                              for (var15 = new double[9][]; var50 < 9; var50++) {
+                              for (var15 = DoubleArray(9)[]; var50 < 9; var50++) {
                                  val var17: Vector3d = Vector3d(var41[var49][var50] as Vector3dc).sub(eye as Vector3dc)
                                  if (var17.z <= 0.001) {
                                     return null
@@ -697,8 +697,8 @@ public object HeadUpDisplay {
                            }
 
                            val var43: Array<Array<DoubleArray>> = var47
-                           val var46: java.util.List = ArraysKt.flatten(var47 as Array<Array<Any>>)
-                           val var52: java.util.Iterator = var46.iterator()
+                           val var46 = ArraysKt.flatten(var47 as Array<Array<Any>>)
+                           val var52 = var46.iterator()
                            if (!var52.hasNext()) {
                               throw NoSuchElementException()
                            }
@@ -709,7 +709,7 @@ public object HeadUpDisplay {
                               var56 = Math.min(var56, (var52.next() as DoubleArray)[0])
                            }
 
-                           val var55: java.util.Iterator = var46.iterator()
+                           val var55 = var46.iterator()
                            if (!var55.hasNext()) {
                               throw NoSuchElementException()
                            }
@@ -720,7 +720,7 @@ public object HeadUpDisplay {
                               var60 = Math.max(var60, (var55.next() as DoubleArray)[0])
                            }
 
-                           val var59: java.util.Iterator = var46.iterator()
+                           val var59 = var46.iterator()
                            if (!var59.hasNext()) {
                               throw NoSuchElementException()
                            }
@@ -731,7 +731,7 @@ public object HeadUpDisplay {
                               var66 = Math.min(var66, (var59.next() as DoubleArray)[1])
                            }
 
-                           val var64: java.util.Iterator = var46.iterator()
+                           val var64 = var46.iterator()
                            if (!var64.hasNext()) {
                               throw NoSuchElementException()
                            }
@@ -749,12 +749,12 @@ public object HeadUpDisplay {
                               var var76: Int = 0
 
                               val frame: Array<Array<FloatArray>>
-                              for (frame = new float[9][][]; var76 < 9; var76++) {
+                              for (frame = FloatArray(9)[][]; var76 < 9; var76++) {
                                  val points: Int = var76
                                  var style: Int = 0
 
                                  val var32: Array<FloatArray>
-                                 for (var32 = new float[9][]; style < 9; style++) {
+                                 for (var32 = FloatArray(9)[]; style < 9; style++) {
                                     var32[style] = new float[]{
                                        (float)(0.5 + (var43[points][style][0] - var68) / var60), (float)(0.5 + (var43[points][style][1] - var71) / var60)
                                     }
@@ -779,12 +779,12 @@ public object HeadUpDisplay {
                               var var79: Int = 0
 
                               val var81: Array<Array<Vector3f>>
-                              for (var81 = new Vector3f[9][]; var79 < 9; var79++) {
+                              for (var81 = arrayOfNulls<Vector3f>(9)[]; var79 < 9; var79++) {
                                  val var33: Int = var79
                                  var var82: Int = 0
 
                                  val var83: Array<Vector3f>
-                                 for (var83 = new Vector3f[9]; var82 < 9; var82++) {
+                                 for (var83 = arrayOfNulls<Vector3f>(9); var82 < 9; var82++) {
                                     val p: Vector3d = Vector3d(var41[var33][var82] as Vector3dc)
                                        .add(Vector3d(n as Vector3dc).mul(0.0015F) as Vector3dc)
                                     var83[var82] = Vector3f(-(p.x.toFloat()), p.y.toFloat(), -(p.z.toFloat()))
@@ -795,7 +795,7 @@ public object HeadUpDisplay {
 
                               run label120@{
                                  if (r.style != null) {
-                                    val var91: String = StringsKt.trim(r.style).toString()
+                                    val var91: String = (r.style).trim().toString()
                                     if (var91 != null) {
                                        var92 = var91.toUpperCase(Locale.ROOT)
                                        if (var92 != null) {
@@ -847,17 +847,17 @@ public object HeadUpDisplay {
             } else {
                val delta: Vec3 = var18.subtract(vehicle.getPosition(partialTick))
                val dist: Double = delta.length()
-               if (!Double.isInfinite(dist) && !Double.isNaN(dist) && !(dist < 2.0)) {
+               if (!java.lang.Double.isInfinite(dist) && !java.lang.Double.isNaN(dist) && !(dist < 2.0)) {
                   val local: Vec3 = vehicle.worldDirectionToVehicleLocal(delta, partialTick)
                   if (local.z <= 0.1) {
                      return null
                   } else {
                      val az: Double = Math.toDegrees(Math.atan2(-local.x, local.z))
                      val el: Double = Math.toDegrees(Math.atan2(local.y, Math.sqrt(local.x * local.x + local.z * local.z)))
-                     return if (!Double.isInfinite(az)
-                           && !Double.isNaN(az)
-                           && !Double.isInfinite(el)
-                           && !Double.isNaN(el))
+                     return if (!java.lang.Double.isInfinite(az)
+                           && !java.lang.Double.isNaN(az)
+                           && !java.lang.Double.isInfinite(el)
+                           && !java.lang.Double.isNaN(el))
                         CockpitHudPainter.TargetCue(az, el, dist)
                         else
                         null
@@ -885,7 +885,7 @@ public object HeadUpDisplay {
                      break
                   }
 
-                  if (Double.isInfinite(`$this$all$iv`[var7]) || Double.isNaN(`$this$all$iv`[var7])) {
+                  if (java.lang.Double.isInfinite(`$this$all$iv`[var7]) || java.lang.Double.isNaN(`$this$all$iv`[var7])) {
                      var17 = false
                      break
                   }
@@ -972,7 +972,7 @@ public object HeadUpDisplay {
                if (raster != null) {
                   val gunsight: Float = (float)(mc.getWindow().getGuiScale() / raster.getScreenPixelsPerTexel().toDouble())
                   val var28: Float = gunsight.toFloat()
-                  val var10000: Float = if (!Float.isInfinite(var28) && !Float.isNaN(var28) && var28 > 0.0F) gunsight else null
+                  val var10000: Float = if (!java.lang.Float.isInfinite(var28) && !java.lang.Float.isNaN(var28) && var28 > 0.0F) gunsight else null
                   if (var10000 != null) {
                      var30 = var10000
                      return@label94
@@ -1003,12 +1003,12 @@ public object HeadUpDisplay {
                   null
                )
             if (gunsightStyle != null) {
-               GunsightPainter.INSTANCE
+               GunsightPainter
                   .paint(graphics, state, var29, c.getRgb(), gunsightStyle, state != FlightDisplayState.STILL, target.width, span, alerts.getLocked())
             } else if (cockpitHudStyle != null) {
                CockpitHudPainter.paint(graphics, state, var29, alerts, c.getRgb(), cockpitHudStyle, targetCue)
             } else {
-               HudPainter.paint$default(HudPainter.INSTANCE, graphics, state, var29, alerts, c.getRgb(), false, 32, null)
+               HudPainter.paint$default(HudPainter, graphics, state, var29, alerts, c.getRgb(), false, 32, null)
             }
 
             graphics.flush()

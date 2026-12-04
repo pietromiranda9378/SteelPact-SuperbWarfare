@@ -23,7 +23,7 @@ internal object VehicleEntityContacts {
          val bounds: AircraftCollisionSnapshot = (entity as VehicleEntity).getAircraftCollisionSnapshot(1.0F)
          if (bounds != null) {
             var var20: java.lang.Iterable = bounds.getParts()
-            var var24: java.util.Collection = ArrayList()
+            var var24 = ArrayList()
 
             for (Object element$iv$iv : $this$filter$iv) {
                if ((`item$iv$iv` as AircraftCollisionPart).getActive()) {
@@ -32,7 +32,7 @@ internal object VehicleEntityContacts {
             }
 
             var20 = var24 as java.util.List
-            var24 = ArrayList(CollectionsKt.collectionSizeOrDefault(var24 as java.util.List, 10))
+            var24 = ArrayList(10)
 
             for (Object item$iv$iv : $this$filter$iv) {
                var24.add(
@@ -53,7 +53,7 @@ internal object VehicleEntityContacts {
 
       if (entity is OBBEntity && !(entity as OBBEntity).enableAABB()) {
          val var18: java.lang.Iterable = (entity as OBBEntity).getOBBs()
-         val `destination$iv$iv`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var18, 10))
+         val `destination$iv$iv`: java.util.Collection = ArrayList(10)
 
          for (Object item$iv$iv : $this$map$iv) {
             `destination$iv$iv`.add(VehicleEntityContacts.Part(`item$iv$iv` as OBB, true, null, 4, null))
@@ -140,8 +140,8 @@ internal object VehicleEntityContacts {
       }
 
       if (overlapDepth >= 0.0 && overlapNormal.lengthSqr() > 1.0E-12) {
-         return VehicleEntityContacts.Impact(0.0, overlapNormal, RangesKt.coerceAtLeast(overlapDepth, 1.0E-4), overlapOwn, overlapOther)
-      } else if (!Double.isInfinite(fraction) && !Double.isNaN(fraction) && sweepNormal.lengthSqr() > 1.0E-12) {
+         return VehicleEntityContacts.Impact(0.0, overlapNormal, (overlapDepth).coerceAtLeast(1.0E-4), overlapOwn, overlapOther)
+      } else if (!java.lang.Double.isInfinite(fraction) && !java.lang.Double.isNaN(fraction) && sweepNormal.lengthSqr() > 1.0E-12) {
          return VehicleEntityContacts.Impact(fraction, sweepNormal, 0.0, sweepOwn, sweepOther)
       } else {
          return null
@@ -208,7 +208,7 @@ internal object VehicleEntityContacts {
             return false
          } else {
             val var2: VehicleEntityContacts.Contact = other as VehicleEntityContacts.Contact
-            if (Double.compare(this.fraction, (other as VehicleEntityContacts.Contact).fraction) != 0) {
+            if (java.lang.Double.compare(this.fraction, (other as VehicleEntityContacts.Contact).fraction) != 0) {
                return false
             } else if (this.ownBody != var2.ownBody) {
                return false
@@ -284,11 +284,11 @@ internal object VehicleEntityContacts {
             return false
          } else {
             val var2: VehicleEntityContacts.Impact = other as VehicleEntityContacts.Impact
-            if (Double.compare(this.fraction, (other as VehicleEntityContacts.Impact).fraction) != 0) {
+            if (java.lang.Double.compare(this.fraction, (other as VehicleEntityContacts.Impact).fraction) != 0) {
                return false
             } else if (!(this.normal == var2.normal)) {
                return false
-            } else if (Double.compare(this.depth, var2.depth) != 0) {
+            } else if (java.lang.Double.compare(this.depth, var2.depth) != 0) {
                return false
             } else if (!(this.ownZones == var2.ownZones)) {
                return false

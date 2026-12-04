@@ -104,7 +104,7 @@ public object VehicleReticleRenderer {
       halo: Int
    ) {
       val font: Font = Minecraft.getInstance().font
-      val place: VehicleReticleGeometry.TextPlacement = VehicleReticleGeometry.INSTANCE
+      val place: VehicleReticleGeometry.TextPlacement = VehicleReticleGeometry
          .placeText(anchorX, anchorY, size, align, pixelsPerUnit, VehicleReticleRenderer::text$lambda$3)
       val s: Float = (float)(place.getCapHeight() / 7.0F)
       val pose: PoseStack = g.pose()

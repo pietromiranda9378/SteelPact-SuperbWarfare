@@ -32,7 +32,7 @@ public object VehicleShellTypeHud {
             if (var42 != null) {
                val var43: String = this.typeKey$superbwarfare(var42.getType())
                val var44: String = if (var43 != null) Component.translatable(var43).getString() else null
-               val var45: VehicleSelectedRoundMetadata = VehicleSelectedRoundMetadata.INSTANCE
+               val var45: VehicleSelectedRoundMetadata = VehicleSelectedRoundMetadata
                val var10001: Component = var42.getDesignation()
                val var31: String = CollectionsKt.joinToString$default(
                   CollectionsKt.listOfNotNull(
@@ -47,14 +47,14 @@ public object VehicleShellTypeHud {
                   62,
                   null
                )
-               val var46: String = if (!StringsKt.isBlank(var31)) var31 else null
+               val var46: String = if (!(var31).isBlank()) var31 else null
                if (var46 != null) {
                   var var29: Font
                   run label82@{
                      var29 = Minecraft.getInstance().font
                      val var47: VehicleWeaponHudSnapshot = VehicleWeaponHudSnapshot.Companion.capture(vehicle, player)
                      if (var47 != null) {
-                        val var48: java.util.List = var47.getSystems()
+                        val var48 = var47.getSystems()
                         if (var48 != null) {
                            var49 = var48.size()
                            return@label82
@@ -71,8 +71,8 @@ public object VehicleShellTypeHud {
                      val available: Int = layout.getShellWidth()
                      val first: String = var29.plainSubstrByWidth(var46, available)
                      val var51: String = var46.substring(first.length())
-                     val rest: String = StringsKt.trim(var51).toString()
-                     val var52: java.util.List = if (StringsKt.isBlank(rest))
+                     val rest: String = (var51).trim().toString()
+                     val var52 = if ((rest).isBlank())
                         listOf(first)
                         else
                         listOf(
@@ -98,7 +98,7 @@ public object VehicleShellTypeHud {
                         val var35: Int = right - var36
                         graphics.fill(right - var36, amberLineY, right, amberLineY + 1, -21184)
                         graphics.fill(var35 - 2, var33 - 2, right + 2, var33 + var52.size() * var29.lineHeight + 1, -1876940234)
-                        val var37: java.util.Iterator = var52.iterator()
+                        val var37 = var52.iterator()
                         var var40: Int = 0
 
                         while (var37.hasNext()) {

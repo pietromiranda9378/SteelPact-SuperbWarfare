@@ -23,13 +23,13 @@ public object FixedWingDynamicCamera {
    @JvmStatic
    public fun getStrength(): Double {
       val var10000: Any = PlaneControlConfig.DYNAMIC_CAMERA_STRENGTH.get()
-      return RangesKt.coerceIn((var10000 as java.lang.Number).toDouble(), 0.0, 1.0)
+      return ((var10000 as java.lang.Number).toDouble()).coerceIn(0.0, 1.0)
    }
 
    @JvmStatic
    public fun setStrength(value: Double) {
-      if (!Double.isInfinite(value) && !Double.isNaN(value)) {
-         PlaneControlConfig.DYNAMIC_CAMERA_STRENGTH.set(RangesKt.coerceIn(value, 0.0, 1.0))
+      if (!java.lang.Double.isInfinite(value) && !java.lang.Double.isNaN(value)) {
+         PlaneControlConfig.DYNAMIC_CAMERA_STRENGTH.set((value).coerceIn(0.0, 1.0))
          PlaneControlConfig.DYNAMIC_CAMERA_STRENGTH.save()
       }
    }
@@ -71,7 +71,7 @@ public object FixedWingDynamicCamera {
          }
 
          observedTick = candidate.level().getGameTime()
-         if (Float.isInfinite(partialTick) || Float.isNaN(partialTick)) {
+         if (java.lang.Float.isInfinite(partialTick) || java.lang.Float.isNaN(partialTick)) {
             this.reset()
          } else if (returnState.isBodyCentered()) {
             returnState.observeBodyFrame(frame, nanos)
@@ -93,8 +93,8 @@ public object FixedWingDynamicCamera {
          this.reset()
          val var9: Vec2 = Vec2.ZERO
          return var9
-      } else if (!Float.isInfinite(partialTick)
-         && !Float.isNaN(partialTick)
+      } else if (!java.lang.Float.isInfinite(partialTick)
+         && !java.lang.Float.isNaN(partialTick)
          && getStrength() != 0.0
          && !returnState.isBodyCentered()
          && FixedWingDynamicCameraKt.isCameraObservationAvailable(observedTick, candidate.level().getGameTime())) {

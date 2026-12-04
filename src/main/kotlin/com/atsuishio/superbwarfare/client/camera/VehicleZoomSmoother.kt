@@ -52,7 +52,7 @@ public class VehicleZoomSmoother(ratePerSecond: Double = 14.0) {
          val dtSeconds: Double = if (this.lastTimeNanos == Long.MIN_VALUE)
             0.0
             else
-            RangesKt.coerceIn((nowNanos - this.lastTimeNanos).toDouble() * 1.0E-9, 0.0, 0.25)
+            ((nowNanos - this.lastTimeNanos).toDouble() * 1.0E-9).coerceIn(0.0, 0.25)
          this.lastTimeNanos = nowNanos
          this.current = Companion.step(this.current, clampedTarget, dtSeconds, this.ratePerSecond)
          return this.current
@@ -74,15 +74,15 @@ public class VehicleZoomSmoother(ratePerSecond: Double = 14.0) {
       private const val NO_CONTEXT: Int
 
       public fun sanitize(magnification: Double): Double {
-         return if (!Double.isInfinite(magnification) && !Double.isNaN(magnification) && magnification > 1.0) magnification else 1.0
+         return if (!java.lang.Double.isInfinite(magnification) && !java.lang.Double.isNaN(magnification) && magnification > 1.0) magnification else 1.0
       }
 
       public fun step(current: Double, target: Double, dtSeconds: Double, ratePerSecond: Double = 14.0): Double {
          val cur: Double = this.sanitize(current)
          val tgt: Double = this.sanitize(target)
-         if (dtSeconds <= 0.0 || Double.isInfinite(dtSeconds) || Double.isNaN(dtSeconds)) {
+         if (dtSeconds <= 0.0 || java.lang.Double.isInfinite(dtSeconds) || java.lang.Double.isNaN(dtSeconds)) {
             return cur
-         } else if (!Double.isInfinite(ratePerSecond) && !Double.isNaN(ratePerSecond) && !(ratePerSecond <= 0.0)) {
+         } else if (!java.lang.Double.isInfinite(ratePerSecond) && !java.lang.Double.isNaN(ratePerSecond) && !(ratePerSecond <= 0.0)) {
             val logCur: Double = Math.log(cur)
             val logTgt: Double = Math.log(tgt)
             val delta: Double = logTgt - logCur

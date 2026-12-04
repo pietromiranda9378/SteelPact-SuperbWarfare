@@ -61,7 +61,7 @@ internal class VehicleGunAudioService(vehicle: VehicleEntity) {
                   val var10001: Entity = this.vehicle
                   val var33: Float = soundInfo.volume
                   val var34: Float = var33.toFloat()
-                  val var38: Boolean = !Float.isInfinite(var34) && !Float.isNaN(var34) && var34 > 0.0F
+                  val var38: Boolean = !java.lang.Float.isInfinite(var34) && !java.lang.Float.isNaN(var34) && var34 > 0.0F
                   FireLoopFarCue.shot(
                      var10000, var10001, var28, pos, if ((if (var38) var33 else null) != null) if (var38) var33 else null else 1.0F, this.fireLoopFarCues
                   )
@@ -134,7 +134,7 @@ internal class VehicleGunAudioService(vehicle: VehicleEntity) {
                   )
                   val var37: Float = soundInfo.volume
                   val var39: Float = var37.toFloat()
-                  val var27: Boolean = !Float.isInfinite(var39) && !Float.isNaN(var39) && var39 > 0.0F
+                  val var27: Boolean = !java.lang.Float.isInfinite(var39) && !java.lang.Float.isNaN(var39) && var39 > 0.0F
                   val var10003: Float = if ((if (var27) var37 else null) != null) if (var27) var37 else null else 1.0F
                   val var10005: Entity = this.vehicle
                   var var10006: LivingEntity = living

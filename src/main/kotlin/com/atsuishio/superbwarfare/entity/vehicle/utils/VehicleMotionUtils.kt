@@ -222,7 +222,7 @@ public object VehicleMotionUtils {
                for (Entity entity : var19) {
                   val var23: VehicleEntityContacts.Contact
                   if (vehicle.usesAircraftPhysicalCollision$superbwarfare()) {
-                     val var10000: VehicleEntityContacts = VehicleEntityContacts.INSTANCE
+                     val var10000: VehicleEntityContacts = VehicleEntityContacts
                      var23 = var10000.find(vehicle, var22, vec3)
                      if (var23 == null) {
                         continue
@@ -284,7 +284,7 @@ public object VehicleMotionUtils {
          val var10000: AABB = vehicle.getBoundingBox()
          return var10000
       } else {
-         val var11: java.util.List = vehicle.getOBBs()
+         val var11 = vehicle.getOBBs()
          val min: Vector3d = Vector3d(Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE)
          val max: Vector3d = Vector3d(-Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE)
 
@@ -411,7 +411,7 @@ public object VehicleMotionUtils {
                      p.y - (shape.max(Axis.Y) + blockPos.getY())
                      else
                      (
-                        if (Double.isNaN(deckTop) || res.getType() === Type.BLOCK && !(deckTop >= res.getLocation().y))
+                        if (java.lang.Double.isNaN(deckTop) || res.getType() === Type.BLOCK && !(deckTop >= res.getLocation().y))
                            (if (res.getType() === Type.BLOCK && level.noCollision(AABB(p, p))) Mth.clamp(p.y - res.getLocation().y, 0.0, 20.0) else 0.0)
                            else
                            Mth.clamp(p.y - deckTop, 0.0, 20.0)
@@ -432,7 +432,7 @@ public object VehicleMotionUtils {
 
    private fun fitTerrainSupportPlane(vehicle: VehicleEntity, positions: List<Vec3>, mutate: Boolean) {
       val transform: Matrix4d = vehicle.getWheelsTransform(1.0F)
-      val contacts: ArrayList = ArrayList(RangesKt.coerceAtMost(positions.size(), 16))
+      val contacts: ArrayList = ArrayList((positions.size()).coerceAtMost(16))
       val slope: java.lang.Iterable = CollectionsKt.take(positions, 16)
       val `destination$iv$iv`: java.util.Collection = ArrayList()
 
@@ -448,7 +448,7 @@ public object VehicleMotionUtils {
          )
          val deckTop: Double = DeckCollisions.surfaceBelow(level, point.x, point.y + 1.5, point.z, 4.5, vehicle)
          val var10000: Vec3
-         if (Double.isNaN(deckTop) || hit.getType() === Type.BLOCK && !(deckTop >= hit.getLocation().y)) {
+         if (java.lang.Double.isNaN(deckTop) || hit.getType() === Type.BLOCK && !(deckTop >= hit.getLocation().y)) {
             if (hit.getType() != Type.BLOCK) {
                var10000 = null
             } else {
@@ -475,10 +475,10 @@ public object VehicleMotionUtils {
          val var30: Vec3 = TerrainSupportPlane.fit(samples)
          if (var30 != null) {
             vehicle.setXRot(
-               VehicleEngineUtils.lerpAngle(vehicle.getXRot(), RangesKt.coerceIn((float)(-Math.toDegrees(Math.atan2(var30.z, 1.0))), -40.0F, 40.0F), 0.15F)
+               VehicleEngineUtils.lerpAngle(vehicle.getXRot(), ((float)(-Math.toDegrees(Math.atan2(var30.z, 1.0)))).coerceIn(-40.0F, 40.0F), 0.15F)
             )
             vehicle.setZRot(
-               VehicleEngineUtils.lerpAngle(vehicle.getRoll(), RangesKt.coerceIn(Math.toDegrees.toFloat()(Math.atan2(var30.x, 1.0)), -40.0F, 40.0F), 0.15F)
+               VehicleEngineUtils.lerpAngle(vehicle.getRoll(), (Math.toDegrees.toFloat()(Math.atan2(var30.x, 1.0))).coerceIn(-40.0F, 40.0F), 0.15F)
             )
          }
       }
@@ -503,7 +503,7 @@ public object VehicleMotionUtils {
             }
          } else {
             val sprite: TextureAtlasSprite = Minecraft.getInstance().getModelManager().getBlockModelShaper().getBlockModel(state).getParticleIcon()
-            val var10000: SpritePixelHelper = SpritePixelHelper.INSTANCE
+            val var10000: SpritePixelHelper = SpritePixelHelper
             val color: Int = var10000.getRandomPixelRGB(sprite, 0)
             val speed: Float = Math.min.toFloat()(vehicle.getDeltaMovement().length(), 0.5)
             val var10001: ParticleOptions = CustomCloudOption(
@@ -722,7 +722,7 @@ public object VehicleMotionUtils {
    @JvmStatic
    fun `terrainCompact$settleGroundAttitude`(mutatesLegacyPose: Boolean, `$vehicle`: VehicleEntity, previousPitch: Float, previousRoll: Float) {
       if (mutatesLegacyPose) {
-         val atRest: Boolean = GroundRestPolicy.INSTANCE
+         val atRest: Boolean = GroundRestPolicy
             .isAtRest(
                `$vehicle`.onGround(),
                `$vehicle`.isInFluidType(),

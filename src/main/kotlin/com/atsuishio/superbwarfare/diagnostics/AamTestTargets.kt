@@ -113,7 +113,7 @@ object AamTestTargets {
             v.onGround() -> "grounded"
             else -> "airborne"
         }
-        return String.format(
+        return java.lang.String.format(
             Locale.ROOT,
             "AAM target %s: HP %.0f/%.0f, %s, %ds left; %s.",
             v.uuid.toString().take(8),

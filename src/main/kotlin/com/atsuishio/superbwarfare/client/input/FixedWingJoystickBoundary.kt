@@ -16,21 +16,21 @@ public object FixedWingJoystickBoundary {
    }
 
    public fun halfTravel(width: Int, height: Int): Float {
-      return RangesKt.coerceAtLeast(this.halfSize(width, height) - 7.0F, 1.0F)
+      return (this.halfSize(width, height) - 7.0F).coerceAtLeast(1.0F)
    }
 
    public fun heldAxes(target: FixedWingPilotIntent, body: Basis, width: Int, height: Int): com.atsuishio.superbwarfare.client.input.FixedWingJoystickBoundary.Axes? {
       if (width >= 32 && height >= 32 && FixedWingMouseAimMath.validBasis(body)) {
          val local: Vector3d = FixedWingMouseAimMath.localDirection(target, body)
          val scale: Double = height / (2.0 * this.halfTravel(width, height) * Math.tan(Math.toRadians(35.0)))
-         val divisor: Double = RangesKt.coerceAtLeast(Math.abs(local.z), 1.0E-8)
+         val divisor: Double = (Math.abs(local.z)).coerceAtLeast(1.0E-8)
          val horizontal: Double = local.x * scale / divisor
          var vertical: Double = -local.y * scale / divisor
          if (local.z <= 0.0 && Math.hypot(horizontal, -local.y * scale / divisor) < 1.0E-8) {
             vertical = -1.0
          }
 
-         val length: Double = RangesKt.coerceAtLeast(Math.hypot(horizontal, vertical), 1.0)
+         val length: Double = (Math.hypot(horizontal, vertical)).coerceAtLeast(1.0)
          return FixedWingJoystickBoundary.Axes((horizontal / length).toFloat(), (vertical / length).toFloat())
       } else {
          return null
@@ -82,9 +82,7 @@ public object FixedWingJoystickBoundary {
             if (var10000 != null) {
                val y: Float = var10000
                val travel: Float = this.halfTravel(width, height)
-               val length: Float = RangesKt.coerceAtLeast(
-                  Math.hypot.toFloat()((double)(x * width.toFloat() / (2.0F * travel)), (double)(y * height.toFloat() / (2.0F * travel))), 1.0F
-               )
+               val length: Float = (Math.hypot.toFloat()((double)(x * width.toFloat() / (2.0F * travel)), (double)(y * height.toFloat() / (2.0F * travel)))).coerceAtLeast(1.0F)
                return FixedWingJoystickBoundary.Axes(x * width / (2.0F * travel) / length, y * height / (2.0F * travel) / length)
             } else {
                return null
@@ -109,14 +107,14 @@ public object FixedWingJoystickBoundary {
             val spanY: Double = 2.0 * this.halfTravel(width, height) / height
             val ox: Double = origin.x / origin.w
             val oy: Double = origin.y / origin.w
-            val divisor: Double = RangesKt.coerceAtLeast(Math.abs(aim.w), 1.0E-8)
+            val divisor: Double = (Math.abs(aim.w)).coerceAtLeast(1.0E-8)
             val dx: Double = aim.x / divisor - ox
             val dy: Double = aim.y / divisor - oy
             val length: Double = Math.hypot(dx / spanX, (aim.y / divisor - oy) / spanY)
             if (aim.w > 1.0E-8 && length <= 1.0) {
                return target
             } else {
-               val scale: Double = RangesKt.coerceAtLeast(length, 1.0)
+               val scale: Double = (length).coerceAtLeast(1.0)
                val viewRay: Vector4d = Vector4d(ox + dx / scale, oy + dy / scale, -1.0, 1.0).mul(Matrix4d(steering as Matrix4fc).invert() as Matrix4dc)
                val direction: Vector3d = Matrix4d(modelView).invert().transformDirection(Vector3d(viewRay.x, viewRay.y, viewRay.z)).normalize()
                if (!direction.isFinite()) {
@@ -183,10 +181,10 @@ public object FixedWingJoystickBoundary {
             return false
          } else {
             val var2: FixedWingJoystickBoundary.Axes = other as FixedWingJoystickBoundary.Axes
-            if (Float.compare(this.horizontal, (other as FixedWingJoystickBoundary.Axes).horizontal) != 0) {
+            if (java.lang.Float.compare(this.horizontal, (other as FixedWingJoystickBoundary.Axes).horizontal) != 0) {
                return false
             } else {
-               return Float.compare(this.vertical, var2.vertical) == 0
+               return java.lang.Float.compare(this.vertical, var2.vertical) == 0
             }
          }
       }

@@ -161,7 +161,7 @@ public object CockpitGauges {
                      }
                   }
 
-                  val var27: java.util.Set = CollectionsKt.toSet(rwr as java.util.List)
+                  val var27 = (rwr as java.util.List).toSet()
                   if (var27.isEmpty()) {
                      liveVehicleId = -1
                   } else {
@@ -358,7 +358,7 @@ public object CockpitGauges {
    private fun quad(consumer: VertexConsumer, pose: Pose, a: Vector3f, b: Vector3f, c: Vector3f, e: Vector3f, normal: Vector3f, light: Int, grey: Float) {
       val n: Vector3f = pose.normal().transform(Vector3f(normal as Vector3fc).normalize())
       val uv: Array<FloatArray> = new float[][]{{0.0F, 0.0F}, {0.0F, 1.0F}, {1.0F, 1.0F}, {1.0F, 0.0F}}
-      val var18: Int = RangesKt.coerceIn((int)(grey * 255.toFloat() / 0.2F), 0, 255)
+      val var18: Int = ((int)(grey * 255.toFloat() / 0.2F)).coerceIn(0, 255)
       val var14: Array<Vector3f> = new Vector3f[]{a, b, c, e}
       val var22: Array<Vector3f> = var14
       var var23: Int = 0
@@ -463,7 +463,7 @@ public object CockpitGauges {
             g.pose().pushPose()
             g.pose().translate((float)`x$iv`, (float)`y$iv`, 0.0F)
             g.fill(0, 0, 256, 256, -16777216)
-            GaugePainter.paint$default(GaugePainter.INSTANCE, g, kind, FlightDisplayState.STILL, null, style, 8, null)
+            GaugePainter.paint$default(GaugePainter, g, kind, FlightDisplayState.STILL, null, style, 8, null)
             g.flush()
             g.pose().popPose()
             RenderSystem.disableScissor()
@@ -575,7 +575,7 @@ public object CockpitGauges {
                               if (d.diameter > 0.01 && d.diameter < 0.5) {
                                  val r: Vector3f = Vector3f(var10000 as Vector3fc).cross(var10000 as Vector3fc).normalize()
                                  return CockpitGauges.Dial(
-                                    var10000, var10000, var10000, r, (d.diameter / 2).toFloat(), RangesKt.coerceIn(d.depth.toFloat(), 0.004F, 0.1F)
+                                    var10000, var10000, var10000, r, (d.diameter / 2).toFloat(), (d.depth.toFloat()).coerceIn(0.004F, 0.1F)
                                  )
                               }
 
@@ -607,7 +607,7 @@ public object CockpitGauges {
                            break
                         }
 
-                        if (Double.isInfinite(`$this$all$iv`[var8]) || Double.isNaN(`$this$all$iv`[var8])) {
+                        if (java.lang.Double.isInfinite(`$this$all$iv`[var8]) || java.lang.Double.isNaN(`$this$all$iv`[var8])) {
                            var18 = false
                            break
                         }

@@ -41,7 +41,7 @@ internal object ProjectileDrawReport {
          if (back > 0.05) {
             val var13: Logger = Mod.LOGGER
             val var12: Array<Any> = new Object[]{back}
-            val var10002: String = String.format("%.3f", Arrays.copyOf(var12, var12.length))
+            val var10002: String = java.lang.String.format("%.3f", Arrays.copyOf(var12, var12.length))
             var13.debug(
                "[SBW PROJECTILE] Drawn back {} blocks: {} {} client tick {} at {} ns via {}; newest server stall ended {}",
                var10002,
@@ -132,7 +132,7 @@ internal object ProjectileDrawReport {
       val var10003: Int = c.getFrames()
       val var10004: Int = c.getRounds()
       val var5: Array<Any> = new Object[]{c.getWorst()}
-      val var10005: String = String.format("%.3f", Arrays.copyOf(var5, var5.length))
+      val var10005: String = java.lang.String.format("%.3f", Arrays.copyOf(var5, var5.length))
       var10000.warn("[SBW PROJECTILE] {}: {} frame(s) on {} round(s), worst {} blocks: {}{}", var10002, var10003, var10004, var10005, c.getWorstLabel(), suffix)
       c.reset()
    }
@@ -145,7 +145,7 @@ internal object ProjectileDrawReport {
       val var10004: Int = b.getFrames() - b.getFramesReplay()
       val var10005: Int = b.getFramesReplay()
       val var4: Array<Any> = new Object[]{b.getWorst()}
-      val var10006: String = String.format("%.2f", Arrays.copyOf(var4, var4.length))
+      val var10006: String = java.lang.String.format("%.2f", Arrays.copyOf(var4, var4.length))
       var10000.error(
          "[SBW PROJECTILE] Drawn rounds moved back along their flight: {} frame(s) on {} round(s) ({} drawn from the entity, {} from a replay sample), worst {} blocks: {}{}",
          var10002,
@@ -164,7 +164,7 @@ internal object ProjectileDrawReport {
       val var10000: Logger = Mod.LOGGER
       val var10002: Int = s.getRounds()
       val var4: Array<Any> = new Object[]{s.getWorst()}
-      val var10003: String = String.format("%.2f", Arrays.copyOf(var4, var4.length))
+      val var10003: String = java.lang.String.format("%.2f", Arrays.copyOf(var4, var4.length))
       var10000.warn(
          "[SBW PROJECTILE] Stall overshoot corrected: {} round(s) moved back up to {} blocks right after a server stall ({} frame(s); they flew on up to {} steps ahead while the server stopped and then met their real contact behind): {}{}",
          var10002,

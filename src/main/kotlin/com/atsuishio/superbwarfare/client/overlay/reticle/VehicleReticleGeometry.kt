@@ -8,7 +8,7 @@ public object VehicleReticleGeometry {
    public const val HALO_PHYSICAL_PX: Double = 1.8
 
    public fun boreRiseUnits(scale: ReticleScale, elevationOffsetDegrees: Double): Double {
-      if (Double.isInfinite(elevationOffsetDegrees) || Double.isNaN(elevationOffsetDegrees)) {
+      if (java.lang.Double.isInfinite(elevationOffsetDegrees) || java.lang.Double.isNaN(elevationOffsetDegrees)) {
          throw IllegalArgumentException(("elevation offset is not finite: $elevationOffsetDegrees").toString())
       } else {
          val var10000: Double
@@ -29,7 +29,7 @@ public object VehicleReticleGeometry {
    public fun pixelsPerUnit(scale: ReticleScale, screenWidth: Double, screenHeight: Double, baseFovDegrees: Double): Double {
       if (!(screenWidth > 0.0) || !(screenHeight > 0.0)) {
          throw IllegalArgumentException(("screen size must be > 0: $screenWidth x $screenHeight").toString())
-      } else if (Double.isInfinite(baseFovDegrees) || Double.isNaN(baseFovDegrees) || !(baseFovDegrees > 0.0) || !(baseFovDegrees < 180.0)) {
+      } else if (java.lang.Double.isInfinite(baseFovDegrees) || java.lang.Double.isNaN(baseFovDegrees) || !(baseFovDegrees > 0.0) || !(baseFovDegrees < 180.0)) {
          throw IllegalArgumentException(("field of view out of range: $baseFovDegrees").toString())
       } else {
          val var10000: Double
@@ -341,9 +341,9 @@ public object VehicleReticleGeometry {
             this.guiScale = guiScale
             this.boreRiseUnits = boreRiseUnits
             var var11: Double = this.centerX
-            if (!Double.isInfinite(this.centerX) && !Double.isNaN(var11)) {
+            if (!java.lang.Double.isInfinite(this.centerX) && !java.lang.Double.isNaN(var11)) {
                var11 = this.centerY
-               if (!Double.isInfinite(this.centerY) && !Double.isNaN(var11)) {
+               if (!java.lang.Double.isInfinite(this.centerY) && !java.lang.Double.isNaN(var11)) {
                   var10000 = true
                   return@label86
                }
@@ -356,15 +356,15 @@ public object VehicleReticleGeometry {
             throw IllegalArgumentException(("reticle centre is not finite: ${this.centerX}, ${this.centerY}").toString())
          } else {
             var var14: Double = this.pixelsPerUnit
-            if (Double.isInfinite(this.pixelsPerUnit) || Double.isNaN(var14) || !(this.pixelsPerUnit > 0.0)) {
+            if (java.lang.Double.isInfinite(this.pixelsPerUnit) || java.lang.Double.isNaN(var14) || !(this.pixelsPerUnit > 0.0)) {
                throw IllegalArgumentException(("pixels per unit must be > 0: ${this.pixelsPerUnit}").toString())
             } else {
                var14 = this.guiScale
-               if (Double.isInfinite(this.guiScale) || Double.isNaN(var14) || !(this.guiScale > 0.0)) {
+               if (java.lang.Double.isInfinite(this.guiScale) || java.lang.Double.isNaN(var14) || !(this.guiScale > 0.0)) {
                   throw IllegalArgumentException(("GUI scale must be > 0: ${this.guiScale}").toString())
                } else {
                   var14 = this.boreRiseUnits
-                  if (Double.isInfinite(this.boreRiseUnits) || Double.isNaN(var14)) {
+                  if (java.lang.Double.isInfinite(this.boreRiseUnits) || java.lang.Double.isNaN(var14)) {
                      throw IllegalArgumentException(("bore rise is not finite: ${this.boreRiseUnits}").toString())
                   }
                }
@@ -434,16 +434,16 @@ public object VehicleReticleGeometry {
             return false
          } else {
             val var2: VehicleReticleGeometry.Frame = other as VehicleReticleGeometry.Frame
-            if (Double.compare(this.centerX, (other as VehicleReticleGeometry.Frame).centerX) != 0) {
+            if (java.lang.Double.compare(this.centerX, (other as VehicleReticleGeometry.Frame).centerX) != 0) {
                return false
-            } else if (Double.compare(this.centerY, var2.centerY) != 0) {
+            } else if (java.lang.Double.compare(this.centerY, var2.centerY) != 0) {
                return false
-            } else if (Double.compare(this.pixelsPerUnit, var2.pixelsPerUnit) != 0) {
+            } else if (java.lang.Double.compare(this.pixelsPerUnit, var2.pixelsPerUnit) != 0) {
                return false
-            } else if (Double.compare(this.guiScale, var2.guiScale) != 0) {
+            } else if (java.lang.Double.compare(this.guiScale, var2.guiScale) != 0) {
                return false
             } else {
-               return Double.compare(this.boreRiseUnits, var2.boreRiseUnits) == 0
+               return java.lang.Double.compare(this.boreRiseUnits, var2.boreRiseUnits) == 0
             }
          }
       }
@@ -491,12 +491,12 @@ public object VehicleReticleGeometry {
             return false
          } else {
             val var2: VehicleReticleGeometry.TextPlacement = other as VehicleReticleGeometry.TextPlacement
-            if (Double.compare(this.left, (other as VehicleReticleGeometry.TextPlacement).left) != 0) {
+            if (java.lang.Double.compare(this.left, (other as VehicleReticleGeometry.TextPlacement).left) != 0) {
                return false
-            } else if (Double.compare(this.middleY, var2.middleY) != 0) {
+            } else if (java.lang.Double.compare(this.middleY, var2.middleY) != 0) {
                return false
             } else {
-               return Double.compare(this.capHeight, var2.capHeight) == 0
+               return java.lang.Double.compare(this.capHeight, var2.capHeight) == 0
             }
          }
       }

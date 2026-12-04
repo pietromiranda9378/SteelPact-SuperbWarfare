@@ -297,19 +297,19 @@ internal object GroundDriveCalculator {
    }
 
    public fun limitGroundWheelYaw(rawYawDegrees: Double, speed: Double, groundDamping: Double, gravity: Double): Double {
-      if (!Double.isInfinite(rawYawDegrees)
-         && !Double.isNaN(rawYawDegrees)
-         && !Double.isInfinite(speed)
-         && !Double.isNaN(speed)
+      if (!java.lang.Double.isInfinite(rawYawDegrees)
+         && !java.lang.Double.isNaN(rawYawDegrees)
+         && !java.lang.Double.isInfinite(speed)
+         && !java.lang.Double.isNaN(speed)
          && !(speed <= 1.0E-4)
-         && !Double.isInfinite(groundDamping)
-         && !Double.isNaN(groundDamping)
-         && !Double.isInfinite(gravity)
-         && !Double.isNaN(gravity)
+         && !java.lang.Double.isInfinite(groundDamping)
+         && !java.lang.Double.isNaN(groundDamping)
+         && !java.lang.Double.isInfinite(gravity)
+         && !java.lang.Double.isNaN(gravity)
          && !(gravity <= 0.0)) {
-         val yawLimit: Double = java.lang.Math.toDegrees(java.lang.Math.atan2(RangesKt.coerceIn(1.0 - groundDamping, 0.0, 1.0) * gravity, speed))
-         return if (!Double.isInfinite(yawLimit) && !Double.isNaN(yawLimit))
-            RangesKt.coerceIn(rawYawDegrees, -yawLimit, yawLimit)
+         val yawLimit: Double = java.lang.Math.toDegrees(java.lang.Math.atan2((1.0 - groundDamping).coerceIn(0.0, 1.0) * gravity, speed))
+         return if (!java.lang.Double.isInfinite(yawLimit) && !java.lang.Double.isNaN(yawLimit))
+            (rawYawDegrees).coerceIn(-yawLimit, yawLimit)
             else
             rawYawDegrees
       } else {

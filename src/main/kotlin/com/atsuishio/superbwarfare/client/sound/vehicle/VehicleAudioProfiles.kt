@@ -46,7 +46,7 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
    protected open fun prepare(manager: ResourceManager, profiler: ProfilerFiller): Map<ResourceLocation, JsonObject> {
       run label38@{
          val out: HashMap = HashMap()
-         val var10000: java.util.Map = manager.listResources("sbw/vehicle_audio", VehicleAudioProfiles::prepare$lambda$0)
+         val var10000 = manager.listResources("sbw/vehicle_audio", VehicleAudioProfiles::prepare$lambda$0)
 
          for (Entry var5 : var10000.entrySet()) {
             val file: ResourceLocation = var5.getKey() as ResourceLocation
@@ -88,7 +88,7 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
 
       for (ResourceLocation id : raw.keySet()) {
          val var10000: String = id.getPath()
-         if (!StringsKt.startsWith$default(var10000, "shared/", false, 2, null)) {
+         if (!(var10000).startsWith("shared/")) {
             val var10: JsonObject = this.flatten(id, raw, 0)
             if (var10 != null) {
                val merged: JsonObject = var10
@@ -242,16 +242,16 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
                idle,
                drive,
                this.sound(o, "stop"),
-               RangesKt.coerceIn(this.float(o, "startSeconds", 1.5F), 0.0F, 30.0F),
-               RangesKt.coerceIn(this.float(o, "range", 96.0F), 8.0F, 1024.0F),
-               RangesKt.coerceIn(this.float(o, "volume", 1.0F), 0.0F, 2.0F),
-               RangesKt.coerceIn(this.float(o, "interiorVolume", 0.8F), 0.0F, 2.0F),
+               (this.float(o, "startSeconds", 1.5F)).coerceIn(0.0F, 30.0F),
+               (this.float(o, "range", 96.0F)).coerceIn(8.0F, 1024.0F),
+               (this.float(o, "volume", 1.0F)).coerceIn(0.0F, 2.0F),
+               (this.float(o, "interiorVolume", 0.8F)).coerceIn(0.0F, 2.0F),
                this.pair(o, "idlePitch", 1.0F, 1.1F),
                this.pair(o, "drivePitch", 0.9F, 1.3F),
                this.pair(o, "driveVolume", 0.15F, 1.0F),
                this.pair(o, "idleVolume", 1.0F, 1.0F),
-               RangesKt.coerceIn(this.float(o, "spoolUp", 0.0F), 0.0F, 30.0F),
-               RangesKt.coerceIn(this.float(o, "spoolDown", 0.0F), 0.0F, 30.0F)
+               (this.float(o, "spoolUp", 0.0F)).coerceIn(0.0F, 30.0F),
+               (this.float(o, "spoolDown", 0.0F)).coerceIn(0.0F, 30.0F)
             )
       }
    }
@@ -267,14 +267,14 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
             else
             VehicleAudioProfiles.Layer(
                var10000,
-               RangesKt.coerceIn(this.float(o, "range", range), 4.0F, 2048.0F),
+               (this.float(o, "range", range)).coerceIn(4.0F, 2048.0F),
                this.pair(o, "volume", 1.0F, 1.0F),
                this.pair(o, "pitch", 1.0F, 1.0F),
-               RangesKt.coerceIn(this.float(o, "from", from), 0.0F, 1.0F),
-               RangesKt.coerceIn(this.float(o, "near", near), 0.0F, 1024.0F),
+               (this.float(o, "from", from)).coerceIn(0.0F, 1.0F),
+               (this.float(o, "near", near)).coerceIn(0.0F, 1024.0F),
                this.sound(o, "start"),
-               RangesKt.coerceIn(this.float(o, "fullSpeed", 0.0F), 0.0F, 64.0F),
-               RangesKt.coerceIn(this.float(o, "lead", 1.5F), 0.0F, 5.0F)
+               (this.float(o, "fullSpeed", 0.0F)).coerceIn(0.0F, 64.0F),
+               (this.float(o, "lead", 1.5F)).coerceIn(0.0F, 5.0F)
             )
       }
    }
@@ -290,9 +290,9 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
             else
             VehicleAudioProfiles.Tracks(
                var10000,
-               RangesKt.coerceIn(this.float(o, "range", 48.0F), 4.0F, 512.0F),
-               RangesKt.coerceIn(this.float(o, "volume", 0.8F), 0.0F, 2.0F),
-               RangesKt.coerceIn(this.float(o, "fullSpeed", 0.5F), 0.05F, 5.0F)
+               (this.float(o, "range", 48.0F)).coerceIn(4.0F, 512.0F),
+               (this.float(o, "volume", 0.8F)).coerceIn(0.0F, 2.0F),
+               (this.float(o, "fullSpeed", 0.5F)).coerceIn(0.05F, 5.0F)
             )
       }
    }
@@ -310,9 +310,9 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
                var10000,
                this.sound(o, "start"),
                this.sound(o, "stop"),
-               RangesKt.coerceIn(this.float(o, "range", 32.0F), 4.0F, 256.0F),
-               RangesKt.coerceIn(this.float(o, "volume", 0.7F), 0.0F, 2.0F),
-               RangesKt.coerceIn(this.float(o, "fullRate", 20.0F), 0.5F, 180.0F)
+               (this.float(o, "range", 32.0F)).coerceIn(4.0F, 256.0F),
+               (this.float(o, "volume", 0.7F)).coerceIn(0.0F, 2.0F),
+               (this.float(o, "fullRate", 20.0F)).coerceIn(0.5F, 180.0F)
             )
       }
    }
@@ -325,7 +325,7 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
    @JvmStatic
    fun `prepare$lambda$0`(it: ResourceLocation): Boolean {
       val var10000: String = it.getPath()
-      return StringsKt.endsWith$default(var10000, ".json", false, 2, null)
+      return (var10000).endsWith(".json")
    }
 
    public data class Engine(start: ResourceLocation?,
@@ -542,13 +542,13 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
                return false
             } else if (!(this.stop == var2.stop)) {
                return false
-            } else if (Float.compare(this.startSeconds, var2.startSeconds) != 0) {
+            } else if (java.lang.Float.compare(this.startSeconds, var2.startSeconds) != 0) {
                return false
-            } else if (Float.compare(this.range, var2.range) != 0) {
+            } else if (java.lang.Float.compare(this.range, var2.range) != 0) {
                return false
-            } else if (Float.compare(this.volume, var2.volume) != 0) {
+            } else if (java.lang.Float.compare(this.volume, var2.volume) != 0) {
                return false
-            } else if (Float.compare(this.interiorVolume, var2.interiorVolume) != 0) {
+            } else if (java.lang.Float.compare(this.interiorVolume, var2.interiorVolume) != 0) {
                return false
             } else if (!(this.idlePitch == var2.idlePitch)) {
                return false
@@ -558,10 +558,10 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
                return false
             } else if (!(this.idleVolume == var2.idleVolume)) {
                return false
-            } else if (Float.compare(this.spoolUp, var2.spoolUp) != 0) {
+            } else if (java.lang.Float.compare(this.spoolUp, var2.spoolUp) != 0) {
                return false
             } else {
-               return Float.compare(this.spoolDown, var2.spoolDown) == 0
+               return java.lang.Float.compare(this.spoolDown, var2.spoolDown) == 0
             }
          }
       }
@@ -688,22 +688,22 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
             val var2: VehicleAudioProfiles.Layer = other as VehicleAudioProfiles.Layer
             if (!(this.loop == (other as VehicleAudioProfiles.Layer).loop)) {
                return false
-            } else if (Float.compare(this.range, var2.range) != 0) {
+            } else if (java.lang.Float.compare(this.range, var2.range) != 0) {
                return false
             } else if (!(this.volume == var2.volume)) {
                return false
             } else if (!(this.pitch == var2.pitch)) {
                return false
-            } else if (Float.compare(this.from, var2.from) != 0) {
+            } else if (java.lang.Float.compare(this.from, var2.from) != 0) {
                return false
-            } else if (Float.compare(this.near, var2.near) != 0) {
+            } else if (java.lang.Float.compare(this.near, var2.near) != 0) {
                return false
             } else if (!(this.start == var2.start)) {
                return false
-            } else if (Float.compare(this.fullSpeed, var2.fullSpeed) != 0) {
+            } else if (java.lang.Float.compare(this.fullSpeed, var2.fullSpeed) != 0) {
                return false
             } else {
-               return Float.compare(this.lead, var2.lead) == 0
+               return java.lang.Float.compare(this.lead, var2.lead) == 0
             }
          }
       }
@@ -968,12 +968,12 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
             val var2: VehicleAudioProfiles.Tracks = other as VehicleAudioProfiles.Tracks
             if (!(this.loop == (other as VehicleAudioProfiles.Tracks).loop)) {
                return false
-            } else if (Float.compare(this.range, var2.range) != 0) {
+            } else if (java.lang.Float.compare(this.range, var2.range) != 0) {
                return false
-            } else if (Float.compare(this.volume, var2.volume) != 0) {
+            } else if (java.lang.Float.compare(this.volume, var2.volume) != 0) {
                return false
             } else {
-               return Float.compare(this.fullSpeed, var2.fullSpeed) == 0
+               return java.lang.Float.compare(this.fullSpeed, var2.fullSpeed) == 0
             }
          }
       }
@@ -1065,12 +1065,12 @@ public object VehicleAudioProfiles : SimplePreparableReloadListener<Map<Resource
                return false
             } else if (!(this.stop == var2.stop)) {
                return false
-            } else if (Float.compare(this.range, var2.range) != 0) {
+            } else if (java.lang.Float.compare(this.range, var2.range) != 0) {
                return false
-            } else if (Float.compare(this.volume, var2.volume) != 0) {
+            } else if (java.lang.Float.compare(this.volume, var2.volume) != 0) {
                return false
             } else {
-               return Float.compare(this.fullRate, var2.fullRate) == 0
+               return java.lang.Float.compare(this.fullRate, var2.fullRate) == 0
             }
          }
       }

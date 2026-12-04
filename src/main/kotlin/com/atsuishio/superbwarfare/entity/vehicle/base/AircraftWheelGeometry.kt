@@ -32,7 +32,7 @@ internal object AircraftWheelGeometry {
    public fun sample(definition: AircraftTerrainContact, frame: Matrix4d): List<com.atsuishio.superbwarfare.entity.vehicle.base.AircraftWheelGeometry.Wheel> {
       val orientation: Quaterniond = frame.getNormalizedRotation(Quaterniond())
       val `$this$map$iv`: java.lang.Iterable = definition.getWheelContacts()
-      val `destination$iv$iv`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(`$this$map$iv`, 10))
+      val `destination$iv$iv`: java.util.Collection = ArrayList(10)
 
       for (Object item$iv$iv : $this$map$iv) {
          val wheel: AircraftWheelContact = `item$iv$iv` as AircraftWheelContact
@@ -43,7 +43,7 @@ internal object AircraftWheelGeometry {
             var10000 = AircraftWheelGeometry.Wheel(wheel, var53, orientation, null, null, 24, null)
          } else {
             val `$this$map$ivx`: java.lang.Iterable = (IntRange(0, 7)) as java.lang.Iterable
-            val `destination$iv$ivx`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(`$this$map$ivx`, 10))
+            val `destination$iv$ivx`: java.util.Collection = ArrayList(10)
             val `$i$f$reduce`: java.util.Iterator = `$this$map$ivx`.iterator()
 
             while ($i$f$reduce.hasNext()) {
@@ -58,7 +58,7 @@ internal object AircraftWheelGeometry {
             }
 
             val corners: java.util.List = `destination$iv$ivx` as java.util.List
-            val var35: java.util.Iterator = (`destination$iv$ivx` as java.util.List).iterator()
+            val var35 = (`destination$iv$ivx` as java.util.List).iterator()
             if (!var35.hasNext()) {
                throw NoSuchElementException()
             }
@@ -80,7 +80,7 @@ internal object AircraftWheelGeometry {
             }
 
             val supports: java.util.List = `destination$iv$ivxx` as java.util.List
-            val var44: java.util.Iterator = (`destination$iv$ivxx` as java.util.List).iterator()
+            val var44 = (`destination$iv$ivxx` as java.util.List).iterator()
             if (!var44.hasNext()) {
                throw UnsupportedOperationException("Empty collection can't be reduced.")
             }
@@ -107,7 +107,7 @@ internal object AircraftWheelGeometry {
 
    public fun envelope(wheels: List<com.atsuishio.superbwarfare.entity.vehicle.base.AircraftWheelGeometry.Wheel>): OBB {
       val min: java.lang.Iterable = wheels
-      val half: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(wheels, 10))
+      val half: java.util.Collection = ArrayList(10)
 
       for (Object item$iv$iv : $this$map$iv) {
          half.add(FixedWingContactSweep.Body((`item$iv$iv` as AircraftWheelGeometry.Wheel).terrainInfo().getOBB()).getBounds())
@@ -145,7 +145,7 @@ internal object AircraftWheelGeometry {
                }
 
                val var34: Vec3 = Vec3(var56, var56, var56)
-               val var46: java.util.Iterator = boxes.iterator()
+               val var46 = boxes.iterator()
                if (!var46.hasNext()) {
                   throw NoSuchElementException()
                } else {
@@ -155,7 +155,7 @@ internal object AircraftWheelGeometry {
                      var62 = Math.max(var62, (var46.next() as AABB).maxX)
                   }
 
-                  val var47: java.util.Iterator = boxes.iterator()
+                  val var47 = boxes.iterator()
                   if (!var47.hasNext()) {
                      throw NoSuchElementException()
                   } else {
@@ -165,7 +165,7 @@ internal object AircraftWheelGeometry {
                         var62 = Math.max(var62, (var47.next() as AABB).maxY)
                      }
 
-                     val var48: java.util.Iterator = boxes.iterator()
+                     val var48 = boxes.iterator()
                      if (!var48.hasNext()) {
                         throw NoSuchElementException()
                      } else {
@@ -199,7 +199,7 @@ internal object AircraftWheelGeometry {
    ): Map<String, Vec3> {
       val next: java.lang.Iterable = before
       var `destination$iv$iv`: java.util.Map = LinkedHashMap(
-         RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(before, 10)), 16)
+         (MapsKt.mapCapacity(10)).coerceAtLeast(16)
       )
 
       for (Object element$iv$iv : $this$associateBy$iv) {
@@ -209,14 +209,14 @@ internal object AircraftWheelGeometry {
       val old: java.util.Map = `destination$iv$iv`
       val `$this$associateBy$ivx`: java.lang.Iterable = after
       val `destination$iv$ivx`: java.util.Map = LinkedHashMap(
-         RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(after, 10)), 16)
+         (MapsKt.mapCapacity(10)).coerceAtLeast(16)
       )
 
       for (Object element$iv$iv : $this$associateBy$ivx) {
          `destination$iv$ivx`.put((var36 as AircraftWheelGeometry.Wheel).getId(), var36)
       }
 
-      val var25: java.util.Map = `destination$iv$ivx`
+      val var25 = `destination$iv$ivx`
       `destination$iv$iv` = LinkedHashMap(MapsKt.mapCapacity(expected.size()))
 
       val var33: java.lang.Iterable
@@ -263,7 +263,7 @@ internal object AircraftWheelGeometry {
       val var39: java.lang.Iterable
       for (Object element$iv$iv$iv : var39) {
          val var10001: Any = (var43 as Entry).getKey()
-         val var20: java.util.Iterator = ((var43 as Entry).getValue() as java.util.List).iterator()
+         val var20 = ((var43 as Entry).getValue() as java.util.List).iterator()
          if (!var20.hasNext()) {
             throw NoSuchElementException()
          }
@@ -316,7 +316,7 @@ internal object AircraftWheelGeometry {
       val gap: Double = current.y - floorY
       if (!(current.y - floorY <= 1.0E-5) && !(weight <= 0.0)) {
          val derivative: Double = (this.transform(this.pitchAround(frame, anchor, rollDegrees, 0.01), secondary).y - current.y) / 0.01
-         return if (Math.abs(derivative) < 1.0E-6) 0.0 else RangesKt.coerceIn(-gap / derivative * 0.15, -0.4, 0.4) * RangesKt.coerceIn(weight, 0.0, 1.0)
+         return if (Math.abs(derivative) < 1.0E-6) 0.0 else (-gap / derivative * 0.15).coerceIn(-0.4, 0.4) * (weight).coerceIn(0.0, 1.0)
       } else {
          return 0.0
       }

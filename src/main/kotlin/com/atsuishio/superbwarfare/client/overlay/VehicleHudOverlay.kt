@@ -170,7 +170,7 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
             }
 
             if (AircraftDamageSections.segmented(entity as VehicleEntity)) {
-               AircraftModuleHud.INSTANCE
+               AircraftModuleHud
                   .render(`$this$render`.getGuiGraphics(), entity as VehicleEntity, `$this$render`.getScreenWidth(), `$this$render`.getScreenHeight())
             }
 
@@ -220,7 +220,7 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
                   }
 
                   val it: Double = var19.toDouble()
-                  val var20: Double = if (!Double.isInfinite(it) && !Double.isNaN(it) && it >= 0.0) var19 else null
+                  val var20: Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it) && it >= 0.0) var19 else null
                   if (var20 == null) {
                      return
                   }
@@ -428,7 +428,7 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
                return this.displayKpvtBeltLabel(belt)
             default:
                val resourceId: String = belt.getName()
-               val consumer: String = if (!StringsKt.isBlank(resourceId)) resourceId else null
+               val consumer: String = if (!(resourceId).isBlank()) resourceId else null
                if (consumer != null) {
                   return INSTANCE.sanitizeDisplayText(INSTANCE.stripDisplayCountSuffix(consumer))
                }
@@ -436,7 +436,7 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
       }
 
       val selectedName: String = data.get(GunProp.NAME)
-      if (selectedName != null && !StringsKt.isBlank(selectedName) && !(selectedName == data.getDefault().getName()) && !this.isGenericDescriptor(selectedName)
+      if (selectedName != null && !(selectedName).isBlank() && !(selectedName == data.getDefault().getName()) && !this.isGenericDescriptor(selectedName)
          )
        {
          val var10002: String = Component.translatable(selectedName).getString()
@@ -456,14 +456,14 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
          var10000 = var14.stack().getDescriptionId()
          var10000 = var10000.toLowerCase(Locale.ROOT)
          val display: String = var14.stack().getHoverName().getString()
-         if (!StringsKt.contains$default(var10000, "level_", false, 2, null)
-            && !StringsKt.contains$default(var10000, "anti_ground", false, 2, null)
-            && !StringsKt.contains$default(var10000, "large_caliber", false, 2, null)
-            && !StringsKt.endsWith$default(var10000, "_ammo", false, 2, null)
+         if (!(var10000).contains("level_")
+            && !(var10000).contains("anti_ground")
+            && !(var10000).contains("large_caliber")
+            && !(var10000).endsWith("_ammo")
             && !this.isGenericDescriptor(var10000)
             && !this.isGenericDescriptor(display)) {
             val var9: String = this.sanitizeDisplayText(this.stripDisplayCountSuffix(display))
-            var10000 = if (!StringsKt.isBlank(var9)) var9 else null
+            var10000 = if (!(var9).isBlank()) var9 else null
             if (var10000 == null) {
                var10000 = ""
             }
@@ -482,7 +482,7 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
       run label44@{
          var7 = data.getDefault().getName()
          if (var7 != null) {
-            var7 = if (!StringsKt.isBlank(var7)) var7 else null
+            var7 = if (!(var7).isBlank()) var7 else null
             if (var7 != null) {
                return@label44
             }
@@ -506,7 +506,7 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
 
    private fun loadedAmmoLabel(vehicle: VehicleEntity, data: GunData): String {
       val available: Int = vehicle.getAmmo(data)
-      val count: String = if (available == Integer.MAX_VALUE) "∞" else String.valueOf(RangesKt.coerceAtLeast(available, 0))
+      val count: String = if (available == Integer.MAX_VALUE) "∞" else java.lang.String.valueOf((available).coerceAtLeast(0))
       if (data.reloading()) {
          return "$count · RELOADING"
       } else {
@@ -519,11 +519,11 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
       var var10000: String
       run label38@{
          var var4: String = belt.getName()
-         val var3: String = if (!StringsKt.isBlank(var4)) var4 else null
+         val var3: String = if (!(var4).isBlank()) var4 else null
          if (var3 != null) {
             var4 = INSTANCE.sanitizeDisplayText(INSTANCE.stripDisplayCountSuffix(var3))
             if (var4 != null) {
-               val it: String = if (!StringsKt.isBlank(var4)) var4 else null
+               val it: String = if (!(var4).isBlank()) var4 else null
                if (it != null) {
                   var10000 = it
                   return@label38
@@ -568,14 +568,14 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
          if (cursor > marker + 1 && cursor + 1 < result.length() && result.charAt(cursor) == '$' && Character.isLetter(result.charAt(cursor + 1))) {
             val var10000: String = result.substring(0, marker)
             val var10001: String = result.substring(cursor + 2)
-            result = StringsKt.trim("$var10000$var10001").toString()
-            marker = StringsKt.indexOf$default(result, '%', RangesKt.coerceAtMost(marker, result.length()), false, 4, null)
+            result = ("$var10000$var10001").trim().toString()
+            marker = StringsKt.indexOf$default(result, '%', (marker).coerceAtMost(result.length()), false, 4, null)
          } else {
             marker = StringsKt.indexOf$default(result, '%', marker + 1, false, 4, null)
          }
       }
 
-      return StringsKt.trim(Regex("\\s+").replace(result, " ")).toString()
+      return (Regex("\\s+").replace(result, " ")).trim().toString()
    }
 
    private fun stripDisplayCountSuffix(value: String): String {
@@ -586,7 +586,7 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
       }
 
       if (end < 2) {
-         return StringsKt.trim(value).toString()
+         return (value).trim().toString()
       } else {
          var digitStart: Int = end
 
@@ -595,7 +595,7 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
          }
 
          if (digitStart == end) {
-            return StringsKt.trim(value).toString()
+            return (value).trim().toString()
          } else {
             var marker: Int = digitStart
             if (digitStart > 0 && (value.charAt(digitStart - 1) == 's' || value.charAt(digitStart - 1) == 'S')) {
@@ -612,7 +612,7 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
                val var10000: String = value.substring(0, marker)
                return StringsKt.trimEnd(var10000).toString()
             } else {
-               return StringsKt.trim(value).toString()
+               return (value).trim().toString()
             }
          }
       }
@@ -626,12 +626,12 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
             if (var10000 != null) {
                var10000 = StringsKt.replace$default(var10000, '-', ' ', false, 4, null)
                if (var10000 != null) {
-                  return StringsKt.contains$default(var10000, "level 2 ap shell", false, 2, null)
-                     || StringsKt.contains$default(var10000, "small caliber armor piercing", false, 2, null)
-                     || StringsKt.contains$default(var10000, "large caliber armor piercing", false, 2, null)
-                     || StringsKt.contains$default(var10000, "medium anti ground missile", false, 2, null)
-                     || StringsKt.contains$default(var10000, "small anti ground missile", false, 2, null)
-                     || StringsKt.contains$default(var10000, "large anti ground missile", false, 2, null)
+                  return (var10000).contains("level 2 ap shell")
+                     || (var10000).contains("small caliber armor piercing")
+                     || (var10000).contains("large caliber armor piercing")
+                     || (var10000).contains("medium anti ground missile")
+                     || (var10000).contains("small anti ground missile")
+                     || (var10000).contains("large anti ground missile")
                }
             }
          }
@@ -643,7 +643,7 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
    private fun displayWeaponLine(data: GunData): String {
       val platform: String = this.displayWeaponName(data)
       var var4: String = INSTANCE.displayAmmoName(data)
-      val var7: String = if (!StringsKt.isBlank(var4) && !StringsKt.equals(var4, platform, true)) var4 else null
+      val var7: String = if (!(var4).isBlank() && !StringsKt.equals(var4, platform, true)) var4 else null
       if (var7 != null) {
          var4 = "$platform · $var7"
          if (var4 != null) {
@@ -664,11 +664,11 @@ public object VehicleHudOverlay : CommonOverlay("vehicle_hud") {
       align: com.atsuishio.superbwarfare.client.overlay.VehicleHudOverlay.HudTextAlign
    ) {
       val font: Font = Minecraft.getInstance().font
-      val boundedWidth: Int = RangesKt.coerceAtLeast(maxWidth, 1)
+      val boundedWidth: Int = (maxWidth).coerceAtLeast(1)
       val var10000: String = if (font.width(text) <= boundedWidth)
          text
          else
-         "${font.plainSubstrByWidth(text, RangesKt.coerceAtLeast(boundedWidth - font.width("…"), 0))}…"
+         "${font.plainSubstrByWidth(text, (boundedWidth - font.width("…")).coerceAtLeast(0))}…"
       val var14: Int = font.width(var10000)
       var var16: Int
       switch (VehicleHudOverlay.WhenMappings.$EnumSwitchMapping$2[align.ordinal()]) {

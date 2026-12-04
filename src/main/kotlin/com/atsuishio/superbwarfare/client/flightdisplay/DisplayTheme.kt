@@ -93,7 +93,7 @@ internal enum class DisplayTheme(metric: Boolean,
    fun {
       val `$this$associateBy$iv`: java.lang.Iterable = getEntries() as java.lang.Iterable
       val `destination$iv$iv`: java.util.Map = LinkedHashMap(
-         RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(`$this$associateBy$iv`, 10)), 16)
+         (MapsKt.mapCapacity(10)).coerceAtLeast(16)
       )
 
       for (Object element$iv$iv : $this$associateBy$iv) {
@@ -108,7 +108,7 @@ internal enum class DisplayTheme(metric: Boolean,
 
       public fun parseOrNull(raw: String?): DisplayTheme? {
          if (raw != null) {
-            var var10000: String = StringsKt.trim(raw).toString()
+            var var10000: String = (raw).trim().toString()
             if (var10000 != null) {
                var10000 = var10000.toUpperCase(Locale.ROOT)
                if (var10000 != null) {
@@ -269,91 +269,91 @@ internal enum class DisplayTheme(metric: Boolean,
             return name
          } else {
             val var10000: String = StringsKt.substringAfter$default(vehicleId, ':', null, 2, null).toLowerCase(Locale.ROOT)
-            if (StringsKt.contains$default(var10000, "md_11", false, 2, null)) {
+            if ((var10000).contains("md_11")) {
                return DisplayTheme.AIRLINER_3ENG
-            } else if (StringsKt.contains$default(var10000, "757", false, 2, null)) {
+            } else if ((var10000).contains("757")) {
                return DisplayTheme.AIRLINER_2ENG
-            } else if (!StringsKt.contains$default(var10000, "b_1b", false, 2, null) && !StringsKt.contains$default(var10000, "b_52", false, 2, null)) {
-               val heli: Boolean = isHelicopter || StringsKt.startsWith$default(var10000, "heli_", false, 2, null)
+            } else if (!(var10000).contains("b_1b") && !(var10000).contains("b_52")) {
+               val heli: Boolean = isHelicopter || (var10000).startsWith("heli_")
                val bare: String = StringsKt.removePrefix(var10000, "heli_")
                if (heli) {
-                  return if (!StringsKt.startsWith$default(bare, "mi_", false, 2, null) && !StringsKt.startsWith$default(bare, "ka_", false, 2, null))
+                  return if (!(bare).startsWith("mi_") && !(bare).startsWith("ka_"))
                      (
-                        if (!StringsKt.startsWith$default(bare, "tiger", false, 2, null)
-                              && !StringsKt.startsWith$default(bare, "aw", false, 2, null)
-                              && !StringsKt.startsWith$default(bare, "wildcat", false, 2, null)
-                              && !StringsKt.startsWith$default(bare, "lynx", false, 2, null)
-                              && !StringsKt.startsWith$default(bare, "nh", false, 2, null))
-                           (if (StringsKt.startsWith$default(bare, "z_", false, 2, null)) DisplayTheme.CN_PLAAF else DisplayTheme.HELI_US)
+                        if (!(bare).startsWith("tiger")
+                              && !(bare).startsWith("aw")
+                              && !(bare).startsWith("wildcat")
+                              && !(bare).startsWith("lynx")
+                              && !(bare).startsWith("nh"))
+                           (if ((bare).startsWith("z_")) DisplayTheme.CN_PLAAF else DisplayTheme.HELI_US)
                            else
                            DisplayTheme.HELI_EU
                      )
                      else
                      DisplayTheme.HELI_RU
                } else {
-                  return if (StringsKt.startsWith$default(bare, "su_30", false, 2, null)
-                        || StringsKt.startsWith$default(bare, "su_34", false, 2, null)
-                        || StringsKt.startsWith$default(bare, "su_35", false, 2, null)
-                        || StringsKt.startsWith$default(bare, "su_57", false, 2, null)
-                        || StringsKt.startsWith$default(bare, "mig_29kub", false, 2, null)
-                        || StringsKt.startsWith$default(bare, "mig_35", false, 2, null)
-                        || StringsKt.startsWith$default(bare, "mig_31bm", false, 2, null))
+                  return if ((bare).startsWith("su_30")
+                        || (bare).startsWith("su_34")
+                        || (bare).startsWith("su_35")
+                        || (bare).startsWith("su_57")
+                        || (bare).startsWith("mig_29kub")
+                        || (bare).startsWith("mig_35")
+                        || (bare).startsWith("mig_31bm"))
                      DisplayTheme.RU_MFI_COLOR
                      else
                      (
-                        if (StringsKt.startsWith$default(bare, "su_27", false, 2, null)
-                              || StringsKt.startsWith$default(bare, "su_33", false, 2, null)
-                              || StringsKt.startsWith$default(bare, "mig_29", false, 2, null))
+                        if ((bare).startsWith("su_27")
+                              || (bare).startsWith("su_33")
+                              || (bare).startsWith("mig_29"))
                            DisplayTheme.RU_SEI31
                            else
                            (
-                              if (!StringsKt.startsWith$default(bare, "mig_", false, 2, null)
-                                    && !StringsKt.startsWith$default(bare, "su_", false, 2, null)
-                                    && !StringsKt.startsWith$default(bare, "yak_", false, 2, null)
-                                    && !StringsKt.startsWith$default(bare, "tu_", false, 2, null)
-                                    && !StringsKt.startsWith$default(bare, "il_", false, 2, null)
-                                    && !StringsKt.startsWith$default(bare, "an_", false, 2, null))
+                              if (!(bare).startsWith("mig_")
+                                    && !(bare).startsWith("su_")
+                                    && !(bare).startsWith("yak_")
+                                    && !(bare).startsWith("tu_")
+                                    && !(bare).startsWith("il_")
+                                    && !(bare).startsWith("an_"))
                                  (
-                                    if (StringsKt.startsWith$default(bare, "j_29", false, 2, null)
-                                          || StringsKt.startsWith$default(bare, "j_32", false, 2, null)
-                                          || StringsKt.startsWith$default(bare, "j_35", false, 2, null)
-                                          || StringsKt.startsWith$default(bare, "ja_37", false, 2, null)
-                                          || StringsKt.startsWith$default(bare, "jas_39", false, 2, null)
-                                          || StringsKt.contains$default(bare, "gripen", false, 2, null)
-                                          || StringsKt.contains$default(bare, "viggen", false, 2, null))
+                                    if ((bare).startsWith("j_29")
+                                          || (bare).startsWith("j_32")
+                                          || (bare).startsWith("j_35")
+                                          || (bare).startsWith("ja_37")
+                                          || (bare).startsWith("jas_39")
+                                          || (bare).contains("gripen")
+                                          || (bare).contains("viggen"))
                                        DisplayTheme.SE_SAAB
                                        else
                                        (
-                                          if ((!StringsKt.startsWith$default(bare, "j_", false, 2, null) || bare == "j_26")
-                                                && !StringsKt.startsWith$default(bare, "fc_", false, 2, null)
-                                                && !StringsKt.startsWith$default(bare, "jf_", false, 2, null)
-                                                && !StringsKt.startsWith$default(bare, "q_", false, 2, null)
-                                                && !StringsKt.startsWith$default(bare, "h_", false, 2, null))
+                                          if ((!(bare).startsWith("j_") || bare == "j_26")
+                                                && !(bare).startsWith("fc_")
+                                                && !(bare).startsWith("jf_")
+                                                && !(bare).startsWith("q_")
+                                                && !(bare).startsWith("h_"))
                                              (
-                                                if (!StringsKt.contains$default(bare, "mirage", false, 2, null)
-                                                      && !StringsKt.contains$default(bare, "rafale", false, 2, null)
-                                                      && !StringsKt.contains$default(bare, "etendard", false, 2, null)
-                                                      && !StringsKt.contains$default(bare, "ouragan", false, 2, null)
-                                                      && !StringsKt.contains$default(bare, "vautour", false, 2, null)
-                                                      && !StringsKt.contains$default(bare, "mystere", false, 2, null))
+                                                if (!(bare).contains("mirage")
+                                                      && !(bare).contains("rafale")
+                                                      && !(bare).contains("etendard")
+                                                      && !(bare).contains("ouragan")
+                                                      && !(bare).contains("vautour")
+                                                      && !(bare).contains("mystere"))
                                                    (
-                                                      if (!StringsKt.contains$default(bare, "typhoon", false, 2, null)
-                                                            && !StringsKt.contains$default(bare, "eurofighter", false, 2, null)
-                                                            && !StringsKt.contains$default(bare, "tornado", false, 2, null)
-                                                            && !StringsKt.contains$default(bare, "harrier", false, 2, null))
+                                                      if (!(bare).contains("typhoon")
+                                                            && !(bare).contains("eurofighter")
+                                                            && !(bare).contains("tornado")
+                                                            && !(bare).contains("harrier"))
                                                          (
-                                                            if (StringsKt.startsWith$default(bare, "a_10", false, 2, null))
+                                                            if ((bare).startsWith("a_10"))
                                                                DisplayTheme.US_A10
                                                                else
                                                                (
-                                                                  if (!StringsKt.startsWith$default(bare, "fa_18", false, 2, null)
-                                                                        && !StringsKt.startsWith$default(bare, "ea_18", false, 2, null)
-                                                                        && !StringsKt.startsWith$default(bare, "f_14", false, 2, null))
+                                                                  if (!(bare).startsWith("fa_18")
+                                                                        && !(bare).startsWith("ea_18")
+                                                                        && !(bare).startsWith("f_14"))
                                                                      (
-                                                                        if (!StringsKt.startsWith$default(bare, "f_22", false, 2, null)
-                                                                              && !StringsKt.startsWith$default(bare, "f_35", false, 2, null)
-                                                                              && !StringsKt.startsWith$default(bare, "f_15ex", false, 2, null)
-                                                                              && !StringsKt.startsWith$default(bare, "b_21", false, 2, null))
+                                                                        if (!(bare).startsWith("f_22")
+                                                                              && !(bare).startsWith("f_35")
+                                                                              && !(bare).startsWith("f_15ex")
+                                                                              && !(bare).startsWith("b_21"))
                                                                            DisplayTheme.US_LEGACY
                                                                            else
                                                                            DisplayTheme.US_5THGEN

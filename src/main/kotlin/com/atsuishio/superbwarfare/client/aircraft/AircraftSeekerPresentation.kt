@@ -25,10 +25,10 @@ public class AircraftSeekerPresentation {
       )
       val previous: AircraftSeekerPresentation.Circle = this.circle
       val result: Double = this.circleTime
-      val alpha: Double = if (Double.isInfinite(this.circleTime) || Double.isNaN(result))
+      val alpha: Double = if (java.lang.Double.isInfinite(this.circleTime) || java.lang.Double.isNaN(result))
          1.0
          else
-         1 - Math.exp(-RangesKt.coerceIn(seconds - this.circleTime, 0.0, 0.2) * 24.toDouble())
+         1 - Math.exp(-(seconds - this.circleTime).coerceIn(0.0, 0.2) * 24.toDouble())
       val var21: AircraftSeekerPresentation.Circle = if (previous == null)
          desired
          else
@@ -51,9 +51,9 @@ public class AircraftSeekerPresentation {
 
       run label48@{
          val next: String = "$var10000:$var10001"
-         if (this.identity == next && !Double.isInfinite(seconds) && !Double.isNaN(seconds)) {
+         if (this.identity == next && !java.lang.Double.isInfinite(seconds) && !java.lang.Double.isNaN(seconds)) {
             val dt: Double = this.lastTime
-            if (!Double.isInfinite(this.lastTime) && !Double.isNaN(dt)) {
+            if (!java.lang.Double.isInfinite(this.lastTime) && !java.lang.Double.isNaN(dt)) {
                return@label48
             }
          }
@@ -63,7 +63,7 @@ public class AircraftSeekerPresentation {
          this.convergence = 0.0
       }
 
-      val var9: Double = RangesKt.coerceIn(seconds - this.lastTime, 0.0, 0.2)
+      val var9: Double = (seconds - this.lastTime).coerceIn(0.0, 0.2)
       this.lastTime = seconds
       this.convergence = if (seek.getReady())
          1.0
@@ -128,12 +128,12 @@ public class AircraftSeekerPresentation {
             return false
          } else {
             val var2: AircraftSeekerPresentation.Circle = other as AircraftSeekerPresentation.Circle
-            if (Double.compare(this.x, (other as AircraftSeekerPresentation.Circle).x) != 0) {
+            if (java.lang.Double.compare(this.x, (other as AircraftSeekerPresentation.Circle).x) != 0) {
                return false
-            } else if (Double.compare(this.y, var2.y) != 0) {
+            } else if (java.lang.Double.compare(this.y, var2.y) != 0) {
                return false
             } else {
-               return Double.compare(this.radius, var2.radius) == 0
+               return java.lang.Double.compare(this.radius, var2.radius) == 0
             }
          }
       }

@@ -90,7 +90,7 @@ internal object VehicleCameraResolver {
             if (request.getFirstPerson()
                && request.getVehicle().isFixedWingFlightVehicle()
                && !request.getVehicle().isPassengerStationLocalAimController(request.getPlayer() as Entity)) {
-               return FixedWingNoseCamera.INSTANCE
+               return FixedWingNoseCamera
                   .limit$superbwarfare(
                      request,
                      aircraftRotation$default(
@@ -135,7 +135,7 @@ internal object VehicleCameraResolver {
                   if (var20 && gunData != null) {
                      val cameraData: ShootPos = gunData.get(GunProp.SHOOT_POS)
                      val direction: java.lang.CharSequence = cameraData.getViewDirectionAttachment()
-                     if (direction != null && !StringsKt.isBlank(direction) || cameraData.getViewDirection() != null) {
+                     if (direction != null && !(direction).isBlank() || cameraData.getViewDirection() != null) {
                         if (INSTANCE.usesCoherentCameraAttachments(request.getVehicle(), request.getPlayer(), request.getFirstPerson())) {
                            val var27: VehicleCameraResolver.WeaponViewPose = INSTANCE.resolveWeaponViewPose(
                               request.getVehicle(),
@@ -254,7 +254,7 @@ internal object VehicleCameraResolver {
                if (var21 && gunData != null) {
                   val data: ShootPos = gunData.get(GunProp.SHOOT_POS)
                   val transform: java.lang.CharSequence = data.getViewAttachment()
-                  if (transform != null && !StringsKt.isBlank(transform) || data.getViewPosition() != null) {
+                  if (transform != null && !(transform).isBlank() || data.getViewPosition() != null) {
                      if (INSTANCE.usesCoherentCameraAttachments(request.getVehicle(), request.getPlayer(), request.getFirstPerson())) {
                         val var31: VehicleCameraResolver.WeaponViewPose = INSTANCE.resolveWeaponViewPose(
                            request.getVehicle(),
@@ -348,7 +348,7 @@ internal object VehicleCameraResolver {
                         )
                      if (request.getVehicle().isFixedWingFlightVehicle() && heldView == null) {
                         val offset: Vec2 = FixedWingDynamicCamera.offset(request.getVehicle(), request.getPartialTicks())
-                        if (!FixedWingCameraOrbit.INSTANCE
+                        if (!FixedWingCameraOrbit
                            .apply(
                               maxCameraPosition,
                               var29.m30(),
@@ -364,7 +364,7 @@ internal object VehicleCameraResolver {
                                     - ClientMouseHandler.freeCameraYaw
                               ),
                               offset.x,
-                              FixedWingCameraOrbit.INSTANCE
+                              FixedWingCameraOrbit
                                  .pitchOffsetForBranch(
                                     request.getVehicle().getResolvedChassisYaw(request.getPartialTicks()),
                                     if (thirdPersonFlight != null)
@@ -394,7 +394,7 @@ internal object VehicleCameraResolver {
 
    private fun helicopterChaseView(vehicle: VehicleEntity, partialTicks: Float, offset: Vec3): com.atsuishio.superbwarfare.client.camera.VehicleCameraResolver.HelicopterChaseView {
       val center: Vec3 = AircraftCameraPivot.center(vehicle, partialTicks)
-      val neutral: Matrix4d = VehicleVecUtils.INSTANCE
+      val neutral: Matrix4d = VehicleVecUtils
          .getClientVehicleYawOffsetTransform(vehicle, partialTicks)
          .setRotationYXZ(Math.toRadians(-(vehicle.getResolvedChassisYaw(partialTicks).toDouble())), 0.0, 0.0)
       val distance: Double = ClientMouseHandler.custom3pDistanceLerp
@@ -403,7 +403,7 @@ internal object VehicleCameraResolver {
       val lead: Vec2 = FixedWingDynamicCamera.offset(vehicle, partialTicks)
       return VehicleCameraResolver.HelicopterChaseView(
          center,
-         RangesKt.coerceAtLeast(center.distanceTo(Vec3(point.x, point.y, point.z)), 1.0),
+         (center.distanceTo(Vec3(point.x, point.y, point.z))).coerceAtLeast(1.0),
          Vec2((framing.x - ClientMouseHandler.freeCameraYaw + lead.x).toFloat(), (framing.y + ClientMouseHandler.freeCameraPitch + lead.y).toFloat())
       )
    }
@@ -436,8 +436,8 @@ internal object VehicleCameraResolver {
       val seat: Int = request.getVehicle().getSeatIndex(request.getPlayer() as Entity)
       if (!request.getFirstPerson()) {
          val type: Float = request.getPartialTicks()
-         if (!Float.isInfinite(type)
-            && !Float.isNaN(type)
+         if (!java.lang.Float.isInfinite(type)
+            && !java.lang.Float.isNaN(type)
             && request.getVehicle().isFixedWingFlightVehicle()
             && request.getPlayer().getVehicle() === request.getVehicle()
             && !request.getVehicle().isRemoved()
@@ -513,10 +513,10 @@ internal object VehicleCameraResolver {
       directionAttachment: String?
    ): com.atsuishio.superbwarfare.client.camera.VehicleCameraResolver.WeaponViewPose? {
       if (positionAttachment != null) {
-         var var10000: String = if (!StringsKt.isBlank(positionAttachment)) positionAttachment else null
+         var var10000: String = if (!(positionAttachment).isBlank()) positionAttachment else null
          if (var10000 != null) {
             if (directionAttachment != null) {
-               var10000 = if (!StringsKt.isBlank(directionAttachment)) directionAttachment else null
+               var10000 = if (!(directionAttachment).isBlank()) directionAttachment else null
                if (var10000 != null) {
                   val var10002: Level = vehicle.level()
                   val var10003: UUID = vehicle.getUUID()
@@ -560,11 +560,11 @@ internal object VehicleCameraResolver {
                   val var23: Vec2 = this.rotationFromDirection(var31.getAttachments().direction(var10000, Vec3(0.0, 0.0, 1.0)))
                   if (position != null && var23 != null) {
                      var var25: Double = position.x
-                     if (!Double.isInfinite(position.x) && !Double.isNaN(var25)) {
+                     if (!java.lang.Double.isInfinite(position.x) && !java.lang.Double.isNaN(var25)) {
                         var25 = position.y
-                        if (!Double.isInfinite(position.y) && !Double.isNaN(var25)) {
+                        if (!java.lang.Double.isInfinite(position.y) && !java.lang.Double.isNaN(var25)) {
                            var25 = position.z
-                           if (!Double.isInfinite(position.z) && !Double.isNaN(var25)) {
+                           if (!java.lang.Double.isInfinite(position.z) && !java.lang.Double.isNaN(var25)) {
                               val var28: VehicleCameraResolver.WeaponViewPose = VehicleCameraResolver.WeaponViewPose(position, var23)
                               if (var20 != null && !var20.getContinuityReprojected()) {
                                  heldWeaponViews.put(player.getUUID(), VehicleCameraResolver.HeldWeaponView(key, var20, vehicle.level().getGameTime()))
@@ -637,7 +637,7 @@ internal object VehicleCameraResolver {
          zooming,
          vehicle.getAimPresentationEpoch(),
          vehicle.level().getGameTime(),
-         Float.floatToRawIntBits(partialTicks)
+         java.lang.Float.floatToRawIntBits(partialTicks)
       )
       val pose: VehicleCameraResolver.CachedSeatPose = cachedSeatPoses.get(player.getUUID())
       if (pose != null) {
@@ -651,7 +651,7 @@ internal object VehicleCameraResolver {
       cachedSeatPoses.put(player.getUUID(), VehicleCameraResolver.CachedSeatPose(key, var13))
 
       while (cachedSeatPoses.size() > 64) {
-         val var14: java.util.Iterator = cachedSeatPoses.entrySet().iterator()
+         val var14 = cachedSeatPoses.entrySet().iterator()
          if (!var14.hasNext()) {
             break
          }
@@ -687,11 +687,11 @@ internal object VehicleCameraResolver {
          heldWeaponViews.remove(request.getPlayer().getUUID())
          if (VehicleCameraResolver.CameraSessionKey.copy$default(previous, null, null, null, false, false, null, current.getPresentationEpoch(), 63, null)
             == current) {
-            val var10000: VehicleSeatPoseResolver = VehicleSeatPoseResolver.INSTANCE
+            val var10000: VehicleSeatPoseResolver = VehicleSeatPoseResolver
             val var10001: UUID = request.getPlayer().getUUID()
             var10000.invalidateAuthoritativePassenger(var10001)
          } else {
-            val var9: VehicleSeatPoseResolver = VehicleSeatPoseResolver.INSTANCE
+            val var9: VehicleSeatPoseResolver = VehicleSeatPoseResolver
             val var10: UUID = request.getPlayer().getUUID()
             var9.invalidatePassenger(var10)
          }
@@ -700,7 +700,7 @@ internal object VehicleCameraResolver {
       cameraSessions.put(request.getPlayer().getUUID(), current)
 
       while (cameraSessions.size() > 64) {
-         val var8: java.util.Iterator = cameraSessions.entrySet().iterator()
+         val var8 = cameraSessions.entrySet().iterator()
          if (!var8.hasNext()) {
             break
          }
@@ -959,7 +959,7 @@ internal object VehicleCameraResolver {
             if (!(this.center == (other as VehicleCameraResolver.ChaseFrame).center)) {
                return false
             } else {
-               return Double.compare(this.radius, var2.radius) == 0
+               return java.lang.Double.compare(this.radius, var2.radius) == 0
             }
          }
       }
@@ -1069,7 +1069,7 @@ internal object VehicleCameraResolver {
             val var2: VehicleCameraResolver.HelicopterChaseView = other as VehicleCameraResolver.HelicopterChaseView
             if (!(this.center == (other as VehicleCameraResolver.HelicopterChaseView).center)) {
                return false
-            } else if (Double.compare(this.radius, var2.radius) != 0) {
+            } else if (java.lang.Double.compare(this.radius, var2.radius) != 0) {
                return false
             } else {
                return this.rotation == var2.rotation

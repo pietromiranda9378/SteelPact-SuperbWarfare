@@ -58,7 +58,7 @@ internal object AircraftTerrainContactQuery {
                               if (`$this$all$iv` is java.util.Collection && (`$this$all$iv` as java.util.Collection).isEmpty()) {
                                  var10000 = true
                               } else {
-                                 val var34: java.util.Iterator = `$this$all$iv`.iterator()
+                                 val var34 = `$this$all$iv`.iterator()
 
                                  while (true) {
                                     if (!var34.hasNext()) {
@@ -145,7 +145,7 @@ internal object AircraftTerrainContactQuery {
             return AircraftTerrainMotionSolver.Query(null, gear, var44.getComplete())
          } else {
             val var49: Boolean = var42 && var56.y > 0.5
-            val depth: Double = if (var42 && var56.y > 0.5) RangesKt.coerceAtLeast(var38, 0.0) else raw.getPenetrationDepth()
+            val depth: Double = if (var42 && var56.y > 0.5) (var38).coerceAtLeast(0.0) else raw.getPenetrationDepth()
             return AircraftTerrainMotionSolver.Query(
                if ((!gear || AircraftTerrainMotionSolver.acceptsGearContact(var56, box))
                      && (!var49 || !(var38 <= 1.0E-4) || !(movement.dot(var56) >= -1.0E-9))

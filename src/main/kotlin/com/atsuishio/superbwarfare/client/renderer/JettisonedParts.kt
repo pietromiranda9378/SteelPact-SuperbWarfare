@@ -74,7 +74,7 @@ public object JettisonedParts {
             null
          )
          AircraftDebrisMotion.placeOn$default(motion, surface, 0, 2, null)
-         parts.add(JettisonedParts.Part(motion, visual, RangesKt.coerceIn(halfExtents.length(), 0.25, 16.0), lifeTicks))
+         parts.add(JettisonedParts.Part(motion, visual, (halfExtents.length()).coerceIn(0.25, 16.0), lifeTicks))
       }
    }
 
@@ -85,11 +85,11 @@ public object JettisonedParts {
 
    private fun finite(v: Vec3): Boolean {
       var var2: Double = v.x
-      if (!Double.isInfinite(v.x) && !Double.isNaN(var2)) {
+      if (!java.lang.Double.isInfinite(v.x) && !java.lang.Double.isNaN(var2)) {
          var2 = v.y
-         if (!Double.isInfinite(v.y) && !Double.isNaN(var2)) {
+         if (!java.lang.Double.isInfinite(v.y) && !java.lang.Double.isNaN(var2)) {
             var2 = v.z
-            if (!Double.isInfinite(v.z) && !Double.isNaN(var2)) {
+            if (!java.lang.Double.isInfinite(v.z) && !java.lang.Double.isNaN(var2)) {
                return true
             }
          }
@@ -127,8 +127,8 @@ public object JettisonedParts {
             val level: ClientLevel = mc.level
             if (!mc.isPaused() && !parts.isEmpty()) {
                parts.removeIf(JettisonedParts::tick$lambda$3)
-               var var10000: java.util.Iterator = parts.iterator()
-               val var4: java.util.Iterator = var10000
+               var var10000 = parts.iterator()
+               val var4 = var10000
 
                while (var4.hasNext()) {
                   var10000 = (java.util.Iterator)var4.next()
@@ -150,8 +150,8 @@ public object JettisonedParts {
                val camera: Vec3 = event.getCamera().getPosition()
                val buffers: BufferSource = mc.renderBuffers().bufferSource()
                val pose: PoseStack = event.getPoseStack()
-               var var10000: java.util.Iterator = parts.iterator()
-               val var7: java.util.Iterator = var10000
+               var var10000 = parts.iterator()
+               val var7 = var10000
 
                while (var7.hasNext()) {
                   var10000 = (java.util.Iterator)var7.next()
@@ -188,7 +188,7 @@ public object JettisonedParts {
 
    @JvmStatic
    fun `surface$lambda$1`(from: Vec3, depth: Double): Double {
-      return AircraftDebrisContact.INSTANCE
+      return AircraftDebrisContact
          .surface(
             from,
             depth,
@@ -225,7 +225,7 @@ public object JettisonedParts {
 
    @JvmStatic
    fun `tick$lambda$5$lambda$4`(start: Vec3, end: Vec3): AircraftDebrisMotion.Contact {
-      return AircraftDebrisContact.INSTANCE
+      return AircraftDebrisContact
          .relaxedSweep(
             start,
             end,

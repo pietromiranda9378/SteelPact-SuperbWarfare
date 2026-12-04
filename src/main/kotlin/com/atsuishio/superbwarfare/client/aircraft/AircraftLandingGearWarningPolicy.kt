@@ -16,7 +16,7 @@ internal class AircraftLandingGearWarningPolicy {
       }
 
       if (vehicle != null && !gearRetracted) {
-         if (Double.isInfinite(speedKmh) || Double.isNaN(speedKmh)) {
+         if (java.lang.Double.isInfinite(speedKmh) || java.lang.Double.isNaN(speedKmh)) {
             return false
          } else {
             if (speedKmh < 80.0) {

@@ -47,8 +47,8 @@ public object FarVehicleRenderer {
 
    @JvmStatic
    public fun beginSensorPass(): Runnable {
-      val var10000: java.util.Set = drawn
-      val previous: java.util.List = CollectionsKt.toList(var10000)
+      val var10000 = drawn
+      val previous: java.util.List = (var10000).toList()
       val wasRendering: Boolean = rendering
       val fog: Float = activeVanillaFogStart
       drawn.clear()
@@ -129,7 +129,7 @@ public object FarVehicleRenderer {
             if (!vehicles && ClientProjectileTerrainImpacts.projectionRadius() == 0) {
                if (vehicleLevel != null) {
                   FarVehicleDiagnostics.renderPass$default(
-                     FarVehicleDiagnostics.INSTANCE,
+                     FarVehicleDiagnostics,
                      level.getGameTime(),
                      FarVehicleClient.getStore().values().size(),
                      0,
@@ -148,7 +148,7 @@ public object FarVehicleRenderer {
                   && (mc.player == null || !mc.player.hasEffect(MobEffects.DARKNESS))) {
                   val range: Int = FarEffectsClient.renderRadius()
                   val origin: Vec3 = camera.getPosition()
-                  val var10000: java.util.List = if (!vehicles)
+                  val var10000 = if (!vehicles)
                      emptyList()
                      else
                      SequencesKt.toList(
@@ -162,7 +162,7 @@ public object FarVehicleRenderer {
                         FarTerrainClient.prioritize(emptyList())
                      }
 
-                     FarVehicleDiagnostics.renderPass$default(FarVehicleDiagnostics.INSTANCE, level.getGameTime(), 0, 0, 0, range, "EMPTY_FRAME", 0, 64, null)
+                     FarVehicleDiagnostics.renderPass$default(FarVehicleDiagnostics, level.getGameTime(), 0, 0, 0, range, "EMPTY_FRAME", 0, 64, null)
                   } else {
                      run label669@{
                         val oldProjection: java.lang.Iterable = var10000
@@ -200,7 +200,7 @@ public object FarVehicleRenderer {
                            }
                         }
 
-                        val var72: java.util.List = projection as java.util.List
+                        val var72 = projection as java.util.List
                         val var73: Matrix4f = Matrix4f(RenderSystem.getProjectionMatrix() as Matrix4fc)
                         val var74: Frustum = Frustum(event.getPoseStack().last().pose(), var73)
                         var74.prepare(origin.x, origin.y, origin.z)
@@ -258,7 +258,7 @@ public object FarVehicleRenderer {
                               }
                            }
 
-                           val var10001: java.util.Collection = `destination$iv$ivx` as java.util.List
+                           val var10001 = `destination$iv$ivx` as java.util.List
                            val var10002: Any = FarVehicleRenderConfig.MAX_VEHICLES.get()
 
                            for (Triple var86 : this.drawOrder$superbwarfare(
@@ -348,18 +348,18 @@ public object FarVehicleRenderer {
    internal fun <T> drawOrder(visible: Collection<T>, limit: Int, distanceSquared: (T) -> Double): List<T> {
       return CollectionsKt.asReversed(
          CollectionsKt.take(
-            CollectionsKt.sortedWith(visible, new FarVehicleRenderer$drawOrder$$inlined$sortedBy$1(distanceSquared)), RangesKt.coerceAtLeast(limit, 0)
+            (visible).sortedWith(new FarVehicleRenderer$drawOrder$$inlined$sortedBy$1(distanceSquared)), (limit).coerceAtLeast(0)
          )
       )
    }
 
    internal fun extendedProjection(original: Matrix4f, far: Float): Matrix4f? {
       val near: Float = original.m32() / (original.m22() - 1.0F)
-      return if (!Float.isInfinite(near)
-            && !Float.isNaN(near)
+      return if (!java.lang.Float.isInfinite(near)
+            && !java.lang.Float.isNaN(near)
             && !(near <= 0.0F)
-            && !Float.isInfinite(far)
-            && !Float.isNaN(far)
+            && !java.lang.Float.isInfinite(far)
+            && !java.lang.Float.isNaN(far)
             && !(far <= near))
          Matrix4f(original as Matrix4fc).m22(-(far + near) / (far - near)).m32(-(2.0F * far * near) / (far - near))
          else
@@ -421,9 +421,9 @@ public object FarVehicleRenderer {
             return false
          } else {
             val var2: FarVehicleRenderer.VehicleFog = other as FarVehicleRenderer.VehicleFog
-            if (Float.compare(this.start, (other as FarVehicleRenderer.VehicleFog).start) != 0) {
+            if (java.lang.Float.compare(this.start, (other as FarVehicleRenderer.VehicleFog).start) != 0) {
                return false
-            } else if (Float.compare(this.end, var2.end) != 0) {
+            } else if (java.lang.Float.compare(this.end, var2.end) != 0) {
                return false
             } else {
                return this.buffers == var2.buffers

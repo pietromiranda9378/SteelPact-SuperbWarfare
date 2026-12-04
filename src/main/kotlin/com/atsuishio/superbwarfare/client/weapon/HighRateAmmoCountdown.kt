@@ -35,7 +35,7 @@ internal class HighRateAmmoCountdown {
                return this.snap(raw, now)
             }
 
-            this.interval = RangesKt.coerceAtLeast(60000000000L / due, 1L)
+            this.interval = (60000000000L / due).coerceAtLeast(1L)
             if ((this.displayed.toLong() - raw) * this.interval > 1000000000L) {
                return this.snap(raw, now)
             }
@@ -75,7 +75,7 @@ internal class HighRateAmmoCountdown {
       }
 
       public fun unitsPerMinute(logicalRpm: Long, unitsPerShot: Int): Long {
-         return RangesKt.coerceAtMost(RangesKt.coerceAtLeast(logicalRpm, 0L) * RangesKt.coerceAtLeast(unitsPerShot, 0).toLong(), 60000000000L)
+         return ((logicalRpm).coerceAtLeast(0L) * (unitsPerShot).coerceAtLeast(0).toLong()).coerceAtMost(60000000000L)
       }
    }
 }

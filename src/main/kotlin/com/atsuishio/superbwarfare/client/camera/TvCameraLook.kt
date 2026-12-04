@@ -2,15 +2,15 @@ package com.atsuishio.superbwarfare.client.camera
 
 public object TvCameraLook {
    public fun turn(yaw: Double, pitch: Double, deltaYaw: Double, deltaPitch: Double, zoom: Double): com.atsuishio.superbwarfare.client.camera.TvCameraLook.Angles {
-      return if (!Double.isInfinite(deltaYaw)
-            && !Double.isNaN(deltaYaw)
-            && !Double.isInfinite(deltaPitch)
-            && !Double.isNaN(deltaPitch)
-            && !Double.isInfinite(zoom)
-            && !Double.isNaN(zoom)
+      return if (!java.lang.Double.isInfinite(deltaYaw)
+            && !java.lang.Double.isNaN(deltaYaw)
+            && !java.lang.Double.isInfinite(deltaPitch)
+            && !java.lang.Double.isNaN(deltaPitch)
+            && !java.lang.Double.isInfinite(zoom)
+            && !java.lang.Double.isNaN(zoom)
             && !(zoom < 1.0))
          TvCameraLook.Angles(
-            yaw + deltaYaw / zoom - Math.floor((yaw + deltaYaw / zoom + 180.0) / 360.0) * 360.0, RangesKt.coerceIn(pitch + deltaPitch / zoom, -89.9, 89.9)
+            yaw + deltaYaw / zoom - Math.floor((yaw + deltaYaw / zoom + 180.0) / 360.0) * 360.0, (pitch + deltaPitch / zoom).coerceIn(-89.9, 89.9)
          )
          else
          TvCameraLook.Angles(yaw, pitch)
@@ -52,10 +52,10 @@ public object TvCameraLook {
             return false
          } else {
             val var2: TvCameraLook.Angles = other as TvCameraLook.Angles
-            if (Double.compare(this.yaw, (other as TvCameraLook.Angles).yaw) != 0) {
+            if (java.lang.Double.compare(this.yaw, (other as TvCameraLook.Angles).yaw) != 0) {
                return false
             } else {
-               return Double.compare(this.pitch, var2.pitch) == 0
+               return java.lang.Double.compare(this.pitch, var2.pitch) == 0
             }
          }
       }

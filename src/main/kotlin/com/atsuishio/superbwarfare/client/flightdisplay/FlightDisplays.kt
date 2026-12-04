@@ -105,12 +105,12 @@ public object FlightDisplays {
 
    internal fun isAirlinerId(id: String): Boolean {
       val var10000: String = StringsKt.substringAfter$default(id, ':', null, 2, null).toLowerCase(Locale.ROOT)
-      return StringsKt.contains$default(var10000, "757", false, 2, null) || StringsKt.contains$default(var10000, "md_11", false, 2, null)
+      return (var10000).contains("757") || (var10000).contains("md_11")
    }
 
    internal fun quantizeAspect(aspect: Float): Int {
-      return if (!Float.isInfinite(aspect) && !Float.isNaN(aspect) && !(Math.abs(aspect - 1.0F) <= 0.08F))
-         RangesKt.coerceIn(MathKt.roundToInt(RangesKt.coerceIn(aspect, 0.45F, 2.2F) * 20.0F), 9, 44)
+      return if (!java.lang.Float.isInfinite(aspect) && !java.lang.Float.isNaN(aspect) && !(Math.abs(aspect - 1.0F) <= 0.08F))
+         (kotlin.math.round(RangesKt.coerceIn(aspect, 0.45F, 2.2F) * 20.0F).toInt()).coerceIn(9, 44)
          else
          20
    }
@@ -120,8 +120,8 @@ public object FlightDisplays {
       if (Math.abs(aspectBucket.toFloat() / 20.0F - 1.0F) <= 0.08F) {
          return FlightDisplays.AspectTransform(1.0F, 1.0F, 0.0F, 0.0F)
       } else {
-         val scaleX: Float = if (aspect > 1.0F) RangesKt.coerceIn(1.0F / aspect, 0.45F, 1.0F) else 1.0F
-         val scaleY: Float = if (aspect < 1.0F) RangesKt.coerceIn(aspect, 0.45F, 1.0F) else 1.0F
+         val scaleX: Float = if (aspect > 1.0F) (1.0F / aspect).coerceIn(0.45F, 1.0F) else 1.0F
+         val scaleY: Float = if (aspect < 1.0F) (aspect).coerceIn(0.45F, 1.0F) else 1.0F
          return FlightDisplays.AspectTransform(scaleX, scaleY, 256.0F * (1.0F - scaleX), 256.0F * (1.0F - scaleY))
       }
    }
@@ -206,10 +206,10 @@ public object FlightDisplays {
                         }
                      )
                )
-            val var29: LinkedHashSet = LinkedHashSet()
+            val var29 = LinkedHashSet()
             var29.add(primary)
             var29.addAll(var36)
-            return CollectionsKt.toList(var29)
+            return (var29).toList()
          }
       }
    }
@@ -222,7 +222,7 @@ public object FlightDisplays {
          val var10000: Int
          if (display.defaultPage != null) {
             val target: DisplayPageKind = DisplayPageKind.Companion.parseOrNull(display.defaultPage)
-            var10000 = if (target != null) RangesKt.coerceAtLeast(pages.indexOf(target), 0) else 0
+            var10000 = if (target != null) (pages.indexOf(target)).coerceAtLeast(0) else 0
          } else {
             var10000 = 0
          }
@@ -276,7 +276,7 @@ public object FlightDisplays {
             }
          }
 
-         val var16: java.util.List = `destination$iv$ivx` as java.util.List
+         val var16 = `destination$iv$ivx` as java.util.List
          val `$this$filter$ivxx`: java.lang.Iterable = candidates
          val `destination$iv$ivxx`: java.util.Collection = ArrayList()
 
@@ -300,12 +300,12 @@ public object FlightDisplays {
             }
          }
 
-         val var20: java.util.List = if (leftSide) var16 else `destination$iv$ivxx` as java.util.List
+         val var20 = if (leftSide) var16 else `destination$iv$ivxx` as java.util.List
          if (!(if (leftSide) var16 else `destination$iv$ivxx` as java.util.List).isEmpty()) {
             return var20
          } else {
             val var22: Int = candidates.size() / 2
-            return if (leftSide) candidates.subList(0, RangesKt.coerceAtLeast(var22, 1)) else candidates.subList(var22, candidates.size())
+            return if (leftSide) candidates.subList(0, (var22).coerceAtLeast(1)) else candidates.subList(var22, candidates.size())
          }
       }
    }
@@ -317,7 +317,7 @@ public object FlightDisplays {
       } else {
          val isAirliner: Boolean = this.isAirlinerId$superbwarfare(vehicleId)
          var lastKind: DisplayPageKind = null
-         val var9: java.util.Iterator = indices.iterator()
+         val var9 = indices.iterator()
 
          while (var9.hasNext()) {
             val idx: Int = (var9.next() as java.lang.Number).toInt()
@@ -334,7 +334,7 @@ public object FlightDisplays {
                   run label29@{
                      if (d.defaultPage != null) {
                         val var23: DisplayPageKind = DisplayPageKind.Companion.parseOrNull(d.defaultPage)
-                        val var24: Int = if (var23 != null) RangesKt.coerceAtLeast(pages.indexOf(var23), 0) else null
+                        val var24: Int = if (var23 != null) (pages.indexOf(var23)).coerceAtLeast(0) else null
                         if (var24 != null) {
                            var22 = var24
                            return@label29
@@ -368,7 +368,7 @@ public object FlightDisplays {
          lastLivePaint = 0L
          val var10000: Double = this.activeRadarRangeOverride$superbwarfare()
          if (var10000 != null) {
-            var6 = "${MathKt.roundToInt(var10000.toDouble())}m"
+            var6 = "${kotlin.math.round(var10000.toDouble()).toInt()}m"
             if (var6 != null) {
                return@label20
             }
@@ -466,8 +466,8 @@ public object FlightDisplays {
    }
 
    public fun resetResources() {
-      val oldLive: java.util.List = CollectionsKt.toList(liveSlots)
-      val oldStill: java.util.List = CollectionsKt.toList(stillSlots)
+      val oldLive: java.util.List = (liveSlots).toList()
+      val oldStill: java.util.List = (stillSlots).toList()
       liveSlots.clear()
       liveSpecToSlot.clear()
       stillSlots.clear()
@@ -519,7 +519,7 @@ public object FlightDisplays {
             stillSlots.add(var5)
             var10000 = var5
          } else {
-            val var18: java.util.Iterator = stillSlots.iterator()
+            val var18 = stillSlots.iterator()
             if (!var18.hasNext()) {
                throw NoSuchElementException()
             }
@@ -599,7 +599,7 @@ public object FlightDisplays {
 
             HeadUpDisplay.renderTick(event.renderTickTime)
             if (!stillRequested.isEmpty()) {
-               val mc: java.util.List = CollectionsKt.toList(stillRequested)
+               val mc: java.util.List = (stillRequested).toList()
                stillRequested.clear()
 
                for (FlightDisplays.RenderSpec spec : pending) {
@@ -777,7 +777,7 @@ public object FlightDisplays {
                                        if (specs is java.util.Collection && (specs as java.util.Collection).isEmpty()) {
                                           var82 = false
                                        } else {
-                                          val var68: java.util.Iterator = `$this$any$ivxxxx`.iterator()
+                                          val var68 = `$this$any$ivxxxx`.iterator()
 
                                           while (true) {
                                              if (!var68.hasNext()) {
@@ -800,8 +800,8 @@ public object FlightDisplays {
                                        try {
                                           liveSpecToSlot.clear()
                                           var var65: Int = 0
-                                          val var83: java.util.Iterator = specs.iterator()
-                                          val var67: java.util.Iterator = var83
+                                          val var83 = specs.iterator()
+                                          val var67 = var83
 
                                           while (var67.hasNext()) {
                                              val var84: Any = var67.next()
@@ -971,7 +971,7 @@ public object FlightDisplays {
                                  val itemx: FlightDisplays.DrawItem = var91 as FlightDisplays.DrawItem
                                  var91 = (var91 as FlightDisplays.DrawItem).getTexture()
                                  if (var91 != null) {
-                                    var var62: ArrayList = texGroupItems.get(var91)
+                                    var var62 = texGroupItems.get(var91)
                                     if (var62 == null) {
                                        var62 = ArrayList(4)
                                        texGroupItems.put((ResourceLocation)var91, var62)
@@ -1061,7 +1061,7 @@ public object FlightDisplays {
                               gIdx = 0
 
                               for (int var50 = texGroupOrder.size(); i < var50; i++) {
-                                 val var105: ArrayList = texGroupItems.get(texGroupOrder.get(gIdx))
+                                 val var105 = texGroupItems.get(texGroupOrder.get(gIdx))
                                  if (var105 != null) {
                                     var105.clear()
                                  }
@@ -1096,7 +1096,7 @@ public object FlightDisplays {
       val h: Float = q.getHalf()
       val v: Float = q.getHalfHeight()
       val corners: Array<FloatArray> = new float[][]{{-h, v, 0.0F, 1.0F}, {-h, -v, 0.0F, 0.0F}, {h, -v, 1.0F, 0.0F}, {h, v, 1.0F, 1.0F}}
-      val var11: FloatArray = new float[40]
+      val var11: FloatArray = FloatArray(40)
       var var15: Int = 0
 
       for (int i = 0; i < 4; i++) {
@@ -1129,7 +1129,7 @@ public object FlightDisplays {
    }
 
    private fun dome(q: com.atsuishio.superbwarfare.client.flightdisplay.FlightDisplays.Quad, sx: Float, sy: Float): Float {
-      return Math.min(q.getHalf(), q.getHalfHeight()) * 0.05F * (1.0F - RangesKt.coerceAtMost((sx * sx + sy * sy) / 2.0F, 1.0F))
+      return Math.min(q.getHalf(), q.getHalfHeight()) * 0.05F * (1.0F - ((sx * sx + sy * sy) / 2.0F).coerceAtMost(1.0F))
    }
 
    private fun crtPoint(q: com.atsuishio.superbwarfare.client.flightdisplay.FlightDisplays.Quad, tx: Float, ty: Float, lift: Float): Vector3f {
@@ -1143,23 +1143,23 @@ public object FlightDisplays {
    private fun buildCrtMesh(q: com.atsuishio.superbwarfare.client.flightdisplay.FlightDisplays.Quad): com.atsuishio.superbwarfare.client.flightdisplay.FlightDisplays.CrtMesh {
       val n: Int = 6
       val verts: Int = 6 * 6 * 8
-      val glassPos: FloatArray = new float[6 * 6 * 8 * 3]
-      val rasterPos: FloatArray = new float[6 * 6 * 8 * 3]
-      val rasterUv: FloatArray = new float[verts * 2]
-      val bloomPos: FloatArray = new float[verts * 3]
-      val sheenPos: FloatArray = new float[verts * 3]
-      val sheenAlpha: FloatArray = new float[verts]
+      val glassPos: FloatArray = FloatArray(6 * 6 * 8 * 3)
+      val rasterPos: FloatArray = FloatArray(6 * 6 * 8 * 3)
+      val rasterUv: FloatArray = FloatArray(verts * 2)
+      val bloomPos: FloatArray = FloatArray(verts * 3)
+      val sheenPos: FloatArray = FloatArray(verts * 3)
+      val sheenAlpha: FloatArray = FloatArray(verts)
       var rasterGrid: Int = 0
       var bloomGrid: Int = 6 + 1
 
       var sheenGrid: Array<Array<Vector3f>>
-      for (sheenGrid = new Vector3f[6 + 1][]; rasterGrid < bloomGrid; rasterGrid++) {
+      for (sheenGrid = arrayOfNulls<Vector3f>(6 + 1)[]; rasterGrid < bloomGrid; rasterGrid++) {
          val sheenA: Int = rasterGrid
          var vIdx: Int = 0
          val cornerDi: Int = n + 1
 
          val cornerDj: Array<Vector3f>
-         for (cornerDj = new Vector3f[n + 1]; vIdx < cornerDi; vIdx++) {
+         for (cornerDj = arrayOfNulls<Vector3f>(n + 1); vIdx < cornerDi; vIdx++) {
             cornerDj[vIdx] = q.point(
                (-1.0F + 2.0F * sheenA.toFloat() / n.toFloat()) * q.getHalf(),
                (-1.0F + 2.0F * vIdx.toFloat() / n.toFloat()) * q.getHalfHeight(),
@@ -1175,13 +1175,13 @@ public object FlightDisplays {
       val var38: Int = n + 1
 
       val var41: Array<Array<Vector3f>>
-      for (var41 = new Vector3f[n + 1][]; bloomGrid < var38; bloomGrid++) {
+      for (var41 = arrayOfNulls<Vector3f>(n + 1)[]; bloomGrid < var38; bloomGrid++) {
          val var45: Int = bloomGrid
          var var50: Int = 0
          val var55: Int = n + 1
 
          val order: Array<Vector3f>
-         for (order = new Vector3f[n + 1]; var50 < var55; var50++) {
+         for (order = arrayOfNulls<Vector3f>(n + 1); var50 < var55; var50++) {
             order[var50] = INSTANCE.crtPoint(q, -1.0F + 2.0F * var45.toFloat() / n.toFloat(), -1.0F + 2.0F * var50.toFloat() / n.toFloat(), 0.0016F)
          }
 
@@ -1193,13 +1193,13 @@ public object FlightDisplays {
       val var42: Int = n + 1
 
       val var46: Array<Array<Vector3f>>
-      for (var46 = new Vector3f[n + 1][]; var39 < var42; var39++) {
+      for (var46 = arrayOfNulls<Vector3f>(n + 1)[]; var39 < var42; var39++) {
          val var51: Int = var39
          var var56: Int = 0
          val var61: Int = n + 1
 
          val var66: Array<Vector3f>
-         for (var66 = new Vector3f[n + 1]; var56 < var61; var56++) {
+         for (var66 = arrayOfNulls<Vector3f>(n + 1); var56 < var61; var56++) {
             var66[var56] = INSTANCE.crtPoint(q, -1.0F + 2.0F * var51.toFloat() / n.toFloat(), -1.0F + 2.0F * var56.toFloat() / n.toFloat(), 0.0018F)
          }
 
@@ -1211,13 +1211,13 @@ public object FlightDisplays {
       val var47: Int = n + 1
 
       val var52: Array<Array<Vector3f>>
-      for (var52 = new Vector3f[n + 1][]; var43 < var47; var43++) {
+      for (var52 = arrayOfNulls<Vector3f>(n + 1)[]; var43 < var47; var43++) {
          val var57: Int = var43
          var var62: Int = 0
          val var67: Int = n + 1
 
          val var71: Array<Vector3f>
-         for (var71 = new Vector3f[n + 1]; var62 < var67; var62++) {
+         for (var71 = arrayOfNulls<Vector3f>(n + 1); var62 < var67; var62++) {
             var71[var62] = q.point(
                (-1.0F + 2.0F * var57.toFloat() / n.toFloat()) * q.getHalf(),
                (-1.0F + 2.0F * var62.toFloat() / n.toFloat()) * q.getHalfHeight(),
@@ -1233,13 +1233,13 @@ public object FlightDisplays {
       val var53: Int = n + 1
 
       val var58: Array<FloatArray>
-      for (var58 = new float[n + 1][]; var48 < var53; var48++) {
+      for (var58 = FloatArray(n + 1)[]; var48 < var53; var48++) {
          val var63: Int = var48
          var var68: Int = 0
          val var72: Int = n + 1
 
          val var22: FloatArray
-         for (var22 = new float[n + 1]; var68 < var72; var68++) {
+         for (var22 = FloatArray(n + 1); var68 < var72; var68++) {
             val gj: Float = Math.exp.toFloat()(
                (double)(
                   -(
@@ -1249,16 +1249,12 @@ public object FlightDisplays {
                      / 0.12F
                )
             )
-            val p3: Float = RangesKt.coerceIn(
-               (
+            val p3: Float = ((
                      (-1.0F + 2.0F * var63.toFloat() / n.toFloat()) * (-1.0F + 2.0F * var63.toFloat() / n.toFloat())
                         + (-1.0F + 2.0F * var68.toFloat() / n.toFloat()) * (-1.0F + 2.0F * var68.toFloat() / n.toFloat())
                   )
-                  / 2.0F,
-               0.0F,
-               1.0F
-            )
-            var22[var68] = RangesKt.coerceIn(0.1F * gj + 0.035F * p3 * p3, 0.0F, 1.0F)
+                  / 2.0F).coerceIn(0.0F, 1.0F)
+            var22[var68] = (0.1F * gj + 0.035F * p3 * p3).coerceIn(0.0F, 1.0F)
          }
 
          var58[var48] = var22
@@ -1513,7 +1509,7 @@ public object FlightDisplays {
                            break
                         }
 
-                        if (Double.isInfinite(`$this$all$iv`[var14]) || Double.isNaN(`$this$all$iv`[var14])) {
+                        if (java.lang.Double.isInfinite(`$this$all$iv`[var14]) || java.lang.Double.isNaN(`$this$all$iv`[var14])) {
                            var10000 = false
                            break
                         }
@@ -1535,7 +1531,7 @@ public object FlightDisplays {
                }
             }
 
-            var26 = (`destination$iv$iv` as java.util.List).toArray(new double[0][])
+            var26 = (`destination$iv$iv` as java.util.List).toArray(DoubleArray(0)[])
          }
 
          planformCache = var26
@@ -1694,7 +1690,7 @@ public object FlightDisplays {
       // 107: fdiv
       // 108: fconst_0
       // 109: invokevirtual com/mojang/blaze3d/vertex/PoseStack.translate (FFF)V
-      // 10c: getstatic com/atsuishio/superbwarfare/client/flightdisplay/DisplayDraw.INSTANCE Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayDraw
+      // 10c: getstatic com/atsuishio/superbwarfare/client/flightdisplay/DisplayDraw Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayDraw
       // 10f: aload 13
       // 111: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/FlightDisplays$AspectTransform.getScaleX ()F
       // 114: aload 13
@@ -1712,7 +1708,7 @@ public object FlightDisplays {
       // 12f: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/DisplayPageKind.ordinal ()I
       // 132: iaload
       // 133: tableswitch 298 1 13 65 65 65 65 104 126 148 170 192 214 235 255 275
-      // 174: getstatic com/atsuishio/superbwarfare/client/flightdisplay/AirlinerDisplayPainter.INSTANCE Lcom/atsuishio/superbwarfare/client/flightdisplay/AirlinerDisplayPainter
+      // 174: getstatic com/atsuishio/superbwarfare/client/flightdisplay/AirlinerDisplayPainter Lcom/atsuishio/superbwarfare/client/flightdisplay/AirlinerDisplayPainter
       // 177: aload 12
       // 179: aload 2
       // 17a: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/FlightDisplays$RenderSpec.getKind ()Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayPageKind
@@ -1730,7 +1726,7 @@ public object FlightDisplays {
       // 192: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/DisplayTheme.getEngineCount ()I
       // 195: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/AirlinerDisplayPainter.paint (Lnet/minecraft/client/gui/GuiGraphics;Lcom/atsuishio/superbwarfare/client/flightdisplay/AirlinerDisplayPainter$Page;Lcom/atsuishio/superbwarfare/client/flightdisplay/FlightDisplayState;ILcom/atsuishio/superbwarfare/client/flightdisplay/DisplayPalette;ZI)V
       // 198: goto 26f
-      // 19b: getstatic com/atsuishio/superbwarfare/client/flightdisplay/RadarDisplayPainter.INSTANCE Lcom/atsuishio/superbwarfare/client/flightdisplay/RadarDisplayPainter
+      // 19b: getstatic com/atsuishio/superbwarfare/client/flightdisplay/RadarDisplayPainter Lcom/atsuishio/superbwarfare/client/flightdisplay/RadarDisplayPainter
       // 19e: aload 12
       // 1a0: aload 4
       // 1a2: bipush 1
@@ -1740,7 +1736,7 @@ public object FlightDisplays {
       // 1a8: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/FlightDisplays$RenderSpec.getTheme ()Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayTheme
       // 1ab: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/RadarDisplayPainter.paint (Lnet/minecraft/client/gui/GuiGraphics;Lcom/atsuishio/superbwarfare/client/flightdisplay/RadarDisplayState;ILcom/atsuishio/superbwarfare/client/flightdisplay/DisplayPalette;Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayTheme;)V
       // 1ae: goto 26f
-      // 1b1: getstatic com/atsuishio/superbwarfare/client/flightdisplay/RadarDisplayPainter.INSTANCE Lcom/atsuishio/superbwarfare/client/flightdisplay/RadarDisplayPainter
+      // 1b1: getstatic com/atsuishio/superbwarfare/client/flightdisplay/RadarDisplayPainter Lcom/atsuishio/superbwarfare/client/flightdisplay/RadarDisplayPainter
       // 1b4: aload 12
       // 1b6: aload 4
       // 1b8: bipush 1
@@ -1750,7 +1746,7 @@ public object FlightDisplays {
       // 1be: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/FlightDisplays$RenderSpec.getTheme ()Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayTheme
       // 1c1: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/RadarDisplayPainter.paintPpi (Lnet/minecraft/client/gui/GuiGraphics;Lcom/atsuishio/superbwarfare/client/flightdisplay/RadarDisplayState;ILcom/atsuishio/superbwarfare/client/flightdisplay/DisplayPalette;Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayTheme;)V
       // 1c4: goto 26f
-      // 1c7: getstatic com/atsuishio/superbwarfare/client/flightdisplay/StoresDisplayPainter.INSTANCE Lcom/atsuishio/superbwarfare/client/flightdisplay/StoresDisplayPainter
+      // 1c7: getstatic com/atsuishio/superbwarfare/client/flightdisplay/StoresDisplayPainter Lcom/atsuishio/superbwarfare/client/flightdisplay/StoresDisplayPainter
       // 1ca: aload 12
       // 1cc: aload 5
       // 1ce: bipush 1
@@ -1760,7 +1756,7 @@ public object FlightDisplays {
       // 1d4: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/FlightDisplays$RenderSpec.getTheme ()Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayTheme
       // 1d7: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/StoresDisplayPainter.paint (Lnet/minecraft/client/gui/GuiGraphics;Lcom/atsuishio/superbwarfare/client/flightdisplay/StoresDisplayState;ILcom/atsuishio/superbwarfare/client/flightdisplay/DisplayPalette;Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayTheme;)V
       // 1da: goto 26f
-      // 1dd: getstatic com/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter.INSTANCE Lcom/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter
+      // 1dd: getstatic com/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter Lcom/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter
       // 1e0: aload 12
       // 1e2: aload 6
       // 1e4: aload 2
@@ -1770,7 +1766,7 @@ public object FlightDisplays {
       // 1ec: bipush 0
       // 1ed: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter.paintRwr (Lnet/minecraft/client/gui/GuiGraphics;Lcom/atsuishio/superbwarfare/client/flightdisplay/RwrDisplayState;Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayPalette;Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayTheme;Z)V
       // 1f0: goto 26f
-      // 1f3: getstatic com/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter.INSTANCE Lcom/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter
+      // 1f3: getstatic com/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter Lcom/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter
       // 1f6: aload 12
       // 1f8: aload 6
       // 1fa: aload 2
@@ -1780,7 +1776,7 @@ public object FlightDisplays {
       // 202: bipush 1
       // 203: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter.paintRwr (Lnet/minecraft/client/gui/GuiGraphics;Lcom/atsuishio/superbwarfare/client/flightdisplay/RwrDisplayState;Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayPalette;Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayTheme;Z)V
       // 206: goto 26f
-      // 209: getstatic com/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter.INSTANCE Lcom/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter
+      // 209: getstatic com/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter Lcom/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter
       // 20c: aload 12
       // 20e: aload 3
       // 20f: bipush 1
@@ -1790,7 +1786,7 @@ public object FlightDisplays {
       // 215: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/FlightDisplays$RenderSpec.getTheme ()Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayTheme
       // 218: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter.paintHeliPfd (Lnet/minecraft/client/gui/GuiGraphics;Lcom/atsuishio/superbwarfare/client/flightdisplay/FlightDisplayState;ILcom/atsuishio/superbwarfare/client/flightdisplay/DisplayPalette;Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayTheme;)V
       // 21b: goto 26f
-      // 21e: getstatic com/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter.INSTANCE Lcom/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter
+      // 21e: getstatic com/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter Lcom/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter
       // 221: aload 12
       // 223: aload 3
       // 224: aload 2
@@ -1799,7 +1795,7 @@ public object FlightDisplays {
       // 229: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/FlightDisplays$RenderSpec.getTheme ()Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayTheme
       // 22c: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter.paintEngine (Lnet/minecraft/client/gui/GuiGraphics;Lcom/atsuishio/superbwarfare/client/flightdisplay/FlightDisplayState;Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayPalette;Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayTheme;)V
       // 22f: goto 26f
-      // 232: getstatic com/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter.INSTANCE Lcom/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter
+      // 232: getstatic com/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter Lcom/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter
       // 235: aload 12
       // 237: aload 3
       // 238: aload 2
@@ -1808,7 +1804,7 @@ public object FlightDisplays {
       // 23d: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/FlightDisplays$RenderSpec.getTheme ()Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayTheme
       // 240: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter.paintRotor (Lnet/minecraft/client/gui/GuiGraphics;Lcom/atsuishio/superbwarfare/client/flightdisplay/FlightDisplayState;Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayPalette;Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayTheme;)V
       // 243: goto 26f
-      // 246: getstatic com/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter.INSTANCE Lcom/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter
+      // 246: getstatic com/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter Lcom/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter
       // 249: aload 12
       // 24b: aload 3
       // 24c: aload 6
@@ -1819,7 +1815,7 @@ public object FlightDisplays {
       // 254: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/FlightDisplays$RenderSpec.getTheme ()Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayTheme
       // 257: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/AvionicsPagesPainter.paintHsi (Lnet/minecraft/client/gui/GuiGraphics;Lcom/atsuishio/superbwarfare/client/flightdisplay/FlightDisplayState;Lcom/atsuishio/superbwarfare/client/flightdisplay/RwrDisplayState;ILcom/atsuishio/superbwarfare/client/flightdisplay/DisplayPalette;Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayTheme;)V
       // 25a: goto 26f
-      // 25d: getstatic com/atsuishio/superbwarfare/client/flightdisplay/PrimaryFlightDisplayPainter.INSTANCE Lcom/atsuishio/superbwarfare/client/flightdisplay/PrimaryFlightDisplayPainter
+      // 25d: getstatic com/atsuishio/superbwarfare/client/flightdisplay/PrimaryFlightDisplayPainter Lcom/atsuishio/superbwarfare/client/flightdisplay/PrimaryFlightDisplayPainter
       // 260: aload 12
       // 262: aload 3
       // 263: bipush 1
@@ -1833,7 +1829,7 @@ public object FlightDisplays {
       // 274: aload 12
       // 276: invokevirtual net/minecraft/client/gui/GuiGraphics.pose ()Lcom/mojang/blaze3d/vertex/PoseStack
       // 279: invokevirtual com/mojang/blaze3d/vertex/PoseStack.popPose ()V
-      // 27c: getstatic com/atsuishio/superbwarfare/client/flightdisplay/DisplayDraw.INSTANCE Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayDraw
+      // 27c: getstatic com/atsuishio/superbwarfare/client/flightdisplay/DisplayDraw Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayDraw
       // 27f: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/DisplayDraw.resetScissorTransform ()V
       // 282: goto 29d
       // 285: astore 15
@@ -1842,7 +1838,7 @@ public object FlightDisplays {
       // 28c: aload 12
       // 28e: invokevirtual net/minecraft/client/gui/GuiGraphics.pose ()Lcom/mojang/blaze3d/vertex/PoseStack
       // 291: invokevirtual com/mojang/blaze3d/vertex/PoseStack.popPose ()V
-      // 294: getstatic com/atsuishio/superbwarfare/client/flightdisplay/DisplayDraw.INSTANCE Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayDraw
+      // 294: getstatic com/atsuishio/superbwarfare/client/flightdisplay/DisplayDraw Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayDraw
       // 297: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/DisplayDraw.resetScissorTransform ()V
       // 29a: aload 15
       // 29c: athrow
@@ -1898,7 +1894,7 @@ public object FlightDisplays {
       // 30b: iand
       // 30c: invokestatic java/lang/Integer.valueOf (I)Ljava/lang/Integer
       // 30f: invokeinterface org/apache/logging/log4j/Logger.info (Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V 7
-      // 314: getstatic com/atsuishio/superbwarfare/client/flightdisplay/DisplayDraw.INSTANCE Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayDraw
+      // 314: getstatic com/atsuishio/superbwarfare/client/flightdisplay/DisplayDraw Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayDraw
       // 317: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/DisplayDraw.resetScissorTransform ()V
       // 31a: invokestatic com/mojang/blaze3d/systems/RenderSystem.disableScissor ()V
       // 31d: iload 10
@@ -1916,7 +1912,7 @@ public object FlightDisplays {
       // 33c: invokevirtual com/mojang/blaze3d/pipeline/RenderTarget.bindWrite (Z)V
       // 33f: goto 372
       // 342: astore 11
-      // 344: getstatic com/atsuishio/superbwarfare/client/flightdisplay/DisplayDraw.INSTANCE Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayDraw
+      // 344: getstatic com/atsuishio/superbwarfare/client/flightdisplay/DisplayDraw Lcom/atsuishio/superbwarfare/client/flightdisplay/DisplayDraw
       // 347: invokevirtual com/atsuishio/superbwarfare/client/flightdisplay/DisplayDraw.resetScissorTransform ()V
       // 34a: invokestatic com/mojang/blaze3d/systems/RenderSystem.disableScissor ()V
       // 34d: iload 10
@@ -1991,14 +1987,14 @@ public object FlightDisplays {
             return false
          } else {
             val var2: FlightDisplays.AspectTransform = other as FlightDisplays.AspectTransform
-            if (Float.compare(this.scaleX, (other as FlightDisplays.AspectTransform).scaleX) != 0) {
+            if (java.lang.Float.compare(this.scaleX, (other as FlightDisplays.AspectTransform).scaleX) != 0) {
                return false
-            } else if (Float.compare(this.scaleY, var2.scaleY) != 0) {
+            } else if (java.lang.Float.compare(this.scaleY, var2.scaleY) != 0) {
                return false
-            } else if (Float.compare(this.offsetX, var2.offsetX) != 0) {
+            } else if (java.lang.Float.compare(this.offsetX, var2.offsetX) != 0) {
                return false
             } else {
-               return Float.compare(this.offsetY, var2.offsetY) == 0
+               return java.lang.Float.compare(this.offsetY, var2.offsetY) == 0
             }
          }
       }
@@ -2032,7 +2028,7 @@ public object FlightDisplays {
       public fun crtMesh(): com.atsuishio.superbwarfare.client.flightdisplay.FlightDisplays.CrtMesh {
          var var10000: FlightDisplays.CrtMesh = this.crtCached
          if (this.crtCached == null) {
-            val var1: FlightDisplays.CrtMesh = FlightDisplays.access$buildCrtMesh(FlightDisplays.INSTANCE, this.quad)
+            val var1: FlightDisplays.CrtMesh = FlightDisplays.access$buildCrtMesh(FlightDisplays, this.quad)
             this.crtCached = var1
             var10000 = var1
          }
@@ -2049,9 +2045,9 @@ public object FlightDisplays {
                FlightDisplays.CachedDisplayGeometry(
                   var10000,
                   FlightDisplays.quantizeAspect$superbwarfare(var10000.getHalf() / var10000.getHalfHeight()),
-                  FlightDisplays.access$buildFlatScreen(FlightDisplays.INSTANCE, var10000),
-                  FlightDisplays.access$buildHousingMesh(FlightDisplays.INSTANCE, var10000, true),
-                  FlightDisplays.access$buildHousingMesh(FlightDisplays.INSTANCE, var10000, false)
+                  FlightDisplays.access$buildFlatScreen(FlightDisplays, var10000),
+                  FlightDisplays.access$buildHousingMesh(FlightDisplays, var10000, true),
+                  FlightDisplays.access$buildHousingMesh(FlightDisplays, var10000, false)
                )
          }
       }
@@ -2115,10 +2111,10 @@ public object FlightDisplays {
 
    private class HousingBuilder {
       private final var count: Int
-      private final var pos: FloatArray = new float[3072]
-      private final var norm: FloatArray = new float[3072]
-      private final var uv: FloatArray = new float[2048]
-      private final var shade: IntArray = new int[1024]
+      private final var pos: FloatArray = FloatArray(3072)
+      private final var norm: FloatArray = FloatArray(3072)
+      private final var uv: FloatArray = FloatArray(2048)
+      private final var shade: IntArray = IntArray(1024)
 
       private fun ensure(extra: Int) {
          val need: Int = this.count + extra
@@ -2142,7 +2138,7 @@ public object FlightDisplays {
 
       public fun quad(a: Vector3f, b: Vector3f, c: Vector3f, d: Vector3f, normal: Vector3f, grey: Float) {
          this.ensure(4)
-         val g: Int = RangesKt.coerceIn((int)(grey * 255.toFloat() / 0.2F), 0, 255)
+         val g: Int = ((int)(grey * 255.toFloat() / 0.2F)).coerceIn(0, 255)
          val pts: Array<Vector3f> = new Vector3f[]{a, b, c, d}
          val var15: FloatArray = new float[]{0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F, 1.0F, 0.0F}
 
@@ -2385,7 +2381,7 @@ public object FlightDisplays {
                                     if (d.height != null) {
                                        val var9: Double = d.height
                                        val it: Double = d.height.toDouble()
-                                       val var24: Double = if (!Double.isInfinite(it) && !Double.isNaN(it)) var9 else null
+                                       val var24: Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) var9 else null
                                        if (var24 != null) {
                                           var25 = var24
                                           return@label65
@@ -2404,7 +2400,7 @@ public object FlightDisplays {
                                        r,
                                        (d.width / 2).toFloat(),
                                        (var25 / 2).toFloat(),
-                                       RangesKt.coerceIn(d.depth.toFloat(), 0.005F, 0.2F)
+                                       (d.depth.toFloat()).coerceIn(0.005F, 0.2F)
                                     )
                                  }
 
@@ -2439,7 +2435,7 @@ public object FlightDisplays {
                            break
                         }
 
-                        if (Double.isInfinite(`$this$all$iv`[var8]) || Double.isNaN(`$this$all$iv`[var8])) {
+                        if (java.lang.Double.isInfinite(`$this$all$iv`[var8]) || java.lang.Double.isNaN(`$this$all$iv`[var8])) {
                            var18 = false
                            break
                         }

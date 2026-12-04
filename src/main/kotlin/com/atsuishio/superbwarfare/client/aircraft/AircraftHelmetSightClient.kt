@@ -69,11 +69,11 @@ public object AircraftHelmetSightClient {
                val limit: Double = var10000
                val view: Vec3 = Vec3(mc.gameRenderer.getMainCamera().getLookVector())
                var transform: Double = view.x
-               if (!Double.isInfinite(view.x) && !Double.isNaN(transform)) {
+               if (!java.lang.Double.isInfinite(view.x) && !java.lang.Double.isNaN(transform)) {
                   transform = view.y
-                  if (!Double.isInfinite(view.y) && !Double.isNaN(transform)) {
+                  if (!java.lang.Double.isInfinite(view.y) && !java.lang.Double.isNaN(transform)) {
                      transform = view.z
-                     if (!Double.isInfinite(view.z) && !Double.isNaN(transform) && !(view.lengthSqr() < 0.5)) {
+                     if (!java.lang.Double.isInfinite(view.z) && !java.lang.Double.isNaN(transform) && !(view.lengthSqr() < 0.5)) {
                         val var17: Matrix4d = vehicle.getVehicleTransform(partial)
                         val n: Vector3d = var17.transformDirection(Vector3d(0.0, 0.0, 1.0)).normalize()
                         val off: Double = AircraftHelmetSight.angleDegrees(Vec3(n.x, n.y, n.z), view)
@@ -124,7 +124,7 @@ public object AircraftHelmetSightClient {
          } else {
             if (var10000 != null) {
                if (ticksSinceSend >= 2L && (lastSent == null || AircraftHelmetSight.angleDegrees(lastSent, var10000.getLocal()) > 0.25 || ticksSinceSend >= 6)) {
-                  val var24: AircraftArmamentClient = AircraftArmamentClient.INSTANCE
+                  val var24: AircraftArmamentClient = AircraftArmamentClient
                   val var20: JsonObject = JsonObject()
                   val var22: JsonArray = JsonArray()
                   var22.add(var10000.getLocal().x)
@@ -138,7 +138,7 @@ public object AircraftHelmetSightClient {
                   }
                }
             } else if (reporting === vehicle) {
-               AircraftArmamentClient.request$default(AircraftArmamentClient.INSTANCE, "HELMET", null, 2, null)
+               AircraftArmamentClient.request$default(AircraftArmamentClient, "HELMET", null, 2, null)
                reporting = null
                lastSent = null
                ticksSinceSend = 0
@@ -381,7 +381,7 @@ public object AircraftHelmetSightClient {
       // 1c8: astore 25
       // 1ca: bipush 0
       // 1cb: istore 26
-      // 1cd: getstatic com/atsuishio/superbwarfare/client/aircraft/AircraftSeekerHud.INSTANCE Lcom/atsuishio/superbwarfare/client/aircraft/AircraftSeekerHud
+      // 1cd: getstatic com/atsuishio/superbwarfare/client/aircraft/AircraftSeekerHud Lcom/atsuishio/superbwarfare/client/aircraft/AircraftSeekerHud
       // 1d0: aload 1
       // 1d1: aload 25
       // 1d3: aload 23
@@ -543,10 +543,10 @@ public object AircraftHelmetSightClient {
                return false
             } else if (!(this.local == var2.local)) {
                return false
-            } else if (Double.compare(this.offDegrees, var2.offDegrees) != 0) {
+            } else if (java.lang.Double.compare(this.offDegrees, var2.offDegrees) != 0) {
                return false
             } else {
-               return Double.compare(this.limit, var2.limit) == 0
+               return java.lang.Double.compare(this.limit, var2.limit) == 0
             }
          }
       }

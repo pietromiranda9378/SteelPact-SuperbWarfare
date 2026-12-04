@@ -27,7 +27,7 @@ internal object AircraftEntityCollisionService {
          val candidates: java.util.List = entity.level()
             .getEntities(
                entity,
-               bounds.expandTowards(requested).inflate(RangesKt.coerceAtLeast(stepHeight, 0.0) + 1.0E-7),
+               bounds.expandTowards(requested).inflate((stepHeight).coerceAtLeast(0.0) + 1.0E-7),
                AircraftEntityCollisionService::tryCollide$lambda$1
             )
          var parts: java.lang.Iterable = candidates
@@ -61,8 +61,8 @@ internal object AircraftEntityCollisionService {
                CollectionsKt.addAll(`destination$iv$ivx`, ((`element$iv$ivx` as Pair).getSecond() as AircraftCollisionSnapshot).activeObbs$superbwarfare())
             }
 
-            val var28: java.util.List = `destination$iv$ivx` as java.util.List
-            val var31: ArrayList = ArrayList()
+            val var28 = `destination$iv$ivx` as java.util.List
+            val var31 = ArrayList()
 
             for (Entity otherx : candidates) {
                val var39: java.lang.Iterable = aircraft
@@ -87,7 +87,7 @@ internal object AircraftEntityCollisionService {
                }
             }
 
-            val var33: Vec3 = VehicleCollisionSolver.INSTANCE
+            val var33: Vec3 = VehicleCollisionSolver
                .collide(requested, bounds, grounded, stepHeight, AircraftEntityCollisionService::tryCollide$lambda$7)
             if (!(var33 == requested)) {
                val var53: Level = entity.level()
@@ -146,6 +146,6 @@ internal object AircraftEntityCollisionService {
 
    @JvmStatic
    fun `tryCollide$lambda$8`(it: Pair): java.lang.CharSequence {
-      return String.valueOf((it.getFirst() as VehicleEntity).getId())
+      return java.lang.String.valueOf((it.getFirst() as VehicleEntity).getId())
    }
 }

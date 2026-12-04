@@ -151,13 +151,13 @@ public object Annunciator {
                      }
 
                      var26 = `destination$iv$ivx` as java.util.List
-                     `destination$iv$ivx` = ArrayList(CollectionsKt.collectionSizeOrDefault(`destination$iv$ivx` as java.util.List, 10))
+                     `destination$iv$ivx` = ArrayList(10)
 
                      for (Object item$iv$iv : $this$flatMap$iv) {
                         `destination$iv$ivx`.add((var40 as Annunciator.Lamp).getCondition())
                      }
 
-                     val var25: java.util.Set = CollectionsKt.toSet(`destination$iv$ivx` as java.util.List)
+                     val var25 = (`destination$iv$ivx` as java.util.List).toSet()
                      val var46: FlightDisplayState = FlightDisplayState.Companion.sample(var45, partialTick)
                      if (var46 == null) {
                         val var33: Annunciator = this
@@ -324,7 +324,7 @@ public object Annunciator {
    private fun panels(vehicle: VehicleEntity): List<com.atsuishio.superbwarfare.client.flightdisplay.Annunciator.Panel> {
       val var10000: Annunciator.ParsedPanels = this.parsed(vehicle)
       if (var10000 != null) {
-         val var2: java.util.List = var10000.getPanels()
+         val var2 = var10000.getPanels()
          if (var2 != null) {
             return var2
          }
@@ -365,7 +365,7 @@ public object Annunciator {
                   var32 = emptySet()
                }
 
-               val var30: java.util.Set = var32
+               val var30 = var32
                val var31: Boolean = System.currentTimeMillis() / 300L % 2L == 0L
                val faces: VertexConsumer = buffers.getBuffer(RenderType.text(ATLAS))
 
@@ -373,7 +373,7 @@ public object Annunciator {
                   val rows: Int = (panel.getLamps().size() + panel.getColumns() - 1) / panel.getColumns()
                   val lw: Float = (2 * panel.getHalfW() - 0.008F - (panel.getColumns() - 1) * 0.0025F) / panel.getColumns()
                   val lh: Float = (2 * panel.getHalfH() - 0.008F - (rows - 1) * 0.0025F) / rows
-                  val var16: java.util.Iterator = panel.getLamps().iterator()
+                  val var16 = panel.getLamps().iterator()
                   var var17: Int = 0
 
                   while (var16.hasNext()) {
@@ -523,7 +523,7 @@ public object Annunciator {
    private fun quad(consumer: VertexConsumer, pose: Pose, a: Vector3f, b: Vector3f, c: Vector3f, e: Vector3f, normal: Vector3f, light: Int, grey: Float) {
       val n: Vector3f = pose.normal().transform(Vector3f(normal as Vector3fc).normalize())
       val uv: Array<FloatArray> = new float[][]{{0.0F, 0.0F}, {0.0F, 1.0F}, {1.0F, 1.0F}, {1.0F, 0.0F}}
-      val var18: Int = RangesKt.coerceIn((int)(grey * 255.toFloat() / 0.2F), 0, 255)
+      val var18: Int = ((int)(grey * 255.toFloat() / 0.2F)).coerceIn(0, 255)
       val var14: Array<Vector3f> = new Vector3f[]{a, b, c, e}
       val var22: Array<Vector3f> = var14
       var var23: Int = 0
@@ -541,10 +541,10 @@ public object Annunciator {
 
    private fun caption(g: GuiGraphics, text: String) {
       var var14: java.lang.Iterable = StringsKt.split$default(text, new char[]{'|'}, false, 0, 6, null)
-      var step: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var14, 10))
+      var step: java.util.Collection = ArrayList(10)
 
       for (Object item$iv$iv : $this$map$iv) {
-         step.add(StringsKt.trim(var10 as String).toString())
+         step.add((var10 as String).trim().toString())
       }
 
       var14 = step as java.util.List
@@ -559,7 +559,7 @@ public object Annunciator {
       val lines: java.util.List = CollectionsKt.take(step as java.util.List, 2)
       if (!lines.isEmpty()) {
          val var16: Font = DisplayDraw.getFont()
-         val var20: java.util.Iterator = lines.iterator()
+         val var20 = lines.iterator()
          if (!var20.hasNext()) {
             throw NoSuchElementException()
          } else {
@@ -572,10 +572,10 @@ public object Annunciator {
                }
             }
 
-            val scale: Float = Math.min(2.6F, Math.min(118.0F / RangesKt.coerceAtLeast(var24, 1).toFloat(), 56.0F / (lines.size().toFloat() * 11.0F)))
+            val scale: Float = Math.min(2.6F, Math.min(118.0F / (var24).coerceAtLeast(1).toFloat(), 56.0F / (lines.size().toFloat() * 11.0F)))
             val var21: Float = 11.0F * scale
             val var25: Float = 32.0F - (lines.size() - 1) * (11.0F * scale) / 2
-            val var30: java.util.Iterator = lines.iterator()
+            val var30 = lines.iterator()
             var var33: Int = 0
 
             while (var30.hasNext()) {
@@ -698,7 +698,7 @@ public object Annunciator {
          if (`destination$iv$iv` as java.util.List is java.util.Collection && ((`destination$iv$iv` as java.util.List) as java.util.Collection).isEmpty()) {
             var46 = false
          } else {
-            val var28: java.util.Iterator = var25.iterator()
+            val var28 = var25.iterator()
 
             while (true) {
                if (!var28.hasNext()) {
@@ -711,7 +711,7 @@ public object Annunciator {
                if (`$this$any$ivx` is java.util.Collection && (`$this$any$ivx` as java.util.Collection).isEmpty()) {
                   var45 = false
                } else {
-                  val var37: java.util.Iterator = `$this$any$ivx`.iterator()
+                  val var37 = `$this$any$ivx`.iterator()
 
                   while (true) {
                      if (!var37.hasNext()) {
@@ -759,8 +759,8 @@ public object Annunciator {
          whiteRequested = false
       }
 
-      var var10000: java.util.Iterator = pending.iterator()
-      val var9: java.util.Iterator = var10000
+      var var10000 = pending.iterator()
+      val var9 = var10000
 
       while (var9.hasNext()) {
          var10000 = (java.util.Iterator)var9.next()
@@ -921,7 +921,7 @@ public object Annunciator {
       @JvmStatic
       fun {
          val `$this$associateBy$iv`: Array<Any> = values()
-         val `destination$iv$iv`: java.util.Map = LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(`$this$associateBy$iv`.length), 16))
+         val `destination$iv$iv`: java.util.Map = LinkedHashMap((MapsKt.mapCapacity(`$this$associateBy$iv`.length)).coerceAtLeast(16))
 
          for (Object element$iv$iv : $this$associateBy$iv) {
             `destination$iv$iv`.put(((Annunciator.Condition)`element$iv$iv`).name(), `element$iv$iv`)
@@ -1042,20 +1042,20 @@ public object Annunciator {
 
                                  for (Object element$iv$iv : $this$filter$iv) {
                                     if ((`item$iv$iv` as DefaultVehicleResource.CockpitGaugesResource.Lamp).text != null
-                                       && !StringsKt.isBlank((`item$iv$iv` as DefaultVehicleResource.CockpitGaugesResource.Lamp).text)) {
+                                       && !((`item$iv$iv` as DefaultVehicleResource.CockpitGaugesResource.Lamp).text).isBlank()) {
                                        `destination$iv$iv`.add(`item$iv$iv`)
                                     }
                                  }
 
                                  var24 = `destination$iv$iv` as java.util.List
-                                 `destination$iv$iv` = ArrayList(CollectionsKt.collectionSizeOrDefault(`destination$iv$iv` as java.util.List, 10))
+                                 `destination$iv$iv` = ArrayList(10)
 
                                  for (Object item$iv$iv : $this$filter$iv) {
                                     val var33: DefaultVehicleResource.CockpitGaugesResource.Lamp = var32 as DefaultVehicleResource.CockpitGaugesResource.Lamp
                                     val var10002: String = (var32 as DefaultVehicleResource.CockpitGaugesResource.Lamp).text
                                     `destination$iv$iv`.add(
                                        Annunciator.Lamp(
-                                          StringsKt.trim(var10002).toString(),
+                                          (var10002).trim().toString(),
                                           Annunciator.Condition.Companion.of(var33.condition),
                                           Annunciator.Colour.Companion.of(var33.colour)
                                        )
@@ -1075,8 +1075,8 @@ public object Annunciator {
                                     var26,
                                     (w / 2).toFloat(),
                                     (h / 2).toFloat(),
-                                    RangesKt.coerceIn(d.depth.toFloat(), 0.004F, 0.1F),
-                                    RangesKt.coerceIn(if (d.columns != null) d.columns else 3, 1, 8),
+                                    (d.depth.toFloat()).coerceIn(0.004F, 0.1F),
+                                    (if (d.columns != null) d.columns else 3).coerceIn(1, 8),
                                     lamps
                                  )
                               }
@@ -1109,7 +1109,7 @@ public object Annunciator {
                            break
                         }
 
-                        if (Double.isInfinite(`$this$all$iv`[var8]) || Double.isNaN(`$this$all$iv`[var8])) {
+                        if (java.lang.Double.isInfinite(`$this$all$iv`[var8]) || java.lang.Double.isNaN(`$this$all$iv`[var8])) {
                            var18 = false
                            break
                         }

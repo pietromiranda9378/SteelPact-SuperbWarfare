@@ -329,7 +329,7 @@ internal object AircraftTerrainMotionSolver {
          val sink: Vec3 = damage.getNormal()
          val into: Double = remaining.dot(sink)
          if (damage.getInitiallyOverlapping() && damage.getPenetrationDepth() > 1.0E-7) {
-            admitted = admitted.add(sink.scale(RangesKt.coerceAtMost(damage.getPenetrationDepth() + 1.0E-7, 0.5)))
+            admitted = admitted.add(sink.scale((damage.getPenetrationDepth() + 1.0E-7).coerceAtMost(0.5)))
          }
 
          admitted = admitted.add(remaining.scale(damage.getFraction()))
@@ -370,16 +370,16 @@ internal object AircraftTerrainMotionSolver {
       val var32: Double = incoming.lengthSqr() * 400.0
       var var33: FixedWingImpactModel.Damage = FixedWingImpactModel.Damage(0.0, false)
       if (bodyContact) {
-         var33 = FixedWingImpactModel.evaluate(RangesKt.coerceAtMost(normalSpeedSquared, var32), var32, false, groundRoll || gearGroundContact)
+         var33 = FixedWingImpactModel.evaluate((normalSpeedSquared).coerceAtMost(var32), var32, false, groundRoll || gearGroundContact)
       }
 
       if (gearGroundContact) {
-         var33 = FixedWingImpactModel.INSTANCE
+         var33 = FixedWingImpactModel
             .strongest(
                var33,
                FixedWingImpactModel.evaluate$default(
-                  FixedWingImpactModel.INSTANCE,
-                  RangesKt.coerceAtMost(gearImpactSpeedBlocksPerTick * 20.0 * (gearImpactSpeedBlocksPerTick * 20.0), var32),
+                  FixedWingImpactModel,
+                  (gearImpactSpeedBlocksPerTick * 20.0 * (gearImpactSpeedBlocksPerTick * 20.0)).coerceAtMost(var32),
                   var32,
                   true,
                   false,
@@ -390,7 +390,7 @@ internal object AircraftTerrainMotionSolver {
       }
 
       if (gearStrikeSpeedSquared > 0.0) {
-         var33 = FixedWingImpactModel.strongest(var33, FixedWingImpactModel.gearStrike(RangesKt.coerceAtMost(gearStrikeSpeedSquared, var32)))
+         var33 = FixedWingImpactModel.strongest(var33, FixedWingImpactModel.gearStrike((gearStrikeSpeedSquared).coerceAtMost(var32)))
       }
 
       val var35: Vec3 = if (complete) velocity else Vec3.ZERO
@@ -421,7 +421,7 @@ internal object AircraftTerrainMotionSolver {
       val var10000: Double = box.center.x * unit.x + box.center.z * unit.z
       val var17: java.lang.Iterable = ArraysKt.getIndices(axes) as java.lang.Iterable
       var var5: Double = 0.0
-      val var7: java.util.Iterator = var17.iterator()
+      val var7 = var17.iterator()
 
       while (var7.hasNext()) {
          val var8: Int = (var7 as IntIterator).nextInt()
@@ -722,7 +722,7 @@ internal object AircraftTerrainMotionSolver {
                return false
             } else if (this.gearContact != var2.gearContact) {
                return false
-            } else if (Double.compare(this.normalSpeedSquared, var2.normalSpeedSquared) != 0) {
+            } else if (java.lang.Double.compare(this.normalSpeedSquared, var2.normalSpeedSquared) != 0) {
                return false
             } else if (this.complete != var2.complete) {
                return false
@@ -730,9 +730,9 @@ internal object AircraftTerrainMotionSolver {
                return false
             } else if (this.gearGroundContact != var2.gearGroundContact) {
                return false
-            } else if (Double.compare(this.gearImpactSpeedBlocksPerTick, var2.gearImpactSpeedBlocksPerTick) != 0) {
+            } else if (java.lang.Double.compare(this.gearImpactSpeedBlocksPerTick, var2.gearImpactSpeedBlocksPerTick) != 0) {
                return false
-            } else if (Double.compare(this.supportAdjustmentBlocks, var2.supportAdjustmentBlocks) != 0) {
+            } else if (java.lang.Double.compare(this.supportAdjustmentBlocks, var2.supportAdjustmentBlocks) != 0) {
                return false
             } else {
                return this.gearStepUsed == var2.gearStepUsed

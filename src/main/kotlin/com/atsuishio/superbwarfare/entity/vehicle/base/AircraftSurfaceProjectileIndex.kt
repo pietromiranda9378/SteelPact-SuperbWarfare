@@ -49,7 +49,7 @@ public object AircraftSurfaceProjectileIndex {
       } else {
          val var10000: PhysicalBoundsIndex = levels.get(level)
          if (var10000 != null) {
-            val var12: java.util.List = var10000.query(bounds)
+            val var12 = var10000.query(bounds)
             if (var12 != null) {
                val var13: java.util.List
                if (var12.isEmpty()) {

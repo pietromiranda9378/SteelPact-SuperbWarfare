@@ -64,7 +64,7 @@ object ServerImpactLookahead {
             contactThisStep && deviated -> "the round touched it and was deflected (ricochet / armor deflection)"
             contactThisStep -> "the round touched something and flew on (passed through)"
             stepStart != null && stepStart.distanceToSqr(prediction.from) > 0.25 -> {
-                val dist = String.format("%.1f", stepStart.distanceTo(prediction.from))
+                val dist = java.lang.String.format("%.1f", stepStart.distanceTo(prediction.from))
                 "the path changed before that step (it started $dist blocks from the predicted start)"
             }
             prediction.entityId >= 0 -> {
@@ -73,7 +73,7 @@ object ServerImpactLookahead {
                     target == null || target.isRemoved -> "the predicted target is gone"
                     target.boundingBox.inflate(0.5).contains(prediction.point) -> "the predicted target is still there but the step did not hit it"
                     else -> {
-                        val dist = String.format("%.1f", target.boundingBox.center.distanceTo(prediction.point))
+                        val dist = java.lang.String.format("%.1f", target.boundingBox.center.distanceTo(prediction.point))
                         "the predicted target moved ($dist blocks from the point)"
                     }
                 }
@@ -96,9 +96,9 @@ object ServerImpactLookahead {
             EntityType.getKey(round.type),
             round.stringUUID,
             prediction.step,
-            String.format("%.2f", prediction.point.x),
-            String.format("%.2f", prediction.point.y),
-            String.format("%.2f", prediction.point.z),
+            java.lang.String.format("%.2f", prediction.point.x),
+            java.lang.String.format("%.2f", prediction.point.y),
+            java.lang.String.format("%.2f", prediction.point.z),
             targetLabel,
             cause
         )

@@ -177,14 +177,10 @@ public object FxLights {
             + 1.35F
                * (
                   1.0F
-                     - RangesKt.coerceIn(
-                        Math.max(
+                     - (Math.max(
                            world.getBrightness(LightLayer.SKY, pos).toFloat() / 15.0F * RangesKt.coerceIn(world.getSkyDarken(partialTick), 0.0F, 1.0F),
                            world.getBrightness(LightLayer.BLOCK, pos).toFloat() / 15.0F * 0.8F
-                        ),
-                        0.0F,
-                        1.0F
-                     )
+                        )).coerceIn(0.0F, 1.0F)
                )
       }
    }
@@ -196,12 +192,12 @@ public object FxLights {
 
    @JvmStatic
    public fun flash(x: Double, y: Double, z: Double, radius: Double, level: Double, ticks: Double, boost: Double, r: Float, g: Float, b: Float) {
-      if (!Double.isInfinite(x)
-         && !Double.isNaN(x)
-         && !Double.isInfinite(y)
-         && !Double.isNaN(y)
-         && !Double.isInfinite(z)
-         && !Double.isNaN(z)
+      if (!java.lang.Double.isInfinite(x)
+         && !java.lang.Double.isNaN(x)
+         && !java.lang.Double.isInfinite(y)
+         && !java.lang.Double.isNaN(y)
+         && !java.lang.Double.isInfinite(z)
+         && !java.lang.Double.isNaN(z)
          && !(radius <= 0.0)
          && !(level <= 0.0)) {
          val t: Double = INSTANCE.clock()
@@ -251,12 +247,12 @@ public object FxLights {
 
    @JvmStatic
    public fun sustain(key: Long, x: Double, y: Double, z: Double, radius: Double, level: Double, boost: Double, r: Float, g: Float, b: Float) {
-      if (!Double.isInfinite(x)
-         && !Double.isNaN(x)
-         && !Double.isInfinite(y)
-         && !Double.isNaN(y)
-         && !Double.isInfinite(z)
-         && !Double.isNaN(z)
+      if (!java.lang.Double.isInfinite(x)
+         && !java.lang.Double.isNaN(x)
+         && !java.lang.Double.isInfinite(y)
+         && !java.lang.Double.isNaN(y)
+         && !java.lang.Double.isInfinite(z)
+         && !java.lang.Double.isNaN(z)
          && !(radius <= 0.0)
          && !(level <= 0.05)) {
          val t: Double = INSTANCE.clock()
@@ -306,7 +302,7 @@ public object FxLights {
             }
          }
 
-         return RangesKt.coerceIn(best.toInt(), 0, 15)
+         return (best.toInt()).coerceIn(0, 15)
       } else {
          return 0
       }
@@ -355,8 +351,8 @@ public object FxLights {
          lastPoolQuads = 0
          if (count != 0 && enabled) {
             val var75: Vec3 = event.getCamera().getPosition()
-            val var76: java.util.List = CollectionsKt.take(
-               CollectionsKt.sortedWith(RangesKt.until(0, count) as java.lang.Iterable, new FxLights$renderGround$$inlined$sortedByDescending$1()), 16
+            val var76 = CollectionsKt.take(
+               (RangesKt.until(0, count) as java.lang.Iterable).sortedWith(new FxLights$renderGround$$inlined$sortedByDescending$1()), 16
             )
             var var78: Int = 0
             var var79: Int = 0
@@ -434,7 +430,7 @@ public object FxLights {
                   val o: Double = l.current(now)
                   if (!(o < 6.0) && !(l.getRadius() < 8.0)) {
                      a = Math.min(l.getRadius(), 24.0)
-                     strength = RangesKt.coerceAtMost(o / 15.0 * (o / 15.0) * 0.32 * l.getBoost(), 1.6)
+                     strength = (o / 15.0 * (o / 15.0) * 0.32 * l.getBoost()).coerceAtMost(1.6)
                      val lbx: Int = Math.floor.toInt()(l.getX())
                      lby = Math.floor.toInt()(l.getY())
                      val lbz: Int = Math.floor.toInt()(l.getZ())
@@ -458,7 +454,7 @@ public object FxLights {
                         l.setCovered(bx0.getCovered())
                         l.setFaceCount(bx0.getFaceCount())
                         if (l.getFaces().length < bx0.getFaceCount() * 15) {
-                           l.setFaces(new float[37500])
+                           l.setFaces(FloatArray(37500))
                         }
 
                         System.arraycopy(bx0.getFaces(), 0, l.getFaces(), 0, bx0.getFaceCount() * 15)
@@ -483,7 +479,7 @@ public object FxLights {
 
                if (l.getCovered()) {
                   val var92: Double = Math.min(a, 12.0)
-                  val var95: Double = RangesKt.coerceAtMost(strength * 1.25, 1.8)
+                  val var95: Double = (strength * 1.25).coerceAtMost(1.8)
                   val var97: FloatArray = l.getFaces()
                   var var98: Int = 0
 
@@ -522,7 +518,7 @@ public object FxLights {
                   val gw: Int = var93 - var91 + 3
                   val gh: Int = var96 - var94 + 3
                   if (heights.length < gw * (var96 - var94 + 3)) {
-                     heights = new int[gw * gh]
+                     heights = IntArray(gw * gh)
                   }
 
                   for (int gx = 0; gx < gw; gx++) {
@@ -690,9 +686,7 @@ public object FxLights {
                val dz: Double = l.getZ() - cam.z
                val dist: Double = Math.sqrt(dx * dx + dy * dy + dz * dz)
                if (!(dist < 48.0)) {
-                  val a: Float = RangesKt.coerceAtMost(
-                     (float)(lv / 15.0 * (lv / 15.0) * 0.55 * Math.min(l.getBoost(), 2.0) * RangesKt.coerceIn((dist - 48.0) / 48.0, 0.0, 1.0)), 1.0F
-                  )
+                  val a: Float = ((float)(lv / 15.0 * (lv / 15.0) * 0.55 * Math.min(l.getBoost(), 2.0) * ((dist - 48.0) / 48.0).coerceIn(0.0, 1.0))).coerceAtMost(1.0F)
                   if (!(a < 0.01F)) {
                      val size: Float = Math.max.toFloat()(l.getRadius() * 0.3 * (lv / 15.0), dist * 0.0013)
                      if (builder == null) {
@@ -784,7 +778,7 @@ public object FxLights {
       }
 
       if (l.getFaces().length < 37500) {
-         l.setFaces(new float[37500])
+         l.setFaces(FloatArray(37500))
       }
 
       val f: FloatArray = l.getFaces()
@@ -958,7 +952,7 @@ public object FxLights {
          (float)(
             strength
                * ((1.0 - dist / r) * (1.0 - dist / r))
-               * (0.35 + 0.65 * (if (dist > 1.0E-6) RangesKt.coerceIn((dx * nx.toDouble() + dy * ny.toDouble() + dz * nz.toDouble()) / dist, 0.0, 1.0) else 1.0))
+               * (0.35 + 0.65 * (if (dist > 1.0E-6) ((dx * nx.toDouble() + dy * ny.toDouble() + dz * nz.toDouble()) / dist).coerceIn(0.0, 1.0) else 1.0))
          )
    }
 
@@ -1134,15 +1128,15 @@ public object FxLights {
       DIR = new int[][]{{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}}
       occ = BitSet()
       scanPos = MutableBlockPos()
-      pq = new float[72000]
-      py = new float[6000]
-      pc = new float[18000]
+      pq = FloatArray(72000)
+      py = FloatArray(6000)
+      pc = FloatArray(18000)
       SIDE_X = new int[]{1, -1, 0, 0}
       SIDE_Z = new int[]{0, 0, 1, -1}
-      wq = new float[64000]
-      wc = new float[12000]
-      heights = new int[4096]
-      horizon = new float[4096]
+      wq = FloatArray(64000)
+      wc = FloatArray(12000)
+      heights = IntArray(4096)
+      horizon = FloatArray(4096)
    }
 
    private class Light {
@@ -1188,7 +1182,7 @@ public object FxLights {
       public final var faceKey: Long = Long.MIN_VALUE
          internal set
 
-      public final var faces: FloatArray = new float[0]
+      public final var faces: FloatArray = FloatArray(0)
          internal set
 
       public final var faceCount: Int

@@ -55,7 +55,7 @@ internal object StoresDisplayPainter {
          val label: Float = RadarDisplayPainter.buttonX(var15)
          DisplayDraw.text(g, k, label, 18.0F, 1.55F, if (var15 == 3) p.getWhite() else p.getCyan(), DisplayDraw.Align.CENTER)
          if (var15 == 3) {
-            DisplayDraw.outline(g, MathKt.roundToInt(label - 24.toFloat()), 8, MathKt.roundToInt(label + 24.toFloat()), 29, 2, p.getWhite())
+            DisplayDraw.outline(g, kotlin.math.round(label - 24.toFloat()).toInt(), 8, kotlin.math.round(label + 24.toFloat()).toInt(), 29, 2, p.getWhite())
          }
       }
 
@@ -77,7 +77,7 @@ internal object StoresDisplayPainter {
       var var21: Int = 0
 
       for (int k = var10000.length; var21 < k; var21++) {
-         DisplayDraw.INSTANCE
+         DisplayDraw
             .text(
                g,
                var16[var21],
@@ -125,8 +125,8 @@ internal object StoresDisplayPainter {
       val cy: Float = 228.0F
       val mx: Double = (minX.element + maxX.element) / 2
       val mz: Double = (minZ.element + maxZ.element) / 2
-      val ordered: java.util.List = CollectionsKt.sortedWith(CollectionsKt.withIndex(s.getStations()), new StoresDisplayPainter$diagram$$inlined$sortedBy$1())
-      val var39: DisplayDraw = DisplayDraw.INSTANCE
+      val ordered: java.util.List = (CollectionsKt.withIndex(s.getStations())).sortedWith(new StoresDisplayPainter$diagram$$inlined$sortedBy$1())
+      val var39: DisplayDraw = DisplayDraw
       val n: DisplayDraw.Shapes = DisplayDraw.Shapes(g)
       val iv: DisplayDraw.Shapes = n
 
@@ -259,7 +259,7 @@ internal object StoresDisplayPainter {
       }
 
       n.draw()
-      val var40: java.util.Iterator = ordered.iterator()
+      val var40 = ordered.iterator()
       var var42: Int = 0
 
       while (var40.hasNext()) {
@@ -267,7 +267,7 @@ internal object StoresDisplayPainter {
          val var45: StoresDisplayState.Station = (var40.next() as IndexedValue).getValue() as StoresDisplayState.Station
          val var47: Float = diagram$sx(cx, mx, var38, var45.getX())
          val var49: Float = diagram$sy(cy, mz, var38, var45.getZ())
-         DisplayDraw.INSTANCE
+         DisplayDraw
             .text(
                g,
                if (var45.getStore() == null)
@@ -290,7 +290,7 @@ internal object StoresDisplayPainter {
 
    private fun footer(g: GuiGraphics, s: StoresDisplayState, p: DisplayPalette, theme: DisplayTheme) {
       val gunTag: String = if (theme.getCyrillic()) "ПШК" else "GUN"
-      DisplayDraw.INSTANCE
+      DisplayDraw
          .text(
             g,
             if (s.getGuns().isEmpty())
@@ -303,10 +303,10 @@ internal object StoresDisplayPainter {
             p.getWhite(),
             DisplayDraw.Align.LEFT
          )
-      DisplayDraw.INSTANCE
+      DisplayDraw
          .text(
             g,
-            "${if (theme.getCyrillic()) "МАС" else "WT"} ${MathKt.roundToInt(s.getPayloadKg())} KG",
+            "${if (theme.getCyrillic()) "МАС" else "WT"} ${kotlin.math.round(s.getPayloadKg()).toInt()} KG",
             468.0F,
             422.0F,
             1.35F,
@@ -331,9 +331,9 @@ internal object StoresDisplayPainter {
          var10000 = fStr
       }
 
-      DisplayDraw.INSTANCE
+      DisplayDraw
          .text(g, "${if (theme.getCyrillic()) "ТЧК" else "STA"} $var10000/${s.getStations().size()}", 44.0F, 444.0F, 1.35F, p.getCyan(), DisplayDraw.Align.LEFT)
-      val var26: java.util.Iterator = s.getStations().iterator()
+      val var26 = s.getStations().iterator()
 
       while (true) {
          if (var26.hasNext()) {
@@ -352,7 +352,7 @@ internal object StoresDisplayPainter {
 
       val var19: String = if (var32 as StoresDisplayState.Station != null) (var32 as StoresDisplayState.Station).getStore() else null
       if (var19 != null) {
-         DisplayDraw.INSTANCE
+         DisplayDraw
             .text(g, "${if (theme.getCyrillic()) "ВЫБ" else "SEL"} ${this.short(var19)}", 468.0F, 444.0F, 1.35F, p.getAmber(), DisplayDraw.Align.RIGHT)
       }
 
@@ -361,7 +361,7 @@ internal object StoresDisplayPainter {
             val var33: Int = s.getFlares()
             if (var33 != null) {
                val var28: Int = var33.toInt()
-               var34 = if (var28 >= 255) "∞" else String.valueOf(var28)
+               var34 = if (var28 >= 255) "∞" else java.lang.String.valueOf(var28)
                if (var34 != null) {
                   return@label85
                }
@@ -374,7 +374,7 @@ internal object StoresDisplayPainter {
             val var35: Int = s.getChaff()
             if (var35 != null) {
                val var30: Int = var35.toInt()
-               var36 = if (var30 >= 255) "∞" else String.valueOf(var30)
+               var36 = if (var30 >= 255) "∞" else java.lang.String.valueOf(var30)
                if (var36 != null) {
                   return@label79
                }
@@ -383,10 +383,10 @@ internal object StoresDisplayPainter {
             var36 = "--"
          }
 
-         DisplayDraw.INSTANCE
+         DisplayDraw
             .text(
                g,
-               StringsKt.trim(if (theme.getCyrillic()) "ЛТЦ $var34  ДО $var36  ${s.getCmProgram()}" else "FLR $var34  CHF $var36  ${s.getCmProgram()}")
+               (if (theme.getCyrillic()) "ЛТЦ $var34  ДО $var36  ${s.getCmProgram()}" else "FLR $var34  CHF $var36  ${s.getCmProgram()}").trim()
                   .toString(),
                256.0F,
                468.0F,
@@ -398,7 +398,7 @@ internal object StoresDisplayPainter {
    }
 
    private fun short(name: String): String {
-      var var10000: String = StringsKt.trim(Regex("\\s*[·(].*$").replace(name, "")).toString().toUpperCase(Locale.ROOT)
+      var var10000: String = (Regex("\\s*[·(].*$").replace(name, "")).trim().toString().toUpperCase(Locale.ROOT)
       if (var10000.length() <= 9) {
          var10000 = var10000
       } else {

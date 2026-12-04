@@ -20,7 +20,7 @@ public object VehicleHullRaster {
       } else {
          var var10000: JsonArray = root.getAsJsonArray("minecraft:geometry")
          if (var10000 != null) {
-            val var189: JsonElement = CollectionsKt.firstOrNull(var10000 as java.lang.Iterable) as JsonElement
+            val var189: JsonElement = (var10000 as java.lang.Iterable).firstOrNull() as JsonElement
             if (var189 != null) {
                val var190: JsonObject = var189.getAsJsonObject()
                if (var190 != null) {
@@ -30,7 +30,7 @@ public object VehicleHullRaster {
                   }
 
                   val hullName: java.lang.Iterable = var10000 as java.lang.Iterable
-                  val polygons: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var10000 as java.lang.Iterable, 10))
+                  val polygons: java.util.Collection = ArrayList(10)
 
                   for (Object item$iv$iv : $this$map$iv) {
                      polygons.add((`$i$f$any` as JsonElement).getAsJsonObject())
@@ -43,7 +43,7 @@ public object VehicleHullRaster {
 
                   val hull: java.lang.Iterable = bones
                   val `destination$iv$ivx`: java.util.Map = LinkedHashMap(
-                     RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(bones, 10)), 16)
+                     (MapsKt.mapCapacity(10)).coerceAtLeast(16)
                   )
 
                   for (Object element$iv$iv : $this$associateBy$iv) {
@@ -60,7 +60,7 @@ public object VehicleHullRaster {
                      }
 
                      val var61: String = transforms.next() as String
-                     val var84: java.util.Iterator = bones.iterator()
+                     val var84 = bones.iterator()
 
                      while (true) {
                         if (var84.hasNext()) {
@@ -106,8 +106,8 @@ public object VehicleHullRaster {
                   val var57: Regex = Regex(
                      "turret|barrel|barell|cannon|gun|wheel|track|weapon|rotor|propeller|missile|rocket|broken|wreck", RegexOption.IGNORE_CASE
                   )
-                  val var59: HashMap = HashMap()
-                  val var64: ArrayList = ArrayList()
+                  val var59 = HashMap()
+                  val var64 = ArrayList()
                   var var73: java.lang.Iterable = bones
                   val `destination$iv$ivxx`: java.util.Collection = ArrayList()
 
@@ -128,28 +128,28 @@ public object VehicleHullRaster {
                         }
 
                         val `$this$map$ivx`: java.lang.Iterable = var92 as java.lang.Iterable
-                        val `destination$iv$ivxxx`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var92 as java.lang.Iterable, 10))
+                        val `destination$iv$ivxxx`: java.util.Collection = ArrayList(10)
 
                         for (Object item$iv$iv : $this$map$ivx) {
                            `destination$iv$ivxxx`.add(var81.transformPosition(create$vector$default((var23 as JsonElement).getAsJsonArray(), null, 2, null)))
                         }
 
-                        val var97: java.util.List = `destination$iv$ivxxx` as java.util.List
-                        val var195: java.util.Iterator = var86.getAsJsonArray("polys").iterator()
-                        val var106: java.util.Iterator = var195
+                        val var97 = `destination$iv$ivxxx` as java.util.List
+                        val var195 = var86.getAsJsonArray("polys").iterator()
+                        val var106 = var195
 
                         while (var106.hasNext()) {
                            var10000 = (var106.next() as JsonElement).getAsJsonArray()
                            val `$this$map$ivxx`: java.lang.Iterable = var10000 as java.lang.Iterable
                            val `destination$iv$ivxxxx`: java.util.Collection = ArrayList(
-                              CollectionsKt.collectionSizeOrDefault(var10000 as java.lang.Iterable, 10)
+                              10
                            )
 
                            for (Object item$iv$iv : $this$map$ivxx) {
                               `destination$iv$ivxxxx`.add(var97.get((cz as JsonElement).getAsJsonArray().get(0).getAsInt()) as Vector3d)
                            }
 
-                           val var119: java.util.List = `destination$iv$ivxxxx` as java.util.List
+                           val var119 = `destination$iv$ivxxxx` as java.util.List
                            val var125: Int = (`destination$iv$ivxxxx` as java.util.List).size()
                            if (3 <= var125 && var125 < 17) {
                               var64.add(var119)
@@ -162,8 +162,8 @@ public object VehicleHullRaster {
                         var10000 = JsonArray()
                      }
 
-                     val var198: java.util.Iterator = var10000.iterator()
-                     val var93: java.util.Iterator = var198
+                     val var198 = var10000.iterator()
+                     val var93 = var198
 
                      while (var93.hasNext()) {
                         val var107: JsonObject = (var93.next() as JsonElement).getAsJsonObject()
@@ -179,7 +179,7 @@ public object VehicleHullRaster {
                               ) as Matrix4dc
                            )
                         val `$this$map$ivx`: java.lang.Iterable = (IntRange(0, 7)) as java.lang.Iterable
-                        val `destination$iv$ivxxx`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(`$this$map$ivx`, 10))
+                        val `destination$iv$ivxxx`: java.util.Collection = ArrayList(10)
                         val `destination$iv$iv`: java.util.Iterator = `$this$map$ivx`.iterator()
 
                         while (destination$iv$iv.hasNext()) {
@@ -195,7 +195,7 @@ public object VehicleHullRaster {
                            )
                         }
 
-                        val var142: java.util.List = `destination$iv$ivxxx` as java.util.List
+                        val var142 = `destination$iv$ivxxx` as java.util.List
 
                         for (int[] face : listOf(
                            (Object[])(new int[][]{{0, 1, 3, 2}, {4, 6, 7, 5}, {0, 4, 5, 1}, {2, 3, 7, 6}, {0, 2, 6, 4}, {1, 5, 7, 3}})
@@ -215,7 +215,7 @@ public object VehicleHullRaster {
                      }
                   }
 
-                  val var69: java.util.List = CollectionsKt.flatten(var64)
+                  val var69 = CollectionsKt.flatten(var64)
                   if (!var69.isEmpty()) {
                      var73 = var69
                      var var200: Boolean
@@ -235,7 +235,7 @@ public object VehicleHullRaster {
                      }
 
                      if (!var200) {
-                        val var95: java.util.Iterator = var69.iterator()
+                        val var95 = var69.iterator()
                         if (!var95.hasNext()) {
                            throw NoSuchElementException()
                         }
@@ -246,7 +246,7 @@ public object VehicleHullRaster {
                            var116 = Math.min(var116, (var95.next() as Vector3d).x)
                         }
 
-                        val var112: java.util.Iterator = var69.iterator()
+                        val var112 = var69.iterator()
                         if (!var112.hasNext()) {
                            throw NoSuchElementException()
                         }
@@ -257,7 +257,7 @@ public object VehicleHullRaster {
                            var128 = Math.max(var128, (var112.next() as Vector3d).x)
                         }
 
-                        val var122: java.util.Iterator = var69.iterator()
+                        val var122 = var69.iterator()
                         if (!var122.hasNext()) {
                            throw NoSuchElementException()
                         }
@@ -268,7 +268,7 @@ public object VehicleHullRaster {
                            var138 = Math.min(var138, (var122.next() as Vector3d).z)
                         }
 
-                        val var134: java.util.Iterator = var69.iterator()
+                        val var134 = var69.iterator()
                         if (!var134.hasNext()) {
                            throw NoSuchElementException()
                         }
@@ -287,22 +287,22 @@ public object VehicleHullRaster {
                         val var140: Double = (size - 4) / var128
                         val var151: Double = (var116 + var128) / 2
                         val var165: Double = (var138 + var150) / 2
-                        val var172: ByteArray = new byte[size * size]
-                        val var201: java.util.Iterator = var64.iterator()
-                        val var174: java.util.Iterator = var201
+                        val var172: ByteArray = ByteArray(size * size)
+                        val var201 = var64.iterator()
+                        val var174 = var201
 
                         while (var174.hasNext()) {
                            var10000 = (JsonArray)var174.next()
                            val `$this$map$ivx`: java.lang.Iterable = var10000 as java.util.List
                            val `destination$iv$ivxxx`: java.util.Collection = ArrayList(
-                              CollectionsKt.collectionSizeOrDefault(var10000 as java.util.List, 10)
+                              10
                            )
 
                            for (Object item$iv$iv : $this$map$ivx) {
                               `destination$iv$ivxxx`.add(create$project(var151, var140, size, var165, `item$iv$iv` as Vector3d))
                            }
 
-                           val var177: java.util.List = `destination$iv$ivxxx` as java.util.List
+                           val var177 = `destination$iv$ivxxx` as java.util.List
                            var var180: Int = 1
 
                            for (int var182 = projected.size() - 1; i < var182; i++) {
@@ -313,50 +313,34 @@ public object VehicleHullRaster {
                                  a, var184, (var185.getFirst() as java.lang.Number).toDouble(), (var185.getSecond() as java.lang.Number).toDouble()
                               )
                               if (!(Math.abs(var186) < 1.0E-8)) {
-                                 val var187: Int = RangesKt.coerceIn(
-                                    Math.floor.toInt()(
+                                 val var187: Int = (Math.floor.toInt()(
                                        Math.min(
                                           (a.getFirst() as java.lang.Number).toDouble(),
                                           Math.min((var184.getFirst() as java.lang.Number).toDouble(), (var185.getFirst() as java.lang.Number).toDouble())
                                        )
-                                    ),
-                                    0,
-                                    size - 1
-                                 )
-                                 val var188: Int = RangesKt.coerceIn(
-                                    Math.ceil.toInt()(
+                                    )).coerceIn(0, size - 1)
+                                 val var188: Int = (Math.ceil.toInt()(
                                        Math.max(
                                           (a.getFirst() as java.lang.Number).toDouble(),
                                           Math.max((var184.getFirst() as java.lang.Number).toDouble(), (var185.getFirst() as java.lang.Number).toDouble())
                                        )
-                                    ),
-                                    0,
-                                    size - 1
-                                 )
-                                 val top: Int = RangesKt.coerceIn(
-                                    Math.floor.toInt()(
+                                    )).coerceIn(0, size - 1)
+                                 val top: Int = (Math.floor.toInt()(
                                        Math.min(
                                           (a.getSecond() as java.lang.Number).toDouble(),
                                           Math.min(
                                              (var184.getSecond() as java.lang.Number).toDouble(), (var185.getSecond() as java.lang.Number).toDouble()
                                           )
                                        )
-                                    ),
-                                    0,
-                                    size - 1
-                                 )
-                                 val bottom: Int = RangesKt.coerceIn(
-                                    Math.ceil.toInt()(
+                                    )).coerceIn(0, size - 1)
+                                 val bottom: Int = (Math.ceil.toInt()(
                                        Math.max(
                                           (a.getSecond() as java.lang.Number).toDouble(),
                                           Math.max(
                                              (var184.getSecond() as java.lang.Number).toDouble(), (var185.getSecond() as java.lang.Number).toDouble()
                                           )
                                        )
-                                    ),
-                                    0,
-                                    size - 1
-                                 )
+                                    )).coerceIn(0, size - 1)
                                  var y: Int = top
                                  if (top <= bottom) {
                                     while (true) {
@@ -587,12 +571,12 @@ public object VehicleHullRaster {
                return false
             } else if (this.polygonCount != var2.polygonCount) {
                return false
-            } else if (Double.compare(this.centerX, var2.centerX) != 0) {
+            } else if (java.lang.Double.compare(this.centerX, var2.centerX) != 0) {
                return false
-            } else if (Double.compare(this.centerZ, var2.centerZ) != 0) {
+            } else if (java.lang.Double.compare(this.centerZ, var2.centerZ) != 0) {
                return false
             } else {
-               return Double.compare(this.span, var2.span) == 0
+               return java.lang.Double.compare(this.span, var2.span) == 0
             }
          }
       }

@@ -16,7 +16,7 @@ public object AircraftTargetReach {
       if (!reach.isEmpty() && !(nose.lengthSqr() < 1.0E-12)) {
          val line: Vec3 = target.subtract(origin)
          val distance: Double = line.length()
-         if (!Double.isInfinite(distance) && !Double.isNaN(distance) && !(distance < 1.0E-6)) {
+         if (!java.lang.Double.isInfinite(distance) && !java.lang.Double.isNaN(distance) && !(distance < 1.0E-6)) {
             val cosine: Double = nose.normalize().dot(line.scale(1.0 / distance))
             var inCone: Boolean = false
 
@@ -68,7 +68,7 @@ public object AircraftTargetReach {
          if (var7 != null) {
             val var8: AircraftSeekView = var7.getSeek()
             if (var8 != null) {
-               val var9: java.util.List = var8.getReach()
+               val var9 = var8.getReach()
                if (var9 != null) {
                   if (var9.isEmpty()) {
                      return null
@@ -126,10 +126,10 @@ public object AircraftTargetReach {
             return false
          } else {
             val var2: AircraftTargetReach.Reach = other as AircraftTargetReach.Reach
-            if (Double.compare(this.coneDegrees, (other as AircraftTargetReach.Reach).coneDegrees) != 0) {
+            if (java.lang.Double.compare(this.coneDegrees, (other as AircraftTargetReach.Reach).coneDegrees) != 0) {
                return false
             } else {
-               return Double.compare(this.range, var2.range) == 0
+               return java.lang.Double.compare(this.range, var2.range) == 0
             }
          }
       }

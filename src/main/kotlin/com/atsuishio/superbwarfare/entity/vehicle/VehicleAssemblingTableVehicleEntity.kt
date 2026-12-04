@@ -204,16 +204,12 @@ public open class VehicleAssemblingTableVehicleEntity(type: EntityType<*>, level
             this.setDeltaMovement(this.getDeltaMovement().add(diffX.x, 1.0, diffX.z))
          }
 
-         val var7: Float = RangesKt.coerceIn(Mth.wrapDegrees((passenger as Player).getYHeadRot() - this.getYRot()), -90.0F, 90.0F)
-         val addX: Float = RangesKt.coerceIn(
-            Math.min(Math.max.toFloat()(this.getDeltaMovement().length() - 0.1, 0.01), 0.9F)
-               * RangesKt.coerceIn(Mth.wrapDegrees((passenger as Player).getXRot() - this.getXRot()), -60.0F, 60.0F),
-            -4.0F,
-            4.0F
-         )
+         val var7: Float = (Mth.wrapDegrees((passenger as Player).getYHeadRot() - this.getYRot())).coerceIn(-90.0F, 90.0F)
+         val addX: Float = (Math.min(Math.max.toFloat()(this.getDeltaMovement().length() - 0.1, 0.01), 0.9F)
+               * RangesKt.coerceIn(Mth.wrapDegrees((passenger as Player).getXRot() - this.getXRot()), -60.0F, 60.0F)).coerceIn(-4.0F, 4.0F)
          val addZ: Float = this.getDeltaRot() - (if (this.onGround()) 0.0F else 0.01F) * var7 * this.getDeltaMovement().length().toFloat()
-         this.setYRot(this.getYRot() + (float)(-RangesKt.coerceIn(50.toDouble() * this.getDeltaMovement().length(), 2.0, 4.0) * this.getDeltaRot().toDouble()))
-         this.setXRot(RangesKt.coerceIn(this.getXRot() + addX, (float)(if (this.onGround()) -12 else -120), (float)(if (this.onGround()) 3 else 120)))
+         this.setYRot(this.getYRot() + (float)(-(50.toDouble() * this.getDeltaMovement().length()).coerceIn(2.0, 4.0) * this.getDeltaRot().toDouble()))
+         this.setXRot((this.getXRot() + addX).coerceIn((float)(if (this.onGround()) -12 else -120), (float)(if (this.onGround()) 3 else 120)))
          this.setZRot(this.getRoll() - 0.2F * addZ)
       }
 

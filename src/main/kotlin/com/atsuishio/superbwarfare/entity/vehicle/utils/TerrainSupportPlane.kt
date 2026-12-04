@@ -19,7 +19,7 @@ public object TerrainSupportPlane {
          if (upY < 0.35) {
             return 0.0
          } else {
-            val var11: java.util.Iterator = contacts.iterator()
+            val var11 = contacts.iterator()
             if (!var11.hasNext()) {
                throw NoSuchElementException()
             } else {
@@ -39,7 +39,7 @@ public object TerrainSupportPlane {
                   )
                }
 
-               return RangesKt.coerceIn(var18, -0.75, 0.75)
+               return (var18).coerceIn(-0.75, 0.75)
             }
          }
       }
@@ -63,11 +63,11 @@ public object TerrainSupportPlane {
                run label95@{
                   val z: Vec3 = y.next() as Vec3
                   var xx: Double = z.x
-                  if (!Double.isInfinite(z.x) && !Double.isNaN(xx)) {
+                  if (!java.lang.Double.isInfinite(z.x) && !java.lang.Double.isNaN(xx)) {
                      xx = z.y
-                     if (!Double.isInfinite(z.y) && !Double.isNaN(xx)) {
+                     if (!java.lang.Double.isInfinite(z.y) && !java.lang.Double.isNaN(xx)) {
                         xx = z.z
-                        if (!Double.isInfinite(z.z) && !Double.isNaN(xx)) {
+                        if (!java.lang.Double.isInfinite(z.z) && !java.lang.Double.isNaN(xx)) {
                            var54 = false
                            return@label95
                         }

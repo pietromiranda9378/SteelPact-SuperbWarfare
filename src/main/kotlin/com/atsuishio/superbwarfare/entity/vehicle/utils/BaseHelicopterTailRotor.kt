@@ -24,7 +24,7 @@ public object BaseHelicopterTailRotor {
          throw IllegalStateException("Base helicopter $typeId has no main rotor sense in BaseHelicopterTailRotor: its tail rotor cannot be modelled")
       } else {
          val sense: Int = var10000
-         if (Float.isInfinite(yawSpeed) || Float.isNaN(yawSpeed) || !(yawSpeed > 0.0F)) {
+         if (java.lang.Float.isInfinite(yawSpeed) || java.lang.Float.isNaN(yawSpeed) || !(yawSpeed > 0.0F)) {
             throw IllegalArgumentException(("Base helicopter $typeId: YawSpeed $yawSpeed is not above 0").toString())
          } else {
             return TailRotorYaw.Spec(40.0 * yawSpeed / 0.5, 40.0 * yawSpeed, 0.35, sense)
@@ -66,10 +66,10 @@ public object BaseHelicopterTailRotor {
             var25.step(
                   direction.toDouble(),
                   TailRotorYaw.Air(
-                     RangesKt.coerceIn(vehicle.getSynchedPropellerRot().toDouble() / 0.12, 0.0, 1.0),
+                     (vehicle.getSynchedPropellerRot().toDouble() / 0.12).coerceIn(0.0, 1.0),
                      if (tailLost) 0.0 else 1.0,
                      vehicle.onGround(),
-                     RangesKt.coerceIn(forward / 40.0, 0.0, 1.0),
+                     (forward / 40.0).coerceIn(0.0, 1.0),
                      if (Math.hypot(forward, side) > 1.0) Math.toDegrees(Math.atan2(side, forward)) else 0.0,
                      0.0
                   ),

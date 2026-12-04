@@ -305,7 +305,7 @@ public object VehicleEngineUtils {
       }
 
       val var19: Entity = `$this$runHelicopterEngine`.getFirstPassenger()
-      val var10000: java.util.List = `$this$runHelicopterEngine`.getPassengers()
+      val var10000 = `$this$runHelicopterEngine`.getPassengers()
       val hasPassenger: Boolean = !var10000.isEmpty()
       if (`$this$runHelicopterEngine`.getHealth() > 0.1F * `$this$runHelicopterEngine`.getMaxHealth()) {
          if (var19 == null) {

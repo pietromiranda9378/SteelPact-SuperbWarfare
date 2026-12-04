@@ -237,8 +237,8 @@ public object AmmoBarOverlay : CommonOverlay("ammo_bar") {
          )}%"
       } else {
          return if (!data.meleeOnly() && (!data.useBackpackAmmo() || !data.hasInfiniteBackupAmmo(player as Entity)))
-            String.valueOf(
-               HighRateAmmoHud.INSTANCE
+            java.lang.String.valueOf(
+               HighRateAmmoHud
                   .hand(
                      data,
                      if (!data.useBackpackAmmo())

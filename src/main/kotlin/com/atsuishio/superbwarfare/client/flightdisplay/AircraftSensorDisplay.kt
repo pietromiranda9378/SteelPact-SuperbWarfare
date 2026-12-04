@@ -234,7 +234,7 @@ public object AircraftSensorDisplay {
    }
 
    public fun podView(vehicle: VehicleEntity, partial: Float): com.atsuishio.superbwarfare.client.flightdisplay.AircraftSensorDisplay.View? {
-      if (this.podEnabled(vehicle) && !Float.isInfinite(partial) && !Float.isNaN(partial) && !AircraftArmamentClient.sensorView(vehicle)) {
+      if (this.podEnabled(vehicle) && !java.lang.Float.isInfinite(partial) && !java.lang.Float.isNaN(partial) && !AircraftArmamentClient.sensorView(vehicle)) {
          val mc: Minecraft = Minecraft.getInstance()
          val var10000: AircraftArmamentSnapshot = AircraftArmamentClient.getVehicleSnapshot(vehicle)
          if (var10000 == null) {
@@ -286,12 +286,8 @@ public object AircraftSensorDisplay {
                      var30 = Matrix4d(var18 as Matrix4dc).invert().transformDirection(Vector3d(line.x, line.y, line.z)).normalize()
                   }
 
-                  val var20: Double = RangesKt.coerceIn(
-                     Math.toDegrees(Math.atan2(-var30.x, var30.z)), -(var26.getYawLimit().toDouble()), var26.getYawLimit().toDouble()
-                  )
-                  val var21: Double = RangesKt.coerceIn(
-                     Math.toDegrees(Math.atan2(-var30.y, Math.hypot(var30.x, var30.z))), var26.getPitchMin().toDouble(), var26.getPitchMax().toDouble()
-                  )
+                  val var20: Double = (Math.toDegrees(Math.atan2(-var30.x, var30.z))).coerceIn(-(var26.getYawLimit().toDouble()), var26.getYawLimit().toDouble())
+                  val var21: Double = (Math.toDegrees(Math.atan2(-var30.y, Math.hypot(var30.x, var30.z)))).coerceIn(var26.getPitchMin().toDouble(), var26.getPitchMax().toDouble())
                   val var25: Double = Math.toRadians(var20)
                   val p: Double = Math.toRadians(var21)
                   val world: Vector3d = var18.transformDirection(Vector3d(-Math.sin(var25) * Math.cos(p), -Math.sin(p), Math.cos(var25) * Math.cos(p)))
@@ -588,9 +584,9 @@ public object AircraftSensorDisplay {
                graphics.drawString(mc.font, modeTag, 512 - mc.font.width(modeTag) - 12, 12, color, false)
                graphics.drawString(mc.font, lsrTag, 12, 364, accent, false)
                val `$i$f$shapes`: Array<Any> = new Object[]{azDeg.toInt(), elDeg.toInt()}
-               val var10000: String = String.format("AZ %+04d  EL %+03d", Arrays.copyOf(`$i$f$shapes`, `$i$f$shapes`.length))
+               val var10000: String = java.lang.String.format("AZ %+04d  EL %+03d", Arrays.copyOf(`$i$f$shapes`, `$i$f$shapes`.length))
                graphics.drawString(mc.font, var10000, 512 - mc.font.width(var10000) - 12, 364, color, false)
-               val var33: DisplayDraw = DisplayDraw.INSTANCE
+               val var33: DisplayDraw = DisplayDraw
                val `s$iv`: DisplayDraw.Shapes = DisplayDraw.Shapes(graphics)
                val `$this$draw_u24lambda_u2418`: DisplayDraw.Shapes = `s$iv`
                `s$iv`.rect(256.toFloat() - 24.0F, 192.toFloat() - 0.8F, 256.toFloat() - 7.0F, 192.toFloat() + 0.8F, color)
@@ -612,7 +608,7 @@ public object AircraftSensorDisplay {
                   `$this$draw_u24lambda_u2418`.rect(256.0F + azBug.toFloat() * 36.0F - 0.8F, azY - 4.0F, 256.0F + azBug.toFloat() * 36.0F + 0.8F, azY + 4.0F, color)
                }
 
-               val var35: Float = 256.0F + RangesKt.coerceIn(azDeg / 90.0F, -1.0F, 1.0F) * 116.0F
+               val var35: Float = 256.0F + (azDeg / 90.0F).coerceIn(-1.0F, 1.0F) * 116.0F
                `$this$draw_u24lambda_u2418`.tri(var35 - 5.0F, azY + 9.0F, var35 + 5.0F, azY + 9.0F, var35, azY + 2.0F, accent)
                val var36: Float = 486.0F
                `$this$draw_u24lambda_u2418`.rect(486.0F, 76.0F, 486.0F + 1.5F, 308.0F, color)
@@ -623,7 +619,7 @@ public object AircraftSensorDisplay {
                   )
                }
 
-               val var38: Float = 192.0F + RangesKt.coerceIn((-elDeg - 30.0F) / 60.0F, -1.0F, 1.0F) * 108.0F
+               val var38: Float = 192.0F + ((-elDeg - 30.0F) / 60.0F).coerceIn(-1.0F, 1.0F) * 108.0F
                `$this$draw_u24lambda_u2418`.tri(var36 - 9.0F, var38 - 5.0F, var36 - 9.0F, var38 + 5.0F, var36 - 2.0F, var38, accent)
                `s$iv`.draw()
             }
@@ -823,11 +819,11 @@ public object AircraftSensorDisplay {
                return false
             } else if (!(this.label == var2.label)) {
                return false
-            } else if (Float.compare(this.fov, var2.fov) != 0) {
+            } else if (java.lang.Float.compare(this.fov, var2.fov) != 0) {
                return false
-            } else if (Float.compare(this.azDeg, var2.azDeg) != 0) {
+            } else if (java.lang.Float.compare(this.azDeg, var2.azDeg) != 0) {
                return false
-            } else if (Float.compare(this.elDeg, var2.elDeg) != 0) {
+            } else if (java.lang.Float.compare(this.elDeg, var2.elDeg) != 0) {
                return false
             } else {
                return this.laserActive == var2.laserActive

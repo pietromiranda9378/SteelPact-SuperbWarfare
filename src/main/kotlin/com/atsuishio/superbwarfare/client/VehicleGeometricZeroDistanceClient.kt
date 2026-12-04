@@ -381,7 +381,7 @@ public object VehicleGeometricZeroDistanceClient {
          val range: Double = message.getMeasuredRangeBlocks()
          if (range != null) {
             val elevation: Double = range
-            if (Double.isInfinite(elevation) || Double.isNaN(elevation) || range < 0.0 || range > 8192.0) {
+            if (java.lang.Double.isInfinite(elevation) || java.lang.Double.isNaN(elevation) || range < 0.0 || range > 8192.0) {
                return false
             }
          }
@@ -389,7 +389,7 @@ public object VehicleGeometricZeroDistanceClient {
          val var6: Double = message.getElevationOffsetDegrees()
          if (var6 != null) {
             val var4: Double = var6
-            if (Double.isInfinite(var4) || Double.isNaN(var4) || Math.abs(var6) > 180.0) {
+            if (java.lang.Double.isInfinite(var4) || java.lang.Double.isNaN(var4) || Math.abs(var6) > 180.0) {
                return false
             }
          }

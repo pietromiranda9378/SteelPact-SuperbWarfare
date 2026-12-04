@@ -80,7 +80,7 @@ internal class VehicleCollisionResponseService(vehicle: VehicleEntity) {
                         }
 
                         if (!other.isRemoved()) {
-                           val var19: VehicleMotionUtils = VehicleMotionUtils.INSTANCE
+                           val var19: VehicleMotionUtils = VehicleMotionUtils
                            if (var19.calculateCombinedAABBOptimized(other)
                               .expandTowards(other.getDeltaMovement())
                               .intersects(bounds.expandTowards(this.vehicle.getDeltaMovement()).inflate(0.05))) {
@@ -100,8 +100,8 @@ internal class VehicleCollisionResponseService(vehicle: VehicleEntity) {
                                  else
                                  other.getDeltaMovement()
                               val var17: Vec3 = this.vehicle.getDeltaMovement().subtract(otherMotion)
-                              val var21: VehicleEntityContacts = VehicleEntityContacts.INSTANCE
-                              val var10002: java.util.List = VehicleEntityContacts.parts(other)
+                              val var21: VehicleEntityContacts = VehicleEntityContacts
+                              val var10002 = VehicleEntityContacts.parts(other)
                               val var22: VehicleEntityContacts.Impact = var21.impact(var10000, var10002, var17)
                               if (var22 != null) {
                                  this.resolvedTick.put(other.getId(), gameTime)
@@ -161,7 +161,7 @@ internal class VehicleCollisionResponseService(vehicle: VehicleEntity) {
          other.getCollisionResponse$superbwarfare().contactTick = gameTime
       }
 
-      val var17: VehicleImpactModel = VehicleImpactModel.INSTANCE
+      val var17: VehicleImpactModel = VehicleImpactModel
       var var10003: Double = this.vehicle.getMass()
       val var10001: VehicleImpactModel.Body = VehicleImpactModel.Body(var10003, ownVelocity, ownAircraft, impact.getOwnZones())
       val var10004: Double = other.getMass()
@@ -185,7 +185,7 @@ internal class VehicleCollisionResponseService(vehicle: VehicleEntity) {
             val var23: Boolean = var15.getLethalA()
             var var10005: Boolean = var15.getShearA()
             var var10006: Boolean = var15.getProtectedA()
-            var var10007: java.util.Set = impact.getOwnZones()
+            var var10007 = impact.getOwnZones()
             this.damage(var20, other, var10003, var23, var10005, var10006, var10007, incoming)
             val var10002: VehicleEntity = this.vehicle
             var10003 = var15.getDamageB()

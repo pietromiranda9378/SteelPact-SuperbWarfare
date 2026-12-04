@@ -191,19 +191,19 @@ internal class VehicleDamageLifecycleService(vehicle: VehicleEntity) {
          if (part != null) {
             switch (VehicleDamageLifecycleService.WhenMappings.$EnumSwitchMapping$0[part.ordinal()]) {
                case 1:
-                  this.vehicle.setTurretHealth(RangesKt.coerceAtLeast(this.vehicle.getTurretHealth() - amount, 0.0F))
+                  this.vehicle.setTurretHealth((this.vehicle.getTurretHealth() - amount).coerceAtLeast(0.0F))
                   break
                case 2:
-                  this.vehicle.setLeftWheelHealth(RangesKt.coerceAtLeast(this.vehicle.getLeftWheelHealth() - amount, 0.0F))
+                  this.vehicle.setLeftWheelHealth((this.vehicle.getLeftWheelHealth() - amount).coerceAtLeast(0.0F))
                   break
                case 3:
-                  this.vehicle.setRightWheelHealth(RangesKt.coerceAtLeast(this.vehicle.getRightWheelHealth() - amount, 0.0F))
+                  this.vehicle.setRightWheelHealth((this.vehicle.getRightWheelHealth() - amount).coerceAtLeast(0.0F))
                   break
                case 4:
-                  this.vehicle.setMainEngineHealth(RangesKt.coerceAtLeast(this.vehicle.getMainEngineHealth() - amount, 0.0F))
+                  this.vehicle.setMainEngineHealth((this.vehicle.getMainEngineHealth() - amount).coerceAtLeast(0.0F))
                   break
                case 5:
-                  this.vehicle.setSubEngineHealth(RangesKt.coerceAtLeast(this.vehicle.getSubEngineHealth() - amount, 0.0F))
+                  this.vehicle.setSubEngineHealth((this.vehicle.getSubEngineHealth() - amount).coerceAtLeast(0.0F))
                default:
             }
          }
@@ -221,7 +221,7 @@ internal class VehicleDamageLifecycleService(vehicle: VehicleEntity) {
       val var17: Level = this.vehicle.level()
       if (EliteDiagnostics.isEnabled(var17)) {
          val var18: Entity = this.vehicle
-         val var14: Array<Any> = new Object[26]
+         val var14: Array<Any> = arrayOfNulls<Object>(26)
          var14[0] = "source"
          var14[1] = source.getMsgId()
          var14[2] = "owner"

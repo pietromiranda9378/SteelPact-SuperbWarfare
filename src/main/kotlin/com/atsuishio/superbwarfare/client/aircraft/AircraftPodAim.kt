@@ -20,7 +20,7 @@ internal class AircraftPodAim {
 
    public fun begin(pod: AircraftPodView) {
       this.yaw = 0.0F
-      this.pitch = RangesKt.coerceIn(30.0F, pod.getPitchMin(), pod.getPitchMax())
+      this.pitch = (30.0F).coerceIn(pod.getPitchMin(), pod.getPitchMax())
       this.resetCursor()
    }
 
@@ -30,22 +30,22 @@ internal class AircraftPodAim {
    }
 
    public fun sample(x: Double, y: Double, sensitivity: Double, pod: AircraftPodView) {
-      if (!Double.isInfinite(x)
-         && !Double.isNaN(x)
-         && !Double.isInfinite(y)
-         && !Double.isNaN(y)
-         && !Double.isInfinite(sensitivity)
-         && !Double.isNaN(sensitivity)
+      if (!java.lang.Double.isInfinite(x)
+         && !java.lang.Double.isNaN(x)
+         && !java.lang.Double.isInfinite(y)
+         && !java.lang.Double.isNaN(y)
+         && !java.lang.Double.isInfinite(sensitivity)
+         && !java.lang.Double.isNaN(sensitivity)
          && !(sensitivity <= 0.0)) {
          var var8: Double = this.cursorX
-         if (!Double.isInfinite(this.cursorX) && !Double.isNaN(var8)) {
+         if (!java.lang.Double.isInfinite(this.cursorX) && !java.lang.Double.isNaN(var8)) {
             var8 = this.cursorY
-            if (!Double.isInfinite(this.cursorY) && !Double.isNaN(var8)) {
+            if (!java.lang.Double.isInfinite(this.cursorY) && !java.lang.Double.isNaN(var8)) {
                this.yaw = RangesKt.coerceIn.toFloat()(
-                  this.yaw.toDouble() + RangesKt.coerceIn(x - this.cursorX, -256.0, 256.0) * sensitivity, -(pod.getYawLimit().toDouble()), pod.getYawLimit().toDouble()
+                  this.yaw.toDouble() + (x - this.cursorX).coerceIn(-256.0, 256.0) * sensitivity, -(pod.getYawLimit().toDouble()), pod.getYawLimit().toDouble()
                )
                this.pitch = RangesKt.coerceIn.toFloat()(
-                  this.pitch.toDouble() + RangesKt.coerceIn(y - this.cursorY, -256.0, 256.0) * sensitivity, pod.getPitchMin().toDouble(), pod.getPitchMax().toDouble()
+                  this.pitch.toDouble() + (y - this.cursorY).coerceIn(-256.0, 256.0) * sensitivity, pod.getPitchMin().toDouble(), pod.getPitchMax().toDouble()
                )
             }
          }
@@ -63,8 +63,8 @@ internal class AircraftPodAim {
       public fun legacyAxes(mask: Int, sensitivity: Double): Vec2 {
          val pitch: Double = sensitivity
          val it: Double = pitch.toDouble()
-         val var10000: Double = if (!Double.isInfinite(it) && !Double.isNaN(it)) pitch else null
-         val scale: Double = if (var10000 != null) RangesKt.coerceIn(var10000, 0.0, 2.0) else 0.0
+         val var10000: Double = if (!java.lang.Double.isInfinite(it) && !java.lang.Double.isNaN(it)) pitch else null
+         val scale: Double = if (var10000 != null) (var10000).coerceIn(0.0, 2.0) else 0.0
          return Vec2(
             (float)(((if ((mask and 8) != 0) 1 else 0) - (if ((mask and 4) != 0) 1 else 0)) * scale),
             (float)(((if ((mask and 1) != 0) 1 else 0) - (if ((mask and 2) != 0) 1 else 0)) * scale)

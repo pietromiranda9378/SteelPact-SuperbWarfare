@@ -226,7 +226,7 @@ public object VehicleControlBindings {
          if (mappings is java.util.Collection && mappings.isEmpty()) {
             var10000 = false
          } else {
-            val var3: java.util.Iterator = `$this$any$iv`.iterator()
+            val var3 = `$this$any$iv`.iterator()
 
             while (true) {
                if (!var3.hasNext()) {

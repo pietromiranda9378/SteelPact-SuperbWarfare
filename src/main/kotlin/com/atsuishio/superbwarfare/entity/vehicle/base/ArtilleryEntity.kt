@@ -116,7 +116,7 @@ public open class ArtilleryEntity(type: EntityType<*>, world: Level) : GeoVehicl
 
    init {
       val var3: Int = Math.max(4, this.getMaxBarrel())
-      val var4: ArrayList = ArrayList(var3)
+      val var4 = ArrayList(var3)
 
       for (int var5 = 0; var5 < var3; var5++) {
          var4.add(0)
@@ -193,7 +193,7 @@ public open class ArtilleryEntity(type: EntityType<*>, world: Level) : GeoVehicl
    public override fun onAddedToWorld() {
       super.onAddedToWorld()
       if (!this.shootVecInitialized) {
-         if (Float.isNaN(this.shootVecSavedYaw) || java.lang.Math.abs(Mth.wrapDegrees(this.getYRot() - this.shootVecSavedYaw)) > 0.01F) {
+         if (java.lang.Float.isNaN(this.shootVecSavedYaw) || java.lang.Math.abs(Mth.wrapDegrees(this.getYRot() - this.shootVecSavedYaw)) > 0.01F) {
             this.setShootVec(this.getForward().toVector3f())
          }
 
@@ -210,7 +210,7 @@ public open class ArtilleryEntity(type: EntityType<*>, world: Level) : GeoVehicl
       `$this$defineSynchedData_u24lambda_u242`.define(RADIUS, 0)
       val var3: Byte = 4
       val var4: EntityDataAccessor = BARREL_ANIM
-      val var6: ArrayList = ArrayList(4)
+      val var6 = ArrayList(4)
 
       for (int var7 = 0; var7 < var3; var7++) {
          var6.add(0)
@@ -347,10 +347,10 @@ public open class ArtilleryEntity(type: EntityType<*>, world: Level) : GeoVehicl
          var gunData: Int = 0
 
          for (int controller = this.getMaxBarrel(); i < controller; i++) {
-            val ammoCount: java.util.List = CollectionsKt.toMutableList(this.getBarrelAnim())
+            val ammoCount: java.util.List = (this.getBarrelAnim()).toMutableList()
             if (gunData < ammoCount.size() && (ammoCount.get(gunData) as java.lang.Number).toInt() > 0) {
                ammoCount.set(gunData, (ammoCount.get(gunData) as java.lang.Number).toInt() - 1)
-               this.setBarrelAnim(CollectionsKt.toList(ammoCount))
+               this.setBarrelAnim((ammoCount).toList())
             }
          }
 
@@ -421,9 +421,9 @@ public open class ArtilleryEntity(type: EntityType<*>, world: Level) : GeoVehicl
 
    private fun com.atsuishio.superbwarfare.entity.vehicle.base.ArtilleryEntity.ArtilleryShotEffects.emit() {
       if (`$this$emit`.getBarrelIndex() >= 0 && `$this$emit`.getBarrelIndex() < this.getBarrelAnim().size()) {
-         val animCounters: java.util.List = CollectionsKt.toMutableList(this.getBarrelAnim())
+         val animCounters: java.util.List = (this.getBarrelAnim()).toMutableList()
          animCounters.set(`$this$emit`.getBarrelIndex(), `$this$emit`.getAnimationTime())
-         this.setBarrelAnim(CollectionsKt.toList(animCounters))
+         this.setBarrelAnim((animCounters).toList())
       }
 
       if (`$this$emit`.getLevel() != null && `$this$emit`.getDirection() != null && `$this$emit`.getPosition() != null) {

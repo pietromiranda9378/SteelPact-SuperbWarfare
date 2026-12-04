@@ -77,7 +77,7 @@ public object TextureBrightnessHandler {
       // 073: astore 13
       // 075: bipush 0
       // 076: istore 14
-      // 078: getstatic com/atsuishio/superbwarfare/client/renderer/TextureBrightnessHandler.INSTANCE Lcom/atsuishio/superbwarfare/client/renderer/TextureBrightnessHandler
+      // 078: getstatic com/atsuishio/superbwarfare/client/renderer/TextureBrightnessHandler Lcom/atsuishio/superbwarfare/client/renderer/TextureBrightnessHandler
       // 07b: aload 13
       // 07d: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
       // 080: aload 13

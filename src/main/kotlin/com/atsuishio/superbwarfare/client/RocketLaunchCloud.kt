@@ -14,7 +14,7 @@ internal object RocketLaunchCloud {
          && due.getSimulationAge() == 3.0
          && previousStep.getSimulationAge() == 2.0) {
          val var4: Byte = 25
-         val var5: ArrayList = ArrayList(25)
+         val var5 = ArrayList(25)
 
          for (int var6 = 0; var6 < var4; var6++) {
             val var10002: Boolean = var6 >= 15

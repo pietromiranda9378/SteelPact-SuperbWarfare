@@ -23,8 +23,8 @@ object AircraftDamageLog {
     ) {
         val quiet = (damage < QUIET_BELOW_HP && (calibre ?: 0.0) < ALWAYS_FROM_MM) ||
             (!accepted && healthBefore <= 0.0f)
-        val calText = calibre?.let { String.format(Locale.ROOT, "%.1f", it) } ?: "-"
-        val detail = String.format(
+        val calText = calibre?.let { java.lang.String.format(Locale.ROOT, "%.1f", it) } ?: "-"
+        val detail = java.lang.String.format(
             Locale.ROOT,
             "kind=%s cal=%s damage=%.1f hp=%.1f->%.1f/%.0f%s",
             kind,

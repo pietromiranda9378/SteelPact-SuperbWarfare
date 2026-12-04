@@ -26,7 +26,7 @@ internal class VehicleCollisionBoxes {
          this.tracksOmitted = omitTracks
       }
 
-      val var10000: java.util.List = this.selected
+      val var10000 = this.selected
       return var10000
    }
 

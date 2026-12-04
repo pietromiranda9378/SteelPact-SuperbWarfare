@@ -34,7 +34,7 @@ public object HudSeats {
       // 01: ifnonnull 1d
       // 04: aload 0
       // 05: ifnull 19
-      // 08: getstatic com/atsuishio/superbwarfare/client/flightdisplay/HudSeats.INSTANCE Lcom/atsuishio/superbwarfare/client/flightdisplay/HudSeats
+      // 08: getstatic com/atsuishio/superbwarfare/client/flightdisplay/HudSeats Lcom/atsuishio/superbwarfare/client/flightdisplay/HudSeats
       // 0b: aload 0
       // 0c: invokespecial com/atsuishio/superbwarfare/client/flightdisplay/HudSeats.usable (Lcom/atsuishio/superbwarfare/resource/vehicle/DefaultVehicleResource$HeadUpDisplayResource;)Z
       // 0f: ifeq 19
@@ -57,7 +57,7 @@ public object HudSeats {
       // 30: astore 3
       // 31: aload 0
       // 32: ifnull 53
-      // 35: getstatic com/atsuishio/superbwarfare/client/flightdisplay/HudSeats.INSTANCE Lcom/atsuishio/superbwarfare/client/flightdisplay/HudSeats
+      // 35: getstatic com/atsuishio/superbwarfare/client/flightdisplay/HudSeats Lcom/atsuishio/superbwarfare/client/flightdisplay/HudSeats
       // 38: aload 0
       // 39: invokespecial com/atsuishio/superbwarfare/client/flightdisplay/HudSeats.usable (Lcom/atsuishio/superbwarfare/resource/vehicle/DefaultVehicleResource$HeadUpDisplayResource;)Z
       // 3c: ifeq 53
@@ -83,7 +83,7 @@ public object HudSeats {
       // 6d: astore 5
       // 6f: aload 5
       // 71: ifnull 59
-      // 74: getstatic com/atsuishio/superbwarfare/client/flightdisplay/HudSeats.INSTANCE Lcom/atsuishio/superbwarfare/client/flightdisplay/HudSeats
+      // 74: getstatic com/atsuishio/superbwarfare/client/flightdisplay/HudSeats Lcom/atsuishio/superbwarfare/client/flightdisplay/HudSeats
       // 77: aload 5
       // 79: invokespecial com/atsuishio/superbwarfare/client/flightdisplay/HudSeats.usable (Lcom/atsuishio/superbwarfare/resource/vehicle/DefaultVehicleResource$HeadUpDisplayResource;)Z
       // 7c: ifeq 59

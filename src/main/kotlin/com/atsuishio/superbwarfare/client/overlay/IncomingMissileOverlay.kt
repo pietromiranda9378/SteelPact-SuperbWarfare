@@ -106,10 +106,10 @@ public object IncomingMissileOverlay : CommonOverlay("incoming_missile") {
                }
 
                val var26: String = "MISSILE"
-               val var27: ArrayList = ArrayList()
+               val var27 = ArrayList()
                var27.add(TuplesKt.to(font.width("MISSILE") + 6, null))
-               val var41: java.util.Iterator = buttons.iterator()
-               val var28: java.util.Iterator = var41
+               val var41 = buttons.iterator()
+               val var28 = var41
 
                while (var28.hasNext()) {
                   val var42: Any = var28.next()
@@ -134,8 +134,8 @@ public object IncomingMissileOverlay : CommonOverlay("incoming_missile") {
                var34 = (int)(`$this$render`.getH() * 0.1F)
                var var36: Int = `$this$render`.getW() / 2 - var31 / 2
                val var37: Float = 0.5F + 0.5F * Math.sin.toFloat()(System.currentTimeMillis().toDouble() / 1000.0 * Math.PI * 2.0)
-               val var43: java.util.Iterator = var27.iterator()
-               val var38: java.util.Iterator = var43
+               val var43 = var27.iterator()
+               val var38 = var43
 
                while (var38.hasNext()) {
                   val var44: Any = var38.next()
@@ -179,7 +179,7 @@ public object IncomingMissileOverlay : CommonOverlay("incoming_missile") {
       val g: GuiGraphics = `$this$aircraft`.getGuiGraphics()
       val unlimited: Boolean = AircraftCountermeasures.Companion.hasUnlimitedSupply(vehicle, `$this$aircraft`.getPlayer() as Player)
       val cartridges: Pair = vehicle.getCountermeasureCartridges()
-      val var10000: AircraftCountermeasureHud = AircraftCountermeasureHud.INSTANCE
+      val var10000: AircraftCountermeasureHud = AircraftCountermeasureHud
       val var10003: Int
       if (!flares) {
          var10003 = 0
@@ -245,7 +245,7 @@ public object IncomingMissileOverlay : CommonOverlay("incoming_missile") {
          val color: Int = `$this$aircraft`.getW() - 8
          val var33: Int = color - text
          val var36: Boolean = AircraftCountermeasureHud.flashOn(now)
-         val var40: java.util.Iterator = rows.iterator()
+         val var40 = rows.iterator()
          var var43: Int = 0
 
          while (var40.hasNext()) {
@@ -303,7 +303,7 @@ public object IncomingMissileOverlay : CommonOverlay("incoming_missile") {
          this.outline(g, -3, -3, var45, font.lineHeight + 6 - 1, var32)
          g.drawString(font, var55, 0, 0, var32, true)
          g.pose().popPose()
-         val var49: java.util.List = CollectionsKt.createListBuilder()
+         val var49 = CollectionsKt.createListBuilder()
          if (incoming && AircraftCountermeasureHud.respondFlare(flags) && !flares) {
             var49.add("NO FLARES")
          }
@@ -324,7 +324,7 @@ public object IncomingMissileOverlay : CommonOverlay("incoming_missile") {
    private fun stock(vehicle: VehicleEntity, item: Item): Int {
       val var3: java.lang.Iterable = RangesKt.until(0, vehicle.getInventory().getSlots()) as java.lang.Iterable
       var var4: Int = 0
-      val var5: java.util.Iterator = var3.iterator()
+      val var5 = var3.iterator()
 
       while (var5.hasNext()) {
          val var9: ItemStack = vehicle.getInventory().getStackInSlot((var5 as IntIterator).nextInt())
@@ -364,7 +364,7 @@ public object IncomingMissileOverlay : CommonOverlay("incoming_missile") {
 
    @JvmStatic
    fun `blend$channel`(`$a`: Int, `$b`: Int, `$t`: Float, shift: Int): Int {
-      return RangesKt.coerceIn((int)((`$a` ushr shift and 255).toFloat() + (float)((`$b` ushr shift and 255) - (`$a` ushr shift and 255)) * `$t`), 0, 255) shl shift
+      return ((int)((`$a` ushr shift and 255).toFloat() + (float)((`$b` ushr shift and 255) - (`$a` ushr shift and 255)) * `$t`)).coerceIn(0, 255) shl shift
    }
 
    private class Button(text: String, status: String, ready: Boolean, effective: Boolean) {

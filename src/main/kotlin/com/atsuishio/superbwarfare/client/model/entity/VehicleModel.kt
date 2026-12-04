@@ -79,7 +79,7 @@ public open class VehicleModel<T> : GeoModel<T>() where T : VehicleEntity, T : G
    protected final var runningGearProfile: RunningGearProfile?
       internal set
 
-   private final val profiledTrackPose: FloatArray = new float[4]
+   private final val profiledTrackPose: FloatArray = FloatArray(4)
 
    protected final var hideForTurretControllerWhileZooming: Boolean
       internal set
@@ -103,8 +103,8 @@ public open class VehicleModel<T> : GeoModel<T>() where T : VehicleEntity, T : G
       Any,
       Pair<Int, List<Pair<String, com.atsuishio.superbwarfare.client.model.entity.VehicleModel.TransformContext<Any>>>>
    > = IdentityHashMap()
-   private final var trackPoseCacheLeft: FloatArray = new float[0]
-   private final var trackPoseCacheRight: FloatArray = new float[0]
+   private final var trackPoseCacheLeft: FloatArray = FloatArray(0)
+   private final var trackPoseCacheRight: FloatArray = FloatArray(0)
    private final var trackPoseCacheProfile: Any?
 
    public open fun getAnimationResource(vehicle: Any): ResourceLocation? {
@@ -231,7 +231,7 @@ public open class VehicleModel<T> : GeoModel<T>() where T : VehicleEntity, T : G
             val wheelMatcher: Matcher = WHEEL_PATTERN.matcher(boneName)
             if (wheelMatcher.matches()) {
                val isL: Boolean = wheelMatcher.group("direction") == "L"
-               return if (StringsKt.endsWith$default(boneName, "Turn", false, 2, null))
+               return if ((boneName).endsWith("Turn"))
                   VehicleModel::collectTransform$lambda$12
                   else
                   VehicleModel::collectTransform$lambda$13
@@ -244,7 +244,7 @@ public open class VehicleModel<T> : GeoModel<T>() where T : VehicleEntity, T : G
 
    public open fun setCustomAnimations(vehicle: Any, instanceId: Long, animationState: AnimationState<Any>) {
       val registered: java.util.Collection = this.getAnimationProcessor().getRegisteredBones()
-      val first: CoreGeoBone = CollectionsKt.firstOrNull(registered) as CoreGeoBone
+      val first: CoreGeoBone = (registered).firstOrNull() as CoreGeoBone
       var var73: Pair
       if (first != null) {
          var73 = this.transformsByFirstBone.get(first)
@@ -263,20 +263,20 @@ public open class VehicleModel<T> : GeoModel<T>() where T : VehicleEntity, T : G
 
          val parts: java.util.Map = this.transformsByBoneSet
          val var36: java.lang.Iterable = registered
-         val turretSeat: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(registered, 10))
+         val turretSeat: java.util.Collection = ArrayList(10)
 
          for (Object item$iv$iv : $this$map$iv) {
             turretSeat.add((turretOpticalPolicy as CoreGeoBone).getName())
          }
 
-         val var37: java.util.List = turretSeat as java.util.List
+         val var37 = turretSeat as java.util.List
          val localPlayer: Any = parts.get(turretSeat as java.util.List)
          val var76: Any
          if (localPlayer != null) {
             var76 = localPlayer
          } else {
-            val var44: java.util.List = CollectionsKt.createListBuilder()
-            val var46: java.util.List = var44
+            val var44 = CollectionsKt.createListBuilder()
+            val var46 = var44
 
             val var51: java.lang.Iterable
             for (Object element$iv : var51) {
@@ -442,7 +442,7 @@ public open class VehicleModel<T> : GeoModel<T>() where T : VehicleEntity, T : G
                   val var10: Int = Math.max(base + 5, cache.length * 2)
 
                   val var11: FloatArray
-                  for (var11 = new float[var10]; var9 < var10; var9++) {
+                  for (var11 = FloatArray(var10); var9 < var10; var9++) {
                      var11[var9] = Float.NaN
                   }
 
@@ -493,7 +493,7 @@ public open class VehicleModel<T> : GeoModel<T>() where T : VehicleEntity, T : G
    @JvmStatic
    fun `collectTransform$lambda$4`(bone: CoreGeoBone, vehicle: VehicleEntity, state: AnimationState) {
       bone.setScaleZ(10.toFloat() * vehicle.getLaserLength())
-      val scale: Float = RangesKt.coerceAtMost(Mth.lerp(state.getPartialTick(), vehicle.getLaserScaleO(), vehicle.getLaserScale()), 1.2F)
+      val scale: Float = (Mth.lerp(state.getPartialTick(), vehicle.getLaserScaleO(), vehicle.getLaserScale())).coerceAtMost(1.2F)
       bone.setScaleX(scale)
       bone.setScaleY(scale)
    }

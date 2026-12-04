@@ -58,8 +58,8 @@ public object RetainedProjectileModels {
          old.setEntity(entity)
       } else {
          while (entries.size() >= 2048) {
-            val var5: LinkedHashMap = entries
-            val var10001: java.util.Set = entries.keySet()
+            val var5 = entries
+            val var10001 = entries.keySet()
             var5.remove(CollectionsKt.first(var10001))
          }
 
@@ -152,7 +152,7 @@ public object RetainedProjectileModels {
                            var10000 = FlightRoundVisuals.clientAgeSample((UUID)var10000, event.getPartialTick(), 2.0)
                         }
 
-                        val var25: java.util.List = RocketLaunchCloud.INSTANCE
+                        val var25 = RocketLaunchCloud
                            .particles((FlightRoundClientSample)var10000, (FlightRoundClientSample)var10000, RetainedProjectileModels::render$lambda$1)
                         if (!var25.isEmpty()) {
                            entry.setBurstShown(true)

@@ -50,7 +50,7 @@ public object SpatialDoppler {
    public fun relativeVelocity(source: Vec3, listener: Vec3): Vec3? {
       val relative: Vec3 = source.subtract(listener).scale(20.0)
       val speed: Double = relative.length()
-      if (Double.isInfinite(speed) || Double.isNaN(speed)) {
+      if (java.lang.Double.isInfinite(speed) || java.lang.Double.isNaN(speed)) {
          return null
       } else {
          return if (speed > 188.81500000000003) relative.scale(188.81500000000003 / speed) else relative

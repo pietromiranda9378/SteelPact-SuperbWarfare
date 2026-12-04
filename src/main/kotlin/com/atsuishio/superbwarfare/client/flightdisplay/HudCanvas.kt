@@ -64,7 +64,7 @@ internal interface HudCanvas {
          val span: Double = endDeg - startDeg
          if (!(Math.abs(endDeg - startDeg) < 1.0E-4)) {
             val n: Int = Math.max(2, segments)
-            val inR: Float = RangesKt.coerceAtLeast(inner, 0.0F)
+            val inR: Float = (inner).coerceAtLeast(0.0F)
 
             for (int k = 0; k < n; k++) {
                val a0: Double = Math.toRadians(startDeg + span * k.toDouble() / n.toDouble())
@@ -93,7 +93,7 @@ internal interface HudCanvas {
             val uy: Float = dy / len
             var pos: Float = 0.0F
 
-            for (float step = dash + RangesKt.coerceAtLeast(gap, 1.0F); pos < len; pos += step) {
+            for (float step = dash + (gap).coerceAtLeast(1.0F); pos < len; pos += step) {
                val end: Float = Math.min(pos + dash, len)
                `$this`.line(x0 + ux * pos, y0 + uy * pos, x0 + ux * end, y0 + uy * end, w, color)
             }
@@ -123,7 +123,7 @@ internal interface HudCanvas {
 
       @JvmStatic
       fun ring(`$this`: HudCanvas, cx: Float, cy: Float, radius: Float, w: Float, color: Int, segments: Int) {
-         `$this`.disc(cx, cy, radius + w / 2.0F, RangesKt.coerceAtLeast(radius - w / 2.0F, 0.0F), color, segments)
+         `$this`.disc(cx, cy, radius + w / 2.0F, (radius - w / 2.0F).coerceAtLeast(0.0F), color, segments)
       }
    }
 }

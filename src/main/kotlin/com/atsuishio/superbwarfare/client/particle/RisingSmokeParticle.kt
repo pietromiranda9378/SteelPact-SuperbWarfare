@@ -36,7 +36,7 @@ public open class RisingSmokeParticle protected constructor(world: ClientLevel,
    }
 
    public open fun getRenderType(): ParticleRenderType {
-      return SoftParticleRenderType.INSTANCE
+      return SoftParticleRenderType
    }
 
    public open fun tick() {

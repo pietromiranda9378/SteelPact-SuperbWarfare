@@ -9,24 +9,24 @@ internal object FixedWingCameraOrbit {
 
    public fun apply(position: Vector4d, pivotX: Double, pivotY: Double, pivotZ: Double, baseYaw: Float, yawOffset: Float, pitchOffset: Float): Boolean {
       var yaw: Double = position.x
-      if (!Double.isInfinite(position.x) && !Double.isNaN(yaw)) {
+      if (!java.lang.Double.isInfinite(position.x) && !java.lang.Double.isNaN(yaw)) {
          yaw = position.y
-         if (!Double.isInfinite(position.y) && !Double.isNaN(yaw)) {
+         if (!java.lang.Double.isInfinite(position.y) && !java.lang.Double.isNaN(yaw)) {
             yaw = position.z
-            if (!Double.isInfinite(position.z)
-               && !Double.isNaN(yaw)
-               && !Double.isInfinite(pivotX)
-               && !Double.isNaN(pivotX)
-               && !Double.isInfinite(pivotY)
-               && !Double.isNaN(pivotY)
-               && !Double.isInfinite(pivotZ)
-               && !Double.isNaN(pivotZ)
-               && !Float.isInfinite(baseYaw)
-               && !Float.isNaN(baseYaw)
-               && !Float.isInfinite(yawOffset)
-               && !Float.isNaN(yawOffset)
-               && !Float.isInfinite(pitchOffset)
-               && !Float.isNaN(pitchOffset)) {
+            if (!java.lang.Double.isInfinite(position.z)
+               && !java.lang.Double.isNaN(yaw)
+               && !java.lang.Double.isInfinite(pivotX)
+               && !java.lang.Double.isNaN(pivotX)
+               && !java.lang.Double.isInfinite(pivotY)
+               && !java.lang.Double.isNaN(pivotY)
+               && !java.lang.Double.isInfinite(pivotZ)
+               && !java.lang.Double.isNaN(pivotZ)
+               && !java.lang.Float.isInfinite(baseYaw)
+               && !java.lang.Float.isNaN(baseYaw)
+               && !java.lang.Float.isInfinite(yawOffset)
+               && !java.lang.Float.isNaN(yawOffset)
+               && !java.lang.Float.isInfinite(pitchOffset)
+               && !java.lang.Float.isNaN(pitchOffset)) {
                if (yawOffset == 0.0F && pitchOffset == 0.0F) {
                   return true
                }
@@ -44,12 +44,12 @@ internal object FixedWingCameraOrbit {
                val x: Double = pivotX + Math.cos(targetYaw) * localX - Math.sin(targetYaw) * pitchedZ
                val y: Double = pivotY + pitchedY
                val z: Double = pivotZ + Math.sin(targetYaw) * localX + Math.cos(targetYaw) * pitchedZ
-               if (!Double.isInfinite(x)
-                  && !Double.isNaN(x)
-                  && !Double.isInfinite(y)
-                  && !Double.isNaN(y)
-                  && !Double.isInfinite(z)
-                  && !Double.isNaN(z)) {
+               if (!java.lang.Double.isInfinite(x)
+                  && !java.lang.Double.isNaN(x)
+                  && !java.lang.Double.isInfinite(y)
+                  && !java.lang.Double.isNaN(y)
+                  && !java.lang.Double.isInfinite(z)
+                  && !java.lang.Double.isNaN(z)) {
                   position.set(x, y, z, position.w)
                   return true
                }

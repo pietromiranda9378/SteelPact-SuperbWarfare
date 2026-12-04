@@ -112,7 +112,7 @@ public object AircraftArmamentKeys {
 
    @JvmStatic
    fun `overlays$lambda$2`(var0: ForgeGui, graphics: GuiGraphics, partial: Float, width: Int, height: Int) {
-      val var10000: AircraftArmamentClient = AircraftArmamentClient.INSTANCE
+      val var10000: AircraftArmamentClient = AircraftArmamentClient
       var10000.renderHud(graphics, partial, width, height)
    }
 }

@@ -12,7 +12,7 @@ public class VehicleKeyMapping @JvmOverloads  public constructor(description: St
    type: Type,
    defaultKey: Int,
    category: String,
-   inputContext: IKeyConflictContext = VehicleKeyConflictContext.INSTANCE as IKeyConflictContext
+   inputContext: IKeyConflictContext = VehicleKeyConflictContext as IKeyConflictContext
 ) : KeyMapping(description, inputContext, modifier, type, defaultKey, category) {
    private final val inputContext: IKeyConflictContext
 

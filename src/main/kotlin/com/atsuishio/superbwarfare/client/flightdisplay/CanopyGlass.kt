@@ -70,7 +70,7 @@ public object CanopyGlass {
       )
 
    private final var collecting: Boolean
-   private final var batch: FloatArray = new float[28672]
+   private final var batch: FloatArray = FloatArray(28672)
    private final var vertexCount: Int
 
    internal fun resetResources() {
@@ -141,7 +141,7 @@ public object CanopyGlass {
                   break
                }
 
-               if (Double.isInfinite(p[var5]) || Double.isNaN(p[var5])) {
+               if (java.lang.Double.isInfinite(p[var5]) || java.lang.Double.isNaN(p[var5])) {
                   var19 = false
                   break
                }
@@ -155,7 +155,7 @@ public object CanopyGlass {
                var var14: Int = 0
                var5 = var10000.length
 
-               for (var18 = new float[var10000.length]; var14 < var5; var14++) {
+               for (var18 = FloatArray(var10000.length); var14 < var5; var14++) {
                   var18[var14] = (float)(if (var14 % 3 == 1) local[var14] else -local[var14])
                }
 
@@ -191,7 +191,7 @@ public object CanopyGlass {
                }
 
                if (!var20) {
-                  val var13: ArrayList = ArrayList((r.spokes as Array<Any>).length * (6 * n - 3) * 3)
+                  val var13 = ArrayList((r.spokes as Array<Any>).length * (6 * n - 3) * 3)
                   var var14: Int = 0
 
                   for (int var16 = ((Object[])spokes).length; i < var16; i++) {
@@ -224,24 +224,24 @@ public object CanopyGlass {
 
    private fun triangleKey(p: FloatArray, offset: Int): List<Int> {
       val `$this$map$iv`: java.lang.Iterable = (IntRange(0, 2)) as java.lang.Iterable
-      val `destination$iv$iv`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(`$this$map$iv`, 10))
-      val var8: java.util.Iterator = `$this$map$iv`.iterator()
+      val `destination$iv$iv`: java.util.Collection = ArrayList(10)
+      val var8 = `$this$map$iv`.iterator()
 
       while (var8.hasNext()) {
          val corner: Int = (var8 as IntIterator).nextInt()
          val `$this$map$ivx`: java.lang.Iterable = (IntRange(0, 2)) as java.lang.Iterable
-         val `destination$iv$ivx`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(`$this$map$ivx`, 10))
-         val var17: java.util.Iterator = `$this$map$ivx`.iterator()
+         val `destination$iv$ivx`: java.util.Collection = ArrayList(10)
+         val var17 = `$this$map$ivx`.iterator()
 
          while (var17.hasNext()) {
             val value: Float = p[offset + corner * 3 + (var17 as IntIterator).nextInt()]
-            `destination$iv$ivx`.add(if (value == 0.0F) 0 else Float.floatToRawIntBits(value))
+            `destination$iv$ivx`.add(if (value == 0.0F) 0 else java.lang.Float.floatToRawIntBits(value))
          }
 
          `destination$iv$iv`.add(`destination$iv$ivx` as java.util.List)
       }
 
-      return CollectionsKt.flatten(CollectionsKt.sortedWith(`destination$iv$iv` as java.util.List, CanopyGlass::triangleKey$lambda$6))
+      return CollectionsKt.flatten((`destination$iv$iv` as java.util.List).sortedWith(CanopyGlass::triangleKey$lambda$6))
    }
 
    internal fun uniqueTriangles(p: FloatArray): FloatArray {
@@ -249,7 +249,7 @@ public object CanopyGlass {
          throw IllegalArgumentException("Failed requirement.".toString())
       } else {
          val seen: HashSet = HashSet()
-         val out: FloatArray = new float[p.length]
+         val out: FloatArray = FloatArray(p.length)
          var size: Int = 0
          val var5: Int = p.length + -1
          var offset: Int = 0
@@ -303,7 +303,7 @@ public object CanopyGlass {
          }
       }
 
-      val var16: FloatArray = new float[p.length]
+      val var16: FloatArray = FloatArray(p.length)
       var var17: Int = 0
 
       for (int var18 = p.length / 3; v < var18; v++) {
@@ -355,8 +355,7 @@ public object CanopyGlass {
                      pos.set(p[v * 3], p[v * 3 + 1], p[v * 3 + 2], 1.0F)
                      matrix.transform(pos)
                      normalMatrix.transform(nrm.set(nm[v * 3], nm[v * 3 + 1], nm[v * 3 + 2]))
-                     val alpha: Float = RangesKt.coerceIn(
-                        0.015F
+                     val alpha: Float = (0.015F
                            + 0.07F
                               * Math.pow.toFloat()(
                                  (double)(
@@ -364,16 +363,13 @@ public object CanopyGlass {
                                        - Math.abs(
                                           (pos.x * nrm.x + pos.y * nrm.y + pos.z * nrm.z)
                                              / (
-                                                RangesKt.coerceAtLeast(Math.sqrt.toFloat()((pos.x * pos.x + pos.y * pos.y + pos.z * pos.z).toDouble()), 1.0E-4F)
-                                                   * RangesKt.coerceAtLeast(nrm.length(), 1.0E-4F)
+                                                (Math.sqrt.toFloat()((pos.x * pos.x + pos.y * pos.y + pos.z * pos.z).toDouble())).coerceAtLeast(1.0E-4F)
+                                                   * (nrm.length()).coerceAtLeast(1.0E-4F)
                                              )
                                        )
                                  ),
                                  3.toDouble()
-                              ),
-                        0.0F,
-                        0.1F
-                     )
+                              )).coerceIn(0.0F, 0.1F)
                      batch[o] = pos.x
                      batch[o + 1] = pos.y
                      batch[o + 2] = pos.z
@@ -395,15 +391,11 @@ public object CanopyGlass {
       val level: ClientLevel = Minecraft.getInstance().level
       return 0.3F
          + 0.7F
-            * RangesKt.coerceIn(
-               Math.max(
+            * (Math.max(
                      LightTexture.sky(packedLight).toFloat() * (if (level == null) 1.0F else 1.0F - level.getSkyDarken().toFloat() / 11.0F),
                      LightTexture.block(packedLight).toFloat()
                   )
-                  / 15.0F,
-               0.0F,
-               1.0F
-            )
+                  / 15.0F).coerceIn(0.0F, 1.0F)
    }
 
    private fun ensure(vertices: Int) {

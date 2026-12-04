@@ -64,7 +64,7 @@ internal class FixedWingGroundContactService(vehicle: VehicleEntity) {
       }
 
       minimum = rotationDrop as java.util.List
-      rotationDrop = ArrayList(CollectionsKt.collectionSizeOrDefault(rotationDrop as java.util.List, 10))
+      rotationDrop = ArrayList(10)
 
       for (Object item$iv$iv : minimum) {
          val var10000: OBB = (var25 as OBBInfo).getOBB()
@@ -85,7 +85,7 @@ internal class FixedWingGroundContactService(vehicle: VehicleEntity) {
             run label74@{
                if (var31) {
                   val var22: Double = this.previousGearMinimum
-                  if (!Double.isInfinite(this.previousGearMinimum) && !Double.isNaN(var22)) {
+                  if (!java.lang.Double.isInfinite(this.previousGearMinimum) && !java.lang.Double.isNaN(var22)) {
                      var32 = this.previousGearMinimum - var15
                      return@label74
                   }
@@ -94,11 +94,11 @@ internal class FixedWingGroundContactService(vehicle: VehicleEntity) {
                var32 = 0.0
             }
 
-            this.rotationLift = RangesKt.coerceIn(var32 + 0.00501, 0.0, 0.5)
+            this.rotationLift = (var32 + 0.00501).coerceIn(0.0, 0.5)
             if (var31) {
                val var23: Double = this.previousGearMinimum
-               if (!Double.isInfinite(this.previousGearMinimum)
-                  && !Double.isNaN(var23)
+               if (!java.lang.Double.isInfinite(this.previousGearMinimum)
+                  && !java.lang.Double.isNaN(var23)
                   && this.previousBodies != null
                   && this.previousBodies.size() == this.vehicle.getObb().size()) {
                   this.initialSupportFloor = this.previousGearMinimum
@@ -112,7 +112,7 @@ internal class FixedWingGroundContactService(vehicle: VehicleEntity) {
    private fun gearMinimum(boxes: List<OBB>): Double? {
       var var2: Double
       try {
-         val var3: java.util.Iterator = boxes.iterator()
+         val var3 = boxes.iterator()
          val var10000: Double
          if (!var3.hasNext()) {
             var10000 = null
@@ -252,7 +252,7 @@ internal class FixedWingGroundContactService(vehicle: VehicleEntity) {
 
          this.vehicle.updateOBB()
          var clippedY: java.lang.Iterable = this.vehicle.getObb()
-         var var47: java.util.Collection = ArrayList()
+         var var47 = ArrayList()
 
          for (Object element$iv$iv : clippedY) {
             if ((bodyOverlap as OBBInfo).getLandingGear()) {
@@ -261,7 +261,7 @@ internal class FixedWingGroundContactService(vehicle: VehicleEntity) {
          }
 
          clippedY = var47 as java.util.List
-         var47 = ArrayList(CollectionsKt.collectionSizeOrDefault(var47 as java.util.List, 10))
+         var47 = ArrayList(10)
 
          for (Object item$iv$iv : clippedY) {
             var47.add((var58 as OBBInfo).getOBB())
@@ -274,13 +274,13 @@ internal class FixedWingGroundContactService(vehicle: VehicleEntity) {
          var clippedX: java.util.List
          try {
             val var39: java.lang.Iterable = this.vehicle.getObb()
-            val `destination$iv$ivx`: java.util.Collection = ArrayList(CollectionsKt.collectionSizeOrDefault(var39, 10))
+            val `destination$iv$ivx`: java.util.Collection = ArrayList(10)
 
             for (Object item$iv$iv : var39) {
                `destination$iv$ivx`.add(FixedWingContactSweep.Body((var55 as OBBInfo).getOBB()))
             }
 
-            val var91: java.util.List = `destination$iv$ivx` as java.util.List
+            val var91 = `destination$iv$ivx` as java.util.List
             var80 = var32
             clippedX = var91
          } catch (var38: IllegalArgumentException) {
@@ -347,8 +347,8 @@ internal class FixedWingGroundContactService(vehicle: VehicleEntity) {
                )
                * 400.0
             val var70: Double = if (var57 != null) Math.max(0.0, -incomingVelocity.dot(var57.getNormal())) * 20.0 else 0.0
-            val var71: Double = RangesKt.coerceAtMost(Math.max(var69, var70 * var70), var66)
-            if (!Double.isInfinite(var66) && !Double.isNaN(var66) && !Double.isInfinite(var71) && !Double.isNaN(var71)) {
+            val var71: Double = (Math.max(var69, var70 * var70)).coerceAtMost(var66)
+            if (!java.lang.Double.isInfinite(var66) && !java.lang.Double.isNaN(var66) && !java.lang.Double.isInfinite(var71) && !java.lang.Double.isNaN(var71)) {
                run label269@{
                   if ((!this.vehicle.hasFixedWingLandingGear() || this.vehicle.getSynchedGearRot() <= 0.15F) && Math.abs(this.vehicle.getRoll()) <= 10.0F) {
                      val var72: Float = this.vehicle.getXRot()
@@ -367,7 +367,7 @@ internal class FixedWingGroundContactService(vehicle: VehicleEntity) {
                   && (var57 == null || var82.getLandingGear() && var57.getNormal().y >= 0.7)
                   && (!var40 && !var45 && (var10000 || var43 && requested.y < 0.0) || var57 != null && var82.getLandingGear() && var57.getNormal().y >= 0.7)
                val damage: FixedWingImpactModel.Damage = FixedWingImpactModel.evaluate$default(
-                  FixedWingImpactModel.INSTANCE, var71, var66, safeGear, false, 8, null
+                  FixedWingImpactModel, var71, var66, safeGear, false, 8, null
                )
                if (!(damage.getHealthFraction() <= 0.0) && (damage.getDestructive() || this.vehicle.getCollisionCoolDown() <= 0)) {
                   val var88: RegistryAccess = this.vehicle.level().registryAccess()
@@ -416,7 +416,7 @@ internal class FixedWingGroundContactService(vehicle: VehicleEntity) {
                         "body_overlap",
                         var61,
                         "wheel_support",
-                        Boolean.valueOf((boolean)var10000),
+                        java.lang.Boolean.valueOf((boolean)var10000),
                         "rotation_lift",
                         var46,
                         "query_complete",

@@ -66,7 +66,7 @@ public object ExplosionBurstClient {
 
             if (!var13) {
                val var9: Double = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceTo(position)
-               val var11: Double = if (!Double.isInfinite(var9) && !Double.isNaN(var9)) RangesKt.coerceIn(var9 / 256.0, 1.0, 64.0) else 1.0
+               val var11: Double = if (!java.lang.Double.isInfinite(var9) && !java.lang.Double.isNaN(var9)) (var9 / 256.0).coerceIn(1.0, 64.0) else 1.0
                INSTANCE.spawnBatch(
                   var10000,
                   CustomCloudOption(1.0F, 0.45F, 0.08F, 22, 4.0F * var11.toFloat(), 0.0F, true, true),
@@ -234,13 +234,13 @@ public object ExplosionBurstClient {
    ) {
       if (count == 0) {
          AircraftCombatParticles.emit$default(
-            AircraftCombatParticles.INSTANCE, particle, center, Vec3(xOffset * speed, yOffset * speed, zOffset * speed), null, 8, null
+            AircraftCombatParticles, particle, center, Vec3(xOffset * speed, yOffset * speed, zOffset * speed), null, 8, null
          )
       } else {
          val random: ThreadLocalRandom = ThreadLocalRandom.current()
 
          for (int var14 = 0; var14 < count; var14++) {
-            val var10000: AircraftCombatParticles = AircraftCombatParticles.INSTANCE
+            val var10000: AircraftCombatParticles = AircraftCombatParticles
             val var10002: Vec3 = center.add(random.nextGaussian() * xOffset, random.nextGaussian() * yOffset, random.nextGaussian() * zOffset)
             AircraftCombatParticles.emit$default(
                var10000,
@@ -260,7 +260,7 @@ public object ExplosionBurstClient {
 
       for (int var10 = 0; var10 < count; var10++) {
          AircraftCombatParticles.emit$default(
-            AircraftCombatParticles.INSTANCE,
+            AircraftCombatParticles,
             particle,
             center,
             Vec3(

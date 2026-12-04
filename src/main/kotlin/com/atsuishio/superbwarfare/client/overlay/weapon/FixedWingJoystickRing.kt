@@ -48,7 +48,7 @@ internal object FixedWingJoystickRing {
 
    @JvmStatic
    fun {
-      val var7: FloatArray = new float[194]
+      val var7: FloatArray = FloatArray(194)
       val points: FloatArray = var7
 
       for (int i = 0; i < 96; i++) {

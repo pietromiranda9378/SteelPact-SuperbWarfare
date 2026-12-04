@@ -180,7 +180,7 @@ object AircraftProjectileDamage {
             val hitId = AircraftDamageSections.damage(vehicle, id, damage, source) ?: continue
             took.add(hitId)
             val state = vehicle.getVehicleModuleState(hitId)
-            val detail = String.format(
+            val detail = java.lang.String.format(
                 Locale.ROOT,
                 "hit=%s took=%s damage=%.1f hp=%.1f/%.0f%s hull=%.1f/%.0f",
                 id.path,

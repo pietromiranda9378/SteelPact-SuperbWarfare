@@ -128,13 +128,13 @@ object AircraftArmamentRegistry {
                 ?: defaultPylonLimit
             if (pylonLimit != null && mass > pylonLimit + 1.0E-6) {
                 val mountName = mount.get("Name")?.asString ?: id
-                errors.add(String.format(Locale.ROOT, "$mountName load (%.0f kg) exceeds %.0f kg pylon limit.", mass, pylonLimit))
+                errors.add(java.lang.String.format(Locale.ROOT, "$mountName load (%.0f kg) exceeds %.0f kg pylon limit.", mass, pylonLimit))
             }
             totalKg += mass * storePositions(mount, store).size
         }
         val maxPayload = definition.get("MaxPayloadKg")?.asDouble?.takeIf { it.isFinite() && it > 0.0 }
         if (maxPayload != null && totalKg > maxPayload + 1.0E-6) {
-            errors.add(String.format(Locale.ROOT, "Total payload (%.0f kg) exceeds %.0f kg limit.", totalKg, maxPayload))
+            errors.add(java.lang.String.format(Locale.ROOT, "Total payload (%.0f kg) exceeds %.0f kg limit.", totalKg, maxPayload))
         }
         return errors
     }

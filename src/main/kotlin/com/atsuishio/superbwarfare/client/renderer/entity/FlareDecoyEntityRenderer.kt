@@ -30,15 +30,12 @@ public class FlareDecoyEntityRenderer(pContext: Context) : EntityRenderer(pConte
       pPackedLight: Int
    ) {
       val age: Float = pEntity.tickCount + pPartialTicks
-      val brightness: Float = RangesKt.coerceIn(KinematicCountermeasureState.Companion.flareBrightness(pEntity.tickCount).toFloat(), 0.15F, 1.0F)
+      val brightness: Float = (KinematicCountermeasureState.Companion.flareBrightness(pEntity.tickCount).toFloat()).coerceIn(0.15F, 1.0F)
       val flicker: Float = 0.92F + 0.08F * Math.sin.toFloat()((double)(age * 2.3F + pEntity.getId().toFloat() * 1.7F))
-      val renderScale: Float = RangesKt.coerceAtMost(
-         Math.max(
+      val renderScale: Float = (Math.max(
             (0.55F + 0.65F * brightness) * flicker,
             Math.sqrt.toFloat()(pEntity.distanceToSqr(this.entityRenderDispatcher.camera.getPosition())) * 0.0085F * brightness
-         ),
-         14.0F
-      )
+         )).coerceAtMost(14.0F)
       pMatrixStack.pushPose()
       pMatrixStack.mulPose(this.entityRenderDispatcher.cameraOrientation())
       pMatrixStack.mulPose(Axis.YP.rotationDegrees(180.0F))
@@ -46,7 +43,7 @@ public class FlareDecoyEntityRenderer(pContext: Context) : EntityRenderer(pConte
       pMatrixStack.scale(renderScale * 1.55F, renderScale * 1.55F, renderScale * 1.55F)
       val haloPose: Pose = pMatrixStack.last()
       val consumer: VertexConsumer = pBuffer.getBuffer(ModRenderTypes.TAP_FLARE.apply(this.getTextureLocation(pEntity)))
-      val haloAlpha: Int = RangesKt.coerceIn((185.0F * brightness * flicker).toInt(), 30, 220)
+      val haloAlpha: Int = ((185.0F * brightness * flicker).toInt()).coerceIn(30, 220)
       var var10000: FlareDecoyEntityRenderer.Companion = Companion
       var var10002: Matrix4f = haloPose.pose()
       var var10003: Matrix3f = haloPose.normal()
@@ -68,7 +65,7 @@ public class FlareDecoyEntityRenderer(pContext: Context) : EntityRenderer(pConte
       val lastPose: Pose = pMatrixStack.last()
       val pose: Matrix4f = lastPose.pose()
       val normal: Matrix3f = lastPose.normal()
-      val coreAlpha: Int = RangesKt.coerceIn((255.0F * brightness).toInt(), 60, 255)
+      val coreAlpha: Int = ((255.0F * brightness).toInt()).coerceIn(60, 255)
       var10000 = Companion
       FlareDecoyEntityRenderer.Companion.access$vertex(var10000, consumer, pose, normal, 15728880, 0.0F, 0.0F, 0, 1, 255, 252, 232, coreAlpha)
       FlareDecoyEntityRenderer.Companion.access$vertex(Companion, consumer, pose, normal, 15728880, 1.0F, 0.0F, 1, 1, 255, 252, 232, coreAlpha)

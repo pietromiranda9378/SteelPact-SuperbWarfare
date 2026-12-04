@@ -599,7 +599,7 @@ public open class TurretWreckEntity(type: EntityType<TurretWreckEntity>, level: 
             }
          }
 
-         for (Entity entityx : CollectionsKt.toList((java.util.List)destination$iv$iv)) {
+         for (Entity entityx : ((java.util.List)destination$iv$iv).toList()) {
             val entitySize: Double = entityx.getBoundingBox().getSize()
             val var22: Double = this.getBoundingBox().getSize()
             val v0: Vec3 = vec3.subtract(entityx.getDeltaMovement())

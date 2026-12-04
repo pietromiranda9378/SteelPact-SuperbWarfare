@@ -225,7 +225,7 @@ public open class AutoAimableEntity(type: EntityType<*>, world: Level) : GeoVehi
                   val seekIterative: Int = Math.max(1, var26.getSeekIterative())
                   val minTargetSize: Double = var26.getMinTargetSize()
                   if (this.hasOperationalPower(var26.getSeekEnergyCost())) {
-                     val var27: String = StringsKt.trim(var10000.get(GunProp.PROJECTILE).getItemId()).toString().toLowerCase(Locale.ROOT)
+                     val var27: String = (var10000.get(GunProp.PROJECTILE).getItemId()).trim().toString().toLowerCase(Locale.ROOT)
                      val rpm: Int = Math.ceil.toInt()(20.0F / (this.vehicleWeaponRpm("Main").toFloat() / 60.toFloat()))
                      if (var27 == "ray" && this.getChargeProgress() < 1.0F && this.getEnergy() > var10000.get(GunProp.AMMO_COST_PER_SHOOT).toInt()) {
                         this.setChargeProgress(Mth.clamp(this.getChargeProgress() + 1.0F / rpm.toFloat(), 0.0F, 1.0F))
@@ -355,7 +355,7 @@ public open class AutoAimableEntity(type: EntityType<*>, world: Level) : GeoVehi
       val target: java.util.List = this.level().getEntitiesOfClass(Entity.class, box, AutoAimableEntity::seekNearLivingEntity$lambda$4$lambda$2)
       var var10000: Level = this.level()
       RoundManager.addTargets(var10000, box, target, null, Entity::class.java)
-      val var20: java.util.Iterator = CollectionsKt.sortedWith(target, new AutoAimableEntity$seekNearLivingEntity$$inlined$sortedBy$1(pos)).iterator()
+      val var20 = (target).sortedWith(new AutoAimableEntity$seekNearLivingEntity$$inlined$sortedBy$1(pos)).iterator()
 
       while (true) {
          if (!var20.hasNext()) {

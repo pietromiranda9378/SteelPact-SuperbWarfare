@@ -439,12 +439,12 @@ object AircraftDamageSections {
             dealt += sectionBlast(vehicle, id, amount, source)
         }
         if (shares.isNotEmpty()) {
-            val detail = String.format(
+            val detail = java.lang.String.format(
                 Locale.ROOT,
                 "total=%.1f radius=%.1f modules=%s hull=%.1f->%.1f",
                 total,
                 splashRadius(severeRadius),
-                shares.entries.joinToString(",") { (id, v) -> String.format(Locale.ROOT, "%s:%.0f", id.path, v) },
+                shares.entries.joinToString(",") { (id, v) -> java.lang.String.format(Locale.ROOT, "%s:%.0f", id.path, v) },
                 before,
                 vehicle.health,
             )
@@ -510,7 +510,7 @@ object AircraftDamageSections {
         val surface = layout.surfaces.firstOrNull { it.id == part } ?: return
         val from = if (index > 0 && vehicle.level().random.nextDouble() < second) index - 1 else index
         tear(vehicle, surface, from)
-        val detail = String.format(
+        val detail = java.lang.String.format(
             Locale.ROOT,
             "surface=%s from=%d nearest=%d distance=%.1f",
             part,
