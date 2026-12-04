@@ -301,8 +301,8 @@ public final class Annunciator {
 
    private final boolean isLit(Annunciator.Panel panel, Annunciator.Lamp lamp, Set<? extends Annunciator.Condition> live, boolean blink) {
       boolean on = switch (lamp.getCondition()) {
-         caseConsumer NONE -> false;
-         caseConsumer MASTER_CAUTION -> {
+         case NONE -> false;
+         case MASTER_CAUTION -> {
             var $this$any$iv = panel.getLamps();
             int $i$f$any = 0;
             if ($this$any$iv instanceof Collection && ((Collection)$this$any$iv).isEmpty()) {
@@ -322,7 +322,7 @@ public final class Annunciator {
                yield false;
             }
          }
-         caseConsumer MASTER_WARNING -> {
+         case MASTER_WARNING -> {
             var $this$any$iv = panel.getLamps();
             int $i$f$any = 0;
             if ($this$any$iv instanceof Collection && ((Collection)$this$any$iv).isEmpty()) {
@@ -959,22 +959,22 @@ public final class Annunciator {
             String var2 = var10000;
             if (var2 != null) {
                switch (var2.hashCode()) {
-                  caseConsumer 112785:
+                  case 112785:
                      if (var2.equals("red")) {
                         return Annunciator.Colour.RED;
                      }
                      break;
-                  caseConsumer 3027034:
+                  case 3027034:
                      if (var2.equals("blue")) {
                         return Annunciator.Colour.BLUE;
                      }
                      break;
-                  caseConsumer 98619139:
+                  case 98619139:
                      if (var2.equals("green")) {
                         return Annunciator.Colour.GREEN;
                      }
                      break;
-                  caseConsumer 113101865:
+                  case 113101865:
                      if (var2.equals("white")) {
                         return Annunciator.Colour.WHITE;
                      }
