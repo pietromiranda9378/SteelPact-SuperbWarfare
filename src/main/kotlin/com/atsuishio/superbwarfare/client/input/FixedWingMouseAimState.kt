@@ -4,406 +4,394 @@ import com.atsuishio.superbwarfare.api.vehicle.flight.FixedWingPilotIntent
 import com.atsuishio.superbwarfare.client.input.FixedWingMouseAimMath.Basis
 import org.joml.Matrix4fc
 import org.joml.Vector3d
-import kotlin.math.abs
-import kotlin.math.hypot
-import kotlin.math.max
-import kotlin.math.min
-import kotlin.math.sqrt
-import kotlin.math.tan
+import org.joml.Vector3dc
 
-class FixedWingMouseAimState {
-    private var frame: Long = Long.MIN_VALUE
-    private var nanos: Long = 0L
-    private var mouseX: Double = 0.0
-    private var mouseY: Double = 0.0
-    private var basis: Basis? = null
-    private var body: Basis? = null
-    private var director: Basis? = null
-    private var directorInputNanos: Long = 0L
-    private var target: FixedWingPilotIntent? = null
-    private var presented: FixedWingPilotIntent? = null
-    private var centering: Boolean = false
-    private var gestureStart: FixedWingPilotIntent? = null
-    private var gestureTarget: FixedWingPilotIntent? = null
-    private var gestureVertical: FixedWingPilotIntent? = null
-    private var qualificationFrame: Long = Long.MIN_VALUE
-    private var deliberateDown: Double = 0.0
-    private var deliberateUp: Double = 0.0
-    private var lowerTurnRequested: Boolean = false
-    private var mouseGestureFrame: Long = Long.MIN_VALUE
-    private var lastMouseGestureNanos: Long = 0L
+public class FixedWingMouseAimState {
+   private final var frame: Long = java.lang.Long.MIN_VALUE
+   private final var nanos: Long
+   private final var mouseX: Double
+   private final var mouseY: Double
+   private final var basis: Basis?
+   private final var body: Basis?
+   private final var director: Basis?
+   private final var directorInputNanos: Long
+   private final var target: FixedWingPilotIntent?
+   private final var presented: FixedWingPilotIntent?
+   private final var centering: Boolean
+   private final var gestureStart: FixedWingPilotIntent?
+   private final var gestureTarget: FixedWingPilotIntent?
+   private final var gestureVertical: FixedWingPilotIntent?
+   private final var qualificationFrame: Long = java.lang.Long.MIN_VALUE
+   private final var deliberateDown: Double
+   private final var deliberateUp: Double
+   private final var lowerTurnRequested: Boolean
+   private final var mouseGestureFrame: Long = java.lang.Long.MIN_VALUE
+   private final var lastMouseGestureNanos: Long
 
-    fun consumedMouseGesture(frameId: Long): Boolean = mouseGestureFrame == frameId
+   public fun consumedMouseGesture(frameId: Long): Boolean {
+      return this.mouseGestureFrame == frameId
+   }
 
-    fun constrainTargets(constrain: (FixedWingPilotIntent) -> FixedWingPilotIntent) {
-        target = target?.let(constrain)
-        presented = presented?.let(constrain)
-    }
+   public fun constrainTargets(constrain: (FixedWingPilotIntent) -> FixedWingPilotIntent) {
+      this.target = if (this.target != null) constrain.invoke(this.target) as FixedWingPilotIntent else null
+      this.presented = if (this.presented != null) constrain.invoke(this.presented) as FixedWingPilotIntent else null
+   }
 
-    fun sample(
-        frameId: Long,
-        nowNanos: Long,
-        source: FixedWingPilotIntent,
-        currentBasis: Basis,
-        cursorX: Double,
-        cursorY: Double,
-        sensitivity: Double,
-        inverted: Boolean,
-        centeringPending: Boolean,
-        constrain: (FixedWingPilotIntent) -> FixedWingPilotIntent = { it }
-    ): FixedWingPilotIntent? {
-        return sampleInternal(
-            frameId = frameId,
-            nowNanos = nowNanos,
-            source = source,
-            currentBasis = currentBasis,
-            bodyBasis = null,
-            cursorX = cursorX,
-            cursorY = cursorY,
-            sensitivity = sensitivity,
-            inverted = inverted,
-            centeringPending = centeringPending,
-            constrain = constrain
-        )
-    }
+   public fun sample(
+      frameId: Long,
+      nowNanos: Long,
+      source: FixedWingPilotIntent,
+      currentBasis: Basis,
+      cursorX: Double,
+      cursorY: Double,
+      sensitivity: Double,
+      inverted: Boolean,
+      centeringPending: Boolean,
+      constrain: (FixedWingPilotIntent) -> FixedWingPilotIntent = FixedWingMouseAimState::sample$lambda$0
+   ): FixedWingPilotIntent? {
+      return sampleInternal$default(
+         this, frameId, nowNanos, source, currentBasis, null, cursorX, cursorY, sensitivity, inverted, centeringPending, constrain, null, 2048, null
+      )
+   }
 
-    fun sampleHeld(
-        frameId: Long,
-        nowNanos: Long,
-        source: FixedWingPilotIntent,
-        currentBasis: Basis,
-        bodyBasis: Basis,
-        cursorX: Double,
-        cursorY: Double,
-        sensitivity: Double,
-        inverted: Boolean,
-        centeringPending: Boolean,
-        constrain: (FixedWingPilotIntent) -> FixedWingPilotIntent = { it }
-    ): FixedWingPilotIntent? {
-        return sampleInternal(
-            frameId = frameId,
-            nowNanos = nowNanos,
-            source = source,
-            currentBasis = currentBasis,
-            bodyBasis = bodyBasis,
-            cursorX = cursorX,
-            cursorY = cursorY,
-            sensitivity = sensitivity,
-            inverted = inverted,
-            centeringPending = centeringPending,
-            constrain = constrain
-        )
-    }
+   public fun sampleHeld(
+      frameId: Long,
+      nowNanos: Long,
+      source: FixedWingPilotIntent,
+      currentBasis: Basis,
+      bodyBasis: Basis,
+      cursorX: Double,
+      cursorY: Double,
+      sensitivity: Double,
+      inverted: Boolean,
+      centeringPending: Boolean,
+      constrain: (FixedWingPilotIntent) -> FixedWingPilotIntent = FixedWingMouseAimState::sampleHeld$lambda$1
+   ): FixedWingPilotIntent? {
+      return sampleInternal$default(
+         this, frameId, nowNanos, source, currentBasis, bodyBasis, cursorX, cursorY, sensitivity, inverted, centeringPending, constrain, null, 2048, null
+      )
+   }
 
-    fun sampleHelicopter(
-        frameId: Long,
-        nowNanos: Long,
-        source: FixedWingPilotIntent,
-        currentBasis: Basis,
-        bodyBasis: Basis,
-        cursorX: Double,
-        cursorY: Double,
-        sensitivity: Double,
-        inverted: Boolean,
-        centeringPending: Boolean,
-        constrain: (FixedWingPilotIntent) -> FixedWingPilotIntent
-    ): FixedWingPilotIntent? {
-        return sampleInternal(
-            frameId = frameId,
-            nowNanos = nowNanos,
-            source = source,
-            currentBasis = currentBasis,
-            bodyBasis = null,
-            cursorX = cursorX,
-            cursorY = cursorY,
-            sensitivity = sensitivity,
-            inverted = inverted,
-            centeringPending = centeringPending,
-            constrain = constrain,
-            directorBody = bodyBasis
-        )
-    }
+   public fun sampleHelicopter(
+      frameId: Long,
+      nowNanos: Long,
+      source: FixedWingPilotIntent,
+      currentBasis: Basis,
+      bodyBasis: Basis,
+      cursorX: Double,
+      cursorY: Double,
+      sensitivity: Double,
+      inverted: Boolean,
+      centeringPending: Boolean,
+      constrain: (FixedWingPilotIntent) -> FixedWingPilotIntent
+   ): FixedWingPilotIntent? {
+      return this.sampleInternal(frameId, nowNanos, source, currentBasis, null, cursorX, cursorY, sensitivity, inverted, centeringPending, constrain, bodyBasis)
+   }
 
-    private fun sampleInternal(
-        frameId: Long,
-        nowNanos: Long,
-        source: FixedWingPilotIntent,
-        currentBasis: Basis,
-        bodyBasis: Basis?,
-        cursorX: Double,
-        cursorY: Double,
-        sensitivity: Double,
-        inverted: Boolean,
-        centeringPending: Boolean,
-        constrain: (FixedWingPilotIntent) -> FixedWingPilotIntent,
-        directorBody: Basis? = null
-    ): FixedWingPilotIntent? {
-        if (!cursorX.isFinite() || !cursorY.isFinite() || !FixedWingMouseAimMath.validBasis(currentBasis)) {
-            reset()
-            return null
-        }
-        if (bodyBasis != null && !FixedWingMouseAimMath.validBasis(bodyBasis)) {
-            reset()
-            return null
-        }
-        if (directorBody != null && !FixedWingMouseAimMath.validBasis(directorBody)) {
-            reset()
-            return null
-        }
-        if (frame == frameId) {
-            return presented
-        }
+   private fun sampleInternal(
+      frameId: Long,
+      nowNanos: Long,
+      source: FixedWingPilotIntent,
+      currentBasis: Basis,
+      bodyBasis: Basis?,
+      cursorX: Double,
+      cursorY: Double,
+      sensitivity: Double,
+      inverted: Boolean,
+      centeringPending: Boolean,
+      constrain: (FixedWingPilotIntent) -> FixedWingPilotIntent,
+      directorBody: Basis? = null
+   ): FixedWingPilotIntent? {
+      if (java.lang.Double.isInfinite(cursorX)
+         || java.lang.Double.isNaN(cursorX)
+         || java.lang.Double.isInfinite(cursorY)
+         || java.lang.Double.isNaN(cursorY)
+         || !FixedWingMouseAimMath.INSTANCE.validBasis(currentBasis)) {
+         this.reset()
+         return null
+      } else if (bodyBasis != null && !FixedWingMouseAimMath.INSTANCE.validBasis(bodyBasis)) {
+         this.reset()
+         return null
+      } else if (directorBody != null && !FixedWingMouseAimMath.INSTANCE.validBasis(directorBody)) {
+         this.reset()
+         return null
+      } else if (this.frame == frameId) {
+         return this.presented
+      } else {
+         this.gestureStart = null
+         this.gestureTarget = null
+         this.gestureVertical = null
+         val elapsed: Double = (nowNanos - this.nanos) * 1.0E-9
+         val baseline: Boolean = this.target == null
+            || this.basis == null
+            || java.lang.Double.isInfinite((nowNanos - this.nanos).toDouble() * 1.0E-9)
+            || java.lang.Double.isNaN(elapsed)
+            || elapsed < 0.0
+            || centeringPending
+            || this.centering
+            || bodyBasis != null && (this.body == null || elapsed > 0.5)
+            || directorBody != null && (this.director == null || elapsed > 0.5)
+            || directorBody == null && this.director != null
+         var var10000: FixedWingPilotIntent = this.target
+         if (this.target == null) {
+            var10000 = source
+         }
 
-        gestureStart = null
-        gestureTarget = null
-        gestureVertical = null
+         var raw: FixedWingPilotIntent = var10000
+         var10000 = this.presented
+         if (this.presented == null) {
+            var10000 = source
+         }
 
-        val elapsed = (nowNanos - nanos) * 1.0E-9
-        val baseline = target == null ||
-            basis == null ||
-            !elapsed.isFinite() ||
-            elapsed < 0.0 ||
-            centeringPending ||
-            centering ||
-            (bodyBasis != null && (body == null || elapsed > 0.5)) ||
-            (directorBody != null && (director == null || elapsed > 0.5)) ||
-            (directorBody == null && director != null)
-
-        var raw = target ?: source
-        var smooth = presented ?: source
-
-        if (baseline) {
-            clearInversionRequest()
+         var smooth: FixedWingPilotIntent = var10000
+         if (baseline) {
+            this.clearInversionRequest()
             raw = source
             smooth = source
-            directorInputNanos = nowNanos
-        } else {
-            val prevBody = body
-            if (bodyBasis != null && prevBody != null) {
-                raw = FixedWingMouseAimMath.rebase(raw, prevBody, bodyBasis)
-                smooth = FixedWingMouseAimMath.rebase(smooth, prevBody, bodyBasis)
+            this.directorInputNanos = nowNanos
+         } else {
+            if (bodyBasis != null && this.body != null) {
+               val var35: FixedWingMouseAimMath = FixedWingMouseAimMath.INSTANCE
+               var var10002: FixedWingMouseAimMath.Basis = this.body
+               raw = var35.rebase(var10000, var10002, bodyBasis)
+               val var36: FixedWingMouseAimMath = FixedWingMouseAimMath.INSTANCE
+               var10002 = this.body
+               smooth = var36.rebase(var10000, var10002, bodyBasis)
             }
 
-            val dx = cursorX - mouseX
-            val dy = cursorY - mouseY
-            val userInput = (bodyBasis == null || source.manualMask == 0) &&
-                sensitivity.isFinite() &&
-                sensitivity > 0.0 &&
-                (dx != 0.0 || dy != 0.0)
-            val inputBasis = bodyBasis ?: currentBasis
-
-            if (bodyBasis != null && !userInput && source.manualMask == 0) {
-                raw = FixedWingMouseAimMath.relax(raw, bodyBasis, elapsed)
+            val dx: Double = cursorX - this.mouseX
+            val dy: Double = cursorY - this.mouseY
+            val userInput: Boolean = (bodyBasis == null || source.getManualMask() == 0)
+               && !java.lang.Double.isInfinite(sensitivity)
+               && !java.lang.Double.isNaN(sensitivity)
+               && sensitivity > 0.0
+               && (dx != 0.0 || dy != 0.0)
+            var var37: FixedWingMouseAimMath.Basis = bodyBasis
+            if (bodyBasis == null) {
+               var37 = currentBasis
             }
 
-            if (directorBody != null && !userInput && source.manualMask == 0) {
-                val returnElapsed = ((nowNanos - max(nanos, directorInputNanos + HelicopterDirectorSpring.QUIET_NANOS)) * 1.0E-9)
-                    .coerceAtLeast(0.0)
-                raw = FixedWingMouseAimMath.relax(
-                    raw,
-                    directorBody,
-                    returnElapsed,
-                    HelicopterDirectorSpring.RETURN_HALF_LIFE_SECONDS
-                )
+            if (bodyBasis != null && !userInput && source.getManualMask() == 0) {
+               raw = FixedWingMouseAimMath.INSTANCE.relax(raw, bodyBasis, elapsed)
+            }
+
+            if (directorBody != null && !userInput && source.getManualMask() == 0) {
+               raw = FixedWingMouseAimMath.INSTANCE
+                  .relax(
+                     raw,
+                     directorBody,
+                     RangesKt.coerceAtLeast((double)(nowNanos - Math.max(this.nanos, this.directorInputNanos + 150000000L)) * 1.0E-9, 0.0),
+                     1.5
+                  )
             }
 
             if (userInput) {
-                gestureStart = raw
-                if (dy != 0.0) {
-                    gestureVertical = acceptedVerticalOnly(raw, inputBasis, dx, dy, sensitivity, inverted)?.let(constrain)
-                }
+               this.gestureStart = raw
+               if (dy != 0.0) {
+                  val var10001: FixedWingPilotIntent = this.acceptedVerticalOnly(raw, var37, dx, dy, sensitivity, inverted)
+                  this.gestureVertical = if (var10001 != null) constrain.invoke(var10001) as FixedWingPilotIntent else null
+               }
             }
 
-            val rotated = if (bodyBasis != null && source.manualMask != 0) {
-                raw
-            } else if (directorBody != null && userInput) {
-                HelicopterDirectorSpring.rotate(raw, inputBasis, directorBody, dx, dy, sensitivity, inverted)
+            val var33: FixedWingPilotIntent = if (bodyBasis != null && source.getManualMask() != 0)
+               raw
+               else
+               (
+                  if (directorBody != null && userInput)
+                     HelicopterDirectorSpring.INSTANCE.rotate(raw, var37, directorBody, dx, dy, sensitivity, inverted)
+                     else
+                     FixedWingMouseAimMath.INSTANCE.rotate(raw, var37, dx, dy, sensitivity, inverted)
+               )
+            if (var33 != null) {
+               raw = if (userInput) constrain.invoke(var33) as FixedWingPilotIntent else var33
+               if (userInput) {
+                  this.gestureTarget = raw
+                  this.mouseGestureFrame = frameId
+                  this.lastMouseGestureNanos = nowNanos
+                  this.directorInputNanos = nowNanos
+               }
+            }
+
+            smooth = FixedWingMouseAimMath.INSTANCE
+               .smooth(smooth, FixedWingPilotIntent.copy$default(raw, 0.0, 0.0, 0.0, source.getManualMask(), null, false, false, 119, null), elapsed)
+         }
+
+         if (bodyBasis != null && source.getManualMask() != 0) {
+            this.clearInversionRequest()
+         }
+
+         this.frame = frameId
+         this.nanos = nowNanos
+         this.mouseX = cursorX
+         this.mouseY = cursorY
+         this.basis = currentBasis
+         this.body = bodyBasis
+         this.director = directorBody
+         this.target = FixedWingPilotIntent.copy$default(raw, 0.0, 0.0, 0.0, source.getManualMask(), null, false, false, 119, null)
+         this.presented = FixedWingPilotIntent.copy$default(smooth, 0.0, 0.0, 0.0, source.getManualMask(), null, false, false, 119, null)
+         this.centering = centeringPending
+         return this.presented
+      }
+   }
+
+   public fun inversionRequested(modelView: Matrix4fc, projection: Matrix4fc, noseX: Double, noseY: Double, noseZ: Double): Boolean {
+      if (this.qualificationFrame == this.frame) {
+         return this.lowerTurnRequested
+      } else {
+         this.qualificationFrame = this.frame
+         if (this.presented == null) {
+            return false
+         } else if (inversionRequested$down(this, noseX, noseY, noseZ, modelView, projection, this.presented) == null) {
+            this.clearInversionRequest()
+            return false
+         } else if (this.target == null) {
+            this.clearInversionRequest()
+            return false
+         } else {
+            val raw: FixedWingPilotIntent = this.target
+            val noseLength: Double = Math.sqrt(noseX * noseX + noseY * noseY + noseZ * noseZ)
+            if (!java.lang.Double.isInfinite(noseLength) && !java.lang.Double.isNaN(noseLength) && !(noseLength < 1.0E-8)) {
+               if (this.lowerTurnRequested
+                  && (raw.getDirectionX() * noseX + raw.getDirectionY() * noseY + raw.getDirectionZ() * noseZ) / noseLength >= 0.9998476951563913
+                  && this.nanos - this.lastMouseGestureNanos >= 100000000L) {
+                  this.clearInversionRequest()
+                  return false
+               } else {
+                  var var10000: java.lang.Double = if (this.target != null)
+                     inversionRequested$down(this, noseX, noseY, noseZ, modelView, projection, this.target)
+                     else
+                     null
+                  if (var10000 != null && (this.lowerTurnRequested || !(var10000 <= 0.35))) {
+                     if (this.gestureStart == null) {
+                        return this.lowerTurnRequested
+                     } else {
+                        var10000 = if (this.gestureTarget != null)
+                           inversionRequested$down(this, noseX, noseY, noseZ, modelView, projection, this.gestureTarget)
+                           else
+                           null
+                        if (var10000 != null && (this.lowerTurnRequested || !(var10000 <= 0.35))) {
+                           val var24: FixedWingPilotIntent = this.gestureVertical
+                           if (this.gestureVertical == null) {
+                              if (!this.lowerTurnRequested) {
+                                 this.deliberateDown = 0.0
+                              }
+
+                              return this.lowerTurnRequested
+                           } else {
+                              val var25: java.lang.Double = inversionRequested$down(this, noseX, noseY, noseZ, modelView, projection, this.gestureStart)
+                              val var26: java.lang.Double = inversionRequested$down(this, noseX, noseY, noseZ, modelView, projection, var24)
+                              if (var25 != null && var26 != null) {
+                                 val var27: Double = var26 - var25
+                                 if (var27 > 0.0) {
+                                    this.deliberateUp = 0.0
+                                    this.deliberateDown = RangesKt.coerceAtMost(this.deliberateDown + var27, 0.25)
+                                    if (this.deliberateDown >= 0.25 && var10000 > 0.6) {
+                                       this.lowerTurnRequested = true
+                                    }
+                                 } else if (this.lowerTurnRequested) {
+                                    this.deliberateUp = RangesKt.coerceAtMost(this.deliberateUp - var27, 0.25)
+                                    if (this.deliberateUp >= 0.25) {
+                                       this.clearInversionRequest()
+                                    }
+                                 } else {
+                                    this.deliberateDown = 0.0
+                                 }
+
+                                 return this.lowerTurnRequested
+                              } else {
+                                 this.clearInversionRequest()
+                                 return false
+                              }
+                           }
+                        } else {
+                           this.clearInversionRequest()
+                           return false
+                        }
+                     }
+                  } else {
+                     this.clearInversionRequest()
+                     return false
+                  }
+               }
             } else {
-                FixedWingMouseAimMath.rotate(raw, inputBasis, dx, dy, sensitivity, inverted)
+               this.clearInversionRequest()
+               return false
             }
+         }
+      }
+   }
 
-            if (rotated != null) {
-                raw = if (userInput) constrain(rotated) else rotated
-                if (userInput) {
-                    gestureTarget = raw
-                    mouseGestureFrame = frameId
-                    lastMouseGestureNanos = nowNanos
-                    directorInputNanos = nowNanos
-                }
-            }
+   public fun clearInversionRequest() {
+      this.lowerTurnRequested = false
+      this.deliberateDown = 0.0
+      this.deliberateUp = 0.0
+      this.gestureStart = null
+      this.gestureTarget = null
+      this.gestureVertical = null
+   }
 
-            smooth = FixedWingMouseAimMath.smooth(smooth, raw.copy(manualMask = source.manualMask), elapsed)
-        }
+   private fun acceptedVerticalOnly(start: FixedWingPilotIntent, basis: Basis, dx: Double, dy: Double, sensitivity: Double, inverted: Boolean): FixedWingPilotIntent? {
+      val pixelScale: Double = Math.min(1.0, 256.0 / Math.hypot(dx, dy))
+      val angle: Double = Vector3d(basis.getUp() as Vector3dc)
+         .mul(Math.toRadians(-dx * pixelScale * sensitivity * 0.15))
+         .fma(Math.toRadians(-dy * pixelScale * sensitivity * 0.15) * (if (inverted) -1.0 else 1.0), basis.getRight() as Vector3dc)
+         .length()
+      return if (!java.lang.Double.isInfinite(angle) && !java.lang.Double.isNaN(angle) && angle != 0.0)
+         FixedWingMouseAimMath.INSTANCE.rotate(start, basis, 0.0, dy * pixelScale * Math.min(1.0, (Math.PI / 2) / angle), sensitivity, inverted)
+         else
+         null
+   }
 
-        if (bodyBasis != null && source.manualMask != 0) {
-            clearInversionRequest()
-        }
+   public fun reset() {
+      this.mouseGestureFrame = java.lang.Long.MIN_VALUE
+      this.lastMouseGestureNanos = 0L
+      this.frame = java.lang.Long.MIN_VALUE
+      this.nanos = 0L
+      this.basis = null
+      this.body = null
+      this.director = null
+      this.directorInputNanos = 0L
+      this.target = null
+      this.presented = null
+      this.centering = false
+      this.qualificationFrame = java.lang.Long.MIN_VALUE
+      this.clearInversionRequest()
+   }
 
-        frame = frameId
-        nanos = nowNanos
-        mouseX = cursorX
-        mouseY = cursorY
-        basis = currentBasis
-        body = bodyBasis
-        director = directorBody
-        target = raw.copy(manualMask = source.manualMask)
-        presented = smooth.copy(manualMask = source.manualMask)
-        centering = centeringPending
-        return presented
-    }
+   @JvmStatic
+   fun `sample$lambda$0`(it: FixedWingPilotIntent): FixedWingPilotIntent {
+      return it
+   }
 
-    fun inversionRequested(
-        modelView: Matrix4fc,
-        projection: Matrix4fc,
-        noseX: Double,
-        noseY: Double,
-        noseZ: Double
-    ): Boolean {
-        if (qualificationFrame == frame) {
-            return lowerTurnRequested
-        }
-        qualificationFrame = frame
+   @JvmStatic
+   fun `sampleHeld$lambda$1`(it: FixedWingPilotIntent): FixedWingPilotIntent {
+      return it
+   }
 
-        fun down(intent: FixedWingPilotIntent): Double? {
-            val activeBody = body
-            return if (activeBody != null) {
-                val local: Vector3d = FixedWingMouseAimMath.localDirection(intent, activeBody)
-                (-local.y / max(abs(local.z), 1.0E-8) / tan(Math.toRadians(35.0))).coerceIn(-1.0, 1.0)
-            } else {
-                FixedWingMouseAimMath.screenVerticalError(intent, noseX, noseY, noseZ, modelView, projection)?.toDouble()
-            }
-        }
+   @JvmStatic
+   fun `inversionRequested$down`(
+      `this$0`: FixedWingMouseAimState,
+      `$noseX`: Double,
+      `$noseY`: Double,
+      `$noseZ`: Double,
+      `$modelView`: Matrix4fc,
+      `$projection`: Matrix4fc,
+      intent: FixedWingPilotIntent
+   ): java.lang.Double {
+      if (`this$0`.body != null) {
+         val var12: Vector3d = FixedWingMouseAimMath.INSTANCE.localDirection(intent, `this$0`.body)
+         return RangesKt.coerceIn(-var12.y / Math.max(Math.abs(var12.z), 1.0E-8) / Math.tan(Math.toRadians(35.0)), -1.0, 1.0)
+      } else {
+         val local: java.lang.Float = FixedWingMouseAimMath.INSTANCE.screenVerticalError(intent, `$noseX`, `$noseY`, `$noseZ`, `$modelView`, `$projection`)
+         return if (local != null) local.floatValue().toDouble() else null
+      }
+   }
 
-        val currentPresented = presented ?: return false
-        if (down(currentPresented) == null) {
-            clearInversionRequest()
-            return false
-        }
-        val raw = target ?: run {
-            clearInversionRequest()
-            return false
-        }
-
-        val noseLength = sqrt(noseX * noseX + noseY * noseY + noseZ * noseZ)
-        if (!noseLength.isFinite() || noseLength < 1.0E-8) {
-            clearInversionRequest()
-            return false
-        }
-
-        if (lowerTurnRequested &&
-            (raw.directionX * noseX + raw.directionY * noseY + raw.directionZ * noseZ) / noseLength >= CAPTURE_ALIGNMENT &&
-            nanos - lastMouseGestureNanos >= CAPTURE_IDLE_NANOS
-        ) {
-            clearInversionRequest()
-            return false
-        }
-
-        val rawDown = down(raw)
-        if (rawDown == null || (!lowerTurnRequested && rawDown <= LOWER_CLEAR)) {
-            clearInversionRequest()
-            return false
-        }
-
-        val start = gestureStart ?: return lowerTurnRequested
-        val gestureDown = gestureTarget?.let(::down)
-        if (gestureDown == null || (!lowerTurnRequested && gestureDown <= LOWER_CLEAR)) {
-            clearInversionRequest()
-            return false
-        }
-
-        val vertical = gestureVertical
-        if (vertical == null) {
-            if (!lowerTurnRequested) {
-                deliberateDown = 0.0
-            }
-            return lowerTurnRequested
-        }
-
-        val startDown = down(start)
-        val verticalDown = down(vertical)
-        if (startDown == null || verticalDown == null) {
-            clearInversionRequest()
-            return false
-        }
-
-        val delta = verticalDown - startDown
-        if (delta > 0.0) {
-            deliberateUp = 0.0
-            deliberateDown = (deliberateDown + delta).coerceAtMost(DELIBERATE_DOWN)
-            if (deliberateDown >= DELIBERATE_DOWN && gestureDown > LOWER_ACQUIRE) {
-                lowerTurnRequested = true
-            }
-        } else if (lowerTurnRequested) {
-            deliberateUp = (deliberateUp - delta).coerceAtMost(DELIBERATE_DOWN)
-            if (deliberateUp >= DELIBERATE_DOWN) {
-                clearInversionRequest()
-            }
-        } else {
-            deliberateDown = 0.0
-        }
-
-        return lowerTurnRequested
-    }
-
-    fun clearInversionRequest() {
-        lowerTurnRequested = false
-        deliberateDown = 0.0
-        deliberateUp = 0.0
-        gestureStart = null
-        gestureTarget = null
-        gestureVertical = null
-    }
-
-    private fun acceptedVerticalOnly(
-        start: FixedWingPilotIntent,
-        basis: Basis,
-        dx: Double,
-        dy: Double,
-        sensitivity: Double,
-        inverted: Boolean
-    ): FixedWingPilotIntent? {
-        val pixelScale = min(1.0, FixedWingMouseAimMath.MAX_PIXELS_PER_SAMPLE / hypot(dx, dy))
-        val angle = Vector3d(basis.up)
-            .mul(Math.toRadians(-dx * pixelScale * sensitivity * FixedWingMouseAimMath.DEGREES_PER_PIXEL))
-            .fma(
-                Math.toRadians(-dy * pixelScale * sensitivity * FixedWingMouseAimMath.DEGREES_PER_PIXEL) * (if (inverted) -1.0 else 1.0),
-                basis.right
-            )
-            .length()
-        if (!angle.isFinite() || angle == 0.0) {
-            return null
-        }
-        return FixedWingMouseAimMath.rotate(
-            start,
-            basis,
-            0.0,
-            dy * pixelScale * min(1.0, FixedWingMouseAimMath.MAX_RADIANS_PER_SAMPLE / angle),
-            sensitivity,
-            inverted
-        )
-    }
-
-    fun reset() {
-        mouseGestureFrame = Long.MIN_VALUE
-        lastMouseGestureNanos = 0L
-        frame = Long.MIN_VALUE
-        nanos = 0L
-        basis = null
-        body = null
-        director = null
-        directorInputNanos = 0L
-        target = null
-        presented = null
-        centering = false
-        qualificationFrame = Long.MIN_VALUE
-        clearInversionRequest()
-    }
-
-    private companion object {
-        const val DELIBERATE_DOWN = 0.25
-        const val LOWER_ACQUIRE = 0.6
-        const val LOWER_CLEAR = 0.35
-        const val CAPTURE_ALIGNMENT = 0.9998476951563913
-        const val CAPTURE_IDLE_NANOS = 100_000_000L
-    }
+   private companion object {
+      public const val DELIBERATE_DOWN: Double
+      public const val LOWER_ACQUIRE: Double
+      public const val LOWER_CLEAR: Double
+      public const val CAPTURE_ALIGNMENT: Double
+      public const val CAPTURE_IDLE_NANOS: Long
+   }
 }

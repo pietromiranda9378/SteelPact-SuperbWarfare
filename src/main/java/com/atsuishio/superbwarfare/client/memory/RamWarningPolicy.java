@@ -22,13 +22,13 @@ public final class RamWarningPolicy {
 
    public static boolean hidden(Path file) throws IOException {
       if (!Files.exists(file)) {
-         return true;
+         return false;
       } else if (Files.size(file) > 4096L) {
          throw new IOException("Invalid startup preference file");
       } else {
          Properties properties = new Properties();
          properties.load(new StringReader(Files.readString(file)));
-         return Boolean.parseBoolean(properties.getProperty("hide_low_memory_warning", "true"));
+         return Boolean.parseBoolean(properties.getProperty("hide_low_memory_warning", "false"));
       }
    }
 

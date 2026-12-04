@@ -1,44 +1,81 @@
 package com.atsuishio.superbwarfare.client.model.entity
 
+import com.atsuishio.superbwarfare.client.model.entity.VehicleModel.TransformContext
+import com.atsuishio.superbwarfare.data.gun.GunData
 import com.atsuishio.superbwarfare.entity.vehicle.Hpj11Entity
 import com.atsuishio.superbwarfare.event.ClientEventHandler
-import com.atsuishio.superbwarfare.tools.localPlayer
-import com.atsuishio.superbwarfare.tools.options
+import com.atsuishio.superbwarfare.tools.MinecraftUtil
 import net.minecraft.client.CameraType
 import net.minecraft.util.Mth
+import software.bernie.geckolib.core.animatable.model.CoreGeoBone
+import software.bernie.geckolib.core.animation.AnimationState
 
-class Hpj11Model : VehicleModel<Hpj11Entity>() {
-    override fun collectTransform(boneName: String): TransformContext<Hpj11Entity>? {
-        return when (boneName) {
-            "radar2" -> TransformContext { bone, vehicle, _ ->
-                bone.isHidden =
-                    vehicle.getNthEntity(vehicle.turretControllerIndex) === localPlayer && (options.cameraType == CameraType.FIRST_PERSON || ClientEventHandler.zoomVehicle)
+public class Hpj11Model : VehicleModel<Hpj11Entity> {
+   public override fun collectTransform(boneName: String): TransformContext<Hpj11Entity>? {
+      switch (boneName.hashCode()) {
+         case -1574304970:
+            if (boneName.equals("paoguanroll")) {
+               return Hpj11Model::collectTransform$lambda$2
             }
-
-            "rdr", "rdr2" -> TransformContext { bone, _, _ ->
-                bone.rotX = animationProcessor.getBone("barrel").rotX
+            break
+         case -938586644:
+            if (boneName.equals("radar2")) {
+               return Hpj11Model::collectTransform$lambda$0
             }
-
-            "paoguanroll" -> TransformContext { bone, vehicle, state ->
-                bone.rotZ = Mth.lerp(state.partialTick, vehicle.prevBarrelRoll, vehicle.barrelRoll)
+            break
+         case 112768:
+            if (boneName.equals("rdr")) {
+               return Hpj11Model::collectTransform$lambda$1
             }
-
-            "flare" -> TransformContext { bone, vehicle, _ ->
-                val gunData = vehicle.getGunData(0)
-                if (gunData != null) {
-                    bone.isHidden = gunData.shootTimer.get() <= 2
-                } else {
-                    bone.isHidden = true
-                }
-
-                bone.scaleX = (2 + 0.8 * (Math.random() - 0.5)).toFloat()
-                bone.scaleY = (2 + 0.8 * (Math.random() - 0.5)).toFloat()
-                bone.rotZ = (0.5 * (Math.random() - 0.5)).toFloat()
+            break
+         case 3495858:
+            if (boneName.equals("rdr2")) {
+               return Hpj11Model::collectTransform$lambda$1
             }
+            break
+         case 97513422:
+            if (boneName.equals("flare")) {
+               return Hpj11Model::collectTransform$lambda$3
+            }
+         default:
+      }
 
-            else -> super.collectTransform(boneName)
-        }
-    }
+      return super.collectTransform(boneName)
+   }
 
-    override fun hideForTurretControllerWhileZooming() = true
+   public override fun hideForTurretControllerWhileZooming(): Boolean {
+      return true
+   }
+
+   @JvmStatic
+   fun `collectTransform$lambda$0`(bone: CoreGeoBone, vehicle: Hpj11Entity, var2: AnimationState) {
+      bone.setHidden(
+         vehicle.getNthEntity(vehicle.getTurretControllerIndex()) === MinecraftUtil.getLocalPlayer()
+            && (MinecraftUtil.getOptions().getCameraType() === CameraType.FIRST_PERSON || ClientEventHandler.zoomVehicle)
+      )
+   }
+
+   @JvmStatic
+   fun `collectTransform$lambda$1`(`this$0`: Hpj11Model, bone: CoreGeoBone, var2: Hpj11Entity, var3: AnimationState) {
+      bone.setRotX(`this$0`.getAnimationProcessor().getBone("barrel").getRotX())
+   }
+
+   @JvmStatic
+   fun `collectTransform$lambda$2`(bone: CoreGeoBone, vehicle: Hpj11Entity, state: AnimationState) {
+      bone.setRotZ(Mth.lerp(state.getPartialTick(), vehicle.getPrevBarrelRoll(), vehicle.getBarrelRoll()))
+   }
+
+   @JvmStatic
+   fun `collectTransform$lambda$3`(bone: CoreGeoBone, vehicle: Hpj11Entity, var2: AnimationState) {
+      val gunData: GunData = vehicle.getGunData(0)
+      if (gunData != null) {
+         bone.setHidden(gunData.shootTimer.get() <= 2)
+      } else {
+         bone.setHidden(true)
+      }
+
+      bone.setScaleX((float)(2.toDouble() + 0.8 * (Math.random() - 0.5)))
+      bone.setScaleY((float)(2.toDouble() + 0.8 * (Math.random() - 0.5)))
+      bone.setRotZ((float)(0.5 * (Math.random() - 0.5)))
+   }
 }

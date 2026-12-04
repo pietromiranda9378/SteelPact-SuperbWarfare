@@ -2,25 +2,32 @@ package com.atsuishio.superbwarfare.client.input
 
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
 import net.minecraft.client.Minecraft
+import net.minecraft.client.player.LocalPlayer
 import net.minecraft.world.entity.player.Player
 import net.minecraftforge.client.settings.IKeyConflictContext
 
-object VehicleKeyConflictContext : IKeyConflictContext {
-    override fun isActive(): Boolean {
-        val minecraft = Minecraft.getInstance()
-        if (minecraft.screen != null || !minecraft.isWindowActive) {
+public object VehicleKeyConflictContext : IKeyConflictContext {
+   public open fun isActive(): Boolean {
+      val minecraft: Minecraft = Minecraft.getInstance()
+      if (minecraft.screen != null || !minecraft.isWindowActive()) {
+         return false
+      } else if (minecraft.player == null) {
+         return false
+      } else {
+         val player: LocalPlayer = minecraft.player
+         if (minecraft.player.isAlive() && !player.isSpectator()) {
+            return player.getVehicle() is VehicleEntity || this.controlsLinkedMonitor(player as Player)
+         } else {
             return false
-        }
-        val player = minecraft.player ?: return false
-        if (!player.isAlive || player.isSpectator) {
-            return false
-        }
-        return player.vehicle is VehicleEntity || controlsLinkedMonitor(player)
-    }
+         }
+      }
+   }
 
-    override fun conflicts(other: IKeyConflictContext): Boolean = other === this
+   public open fun conflicts(other: IKeyConflictContext): Boolean {
+      return other === this
+   }
 
-    private fun controlsLinkedMonitor(player: Player): Boolean {
-        return VehicleControlProfile.controlsLinkedDrone(player)
-    }
+   private fun controlsLinkedMonitor(player: Player): Boolean {
+      return VehicleControlProfile.Companion.controlsLinkedDrone(player)
+   }
 }

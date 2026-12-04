@@ -1,81 +1,128 @@
 package com.atsuishio.superbwarfare.client.model.entity
 
+import com.atsuishio.superbwarfare.client.model.entity.VehicleModel.TransformContext
 import com.atsuishio.superbwarfare.entity.vehicle.PrismTankEntity
 import net.minecraft.util.Mth
+import software.bernie.geckolib.core.animatable.model.CoreGeoBone
+import software.bernie.geckolib.core.animation.AnimationState
 
-class PrismTankModel : VehicleModel<PrismTankEntity>() {
-    override fun collectTransform(boneName: String): TransformContext<PrismTankEntity>? {
-        return when (boneName) {
-            "fanL", "fanR" -> TransformContext { fanL, vehicle, _ ->
-                if (vehicle.hasOperationalPower(1)) {
-                    fanL.rotY = (System.currentTimeMillis() % 36000000) / 75f
-                }
-            }
+public class PrismTankModel : VehicleModel<PrismTankEntity> {
+   public override fun collectTransform(boneName: String): TransformContext<PrismTankEntity>? {
+      return if (!(boneName == "fanL") && !(boneName == "fanR")) super.collectTransform(boneName) else PrismTankModel::collectTransform$lambda$0
+   }
 
-            else -> super.collectTransform(boneName)
-        }
-    }
+   public override fun hideForTurretControllerWhileZooming(): Boolean {
+      return true
+   }
 
-    override fun hideForTurretControllerWhileZooming() = true
+   public override fun getBoneRotX(t: Float): Float {
+      if (t <= 37.6667) {
+         return 0.0F
+      } else if (t <= 38.5833) {
+         return Mth.lerp((t - 37.6667F) / 0.9166031F, 0.0F, -45.0F)
+      } else if (t <= 39.75) {
+         return -45.0F
+      } else if (t <= 40.6667) {
+         return Mth.lerp((t - 39.75F) / 0.91669846F, -45.0F, -90.0F)
+      } else if (t <= 41.6667) {
+         return -90.0F
+      } else if (t <= 42.5) {
+         return -90.0F
+      } else if (t <= 43.5) {
+         return Mth.lerp(t - 42.5F, -90.0F, -135.0F)
+      } else if (t <= 44.5833) {
+         return -135.0F
+      } else if (t <= 45.0833) {
+         return Mth.lerp((t - 44.5833F) / 0.5F, -135.0F, -150.0F)
+      } else if (t <= 52.25) {
+         return -150.0F
+      } else if (t <= 52.75) {
+         return Mth.lerp((t - 52.25F) / 0.5F, -150.0F, -180.0F)
+      } else if (t <= 84.3333) {
+         return -180.0F
+      } else if (t <= 84.9167) {
+         return Mth.lerp((t - 84.3333F) / 0.58340454F, -180.0F, -210.0F)
+      } else if (t <= 92.5833) {
+         return -210.0F
+      } else if (t <= 93.4167) {
+         return Mth.lerp((t - 92.5833F) / 0.83340454F, -210.0F, -220.0F)
+      } else if (t <= 94.25) {
+         return -220.0F
+      } else if (t <= 94.9167) {
+         return Mth.lerp((t - 94.25F) / 0.6667023F, -220.0F, -243.33F)
+      } else if (t <= 95.75) {
+         return Mth.lerp((t - 94.9167F) / 0.8332977F, -243.33F, -270.0F)
+      } else if (t <= 96.8333) {
+         return -270.0F
+      } else if (t <= 97.5833) {
+         return Mth.lerp((t - 96.8333F) / 0.75F, -270.0F, -315.0F)
+      } else if (t <= 98.8333) {
+         return -315.0F
+      } else {
+         return if (t <= 99.5833) Mth.lerp((t - 98.8333F) / 0.75F, -315.0F, -360.0F) else 0.0F
+      }
+   }
 
-    override fun getBoneRotX(t: Float): Float {
-        if (t <= 37.6667) return 0f
-        if (t <= 38.5833) return Mth.lerp((t - 37.6667f) / (38.5833f - 37.6667f), 0f, -45f)
-        if (t <= 39.75) return -45f
-        if (t <= 40.6667) return Mth.lerp((t - 39.75f) / (40.6667f - 39.75f), -45f, -90f)
-        if (t <= 41.6667) return -90f
-        if (t <= 42.5) return -90f
-        if (t <= 43.5) return Mth.lerp(t - 42.5f, -90f, -135f)
-        if (t <= 44.5833) return -135f
-        if (t <= 45.0833) return Mth.lerp((t - 44.5833f) / (45.0833f - 44.5833f), -135f, -150f)
-        if (t <= 52.25) return -150f
-        if (t <= 52.75) return Mth.lerp((t - 52.25f) / (52.75f - 52.25f), -150f, -180f)
-        if (t <= 84.3333) return -180f
-        if (t <= 84.9167) return Mth.lerp((t - 84.3333f) / (84.9167f - 84.3333f), -180f, -210f)
-        if (t <= 92.5833) return -210f
-        if (t <= 93.4167) return Mth.lerp((t - 92.5833f) / (93.4167f - 92.5833f), -210f, -220f)
-        if (t <= 94.25) return -220f
-        if (t <= 94.9167) return Mth.lerp((t - 94.25f) / (94.9167f - 94.25f), -220f, -243.33f)
-        if (t <= 95.75) return Mth.lerp((t - 94.9167f) / (95.75f - 94.9167f), -243.33f, -270f)
-        if (t <= 96.8333) return -270f
-        if (t <= 97.5833) return Mth.lerp((t - 96.8333f) / (97.5833f - 96.8333f), -270f, -315f)
-        if (t <= 98.8333) return -315f
-        if (t <= 99.5833) return Mth.lerp((t - 98.8333f) / (99.5833f - 98.8333f), -315f, -360f)
+   public override fun getBoneMoveY(t: Float): Float {
+      if (t <= 37.6667) {
+         return 0.0F
+      } else if (t <= 38.5833) {
+         return Mth.lerp((t - 37.6667F) / 0.9166031F, 0.0F, -1.8F)
+      } else if (t <= 40.3333) {
+         return Mth.lerp((t - 38.5833F) / 1.75F, -1.8F, -4.1F)
+      } else if (t <= 42.9167) {
+         return Mth.lerp((t - 40.3333F) / 2.583397F, -4.1F, -10.3F)
+      } else if (t <= 44.25) {
+         return Mth.lerp((t - 42.9167F) / 1.3333015F, -10.3F, -12.9F)
+      } else if (t <= 52.4167) {
+         return Mth.lerp((t - 44.25F) / 8.166698F, -12.9F, -23.96F)
+      } else if (t <= 84.5833) {
+         return -23.96F
+      } else if (t <= 93.0F) {
+         return Mth.lerp((t - 84.5833F) / 8.416702F, -23.96F, -12.93F)
+      } else if (t <= 95.25) {
+         return Mth.lerp((t - 93.0F) / 2.25F, -12.93F, -10.085F)
+      } else if (t <= 97.5) {
+         return Mth.lerp((t - 95.25F) / 2.25F, -10.085F, -4.585F)
+      } else if (t <= 98.8333) {
+         return Mth.lerp((t - 97.5F) / 1.3332977F, -4.585F, -1.165F)
+      } else {
+         return if (t <= 99.25) Mth.lerp((t - 98.8333F) / 0.41670227F, -1.165F, -0.25F) else Mth.lerp((t - 99.25F) / 0.75F, -0.25F, 0.0F)
+      }
+   }
 
-        return 0f
-    }
+   public override fun getBoneMoveZ(t: Float): Float {
+      if (t <= 37.6667) {
+         return Mth.lerp(t / 37.6667F, 0.0F, 111.6F)
+      } else if (t <= 38.5833) {
+         return Mth.lerp((t - 37.6667F) / 0.9166031F, 111.6F, 113.25F)
+      } else if (t <= 40.3333) {
+         return Mth.lerp((t - 38.5833F) / 1.75F, 113.25F, 116.0F)
+      } else if (t <= 42.9167) {
+         return 116.0F
+      } else if (t <= 44.25) {
+         return Mth.lerp((t - 42.9167F) / 1.3333015F, 116.0F, 113.5F)
+      } else if (t <= 52.4167) {
+         return Mth.lerp((t - 44.25F) / 8.166698F, 113.5F, 96.25F)
+      } else if (t <= 84.5833) {
+         return Mth.lerp((t - 52.4167F) / 32.1666F, 96.25F, 14.095F)
+      } else if (t <= 93.0F) {
+         return Mth.lerp((t - 84.5833F) / 8.416702F, 14.095F, -3.565F)
+      } else if (t <= 95.25) {
+         return Mth.lerp((t - 93.0F) / 2.25F, -3.565F, -6.35F)
+      } else if (t <= 97.5) {
+         return Mth.lerp((t - 95.25F) / 2.25F, -6.35F, -6.39F)
+      } else if (t <= 98.8333) {
+         return Mth.lerp((t - 97.5F) / 1.3332977F, -6.39F, -3.03F)
+      } else {
+         return if (t <= 99.25) Mth.lerp((t - 98.8333F) / 0.41670227F, -3.03F, -1.95F) else Mth.lerp((t - 99.25F) / 0.75F, -1.95F, 0.0F)
+      }
+   }
 
-    override fun getBoneMoveY(t: Float): Float {
-        if (t <= 37.6667) return 0f
-        if (t <= 38.5833) return Mth.lerp((t - 37.6667f) / (38.5833f - 37.6667f), 0f, -1.8f)
-        if (t <= 40.3333) return Mth.lerp((t - 38.5833f) / (40.3333f - 38.5833f), -1.8f, -4.1f)
-        if (t <= 42.9167) return Mth.lerp((t - 40.3333f) / (42.9167f - 40.3333f), -4.1f, -10.3f)
-        if (t <= 44.25) return Mth.lerp((t - 42.9167f) / (44.25f - 42.9167f), -10.3f, -12.9f)
-        if (t <= 52.4167) return Mth.lerp((t - 44.25f) / (52.4167f - 44.25f), -12.9f, -23.96f)
-        if (t <= 84.5833) return -23.96f
-        if (t <= 93) return Mth.lerp((t - 84.5833f) / (93f - 84.5833f), -23.96f, -12.93f)
-        if (t <= 95.25) return Mth.lerp((t - 93f) / (95.25f - 93f), -12.93f, -10.085f)
-        if (t <= 97.5) return Mth.lerp((t - 95.25f) / (97.5f - 95.25f), -10.085f, -4.585f)
-        if (t <= 98.8333) return Mth.lerp((t - 97.5f) / (98.8333f - 97.5f), -4.585f, -1.165f)
-        if (t <= 99.25) return Mth.lerp((t - 98.8333f) / (99.25f - 98.8333f), -1.165f, -0.25f)
-
-        return Mth.lerp((t - 99.25f) / (100f - 99.25f), -0.25f, 0f)
-    }
-
-    override fun getBoneMoveZ(t: Float): Float {
-        if (t <= 37.6667) return Mth.lerp(t / (37.6667f - 0f), 0f, 111.6f)
-        if (t <= 38.5833) return Mth.lerp((t - 37.6667f) / (38.5833f - 37.6667f), 111.6f, 113.25f)
-        if (t <= 40.3333) return Mth.lerp((t - 38.5833f) / (40.3333f - 38.5833f), 113.25f, 116f)
-        if (t <= 42.9167) return 116f
-        if (t <= 44.25) return Mth.lerp((t - 42.9167f) / (44.25f - 42.9167f), 116f, 113.5f)
-        if (t <= 52.4167) return Mth.lerp((t - 44.25f) / (52.4167f - 44.25f), 113.5f, 96.25f)
-        if (t <= 84.5833) return Mth.lerp((t - 52.4167f) / (84.5833f - 52.4167f), 96.25f, 14.095f)
-        if (t <= 93) return Mth.lerp((t - 84.5833f) / (93f - 84.5833f), 14.095f, -3.565f)
-        if (t <= 95.25) return Mth.lerp((t - 93f) / (95.25f - 93f), -3.565f, -6.35f)
-        if (t <= 97.5) return Mth.lerp((t - 95.25f) / (97.5f - 95.25f), -6.35f, -6.39f)
-        if (t <= 98.8333) return Mth.lerp((t - 97.5f) / (98.8333f - 97.5f), -6.39f, -3.03f)
-        if (t <= 99.25) return Mth.lerp((t - 98.8333f) / (99.25f - 98.8333f), -3.03f, -1.95f)
-
-        return Mth.lerp((t - 99.25f) / (100f - 99.25f), -1.95f, 0f)
-    }
+   @JvmStatic
+   fun `collectTransform$lambda$0`(fanL: CoreGeoBone, vehicle: PrismTankEntity, var2: AnimationState) {
+      if (vehicle.hasOperationalPower(1)) {
+         fanL.setRotY((float)(System.currentTimeMillis() % 36000000.toLong()) / 75.0F)
+      }
+   }
 }

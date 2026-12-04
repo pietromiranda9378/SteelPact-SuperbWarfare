@@ -1,33 +1,43 @@
 package com.atsuishio.superbwarfare.client.input
 
 import com.mojang.blaze3d.platform.InputConstants
+import com.mojang.blaze3d.platform.InputConstants.Key
+import com.mojang.blaze3d.platform.InputConstants.Type
 import net.minecraft.client.KeyMapping
 import net.minecraftforge.client.settings.IKeyConflictContext
 import net.minecraftforge.client.settings.KeyModifier
 
-class VehicleKeyMapping @JvmOverloads constructor(
-    description: String,
-    modifier: KeyModifier,
-    type: InputConstants.Type,
-    defaultKey: Int,
-    category: String,
-    private val inputContext: IKeyConflictContext = VehicleKeyConflictContext
+public class VehicleKeyMapping @JvmOverloads  public constructor(description: String,
+   modifier: KeyModifier,
+   type: Type,
+   defaultKey: Int,
+   category: String,
+   inputContext: IKeyConflictContext = VehicleKeyConflictContext.INSTANCE as IKeyConflictContext
 ) : KeyMapping(description, inputContext, modifier, type, defaultKey, category) {
+   private final val inputContext: IKeyConflictContext
 
-    private fun modifierIsActive(): Boolean {
-        return keyModifier === KeyModifier.NONE || keyModifier.isActive(inputContext)
-    }
+   init {
+      this.inputContext = inputContext
+   }
 
-    override fun isActiveAndMatches(keyCode: InputConstants.Key): Boolean {
-        return keyCode != InputConstants.UNKNOWN &&
-            keyCode == key &&
-            inputContext.isActive &&
-            modifierIsActive()
-    }
+   private fun modifierIsActive(): Boolean {
+      return this.getKeyModifier() === KeyModifier.NONE || this.getKeyModifier().isActive(this.inputContext)
+   }
 
-    override fun isConflictContextAndModifierActive(): Boolean {
-        return inputContext.isActive && modifierIsActive()
-    }
+   public open fun isActiveAndMatches(keyCode: Key): Boolean {
+      return !(keyCode == InputConstants.UNKNOWN) && keyCode == this.getKey() && this.inputContext.isActive() && this.modifierIsActive()
+   }
 
-    fun claims(keyCode: InputConstants.Key): Boolean = isActiveAndMatches(keyCode)
+   public open fun isConflictContextAndModifierActive(): Boolean {
+      return this.inputContext.isActive() && this.modifierIsActive()
+   }
+
+   public fun claims(keyCode: Key): Boolean {
+      return this.isActiveAndMatches(keyCode)
+   }
+
+   @JvmOverloads
+   fun VehicleKeyMapping(description: java.lang.String, modifier: KeyModifier, type: Type, defaultKey: Int, category: java.lang.String) {
+      this(description, modifier, type, defaultKey, category, null, 32, null)
+   }
 }

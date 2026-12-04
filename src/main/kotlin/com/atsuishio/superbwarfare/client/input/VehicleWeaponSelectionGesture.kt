@@ -1,77 +1,98 @@
 package com.atsuishio.superbwarfare.client.input
 
-class VehicleWeaponSelectionGesture {
-    enum class Action {
-        NONE,
-        SELECT_PRIMARY_TWO,
-        CYCLE_SECONDARY
-    }
+import kotlin.enums.EnumEntries
 
-    private var startedAt: Long? = null
-    private var completed: Boolean = false
-    private var binding: Any = Unit
+public class VehicleWeaponSelectionGesture {
+   private final var startedAt: Long?
+   private final var completed: Boolean
+   private final var binding: Any = Unit.INSTANCE
 
-    fun bind(identity: Any) {
-        if (binding != identity) {
-            cancel()
-            binding = identity
-        }
-    }
+   public fun bind(identity: Any) {
+      if (!(this.binding == identity)) {
+         this.cancel()
+         this.binding = identity
+      }
+   }
 
-    fun press(nowNanos: Long) {
-        if (startedAt == null) {
-            startedAt = nowNanos
-            completed = false
-        }
-    }
+   public fun press(nowNanos: Long) {
+      if (this.startedAt == null) {
+         this.startedAt = nowNanos
+         this.completed = false
+      }
+   }
 
-    fun advance(nowNanos: Long): Action {
-        val start = startedAt ?: return Action.NONE
-        if (nowNanos - start < 0L) {
-            cancel()
-            return Action.NONE
-        }
-        if (!completed && nowNanos - start >= HOLD_NANOS) {
-            completed = true
-            return Action.CYCLE_SECONDARY
-        }
-        return Action.NONE
-    }
+   public fun advance(nowNanos: Long): com.atsuishio.superbwarfare.client.input.VehicleWeaponSelectionGesture.Action {
+      if (this.startedAt != null) {
+         val start: Long = this.startedAt
+         if (nowNanos - start < 0L) {
+            this.cancel()
+            return VehicleWeaponSelectionGesture.Action.NONE
+         } else if (!this.completed && nowNanos - start >= 400000000L) {
+            this.completed = true
+            return VehicleWeaponSelectionGesture.Action.CYCLE_SECONDARY
+         } else {
+            return VehicleWeaponSelectionGesture.Action.NONE
+         }
+      } else {
+         return VehicleWeaponSelectionGesture.Action.NONE
+      }
+   }
 
-    fun release(nowNanos: Long): Action {
-        if (startedAt == null) {
-            return Action.NONE
-        }
-        val thresholdAction = advance(nowNanos)
-        val result = when {
-            thresholdAction != Action.NONE -> thresholdAction
-            startedAt != null && !completed -> Action.SELECT_PRIMARY_TWO
-            else -> Action.NONE
-        }
-        cancel()
-        return result
-    }
+   public fun release(nowNanos: Long): com.atsuishio.superbwarfare.client.input.VehicleWeaponSelectionGesture.Action {
+      if (this.startedAt == null) {
+         return VehicleWeaponSelectionGesture.Action.NONE
+      } else {
+         val thresholdAction: VehicleWeaponSelectionGesture.Action = this.advance(nowNanos)
+         val result: VehicleWeaponSelectionGesture.Action = if (thresholdAction != VehicleWeaponSelectionGesture.Action.NONE)
+            thresholdAction
+            else
+            (
+               if (this.startedAt != null && !this.completed)
+                  VehicleWeaponSelectionGesture.Action.SELECT_PRIMARY_TWO
+                  else
+                  VehicleWeaponSelectionGesture.Action.NONE
+            )
+         this.cancel()
+         return result
+      }
+   }
 
-    fun progress(nowNanos: Long): Float? {
-        val start = startedAt ?: return null
-        return ((nowNanos - start).toDouble() / HOLD_NANOS.toDouble()).coerceIn(0.0, 1.0).toFloat()
-    }
+   public fun progress(nowNanos: Long): Float? {
+      return if (this.startedAt != null) RangesKt.coerceIn.toFloat()((double)(nowNanos - this.startedAt.longValue()) / 400000000L.toDouble(), 0.0, 1.0) else null
+   }
 
-    fun cancel() {
-        startedAt = null
-        completed = false
-    }
+   public fun cancel() {
+      this.startedAt = null
+      this.completed = false
+   }
 
-    companion object {
-        const val HOLD_MILLIS = 400L
-        const val FEEDBACK_DELAY_MILLIS = 100L
-        const val HOLD_NANOS = 400_000_000L
-        const val FEEDBACK_DELAY_NANOS = 100_000_000L
-        private const val FEEDBACK_START_PROGRESS = 0.25f
+   public enum class Action {
+      NONE,
+      SELECT_PRIMARY_TWO,
+      CYCLE_SECONDARY
+      @JvmStatic
+      fun getEntries(): EnumEntries<VehicleWeaponSelectionGesture.Action> {
+         return $ENTRIES;
+      }
+   }
 
-        fun feedbackProgress(fullHoldProgress: Float?): Float? {
-            val progress = fullHoldProgress?.takeIf { it.isFinite() && it >= FEEDBACK_START_PROGRESS } ?: return null
-            return ((progress - FEEDBACK_START_PROGRESS) / (1.0f - FEEDBACK_START_PROGRESS)).coerceIn(0.0f, 1.0f)
-        }
-    }
+      public companion object {
+      public const val HOLD_MILLIS: Long
+      public const val FEEDBACK_DELAY_MILLIS: Long
+      public const val HOLD_NANOS: Long
+      public const val FEEDBACK_DELAY_NANOS: Long
+      private const val FEEDBACK_START_PROGRESS: Float
+
+      public fun feedbackProgress(fullHoldProgress: Float?): Float? {
+         if (fullHoldProgress != null) {
+            val it: Float = fullHoldProgress.floatValue()
+            val var10000: java.lang.Float = if (!java.lang.Float.isInfinite(it) && !java.lang.Float.isNaN(it) && it >= 0.25F) fullHoldProgress else null
+            if (var10000 != null) {
+               return RangesKt.coerceIn((var10000 - 0.25F) / 0.75F, 0.0F, 1.0F)
+            }
+         }
+
+         return null
+      }
+   }
 }
