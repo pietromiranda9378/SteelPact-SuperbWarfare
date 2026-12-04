@@ -58,7 +58,7 @@ public final class EliteDiagnosticsCommandKt {
       }
 
       String message = (String)var7;
-      ((CommandSourceStack)it.getSource()).sendSuccess(EliteDiagnosticsCommandKt::ELITE_DIAGNOSTICS_COMMAND$lambda$4$lambda$3, false);
+      ((CommandSourceStack)it.getSource()).sendSuccess(() -> EliteDiagnosticsCommandKt.ELITE_DIAGNOSTICS_COMMAND$lambda$4$lambda$3(message), false);
       return 1;
    }
 
@@ -72,7 +72,7 @@ public final class EliteDiagnosticsCommandKt {
       MinecraftServer var10001 = ((CommandSourceStack)it.getSource()).getServer();
       Intrinsics.checkNotNullExpressionValue(var10001, "getServer(...)");
       String message = var10000.stop(var10001);
-      ((CommandSourceStack)it.getSource()).sendSuccess(EliteDiagnosticsCommandKt::ELITE_DIAGNOSTICS_COMMAND$lambda$6$lambda$5, false);
+      ((CommandSourceStack)it.getSource()).sendSuccess(() -> EliteDiagnosticsCommandKt.ELITE_DIAGNOSTICS_COMMAND$lambda$6$lambda$5(message), false);
       return 1;
    }
 

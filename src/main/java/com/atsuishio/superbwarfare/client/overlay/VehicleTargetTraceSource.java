@@ -12,7 +12,7 @@ public enum VehicleTargetTraceSource {
    VEHICLE_WEAPON;
 
    // $VF: synthetic field
-   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
    @NotNull
    public static EnumEntries<VehicleTargetTraceSource> getEntries() {

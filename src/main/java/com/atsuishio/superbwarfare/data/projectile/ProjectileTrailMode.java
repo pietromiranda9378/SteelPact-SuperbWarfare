@@ -24,7 +24,7 @@ public enum ProjectileTrailMode {
       LazyThreadSafetyMode.PUBLICATION, () -> EnumsKt.createSimpleEnumSerializer("com.atsuishio.superbwarfare.data.projectile.ProjectileTrailMode", values())
    );
    // $VF: synthetic field
-   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
    @NotNull
    public static EnumEntries<ProjectileTrailMode> getEntries() {

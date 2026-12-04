@@ -683,7 +683,7 @@ public final class PerfProbe {
                var20 = "?";
             }
 
-            counts.merge(var20, 1, PerfProbe::entityTypes$lambda$25);
+            counts.merge(var20, 1, (_a0, _a1) -> PerfProbe.entityTypes$lambda$25(tmp0, _a0, _a1));
          }
 
          Set var19 = counts.entrySet();
@@ -876,7 +876,7 @@ public final class PerfProbe {
       }
 
       public final void setFrames(@NotNull float[] var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.frames = var1;
       }
 
@@ -886,7 +886,7 @@ public final class PerfProbe {
       }
 
       public final void setPhases(@NotNull float[] var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.phases = var1;
       }
 

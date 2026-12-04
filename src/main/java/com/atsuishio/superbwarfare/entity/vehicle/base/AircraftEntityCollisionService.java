@@ -49,7 +49,7 @@ public final class AircraftEntityCollisionService {
          && !(entity instanceof Projectile)
          && (!(entity instanceof VehicleEntity) || ((VehicleEntity)entity).getAircraftCollisionSnapshot(1.0F) == null)) {
          AABB broad = bounds.expandTowards(requested).inflate(RangesKt.coerceAtLeast(stepHeight, 0.0) + 1.0E-7);
-         List candidates = entity.level().getEntities(entity, broad, AircraftEntityCollisionService::tryCollide$lambda$1);
+         List candidates = entity.level().getEntities(entity, broad, _a0 -> AircraftEntityCollisionService.tryCollide$lambda$1(tmp0, _a0));
          Intrinsics.checkNotNull(candidates);
          Iterable $this$filterIsInstance$iv = candidates;
          int $i$f$filterIsInstance = 0;
@@ -134,7 +134,7 @@ public final class AircraftEntityCollisionService {
                }
             }
 
-            Vec3 result = VehicleCollisionSolver.INSTANCE.collide(requested, bounds, grounded, stepHeight, AircraftEntityCollisionService::tryCollide$lambda$7);
+            Vec3 result = VehicleCollisionSolver.INSTANCE.collide(requested, bounds, grounded, stepHeight, (_a0, _a1) -> AircraftEntityCollisionService.tryCollide$lambda$7(parts, entity, nativeVal, _a0, _a1));
             if (!Intrinsics.areEqual(result, requested)) {
                Level var53 = entity.level();
                Intrinsics.checkNotNullExpressionValue(var53, "level(...)");
@@ -194,7 +194,7 @@ public final class AircraftEntityCollisionService {
       Intrinsics.checkNotNullParameter($nativeVal, "$nativeVal");
       Intrinsics.checkNotNullParameter(movement, "movement");
       Intrinsics.checkNotNullParameter(box, "box");
-      return AircraftEntityMovement.INSTANCE.resolve(movement, box, $parts, AircraftEntityCollisionService::tryCollide$lambda$7$lambda$6);
+      return AircraftEntityMovement.INSTANCE.resolve(movement, box, $parts, (_a0, _a1) -> AircraftEntityCollisionService.tryCollide$lambda$7$lambda$6(entity, nativeVal, _a0, _a1));
    }
 
    private static final CharSequence tryCollide$lambda$8(Pair it) {

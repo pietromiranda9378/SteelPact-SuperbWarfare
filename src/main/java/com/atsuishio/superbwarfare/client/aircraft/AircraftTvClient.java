@@ -312,7 +312,7 @@ public final class AircraftTvClient {
       Vec3 dir = this.heading(munition, partial);
       TvCameraCollision var10000 = TvCameraCollision.INSTANCE;
       Intrinsics.checkNotNull(base);
-      return var10000.resolveEye(base, dir, 0.35, AircraftTvClient::safeEyePosition$lambda$7, AircraftTvClient::safeEyePosition$lambda$8);
+      return var10000.resolveEye(base, dir, 0.35, (_a0, _a1) -> AircraftTvClient.safeEyePosition$lambda$7(level, munition, _a0, _a1), _a0 -> AircraftTvClient.safeEyePosition$lambda$8(level, _a0));
    }
 
    @JvmStatic

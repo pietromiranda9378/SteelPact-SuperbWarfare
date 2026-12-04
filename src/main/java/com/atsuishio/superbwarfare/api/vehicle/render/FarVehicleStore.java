@@ -752,28 +752,8 @@ public final class FarVehicleStore {
          int var17,
          DefaultConstructorMarker var18
       ) {
-         if ((var17 & 64) != 0) {
-            var8 = 0L;
-         }
-
-         if ((var17 & 128) != 0) {
-            var10 = var5;
-         }
-
-         if ((var17 & 256) != 0) {
-            var12 = (double)var5 + var7;
-         }
-
-         if ((var17 & 512) != 0) {
-            var14 = 0.0;
-         }
-
-         if ((var17 & 1024) != 0) {
-            var16 = CollectionsKt.emptyList();
-         }
-
-         this(var1, var2, var3, var4, var5, var7, var8, var10, var12, var14, var16);
-      }
+      this(var1, var2, var3, var4, var5, var7, ((var17 & 64) != 0 ? (0L) : var8), ((var17 & 128) != 0 ? (var5) : var10), ((var17 & 256) != 0 ? ((double)var5 + var7) : var12), ((var17 & 512) != 0 ? (0.0) : var14), ((var17 & 1024) != 0 ? (CollectionsKt.emptyList()) : var16));
+   }
 
       @NotNull
       public final FarVehicleSnapshot getPrevious() {
@@ -1160,12 +1140,8 @@ public final class FarVehicleStore {
 
       // $VF: synthetic method
       public Pending(long var1, int var3, long var4, long var6, int var8, int var9, Map var10, int var11, DefaultConstructorMarker var12) {
-         if ((var11 & 64) != 0) {
-            var10 = new HashMap();
-         }
-
-         this(var1, var3, var4, var6, var8, var9, var10);
-      }
+      this(var1, var3, var4, var6, var8, var9, ((var11 & 64) != 0 ? (new HashMap()) : var10));
+   }
 
       public final long getSequence() {
          return this.sequence;

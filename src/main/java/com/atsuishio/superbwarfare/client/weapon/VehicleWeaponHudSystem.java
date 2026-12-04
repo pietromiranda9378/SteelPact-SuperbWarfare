@@ -89,27 +89,7 @@ public final class VehicleWeaponHudSystem {
       int var16,
       DefaultConstructorMarker var17
    ) {
-      if ((var16 & 1024) != 0) {
-         var11 = 0;
-      }
-
-      if ((var16 & 2048) != 0) {
-         var12 = null;
-      }
-
-      if ((var16 & 4096) != 0) {
-         var13 = var1 + 1;
-      }
-
-      if ((var16 & 8192) != 0) {
-         var14 = "";
-      }
-
-      if ((var16 & 16384) != 0) {
-         var15 = 1;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, var12, var13, var14, var15);
+      this(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, ((var16 & 1024) != 0 ? (0) : var11), ((var16 & 2048) != 0 ? (null) : var12), ((var16 & 4096) != 0 ? (var1 + 1) : var13), ((var16 & 8192) != 0 ? ("") : var14), ((var16 & 16384) != 0 ? (1) : var15));
    }
 
    public final int getSlotIndex() {

@@ -115,7 +115,7 @@ public final class RicochetTracers {
                   t.setAge(var8 + 1);
                }
 
-               tracers.removeIf(RicochetTracers::tick$lambda$2);
+               tracers.removeIf(_a0 -> RicochetTracers.tick$lambda$2(tmp0, _a0));
             }
          }
       }
@@ -215,7 +215,7 @@ public final class RicochetTracers {
       }
 
       public final void setPosition(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.position = var1;
       }
 
@@ -225,7 +225,7 @@ public final class RicochetTracers {
       }
 
       public final void setVelocity(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.velocity = var1;
       }
 
@@ -255,7 +255,7 @@ public final class RicochetTracers {
       }
 
       public final void setPrevious(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.previous = var1;
       }
 

@@ -9,7 +9,7 @@ public enum ProjectileRoundQuery {
    SMALL_WHITE_TRACER;
 
    // $VF: synthetic field
-   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
    @NotNull
    public static EnumEntries<ProjectileRoundQuery> getEntries() {

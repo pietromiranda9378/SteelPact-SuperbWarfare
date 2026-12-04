@@ -63,11 +63,7 @@ public final class SonicBoomMessage extends ClientPacketPayload {
 
    // $VF: synthetic method
    public SonicBoomMessage(Vec3 var1, Vec3 var2, float var3, List var4, int var5, DefaultConstructorMarker var6) {
-      if ((var5 & 8) != 0) {
-         var4 = CollectionsKt.emptyList();
-      }
-
-      this(var1, var2, var3, var4);
+      this(var1, var2, var3, ((var5 & 8) != 0 ? (CollectionsKt.emptyList()) : var4));
    }
 
    @NotNull

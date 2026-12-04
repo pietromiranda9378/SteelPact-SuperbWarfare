@@ -27,7 +27,7 @@ public final class VehicleCollisionBoxes {
          this.selected = SequencesKt.toMutableList(
             SequencesKt.map(
                SequencesKt.filter(
-                  SequencesKt.filter(CollectionsKt.asSequence(boxes), VehicleCollisionBoxes::select$lambda$0), VehicleCollisionBoxes::select$lambda$1
+                  SequencesKt.filter(CollectionsKt.asSequence(boxes), _a0 -> VehicleCollisionBoxes.select$lambda$0(retracted, _a0)), _a0 -> VehicleCollisionBoxes.select$lambda$1(omitTracks, _a0)
                ),
                VehicleCollisionBoxes::select$lambda$2
             )

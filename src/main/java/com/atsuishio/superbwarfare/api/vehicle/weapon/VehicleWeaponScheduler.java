@@ -182,7 +182,7 @@ public final class VehicleWeaponScheduler {
    }
 
    private final void releaseUnlessHeld(String weapon) {
-      boolean stillHeld = this.triggerIntents.anyHolding(VehicleWeaponScheduler::releaseUnlessHeld$lambda$6);
+      boolean stillHeld = this.triggerIntents.anyHolding((_a0, _a1) -> VehicleWeaponScheduler.releaseUnlessHeld$lambda$6(weapon, _a0, _a1));
       if (!stillHeld) {
          VehicleWeaponScheduler.RuntimeState var10000 = this.states.get(weapon);
          if (var10000 != null) {
@@ -206,7 +206,7 @@ public final class VehicleWeaponScheduler {
             this.lastSeatHoldTicks.put(key, $i$f$forEach);
          }
 
-         this.lastSeatHoldTicks.entrySet().removeIf(VehicleWeaponScheduler::tick$lambda$9);
+         this.lastSeatHoldTicks.entrySet().removeIf(_a0 -> VehicleWeaponScheduler.tick$lambda$9(tmp0, _a0));
          if (this.activeTriggers.isEmpty()) {
             Collection var37 = this.states.values();
             Intrinsics.checkNotNullExpressionValue(var37, "<get-values>(...)");
@@ -336,19 +336,14 @@ public final class VehicleWeaponScheduler {
                slot,
                VehicleWeaponScheduler::refreshActiveTriggers$lambda$18,
                (Function3<? super ResolvedVehicleWeaponSchedule, ? super VehicleWeaponScheduler.TriggerIntent, ? super VehicleWeaponSlot, Boolean>)(
-                  new Function3<ResolvedVehicleWeaponSchedule, VehicleWeaponScheduler.TriggerIntent, VehicleWeaponSlot, Boolean>(this) {
+                  new Function3<ResolvedVehicleWeaponSchedule, VehicleWeaponScheduler.TriggerIntent, VehicleWeaponSlot, Boolean>() {
                      public final Boolean invoke(ResolvedVehicleWeaponSchedule p0, VehicleWeaponScheduler.TriggerIntent p1, VehicleWeaponSlot p2) {
                         Intrinsics.checkNotNullParameter(p0, "p0");
                         Intrinsics.checkNotNullParameter(p1, "p1");
                         Intrinsics.checkNotNullParameter(p2, "p2");
-                        return ((VehicleWeaponScheduler)this.receiver).activate(p0, p1, p2);
+                        return ((VehicleWeaponScheduler)(this)).activate(p0, p1, p2);
                      }
 
-                     // $VF: synthetic method
-                     // $VF: bridge method
-                     public Object invoke(Object p1, Object p2, Object p3) {
-                        return this.invoke((ResolvedVehicleWeaponSchedule)p1, (VehicleWeaponScheduler.TriggerIntent)p2, (VehicleWeaponSlot)p3);
-                     }
                   }
                )
             );
@@ -358,7 +353,7 @@ public final class VehicleWeaponScheduler {
    private final boolean activate(ResolvedVehicleWeaponSchedule anchor, VehicleWeaponScheduler.TriggerIntent intent, VehicleWeaponSlot slot) {
       ObjectRef refusal = new ObjectRef();
       refusal.element = "";
-      List expanded = VehicleFixedGunBanks.INSTANCE.expand(anchor, slot == VehicleWeaponSlot.PRIMARY, VehicleWeaponScheduler::activate$lambda$19);
+      List expanded = VehicleFixedGunBanks.INSTANCE.expand(anchor, slot == VehicleWeaponSlot.PRIMARY, _a0 -> VehicleWeaponScheduler.activate$lambda$19(refusal, _a0));
       if (expanded == null) {
          VehicleWeaponShotDiagnostics.recordBoundary(
             this.vehicle,

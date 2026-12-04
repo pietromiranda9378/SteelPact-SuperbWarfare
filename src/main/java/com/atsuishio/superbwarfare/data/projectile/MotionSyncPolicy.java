@@ -25,7 +25,7 @@ public enum MotionSyncPolicy {
       LazyThreadSafetyMode.PUBLICATION, () -> EnumsKt.createSimpleEnumSerializer("com.atsuishio.superbwarfare.data.projectile.MotionSyncPolicy", values())
    );
    // $VF: synthetic field
-   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
    @NotNull
    public static EnumEntries<MotionSyncPolicy> getEntries() {

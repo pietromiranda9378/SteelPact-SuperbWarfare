@@ -1113,17 +1113,12 @@ public final class AircraftLoadoutScreen extends Screen {
       Map next = MapsKt.toMap((Iterable & List)destination$iv$iv);
       AircraftLoadoutCost.Plan plan = AircraftLoadoutCost.plan(this.fittedRacks(), next, false);
       return new AircraftLoadoutScreen.Quote(
-         plan, AircraftLoadoutCost.shortfalls(plan.getNet(), (Function1<? super String, Integer>)(new Function1<String, Integer>(this) {
+         plan, AircraftLoadoutCost.shortfalls(plan.getNet(), (Function1<? super String, Integer>)(new Function1<String, Integer>() {
             public final Integer invoke(String p0) {
                Intrinsics.checkNotNullParameter(p0, "p0");
-               return ((AircraftLoadoutScreen)this.receiver).owned(p0);
+               return ((AircraftLoadoutScreen)(this)).owned(p0);
             }
 
-            // $VF: synthetic method
-            // $VF: bridge method
-            public Object invoke(Object p1) {
-               return this.invoke((String)p1);
-            }
          })), this.ammoExempt()
       );
    }
@@ -1136,17 +1131,12 @@ public final class AircraftLoadoutScreen extends Screen {
          Map net = var10000;
          return new AircraftLoadoutScreen.Quote(
             new AircraftLoadoutCost.Plan(MapsKt.emptyMap(), net),
-            AircraftLoadoutCost.shortfalls(net, (Function1<? super String, Integer>)(new Function1<String, Integer>(this) {
+            AircraftLoadoutCost.shortfalls(net, (Function1<? super String, Integer>)(new Function1<String, Integer>() {
                public final Integer invoke(String p0) {
                   Intrinsics.checkNotNullParameter(p0, "p0");
-                  return ((AircraftLoadoutScreen)this.receiver).owned(p0);
+                  return ((AircraftLoadoutScreen)(this)).owned(p0);
                }
 
-               // $VF: synthetic method
-               // $VF: bridge method
-               public Object invoke(Object p1) {
-                  return this.invoke((String)p1);
-               }
             })),
             this.ammoExempt()
          );
@@ -1169,17 +1159,12 @@ public final class AircraftLoadoutScreen extends Screen {
             Map it = var13;
             $i$a$_takeIf_AircraftLoadoutScreen$quoteLines$1$1 = 0;
             MutableComponent var10001 = Component.literal(
-                  "Cost: " + AircraftLoadoutCost.list(it, (Function1<? super String, String>)(new Function1<String, String>(this) {
+                  "Cost: " + AircraftLoadoutCost.list(it, (Function1<? super String, String>)(new Function1<String, String>() {
                      public final String invoke(String p0) {
                         Intrinsics.checkNotNullParameter(p0, "p0");
-                        return ((AircraftLoadoutScreen)this.receiver).ammoName(p0);
+                        return ((AircraftLoadoutScreen)(this)).ammoName(p0);
                      }
 
-                     // $VF: synthetic method
-                     // $VF: bridge method
-                     public Object invoke(Object p1) {
-                        return this.invoke((String)p1);
-                     }
                   }))
                )
                .withStyle(ChatFormatting.YELLOW);
@@ -1194,17 +1179,12 @@ public final class AircraftLoadoutScreen extends Screen {
             Map it = var14;
             $i$a$_takeIf_AircraftLoadoutScreen$quoteLines$1$1 = 0;
             MutableComponent var15 = Component.literal(
-                  "Refund: " + AircraftLoadoutCost.list(it, (Function1<? super String, String>)(new Function1<String, String>(this) {
+                  "Refund: " + AircraftLoadoutCost.list(it, (Function1<? super String, String>)(new Function1<String, String>() {
                      public final String invoke(String p0) {
                         Intrinsics.checkNotNullParameter(p0, "p0");
-                        return ((AircraftLoadoutScreen)this.receiver).ammoName(p0);
+                        return ((AircraftLoadoutScreen)(this)).ammoName(p0);
                      }
 
-                     // $VF: synthetic method
-                     // $VF: bridge method
-                     public Object invoke(Object p1) {
-                        return this.invoke((String)p1);
-                     }
                   }))
                )
                .withStyle(ChatFormatting.AQUA);
@@ -1214,17 +1194,12 @@ public final class AircraftLoadoutScreen extends Screen {
 
          if (!quote.getMissing().isEmpty()) {
             MutableComponent var16 = Component.literal(
-                  AircraftLoadoutCost.describe(quote.getMissing(), (Function1<? super String, String>)(new Function1<String, String>(this) {
+                  AircraftLoadoutCost.describe(quote.getMissing(), (Function1<? super String, String>)(new Function1<String, String>() {
                      public final String invoke(String p0) {
                         Intrinsics.checkNotNullParameter(p0, "p0");
-                        return ((AircraftLoadoutScreen)this.receiver).ammoName(p0);
+                        return ((AircraftLoadoutScreen)(this)).ammoName(p0);
                      }
 
-                     // $VF: synthetic method
-                     // $VF: bridge method
-                     public Object invoke(Object p1) {
-                        return this.invoke((String)p1);
-                     }
                   }))
                )
                .withStyle(ChatFormatting.RED);
@@ -1246,29 +1221,19 @@ public final class AircraftLoadoutScreen extends Screen {
                ? "Creative supply: no ammunition cost"
                : (
                   !quote.getMissing().isEmpty()
-                     ? AircraftLoadoutCost.describe(quote.getMissing(), (Function1<? super String, String>)(new Function1<String, String>(this) {
+                     ? AircraftLoadoutCost.describe(quote.getMissing(), (Function1<? super String, String>)(new Function1<String, String>() {
                         public final String invoke(String p0) {
                            Intrinsics.checkNotNullParameter(p0, "p0");
-                           return ((AircraftLoadoutScreen)this.receiver).ammoName(p0);
+                           return ((AircraftLoadoutScreen)(this)).ammoName(p0);
                         }
 
-                        // $VF: synthetic method
-                        // $VF: bridge method
-                        public Object invoke(Object p1) {
-                           return this.invoke((String)p1);
-                        }
                      }))
-                     : AircraftLoadoutCost.summary(quote.getPlan().getNet(), (Function1<? super String, String>)(new Function1<String, String>(this) {
+                     : AircraftLoadoutCost.summary(quote.getPlan().getNet(), (Function1<? super String, String>)(new Function1<String, String>() {
                         public final String invoke(String p0) {
                            Intrinsics.checkNotNullParameter(p0, "p0");
-                           return ((AircraftLoadoutScreen)this.receiver).ammoName(p0);
+                           return ((AircraftLoadoutScreen)(this)).ammoName(p0);
                         }
 
-                        // $VF: synthetic method
-                        // $VF: bridge method
-                        public Object invoke(Object p1) {
-                           return this.invoke((String)p1);
-                        }
                      }))
                )
          );
@@ -1289,17 +1254,12 @@ public final class AircraftLoadoutScreen extends Screen {
       return AircraftLoadoutZonePlanner.INSTANCE
          .findAffordableCap(
             option.getSteps(),
-            (Function1<? super AircraftLoadoutZonePlanner.SliderStep, String>)(new Function1<AircraftLoadoutZonePlanner.SliderStep, String>(this) {
+            (Function1<? super AircraftLoadoutZonePlanner.SliderStep, String>)(new Function1<AircraftLoadoutZonePlanner.SliderStep, String>() {
                public final String invoke(AircraftLoadoutZonePlanner.SliderStep p0) {
                   Intrinsics.checkNotNullParameter(p0, "p0");
-                  return ((AircraftLoadoutScreen)this.receiver).stepRefusalReason(p0);
+                  return ((AircraftLoadoutScreen)(this)).stepRefusalReason(p0);
                }
 
-               // $VF: synthetic method
-               // $VF: bridge method
-               public Object invoke(Object p1) {
-                  return this.invoke((AircraftLoadoutZonePlanner.SliderStep)p1);
-               }
             })
          );
    }
@@ -5451,12 +5411,8 @@ public final class AircraftLoadoutScreen extends Screen {
 
       // $VF: synthetic method
       public Notice(String var1, boolean var2, int var3, boolean var4, int var5, DefaultConstructorMarker var6) {
-         if ((var5 & 8) != 0) {
-            var4 = false;
-         }
-
-         this(var1, var2, var3, var4);
-      }
+      this(var1, var2, var3, ((var5 & 8) != 0 ? (false) : var4));
+   }
 
       @NotNull
       public final String getText() {

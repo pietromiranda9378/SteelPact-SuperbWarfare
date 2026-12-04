@@ -452,7 +452,7 @@ public final class AfterburnerPlumes {
                level = world;
             } else if (!plumes.isEmpty()) {
                double time = (double)world.getGameTime() + event.getPartialTick();
-               plumes.values().removeIf(AfterburnerPlumes::onRender$lambda$4);
+               plumes.values().removeIf(_a0 -> AfterburnerPlumes.onRender$lambda$4(tmp0, _a0));
                Vec3 cam = event.getCamera().getPosition();
                volQuadCount = 0;
                smokeQuadCount = 0;
@@ -1282,7 +1282,7 @@ public final class AfterburnerPlumes {
          modelView.pushPose();
          modelView.mulPoseMatrix(event.getPoseStack().last().pose());
          RenderSystem.applyModelViewMatrix();
-         RenderSystem.setShader(AfterburnerPlumes::drawVolumetric$lambda$6);
+         RenderSystem.setShader(() -> AfterburnerPlumes.drawVolumetric$lambda$6(program));
          program.safeGetUniform("GlowBoost").set(FxLights.glowBoost(mc.getFrameTime()));
          RenderSystem.enableBlend();
          RenderSystem.blendFuncSeparate(SourceFactor.ONE, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ONE_MINUS_SRC_ALPHA);
@@ -1322,7 +1322,7 @@ public final class AfterburnerPlumes {
          modelView.mulPoseMatrix(event.getPoseStack().last().pose());
          RenderSystem.applyModelViewMatrix();
          mc.gameRenderer.lightTexture().turnOnLightLayer();
-         RenderSystem.setShader(AfterburnerPlumes::drawSmoke$lambda$7);
+         RenderSystem.setShader(() -> AfterburnerPlumes.drawSmoke$lambda$7(program));
          program.safeGetUniform("GlowBoost").set(1.0F);
          RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_PARTICLES);
          RenderSystem.enableBlend();
@@ -1699,7 +1699,7 @@ public final class AfterburnerPlumes {
                modelView.pushPose();
                modelView.mulPoseMatrix(event.getPoseStack().last().pose());
                RenderSystem.applyModelViewMatrix();
-               RenderSystem.setShader(AfterburnerPlumes.HeatHaze::render$lambda$3);
+               RenderSystem.setShader(AfterburnerPlumes.() -> HeatHaze.render$lambda$3(program));
                RenderSystem.setShaderTexture(0, target.getColorTextureId());
                RenderSystem.enableBlend();
                RenderSystem.defaultBlendFunc();
@@ -1945,7 +1945,7 @@ public final class AfterburnerPlumes {
       }
 
       public final void setPalette(@NotNull float[] var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.palette = var1;
       }
 

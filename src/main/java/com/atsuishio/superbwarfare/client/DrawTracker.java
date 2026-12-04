@@ -330,11 +330,7 @@ public final class DrawTracker {
 
    // $VF: synthetic method
    public DrawTracker(int var1, int var2, DefaultConstructorMarker var3) {
-      if ((var2 & 1) != 0) {
-         var1 = 4096;
-      }
-
-      this(var1);
+      this(((var2 & 1) != 0 ? (4096) : var1));
    }
 
    @NotNull
@@ -424,10 +420,10 @@ public final class DrawTracker {
                DrawTracker.Expected allowed = (DrawTracker.Expected)this.expected.remove((Object)id);
                if (allowed != null && nowNs <= allowed.getUntilNs() && back <= allowed.getAllowance().bound) {
                   ContactEase.Allowance a = allowed.getAllowance();
-                  ((DrawTracker.Counts)MapsKt.getValue(this.eased, a.kind)).add$superbwarfare(id, back, replay, DrawTracker::note$lambda$1);
+                  ((DrawTracker.Counts)MapsKt.getValue(this.eased, a.kind)).add$superbwarfare(id, back, replay, () -> DrawTracker.note$lambda$1(label, a));
                   return back;
                } else {
-                  this.back.add$superbwarfare(id, back, replay, DrawTracker::note$lambda$2);
+                  this.back.add$superbwarfare(id, back, replay, () -> DrawTracker.note$lambda$2(label, allowed, nowNs));
                   return back;
                }
             }
@@ -604,7 +600,7 @@ public final class DrawTracker {
       }
 
       public final void setPoint(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.point = var1;
       }
 

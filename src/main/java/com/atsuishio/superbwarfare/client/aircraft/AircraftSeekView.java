@@ -97,39 +97,7 @@ public final class AircraftSeekView {
       int var21,
       DefaultConstructorMarker var22
    ) {
-      if ((var21 & 128) != 0) {
-         var10 = "";
-      }
-
-      if ((var21 & 256) != 0) {
-         var11 = "";
-      }
-
-      if ((var21 & 512) != 0) {
-         var12 = 0.0;
-      }
-
-      if ((var21 & 1024) != 0) {
-         var14 = 0.0;
-      }
-
-      if ((var21 & 2048) != 0) {
-         var16 = 0;
-      }
-
-      if ((var21 & 4096) != 0) {
-         var17 = "";
-      }
-
-      if ((var21 & 8192) != 0) {
-         var18 = CollectionsKt.emptyList();
-      }
-
-      if ((var21 & 16384) != 0) {
-         var19 = 0.0;
-      }
-
-      this(var1, var3, var4, var5, var6, var8, var9, var10, var11, var12, var14, var16, var17, var18, var19);
+      this(var1, var3, var4, var5, var6, var8, var9, ((var21 & 128) != 0 ? ("") : var10), ((var21 & 256) != 0 ? ("") : var11), ((var21 & 512) != 0 ? (0.0) : var12), ((var21 & 1024) != 0 ? (0.0) : var14), ((var21 & 2048) != 0 ? (0) : var16), ((var21 & 4096) != 0 ? ("") : var17), ((var21 & 8192) != 0 ? (CollectionsKt.emptyList()) : var18), ((var21 & 16384) != 0 ? (0.0) : var19));
    }
 
    public final long getRevision() {

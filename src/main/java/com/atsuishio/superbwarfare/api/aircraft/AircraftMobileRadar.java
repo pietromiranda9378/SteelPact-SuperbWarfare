@@ -398,32 +398,8 @@ public final class AircraftMobileRadar {
 
       // $VF: synthetic method
       public RadarState(boolean var1, boolean var2, int var3, long var4, boolean var6, int var7, int var8, DefaultConstructorMarker var9) {
-         if ((var8 & 1) != 0) {
-            var1 = false;
-         }
-
-         if ((var8 & 2) != 0) {
-            var2 = false;
-         }
-
-         if ((var8 & 4) != 0) {
-            var3 = 0;
-         }
-
-         if ((var8 & 8) != 0) {
-            var4 = Long.MIN_VALUE;
-         }
-
-         if ((var8 & 16) != 0) {
-            var6 = false;
-         }
-
-         if ((var8 & 32) != 0) {
-            var7 = -1;
-         }
-
-         this(var1, var2, var3, var4, var6, var7);
-      }
+      this(((var8 & 1) != 0 ? (false) : var1), ((var8 & 2) != 0 ? (false) : var2), ((var8 & 4) != 0 ? (0) : var3), ((var8 & 8) != 0 ? (Long.MIN_VALUE) : var4), ((var8 & 16) != 0 ? (false) : var6), ((var8 & 32) != 0 ? (-1) : var7));
+   }
 
       public final boolean getHasRadar() {
          return this.hasRadar;

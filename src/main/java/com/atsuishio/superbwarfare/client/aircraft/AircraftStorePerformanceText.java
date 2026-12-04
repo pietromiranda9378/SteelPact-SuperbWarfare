@@ -186,12 +186,8 @@ public final class AircraftStorePerformanceText {
 
       // $VF: synthetic method
       public Line(String var1, String var2, boolean var3, String var4, int var5, DefaultConstructorMarker var6) {
-         if ((var5 & 8) != 0) {
-            var4 = null;
-         }
-
-         this(var1, var2, var3, var4);
-      }
+      this(var1, var2, var3, ((var5 & 8) != 0 ? (null) : var4));
+   }
 
       @NotNull
       public final String getLabel() {

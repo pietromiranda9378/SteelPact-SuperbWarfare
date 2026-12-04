@@ -342,12 +342,8 @@ public final class TestAircraftPilotLogic {
          int var18,
          DefaultConstructorMarker var19
       ) {
-         if ((var18 & 256) != 0) {
-            var16 = 7.5;
-         }
-
-         this(var1, var3, var5, var7, var9, var11, var13, var15, var16);
-      }
+      this(var1, var3, var5, var7, var9, var11, var13, var15, ((var18 & 256) != 0 ? (7.5) : var16));
+   }
 
       public final double getStallSpeed() {
          return this.stallSpeed;
@@ -747,16 +743,8 @@ public final class TestAircraftPilotLogic {
 
       // $VF: synthetic method
       public Goal(double var1, double var3, Double var5, double var6, boolean var8, int var9, DefaultConstructorMarker var10) {
-         if ((var9 & 4) != 0) {
-            var5 = null;
-         }
-
-         if ((var9 & 16) != 0) {
-            var8 = false;
-         }
-
-         this(var1, var3, var5, var6, var8);
-      }
+      this(var1, var3, ((var9 & 4) != 0 ? (null) : var5), var6, ((var9 & 16) != 0 ? (false) : var8));
+   }
 
       public final double getHeading() {
          return this.heading;

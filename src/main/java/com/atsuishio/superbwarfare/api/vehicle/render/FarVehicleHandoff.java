@@ -444,24 +444,8 @@ public final class FarVehicleHandoff {
          int var13,
          DefaultConstructorMarker var14
       ) {
-         if ((var13 & 64) != 0) {
-            var8 = Vec3.ZERO;
-         }
-
-         if ((var13 & 128) != 0) {
-            var9 = 0.0F;
-         }
-
-         if ((var13 & 256) != 0) {
-            var10 = Double.NEGATIVE_INFINITY;
-         }
-
-         if ((var13 & 512) != 0) {
-            var12 = null;
-         }
-
-         this(var1, var2, var3, var5, var6, var7, var8, var9, var10, var12);
-      }
+      this(var1, var2, var3, var5, var6, var7, ((var13 & 64) != 0 ? (Vec3.ZERO) : var8), ((var13 & 128) != 0 ? (0.0F) : var9), ((var13 & 256) != 0 ? (Double.NEGATIVE_INFINITY) : var10), ((var13 & 512) != 0 ? (null) : var12));
+   }
 
       @NotNull
       public final String getIdentity() {

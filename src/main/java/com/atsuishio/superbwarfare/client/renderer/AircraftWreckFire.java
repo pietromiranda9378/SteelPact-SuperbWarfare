@@ -102,7 +102,7 @@ public final class AircraftWreckFire {
 
          if (mc.level != null && !mc.isPaused()) {
             int budget = tick++;
-            seen.entrySet().removeIf(AircraftWreckFire::tick$lambda$1);
+            seen.entrySet().removeIf(_a0 -> AircraftWreckFire.tick$lambda$1(tmp0, _a0));
             budget = 0;
             budget = 64;
 
@@ -582,16 +582,8 @@ public final class AircraftWreckFire {
 
       // $VF: synthetic method
       public Seen(VehicleEntity var1, long var2, List var4, Vec3 var5, int var6, DefaultConstructorMarker var7) {
-         if ((var6 & 4) != 0) {
-            var4 = CollectionsKt.emptyList();
-         }
-
-         if ((var6 & 8) != 0) {
-            var5 = null;
-         }
-
-         this(var1, var2, var4, var5);
-      }
+      this(var1, var2, ((var6 & 4) != 0 ? (CollectionsKt.emptyList()) : var4), ((var6 & 8) != 0 ? (null) : var5));
+   }
 
       @NotNull
       public final VehicleEntity getVehicle() {
@@ -599,7 +591,7 @@ public final class AircraftWreckFire {
       }
 
       public final void setVehicle(@NotNull VehicleEntity var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.vehicle = var1;
       }
 
@@ -617,7 +609,7 @@ public final class AircraftWreckFire {
       }
 
       public final void setPrevious(@NotNull List<? extends Vec3> var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.previous = var1;
       }
 

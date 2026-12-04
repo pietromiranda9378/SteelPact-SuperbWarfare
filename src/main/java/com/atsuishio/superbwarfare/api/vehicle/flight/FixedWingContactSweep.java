@@ -376,12 +376,8 @@ public final class FixedWingContactSweep {
 
       // $VF: synthetic method
       public Contact(double var1, Vec3 var3, boolean var4, double var5, int var7, DefaultConstructorMarker var8) {
-         if ((var7 & 8) != 0) {
-            var5 = 0.0;
-         }
-
-         this(var1, var3, var4, var5);
-      }
+      this(var1, var3, var4, ((var7 & 8) != 0 ? (0.0) : var5));
+   }
 
       public final double getFraction() {
          return this.fraction;

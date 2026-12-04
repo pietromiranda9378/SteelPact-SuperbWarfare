@@ -184,7 +184,7 @@ public final class DamageModify implements DeserializeFromString {
    }
 
    public final void setSource(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.source = var1;
    }
 
@@ -742,7 +742,7 @@ public final class DamageModify implements DeserializeFromString {
          return EnumsKt.createAnnotatedEnumSerializer("com.atsuishio.superbwarfare.entity.vehicle.damage.DamageModify.ModifyType", var10001, var0, var1, null);
       });
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<DamageModify.ModifyType> getEntries() {
@@ -784,7 +784,7 @@ public final class DamageModify implements DeserializeFromString {
       ALL;
 
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<DamageModify.SourceType> getEntries() {

@@ -318,7 +318,7 @@ public class ProjectileEntity
 
          @Override
          public void setSteps(int value) {
-            ProjectileEntity.super.tickCount = value;
+            ProjectileEntity.super.tickCount = i;
          }
 
          @Override
@@ -511,8 +511,8 @@ public class ProjectileEntity
    }
 
    protected final void setShooter(@Nullable Entity value) {
-      this.shooter = value;
-      this.shooterId = value != null ? value.getId() : 0;
+      this.shooter = @;
+      this.shooterId = @ != null ? @.getId() : 0;
    }
 
    public final int getShooterId() {
@@ -520,7 +520,7 @@ public class ProjectileEntity
    }
 
    protected final void setShooterId(int var1) {
-      this.shooterId = value;
+      this.shooterId = i;
    }
 
    public final boolean isZoom() {
@@ -966,25 +966,20 @@ public class ProjectileEntity
             if (var10000 != null) {
                ClientFlightPresentation presentation = var10000;
                double gravity = this.gravity;
-               Function1 unstep = ProjectileEntity::acceptBallisticState$lambda$27;
+               Function1 unstep = _a0 -> ProjectileEntity.acceptBallisticState$lambda$27(gravity, _a0);
                Function1 pathAt = ProjectileEntity::acceptBallisticState$lambda$28;
                Pair aligned = BallisticSync.INSTANCE
-                  .align(tick, super.tickCount, position, velocity, (Function1<? super Vec3, ? extends Vec3>)(new Function1<Vec3, Vec3>(this) {
+                  .align(tick, super.tickCount, position, velocity, (Function1<? super Vec3, ? extends Vec3>)(new Function1<Vec3, Vec3>() {
                      public final Vec3 invoke(Vec3 p0) {
                         Intrinsics.checkNotNullParameter(p0, "p0");
-                        return ((ProjectileEntity)this.receiver).ballisticStep(p0);
+                        return ((ProjectileEntity)(this)).ballisticStep(p0);
                      }
 
-                     // $VF: synthetic method
-                     // $VF: bridge method
-                     public Object invoke(Object p1) {
-                        return this.invoke((Vec3)p1);
-                     }
                   }), unstep);
                if (aligned == null) {
-                  PresentationReport.rebasedFarFromServer((Function0<String>)(new Function0<String>(this) {
+                  PresentationReport.rebasedFarFromServer((Function0<String>)(new Function0<String>() {
                      public final String invoke() {
-                        return ((ProjectileEntity)this.receiver).presentationLabel();
+                        return ((ProjectileEntity)(this)).presentationLabel();
                      }
 
                      // $VF: synthetic method
@@ -1005,7 +1000,7 @@ public class ProjectileEntity
                         this.snapBallistic(presentation, pathAt, aligned);
                      }
                   } else {
-                     Vec3 offset = presentation.resume(this.presentedRound, ProjectileEntity::acceptBallisticState$lambda$29);
+                     Vec3 offset = presentation.resume(this.presentedRound, _a0 -> ProjectileEntity.acceptBallisticState$lambda$29(pathAt, _a0));
                      if (offset != null) {
                         BallisticSync.Correction var15 = this.ballisticCorrection;
                         Vec3 var10001 = offset.scale(-1.0);
@@ -1037,7 +1032,7 @@ public class ProjectileEntity
          to,
          this.clipShooterId,
          this.clipShooterRootId,
-         this.isPenetrating ? null : ProjectileEntity::clientContact$lambda$30,
+         this.isPenetrating ? null : _a0 -> ProjectileEntity.clientContact$lambda$30(level, _a0),
          ClientImpactClip.BodyTest.BULLET,
          null,
          256,
@@ -1300,7 +1295,7 @@ public class ProjectileEntity
                      var10002,
                      var10003,
                      var7,
-                     this.isPenetrating ? null : ProjectileEntity::predictContactAhead$lambda$39,
+                     this.isPenetrating ? null : _a0 -> ProjectileEntity.predictContactAhead$lambda$39(level, _a0),
                      ClientImpactClip.BodyTest.BULLET,
                      null,
                      128,
@@ -1360,7 +1355,7 @@ public class ProjectileEntity
       Pair<? extends Vec3, ? extends Vec3> at
    ) {
       this.ballisticCorrection.clear();
-      presentation.snap(this.presentedRound, ProjectileEntity::snapBallistic$lambda$40, (Vec3)at.getFirst());
+      presentation.snap(this.presentedRound, _a0 -> ProjectileEntity.snapBallistic$lambda$40(pathAt, _a0), (Vec3)at.getFirst());
       Vec3 drawn = presentation.getDrawn();
       super.xo = drawn.x;
       super.yo = drawn.y;
@@ -1508,16 +1503,11 @@ public class ProjectileEntity
                (Entity)this,
                startVec,
                endVec,
-               (Function2<? super Vec3, ? super Vec3, ProjectileCollisionTarget.Hit>)(new Function2<Vec3, Vec3, ProjectileCollisionTarget.Hit>(entity) {
+               (Function2<? super Vec3, ? super Vec3, ProjectileCollisionTarget.Hit>)(new Function2<Vec3, Vec3, ProjectileCollisionTarget.Hit>() {
                   public final ProjectileCollisionTarget.Hit invoke(Vec3 p0, Vec3 p1) {
-                     return ((ProjectileCollisionTarget)this.receiver).clipProjectile(p0, p1);
+                     return ((ProjectileCollisionTarget)(entity)).clipProjectile(p0, p1);
                   }
 
-                  // $VF: synthetic method
-                  // $VF: bridge method
-                  public Object invoke(Object p1, Object p2) {
-                     return this.invoke((Vec3)p1, (Vec3)p2);
-                  }
                })
             )
          );
@@ -1529,7 +1519,7 @@ public class ProjectileEntity
          hitPos = hit.point();
          hitPart = hit.part();
       } else if (entity instanceof WireGuideMissileEntity && !(this instanceof WireGuideMissileEntity)) {
-         hitPos = ProjectileCollisionQueries.loadedPointHit((Entity)this, startVec, endVec, ProjectileEntity::getHitResult$lambda$42);
+         hitPos = ProjectileCollisionQueries.loadedPointHit((Entity)this, startVec, endVec, (_a0, _a1) -> ProjectileEntity.getHitResult$lambda$42(entity, _a0, _a1));
       } else if (entity instanceof OBBEntity && !((OBBEntity)entity).enableAABB()) {
          List boxes = ((OBBEntity)entity).getOBBs();
          ProjectileCollisionTarget.Hit var10000 = ProjectileHitDiagnostics.query(
@@ -1538,7 +1528,7 @@ public class ProjectileEntity
             "bullet_obb",
             startVec,
             endVec,
-            ProjectileCollisionQueries.loadedPartHit((Entity)this, startVec, endVec, ProjectileEntity::getHitResult$lambda$43)
+            ProjectileCollisionQueries.loadedPartHit((Entity)this, startVec, endVec, (_a0, _a1) -> ProjectileEntity.getHitResult$lambda$43(boxes, _a0, _a1))
          );
          if (var10000 == null) {
             return null;
@@ -1648,9 +1638,9 @@ public class ProjectileEntity
             Double smoothed = var11;
             presentation.setStopAhead(this.clientImpact.stopAhead());
             presentation.tick(
-               this.presentedRound, smoothed, newest, rate, this.clientImpact.getPendingFinalStep(), (Function0<String>)(new Function0<String>(this) {
+               this.presentedRound, smoothed, newest, rate, this.clientImpact.getPendingFinalStep(), (Function0<String>)(new Function0<String>() {
                   public final String invoke() {
-                     return ((ProjectileEntity)this.receiver).presentationLabel();
+                     return ((ProjectileEntity)(this)).presentationLabel();
                   }
 
                   // $VF: synthetic method
@@ -2042,7 +2032,7 @@ public class ProjectileEntity
             if (pair == null) {
                this.onHitResolved(result);
             } else {
-               PairedGunImpact.resolve(pair, result, ProjectileEntity::onHit$lambda$53, ProjectileEntity::onHit$lambda$54);
+               PairedGunImpact.resolve(pair, result, _a0 -> ProjectileEntity.onHit$lambda$53(result, _a0), ProjectileEntity::onHit$lambda$54);
             }
          } finally {
             this.presentationImpact = previous;
@@ -2985,17 +2975,12 @@ public class ProjectileEntity
       Intrinsics.checkNotNullParameter($velocity, "$velocity");
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($unstep, "$unstep");
-      return BallisticSync.INSTANCE.align($tick, k, $position, $velocity, (Function1<? super Vec3, ? extends Vec3>)(new Function1<Vec3, Vec3>(this$0) {
+      return BallisticSync.INSTANCE.align($tick, k, $position, $velocity, (Function1<? super Vec3, ? extends Vec3>)(new Function1<Vec3, Vec3>() {
          public final Vec3 invoke(Vec3 p0) {
             Intrinsics.checkNotNullParameter(p0, "p0");
-            return ((ProjectileEntity)this.receiver).ballisticStep(p0);
+            return ((ProjectileEntity)(thisthis.receiver)).ballisticStep(p0);
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public Object invoke(Object p1) {
-            return this.invoke((Vec3)p1);
-         }
       }), $unstep);
    }
 
@@ -3237,7 +3222,7 @@ public class ProjectileEntity
          Intrinsics.checkNotNullParameter(world, "world");
          Intrinsics.checkNotNullParameter(context, "context");
          Intrinsics.checkNotNullParameter(ignorePredicate, "ignorePredicate");
-         return this.performRayTrace(context, ProjectileEntity.Companion::rayTraceBlocks$lambda$1, ProjectileEntity.Companion::rayTraceBlocks$lambda$2);
+         return this.performRayTrace(context, ProjectileEntity.(_a0, _a1) -> Companion.rayTraceBlocks$lambda$1(world, ignorePredicate, _a0, _a1), ProjectileEntity.Companion::rayTraceBlocks$lambda$2);
       }
 
       private final BlockHitResult rayTraceCell(Level world, ClipContext context, BlockPos blockPos, Predicate<BlockState> ignorePredicate) {

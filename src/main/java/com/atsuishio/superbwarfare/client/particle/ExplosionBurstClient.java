@@ -192,7 +192,7 @@ public final class ExplosionBurstClient {
 
       for (int var9 = 0; var9 < var4; var9++) {
          int $i$a$_repeat_ExplosionBurstClient$spawnGiant$2 = 0;
-         Mod.Companion.queueClientWork(var9, ExplosionBurstClient::spawnGiant$lambda$5$lambda$4);
+         Mod.Companion.queueClientWork(var9, () -> ExplosionBurstClient.spawnGiant$lambda$5$lambda$4(level, pos, stage));
       }
    }
 

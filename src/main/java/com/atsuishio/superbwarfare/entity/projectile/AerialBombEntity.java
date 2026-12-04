@@ -522,7 +522,7 @@ public class AerialBombEntity extends DestroyableProjectile {
                if (this.level() instanceof ServerLevel) {
                   if (this.extraCraterEnabled()) {
                      AABB aabb = new AABB(result.getLocation(), result.getLocation()).inflate(5.0);
-                     BlockPos.betweenClosedStream(aabb).forEach(AerialBombEntity::onHitEntity$lambda$8);
+                     BlockPos.betweenClosedStream(aabb).forEach(_a0 -> AerialBombEntity.onHitEntity$lambda$8(tmp0, _a0));
                   }
 
                   Vec3 var5 = result.getLocation();
@@ -553,7 +553,7 @@ public class AerialBombEntity extends DestroyableProjectile {
                if (this.level() instanceof ServerLevel) {
                   if (this.extraCraterEnabled()) {
                      AABB aabb = new AABB(blockHitResult.getLocation(), blockHitResult.getLocation()).inflate(5.0);
-                     BlockPos.betweenClosedStream(aabb).forEach(AerialBombEntity::onHitBlock$lambda$10);
+                     BlockPos.betweenClosedStream(aabb).forEach(_a0 -> AerialBombEntity.onHitBlock$lambda$10(tmp0, _a0));
                   }
 
                   Vec3 var3 = blockHitResult.getLocation();

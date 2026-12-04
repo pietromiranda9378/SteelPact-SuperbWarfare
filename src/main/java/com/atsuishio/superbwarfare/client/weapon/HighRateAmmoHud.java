@@ -142,7 +142,7 @@ public final class HighRateAmmoHud {
          return raw;
       } else {
          UUID id = var10000;
-         return this.read(new HighRateAmmoHud.Channel(null, null, data.useBackpackAmmo()), id, data, raw, data.reloading(), HighRateAmmoHud::hand$lambda$0);
+         return this.read(new HighRateAmmoHud.Channel(null, null, data.useBackpackAmmo()), id, data, raw, data.reloading(), () -> HighRateAmmoHud.hand$lambda$0(data));
       }
    }
 
@@ -185,7 +185,7 @@ public final class HighRateAmmoHud {
             HighRateAmmoHud.Channel channel = new HighRateAmmoHud.Channel(name, members, gun.useBackpackAmmo());
             UUID var10002 = vehicle.getUUID();
             Intrinsics.checkNotNullExpressionValue(var10002, "getUUID(...)");
-            return this.read(channel, var10002, gun, raw, reloading, HighRateAmmoHud::vehicle$lambda$1);
+            return this.read(channel, var10002, gun, raw, reloading, () -> HighRateAmmoHud.vehicle$lambda$1(vehicle, player, members, name, gun));
          }
       }
    }

@@ -886,7 +886,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setActiveDestructionContext(VehicleDestructionContext value) {
-      this.vehicleDestructionLifecycleService.setActiveContext(value);
+      this.vehicleDestructionLifecycleService.setActiveContext(V);
    }
 
    @NotNull
@@ -909,7 +909,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setVehicleInputBits(short value) {
-      this.synchronizedStateOwner.setVehicleInputBits(value);
+      this.synchronizedStateOwner.setVehicleInputBits(s);
    }
 
    @NotNull
@@ -922,11 +922,11 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setGunDataMap(@NotNull Map<String, GunData> value) {
-      Intrinsics.checkNotNullParameter(value, "value");
-      if (Intrinsics.areEqual(super.entityData.get(GUN_DATA_MAP), value)) {
+      Intrinsics.checkNotNullParameter(@, "value");
+      if (Intrinsics.areEqual(super.entityData.get(GUN_DATA_MAP), @)) {
          NetworkTelemetry.INSTANCE.recordEntityDataSuppressed("vehicle_gun_data_map_logical_equal");
       } else {
-         Map copied = MapsKt.toMap(value);
+         Map copied = MapsKt.toMap(@);
          super.entityData.set(GUN_DATA_MAP, copied);
          this.vehicleWeaponRuntime.invalidateResolvedGunData();
       }
@@ -1128,7 +1128,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setInitialPassengerReloadProgressApplied(boolean value) {
-      this.persistentStateOwner.setInitialPassengerReloadProgressApplied(value);
+      this.persistentStateOwner.setInitialPassengerReloadProgressApplied(b);
    }
 
    private final DefaultVehicleData getVehicleAimProfileDataOwner() {
@@ -1136,7 +1136,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setVehicleAimProfileDataOwner(DefaultVehicleData value) {
-      this.clientPresentationStateOwner.setVehicleAimProfileDataOwner(value);
+      this.clientPresentationStateOwner.setVehicleAimProfileDataOwner(D);
    }
 
    private final HashMap<Long, VehicleAimProfile> getVehicleAimProfileCache() {
@@ -1149,8 +1149,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    protected final void setObb(@NotNull List<OBBInfo> value) {
-      Intrinsics.checkNotNullParameter(value, "value");
-      this.obb = value;
+      Intrinsics.checkNotNullParameter(@, "value");
+      this.obb = @;
       ProjectileObbTargets.INSTANCE.updated(this);
    }
 
@@ -1159,7 +1159,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setVehiclePoseSequence(int value) {
-      this.clientPresentationStateOwner.setVehiclePoseSequence(value);
+      this.clientPresentationStateOwner.setVehiclePoseSequence(i);
    }
 
    private final VehiclePoseSnapshot getVehiclePosePrevious() {
@@ -1167,7 +1167,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setVehiclePosePrevious(VehiclePoseSnapshot value) {
-      this.clientPresentationStateOwner.setVehiclePosePrevious(value);
+      this.clientPresentationStateOwner.setVehiclePosePrevious(V);
    }
 
    private final VehiclePoseSnapshot getVehiclePoseCurrent() {
@@ -1175,7 +1175,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setVehiclePoseCurrent(VehiclePoseSnapshot value) {
-      this.clientPresentationStateOwner.setVehiclePoseCurrent(value);
+      this.clientPresentationStateOwner.setVehiclePoseCurrent(V);
    }
 
    private final String getVehiclePosePayload() {
@@ -1183,7 +1183,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setVehiclePosePayload(String value) {
-      this.clientPresentationStateOwner.setVehiclePosePayload(value);
+      this.clientPresentationStateOwner.setVehiclePosePayload(S);
    }
 
    private final int getVehiclePoseClientUpdateTick() {
@@ -1191,7 +1191,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setVehiclePoseClientUpdateTick(int value) {
-      this.clientPresentationStateOwner.setVehiclePoseClientUpdateTick(value);
+      this.clientPresentationStateOwner.setVehiclePoseClientUpdateTick(i);
    }
 
    private final PendingVehiclePoseAbsolute getVehiclePoseAbsolutePending() {
@@ -1199,7 +1199,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setVehiclePoseAbsolutePending(PendingVehiclePoseAbsolute value) {
-      this.clientPresentationStateOwner.setVehiclePoseAbsolutePending(value);
+      this.clientPresentationStateOwner.setVehiclePoseAbsolutePending(P);
    }
 
    private final VehicleChassisPresentationTimeline getVehicleChassisPresentationTimeline() {
@@ -1215,7 +1215,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setAimPresentationCacheTick(int value) {
-      this.clientPresentationStateOwner.setAimPresentationCacheTick(value);
+      this.clientPresentationStateOwner.setAimPresentationCacheTick(i);
    }
 
    private final int getAimPresentationCachePartialBits() {
@@ -1223,7 +1223,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setAimPresentationCachePartialBits(int value) {
-      this.clientPresentationStateOwner.setAimPresentationCachePartialBits(value);
+      this.clientPresentationStateOwner.setAimPresentationCachePartialBits(i);
    }
 
    private final int getAimPresentationCacheEpoch() {
@@ -1231,7 +1231,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setAimPresentationCacheEpoch(int value) {
-      this.clientPresentationStateOwner.setAimPresentationCacheEpoch(value);
+      this.clientPresentationStateOwner.setAimPresentationCacheEpoch(i);
    }
 
    private final HashMap<AimPresentationCacheKey, VehicleAimPresentationFrame> getAimPresentationContinuity() {
@@ -1251,7 +1251,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setAimPresentationContinuityEpoch(int value) {
-      this.clientPresentationStateOwner.setAimPresentationContinuityEpoch(value);
+      this.clientPresentationStateOwner.setAimPresentationContinuityEpoch(i);
    }
 
    private final LinkedHashMap<AimPresentationCacheKey, AimPresentationAdmissionReason> getAimPresentationAdmissionReasons() {
@@ -1263,7 +1263,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setAimPresentationControllerEpochInitialized(boolean value) {
-      this.clientPresentationStateOwner.setAimPresentationControllerEpochInitialized(value);
+      this.clientPresentationStateOwner.setAimPresentationControllerEpochInitialized(b);
    }
 
    private final UUID getAimPresentationTurretControllerUuid() {
@@ -1271,7 +1271,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setAimPresentationTurretControllerUuid(UUID value) {
-      this.clientPresentationStateOwner.setAimPresentationTurretControllerUuid(value);
+      this.clientPresentationStateOwner.setAimPresentationTurretControllerUuid(U);
    }
 
    private final UUID getAimPresentationStationControllerUuid() {
@@ -1279,7 +1279,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setAimPresentationStationControllerUuid(UUID value) {
-      this.clientPresentationStateOwner.setAimPresentationStationControllerUuid(value);
+      this.clientPresentationStateOwner.setAimPresentationStationControllerUuid(U);
    }
 
    @NotNull
@@ -1288,7 +1288,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setLastRequestedMovement(Vec3 value) {
-      this.kinematicStateOwner.setLastRequestedMovement(value);
+      this.kinematicStateOwner.setLastRequestedMovement(V);
    }
 
    @NotNull
@@ -1297,7 +1297,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setLastResolvedMovement(Vec3 value) {
-      this.kinematicStateOwner.setLastResolvedMovement(value);
+      this.kinematicStateOwner.setLastResolvedMovement(V);
    }
 
    public final double getLastCollisionStepCandidateDeltaY() {
@@ -1305,7 +1305,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setLastCollisionStepCandidateDeltaY(double value) {
-      this.kinematicStateOwner.setLastCollisionStepCandidateDeltaY(value);
+      this.kinematicStateOwner.setLastCollisionStepCandidateDeltaY(d);
    }
 
    public final double getLastCollisionStepAppliedDeltaY() {
@@ -1313,7 +1313,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setLastCollisionStepAppliedDeltaY(double value) {
-      this.kinematicStateOwner.setLastCollisionStepAppliedDeltaY(value);
+      this.kinematicStateOwner.setLastCollisionStepAppliedDeltaY(d);
    }
 
    @Nullable
@@ -1330,7 +1330,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    protected final void setInterpolationSteps(int var1) {
-      this.interpolationSteps = value;
+      this.interpolationSteps = i;
    }
 
    protected final double getXO() {
@@ -1338,7 +1338,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    protected final void setXO(double var1) {
-      this.xO = value;
+      this.xO = d;
    }
 
    protected final double getYO() {
@@ -1346,7 +1346,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    protected final void setYO(double var1) {
-      this.yO = value;
+      this.yO = d;
    }
 
    protected final double getZO() {
@@ -1354,7 +1354,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    protected final void setZO(double var1) {
-      this.zO = value;
+      this.zO = d;
    }
 
    public final float getRoll() {
@@ -1362,7 +1362,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setRoll(float value) {
-      this.roll = value;
+      this.roll = f;
       this.refreshPhysicalCollisionBounds();
    }
 
@@ -1467,7 +1467,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    protected final void setNoPassengerTime(int var1) {
-      this.noPassengerTime = value;
+      this.noPassengerTime = i;
    }
 
    @Nullable
@@ -1476,7 +1476,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    protected final void setDamageDebugResultReceiver(@Nullable Player var1) {
-      this.damageDebugResultReceiver = value;
+      this.damageDebugResultReceiver = @;
    }
 
    public final int getDecoyReloadCoolDown() {
@@ -1500,7 +1500,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    protected final void setLastTickVerticalSpeed(double var1) {
-      this.lastTickVerticalSpeed = value;
+      this.lastTickVerticalSpeed = d;
    }
 
    public final int getCollisionCoolDown() {
@@ -1516,7 +1516,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setWasEngineRunning(boolean value) {
-      this.lifecycleStateOwner.setWasEngineRunning(value);
+      this.lifecycleStateOwner.setWasEngineRunning(b);
    }
 
    private final boolean getWasHornWorking() {
@@ -1524,7 +1524,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setWasHornWorking(boolean value) {
-      this.lifecycleStateOwner.setWasHornWorking(value);
+      this.lifecycleStateOwner.setWasHornWorking(b);
    }
 
    private final boolean getWasStuka() {
@@ -1532,7 +1532,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setWasStuka(boolean value) {
-      this.lifecycleStateOwner.setWasStuka(value);
+      this.lifecycleStateOwner.setWasStuka(b);
    }
 
    private final boolean getWasHeliCrash() {
@@ -1540,7 +1540,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setWasHeliCrash(boolean value) {
-      this.lifecycleStateOwner.setWasHeliCrash(value);
+      this.lifecycleStateOwner.setWasHeliCrash(b);
    }
 
    private final boolean getWasVehicleSkip() {
@@ -1548,7 +1548,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setWasVehicleSkip(boolean value) {
-      this.lifecycleStateOwner.setWasVehicleSkip(value);
+      this.lifecycleStateOwner.setWasVehicleSkip(b);
    }
 
    private final boolean getWasFiring() {
@@ -1556,7 +1556,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    private final void setWasFiring(boolean value) {
-      this.lifecycleStateOwner.setWasFiring(value);
+      this.lifecycleStateOwner.setWasFiring(b);
    }
 
    public double getTargetSpeed() {
@@ -1869,7 +1869,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setDeltaMovementO(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.deltaMovementO = var1;
    }
 
@@ -1879,7 +1879,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setPositionO(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.positionO = var1;
    }
 
@@ -2133,7 +2133,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setForwardInputDown(boolean var1) {
-      EntityUtilKt.setValue(FORWARD_INPUT_DOWN, this, $$delegatedProperties[0], value);
+      EntityUtilKt.setValue(FORWARD_INPUT_DOWN, this, $$delegatedProperties[0], b);
    }
 
    private static Object forwardInputDown$delegate(VehicleEntity var0) {
@@ -2146,7 +2146,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setBackInputDown(boolean var1) {
-      EntityUtilKt.setValue(BACK_INPUT_DOWN, this, $$delegatedProperties[1], value);
+      EntityUtilKt.setValue(BACK_INPUT_DOWN, this, $$delegatedProperties[1], b);
    }
 
    private static Object backInputDown$delegate(VehicleEntity var0) {
@@ -2159,7 +2159,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setLeftInputDown(boolean var1) {
-      EntityUtilKt.setValue(LEFT_INPUT_DOWN, this, $$delegatedProperties[2], value);
+      EntityUtilKt.setValue(LEFT_INPUT_DOWN, this, $$delegatedProperties[2], b);
    }
 
    private static Object leftInputDown$delegate(VehicleEntity var0) {
@@ -2172,7 +2172,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setRightInputDown(boolean var1) {
-      EntityUtilKt.setValue(RIGHT_INPUT_DOWN, this, $$delegatedProperties[3], value);
+      EntityUtilKt.setValue(RIGHT_INPUT_DOWN, this, $$delegatedProperties[3], b);
    }
 
    private static Object rightInputDown$delegate(VehicleEntity var0) {
@@ -2185,7 +2185,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setUpInputDown(boolean var1) {
-      EntityUtilKt.setValue(UP_INPUT_DOWN, this, $$delegatedProperties[4], value);
+      EntityUtilKt.setValue(UP_INPUT_DOWN, this, $$delegatedProperties[4], b);
    }
 
    private static Object upInputDown$delegate(VehicleEntity var0) {
@@ -2198,7 +2198,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setDownInputDown(boolean var1) {
-      EntityUtilKt.setValue(DOWN_INPUT_DOWN, this, $$delegatedProperties[5], value);
+      EntityUtilKt.setValue(DOWN_INPUT_DOWN, this, $$delegatedProperties[5], b);
    }
 
    private static Object downInputDown$delegate(VehicleEntity var0) {
@@ -2211,7 +2211,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setFireInputDown(boolean var1) {
-      EntityUtilKt.setValue(FIRE_INPUT_DOWN, this, $$delegatedProperties[6], value);
+      EntityUtilKt.setValue(FIRE_INPUT_DOWN, this, $$delegatedProperties[6], b);
    }
 
    private static Object fireInputDown$delegate(VehicleEntity var0) {
@@ -2224,7 +2224,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setDecoyInputDown(boolean var1) {
-      EntityUtilKt.setValue(DECOY_INPUT_DOWN, this, $$delegatedProperties[7], value);
+      EntityUtilKt.setValue(DECOY_INPUT_DOWN, this, $$delegatedProperties[7], b);
    }
 
    private static Object decoyInputDown$delegate(VehicleEntity var0) {
@@ -2237,7 +2237,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setSprintInputDown(boolean var1) {
-      EntityUtilKt.setValue(SPRINT_INPUT_DOWN, this, $$delegatedProperties[8], value);
+      EntityUtilKt.setValue(SPRINT_INPUT_DOWN, this, $$delegatedProperties[8], b);
    }
 
    private static Object sprintInputDown$delegate(VehicleEntity var0) {
@@ -2385,7 +2385,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setMouseMoveSpeedX(float var1) {
-      EntityUtilKt.setValue(MOUSE_SPEED_X, this, $$delegatedProperties[9], value);
+      EntityUtilKt.setValue(MOUSE_SPEED_X, this, $$delegatedProperties[9], f);
    }
 
    private static Object getMouseMoveSpeedX$delegate(VehicleEntity var0) {
@@ -2397,7 +2397,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setMouseMoveSpeedY(float var1) {
-      EntityUtilKt.setValue(MOUSE_SPEED_Y, this, $$delegatedProperties[10], value);
+      EntityUtilKt.setValue(MOUSE_SPEED_Y, this, $$delegatedProperties[10], f);
    }
 
    private static Object getMouseMoveSpeedY$delegate(VehicleEntity var0) {
@@ -2613,7 +2613,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                this.clearFlightPilotControls();
             }
 
-            super.passengers = ImmutableList.copyOf(this.getPassengerSlots().stream().filter(VehicleEntity::addPassenger$lambda$12).toList());
+            super.passengers = ImmutableList.copyOf(this.getPassengerSlots().stream().filter(_a0 -> VehicleEntity.addPassenger$lambda$12(tmp0, _a0)).toList());
             this.vehicleAimController.onControlContextChanged(pPassenger);
             this.gameEvent(GameEvent.ENTITY_MOUNT, pPassenger);
             this.applyInitialPassengerReloadProgress(pPassenger);
@@ -2639,7 +2639,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                   this.setInitialPassengerReloadProgressApplied(true);
 
                   for (String weaponName : CollectionsKt.toList(this.getGunDataMap().keySet())) {
-                     this.modifyGunData(weaponName, VehicleEntity::applyInitialPassengerReloadProgress$lambda$14);
+                     this.modifyGunData(weaponName, (_a0, _a1) -> VehicleEntity.applyInitialPassengerReloadProgress$lambda$14(progressPercent, _a0, _a1));
                   }
 
                   this.setChanged();
@@ -2668,7 +2668,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
             VehicleReloadAudio.detachListener(this, var10001, "passenger_dismounted");
          }
 
-         this.getAcceptedHelicopterAtgmCameraRays().entrySet().removeIf(VehicleEntity::removePassenger$lambda$17);
+         this.getAcceptedHelicopterAtgmCameraRays().entrySet().removeIf(_a0 -> VehicleEntity.removePassenger$lambda$17(tmp0, _a0));
          if (this.level().isClientSide) {
             VehicleSeatPoseResolver var10000 = VehicleSeatPoseResolver.INSTANCE;
             UUID var6 = pPassenger.getUUID();
@@ -2684,7 +2684,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          }
 
          this.seatingStateOwner.remove(pPassenger);
-         super.passengers = ImmutableList.copyOf(this.getPassengerSlots().stream().filter(VehicleEntity::removePassenger$lambda$19).toList());
+         super.passengers = ImmutableList.copyOf(this.getPassengerSlots().stream().filter(_a0 -> VehicleEntity.removePassenger$lambda$19(tmp0, _a0)).toList());
          this.vehicleAimController.onPassengerRemoved(pPassenger);
          pPassenger.boardingCooldown = 60;
          this.gameEvent(GameEvent.ENTITY_DISMOUNT, pPassenger);
@@ -2744,7 +2744,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
             if (previousIndex < 0) {
                return false;
             } else {
-               this.getAcceptedHelicopterAtgmCameraRays().entrySet().removeIf(VehicleEntity::changeSeat$lambda$21);
+               this.getAcceptedHelicopterAtgmCameraRays().entrySet().removeIf(_a0 -> VehicleEntity.changeSeat$lambda$21(tmp0, _a0));
                if (!this.seatingStateOwner.move(entity, index)) {
                   return false;
                } else {
@@ -2760,7 +2760,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                   this.vehicleAimController.onControlContextChanged(entity);
                   Level level = this.level();
                   if (level instanceof ServerLevel) {
-                     List var10000 = ((ServerLevel)level).getPlayers(VehicleEntity::changeSeat$lambda$23);
+                     List var10000 = ((ServerLevel)level).getPlayers(_a0 -> VehicleEntity.changeSeat$lambda$23(tmp0, _a0));
                      Intrinsics.checkNotNullExpressionValue(var10000, "getPlayers(...)");
                      Iterable $this$forEach$iv = var10000;
                      int $i$f$forEach = 0;
@@ -2896,8 +2896,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
    /** @deprecated */
    protected final void setEnergyStorage(@NotNull SyncedEntityEnergyStorage value) {
-      Intrinsics.checkNotNullParameter(value, "value");
-      this.inventoryEnergyService.replaceEnergyStorage(value);
+      Intrinsics.checkNotNullParameter(@, "value");
+      this.inventoryEnergyService.replaceEnergyStorage(@);
    }
 
    /** @deprecated */
@@ -2914,8 +2914,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
    /** @deprecated */
    protected final void setEnergyOptional(@NotNull LazyOptional<IEnergyStorage> value) {
-      Intrinsics.checkNotNullParameter(value, "value");
-      this.inventoryEnergyService.replaceEnergyCapability(value);
+      Intrinsics.checkNotNullParameter(@, "value");
+      this.inventoryEnergyService.replaceEnergyCapability(@);
    }
 
    /** @deprecated */
@@ -2929,7 +2929,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    protected final void setInitialized(boolean var1) {
-      this.isInitialized = value;
+      this.isInitialized = b;
    }
 
    protected void defineSynchedData() {
@@ -3421,10 +3421,10 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       return this.computed()
          .seats()
          .stream()
-         .filter(VehicleEntity::hasWeapon$lambda$36)
-         .flatMap(VehicleEntity::hasWeapon$lambda$38)
-         .filter(VehicleEntity::hasWeapon$lambda$40)
-         .anyMatch(VehicleEntity::hasWeapon$lambda$42);
+         .filter(_a0 -> VehicleEntity.hasWeapon$lambda$36(tmp0, _a0))
+         .flatMap(_a0 -> VehicleEntity.hasWeapon$lambda$38(tmp0, _a0))
+         .filter(_a0 -> VehicleEntity.hasWeapon$lambda$40(tmp0, _a0))
+         .anyMatch(_a0 -> VehicleEntity.hasWeapon$lambda$42(tmp0, _a0));
    }
 
    public final boolean hasWeapon(int seatIndex) {
@@ -4170,7 +4170,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setHealth(float value) {
-      super.entityData.set(HEALTH, RangesKt.coerceIn(value, -this.getMaxHealth() - 10, this.getMaxHealth()));
+      super.entityData.set(HEALTH, RangesKt.coerceIn(f, -this.getMaxHealth() - 10, this.getMaxHealth()));
    }
 
    public final float getMaxHealth() {
@@ -5142,7 +5142,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
             GunData currentData = (GunData)var5.getValue();
             int count = creative ? Integer.MAX_VALUE : currentData.countBackupAmmoWithoutCreative(supplier);
             if (currentData.backupAmmoCount.get() != count) {
-               this.modifyGunData(name, VehicleEntity::updateBackupAmmoCount$lambda$65);
+               this.modifyGunData(name, _a0 -> VehicleEntity.updateBackupAmmoCount$lambda$65(count, _a0));
             }
          }
       }
@@ -5191,17 +5191,12 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          health,
          destroyed,
          (Function3<? super ResourceLocation, ? super Double, ? super Boolean, VehicleModuleState>)(
-            new Function3<ResourceLocation, Double, Boolean, VehicleModuleState>(this.vehicleModuleStateService) {
+            new Function3<ResourceLocation, Double, Boolean, VehicleModuleState>() {
                public final VehicleModuleState invoke(ResourceLocation p0, double p1, boolean p2) {
                   Intrinsics.checkNotNullParameter(p0, "p0");
-                  return ((VehicleModuleStateService)this.receiver).setState(p0, p1, p2);
+                  return ((VehicleModuleStateService)(this.vehicleModuleStateService)).setState(p0, p1, p2);
                }
 
-               // $VF: synthetic method
-               // $VF: bridge method
-               public Object invoke(Object p1, Object p2, Object p3) {
-                  return this.invoke((ResourceLocation)p1, ((Number)p2).doubleValue(), ((Boolean)p3).booleanValue());
-               }
             }
          )
       );
@@ -5402,7 +5397,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
    public final void clearArrow() {
       if (super.tickCount % 5 == 0) {
-         List $this$forEach$iv = this.level().getEntities(this, this.getBoundingBox().inflate(0.0, 0.5, 0.0), VehicleEntity::clearArrow$lambda$69);
+         List $this$forEach$iv = this.level().getEntities(this, this.getBoundingBox().inflate(0.0, 0.5, 0.0), _a0 -> VehicleEntity.clearArrow$lambda$69(tmp0, _a0));
          Intrinsics.checkNotNullExpressionValue($this$forEach$iv, "getEntities(...)");
          Iterable var7 = $this$forEach$iv;
          int $i$f$forEach = 0;
@@ -6731,8 +6726,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    protected final void setPositionTransform(@NotNull HashMap<String, Function<Float, Matrix4d>> var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
-      this.positionTransform = value;
+      Intrinsics.checkNotNullParameter(@, "value");
+      this.positionTransform = @;
    }
 
    @NotNull
@@ -6741,8 +6736,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    protected final void setVectorTransform(@NotNull HashMap<String, Function<Float, Vec3>> var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
-      this.vectorTransform = value;
+      Intrinsics.checkNotNullParameter(@, "value");
+      this.vectorTransform = @;
    }
 
    @NotNull
@@ -6751,8 +6746,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    protected final void setRotationTransform(@NotNull HashMap<String, Function<Float, Quaterniond>> var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
-      this.rotationTransform = value;
+      Intrinsics.checkNotNullParameter(@, "value");
+      this.rotationTransform = @;
    }
 
    protected final void registerTransforms() {
@@ -7337,7 +7332,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       Vec3 toVec = eye.add(viewVec.x * entityReach, viewVec.y * entityReach, viewVec.z * entityReach);
       AABB aabb = this.getBoundingBox().expandTowards(viewVec.scale(entityReach)).inflate(1.0);
       EntityHitResult entityHitResult = ProjectileUtil.getEntityHitResult(
-         this, eye, toVec, aabb, VehicleEntity::getPlayerLookAtEntityOnVehicle$lambda$129, distance
+         this, eye, toVec, aabb, _a0 -> VehicleEntity.getPlayerLookAtEntityOnVehicle$lambda$129(shooter, _a0), distance
       );
       if (entityHitResult != null) {
          hitResult = (HitResult)entityHitResult;
@@ -11926,12 +11921,12 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public void setXRot(float value) {
-      super.setXRot(value);
+      super.setXRot(f);
       this.refreshPhysicalCollisionBounds();
    }
 
    public void setYRot(float value) {
-      super.setYRot(value);
+      super.setYRot(f);
       this.refreshPhysicalCollisionBounds();
    }
 
@@ -12308,7 +12303,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setPower(float var1) {
-      EntityUtilKt.setValue(POWER, this, $$delegatedProperties[11], value);
+      EntityUtilKt.setValue(POWER, this, $$delegatedProperties[11], f);
    }
 
    private static Object getPower$delegate(VehicleEntity var0) {
@@ -12320,7 +12315,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setDeltaRot(float var1) {
-      EntityUtilKt.setValue(DELTA_ROT, this, $$delegatedProperties[12], value);
+      EntityUtilKt.setValue(DELTA_ROT, this, $$delegatedProperties[12], f);
    }
 
    private static Object getDeltaRot$delegate(VehicleEntity var0) {
@@ -12332,7 +12327,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setDecoyReady(boolean var1) {
-      EntityUtilKt.setValue(DECOY_READY, this, $$delegatedProperties[13], value);
+      EntityUtilKt.setValue(DECOY_READY, this, $$delegatedProperties[13], b);
    }
 
    private static Object getDecoyReady$delegate(VehicleEntity var0) {
@@ -12344,7 +12339,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setSynchedPropellerRot(float var1) {
-      EntityUtilKt.setValue(SYNCHED_PROPELLER_ROT, this, $$delegatedProperties[14], value);
+      EntityUtilKt.setValue(SYNCHED_PROPELLER_ROT, this, $$delegatedProperties[14], f);
    }
 
    private static Object getSynchedPropellerRot$delegate(VehicleEntity var0) {
@@ -12356,7 +12351,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setPlaneBreak(float var1) {
-      EntityUtilKt.setValue(PLANE_BREAK, this, $$delegatedProperties[15], value);
+      EntityUtilKt.setValue(PLANE_BREAK, this, $$delegatedProperties[15], f);
    }
 
    private static Object getPlaneBreak$delegate(VehicleEntity var0) {
@@ -12368,7 +12363,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setSynchedGearRot(float var1) {
-      EntityUtilKt.setValue(SYNCHED_GEAR_ROT, this, $$delegatedProperties[16], value);
+      EntityUtilKt.setValue(SYNCHED_GEAR_ROT, this, $$delegatedProperties[16], f);
    }
 
    private static Object getSynchedGearRot$delegate(VehicleEntity var0) {
@@ -12380,7 +12375,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setGearUp(boolean var1) {
-      EntityUtilKt.setValue(GEAR_UP, this, $$delegatedProperties[17], value);
+      EntityUtilKt.setValue(GEAR_UP, this, $$delegatedProperties[17], b);
    }
 
    private static Object getGearUp$delegate(VehicleEntity var0) {
@@ -12392,7 +12387,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setSynchedWingSweep(float var1) {
-      EntityUtilKt.setValue(SYNCHED_WING_SWEEP, this, $$delegatedProperties[18], value);
+      EntityUtilKt.setValue(SYNCHED_WING_SWEEP, this, $$delegatedProperties[18], f);
    }
 
    private static Object getSynchedWingSweep$delegate(VehicleEntity var0) {
@@ -12404,7 +12399,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setWingSweepSwept(boolean var1) {
-      EntityUtilKt.setValue(WING_SWEEP_SWEPT, this, $$delegatedProperties[19], value);
+      EntityUtilKt.setValue(WING_SWEEP_SWEPT, this, $$delegatedProperties[19], b);
    }
 
    private static Object getWingSweepSwept$delegate(VehicleEntity var0) {
@@ -12416,7 +12411,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setSubEngineDamaged(boolean var1) {
-      EntityUtilKt.setValue(SUB_ENGINE_DAMAGED, this, $$delegatedProperties[20], value);
+      EntityUtilKt.setValue(SUB_ENGINE_DAMAGED, this, $$delegatedProperties[20], b);
    }
 
    private static Object getSubEngineDamaged$delegate(VehicleEntity var0) {
@@ -12428,7 +12423,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setSubEngineHealth(float var1) {
-      EntityUtilKt.setValue(SUB_ENGINE_HEALTH, this, $$delegatedProperties[21], value);
+      EntityUtilKt.setValue(SUB_ENGINE_HEALTH, this, $$delegatedProperties[21], f);
    }
 
    private static Object getSubEngineHealth$delegate(VehicleEntity var0) {
@@ -12440,7 +12435,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setMainEngineDamaged(boolean var1) {
-      EntityUtilKt.setValue(MAIN_ENGINE_DAMAGED, this, $$delegatedProperties[22], value);
+      EntityUtilKt.setValue(MAIN_ENGINE_DAMAGED, this, $$delegatedProperties[22], b);
    }
 
    private static Object getMainEngineDamaged$delegate(VehicleEntity var0) {
@@ -12452,7 +12447,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setMainEngineHealth(float var1) {
-      EntityUtilKt.setValue(MAIN_ENGINE_HEALTH, this, $$delegatedProperties[23], value);
+      EntityUtilKt.setValue(MAIN_ENGINE_HEALTH, this, $$delegatedProperties[23], f);
    }
 
    private static Object getMainEngineHealth$delegate(VehicleEntity var0) {
@@ -12464,7 +12459,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setLeftWheelDamaged(boolean var1) {
-      EntityUtilKt.setValue(L_WHEEL_DAMAGED, this, $$delegatedProperties[24], value);
+      EntityUtilKt.setValue(L_WHEEL_DAMAGED, this, $$delegatedProperties[24], b);
    }
 
    private static Object getLeftWheelDamaged$delegate(VehicleEntity var0) {
@@ -12476,7 +12471,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setLeftWheelHealth(float var1) {
-      EntityUtilKt.setValue(L_WHEEL_HEALTH, this, $$delegatedProperties[25], value);
+      EntityUtilKt.setValue(L_WHEEL_HEALTH, this, $$delegatedProperties[25], f);
    }
 
    private static Object getLeftWheelHealth$delegate(VehicleEntity var0) {
@@ -12488,7 +12483,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setRightWheelDamaged(boolean var1) {
-      EntityUtilKt.setValue(R_WHEEL_DAMAGED, this, $$delegatedProperties[26], value);
+      EntityUtilKt.setValue(R_WHEEL_DAMAGED, this, $$delegatedProperties[26], b);
    }
 
    private static Object getRightWheelDamaged$delegate(VehicleEntity var0) {
@@ -12500,7 +12495,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setRightWheelHealth(float var1) {
-      EntityUtilKt.setValue(R_WHEEL_HEALTH, this, $$delegatedProperties[27], value);
+      EntityUtilKt.setValue(R_WHEEL_HEALTH, this, $$delegatedProperties[27], f);
    }
 
    private static Object getRightWheelHealth$delegate(VehicleEntity var0) {
@@ -12512,7 +12507,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setTurretDamaged(boolean var1) {
-      EntityUtilKt.setValue(TURRET_DAMAGED, this, $$delegatedProperties[28], value);
+      EntityUtilKt.setValue(TURRET_DAMAGED, this, $$delegatedProperties[28], b);
    }
 
    private static Object getTurretDamaged$delegate(VehicleEntity var0) {
@@ -12524,7 +12519,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setTurretHealth(float var1) {
-      EntityUtilKt.setValue(TURRET_HEALTH, this, $$delegatedProperties[29], value);
+      EntityUtilKt.setValue(TURRET_HEALTH, this, $$delegatedProperties[29], f);
    }
 
    private static Object getTurretHealth$delegate(VehicleEntity var0) {
@@ -12537,8 +12532,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setSelectedWeapon(@NotNull List<Integer> var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
-      EntityUtilKt.setValue(SELECTED_WEAPON, this, $$delegatedProperties[30], value);
+      Intrinsics.checkNotNullParameter(@, "value");
+      EntityUtilKt.setValue(SELECTED_WEAPON, this, $$delegatedProperties[30], @);
    }
 
    private static Object getSelectedWeapon$delegate(VehicleEntity var0) {
@@ -12551,8 +12546,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setSecondaryWeapon(@NotNull List<Integer> var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
-      EntityUtilKt.setValue(SECONDARY_WEAPON, this, $$delegatedProperties[31], value);
+      Intrinsics.checkNotNullParameter(@, "value");
+      EntityUtilKt.setValue(SECONDARY_WEAPON, this, $$delegatedProperties[31], @);
    }
 
    private static Object getSecondaryWeapon$delegate(VehicleEntity var0) {
@@ -12564,7 +12559,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setChargeProgress(float var1) {
-      EntityUtilKt.setValue(CHARGE_PROGRESS, this, $$delegatedProperties[32], value);
+      EntityUtilKt.setValue(CHARGE_PROGRESS, this, $$delegatedProperties[32], f);
    }
 
    private static Object getChargeProgress$delegate(VehicleEntity var0) {
@@ -12576,7 +12571,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setLaserScale(float var1) {
-      EntityUtilKt.setValue(LASER_SCALE, this, $$delegatedProperties[33], value);
+      EntityUtilKt.setValue(LASER_SCALE, this, $$delegatedProperties[33], f);
    }
 
    private static Object getLaserScale$delegate(VehicleEntity var0) {
@@ -12588,7 +12583,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setLaserScaleO(float var1) {
-      EntityUtilKt.setValue(LASER_SCALE_O, this, $$delegatedProperties[34], value);
+      EntityUtilKt.setValue(LASER_SCALE_O, this, $$delegatedProperties[34], f);
    }
 
    private static Object getLaserScaleO$delegate(VehicleEntity var0) {
@@ -12600,7 +12595,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setLaserLength(float var1) {
-      EntityUtilKt.setValue(LASER_LENGTH, this, $$delegatedProperties[35], value);
+      EntityUtilKt.setValue(LASER_LENGTH, this, $$delegatedProperties[35], f);
    }
 
    private static Object getLaserLength$delegate(VehicleEntity var0) {
@@ -12612,7 +12607,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setServerYaw(float var1) {
-      EntityUtilKt.setValue(SERVER_YAW, this, $$delegatedProperties[36], value);
+      EntityUtilKt.setValue(SERVER_YAW, this, $$delegatedProperties[36], f);
    }
 
    private static Object getServerYaw$delegate(VehicleEntity var0) {
@@ -12624,7 +12619,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setServerPitch(float var1) {
-      EntityUtilKt.setValue(SERVER_PITCH, this, $$delegatedProperties[37], value);
+      EntityUtilKt.setValue(SERVER_PITCH, this, $$delegatedProperties[37], f);
    }
 
    private static Object getServerPitch$delegate(VehicleEntity var0) {
@@ -12636,7 +12631,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setCannonRecoilTime(int var1) {
-      EntityUtilKt.setValue(CANNON_RECOIL_TIME, this, $$delegatedProperties[38], value);
+      EntityUtilKt.setValue(CANNON_RECOIL_TIME, this, $$delegatedProperties[38], i);
    }
 
    private static Object getCannonRecoilTime$delegate(VehicleEntity var0) {
@@ -12648,7 +12643,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setCannonRecoilForce(float var1) {
-      EntityUtilKt.setValue(CANNON_RECOIL_FORCE, this, $$delegatedProperties[39], value);
+      EntityUtilKt.setValue(CANNON_RECOIL_FORCE, this, $$delegatedProperties[39], f);
    }
 
    private static Object getCannonRecoilForce$delegate(VehicleEntity var0) {
@@ -12661,8 +12656,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setOverride(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
-      EntityUtilKt.setValue(OVERRIDE, this, $$delegatedProperties[40], value);
+      Intrinsics.checkNotNullParameter(@, "value");
+      EntityUtilKt.setValue(OVERRIDE, this, $$delegatedProperties[40], @);
    }
 
    private static Object getOverride$delegate(VehicleEntity var0) {
@@ -12675,8 +12670,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setLastAttackerUUID(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
-      EntityUtilKt.setValue(LAST_ATTACKER_UUID, this, $$delegatedProperties[41], value);
+      Intrinsics.checkNotNullParameter(@, "value");
+      EntityUtilKt.setValue(LAST_ATTACKER_UUID, this, $$delegatedProperties[41], @);
    }
 
    private static Object getLastAttackerUUID$delegate(VehicleEntity var0) {
@@ -12689,8 +12684,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setLastDriverUUID(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
-      EntityUtilKt.setValue(LAST_DRIVER_UUID, this, $$delegatedProperties[42], value);
+      Intrinsics.checkNotNullParameter(@, "value");
+      EntityUtilKt.setValue(LAST_DRIVER_UUID, this, $$delegatedProperties[42], @);
    }
 
    private static Object getLastDriverUUID$delegate(VehicleEntity var0) {
@@ -12703,8 +12698,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setDogTagIcon(@NotNull List<? extends List<Short>> var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
-      EntityUtilKt.setValue(DOG_TAG_ICON, this, $$delegatedProperties[43], value);
+      Intrinsics.checkNotNullParameter(@, "value");
+      EntityUtilKt.setValue(DOG_TAG_ICON, this, $$delegatedProperties[43], @);
    }
 
    private static Object getDogTagIcon$delegate(VehicleEntity var0) {
@@ -12717,8 +12712,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setAiTurretTargetUUID(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
-      EntityUtilKt.setValue(AI_TURRET_TARGET_UUID, this, $$delegatedProperties[44], value);
+      Intrinsics.checkNotNullParameter(@, "value");
+      EntityUtilKt.setValue(AI_TURRET_TARGET_UUID, this, $$delegatedProperties[44], @);
    }
 
    private static Object getAiTurretTargetUUID$delegate(VehicleEntity var0) {
@@ -12731,8 +12726,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setAiPassengerWeaponTargetUUID(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
-      EntityUtilKt.setValue(AI_PASSENGER_WEAPON_TARGET_UUID, this, $$delegatedProperties[45], value);
+      Intrinsics.checkNotNullParameter(@, "value");
+      EntityUtilKt.setValue(AI_PASSENGER_WEAPON_TARGET_UUID, this, $$delegatedProperties[45], @);
    }
 
    private static Object getAiPassengerWeaponTargetUUID$delegate(VehicleEntity var0) {
@@ -12744,7 +12739,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setYawWhileShoot(float var1) {
-      EntityUtilKt.setValue(YAW_WHILE_SHOOT, this, $$delegatedProperties[46], value);
+      EntityUtilKt.setValue(YAW_WHILE_SHOOT, this, $$delegatedProperties[46], f);
    }
 
    private static Object getYawWhileShoot$delegate(VehicleEntity var0) {
@@ -12756,7 +12751,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setHornVolume(float var1) {
-      EntityUtilKt.setValue(HORN_VOLUME, this, $$delegatedProperties[47], value);
+      EntityUtilKt.setValue(HORN_VOLUME, this, $$delegatedProperties[47], f);
    }
 
    private static Object getHornVolume$delegate(VehicleEntity var0) {
@@ -12768,7 +12763,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setWreck(boolean var1) {
-      EntityUtilKt.setValue(IS_WRECK, this, $$delegatedProperties[48], value);
+      EntityUtilKt.setValue(IS_WRECK, this, $$delegatedProperties[48], b);
    }
 
    private static Object isWreck$delegate(VehicleEntity var0) {
@@ -12780,7 +12775,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setAircraftWreckStart(long var1) {
-      EntityUtilKt.setValue(AIRCRAFT_WRECK_START, this, $$delegatedProperties[49], value);
+      EntityUtilKt.setValue(AIRCRAFT_WRECK_START, this, $$delegatedProperties[49], l);
    }
 
    private static Object getAircraftWreckStart$delegate(VehicleEntity var0) {
@@ -12792,7 +12787,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setAircraftWreckMotionX(float var1) {
-      EntityUtilKt.setValue(AIRCRAFT_WRECK_MOTION_X, this, $$delegatedProperties[50], value);
+      EntityUtilKt.setValue(AIRCRAFT_WRECK_MOTION_X, this, $$delegatedProperties[50], f);
    }
 
    private static Object getAircraftWreckMotionX$delegate(VehicleEntity var0) {
@@ -12804,7 +12799,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setAircraftWreckMotionY(float var1) {
-      EntityUtilKt.setValue(AIRCRAFT_WRECK_MOTION_Y, this, $$delegatedProperties[51], value);
+      EntityUtilKt.setValue(AIRCRAFT_WRECK_MOTION_Y, this, $$delegatedProperties[51], f);
    }
 
    private static Object getAircraftWreckMotionY$delegate(VehicleEntity var0) {
@@ -12816,7 +12811,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setAircraftWreckMotionZ(float var1) {
-      EntityUtilKt.setValue(AIRCRAFT_WRECK_MOTION_Z, this, $$delegatedProperties[52], value);
+      EntityUtilKt.setValue(AIRCRAFT_WRECK_MOTION_Z, this, $$delegatedProperties[52], f);
    }
 
    private static Object getAircraftWreckMotionZ$delegate(VehicleEntity var0) {
@@ -12828,7 +12823,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setAircraftWreckWings(int var1) {
-      EntityUtilKt.setValue(AIRCRAFT_WRECK_WINGS, this, $$delegatedProperties[53], value);
+      EntityUtilKt.setValue(AIRCRAFT_WRECK_WINGS, this, $$delegatedProperties[53], i);
    }
 
    private static Object getAircraftWreckWings$delegate(VehicleEntity var0) {
@@ -12840,7 +12835,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setAircraftWreckImpactTime(long var1) {
-      EntityUtilKt.setValue(AIRCRAFT_WRECK_IMPACT_TIME, this, $$delegatedProperties[54], value);
+      EntityUtilKt.setValue(AIRCRAFT_WRECK_IMPACT_TIME, this, $$delegatedProperties[54], l);
    }
 
    private static Object getAircraftWreckImpactTime$delegate(VehicleEntity var0) {
@@ -12868,7 +12863,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setSympatheticDetonated(boolean var1) {
-      EntityUtilKt.setValue(SYMPATHETIC_DETONATED, this, $$delegatedProperties[55], value);
+      EntityUtilKt.setValue(SYMPATHETIC_DETONATED, this, $$delegatedProperties[55], b);
    }
 
    private static Object getSympatheticDetonated$delegate(VehicleEntity var0) {
@@ -12880,7 +12875,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setTurretBurned(boolean var1) {
-      EntityUtilKt.setValue(TURRET_BURNED, this, $$delegatedProperties[56], value);
+      EntityUtilKt.setValue(TURRET_BURNED, this, $$delegatedProperties[56], b);
    }
 
    private static Object getTurretBurned$delegate(VehicleEntity var0) {
@@ -12892,7 +12887,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setTurretBurnTimer(int var1) {
-      EntityUtilKt.setValue(TURRET_BURN_TIMER, this, $$delegatedProperties[57], value);
+      EntityUtilKt.setValue(TURRET_BURN_TIMER, this, $$delegatedProperties[57], i);
    }
 
    private static Object getTurretBurnTimer$delegate(VehicleEntity var0) {
@@ -12904,7 +12899,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setHoverMode(boolean var1) {
-      EntityUtilKt.setValue(HOVER_MODE, this, $$delegatedProperties[58], value);
+      EntityUtilKt.setValue(HOVER_MODE, this, $$delegatedProperties[58], b);
    }
 
    private static Object getHoverMode$delegate(VehicleEntity var0) {

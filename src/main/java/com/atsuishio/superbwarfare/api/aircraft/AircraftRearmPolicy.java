@@ -430,7 +430,7 @@ public final class AircraftRearmPolicy {
                String item = var10000;
                $i$f$filterTo = line.getItemsNeeded();
                if ($i$f$filterTo > 0) {
-                  totalRequired.merge(item, $i$f$filterTo, AircraftRearmPolicy::plan$lambda$6);
+                  totalRequired.merge(item, $i$f$filterTo, (_a0, _a1) -> AircraftRearmPolicy.plan$lambda$6(tmp0, _a0, _a1));
                }
             }
          }
@@ -486,7 +486,7 @@ public final class AircraftRearmPolicy {
                int totalRestored = freeUnits + addedUnits;
                if (takeItems > 0) {
                   pool.put(item, haveItems - takeItems);
-                  consume.merge(item, takeItems, AircraftRearmPolicy::plan$lambda$8);
+                  consume.merge(item, takeItems, (_a0, _a1) -> AircraftRearmPolicy.plan$lambda$8(tmp0, _a0, _a1));
                }
 
                if (totalRestored > 0 || linex.getFreePylonRestore()) {
@@ -513,7 +513,7 @@ public final class AircraftRearmPolicy {
    public static final String formatMissing(@NotNull List<AircraftRearmPolicy.Shortfall> shortfalls, @NotNull Function1<? super String, String> nameLookup) {
       Intrinsics.checkNotNullParameter(shortfalls, "shortfalls");
       Intrinsics.checkNotNullParameter(nameLookup, "nameLookup");
-      return CollectionsKt.joinToString$default(shortfalls, ", ", null, null, 0, null, AircraftRearmPolicy::formatMissing$lambda$9, 30, null);
+      return CollectionsKt.joinToString$default(shortfalls, ", ", null, null, 0, null, _a0 -> AircraftRearmPolicy.formatMissing$lambda$9(nameLookup, _a0), 30, null);
    }
 
    @JvmStatic
@@ -707,20 +707,8 @@ public final class AircraftRearmPolicy {
       public DemandLine(
          String var1, AircraftRearmPolicy.LineKind var2, int var3, String var4, int var5, int var6, boolean var7, int var8, DefaultConstructorMarker var9
       ) {
-         if ((var8 & 16) != 0) {
-            var5 = 1;
-         }
-
-         if ((var8 & 32) != 0) {
-            var6 = 0;
-         }
-
-         if ((var8 & 64) != 0) {
-            var7 = false;
-         }
-
-         this(var1, var2, var3, var4, var5, var6, var7);
-      }
+      this(var1, var2, var3, var4, ((var8 & 16) != 0 ? (1) : var5), ((var8 & 32) != 0 ? (0) : var6), ((var8 & 64) != 0 ? (false) : var7));
+   }
 
       @NotNull
       public final String getId() {
@@ -917,7 +905,7 @@ public final class AircraftRearmPolicy {
       CHAFF;
 
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<AircraftRearmPolicy.LineKind> getEntries() {
@@ -937,7 +925,7 @@ public final class AircraftRearmPolicy {
       NONE;
 
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<AircraftRearmPolicy.Outcome> getEntries() {

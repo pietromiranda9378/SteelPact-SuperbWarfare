@@ -37,15 +37,7 @@ public final class ProjectileCollisionData {
 
    // $VF: synthetic method
    public ProjectileCollisionData(float var1, float var2, int var3, DefaultConstructorMarker var4) {
-      if ((var3 & 1) != 0) {
-         var1 = 0.0F;
-      }
-
-      if ((var3 & 2) != 0) {
-         var2 = 0.0F;
-      }
-
-      this(var1, var2);
+      this(((var3 & 1) != 0 ? (0.0F) : var1), ((var3 & 2) != 0 ? (0.0F) : var2));
    }
 
    public final float getWidth() {

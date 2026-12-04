@@ -216,7 +216,7 @@ public class FuMO25Menu extends EnergyMenu {
 
    public boolean stillValid(@NotNull Player pPlayer) {
       Intrinsics.checkNotNullParameter(pPlayer, "pPlayer");
-      Object var10000 = this.access.evaluate(FuMO25Menu::stillValid$lambda$1, true);
+      Object var10000 = this.access.evaluate((_a0, _a1) -> FuMO25Menu.stillValid$lambda$1(pPlayer, _a0, _a1), true);
       Intrinsics.checkNotNullExpressionValue(var10000, "evaluate(...)");
       return (Boolean)var10000;
    }
@@ -288,7 +288,7 @@ public class FuMO25Menu extends EnergyMenu {
             ServerPlayer var6 = var5 instanceof ServerPlayer ? (ServerPlayer)var5 : null;
             if ((var5 instanceof ServerPlayer ? (ServerPlayer)var5 : null) != null) {
                ServerPlayer player = var6;
-               menu.getSelfPos().ifPresent(FuMO25Menu.Companion::onFuMO25MenuOpened$lambda$1);
+               menu.getSelfPos().ifPresent(FuMO25Menu._a0 -> Companion.onFuMO25MenuOpened$lambda$1(tmp0, _a0));
             }
          }
       }

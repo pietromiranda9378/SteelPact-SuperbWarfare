@@ -294,12 +294,8 @@ public final class ProjectileVisualFlights {
          int var10,
          DefaultConstructorMarker var11
       ) {
-         if ((var10 & 128) != 0) {
-            var9 = false;
-         }
-
-         this(var1, var2, var3, var4, var6, var7, var8, var9);
-      }
+      this(var1, var2, var3, var4, var6, var7, var8, ((var10 & 128) != 0 ? (false) : var9));
+   }
 
       @NotNull
       public final UUID getId() {
@@ -344,7 +340,7 @@ public final class ProjectileVisualFlights {
       }
 
       public final void setPosition(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.position = var1;
       }
 
@@ -354,7 +350,7 @@ public final class ProjectileVisualFlights {
       }
 
       public final void setVelocity(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.velocity = var1;
       }
 

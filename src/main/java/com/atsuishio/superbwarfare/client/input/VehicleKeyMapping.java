@@ -35,11 +35,7 @@ public final class VehicleKeyMapping extends KeyMapping {
 
    // $VF: synthetic method
    public VehicleKeyMapping(String var1, KeyModifier var2, Type var3, int var4, String var5, IKeyConflictContext var6, int var7, DefaultConstructorMarker var8) {
-      if ((var7 & 32) != 0) {
-         var6 = VehicleKeyConflictContext.INSTANCE;
-      }
-
-      this(var1, var2, var3, var4, var5, var6);
+      this(var1, var2, var3, var4, var5, ((var7 & 32) != 0 ? (VehicleKeyConflictContext.INSTANCE) : var6));
    }
 
    private final boolean modifierIsActive() {

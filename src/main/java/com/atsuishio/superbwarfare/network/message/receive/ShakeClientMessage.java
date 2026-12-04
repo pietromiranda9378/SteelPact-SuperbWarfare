@@ -462,7 +462,7 @@ public final class ShakeClientMessage extends ClientPacketPayload {
          Vec3 center = new Vec3(x, y, z);
 
          for (ServerPlayer serverPlayer : level.getEntitiesOfClass(
-            ServerPlayer.class, new AABB(center, center).inflate(sendRadius), ShakeClientMessage.Companion::send$lambda$1
+            ServerPlayer.class, new AABB(center, center).inflate(sendRadius), ShakeClientMessage._a0 -> Companion.send$lambda$1(tmp0, _a0)
          )) {
             Intrinsics.checkNotNull(serverPlayer);
             if (VehicleScreenEffects.receives((Entity)serverPlayer, source)) {

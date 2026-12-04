@@ -38,31 +38,7 @@ public final class StringComponent extends BaseComponent {
 
    // $VF: synthetic method
    public StringComponent(AnchorPoint var1, AnchorPoint var2, Font var3, MutableComponent var4, int var5, boolean var6, int var7, DefaultConstructorMarker var8) {
-      if ((var7 & 1) != 0) {
-         var1 = AnchorPointKt.getCENTER();
-      }
-
-      if ((var7 & 2) != 0) {
-         var2 = AnchorPointKt.getLEFT_TOP();
-      }
-
-      if ((var7 & 4) != 0) {
-         var3 = MinecraftUtil.getFont();
-      }
-
-      if ((var7 & 8) != 0) {
-         var4 = Component.empty();
-      }
-
-      if ((var7 & 16) != 0) {
-         var5 = -1;
-      }
-
-      if ((var7 & 32) != 0) {
-         var6 = false;
-      }
-
-      this(var1, var2, var3, var4, var5, var6);
+      this(((var7 & 1) != 0 ? (AnchorPointKt.getCENTER()) : var1), ((var7 & 2) != 0 ? (AnchorPointKt.getLEFT_TOP()) : var2), ((var7 & 4) != 0 ? (MinecraftUtil.getFont()) : var3), ((var7 & 8) != 0 ? (Component.empty()) : var4), ((var7 & 16) != 0 ? (-1) : var5), ((var7 & 32) != 0 ? (false) : var6));
    }
 
    @NotNull
@@ -71,7 +47,7 @@ public final class StringComponent extends BaseComponent {
    }
 
    public final void setFont(@NotNull Font var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.font = var1;
    }
 
@@ -81,7 +57,7 @@ public final class StringComponent extends BaseComponent {
    }
 
    public final void setComponent(@NotNull MutableComponent var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.component = var1;
    }
 

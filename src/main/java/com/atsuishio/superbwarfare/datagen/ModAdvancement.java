@@ -122,7 +122,7 @@ public final class ModAdvancement {
       }
 
       public final void setType(@NotNull ModAdvancement.Type var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.type = var1;
       }
 
@@ -311,7 +311,7 @@ public final class ModAdvancement {
       private final boolean announce;
       private final boolean hide;
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       private Type(FrameType frame, boolean toast, boolean announce, boolean hide) {
          this.frame = frame;

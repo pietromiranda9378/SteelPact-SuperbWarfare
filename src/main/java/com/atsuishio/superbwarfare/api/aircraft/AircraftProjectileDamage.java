@@ -137,7 +137,7 @@ public final class AircraftProjectileDamage {
                return null;
             } else {
                boolean externalMissile = ExternalMunitionBlasts.isExternal((Entity)projectile)
-                  || source.typeHolder().unwrapKey().map(AircraftProjectileDamage::handleNativeDamage$lambda$1).orElse(false);
+                  || source.typeHolder().unwrapKey().map(_a0 -> AircraftProjectileDamage.handleNativeDamage$lambda$1(tmp0, _a0)).orElse(false);
                Object var10002;
                Intrinsics.checkNotNullExpressionValue(var10002, "getPersistentData(...)");
                Object var10003;

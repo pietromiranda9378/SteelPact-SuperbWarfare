@@ -834,16 +834,8 @@ public final class AircraftStorePerformance {
 
       // $VF: synthetic method
       public PropulsionFigures(double var1, double var3, int var5, double var6, Double var8, Double var9, int var10, DefaultConstructorMarker var11) {
-         if ((var10 & 16) != 0) {
-            var8 = null;
-         }
-
-         if ((var10 & 32) != 0) {
-            var9 = null;
-         }
-
-         this(var1, var3, var5, var6, var8, var9);
-      }
+      this(var1, var3, var5, var6, ((var10 & 16) != 0 ? (null) : var8), ((var10 & 32) != 0 ? (null) : var9));
+   }
 
       public final double getLaunchSpeedBlocksPerTick() {
          return this.launchSpeedBlocksPerTick;
@@ -1056,20 +1048,8 @@ public final class AircraftStorePerformance {
          int var8,
          DefaultConstructorMarker var9
       ) {
-         if ((var8 & 16) != 0) {
-            var5 = null;
-         }
-
-         if ((var8 & 32) != 0) {
-            var6 = null;
-         }
-
-         if ((var8 & 64) != 0) {
-            var7 = null;
-         }
-
-         this(var1, var2, var3, var4, var5, var6, var7);
-      }
+      this(var1, var2, var3, var4, ((var8 & 16) != 0 ? (null) : var5), ((var8 & 32) != 0 ? (null) : var6), ((var8 & 64) != 0 ? (null) : var7));
+   }
 
       @NotNull
       public final AircraftStorePerformance.Figure getTurnRateDegreesPerSecond() {

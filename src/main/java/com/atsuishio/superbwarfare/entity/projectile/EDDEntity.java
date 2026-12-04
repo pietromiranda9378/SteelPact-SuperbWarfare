@@ -93,15 +93,7 @@ public class EDDEntity extends HangingEntity implements OwnableEntity {
 
    // $VF: synthetic method
    public EDDEntity(EntityType var1, Level var2, int var3, int var4, DefaultConstructorMarker var5) {
-      if ((var4 & 1) != 0) {
-         var1 = (EntityType)ModEntities.EDD.get();
-      }
-
-      if ((var4 & 4) != 0) {
-         var3 = 0;
-      }
-
-      this(var1, var2, var3);
+      this(((var4 & 1) != 0 ? ((EntityType)ModEntities.EDD.get()) : var1), var2, ((var4 & 4) != 0 ? (0) : var3));
    }
 
    @JvmOverloads
@@ -117,15 +109,7 @@ public class EDDEntity extends HangingEntity implements OwnableEntity {
 
    // $VF: synthetic method
    public EDDEntity(EntityType var1, LivingEntity var2, Level var3, int var4, int var5, DefaultConstructorMarker var6) {
-      if ((var5 & 1) != 0) {
-         var1 = (EntityType)ModEntities.EDD.get();
-      }
-
-      if ((var5 & 8) != 0) {
-         var4 = 0;
-      }
-
-      this(var1, var2, var3, var4);
+      this(((var5 & 1) != 0 ? ((EntityType)ModEntities.EDD.get()) : var1), var2, var3, ((var5 & 8) != 0 ? (0) : var4));
    }
 
    @JvmOverloads
@@ -152,15 +136,7 @@ public class EDDEntity extends HangingEntity implements OwnableEntity {
 
    // $VF: synthetic method
    public EDDEntity(EntityType var1, LivingEntity var2, Level var3, BlockPos var4, Direction var5, int var6, int var7, DefaultConstructorMarker var8) {
-      if ((var7 & 1) != 0) {
-         var1 = (EntityType)ModEntities.EDD.get();
-      }
-
-      if ((var7 & 32) != 0) {
-         var6 = 0;
-      }
-
-      this(var1, var2, var3, var4, var5, var6);
+      this(((var7 & 1) != 0 ? ((EntityType)ModEntities.EDD.get()) : var1), var2, var3, var4, var5, ((var7 & 32) != 0 ? (0) : var6));
    }
 
    public boolean hurt(@NotNull DamageSource source, float amount) {
@@ -443,7 +419,7 @@ public class EDDEntity extends HangingEntity implements OwnableEntity {
       Vector3f var10001 = facing.step();
       Intrinsics.checkNotNullExpressionValue(var10001, "step(...)");
       AABB aabb = var10000.expandTowards(VectorToolKt.toVec3(var10001).scale(((Number)ExplosionConfig.EDD_TRACE_RANGE.get()).intValue()));
-      List $this$firstOrNull$iv = this.level().getEntitiesOfClass(Entity.class, aabb, EDDEntity::tick$lambda$1);
+      List $this$firstOrNull$iv = this.level().getEntitiesOfClass(Entity.class, aabb, _a0 -> EDDEntity.tick$lambda$1(tmp0, _a0));
       Intrinsics.checkNotNullExpressionValue($this$firstOrNull$iv, "getEntitiesOfClass(...)");
       Iterable $this$firstOrNull$ivx = SequencesKt.toList(SequencesKt.filter(CollectionsKt.asSequence($this$firstOrNull$iv), EDDEntity::tick$lambda$2));
       int $i$f$firstOrNull = 0;

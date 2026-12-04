@@ -104,7 +104,7 @@ public final class VehicleDeathEffects {
          }
 
          HashSet excluded = var21;
-         audiences.entrySet().removeIf(VehicleDeathEffects::capture$lambda$4);
+         audiences.entrySet().removeIf(_a0 -> VehicleDeathEffects.capture$lambda$4(tmp0, _a0));
          audiences.put(vehicle, new VehicleDeathEffects.Audience(level.getGameTime(), excluded));
          Entity var37 = vehicle;
          Object[] var19 = new Object[]{"native", nativeVal.size(), "compact", excluded.size()};

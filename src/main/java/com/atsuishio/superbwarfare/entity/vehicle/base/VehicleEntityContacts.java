@@ -477,12 +477,8 @@ public final class VehicleEntityContacts {
 
       // $VF: synthetic method
       public Part(OBB var1, boolean var2, VehicleImpactModel.Zone var3, int var4, DefaultConstructorMarker var5) {
-         if ((var4 & 4) != 0) {
-            var3 = VehicleImpactModel.Zone.BODY;
-         }
-
-         this(var1, var2, var3);
-      }
+      this(var1, var2, ((var4 & 4) != 0 ? (VehicleImpactModel.Zone.BODY) : var3));
+   }
 
       @NotNull
       public final OBB getBox() {

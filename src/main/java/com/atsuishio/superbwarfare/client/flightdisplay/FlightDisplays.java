@@ -2129,24 +2129,8 @@ public final class FlightDisplays {
 
       // $VF: synthetic method
       public DrawItem(FlightDisplays.CachedDisplayGeometry var1, ResourceLocation var2, boolean var3, boolean var4, int var5, DefaultConstructorMarker var6) {
-         if ((var5 & 1) != 0) {
-            var1 = null;
-         }
-
-         if ((var5 & 2) != 0) {
-            var2 = null;
-         }
-
-         if ((var5 & 4) != 0) {
-            var3 = false;
-         }
-
-         if ((var5 & 8) != 0) {
-            var4 = false;
-         }
-
-         this(var1, var2, var3, var4);
-      }
+      this(((var5 & 1) != 0 ? (null) : var1), ((var5 & 2) != 0 ? (null) : var2), ((var5 & 4) != 0 ? (false) : var3), ((var5 & 8) != 0 ? (false) : var4));
+   }
 
       @Nullable
       public final FlightDisplays.CachedDisplayGeometry getGeom() {
@@ -2440,7 +2424,7 @@ public final class FlightDisplays {
       @NotNull
       private final ResourceLocation stillTexture;
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       private Page(boolean radar, DisplayPalette palette, boolean stores, AirlinerDisplayPainter.Page airliner) {
          this.radar = radar;
@@ -2787,16 +2771,8 @@ public final class FlightDisplays {
 
       // $VF: synthetic method
       public RenderSpec(DisplayPageKind var1, DisplayPalette var2, DisplayTheme var3, int var4, boolean var5, int var6, DefaultConstructorMarker var7) {
-         if ((var6 & 8) != 0) {
-            var4 = 20;
-         }
-
-         if ((var6 & 16) != 0) {
-            var5 = false;
-         }
-
-         this(var1, var2, var3, var4, var5);
-      }
+      this(var1, var2, var3, ((var6 & 8) != 0 ? (20) : var4), ((var6 & 16) != 0 ? (false) : var5));
+   }
 
       @NotNull
       public final DisplayPageKind getKind() {
@@ -2947,16 +2923,8 @@ public final class FlightDisplays {
 
       // $VF: synthetic method
       public StillSlot(int var1, ResourceLocation var2, RenderTarget var3, FlightDisplays.RenderSpec var4, long var5, int var7, DefaultConstructorMarker var8) {
-         if ((var7 & 8) != 0) {
-            var4 = null;
-         }
-
-         if ((var7 & 16) != 0) {
-            var5 = 0L;
-         }
-
-         this(var1, var2, var3, var4, var5);
-      }
+      this(var1, var2, var3, ((var7 & 8) != 0 ? (null) : var4), ((var7 & 16) != 0 ? (0L) : var5));
+   }
 
       public final int getIndex() {
          return this.index;

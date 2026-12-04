@@ -52,15 +52,7 @@ public final class PenetrationCurve {
 
    // $VF: synthetic method
    public PenetrationCurve(List var1, List var2, int var3, DefaultConstructorMarker var4) {
-      if ((var3 & 1) != 0) {
-         var1 = CollectionsKt.emptyList();
-      }
-
-      if ((var3 & 2) != 0) {
-         var2 = CollectionsKt.emptyList();
-      }
-
-      this(var1, var2);
+      this(((var3 & 1) != 0 ? (CollectionsKt.emptyList()) : var1), ((var3 & 2) != 0 ? (CollectionsKt.emptyList()) : var2));
    }
 
    @NotNull

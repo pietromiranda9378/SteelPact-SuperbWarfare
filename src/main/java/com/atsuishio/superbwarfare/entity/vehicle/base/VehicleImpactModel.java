@@ -173,12 +173,8 @@ public final class VehicleImpactModel {
 
       // $VF: synthetic method
       public Body(double var1, Vec3 var3, boolean var4, Set var5, int var6, DefaultConstructorMarker var7) {
-         if ((var6 & 8) != 0) {
-            var5 = SetsKt.setOf(VehicleImpactModel.Zone.BODY);
-         }
-
-         this(var1, var3, var4, var5);
-      }
+      this(var1, var3, var4, ((var6 & 8) != 0 ? (SetsKt.setOf(VehicleImpactModel.Zone.BODY)) : var5));
+   }
 
       public final double getMass() {
          return this.mass;
@@ -334,16 +330,8 @@ public final class VehicleImpactModel {
          int var15,
          DefaultConstructorMarker var16
       ) {
-         if ((var15 & 512) != 0) {
-            var13 = false;
-         }
-
-         if ((var15 & 1024) != 0) {
-            var14 = false;
-         }
-
-         this(var1, var2, var3, var5, var7, var9, var10, var11, var12, var13, var14);
-      }
+      this(var1, var2, var3, var5, var7, var9, var10, var11, var12, ((var15 & 512) != 0 ? (false) : var13), ((var15 & 1024) != 0 ? (false) : var14));
+   }
 
       @NotNull
       public final Vec3 getDeltaA() {
@@ -603,7 +591,7 @@ public final class VehicleImpactModel {
       GEAR;
 
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<VehicleImpactModel.Zone> getEntries() {

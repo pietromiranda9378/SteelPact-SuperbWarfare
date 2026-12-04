@@ -99,7 +99,7 @@ public final class DroneRenderer extends GeoEntityRenderer<DroneEntity> {
          if (Intrinsics.areEqual(this.entityNameCache, attached) && this.entityCache != null) {
             renderEntity = this.entityCache;
          } else {
-            renderEntity = EntityType.byString(attached).map(DroneRenderer::renderAttachments$lambda$1).orElse(null);
+            renderEntity = EntityType.byString(attached).map(_a0 -> DroneRenderer.renderAttachments$lambda$1(tmp0, _a0)).orElse(null);
             if (renderEntity == null) {
                return;
             }

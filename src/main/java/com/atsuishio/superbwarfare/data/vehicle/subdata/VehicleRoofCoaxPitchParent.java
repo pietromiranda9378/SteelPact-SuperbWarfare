@@ -28,7 +28,7 @@ public enum VehicleRoofCoaxPitchParent {
       return EnumsKt.createAnnotatedEnumSerializer("com.atsuishio.superbwarfare.data.vehicle.subdata.VehicleRoofCoaxPitchParent", var10001, var0, var1, null);
    });
    // $VF: synthetic field
-   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
    @NotNull
    public static EnumEntries<VehicleRoofCoaxPitchParent> getEntries() {

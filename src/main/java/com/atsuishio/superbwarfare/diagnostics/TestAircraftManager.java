@@ -728,7 +728,7 @@ public final class TestAircraftManager {
       }
 
       public final void setAnchor(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.anchor = var1;
       }
 

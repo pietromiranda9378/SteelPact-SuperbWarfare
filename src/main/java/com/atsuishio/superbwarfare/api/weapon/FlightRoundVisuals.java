@@ -568,7 +568,7 @@ public final class FlightRoundVisuals {
          state.getStates().remove(0);
       }
 
-      PacketTarget var10000 = PacketDistributor.TRACKING_ENTITY_AND_SELF.with(FlightRoundVisuals::send$lambda$4);
+      PacketTarget var10000 = PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> FlightRoundVisuals.send$lambda$4(state));
       Intrinsics.checkNotNullExpressionValue(var10000, "with(...)");
       MinecraftUtil.sendPacketTo(var10000, message);
    }
@@ -648,28 +648,8 @@ public final class FlightRoundVisuals {
          int var15,
          DefaultConstructorMarker var16
       ) {
-         if ((var15 & 8) != 0) {
-            var4 = new ArrayList();
-         }
-
-         if ((var15 & 128) != 0) {
-            var9 = false;
-         }
-
-         if ((var15 & 256) != 0) {
-            var10 = Long.MIN_VALUE;
-         }
-
-         if ((var15 & 512) != 0) {
-            var12 = 0.0;
-         }
-
-         if ((var15 & 1024) != 0) {
-            var14 = new FlightRoundStepBoundary(var2.getPosition(), var2.getVelocity());
-         }
-
-         this(var1, var2, var3, var4, var5, var6, var7, var9, var10, var12, var14);
-      }
+      this(var1, var2, var3, ((var15 & 8) != 0 ? (new ArrayList()) : var4), var5, var6, var7, ((var15 & 128) != 0 ? (false) : var9), ((var15 & 256) != 0 ? (Long.MIN_VALUE) : var10), ((var15 & 512) != 0 ? (0.0) : var12), ((var15 & 1024) != 0 ? (new FlightRoundStepBoundary(var2.getPosition(), var2.getVelocity())) : var14));
+   }
 
       @NotNull
       public final VehicleEntity getSource() {
@@ -697,7 +677,7 @@ public final class FlightRoundVisuals {
       }
 
       public final void setStepStart(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.stepStart = var1;
       }
 
@@ -707,7 +687,7 @@ public final class FlightRoundVisuals {
       }
 
       public final void setStepVelocity(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.stepVelocity = var1;
       }
 

@@ -83,9 +83,9 @@ public final class VehicleReticles {
    @SubscribeEvent
    public final void setup(@NotNull FMLClientSetupEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
-      this.registerCoverageCheck((Function0<VehicleReticles.Loaded>)(new Function0<VehicleReticles.Loaded>(this) {
+      this.registerCoverageCheck((Function0<VehicleReticles.Loaded>)(new Function0<VehicleReticles.Loaded>() {
          public final VehicleReticles.Loaded invoke() {
-            return ((VehicleReticles)this.receiver).current();
+            return ((VehicleReticles)(this)).current();
          }
 
          // $VF: synthetic method
@@ -93,24 +93,19 @@ public final class VehicleReticles {
          public Object invoke() {
             return this.invoke();
          }
-      }), (Function1<? super String, Boolean>)(new Function1<String, Boolean>(this) {
+      }), (Function1<? super String, Boolean>)(new Function1<String, Boolean>() {
          public final Boolean invoke(String p0) {
             Intrinsics.checkNotNullParameter(p0, "p0");
-            return ((VehicleReticles)this.receiver).isRegisteredEntity(p0);
+            return ((VehicleReticles)(this)).isRegisteredEntity(p0);
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public Object invoke(Object p1) {
-            return this.invoke((String)p1);
-         }
       }));
    }
 
    public final void registerCoverageCheck(@NotNull Function0<VehicleReticles.Loaded> state, @NotNull Function1<? super String, Boolean> registered) {
       Intrinsics.checkNotNullParameter(state, "state");
       Intrinsics.checkNotNullParameter(registered, "registered");
-      VehicleDataChecks.register(VehicleReticles::registerCoverageCheck$lambda$2);
+      VehicleDataChecks.register(_a0 -> VehicleReticles.registerCoverageCheck$lambda$2(state, registered, _a0));
    }
 
    private final boolean isRegisteredEntity(String id) {
@@ -147,7 +142,7 @@ public final class VehicleReticles {
          Intrinsics.checkNotNullExpressionValue(var23, "getPath(...)");
          if (StringsKt.startsWith(var23, "vehicle_reticles/families/", false)) {
             Intrinsics.checkNotNull(locationx);
-            VehicleReticleFamily family = this.parse(locationx, VehicleReticles::load$lambda$4);
+            VehicleReticleFamily family = this.parse(locationx, () -> VehicleReticles.load$lambda$4(resource));
             String var24 = locationx.getPath();
             Intrinsics.checkNotNullExpressionValue(var24, "getPath(...)");
             String fileId = StringsKt.removeSuffix(StringsKt.substringAfterLast$default(var24, '/', null, 2, null), ".json");
@@ -172,7 +167,7 @@ public final class VehicleReticles {
             if (Intrinsics.areEqual(locationx.getPath(), "vehicle_reticles/assignments.json")) {
                Intrinsics.checkNotNull(locationx);
 
-               for (VehicleReticleAssignment entry : (List)this.parse(locationx, VehicleReticles::load$lambda$6)) {
+               for (VehicleReticleAssignment entry : (List)this.parse(locationx, () -> VehicleReticles.load$lambda$6(resource, families))) {
                   String namespace = StringsKt.substringBefore$default(entry.getVehicleId(), ':', null, 2, null);
                   if (!Intrinsics.areEqual(namespace, locationx.getNamespace())) {
                      throw new IllegalStateException(locationx + " assigns " + entry.getVehicleId() + ": each mod lists only its own vehicles");
@@ -400,45 +395,35 @@ public final class VehicleReticles {
 
    public final void reportUnassigned(@NotNull String station) {
       Intrinsics.checkNotNullParameter(station, "station");
-      logger.log("unassigned:" + station, VehicleReticles::reportUnassigned$lambda$13);
+      logger.log("unassigned:" + station, _a0 -> VehicleReticles.reportUnassigned$lambda$13(station, _a0));
    }
 
    public final void reportMissingRange(@NotNull String detail) {
       Intrinsics.checkNotNullParameter(detail, "detail");
-      logger.log("fcs-range:" + detail, VehicleReticles::reportMissingRange$lambda$14);
+      logger.log("fcs-range:" + detail, _a0 -> VehicleReticles.reportMissingRange$lambda$14(detail, _a0));
    }
 
    private static final void register$lambda$1(ResourceManager manager) {
       VehicleReticles var10000 = INSTANCE;
       Intrinsics.checkNotNull(manager);
-      VehicleReticles.Loaded state = var10000.load(manager, (Function1<? super String, Boolean>)(new Function1<String, Boolean>(INSTANCE) {
+      VehicleReticles.Loaded state = var10000.load(manager, (Function1<? super String, Boolean>)(new Function1<String, Boolean>() {
          public final Boolean invoke(String p0) {
             Intrinsics.checkNotNullParameter(p0, "p0");
-            return ((VehicleReticles)this.receiver).isRegisteredEntity(p0);
+            return ((VehicleReticles)(INSTANCE)).isRegisteredEntity(p0);
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public Object invoke(Object p1) {
-            return this.invoke((String)p1);
-         }
       }));
       loaded = state;
       List var4 = INSTANCE.loadedVehicleData();
       if (var4 != null) {
          List it = var4;
          int $i$a$_let_VehicleReticles$register$1$1 = 0;
-         INSTANCE.checkCoverage(state, it, (Function1<? super String, Boolean>)(new Function1<String, Boolean>(INSTANCE) {
+         INSTANCE.checkCoverage(state, it, (Function1<? super String, Boolean>)(new Function1<String, Boolean>() {
             public final Boolean invoke(String p0) {
                Intrinsics.checkNotNullParameter(p0, "p0");
-               return ((VehicleReticles)this.receiver).isRegisteredEntity(p0);
+               return ((VehicleReticles)(INSTANCE)).isRegisteredEntity(p0);
             }
 
-            // $VF: synthetic method
-            // $VF: bridge method
-            public Object invoke(Object p1) {
-               return this.invoke((String)p1);
-            }
          }));
       }
    }

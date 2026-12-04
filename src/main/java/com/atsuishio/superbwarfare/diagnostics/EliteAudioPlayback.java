@@ -59,16 +59,11 @@ public final class EliteAudioPlayback {
             ClientLevel var11 = Minecraft.getInstance().level;
             long tick = var11 != null ? var11.getGameTime() : 0L;
             Sequence $this$forEach$iv = SequencesKt.take(
-               SequencesKt.filterNot(CollectionsKt.asSequence(instances), (Function1)(new Function1<SoundInstance, Boolean>(playing) {
+               SequencesKt.filterNot(CollectionsKt.asSequence(instances), (Function1)(new Function1<SoundInstance, Boolean>() {
                   public final Boolean invoke(SoundInstance p0) {
-                     return ((IdentityHashMap)this.receiver).containsKey(p0);
+                     return ((IdentityHashMap)(playing)).containsKey(p0);
                   }
 
-                  // $VF: synthetic method
-                  // $VF: bridge method
-                  public Object invoke(Object p1) {
-                     return this.invoke((SoundInstance)p1);
-                  }
                })), RangesKt.coerceAtLeast(2048 - playing.size(), 0)
             );
             int $i$f$forEach = 0;
@@ -337,16 +332,8 @@ public final class EliteAudioPlayback {
 
       // $VF: synthetic method
       public Playback(UUID var1, long var2, long var4, boolean var6, boolean var7, int var8, DefaultConstructorMarker var9) {
-         if ((var8 & 8) != 0) {
-            var6 = false;
-         }
-
-         if ((var8 & 16) != 0) {
-            var7 = false;
-         }
-
-         this(var1, var2, var4, var6, var7);
-      }
+      this(var1, var2, var4, ((var8 & 8) != 0 ? (false) : var6), ((var8 & 16) != 0 ? (false) : var7));
+   }
 
       @NotNull
       public final UUID getId() {

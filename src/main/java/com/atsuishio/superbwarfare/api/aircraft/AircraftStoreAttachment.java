@@ -2899,12 +2899,8 @@ public final class AircraftStoreAttachment {
 
       // $VF: synthetic method
       public AdapterPlacement(int var1, Vec3 var2, AircraftStoreAttachment.RackAdapter var3, Vec3 var4, int var5, DefaultConstructorMarker var6) {
-         if ((var5 & 8) != 0) {
-            var4 = null;
-         }
-
-         this(var1, var2, var3, var4);
-      }
+      this(var1, var2, var3, ((var5 & 8) != 0 ? (null) : var4));
+   }
 
       public final int getPosition() {
          return this.position;
@@ -3072,40 +3068,8 @@ public final class AircraftStoreAttachment {
 
       // $VF: synthetic method
       public Anchors(Vec3 var1, Vec3 var2, Vec3 var3, Vec3 var4, String var5, double var6, Vec3 var8, boolean var9, int var10, DefaultConstructorMarker var11) {
-         if ((var10 & 1) != 0) {
-            var1 = Vec3.ZERO;
-         }
-
-         if ((var10 & 2) != 0) {
-            var2 = null;
-         }
-
-         if ((var10 & 4) != 0) {
-            var3 = null;
-         }
-
-         if ((var10 & 8) != 0) {
-            var4 = null;
-         }
-
-         if ((var10 & 16) != 0) {
-            var5 = "-Z";
-         }
-
-         if ((var10 & 32) != 0) {
-            var6 = 1.0;
-         }
-
-         if ((var10 & 64) != 0) {
-            var8 = Vec3.ZERO;
-         }
-
-         if ((var10 & 128) != 0) {
-            var9 = false;
-         }
-
-         this(var1, var2, var3, var4, var5, var6, var8, var9);
-      }
+      this(((var10 & 1) != 0 ? (Vec3.ZERO) : var1), ((var10 & 2) != 0 ? (null) : var2), ((var10 & 4) != 0 ? (null) : var3), ((var10 & 8) != 0 ? (null) : var4), ((var10 & 16) != 0 ? ("-Z") : var5), ((var10 & 32) != 0 ? (1.0) : var6), ((var10 & 64) != 0 ? (Vec3.ZERO) : var8), ((var10 & 128) != 0 ? (false) : var9));
+   }
 
       @NotNull
       public final Vec3 getTop() {
@@ -3479,7 +3443,7 @@ public final class AircraftStoreAttachment {
       @NotNull
       private final String key;
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       private Face(String key) {
          this.key = key;
@@ -3716,16 +3680,8 @@ public final class AircraftStoreAttachment {
 
       // $VF: synthetic method
       public Placement(Vec3 var1, AircraftStoreAttachment.Face var2, Vec3 var3, Vec3 var4, int var5, Vec3 var6, int var7, DefaultConstructorMarker var8) {
-         if ((var7 & 16) != 0) {
-            var5 = -1;
-         }
-
-         if ((var7 & 32) != 0) {
-            var6 = null;
-         }
-
-         this(var1, var2, var3, var4, var5, var6);
-      }
+      this(var1, var2, var3, var4, ((var7 & 16) != 0 ? (-1) : var5), ((var7 & 32) != 0 ? (null) : var6));
+   }
 
       @NotNull
       public final Vec3 getPoint() {
@@ -3955,32 +3911,8 @@ public final class AircraftStoreAttachment {
          int var8,
          DefaultConstructorMarker var9
       ) {
-         if ((var8 & 2) != 0) {
-            var2 = Vec3.ZERO;
-         }
-
-         if ((var8 & 4) != 0) {
-            var3 = AircraftStoreAttachment.Face.BOTTOM;
-         }
-
-         if ((var8 & 8) != 0) {
-            var4 = null;
-         }
-
-         if ((var8 & 16) != 0) {
-            var5 = SetsKt.emptySet();
-         }
-
-         if ((var8 & 32) != 0) {
-            var6 = null;
-         }
-
-         if ((var8 & 64) != 0) {
-            var7 = null;
-         }
-
-         this(var1, var2, var3, var4, var5, var6, var7);
-      }
+      this(var1, ((var8 & 2) != 0 ? (Vec3.ZERO) : var2), ((var8 & 4) != 0 ? (AircraftStoreAttachment.Face.BOTTOM) : var3), ((var8 & 8) != 0 ? (null) : var4), ((var8 & 16) != 0 ? (SetsKt.emptySet()) : var5), ((var8 & 32) != 0 ? (null) : var6), ((var8 & 64) != 0 ? (null) : var7));
+   }
 
       @NotNull
       public final AircraftStoreAttachment.RackAdapter getAdapter() {
@@ -4402,32 +4334,8 @@ public final class AircraftStoreAttachment {
          int var12,
          DefaultConstructorMarker var13
       ) {
-         if ((var12 & 16) != 0) {
-            var5 = null;
-         }
-
-         if ((var12 & 32) != 0) {
-            var6 = null;
-         }
-
-         if ((var12 & 64) != 0) {
-            var7 = 1.0;
-         }
-
-         if ((var12 & 128) != 0) {
-            var9 = "-Z";
-         }
-
-         if ((var12 & 256) != 0) {
-            var10 = 0;
-         }
-
-         if ((var12 & 512) != 0) {
-            var11 = 0;
-         }
-
-         this(var1, var2, var3, var4, var5, var6, var7, var9, var10, var11);
-      }
+      this(var1, var2, var3, var4, ((var12 & 16) != 0 ? (null) : var5), ((var12 & 32) != 0 ? (null) : var6), ((var12 & 64) != 0 ? (1.0) : var7), ((var12 & 128) != 0 ? ("-Z") : var9), ((var12 & 256) != 0 ? (0) : var10), ((var12 & 512) != 0 ? (0) : var11));
+   }
 
       @NotNull
       public final ResourceLocation getModel() {
@@ -4902,28 +4810,8 @@ public final class AircraftStoreAttachment {
 
       // $VF: synthetic method
       public Station(Vec3 var1, AircraftStoreAttachment.Face var2, Set var3, Set var4, Set var5, Vec3 var6, int var7, DefaultConstructorMarker var8) {
-         if ((var7 & 2) != 0) {
-            var2 = AircraftStoreAttachment.Face.BOTTOM;
-         }
-
-         if ((var7 & 4) != 0) {
-            var3 = null;
-         }
-
-         if ((var7 & 8) != 0) {
-            var4 = null;
-         }
-
-         if ((var7 & 16) != 0) {
-            var5 = SetsKt.emptySet();
-         }
-
-         if ((var7 & 32) != 0) {
-            var6 = null;
-         }
-
-         this(var1, var2, var3, var4, var5, var6);
-      }
+      this(var1, ((var7 & 2) != 0 ? (AircraftStoreAttachment.Face.BOTTOM) : var2), ((var7 & 4) != 0 ? (null) : var3), ((var7 & 8) != 0 ? (null) : var4), ((var7 & 16) != 0 ? (SetsKt.emptySet()) : var5), ((var7 & 32) != 0 ? (null) : var6));
+   }
 
       @NotNull
       public final Vec3 getPoint() {

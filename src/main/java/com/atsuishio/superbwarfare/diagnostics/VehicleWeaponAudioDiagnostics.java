@@ -158,7 +158,7 @@ public final class VehicleWeaponAudioDiagnostics {
       CLIENT_RESOLVED;
 
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<VehicleWeaponAudioDiagnostics.Disposition> getEntries() {

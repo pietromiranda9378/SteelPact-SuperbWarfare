@@ -61,11 +61,7 @@ public final class FarTerrainAck extends ServerPacketPayload {
 
    // $VF: synthetic method
    public FarTerrainAck(String var1, String var2, long var3, List var5, int var6, DefaultConstructorMarker var7) {
-      if ((var6 & 8) != 0) {
-         var5 = CollectionsKt.emptyList();
-      }
-
-      this(var1, var2, var3, var5);
+      this(var1, var2, var3, ((var6 & 8) != 0 ? (CollectionsKt.emptyList()) : var5));
    }
 
    @NotNull

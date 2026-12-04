@@ -114,7 +114,7 @@ public final class AircraftLaserLauncher {
                            }
                         }
 
-                        GunData datax = GunData.Companion.from(new ItemStack((ItemLike)ModItems.VEHICLE_GUN.get()), AircraftLaserLauncher::launch$lambda$0);
+                        GunData datax = GunData.Companion.from(new ItemStack((ItemLike)ModItems.VEHICLE_GUN.get()), () -> AircraftLaserLauncher.launch$lambda$0(rawGun));
                         if (!Intrinsics.areEqual(ProjectileFactoryKt.resolvedProfileId(datax.get(GunProp.PROJECTILE)), profileId)) {
                            return false;
                         }

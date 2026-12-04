@@ -79,7 +79,7 @@ public final class TowEntity extends GeoVehicleEntity {
    }
 
    public final void setLoaded(boolean var1) {
-      EntityUtilKt.setValue(LOADED, this, $$delegatedProperties[0], value);
+      EntityUtilKt.setValue(LOADED, this, $$delegatedProperties[0], b);
    }
 
    private static Object getLoaded$delegate(TowEntity var0) {
@@ -91,7 +91,7 @@ public final class TowEntity extends GeoVehicleEntity {
    }
 
    public final void setReloadCooldown(int var1) {
-      EntityUtilKt.setValue(RELOAD_COOLDOWN, this, $$delegatedProperties[1], value);
+      EntityUtilKt.setValue(RELOAD_COOLDOWN, this, $$delegatedProperties[1], i);
    }
 
    private static Object getReloadCooldown$delegate(TowEntity var0) {
@@ -139,7 +139,7 @@ public final class TowEntity extends GeoVehicleEntity {
 
                Level level = this.level();
                if (level instanceof ServerLevel && this.getReloadCooldown() == 0) {
-                  this.modifyGunData(0, TowEntity::interact$lambda$1);
+                  this.modifyGunData(0, _a0 -> TowEntity.interact$lambda$1(player, _a0));
                   this.setLoaded(true);
                   VehicleReloadAudio.playOperatorCue((Entity)player, (SoundEvent)ModSounds.TYPE_63_RELOAD.get(), 1.0F, super.random.nextFloat() * 0.1F + 0.9F);
                } else {
@@ -199,7 +199,7 @@ public final class TowEntity extends GeoVehicleEntity {
          int coolDown = (int)Math.ceil(20.0F / ((float)this.vehicleWeaponRpm(0) / 60));
          this.setReloadCooldown(coolDown);
 
-         for (Entity entity : this.level().getEntities(EntityTypeTest.forClass(Entity.class), ab, TowEntity::vehicleShootResult$lambda$3)) {
+         for (Entity entity : this.level().getEntities(EntityTypeTest.forClass(Entity.class), ab, _a0 -> TowEntity.vehicleShootResult$lambda$3(tmp0, _a0))) {
             RegistryAccess var10001 = entity.level().registryAccess();
             Intrinsics.checkNotNullExpressionValue(var10001, "registryAccess(...)");
             entity.hurt(ModDamageTypes.causeBurnDamage(var10001, (Entity)living), 30 - 2 * entity.distanceTo(this));

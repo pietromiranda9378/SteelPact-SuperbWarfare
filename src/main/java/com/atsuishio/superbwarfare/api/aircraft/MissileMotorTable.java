@@ -676,76 +676,8 @@ public final class MissileMotorTable {
          int var41,
          DefaultConstructorMarker var42
       ) {
-         if ((var41 & 4096) != 0) {
-            var23 = null;
-         }
-
-         if ((var41 & 8192) != 0) {
-            var24 = 1.0;
-         }
-
-         if ((var41 & 16384) != 0) {
-            var26 = "SMOKY";
-         }
-
-         if ((var41 & 32768) != 0) {
-            var27 = 0.3;
-         }
-
-         if ((var41 & 65536) != 0) {
-            var29 = false;
-         }
-
-         if ((var41 & 131072) != 0) {
-            var30 = 16.0;
-         }
-
-         if ((var41 & 262144) != 0) {
-            var32 = 0.0;
-         }
-
-         if ((var41 & 524288) != 0) {
-            var34 = 0.0;
-         }
-
-         if ((var41 & 1048576) != 0) {
-            var36 = 0.0;
-         }
-
-         if ((var41 & 2097152) != 0) {
-            var38 = 18.0;
-         }
-
-         if ((var41 & 4194304) != 0) {
-            var40 = "";
-         }
-
-         this(
-            var1,
-            var2,
-            var4,
-            var6,
-            var7,
-            var9,
-            var11,
-            var13,
-            var15,
-            var17,
-            var19,
-            var21,
-            var23,
-            var24,
-            var26,
-            var27,
-            var29,
-            var30,
-            var32,
-            var34,
-            var36,
-            var38,
-            var40
-         );
-      }
+      this(var1, var2, var4, var6, var7, var9, var11, var13, var15, var17, var19, var21, ((var41 & 4096) != 0 ? (null) : var23), ((var41 & 8192) != 0 ? (1.0) : var24), ((var41 & 16384) != 0 ? ("SMOKY") : var26), ((var41 & 32768) != 0 ? (0.3) : var27), ((var41 & 65536) != 0 ? (false) : var29), ((var41 & 131072) != 0 ? (16.0) : var30), ((var41 & 262144) != 0 ? (0.0) : var32), ((var41 & 524288) != 0 ? (0.0) : var34), ((var41 & 1048576) != 0 ? (0.0) : var36), ((var41 & 2097152) != 0 ? (18.0) : var38), ((var41 & 4194304) != 0 ? ("") : var40));
+   }
 
       @NotNull
       public final String getId() {
@@ -1498,16 +1430,8 @@ public final class MissileMotorTable {
          int var17,
          DefaultConstructorMarker var18
       ) {
-         if ((var17 & 128) != 0) {
-            var14 = false;
-         }
-
-         if ((var17 & 256) != 0) {
-            var15 = 0.0;
-         }
-
-         this(var1, var2, var4, var6, var8, var10, var12, var14, var15);
-      }
+      this(var1, var2, var4, var6, var8, var10, var12, ((var17 & 128) != 0 ? (false) : var14), ((var17 & 256) != 0 ? (0.0) : var15));
+   }
 
       @NotNull
       public final String getKind() {

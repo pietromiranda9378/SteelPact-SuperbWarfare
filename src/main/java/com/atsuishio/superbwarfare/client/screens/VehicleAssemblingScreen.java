@@ -181,7 +181,7 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
          RecipeManager recipeManager = level.getRecipeManager();
 
          for (VehicleAssemblingRecipe recipe : recipeManager.getAllRecipesFor((RecipeType)ModRecipes.VEHICLE_ASSEMBLING_TYPE.get())) {
-            this.recipes.computeIfAbsent(recipe.category, VehicleAssemblingScreen::initRecipes$lambda$1).add(recipe.getId());
+            this.recipes.computeIfAbsent(recipe.category, _a0 -> VehicleAssemblingScreen.initRecipes$lambda$1(tmp0, _a0)).add(recipe.getId());
          }
 
          this.currentRecipes = this.recipes.get(this.currentCategory);
@@ -609,7 +609,7 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
                if (Intrinsics.areEqual(this.entityNameCache, key) && this.entityCache != null) {
                   renderEntity = this.entityCache;
                } else {
-                  renderEntity = EntityType.byString(key).map(VehicleAssemblingScreen::renderModel$lambda$14).orElse(null);
+                  renderEntity = EntityType.byString(key).map(_a0 -> VehicleAssemblingScreen.renderModel$lambda$14(tmp0, _a0)).orElse(null);
                   if (renderEntity != null) {
                      this.entityNameCache = key;
                      this.entityCache = renderEntity;

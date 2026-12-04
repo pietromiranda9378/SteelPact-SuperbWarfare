@@ -48,7 +48,7 @@ public final class ProjectileDrawReport {
          Intrinsics.checkNotNullExpressionValue(var10001, "getUUID(...)");
          Vec3 var10003 = entity.getDeltaMovement();
          Intrinsics.checkNotNullExpressionValue(var10003, "getDeltaMovement(...)");
-         double back = var10000.note(var10001, drawn, var10003, replay, nowNs, stallEndNs, clockStale, ProjectileDrawReport::drawn$lambda$0);
+         double back = var10000.note(var10001, drawn, var10003, replay, nowNs, stallEndNs, clockStale, () -> ProjectileDrawReport.drawn$lambda$0(entity));
          if (back > 0.05) {
             Logger var13 = Mod.LOGGER;
             String var11 = "%.3f";

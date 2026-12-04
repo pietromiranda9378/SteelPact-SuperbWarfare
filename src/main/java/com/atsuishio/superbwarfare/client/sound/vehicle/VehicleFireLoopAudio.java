@@ -267,7 +267,7 @@ public final class VehicleFireLoopAudio {
    private final void update(Minecraft mc, VehicleFireLoopAudio.Burst burst, long now) {
       VehicleEntity vehicle = burst.getVehicle();
       FireLoopInfo info = burst.getInfo();
-      boolean firing = burst.getState().read(VehicleFireLoopAudio::update$lambda$6);
+      boolean firing = burst.getState().read(_a0 -> VehicleFireLoopAudio.update$lambda$6(vehicle, _a0));
       if (firing || burst.getState().getActive() || burst.getNear() != null) {
          Vec3 camera = mc.gameRenderer.getMainCamera().getPosition();
          boolean crew = (mc.player != null ? mc.player.getRootVehicle() : null) == vehicle;

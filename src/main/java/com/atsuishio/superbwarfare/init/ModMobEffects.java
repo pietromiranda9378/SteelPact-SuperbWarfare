@@ -46,7 +46,7 @@ public final class ModMobEffects {
    public final <T extends MobEffect> RegistryObject<MobEffect> register(@NotNull String name, @NotNull T effect) {
       Intrinsics.checkNotNullParameter(name, "name");
       Intrinsics.checkNotNullParameter(effect, "effect");
-      RegistryObject var10000 = REGISTRY.register(name, ModMobEffects::register$lambda$0);
+      RegistryObject var10000 = REGISTRY.register(name, () -> ModMobEffects.register$lambda$0(effect));
       Intrinsics.checkNotNullExpressionValue(var10000, "register(...)");
       return var10000;
    }

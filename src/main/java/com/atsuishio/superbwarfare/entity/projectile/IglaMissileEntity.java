@@ -200,7 +200,7 @@ public class IglaMissileEntity extends MissileProjectile implements BasicGeoProj
       Vec3 velocity = this.getDeltaMovement();
       Vec3 dir = velocity.lengthSqr() > 1.0E-6 ? velocity.normalize() : this.getLookAngle();
       AABB box = this.getBoundingBox().inflate(36.0);
-      List flares = this.level().getEntitiesOfClass(FlareDecoyEntity.class, box, IglaMissileEntity::evaluateKinematicFlareDecoy$lambda$3);
+      List flares = this.level().getEntitiesOfClass(FlareDecoyEntity.class, box, _a0 -> IglaMissileEntity.evaluateKinematicFlareDecoy$lambda$3(tmp0, _a0));
       if (flares.isEmpty()) {
          return null;
       } else {

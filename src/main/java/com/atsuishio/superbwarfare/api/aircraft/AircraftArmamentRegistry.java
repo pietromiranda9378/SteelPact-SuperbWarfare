@@ -486,7 +486,7 @@ public final class AircraftArmamentRegistry {
          aircraft = MapsKt.plus(aircraft, TuplesKt.to(id, definition));
          stores = MapsKt.plus(stores, fixtureStores);
          int var13 = revision++;
-         return AircraftArmamentRegistry::installDiagnosticFixture$lambda$12;
+         return () -> AircraftArmamentRegistry.installDiagnosticFixture$lambda$12(oldAircraft, oldStores);
       }
    }
 

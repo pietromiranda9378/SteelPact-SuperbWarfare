@@ -933,24 +933,8 @@ public final class AircraftSensorDisplay {
 
       // $VF: synthetic method
       public View(Vec3 var1, Vec3 var2, String var3, float var4, float var5, float var6, boolean var7, int var8, DefaultConstructorMarker var9) {
-         if ((var8 & 8) != 0) {
-            var4 = 38.0F;
-         }
-
-         if ((var8 & 16) != 0) {
-            var5 = 0.0F;
-         }
-
-         if ((var8 & 32) != 0) {
-            var6 = 0.0F;
-         }
-
-         if ((var8 & 64) != 0) {
-            var7 = false;
-         }
-
-         this(var1, var2, var3, var4, var5, var6, var7);
-      }
+      this(var1, var2, var3, ((var8 & 8) != 0 ? (38.0F) : var4), ((var8 & 16) != 0 ? (0.0F) : var5), ((var8 & 32) != 0 ? (0.0F) : var6), ((var8 & 64) != 0 ? (false) : var7));
+   }
 
       @NotNull
       public final Vec3 getEye() {

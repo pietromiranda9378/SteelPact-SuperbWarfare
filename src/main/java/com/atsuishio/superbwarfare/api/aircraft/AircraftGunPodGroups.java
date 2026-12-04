@@ -258,7 +258,7 @@ public final class AircraftGunPodGroups {
             } else {
                List bank = var19;
                List own = vehicle.getWeaponIds(0);
-               return this.pilotBank$superbwarfare(bank, selection.getWeaponName(), AircraftGunPodGroups::bank$lambda$9);
+               return this.pilotBank$superbwarfare(bank, selection.getWeaponName(), _a0 -> AircraftGunPodGroups.bank$lambda$9(own, vehicle, _a0));
             }
          }
       }
@@ -365,7 +365,7 @@ public final class AircraftGunPodGroups {
             }
 
             List bank = (List)destination$iv$iv;
-            return this.sameType$superbwarfare(bank, AircraftGunPodGroups::pilotBankTypes$lambda$14);
+            return this.sameType$superbwarfare(bank, _a0 -> AircraftGunPodGroups.pilotBankTypes$lambda$14(vehicle, _a0));
          }
       }
    }

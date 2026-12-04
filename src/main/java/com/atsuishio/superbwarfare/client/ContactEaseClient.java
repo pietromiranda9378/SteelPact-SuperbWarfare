@@ -302,7 +302,7 @@ public final class ContactEaseClient {
       Entity best = null;
       double bestDistance = 1.5;
 
-      for (Entity e : level.getEntities(round, new AABB(point, point).inflate(3.5), ContactEaseClient::bodyAt$lambda$4)) {
+      for (Entity e : level.getEntities(round, new AABB(point, point).inflate(3.5), _a0 -> ContactEaseClient.bodyAt$lambda$4(tmp0, _a0))) {
          if (shooterId == null || e.getId() != shooterId) {
             AABB var10001 = e.getBoundingBox();
             Intrinsics.checkNotNullExpressionValue(var10001, "getBoundingBox(...)");

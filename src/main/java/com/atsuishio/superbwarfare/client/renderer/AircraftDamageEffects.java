@@ -88,7 +88,7 @@ public final class AircraftDamageEffects {
          Minecraft mc = Minecraft.getInstance();
          if (mc.level != null && !mc.isPaused()) {
             int budget = tick++;
-            seen.entrySet().removeIf(AircraftDamageEffects::tick$lambda$1);
+            seen.entrySet().removeIf(_a0 -> AircraftDamageEffects.tick$lambda$1(tmp0, _a0));
             budget = 48;
 
             for (Object var10000 : seen.keySet()) {

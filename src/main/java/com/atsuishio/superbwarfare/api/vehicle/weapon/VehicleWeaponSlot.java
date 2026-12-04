@@ -23,7 +23,7 @@ public enum VehicleWeaponSlot {
       LazyThreadSafetyMode.PUBLICATION, () -> EnumsKt.createSimpleEnumSerializer("com.atsuishio.superbwarfare.api.vehicle.weapon.VehicleWeaponSlot", values())
    );
    // $VF: synthetic field
-   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
    @NotNull
    public static EnumEntries<VehicleWeaponSlot> getEntries() {

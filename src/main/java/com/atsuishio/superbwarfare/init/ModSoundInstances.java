@@ -128,7 +128,7 @@ public final class ModSoundInstances {
 
    private static final void init$lambda$1(VehicleEntity vehicle) {
       if (vehicle != null) {
-         VehicleNativeLoopSoundLifecycle.ensure(vehicle, VehicleNativeLoopSoundLifecycle.Channel.TRACK, ModSoundInstances::init$lambda$1$lambda$0);
+         VehicleNativeLoopSoundLifecycle.ensure(vehicle, VehicleNativeLoopSoundLifecycle.Channel.TRACK, () -> ModSoundInstances.init$lambda$1$lambda$0(vehicle));
       }
    }
 
@@ -138,7 +138,7 @@ public final class ModSoundInstances {
 
    private static final void init$lambda$3(VehicleEntity vehicle) {
       if (vehicle != null) {
-         VehicleNativeLoopSoundLifecycle.ensure(vehicle, VehicleNativeLoopSoundLifecycle.Channel.ENGINE, ModSoundInstances::init$lambda$3$lambda$2);
+         VehicleNativeLoopSoundLifecycle.ensure(vehicle, VehicleNativeLoopSoundLifecycle.Channel.ENGINE, () -> ModSoundInstances.init$lambda$3$lambda$2(vehicle));
       }
    }
 
@@ -165,7 +165,7 @@ public final class ModSoundInstances {
 
    private static final void init$lambda$8(VehicleEntity vehicle) {
       if (vehicle != null) {
-         VehicleNativeLoopSoundLifecycle.ensure(vehicle, VehicleNativeLoopSoundLifecycle.Channel.SWIM, ModSoundInstances::init$lambda$8$lambda$7);
+         VehicleNativeLoopSoundLifecycle.ensure(vehicle, VehicleNativeLoopSoundLifecycle.Channel.SWIM, () -> ModSoundInstances.init$lambda$8$lambda$7(vehicle));
       }
    }
 

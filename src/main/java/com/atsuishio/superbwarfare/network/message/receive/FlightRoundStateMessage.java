@@ -155,15 +155,7 @@ public final class FlightRoundStateMessage extends ClientPacketPayload {
       int var12,
       DefaultConstructorMarker var13
    ) {
-      if ((var12 & 128) != 0) {
-         var10 = false;
-      }
-
-      if ((var12 & 256) != 0) {
-         var11 = false;
-      }
-
-      this(var1, var2, var3, var5, var6, var7, var8, var10, var11);
+      this(var1, var2, var3, var5, var6, var7, var8, ((var12 & 128) != 0 ? (false) : var10), ((var12 & 256) != 0 ? (false) : var11));
    }
 
    @NotNull

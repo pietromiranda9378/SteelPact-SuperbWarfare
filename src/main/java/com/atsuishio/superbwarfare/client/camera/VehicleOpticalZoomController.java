@@ -521,12 +521,8 @@ public final class VehicleOpticalZoomController {
          int var10,
          DefaultConstructorMarker var11
       ) {
-         if ((var10 & 128) != 0) {
-            var8 = 0.0;
-         }
-
-         this(var1, var2, var3, var4, var5, var6, var7, var8);
-      }
+      this(var1, var2, var3, var4, var5, var6, var7, ((var10 & 128) != 0 ? (0.0) : var8));
+   }
 
       @NotNull
       public final UUID getPlayerUuid() {

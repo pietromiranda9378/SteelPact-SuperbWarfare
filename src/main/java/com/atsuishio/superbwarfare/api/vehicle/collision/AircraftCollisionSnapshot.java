@@ -155,7 +155,7 @@ public final class AircraftCollisionSnapshot {
       Intrinsics.checkNotNullParameter(start, "start");
       Intrinsics.checkNotNullParameter(end, "end");
       Sequence $this$minByOrNull$iv = SequencesKt.mapNotNull(
-         SequencesKt.filter(CollectionsKt.asSequence(this.parts), AircraftCollisionSnapshot::clip$lambda$6), AircraftCollisionSnapshot::clip$lambda$7
+         SequencesKt.filter(CollectionsKt.asSequence(this.parts), AircraftCollisionSnapshot::clip$lambda$6), _a0 -> AircraftCollisionSnapshot.clip$lambda$7(start, end, _a0)
       );
       int $i$f$minByOrNull = 0;
       Iterator iterator$iv = $this$minByOrNull$iv.iterator();

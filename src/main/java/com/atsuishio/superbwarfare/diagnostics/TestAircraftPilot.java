@@ -58,7 +58,7 @@ public final class TestAircraftPilot implements FixedWingExternalPilot {
    }
 
    public final void setArea(@NotNull TestAircraftArea var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.area = var1;
    }
 
@@ -180,9 +180,9 @@ public final class TestAircraftPilot implements FixedWingExternalPilot {
       public final TestAircraftTerrain terrainFor(@NotNull ServerLevel level) {
          Intrinsics.checkNotNullParameter(level, "level");
          ServerChunkCache source = level.getChunkSource();
-         Function2 var10000 = TestAircraftPilot.Companion::terrainFor$lambda$0;
-         Function2 var10001 = TestAircraftPilot.Companion::terrainFor$lambda$1;
-         Function2 var10002 = TestAircraftPilot.Companion::terrainFor$lambda$2;
+         Function2 var10000 = TestAircraftPilot.(_a0, _a1) -> Companion.terrainFor$lambda$0(source, _a0, _a1);
+         Function2 var10001 = TestAircraftPilot.(_a0, _a1) -> Companion.terrainFor$lambda$1(source, level, _a0, _a1);
+         Function2 var10002 = TestAircraftPilot.(_a0, _a1) -> Companion.terrainFor$lambda$2(source, level, _a0, _a1);
          Map $this$getOrPut$iv = TestAircraftPilot.estimatesByLevel;
          int $i$f$getOrPut = 0;
          Object value$iv = $this$getOrPut$iv.get(level);

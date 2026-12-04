@@ -66,7 +66,7 @@ public final class VehicleSettingsStore {
    }
 
    public final void setAircraftEffectsVolume(float value) {
-      this.effects = Companion.level(value);
+      this.effects = Companion.level(f);
    }
 
    public final void save(@NotNull Path path) {

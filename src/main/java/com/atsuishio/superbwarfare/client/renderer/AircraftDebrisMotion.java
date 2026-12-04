@@ -168,39 +168,7 @@ public final class AircraftDebrisMotion {
       int var18,
       DefaultConstructorMarker var19
    ) {
-      if ((var18 & 32) != 0) {
-         var7 = 0.024516625;
-      }
-
-      if ((var18 & 64) != 0) {
-         var9 = 0;
-      }
-
-      if ((var18 & 128) != 0) {
-         var10 = null;
-      }
-
-      if ((var18 & 256) != 0) {
-         var11 = WreckDebrisPhysics.Rest.ANY;
-      }
-
-      if ((var18 & 512) != 0) {
-         var12 = 0.55;
-      }
-
-      if ((var18 & 1024) != 0) {
-         var14 = 0.998;
-      }
-
-      if ((var18 & 2048) != 0) {
-         var16 = 200;
-      }
-
-      if ((var18 & 4096) != 0) {
-         var17 = 1200;
-      }
-
-      this(var1, var2, var3, var4, var5, var7, var9, var10, var11, var12, var14, var16, var17);
+      this(var1, var2, var3, var4, var5, ((var18 & 32) != 0 ? (0.024516625) : var7), ((var18 & 64) != 0 ? (0) : var9), ((var18 & 128) != 0 ? (null) : var10), ((var18 & 256) != 0 ? (WreckDebrisPhysics.Rest.ANY) : var11), ((var18 & 512) != 0 ? (0.55) : var12), ((var18 & 1024) != 0 ? (0.998) : var14), ((var18 & 2048) != 0 ? (200) : var16), ((var18 & 4096) != 0 ? (1200) : var17));
    }
 
    @NotNull
@@ -1063,16 +1031,8 @@ public final class AircraftDebrisMotion {
 
       // $VF: synthetic method
       public Contact(Vec3 var1, Vec3 var2, Vec3 var3, Double var4, int var5, DefaultConstructorMarker var6) {
-         if ((var5 & 4) != 0) {
-            var3 = null;
-         }
-
-         if ((var5 & 8) != 0) {
-            var4 = null;
-         }
-
-         this(var1, var2, var3, var4);
-      }
+      this(var1, var2, ((var5 & 4) != 0 ? (null) : var3), ((var5 & 8) != 0 ? (null) : var4));
+   }
 
       @NotNull
       public final Vec3 getPosition() {

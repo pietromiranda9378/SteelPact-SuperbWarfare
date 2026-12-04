@@ -257,7 +257,7 @@ public final class AircraftArmamentManager {
          } else {
             JsonObject chosen = INSTANCE.selection(vehicle);
             return AircraftTargetingPods.INSTANCE
-               .effective(def, AircraftArmamentManager::pod$lambda$1, AircraftArmamentManager::pod$lambda$2, AircraftArmamentManager::pod$lambda$3);
+               .effective(def, _a0 -> AircraftArmamentManager.pod$lambda$1(chosen, _a0), AircraftArmamentManager::pod$lambda$2, _a0 -> AircraftArmamentManager.pod$lambda$3(vehicle, _a0));
          }
       }
    }
@@ -278,9 +278,9 @@ public final class AircraftArmamentManager {
                : AircraftEcmPods.INSTANCE
                   .count(
                      def,
-                     AircraftArmamentManager::ecmPodCount$lambda$4,
+                     _a0 -> AircraftArmamentManager.ecmPodCount$lambda$4(chosen, _a0),
                      AircraftArmamentManager::ecmPodCount$lambda$5,
-                     AircraftArmamentManager::ecmPodCount$lambda$6
+                     _a0 -> AircraftArmamentManager.ecmPodCount$lambda$6(vehicle, _a0)
                   );
          }
       }
@@ -303,9 +303,9 @@ public final class AircraftArmamentManager {
                : AircraftEcmPods.INSTANCE
                   .extraCartridges(
                      def,
-                     AircraftArmamentManager::dispenserPodBonuses$lambda$7,
+                     _a0 -> AircraftArmamentManager.dispenserPodBonuses$lambda$7(chosen, _a0),
                      AircraftArmamentManager::dispenserPodBonuses$lambda$8,
-                     AircraftArmamentManager::dispenserPodBonuses$lambda$9
+                     _a0 -> AircraftArmamentManager.dispenserPodBonuses$lambda$9(vehicle, _a0)
                   );
          }
       }
@@ -324,9 +324,9 @@ public final class AircraftArmamentManager {
             ? 0.0
             : AircraftExternalFuelTanks.carriedLitres(
                def,
-               AircraftArmamentManager::externalFuelLitres$lambda$10,
+               _a0 -> AircraftArmamentManager.externalFuelLitres$lambda$10(chosen, _a0),
                AircraftArmamentManager::externalFuelLitres$lambda$11,
-               AircraftArmamentManager::externalFuelLitres$lambda$12
+               _a0 -> AircraftArmamentManager.externalFuelLitres$lambda$12(vehicle, _a0)
             );
       }
    }
@@ -535,7 +535,7 @@ public final class AircraftArmamentManager {
 
             List candidateMounts = var37;
             int cursor = vehicle.level().isClientSide ? 0 : INSTANCE.equipment(vehicle).getCompound("GroupCursor").getInt(gunName);
-            List ordered = AircraftWeaponGroups.INSTANCE.orderedLiveMounts(candidateMounts, cursor, AircraftArmamentManager::activeLaunchPosition$lambda$17);
+            List ordered = AircraftWeaponGroups.INSTANCE.orderedLiveMounts(candidateMounts, cursor, _a0 -> AircraftArmamentManager.activeLaunchPosition$lambda$17(vehicle, _a0));
             var10000 = (String)CollectionsKt.firstOrNull(ordered);
             if (var10000 == null) {
                var10000 = (String)CollectionsKt.firstOrNull(candidateMounts);
@@ -1241,7 +1241,7 @@ public final class AircraftArmamentManager {
       int capacity = var10000.mountCapacity(pair, var10002 != null ? var10002.getAsInt() : 1) * copies;
       return AircraftWreckBreakup.mask(vehicle) == 0 && !this.rotorcraft(vehicle)
          ? AircraftLoadoutCost.attached(capacity, fired, AircraftArmamentManager::liveRounds$lambda$36)
-         : AircraftLoadoutCost.attached(capacity, fired, AircraftArmamentManager::liveRounds$lambda$37);
+         : AircraftLoadoutCost.attached(capacity, fired, _a0 -> AircraftArmamentManager.liveRounds$lambda$37(vehicle, storeId, pair, store, copies, _a0));
    }
 
    // $VF: synthetic method
@@ -1467,7 +1467,7 @@ public final class AircraftArmamentManager {
                   throw new IllegalArgumentException(var19.toString());
                }
             } else {
-               items.merge(item, delta, AircraftArmamentManager::settle$lambda$50);
+               items.merge(item, delta, (_a0, _a1) -> AircraftArmamentManager.settle$lambda$50(tmp0, _a0, _a1));
             }
          }
 
@@ -1475,7 +1475,7 @@ public final class AircraftArmamentManager {
             new PlayerMainInvWrapper(player.getInventory()), new PlayerOffhandInvWrapper(player.getInventory())
          };
          CombinedInvWrapper inventory = new CombinedInvWrapper(var17);
-         AircraftLoadoutCost.settle((IItemHandler)inventory, items, AircraftArmamentManager::settle$lambda$51, AircraftArmamentManager::settle$lambda$52);
+         AircraftLoadoutCost.settle((IItemHandler)inventory, items, AircraftArmamentManager::settle$lambda$51, (_a0, _a1) -> AircraftArmamentManager.settle$lambda$52(player, _a0, _a1));
       }
    }
 
@@ -2299,7 +2299,7 @@ public final class AircraftArmamentManager {
             CompoundTag cursors = INSTANCE.equipment(vehicle).getCompound("GroupCursor");
 
             for (String mount : AircraftWeaponGroups.INSTANCE
-               .orderedLiveMounts(mounts, cursors.getInt(weaponId), AircraftArmamentManager::tryFireStore$lambda$78)) {
+               .orderedLiveMounts(mounts, cursors.getInt(weaponId), _a0 -> AircraftArmamentManager.tryFireStore$lambda$78(vehicle, _a0))) {
                try {
                   AircraftArmamentManager var25 = INSTANCE;
                   JsonObject var12 = new JsonObject();
@@ -3220,17 +3220,12 @@ public final class AircraftArmamentManager {
    private final String fittedMessage(String done, AircraftLoadoutCost.Plan plan) {
       return plan.getNet().isEmpty()
          ? done + "."
-         : StringsKt.take(done + " · " + AircraftLoadoutCost.summary(plan.getNet(), (Function1<? super String, String>)(new Function1<String, String>(this) {
+         : StringsKt.take(done + " · " + AircraftLoadoutCost.summary(plan.getNet(), (Function1<? super String, String>)(new Function1<String, String>() {
             public final String invoke(String p0) {
                Intrinsics.checkNotNullParameter(p0, "p0");
-               return ((AircraftArmamentManager)this.receiver).ammoName(p0);
+               return ((AircraftArmamentManager)(this)).ammoName(p0);
             }
 
-            // $VF: synthetic method
-            // $VF: bridge method
-            public Object invoke(Object p1) {
-               return this.invoke((String)p1);
-            }
          })), 240);
    }
 
@@ -5038,7 +5033,7 @@ public final class AircraftArmamentManager {
                   throw var29;
                }
 
-               var27.whenComplete(AircraftArmamentManager::designateAsync$lambda$203);
+               var27.whenComplete((_a0, _a1) -> AircraftArmamentManager.designateAsync$lambda$203(tmp0, _a0, _a1));
             }
          }
       }
@@ -6960,68 +6955,8 @@ public final class AircraftArmamentManager {
          int var25,
          DefaultConstructorMarker var26
       ) {
-         if ((var25 & 8) != 0) {
-            var6 = false;
-         }
-
-         if ((var25 & 16) != 0) {
-            var7 = new JsonObject();
-         }
-
-         if ((var25 & 32) != 0) {
-            var8 = 0L;
-         }
-
-         if ((var25 & 64) != 0) {
-            var10 = false;
-         }
-
-         if ((var25 & 128) != 0) {
-            var11 = -1;
-         }
-
-         if ((var25 & 256) != 0) {
-            var12 = "";
-         }
-
-         if ((var25 & 512) != 0) {
-            var13 = SetsKt.emptySet();
-         }
-
-         if ((var25 & 1024) != 0) {
-            var14 = 0L;
-         }
-
-         if ((var25 & 2048) != 0) {
-            var16 = false;
-         }
-
-         if ((var25 & 4096) != 0) {
-            var17 = 0L;
-         }
-
-         if ((var25 & 8192) != 0) {
-            var19 = false;
-         }
-
-         if ((var25 & 16384) != 0) {
-            var20 = null;
-         }
-
-         if ((var25 & 32768) != 0) {
-            var21 = new LinkedHashMap();
-         }
-
-         if ((var25 & 65536) != 0) {
-            var22 = null;
-         }
-
-         if ((var25 & 131072) != 0) {
-            var23 = -4611686018427387904L;
-         }
-
-         this(var1, var2, var4, var6, var7, var8, var10, var11, var12, var13, var14, var16, var17, var19, var20, var21, var22, var23);
-      }
+      this(var1, var2, var4, ((var25 & 8) != 0 ? (false) : var6), ((var25 & 16) != 0 ? (new JsonObject()) : var7), ((var25 & 32) != 0 ? (0L) : var8), ((var25 & 64) != 0 ? (false) : var10), ((var25 & 128) != 0 ? (-1) : var11), ((var25 & 256) != 0 ? ("") : var12), ((var25 & 512) != 0 ? (SetsKt.emptySet()) : var13), ((var25 & 1024) != 0 ? (0L) : var14), ((var25 & 2048) != 0 ? (false) : var16), ((var25 & 4096) != 0 ? (0L) : var17), ((var25 & 8192) != 0 ? (false) : var19), ((var25 & 16384) != 0 ? (null) : var20), ((var25 & 32768) != 0 ? (new LinkedHashMap()) : var21), ((var25 & 65536) != 0 ? (null) : var22), ((var25 & 131072) != 0 ? (-4611686018427387904L) : var23));
+   }
 
       @NotNull
       public final VehicleEntity getVehicle() {
@@ -7050,7 +6985,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setSeek(@NotNull JsonObject var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.seek = var1;
       }
 
@@ -7084,7 +7019,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setSeekFingerprint(@NotNull String var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.seekFingerprint = var1;
       }
 
@@ -7094,7 +7029,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setSeekChannels(@NotNull Set<String> var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.seekChannels = var1;
       }
 

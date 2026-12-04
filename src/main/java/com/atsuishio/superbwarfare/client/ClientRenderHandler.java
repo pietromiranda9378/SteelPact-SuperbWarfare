@@ -821,12 +821,12 @@ public final class ClientRenderHandler {
    @SubscribeEvent
    public final void registerTooltip(@NotNull RegisterClientTooltipComponentFactoriesEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
-      event.register(GunImageComponent.class, ClientRenderHandler::registerTooltip$lambda$7);
-      event.register(BocekImageComponent.class, ClientRenderHandler::registerTooltip$lambda$9);
-      event.register(CellImageComponent.class, ClientRenderHandler::registerTooltip$lambda$11);
-      event.register(SentinelImageComponent.class, ClientRenderHandler::registerTooltip$lambda$13);
-      event.register(ChargingStationImageComponent.class, ClientRenderHandler::registerTooltip$lambda$15);
-      event.register(DogTagImageComponent.class, ClientRenderHandler::registerTooltip$lambda$17);
+      event.register(GunImageComponent.class, _a0 -> ClientRenderHandler.registerTooltip$lambda$7(tmp0, _a0));
+      event.register(BocekImageComponent.class, _a0 -> ClientRenderHandler.registerTooltip$lambda$9(tmp0, _a0));
+      event.register(CellImageComponent.class, _a0 -> ClientRenderHandler.registerTooltip$lambda$11(tmp0, _a0));
+      event.register(SentinelImageComponent.class, _a0 -> ClientRenderHandler.registerTooltip$lambda$13(tmp0, _a0));
+      event.register(ChargingStationImageComponent.class, _a0 -> ClientRenderHandler.registerTooltip$lambda$15(tmp0, _a0));
+      event.register(DogTagImageComponent.class, _a0 -> ClientRenderHandler.registerTooltip$lambda$17(tmp0, _a0));
    }
 
    @SubscribeEvent
@@ -1042,7 +1042,7 @@ public final class ClientRenderHandler {
       }
 
       public final void setInitialLagOffset(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.initialLagOffset = var1;
       }
    }

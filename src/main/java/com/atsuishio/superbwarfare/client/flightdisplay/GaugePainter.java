@@ -1383,7 +1383,7 @@ public final class GaugePainter {
       @NotNull
       private static final Map<String, GaugePainter.Kind> byName;
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       private Kind(boolean live) {
          this.live = live;
@@ -1485,7 +1485,7 @@ public final class GaugePainter {
       @NotNull
       private static final Regex SOVIET_LINE = new Regex("(mig|su|yak|il|tu|an|mi|ka|j|h|q|fc)_?\\d.*");
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<GaugePainter.Style> getEntries() {

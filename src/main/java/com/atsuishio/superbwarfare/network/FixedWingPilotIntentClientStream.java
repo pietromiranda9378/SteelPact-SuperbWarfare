@@ -369,20 +369,8 @@ public final class FixedWingPilotIntentClientStream {
          int var18,
          DefaultConstructorMarker var19
       ) {
-         if ((var18 & 256) != 0) {
-            var15 = null;
-         }
-
-         if ((var18 & 512) != 0) {
-            var16 = false;
-         }
-
-         if ((var18 & 1024) != 0) {
-            var17 = false;
-         }
-
-         this(var1, var3, var5, var7, var9, var11, var13, var14, var15, var16, var17);
-      }
+      this(var1, var3, var5, var7, var9, var11, var13, var14, ((var18 & 256) != 0 ? (null) : var15), ((var18 & 512) != 0 ? (false) : var16), ((var18 & 1024) != 0 ? (false) : var17));
+   }
 
       public final long getControlEpoch() {
          return this.controlEpoch;

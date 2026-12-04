@@ -19,7 +19,7 @@ public enum ReticleUnit {
    private final String key;
    private final double radians;
    // $VF: synthetic field
-   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
    private ReticleUnit(String key, double radians) {
       this.key = key;

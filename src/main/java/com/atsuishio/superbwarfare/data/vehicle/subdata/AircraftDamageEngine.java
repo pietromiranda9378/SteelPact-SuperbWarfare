@@ -50,7 +50,7 @@ public final class AircraftDamageEngine {
    }
 
    public final void setRole(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.role = var1;
    }
 
@@ -65,7 +65,7 @@ public final class AircraftDamageEngine {
    }
 
    public final void setExhaust(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.exhaust = var1;
    }
 
@@ -80,7 +80,7 @@ public final class AircraftDamageEngine {
    }
 
    public final void setDirection(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.direction = var1;
    }
 
@@ -95,7 +95,7 @@ public final class AircraftDamageEngine {
    }
 
    public final void setMinimum(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.minimum = var1;
    }
 
@@ -110,7 +110,7 @@ public final class AircraftDamageEngine {
    }
 
    public final void setMaximum(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.maximum = var1;
    }
 

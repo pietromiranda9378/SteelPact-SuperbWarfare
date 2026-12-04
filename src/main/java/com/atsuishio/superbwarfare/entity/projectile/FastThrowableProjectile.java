@@ -371,7 +371,7 @@ public abstract class FastThrowableProjectile
    }
 
    public final void setSyncedTick(int value) {
-      super.tickCount = value;
+      super.tickCount = i;
    }
 
    public FastThrowableProjectile(@NotNull EntityType<? extends ThrowableItemProjectile> pEntityType, @NotNull Level pLevel) {
@@ -414,7 +414,7 @@ public abstract class FastThrowableProjectile
 
          @Override
          public void setSteps(int value) {
-            FastThrowableProjectile.super.tickCount = value;
+            FastThrowableProjectile.super.tickCount = i;
          }
 
          @Override
@@ -471,7 +471,7 @@ public abstract class FastThrowableProjectile
 
          @Override
          public void setSteps(int value) {
-            FastThrowableProjectile.super.tickCount = value;
+            FastThrowableProjectile.super.tickCount = i;
          }
 
          @Override
@@ -528,7 +528,7 @@ public abstract class FastThrowableProjectile
 
          @Override
          public void setSteps(int value) {
-            FastThrowableProjectile.super.tickCount = value;
+            FastThrowableProjectile.super.tickCount = i;
          }
 
          @Override
@@ -873,11 +873,11 @@ public abstract class FastThrowableProjectile
          (Entity)this,
          from,
          to,
-         FastThrowableProjectile::clientContact$lambda$19,
-         FastThrowableProjectile::clientContact$lambda$20,
+         _a0 -> FastThrowableProjectile.clientContact$lambda$19(shooterId, shooterRootId, passed, _a0),
+         _a0 -> FastThrowableProjectile.clientContact$lambda$20(level, _a0),
          ClientImpactClip.BodyTest.SHELL,
          null,
-         FastThrowableProjectile::clientContact$lambda$21,
+         (_a0, _a1, _a2, _a3) -> FastThrowableProjectile.clientContact$lambda$21(bodiesPass, _a0, _a1, _a2, _a3),
          0
       );
    }
@@ -1013,21 +1013,16 @@ public abstract class FastThrowableProjectile
                   var10002,
                   var10003,
                   var7,
-                  FastThrowableProjectile::predictContactAhead$lambda$25,
+                  _a0 -> FastThrowableProjectile.predictContactAhead$lambda$25(level, _a0),
                   ClientImpactClip.BodyTest.SHELL,
-                  (Function3<? super Entity, ? super Vec3, ? super Vec3, Boolean>)(new Function3<Entity, Vec3, Vec3, Boolean>(this) {
+                  (Function3<? super Entity, ? super Vec3, ? super Vec3, Boolean>)(new Function3<Entity, Vec3, Vec3, Boolean>() {
                      public final Boolean invoke(Entity p0, Vec3 p1, Vec3 p2) {
                         Intrinsics.checkNotNullParameter(p0, "p0");
                         Intrinsics.checkNotNullParameter(p1, "p1");
                         Intrinsics.checkNotNullParameter(p2, "p2");
-                        return ((FastThrowableProjectile)this.receiver).contactPasses(p0, p1, p2);
+                        return ((FastThrowableProjectile)(this)).contactPasses(p0, p1, p2);
                      }
 
-                     // $VF: synthetic method
-                     // $VF: bridge method
-                     public Object invoke(Object p1, Object p2, Object p3) {
-                        return this.invoke((Entity)p1, (Vec3)p2, (Vec3)p3);
-                     }
                   })
                );
                ServerImpactLookahead.Prediction sent = this.sentPrediction;
@@ -1302,9 +1297,9 @@ public abstract class FastThrowableProjectile
          Double smoothed = var11;
          presentation.setStopAhead(this.clientImpact.stopAhead());
          presentation.tick(
-            this.presentedRound, smoothed, newest, rate, this.clientImpact.getPendingFinalStep(), (Function0<String>)(new Function0<String>(this) {
+            this.presentedRound, smoothed, newest, rate, this.clientImpact.getPendingFinalStep(), (Function0<String>)(new Function0<String>() {
                public final String invoke() {
-                  return ((FastThrowableProjectile)this.receiver).presentationLabel();
+                  return ((FastThrowableProjectile)(this)).presentationLabel();
                }
 
                // $VF: synthetic method
@@ -1665,7 +1660,7 @@ public abstract class FastThrowableProjectile
             if (pair == null) {
                this.onHitResolved(result);
             } else {
-               PairedGunImpact.resolve(pair, result, FastThrowableProjectile::onHit$lambda$38, FastThrowableProjectile::onHit$lambda$39);
+               PairedGunImpact.resolve(pair, result, _a0 -> FastThrowableProjectile.onHit$lambda$38(result, _a0), FastThrowableProjectile::onHit$lambda$39);
             }
          } finally {
             this.stampedPresentationImpact = previous;
@@ -2216,7 +2211,7 @@ public abstract class FastThrowableProjectile
                double gravity = this.getGravity();
                double dragProduct = 0.9999999607572647;
                RocketMotorFlight motor = this.rocketMotorFlight;
-               Function2 unstep = FastThrowableProjectile::acceptBallisticState$lambda$47;
+               Function2 unstep = (_a0, _a1) -> FastThrowableProjectile.acceptBallisticState$lambda$47(motor, gravity, dragProduct, _a0, _a1);
                Function1 pathAt = FastThrowableProjectile::acceptBallisticState$lambda$48;
                Pair aligned = BallisticSync.INSTANCE
                   .alignAt(
@@ -2224,24 +2219,19 @@ public abstract class FastThrowableProjectile
                      super.tickCount,
                      position,
                      velocity,
-                     (Function2<? super Integer, ? super Vec3, ? extends Vec3>)(new Function2<Integer, Vec3, Vec3>(this) {
+                     (Function2<? super Integer, ? super Vec3, ? extends Vec3>)(new Function2<Integer, Vec3, Vec3>() {
                         public final Vec3 invoke(int p0, Vec3 p1) {
                            Intrinsics.checkNotNullParameter(p1, "p1");
-                           return ((FastThrowableProjectile)this.receiver).ballisticStepAt(p0, p1);
+                           return ((FastThrowableProjectile)(this)).ballisticStepAt(p0, p1);
                         }
 
-                        // $VF: synthetic method
-                        // $VF: bridge method
-                        public Object invoke(Object p1, Object p2) {
-                           return this.invoke(((Number)p1).intValue(), (Vec3)p2);
-                        }
                      }),
                      unstep
                   );
                if (aligned == null) {
-                  PresentationReport.rebasedFarFromServer((Function0<String>)(new Function0<String>(this) {
+                  PresentationReport.rebasedFarFromServer((Function0<String>)(new Function0<String>() {
                      public final String invoke() {
-                        return ((FastThrowableProjectile)this.receiver).presentationLabel();
+                        return ((FastThrowableProjectile)(this)).presentationLabel();
                      }
 
                      // $VF: synthetic method
@@ -2262,7 +2252,7 @@ public abstract class FastThrowableProjectile
                         this.snapBallistic(presentation, pathAt, aligned);
                      }
                   } else {
-                     Vec3 offset = presentation.resume(this.presentedRound, FastThrowableProjectile::acceptBallisticState$lambda$49);
+                     Vec3 offset = presentation.resume(this.presentedRound, _a0 -> FastThrowableProjectile.acceptBallisticState$lambda$49(pathAt, _a0));
                      if (offset != null) {
                         BallisticSync.Correction var18 = this.ballisticCorrection;
                         Vec3 var10001 = offset.scale(-1.0);
@@ -2286,7 +2276,7 @@ public abstract class FastThrowableProjectile
       Pair<? extends Vec3, ? extends Vec3> at
    ) {
       this.ballisticCorrection.clear();
-      presentation.snap(this.presentedRound, FastThrowableProjectile::snapBallistic$lambda$50, (Vec3)at.getFirst());
+      presentation.snap(this.presentedRound, _a0 -> FastThrowableProjectile.snapBallistic$lambda$50(pathAt, _a0), (Vec3)at.getFirst());
       Vec3 drawn = presentation.getDrawn();
       super.xo = drawn.x;
       super.yo = drawn.y;
@@ -2711,17 +2701,12 @@ public abstract class FastThrowableProjectile
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter($unstep, "$unstep");
       return BallisticSync.INSTANCE
-         .alignAt($tick, k, $position, $velocity, (Function2<? super Integer, ? super Vec3, ? extends Vec3>)(new Function2<Integer, Vec3, Vec3>(this$0) {
+         .alignAt($tick, k, $position, $velocity, (Function2<? super Integer, ? super Vec3, ? extends Vec3>)(new Function2<Integer, Vec3, Vec3>() {
             public final Vec3 invoke(int p0, Vec3 p1) {
                Intrinsics.checkNotNullParameter(p1, "p1");
-               return ((FastThrowableProjectile)this.receiver).ballisticStepAt(p0, p1);
+               return ((FastThrowableProjectile)(thisthis.receiver)).ballisticStepAt(p0, p1);
             }
 
-            // $VF: synthetic method
-            // $VF: bridge method
-            public Object invoke(Object p1, Object p2) {
-               return this.invoke(((Number)p1).intValue(), (Vec3)p2);
-            }
          }), $unstep);
    }
 
@@ -2763,7 +2748,7 @@ public abstract class FastThrowableProjectile
       }
 
       public final void setPlayFlySound(@NotNull Consumer<FastThrowableProjectile> var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          FastThrowableProjectile.playFlySound = var1;
       }
 
@@ -2773,7 +2758,7 @@ public abstract class FastThrowableProjectile
       }
 
       public final void setPlayCoastSound(@NotNull Consumer<FastThrowableProjectile> var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          FastThrowableProjectile.playCoastSound = var1;
       }
 
@@ -2783,7 +2768,7 @@ public abstract class FastThrowableProjectile
       }
 
       public final void setPlayNearFlySound(@NotNull Consumer<FastThrowableProjectile> var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          FastThrowableProjectile.playNearFlySound = var1;
       }
 
@@ -2799,7 +2784,7 @@ public abstract class FastThrowableProjectile
       EVERY_TICK;
 
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<FastThrowableProjectile.MotionSyncMode> getEntries() {

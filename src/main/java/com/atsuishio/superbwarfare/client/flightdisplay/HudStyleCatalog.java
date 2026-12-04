@@ -98,7 +98,7 @@ public final class HudStyleCatalog {
       @NotNull
       private static final Map<String, HudStyleCatalog.CockpitHudStyle> BY_NAME;
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       private CockpitHudStyle(int defaultRgb, String displayName, String nationEra, boolean helicopter) {
          this.defaultRgb = defaultRgb;
@@ -251,7 +251,7 @@ public final class HudStyleCatalog {
       @NotNull
       private static final List<HudStyleCatalog.GunsightStyle> SPECIFIC;
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       private GunsightStyle(boolean gyro, int defaultRgb, String displayName, String nationEra) {
          this.gyro = gyro;

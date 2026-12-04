@@ -832,7 +832,7 @@ public final class AirlinerDisplayPainter {
       EICAS_LOWER;
 
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<AirlinerDisplayPainter.Page> getEntries() {

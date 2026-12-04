@@ -55,11 +55,7 @@ public final class VehicleFireMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public VehicleFireMessage(UUID var1, Vector3f var2, boolean var3, int var4, DefaultConstructorMarker var5) {
-      if ((var4 & 4) != 0) {
-         var3 = true;
-      }
-
-      this(var1, var2, var3);
+      this(var1, var2, ((var4 & 4) != 0 ? (true) : var3));
    }
 
    @Nullable

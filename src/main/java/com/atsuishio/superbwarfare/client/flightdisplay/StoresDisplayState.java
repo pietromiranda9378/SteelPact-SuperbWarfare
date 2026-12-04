@@ -86,19 +86,7 @@ public final class StoresDisplayState {
    public StoresDisplayState(
       double[][] var1, List var2, List var3, double var4, boolean var6, Integer var7, Integer var8, String var9, int var10, DefaultConstructorMarker var11
    ) {
-      if ((var10 & 32) != 0) {
-         var7 = null;
-      }
-
-      if ((var10 & 64) != 0) {
-         var8 = null;
-      }
-
-      if ((var10 & 128) != 0) {
-         var9 = "";
-      }
-
-      this(var1, var2, var3, var4, var6, var7, var8, var9);
+      this(var1, var2, var3, var4, var6, ((var10 & 32) != 0 ? (null) : var7), ((var10 & 64) != 0 ? (null) : var8), ((var10 & 128) != 0 ? ("") : var9));
    }
 
    @NotNull

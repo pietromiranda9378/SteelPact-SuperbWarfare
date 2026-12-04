@@ -434,8 +434,8 @@ public final class VehicleAimController {
                               : CompletableFuture.completedFuture(
                                  VehicleLaserRangefinder.INSTANCE.measure(level, this.vehicle, ray.getOrigin(), ray.getDirection(), 8192.0)
                               );
-                           Executor serverExecutor = VehicleAimController::beginFcsZero$lambda$4;
-                           CompletableFuture var22 = measurement.thenApplyAsync(VehicleAimController::beginFcsZero$lambda$6, serverExecutor);
+                           Executor serverExecutor = _a0 -> VehicleAimController.beginFcsZero$lambda$4(level, _a0);
+                           CompletableFuture var22 = measurement.thenApplyAsync(_a0 -> VehicleAimController.beginFcsZero$lambda$6(tmp0, _a0), serverExecutor);
                            Intrinsics.checkNotNullExpressionValue(var22, "thenApplyAsync(...)");
                            return var22;
                         }
@@ -1153,17 +1153,12 @@ public final class VehicleAimController {
                         stabilizerResidual.getSpec(),
                         targetYaw,
                         pitchTarget,
-                        (Function1<? super Vec3, ? extends Vec3>)(new Function1<Vec3, Vec3>(turretBase) {
+                        (Function1<? super Vec3, ? extends Vec3>)(new Function1<Vec3, Vec3>() {
                            public final Vec3 invoke(Vec3 p0) {
                               Intrinsics.checkNotNullParameter(p0, "p0");
-                              return ((VehicleTransformSnapshot)this.receiver).localDirectionToWorld(p0);
+                              return ((VehicleTransformSnapshot)(turretBase)).localDirectionToWorld(p0);
                            }
 
-                           // $VF: synthetic method
-                           // $VF: bridge method
-                           public Object invoke(Object p1) {
-                              return this.invoke((Vec3)p1);
-                           }
                         })
                      )
                   : (
@@ -1271,41 +1266,26 @@ public final class VehicleAimController {
       VehicleGunStabilizerSpec specx = this.gunStabilizerSimulationEnabled() ? this.vehicle.resolveVehicleGunStabilizer(VehicleAimChannel.TURRET) : null;
       if (specx != null && previousBase != null) {
          VehicleAimMath.DirectionAngles disturbance = VehicleGunStabilizerMath.INSTANCE
-            .hullDisturbance((Function1<? super Vec3, ? extends Vec3>)(new Function1<Vec3, Vec3>(previousBase) {
+            .hullDisturbance((Function1<? super Vec3, ? extends Vec3>)(new Function1<Vec3, Vec3>() {
                public final Vec3 invoke(Vec3 p0) {
                   Intrinsics.checkNotNullParameter(p0, "p0");
-                  return ((VehicleTransformSnapshot)this.receiver).localDirectionToWorld(p0);
+                  return ((VehicleTransformSnapshot)(previousBase)).localDirectionToWorld(p0);
                }
 
-               // $VF: synthetic method
-               // $VF: bridge method
-               public Object invoke(Object p1) {
-                  return this.invoke((Vec3)p1);
-               }
-            }), (Function1<? super Vec3, ? extends Vec3>)(new Function1<Vec3, Vec3>(base) {
+            }), (Function1<? super Vec3, ? extends Vec3>)(new Function1<Vec3, Vec3>() {
                public final Vec3 invoke(Vec3 p0) {
                   Intrinsics.checkNotNullParameter(p0, "p0");
-                  return ((VehicleTransformSnapshot)this.receiver).worldDirectionToLocal(p0);
+                  return ((VehicleTransformSnapshot)(base)).worldDirectionToLocal(p0);
                }
 
-               // $VF: synthetic method
-               // $VF: bridge method
-               public Object invoke(Object p1) {
-                  return this.invoke((Vec3)p1);
-               }
             }), previousYaw, previousPitch);
          boolean operational = this.vehicle.isVehicleGunStabilizerOperational(VehicleAimChannel.TURRET)
-            && !VehicleGunStabilizerMath.INSTANCE.overturned((Function1<? super Vec3, ? extends Vec3>)(new Function1<Vec3, Vec3>(base) {
+            && !VehicleGunStabilizerMath.INSTANCE.overturned((Function1<? super Vec3, ? extends Vec3>)(new Function1<Vec3, Vec3>() {
                public final Vec3 invoke(Vec3 p0) {
                   Intrinsics.checkNotNullParameter(p0, "p0");
-                  return ((VehicleTransformSnapshot)this.receiver).localDirectionToWorld(p0);
+                  return ((VehicleTransformSnapshot)(base)).localDirectionToWorld(p0);
                }
 
-               // $VF: synthetic method
-               // $VF: bridge method
-               public Object invoke(Object p1) {
-                  return this.invoke((Vec3)p1);
-               }
             }));
          VehicleGunStabilizerState.step$default(this.turretStabilizer, specx, disturbance.getYaw(), disturbance.getPitch(), operational, 0.0F, 16, null);
          return new VehicleAimController.StabilizerResidual(this.turretStabilizer.getYawResidual(), this.turretStabilizer.getPitchResidual(), specx);
@@ -3059,12 +3039,8 @@ public final class VehicleAimController {
 
       // $VF: synthetic method
       public FcsNominalModel(NominalBlockCollisionModel var1, NominalMotionModel var2, Double var3, int var4, DefaultConstructorMarker var5) {
-         if ((var4 & 4) != 0) {
-            var3 = null;
-         }
-
-         this(var1, var2, var3);
-      }
+      this(var1, var2, ((var4 & 4) != 0 ? (null) : var3));
+   }
 
       @NotNull
       public final NominalBlockCollisionModel getCollision() {

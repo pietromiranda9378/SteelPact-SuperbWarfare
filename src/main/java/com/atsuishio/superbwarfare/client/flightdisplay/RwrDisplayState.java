@@ -99,23 +99,7 @@ public final class RwrDisplayState {
    public RwrDisplayState(
       List var1, boolean var2, boolean var3, boolean var4, Integer var5, Integer var6, String var7, boolean var8, int var9, DefaultConstructorMarker var10
    ) {
-      if ((var9 & 16) != 0) {
-         var5 = null;
-      }
-
-      if ((var9 & 32) != 0) {
-         var6 = null;
-      }
-
-      if ((var9 & 64) != 0) {
-         var7 = "";
-      }
-
-      if ((var9 & 128) != 0) {
-         var8 = false;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var7, var8);
+      this(var1, var2, var3, var4, ((var9 & 16) != 0 ? (null) : var5), ((var9 & 32) != 0 ? (null) : var6), ((var9 & 64) != 0 ? ("") : var7), ((var9 & 128) != 0 ? (false) : var8));
    }
 
    @NotNull
@@ -938,7 +922,7 @@ public final class RwrDisplayState {
          }
 
          public final void setThreat(@NotNull RwrDisplayState.Threat var1) {
-            Intrinsics.checkNotNullParameter(value, "value");
+            Intrinsics.checkNotNullParameter(@, "value");
             this.threat = var1;
          }
 
@@ -1322,7 +1306,7 @@ public final class RwrDisplayState {
       GROUND;
 
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<RwrDisplayState.Type> getEntries() {

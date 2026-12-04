@@ -65,7 +65,7 @@ public final class ModEntityLootProvider extends EntityLootSubProvider {
 
    @NotNull
    protected Stream<EntityType<?>> getKnownEntityTypes() {
-      Stream var10000 = ModEntities.INSTANCE.getREGISTRY().getEntries().stream().map(ModEntityLootProvider::getKnownEntityTypes$lambda$1);
+      Stream var10000 = ModEntities.INSTANCE.getREGISTRY().getEntries().stream().map(_a0 -> ModEntityLootProvider.getKnownEntityTypes$lambda$1(tmp0, _a0));
       Intrinsics.checkNotNullExpressionValue(var10000, "map(...)");
       return var10000;
    }

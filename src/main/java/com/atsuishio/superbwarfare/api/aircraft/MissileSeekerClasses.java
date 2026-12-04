@@ -692,76 +692,8 @@ public final class MissileSeekerClasses {
          int var29,
          DefaultConstructorMarker var30
       ) {
-         if ((var29 & 4) != 0) {
-            var3 = 0.0;
-         }
-
-         if ((var29 & 8) != 0) {
-            var5 = 0.0;
-         }
-
-         if ((var29 & 16) != 0) {
-            var7 = 0.0;
-         }
-
-         if ((var29 & 32) != 0) {
-            var9 = false;
-         }
-
-         if ((var29 & 64) != 0) {
-            var10 = 0.0;
-         }
-
-         if ((var29 & 128) != 0) {
-            var12 = false;
-         }
-
-         if ((var29 & 256) != 0) {
-            var13 = false;
-         }
-
-         if ((var29 & 512) != 0) {
-            var14 = 0.0;
-         }
-
-         if ((var29 & 1024) != 0) {
-            var16 = 0.0;
-         }
-
-         if ((var29 & 2048) != 0) {
-            var18 = 0.0;
-         }
-
-         if ((var29 & 4096) != 0) {
-            var20 = null;
-         }
-
-         if ((var29 & 8192) != 0) {
-            var21 = "NONE";
-         }
-
-         if ((var29 & 16384) != 0) {
-            var22 = 0.45;
-         }
-
-         if ((var29 & 32768) != 0) {
-            var24 = 1.0;
-         }
-
-         if ((var29 & 65536) != 0) {
-            var26 = !var2;
-         }
-
-         if ((var29 & 131072) != 0) {
-            var27 = false;
-         }
-
-         if ((var29 & 262144) != 0) {
-            var28 = false;
-         }
-
-         this(var1, var2, var3, var5, var7, var9, var10, var12, var13, var14, var16, var18, var20, var21, var22, var24, var26, var27, var28);
-      }
+      this(var1, var2, ((var29 & 4) != 0 ? (0.0) : var3), ((var29 & 8) != 0 ? (0.0) : var5), ((var29 & 16) != 0 ? (0.0) : var7), ((var29 & 32) != 0 ? (false) : var9), ((var29 & 64) != 0 ? (0.0) : var10), ((var29 & 128) != 0 ? (false) : var12), ((var29 & 256) != 0 ? (false) : var13), ((var29 & 512) != 0 ? (0.0) : var14), ((var29 & 1024) != 0 ? (0.0) : var16), ((var29 & 2048) != 0 ? (0.0) : var18), ((var29 & 4096) != 0 ? (null) : var20), ((var29 & 8192) != 0 ? ("NONE") : var21), ((var29 & 16384) != 0 ? (0.45) : var22), ((var29 & 32768) != 0 ? (1.0) : var24), ((var29 & 65536) != 0 ? (!var2) : var26), ((var29 & 131072) != 0 ? (false) : var27), ((var29 & 262144) != 0 ? (false) : var28));
+   }
 
       @NotNull
       public final String getId() {

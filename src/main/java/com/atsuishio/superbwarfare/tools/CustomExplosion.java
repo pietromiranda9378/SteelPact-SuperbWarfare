@@ -349,7 +349,7 @@ public class CustomExplosion extends Explosion {
             );
             BlockPos minPos = new BlockPos((int)Math.floor(aabb.minX), (int)Math.floor(aabb.minY), (int)Math.floor(aabb.minZ));
             BlockPos maxPos = new BlockPos((int)Math.floor(aabb.maxX), (int)Math.floor(aabb.maxY), (int)Math.floor(aabb.maxZ));
-            BlockPos.betweenClosedStream(minPos, maxPos).forEach(CustomExplosion::explode$lambda$2);
+            BlockPos.betweenClosedStream(minPos, maxPos).forEach(_a0 -> CustomExplosion.explode$lambda$2(tmp0, _a0));
             this.getToBlow().addAll(set);
          }
 
@@ -528,7 +528,7 @@ public class CustomExplosion extends Explosion {
          Vec3 inferredAxis = (Vec3)var72.component2();
          Map pendingFragments = fragmentPolicy != null && this.level instanceof ServerLevel
             ? WarheadFragments.INSTANCE
-               .compute((ServerLevel)this.level, this.pSource, position, list, fragmentPolicy, inferredPattern, inferredAxis, CustomExplosion::explode$lambda$5)
+               .compute((ServerLevel)this.level, this.pSource, position, list, fragmentPolicy, inferredPattern, inferredAxis, _a0 -> CustomExplosion.explode$lambda$5(heavyBlast, position, _a0))
             : new LinkedHashMap();
          boolean hit = false;
 
@@ -1621,7 +1621,7 @@ public class CustomExplosion extends Explosion {
       }
 
       public final void setPosition(@NotNull Vec3 var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.position = var1;
       }
 
@@ -1760,9 +1760,9 @@ public class CustomExplosion extends Explosion {
          ServerLevel var10000 = var2 instanceof ServerLevel ? (ServerLevel)var2 : null;
          if ((var2 instanceof ServerLevel ? (ServerLevel)var2 : null) != null) {
             ServerLevel server = var10000;
-            ProjectileExplosionEffects.INSTANCE.scoped(server, this.directSource, (Function0)(new Function0<Unit>(this) {
+            ProjectileExplosionEffects.INSTANCE.scoped(server, this.directSource, (Function0)(new Function0<Unit>() {
                public final void invoke() {
-                  ((CustomExplosion.Builder)this.receiver).explodeInScope();
+                  ((CustomExplosion.Builder)(this)).explodeInScope();
                }
 
                // $VF: synthetic method

@@ -42,7 +42,7 @@ public final class RenderContext {
    }
 
    public final void setGui(@NotNull ForgeGui var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.gui = var1;
    }
 
@@ -52,7 +52,7 @@ public final class RenderContext {
    }
 
    public final void setGuiGraphics(@NotNull GuiGraphics var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.guiGraphics = var1;
    }
 

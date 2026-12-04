@@ -114,27 +114,7 @@ public final class RadarDisplayState {
       int var16,
       DefaultConstructorMarker var17
    ) {
-      if ((var16 & 32) != 0) {
-         var9 = true;
-      }
-
-      if ((var16 & 64) != 0) {
-         var10 = var8;
-      }
-
-      if ((var16 & 128) != 0) {
-         var11 = "RWS";
-      }
-
-      if ((var16 & 256) != 0) {
-         var12 = 0.0;
-      }
-
-      if ((var16 & 512) != 0) {
-         var14 = 2000.0;
-      }
-
-      this(var1, var3, var5, var7, var8, var9, var10, var11, var12, var14);
+      this(var1, var3, var5, var7, var8, ((var16 & 32) != 0 ? (true) : var9), ((var16 & 64) != 0 ? (var8) : var10), ((var16 & 128) != 0 ? ("RWS") : var11), ((var16 & 256) != 0 ? (0.0) : var12), ((var16 & 512) != 0 ? (2000.0) : var14));
    }
 
    public final double getRangeScale() {
@@ -923,12 +903,8 @@ public final class RadarDisplayState {
 
       // $VF: synthetic method
       public Contact(double var1, double var3, double var5, boolean var7, boolean var8, double var9, boolean var11, int var12, DefaultConstructorMarker var13) {
-         if ((var12 & 64) != 0) {
-            var11 = false;
-         }
-
-         this(var1, var3, var5, var7, var8, var9, var11);
-      }
+      this(var1, var3, var5, var7, var8, var9, ((var12 & 64) != 0 ? (false) : var11));
+   }
 
       public final double getBearing() {
          return this.bearing;
@@ -1092,7 +1068,7 @@ public final class RadarDisplayState {
       ACTIVE;
 
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<RadarDisplayState.Status> getEntries() {

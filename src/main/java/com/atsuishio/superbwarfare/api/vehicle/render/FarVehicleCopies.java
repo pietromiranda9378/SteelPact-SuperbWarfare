@@ -60,7 +60,7 @@ public final class FarVehicleCopies {
    @Nullable
    public final VehicleEntity find(@NotNull UUID id) {
       Intrinsics.checkNotNullParameter(id, "id");
-      return copies.find(FarVehicleCopies::find$lambda$0);
+      return copies.find(_a0 -> FarVehicleCopies.find$lambda$0(id, _a0));
    }
 
    @JvmStatic

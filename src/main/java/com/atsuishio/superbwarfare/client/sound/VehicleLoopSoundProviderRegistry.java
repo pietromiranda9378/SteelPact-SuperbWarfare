@@ -122,7 +122,7 @@ public final class VehicleLoopSoundProviderRegistry {
             VehicleLoopSoundProvider var8 = providers.get(profileId);
             if (var8 == null) {
                Sequence $this$sortedByDescending$iv = SequencesKt.filter(
-                  CollectionsKt.asSequence(prefixProviders), VehicleLoopSoundProviderRegistry::tickLoop$lambda$2
+                  CollectionsKt.asSequence(prefixProviders), _a0 -> VehicleLoopSoundProviderRegistry.tickLoop$lambda$2(profileId, _a0)
                );
                int $i$f$sortedByDescending = 0;
                var8 = (VehicleLoopSoundProvider)SequencesKt.firstOrNull(

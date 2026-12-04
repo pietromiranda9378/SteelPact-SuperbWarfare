@@ -62,7 +62,7 @@ public final class AircraftProximityIndex {
          ServerLevel level = var10000;
          if (INSTANCE.isTrackableAircraft(entity)) {
             VehicleEntity vehicle = (VehicleEntity)entity;
-            levels.computeIfAbsent(level, AircraftProximityIndex::tracked$lambda$1).add(vehicle);
+            levels.computeIfAbsent(level, _a0 -> AircraftProximityIndex.tracked$lambda$1(tmp0, _a0)).add(vehicle);
          }
       }
    }
@@ -158,7 +158,7 @@ public final class AircraftProximityIndex {
             return CollectionsKt.emptyList();
          } else {
             ArrayList out = new ArrayList(set.size());
-            forEachAirborne(level, AircraftProximityIndex::airborne$lambda$2);
+            forEachAirborne(level, _a0 -> AircraftProximityIndex.airborne$lambda$2(out, _a0));
             return out;
          }
       }

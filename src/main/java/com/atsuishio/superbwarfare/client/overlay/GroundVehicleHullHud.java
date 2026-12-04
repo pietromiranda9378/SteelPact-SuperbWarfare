@@ -108,7 +108,7 @@ public final class GroundVehicleHullHud {
             }
 
             ResourceManager resources = minecraft.getResourceManager();
-            CompletableFuture var10002 = CompletableFuture.supplyAsync(GroundVehicleHullHud::draw$lambda$6$lambda$5, Util.backgroundExecutor());
+            CompletableFuture var10002 = CompletableFuture.supplyAsync(() -> GroundVehicleHullHud.draw$lambda$6$lambda$5(resources, source), Util.backgroundExecutor());
             Intrinsics.checkNotNullExpressionValue(var10002, "supplyAsync(...)");
             Object answer$iv = new GroundVehicleHullHud.Entry(var10002, null, 2, null);
             $this$getOrPut$iv.put(source, answer$iv);
@@ -243,12 +243,8 @@ public final class GroundVehicleHullHud {
 
       // $VF: synthetic method
       public Entry(CompletableFuture var1, ResourceLocation var2, int var3, DefaultConstructorMarker var4) {
-         if ((var3 & 2) != 0) {
-            var2 = null;
-         }
-
-         this(var1, var2);
-      }
+      this(var1, ((var3 & 2) != 0 ? (null) : var2));
+   }
 
       @NotNull
       public final CompletableFuture<VehicleHullRaster.Image> getFuture() {

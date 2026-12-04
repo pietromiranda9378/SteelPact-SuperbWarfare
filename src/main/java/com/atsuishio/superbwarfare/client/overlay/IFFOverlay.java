@@ -178,7 +178,7 @@ public final class IFFOverlay extends CommonOverlay {
             ClientLevel var4 = MinecraftUtil.getClientLevel();
             if (var4 != null) {
                ClientLevel level = var4;
-               CuriosApi.getCuriosInventory((LivingEntity)player).ifPresent(IFFOverlay::onIFFClientTick$lambda$4);
+               CuriosApi.getCuriosInventory((LivingEntity)player).ifPresent(_a0 -> IFFOverlay.onIFFClientTick$lambda$4(tmp0, _a0));
             }
          }
       }
@@ -195,7 +195,7 @@ public final class IFFOverlay extends CommonOverlay {
       Level level = $this$render.getPlayer().level();
       PoseStack poseStack = $this$render.getGuiGraphics().pose();
       poseStack.pushPose();
-      CuriosApi.getCuriosInventory((LivingEntity)$this$render.getPlayer()).ifPresent(IFFOverlay::render$lambda$11);
+      CuriosApi.getCuriosInventory((LivingEntity)$this$render.getPlayer()).ifPresent(_a0 -> IFFOverlay.render$lambda$11(tmp0, _a0));
       poseStack.popPose();
    }
 
@@ -298,7 +298,7 @@ public final class IFFOverlay extends CommonOverlay {
       Intrinsics.checkNotNullParameter(var2, "<unused var>");
       List var10000 = new SeekTool.Builder((Entity)$player).friendly().notPlayer().build();
       Intrinsics.checkNotNullExpressionValue(var10000, "build(...)");
-      List clientEntities = SequencesKt.toList(SequencesKt.map(CollectionsKt.asSequence(var10000), IFFOverlay::onIFFClientTick$lambda$3$lambda$1$lambda$0));
+      List clientEntities = SequencesKt.toList(SequencesKt.map(CollectionsKt.asSequence(var10000), _a0 -> IFFOverlay.onIFFClientTick$lambda$3$lambda$1(player, level, _a0)$lambda$0));
       ClientSyncedEntityHandler var4 = ClientSyncedEntityHandler.INSTANCE;
       ResourceLocation var10001 = $level.dimension().location();
       Intrinsics.checkNotNullExpressionValue(var10001, "location(...)");
@@ -315,7 +315,7 @@ public final class IFFOverlay extends CommonOverlay {
       Intrinsics.checkNotNullParameter($player, "$player");
       Intrinsics.checkNotNullParameter($level, "$level");
       Intrinsics.checkNotNullParameter(c, "c");
-      c.findFirstCurio((Item)ModItems.IFF.get()).ifPresent(IFFOverlay::onIFFClientTick$lambda$3$lambda$2);
+      c.findFirstCurio((Item)ModItems.IFF.get()).ifPresent(_a0 -> IFFOverlay.onIFFClientTick$lambda$3$lambda$2(tmp0, _a0));
       return Unit.INSTANCE;
    }
 
@@ -561,7 +561,7 @@ public final class IFFOverlay extends CommonOverlay {
    private static final Unit render$lambda$10(Level $level, RenderContext $this_render, PoseStack $poseStack, ICuriosItemHandler c) {
       Intrinsics.checkNotNullParameter($this_render, "$this_render");
       Intrinsics.checkNotNullParameter(c, "c");
-      c.findFirstCurio((Item)ModItems.IFF.get()).ifPresent(IFFOverlay::render$lambda$10$lambda$9);
+      c.findFirstCurio((Item)ModItems.IFF.get()).ifPresent(_a0 -> IFFOverlay.render$lambda$10$lambda$9(tmp0, _a0));
       return Unit.INSTANCE;
    }
 

@@ -497,10 +497,10 @@ public final class AircraftDamageSections {
                id,
                health,
                destroyed,
-               AircraftDamageSections::writeModuleState$lambda$12,
-               AircraftDamageSections::writeModuleState$lambda$13,
-               AircraftDamageSections::writeModuleState$lambda$14,
-               AircraftDamageSections::writeModuleState$lambda$15
+               _a0 -> AircraftDamageSections.writeModuleState$lambda$12(vehicle, _a0),
+               (_a0, _a1) -> AircraftDamageSections.writeModuleState$lambda$13(write, id, _a0, _a1),
+               _a0 -> AircraftDamageSections.writeModuleState$lambda$14(vehicle, _a0),
+               _a0 -> AircraftDamageSections.writeModuleState$lambda$15(vehicle, _a0)
             );
    }
 
@@ -552,7 +552,7 @@ public final class AircraftDamageSections {
          AircraftDamageLayout var10000 = layout(vehicle);
          if (var10000 != null) {
             AircraftDamageLayout layout = var10000;
-            List elevators = AircraftTailMount.owed(layout, AircraftDamageSections::enforceTailMount$lambda$17);
+            List elevators = AircraftTailMount.owed(layout, _a0 -> AircraftDamageSections.enforceTailMount$lambda$17(vehicle, _a0));
             if (!elevators.isEmpty()) {
                Iterable $this$forEach$iv = elevators;
                int $i$f$forEach = 0;
@@ -1795,7 +1795,7 @@ public final class AircraftDamageSections {
    }
 
    private final int severed(VehicleEntity vehicle, AircraftDamageSurface surface) {
-      return this.severed$superbwarfare(surface, AircraftDamageSections::severed$lambda$51);
+      return this.severed$superbwarfare(surface, _a0 -> AircraftDamageSections.severed$lambda$51(vehicle, _a0));
    }
 
    public final double elevatorSide$superbwarfare(
@@ -1889,8 +1889,8 @@ public final class AircraftDamageSections {
          AircraftDamageLayout layout = var10000;
          AircraftDamageSections.WingEffect left = INSTANCE.wingEffect$superbwarfare(flight$lost(layout, vehicle, "wing_left"));
          AircraftDamageSections.WingEffect right = INSTANCE.wingEffect$superbwarfare(flight$lost(layout, vehicle, "wing_right"));
-         double leftElevator = INSTANCE.elevatorSide$superbwarfare(layout, "elevator_left", AircraftDamageSections::flight$lambda$56);
-         double rightElevator = INSTANCE.elevatorSide$superbwarfare(layout, "elevator_right", AircraftDamageSections::flight$lambda$57);
+         double leftElevator = INSTANCE.elevatorSide$superbwarfare(layout, "elevator_left", _a0 -> AircraftDamageSections.flight$lambda$56(vehicle, _a0));
+         double rightElevator = INSTANCE.elevatorSide$superbwarfare(layout, "elevator_right", _a0 -> AircraftDamageSections.flight$lambda$57(vehicle, _a0));
          Iterable $this$filter$iv = layout.getSurfaces();
          int $i$f$filter = 0;
          var destination$iv$iv = new ArrayList();
@@ -2565,12 +2565,8 @@ public final class AircraftDamageSections {
 
       // $VF: synthetic method
       public DebugBox(OBB var1, float var2, float var3, float var4, boolean var5, int var6, DefaultConstructorMarker var7) {
-         if ((var6 & 16) != 0) {
-            var5 = false;
-         }
-
-         this(var1, var2, var3, var4, var5);
-      }
+      this(var1, var2, var3, var4, ((var6 & 16) != 0 ? (false) : var5));
+   }
    }
 
       public static final class EngineBand {
@@ -2924,20 +2920,8 @@ public final class AircraftDamageSections {
 
       // $VF: synthetic method
       public Rotorcraft(double var1, double var3, double var5, double var7, double var9, double var11, double var13, int var15, DefaultConstructorMarker var16) {
-         if ((var15 & 16) != 0) {
-            var9 = var1;
-         }
-
-         if ((var15 & 32) != 0) {
-            var11 = 1.0;
-         }
-
-         if ((var15 & 64) != 0) {
-            var13 = 0.0;
-         }
-
-         this(var1, var3, var5, var7, var9, var11, var13);
-      }
+      this(var1, var3, var5, var7, ((var15 & 16) != 0 ? (var1) : var9), ((var15 & 32) != 0 ? (1.0) : var11), ((var15 & 64) != 0 ? (0.0) : var13));
+   }
 
       public final double getLift() {
          return this.lift;

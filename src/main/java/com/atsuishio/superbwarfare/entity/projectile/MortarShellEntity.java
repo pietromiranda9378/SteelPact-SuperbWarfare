@@ -430,7 +430,7 @@ public class MortarShellEntity extends FastThrowableProjectile implements BasicG
       WP;
 
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<MortarShellEntity.Type> getEntries() {

@@ -29,11 +29,7 @@ public final class AircraftWeaponPresentation {
 
    // $VF: synthetic method
    public AircraftWeaponPresentation(String var1, String var2, int var3, int var4, String var5, int var6, DefaultConstructorMarker var7) {
-      if ((var6 & 16) != 0) {
-         var5 = "";
-      }
-
-      this(var1, var2, var3, var4, var5);
+      this(var1, var2, var3, var4, ((var6 & 16) != 0 ? ("") : var5));
    }
 
    @NotNull

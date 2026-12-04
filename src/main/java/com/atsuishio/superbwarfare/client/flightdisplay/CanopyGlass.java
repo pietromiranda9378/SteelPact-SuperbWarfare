@@ -60,17 +60,12 @@ public final class CanopyGlass {
    @NotNull
    private static final IdentityFitCache<DefaultVehicleResource.CanopyGlassResource, CanopyGlass.Mesh> cache = new IdentityFitCache<>(
       (Function1<? super DefaultVehicleResource.CanopyGlassResource, ? extends CanopyGlass.Mesh>)(
-         new Function1<DefaultVehicleResource.CanopyGlassResource, CanopyGlass.Mesh>(INSTANCE) {
+         new Function1<DefaultVehicleResource.CanopyGlassResource, CanopyGlass.Mesh>() {
             public final CanopyGlass.Mesh invoke(DefaultVehicleResource.CanopyGlassResource p0) {
                Intrinsics.checkNotNullParameter(p0, "p0");
-               return ((CanopyGlass)this.receiver).buildMesh(p0);
+               return ((CanopyGlass)(INSTANCE)).buildMesh(p0);
             }
 
-            // $VF: synthetic method
-            // $VF: bridge method
-            public Object invoke(Object p1) {
-               return this.invoke((DefaultVehicleResource.CanopyGlassResource)p1);
-            }
          }
       )
    );

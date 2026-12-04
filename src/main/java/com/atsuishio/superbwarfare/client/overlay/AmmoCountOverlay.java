@@ -107,7 +107,7 @@ public final class AmmoCountOverlay extends CommonOverlay {
             Object var10001;
             Intrinsics.checkNotNull(var10001);
             int ammoAdd = Intrinsics.compare(ammoCount, ((Number)var10001).intValue());
-            animator.compareAndUpdate(ammoCount, AmmoCountOverlay::render$lambda$0);
+            animator.compareAndUpdate(ammoCount, () -> AmmoCountOverlay.render$lambda$0(animator, currentTime));
             float progress = animator.getProgress(currentTime);
             Intrinsics.checkNotNull(var10001);
             String ammoCountStr = String.valueOf(MathKt.roundToInt(animator.lerp(((Number)var10001).intValue(), ammoCount, currentTime)));
@@ -129,7 +129,7 @@ public final class AmmoCountOverlay extends CommonOverlay {
             Intrinsics.checkNotNullExpressionValue(var10001, "oldValue(...)");
             byte var31;
             int ammoBoxAdd = Intrinsics.compare(var31, ((Number)var10001).intValue());
-            boxAnimator.compareAndUpdate(boxAmmoCount, AmmoCountOverlay::render$lambda$1);
+            boxAnimator.compareAndUpdate(boxAmmoCount, () -> AmmoCountOverlay.render$lambda$1(boxAnimator, currentTime));
             int targetColor = boxAmmoSelected ? -256 : -1;
             boxAnimator.oldValue();
             int boxFontColor = ARGB32.lerp(boxAnimator.getProgress(currentTime), switch (ammoBoxAdd) {

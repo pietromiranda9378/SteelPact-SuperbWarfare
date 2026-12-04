@@ -124,7 +124,7 @@ public class DPSGeneratorEntity extends LivingEntity {
    }
 
    public void setDownTime(int var1) {
-      EntityUtilKt.setValue(DOWN_TIME, this, $$delegatedProperties[0], value);
+      EntityUtilKt.setValue(DOWN_TIME, this, $$delegatedProperties[0], i);
    }
 
    private static Object getDownTime$delegate(DPSGeneratorEntity var0) {
@@ -136,7 +136,7 @@ public class DPSGeneratorEntity extends LivingEntity {
    }
 
    public void setEnergy(int var1) {
-      EntityUtilKt.setValue(ENERGY, this, $$delegatedProperties[1], value);
+      EntityUtilKt.setValue(ENERGY, this, $$delegatedProperties[1], i);
    }
 
    private static Object getEnergy$delegate(DPSGeneratorEntity var0) {
@@ -148,7 +148,7 @@ public class DPSGeneratorEntity extends LivingEntity {
    }
 
    public void setGeneratorLevel(int var1) {
-      EntityUtilKt.setValue(LEVEL, this, $$delegatedProperties[2], value);
+      EntityUtilKt.setValue(LEVEL, this, $$delegatedProperties[2], i);
    }
 
    private static Object getGeneratorLevel$delegate(DPSGeneratorEntity var0) {
@@ -312,7 +312,7 @@ public class DPSGeneratorEntity extends LivingEntity {
                }
             }
 
-            entityCap.ifPresent(DPSGeneratorEntity::tick$lambda$3);
+            entityCap.ifPresent(_a0 -> DPSGeneratorEntity.tick$lambda$3(tmp0, _a0));
          }
 
          this.chargeBlockBelow();
@@ -384,7 +384,7 @@ public class DPSGeneratorEntity extends LivingEntity {
    protected final void chargeBlockBelow() {
       LazyOptional entityCap = this.energyCap;
       if (entityCap.isPresent()) {
-         entityCap.ifPresent(DPSGeneratorEntity::chargeBlockBelow$lambda$8);
+         entityCap.ifPresent(_a0 -> DPSGeneratorEntity.chargeBlockBelow$lambda$8(tmp0, _a0));
       }
    }
 
@@ -404,7 +404,7 @@ public class DPSGeneratorEntity extends LivingEntity {
    public final void beastCharge() {
       if (this.getGeneratorLevel() < 7) {
          this.setGeneratorLevel(7);
-         this.energyCap.ifPresent(DPSGeneratorEntity::beastCharge$lambda$10);
+         this.energyCap.ifPresent(_a0 -> DPSGeneratorEntity.beastCharge$lambda$10(tmp0, _a0));
       }
    }
 
@@ -480,7 +480,7 @@ public class DPSGeneratorEntity extends LivingEntity {
             return Unit.INSTANCE;
          } else {
             BlockEntity blockEntity = var10000;
-            blockEntity.getCapability(ForgeCapabilities.ENERGY, Direction.UP).ifPresent(DPSGeneratorEntity::chargeBlockBelow$lambda$7$lambda$6);
+            blockEntity.getCapability(ForgeCapabilities.ENERGY, Direction.UP).ifPresent(_a0 -> DPSGeneratorEntity.chargeBlockBelow$lambda$7$lambda$6(tmp0, _a0));
             return Unit.INSTANCE;
          }
       } else {

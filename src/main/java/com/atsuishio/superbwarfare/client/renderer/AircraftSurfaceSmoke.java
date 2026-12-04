@@ -141,7 +141,7 @@ public final class AircraftSurfaceSmoke {
                EliteDiagnostics.recordClient(var16, "aircraft_surface_smoke", "TICK", var13);
             }
 
-            seen.entrySet().removeIf(AircraftSurfaceSmoke::tick$lambda$1);
+            seen.entrySet().removeIf(_a0 -> AircraftSurfaceSmoke.tick$lambda$1(tmp0, _a0));
             if (tick % 4L == 0L) {
                remaining = 32;
 

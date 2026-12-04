@@ -537,12 +537,8 @@ public final class DataLoader {
 
       // $VF: synthetic method
       public GeneralData(Class var1, DataMap var2, HashMap var3, boolean var4, boolean var5, Consumer var6, int var7, DefaultConstructorMarker var8) {
-         if ((var7 & 16) != 0) {
-            var5 = false;
-         }
-
-         this(var1, var2, var3, var4, var5, var6);
-      }
+      this(var1, var2, var3, var4, ((var7 & 16) != 0 ? (false) : var5), var6);
+   }
 
       @NotNull
       public final Class<?> getType() {
@@ -560,7 +556,7 @@ public final class DataLoader {
       }
 
       public final void setDataMap(@NotNull HashMap<String, Object> var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.dataMap = var1;
       }
 

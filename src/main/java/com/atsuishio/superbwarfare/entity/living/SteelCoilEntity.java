@@ -113,7 +113,7 @@ public class SteelCoilEntity extends PathfinderMob implements NeutralMob {
    }
 
    public void setTargetPosition(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.targetPosition = var1;
    }
 
@@ -309,7 +309,7 @@ public class SteelCoilEntity extends PathfinderMob implements NeutralMob {
          Vec3 vec3 = this.getDeltaMovement();
          if (!(vec3.lengthSqr() <= 1.0E-4)) {
             AABB frontBox = this.getBoundingBox().move(vec3);
-            List var4 = this.level().getEntities(EntityTypeTest.forClass(Entity.class), frontBox, SteelCoilEntity::crushEntities$lambda$1);
+            List var4 = this.level().getEntities(EntityTypeTest.forClass(Entity.class), frontBox, _a0 -> SteelCoilEntity.crushEntities$lambda$1(tmp0, _a0));
             Intrinsics.checkNotNullExpressionValue(var4, "getEntities(...)");
 
             for (Entity entity : SequencesKt.toList(SequencesKt.filter(CollectionsKt.asSequence(var4), SteelCoilEntity::crushEntities$lambda$2))) {
@@ -498,7 +498,7 @@ public class SteelCoilEntity extends PathfinderMob implements NeutralMob {
       }
 
       public final void setPlayMoveSound(@NotNull Consumer<SteelCoilEntity> var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          SteelCoilEntity.playMoveSound = var1;
       }
 

@@ -253,7 +253,7 @@ public final class AircraftClusterBomb {
    }
 
    private final Map<UUID, Integer> engagementMap(ServerLevel level, UUID dropId) {
-      LinkedHashMap perLevel = dropEngagements.computeIfAbsent(level, AircraftClusterBomb::engagementMap$lambda$5);
+      LinkedHashMap perLevel = dropEngagements.computeIfAbsent(level, _a0 -> AircraftClusterBomb.engagementMap$lambda$5(tmp0, _a0));
       if (!perLevel.containsKey(dropId) && perLevel.size() >= 256) {
          Set var10000 = perLevel.keySet();
          Intrinsics.checkNotNullExpressionValue(var10000, "<get-keys>(...)");
@@ -265,7 +265,7 @@ public final class AircraftClusterBomb {
          }
       }
 
-      Object var8 = perLevel.computeIfAbsent(dropId, AircraftClusterBomb::engagementMap$lambda$7);
+      Object var8 = perLevel.computeIfAbsent(dropId, _a0 -> AircraftClusterBomb.engagementMap$lambda$7(tmp0, _a0));
       Intrinsics.checkNotNullExpressionValue(var8, "computeIfAbsent(...)");
       return (Map<UUID, Integer>)var8;
    }
@@ -348,11 +348,11 @@ public final class AircraftClusterBomb {
 
                   Map engagements = var29;
                   List candidates = level.getEntitiesOfClass(
-                     VehicleEntity.class, AABB.ofSize(dispenser.position(), radius * 2, radius * 2, radius * 2), AircraftClusterBomb::sensorTick$lambda$10
+                     VehicleEntity.class, AABB.ofSize(dispenser.position(), radius * 2, radius * 2, radius * 2), _a0 -> AircraftClusterBomb.sensorTick$lambda$10(tmp0, _a0)
                   );
                   Intrinsics.checkNotNull(candidates);
                   Iterable var30 = candidates;
-                  Function1[] targetStep = new Function1[]{AircraftClusterBomb::sensorTick$lambda$11, AircraftClusterBomb::sensorTick$lambda$12};
+                  Function1[] targetStep = new Function1[]{_a0 -> AircraftClusterBomb.sensorTick$lambda$11(engagements, _a0), _a0 -> AircraftClusterBomb.sensorTick$lambda$12(dispenser, _a0)};
                   Iterable var21 = CollectionsKt.sortedWith(var30, ComparisonsKt.compareBy(targetStep));
                   int $i$f$firstOrNull = 0;
                   Iterator aircraft = var21.iterator();
@@ -427,7 +427,7 @@ public final class AircraftClusterBomb {
                   ProjectileProfiles.assign((Entity)child, profile);
                   if (level.addFreshEntity((Entity)child)) {
                      if (engagements != null) {
-                        Integer var36 = engagements.merge(target.getUUID(), 1, AircraftClusterBomb::sensorTick$lambda$15);
+                        Integer var36 = engagements.merge(target.getUUID(), 1, (_a0, _a1) -> AircraftClusterBomb.sensorTick$lambda$15(tmp0, _a0, _a1));
                      }
 
                      tag.putInt("Shots", remaining - 1);
@@ -959,28 +959,8 @@ public final class AircraftClusterBomb {
          int var15,
          DefaultConstructorMarker var16
       ) {
-         if ((var15 & 64) != 0) {
-            var9 = "HE";
-         }
-
-         if ((var15 & 128) != 0) {
-            var10 = null;
-         }
-
-         if ((var15 & 256) != 0) {
-            var11 = 0.0;
-         }
-
-         if ((var15 & 512) != 0) {
-            var13 = 0;
-         }
-
-         if ((var15 & 1024) != 0) {
-            var14 = null;
-         }
-
-         this(var1, var2, var4, var6, var7, var8, var9, var10, var11, var13, var14);
-      }
+      this(var1, var2, var4, var6, var7, var8, ((var15 & 64) != 0 ? ("HE") : var9), ((var15 & 128) != 0 ? (null) : var10), ((var15 & 256) != 0 ? (0.0) : var11), ((var15 & 512) != 0 ? (0) : var13), ((var15 & 1024) != 0 ? (null) : var14));
+   }
 
       public final int getCount() {
          return this.count;

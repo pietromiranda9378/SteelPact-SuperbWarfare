@@ -81,19 +81,7 @@ public final class TrackRenderProfile {
       int var11,
       DefaultConstructorMarker var12
    ) {
-      if ((var11 & 128) != 0) {
-         var8 = 0.0F;
-      }
-
-      if ((var11 & 256) != 0) {
-         var9 = TrackLinkFit.CONTACT_INTERVAL;
-      }
-
-      if ((var11 & 512) != 0) {
-         var10 = TrackAutoProfile.DEFAULT;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10);
+      this(var1, var2, var3, var4, var5, var6, var7, ((var11 & 128) != 0 ? (0.0F) : var8), ((var11 & 256) != 0 ? (TrackLinkFit.CONTACT_INTERVAL) : var9), ((var11 & 512) != 0 ? (TrackAutoProfile.DEFAULT) : var10));
    }
 
    @NotNull

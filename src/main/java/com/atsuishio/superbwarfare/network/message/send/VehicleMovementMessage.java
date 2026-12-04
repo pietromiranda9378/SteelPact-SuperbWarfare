@@ -51,11 +51,7 @@ public final class VehicleMovementMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public VehicleMovementMessage(short var1, float var2, int var3, DefaultConstructorMarker var4) {
-      if ((var3 & 2) != 0) {
-         var2 = 1.0F;
-      }
-
-      this(var1, var2);
+      this(var1, ((var3 & 2) != 0 ? (1.0F) : var2));
    }
 
    public final short getKeys() {

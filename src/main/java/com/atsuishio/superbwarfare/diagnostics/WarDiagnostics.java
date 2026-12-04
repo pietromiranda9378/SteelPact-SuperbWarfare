@@ -363,7 +363,7 @@ public final class WarDiagnostics {
       HELI;
 
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<WarDiagnostics.Kind> getEntries() {
@@ -1554,9 +1554,9 @@ public final class WarDiagnostics {
             if (result.isAccepted()) {
                int var15 = current.getAccepted();
                current.setAccepted(var15 + 1);
-               var10000 = current.getFiredByWeapon().merge(unit.getId() + "/" + name, 1, WarDiagnostics.Run::shoot$lambda$21);
+               var10000 = current.getFiredByWeapon().merge(unit.getId() + "/" + name, 1, WarDiagnostics.(_a0, _a1) -> Run.shoot$lambda$21(tmp0, _a0, _a1));
             } else {
-               var10000 = current.getRejected().merge(result.getReason().toString(), 1, WarDiagnostics.Run::shoot$lambda$22);
+               var10000 = current.getRejected().merge(result.getReason().toString(), 1, WarDiagnostics.(_a0, _a1) -> Run.shoot$lambda$22(tmp0, _a0, _a1));
             }
          }
 
@@ -1687,7 +1687,7 @@ public final class WarDiagnostics {
                   if ((this.age + unit.getSlot() * 7) % 40 == 0) {
                      if (StringsKt.startsWith(nextKind, "FFA", false)) {
                         if (unit.getFfaLock() != 2) {
-                           current.getRejected().merge("FFA_NOT_LOCKED_" + nextKind, 1, WarDiagnostics.Run::fireAir$lambda$27);
+                           current.getRejected().merge("FFA_NOT_LOCKED_" + nextKind, 1, WarDiagnostics.(_a0, _a1) -> Run.fireAir$lambda$27(tmp0, _a0, _a1));
                            unit.setFfaWait(unit.getFfaWait() + 1);
                            if (unit.getFfaWait() >= 3) {
                               unit.setFfaWait(0);
@@ -1773,10 +1773,10 @@ public final class WarDiagnostics {
 
                            boolean ok = var80;
                            if (ok) {
-                              current.getReleasesByGuidance().merge(kind, 1, WarDiagnostics.Run::fireAir$lambda$29);
-                              Integer var82 = current.getFiredByWeapon().merge(unit.getId() + "/" + id, 1, WarDiagnostics.Run::fireAir$lambda$30);
+                              current.getReleasesByGuidance().merge(kind, 1, WarDiagnostics.(_a0, _a1) -> Run.fireAir$lambda$29(tmp0, _a0, _a1));
+                              Integer var82 = current.getFiredByWeapon().merge(unit.getId() + "/" + id, 1, WarDiagnostics.(_a0, _a1) -> Run.fireAir$lambda$30(tmp0, _a0, _a1));
                            } else {
-                              Integer var83 = current.getRejected().merge("RELEASE_FAILED_" + kind, 1, WarDiagnostics.Run::fireAir$lambda$31);
+                              Integer var83 = current.getRejected().merge("RELEASE_FAILED_" + kind, 1, WarDiagnostics.(_a0, _a1) -> Run.fireAir$lambda$31(tmp0, _a0, _a1));
                            }
                         }
                      }
@@ -1799,7 +1799,7 @@ public final class WarDiagnostics {
                boolean low = data.ammo.get() < magazine / 3 + 1 || data.overHeat.get();
                int consumers = data.get(GunProp.AMMO_CONSUMER).size();
                if (low || cycle && consumers > 1) {
-                  vehicle.modifyGunData(name, WarDiagnostics.Run::rearm$lambda$32);
+                  vehicle.modifyGunData(name, WarDiagnostics._a0 -> Run.rearm$lambda$32(low, magazine, cycle, consumers, vehicle, _a0));
                }
             }
          }
@@ -1820,7 +1820,7 @@ public final class WarDiagnostics {
             if (vehicle.isRemoved() || vehicle.isWreck() || vehicle.getHealth() <= 0.0F) {
                if (unit.getWreckedAt() < 0) {
                   unit.setWreckedAt(this.age);
-                  this.kills.merge(unit.getId(), 1, WarDiagnostics.Run::lifecycle$lambda$36);
+                  this.kills.merge(unit.getId(), 1, WarDiagnostics.(_a0, _a1) -> Run.lifecycle$lambda$36(tmp0, _a0, _a1));
                }
 
                if (this.age - unit.getWreckedAt() >= 100 || vehicle.isRemoved()) {
@@ -1987,7 +1987,7 @@ public final class WarDiagnostics {
                      var53 = "?";
                   }
 
-                  var10000.merge(var53, 1L, WarDiagnostics.Run::tick$lambda$43);
+                  var10000.merge(var53, 1L, WarDiagnostics.(_a0, _a1) -> Run.tick$lambda$43(tmp0, _a0, _a1));
                }
             }
 
@@ -2391,7 +2391,7 @@ public final class WarDiagnostics {
       private final int ground;
       private final int fpsGoal;
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       private Size(int planes, int helis, int ground, int fpsGoal) {
          this.planes = planes;

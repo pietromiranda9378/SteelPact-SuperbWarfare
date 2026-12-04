@@ -446,7 +446,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setObb(@NotNull List<OBBInfo> var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.obb = var1;
    }
 
@@ -489,7 +489,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setAircraftSurfaceModules(@NotNull List<AircraftSurfaceModuleInfo> var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.aircraftSurfaceModules = var1;
    }
 
@@ -504,7 +504,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setAircraftSurfaceTransforms(@NotNull Map<String, AircraftSurfaceTransform> var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.aircraftSurfaceTransforms = var1;
    }
 
@@ -519,7 +519,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setAttachments(@NotNull Map<String, VehicleAttachmentInfo> var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.attachments = var1;
    }
 
@@ -591,7 +591,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setWeaponPairs(@NotNull ObjectToList<VehicleWeaponPairData> var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.weaponPairs = var1;
    }
 
@@ -805,7 +805,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setDestroyInfo(@NotNull DestroyInfo var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.destroyInfo = var1;
    }
 
@@ -834,7 +834,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setVehicleContainerType(@NotNull VehicleContainerType var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.vehicleContainerType = var1;
    }
 
@@ -862,7 +862,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setVehicleIcon(@NotNull ResourceLocation var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.vehicleIcon = var1;
    }
 
@@ -891,7 +891,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHudColor(@NotNull ModColor var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.hudColor = var1;
    }
 
@@ -906,7 +906,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setType(@NotNull VehicleType var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.type = var1;
    }
 
@@ -921,7 +921,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setEngineType(@NotNull EngineType var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.engineType = var1;
    }
 
@@ -949,7 +949,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setEngineInfo(@NotNull JsonObject var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.engineInfo = var1;
    }
 
@@ -964,7 +964,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setEngineSound(@NotNull SoundEvent var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.engineSound = var1;
    }
 
@@ -979,7 +979,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setEngineSoundMode(@NotNull VehicleLoopSoundMode var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.engineSoundMode = var1;
    }
 
@@ -994,7 +994,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setTrackSoundMode(@NotNull VehicleLoopSoundMode var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.trackSoundMode = var1;
    }
 
@@ -1023,7 +1023,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHornSound(@NotNull SoundEvent var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.hornSound = var1;
    }
 
@@ -1038,7 +1038,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setThirdPersonCameraPos(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.thirdPersonCameraPos = var1;
    }
 
@@ -1154,7 +1154,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setCollisionLevel(@NotNull CollisionLevel var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.collisionLevel = var1;
    }
 
@@ -1183,7 +1183,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setTurretTurnSpeed(@NotNull Vec2 var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.turretTurnSpeed = var1;
    }
 
@@ -1198,7 +1198,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setTurretYawRange(@NotNull Vec2 var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.turretYawRange = var1;
    }
 
@@ -1213,7 +1213,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setTurretPitchRange(@NotNull Vec2 var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.turretPitchRange = var1;
    }
 
@@ -1267,7 +1267,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHudType(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.hudType = var1;
    }
 
@@ -1282,7 +1282,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setBarrelPos(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.barrelPos = var1;
    }
 
@@ -1311,7 +1311,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setPassengerWeaponStationBarrelPos(@NotNull Vec3 var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.passengerWeaponStationBarrelPos = var1;
    }
 
@@ -1340,7 +1340,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setPassengerWeaponStationTurnSpeed(@NotNull Vec2 var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.passengerWeaponStationTurnSpeed = var1;
    }
 
@@ -1355,7 +1355,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setPassengerWeaponStationYawRange(@NotNull Vec2 var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.passengerWeaponStationYawRange = var1;
    }
 
@@ -1370,7 +1370,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setPassengerWeaponStationPitchRange(@NotNull Vec2 var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.passengerWeaponStationPitchRange = var1;
    }
 
@@ -1450,7 +1450,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setOpticalZoomRange(@NotNull Vec2 var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.opticalZoomRange = var1;
    }
 
@@ -1504,7 +1504,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setFires(@NotNull List<String> var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.fires = var1;
    }
 
@@ -1537,7 +1537,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setTerrainCompat(@NotNull List<Vec3> var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.terrainCompat = var1;
    }
 

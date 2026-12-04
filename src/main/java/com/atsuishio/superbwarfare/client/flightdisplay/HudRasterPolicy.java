@@ -116,12 +116,8 @@ public final class HudRasterPolicy {
 
       // $VF: synthetic method
       public Plan(int var1, float var2, float var3, float var4, float var5, int var6, DefaultConstructorMarker var7) {
-         if ((var6 & 16) != 0) {
-            var5 = 1.0F;
-         }
-
-         this(var1, var2, var3, var4, var5);
-      }
+      this(var1, var2, var3, var4, ((var6 & 16) != 0 ? (1.0F) : var5));
+   }
 
       public final int getTargetSize() {
          return this.targetSize;

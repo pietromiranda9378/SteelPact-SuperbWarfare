@@ -650,10 +650,10 @@ public final class VehicleCameraResolver {
 
    public final void invalidateVehicle(@NotNull UUID vehicleUuid) {
       Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
-      thirdPersonFlightViews.entrySet().removeIf(VehicleCameraResolver::invalidateVehicle$lambda$19);
-      heldWeaponViews.entrySet().removeIf(VehicleCameraResolver::invalidateVehicle$lambda$21);
-      cachedSeatPoses.entrySet().removeIf(VehicleCameraResolver::invalidateVehicle$lambda$23);
-      cameraSessions.entrySet().removeIf(VehicleCameraResolver::invalidateVehicle$lambda$25);
+      thirdPersonFlightViews.entrySet().removeIf(_a0 -> VehicleCameraResolver.invalidateVehicle$lambda$19(tmp0, _a0));
+      heldWeaponViews.entrySet().removeIf(_a0 -> VehicleCameraResolver.invalidateVehicle$lambda$21(tmp0, _a0));
+      cachedSeatPoses.entrySet().removeIf(_a0 -> VehicleCameraResolver.invalidateVehicle$lambda$23(tmp0, _a0));
+      cameraSessions.entrySet().removeIf(_a0 -> VehicleCameraResolver.invalidateVehicle$lambda$25(tmp0, _a0));
    }
 
    @JvmStatic
@@ -1702,12 +1702,8 @@ public final class VehicleCameraResolver {
       public ThirdPersonFlightView(
          VehicleEntity var1, Level var2, int var3, CameraType var4, int var5, FixedWingThirdPersonAngles var6, int var7, DefaultConstructorMarker var8
       ) {
-         if ((var7 & 32) != 0) {
-            var6 = new FixedWingThirdPersonAngles();
-         }
-
-         this(var1, var2, var3, var4, var5, var6);
-      }
+      this(var1, var2, var3, var4, var5, ((var7 & 32) != 0 ? (new FixedWingThirdPersonAngles()) : var6));
+   }
 
       @NotNull
       public final VehicleEntity getVehicle() {

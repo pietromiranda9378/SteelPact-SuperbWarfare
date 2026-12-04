@@ -108,39 +108,7 @@ public final class AircraftPairView implements AircraftMountView {
       int var16,
       DefaultConstructorMarker var17
    ) {
-      if ((var16 & 64) != 0) {
-         var7 = 12;
-      }
-
-      if ((var16 & 128) != 0) {
-         var8 = Double.POSITIVE_INFINITY;
-      }
-
-      if ((var16 & 256) != 0) {
-         var10 = CollectionsKt.emptyList();
-      }
-
-      if ((var16 & 512) != 0) {
-         var11 = CollectionsKt.emptyList();
-      }
-
-      if ((var16 & 1024) != 0) {
-         var12 = MapsKt.emptyMap();
-      }
-
-      if ((var16 & 2048) != 0) {
-         var13 = MapsKt.emptyMap();
-      }
-
-      if ((var16 & 4096) != 0) {
-         var14 = 1;
-      }
-
-      if ((var16 & 8192) != 0) {
-         var15 = null;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var7, var8, var10, var11, var12, var13, var14, var15);
+      this(var1, var2, var3, var4, var5, var6, ((var16 & 64) != 0 ? (12) : var7), ((var16 & 128) != 0 ? (Double.POSITIVE_INFINITY) : var8), ((var16 & 256) != 0 ? (CollectionsKt.emptyList()) : var10), ((var16 & 512) != 0 ? (CollectionsKt.emptyList()) : var11), ((var16 & 1024) != 0 ? (MapsKt.emptyMap()) : var12), ((var16 & 2048) != 0 ? (MapsKt.emptyMap()) : var13), ((var16 & 4096) != 0 ? (1) : var14), ((var16 & 8192) != 0 ? (null) : var15));
    }
 
    @NotNull

@@ -271,7 +271,7 @@ public final class AircraftTerrainMotionSolver {
       } else {
          double height = var10000;
          Vec3 offset = new Vec3(0.0, height + 1.0E-6, 0.0);
-         AircraftTerrainMotionSolver.Result stepped = this.sweep(horizontal, incoming, true, AircraftTerrainMotionSolver::partialStepImpact$lambda$7);
+         AircraftTerrainMotionSolver.Result stepped = this.sweep(horizontal, incoming, true, (_a0, _a1) -> AircraftTerrainMotionSolver.partialStepImpact$lambda$7(query, offset, _a0, _a1));
          if (stepped.getComplete()
             && (stepped.getBodyContact() || !(stepped.getMovement().subtract(horizontal).lengthSqr() > 1.0E-12))
             && !(stepped.getMovement().dot(horizontal) <= direct.getMovement().dot(horizontal) + 1.0E-6)) {
@@ -711,16 +711,8 @@ public final class AircraftTerrainMotionSolver {
          int var18,
          DefaultConstructorMarker var19
       ) {
-         if ((var18 & 4096) != 0) {
-            var15 = 0.0;
-         }
-
-         if ((var18 & 8192) != 0) {
-            var17 = false;
-         }
-
-         this(var1, var2, var3, var4, var5, var6, var7, var8, var10, var11, var12, var13, var15, var17);
-      }
+      this(var1, var2, var3, var4, var5, var6, var7, var8, var10, var11, var12, var13, ((var18 & 4096) != 0 ? (0.0) : var15), ((var18 & 8192) != 0 ? (false) : var17));
+   }
 
       @NotNull
       public final Vec3 getMovement() {

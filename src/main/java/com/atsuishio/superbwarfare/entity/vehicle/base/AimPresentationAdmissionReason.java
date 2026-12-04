@@ -23,7 +23,7 @@ public enum AimPresentationAdmissionReason {
    @NotNull
    private final String metricName;
    // $VF: synthetic field
-   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
    private AimPresentationAdmissionReason(String metricName) {
       this.metricName = metricName;

@@ -2125,7 +2125,7 @@ public final class CockpitHudPainter {
       OPEN_BRACKET;
 
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<CockpitHudPainter.TapeBox> getEntries() {
@@ -2152,12 +2152,8 @@ public final class CockpitHudPainter {
 
       // $VF: synthetic method
       public TargetCue(double var1, double var3, Double var5, int var6, DefaultConstructorMarker var7) {
-         if ((var6 & 4) != 0) {
-            var5 = null;
-         }
-
-         this(var1, var3, var5);
-      }
+      this(var1, var3, ((var6 & 4) != 0 ? (null) : var5));
+   }
 
       public final double getAzDeg() {
          return this.azDeg;
@@ -2241,7 +2237,7 @@ public final class CockpitHudPainter {
       OCTAGON;
 
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<CockpitHudPainter.TargetShape> getEntries() {

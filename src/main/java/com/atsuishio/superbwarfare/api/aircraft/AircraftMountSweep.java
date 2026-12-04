@@ -49,11 +49,7 @@ public final class AircraftMountSweep {
 
    // $VF: synthetic method
    public AircraftMountSweep(Vec3 var1, Vec3 var2, double var3, List var5, Vec3 var6, int var7, DefaultConstructorMarker var8) {
-      if ((var7 & 16) != 0) {
-         var6 = null;
-      }
-
-      this(var1, var2, var3, var5, var6);
+      this(var1, var2, var3, var5, ((var7 & 16) != 0 ? (null) : var6));
    }
 
    @NotNull

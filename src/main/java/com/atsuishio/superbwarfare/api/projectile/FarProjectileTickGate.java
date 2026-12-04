@@ -21,15 +21,7 @@ public final class FarProjectileTickGate {
 
    // $VF: synthetic method
    public FarProjectileTickGate(long var1, int var3, int var4, DefaultConstructorMarker var5) {
-      if ((var4 & 1) != 0) {
-         var1 = 0L;
-      }
-
-      if ((var4 & 2) != 0) {
-         var3 = 0;
-      }
-
-      this(var1, var3);
+      this(((var4 & 1) != 0 ? (0L) : var1), ((var4 & 2) != 0 ? (0) : var3));
    }
 
    @Nullable

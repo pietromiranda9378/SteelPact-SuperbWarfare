@@ -57,7 +57,7 @@ public final class AircraftDamageSurface {
    }
 
    public final void setId(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.id = var1;
    }
 
@@ -72,7 +72,7 @@ public final class AircraftDamageSurface {
    }
 
    public final void setKind(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.kind = var1;
    }
 
@@ -87,7 +87,7 @@ public final class AircraftDamageSurface {
    }
 
    public final void setSections(@NotNull List<AircraftTerrainBox> var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.sections = var1;
    }
 

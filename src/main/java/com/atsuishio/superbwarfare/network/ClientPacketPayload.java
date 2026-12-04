@@ -31,7 +31,7 @@ public abstract non-sealed class ClientPacketPayload extends PacketPayload {
          networkContext.setPacketHandled(true);
       } else {
          long queuedAt = System.nanoTime();
-         networkContext.enqueueWork(ClientPacketPayload::handleInternal$lambda$3);
+         networkContext.enqueueWork(() -> ClientPacketPayload.handleInternal$lambda$3(message, registered, queuedAt, context));
          networkContext.setPacketHandled(true);
       }
    }
@@ -46,7 +46,7 @@ public abstract non-sealed class ClientPacketPayload extends PacketPayload {
    private static final Runnable handleInternal$lambda$3$lambda$2(PacketPayload $message, Supplier $context) {
       Intrinsics.checkNotNullParameter($message, "$message");
       Intrinsics.checkNotNullParameter($context, "$context");
-      return (Runnable)(ClientPacketPayload::handleInternal$lambda$3$lambda$2$lambda$1);
+      return (Runnable)(() -> ClientPacketPayload.handleInternal$lambda$3$lambda$2$lambda$1(message, context));
    }
 
    private static final void handleInternal$lambda$3(PacketPayload $message, RegisteredPacketSchema $registered, long $queuedAt, Supplier $context) {
@@ -56,7 +56,7 @@ public abstract non-sealed class ClientPacketPayload extends PacketPayload {
       long startedAt = System.nanoTime();
 
       try {
-         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, ClientPacketPayload::handleInternal$lambda$3$lambda$2);
+         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> ClientPacketPayload.handleInternal$lambda$3$lambda$2(message, context));
       } catch (Throwable var10) {
          PacketFailureLog.INSTANCE.report("client", $message, var10);
       } finally {
@@ -73,7 +73,7 @@ public abstract non-sealed class ClientPacketPayload extends PacketPayload {
          && lambda.getFunctionalInterfaceMethodSignature().equals("()V")
          && lambda.getImplClass().equals("com/atsuishio/superbwarfare/network/ClientPacketPayload")
          && lambda.getImplMethodSignature().equals("(Lcom/atsuishio/superbwarfare/network/PacketPayload;Ljava/util/function/Supplier;)V")) {
-         return ClientPacketPayload::handleInternal$lambda$3$lambda$2$lambda$1;
+         return () -> ClientPacketPayload.handleInternal$lambda$3$lambda$2$lambda$1(message, context);
       } else {
          throw (Throwable)(new IllegalArgumentException("Invalid lambda deserialization"));
       }

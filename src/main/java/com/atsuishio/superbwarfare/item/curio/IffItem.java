@@ -59,7 +59,7 @@ public class IffItem extends Item implements ICurioItem {
 
    public boolean canEquip(@NotNull SlotContext slotContext, @Nullable ItemStack stack) {
       Intrinsics.checkNotNullParameter(slotContext, "slotContext");
-      Object var3 = CuriosApi.getCuriosInventory(slotContext.entity()).map(IffItem::canEquip$lambda$1).orElse(false);
+      Object var3 = CuriosApi.getCuriosInventory(slotContext.entity()).map(_a0 -> IffItem.canEquip$lambda$1(tmp0, _a0)).orElse(false);
       Intrinsics.checkNotNullExpressionValue(var3, "orElse(...)");
       return (Boolean)var3;
    }
@@ -107,7 +107,7 @@ public class IffItem extends Item implements ICurioItem {
 
                      for (ServerPlayer player : players) {
                         if (player.isAlive()) {
-                           CuriosApi.getCuriosInventory((LivingEntity)player).ifPresent(IffItem.Companion::onIFFItemServerTick$lambda$6);
+                           CuriosApi.getCuriosInventory((LivingEntity)player).ifPresent(IffItem._a0 -> Companion.onIFFItemServerTick$lambda$6(tmp0, _a0));
                         }
                      }
                   }
@@ -228,7 +228,7 @@ public class IffItem extends Item implements ICurioItem {
       ) {
          Intrinsics.checkNotNullParameter($entities, "$entities");
          Intrinsics.checkNotNullParameter(c, "c");
-         c.findFirstCurio((Item)ModItems.IFF.get()).ifPresent(IffItem.Companion::onIFFItemServerTick$lambda$5$lambda$4);
+         c.findFirstCurio((Item)ModItems.IFF.get()).ifPresent(IffItem._a0 -> Companion.onIFFItemServerTick$lambda$5$lambda$4(tmp0, _a0));
          return Unit.INSTANCE;
       }
 

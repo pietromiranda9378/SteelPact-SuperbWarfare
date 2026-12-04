@@ -95,7 +95,7 @@ public class WheelChairEntity extends GeoVehicleEntity {
             double speed = this.getDeltaMovementO().length();
             if (speed > 0.4) {
                Vec3 dir = this.getDeltaMovementO().normalize().add(this.getUpVec(1.0F).scale(0.6));
-               Mod.Companion.queueServerWork(1, WheelChairEntity::bounceHorizontal$lambda$0);
+               Mod.Companion.queueServerWork(1, () -> WheelChairEntity.bounceHorizontal$lambda$0(entity, dir, speed));
             }
          }
       }

@@ -34,11 +34,7 @@ public final class FireLoopTimeline {
 
    // $VF: synthetic method
    public FireLoopTimeline(int var1, int var2, int var3, DefaultConstructorMarker var4) {
-      if ((var3 & 2) != 0) {
-         var2 = 2;
-      }
-
-      this(var1, var2);
+      this(var1, ((var3 & 2) != 0 ? (2) : var2));
    }
 
    @NotNull
@@ -123,7 +119,7 @@ public final class FireLoopTimeline {
       STOP;
 
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<FireLoopTimeline.Cue> getEntries() {

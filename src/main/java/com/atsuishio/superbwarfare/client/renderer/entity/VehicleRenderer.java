@@ -615,16 +615,8 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
 
       // $VF: synthetic method
       public BackendPass(VehicleRenderBackendContext var1, boolean var2, boolean var3, int var4, DefaultConstructorMarker var5) {
-         if ((var4 & 2) != 0) {
-            var2 = false;
-         }
-
-         if ((var4 & 4) != 0) {
-            var3 = false;
-         }
-
-         this(var1, var2, var3);
-      }
+      this(var1, ((var4 & 2) != 0 ? (false) : var2), ((var4 & 4) != 0 ? (false) : var3));
+   }
 
       @NotNull
       public final VehicleRenderBackendContext getContext() {

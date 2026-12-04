@@ -413,12 +413,8 @@ public final class VehicleFreeCameraController {
       public Restoration(
          UUID var1, Object var2, VehicleEntity var3, UUID var4, int var5, float var6, float var7, int var8, int var9, DefaultConstructorMarker var10
       ) {
-         if ((var9 & 128) != 0) {
-            var8 = 0;
-         }
-
-         this(var1, var2, var3, var4, var5, var6, var7, var8);
-      }
+      this(var1, var2, var3, var4, var5, var6, var7, ((var9 & 128) != 0 ? (0) : var8));
+   }
 
       @NotNull
       public final UUID getPlayerUuid() {
@@ -703,12 +699,8 @@ public final class VehicleFreeCameraController {
          int var17,
          DefaultConstructorMarker var18
       ) {
-         if ((var17 & 8192) != 0) {
-            var16 = 0;
-         }
-
-         this(var1, var2, var3, var4, var5, var6, var7, var8, var9, var11, var13, var14, var15, var16);
-      }
+      this(var1, var2, var3, var4, var5, var6, var7, var8, var9, var11, var13, var14, var15, ((var17 & 8192) != 0 ? (0) : var16));
+   }
 
       @NotNull
       public final UUID getPlayerUuid() {

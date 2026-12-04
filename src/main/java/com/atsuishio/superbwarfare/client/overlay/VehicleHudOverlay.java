@@ -414,7 +414,7 @@ public final class VehicleHudOverlay extends CommonOverlay {
             }
 
             if (passenger instanceof Player) {
-               CuriosApi.getCuriosInventory((LivingEntity)passenger).ifPresent(VehicleHudOverlay::renderPassengerInfo$lambda$6);
+               CuriosApi.getCuriosInventory((LivingEntity)passenger).ifPresent(_a0 -> VehicleHudOverlay.renderPassengerInfo$lambda$6(tmp0, _a0));
             }
 
             guiGraphics.drawString(font, ground ? font.plainSubstrByWidth((String)name.element, 72) : (String)name.element, 42, y, 6749952, true);
@@ -755,7 +755,7 @@ public final class VehicleHudOverlay extends CommonOverlay {
    private static final Unit renderPassengerInfo$lambda$5(ObjectRef $name, ICuriosItemHandler c) {
       Intrinsics.checkNotNullParameter($name, "$name");
       Intrinsics.checkNotNullParameter(c, "c");
-      c.findFirstCurio((Item)ModItems.DOG_TAG.get()).ifPresent(VehicleHudOverlay::renderPassengerInfo$lambda$5$lambda$4);
+      c.findFirstCurio((Item)ModItems.DOG_TAG.get()).ifPresent(_a0 -> VehicleHudOverlay.renderPassengerInfo$lambda$5$lambda$4(tmp0, _a0));
       return Unit.INSTANCE;
    }
 
@@ -771,7 +771,7 @@ public final class VehicleHudOverlay extends CommonOverlay {
       RIGHT;
 
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<VehicleHudOverlay.HudTextAlign> getEntries() {

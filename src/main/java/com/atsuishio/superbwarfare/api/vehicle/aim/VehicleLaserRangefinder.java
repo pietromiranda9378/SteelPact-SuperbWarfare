@@ -166,7 +166,7 @@ public final class VehicleLaserRangefinder {
       Vec3 end = start.add(direction.normalize().scale(range));
       ClipContext context = new ClipContext(start, end, net.minecraft.world.level.ClipContext.Block.COLLIDER, Fluid.NONE, source);
       Intrinsics.checkNotNull(end);
-      VehicleLaserRangefinder.TerrainLimit terrain = this.traceTerrain$superbwarfare(start, end, VehicleLaserRangefinder::measure$lambda$2);
+      VehicleLaserRangefinder.TerrainLimit terrain = this.traceTerrain$superbwarfare(start, end, _a0 -> VehicleLaserRangefinder.measure$lambda$2(level, context, start, end, _a0));
       Pair var10000 = this.nearestSurfaceHit(level, source, start, end, terrain.getPoint(), terrain.getLimitSquared());
       if (var10000 != null) {
          Vec3 var12 = (Vec3)var10000.getFirst();
@@ -208,7 +208,7 @@ public final class VehicleLaserRangefinder {
       Intrinsics.checkNotNullParameter(start, "start");
       Intrinsics.checkNotNullParameter(direction, "direction");
       CompletableFuture var10000 = this.measureReturnAsync(level, source, start, direction, range, includeVehicles)
-         .thenApply(VehicleLaserRangefinder::measureAsync$lambda$5);
+         .thenApply(_a0 -> VehicleLaserRangefinder.measureAsync$lambda$5(tmp0, _a0));
       Intrinsics.checkNotNullExpressionValue(var10000, "thenApply(...)");
       return var10000;
    }
@@ -304,7 +304,7 @@ public final class VehicleLaserRangefinder {
       } else {
          CompletableFuture var27 = VehicleLaserSavedTerrain.INSTANCE
             .trace(level, start, end, missing, known)
-            .thenApply(VehicleLaserRangefinder::measureReturnAsync$lambda$12);
+            .thenApply(_a0 -> VehicleLaserRangefinder.measureReturnAsync$lambda$12(tmp0, _a0));
          Intrinsics.checkNotNullExpressionValue(var27, "thenApply(...)");
          return var27;
       }
@@ -435,7 +435,7 @@ public final class VehicleLaserRangefinder {
       Intrinsics.checkNotNullParameter(end, "end");
       Intrinsics.checkNotNullParameter(probe, "probe");
       Object var10000 = BlockGetter.traverseBlocks(
-         start, end, probe, VehicleLaserRangefinder::traceTerrain$lambda$15, VehicleLaserRangefinder::traceTerrain$lambda$16
+         start, end, probe, (_a0, _a1) -> VehicleLaserRangefinder.traceTerrain$lambda$15(start, end, _a0, _a1), _a0 -> VehicleLaserRangefinder.traceTerrain$lambda$16(start, end, _a0)
       );
       Intrinsics.checkNotNullExpressionValue(var10000, "traverseBlocks(...)");
       return (VehicleLaserRangefinder.TerrainLimit)var10000;

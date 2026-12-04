@@ -120,8 +120,8 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
    }
 
    public void setTargetUUID(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
-      EntityUtilKt.setValue(TARGET_UUID, this, $$delegatedProperties[0], value);
+      Intrinsics.checkNotNullParameter(@, "value");
+      EntityUtilKt.setValue(TARGET_UUID, this, $$delegatedProperties[0], @);
    }
 
    private static Object getTargetUUID$delegate(AutoAimableEntity var0) {
@@ -134,8 +134,8 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
    }
 
    public void setOptionalOwnerUUID(@NotNull Optional<UUID> var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
-      EntityUtilKt.setValue(OWNER_UUID, this, $$delegatedProperties[1], value);
+      Intrinsics.checkNotNullParameter(@, "value");
+      EntityUtilKt.setValue(OWNER_UUID, this, $$delegatedProperties[1], @);
    }
 
    private static Object getOptionalOwnerUUID$delegate(AutoAimableEntity var0) {
@@ -147,7 +147,7 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
    }
 
    public void setActive(boolean var1) {
-      EntityUtilKt.setValue(ACTIVE, this, $$delegatedProperties[2], value);
+      EntityUtilKt.setValue(ACTIVE, this, $$delegatedProperties[2], b);
    }
 
    private static Object getActive$delegate(AutoAimableEntity var0) {
@@ -426,7 +426,7 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
       Intrinsics.checkNotNullParameter(pos, "pos");
       AABB box = new AABB(pos, pos).inflate(seekRange);
       int $i$a$_let_AutoAimableEntity$seekNearLivingEntity$1 = 0;
-      List target = this.level().getEntitiesOfClass(Entity.class, box, AutoAimableEntity::seekNearLivingEntity$lambda$4$lambda$2);
+      List target = this.level().getEntitiesOfClass(Entity.class, box, _a0 -> AutoAimableEntity.seekNearLivingEntity$lambda$4$lambda$2(tmp0, _a0));
       int $i$a$_also_AutoAimableEntity$seekNearLivingEntity$1$2 = 0;
       Level var10000 = this.level();
       Intrinsics.checkNotNullExpressionValue(var10000, "level(...)");

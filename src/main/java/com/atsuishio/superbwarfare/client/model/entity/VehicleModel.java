@@ -98,7 +98,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setLeftWheelRot(float var1) {
-      this.leftWheelRot = value;
+      this.leftWheelRot = f;
    }
 
    protected final float getRightWheelRot() {
@@ -106,7 +106,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setRightWheelRot(float var1) {
-      this.rightWheelRot = value;
+      this.rightWheelRot = f;
    }
 
    protected final float getLeftTrack() {
@@ -114,7 +114,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setLeftTrack(float var1) {
-      this.leftTrack = value;
+      this.leftTrack = f;
    }
 
    protected final float getRightTrack() {
@@ -122,7 +122,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setRightTrack(float var1) {
-      this.rightTrack = value;
+      this.rightTrack = f;
    }
 
    protected final float getTurretYRot() {
@@ -130,7 +130,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setTurretYRot(float var1) {
-      this.turretYRot = value;
+      this.turretYRot = f;
    }
 
    protected final float getTurretXRot() {
@@ -138,7 +138,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setTurretXRot(float var1) {
-      this.turretXRot = value;
+      this.turretXRot = f;
    }
 
    protected final float getBarrelPitch() {
@@ -146,7 +146,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setBarrelPitch(float var1) {
-      this.barrelPitch = value;
+      this.barrelPitch = f;
    }
 
    protected final float getRecoilShake() {
@@ -154,7 +154,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setRecoilShake(float var1) {
-      this.recoilShake = value;
+      this.recoilShake = f;
    }
 
    protected final float getPassengerWeaponStationYaw() {
@@ -162,7 +162,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setPassengerWeaponStationYaw(float var1) {
-      this.passengerWeaponStationYaw = value;
+      this.passengerWeaponStationYaw = f;
    }
 
    protected final float getPassengerWeaponStationPitchRadians() {
@@ -170,7 +170,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setPassengerWeaponStationPitchRadians(float var1) {
-      this.passengerWeaponStationPitchRadians = value;
+      this.passengerWeaponStationPitchRadians = f;
    }
 
    protected final boolean getNativeTurretHidden() {
@@ -178,7 +178,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setNativeTurretHidden(boolean var1) {
-      this.nativeTurretHidden = value;
+      this.nativeTurretHidden = b;
    }
 
    protected final float getRudderRotation() {
@@ -186,7 +186,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setRudderRotation(float var1) {
-      this.rudderRotation = value;
+      this.rudderRotation = f;
    }
 
    protected final int getRunningGearTrackAnimationLength() {
@@ -194,7 +194,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setRunningGearTrackAnimationLength(int var1) {
-      this.runningGearTrackAnimationLength = value;
+      this.runningGearTrackAnimationLength = i;
    }
 
    @Nullable
@@ -203,7 +203,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setRunningGearProfile(@Nullable RunningGearProfile var1) {
-      this.runningGearProfile = value;
+      this.runningGearProfile = @;
    }
 
    protected final boolean getHideForTurretControllerWhileZooming() {
@@ -211,7 +211,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setHideForTurretControllerWhileZooming(boolean var1) {
-      this.hideForTurretControllerWhileZooming = value;
+      this.hideForTurretControllerWhileZooming = b;
    }
 
    protected final boolean getHideForPassengerWeaponStationControllerWhileZooming() {
@@ -219,7 +219,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setHideForPassengerWeaponStationControllerWhileZooming(boolean var1) {
-      this.hideForPassengerWeaponStationControllerWhileZooming = value;
+      this.hideForPassengerWeaponStationControllerWhileZooming = b;
    }
 
    @Nullable
@@ -234,7 +234,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setModelCache(@Nullable ResourceLocation var1) {
-      this.modelCache = value;
+      this.modelCache = @;
    }
 
    @Nullable
@@ -249,7 +249,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
             if (this.modelCache != null) {
                return this.modelCache;
             } else {
-               this.LOGGER.log(vehicle, VehicleModel::getModelResource$lambda$0);
+               this.LOGGER.log(vehicle, _a0 -> VehicleModel.getModelResource$lambda$0(vehicle, _a0));
                ResourceLocation loc = Mod.Companion.loc("geo/" + EntityType.getKey(vehicle.getType()).getPath() + ".geo.json");
                this.modelCache = loc;
                return loc;
@@ -273,7 +273,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
    }
 
    protected final void setTextureCache(@Nullable ResourceLocation var1) {
-      this.textureCache = value;
+      this.textureCache = @;
    }
 
    @Nullable
@@ -288,7 +288,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
             if (this.textureCache != null) {
                return this.textureCache;
             } else {
-               this.LOGGER.log(vehicle, VehicleModel::getTextureResource$lambda$1);
+               this.LOGGER.log(vehicle, _a0 -> VehicleModel.getTextureResource$lambda$1(vehicle, _a0));
                ResourceLocation loc = Mod.Companion.loc("textures/entity/" + EntityType.getKey(vehicle.getType()).getPath() + ".png");
                this.textureCache = loc;
                return loc;
@@ -381,8 +381,8 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
             if (wheelMatcher.matches()) {
                boolean isL = Intrinsics.areEqual(wheelMatcher.group("direction"), "L");
                return StringsKt.endsWith(boneName, "Turn", false)
-                  ? VehicleModel::collectTransform$lambda$12
-                  : VehicleModel::collectTransform$lambda$13;
+                  ? (_a0, _a1, _a2, _a3) -> VehicleModel.collectTransform$lambda$12(isL, _a0, _a1, _a2, _a3)
+                  : (_a0, _a1, _a2, _a3) -> VehicleModel.collectTransform$lambda$13(isL, _a0, _a1, _a2, _a3);
             } else {
                return null;
             }

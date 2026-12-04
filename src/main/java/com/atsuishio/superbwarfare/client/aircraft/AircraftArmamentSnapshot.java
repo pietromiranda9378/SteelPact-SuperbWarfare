@@ -182,51 +182,7 @@ public final class AircraftArmamentSnapshot {
       int var23,
       DefaultConstructorMarker var24
    ) {
-      if ((var23 & 1024) != 0) {
-         var12 = MapsKt.emptyMap();
-      }
-
-      if ((var23 & 2048) != 0) {
-         var13 = "";
-      }
-
-      if ((var23 & 4096) != 0) {
-         var14 = 0;
-      }
-
-      if ((var23 & 8192) != 0) {
-         var15 = null;
-      }
-
-      if ((var23 & 16384) != 0) {
-         var16 = MapsKt.emptyMap();
-      }
-
-      if ((var23 & 32768) != 0) {
-         var17 = CollectionsKt.emptyList();
-      }
-
-      if ((var23 & 65536) != 0) {
-         var18 = false;
-      }
-
-      if ((var23 & 131072) != 0) {
-         var19 = false;
-      }
-
-      if ((var23 & 262144) != 0) {
-         var20 = MapsKt.emptyMap();
-      }
-
-      if ((var23 & 524288) != 0) {
-         var21 = MapsKt.emptyMap();
-      }
-
-      if ((var23 & 1048576) != 0) {
-         var22 = null;
-      }
-
-      this(var1, var2, var3, var5, var6, var7, var8, var9, var10, var11, var12, var13, var14, var15, var16, var17, var18, var19, var20, var21, var22);
+      this(var1, var2, var3, var5, var6, var7, var8, var9, var10, var11, ((var23 & 1024) != 0 ? (MapsKt.emptyMap()) : var12), ((var23 & 2048) != 0 ? ("") : var13), ((var23 & 4096) != 0 ? (0) : var14), ((var23 & 8192) != 0 ? (null) : var15), ((var23 & 16384) != 0 ? (MapsKt.emptyMap()) : var16), ((var23 & 32768) != 0 ? (CollectionsKt.emptyList()) : var17), ((var23 & 65536) != 0 ? (false) : var18), ((var23 & 131072) != 0 ? (false) : var19), ((var23 & 262144) != 0 ? (MapsKt.emptyMap()) : var20), ((var23 & 524288) != 0 ? (MapsKt.emptyMap()) : var21), ((var23 & 1048576) != 0 ? (null) : var22));
    }
 
    @NotNull

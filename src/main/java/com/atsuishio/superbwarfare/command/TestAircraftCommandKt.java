@@ -25,7 +25,7 @@ public final class TestAircraftCommandKt {
       byte message;
       try {
          String messagex = (String)action.invoke();
-         source.sendSuccess(TestAircraftCommandKt::testAircraftCommand$lambda$0, false);
+         source.sendSuccess(() -> TestAircraftCommandKt.testAircraftCommand$lambda$0(message), false);
          message = 1;
       } catch (IllegalArgumentException var4) {
          String var10001 = var4.getMessage();
@@ -48,15 +48,15 @@ public final class TestAircraftCommandKt {
    private static final int spawn(CommandContext<CommandSourceStack> context, TestAircraftRoster.Era era, TestAircraftRoster.Role role, int amount) {
       Object var10000 = context.getSource();
       Intrinsics.checkNotNullExpressionValue(var10000, "getSource(...)");
-      return testAircraftCommand((CommandSourceStack)var10000, TestAircraftCommandKt::spawn$lambda$1);
+      return testAircraftCommand((CommandSourceStack)var10000, () -> TestAircraftCommandKt.spawn$lambda$1(context, era, role, amount));
    }
 
    private static final ArgumentBuilder<CommandSourceStack, ?> roleBranch(TestAircraftRoster.Era era, TestAircraftRoster.Role role) {
       ArgumentBuilder var10000 = Commands.literal(role.getId())
          .then(
             ((RequiredArgumentBuilder)Commands.argument("distance", (ArgumentType)IntegerArgumentType.integer(0, 1000))
-                  .executes(TestAircraftCommandKt::roleBranch$lambda$2))
-               .then(Commands.argument("amount", (ArgumentType)IntegerArgumentType.integer(1, 5)).executes(TestAircraftCommandKt::roleBranch$lambda$3))
+                  .executes(_a0 -> TestAircraftCommandKt.roleBranch$lambda$2(era, role, _a0)))
+               .then(Commands.argument("amount", (ArgumentType)IntegerArgumentType.integer(1, 5)).executes(_a0 -> TestAircraftCommandKt.roleBranch$lambda$3(era, role, _a0)))
          );
       Intrinsics.checkNotNullExpressionValue(var10000, "then(...)");
       return var10000;
@@ -120,7 +120,7 @@ public final class TestAircraftCommandKt {
    private static final int TEST_AIRCRAFT_COMMAND$lambda$8(CommandContext it) {
       Object var10000 = it.getSource();
       Intrinsics.checkNotNullExpressionValue(var10000, "getSource(...)");
-      return testAircraftCommand((CommandSourceStack)var10000, TestAircraftCommandKt::TEST_AIRCRAFT_COMMAND$lambda$8$lambda$7);
+      return testAircraftCommand((CommandSourceStack)var10000, () -> TestAircraftCommandKt.TEST_AIRCRAFT_COMMAND$lambda$8$lambda$7(it));
    }
 
    static {

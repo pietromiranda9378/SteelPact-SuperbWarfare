@@ -109,13 +109,13 @@ public final class AircraftSurfaceTestScenario {
       for (Entry var10 : MapsKt.mapOf(verb).entrySet()) {
          String name = (String)var10.getKey();
          String type = (String)var10.getValue();
-         root.then(Commands.literal(name).executes(AircraftSurfaceTestScenario::register$lambda$2));
+         root.then(Commands.literal(name).executes(_a0 -> AircraftSurfaceTestScenario.register$lambda$2(type, _a0)));
       }
 
       String[] var11 = new String[]{"pose", "status", "pilot", "ground_pilot", "land", "repair", "field_repair", "gap", "cancel"};
 
       for (String name : CollectionsKt.listOf(var11)) {
-         root.then(Commands.literal(name).executes(AircraftSurfaceTestScenario::register$lambda$3));
+         root.then(Commands.literal(name).executes(_a0 -> AircraftSurfaceTestScenario.register$lambda$3(name, _a0)));
       }
 
       String[] var13 = new String[]{"shoot", "probe", "damage"};
@@ -124,7 +124,7 @@ public final class AircraftSurfaceTestScenario {
          LiteralArgumentBuilder branch = Commands.literal(verbx);
 
          for (ResourceLocation id : AircraftSurfaceModules.ids) {
-            branch.then(Commands.literal(id.getPath()).executes(AircraftSurfaceTestScenario::register$lambda$4));
+            branch.then(Commands.literal(id.getPath()).executes(_a0 -> AircraftSurfaceTestScenario.register$lambda$4(verb, id, _a0)));
          }
 
          root.then((ArgumentBuilder)branch);

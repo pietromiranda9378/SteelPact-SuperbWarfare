@@ -185,12 +185,8 @@ public final class AircraftCountermeasureHud {
 
       // $VF: synthetic method
       public Row(String var1, String var2, String var3, String var4, String var5, boolean var6, int var7, DefaultConstructorMarker var8) {
-         if ((var7 & 32) != 0) {
-            var6 = false;
-         }
-
-         this(var1, var2, var3, var4, var5, var6);
-      }
+      this(var1, var2, var3, var4, var5, ((var7 & 32) != 0 ? (false) : var6));
+   }
 
       @NotNull
       public final String getLabel() {

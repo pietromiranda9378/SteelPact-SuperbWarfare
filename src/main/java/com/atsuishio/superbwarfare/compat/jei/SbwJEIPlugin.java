@@ -101,8 +101,8 @@ public final class SbwJEIPlugin implements IModPlugin {
          List guns = ForgeRegistries.ITEMS
             .getValues()
             .stream()
-            .filter(SbwJEIPlugin::registerRecipes$lambda$1)
-            .map(SbwJEIPlugin::registerRecipes$lambda$3)
+            .filter(_a0 -> SbwJEIPlugin.registerRecipes$lambda$1(tmp0, _a0))
+            .map(_a0 -> SbwJEIPlugin.registerRecipes$lambda$3(tmp0, _a0))
             .toList();
          registration.addRecipes(GunPerksCategory.Companion.getTYPE(), guns);
          registration.addRecipes(
@@ -211,7 +211,7 @@ public final class SbwJEIPlugin implements IModPlugin {
       public final boolean showRecipes(@NotNull ItemStack itemStack) {
          Intrinsics.checkNotNullParameter(itemStack, "itemStack");
          boolean[] var3 = new boolean[]{false};
-         this.getJeiRuntime().ifPresent(SbwJEIPlugin.Companion::showRecipes$lambda$3);
+         this.getJeiRuntime().ifPresent(SbwJEIPlugin._a0 -> Companion.showRecipes$lambda$3(tmp0, _a0));
          return var3[0];
       }
 
@@ -234,7 +234,7 @@ public final class SbwJEIPlugin implements IModPlugin {
          Intrinsics.checkNotNullParameter($itemStack, "$itemStack");
          Intrinsics.checkNotNullParameter($result, "$result");
          Intrinsics.checkNotNullParameter(jeiRuntime, "jeiRuntime");
-         jeiRuntime.getIngredientManager().getIngredientTypeChecked($itemStack).ifPresent(SbwJEIPlugin.Companion::showRecipes$lambda$2$lambda$1);
+         jeiRuntime.getIngredientManager().getIngredientTypeChecked($itemStack).ifPresent(SbwJEIPlugin._a0 -> Companion.showRecipes$lambda$2$lambda$1(tmp0, _a0));
          return Unit.INSTANCE;
       }
 

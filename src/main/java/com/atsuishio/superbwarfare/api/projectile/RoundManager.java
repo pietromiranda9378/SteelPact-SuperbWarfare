@@ -570,7 +570,7 @@ public final class RoundManager {
       if (rounds.getHoles()) {
          rounds.setHoles(false);
          int before = rounds.getList().size();
-         rounds.getList().removeIf(RoundManager::compact$lambda$4);
+         rounds.getList().removeIf(_a0 -> RoundManager.compact$lambda$4(tmp0, _a0));
          count = count - (before - rounds.getList().size());
       }
    }
@@ -778,7 +778,7 @@ public final class RoundManager {
    }
 
    private final void send(ServerPlayer player, byte[] records) {
-      NetworkRegistry.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(RoundManager::send$lambda$8), new DetachedRoundBurstMessage(records));
+      NetworkRegistry.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> RoundManager.send$lambda$8(player)), new DetachedRoundBurstMessage(records));
    }
 
    private final byte[] record(RoundManager.Round round) {

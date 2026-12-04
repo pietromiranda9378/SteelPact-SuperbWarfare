@@ -917,7 +917,7 @@ public final class Annunciator {
       private final int lit;
       private final int dark;
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       private Colour(int lit, int dark) {
          this.lit = lit;
@@ -1022,7 +1022,7 @@ public final class Annunciator {
       @NotNull
       private static final Map<String, Annunciator.Condition> byName;
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       private Condition(boolean flash) {
          this.flash = flash;

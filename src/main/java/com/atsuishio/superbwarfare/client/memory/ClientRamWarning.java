@@ -104,7 +104,7 @@ public final class ClientRamWarning {
       Intrinsics.checkNotNullParameter(screen, "screen");
       ClientRamWarning.Attempt attempt = new ClientRamWarning.Attempt();
       Minecraft mc = Minecraft.getInstance();
-      Thread var4 = new Thread(ClientRamWarning::restart$lambda$9, "BVP memory restart preparation");
+      Thread var4 = new Thread(() -> ClientRamWarning.restart$lambda$9(attempt, mc, screen), "BVP memory restart preparation");
       int $i$a$_apply_ClientRamWarning$restart$2 = 0;
       var4.setDaemon(true);
       var4.start();
@@ -305,7 +305,7 @@ public final class ClientRamWarning {
                      try {
                         Stream stream = (Stream)target;
                         int $i$a$_use_ClientRamWarning$preserveNatives$paths$1$files$1 = 0;
-                        var49 = stream.filter(ClientRamWarning::preserveNatives$lambda$31$lambda$24$lambda$23).limit(257L).toList();
+                        var49 = stream.filter(_a0 -> ClientRamWarning.preserveNatives$lambda$31$lambda$24$lambda$23(tmp0, _a0)).limit(257L).toList();
                      } catch (Throwable var35) {
                         var20 = var35;
                         throw var35;
@@ -552,7 +552,7 @@ public final class ClientRamWarning {
                      CloseableKt.closeFinally(var52, var55);
                   }
 
-                  Integer acknowledgement = CompletableFuture.supplyAsync(ClientRamWarning::restart$lambda$9$lambda$4).get(10L, TimeUnit.SECONDS);
+                  Integer acknowledgement = CompletableFuture.supplyAsync(() -> ClientRamWarning.restart$lambda$9$lambda$4(helper)).get(10L, TimeUnit.SECONDS);
                   $i$f$forEach = 1112952914;
                   if (acknowledgement == null || acknowledgement != $i$f$forEach) {
                      int $i$a$_check_ClientRamWarning$restart$1$4 = 0;
@@ -567,7 +567,7 @@ public final class ClientRamWarning {
                      break label438;
                   }
 
-                  $mc.execute(ClientRamWarning::restart$lambda$9$lambda$6);
+                  $mc.execute(() -> ClientRamWarning.restart$lambda$9$lambda$6(attempt, mc, screen));
                   var31 = false;
                } catch (Throwable var38) {
                   Process var71 = $attempt.getHelper$superbwarfare();
@@ -579,12 +579,12 @@ public final class ClientRamWarning {
                   if (var71 != null) {
                      CompletableFuture var73 = var71.onExit();
                      if (var73 != null) {
-                        var73.thenRun(ClientRamWarning::restart$lambda$9$lambda$7);
+                        var73.thenRun(() -> ClientRamWarning.restart$lambda$9$lambda$7(attempt));
                      }
                   }
 
                   Mod.LOGGER.warn("BVP memory restart preparation failed ({})", var38.getClass().getSimpleName());
-                  $mc.execute(ClientRamWarning::restart$lambda$9$lambda$8);
+                  $mc.execute(() -> ClientRamWarning.restart$lambda$9$lambda$8(mc, screen));
                   var31 = false;
                   break label439;
                } finally {

@@ -39,7 +39,7 @@ public final class Bmp2Model extends VehicleModel<Bmp2Entity> {
       }
 
       VehicleModel.TransformContext baseTransform = super.collectTransform(boneName);
-      return Bmp2Model::collectTransform$lambda$0;
+      return (_a0, _a1, _a2) -> Bmp2Model.collectTransform$lambda$0(baseTransform, _a0, _a1, _a2);
    }
 
    @Override

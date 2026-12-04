@@ -77,19 +77,7 @@ public final class FarTerrainRequest extends ServerPacketPayload {
 
    // $VF: synthetic method
    public FarTerrainRequest(String var1, String var2, int var3, boolean var4, List var5, double var6, double var8, int var10, DefaultConstructorMarker var11) {
-      if ((var10 & 16) != 0) {
-         var5 = CollectionsKt.emptyList();
-      }
-
-      if ((var10 & 32) != 0) {
-         var6 = 0.0;
-      }
-
-      if ((var10 & 64) != 0) {
-         var8 = 0.0;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var8);
+      this(var1, var2, var3, var4, ((var10 & 16) != 0 ? (CollectionsKt.emptyList()) : var5), ((var10 & 32) != 0 ? (0.0) : var6), ((var10 & 64) != 0 ? (0.0) : var8));
    }
 
    @NotNull

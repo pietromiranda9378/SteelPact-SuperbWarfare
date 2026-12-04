@@ -32,11 +32,7 @@ public final class FlightRoundReplayInbox {
 
    // $VF: synthetic method
    public FlightRoundReplayInbox(int var1, int var2, DefaultConstructorMarker var3) {
-      if ((var2 & 1) != 0) {
-         var1 = 4096;
-      }
-
-      this(var1);
+      this(((var2 & 1) != 0 ? (4096) : var1));
    }
 
    @NotNull

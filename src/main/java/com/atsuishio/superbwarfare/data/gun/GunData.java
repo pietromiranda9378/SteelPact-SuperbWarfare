@@ -227,7 +227,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
          this.id = var10001.getRegistryId(var10002);
          Function0 var13 = initialDefaultDataSupplier;
          if (initialDefaultDataSupplier == null) {
-            var13 = GunData::_init_$lambda$23;
+            var13 = _a0 -> GunData._init_$lambda$23(gunItem, _a0);
          }
 
          this.defaultDataSupplier = var13;
@@ -1840,16 +1840,8 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
 
       // $VF: synthetic method
       public ProjectileBeltAmmoResolution(GunData var1, ProjectileBeltResolutionFailure var2, int var3, DefaultConstructorMarker var4) {
-         if ((var3 & 1) != 0) {
-            var1 = null;
-         }
-
-         if ((var3 & 2) != 0) {
-            var2 = null;
-         }
-
-         this(var1, var2);
-      }
+      this(((var3 & 1) != 0 ? (null) : var1), ((var3 & 2) != 0 ? (null) : var2));
+   }
 
       @Nullable
       public final GunData getData() {

@@ -511,16 +511,8 @@ public final class AircraftWheelGeometry {
 
       // $VF: synthetic method
       public Wheel(AircraftWheelContact var1, Vec3 var2, Quaterniond var3, Vec3 var4, Vec3 var5, int var6, DefaultConstructorMarker var7) {
-         if ((var6 & 8) != 0) {
-            var4 = var1.getPosition();
-         }
-
-         if ((var6 & 16) != 0) {
-            var5 = var2;
-         }
-
-         this(var1, var2, var3, var4, var5);
-      }
+      this(var1, var2, var3, ((var6 & 8) != 0 ? (var1.getPosition()) : var4), ((var6 & 16) != 0 ? (var2) : var5));
+   }
 
       @NotNull
       public final AircraftWheelContact getDefinition() {

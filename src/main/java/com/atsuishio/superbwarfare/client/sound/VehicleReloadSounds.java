@@ -54,7 +54,7 @@ public final class VehicleReloadSounds {
                   VehicleEntity vehicle = var10000;
                   if (Intrinsics.areEqual(vehicle.getUUID(), message.getVehicleUuid()) && message.getRemainingTicks() > 0) {
                      ObjectRef sound = new ObjectRef();
-                     boolean startedx = instances.start(message.getCycleId(), VehicleReloadSounds::handle$lambda$2);
+                     boolean startedx = instances.start(message.getCycleId(), () -> VehicleReloadSounds.handle$lambda$2(message, vehicle, sound));
                      if (startedx) {
                         VehicleReloadSounds.ReloadSound var8 = (VehicleReloadSounds.ReloadSound)sound.element;
                         if ((VehicleReloadSounds.ReloadSound)sound.element != null) {
@@ -95,7 +95,7 @@ public final class VehicleReloadSounds {
 
    public final void detachListener(@NotNull UUID vehicleUuid) {
       Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
-      instances.stopMatching(VehicleReloadSounds::detachListener$lambda$3);
+      instances.stopMatching(_a0 -> VehicleReloadSounds.detachListener$lambda$3(vehicleUuid, _a0));
    }
 
    public final void clear() {

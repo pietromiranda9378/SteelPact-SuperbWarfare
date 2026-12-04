@@ -23,7 +23,7 @@ public enum VehicleAttachmentRotationChannel {
       () -> EnumsKt.createSimpleEnumSerializer("com.atsuishio.superbwarfare.data.vehicle.subdata.VehicleAttachmentRotationChannel", values())
    );
    // $VF: synthetic field
-   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
    @NotNull
    public static EnumEntries<VehicleAttachmentRotationChannel> getEntries() {

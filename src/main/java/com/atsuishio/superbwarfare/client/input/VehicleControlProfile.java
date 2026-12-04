@@ -28,7 +28,7 @@ public enum VehicleControlProfile {
    @NotNull
    public static final VehicleControlProfile.Companion Companion = new VehicleControlProfile.Companion(null);
    // $VF: synthetic field
-   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
    @NotNull
    public static EnumEntries<VehicleControlProfile> getEntries() {

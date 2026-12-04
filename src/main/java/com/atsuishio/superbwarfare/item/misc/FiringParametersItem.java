@@ -114,12 +114,8 @@ public final class FiringParametersItem extends Item implements ItemScreenProvid
 
       // $VF: synthetic method
       public Parameters(BlockPos var1, int var2, DefaultConstructorMarker var3) {
-         if ((var2 & 1) != 0) {
-            var1 = new BlockPos(0, 0, 0);
-         }
-
-         this(var1);
-      }
+      this(((var2 & 1) != 0 ? (new BlockPos(0, 0, 0)) : var1));
+   }
 
       @NotNull
       public final BlockPos component1() {

@@ -346,16 +346,8 @@ public final class HudPainter {
          int var10,
          DefaultConstructorMarker var11
       ) {
-         if ((var10 & 128) != 0) {
-            var8 = new HudPainter.StrokeStyle(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 31, null);
-         }
-
-         if ((var10 & 256) != 0) {
-            var9 = null;
-         }
-
-         this(var1, var2, var3, var4, var5, var6, var7, var8, var9);
-      }
+      this(var1, var2, var3, var4, var5, var6, var7, ((var10 & 128) != 0 ? (new HudPainter.StrokeStyle(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 31, null)) : var8), ((var10 & 256) != 0 ? (null) : var9));
+   }
 
       public final float getPxPerDeg() {
          return this.pxPerDeg;
@@ -417,28 +409,8 @@ public final class HudPainter {
 
       // $VF: synthetic method
       public StrokeStyle(float var1, float var2, float var3, float var4, float var5, int var6, DefaultConstructorMarker var7) {
-         if ((var6 & 1) != 0) {
-            var1 = 1.0F;
-         }
-
-         if ((var6 & 2) != 0) {
-            var2 = 0.0F;
-         }
-
-         if ((var6 & 4) != 0) {
-            var3 = 1.0F;
-         }
-
-         if ((var6 & 8) != 0) {
-            var4 = 0.0F;
-         }
-
-         if ((var6 & 16) != 0) {
-            var5 = 1.0F;
-         }
-
-         this(var1, var2, var3, var4, var5);
-      }
+      this(((var6 & 1) != 0 ? (1.0F) : var1), ((var6 & 2) != 0 ? (0.0F) : var2), ((var6 & 4) != 0 ? (1.0F) : var3), ((var6 & 8) != 0 ? (0.0F) : var4), ((var6 & 16) != 0 ? (1.0F) : var5));
+   }
 
       public final float getScale() {
          return this.scale;

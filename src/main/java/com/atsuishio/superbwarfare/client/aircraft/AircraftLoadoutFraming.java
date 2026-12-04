@@ -567,16 +567,8 @@ public final class AircraftLoadoutFraming {
 
       // $VF: synthetic method
       public Fit(Vec3 var1, double var2, float var4, float var5, int var6, DefaultConstructorMarker var7) {
-         if ((var6 & 4) != 0) {
-            var4 = 12.0F;
-         }
-
-         if ((var6 & 8) != 0) {
-            var5 = 0.0F;
-         }
-
-         this(var1, var2, var4, var5);
-      }
+      this(var1, var2, ((var6 & 4) != 0 ? (12.0F) : var4), ((var6 & 8) != 0 ? (0.0F) : var5));
+   }
 
       @NotNull
       public final Vec3 getPosition() {
@@ -689,12 +681,8 @@ public final class AircraftLoadoutFraming {
 
       // $VF: synthetic method
       public LocalBox(Vec3 var1, Vec3 var2, int var3, int var4, DefaultConstructorMarker var5) {
-         if ((var4 & 4) != 0) {
-            var3 = -1;
-         }
-
-         this(var1, var2, var3);
-      }
+      this(var1, var2, ((var4 & 4) != 0 ? (-1) : var3));
+   }
 
       @NotNull
       public final Vec3 getMin() {
@@ -888,7 +876,7 @@ public final class AircraftLoadoutFraming {
       @NotNull
       private final String label;
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       private WingView(String label) {
          this.label = label;

@@ -290,12 +290,12 @@ public final class SpatialAudioPlayer {
          }
 
          if (lastPlayed.size() > 512) {
-            lastPlayed.entrySet().removeIf(SpatialAudioPlayer::play$lambda$5);
+            lastPlayed.entrySet().removeIf(_a0 -> SpatialAudioPlayer.play$lambda$5(tmp0, _a0));
          }
 
          if (category != SpatialAudio.Category.EXPLOSION || message.getSourceId() >= 0 || impacts.admit(sound.hashCode(), pos.x, pos.y, pos.z, now)) {
             ArrayList voices = active[category.ordinal()];
-            voices.removeIf(SpatialAudioPlayer::play$lambda$7);
+            voices.removeIf(_a0 -> SpatialAudioPlayer.play$lambda$7(tmp0, _a0));
             if (voices.size() >= category.getCap()) {
                long nanos = System.nanoTime();
                Iterable $this$minByOrNull$iv = voices;
@@ -497,12 +497,8 @@ public final class SpatialAudioPlayer {
          int var9,
          DefaultConstructorMarker var10
       ) {
-         if ((var9 & 128) != 0) {
-            var8 = null;
-         }
-
-         this(var1, var2, var3, var4, var5, var6, var7, var8);
-      }
+      this(var1, var2, var3, var4, var5, var6, var7, ((var9 & 128) != 0 ? (null) : var8));
+   }
 
       public final float getLevel() {
          return this.level;

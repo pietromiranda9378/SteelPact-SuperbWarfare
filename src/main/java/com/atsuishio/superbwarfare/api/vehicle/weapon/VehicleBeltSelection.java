@@ -457,7 +457,7 @@ public final class VehicleBeltSelection {
    }
 
    private final void apply(VehicleEntity vehicle, String weapon, int primary, int secondary) {
-      vehicle.modifyGunData(weapon, VehicleBeltSelection::apply$lambda$15);
+      vehicle.modifyGunData(weapon, _a0 -> VehicleBeltSelection.apply$lambda$15(primary, vehicle, secondary, _a0));
    }
 
    @JvmStatic

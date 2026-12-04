@@ -56,7 +56,7 @@ public final class ArtilleryIndicatorFireMessage extends ServerPacketPayload {
                   if (entity instanceof ArtilleryEntity) {
                      GunData gunData = ((ArtilleryEntity)entity).getGunData("Main");
                      if (gunData != null && (entity instanceof MortarEntity || gunData.ammo.get() > 0)) {
-                        Mod.Companion.queueServerWork(i % 5 + 1, ArtilleryIndicatorFireMessage::handler$lambda$0);
+                        Mod.Companion.queueServerWork(i % 5 + 1, () -> ArtilleryIndicatorFireMessage.handler$lambda$0(entity, player));
                      }
                   }
 

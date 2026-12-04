@@ -360,7 +360,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
 
                         if (texture == null) {
                            if (!Intrinsics.areEqual(crosshairPath, "@Custom")) {
-                              LOGGER.log(crosshairPath, VehicleCrosshairOverlay::render$lambda$1);
+                              LOGGER.log(crosshairPath, _a0 -> VehicleCrosshairOverlay.render$lambda$1(finalCrosshairPath, _a0));
                            }
                         } else {
                            float minWH = Math.min($this$render.getScreenWidth(), $this$render.getScreenHeight());

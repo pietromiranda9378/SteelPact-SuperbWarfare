@@ -48,11 +48,11 @@ public final class ProjectileTrailProviders {
       if (var10002 != null) {
          ProjectileTrailMode var2 = var10002.getTrailMode();
          if (var2 != null) {
-            return var10000.emitDecision$superbwarfare(var10001, var2, ProjectileTrailProviders::emit$lambda$1);
+            return var10000.emitDecision$superbwarfare(var10001, var2, () -> ProjectileTrailProviders.emit$lambda$1(projectile, kind));
          }
       }
 
-      return var10000.emitDecision$superbwarfare(var10001, ProjectileTrailMode.DEFAULT, ProjectileTrailProviders::emit$lambda$1);
+      return var10000.emitDecision$superbwarfare(var10001, ProjectileTrailMode.DEFAULT, () -> ProjectileTrailProviders.emit$lambda$1(projectile, kind));
    }
 
    public final boolean emitDecision$superbwarfare(

@@ -79,11 +79,11 @@ public final class ClientProjectileTerrainImpacts {
          }
       ),
       (Function2<? super UUID, ? super ClientProjectileTerrainImpacts.Contact, Unit>)(
-         new Function2<UUID, ClientProjectileTerrainImpacts.Contact, Unit>(INSTANCE) {
+         new Function2<UUID, ClientProjectileTerrainImpacts.Contact, Unit>() {
             public final void invoke(UUID p0, ClientProjectileTerrainImpacts.Contact p1) {
                Intrinsics.checkNotNullParameter(p0, "p0");
                Intrinsics.checkNotNullParameter(p1, "p1");
-               ((ClientProjectileTerrainImpacts)this.receiver).emit(p0, p1);
+               ((ClientProjectileTerrainImpacts)(INSTANCE)).emit(p0, p1);
             }
 
             // $VF: synthetic method
@@ -329,7 +329,7 @@ public final class ClientProjectileTerrainImpacts {
          }
 
          BlockHitResult local = var45;
-         ClientVoxyProjectileTerrain.Result resultx = ClientVoxyProjectileTerrain.trace((Level)level, context, ClientProjectileTerrainImpacts::read$lambda$3);
+         ClientVoxyProjectileTerrain.Result resultx = ClientVoxyProjectileTerrain.trace((Level)level, context, (_a0, _a1) -> ClientProjectileTerrainImpacts.read$lambda$3(context, level, _a0, _a1));
          if (resultx.getPending()) {
             return new ClientVisualTerrainContacts.Read<>(null, true, 1, null);
          } else {
@@ -698,7 +698,7 @@ public final class ClientProjectileTerrainImpacts {
             Intrinsics.checkNotNullExpressionValue(var10002, "getFrom(...)");
             Vec3 var10003 = context.getTo();
             Intrinsics.checkNotNullExpressionValue(var10003, "getTo(...)");
-            var10000.prefetch$superbwarfare(var5, var10002, var10003, ClientProjectileTerrainImpacts::sweep$lambda$8);
+            var10000.prefetch$superbwarfare(var5, var10002, var10003, (_a0, _a1) -> ClientProjectileTerrainImpacts.sweep$lambda$8(level, _a0, _a1));
          }
       }
    }
@@ -835,24 +835,8 @@ public final class ClientProjectileTerrainImpacts {
          int var8,
          DefaultConstructorMarker var9
       ) {
-         if ((var8 & 8) != 0) {
-            var4 = false;
-         }
-
-         if ((var8 & 16) != 0) {
-            var5 = false;
-         }
-
-         if ((var8 & 32) != 0) {
-            var6 = null;
-         }
-
-         if ((var8 & 64) != 0) {
-            var7 = null;
-         }
-
-         this(var1, var2, var3, var4, var5, var6, var7);
-      }
+      this(var1, var2, var3, ((var8 & 8) != 0 ? (false) : var4), ((var8 & 16) != 0 ? (false) : var5), ((var8 & 32) != 0 ? (null) : var6), ((var8 & 64) != 0 ? (null) : var7));
+   }
 
       @Nullable
       public final Entity getProjectile() {

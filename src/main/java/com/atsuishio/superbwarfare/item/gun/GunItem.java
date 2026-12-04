@@ -181,11 +181,11 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
       Intrinsics.checkNotNullParameter(stack, "stack");
       ICapabilityProvider var10000;
       if (!(stack.getItem() instanceof GunItem)) {
-         LazyOptional var10003 = LazyOptional.of(GunItem::initCapabilities$lambda$5);
+         LazyOptional var10003 = LazyOptional.of(() -> GunItem.initCapabilities$lambda$5(stack));
          Intrinsics.checkNotNullExpressionValue(var10003, "of(...)");
          var10000 = new ItemEnergyProvider(stack, var10003);
       } else {
-         LazyOptional var3 = LazyOptional.of(GunItem::initCapabilities$lambda$9);
+         LazyOptional var3 = LazyOptional.of(() -> GunItem.initCapabilities$lambda$9(stack));
          Intrinsics.checkNotNullExpressionValue(var3, "of(...)");
          var10000 = new ItemEnergyProvider(stack, var3);
       }
@@ -199,7 +199,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
       if (data.get(GunProp.MAX_DURABILITY).intValue() > 0) {
          return super.isBarVisible(stack);
       } else {
-         Object var3 = stack.getCapability(ForgeCapabilities.ENERGY).map(GunItem::isBarVisible$lambda$11).orElse(false);
+         Object var3 = stack.getCapability(ForgeCapabilities.ENERGY).map(_a0 -> GunItem.isBarVisible$lambda$11(tmp0, _a0)).orElse(false);
          Intrinsics.checkNotNullExpressionValue(var3, "orElse(...)");
          return (Boolean)var3;
       }
@@ -211,7 +211,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
       if (data.get(GunProp.MAX_DURABILITY).intValue() > 0) {
          return super.getBarWidth(stack);
       } else if (data.get(GunProp.MAX_ENERGY).intValue() > 0) {
-         Integer energy = stack.getCapability(ForgeCapabilities.ENERGY).map(GunItem::getBarWidth$lambda$13).orElse(0);
+         Integer energy = stack.getCapability(ForgeCapabilities.ENERGY).map(_a0 -> GunItem.getBarWidth$lambda$13(tmp0, _a0)).orElse(0);
          return Math.round(
             energy.intValue() * 13.0F / ((Number)GunData.Companion.get$default(GunData.Companion, stack, GunProp.MAX_ENERGY, false, 4, null)).floatValue()
          );
@@ -588,7 +588,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
       ItemStack stack = data.stack();
       if (this.getMaxDamage(stack) > 0) {
          if (shooter instanceof LivingEntity) {
-            stack.hurtAndBreak(data.get(GunProp.DURABILITY_PER_SHOOT).intValue(), (LivingEntity)shooter, GunItem::afterShoot$lambda$14);
+            stack.hurtAndBreak(data.get(GunProp.DURABILITY_PER_SHOOT).intValue(), (LivingEntity)shooter, _a0 -> GunItem.afterShoot$lambda$14(shooter, _a0));
          } else if (stack.hurt(data.get(GunProp.DURABILITY_PER_SHOOT).intValue(), RandomSource.create(), null)) {
             stack.shrink(1);
          }
@@ -1372,7 +1372,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
       Intrinsics.checkNotNullParameter($stack, "$stack");
       return (IEnergyStorage)(
          new ItemEnergyStorage(
-            $stack, GunItem::initCapabilities$lambda$5$lambda$2, GunItem::initCapabilities$lambda$5$lambda$3, GunItem::initCapabilities$lambda$5$lambda$4
+            $stack, () -> GunItem.initCapabilities$lambda$5(stack)$lambda$2, () -> GunItem.initCapabilities$lambda$5(stack)$lambda$3, () -> GunItem.initCapabilities$lambda$5(stack)$lambda$4
          )
       );
    }
@@ -1399,7 +1399,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
       Intrinsics.checkNotNullParameter($stack, "$stack");
       return (IEnergyStorage)(
          new ItemEnergyStorage(
-            $stack, GunItem::initCapabilities$lambda$9$lambda$6, GunItem::initCapabilities$lambda$9$lambda$7, GunItem::initCapabilities$lambda$9$lambda$8
+            $stack, _a0 -> GunItem.initCapabilities$lambda$9$lambda$6(stack, _a0), _a0 -> GunItem.initCapabilities$lambda$9$lambda$7(stack, _a0), _a0 -> GunItem.initCapabilities$lambda$9$lambda$8(stack, _a0)
          )
       );
    }

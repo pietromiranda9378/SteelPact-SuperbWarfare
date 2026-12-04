@@ -30,7 +30,7 @@ public enum PassengerWeaponStationParent {
       return EnumsKt.createAnnotatedEnumSerializer("com.atsuishio.superbwarfare.data.vehicle.subdata.PassengerWeaponStationParent", var10001, var0, var1, null);
    });
    // $VF: synthetic field
-   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
    @NotNull
    public static EnumEntries<PassengerWeaponStationParent> getEntries() {

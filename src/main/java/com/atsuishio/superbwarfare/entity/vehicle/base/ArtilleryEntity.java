@@ -102,8 +102,8 @@ public class ArtilleryEntity extends GeoVehicleEntity {
    }
 
    public void setBarrelAnim(@NotNull List<Integer> var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
-      EntityUtilKt.setValue(BARREL_ANIM, this, $$delegatedProperties[0], value);
+      Intrinsics.checkNotNullParameter(@, "value");
+      EntityUtilKt.setValue(BARREL_ANIM, this, $$delegatedProperties[0], @);
    }
 
    private static Object getBarrelAnim$delegate(ArtilleryEntity var0) {
@@ -116,8 +116,8 @@ public class ArtilleryEntity extends GeoVehicleEntity {
    }
 
    public void setShootVec(@NotNull Vector3f var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
-      EntityUtilKt.setValue(SHOOT_VEC, this, $$delegatedProperties[1], value);
+      Intrinsics.checkNotNullParameter(@, "value");
+      EntityUtilKt.setValue(SHOOT_VEC, this, $$delegatedProperties[1], @);
    }
 
    private static Object getShootVec$delegate(ArtilleryEntity var0) {
@@ -129,7 +129,7 @@ public class ArtilleryEntity extends GeoVehicleEntity {
    }
 
    public void setDepressed(boolean var1) {
-      EntityUtilKt.setValue(DEPRESSED, this, $$delegatedProperties[2], value);
+      EntityUtilKt.setValue(DEPRESSED, this, $$delegatedProperties[2], b);
    }
 
    private static Object getDepressed$delegate(ArtilleryEntity var0) {
@@ -142,8 +142,8 @@ public class ArtilleryEntity extends GeoVehicleEntity {
    }
 
    public void setTargetPos(@NotNull BlockPos var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
-      EntityUtilKt.setValue(TARGET_POS, this, $$delegatedProperties[3], value);
+      Intrinsics.checkNotNullParameter(@, "value");
+      EntityUtilKt.setValue(TARGET_POS, this, $$delegatedProperties[3], @);
    }
 
    private static Object getTargetPos$delegate(ArtilleryEntity var0) {
@@ -155,7 +155,7 @@ public class ArtilleryEntity extends GeoVehicleEntity {
    }
 
    public void setRadius(int var1) {
-      EntityUtilKt.setValue(RADIUS, this, $$delegatedProperties[4], value);
+      EntityUtilKt.setValue(RADIUS, this, $$delegatedProperties[4], i);
    }
 
    private static Object getRadius$delegate(ArtilleryEntity var0) {
@@ -167,7 +167,7 @@ public class ArtilleryEntity extends GeoVehicleEntity {
    }
 
    public void setLockTurret(boolean var1) {
-      EntityUtilKt.setValue(LOCK_TURRET, this, $$delegatedProperties[5], value);
+      EntityUtilKt.setValue(LOCK_TURRET, this, $$delegatedProperties[5], b);
    }
 
    private static Object getLockTurret$delegate(ArtilleryEntity var0) {

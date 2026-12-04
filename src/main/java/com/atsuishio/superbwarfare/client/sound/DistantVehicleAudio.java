@@ -101,7 +101,7 @@ public final class DistantVehicleAudio {
             if (!mc.isPaused()) {
                Vec3 eye = mc.gameRenderer.getMainCamera().getPosition();
                HashSet wanted = new HashSet();
-               Sequence var25 = SequencesKt.filter(CollectionsKt.asSequence(FarVehicleClient.INSTANCE.getStore().values()), DistantVehicleAudio::tick$lambda$0);
+               Sequence var25 = SequencesKt.filter(CollectionsKt.asSequence(FarVehicleClient.INSTANCE.getStore().values()), _a0 -> DistantVehicleAudio.tick$lambda$0(eye, _a0));
                int $i$f$sortedBy = 0;
 
                for (FarVehicleStore.Entry entry : SequencesKt.take(SequencesKt.sortedWith(var25, new DistantVehicleAudio$tick$$inlined$sortedBy$1(eye)), 12)) {
@@ -225,7 +225,7 @@ public final class DistantVehicleAudio {
                   }
                }
 
-               loops.entrySet().removeIf(DistantVehicleAudio::tick$lambda$7);
+               loops.entrySet().removeIf(_a0 -> DistantVehicleAudio.tick$lambda$7(tmp0, _a0));
             }
          }
       }
@@ -283,12 +283,8 @@ public final class DistantVehicleAudio {
 
       // $VF: synthetic method
       public EngineLoop(VehicleEntity var1, SoundEvent var2, boolean var3, Float var4, int var5, DefaultConstructorMarker var6) {
-         if ((var5 & 8) != 0) {
-            var4 = null;
-         }
-
-         this(var1, var2, var3, var4);
-      }
+      this(var1, var2, var3, ((var5 & 8) != 0 ? (null) : var4));
+   }
 
       @NotNull
       public final VehicleEntity getVehicle() {
@@ -296,7 +292,7 @@ public final class DistantVehicleAudio {
       }
 
       public final void setVehicle(@NotNull VehicleEntity var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.vehicle = var1;
       }
 

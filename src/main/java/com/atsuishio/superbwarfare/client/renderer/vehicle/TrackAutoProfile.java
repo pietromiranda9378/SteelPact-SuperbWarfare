@@ -53,35 +53,7 @@ public final class TrackAutoProfile {
 
    // $VF: synthetic method
    public TrackAutoProfile(boolean var1, float var2, float var3, Map var4, List var5, List var6, float var7, int var8, DefaultConstructorMarker var9) {
-      if ((var8 & 1) != 0) {
-         var1 = true;
-      }
-
-      if ((var8 & 2) != 0) {
-         var2 = 0.0F;
-      }
-
-      if ((var8 & 4) != 0) {
-         var3 = 0.0F;
-      }
-
-      if ((var8 & 8) != 0) {
-         var4 = MapsKt.emptyMap();
-      }
-
-      if ((var8 & 16) != 0) {
-         var5 = CollectionsKt.emptyList();
-      }
-
-      if ((var8 & 32) != 0) {
-         var6 = CollectionsKt.emptyList();
-      }
-
-      if ((var8 & 64) != 0) {
-         var7 = 96.0F;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var7);
+      this(((var8 & 1) != 0 ? (true) : var1), ((var8 & 2) != 0 ? (0.0F) : var2), ((var8 & 4) != 0 ? (0.0F) : var3), ((var8 & 8) != 0 ? (MapsKt.emptyMap()) : var4), ((var8 & 16) != 0 ? (CollectionsKt.emptyList()) : var5), ((var8 & 32) != 0 ? (CollectionsKt.emptyList()) : var6), ((var8 & 64) != 0 ? (96.0F) : var7));
    }
 
    public final boolean getEnabled() {

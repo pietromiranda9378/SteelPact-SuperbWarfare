@@ -452,17 +452,12 @@ public final class AircraftRearmManager {
                         st.setPartialConfirmPilot(null);
                         st.setPartialConfirmUntil(Long.MIN_VALUE);
                         String missingText = AircraftRearmPolicy.formatMissing(
-                           plan.getShortfalls(), (Function1<? super String, String>)(new Function1<String, String>(INSTANCE) {
+                           plan.getShortfalls(), (Function1<? super String, String>)(new Function1<String, String>() {
                               public final String invoke(String p0) {
                                  Intrinsics.checkNotNullParameter(p0, "p0");
-                                 return ((AircraftRearmManager)this.receiver).describeAmmoKey(p0);
+                                 return ((AircraftRearmManager)(INSTANCE)).describeAmmoKey(p0);
                               }
 
-                              // $VF: synthetic method
-                              // $VF: bridge method
-                              public Object invoke(Object p1) {
-                                 return this.invoke((String)p1);
-                              }
                            })
                         );
                         String msg = "Re-arm requires: " + missingText;
@@ -488,17 +483,12 @@ public final class AircraftRearmManager {
                            level.playSound(null, vehicle.getX(), vehicle.getY(), vehicle.getZ(), SoundEvents.ANVIL_USE, SoundSource.NEUTRAL, 0.45F, 1.25F);
                         } else {
                            String missingTextx = AircraftRearmPolicy.formatMissing(
-                              plan.getShortfalls(), (Function1<? super String, String>)(new Function1<String, String>(INSTANCE) {
+                              plan.getShortfalls(), (Function1<? super String, String>)(new Function1<String, String>() {
                                  public final String invoke(String p0) {
                                     Intrinsics.checkNotNullParameter(p0, "p0");
-                                    return ((AircraftRearmManager)this.receiver).describeAmmoKey(p0);
+                                    return ((AircraftRearmManager)(INSTANCE)).describeAmmoKey(p0);
                                  }
 
-                                 // $VF: synthetic method
-                                 // $VF: bridge method
-                                 public Object invoke(Object p1) {
-                                    return this.invoke((String)p1);
-                                 }
                               })
                            );
                            String prompt = AircraftRearmPolicy.partialPromptMessage(keyLabel);
@@ -631,7 +621,7 @@ public final class AircraftRearmManager {
                      break;
                   case GUN_MAGAZINE:
                      String weaponName = line.getId();
-                     vehicle.modifyGunData(weaponName, AircraftRearmManager::finishRearm$lambda$9);
+                     vehicle.modifyGunData(weaponName, _a0 -> AircraftRearmManager.finishRearm$lambda$9(alloc, line, exempt, _a0));
                      break;
                   case FLARES:
                      addFlares += alloc.getUnitsToRestore();
@@ -669,17 +659,12 @@ public final class AircraftRearmManager {
             player.displayClientMessage((Component)Component.literal(doneMsg), true);
          } else {
             String missingText = AircraftRearmPolicy.formatMissing(
-               plan.getShortfalls(), (Function1<? super String, String>)(new Function1<String, String>(this) {
+               plan.getShortfalls(), (Function1<? super String, String>)(new Function1<String, String>() {
                   public final String invoke(String p0) {
                      Intrinsics.checkNotNullParameter(p0, "p0");
-                     return ((AircraftRearmManager)this.receiver).describeAmmoKey(p0);
+                     return ((AircraftRearmManager)(this)).describeAmmoKey(p0);
                   }
 
-                  // $VF: synthetic method
-                  // $VF: bridge method
-                  public Object invoke(Object p1) {
-                     return this.invoke((String)p1);
-                  }
                })
             );
             String msg = "Re-arm interrupted — missing: " + missingText;
@@ -803,9 +788,9 @@ public final class AircraftRearmManager {
                      boolean isReleased = AircraftLoadoutCost.releasedStore(store);
                      if (isReleased) {
                         int curRem = currentlySame
-                           ? AircraftLoadoutCost.attached(cap, curFired.getInt(mountId), AircraftRearmManager::buildDemands$lambda$14)
+                           ? AircraftLoadoutCost.attached(cap, curFired.getInt(mountId), _a0 -> AircraftRearmManager.buildDemands$lambda$14(vehicle, mount, store, copies, storeId, _a0))
                            : 0;
-                        int targetAttached = AircraftLoadoutCost.attached(cap, 0, AircraftRearmManager::buildDemands$lambda$15);
+                        int targetAttached = AircraftLoadoutCost.attached(cap, 0, _a0 -> AircraftRearmManager.buildDemands$lambda$15(vehicle, mount, store, copies, storeId, _a0));
                         int missing = RangesKt.coerceAtLeast(targetAttached - curRem, 0);
                         if (missing > 0) {
                            Collection var68 = lines;
@@ -1046,9 +1031,9 @@ public final class AircraftRearmManager {
             ? AircraftEcmPods.INSTANCE
                .extraCartridges(
                   def,
-                  AircraftRearmManager::targetCountermeasureCapacity$lambda$21,
+                  _a0 -> AircraftRearmManager.targetCountermeasureCapacity$lambda$21(selections, _a0),
                   AircraftRearmManager::targetCountermeasureCapacity$lambda$22,
-                  AircraftRearmManager::targetCountermeasureCapacity$lambda$23
+                  _a0 -> AircraftRearmManager.targetCountermeasureCapacity$lambda$23(vehicle, _a0)
                )
             : TuplesKt.to(0, 0);
          return AircraftCartridges.INSTANCE.capacity(cmDef, share, ((Number)bonus.getFirst()).intValue(), ((Number)bonus.getSecond()).intValue());
@@ -1521,7 +1506,7 @@ public final class AircraftRearmManager {
       }
 
       public final void setNoticeText(@NotNull String var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.noticeText = var1;
       }
 
@@ -1531,7 +1516,7 @@ public final class AircraftRearmManager {
       }
 
       public final void setNoticeMissing(@NotNull String var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.noticeMissing = var1;
       }
 
@@ -1549,7 +1534,7 @@ public final class AircraftRearmManager {
       }
 
       public final void setLastSentJson(@NotNull String var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.lastSentJson = var1;
       }
 

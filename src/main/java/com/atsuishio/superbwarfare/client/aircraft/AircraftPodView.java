@@ -49,23 +49,7 @@ public final class AircraftPodView {
    public AircraftPodView(
       Vec3 var1, float var2, float var3, float var4, String var5, double var6, double var8, String var10, int var11, int var12, DefaultConstructorMarker var13
    ) {
-      if ((var12 & 32) != 0) {
-         var6 = 24.0;
-      }
-
-      if ((var12 & 64) != 0) {
-         var8 = 8192.0;
-      }
-
-      if ((var12 & 128) != 0) {
-         var10 = null;
-      }
-
-      if ((var12 & 256) != 0) {
-         var11 = 0;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var8, var10, var11);
+      this(var1, var2, var3, var4, var5, ((var12 & 32) != 0 ? (24.0) : var6), ((var12 & 64) != 0 ? (8192.0) : var8), ((var12 & 128) != 0 ? (null) : var10), ((var12 & 256) != 0 ? (0) : var11));
    }
 
    @NotNull

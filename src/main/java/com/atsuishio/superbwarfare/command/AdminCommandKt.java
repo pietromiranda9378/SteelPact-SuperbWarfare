@@ -49,7 +49,7 @@ public final class AdminCommandKt {
          AircraftLoadoutSnapshots var10 = AircraftLoadoutSnapshots.INSTANCE;
          Intrinsics.checkNotNull(playerx);
          String messagex = var10.restore(playerx, vehicle);
-         source.sendSuccess(AdminCommandKt::ADMIN_COMMAND$lambda$3$lambda$2, true);
+         source.sendSuccess(() -> AdminCommandKt.ADMIN_COMMAND$lambda$3$lambda$2(message), true);
          player = 1;
       } catch (IllegalArgumentException var6) {
          String var10001 = var6.getMessage();

@@ -39,7 +39,7 @@ public final class SpatialDoppler {
                   ? (instance instanceof RiddenSound ? (RiddenSound)instance : null).listenerRides()
                   : null;
                if (ridden != null) {
-                  handle.execute(SpatialDoppler::apply$lambda$0);
+                  handle.execute(_a0 -> SpatialDoppler.apply$lambda$0(ridden, _a0));
                   if (ridden) {
                      continue;
                   }
@@ -56,7 +56,7 @@ public final class SpatialDoppler {
                      float fx = (float)relative.x;
                      float fy = (float)relative.y;
                      float fz = (float)relative.z;
-                     handle.execute(SpatialDoppler::apply$lambda$1);
+                     handle.execute(_a0 -> SpatialDoppler.apply$lambda$1(fx, fy, fz, _a0));
                   }
                }
             }

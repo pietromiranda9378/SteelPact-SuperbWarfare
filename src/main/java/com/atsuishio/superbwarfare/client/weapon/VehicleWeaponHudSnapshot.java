@@ -215,7 +215,7 @@ public final class VehicleWeaponHudSnapshot {
             }
 
             HashSet twins = (HashSet)destination$iv;
-            List indicesx = VehicleWeaponHudMetadata.INSTANCE.equippedIndices(names, VehicleWeaponHudSnapshot.Companion::capture$lambda$1);
+            List indicesx = VehicleWeaponHudMetadata.INSTANCE.equippedIndices(names, VehicleWeaponHudSnapshot._a0 -> Companion.capture$lambda$1(twins, vehicle, _a0));
             int primary = vehicle.getPrimaryWeaponIndex(seat);
             Integer secondary = vehicle.getSecondaryWeaponIndex(seat);
             PassengerWeaponStationBinding station = vehicle.computed().getPassengerWeaponStationBinding();

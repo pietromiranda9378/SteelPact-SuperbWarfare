@@ -398,7 +398,7 @@ public final class AircraftArmamentClient {
       Minecraft mc = Minecraft.getInstance();
       if (!mc.isSameThread()) {
          JsonObject copied = json.deepCopy();
-         mc.execute(AircraftArmamentClient::receive$lambda$9);
+         mc.execute(() -> AircraftArmamentClient.receive$lambda$9(copied));
       } else if (mc.level != null) {
          INSTANCE.syncLevel();
          AircraftTargetReach.install();

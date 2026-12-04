@@ -86,7 +86,7 @@ public class Tom6Entity extends GeoVehicleEntity {
             } else {
                Level level = this.level();
                if (level instanceof ServerLevel) {
-                  this.modifyGunData("MelonBomb", Tom6Entity::interact$lambda$0);
+                  this.modifyGunData("MelonBomb", _a0 -> Tom6Entity.interact$lambda$0(player, _a0));
                   ((ServerLevel)level).playSound(player, this.getOnPos(), SoundEvents.WOOD_PLACE, SoundSource.PLAYERS, 1.0F, 1.0F);
                }
 

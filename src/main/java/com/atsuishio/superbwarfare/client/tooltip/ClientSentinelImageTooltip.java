@@ -21,7 +21,7 @@ public final class ClientSentinelImageTooltip extends ClientGunImageTooltip {
    @NotNull
    @Override
    protected Component getDamageComponent() {
-      Integer energy = this.getStack().getCapability(ForgeCapabilities.ENERGY).map(ClientSentinelImageTooltip::_get_damageComponent_$lambda$1).orElse(0);
+      Integer energy = this.getStack().getCapability(ForgeCapabilities.ENERGY).map(_a0 -> ClientSentinelImageTooltip._get_damageComponent_$lambda$1(tmp0, _a0)).orElse(0);
       if (energy > 0) {
          double damage = this.getData().get(GunProp.DAMAGE).doubleValue();
          double explosionDamage = this.getData().get(GunProp.EXPLOSION_DAMAGE).doubleValue();

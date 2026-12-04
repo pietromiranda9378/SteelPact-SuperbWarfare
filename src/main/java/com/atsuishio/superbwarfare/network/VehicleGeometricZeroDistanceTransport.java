@@ -93,7 +93,7 @@ public final class VehicleGeometricZeroDistanceTransport {
                                     lastAcceptedSequence.put(connectionx, message.getRequestSequence());
                                     pending.put(connectionx, message.getRequestSequence());
                                     vehiclex.requestVehicleFcsZeroAsync((Entity)player, message.getRequestSequence())
-                                       .whenComplete(VehicleGeometricZeroDistanceTransport::admit$lambda$5);
+                                       .whenComplete((_a0, _a1) -> VehicleGeometricZeroDistanceTransport.admit$lambda$5(tmp0, _a0, _a1));
                                     return true;
                                  }
 

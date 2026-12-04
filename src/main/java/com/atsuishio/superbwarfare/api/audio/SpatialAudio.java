@@ -336,7 +336,7 @@ public final class SpatialAudio {
 
       private final int cap;
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       private Category(int cap) {
          this.cap = cap;

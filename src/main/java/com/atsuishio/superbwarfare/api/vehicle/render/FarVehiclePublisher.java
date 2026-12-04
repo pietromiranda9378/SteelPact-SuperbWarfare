@@ -129,7 +129,7 @@ public final class FarVehiclePublisher {
             List visible = var30;
             FarTerrainServer.INSTANCE.tick(server, visible);
             if (publishing) {
-               Lazy byId$delegate = LazyKt.lazy(LazyThreadSafetyMode.NONE, FarVehiclePublisher::tick$lambda$3);
+               Lazy byId$delegate = LazyKt.lazy(LazyThreadSafetyMode.NONE, () -> FarVehiclePublisher.tick$lambda$3(visible));
                IdentityHashMap captured = new IdentityHashMap();
 
                for (ServerPlayer player : server.getPlayerList().getPlayers()) {
@@ -143,13 +143,13 @@ public final class FarVehiclePublisher {
                         var32 = CollectionsKt.emptyList();
                      } else {
                         Sequence var33 = SequencesKt.filter(
-                           SequencesKt.mapNotNull(CollectionsKt.asSequence(FarTerrainServer.INSTANCE.selectedIds(player)), FarVehiclePublisher::tick$lambda$5),
-                           FarVehiclePublisher::tick$lambda$6
+                           SequencesKt.mapNotNull(CollectionsKt.asSequence(FarTerrainServer.INSTANCE.selectedIds(player)), _a0 -> FarVehiclePublisher.tick$lambda$5(byId$delegate, _a0)),
+                           _a0 -> FarVehiclePublisher.tick$lambda$6(level, _a0)
                         );
                         Comparator selected = new FarVehiclePublisher$tick$$inlined$compareBy$1(player);
                         Sequence var34 = SequencesKt.sortedWith(var33, new FarVehiclePublisher$tick$$inlined$thenBy$1(selected));
                         Intrinsics.checkNotNull(limit);
-                        var32 = SequencesKt.toList(SequencesKt.mapNotNull(SequencesKt.take(var34, limit), FarVehiclePublisher::tick$lambda$10));
+                        var32 = SequencesKt.toList(SequencesKt.mapNotNull(SequencesKt.take(var34, limit), _a0 -> FarVehiclePublisher.tick$lambda$10(player, captured, _a0)));
                      }
 
                      List updates = var32;

@@ -19,11 +19,7 @@ public final class AircraftGearImpactGate {
 
    // $VF: synthetic method
    public AircraftGearImpactGate(double var1, int var3, DefaultConstructorMarker var4) {
-      if ((var3 & 1) != 0) {
-         var1 = 0.01;
-      }
-
-      this(var1);
+      this(((var3 & 1) != 0 ? (0.01) : var1));
    }
 
    public final double sample(long tick, boolean complete, boolean gearGroundContact, double speedBlocksPerTick) {

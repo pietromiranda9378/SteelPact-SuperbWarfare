@@ -9,7 +9,7 @@ public enum VehicleLoopSoundChannel {
    TRACK;
 
    // $VF: synthetic field
-   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
    @NotNull
    public static EnumEntries<VehicleLoopSoundChannel> getEntries() {

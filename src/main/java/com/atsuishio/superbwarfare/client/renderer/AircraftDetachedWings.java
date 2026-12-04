@@ -516,7 +516,7 @@ public final class AircraftDetachedWings {
                int scrapes = 0;
                Vec3 camera = mc.gameRenderer.getMainCamera().getPosition();
                boolean diagnostics = EliteDiagnostics.isClientEnabled();
-               pieces.entrySet().removeIf(AircraftDetachedWings::tick$lambda$10);
+               pieces.entrySet().removeIf(_a0 -> AircraftDetachedWings.tick$lambda$10(tmp0, _a0));
 
                for (Entry owners : pieces.entrySet()) {
                   AircraftDetachedWings.Key key = (AircraftDetachedWings.Key)owners.getKey();
@@ -529,7 +529,7 @@ public final class AircraftDetachedWings {
                      terrainx.prefetch(var10001);
                   }
 
-                  motion.tick(AircraftDetachedWings::tick$lambda$12, surface);
+                  motion.tick((_a0, _a1) -> AircraftDetachedWings.tick$lambda$12(motion, _a0, _a1), surface);
                   if (diagnostics && clock % 4L == 0L) {
                      long var10000 = level.getGameTime();
                      Object[] it = new Object[]{
@@ -828,7 +828,7 @@ public final class AircraftDetachedWings {
                   }
                }
 
-               pieces.entrySet().removeIf(AircraftDetachedWings::tick$lambda$20);
+               pieces.entrySet().removeIf(_a0 -> AircraftDetachedWings.tick$lambda$20(tmp0, _a0));
             }
          }
       }
@@ -912,18 +912,13 @@ public final class AircraftDetachedWings {
    private static final Double surface$lambda$5(Vec3 from, double depth) {
       Intrinsics.checkNotNullParameter(from, "from");
       return AircraftDebrisContact.INSTANCE
-         .surface(from, depth, (Function2<? super Vec3, ? super Vec3, ? extends BlockHitResult>)(new Function2<Vec3, Vec3, BlockHitResult>(INSTANCE) {
+         .surface(from, depth, (Function2<? super Vec3, ? super Vec3, ? extends BlockHitResult>)(new Function2<Vec3, Vec3, BlockHitResult>() {
             public final BlockHitResult invoke(Vec3 p0, Vec3 p1) {
                Intrinsics.checkNotNullParameter(p0, "p0");
                Intrinsics.checkNotNullParameter(p1, "p1");
-               return ((AircraftDetachedWings)this.receiver).clip(p0, p1);
+               return ((AircraftDetachedWings)(INSTANCE)).clip(p0, p1);
             }
 
-            // $VF: synthetic method
-            // $VF: bridge method
-            public Object invoke(Object p1, Object p2) {
-               return this.invoke((Vec3)p1, (Vec3)p2);
-            }
          }));
    }
 
@@ -956,18 +951,13 @@ public final class AircraftDetachedWings {
       Intrinsics.checkNotNullParameter(end, "end");
       return AircraftDebrisContact.INSTANCE
          .relaxedSweep(
-            start, end, 1.25, (Function2<? super Vec3, ? super Vec3, ? extends BlockHitResult>)(new Function2<Vec3, Vec3, BlockHitResult>(INSTANCE) {
+            start, end, 1.25, (Function2<? super Vec3, ? super Vec3, ? extends BlockHitResult>)(new Function2<Vec3, Vec3, BlockHitResult>() {
                public final BlockHitResult invoke(Vec3 p0, Vec3 p1) {
                   Intrinsics.checkNotNullParameter(p0, "p0");
                   Intrinsics.checkNotNullParameter(p1, "p1");
-                  return ((AircraftDetachedWings)this.receiver).clip(p0, p1);
+                  return ((AircraftDetachedWings)(INSTANCE)).clip(p0, p1);
                }
 
-               // $VF: synthetic method
-               // $VF: bridge method
-               public Object invoke(Object p1, Object p2) {
-                  return this.invoke((Vec3)p1, (Vec3)p2);
-               }
             })
          );
    }
@@ -976,7 +966,7 @@ public final class AircraftDetachedWings {
       Intrinsics.checkNotNullParameter($motion, "$motion");
       Intrinsics.checkNotNullParameter(from, "from");
       Intrinsics.checkNotNullParameter(to, "to");
-      return $motion.sweep(from, to, AircraftDetachedWings::tick$lambda$12$lambda$11);
+      return $motion.sweep(from, to, (_a0, _a1) -> AircraftDetachedWings.tick$lambda$12(motion, _a0, _a1)$lambda$11);
    }
 
    private static final void tick$push(

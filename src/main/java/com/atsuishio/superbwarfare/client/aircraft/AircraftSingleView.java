@@ -110,47 +110,7 @@ public final class AircraftSingleView implements AircraftMountView {
       int var17,
       DefaultConstructorMarker var18
    ) {
-      if ((var17 & 32) != 0) {
-         var6 = 12;
-      }
-
-      if ((var17 & 64) != 0) {
-         var7 = Double.POSITIVE_INFINITY;
-      }
-
-      if ((var17 & 128) != 0) {
-         var9 = false;
-      }
-
-      if ((var17 & 256) != 0) {
-         var10 = var9;
-      }
-
-      if ((var17 & 512) != 0) {
-         var11 = CollectionsKt.emptyList();
-      }
-
-      if ((var17 & 1024) != 0) {
-         var12 = CollectionsKt.emptyList();
-      }
-
-      if ((var17 & 2048) != 0) {
-         var13 = MapsKt.emptyMap();
-      }
-
-      if ((var17 & 4096) != 0) {
-         var14 = MapsKt.emptyMap();
-      }
-
-      if ((var17 & 8192) != 0) {
-         var15 = null;
-      }
-
-      if ((var17 & 16384) != 0) {
-         var16 = null;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var7, var9, var10, var11, var12, var13, var14, var15, var16);
+      this(var1, var2, var3, var4, var5, ((var17 & 32) != 0 ? (12) : var6), ((var17 & 64) != 0 ? (Double.POSITIVE_INFINITY) : var7), ((var17 & 128) != 0 ? (false) : var9), ((var17 & 256) != 0 ? ((((var17 & 128) != 0 ? (false) : var9))) : var10), ((var17 & 512) != 0 ? (CollectionsKt.emptyList()) : var11), ((var17 & 1024) != 0 ? (CollectionsKt.emptyList()) : var12), ((var17 & 2048) != 0 ? (MapsKt.emptyMap()) : var13), ((var17 & 4096) != 0 ? (MapsKt.emptyMap()) : var14), ((var17 & 8192) != 0 ? (null) : var15), ((var17 & 16384) != 0 ? (null) : var16));
    }
 
    @NotNull

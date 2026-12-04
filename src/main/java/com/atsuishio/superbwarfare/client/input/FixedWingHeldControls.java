@@ -31,7 +31,7 @@ public final class FixedWingHeldControls<K> {
    }
 
    public final void release(K key) {
-      this.pressed.entrySet().removeIf(FixedWingHeldControls::release$lambda$1);
+      this.pressed.entrySet().removeIf(_a0 -> FixedWingHeldControls.release$lambda$1(tmp0, _a0));
    }
 
    public final void retain(int slot, K expected) {

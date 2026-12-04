@@ -202,7 +202,7 @@ public final class BlastRadiusDebug {
             List var10000;
             synchronized (pose) {
                int $i$a$_synchronized_BlastRadiusDebug$onRender$list$1 = 0;
-               blasts.removeIf(BlastRadiusDebug::onRender$lambda$11$lambda$10);
+               blasts.removeIf(_a0 -> BlastRadiusDebug.onRender$lambda$11$lambda$10(tmp0, _a0));
                List var18 = CollectionsKt.toList(blasts);
                var10000 = var18;
             }
@@ -234,9 +234,9 @@ public final class BlastRadiusDebug {
    private final void sphere(VertexConsumer c, PoseStack pose, float r, float red, float green, float blue, float alpha) {
       Matrix4f m = pose.last().pose();
       Matrix3f n = pose.last().normal();
-      sphere$ring(c, m, red, green, blue, alpha, n, BlastRadiusDebug::sphere$lambda$12);
-      sphere$ring(c, m, red, green, blue, alpha, n, BlastRadiusDebug::sphere$lambda$13);
-      sphere$ring(c, m, red, green, blue, alpha, n, BlastRadiusDebug::sphere$lambda$14);
+      sphere$ring(c, m, red, green, blue, alpha, n, _a0 -> BlastRadiusDebug.sphere$lambda$12(r, _a0));
+      sphere$ring(c, m, red, green, blue, alpha, n, _a0 -> BlastRadiusDebug.sphere$lambda$13(r, _a0));
+      sphere$ring(c, m, red, green, blue, alpha, n, _a0 -> BlastRadiusDebug.sphere$lambda$14(r, _a0));
       double[] var11 = new double[]{-0.6, -0.3, 0.3, 0.6};
       double[] var10 = var11;
       int var17 = 0;
@@ -245,7 +245,7 @@ public final class BlastRadiusDebug {
          double lat = var10[var17];
          float y = (float)(r * Math.sin(lat * Math.PI / 2 * 1.0));
          float rr = (float)(r * Math.cos(lat * Math.PI / 2));
-         sphere$ring(c, m, red, green, blue, alpha, n, BlastRadiusDebug::sphere$lambda$15);
+         sphere$ring(c, m, red, green, blue, alpha, n, _a0 -> BlastRadiusDebug.sphere$lambda$15(rr, y, _a0));
       }
    }
 

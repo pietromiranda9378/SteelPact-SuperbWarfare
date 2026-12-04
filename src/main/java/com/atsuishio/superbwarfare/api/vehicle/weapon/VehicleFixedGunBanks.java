@@ -252,7 +252,7 @@ public final class VehicleFixedGunBanks {
                      if (!isPodChannelx || member.getGunData().ammo.get() > 0) {
                         ObjectRef invalid = new ObjectRef();
                         invalid.element = "";
-                        if (!this.validGun(member, member.getGunData(), isPodChannelx, VehicleFixedGunBanks::expand$lambda$4)) {
+                        if (!this.validGun(member, member.getGunData(), isPodChannelx, _a0 -> VehicleFixedGunBanks.expand$lambda$4(invalid, _a0))) {
                            return expand$refuse(reject, member.getWeaponName() + ": " + invalid.element);
                         }
 

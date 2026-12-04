@@ -112,7 +112,7 @@ public class ClientGunImageTooltip implements ClientTooltipComponent {
    }
 
    protected final boolean shouldRenderEnergyTooltip() {
-      Object var1 = this.stack.getCapability(ForgeCapabilities.ENERGY).map(ClientGunImageTooltip::shouldRenderEnergyTooltip$lambda$1).orElse(false);
+      Object var1 = this.stack.getCapability(ForgeCapabilities.ENERGY).map(_a0 -> ClientGunImageTooltip.shouldRenderEnergyTooltip$lambda$1(tmp0, _a0)).orElse(false);
       Intrinsics.checkNotNullExpressionValue(var1, "orElse(...)");
       return (Boolean)var1;
    }

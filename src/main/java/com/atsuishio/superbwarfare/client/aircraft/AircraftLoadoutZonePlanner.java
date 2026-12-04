@@ -2378,7 +2378,7 @@ public final class AircraftLoadoutZonePlanner {
       @NotNull
       private final String label;
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       private LoadoutZone(String label) {
          this.label = label;
@@ -3119,16 +3119,8 @@ public final class AircraftLoadoutZonePlanner {
          int var13,
          DefaultConstructorMarker var14
       ) {
-         if ((var13 & 512) != 0) {
-            var11 = null;
-         }
-
-         if ((var13 & 1024) != 0) {
-            var12 = null;
-         }
-
-         this(var1, var2, var3, var4, var5, var6, var7, var8, var10, var11, var12);
-      }
+      this(var1, var2, var3, var4, var5, var6, var7, var8, var10, ((var13 & 512) != 0 ? (null) : var11), ((var13 & 1024) != 0 ? (null) : var12));
+   }
 
       @NotNull
       public final AircraftStoreView getStore() {

@@ -10,7 +10,7 @@ public enum AircraftProjectileDamageRoute {
    PHYSICAL_HIT;
 
    // $VF: synthetic field
-   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
    @NotNull
    public static EnumEntries<AircraftProjectileDamageRoute> getEntries() {

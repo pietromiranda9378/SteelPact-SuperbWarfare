@@ -47,7 +47,7 @@ public abstract non-sealed class ServerPacketPayload extends PacketPayload {
                   }
 
                   long queuedAt = System.nanoTime();
-                  networkContext.enqueueWork(ServerPacketPayload::handleInternal$lambda$1);
+                  networkContext.enqueueWork(() -> ServerPacketPayload.handleInternal$lambda$1(message, registered, queuedAt, context));
                   networkContext.setPacketHandled(true);
                   return;
                case DROP:

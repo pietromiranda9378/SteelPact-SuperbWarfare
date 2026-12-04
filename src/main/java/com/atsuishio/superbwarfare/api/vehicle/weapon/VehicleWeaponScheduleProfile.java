@@ -127,51 +127,7 @@ public final class VehicleWeaponScheduleProfile {
       int var17,
       DefaultConstructorMarker var18
    ) {
-      if ((var17 & 32) != 0) {
-         var6 = null;
-      }
-
-      if ((var17 & 64) != 0) {
-         var7 = true;
-      }
-
-      if ((var17 & 128) != 0) {
-         var8 = false;
-      }
-
-      if ((var17 & 256) != 0) {
-         var9 = 4;
-      }
-
-      if ((var17 & 512) != 0) {
-         var10 = 2;
-      }
-
-      if ((var17 & 1024) != 0) {
-         var11 = 0.84F;
-      }
-
-      if ((var17 & 2048) != 0) {
-         var12 = 0.68F;
-      }
-
-      if ((var17 & 4096) != 0) {
-         var13 = 0.5F;
-      }
-
-      if ((var17 & 8192) != 0) {
-         var14 = true;
-      }
-
-      if ((var17 & 16384) != 0) {
-         var15 = 1;
-      }
-
-      if ((var17 & 32768) != 0) {
-         var16 = 0;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, var12, var13, var14, var15, var16);
+      this(var1, var2, var3, var4, var5, ((var17 & 32) != 0 ? (null) : var6), ((var17 & 64) != 0 ? (true) : var7), ((var17 & 128) != 0 ? (false) : var8), ((var17 & 256) != 0 ? (4) : var9), ((var17 & 512) != 0 ? (2) : var10), ((var17 & 1024) != 0 ? (0.84F) : var11), ((var17 & 2048) != 0 ? (0.68F) : var12), ((var17 & 4096) != 0 ? (0.5F) : var13), ((var17 & 8192) != 0 ? (true) : var14), ((var17 & 16384) != 0 ? (1) : var15), ((var17 & 32768) != 0 ? (0) : var16));
    }
 
    @NotNull

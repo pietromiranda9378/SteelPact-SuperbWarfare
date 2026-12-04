@@ -312,7 +312,7 @@ public final class VehicleAudioMix {
 
       private final float trim;
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       private Category(float trim) {
          this.trim = trim;

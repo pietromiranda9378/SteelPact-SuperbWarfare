@@ -277,8 +277,8 @@ public final class BlastEffects {
             if (!Minecraft.getInstance().isPaused()) {
                effectTicks++;
                long now = effectTicks;
-               blasts.removeIf(BlastEffects::onClientTick$lambda$1);
-               shockwaves.removeIf(BlastEffects::onClientTick$lambda$3);
+               blasts.removeIf(_a0 -> BlastEffects.onClientTick$lambda$1(tmp0, _a0));
+               shockwaves.removeIf(_a0 -> BlastEffects.onClientTick$lambda$3(tmp0, _a0));
             }
          }
       }
@@ -361,7 +361,7 @@ public final class BlastEffects {
          modelView.mulPoseMatrix(poseStack.last().pose());
          RenderSystem.applyModelViewMatrix();
          mc.gameRenderer.lightTexture().turnOnLightLayer();
-         RenderSystem.setShader(BlastEffects::drawQuads$lambda$4);
+         RenderSystem.setShader(() -> BlastEffects.drawQuads$lambda$4(program));
          program.safeGetUniform("GlowBoost").set(FxLights.glowBoost(Minecraft.getInstance().getFrameTime()));
          RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_PARTICLES);
          RenderSystem.enableBlend();
@@ -916,12 +916,8 @@ public final class BlastEffects {
          int var17,
          DefaultConstructorMarker var18
       ) {
-         if ((var17 & 256) != 0) {
-            var16 = null;
-         }
-
-         this(var1, var2, var4, var6, var8, var10, var12, var14, var16);
-      }
+      this(var1, var2, var4, var6, var8, var10, var12, var14, ((var17 & 256) != 0 ? (null) : var16));
+   }
 
       public final double getX() {
          return this.x;
@@ -1554,8 +1550,8 @@ public final class BlastEffects {
       }
 
       public final void setPuffs(@NotNull Set<? extends TextureAtlasSprite> value) {
-         Intrinsics.checkNotNullParameter(value, "value");
-         this.puffs = value;
+         Intrinsics.checkNotNullParameter(@, "value");
+         this.puffs = @;
          this.lastSprite = null;
       }
 

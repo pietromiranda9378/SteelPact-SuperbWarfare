@@ -99,7 +99,7 @@ public final class AircraftModuleHud {
                }
 
                ResourceManager resources = Minecraft.getInstance().getResourceManager();
-               CompletableFuture var10002 = CompletableFuture.supplyAsync(AircraftModuleHud::render$lambda$3$lambda$2, Util.backgroundExecutor());
+               CompletableFuture var10002 = CompletableFuture.supplyAsync(() -> AircraftModuleHud.render$lambda$3$lambda$2(resources, source, layout), Util.backgroundExecutor());
                Intrinsics.checkNotNullExpressionValue(var10002, "supplyAsync(...)");
                Object answer$iv = new AircraftModuleHud.Entry(var10002);
                raster.put(key$iv, answer$iv);

@@ -59,7 +59,7 @@ public enum DisplayTheme {
    @NotNull
    private static final Map<String, DisplayTheme> BY_NAME;
    // $VF: synthetic field
-   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
    private DisplayTheme(
       boolean metric,

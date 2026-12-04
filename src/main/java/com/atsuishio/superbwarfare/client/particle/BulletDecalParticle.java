@@ -82,19 +82,7 @@ public final class BulletDecalParticle extends TextureSheetParticle {
       int var13,
       DefaultConstructorMarker var14
    ) {
-      if ((var13 & 64) != 0) {
-         var10 = 0.0F;
-      }
-
-      if ((var13 & 128) != 0) {
-         var11 = 0.0F;
-      }
-
-      if ((var13 & 256) != 0) {
-         var12 = 0.0F;
-      }
-
-      this(var1, var2, var4, var6, var8, var9, var10, var11, var12);
+      this(var1, var2, var4, var6, var8, var9, ((var13 & 64) != 0 ? (0.0F) : var10), ((var13 & 128) != 0 ? (0.0F) : var11), ((var13 & 256) != 0 ? (0.0F) : var12));
    }
 
    protected void setSprite(@NotNull TextureAtlasSprite sprite) {

@@ -494,7 +494,7 @@ public final class FixedWingMouseAimInput {
             );
             Vec2 cursor = MouseMovementHandler.INSTANCE.getMousePos();
             double sensitivity = 0.6 * FixedWingJoystickSensitivity.get();
-            Function1 bound = FixedWingMouseAimInput::renderedSuite$lambda$8;
+            Function1 bound = _a0 -> FixedWingMouseAimInput.renderedSuite$lambda$8(player, candidate, partial, _a0);
             var10000 = sampling.sample(
                frame, frameNanos, source, basis, cursor.x, cursor.y * 1.5, sensitivity, FixedWingPitchControl.isInverted(), view.getCenteringPending(), bound
             );

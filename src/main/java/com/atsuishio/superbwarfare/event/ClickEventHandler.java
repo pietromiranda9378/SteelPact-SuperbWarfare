@@ -305,7 +305,7 @@ public final class ClickEventHandler {
             }
          }
       } else if (!VehicleControlBindings.isActive()) {
-         CuriosApi.getCuriosInventory((LivingEntity)player).ifPresent(ClickEventHandler::handleThermalPress$lambda$3);
+         CuriosApi.getCuriosInventory((LivingEntity)player).ifPresent(_a0 -> ClickEventHandler.handleThermalPress$lambda$3(tmp0, _a0));
       }
    }
 
@@ -1047,7 +1047,7 @@ public final class ClickEventHandler {
    private static final Unit handleThermalPress$lambda$2(Player $player, ICuriosItemHandler it) {
       Intrinsics.checkNotNullParameter($player, "$player");
       Intrinsics.checkNotNullParameter(it, "it");
-      it.findFirstCurio((Item)ModItems.THERMAL_IMAGING_GOGGLES.get()).ifPresent(ClickEventHandler::handleThermalPress$lambda$2$lambda$1);
+      it.findFirstCurio((Item)ModItems.THERMAL_IMAGING_GOGGLES.get()).ifPresent(_a0 -> ClickEventHandler.handleThermalPress$lambda$2$lambda$1(tmp0, _a0));
       return Unit.INSTANCE;
    }
 

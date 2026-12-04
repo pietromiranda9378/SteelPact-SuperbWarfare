@@ -263,7 +263,7 @@ public final class AircraftStoreWeapons {
 
                      DefaultGunData profile = var47;
                      cachedx = new AircraftStoreWeapons.Cached(
-                        store, cached, GunData.Companion.from(new ItemStack((ItemLike)ModItems.VEHICLE_GUN.get()), AircraftStoreWeapons::data$lambda$8)
+                        store, cached, GunData.Companion.from(new ItemStack((ItemLike)ModItems.VEHICLE_GUN.get()), () -> AircraftStoreWeapons.data$lambda$8(profile))
                      );
                      entriesx.put(weapon, cachedx);
                   }

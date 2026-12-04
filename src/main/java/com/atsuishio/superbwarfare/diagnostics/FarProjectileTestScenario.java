@@ -114,11 +114,11 @@ public final class FarProjectileTestScenario {
          String[] cover = new String[]{"clear", "wall", "denied"};
 
          for (String coverx : CollectionsKt.listOf(cover)) {
-            branch.then(Commands.literal(coverx).executes(FarProjectileTestScenario::register$lambda$1));
+            branch.then(Commands.literal(coverx).executes(_a0 -> FarProjectileTestScenario.register$lambda$1(kind, cover, _a0)));
          }
 
          if (Intrinsics.areEqual(kindx, "bullet")) {
-            branch.then(Commands.literal("aircraft").executes(FarProjectileTestScenario::register$lambda$2));
+            branch.then(Commands.literal("aircraft").executes(_a0 -> FarProjectileTestScenario.register$lambda$2(kind, _a0)));
          }
 
          command.then((ArgumentBuilder)branch);

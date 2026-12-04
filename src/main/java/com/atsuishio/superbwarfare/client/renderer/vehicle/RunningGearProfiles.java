@@ -1063,12 +1063,8 @@ public final class RunningGearProfiles {
 
       // $VF: synthetic method
       public Cached(RunningGearProfile var1, String var2, boolean var3, int var4, DefaultConstructorMarker var5) {
-         if ((var4 & 4) != 0) {
-            var3 = false;
-         }
-
-         this(var1, var2, var3);
-      }
+      this(var1, var2, ((var4 & 4) != 0 ? (false) : var3));
+   }
 
       @Nullable
       public final RunningGearProfile getProfile() {

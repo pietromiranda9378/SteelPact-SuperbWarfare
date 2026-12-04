@@ -78,23 +78,7 @@ public final class AircraftDefinitionView {
       int var11,
       DefaultConstructorMarker var12
    ) {
-      if ((var11 & 32) != 0) {
-         var6 = CollectionsKt.emptyList();
-      }
-
-      if ((var11 & 64) != 0) {
-         var7 = 0.0;
-      }
-
-      if ((var11 & 128) != 0) {
-         var9 = 1;
-      }
-
-      if ((var11 & 256) != 0) {
-         var10 = AircraftLoadoutRules.EMPTY;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var7, var9, var10);
+      this(var1, var2, var3, var4, var5, ((var11 & 32) != 0 ? (CollectionsKt.emptyList()) : var6), ((var11 & 64) != 0 ? (0.0) : var7), ((var11 & 128) != 0 ? (1) : var9), ((var11 & 256) != 0 ? (AircraftLoadoutRules.EMPTY) : var10));
    }
 
    @NotNull

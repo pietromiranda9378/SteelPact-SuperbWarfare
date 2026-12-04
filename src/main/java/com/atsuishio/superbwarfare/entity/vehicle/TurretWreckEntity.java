@@ -137,7 +137,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setQuaternionX(float var1) {
-      EntityUtilKt.setValue(QUATERNION_X, this, $$delegatedProperties[0], value);
+      EntityUtilKt.setValue(QUATERNION_X, this, $$delegatedProperties[0], f);
    }
 
    private static Object getQuaternionX$delegate(TurretWreckEntity var0) {
@@ -149,7 +149,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setQuaternionY(float var1) {
-      EntityUtilKt.setValue(QUATERNION_Y, this, $$delegatedProperties[1], value);
+      EntityUtilKt.setValue(QUATERNION_Y, this, $$delegatedProperties[1], f);
    }
 
    private static Object getQuaternionY$delegate(TurretWreckEntity var0) {
@@ -161,7 +161,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setQuaternionZ(float var1) {
-      EntityUtilKt.setValue(QUATERNION_Z, this, $$delegatedProperties[2], value);
+      EntityUtilKt.setValue(QUATERNION_Z, this, $$delegatedProperties[2], f);
    }
 
    private static Object getQuaternionZ$delegate(TurretWreckEntity var0) {
@@ -173,7 +173,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setQuaternionW(float var1) {
-      EntityUtilKt.setValue(QUATERNION_W, this, $$delegatedProperties[3], value);
+      EntityUtilKt.setValue(QUATERNION_W, this, $$delegatedProperties[3], f);
    }
 
    private static Object getQuaternionW$delegate(TurretWreckEntity var0) {
@@ -186,8 +186,8 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setVehicleName(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
-      EntityUtilKt.setValue(VEHICLE_NAME, this, $$delegatedProperties[4], value);
+      Intrinsics.checkNotNullParameter(@, "value");
+      EntityUtilKt.setValue(VEHICLE_NAME, this, $$delegatedProperties[4], @);
    }
 
    private static Object getVehicleName$delegate(TurretWreckEntity var0) {
@@ -199,7 +199,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setHealth(float var1) {
-      EntityUtilKt.setValue(HEALTH, this, $$delegatedProperties[5], value);
+      EntityUtilKt.setValue(HEALTH, this, $$delegatedProperties[5], f);
    }
 
    private static Object getHealth$delegate(TurretWreckEntity var0) {
@@ -212,8 +212,8 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setWreckVisualId(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
-      EntityUtilKt.setValue(WRECK_VISUAL_ID, this, $$delegatedProperties[6], value);
+      Intrinsics.checkNotNullParameter(@, "value");
+      EntityUtilKt.setValue(WRECK_VISUAL_ID, this, $$delegatedProperties[6], @);
    }
 
    private static Object getWreckVisualId$delegate(TurretWreckEntity var0) {
@@ -226,8 +226,8 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setCrushPolicyId(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
-      EntityUtilKt.setValue(CRUSH_POLICY_ID, this, $$delegatedProperties[7], value);
+      Intrinsics.checkNotNullParameter(@, "value");
+      EntityUtilKt.setValue(CRUSH_POLICY_ID, this, $$delegatedProperties[7], @);
    }
 
    private static Object getCrushPolicyId$delegate(TurretWreckEntity var0) {
@@ -722,7 +722,7 @@ public class TurretWreckEntity extends Entity {
          Vec3 vec3 = this.getDeltaMovement();
          List entities = null;
          AABB frontBox = this.getBoundingBox().move(vec3);
-         List $this$filter$iv = this.level().getEntities(EntityTypeTest.forClass(Entity.class), frontBox, TurretWreckEntity::crushEntities$lambda$6);
+         List $this$filter$iv = this.level().getEntities(EntityTypeTest.forClass(Entity.class), frontBox, _a0 -> TurretWreckEntity.crushEntities$lambda$6(tmp0, _a0));
          Intrinsics.checkNotNullExpressionValue($this$filter$iv, "getEntities(...)");
          Iterable var19 = $this$filter$iv;
          int $i$f$filter = 0;

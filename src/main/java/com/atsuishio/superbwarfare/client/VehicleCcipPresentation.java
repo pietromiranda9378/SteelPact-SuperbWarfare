@@ -653,7 +653,7 @@ public final class VehicleCcipPresentation {
       INVALID_CONTEXT;
 
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<VehicleCcipPresentation.AdmissionDiagnostic> getEntries() {
@@ -880,7 +880,7 @@ public final class VehicleCcipPresentation {
       INVALID_NUMERIC;
 
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<VehicleCcipPresentation.EvaluationState> getEntries() {
@@ -904,7 +904,7 @@ public final class VehicleCcipPresentation {
       MARGIN_CLIPPED;
 
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<VehicleCcipPresentation.ProjectionDiagnostic> getEntries() {

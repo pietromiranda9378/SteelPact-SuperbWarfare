@@ -190,7 +190,7 @@ public final class RetainedProjectileModels {
                         }
 
                         FlightRoundClientSample origin = (FlightRoundClientSample)var10000;
-                        List particles = RocketLaunchCloud.INSTANCE.particles(due, origin, RetainedProjectileModels::render$lambda$1);
+                        List particles = RocketLaunchCloud.INSTANCE.particles(due, origin, () -> RetainedProjectileModels.render$lambda$1(level));
                         if (!particles.isEmpty()) {
                            entry.setBurstShown(true);
 
@@ -285,16 +285,8 @@ public final class RetainedProjectileModels {
 
       // $VF: synthetic method
       public Entry(Entity var1, Long var2, boolean var3, int var4, DefaultConstructorMarker var5) {
-         if ((var4 & 2) != 0) {
-            var2 = null;
-         }
-
-         if ((var4 & 4) != 0) {
-            var3 = false;
-         }
-
-         this(var1, var2, var3);
-      }
+      this(var1, ((var4 & 2) != 0 ? (null) : var2), ((var4 & 4) != 0 ? (false) : var3));
+   }
 
       @NotNull
       public final Entity getEntity() {
@@ -302,7 +294,7 @@ public final class RetainedProjectileModels {
       }
 
       public final void setEntity(@NotNull Entity var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.entity = var1;
       }
 

@@ -69,7 +69,7 @@ public final class RadarSetTargetMessage extends ServerPacketPayload {
       if ((var4 instanceof FuMO25Menu ? (FuMO25Menu)var4 : null) != null) {
          FuMO25Menu menu = var10000;
          if (menu.stillValid((Player)player)) {
-            menu.getSelfPos().ifPresent(RadarSetTargetMessage::handler$lambda$3);
+            menu.getSelfPos().ifPresent(_a0 -> RadarSetTargetMessage.handler$lambda$3(tmp0, _a0));
          }
       }
    }
@@ -150,7 +150,7 @@ public final class RadarSetTargetMessage extends ServerPacketPayload {
       Intrinsics.checkNotNull(
          var12, "null cannot be cast to non-null type kotlin.sequences.Sequence<R of kotlin.sequences.SequencesKt___SequencesKt.filterIsInstance>"
       );
-      $this$forEach$iv = SequencesKt.filter(var12, RadarSetTargetMessage::handler$lambda$2$lambda$0);
+      $this$forEach$iv = SequencesKt.filter(var12, _a0 -> RadarSetTargetMessage.handler$lambda$2$lambda$0(player, _a0));
       $i$f$filterIsInstance = 0;
 
       for (Object element$iv : $this$forEach$iv) {

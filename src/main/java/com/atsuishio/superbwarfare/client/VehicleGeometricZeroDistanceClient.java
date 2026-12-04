@@ -1227,32 +1227,8 @@ public final class VehicleGeometricZeroDistanceClient {
          int var10,
          DefaultConstructorMarker var11
       ) {
-         if ((var10 & 2) != 0) {
-            var2 = 100;
-         }
-
-         if ((var10 & 4) != 0) {
-            var3 = null;
-         }
-
-         if ((var10 & 8) != 0) {
-            var4 = null;
-         }
-
-         if ((var10 & 16) != 0) {
-            var5 = null;
-         }
-
-         if ((var10 & 32) != 0) {
-            var6 = 0L;
-         }
-
-         if ((var10 & 64) != 0) {
-            var8 = 0L;
-         }
-
-         this(var1, var2, var3, var4, var5, var6, var8);
-      }
+      this(var1, ((var10 & 2) != 0 ? (100) : var2), ((var10 & 4) != 0 ? (null) : var3), ((var10 & 8) != 0 ? (null) : var4), ((var10 & 16) != 0 ? (null) : var5), ((var10 & 32) != 0 ? (0L) : var6), ((var10 & 64) != 0 ? (0L) : var8));
+   }
 
       @NotNull
       public final VehicleGeometricZeroDistanceClient.Context getContext() {
@@ -1260,7 +1236,7 @@ public final class VehicleGeometricZeroDistanceClient {
       }
 
       public final void setContext(@NotNull VehicleGeometricZeroDistanceClient.Context var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.context = var1;
       }
 

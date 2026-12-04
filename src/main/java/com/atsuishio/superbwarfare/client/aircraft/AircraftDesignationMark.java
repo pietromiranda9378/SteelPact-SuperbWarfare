@@ -40,15 +40,7 @@ public final class AircraftDesignationMark {
 
    // $VF: synthetic method
    public AircraftDesignationMark(Vec3 var1, Integer var2, Vec3 var3, int var4, DefaultConstructorMarker var5) {
-      if ((var4 & 2) != 0) {
-         var2 = null;
-      }
-
-      if ((var4 & 4) != 0) {
-         var3 = null;
-      }
-
-      this(var1, var2, var3);
+      this(var1, ((var4 & 2) != 0 ? (null) : var2), ((var4 & 4) != 0 ? (null) : var3));
    }
 
    @NotNull

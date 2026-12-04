@@ -112,19 +112,7 @@ public final class FixedWingPilotIntentMessage extends ServerPacketPayload {
       int var19,
       DefaultConstructorMarker var20
    ) {
-      if ((var19 & 1024) != 0) {
-         var16 = null;
-      }
-
-      if ((var19 & 2048) != 0) {
-         var17 = false;
-      }
-
-      if ((var19 & 4096) != 0) {
-         var18 = false;
-      }
-
-      this(var1, var2, var3, var4, var6, var8, var10, var12, var14, var15, var16, var17, var18);
+      this(var1, var2, var3, var4, var6, var8, var10, var12, var14, var15, ((var19 & 1024) != 0 ? (null) : var16), ((var19 & 2048) != 0 ? (false) : var17), ((var19 & 4096) != 0 ? (false) : var18));
    }
 
    public final int getVehicleId() {

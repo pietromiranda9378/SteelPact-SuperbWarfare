@@ -39,7 +39,7 @@ public final class ReloadMessage extends ServerPacketPayload {
                (Component)Component.literal("Suspended aircraft munitions cannot be reloaded in flight — land and stop to re-arm."), true
             );
          } else {
-            ((VehicleEntity)vehicle).modifyGunData(seat, ReloadMessage::handler$lambda$0);
+            ((VehicleEntity)vehicle).modifyGunData(seat, _a0 -> ReloadMessage.handler$lambda$0(vehicle, _a0));
          }
       } else {
          ItemStack stack = player.getMainHandItem();

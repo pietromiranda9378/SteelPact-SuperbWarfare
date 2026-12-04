@@ -211,7 +211,7 @@ public final class ServerImpactLookahead {
    public static final void reportWithdrawn(@NotNull String cause) {
       Intrinsics.checkNotNullParameter(cause, "cause");
       int var1 = withdrawnPredictions++;
-      withdrawnByCause.merge(cause, 1, ServerImpactLookahead::reportWithdrawn$lambda$1);
+      withdrawnByCause.merge(cause, 1, (_a0, _a1) -> ServerImpactLookahead.reportWithdrawn$lambda$1(tmp0, _a0, _a1));
    }
 
    @JvmStatic
@@ -428,7 +428,7 @@ public final class ServerImpactLookahead {
       ClientImpactClip.BodyTest bodies,
       Function3<? super Entity, ? super Vec3, ? super Vec3, Boolean> passes
    ) {
-      Function1 excluded = ServerImpactLookahead::predictPaths$lambda$12;
+      Function1 excluded = _a0 -> ServerImpactLookahead.predictPaths$lambda$12(shooterId, shooterRootId, _a0);
       boolean standardBullet = round.getClass() == ProjectileEntity.class && ballistic == round;
       Vec3 start = round.position();
       Vec3 velocity = round.getDeltaMovement();
@@ -585,7 +585,7 @@ public final class ServerImpactLookahead {
             return null;
          }
 
-         Function1 candidatesOf = ServerImpactLookahead::predictPaths$lambda$16;
+         Function1 candidatesOf = _a0 -> ServerImpactLookahead.predictPaths$lambda$16(candidates, _a0);
          ServerImpactLookahead $this$predictPaths_u24lambda_u2418 = this;
          int $i$a$_run_ServerImpactLookahead$predictPaths$outcome$1 = 0;
          ServerImpactLookahead.PathOutcome result = ServerImpactLookahead.PathOutcome.Companion.getCLEAR();
@@ -599,7 +599,7 @@ public final class ServerImpactLookahead {
                int step = round.tickCount + decided + k;
                Function3 stepPasses = ballistic.bodiesPassOnStep(step) ? PASS_EVERY_BODY : passes;
                int passedId = passed.excludedOn(step);
-               Function1 stepExcluded = passedId < 0 ? excluded : ServerImpactLookahead::predictPaths$lambda$18$lambda$17;
+               Function1 stepExcluded = passedId < 0 ? excluded : _a0 -> ServerImpactLookahead.predictPaths$lambda$18$lambda$17(excluded, passedId, _a0);
                Function1 stepBlocks = needsBlocks[k - 1] ? blocks : null;
                if (stepBlocks != null || !candidates.isEmpty()) {
                   Level var77 = (Level)level;
@@ -682,7 +682,7 @@ public final class ServerImpactLookahead {
          union = union.minmax(var10001);
       }
 
-      List var10 = level.getEntities(round, union, ServerImpactLookahead::loadedEntities$lambda$23);
+      List var10 = level.getEntities(round, union, _a0 -> ServerImpactLookahead.loadedEntities$lambda$23(tmp0, _a0));
       Intrinsics.checkNotNullExpressionValue(var10, "getEntities(...)");
       return var10;
    }
@@ -803,8 +803,8 @@ public final class ServerImpactLookahead {
       BlockHitResult hit = cache.clip(
          var10001,
          var10002,
-         ServerImpactLookahead::predict$lambda$10$lambda$9$lambda$8$lambda$6,
-         ServerImpactLookahead::predict$lambda$10$lambda$9$lambda$8$lambda$7
+         _a0 -> ServerImpactLookahead.predict$lambda$10$lambda$9$lambda$8$lambda$6(level, work, _a0),
+         () -> ServerImpactLookahead.predict$lambda$10$lambda$9$lambda$8$lambda$7(clip, context)
       );
       if (before == cache.getReused()) {
          int var16 = blockClipsComputed++;

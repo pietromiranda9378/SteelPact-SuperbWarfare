@@ -162,7 +162,7 @@ public final class ParticleTool {
          Set excludedx = !(level instanceof ServerLevel) || source == null || !(source.getHealth() <= 0.0F) && !source.isWreck()
             ? null
             : VehicleDeathEffects.INSTANCE.exclusionsFor(source);
-         VehicleDeathEffects.INSTANCE.withRetainedAircraft(source, ParticleTool::dispatchExplosionFx$lambda$3);
+         VehicleDeathEffects.INSTANCE.withRetainedAircraft(source, () -> ParticleTool.dispatchExplosionFx$lambda$3(excluded, level, context));
       }
    }
 
@@ -623,8 +623,8 @@ public final class ParticleTool {
       double z = pos.z;
       if (level instanceof ServerLevel) {
          INSTANCE.spawnRadialParticles((ServerLevel)level, new CustomCloudOption(1.0F, 1.0F, 1.0F, 20, 0.3F, 0.0F, false, false), pos, 60, 8.0);
-         Mod.Companion.queueServerWork(8, ParticleTool::spawnBulletHitWaterParticles$lambda$5);
-         Mod.Companion.queueServerWork(14, ParticleTool::spawnBulletHitWaterParticles$lambda$6);
+         Mod.Companion.queueServerWork(8, () -> ParticleTool.spawnBulletHitWaterParticles$lambda$5(level, pos));
+         Mod.Companion.queueServerWork(14, () -> ParticleTool.spawnBulletHitWaterParticles$lambda$6(level, pos));
          ServerLevel var10000 = (ServerLevel)level;
          SimpleParticleType var10001 = ParticleTypes.CLOUD;
          Intrinsics.checkNotNullExpressionValue(ParticleTypes.CLOUD, "CLOUD");
@@ -842,7 +842,7 @@ public final class ParticleTool {
    private static final Unit dispatchExplosionFx$lambda$3(Set $excluded, Level $level, ExplosionFxContext $context) {
       Intrinsics.checkNotNullParameter($level, "$level");
       Intrinsics.checkNotNullParameter($context, "$context");
-      VehicleDeathEffects.INSTANCE.withExclusions($excluded, ParticleTool::dispatchExplosionFx$lambda$3$lambda$2);
+      VehicleDeathEffects.INSTANCE.withExclusions($excluded, () -> ParticleTool.dispatchExplosionFx$lambda$3$lambda$2(level, context));
       return Unit.INSTANCE;
    }
 
@@ -887,7 +887,7 @@ public final class ParticleTool {
          return EnumsKt.createAnnotatedEnumSerializer("com.atsuishio.superbwarfare.tools.ParticleTool.ParticleType", var10001, var0, var1, null);
       });
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<ParticleTool.ParticleType> getEntries() {

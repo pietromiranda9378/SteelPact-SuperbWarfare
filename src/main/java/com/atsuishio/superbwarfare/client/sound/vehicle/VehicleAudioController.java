@@ -374,7 +374,7 @@ public final class VehicleAudioController {
          state.getRpm(),
          on && profile.getAfterburner() != null && this.afterburner(vehicle)
       );
-      int lag = crew ? 0 : propagationLag(state.getFilled(), VehicleAudioController::update$lambda$4);
+      int lag = crew ? 0 : propagationLag(state.getFilled(), _a0 -> VehicleAudioController.update$lambda$4(state, camera, _a0));
       int at = state.ago(lag);
       double sx = state.getHx()[at];
       double sy = state.getHy()[at];
@@ -1618,12 +1618,8 @@ public final class VehicleAudioController {
       public Voice(
          SoundEvent var1, VehicleEntity var2, boolean var3, float var4, boolean var5, VehicleAudioMix.Category var6, int var7, DefaultConstructorMarker var8
       ) {
-         if ((var7 & 32) != 0) {
-            var6 = null;
-         }
-
-         this(var1, var2, var3, var4, var5, var6);
-      }
+      this(var1, var2, var3, var4, var5, ((var7 & 32) != 0 ? (null) : var6));
+   }
 
       @NotNull
       public final VehicleEntity getVehicle() {

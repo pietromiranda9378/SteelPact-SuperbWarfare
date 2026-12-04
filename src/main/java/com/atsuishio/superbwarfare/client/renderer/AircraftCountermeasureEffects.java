@@ -161,7 +161,7 @@ public final class AircraftCountermeasureEffects {
                budgetTick = Long.MIN_VALUE;
             }
 
-            seen.entrySet().removeIf(AircraftCountermeasureEffects::tick$lambda$2);
+            seen.entrySet().removeIf(_a0 -> AircraftCountermeasureEffects.tick$lambda$2(tmp0, _a0));
 
             for (Object var11 : seen.values()) {
                Intrinsics.checkNotNullExpressionValue(var11, "next(...)");
@@ -364,16 +364,8 @@ public final class AircraftCountermeasureEffects {
 
       // $VF: synthetic method
       public Seen(VehicleEntity var1, long var2, int var4, long var5, int var7, DefaultConstructorMarker var8) {
-         if ((var7 & 4) != 0) {
-            var4 = -1;
-         }
-
-         if ((var7 & 8) != 0) {
-            var5 = 0L;
-         }
-
-         this(var1, var2, var4, var5);
-      }
+      this(var1, var2, ((var7 & 4) != 0 ? (-1) : var4), ((var7 & 8) != 0 ? (0L) : var5));
+   }
 
       @NotNull
       public final VehicleEntity getVehicle() {
@@ -381,7 +373,7 @@ public final class AircraftCountermeasureEffects {
       }
 
       public final void setVehicle(@NotNull VehicleEntity var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.vehicle = var1;
       }
 

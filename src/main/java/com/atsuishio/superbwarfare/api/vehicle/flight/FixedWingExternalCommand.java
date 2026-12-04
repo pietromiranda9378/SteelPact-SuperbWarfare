@@ -27,15 +27,7 @@ public final class FixedWingExternalCommand implements FixedWingSurfaceInput {
    public FixedWingExternalCommand(
       double var1, double var3, double var5, double var7, boolean var9, double var10, boolean var12, int var13, DefaultConstructorMarker var14
    ) {
-      if ((var13 & 32) != 0) {
-         var10 = 1.0;
-      }
-
-      if ((var13 & 64) != 0) {
-         var12 = false;
-      }
-
-      this(var1, var3, var5, var7, var9, var10, var12);
+      this(var1, var3, var5, var7, var9, ((var13 & 32) != 0 ? (1.0) : var10), ((var13 & 64) != 0 ? (false) : var12));
    }
 
    @Override

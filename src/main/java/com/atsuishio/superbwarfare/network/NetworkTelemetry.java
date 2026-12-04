@@ -72,7 +72,7 @@ public final class NetworkTelemetry {
          return false;
       } else {
          if (this.isEnabled()) {
-            state.get().getQueueHighWater().updateAndGet(NetworkTelemetry::tryEnqueue$lambda$0);
+            state.get().getQueueHighWater().updateAndGet(_a0 -> NetworkTelemetry.tryEnqueue$lambda$0(depth, _a0));
          }
 
          return true;
@@ -142,14 +142,14 @@ public final class NetworkTelemetry {
       Intrinsics.checkNotNullParameter(reason, "reason");
       if (this.isEnabled()) {
          this.metric(registered).getRejects().increment();
-         state.get().getRejectReasons().computeIfAbsent(reason, NetworkTelemetry::recordReject$lambda$5).increment();
+         state.get().getRejectReasons().computeIfAbsent(reason, _a0 -> NetworkTelemetry.recordReject$lambda$5(tmp0, _a0)).increment();
       }
    }
 
    public final void recordEntityDataDirty(@NotNull String accessor, int payloadBytes) {
       Intrinsics.checkNotNullParameter(accessor, "accessor");
       if (this.isEnabled()) {
-         Object var3 = state.get().getEntityData().computeIfAbsent(accessor, NetworkTelemetry::recordEntityDataDirty$lambda$7);
+         Object var3 = state.get().getEntityData().computeIfAbsent(accessor, _a0 -> NetworkTelemetry.recordEntityDataDirty$lambda$7(tmp0, _a0));
          EntityDataMetric $this$recordEntityDataDirty_u24lambda_u248 = (EntityDataMetric)var3;
          int $i$a$_apply_NetworkTelemetry$recordEntityDataDirty$2 = 0;
          $this$recordEntityDataDirty_u24lambda_u248.getDirtyWrites().increment();
@@ -160,7 +160,7 @@ public final class NetworkTelemetry {
    public final void recordEntityDataSuppressed(@NotNull String accessor) {
       Intrinsics.checkNotNullParameter(accessor, "accessor");
       if (this.isEnabled()) {
-         state.get().getEntityData().computeIfAbsent(accessor, NetworkTelemetry::recordEntityDataSuppressed$lambda$10).getUnchangedSuppressions().increment();
+         state.get().getEntityData().computeIfAbsent(accessor, _a0 -> NetworkTelemetry.recordEntityDataSuppressed$lambda$10(tmp0, _a0)).getUnchangedSuppressions().increment();
       }
    }
 
@@ -172,7 +172,7 @@ public final class NetworkTelemetry {
             String var12 = "Invalid low-cardinality telemetry name: " + name;
             throw new IllegalArgumentException(var12.toString());
          } else {
-            Object var8 = state.get().getSystems().computeIfAbsent(name, NetworkTelemetry::recordSystemWork$lambda$13);
+            Object var8 = state.get().getSystems().computeIfAbsent(name, _a0 -> NetworkTelemetry.recordSystemWork$lambda$13(tmp0, _a0));
             SystemMetric $this$recordSystemWork_u24lambda_u2414 = (SystemMetric)var8;
             int $i$a$_apply_NetworkTelemetry$recordSystemWork$3 = 0;
             $this$recordSystemWork_u24lambda_u2414.getInvocations().increment();
@@ -219,11 +219,11 @@ public final class NetworkTelemetry {
             throw new IllegalArgumentException(var9.toString());
          } else {
             long nonNegative = RangesKt.coerceAtLeast(current, 0L);
-            Object var6 = state.get().getSystems().computeIfAbsent(name, NetworkTelemetry::recordSystemGauge$lambda$17);
+            Object var6 = state.get().getSystems().computeIfAbsent(name, _a0 -> NetworkTelemetry.recordSystemGauge$lambda$17(tmp0, _a0));
             SystemMetric $this$recordSystemGauge_u24lambda_u2419 = (SystemMetric)var6;
             int $i$a$_apply_NetworkTelemetry$recordSystemGauge$3 = 0;
             $this$recordSystemGauge_u24lambda_u2419.getInvocations().increment();
-            $this$recordSystemGauge_u24lambda_u2419.getHighWater().updateAndGet(NetworkTelemetry::recordSystemGauge$lambda$19$lambda$18);
+            $this$recordSystemGauge_u24lambda_u2419.getHighWater().updateAndGet(_a0 -> NetworkTelemetry.recordSystemGauge$lambda$19$lambda$18(nonNegative, _a0));
          }
       }
    }
@@ -545,7 +545,7 @@ public final class NetworkTelemetry {
    }
 
    private final PacketMetric metric(RegisteredPacketSchema registered) {
-      Object var10000 = state.get().getPackets().computeIfAbsent(registered.getSchema().getId(), NetworkTelemetry::metric$lambda$25);
+      Object var10000 = state.get().getPackets().computeIfAbsent(registered.getSchema().getId(), _a0 -> NetworkTelemetry.metric$lambda$25(tmp0, _a0));
       Intrinsics.checkNotNullExpressionValue(var10000, "computeIfAbsent(...)");
       return (PacketMetric)var10000;
    }

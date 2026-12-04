@@ -241,7 +241,7 @@ public final class RoundParityScenario {
 
          run = r;
          this.observe(r);
-         source.sendSuccess(RoundParityScenario::start$lambda$5, true);
+         source.sendSuccess(() -> RoundParityScenario.start$lambda$5(label, r), true);
          return 1;
       }
    }
@@ -287,8 +287,8 @@ public final class RoundParityScenario {
    }
 
    private final void observe(RoundParityScenario.Run r) {
-      VehicleHitObserver.setListener(RoundParityScenario::observe$lambda$6);
-      ProjectileHitDiagnostics.listener = RoundParityScenario::observe$lambda$7;
+      VehicleHitObserver.setListener((_a0, _a1, _a2, _a3) -> RoundParityScenario.observe$lambda$6(r, _a0, _a1, _a2, _a3));
+      ProjectileHitDiagnostics.listener = (_a0, _a1, _a2, _a3) -> RoundParityScenario.observe$lambda$7(r, _a0, _a1, _a2, _a3);
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST)

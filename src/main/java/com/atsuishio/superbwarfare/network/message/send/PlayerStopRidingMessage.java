@@ -156,7 +156,7 @@ public final class PlayerStopRidingMessage extends ServerPacketPayload {
                      }
                   }
 
-                  Mod.Companion.queueServerWork(1, PlayerStopRidingMessage::handler$lambda$0);
+                  Mod.Companion.queueServerWork(1, () -> PlayerStopRidingMessage.handler$lambda$0(player, level, vec, pos));
                }
 
                player.stopRiding();

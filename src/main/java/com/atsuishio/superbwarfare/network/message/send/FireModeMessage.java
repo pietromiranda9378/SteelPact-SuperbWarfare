@@ -86,7 +86,7 @@ public final class FireModeMessage extends ServerPacketPayload {
                   ItemStack cell = (ItemStack)mode.next();
                   if (cell.is((Item)ModItems.CELL.get())) {
                      boolean[] var10 = new boolean[]{false};
-                     cell.getCapability(ForgeCapabilities.ENERGY).ifPresent(FireModeMessage::handler$lambda$1);
+                     cell.getCapability(ForgeCapabilities.ENERGY).ifPresent(_a0 -> FireModeMessage.handler$lambda$1(tmp0, _a0));
                      if (var10[0]) {
                         data.charge.starter.markStart();
                      }

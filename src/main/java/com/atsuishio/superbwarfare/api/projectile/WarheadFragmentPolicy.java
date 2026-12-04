@@ -85,11 +85,7 @@ public final class WarheadFragmentPolicy {
 
    // $VF: synthetic method
    public WarheadFragmentPolicy(int var1, double var2, float var4, int var5, WarheadFragmentPolicy.Pattern var6, int var7, DefaultConstructorMarker var8) {
-      if ((var7 & 16) != 0) {
-         var6 = WarheadFragmentPolicy.Pattern.ISOTROPIC;
-      }
-
-      this(var1, var2, var4, var5, var6);
+      this(var1, var2, var4, var5, ((var7 & 16) != 0 ? (WarheadFragmentPolicy.Pattern.ISOTROPIC) : var6));
    }
 
    public final int getCount() {
@@ -371,7 +367,7 @@ public final class WarheadFragmentPolicy {
       FORWARD_CONE;
 
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<WarheadFragmentPolicy.Pattern> getEntries() {

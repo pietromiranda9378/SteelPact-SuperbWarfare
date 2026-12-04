@@ -33,7 +33,7 @@ public enum AircraftTargetingSubTab {
    private final String label;
    private final int accentColor;
    // $VF: synthetic field
-   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
    private AircraftTargetingSubTab(String label, int accentColor) {
       this.label = label;

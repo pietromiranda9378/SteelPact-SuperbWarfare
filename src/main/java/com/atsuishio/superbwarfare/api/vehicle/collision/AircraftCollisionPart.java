@@ -190,15 +190,7 @@ public final class AircraftCollisionPart {
    public AircraftCollisionPart(
       AircraftCollisionRole var1, boolean var2, Vec3 var3, Vec3 var4, Quaterniond var5, int var6, boolean var7, int var8, DefaultConstructorMarker var9
    ) {
-      if ((var8 & 32) != 0) {
-         var6 = 0;
-      }
-
-      if ((var8 & 64) != 0) {
-         var7 = false;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var7);
+      this(var1, var2, var3, var4, var5, ((var8 & 32) != 0 ? (0) : var6), ((var8 & 64) != 0 ? (false) : var7));
    }
 
    @NotNull
@@ -256,7 +248,7 @@ public final class AircraftCollisionPart {
       OBB box = this.toObb$superbwarfare();
       return box.contains(start)
          ? start
-         : box.clip(new Vector3d(start.x, start.y, start.z), new Vector3d(end.x, end.y, end.z)).map(AircraftCollisionPart::clip$lambda$9).orElse(null);
+         : box.clip(new Vector3d(start.x, start.y, start.z), new Vector3d(end.x, end.y, end.z)).map(_a0 -> AircraftCollisionPart.clip$lambda$9(tmp0, _a0)).orElse(null);
    }
 
    private static final Vec3 clip$lambda$8(Vector3d it) {

@@ -54,7 +54,7 @@ public final class SodayoPickUpTowEntity extends GeoVehicleEntity {
          Vec3 pos = this.getShootPos((Entity)living, 1.0F).add(barrelVector.scale(-0.5));
          AABB ab = new AABB(pos, pos).inflate(0.75).move(barrelVector.scale(-2.0)).expandTowards(barrelVector.scale(-5.0));
 
-         for (Entity entity : this.level().getEntities(EntityTypeTest.forClass(Entity.class), ab, SodayoPickUpTowEntity::vehicleShootResult$lambda$2)) {
+         for (Entity entity : this.level().getEntities(EntityTypeTest.forClass(Entity.class), ab, _a0 -> SodayoPickUpTowEntity.vehicleShootResult$lambda$2(tmp0, _a0))) {
             RegistryAccess var10001 = entity.level().registryAccess();
             Intrinsics.checkNotNullExpressionValue(var10001, "registryAccess(...)");
             entity.hurt(ModDamageTypes.causeBurnDamage(var10001, (Entity)living), 30 - 2 * entity.distanceTo(this));

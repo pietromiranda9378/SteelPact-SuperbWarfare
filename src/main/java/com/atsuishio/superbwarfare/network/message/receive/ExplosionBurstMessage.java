@@ -85,11 +85,7 @@ public final class ExplosionBurstMessage extends ClientPacketPayload {
 
    // $VF: synthetic method
    public ExplosionBurstMessage(ExplosionBurstMessage.Recipe var1, Vec3 var2, boolean var3, long var4, String var6, int var7, DefaultConstructorMarker var8) {
-      if ((var7 & 16) != 0) {
-         var6 = "";
-      }
-
-      this(var1, var2, var3, var4, var6);
+      this(var1, var2, var3, var4, ((var7 & 16) != 0 ? ("") : var6));
    }
 
    @NotNull
@@ -490,7 +486,7 @@ public final class ExplosionBurstMessage extends ClientPacketPayload {
          () -> EnumsKt.createSimpleEnumSerializer("com.atsuishio.superbwarfare.network.message.receive.ExplosionBurstMessage.Recipe", values())
       );
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<ExplosionBurstMessage.Recipe> getEntries() {

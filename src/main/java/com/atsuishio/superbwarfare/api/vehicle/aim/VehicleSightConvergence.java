@@ -49,7 +49,7 @@ public final class VehicleSightConvergence {
          ClipContext context = new ClipContext(origin, end, Block.COLLIDER, Fluid.NONE, vehicle);
          VehicleLaserRangefinder var10000 = VehicleLaserRangefinder.INSTANCE;
          Intrinsics.checkNotNull(end);
-         VehicleLaserRangefinder.TerrainLimit terrain = var10000.traceTerrain$superbwarfare(origin, end, VehicleSightConvergence::measure$lambda$0);
+         VehicleLaserRangefinder.TerrainLimit terrain = var10000.traceTerrain$superbwarfare(origin, end, _a0 -> VehicleSightConvergence.measure$lambda$0(level, context, origin, end, _a0));
          Vec3 var25 = terrain.getPoint();
          double var26;
          if (var25 != null) {
@@ -158,7 +158,7 @@ public final class VehicleSightConvergence {
                + 1.0;
             if (!Double.isInfinite(farthest) && !Double.isNaN(farthest) && !(range >= farthest)) {
                Vec3 unit = sightDirection.normalize();
-               return this.nearestLayableRange(range, Math.min(farthest, 512.0), VehicleSightConvergence::turretConvergenceRange$lambda$2);
+               return this.nearestLayableRange(range, Math.min(farthest, 512.0), _a0 -> VehicleSightConvergence.turretConvergenceRange$lambda$2(sample, sightOrigin, unit, _a0));
             } else {
                return range;
             }

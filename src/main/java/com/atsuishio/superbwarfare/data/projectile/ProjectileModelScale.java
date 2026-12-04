@@ -92,23 +92,7 @@ public final class ProjectileModelScale {
 
    // $VF: synthetic method
    public ProjectileModelScale(String var1, float var2, float var3, String var4, JsonObject var5, int var6, DefaultConstructorMarker var7) {
-      if ((var6 & 2) != 0) {
-         var2 = 1.0F;
-      }
-
-      if ((var6 & 4) != 0) {
-         var3 = 1.0F;
-      }
-
-      if ((var6 & 8) != 0) {
-         var4 = null;
-      }
-
-      if ((var6 & 16) != 0) {
-         var5 = new JsonObject();
-      }
-
-      this(var1, var2, var3, var4, var5);
+      this(var1, ((var6 & 2) != 0 ? (1.0F) : var2), ((var6 & 4) != 0 ? (1.0F) : var3), ((var6 & 8) != 0 ? (null) : var4), ((var6 & 16) != 0 ? (new JsonObject()) : var5));
    }
 
    @NotNull

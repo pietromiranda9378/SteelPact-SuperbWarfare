@@ -86,11 +86,7 @@ public class FixedWingFlightStrategy extends VehicleFlightStrategy implements Pi
 
    // $VF: synthetic method
    public FixedWingFlightStrategy(FixedWingFlightProfile var1, FixedWingHandlingProfile var2, int var3, DefaultConstructorMarker var4) {
-      if ((var3 & 2) != 0) {
-         var2 = FixedWingHandlingProfile.GAME_JET;
-      }
-
-      this(var1, var2);
+      this(var1, ((var3 & 2) != 0 ? (FixedWingHandlingProfile.GAME_JET) : var2));
    }
 
    @NotNull

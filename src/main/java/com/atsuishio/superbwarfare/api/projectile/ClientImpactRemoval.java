@@ -166,7 +166,7 @@ public final class ClientImpactRemoval {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END) {
          ClientLevel current = Minecraft.getInstance().level;
-         List done = removals.frameEnded(ClientImpactRemoval::frameEnded$lambda$3);
+         List done = removals.frameEnded(_a0 -> ClientImpactRemoval.frameEnded$lambda$3(current, _a0));
          if (!done.isEmpty()) {
             this.removeAll(done);
          }
@@ -289,7 +289,7 @@ public final class ClientImpactRemoval {
       Intrinsics.checkNotNullParameter(entity, "entity");
       Level level = entity.level();
       int id = entity.getId();
-      return removals.any(ClientImpactRemoval::removalDeferred$lambda$4);
+      return removals.any(_a0 -> ClientImpactRemoval.removalDeferred$lambda$4(level, id, _a0));
    }
 
    @JvmStatic
@@ -367,8 +367,8 @@ public final class ClientImpactRemoval {
             null,
             from,
             to,
-            ClientImpactRemoval::replayContact$lambda$6,
-            ClientImpactRemoval::replayContact$lambda$7,
+            _a0 -> ClientImpactRemoval.replayContact$lambda$6(source, _a0),
+            _a0 -> ClientImpactRemoval.replayContact$lambda$7(level, _a0),
             ClientImpactClip.BodyTest.SHELL,
             null,
             null,

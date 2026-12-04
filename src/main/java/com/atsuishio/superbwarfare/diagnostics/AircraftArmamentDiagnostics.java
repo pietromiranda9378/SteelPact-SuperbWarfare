@@ -85,7 +85,7 @@ public final class AircraftArmamentDiagnostics {
             event.getDispatcher()
                .register(
                   (LiteralArgumentBuilder)((LiteralArgumentBuilder)Commands.literal(command).requires(AircraftArmamentDiagnostics::commands$lambda$0))
-                     .executes(AircraftArmamentDiagnostics::commands$lambda$1)
+                     .executes(_a0 -> AircraftArmamentDiagnostics.commands$lambda$1(preview, _a0))
                );
          }
 
@@ -271,7 +271,7 @@ public final class AircraftArmamentDiagnostics {
       }
 
       public final void setAircraft(@NotNull VehicleEntity var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.aircraft = var1;
       }
 
@@ -324,7 +324,7 @@ public final class AircraftArmamentDiagnostics {
       }
 
       public final void setLaunched(@NotNull List<? extends Entity> var1) {
-         Intrinsics.checkNotNullParameter(value, "value");
+         Intrinsics.checkNotNullParameter(@, "value");
          this.launched = var1;
       }
 
@@ -373,7 +373,7 @@ public final class AircraftArmamentDiagnostics {
                   this.previousGun = CustomData.GUN_DATA.put("bvp_diagnostics:laser", nativeGunx);
                   this.gunInstalled = true;
                   GunData launchData = GunData.Companion
-                     .from(new ItemStack((ItemLike)ModItems.VEHICLE_GUN.get()), AircraftArmamentDiagnostics.Run::prepare$lambda$2);
+                     .from(new ItemStack((ItemLike)ModItems.VEHICLE_GUN.get()), AircraftArmamentDiagnostics.() -> Run.prepare$lambda$2(nativeGun));
                   Object var21 = stores.get(new ResourceLocation("bvp_diagnostics:laser"));
                   Intrinsics.checkNotNull(var21);
                   JsonObject definition = (JsonObject)var21;

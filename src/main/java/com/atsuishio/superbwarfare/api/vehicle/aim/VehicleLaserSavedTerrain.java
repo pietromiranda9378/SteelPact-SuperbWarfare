@@ -92,7 +92,7 @@ public final class VehicleLaserSavedTerrain {
             long deadlinex = System.nanoTime() + TimeUnit.SECONDS.toNanos(8L);
             ChunkMap chunkMap = level.getChunkSource().chunkMap;
             ResourceKey dimension = level.dimension();
-            Supplier storage = VehicleLaserSavedTerrain::trace$lambda$0;
+            Supplier storage = () -> VehicleLaserSavedTerrain.trace$lambda$0(level);
             int current = SharedConstants.getCurrentVersion().getDataVersion().getVersion();
             CompletableFuture[] pending = new CompletableFuture[chunks.size()];
 
@@ -101,7 +101,7 @@ public final class VehicleLaserSavedTerrain {
                var15 = trace$next(chunks, known, start, deadlinex, pending, chunkMap, current, dimension, storage, level, end, 0)
                   .orTimeout(8L, TimeUnit.SECONDS)
                   .exceptionally(VehicleLaserSavedTerrain::trace$lambda$9)
-                  .whenComplete(VehicleLaserSavedTerrain::trace$lambda$11);
+                  .whenComplete((_a0, _a1) -> VehicleLaserSavedTerrain.trace$lambda$11(tmp0, _a0, _a1));
             } catch (RuntimeException var17) {
                reads.release();
                var15 = CompletableFuture.completedFuture(null);
@@ -277,7 +277,7 @@ public final class VehicleLaserSavedTerrain {
          Intrinsics.checkNotNullExpressionValue(var14, "<get-key>(...)");
          ChunkPos chunkPos = (ChunkPos)var14;
          CompletableFuture var11 = chunkMap.read(chunkPos)
-            .thenApplyAsync(VehicleLaserSavedTerrain::trace$load$lambda$5$lambda$2)
+            .thenApplyAsync(_a0 -> VehicleLaserSavedTerrain.trace$load$lambda$5$lambda$2(tmp0, _a0))
             .exceptionally(VehicleLaserSavedTerrain::trace$load$lambda$5$lambda$3);
          int $i$a$_also_VehicleLaserSavedTerrain$trace$load$1$3 = 0;
          pending[index] = var11;
@@ -370,7 +370,7 @@ public final class VehicleLaserSavedTerrain {
          }
 
          CompletableFuture var10000 = trace$load(pending, chunks, chunkMap, current, dimension, storage, $level, index)
-            .thenComposeAsync(VehicleLaserSavedTerrain::trace$next$lambda$8);
+            .thenComposeAsync(_a0 -> VehicleLaserSavedTerrain.trace$next$lambda$8(tmp0, _a0));
          Intrinsics.checkNotNullExpressionValue(var10000, "thenComposeAsync(...)");
          return var10000;
       }

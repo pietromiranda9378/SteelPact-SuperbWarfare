@@ -28,7 +28,7 @@ public enum VehicleAgs30PitchParent {
       return EnumsKt.createAnnotatedEnumSerializer("com.atsuishio.superbwarfare.data.vehicle.subdata.VehicleAgs30PitchParent", var10001, var0, var1, null);
    });
    // $VF: synthetic field
-   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
    @NotNull
    public static EnumEntries<VehicleAgs30PitchParent> getEntries() {

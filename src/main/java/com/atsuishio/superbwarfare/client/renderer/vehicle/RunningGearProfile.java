@@ -37,11 +37,7 @@ public final class RunningGearProfile {
 
    // $VF: synthetic method
    public RunningGearProfile(List var1, List var2, TrackRenderProfile var3, List var4, int var5, DefaultConstructorMarker var6) {
-      if ((var5 & 8) != 0) {
-         var4 = CollectionsKt.emptyList();
-      }
-
-      this(var1, var2, var3, var4);
+      this(var1, var2, var3, ((var5 & 8) != 0 ? (CollectionsKt.emptyList()) : var4));
    }
 
    @NotNull

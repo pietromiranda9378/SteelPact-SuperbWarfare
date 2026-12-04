@@ -81,12 +81,8 @@ public final class DoubleJumpMessage extends ServerPacketPayload {
 
       // $VF: synthetic method
       public BounceTracker(long var1, int var3, DefaultConstructorMarker var4) {
-         if ((var3 & 1) != 0) {
-            var1 = 10L;
-         }
-
-         this(var1);
-      }
+      this(((var3 & 1) != 0 ? (10L) : var1));
+   }
 
       public final void recordBounce(@NotNull UUID playerId, long gameTime) {
          Intrinsics.checkNotNullParameter(playerId, "playerId");

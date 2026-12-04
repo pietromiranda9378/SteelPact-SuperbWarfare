@@ -279,12 +279,8 @@ public final class SoundBarrierCompat {
 
       // $VF: synthetic method
       public Capture(VehicleEntity var1, List var2, int var3, DefaultConstructorMarker var4) {
-         if ((var3 & 2) != 0) {
-            var2 = new ArrayList();
-         }
-
-         this(var1, var2);
-      }
+      this(var1, ((var3 & 2) != 0 ? (new ArrayList()) : var2));
+   }
 
       @NotNull
       public final VehicleEntity getVehicle() {

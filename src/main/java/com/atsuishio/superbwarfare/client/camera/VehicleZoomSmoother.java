@@ -34,11 +34,7 @@ public final class VehicleZoomSmoother {
 
    // $VF: synthetic method
    public VehicleZoomSmoother(double var1, int var3, DefaultConstructorMarker var4) {
-      if ((var3 & 1) != 0) {
-         var1 = 14.0;
-      }
-
-      this(var1);
+      this(((var3 & 1) != 0 ? (14.0) : var1));
    }
 
    public final double getCurrent() {
@@ -176,7 +172,7 @@ public final class VehicleZoomSmoother {
       POD;
 
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<VehicleZoomSmoother.Mode> getEntries() {

@@ -15,7 +15,7 @@ public enum VehicleOpticalZoomProfile {
    private final double minMagnification;
    private final double maxMagnification;
    // $VF: synthetic field
-   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
    private VehicleOpticalZoomProfile(double defaultMagnification, double minMagnification, double maxMagnification) {
       this.defaultMagnification = defaultMagnification;

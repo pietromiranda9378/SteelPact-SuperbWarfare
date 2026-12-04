@@ -719,9 +719,9 @@ public final class AircraftSurfaceModules {
          INSTANCE.repairPass$superbwarfare(
             AircraftTailMount.repairOrder(layout, CollectionsKt.plus(ids, AircraftDamageSections.moduleIds(vehicle))),
             amount,
-            AircraftSurfaceModules::repairOnGround$lambda$14,
-            AircraftSurfaceModules::repairOnGround$lambda$16,
-            AircraftSurfaceModules::repairOnGround$lambda$17
+            _a0 -> AircraftSurfaceModules.repairOnGround$lambda$14(vehicle, _a0),
+            _a0 -> AircraftSurfaceModules.repairOnGround$lambda$16(layout, vehicle, _a0),
+            (_a0, _a1) -> AircraftSurfaceModules.repairOnGround$lambda$17(vehicle, _a0, _a1)
          );
       }
    }
@@ -903,7 +903,7 @@ public final class AircraftSurfaceModules {
       Intrinsics.checkNotNullParameter(end, "end");
       Matrix4d inverse = new Matrix4d((Matrix4dc)frame).invert();
       AircraftSurfaceModules.SurfaceContact var10000 = this.nearestContact$superbwarfare(
-         modules, clipGeometry$local(inverse, start), clipGeometry$local(inverse, end), AircraftSurfaceModules::clipGeometry$lambda$23
+         modules, clipGeometry$local(inverse, start), clipGeometry$local(inverse, end), _a0 -> AircraftSurfaceModules.clipGeometry$lambda$23(poses, _a0)
       );
       if (var10000 == null) {
          return hull;
@@ -1324,7 +1324,7 @@ public final class AircraftSurfaceModules {
             Vec3 to = contactModule$local$34(worldInverse, var10001);
             Function1 matrix = this.boneMatrices$superbwarfare(vehicle, 1.0F);
             HashMap inverse = new HashMap();
-            return this.nearest(this.presentModules(vehicle), from, to, AircraftSurfaceModules::contactModule$lambda$36);
+            return this.nearest(this.presentModules(vehicle), from, to, _a0 -> AircraftSurfaceModules.contactModule$lambda$36(inverse, matrix, _a0));
          }
       } else {
          return null;
@@ -1346,7 +1346,7 @@ public final class AircraftSurfaceModules {
    private static final boolean repairOnGround$lambda$16(AircraftDamageLayout $layout, VehicleEntity $vehicle, ResourceLocation id) {
       Intrinsics.checkNotNullParameter($vehicle, "$vehicle");
       Intrinsics.checkNotNullParameter(id, "id");
-      return $layout != null && AircraftTailMount.heldBy($layout, id, AircraftSurfaceModules::repairOnGround$lambda$16$lambda$15) != null;
+      return $layout != null && AircraftTailMount.heldBy($layout, id, _a0 -> AircraftSurfaceModules.repairOnGround$lambda$16$lambda$15(vehicle, _a0)) != null;
    }
 
    private static final Unit repairOnGround$lambda$17(VehicleEntity $vehicle, ResourceLocation id, double health) {

@@ -67,7 +67,7 @@ public final class ProjectileInfo implements IDBasedData<ProjectileInfo>, Deseri
    }
 
    public final void setItemId(@NotNull String var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.itemId = var1;
    }
 

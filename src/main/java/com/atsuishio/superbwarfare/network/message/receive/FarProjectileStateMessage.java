@@ -81,11 +81,7 @@ public final class FarProjectileStateMessage extends ClientPacketPayload {
       int var17,
       DefaultConstructorMarker var18
    ) {
-      if ((var17 & 512) != 0) {
-         var16 = 0;
-      }
-
-      this(var1, var2, var3, var4, var6, var8, var10, var12, var14, var16);
+      this(var1, var2, var3, var4, var6, var8, var10, var12, var14, ((var17 & 512) != 0 ? (0) : var16));
    }
 
    public final int getId() {

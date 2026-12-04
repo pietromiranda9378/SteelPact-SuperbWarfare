@@ -298,7 +298,7 @@ public final class VehicleWeaponRuntime {
                );
                ShotResult result = GunShotPairing.INSTANCE
                   .<ShotResult>withScheduledRate(
-                     parameters, (Integer)this.executingEventRpm.invoke(muzzle.getWeaponName()), VehicleWeaponRuntime::performShot$lambda$5
+                     parameters, (Integer)this.executingEventRpm.invoke(muzzle.getWeaponName()), () -> VehicleWeaponRuntime.performShot$lambda$5(data, parameters)
                   )
                   .withWeaponName(muzzle.getWeaponName());
                if (result.getReason() == ShotRejectionReason.CANNOT_SHOOT) {
@@ -374,7 +374,7 @@ public final class VehicleWeaponRuntime {
    public final Map<String, GunData> resolveGunDataMap(@NotNull Map<String, GunData> rawMap, @NotNull DefaultVehicleData config) {
       Intrinsics.checkNotNullParameter(rawMap, "rawMap");
       Intrinsics.checkNotNullParameter(config, "config");
-      return this.weaponState.resolve(rawMap, config, VehicleWeaponRuntime::resolveGunDataMap$lambda$7);
+      return this.weaponState.resolve(rawMap, config, _a0 -> VehicleWeaponRuntime.resolveGunDataMap$lambda$7(config, rawMap, _a0));
    }
 
    public final boolean modifyLive(@NotNull String name, @NotNull Consumer<GunData> consumer) {
@@ -932,7 +932,7 @@ public final class VehicleWeaponRuntime {
          }
 
          ItemStack stack = var10000;
-         GunData data = GunData.Companion.fromSeeded(stack, VehicleWeaponRuntime::resolveGunDataMap$lambda$7$lambda$6, (GunData)previous.get(kv.getKey()));
+         GunData data = GunData.Companion.fromSeeded(stack, () -> VehicleWeaponRuntime.resolveGunDataMap$lambda$7$lambda$6(kv), (GunData)previous.get(kv.getKey()));
          data.vehicleWeaponIdentity = (String)kv.getKey();
          newMap.put(kv.getKey(), data);
       }

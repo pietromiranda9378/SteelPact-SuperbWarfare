@@ -178,15 +178,7 @@ public final class TestAircraftTerrainEstimates {
 
    // $VF: synthetic method
    public TestAircraftTerrainEstimates(Executor var1, int var2, int var3, DefaultConstructorMarker var4) {
-      if ((var3 & 1) != 0) {
-         var1 = Runnable::run;
-      }
-
-      if ((var3 & 2) != 0) {
-         var2 = 8;
-      }
-
-      this(var1, var2);
+      this(((var3 & 1) != 0 ? (Runnable::run) : var1), ((var3 & 2) != 0 ? (8) : var2));
    }
 
    public final int getEstimated() {

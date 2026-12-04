@@ -44,7 +44,7 @@ public enum DisplayPageKind {
    @NotNull
    private static final Map<String, DisplayPageKind> BY_NAME;
    // $VF: synthetic field
-   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
    private DisplayPageKind(boolean usesRadar, boolean usesRwr, boolean usesStores, AirlinerDisplayPainter.Page airliner, boolean sensor, boolean full360Radar) {
       this.usesRadar = usesRadar;

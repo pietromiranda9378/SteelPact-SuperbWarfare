@@ -486,7 +486,7 @@ public final class VehicleChassisPresentationTimeline {
    public final void recordLocalPrediction(long serverTick, @NotNull Vec3 anchor, float yaw) {
       Intrinsics.checkNotNullParameter(anchor, "anchor");
       if (this.finite(anchor) && !Float.isInfinite(yaw) && !Float.isNaN(yaw)) {
-         CollectionsKt.removeAll(this.predictions, VehicleChassisPresentationTimeline::recordLocalPrediction$lambda$3);
+         CollectionsKt.removeAll(this.predictions, _a0 -> VehicleChassisPresentationTimeline.recordLocalPrediction$lambda$3(serverTick, _a0));
          this.predictions.add(new VehicleChassisPresentationTimeline.Prediction(serverTick, anchor, yaw));
 
          while (this.predictions.size() > 64) {
@@ -763,7 +763,7 @@ public final class VehicleChassisPresentationTimeline {
       REMOTE;
 
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<VehicleChassisPresentationTimeline.ClientOwner> getEntries() {

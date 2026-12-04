@@ -71,7 +71,7 @@ public class FiringParametersScreen extends Screen {
    }
 
    public final void setPosX(@NotNull EditBox var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.posX = var1;
    }
 
@@ -86,7 +86,7 @@ public class FiringParametersScreen extends Screen {
    }
 
    public final void setPosY(@NotNull EditBox var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.posY = var1;
    }
 
@@ -101,7 +101,7 @@ public class FiringParametersScreen extends Screen {
    }
 
    public final void setPosZ(@NotNull EditBox var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.posZ = var1;
    }
 
@@ -116,7 +116,7 @@ public class FiringParametersScreen extends Screen {
    }
 
    public final void setRadius(@NotNull EditBox var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.radius = var1;
    }
 
@@ -133,7 +133,7 @@ public class FiringParametersScreen extends Screen {
    }
 
    protected final void setImageWidth(int var1) {
-      this.imageWidth = value;
+      this.imageWidth = i;
    }
 
    protected final int getImageHeight() {
@@ -141,7 +141,7 @@ public class FiringParametersScreen extends Screen {
    }
 
    protected final void setImageHeight(int var1) {
-      this.imageHeight = value;
+      this.imageHeight = i;
    }
 
    public boolean isPauseScreen() {

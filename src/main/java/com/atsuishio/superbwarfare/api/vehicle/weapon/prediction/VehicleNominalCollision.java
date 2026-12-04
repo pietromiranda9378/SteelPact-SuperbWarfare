@@ -314,7 +314,7 @@ public final class VehicleNominalCollision {
             Entity sourceRoot = source.getRootVehicle();
             IntRef eligibleCount = new IntRef();
             BooleanRef overCandidateCap = new BooleanRef();
-            List candidates = level.getEntitiesOfClass(VehicleEntity.class, sweep, VehicleNominalCollision::captureCandidates$lambda$2);
+            List candidates = level.getEntitiesOfClass(VehicleEntity.class, sweep, _a0 -> VehicleNominalCollision.captureCandidates$lambda$2(tmp0, _a0));
             if (!overCandidateCap.element && candidates.size() <= 64) {
                Intrinsics.checkNotNull(candidates);
                return new VehicleNominalCollision.Capture(
@@ -517,16 +517,8 @@ public final class VehicleNominalCollision {
 
       // $VF: synthetic method
       public Begin(VehicleNominalCollision.Cursor var1, boolean var2, boolean var3, int var4, DefaultConstructorMarker var5) {
-         if ((var4 & 2) != 0) {
-            var2 = false;
-         }
-
-         if ((var4 & 4) != 0) {
-            var3 = false;
-         }
-
-         this(var1, var2, var3);
-      }
+      this(var1, ((var4 & 2) != 0 ? (false) : var2), ((var4 & 4) != 0 ? (false) : var3));
+   }
 
       @Nullable
       public final VehicleNominalCollision.Cursor getCursor() {
@@ -699,16 +691,8 @@ public final class VehicleNominalCollision {
 
       // $VF: synthetic method
       public Capture(VehicleNominalCollision.Candidates var1, boolean var2, boolean var3, int var4, DefaultConstructorMarker var5) {
-         if ((var4 & 2) != 0) {
-            var2 = false;
-         }
-
-         if ((var4 & 4) != 0) {
-            var3 = false;
-         }
-
-         this(var1, var2, var3);
-      }
+      this(var1, ((var4 & 2) != 0 ? (false) : var2), ((var4 & 4) != 0 ? (false) : var3));
+   }
 
       @Nullable
       public final VehicleNominalCollision.Candidates getCandidates() {
@@ -807,12 +791,8 @@ public final class VehicleNominalCollision {
 
       // $VF: synthetic method
       public ClipResult(Vec3 var1, boolean var2, int var3, DefaultConstructorMarker var4) {
-         if ((var3 & 2) != 0) {
-            var2 = false;
-         }
-
-         this(var1, var2);
-      }
+      this(var1, ((var3 & 2) != 0 ? (false) : var2));
+   }
 
       @Nullable
       public final Vec3 getPoint() {
@@ -910,16 +890,8 @@ public final class VehicleNominalCollision {
 
       // $VF: synthetic method
       public Cursor(Vec3 var1, Vec3 var2, VehicleEntity var3, List var4, int var5, VehicleNominalCollision.Hit var6, int var7, DefaultConstructorMarker var8) {
-         if ((var7 & 16) != 0) {
-            var5 = 0;
-         }
-
-         if ((var7 & 32) != 0) {
-            var6 = null;
-         }
-
-         this(var1, var2, var3, var4, var5, var6);
-      }
+      this(var1, var2, var3, var4, ((var7 & 16) != 0 ? (0) : var5), ((var7 & 32) != 0 ? (null) : var6));
+   }
 
       @NotNull
       public final Vec3 getStart() {
@@ -1184,16 +1156,8 @@ public final class VehicleNominalCollision {
 
       // $VF: synthetic method
       public Query(VehicleNominalCollision.Hit var1, boolean var2, int var3, DefaultConstructorMarker var4) {
-         if ((var3 & 1) != 0) {
-            var1 = null;
-         }
-
-         if ((var3 & 2) != 0) {
-            var2 = false;
-         }
-
-         this(var1, var2);
-      }
+      this(((var3 & 1) != 0 ? (null) : var1), ((var3 & 2) != 0 ? (false) : var2));
+   }
 
       @Nullable
       public final VehicleNominalCollision.Hit getHit() {

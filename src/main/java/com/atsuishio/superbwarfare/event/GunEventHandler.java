@@ -104,7 +104,7 @@ public final class GunEventHandler {
                      .getBlockPos()
                )
             );
-         Mod.Companion.queueServerWork((int)(data.bolt.actionTimer.get() / 2.0 + 1.5 * shooterHeight), GunEventHandler::playGunBoltSounds$lambda$0);
+         Mod.Companion.queueServerWork((int)(data.bolt.actionTimer.get() / 2.0 + 1.5 * shooterHeight), () -> GunEventHandler.playGunBoltSounds$lambda$0(data, shooter, shooterHeight));
       }
    }
 
@@ -429,7 +429,7 @@ public final class GunEventHandler {
    private final void handleGunSingleReload(Entity shooter, GunData data) {
       ItemStack stack = data.stack();
       Reload reload = data.reload;
-      Lazy typedVehicleReloadOwnsAudio$delegate = LazyKt.lazy(LazyThreadSafetyMode.NONE, GunEventHandler::handleGunSingleReload$lambda$2);
+      Lazy typedVehicleReloadOwnsAudio$delegate = LazyKt.lazy(LazyThreadSafetyMode.NONE, () -> GunEventHandler.handleGunSingleReload$lambda$2(shooter, data));
       reload.prepareTimer.reduce();
       reload.prepareLoadTimer.reduce();
       reload.iterativeLoadTimer.reduce();
@@ -619,7 +619,7 @@ public final class GunEventHandler {
             );
          Mod.Companion
             .queueServerWork(
-               (int)(data.get(GunProp.PREPARE_EMPTY_TIME).doubleValue() / 2.0 + 3 + 1.5 * shooterHeight), GunEventHandler::playGunEmptyPrepareSounds$lambda$4
+               (int)(data.get(GunProp.PREPARE_EMPTY_TIME).doubleValue() / 2.0 + 3 + 1.5 * shooterHeight), () -> GunEventHandler.playGunEmptyPrepareSounds$lambda$4(data, shooter, shooterHeight)
             );
       }
    }
@@ -652,7 +652,7 @@ public final class GunEventHandler {
                      .getBlockPos()
                )
             );
-         Mod.Companion.queueServerWork((int)(8 + 1.5 * shooterHeight), GunEventHandler::playGunPrepareLoadReloadSounds$lambda$5);
+         Mod.Companion.queueServerWork((int)(8 + 1.5 * shooterHeight), () -> GunEventHandler.playGunPrepareLoadReloadSounds$lambda$5(data, shooter, shooterHeight));
       }
    }
 
@@ -697,7 +697,7 @@ public final class GunEventHandler {
                )
             );
          if (data.stack.is((Item)ModItems.MARLIN.get())) {
-            Mod.Companion.queueServerWork((int)(5 + 1.5 * shooterHeight), GunEventHandler::playGunEndReloadSounds$lambda$6);
+            Mod.Companion.queueServerWork((int)(5 + 1.5 * shooterHeight), () -> GunEventHandler.playGunEndReloadSounds$lambda$6(shooter, shooterHeight));
          }
       }
    }

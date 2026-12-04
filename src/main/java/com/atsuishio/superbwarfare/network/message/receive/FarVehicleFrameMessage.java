@@ -104,15 +104,7 @@ public final class FarVehicleFrameMessage extends ClientPacketPayload {
       int var15,
       DefaultConstructorMarker var16
    ) {
-      if ((var15 & 512) != 0) {
-         var12 = "";
-      }
-
-      if ((var15 & 1024) != 0) {
-         var13 = -1L;
-      }
-
-      this(var1, var2, var3, var5, var7, var8, var9, var10, var11, var12, var13);
+      this(var1, var2, var3, var5, var7, var8, var9, var10, var11, ((var15 & 512) != 0 ? ("") : var12), ((var15 & 1024) != 0 ? (-1L) : var13));
    }
 
    @NotNull

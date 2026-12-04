@@ -208,14 +208,14 @@ public final class Mod {
          "superbwarfare:resourcepacks/sbw_legacy",
          (Component)Component.translatable("pack.superbwarfare.sbw_legacy"),
          false,
-         Mod::onRegisterBuiltInResourcePacks$lambda$11,
+         _a0 -> Mod.onRegisterBuiltInResourcePacks$lambda$11(path, _a0),
          info,
          PackType.CLIENT_RESOURCES,
          Position.TOP,
          false,
          PackSource.BUILT_IN
       );
-      event.addRepositorySource(Mod::onRegisterBuiltInResourcePacks$lambda$12);
+      event.addRepositorySource(_a0 -> Mod.onRegisterBuiltInResourcePacks$lambda$12(pack, _a0));
    }
 
    private static final void _init_$lambda$1(Mod this$0, FMLCommonSetupEvent it) {

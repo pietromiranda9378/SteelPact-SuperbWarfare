@@ -70,19 +70,7 @@ public final class FixedWingPilotIntentWireValue {
    public FixedWingPilotIntentWireValue(
       long var1, double var3, double var5, double var7, byte var9, Float var10, boolean var11, boolean var12, int var13, DefaultConstructorMarker var14
    ) {
-      if ((var13 & 32) != 0) {
-         var10 = null;
-      }
-
-      if ((var13 & 64) != 0) {
-         var11 = false;
-      }
-
-      if ((var13 & 128) != 0) {
-         var12 = false;
-      }
-
-      this(var1, var3, var5, var7, var9, var10, var11, var12);
+      this(var1, var3, var5, var7, var9, ((var13 & 32) != 0 ? (null) : var10), ((var13 & 64) != 0 ? (false) : var11), ((var13 & 128) != 0 ? (false) : var12));
    }
 
    public final long getAcceptedSequence() {

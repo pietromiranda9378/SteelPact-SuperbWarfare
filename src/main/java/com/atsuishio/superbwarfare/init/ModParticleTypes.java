@@ -83,7 +83,7 @@ public final class ModParticleTypes {
    @NotNull
    public final RegistryObject<SimpleParticleType> registerSimpleParticle(@NotNull String name, boolean limit) {
       Intrinsics.checkNotNullParameter(name, "name");
-      RegistryObject var10000 = REGISTRY.register(name, ModParticleTypes::registerSimpleParticle$lambda$5);
+      RegistryObject var10000 = REGISTRY.register(name, () -> ModParticleTypes.registerSimpleParticle$lambda$5(limit));
       Intrinsics.checkNotNullExpressionValue(var10000, "register(...)");
       return var10000;
    }

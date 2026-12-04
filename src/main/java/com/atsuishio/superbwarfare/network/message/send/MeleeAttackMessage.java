@@ -127,7 +127,7 @@ public final class MeleeAttackMessage extends ServerPacketPayload {
                   List entities = SequencesKt.toList(
                      SequencesKt.filter(
                         SequencesKt.mapNotNull(
-                           SequencesKt.take(SequencesKt.distinct(CollectionsKt.asSequence(this.uuidList)), 16), MeleeAttackMessage::handler$lambda$0
+                           SequencesKt.take(SequencesKt.distinct(CollectionsKt.asSequence(this.uuidList)), 16), _a0 -> MeleeAttackMessage.handler$lambda$0(level, _a0)
                         ),
                         MeleeAttackMessage::handler$lambda$1
                      )

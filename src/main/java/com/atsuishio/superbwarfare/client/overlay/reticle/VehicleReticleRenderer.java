@@ -58,7 +58,7 @@ public final class VehicleReticleRenderer {
       RenderSystem.setShader(VehicleReticleRenderer::draw$lambda$0);
       RenderSystem.disableCull();
       buffer.begin(Mode.TRIANGLES, DefaultVertexFormat.POSITION_COLOR);
-      VehicleReticleGeometry.INSTANCE.emit(family, channel, frame, VehicleReticleRenderer::draw$lambda$1);
+      VehicleReticleGeometry.INSTANCE.emit(family, channel, frame, (_a0, _a1, _a2) -> VehicleReticleRenderer.draw$lambda$1(buffer, matrix, _a0, _a1, _a2));
       BufferUploader.drawWithShader(buffer.end());
       RenderSystem.enableCull();
       RenderSystem.setShader(VehicleReticleRenderer::draw$lambda$2);
@@ -112,7 +112,7 @@ public final class VehicleReticleRenderer {
    ) {
       Font font = Minecraft.getInstance().font;
       VehicleReticleGeometry.TextPlacement place = VehicleReticleGeometry.INSTANCE
-         .placeText(anchorX, anchorY, size, align, pixelsPerUnit, VehicleReticleRenderer::text$lambda$3);
+         .placeText(anchorX, anchorY, size, align, pixelsPerUnit, _a0 -> VehicleReticleRenderer.text$lambda$3(font, value, _a0));
       float s = (float)(place.getCapHeight() / 7.0F);
       PoseStack pose = g.pose();
       pose.pushPose();

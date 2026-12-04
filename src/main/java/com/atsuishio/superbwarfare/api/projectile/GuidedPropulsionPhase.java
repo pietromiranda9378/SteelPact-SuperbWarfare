@@ -16,7 +16,7 @@ public enum GuidedPropulsionPhase {
    public static final GuidedPropulsionPhase.Companion Companion = new GuidedPropulsionPhase.Companion(null);
    private final byte code;
    // $VF: synthetic field
-   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
    private GuidedPropulsionPhase(byte code) {
       this.code = code;

@@ -111,19 +111,7 @@ public final class SoundClientMessage extends ClientPacketPayload {
       int var14,
       DefaultConstructorMarker var15
    ) {
-      if ((var14 & 128) != 0) {
-         var11 = null;
-      }
-
-      if ((var14 & 256) != 0) {
-         var12 = null;
-      }
-
-      if ((var14 & 512) != 0) {
-         var13 = null;
-      }
-
-      this(var1, var2, var4, var6, var8, var9, var10, var11, var12, var13);
+      this(var1, var2, var4, var6, var8, var9, var10, ((var14 & 128) != 0 ? (null) : var11), ((var14 & 256) != 0 ? (null) : var12), ((var14 & 512) != 0 ? (null) : var13));
    }
 
    @NotNull

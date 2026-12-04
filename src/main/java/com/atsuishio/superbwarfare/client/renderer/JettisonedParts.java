@@ -148,7 +148,7 @@ public final class JettisonedParts {
          if (mc.level != null) {
             ClientLevel level = mc.level;
             if (!mc.isPaused() && !parts.isEmpty()) {
-               parts.removeIf(JettisonedParts::tick$lambda$3);
+               parts.removeIf(_a0 -> JettisonedParts.tick$lambda$3(tmp0, _a0));
                Iterator var10000 = parts.iterator();
                Intrinsics.checkNotNullExpressionValue(var10000, "iterator(...)");
                Iterator var4 = var10000;
@@ -158,7 +158,7 @@ public final class JettisonedParts {
                   Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
                   JettisonedParts.Part part = (JettisonedParts.Part)var10000;
                   AircraftDebrisMotion motion = part.getMotion();
-                  motion.tick(JettisonedParts::tick$lambda$5, surface);
+                  motion.tick((_a0, _a1) -> JettisonedParts.tick$lambda$5(motion, _a0, _a1), surface);
                }
             }
          }
@@ -214,18 +214,13 @@ public final class JettisonedParts {
    private static final Double surface$lambda$1(Vec3 from, double depth) {
       Intrinsics.checkNotNullParameter(from, "from");
       return AircraftDebrisContact.INSTANCE
-         .surface(from, depth, (Function2<? super Vec3, ? super Vec3, ? extends BlockHitResult>)(new Function2<Vec3, Vec3, BlockHitResult>(INSTANCE) {
+         .surface(from, depth, (Function2<? super Vec3, ? super Vec3, ? extends BlockHitResult>)(new Function2<Vec3, Vec3, BlockHitResult>() {
             public final BlockHitResult invoke(Vec3 p0, Vec3 p1) {
                Intrinsics.checkNotNullParameter(p0, "p0");
                Intrinsics.checkNotNullParameter(p1, "p1");
-               return ((JettisonedParts)this.receiver).clip(p0, p1);
+               return ((JettisonedParts)(INSTANCE)).clip(p0, p1);
             }
 
-            // $VF: synthetic method
-            // $VF: bridge method
-            public Object invoke(Object p1, Object p2) {
-               return this.invoke((Vec3)p1, (Vec3)p2);
-            }
          }));
    }
 
@@ -244,18 +239,13 @@ public final class JettisonedParts {
       Intrinsics.checkNotNullParameter(start, "start");
       Intrinsics.checkNotNullParameter(end, "end");
       return AircraftDebrisContact.INSTANCE
-         .relaxedSweep(start, end, 1.0, (Function2<? super Vec3, ? super Vec3, ? extends BlockHitResult>)(new Function2<Vec3, Vec3, BlockHitResult>(INSTANCE) {
+         .relaxedSweep(start, end, 1.0, (Function2<? super Vec3, ? super Vec3, ? extends BlockHitResult>)(new Function2<Vec3, Vec3, BlockHitResult>() {
             public final BlockHitResult invoke(Vec3 p0, Vec3 p1) {
                Intrinsics.checkNotNullParameter(p0, "p0");
                Intrinsics.checkNotNullParameter(p1, "p1");
-               return ((JettisonedParts)this.receiver).clip(p0, p1);
+               return ((JettisonedParts)(INSTANCE)).clip(p0, p1);
             }
 
-            // $VF: synthetic method
-            // $VF: bridge method
-            public Object invoke(Object p1, Object p2) {
-               return this.invoke((Vec3)p1, (Vec3)p2);
-            }
          }));
    }
 
@@ -263,7 +253,7 @@ public final class JettisonedParts {
       Intrinsics.checkNotNullParameter($motion, "$motion");
       Intrinsics.checkNotNullParameter(from, "from");
       Intrinsics.checkNotNullParameter(to, "to");
-      return $motion.sweep(from, to, JettisonedParts::tick$lambda$5$lambda$4);
+      return $motion.sweep(from, to, (_a0, _a1) -> JettisonedParts.tick$lambda$5(motion, _a0, _a1)$lambda$4);
    }
 
       private static final class Part {

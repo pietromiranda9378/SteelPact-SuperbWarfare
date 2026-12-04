@@ -28,15 +28,7 @@ public final class LoadedBlockTrace {
 
    // $VF: synthetic method
    public LoadedBlockTrace(LoadedTraceEvent var1, BlockHitResult var2, double var3, Vec3 var5, int var6, DefaultConstructorMarker var7) {
-      if ((var6 & 2) != 0) {
-         var2 = null;
-      }
-
-      if ((var6 & 4) != 0) {
-         var3 = 1.0;
-      }
-
-      this(var1, var2, var3, var5);
+      this(var1, ((var6 & 2) != 0 ? (null) : var2), ((var6 & 4) != 0 ? (1.0) : var3), var5);
    }
 
    @NotNull

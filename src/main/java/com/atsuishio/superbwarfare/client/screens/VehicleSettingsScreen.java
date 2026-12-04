@@ -139,7 +139,7 @@ public final class VehicleSettingsScreen extends Screen {
                      engine.getWidth(),
                      name + " Engine",
                      VehicleSettings.INSTANCE.engineVolume(category),
-                     VehicleSettingsScreen::init$lambda$4
+                     _a0 -> VehicleSettingsScreen.init$lambda$4(category, _a0)
                   )
                )
             );
@@ -151,7 +151,7 @@ public final class VehicleSettingsScreen extends Screen {
                      firing.getWidth(),
                      name + " Firing",
                      VehicleSettings.INSTANCE.firingVolume(category),
-                     VehicleSettingsScreen::init$lambda$5
+                     _a0 -> VehicleSettingsScreen.init$lambda$5(category, _a0)
                   )
                )
             );
@@ -168,9 +168,9 @@ public final class VehicleSettingsScreen extends Screen {
                      effects.getWidth(),
                      "Aircraft Effects",
                      VehicleSettings.INSTANCE.aircraftEffectsVolume(),
-                     (Function1<? super Float, Unit>)(new Function1<Float, Unit>(VehicleSettings.INSTANCE) {
+                     (Function1<? super Float, Unit>)(new Function1<Float, Unit>() {
                         public final void invoke(float p0) {
-                           ((VehicleSettings)this.receiver).setAircraftEffectsVolume(p0);
+                           ((VehicleSettings)(VehicleSettings.INSTANCE)).setAircraftEffectsVolume(p0);
                         }
 
                         // $VF: synthetic method
@@ -392,7 +392,7 @@ public final class VehicleSettingsScreen extends Screen {
             event.addListener(
                (GuiEventListener)Button.builder(
                      (Component)Component.literal("Vehicle Settings..."),
-                     VehicleSettingsScreen.VehicleSettingsMenuSubscriber::onVehicleSettingsMenuInit$lambda$1
+                     VehicleSettingsScreen._a0 -> VehicleSettingsMenuSubscriber.onVehicleSettingsMenuInit$lambda$1(screen, _a0)
                   )
                   .bounds(box.getX(), box.getY(), box.getWidth(), box.getHeight())
                   .build()

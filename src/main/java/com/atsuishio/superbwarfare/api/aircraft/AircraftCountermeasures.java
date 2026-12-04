@@ -1170,7 +1170,7 @@ public final class AircraftCountermeasures {
       @NotNull
       private final String displayName;
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       private Program(int code, String shortLabel, String displayName) {
          this.code = code;

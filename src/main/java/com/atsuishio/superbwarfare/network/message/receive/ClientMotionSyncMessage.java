@@ -64,27 +64,7 @@ public final class ClientMotionSyncMessage extends ClientPacketPayload {
    public ClientMotionSyncMessage(
       int var1, float var2, float var3, float var4, int var5, boolean var6, double var7, double var9, double var11, int var13, DefaultConstructorMarker var14
    ) {
-      if ((var13 & 16) != 0) {
-         var5 = -1;
-      }
-
-      if ((var13 & 32) != 0) {
-         var6 = false;
-      }
-
-      if ((var13 & 64) != 0) {
-         var7 = 0.0;
-      }
-
-      if ((var13 & 128) != 0) {
-         var9 = 0.0;
-      }
-
-      if ((var13 & 256) != 0) {
-         var11 = 0.0;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var7, var9, var11);
+      this(var1, var2, var3, var4, ((var13 & 16) != 0 ? (-1) : var5), ((var13 & 32) != 0 ? (false) : var6), ((var13 & 64) != 0 ? (0.0) : var7), ((var13 & 128) != 0 ? (0.0) : var9), ((var13 & 256) != 0 ? (0.0) : var11));
    }
 
    public final int getId() {

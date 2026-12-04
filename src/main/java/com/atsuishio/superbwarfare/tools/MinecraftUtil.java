@@ -179,7 +179,7 @@ public final class MinecraftUtil {
             ((ServerPlayer)player).connection.send((Packet)packet);
          } else {
             NetworkTelemetry.recordSystemWork$default(NetworkTelemetry.INSTANCE, "dispatch.direct", 0, 1, 0, 0, 0L, 58, null);
-            NetworkRegistry.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(MinecraftUtil::sendPacketTo$lambda$2), packet);
+            NetworkRegistry.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> MinecraftUtil.sendPacketTo$lambda$2(player)), packet);
          }
       }
    }
@@ -211,7 +211,7 @@ public final class MinecraftUtil {
       NetworkTelemetry.recordSystemWork$default(NetworkTelemetry.INSTANCE, "dispatch.tracking", 0, 0, 0, 0, 0L, 62, null);
       if (!RoundManager.sendToTracking(entity, packet)) {
          if (!NativeProjectileEvents.INSTANCE.sendToTracking(entity, packet)) {
-            NetworkRegistry.PACKET_HANDLER.send(PacketDistributor.TRACKING_ENTITY.with(MinecraftUtil::sendPacketToTrackingEntity$lambda$3), packet);
+            NetworkRegistry.PACKET_HANDLER.send(PacketDistributor.TRACKING_ENTITY.with(() -> MinecraftUtil.sendPacketToTrackingEntity$lambda$3(entity)), packet);
          }
       }
    }

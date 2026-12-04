@@ -27,7 +27,7 @@ public enum AircraftLoadoutTab {
    @NotNull
    private final String label;
    // $VF: synthetic field
-   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+   private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
    private AircraftLoadoutTab(String label) {
       this.label = label;

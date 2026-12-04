@@ -77,7 +77,7 @@ public final class VehicleCollisionResponseService {
 
                   AABB bounds = VehicleMotionUtils.INSTANCE.calculateCombinedAABBOptimized(this.vehicle);
                   AABB query = bounds.expandTowards(this.vehicle.getDeltaMovement()).inflate(12.0);
-                  List candidates = this.vehicle.level().getEntitiesOfClass(VehicleEntity.class, query, VehicleCollisionResponseService::tick$lambda$1);
+                  List candidates = this.vehicle.level().getEntitiesOfClass(VehicleEntity.class, query, _a0 -> VehicleCollisionResponseService.tick$lambda$1(tmp0, _a0));
                   if (!candidates.isEmpty()) {
                      Object own = null;
 
@@ -325,8 +325,8 @@ public final class VehicleCollisionResponseService {
    }
 
    private final void prune(long gameTime) {
-      this.resolvedTick.values().removeIf(VehicleCollisionResponseService::prune$lambda$4);
-      this.lastHit.values().removeIf(VehicleCollisionResponseService::prune$lambda$6);
+      this.resolvedTick.values().removeIf(_a0 -> VehicleCollisionResponseService.prune$lambda$4(tmp0, _a0));
+      this.lastHit.values().removeIf(_a0 -> VehicleCollisionResponseService.prune$lambda$6(tmp0, _a0));
    }
 
    private static final boolean tick$lambda$0(VehicleCollisionResponseService this$0, VehicleEntity other) {

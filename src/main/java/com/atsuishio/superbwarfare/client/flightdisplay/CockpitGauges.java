@@ -228,7 +228,7 @@ public final class CockpitGauges {
                                     return;
                                  }
 
-                                 this.paint(atlas, false, CockpitGauges::renderTick$lambda$11);
+                                 this.paint(atlas, false, _a0 -> CockpitGauges.renderTick$lambda$11(vehicle, kinds, state, rwr, _a0));
                                  liveKinds.clear();
                                  liveKinds.addAll(kinds);
                                  liveVehicleId = vehicle.getId();

@@ -90,7 +90,7 @@ public final class ProjectileObbTargets {
          ProjectileObbTargets.State state = var10000;
          synchronized (state) {
             int $i$a$_synchronized_ProjectileObbTargets$candidates$2 = 0;
-            return state.getSpatial().query(bounds, ProjectileObbTargets::candidates$lambda$2$lambda$1);
+            return state.getSpatial().query(bounds, _a0 -> ProjectileObbTargets.candidates$lambda$2$lambda$1(bounds, _a0));
          }
       }
    }
@@ -110,7 +110,7 @@ public final class ProjectileObbTargets {
             ProjectileObbTargets.State state = var10000;
             synchronized (state) {
                int $i$a$_synchronized_ProjectileObbTargets$mayHaveProjectileCandidates$1 = 0;
-               return state.getSpatial().mayHave(bounds, ProjectileObbTargets::mayHaveProjectileCandidates$lambda$4$lambda$3);
+               return state.getSpatial().mayHave(bounds, _a0 -> ProjectileObbTargets.mayHaveProjectileCandidates$lambda$4$lambda$3(bounds, _a0));
             }
          }
       }
@@ -133,7 +133,7 @@ public final class ProjectileObbTargets {
       Intrinsics.checkNotNullParameter(level, "level");
       Intrinsics.checkNotNullParameter(entity, "entity");
       if (entity instanceof OBBEntity) {
-         Object var10000 = levels.computeIfAbsent(level, ProjectileObbTargets::tracked$lambda$6);
+         Object var10000 = levels.computeIfAbsent(level, _a0 -> ProjectileObbTargets.tracked$lambda$6(tmp0, _a0));
          Intrinsics.checkNotNullExpressionValue(var10000, "computeIfAbsent(...)");
          ProjectileObbTargets.State state = (ProjectileObbTargets.State)var10000;
          synchronized (state) {

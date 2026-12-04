@@ -147,7 +147,7 @@ public final class FarEffectsClient {
 
                   String filename = "far-fx-" + session + "-" + kind + "-" + (projectileCaptures + particleCaptures) + ".png";
                   lastCaptureNanos = System.nanoTime();
-                  Screenshot.grab(mc.gameDirectory, filename, mc.getMainRenderTarget(), FarEffectsClient::capture$lambda$0);
+                  Screenshot.grab(mc.gameDirectory, filename, mc.getMainRenderTarget(), _a0 -> FarEffectsClient.capture$lambda$0(mc, filename, counts, _a0));
                }
             }
          }
@@ -281,8 +281,8 @@ public final class FarEffectsClient {
          Set var10000 = retainedParticles;
          Intrinsics.checkNotNullExpressionValue(retainedParticles, "retainedParticles");
          if (!var10000.isEmpty()) {
-            retainedParticles.removeIf(FarEffectsClient::pruneRetained$lambda$2);
-            terrainImpacts.removeIf(FarEffectsClient::pruneRetained$lambda$4);
+            retainedParticles.removeIf(_a0 -> FarEffectsClient.pruneRetained$lambda$2(tmp0, _a0));
+            terrainImpacts.removeIf(_a0 -> FarEffectsClient.pruneRetained$lambda$4(tmp0, _a0));
          }
       }
    }

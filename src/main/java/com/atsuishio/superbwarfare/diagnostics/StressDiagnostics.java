@@ -890,7 +890,7 @@ public final class StressDiagnostics {
             } else {
                if (t.getWreckedAt() < 0) {
                   t.setWreckedAt(this.age);
-                  this.kills.merge(t.getId(), 1, StressDiagnostics.Run::manageTargets$lambda$6);
+                  this.kills.merge(t.getId(), 1, StressDiagnostics.(_a0, _a1) -> Run.manageTargets$lambda$6(tmp0, _a0, _a1));
                }
 
                if (this.age - t.getWreckedAt() >= 40 || e.isRemoved()) {
@@ -979,7 +979,7 @@ public final class StressDiagnostics {
 
             List bombs = (List)destination$iv$iv;
             if (!bombs.isEmpty()) {
-               var10000 = this.bombCursor.merge(vehicle, 1, StressDiagnostics.Run::dropBomb$lambda$13);
+               var10000 = this.bombCursor.merge(vehicle, 1, StressDiagnostics.(_a0, _a1) -> Run.dropBomb$lambda$13(tmp0, _a0, _a1));
                Intrinsics.checkNotNull(var10000);
                int k = ((Number)var10000).intValue() % bombs.size();
                Triple var27 = (Triple)bombs.get(k);
@@ -994,9 +994,9 @@ public final class StressDiagnostics {
                   if (AircraftBombLauncher.launch(vehicle, this.player, mount, store, null, new Vec3(0.0, -2.5, 0.0))) {
                      int var31 = current.getAccepted();
                      current.setAccepted(var31 + 1);
-                     Integer var42 = current.getFiredByType().merge(type, 1, StressDiagnostics.Run::dropBomb$lambda$14);
+                     Integer var42 = current.getFiredByType().merge(type, 1, StressDiagnostics.(_a0, _a1) -> Run.dropBomb$lambda$14(tmp0, _a0, _a1));
                   } else {
-                     Integer var43 = current.getRejected().merge("BOMB_RELEASE_FAILED", 1, StressDiagnostics.Run::dropBomb$lambda$15);
+                     Integer var43 = current.getRejected().merge("BOMB_RELEASE_FAILED", 1, StressDiagnostics.(_a0, _a1) -> Run.dropBomb$lambda$15(tmp0, _a0, _a1));
                   }
                }
             }
@@ -1084,9 +1084,9 @@ public final class StressDiagnostics {
                            current.setAccepted(var25 + 1);
                            var10000 = ForgeRegistries.ENTITY_TYPES.getKey(vehicle.getType());
                            String type = (var10000 != null ? var10000.getPath() : null) + "/" + name;
-                           Integer var37 = current.getFiredByType().merge(type, 1, StressDiagnostics.Run::fire$lambda$18);
+                           Integer var37 = current.getFiredByType().merge(type, 1, StressDiagnostics.(_a0, _a1) -> Run.fire$lambda$18(tmp0, _a0, _a1));
                         } else {
-                           Integer var38 = current.getRejected().merge(result.getReason().toString(), 1, StressDiagnostics.Run::fire$lambda$19);
+                           Integer var38 = current.getRejected().merge(result.getReason().toString(), 1, StressDiagnostics.(_a0, _a1) -> Run.fire$lambda$19(tmp0, _a0, _a1));
                         }
                      }
 

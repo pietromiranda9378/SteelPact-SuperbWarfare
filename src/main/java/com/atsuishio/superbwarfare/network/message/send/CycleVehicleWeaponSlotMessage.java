@@ -79,11 +79,7 @@ public final class CycleVehicleWeaponSlotMessage extends ServerPacketPayload {
    public CycleVehicleWeaponSlotMessage(
       int var1, UUID var2, ResourceLocation var3, int var4, VehicleWeaponSlot var5, long var6, int var8, int var9, DefaultConstructorMarker var10
    ) {
-      if ((var9 & 64) != 0) {
-         var8 = 1;
-      }
-
-      this(var1, var2, var3, var4, var5, var6, var8);
+      this(var1, var2, var3, var4, var5, var6, ((var9 & 64) != 0 ? (1) : var8));
    }
 
    public final int getVehicleId() {

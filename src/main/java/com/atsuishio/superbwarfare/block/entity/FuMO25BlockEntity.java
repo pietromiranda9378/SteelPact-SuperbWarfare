@@ -171,7 +171,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
    }
 
    public final void setType(@NotNull FuMO25BlockEntity.FuncType var1) {
-      Intrinsics.checkNotNullParameter(value, "value");
+      Intrinsics.checkNotNullParameter(@, "value");
       this.type = var1;
    }
 
@@ -238,7 +238,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
       Intrinsics.checkNotNullParameter(tag, "tag");
       super.load(tag);
       if (tag.contains("Energy")) {
-         this.getCapability(ForgeCapabilities.ENERGY).ifPresent(FuMO25BlockEntity::load$lambda$3);
+         this.getCapability(ForgeCapabilities.ENERGY).ifPresent(_a0 -> FuMO25BlockEntity.load$lambda$3(tmp0, _a0));
       }
 
       this.type = (FuMO25BlockEntity.FuncType)FuMO25BlockEntity.FuncType.getEntries().get(RangesKt.coerceIn(tag.getInt("Type"), 0, 3));
@@ -253,7 +253,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
    protected void saveAdditional(@NotNull CompoundTag tag) {
       Intrinsics.checkNotNullParameter(tag, "tag");
       super.saveAdditional(tag);
-      this.getCapability(ForgeCapabilities.ENERGY).ifPresent(FuMO25BlockEntity::saveAdditional$lambda$5);
+      this.getCapability(ForgeCapabilities.ENERGY).ifPresent(_a0 -> FuMO25BlockEntity.saveAdditional$lambda$5(tmp0, _a0));
       tag.putInt("Type", this.type.ordinal());
       tag.putBoolean("Powered", this.powered);
       tag.putInt("Tick", this.tick);
@@ -391,7 +391,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
          Intrinsics.checkNotNullParameter(pos, "pos");
          Intrinsics.checkNotNullParameter(state, "state");
          Intrinsics.checkNotNullParameter(blockEntity, "blockEntity");
-         Integer energy = blockEntity.energyHandler.map(FuMO25BlockEntity.Companion::serverTick$lambda$1).orElse(0);
+         Integer energy = blockEntity.energyHandler.map(FuMO25BlockEntity._a0 -> Companion.serverTick$lambda$1(tmp0, _a0)).orElse(0);
          blockEntity.setTickO(blockEntity.getTick());
          if ((Boolean)state.getValue((Property)FuMO25Block.POWERED)) {
             int funcType = blockEntity.getTick();
@@ -419,7 +419,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
                BlockEntity.setChanged(level, pos, state);
             }
          } else {
-            blockEntity.energyHandler.ifPresent(FuMO25BlockEntity.Companion::serverTick$lambda$3);
+            blockEntity.energyHandler.ifPresent(FuMO25BlockEntity._a0 -> Companion.serverTick$lambda$3(tmp0, _a0));
             if (blockEntity.getTick() == 360) {
                level.playSound(null, pos, (SoundEvent)ModSounds.RADAR_SEARCH_IDLE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
             }
@@ -475,7 +475,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
                int recipients = 0;
                List var20 = level.players();
                Intrinsics.checkNotNullExpressionValue(var20, "players(...)");
-               Sequence $this$forEach$iv = SequencesKt.filter(CollectionsKt.asSequence(var20), FuMO25BlockEntity.Companion::scanEntities$lambda$5);
+               Sequence $this$forEach$iv = SequencesKt.filter(CollectionsKt.asSequence(var20), FuMO25BlockEntity._a0 -> Companion.scanEntities$lambda$5(player, _a0));
                int $i$f$forEach = 0;
 
                for (Object element$iv : $this$forEach$iv) {
@@ -608,7 +608,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
       GUIDE;
 
       // $VF: synthetic field
-      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+      private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
       @NotNull
       public static EnumEntries<FuMO25BlockEntity.FuncType> getEntries() {

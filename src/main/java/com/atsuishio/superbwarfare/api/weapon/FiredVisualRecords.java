@@ -113,8 +113,8 @@ public final class FiredVisualRecords {
             );
             FiredVisualRecord record = var15;
             PacketTarget target = source != null
-               ? PacketDistributor.TRACKING_ENTITY_AND_SELF.with(FiredVisualRecords::publish$lambda$0)
-               : PacketDistributor.NEAR.with(FiredVisualRecords::publish$lambda$1);
+               ? PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> FiredVisualRecords.publish$lambda$0(source))
+               : PacketDistributor.NEAR.with(() -> FiredVisualRecords.publish$lambda$1(ballisticPosition, parameters));
             Intrinsics.checkNotNull(target);
             MinecraftUtil.sendPacketTo(target, new FiredVisualMessage(record));
          }
