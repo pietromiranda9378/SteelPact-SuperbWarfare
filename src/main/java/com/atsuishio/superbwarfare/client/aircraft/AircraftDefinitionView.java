@@ -54,7 +54,7 @@ public final class AircraftDefinitionView {
       this.builtIn = builtIn;
       this.pairs = pairs;
       this.pod = pod;
-      this.neutralGroups = (Map<String,List<String>>)(Object)(neutralGroups);
+      this.neutralGroups = (Map<String,List<String>>)(Object)(Map<String,List<String>>)(Object)(neutralGroups);
       this.singles = singles;
       this.maxPayloadKg = maxPayloadKg;
       this.maxWeaponsPerPylon = maxWeaponsPerPylon;

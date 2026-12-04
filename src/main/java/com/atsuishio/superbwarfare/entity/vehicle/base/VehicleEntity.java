@@ -8844,26 +8844,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                                     0,
                                     null,
                                     null,
-                                    VehicleAimPresentationSample.copy$default(
-                                       previous.getAim(),
-                                       null,
-                                       0,
-                                       0,
-                                       null,
-                                       0.0F,
-                                       0.0F,
-                                       presentedChassis.getPresentationServerTick(),
-                                       0.0,
-                                       true,
-                                       false,
-                                       0,
-                                       0,
-                                       0.0F,
-                                       false,
-                                       0.0F,
-                                       24255,
-                                       null
-                                    ),
+                                    previous.getAim().copy(previous.getAim().getChannel(), previous.getAim().getSeatIndex(), previous.getAim().getSelectedWeaponIndex(), previous.getAim().getMode(), previous.getAim().getActualYaw(), previous.getAim().getActualPitch(), presentedChassis.getPresentationServerTick(), previous.getAim().getSourceServerTick(), true, previous.getAim().getContextRebound(), previous.getAim().getLowerSequence(), previous.getAim().getUpperSequence(), previous.getAim().getAlpha(), false, previous.getAim().getLaidRangeBlocks()),
                                     null,
                                     presentedChassis,
                                     var32,
@@ -8990,9 +8971,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                   return buildAimPresentationFrame$reject(this, key, AimPresentationAdmissionReason.REJECT_AIM);
                }
 
-               var92 = VehicleAimPresentationSample.copy$default(
-                  physical, null, 0, weaponIndex, null, 0.0F, 0.0F, 0.0, 0.0, false, true, 0, 0, 0.0F, false, 0.0F, 24059, null
-               );
+               var92 = physical.copy(physical.getChannel(), physical.getSeatIndex(), weaponIndex, physical.getMode(), physical.getActualYaw(), physical.getActualPitch(), physical.getPresentationServerTick(), physical.getSourceServerTick(), physical.getTailHeld(), true, physical.getLowerSequence(), physical.getUpperSequence(), physical.getAlpha(), false, physical.getLaidRangeBlocks());
             }
 
             VehicleAimPresentationSample aim = var92;
@@ -9326,9 +9305,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                                                    weaponName, muzzlePositionx, var62, effectPosition, effectDirection, frameReference
                                                 );
                                                 VehicleAimPresentationSample admittedAim = eventBoundHeld
-                                                   ? VehicleAimPresentationSample.copy$default(
-                                                      aim, null, 0, 0, null, 0.0F, 0.0F, 0.0, 0.0, false, false, 0, 0, 0.0F, false, 0.0F, 24575, null
-                                                   )
+                                                   ? aim.copy(aim.getChannel(), aim.getSeatIndex(), aim.getSelectedWeaponIndex(), aim.getMode(), aim.getActualYaw(), aim.getActualPitch(), aim.getPresentationServerTick(), aim.getSourceServerTick(), aim.getTailHeld(), aim.getContextRebound(), aim.getLowerSequence(), aim.getUpperSequence(), aim.getAlpha(), false, aim.getLaidRangeBlocks())
                                                    : aim;
                                                 this.recordAimPresentationAdmission$superbwarfare(
                                                    key,
@@ -10905,7 +10882,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
    private final Vec3 limitGroundSpeed(Vec3 motion) {
       VehicleType var10000 = this.getVehicleType();
-      switch (var10000 == null ? -1 : VehicleEntity.WhenMappings.$EnumSwitchMapping$8[var10000.ordinal()]) {
+      switch (var10000 == null ? -1 : VehicleEntity.WhenMappings.$EnumSwitchMapping$8[((Enum<?>)var10000).ordinal()]) {
          case 1:
          case 2:
          case 3:

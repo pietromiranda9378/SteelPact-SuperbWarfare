@@ -59,7 +59,7 @@ public final class ReticleReadout {
    public final String text(@NotNull String range, @NotNull String zoom) {
       Intrinsics.checkNotNullParameter(range, "range");
       Intrinsics.checkNotNullParameter(zoom, "zoom");
-      return StringsKt.replace(StringsKt.replace$default(this.format, "{range}", range, false, 4, null), "{zoom}", zoom, false);
+      return StringsKt.replace(StringsKt.replace(this.format, "{range}", range, false), "{zoom}", zoom, false);
    }
 
    public final double component1() {

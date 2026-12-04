@@ -910,8 +910,8 @@ public final class FarTerrainClient implements BlockAndTintGetter {
          Intrinsics.checkNotNullParameter(sky, "sky");
          Intrinsics.checkNotNullParameter(block, "block");
          this.chunk = chunk;
-         this.sky = (Map<Integer,DataLayer>)(Object)(sky);
-         this.block = (Map<Integer,DataLayer>)(Object)(block);
+         this.sky = (Map<Integer,DataLayer>)(Object)(Map<Integer,DataLayer>)(Object)(sky);
+         this.block = (Map<Integer,DataLayer>)(Object)(Map<Integer,DataLayer>)(Object)(block);
       }
 
       @NotNull

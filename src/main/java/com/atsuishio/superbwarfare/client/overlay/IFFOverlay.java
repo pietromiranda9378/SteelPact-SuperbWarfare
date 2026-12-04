@@ -205,7 +205,7 @@ public final class IFFOverlay extends CommonOverlay {
          var10000 = FRIENDLY_BOAT;
       } else if (entity instanceof VehicleEntity) {
          VehicleType var2 = ((VehicleEntity)entity).getVehicleType();
-         switch (var2 == null ? -1 : IFFOverlay.WhenMappings.$EnumSwitchMapping$0[var2.ordinal()]) {
+         switch (var2 == null ? -1 : IFFOverlay.WhenMappings.$EnumSwitchMapping$0[((Enum<?>)var2).ordinal()]) {
             case 1:
                var10000 = FRIENDLY_AIRCRAFT;
                break;

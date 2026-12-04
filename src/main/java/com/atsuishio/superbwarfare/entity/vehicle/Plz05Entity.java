@@ -49,7 +49,7 @@ public final class Plz05Entity extends ArtilleryEntity {
       int $i$f$buildControllers = 0;
       ControllerBuilder var4 = new ControllerBuilder<>($this$buildControllers$iv, data);
       int $i$a$_buildControllers_Plz05Entity$registerControllers$1 = 0;
-      ControllerBuilder.invoke$default(var4, "shoot", 0, Plz05Entity::registerControllers$lambda$3$lambda$1, 1, null);
+      var4.add("shoot", 0, _animState -> Plz05Entity.registerControllers$lambda$3$lambda$1(this, var4, _animState));
       var4.invoke("lockTurret", 10, Plz05Entity::registerControllers$lambda$3$lambda$2);
    }
 

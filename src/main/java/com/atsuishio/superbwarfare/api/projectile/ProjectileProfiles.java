@@ -475,27 +475,11 @@ public final class ProjectileProfiles {
 
                         GuidedPropulsionProfile var46 = (($this$resolveUncached_u24lambda_u249_u24lambda_u248) instanceof kotlin.Result.Failure)
                            ? null
-                           : GuidedPropulsionProfile.copy$default(
-                              var45,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0,
-                              0.0,
-                              0,
-                              0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              0.0,
-                              (RocketMotorFlight.Motor)(
+                           : var45.copy(var45.getInitialSpeed(), var45.getMaxSpeed(), var45.getAccelerationPerTick(), var45.getThrustDurationTicks(), var45.getMaxTurnRateDegreesPerSecond(), var45.getGuidanceLookAheadTicks(), var45.getIgnitionDelayTicks(), var45.getEjectionSpeed(), var45.getEjectionGravityPerTick(), var45.getGlideDragAreaM2(), var45.getGlideMassKg(), (RocketMotorFlight.Motor)(
                                  (($this$resolveUncached_u24lambda_u249_u24lambda_u248) instanceof kotlin.Result.Failure)
                                     ? null
                                     : $this$resolveUncached_u24lambda_u249_u24lambda_u248
-                              ),
-                              2047,
-                              null
-                           );
+                              ));
                         var50 = id;
                         var10001 = combat;
                         var51 = var18;

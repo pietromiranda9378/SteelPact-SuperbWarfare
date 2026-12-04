@@ -357,9 +357,7 @@ public final class FixedWingGunSight {
                               if (!Double.isInfinite(centeredMuzzle) && !Double.isNaN(centeredMuzzle)) {
                                  centeredMuzzle = centeredDir.z;
                                  if (!Double.isInfinite(centeredMuzzle) && !Double.isNaN(centeredMuzzle)) {
-                                    VehicleMuzzleFrame centeredMuzzlex = VehicleMuzzleFrame.copy$default(
-                                       snapshot.getMuzzle(), null, centeredOrigin, centeredDir, centeredOrigin, centeredDir, null, 33, null
-                                    );
+                                    VehicleMuzzleFrame centeredMuzzlex = snapshot.getMuzzle().copy(snapshot.getMuzzle().getWeaponName(), centeredOrigin, centeredDir, centeredOrigin, centeredDir, snapshot.getMuzzle().getFrameReference());
                                     Vec3 centeredMotion = NominalProjectileMotion.initialMotion(
                                        centeredDir, snapshot.getLaunchSpeedBlocksPerTick(), snapshot.getInheritedPlatformMotion()
                                     );
@@ -374,29 +372,7 @@ public final class FixedWingGunSight {
                                     }
 
                                     RocketMotorFlight centeredRocket = var45;
-                                    return NominalShotSnapshot.copy$default(
-                                       snapshot,
-                                       null,
-                                       0,
-                                       0,
-                                       null,
-                                       null,
-                                       null,
-                                       centeredMuzzlex,
-                                       0.0,
-                                       null,
-                                       centeredMotion,
-                                       0.0,
-                                       0,
-                                       0,
-                                       0.0,
-                                       null,
-                                       null,
-                                       null,
-                                       centeredRocket,
-                                       130495,
-                                       null
-                                    );
+                                    return snapshot.copy(snapshot.getVehicleUuid(), snapshot.getSeatIndex(), snapshot.getSelectedWeaponIndex(), snapshot.getWeaponName(), snapshot.getProjectileTypeId(), snapshot.getProjectileProfileId(), centeredMuzzlex, snapshot.getLaunchSpeedBlocksPerTick(), snapshot.getInheritedPlatformMotion(), centeredMotion, snapshot.getGravityPerTick(), snapshot.getConfiguredLifetimeTicks(), snapshot.getHorizonTicks(), snapshot.getSupportedMaxRangeBlocks(), snapshot.getCollisionModel(), snapshot.getMotionModel(), snapshot.getOwnerKinematics(), centeredRocket);
                                  }
                               }
                            }

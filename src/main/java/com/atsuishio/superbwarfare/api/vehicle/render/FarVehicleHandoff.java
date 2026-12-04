@@ -202,7 +202,7 @@ public final class FarVehicleHandoff {
             }
 
             VehiclePoseSnapshot var35 = (input.getPose()).copy(input.getPose().getSequence(), input.getPose().getServerTick(), yaw, input.getPose().getBasePitchDegrees(), input.getPose().getBaseRollDegrees(), input.getPose().getPitchDegrees(), input.getPose().getRollDegrees(), input.getPose().getGroundBias(), input.getPose().getCollisionStepOffset(), input.getPose().getCollisionStepVelocity(), anchor);
-            return VehicleChassisPresentation.copy$default(input, var35, anchor, yaw, 0.0, 0.0F, 0, 0, 0, null, 0.0, 0.0, 0.0F, 4088, null);
+            return input.copy(var35, anchor, yaw, input.getPresentationServerTick(), input.getAlpha(), input.getLowerSequence(), input.getUpperSequence(), input.getBufferDepth(), input.getMode(), input.getLocalHorizontalCorrection(), input.getLocalComposedYCorrection(), input.getLocalYawCorrection());
          }
       }
 

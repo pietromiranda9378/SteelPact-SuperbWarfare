@@ -35,9 +35,9 @@ public final class Yx100Entity extends GeoVehicleEntity {
       int $i$f$buildControllers = 0;
       ControllerBuilder var4 = new ControllerBuilder<>($this$buildControllers$iv, data);
       int $i$a$_buildControllers_Yx100Entity$registerControllers$1 = 0;
-      ControllerBuilder.invoke$default(var4, "cannon", 0, Yx100Entity::registerControllers$lambda$4$lambda$1, 1, null);
-      ControllerBuilder.invoke$default(var4, "coax", 0, Yx100Entity::registerControllers$lambda$4$lambda$2, 1, null);
-      ControllerBuilder.invoke$default(var4, "passengerWeaponStation", 0, Yx100Entity::registerControllers$lambda$4$lambda$3, 1, null);
+      var4.add("cannon", 0, _animState -> Yx100Entity.registerControllers$lambda$4$lambda$1(this, var4, _animState));
+      var4.add("coax", 0, _animState -> Yx100Entity.registerControllers$lambda$4$lambda$2(this, var4, _animState));
+      var4.add("passengerWeaponStation", 0, _animState -> Yx100Entity.registerControllers$lambda$4$lambda$3(this, var4, _animState));
    }
 
    @Override

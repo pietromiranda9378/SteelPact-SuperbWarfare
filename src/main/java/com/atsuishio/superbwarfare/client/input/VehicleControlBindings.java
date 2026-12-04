@@ -91,7 +91,7 @@ public final class VehicleControlBindings {
             Object var4;
 
             key.getType();
-            return switch (var4 == null ? -1 : VehicleControlBindings.WhenMappings.$EnumSwitchMapping$0[var4.ordinal()]) {
+            return switch (var4 == null ? -1 : VehicleControlBindings.WhenMappings.$EnumSwitchMapping$0[((Enum<?>)var4).ordinal()]) {
                case 1 -> InputConstants.isKeyDown(window, key.getValue());
                case 2 -> GLFW.glfwGetMouseButton(window, key.getValue()) == 1;
                default -> mapping.isDown();

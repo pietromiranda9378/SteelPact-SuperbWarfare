@@ -94,7 +94,7 @@ public class HandGrenadeEntity extends FastThrowableProjectile implements BasicG
          this.discard();
       } else {
          Type var10000 = result.getType();
-         switch (var10000 == null ? -1 : HandGrenadeEntity.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
+         switch (var10000 == null ? -1 : HandGrenadeEntity.WhenMappings.$EnumSwitchMapping$0[((Enum<?>)var10000).ordinal()]) {
             case 1:
                BlockHitResult blockResult = (BlockHitResult)result;
                BlockPos resultPos = blockResult.getBlockPos();
@@ -145,7 +145,7 @@ public class HandGrenadeEntity extends FastThrowableProjectile implements BasicG
 
    private final void bounce(Direction direction) {
       Axis var10000 = direction.getAxis();
-      switch (var10000 == null ? -1 : HandGrenadeEntity.WhenMappings.$EnumSwitchMapping$1[var10000.ordinal()]) {
+      switch (var10000 == null ? -1 : HandGrenadeEntity.WhenMappings.$EnumSwitchMapping$1[((Enum<?>)var10000).ordinal()]) {
          case 1:
             this.setDeltaMovement(this.getDeltaMovement().multiply(-0.5, 0.75, 0.75));
             break;

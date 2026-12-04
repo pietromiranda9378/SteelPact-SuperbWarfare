@@ -812,7 +812,7 @@ public final class GunEventHandler {
       Intrinsics.checkNotNullParameter($data, "$data");
       if (GunData.selectedAmmoConsumer$default($data, null, 1, null).getType() == AmmoConsumer.AmmoConsumeType.PLAYER_AMMO) {
          Ammo ammoType = GunData.selectedAmmoConsumer$default($data, null, 1, null).getPlayerAmmoType();
-         switch (ammoType == null ? -1 : GunEventHandler.WhenMappings.$EnumSwitchMapping$0[ammoType.ordinal()]) {
+         switch (ammoType == null ? -1 : GunEventHandler.WhenMappings.$EnumSwitchMapping$0[((Enum<?>)ammoType).ordinal()]) {
             case 1:
                ServerPlayer var6 = (ServerPlayer)$shooter;
                Object var9 = ModSounds.SHELL_CASING_SHOTGUN.get();
@@ -853,7 +853,7 @@ public final class GunEventHandler {
       Intrinsics.checkNotNullParameter($data, "$data");
       if (GunData.selectedAmmoConsumer$default($data, null, 1, null).getType() == AmmoConsumer.AmmoConsumeType.PLAYER_AMMO) {
          Ammo ammoType = GunData.selectedAmmoConsumer$default($data, null, 1, null).getPlayerAmmoType();
-         switch (ammoType == null ? -1 : GunEventHandler.WhenMappings.$EnumSwitchMapping$0[ammoType.ordinal()]) {
+         switch (ammoType == null ? -1 : GunEventHandler.WhenMappings.$EnumSwitchMapping$0[((Enum<?>)ammoType).ordinal()]) {
             case 1:
                ServerPlayer var6 = (ServerPlayer)$shooter;
                Object var9 = ModSounds.SHELL_CASING_SHOTGUN.get();
@@ -885,7 +885,7 @@ public final class GunEventHandler {
       Intrinsics.checkNotNullParameter($data, "$data");
       if (GunData.selectedAmmoConsumer$default($data, null, 1, null).getType() == AmmoConsumer.AmmoConsumeType.PLAYER_AMMO) {
          Ammo ammoType = GunData.selectedAmmoConsumer$default($data, null, 1, null).getPlayerAmmoType();
-         switch (ammoType == null ? -1 : GunEventHandler.WhenMappings.$EnumSwitchMapping$0[ammoType.ordinal()]) {
+         switch (ammoType == null ? -1 : GunEventHandler.WhenMappings.$EnumSwitchMapping$0[((Enum<?>)ammoType).ordinal()]) {
             case 1:
                ServerPlayer var6 = (ServerPlayer)$shooter;
                Object var9 = ModSounds.SHELL_CASING_SHOTGUN.get();

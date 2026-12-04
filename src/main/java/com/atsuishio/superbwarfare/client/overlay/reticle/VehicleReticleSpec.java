@@ -109,7 +109,7 @@ public final class VehicleReticleSpec {
             String format = INSTANCE.string(r, "Format");
             List unknown = SequencesKt.toList(
                SequencesKt.filter(
-                  SequencesKt.map(Regex.findAll$default(PLACEHOLDER, format, 0, 2, null), VehicleReticleSpec::parseFamily$lambda$2$lambda$0),
+                  SequencesKt.map(PLACEHOLDER.findAll(format, 0), VehicleReticleSpec::parseFamily$lambda$2$lambda$0),
                   VehicleReticleSpec::parseFamily$lambda$2$lambda$1
                )
             );

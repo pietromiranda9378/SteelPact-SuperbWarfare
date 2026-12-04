@@ -193,9 +193,7 @@ public final class VehicleFlightController {
             int $i$a$_takeIf_VehicleFlightController$acceptGroundContactPitch$1 = 0;
             boolean var14 = surfaces != null;
             Double it = var14 ? var16 : null;
-            this.current = VehicleFlightInstrumentSnapshot.copy$default(
-               var6, var7, serverTick, 0.0, 0.0, 0.0, 0.0, var15, 0.0F, pitch, 0.0F, false, surfaces, it, 1724, null
-            );
+            this.current = var6.copy(var7, serverTick, var6.getRotorLift(), var6.getCollective(), var6.getThrust(), var6.getThrottle(), var15, var6.getBodyYaw(), pitch, var6.getBodyRoll(), var6.getMotionIncludesGravity(), surfaces, it);
             this.payload = this.current.encode();
             this.vehicle.publishVehicleFlightInstrumentPayload(this.payload);
          }
@@ -221,7 +219,7 @@ public final class VehicleFlightController {
 
    private final VehicleFlightInstrumentSnapshot interpolateClientSnapshot(float partialTicks, int durationTicks) {
       if (Float.isInfinite(partialTicks) || Float.isNaN(partialTicks)) {
-         return VehicleFlightInstrumentSnapshot.copy$default(this.current, 0, 0L, 0.0, 0.0, 0.0, 0.0, null, 0.0F, 0.0F, 0.0F, false, null, null, 2047, null);
+         return this.current.copy(this.current.getSequence(), this.current.getServerTick(), this.current.getRotorLift(), this.current.getCollective(), this.current.getThrust(), this.current.getThrottle(), this.current.getMotion(), this.current.getBodyYaw(), this.current.getBodyPitch(), this.current.getBodyRoll(), this.current.getMotionIncludesGravity(), null, null);
       } else if (this.previous.getSequence() == this.current.getSequence()) {
          return this.current;
       } else {
@@ -324,12 +322,8 @@ public final class VehicleFlightController {
             } else {
                VehicleFlightInstrumentSnapshot incoming = VehicleFlightInstrumentSnapshot.Companion.decode(incomingText);
                if (incoming == null) {
-                  this.previous = VehicleFlightInstrumentSnapshot.copy$default(
-                     this.previous, 0, 0L, 0.0, 0.0, 0.0, 0.0, null, 0.0F, 0.0F, 0.0F, false, null, null, 2047, null
-                  );
-                  this.current = VehicleFlightInstrumentSnapshot.copy$default(
-                     this.current, 0, 0L, 0.0, 0.0, 0.0, 0.0, null, 0.0F, 0.0F, 0.0F, false, null, null, 2047, null
-                  );
+                  this.previous = this.previous.copy(this.previous.getSequence(), this.previous.getServerTick(), this.previous.getRotorLift(), this.previous.getCollective(), this.previous.getThrust(), this.previous.getThrottle(), this.previous.getMotion(), this.previous.getBodyYaw(), this.previous.getBodyPitch(), this.previous.getBodyRoll(), this.previous.getMotionIncludesGravity(), null, null);
+                  this.current = this.current.copy(this.current.getSequence(), this.current.getServerTick(), this.current.getRotorLift(), this.current.getCollective(), this.current.getThrust(), this.current.getThrottle(), this.current.getMotion(), this.current.getBodyYaw(), this.current.getBodyPitch(), this.current.getBodyRoll(), this.current.getMotionIncludesGravity(), null, null);
                   this.interpolatedTick = Integer.MIN_VALUE;
                } else {
                   Integer acceptedSequence = this.acceptedClientSequence;

@@ -117,23 +117,7 @@ public final class ClientNominalPredictionEngine {
                         );
                      }
 
-                     current.element = NominalPredictionCursor.copy$default(
-                        (NominalPredictionCursor)current.element,
-                        null,
-                        null,
-                        null,
-                        0,
-                        null,
-                        0.0,
-                        null,
-                        null,
-                        capture.getCandidates(),
-                        null,
-                        false,
-                        null,
-                        3839,
-                        null
-                     );
+                     current.element = (NominalPredictionCursor)current.element.copy((NominalPredictionCursor)current.element.getSnapshot(), (NominalPredictionCursor)current.element.getLevel$superbwarfare(), (NominalPredictionCursor)current.element.getTrajectory$superbwarfare(), (NominalPredictionCursor)current.element.getSegmentIndex$superbwarfare(), (NominalPredictionCursor)current.element.getPosition$superbwarfare(), (NominalPredictionCursor)current.element.getTravelled$superbwarfare(), (NominalPredictionCursor)current.element.getTraceCursor$superbwarfare(), (NominalPredictionCursor)current.element.getSourceVehicle$superbwarfare(), capture.getCandidates(), (NominalPredictionCursor)current.element.getVehicleQueryCursor$superbwarfare(), (NominalPredictionCursor)current.element.getVehicleQueryDone$superbwarfare(), (NominalPredictionCursor)current.element.getVehicleHit$superbwarfare());
                      if (capture.getCandidates() == null || capture.getDeadlineExceeded()) {
                         return advance$pending(current, segments, voxelVisits);
                      }
@@ -263,23 +247,7 @@ public final class ClientNominalPredictionEngine {
                            }
 
                            if (startedQuery.getDeadlineExceeded()) {
-                              current.element = NominalPredictionCursor.copy$default(
-                                 (NominalPredictionCursor)current.element,
-                                 null,
-                                 null,
-                                 null,
-                                 0,
-                                 null,
-                                 0.0,
-                                 null,
-                                 null,
-                                 null,
-                                 startedQuery.getCursor(),
-                                 false,
-                                 null,
-                                 3583,
-                                 null
-                              );
+                              current.element = (NominalPredictionCursor)current.element.copy((NominalPredictionCursor)current.element.getSnapshot(), (NominalPredictionCursor)current.element.getLevel$superbwarfare(), (NominalPredictionCursor)current.element.getTrajectory$superbwarfare(), (NominalPredictionCursor)current.element.getSegmentIndex$superbwarfare(), (NominalPredictionCursor)current.element.getPosition$superbwarfare(), (NominalPredictionCursor)current.element.getTravelled$superbwarfare(), (NominalPredictionCursor)current.element.getTraceCursor$superbwarfare(), (NominalPredictionCursor)current.element.getSourceVehicle$superbwarfare(), (NominalPredictionCursor)current.element.getVehicleCandidates$superbwarfare(), startedQuery.getCursor(), (NominalPredictionCursor)current.element.getVehicleQueryDone$superbwarfare(), (NominalPredictionCursor)current.element.getVehicleHit$superbwarfare());
                               return advance$pending(current, segments, voxelVisits);
                            }
 
@@ -300,46 +268,14 @@ public final class ClientNominalPredictionEngine {
                               );
                            }
 
-                           current.element = NominalPredictionCursor.copy$default(
-                              (NominalPredictionCursor)current.element,
-                              null,
-                              null,
-                              null,
-                              0,
-                              null,
-                              0.0,
-                              null,
-                              null,
-                              null,
-                              vehicleCursor,
-                              false,
-                              null,
-                              3583,
-                              null
-                           );
+                           current.element = (NominalPredictionCursor)current.element.copy((NominalPredictionCursor)current.element.getSnapshot(), (NominalPredictionCursor)current.element.getLevel$superbwarfare(), (NominalPredictionCursor)current.element.getTrajectory$superbwarfare(), (NominalPredictionCursor)current.element.getSegmentIndex$superbwarfare(), (NominalPredictionCursor)current.element.getPosition$superbwarfare(), (NominalPredictionCursor)current.element.getTravelled$superbwarfare(), (NominalPredictionCursor)current.element.getTraceCursor$superbwarfare(), (NominalPredictionCursor)current.element.getSourceVehicle$superbwarfare(), (NominalPredictionCursor)current.element.getVehicleCandidates$superbwarfare(), vehicleCursor, (NominalPredictionCursor)current.element.getVehicleQueryDone$superbwarfare(), (NominalPredictionCursor)current.element.getVehicleHit$superbwarfare());
                            int trace = segments.element++;
                         }
 
                         VehicleNominalCollision.Advance vehicleAdvance = VehicleNominalCollision.INSTANCE.advance(level, vehicleCursor, deadlineNanos);
                         VehicleNominalCollision.Query vehicleQuery = vehicleAdvance.getResult();
                         if (vehicleQuery == null) {
-                           current.element = NominalPredictionCursor.copy$default(
-                              (NominalPredictionCursor)current.element,
-                              null,
-                              null,
-                              null,
-                              0,
-                              null,
-                              0.0,
-                              null,
-                              null,
-                              null,
-                              vehicleAdvance.getCursor(),
-                              false,
-                              null,
-                              3583,
-                              null
-                           );
+                           current.element = (NominalPredictionCursor)current.element.copy((NominalPredictionCursor)current.element.getSnapshot(), (NominalPredictionCursor)current.element.getLevel$superbwarfare(), (NominalPredictionCursor)current.element.getTrajectory$superbwarfare(), (NominalPredictionCursor)current.element.getSegmentIndex$superbwarfare(), (NominalPredictionCursor)current.element.getPosition$superbwarfare(), (NominalPredictionCursor)current.element.getTravelled$superbwarfare(), (NominalPredictionCursor)current.element.getTraceCursor$superbwarfare(), (NominalPredictionCursor)current.element.getSourceVehicle$superbwarfare(), (NominalPredictionCursor)current.element.getVehicleCandidates$superbwarfare(), vehicleAdvance.getCursor(), (NominalPredictionCursor)current.element.getVehicleQueryDone$superbwarfare(), (NominalPredictionCursor)current.element.getVehicleHit$superbwarfare());
                            return advance$pending(current, segments, voxelVisits);
                         }
 
@@ -360,9 +296,7 @@ public final class ClientNominalPredictionEngine {
                         }
 
                         vehicleHit = vehicleQuery.getHit();
-                        current.element = NominalPredictionCursor.copy$default(
-                           (NominalPredictionCursor)current.element, null, null, null, 0, null, 0.0, null, null, null, null, true, vehicleHit, 511, null
-                        );
+                        current.element = (NominalPredictionCursor)current.element.copy((NominalPredictionCursor)current.element.getSnapshot(), (NominalPredictionCursor)current.element.getLevel$superbwarfare(), (NominalPredictionCursor)current.element.getTrajectory$superbwarfare(), (NominalPredictionCursor)current.element.getSegmentIndex$superbwarfare(), (NominalPredictionCursor)current.element.getPosition$superbwarfare(), (NominalPredictionCursor)current.element.getTravelled$superbwarfare(), (NominalPredictionCursor)current.element.getTraceCursor$superbwarfare(), (NominalPredictionCursor)current.element.getSourceVehicle$superbwarfare(), (NominalPredictionCursor)current.element.getVehicleCandidates$superbwarfare(), null, true, vehicleHit);
                         if (advance$timedOut(deadlineNanos)) {
                            return advance$pending(current, segments, voxelVisits);
                         }
@@ -372,9 +306,7 @@ public final class ClientNominalPredictionEngine {
                      if (traceCursor == null) {
                         traceCursor = LoadedChunkBlockTrace.INSTANCE
                            .begin(((NominalPredictionCursor)current.element).getPosition$superbwarfare(), end, snapshot.getCollisionModel(), true, true);
-                        current.element = NominalPredictionCursor.copy$default(
-                           (NominalPredictionCursor)current.element, null, null, null, 0, null, 0.0, traceCursor, null, null, null, false, null, 4031, null
-                        );
+                        current.element = (NominalPredictionCursor)current.element.copy((NominalPredictionCursor)current.element.getSnapshot(), (NominalPredictionCursor)current.element.getLevel$superbwarfare(), (NominalPredictionCursor)current.element.getTrajectory$superbwarfare(), (NominalPredictionCursor)current.element.getSegmentIndex$superbwarfare(), (NominalPredictionCursor)current.element.getPosition$superbwarfare(), (NominalPredictionCursor)current.element.getTravelled$superbwarfare(), traceCursor, (NominalPredictionCursor)current.element.getSourceVehicle$superbwarfare(), (NominalPredictionCursor)current.element.getVehicleCandidates$superbwarfare(), (NominalPredictionCursor)current.element.getVehicleQueryCursor$superbwarfare(), (NominalPredictionCursor)current.element.getVehicleQueryDone$superbwarfare(), (NominalPredictionCursor)current.element.getVehicleHit$superbwarfare());
                         if (advance$timedOut(deadlineNanos)) {
                            return advance$pending(current, segments, voxelVisits);
                         }
@@ -385,9 +317,7 @@ public final class ClientNominalPredictionEngine {
                         return NominalPredictionSlice.copy$default(
                            advance$pending(current, segments, voxelVisits),
                            null,
-                           NominalPredictionCursor.copy$default(
-                              (NominalPredictionCursor)current.element, null, null, null, 0, null, 0.0, traceCursor, null, null, null, false, null, 4031, null
-                           ),
+                           (NominalPredictionCursor)current.element.copy((NominalPredictionCursor)current.element.getSnapshot(), (NominalPredictionCursor)current.element.getLevel$superbwarfare(), (NominalPredictionCursor)current.element.getTrajectory$superbwarfare(), (NominalPredictionCursor)current.element.getSegmentIndex$superbwarfare(), (NominalPredictionCursor)current.element.getPosition$superbwarfare(), (NominalPredictionCursor)current.element.getTravelled$superbwarfare(), traceCursor, (NominalPredictionCursor)current.element.getSourceVehicle$superbwarfare(), (NominalPredictionCursor)current.element.getVehicleCandidates$superbwarfare(), (NominalPredictionCursor)current.element.getVehicleQueryCursor$superbwarfare(), (NominalPredictionCursor)current.element.getVehicleQueryDone$superbwarfare(), (NominalPredictionCursor)current.element.getVehicleHit$superbwarfare()),
                            null,
                            0,
                            0,
@@ -407,9 +337,7 @@ public final class ClientNominalPredictionEngine {
                            throw new IllegalArgumentException(eventDistance.toString());
                         }
 
-                        current.element = NominalPredictionCursor.copy$default(
-                           var10001, null, null, null, 0, null, 0.0, var10008, null, null, null, false, null, 4031, null
-                        );
+                        current.element = var10001.copy(var10001.getSnapshot(), var10001.getLevel$superbwarfare(), var10001.getTrajectory$superbwarfare(), var10001.getSegmentIndex$superbwarfare(), var10001.getPosition$superbwarfare(), var10001.getTravelled$superbwarfare(), var10008, var10001.getSourceVehicle$superbwarfare(), var10001.getVehicleCandidates$superbwarfare(), var10001.getVehicleQueryCursor$superbwarfare(), var10001.getVehicleQueryDone$superbwarfare(), var10001.getVehicleHit$superbwarfare());
                      } else {
                         Vec3 tracePoint = traceResult.getFrontier();
                         if (!this.finite(tracePoint)) {
@@ -561,23 +489,7 @@ public final class ClientNominalPredictionEngine {
                                  );
                               }
 
-                              current.element = NominalPredictionCursor.copy$default(
-                                 (NominalPredictionCursor)current.element,
-                                 null,
-                                 null,
-                                 null,
-                                 step,
-                                 end,
-                                 travelled,
-                                 null,
-                                 null,
-                                 null,
-                                 null,
-                                 false,
-                                 null,
-                                 391,
-                                 null
-                              );
+                              current.element = (NominalPredictionCursor)current.element.copy((NominalPredictionCursor)current.element.getSnapshot(), (NominalPredictionCursor)current.element.getLevel$superbwarfare(), (NominalPredictionCursor)current.element.getTrajectory$superbwarfare(), step, end, travelled, null, (NominalPredictionCursor)current.element.getSourceVehicle$superbwarfare(), (NominalPredictionCursor)current.element.getVehicleCandidates$superbwarfare(), null, false, null);
                               var10000 = snapshot.getOwnerKinematics();
                               if (var10000 != null) {
                                  NominalOwnerKinematics owner = var10000;

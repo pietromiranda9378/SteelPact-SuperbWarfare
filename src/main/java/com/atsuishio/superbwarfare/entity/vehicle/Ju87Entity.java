@@ -78,7 +78,7 @@ public final class Ju87Entity extends GeoVehicleEntity {
       int $i$f$buildControllers = 0;
       ControllerBuilder var4 = new ControllerBuilder<>($this$buildControllers$iv, data);
       int $i$a$_buildControllers_Ju87Entity$registerControllers$1 = 0;
-      ControllerBuilder.invoke$default(var4, "machineGun", 0, Ju87Entity::registerControllers$lambda$1$lambda$0, 1, null);
+      var4.add("machineGun", 0, _animState -> Ju87Entity.registerControllers$lambda$1$lambda$0(this, var4, _animState));
    }
 
    private static final PlayState registerControllers$lambda$1$lambda$0(

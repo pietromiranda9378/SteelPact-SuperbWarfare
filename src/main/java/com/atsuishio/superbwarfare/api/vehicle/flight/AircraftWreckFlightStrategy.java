@@ -57,43 +57,7 @@ public final class AircraftWreckFlightStrategy extends VehicleFlightStrategy {
          return var6;
       } else {
          AircraftWreckFlightStrategy.Companion var10000 = Companion;
-         VehicleFlightInputContext var14 = VehicleFlightInputContext.copy$default(
-            input,
-            0L,
-            (short)0,
-            0.0,
-            0.0,
-            null,
-            null,
-            null,
-            null,
-            0.0,
-            false,
-            false,
-            false,
-            gravity,
-            null,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            false,
-            false,
-            false,
-            false,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            false,
-            false,
-            false,
-            -4097,
-            null
-         );
+         VehicleFlightInputContext var14 = input.copy(input.getServerTick(), input.getRawInputBits(), input.getMouseInputX(), input.getMouseInputY(), input.getPreviousMotion(), input.getRequestedMotion(), input.getLookDirection(), input.getUpDirection(), input.getEnginePower(), input.getOccupied(), input.getWreck(), input.getHoverMode(), gravity, input.getAirVelocity(), input.getThrottleInput(), input.getPitchInput(), input.getRollInput(), input.getYawInput(), input.getAfterburnerRequested(), input.getBrakeRequested(), input.getOnGround(), input.getInFluid(), input.getBodyYawDegrees(), input.getBodyPitchDegrees(), input.getBodyRollDegrees(), input.getFixedWingThrottleAxis(), input.getFixedWingMousePitchDelta(), input.getFixedWingMouseRollDelta(), input.getFixedWingRudderInput(), input.getFixedWingAfterburnerRequested(), input.getFixedWingAirbrakeRequested(), input.getFixedWingRecenterRequested());
          int var11 = this.ticks++;
          return var10000.step$superbwarfare(
             var14,

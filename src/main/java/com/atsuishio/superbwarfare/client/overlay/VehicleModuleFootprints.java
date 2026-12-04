@@ -261,7 +261,7 @@ public final class VehicleModuleFootprints {
             } else if (StringsKt.contains(id, "rotor", false)) {
                var10000 = "ROTOR";
             } else {
-               String $this$filter$iv = StringsKt.substringBefore$default(id, ':', null, 2, null);
+               String $this$filter$iv = StringsKt.substringBefore(id, ':', id);
                int $i$f$filter = 0;
                CharSequence $this$filterTo$iv$iv = $this$filter$iv;
                var destination$iv$iv = new StringBuilder();

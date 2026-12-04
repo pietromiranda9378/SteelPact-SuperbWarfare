@@ -140,7 +140,7 @@ public final class VehicleReticles {
             VehicleReticleFamily family = this.parse(locationx, () -> VehicleReticles.load$lambda$4(resource));
             String var24 = locationx.getPath();
             Intrinsics.checkNotNullExpressionValue(var24, "getPath(...)");
-            String fileId = StringsKt.removeSuffix(StringsKt.substringAfterLast$default(var24, '/', null, 2, null), ".json");
+            String fileId = StringsKt.removeSuffix(StringsKt.substringAfterLast(var24, '/', var24), ".json");
             if (!Intrinsics.areEqual(family.getId(), fileId)) {
                throw new IllegalStateException("Vehicle reticle family " + locationx + " declares '" + family.getId() + "'");
             }
@@ -163,7 +163,7 @@ public final class VehicleReticles {
                Intrinsics.checkNotNull(locationx);
 
                for (VehicleReticleAssignment entry : (List)this.parse(locationx, () -> VehicleReticles.load$lambda$6(resource, families))) {
-                  String namespace = StringsKt.substringBefore$default(entry.getVehicleId(), ':', null, 2, null);
+                  String namespace = StringsKt.substringBefore(entry.getVehicleId(), ':', entry.getVehicleId());
                   if (!Intrinsics.areEqual(namespace, locationx.getNamespace())) {
                      throw new IllegalStateException(locationx + " assigns " + entry.getVehicleId() + ": each mod lists only its own vehicles");
                   }
@@ -245,7 +245,7 @@ public final class VehicleReticles {
       for (Object element$iv$iv : $this$filter$iv) {
          VehicleReticles.ArmedVehicle it = (VehicleReticles.ArmedVehicle)element$iv$iv;
          int $i$a$_filter_VehicleReticles$coverageProblems$inScope$1 = 0;
-         if (MANAGED_NAMESPACES.contains(StringsKt.substringBefore$default(it.getId(), ':', null, 2, null))
+         if (MANAGED_NAMESPACES.contains(StringsKt.substringBefore(it.getId(), ':', it.getId()))
             && (Boolean)registered.invoke(it.getId())
             && !FLIGHT_HUD_TYPES.contains(it.getType())) {
             destination$iv$iv.add(element$iv$iv);
@@ -516,7 +516,7 @@ public final class VehicleReticles {
          Intrinsics.checkNotNullParameter(seats, "seats");
          this.id = id;
          this.type = type;
-         this.seats = (List<List<String>>)(Object)(seats);
+         this.seats = (List<List<String>>)(Object)(List<List<String>>)(Object)(seats);
       }
 
       @NotNull

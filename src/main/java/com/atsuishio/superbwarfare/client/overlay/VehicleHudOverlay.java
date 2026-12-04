@@ -254,7 +254,7 @@ public final class VehicleHudOverlay extends CommonOverlay {
                   var21 = "[" + key + "] Zero " + FormatTool.format1DZ(distance) + " m";
                } else {
                   VehicleGeometricZeroWireStatus var22 = state != null ? state.getStatus() : null;
-                  switch (var22 == null ? -1 : VehicleHudOverlay.WhenMappings.$EnumSwitchMapping$0[var22.ordinal()]) {
+                  switch (var22 == null ? -1 : VehicleHudOverlay.WhenMappings.$EnumSwitchMapping$0[((Enum<?>)var22).ordinal()]) {
                      case 1:
                         var21 = "[" + key + "] LRF: no return";
                         break;

@@ -90,7 +90,7 @@ public final class KillMessageOverlay extends CommonOverlay {
       float posY = 0.0F;
       boolean left = false;
       boolean bottom = false;
-      switch (pos == null ? -1 : KillMessageOverlay.WhenMappings.$EnumSwitchMapping$0[pos.ordinal()]) {
+      switch (pos == null ? -1 : KillMessageOverlay.WhenMappings.$EnumSwitchMapping$0[((Enum<?>)pos).ordinal()]) {
          case 1:
             posX = ((Number)KillMessageConfig.KILL_MESSAGE_MARGIN_X.get()).intValue();
             posY = ((Number)KillMessageConfig.KILL_MESSAGE_MARGIN_Y.get()).intValue();

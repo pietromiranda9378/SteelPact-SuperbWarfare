@@ -41,7 +41,7 @@ public final class SodayoPickUpHmgEntity extends GeoVehicleEntity {
       int $i$f$buildControllers = 0;
       ControllerBuilder var4 = new ControllerBuilder<>($this$buildControllers$iv, data);
       int $i$a$_buildControllers_SodayoPickUpHmgEntity$registerControllers$1 = 0;
-      ControllerBuilder.invoke$default(var4, "machineGun", 0, SodayoPickUpHmgEntity::registerControllers$lambda$2$lambda$1, 1, null);
+      var4.add("machineGun", 0, _animState -> SodayoPickUpHmgEntity.registerControllers$lambda$2$lambda$1(this, var4, _animState));
    }
 
    private static final float getDamageModifier$lambda$0(SodayoPickUpHmgEntity this$0, DamageSource source, float damage) {

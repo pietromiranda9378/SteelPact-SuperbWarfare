@@ -55,9 +55,9 @@ public final class VehicleReticleFamily {
       this.stroke = stroke;
       this.day = day;
       this.thermal = thermal;
-      this.marks = (List<ReticleMark>)(Object)(marks);
-      this.dayMarks = (List<ReticleMark>)(Object)(dayMarks);
-      this.thermalMarks = (List<ReticleMark>)(Object)(thermalMarks);
+      this.marks = (List<ReticleMark>)(Object)(List<ReticleMark>)(Object)(marks);
+      this.dayMarks = (List<ReticleMark>)(Object)(List<ReticleMark>)(Object)(dayMarks);
+      this.thermalMarks = (List<ReticleMark>)(Object)(List<ReticleMark>)(Object)(thermalMarks);
       this.readouts = readouts;
    }
 

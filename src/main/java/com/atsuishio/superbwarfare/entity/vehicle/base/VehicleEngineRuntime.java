@@ -25,7 +25,7 @@ public final class VehicleEngineRuntime {
    public VehicleEngineRuntime(@NotNull Function1<? super Exception, Unit> onFailure) {
       super();
       Intrinsics.checkNotNullParameter(onFailure, "onFailure");
-      this.onFailure = (Function1<Exception,Unit>)(Object)(onFailure);
+      this.onFailure = (Function1<Exception,Unit>)(Object)(Function1<Exception,Unit>)(Object)(onFailure);
    }
 
    @Nullable

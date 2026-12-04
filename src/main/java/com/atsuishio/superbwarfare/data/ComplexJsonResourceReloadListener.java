@@ -111,7 +111,7 @@ public final class ComplexJsonResourceReloadListener extends SimplePreparableRel
                   BufferedReader reader = var38;
                   int $i$a$_use_ComplexJsonResourceReloadListener$prepareAll$prepared$1$jsonStr$1 = 0;
                   Intrinsics.checkNotNull(reader);
-                  var41 = SequencesKt.joinToString$default(TextStreamsKt.lineSequence(reader), "\n", null, null, 0, null, null, 62, null);
+                  var41 = SequencesKt.joinToString(TextStreamsKt.lineSequence(reader), "\n", "", "", -1, "...", null);
                } catch (Throwable var35) {
                   var27 = var35;
                   throw var35;

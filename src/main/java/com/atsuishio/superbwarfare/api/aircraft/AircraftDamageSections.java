@@ -222,7 +222,7 @@ public final class AircraftDamageSections {
          if (StringsKt.startsWith(var10000, "sec_", false)) {
             var10000 = id.getPath();
             Intrinsics.checkNotNullExpressionValue(var10000, "getPath(...)");
-            int cut = StringsKt.lastIndexOf$default(var10000, '_', 0, false, 6, null);
+            int cut = StringsKt.lastIndexOf(var10000, '_', StringsKt.getLastIndex(var10000), false);
             var10000 = id.getPath();
             Intrinsics.checkNotNullExpressionValue(var10000, "getPath(...)");
             String var5 = var10000;

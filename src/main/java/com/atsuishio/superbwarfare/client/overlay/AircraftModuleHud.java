@@ -661,7 +661,7 @@ public final class AircraftModuleHud {
                   String name = bone.get("name").getAsString();
                   Regex var131 = SECTION;
                   Intrinsics.checkNotNull(name);
-                  MatchResult var82 = Regex.find$default(var131, name, 0, 2, null);
+                  MatchResult var82 = var131.find(name, 0);
                   if (var82 != null) {
                      int $i$a$_let_AircraftModuleHud$build$id$1 = 0;
                      ResourceLocation var85 = AircraftDamageSections.moduleId(
@@ -1102,7 +1102,7 @@ public final class AircraftModuleHud {
          Intrinsics.checkNotNullParameter(labels, "labels");
          Intrinsics.checkNotNullParameter(modules, "modules");
          this.labels = labels;
-         this.modules = (List<ResourceLocation>)(Object)(modules);
+         this.modules = (List<ResourceLocation>)(Object)(List<ResourceLocation>)(Object)(modules);
          this.centreX = centreX;
          this.centreZ = centreZ;
          this.scale = scale;

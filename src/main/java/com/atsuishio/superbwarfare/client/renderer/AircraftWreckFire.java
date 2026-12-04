@@ -608,7 +608,7 @@ public final class AircraftWreckFire {
 
       @NotNull
       public final List<Vec3> getPrevious() {
-         return (List<Vec3>)(Object)(this.previous);
+         return (List<Vec3>)(Object)((List<Vec3>)(Object)(this.previous));
       }
 
       public final void setPrevious(@NotNull List<? extends Vec3> var1) {
@@ -636,7 +636,7 @@ public final class AircraftWreckFire {
 
       @NotNull
       public final List<Vec3> component3() {
-         return (List<Vec3>)(Object)(this.previous);
+         return (List<Vec3>)(Object)((List<Vec3>)(Object)(this.previous));
       }
 
       @Nullable

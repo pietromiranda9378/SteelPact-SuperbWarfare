@@ -196,7 +196,7 @@ public final class VehicleShellTypeHud {
 
    @Nullable
    public final String typeKey$superbwarfare(@Nullable ProjectileHullDamageClass type) {
-      return switch (type == null ? -1 : VehicleShellTypeHud.WhenMappings.$EnumSwitchMapping$0[type.ordinal()]) {
+      return switch (type == null ? -1 : VehicleShellTypeHud.WhenMappings.$EnumSwitchMapping$0[((Enum<?>)type).ordinal()]) {
          case -1, 9 -> null;
          default -> throw new NoWhenBranchMatchedException();
          case 1 -> "hud.superbwarfare.shell_type.atgm";

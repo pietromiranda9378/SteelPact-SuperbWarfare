@@ -105,7 +105,7 @@ public class JumpPadBlock extends Block {
       Intrinsics.checkNotNullParameter(context, "context");
       Direction var10000 = (Direction)state.getValue((Property)FACING);
       VoxelShape var17;
-      switch (var10000 == null ? -1 : JumpPadBlock.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
+      switch (var10000 == null ? -1 : JumpPadBlock.WhenMappings.$EnumSwitchMapping$0[((Enum<?>)var10000).ordinal()]) {
          case 1:
             VoxelShape var20 = Block.box(0.0, 0.0, 0.0, 16.0, 3.0, 16.0);
             VoxelShape[] var12 = new VoxelShape[]{

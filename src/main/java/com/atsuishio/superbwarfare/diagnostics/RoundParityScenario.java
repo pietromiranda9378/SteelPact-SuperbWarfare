@@ -676,13 +676,13 @@ public final class RoundParityScenario {
       String textx = CollectionsKt.joinToString(r.getLines(), "\n", "", "\n", -1, "...", null);
       File file = new File("parity", r.getLabel() + ".txt");
       file.getParentFile().mkdirs();
-      FilesKt.writeText$default(file, textx, null, 2, null);
+      FilesKt.writeText(file, textx, kotlin.text.Charsets.UTF_8);
       MessageDigest var11 = MessageDigest.getInstance("SHA-256");
       byte[] var10001 = textx.getBytes(Charsets.UTF_8);
       Intrinsics.checkNotNullExpressionValue(var10001, "getBytes(...)");
       byte[] var12 = var11.digest(var10001);
       Intrinsics.checkNotNullExpressionValue(var12, "digest(...)");
-      String hash = ArraysKt.joinToString$default(var12, "", null, null, 0, null, RoundParityScenario::finish$lambda$14, 30, null);
+      String hash = ArraysKt.joinToString(var12, "", "", "", -1, "...", RoundParityScenario::finish$lambda$14);
       Iterable $this$groupingBy$iv = r.getLines();
       int $i$f$groupingBy = 0;
       Map counts = GroupingKt.eachCount(new RoundParityScenario$finish$$inlined$groupingBy$1($this$groupingBy$iv));

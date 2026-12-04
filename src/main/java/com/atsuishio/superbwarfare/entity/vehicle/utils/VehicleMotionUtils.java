@@ -412,7 +412,7 @@ public final class VehicleMotionUtils {
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       Intrinsics.checkNotNullParameter(direction, "direction");
       Axis var10000 = direction.getAxis();
-      switch (var10000 == null ? -1 : VehicleMotionUtils.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
+      switch (var10000 == null ? -1 : VehicleMotionUtils.WhenMappings.$EnumSwitchMapping$0[((Enum<?>)var10000).ordinal()]) {
          case 1:
             Vec3 var3 = vehicle.getDeltaMovement().multiply(0.8, 0.99, 0.99);
             Intrinsics.checkNotNullExpressionValue(var3, "multiply(...)");

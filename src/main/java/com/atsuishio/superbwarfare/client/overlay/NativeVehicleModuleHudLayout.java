@@ -229,9 +229,7 @@ public final class NativeVehicleModuleHudLayout {
                var85 = Math.max(var85, var88);
             }
 
-            var94 = VehicleModuleHudMarker.copy$default(
-               first, (String)var63, (VehicleModuleHudKind)var62, var30, var28, (VehicleModuleHudHealth)var83, var85, var85, null, 155, null
-            );
+            var94 = first.copy(first.getId(), first.getKind(), var30, first.getModelZ(), first.getHealth(), var85, var85, first.getFootprints());
          }
 
          destination$iv$ivxx.add(var94);

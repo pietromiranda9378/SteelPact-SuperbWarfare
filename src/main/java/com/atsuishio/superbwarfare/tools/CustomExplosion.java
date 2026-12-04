@@ -871,7 +871,7 @@ public class CustomExplosion extends Explosion {
          || this.pSource instanceof MediumRocketEntity;
       boolean munitionBlast = this.pSource instanceof Projectile;
       double heShellInfantry = heShell ? 1.3 : 1.0;
-      BlastRadii infantryRadii = heShell ? BlastRadii.copy$default(radii, 0.0, Math.min(radii.getSevere() * 1.25, radii.getModerate()), 0.0, 5, null) : radii;
+      BlastRadii infantryRadii = heShell ? radii.copy(radii.getFireball(), Math.min(radii.getSevere() * 1.25, radii.getModerate()), radii.getModerate()) : radii;
 
       for (Entity entity : (java.util.List<Entity>)(list)) {
          if (!entity.ignoreExplosion()) {

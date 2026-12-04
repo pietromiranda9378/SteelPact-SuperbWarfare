@@ -918,7 +918,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
          ItemStack stack = data.stack;
          String origin = stack.getItem().getDescriptionId();
          Intrinsics.checkNotNull(origin);
-         String var10000 = origin.substring(StringsKt.lastIndexOf$default(origin, ".", 0, false, 6, null) + 1);
+         String var10000 = origin.substring(StringsKt.lastIndexOf(origin, ".", StringsKt.getLastIndex(origin), false) + 1);
          Intrinsics.checkNotNullExpressionValue(var10000, "substring(...)");
          String name = var10000;
          ((ServerPlayer)player).connection.send((Packet)(new ClientboundStopSoundPacket(Mod.Companion.loc(name + "_lock"), SoundSource.PLAYERS)));

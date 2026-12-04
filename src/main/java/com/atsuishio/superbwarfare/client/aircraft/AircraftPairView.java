@@ -74,13 +74,13 @@ public final class AircraftPairView implements AircraftMountView {
       this.left = left;
       this.right = right;
       this.allowed = allowed;
-      this.groups = (Map<String,List<String>>)(Object)(groups);
+      this.groups = (Map<String,List<String>>)(Object)(Map<String,List<String>>)(Object)(groups);
       this.maxWeaponsPerPylon = maxWeaponsPerPylon;
       this.maxPylonMassKg = maxPylonMassKg;
       this.sweepFrames = sweepFrames;
-      this.stations = (List<List<Station>>)(Object)(stations);
+      this.stations = (List<List<Station>>)(Object)(List<List<Station>>)(Object)(stations);
       this.rackAdapters = rackAdapters;
-      this.nativeWeaponIds = (Map<String,List<String>>)(Object)(nativeWeaponIds);
+      this.nativeWeaponIds = (Map<String,List<String>>)(Object)(Map<String,List<String>>)(Object)(nativeWeaponIds);
       this.oneSidedPosition = oneSidedPosition;
       this.pylonAdapter = pylonAdapter;
       Vec3[] var16 = new Vec3[]{this.left, this.right};

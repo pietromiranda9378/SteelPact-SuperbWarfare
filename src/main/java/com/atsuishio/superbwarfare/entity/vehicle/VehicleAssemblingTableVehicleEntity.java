@@ -118,7 +118,7 @@ public class VehicleAssemblingTableVehicleEntity extends GeoVehicleEntity implem
          Direction facing = this.getDirection();
          Vec3 currentPos = this.position();
 
-         Vec3 targetPos = switch (facing == null ? -1 : VehicleAssemblingTableVehicleEntity.WhenMappings.$EnumSwitchMapping$0[facing.ordinal()]) {
+         Vec3 targetPos = switch (facing == null ? -1 : VehicleAssemblingTableVehicleEntity.WhenMappings.$EnumSwitchMapping$0[((Enum<?>)facing).ordinal()]) {
             case 1 -> currentPos.add(-0.5, 0.0, -0.5);
             case 2 -> currentPos.add(0.5, 0.0, 0.5);
             case 3 -> currentPos.add(0.5, 0.0, -0.5);

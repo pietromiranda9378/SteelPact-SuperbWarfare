@@ -44,7 +44,7 @@ public final class VehicleWeaponHudMetadata {
             default -> throw new NoWhenBranchMatchedException();
          };
       } else {
-         switch (stationKind == null ? -1 : VehicleWeaponHudMetadata.WhenMappings.$EnumSwitchMapping$1[stationKind.ordinal()]) {
+         switch (stationKind == null ? -1 : VehicleWeaponHudMetadata.WhenMappings.$EnumSwitchMapping$1[((Enum<?>)stationKind).ordinal()]) {
             case 1:
                return VehicleWeaponHudKind.HMG;
             case 2:

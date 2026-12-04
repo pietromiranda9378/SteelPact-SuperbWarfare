@@ -233,7 +233,7 @@ public final class VehicleDestructionLifecycleService {
       Object var10000;
 
       context.turretPolicy();
-      boolean ejectTurret = switch (var10000 == null ? -1 : VehicleDestructionLifecycleService.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
+      boolean ejectTurret = switch (var10000 == null ? -1 : VehicleDestructionLifecycleService.WhenMappings.$EnumSwitchMapping$0[((Enum<?>)var10000).ordinal()]) {
          case 1 -> destroyInfo.getSympatheticDetonation() && Math.random() < destroyInfo.getSympatheticDetonationChance();
          case 2 -> false;
          case 3 -> true;

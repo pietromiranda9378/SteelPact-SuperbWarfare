@@ -250,7 +250,7 @@ public class EDDEntity extends HangingEntity implements OwnableEntity {
          double dy = this.getHeight() / 32.0;
          double dz = this.getWidth() / 32.0;
          Axis var10000 = direction.getAxis();
-         switch (var10000 == null ? -1 : EDDEntity.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
+         switch (var10000 == null ? -1 : EDDEntity.WhenMappings.$EnumSwitchMapping$0[((Enum<?>)var10000).ordinal()]) {
             case 1:
                dx = 0.03125;
                break;

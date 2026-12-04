@@ -27,9 +27,9 @@ public final class TestAircraftTerrain {
       Intrinsics.checkNotNullParameter(exact, "exact");
       Intrinsics.checkNotNullParameter(estimate, "estimate");
       Intrinsics.checkNotNullParameter(estimates, "estimates");
-      this.loaded = (Function2<Integer,Integer,Boolean>)(Object)(loaded);
-      this.exact = (Function2<Integer,Integer,Integer>)(Object)(exact);
-      this.estimate = (Function2<Integer,Integer,Integer>)(Object)(estimate);
+      this.loaded = (Function2<Integer,Integer,Boolean>)(Object)(Function2<Integer,Integer,Boolean>)(Object)(loaded);
+      this.exact = (Function2<Integer,Integer,Integer>)(Object)(Function2<Integer,Integer,Integer>)(Object)(exact);
+      this.estimate = (Function2<Integer,Integer,Integer>)(Object)(Function2<Integer,Integer,Integer>)(Object)(estimate);
       this.estimates = estimates;
    }
 

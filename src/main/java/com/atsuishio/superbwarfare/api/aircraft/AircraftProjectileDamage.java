@@ -431,7 +431,7 @@ public final class AircraftProjectileDamage {
                double maxHealth = vehicle.getMaxHealth();
                boolean sectioned = AircraftDamageSections.segmented(vehicle);
 
-               Double damage = switch (kind == null ? -1 : AircraftProjectileDamage.WhenMappings.$EnumSwitchMapping$1[kind.ordinal()]) {
+               Double damage = switch (kind == null ? -1 : AircraftProjectileDamage.WhenMappings.$EnumSwitchMapping$1[((Enum<?>)kind).ordinal()]) {
                   case -1 -> {
                      if (directOverride != null) {
                         Double start = (double)directOverride.floatValue();

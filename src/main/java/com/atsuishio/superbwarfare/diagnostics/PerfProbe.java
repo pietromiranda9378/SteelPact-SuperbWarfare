@@ -138,7 +138,7 @@ public final class PerfProbe {
                      try {
                         $this$onClientTick_u24lambda_u240 = label;
                         int $i$a$_runCatching_PerfProbe$onClientTick$parts$1 = 0;
-                        CharSequence batch = StringsKt.trim(FilesKt.readText$default(file, null, 1, null)).toString();
+                        CharSequence batch = StringsKt.trim(FilesKt.readText(file, kotlin.text.Charsets.UTF_8)).toString();
                         Regex $this$none$iv = new Regex("\\s+");
                         byte $i$f$none = 0;
                         $this$onClientTick_u24lambda_u240 = ($this$none$iv.split(batch, $i$f$none));
@@ -544,7 +544,7 @@ public final class PerfProbe {
          File var82 = new File(var48, active.getLabel() + ".json");
          String var10001 = new GsonBuilder().setPrettyPrinting().serializeNulls().create().toJson(report);
          Intrinsics.checkNotNullExpressionValue(var10001, "toJson(...)");
-         FilesKt.writeText$default(var82, var10001, null, 2, null);
+         FilesKt.writeText(var82, var10001, kotlin.text.Charsets.UTF_8);
       } catch (Exception var28) {
          Mod.LOGGER.error("BVP_PERF write failed", var28);
       }

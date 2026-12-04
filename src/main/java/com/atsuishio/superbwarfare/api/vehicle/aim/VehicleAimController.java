@@ -1862,29 +1862,7 @@ public final class VehicleAimController {
                                        );
                                        double supportedRange = NominalRelativeTrajectoryCache.INSTANCE.get(preliminary).getSupportedRangeBlocks();
                                        return !Double.isInfinite(supportedRange) && !Double.isNaN(supportedRange) && !(supportedRange <= 0.0)
-                                          ? NominalShotSnapshot.copy$default(
-                                             preliminary,
-                                             null,
-                                             0,
-                                             0,
-                                             null,
-                                             null,
-                                             null,
-                                             null,
-                                             0.0,
-                                             null,
-                                             null,
-                                             0.0,
-                                             0,
-                                             0,
-                                             supportedRange,
-                                             null,
-                                             null,
-                                             null,
-                                             null,
-                                             253951,
-                                             null
-                                          )
+                                          ? preliminary.copy(preliminary.getVehicleUuid(), preliminary.getSeatIndex(), preliminary.getSelectedWeaponIndex(), preliminary.getWeaponName(), preliminary.getProjectileTypeId(), preliminary.getProjectileProfileId(), preliminary.getMuzzle(), preliminary.getLaunchSpeedBlocksPerTick(), preliminary.getInheritedPlatformMotion(), preliminary.getInitialMotion(), preliminary.getGravityPerTick(), preliminary.getConfiguredLifetimeTicks(), preliminary.getHorizonTicks(), supportedRange, preliminary.getCollisionModel(), preliminary.getMotionModel(), preliminary.getOwnerKinematics(), preliminary.getRocketFlight())
                                           : null;
                                     }
                                  }

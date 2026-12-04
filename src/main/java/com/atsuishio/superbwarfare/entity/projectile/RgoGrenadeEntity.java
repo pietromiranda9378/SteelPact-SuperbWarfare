@@ -96,7 +96,7 @@ public class RgoGrenadeEntity extends FastThrowableProjectile implements BasicGe
       } else {
          if (this.level() instanceof ServerLevel) {
             Type var10000 = result.getType();
-            switch (var10000 == null ? -1 : RgoGrenadeEntity.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
+            switch (var10000 == null ? -1 : RgoGrenadeEntity.WhenMappings.$EnumSwitchMapping$0[((Enum<?>)var10000).ordinal()]) {
                case 1:
                   BlockHitResult blockResult = (BlockHitResult)result;
                   BlockPos resultPos = blockResult.getBlockPos();

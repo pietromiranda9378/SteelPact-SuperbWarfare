@@ -168,7 +168,7 @@ public final class VehicleImpactModel {
          this.mass = mass;
          this.velocity = velocity;
          this.aircraft = aircraft;
-         this.zones = (Set<Zone>)(Object)(zones);
+         this.zones = (Set<Zone>)(Object)(Set<Zone>)(Object)(zones);
       }
 
       // $VF: synthetic method

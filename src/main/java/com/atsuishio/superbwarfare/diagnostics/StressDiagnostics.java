@@ -1262,7 +1262,7 @@ public final class StressDiagnostics {
                this.label,
                phase,
                event,
-               ArraysKt.joinToString$default(extra, " ", null, null, 0, null, StressDiagnostics.Run::log$lambda$26, 30, null)
+               ArraysKt.joinToString(extra, " ", "", "", -1, "...", StressDiagnostics.Run::log$lambda$26)
             );
       }
 

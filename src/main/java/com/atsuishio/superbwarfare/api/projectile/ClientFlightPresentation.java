@@ -61,7 +61,7 @@ public final class ClientFlightPresentation {
 
    @Nullable
    public final Pair<Integer, Vec3> getStopAhead() {
-      return (Pair<Integer,Vec3>)(Object)(this.stopAhead);
+      return (Pair<Integer,Vec3>)(Object)((Pair<Integer,Vec3>)(Object)(this.stopAhead));
    }
 
    public final void setStopAhead(@Nullable Pair<Integer, ? extends Vec3> var1) {

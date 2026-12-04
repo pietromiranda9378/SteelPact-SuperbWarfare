@@ -125,14 +125,14 @@ public final class MissileMotorTable {
    @NotNull
    public final List<String> designations$superbwarfare(@NotNull String name) {
       Intrinsics.checkNotNullParameter(name, "name");
-      CharSequence $this$filter$iv = StringsKt.substringBefore$default(name, " ·", null, 2, null);
+      CharSequence $this$filter$iv = StringsKt.substringBefore(name, " ·", name);
       Regex $i$f$filter = new Regex("\\([^)]*\\)");
       String $this$filterTo$iv$iv = " ";
       $this$filter$iv = StringsKt.trim($i$f$filter.replace($this$filter$iv, $this$filterTo$iv$iv)).toString();
       $i$f$filter = new Regex("^\\d+\\s*[×xX]\\s*");
       $this$filterTo$iv$iv = "";
       String head = StringsKt.trim($i$f$filter.replace($this$filter$iv, $this$filterTo$iv$iv)).toString();
-      String[] var13 = new String[]{this.normalize(head), this.normalize(StringsKt.substringBefore$default(head, ' ', null, 2, null))};
+      String[] var13 = new String[]{this.normalize(head), this.normalize(StringsKt.substringBefore(head, ' ', head))};
       Iterable $this$filter$ivx = CollectionsKt.listOf(var13);
       int $i$f$filterx = 0;
       var destination$iv$iv = new ArrayList();

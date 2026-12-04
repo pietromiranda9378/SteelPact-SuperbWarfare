@@ -325,8 +325,8 @@ public final class VehicleEntityContacts {
          this.fraction = fraction;
          this.normal = normal;
          this.depth = depth;
-         this.ownZones = (Set<Zone>)(Object)(ownZones);
-         this.otherZones = (Set<Zone>)(Object)(otherZones);
+         this.ownZones = (Set<Zone>)(Object)(Set<Zone>)(Object)(ownZones);
+         this.otherZones = (Set<Zone>)(Object)(Set<Zone>)(Object)(otherZones);
       }
 
       public final double getFraction() {

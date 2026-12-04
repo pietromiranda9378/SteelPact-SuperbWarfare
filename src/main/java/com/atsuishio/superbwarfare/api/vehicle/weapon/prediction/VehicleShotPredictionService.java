@@ -503,29 +503,7 @@ public final class VehicleShotPredictionService {
                                           );
                                           double supportedRange = NominalRelativeTrajectoryCache.INSTANCE.get(preliminarySnapshot).getSupportedRangeBlocks();
                                           if (!Double.isInfinite(supportedRange) && !Double.isNaN(supportedRange) && !(supportedRange <= 0.0)) {
-                                             NominalShotSnapshot snapshot = NominalShotSnapshot.copy$default(
-                                                preliminarySnapshot,
-                                                null,
-                                                0,
-                                                0,
-                                                null,
-                                                null,
-                                                null,
-                                                null,
-                                                0.0,
-                                                null,
-                                                null,
-                                                0.0,
-                                                0,
-                                                0,
-                                                supportedRange,
-                                                null,
-                                                null,
-                                                null,
-                                                null,
-                                                253951,
-                                                null
-                                             );
+                                             NominalShotSnapshot snapshot = preliminarySnapshot.copy(preliminarySnapshot.getVehicleUuid(), preliminarySnapshot.getSeatIndex(), preliminarySnapshot.getSelectedWeaponIndex(), preliminarySnapshot.getWeaponName(), preliminarySnapshot.getProjectileTypeId(), preliminarySnapshot.getProjectileProfileId(), preliminarySnapshot.getMuzzle(), preliminarySnapshot.getLaunchSpeedBlocksPerTick(), preliminarySnapshot.getInheritedPlatformMotion(), preliminarySnapshot.getInitialMotion(), preliminarySnapshot.getGravityPerTick(), preliminarySnapshot.getConfiguredLifetimeTicks(), preliminarySnapshot.getHorizonTicks(), supportedRange, preliminarySnapshot.getCollisionModel(), preliminarySnapshot.getMotionModel(), preliminarySnapshot.getOwnerKinematics(), preliminarySnapshot.getRocketFlight());
                                              return new NominalShotCaptureResult(NominalShotStatus.READY, snapshot, NominalShotDiagnostic.NONE);
                                           } else {
                                              return new NominalShotCaptureResult(NominalShotStatus.NON_FINITE, null, NominalShotDiagnostic.LAUNCH_STATE_NON_FINITE);

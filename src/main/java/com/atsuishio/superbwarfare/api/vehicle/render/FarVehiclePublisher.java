@@ -307,48 +307,7 @@ public final class FarVehiclePublisher {
       }
 
       List var38 = var4;
-      return FarVehicleSnapshot.copy$default(
-         snapshot,
-         var10,
-         (String)var11,
-         (String)var12,
-         var13,
-         var15,
-         var17,
-         var19,
-         var20,
-         var21,
-         var22,
-         (String)var23,
-         (VehicleRenderPartSnapshot)var24,
-         (RunningGearRenderState)var25,
-         var26,
-         var27,
-         var29,
-         var31,
-         var33,
-         var35,
-         var36,
-         (List)var37,
-         var38,
-         snapshot.getWreck() ? 0.0F : maxHealth,
-         false,
-         false,
-         false,
-         false,
-         null,
-         null,
-         0L,
-         0,
-         0.0F,
-         0.0F,
-         0.0F,
-         0L,
-         false,
-         -73400321,
-         15,
-         null
-      );
+      return snapshot.copy(snapshot.getId(), snapshot.getUuid(), snapshot.getType(), snapshot.getX(), snapshot.getY(), snapshot.getZ(), snapshot.getYaw(), snapshot.getPitch(), snapshot.getRoll(), snapshot.getAge(), snapshot.getPose(), snapshot.getParts(), snapshot.getRunningGear(), snapshot.getPower(), snapshot.getTargetSpeed(), snapshot.getMotionX(), snapshot.getMotionY(), snapshot.getMotionZ(), snapshot.getPropeller(), snapshot.getGear(), snapshot.getFlaps(), var38, snapshot.getWreck() ? 0.0F : maxHealth, snapshot.getWreck(), snapshot.getTurretEjected(), snapshot.getTurretBurned(), false, snapshot.getOverrideData(), snapshot.getVisualData(), snapshot.getAircraftWreckStart(), snapshot.getAircraftWreckWings(), snapshot.getAircraftWreckMotionX(), snapshot.getAircraftWreckMotionY(), snapshot.getAircraftWreckMotionZ(), snapshot.getAircraftWreckImpactTime(), snapshot.getGrounded());
    }
 
    private static final boolean vehicles$lambda$0(VehicleEntity it) {

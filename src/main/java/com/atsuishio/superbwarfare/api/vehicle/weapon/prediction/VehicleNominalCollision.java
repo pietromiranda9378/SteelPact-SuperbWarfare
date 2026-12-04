@@ -608,7 +608,7 @@ public final class VehicleNominalCollision {
          Intrinsics.checkNotNullParameter(source, "source");
          Intrinsics.checkNotNullParameter(vehicles, "vehicles");
          this.source = source;
-         this.vehicles = (List<VehicleEntity>)(Object)(vehicles);
+         this.vehicles = (List<VehicleEntity>)(Object)(List<VehicleEntity>)(Object)(vehicles);
       }
 
       @NotNull
@@ -883,7 +883,7 @@ public final class VehicleNominalCollision {
          this.start = start;
          this.end = end;
          this.source = source;
-         this.candidates = (List<VehicleEntity>)(Object)(candidates);
+         this.candidates = (List<VehicleEntity>)(Object)(List<VehicleEntity>)(Object)(candidates);
          this.index = index;
          this.nearest = nearest;
       }

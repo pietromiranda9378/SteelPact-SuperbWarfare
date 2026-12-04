@@ -59,29 +59,7 @@ public final class VehicleRangeBallistics {
                            Vec3 direction = q.add(r.scale(fraction)).scale(1.0 / (scale * speed)).normalize();
                            Intrinsics.checkNotNull(direction);
                            if (this.finite(direction) && (Boolean)((kotlin.jvm.functions.Function1)allowed).invoke(direction)) {
-                              NominalShotSnapshot shot = NominalShotSnapshot.copy$default(
-                                 snapshot,
-                                 null,
-                                 0,
-                                 0,
-                                 null,
-                                 null,
-                                 null,
-                                 null,
-                                 0.0,
-                                 null,
-                                 NominalProjectileMotion.initialMotion(direction, speed, snapshot.getInheritedPlatformMotion()),
-                                 0.0,
-                                 0,
-                                 0,
-                                 0.0,
-                                 null,
-                                 null,
-                                 null,
-                                 null,
-                                 261631,
-                                 null
-                              );
+                              NominalShotSnapshot shot = snapshot.copy(snapshot.getVehicleUuid(), snapshot.getSeatIndex(), snapshot.getSelectedWeaponIndex(), snapshot.getWeaponName(), snapshot.getProjectileTypeId(), snapshot.getProjectileProfileId(), snapshot.getMuzzle(), snapshot.getLaunchSpeedBlocksPerTick(), snapshot.getInheritedPlatformMotion(), NominalProjectileMotion.initialMotion(direction, speed, snapshot.getInheritedPlatformMotion()), snapshot.getGravityPerTick(), snapshot.getConfiguredLifetimeTicks(), snapshot.getHorizonTicks(), snapshot.getSupportedMaxRangeBlocks(), snapshot.getCollisionModel(), snapshot.getMotionModel(), snapshot.getOwnerKinematics(), snapshot.getRocketFlight());
                               Vec3 var10000 = this.atTime$superbwarfare(shot, step + fraction);
                               if (var10000 != null) {
                                  Vec3 point = var10000;
@@ -199,29 +177,7 @@ public final class VehicleRangeBallistics {
             var10018 = null;
          }
 
-         NominalShotSnapshot shot = NominalShotSnapshot.copy$default(
-            var10000,
-            (UUID)var10001,
-            var10002,
-            var10003,
-            (String)var10004,
-            (ResourceLocation)var10005,
-            (ResourceLocation)var10006,
-            (VehicleMuzzleFrame)var10007,
-            var10008,
-            (Vec3)var10009,
-            var10010,
-            var10011,
-            var10012,
-            var10013,
-            var10014,
-            (NominalBlockCollisionModel)var10015,
-            (NominalMotionModel)var10016,
-            (NominalOwnerKinematics)var10017,
-            var10018,
-            130559,
-            null
-         );
+         NominalShotSnapshot shot = var10000.copy(var10000.getVehicleUuid(), var10000.getSeatIndex(), var10000.getSelectedWeaponIndex(), var10000.getWeaponName(), var10000.getProjectileTypeId(), var10000.getProjectileProfileId(), var10000.getMuzzle(), var10000.getLaunchSpeedBlocksPerTick(), var10000.getInheritedPlatformMotion(), var10010, var10000.getGravityPerTick(), var10000.getConfiguredLifetimeTicks(), var10000.getHorizonTicks(), var10000.getSupportedMaxRangeBlocks(), var10000.getCollisionModel(), var10000.getMotionModel(), var10000.getOwnerKinematics(), var10018);
          VehicleRangeBallistics var43 = INSTANCE;
          Intrinsics.checkNotNull(sight);
          Double var44 = var43.crossing(shot, sight, range);

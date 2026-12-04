@@ -2052,7 +2052,7 @@ public final class WarDiagnostics {
                this.label,
                phase,
                event,
-               ArraysKt.joinToString$default(extra, " ", null, null, 0, null, WarDiagnostics.Run::log$lambda$45, 30, null)
+               ArraysKt.joinToString(extra, " ", "", "", -1, "...", WarDiagnostics.Run::log$lambda$45)
             );
       }
 

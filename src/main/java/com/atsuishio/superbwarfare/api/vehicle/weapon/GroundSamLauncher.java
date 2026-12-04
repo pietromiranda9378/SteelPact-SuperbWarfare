@@ -390,7 +390,7 @@ public final class GroundSamLauncher {
                   int $i$a$_requireNotNull_GroundSamLauncher$parse$6 = 0;
                   $this$parse_u24lambda_u249 = name
                      + " AirHitClass must be one of "
-                     + ArraysKt.joinToString$default(AircraftHitRules.MissileClass.values(), null, null, null, 0, null, null, 63, null);
+                     + ArraysKt.joinToString(AircraftHitRules.MissileClass.values(), ", ", "", "", -1, "...", null);
                   throw new IllegalArgumentException($this$parse_u24lambda_u249.toString());
                }
 

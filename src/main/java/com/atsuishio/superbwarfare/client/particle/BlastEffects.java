@@ -174,7 +174,7 @@ public final class BlastEffects {
             Object var16;
 
             ParticleStatus var19 = (ParticleStatus)Minecraft.getInstance().options.particles().get();
-            double quality = switch (var16 == null ? -1 : BlastEffects.WhenMappings.$EnumSwitchMapping$0[var16.ordinal()]) {
+            double quality = switch (var16 == null ? -1 : BlastEffects.WhenMappings.$EnumSwitchMapping$0[((Enum<?>)var16).ordinal()]) {
                case 1 -> 1.0;
                case 2 -> 0.6;
                default -> 0.35;
@@ -1547,7 +1547,7 @@ public final class BlastEffects {
 
       @NotNull
       public final Set<TextureAtlasSprite> getPuffs() {
-         return (Set<TextureAtlasSprite>)(Object)(this.puffs);
+         return (Set<TextureAtlasSprite>)(Object)((Set<TextureAtlasSprite>)(Object)(this.puffs));
       }
 
       public final void setPuffs(@NotNull Set<? extends TextureAtlasSprite> value) {

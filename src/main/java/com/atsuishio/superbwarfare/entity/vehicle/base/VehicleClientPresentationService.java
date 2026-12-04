@@ -318,9 +318,7 @@ public final class VehicleClientPresentationService {
                               weaponIndex,
                               reboundWeaponName,
                               null,
-                              VehicleAimPresentationSample.copy$default(
-                                 var24.getAim(), null, 0, weaponIndex, null, 0.0F, 0.0F, 0.0, 0.0, false, false, 0, 0, 0.0F, false, 0.0F, 24571, null
-                              ),
+                              var24.getAim().copy(var24.getAim().getChannel(), var24.getAim().getSeatIndex(), weaponIndex, var24.getAim().getMode(), var24.getAim().getActualYaw(), var24.getAim().getActualPitch(), var24.getAim().getPresentationServerTick(), var24.getAim().getSourceServerTick(), var24.getAim().getTailHeld(), var24.getAim().getContextRebound(), var24.getAim().getLowerSequence(), var24.getAim().getUpperSequence(), var24.getAim().getAlpha(), false, var24.getAim().getLaidRangeBlocks()),
                               null,
                               null,
                               0.0F,

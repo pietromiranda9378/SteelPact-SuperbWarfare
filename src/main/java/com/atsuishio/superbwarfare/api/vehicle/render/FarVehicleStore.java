@@ -219,48 +219,7 @@ public final class FarVehicleStore {
                   FarVehicleSnapshot depleted = (FarVehicleSnapshot)item$iv$iv;
                   int $i$a$_map_FarVehicleStore$accept$5 = 0;
                   destination$iv$ivx.add(
-                     FarVehicleSnapshot.copy$default(
-                        depleted,
-                        0,
-                        null,
-                        null,
-                        0.0,
-                        0.0,
-                        0.0,
-                        0.0F,
-                        0.0F,
-                        0.0F,
-                        0,
-                        null,
-                        null,
-                        null,
-                        0.0F,
-                        0.0,
-                        0.0,
-                        0.0,
-                        0.0,
-                        0.0F,
-                        0.0F,
-                        CollectionsKt.toList(depleted.getFlaps()),
-                        CollectionsKt.toList(depleted.getSelectedWeapons()),
-                        0.0F,
-                        false,
-                        false,
-                        false,
-                        false,
-                        null,
-                        MapsKt.toMap(depleted.getVisualData()),
-                        0L,
-                        0,
-                        0.0F,
-                        0.0F,
-                        0.0F,
-                        0L,
-                        false,
-                        -271581185,
-                        15,
-                        null
-                     )
+                     depleted.copy(depleted.getId(), depleted.getUuid(), depleted.getType(), depleted.getX(), depleted.getY(), depleted.getZ(), depleted.getYaw(), depleted.getPitch(), depleted.getRoll(), depleted.getAge(), depleted.getPose(), depleted.getParts(), depleted.getRunningGear(), depleted.getPower(), depleted.getTargetSpeed(), depleted.getMotionX(), depleted.getMotionY(), depleted.getMotionZ(), depleted.getPropeller(), depleted.getGear(), CollectionsKt.toList(depleted.getFlaps()), CollectionsKt.toList(depleted.getSelectedWeapons()), depleted.getHealth(), depleted.getWreck(), depleted.getTurretEjected(), depleted.getTurretBurned(), depleted.getOccupied(), depleted.getOverrideData(), MapsKt.toMap(depleted.getVisualData()), depleted.getAircraftWreckStart(), depleted.getAircraftWreckWings(), depleted.getAircraftWreckMotionX(), depleted.getAircraftWreckMotionY(), depleted.getAircraftWreckMotionZ(), depleted.getAircraftWreckImpactTime(), depleted.getGrounded())
                   );
                }
 
@@ -601,48 +560,7 @@ public final class FarVehicleStore {
             32,
             null
          );
-         return FarVehicleSnapshot.copy$default(
-            latest,
-            0,
-            null,
-            null,
-            var37,
-            var14,
-            var16,
-            var18,
-            var19,
-            var20,
-            0,
-            null,
-            var38,
-            var39,
-            0.0F,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            propeller,
-            var21,
-            var22,
-            null,
-            0.0F,
-            false,
-            false,
-            false,
-            false,
-            null,
-            null,
-            0L,
-            0,
-            0.0F,
-            0.0F,
-            0.0F,
-            0L,
-            false,
-            -1841657,
-            15,
-            null
-         );
+         return latest.copy(latest.getId(), latest.getUuid(), latest.getType(), var37, var14, var16, var18, var19, var20, latest.getAge(), latest.getPose(), var38, var39, latest.getPower(), latest.getTargetSpeed(), latest.getMotionX(), latest.getMotionY(), latest.getMotionZ(), propeller, var21, var22, latest.getSelectedWeapons(), latest.getHealth(), latest.getWreck(), latest.getTurretEjected(), latest.getTurretBurned(), latest.getOccupied(), latest.getOverrideData(), latest.getVisualData(), latest.getAircraftWreckStart(), latest.getAircraftWreckWings(), latest.getAircraftWreckMotionX(), latest.getAircraftWreckMotionY(), latest.getAircraftWreckMotionZ(), latest.getAircraftWreckImpactTime(), latest.getGrounded());
       }
 
       // $VF: synthetic method

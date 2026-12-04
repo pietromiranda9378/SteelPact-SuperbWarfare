@@ -31,7 +31,7 @@ public final class AircraftChaseCameraOffset {
    public final Vec3 chase(@Nullable VehicleType type, @NotNull Vec3 authored) {
       Intrinsics.checkNotNullParameter(authored, "authored");
       Vec3 var10000;
-      switch (type == null ? -1 : AircraftChaseCameraOffset.WhenMappings.$EnumSwitchMapping$0[type.ordinal()]) {
+      switch (type == null ? -1 : AircraftChaseCameraOffset.WhenMappings.$EnumSwitchMapping$0[((Enum<?>)type).ordinal()]) {
          case 1:
             var10000 = authored.scale(1.4);
             Intrinsics.checkNotNullExpressionValue(var10000, "scale(...)");

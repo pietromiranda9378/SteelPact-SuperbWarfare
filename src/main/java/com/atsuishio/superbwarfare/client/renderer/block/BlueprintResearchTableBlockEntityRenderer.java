@@ -53,7 +53,7 @@ public final class BlueprintResearchTableBlockEntityRenderer implements BlockEnt
             Object var11;
 
             Direction var13 = (Direction)blockEntity.getBlockState().getValue((Property)BlueprintResearchTableBlock.FACING);
-            float rot = switch (var11 == null ? -1 : BlueprintResearchTableBlockEntityRenderer.WhenMappings.$EnumSwitchMapping$0[var11.ordinal()]) {
+            float rot = switch (var11 == null ? -1 : BlueprintResearchTableBlockEntityRenderer.WhenMappings.$EnumSwitchMapping$0[((Enum<?>)var11).ordinal()]) {
                case 1 -> -90.0F;
                case 2 -> 180.0F;
                case 3 -> 90.0F;

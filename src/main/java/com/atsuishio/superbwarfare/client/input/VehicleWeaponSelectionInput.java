@@ -123,7 +123,7 @@ public final class VehicleWeaponSelectionInput {
 
       MinecraftUtil.getMc().options.keyShift.getKey();
       key.getType();
-      return switch (var10000 == null ? -1 : VehicleWeaponSelectionInput.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
+      return switch (var10000 == null ? -1 : VehicleWeaponSelectionInput.WhenMappings.$EnumSwitchMapping$0[((Enum<?>)var10000).ordinal()]) {
          case 1 -> !Intrinsics.areEqual(key, InputConstants.UNKNOWN) && InputConstants.isKeyDown(MinecraftUtil.getMc().getWindow().getWindow(), key.getValue());
          case 2 -> GLFW.glfwGetMouseButton(MinecraftUtil.getMc().getWindow().getWindow(), key.getValue()) == 1;
          default -> Screen.hasShiftDown();

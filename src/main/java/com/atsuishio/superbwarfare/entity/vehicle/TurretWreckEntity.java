@@ -700,7 +700,7 @@ public class TurretWreckEntity extends Entity {
    public final void bounceHorizontal(@NotNull Direction direction) {
       Intrinsics.checkNotNullParameter(direction, "direction");
       Axis var10000 = direction.getAxis();
-      switch (var10000 == null ? -1 : TurretWreckEntity.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {
+      switch (var10000 == null ? -1 : TurretWreckEntity.WhenMappings.$EnumSwitchMapping$0[((Enum<?>)var10000).ordinal()]) {
          case 1:
             this.setDeltaMovement(this.getDeltaMovement().multiply(0.8, 0.99, 0.99));
             break;
