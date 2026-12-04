@@ -174,7 +174,7 @@ public final class ProjectileImpactPointMessage extends ClientPacketPayload {
 
    @NotNull
    public final ProjectileImpactPointMessage copy(int id, double x, double y, double z, int step, boolean var9) {
-      return new ProjectileImpactPointMessage(id, x, y, z, step, final);
+      return new ProjectileImpactPointMessage(id, x, y, z, step, finalFlag);
    }
 
    // $VF: synthetic method
@@ -202,7 +202,7 @@ public final class ProjectileImpactPointMessage extends ClientPacketPayload {
       }
 
       if ((var10 & 32) != 0) {
-         var9 = var0.final;
+         var9 = var0.finalFlag;
       }
 
       return var0.copy(var1, var2, var4, var6, var8, var9);
@@ -251,7 +251,7 @@ public final class ProjectileImpactPointMessage extends ClientPacketPayload {
       } else if (Double.compare(this.z, var2.z) != 0) {
          return false;
       } else {
-         return this.step != var2.step ? false : this.finalFlag == var2.final;
+         return this.step != var2.step ? false : this.finalFlag == var2.finalFlag;
       }
    }
 
@@ -263,7 +263,7 @@ public final class ProjectileImpactPointMessage extends ClientPacketPayload {
       output.encodeDoubleElement(serialDesc, 2, self.y);
       output.encodeDoubleElement(serialDesc, 3, self.z);
       output.encodeIntElement(serialDesc, 4, self.step);
-      output.encodeBooleanElement(serialDesc, 5, self.final);
+      output.encodeBooleanElement(serialDesc, 5, self.finalFlag);
    }
 
    // $VF: synthetic method
