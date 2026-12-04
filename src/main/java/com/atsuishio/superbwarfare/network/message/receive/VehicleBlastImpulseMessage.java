@@ -85,7 +85,7 @@ public final class VehicleBlastImpulseMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       if (this.valid()) {
          ClientLevel var10000 = MinecraftUtil.getClientLevel();
          Entity var3 = var10000 != null ? var10000.getEntity(this.entityId) : null;

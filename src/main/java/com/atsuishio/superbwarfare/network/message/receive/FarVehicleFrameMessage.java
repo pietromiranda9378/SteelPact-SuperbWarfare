@@ -165,7 +165,7 @@ public final class FarVehicleFrameMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       FarVehicleClient.INSTANCE.receive(this);
    }
 

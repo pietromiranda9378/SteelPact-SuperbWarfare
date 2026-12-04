@@ -64,7 +64,7 @@ public final class FriendlyVehicleStateMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       if (this.dimension.length() <= 256 && this.vehicles.size() <= 256) {
          var $this$any$iv = this.vehicles;
          int $i$f$any = 0;

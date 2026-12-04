@@ -34,21 +34,21 @@ public final class VehicleEngineUtils {
 
    @JvmStatic
    public static final void trackEngine(@NotNull VehicleEntity $this$trackEngine, @NotNull EngineInfo.Track engineInfo) {
-      Intrinsics.checkNotNullParameter($this$trackEngine, "<this>");
+      Intrinsics.checkNotNullParameter($this$trackEngine, "this");
       Intrinsics.checkNotNullParameter(engineInfo, "engineInfo");
       $this$trackEngine.applyTrackGroundMotion$superbwarfare(engineInfo);
    }
 
    @JvmStatic
    public static final void wheelEngine(@NotNull VehicleEntity $this$wheelEngine, @NotNull EngineInfo.Wheel engineInfo) {
-      Intrinsics.checkNotNullParameter($this$wheelEngine, "<this>");
+      Intrinsics.checkNotNullParameter($this$wheelEngine, "this");
       Intrinsics.checkNotNullParameter(engineInfo, "engineInfo");
       $this$wheelEngine.applyWheelGroundMotion$superbwarfare(engineInfo);
    }
 
    @JvmStatic
    public static final void shipEngine(@NotNull VehicleEntity $this$shipEngine, @NotNull EngineInfo.Ship engineInfo) {
-      Intrinsics.checkNotNullParameter($this$shipEngine, "<this>");
+      Intrinsics.checkNotNullParameter($this$shipEngine, "this");
       Intrinsics.checkNotNullParameter(engineInfo, "engineInfo");
       double buoyancy = engineInfo.getBuoyancy();
       int energyCost = (int)(engineInfo.getEnergyCostRate() * Mth.abs($this$shipEngine.getPower()));
@@ -233,14 +233,14 @@ public final class VehicleEngineUtils {
 
    @JvmStatic
    public static final void helicopterEngine(@NotNull VehicleEntity $this$helicopterEngine, @NotNull EngineInfo.Helicopter engineInfo) {
-      Intrinsics.checkNotNullParameter($this$helicopterEngine, "<this>");
+      Intrinsics.checkNotNullParameter($this$helicopterEngine, "this");
       Intrinsics.checkNotNullParameter(engineInfo, "engineInfo");
       INSTANCE.runHelicopterEngine($this$helicopterEngine, engineInfo, true);
    }
 
    @JvmStatic
    public static final void helicopterControlLifecycle(@NotNull VehicleEntity $this$helicopterControlLifecycle, @NotNull EngineInfo.Helicopter engineInfo) {
-      Intrinsics.checkNotNullParameter($this$helicopterControlLifecycle, "<this>");
+      Intrinsics.checkNotNullParameter($this$helicopterControlLifecycle, "this");
       Intrinsics.checkNotNullParameter(engineInfo, "engineInfo");
       INSTANCE.runHelicopterEngine($this$helicopterControlLifecycle, engineInfo, false);
    }
@@ -565,7 +565,7 @@ public final class VehicleEngineUtils {
 
    @JvmStatic
    public static final void aircraftEngine(@NotNull VehicleEntity $this$aircraftEngine, @NotNull EngineInfo.Aircraft engineInfo) {
-      Intrinsics.checkNotNullParameter($this$aircraftEngine, "<this>");
+      Intrinsics.checkNotNullParameter($this$aircraftEngine, "this");
       Intrinsics.checkNotNullParameter(engineInfo, "engineInfo");
       float powerAdd = engineInfo.getIncrement();
       float powerReduce = engineInfo.getDecrement();
@@ -856,7 +856,7 @@ public final class VehicleEngineUtils {
 
    @JvmStatic
    public static final void tomEngine(@NotNull VehicleEntity $this$tomEngine, @NotNull EngineInfo.Tom6 engineInfo) {
-      Intrinsics.checkNotNullParameter($this$tomEngine, "<this>");
+      Intrinsics.checkNotNullParameter($this$tomEngine, "this");
       Intrinsics.checkNotNullParameter(engineInfo, "engineInfo");
       float powerAdd = engineInfo.getIncrement();
       float powerReduce = engineInfo.getDecrement();
@@ -997,7 +997,7 @@ public final class VehicleEngineUtils {
 
    @JvmStatic
    public static final void wheelChairEngine(@NotNull VehicleEntity $this$wheelChairEngine, @NotNull EngineInfo.WheelChair engineInfo) {
-      Intrinsics.checkNotNullParameter($this$wheelChairEngine, "<this>");
+      Intrinsics.checkNotNullParameter($this$wheelChairEngine, "this");
       Intrinsics.checkNotNullParameter(engineInfo, "engineInfo");
       double buoyancy = engineInfo.getBuoyancy();
       int energyCost = (int)(engineInfo.getEnergyCostRate() * Mth.abs($this$wheelChairEngine.getPower()));
@@ -1138,7 +1138,7 @@ public final class VehicleEngineUtils {
    }
 
    public final void moveWithOutPower(@NotNull VehicleEntity $this$moveWithOutPower, @NotNull Player player, boolean forward) {
-      Intrinsics.checkNotNullParameter($this$moveWithOutPower, "<this>");
+      Intrinsics.checkNotNullParameter($this$moveWithOutPower, "this");
       Intrinsics.checkNotNullParameter(player, "player");
       $this$moveWithOutPower.setDeltaMovement(
          $this$moveWithOutPower.getDeltaMovement().add($this$moveWithOutPower.getViewVector(1.0F).scale(forward ? 0.1F : -0.1F))

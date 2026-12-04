@@ -15,7 +15,7 @@ public abstract non-sealed class ServerPacketPayload extends PacketPayload {
 
    @NotNull
    public final ServerPlayer sender(@NotNull Supplier<Context> $this$sender) {
-      Intrinsics.checkNotNullParameter($this$sender, "<this>");
+      Intrinsics.checkNotNullParameter($this$sender, "this");
       ServerPlayer var10000 = ((Context)$this$sender.get()).getSender();
       Intrinsics.checkNotNull(var10000, "null cannot be cast to non-null type net.minecraft.server.level.ServerPlayer");
       return var10000;

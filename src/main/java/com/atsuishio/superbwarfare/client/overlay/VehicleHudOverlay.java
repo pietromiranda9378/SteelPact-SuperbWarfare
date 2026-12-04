@@ -100,7 +100,7 @@ public final class VehicleHudOverlay extends CommonOverlay {
 
    @Override
    public void render(@NotNull RenderContext $this$render) {
-      Intrinsics.checkNotNullParameter($this$render, "<this>");
+      Intrinsics.checkNotNullParameter($this$render, "this");
       VehicleHudScaleController.INSTANCE.sync((Player)$this$render.getPlayer());
       if (this.shouldRenderHud((Player)$this$render.getPlayer())) {
          Entity entity = $this$render.getPlayer().getVehicle();

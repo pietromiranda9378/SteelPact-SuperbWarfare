@@ -153,7 +153,7 @@ public final class VehicleMainWeaponHudOverlay extends CommonOverlay {
 
    @Override
    public void render(@NotNull RenderContext $this$render) {
-      Intrinsics.checkNotNullParameter($this$render, "<this>");
+      Intrinsics.checkNotNullParameter($this$render, "this");
       Entity vehicle = $this$render.getPlayer().getVehicle();
       if (vehicle instanceof VehicleEntity) {
          boolean aircraft = AircraftHudRouting.INSTANCE.isAircraft((VehicleEntity)vehicle);

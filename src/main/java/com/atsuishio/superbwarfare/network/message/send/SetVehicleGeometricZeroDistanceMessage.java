@@ -103,7 +103,7 @@ public final class SetVehicleGeometricZeroDistanceMessage extends ServerPacketPa
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       VehicleGeometricZeroDistanceTransport.admit(this.sender($this$handler), this);
    }
 

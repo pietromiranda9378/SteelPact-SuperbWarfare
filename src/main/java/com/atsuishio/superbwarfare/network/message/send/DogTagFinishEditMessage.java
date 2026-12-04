@@ -78,7 +78,7 @@ public final class DogTagFinishEditMessage extends ServerPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       ServerPlayer serverPlayer = this.sender($this$handler);
       ItemStack stack = this.mainHand ? serverPlayer.getMainHandItem() : serverPlayer.getOffhandItem();
       if (stack.is((Item)ModItems.DOG_TAG.get())) {

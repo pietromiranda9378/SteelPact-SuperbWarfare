@@ -51,7 +51,7 @@ public final class TDMSyncMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       ClientEventHandler.tdmSavedData = new TDMSavedData(this.data);
    }
 

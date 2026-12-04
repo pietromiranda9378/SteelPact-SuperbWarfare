@@ -45,11 +45,11 @@ public abstract class CommonOverlay implements IGuiOverlay {
    }
 
    public void preRender(@NotNull RenderContext $this$preRender) {
-      Intrinsics.checkNotNullParameter($this$preRender, "<this>");
+      Intrinsics.checkNotNullParameter($this$preRender, "this");
    }
 
    public void render(@NotNull RenderContext $this$render) {
-      Intrinsics.checkNotNullParameter($this$render, "<this>");
+      Intrinsics.checkNotNullParameter($this$render, "this");
       Iterable $this$forEach$iv = this.components;
       int $i$f$forEach = 0;
 

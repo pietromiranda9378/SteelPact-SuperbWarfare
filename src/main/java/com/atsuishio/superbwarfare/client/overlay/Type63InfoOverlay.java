@@ -88,7 +88,7 @@ public final class Type63InfoOverlay extends CommonOverlay {
 
    @Override
    public void render(@NotNull RenderContext $this$render) {
-      Intrinsics.checkNotNullParameter($this$render, "<this>");
+      Intrinsics.checkNotNullParameter($this$render, "this");
       if (Type63InfoOverlay.lookingEntity != null) {
          Type63Entity lookingEntity = Type63InfoOverlay.lookingEntity;
          PoseStack poseStack = $this$render.getGuiGraphics().pose();

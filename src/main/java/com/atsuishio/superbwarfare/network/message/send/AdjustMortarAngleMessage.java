@@ -49,7 +49,7 @@ public final class AdjustMortarAngleMessage extends ServerPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       ServerPlayer player = this.sender($this$handler);
       Entity var4 = TraceTool.findLookingEntity((Entity)player, 6.0);
       MortarEntity var10000 = var4 instanceof MortarEntity ? (MortarEntity)var4 : null;

@@ -37,7 +37,7 @@ public final class SodayoRocketInfoOverlay extends CommonOverlay {
 
    @Override
    public void render(@NotNull RenderContext $this$render) {
-      Intrinsics.checkNotNullParameter($this$render, "<this>");
+      Intrinsics.checkNotNullParameter($this$render, "this");
       PoseStack poseStack = $this$render.getGuiGraphics().pose();
       Entity lookingEntity = TraceTool.findLookingEntity((Entity)$this$render.getPlayer(), $this$render.getPlayer().getEntityReach());
       if (lookingEntity instanceof SodayoPickUpRocketEntity) {

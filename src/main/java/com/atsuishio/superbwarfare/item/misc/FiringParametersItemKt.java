@@ -9,7 +9,7 @@ import org.jetbrains.annotations.NotNull;
 public final class FiringParametersItemKt {
    @NotNull
    public static final FiringParametersItem.Parameters getFiringParameters(@NotNull ItemStack $this$firingParameters) {
-      Intrinsics.checkNotNullParameter($this$firingParameters, "<this>");
+      Intrinsics.checkNotNullParameter($this$firingParameters, "this");
       CompoundTag var10000 = $this$firingParameters.getTag();
       if (var10000 == null) {
          return new FiringParametersItem.Parameters(null, 1, null);
@@ -25,7 +25,7 @@ public final class FiringParametersItemKt {
    }
 
    public static final void setFiringParameters(@NotNull ItemStack $this$firingParameters, @NotNull FiringParametersItem.Parameters value) {
-      Intrinsics.checkNotNullParameter($this$firingParameters, "<this>");
+      Intrinsics.checkNotNullParameter($this$firingParameters, "this");
       Intrinsics.checkNotNullParameter(value, "value");
       CompoundTag tag = $this$firingParameters.getOrCreateTag();
       tag.putInt("TargetX", value.pos().getX());

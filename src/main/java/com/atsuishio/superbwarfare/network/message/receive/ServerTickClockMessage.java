@@ -42,7 +42,7 @@ public final class ServerTickClockMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       ClientServerClock.accept(this.gameTime, System.nanoTime());
    }
 

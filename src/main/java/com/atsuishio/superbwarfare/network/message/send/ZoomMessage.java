@@ -41,7 +41,7 @@ public final class ZoomMessage extends ServerPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
    }
 
    public final int component1() {

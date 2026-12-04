@@ -68,7 +68,7 @@ public final class DroneFireMessage extends ServerPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       ServerPlayer player = this.sender($this$handler);
       ItemStack stack = player.getMainHandItem();
       CompoundTag mainTag = stack.getOrCreateTag();

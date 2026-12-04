@@ -40,7 +40,7 @@ public final class StringToObjectKt {
 
    @NotNull
    public static final <V> KSerializer<V> serializer(@NotNull KProperty<? extends V> $this$serializer) {
-      Intrinsics.checkNotNullParameter($this$serializer, "<this>");
+      Intrinsics.checkNotNullParameter($this$serializer, "this");
       KSerializer var10000 = SerializersKt.serializer(SerializersModuleKt.getSerializersModule(), $this$serializer.getReturnType());
       Intrinsics.checkNotNull(
          var10000, "null cannot be cast to non-null type kotlinx.serialization.KSerializer<V of com.atsuishio.superbwarfare.data.StringToObjectKt.serializer>"

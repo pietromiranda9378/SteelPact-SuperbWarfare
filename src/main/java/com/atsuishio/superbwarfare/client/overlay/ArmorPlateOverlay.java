@@ -43,7 +43,7 @@ public final class ArmorPlateOverlay extends CommonOverlay {
 
    @Override
    public void render(@NotNull RenderContext $this$render) {
-      Intrinsics.checkNotNullParameter($this$render, "<this>");
+      Intrinsics.checkNotNullParameter($this$render, "this");
       ItemStack stack = $this$render.getPlayer().getItemBySlot(EquipmentSlot.CHEST);
       if (!Intrinsics.areEqual(stack, ItemStack.EMPTY)) {
          if (stack.getTag() != null) {

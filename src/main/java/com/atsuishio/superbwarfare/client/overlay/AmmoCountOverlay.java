@@ -43,7 +43,7 @@ public final class AmmoCountOverlay extends CommonOverlay {
 
    @Override
    public void render(@NotNull RenderContext $this$render) {
-      Intrinsics.checkNotNullParameter($this$render, "<this>");
+      Intrinsics.checkNotNullParameter($this$render, "this");
       boolean startRenderingAmmoInfo = false;
       boolean isAmmoBox = false;
       long currentTime = System.currentTimeMillis();
@@ -131,8 +131,6 @@ public final class AmmoCountOverlay extends CommonOverlay {
             int ammoBoxAdd = Intrinsics.compare(var31, ((Number)var10001).intValue());
             boxAnimator.compareAndUpdate(boxAmmoCount, AmmoCountOverlay::render$lambda$1);
             int targetColor = boxAmmoSelected ? -256 : -1;
-
-            boxAmmoCount;
             boxAnimator.oldValue();
             int boxFontColor = ARGB32.lerp(boxAnimator.getProgress(currentTime), switch (ammoBoxAdd) {
                case -1 -> -65536;

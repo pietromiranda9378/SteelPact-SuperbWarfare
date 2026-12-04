@@ -91,7 +91,7 @@ public final class SonicBoomMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       double $this$any$iv = this.position.lengthSqr();
       if (!Double.isInfinite($this$any$iv) && !Double.isNaN($this$any$iv)) {
          $this$any$iv = this.forward.lengthSqr();

@@ -60,7 +60,7 @@ public final class ClientVehicleItemMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       ClientLevel var10000 = MinecraftUtil.getClientLevel();
       Entity var4 = var10000 != null ? var10000.getEntity(this.id) : null;
       VehicleEntity var6 = var4 instanceof VehicleEntity ? (VehicleEntity)var4 : null;

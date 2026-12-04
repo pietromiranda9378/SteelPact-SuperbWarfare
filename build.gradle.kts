@@ -287,6 +287,9 @@ java {
 
 tasks.withType<JavaCompile> {
     options.encoding = "UTF-8"
+    if (project.hasProperty("maxerrs")) {
+        options.compilerArgs.addAll(listOf("-Xmaxerrs", project.property("maxerrs").toString()))
+    }
 }
 
 // 让 idea 主动下载前置库的源码和 Javadoc

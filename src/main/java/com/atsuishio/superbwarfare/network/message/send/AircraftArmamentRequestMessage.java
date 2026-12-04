@@ -96,7 +96,7 @@ public final class AircraftArmamentRequestMessage extends ServerPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       if (this.operation.length() <= 24 && this.sequence > 0L) {
          JsonObject var10000 = AircraftArmamentNetwork.INSTANCE.parseRequest(this.body);
          if (var10000 != null) {

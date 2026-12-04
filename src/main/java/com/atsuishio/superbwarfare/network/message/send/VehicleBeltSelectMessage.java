@@ -66,7 +66,7 @@ public final class VehicleBeltSelectMessage extends ServerPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       VehicleBeltSelection.select(this.sender($this$handler), this.weapon, this.primary, this.secondary, this.save);
    }
 

@@ -44,7 +44,7 @@ public final class ChangeVehicleSeatMessage extends ServerPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       ServerPlayer player = this.sender($this$handler);
       Entity var4 = player.getVehicle();
       VehicleEntity var10000 = var4 instanceof VehicleEntity ? (VehicleEntity)var4 : null;

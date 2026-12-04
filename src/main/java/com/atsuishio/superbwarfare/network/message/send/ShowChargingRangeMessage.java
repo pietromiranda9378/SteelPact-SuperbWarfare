@@ -45,7 +45,7 @@ public final class ShowChargingRangeMessage extends ServerPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       ServerPlayer player = this.sender($this$handler);
       AbstractContainerMenu var4 = player.containerMenu;
       ChargingStationMenu var10000 = var4 instanceof ChargingStationMenu ? (ChargingStationMenu)var4 : null;

@@ -45,7 +45,7 @@ public final class RadarChangeModeMessage extends ServerPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       byte player = this.mode;
       if (1 <= player ? player < 5 : false) {
          ServerPlayer playerx = this.sender($this$handler);

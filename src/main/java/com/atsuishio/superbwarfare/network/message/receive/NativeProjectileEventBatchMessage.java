@@ -61,7 +61,7 @@ public final class NativeProjectileEventBatchMessage extends ClientPacketPayload
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       Supplier context = $this$handler;
 
       for (ClientPacketPayload record : this.records) {

@@ -49,7 +49,7 @@ public final class ClientIndicatorMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       if (Boolean.getBoolean("bvp.diagnostics.scenarios")) {
          Mod.LOGGER.info("Hit indicator received: type {} ({}) for {} ticks", this.type, switch (this.type) {
             case 1 -> "headshot";

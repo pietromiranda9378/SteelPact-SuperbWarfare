@@ -84,7 +84,7 @@ public final class MortarInfoOverlay extends CommonOverlay {
 
    @Override
    public void preRender(@NotNull RenderContext $this$preRender) {
-      Intrinsics.checkNotNullParameter($this$preRender, "<this>");
+      Intrinsics.checkNotNullParameter($this$preRender, "this");
       if (MortarInfoOverlay.mortar != null) {
          MortarEntity mortar = MortarInfoOverlay.mortar;
          StringComponent var10000 = PITCH;

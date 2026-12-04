@@ -31,7 +31,7 @@ public final class SoundToolKt {
    public static final void playLocalSound(
       @NotNull ServerPlayer $this$playLocalSound, @NotNull SoundEvent sound, @NotNull SoundSource source, float volume, float pitch
    ) {
-      Intrinsics.checkNotNullParameter($this$playLocalSound, "<this>");
+      Intrinsics.checkNotNullParameter($this$playLocalSound, "this");
       Intrinsics.checkNotNullParameter(sound, "sound");
       Intrinsics.checkNotNullParameter(source, "source");
       SoundTool.playLocalSound($this$playLocalSound, sound, source, volume, pitch);
@@ -55,7 +55,7 @@ public final class SoundToolKt {
    }
 
    public static final void stopSound(@NotNull ServerPlayer $this$stopSound, @Nullable ResourceLocation sound, @Nullable SoundSource source) {
-      Intrinsics.checkNotNullParameter($this$stopSound, "<this>");
+      Intrinsics.checkNotNullParameter($this$stopSound, "this");
       SoundTool.stopSound($this$stopSound, sound, source);
    }
 

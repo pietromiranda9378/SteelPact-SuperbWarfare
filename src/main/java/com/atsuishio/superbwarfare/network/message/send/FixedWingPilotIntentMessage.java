@@ -184,7 +184,7 @@ public final class FixedWingPilotIntentMessage extends ServerPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       FixedWingPilotIntentTransport.admit(this.sender($this$handler), this);
    }
 

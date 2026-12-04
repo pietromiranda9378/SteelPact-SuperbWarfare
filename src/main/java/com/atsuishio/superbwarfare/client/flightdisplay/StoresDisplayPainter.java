@@ -298,8 +298,8 @@ public final class StoresDisplayPainter {
             ? "---"
             : (
                stx.getRemaining() > 1
-                  ? this.short(stx.getStore()) + " x" + stx.getRemaining()
-                  : (stx.getRemaining() == 1 ? this.short(stx.getStore()) : this.short(stx.getStore()) + " 0")
+                  ? this.shortName(stx.getStore()) + " x" + stx.getRemaining()
+                  : (stx.getRemaining() == 1 ? this.shortName(stx.getStore()) : this.shortName(stx.getStore()) + " 0")
             );
          boolean below = n % 2 == 0;
          DisplayDraw.INSTANCE.text(g, label, xx, below ? yx + 24.0F : yx - 22.0F, 1.15F, color, DisplayDraw.Align.CENTER);
@@ -362,7 +362,7 @@ public final class StoresDisplayPainter {
       String selected = (StoresDisplayState.Station)var32 != null ? ((StoresDisplayState.Station)var32).getStore() : null;
       if (selected != null) {
          String selTag = theme.getCyrillic() ? "ВЫБ" : "SEL";
-         DisplayDraw.INSTANCE.text(g, selTag + " " + this.short(selected), 468.0F, 444.0F, 1.35F, p.getAmber(), DisplayDraw.Align.RIGHT);
+         DisplayDraw.INSTANCE.text(g, selTag + " " + this.shortName(selected), 468.0F, 444.0F, 1.35F, p.getAmber(), DisplayDraw.Align.RIGHT);
       }
 
       if (s.getFlares() != null || s.getChaff() != null) {
@@ -404,7 +404,7 @@ public final class StoresDisplayPainter {
       }
    }
 
-   private final String short(String name) {
+   private final String shortName(String name) {
       CharSequence var3 = name;
       Regex var4 = new Regex("\\s*[·(].*$");
       String var5 = "";
@@ -442,6 +442,6 @@ public final class StoresDisplayPainter {
 
    private static final CharSequence footer$lambda$2(String it) {
       Intrinsics.checkNotNullParameter(it, "it");
-      return INSTANCE.short(it);
+      return INSTANCE.shortName(it);
    }
 }

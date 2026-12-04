@@ -44,7 +44,7 @@ public final class WeaponZoomingMessage extends ServerPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       ItemStack stack = this.sender($this$handler).getMainHandItem();
       if (stack.getItem() instanceof GunItem) {
          GunData.Companion var10000 = GunData.Companion;

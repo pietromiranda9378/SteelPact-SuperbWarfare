@@ -70,7 +70,7 @@ public final class PlayerVariablesSyncMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       ClientLevel var10000 = MinecraftUtil.getClientLevel();
       if (var10000 != null) {
          Entity var11 = var10000.getEntity(this.target);

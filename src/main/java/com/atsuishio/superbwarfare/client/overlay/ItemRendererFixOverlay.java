@@ -21,7 +21,7 @@ public final class ItemRendererFixOverlay extends CommonOverlay {
 
    @Override
    public void render(@NotNull RenderContext $this$render) {
-      Intrinsics.checkNotNullParameter($this$render, "<this>");
+      Intrinsics.checkNotNullParameter($this$render, "this");
       ItemStack stack = $this$render.getPlayer().getMainHandItem();
       if (stack.getItem() instanceof GunItem) {
          $this$render.getGuiGraphics().pose().pushPose();

@@ -185,7 +185,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
 
    @Override
    public void render(@NotNull RenderContext $this$render) {
-      Intrinsics.checkNotNullParameter($this$render, "<this>");
+      Intrinsics.checkNotNullParameter($this$render, "this");
       Entity entity = $this$render.getPlayer().getVehicle();
       if (!(entity instanceof VehicleEntity)) {
          this.resetScale();

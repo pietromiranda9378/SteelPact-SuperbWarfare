@@ -125,7 +125,7 @@ public final class FarTerrainRequest extends ServerPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       FarTerrainServer.INSTANCE.request(this.sender($this$handler), this);
    }
 

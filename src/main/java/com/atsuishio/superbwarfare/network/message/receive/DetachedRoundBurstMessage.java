@@ -55,7 +55,7 @@ public final class DetachedRoundBurstMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       DetachedRoundsClient.accept(this.records);
    }
 

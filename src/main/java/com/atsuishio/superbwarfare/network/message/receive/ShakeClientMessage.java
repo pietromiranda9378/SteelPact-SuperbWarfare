@@ -119,7 +119,7 @@ public final class ShakeClientMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       LocalPlayer player = MinecraftUtil.getLocalPlayer();
       if (!MinecraftUtil.isNullOrSpector((Player)player)) {
          if (!(this.getShakeStrength() <= 0.0F)) {

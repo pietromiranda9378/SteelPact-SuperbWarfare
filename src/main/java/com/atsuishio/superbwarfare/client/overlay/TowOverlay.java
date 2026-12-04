@@ -34,7 +34,7 @@ public final class TowOverlay extends CommonOverlay {
 
    @Override
    public void render(@NotNull RenderContext $this$render) {
-      Intrinsics.checkNotNullParameter($this$render, "<this>");
+      Intrinsics.checkNotNullParameter($this$render, "this");
       PoseStack poseStack = $this$render.getGuiGraphics().pose();
       Entity vehicle = $this$render.getPlayer().getVehicle();
       if (!(vehicle instanceof TowEntity)

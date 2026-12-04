@@ -52,7 +52,7 @@ public final class ProjectileContactWithdrawnMessage extends ClientPacketPayload
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       int entity = this.step;
       if (1 <= entity ? entity >= 40001 : true) {
          int $i$a$_check_ProjectileContactWithdrawnMessage$handler$1 = 0;

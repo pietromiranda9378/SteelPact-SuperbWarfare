@@ -191,7 +191,7 @@ public final class IFFOverlay extends CommonOverlay {
 
    @Override
    public void render(@NotNull RenderContext $this$render) {
-      Intrinsics.checkNotNullParameter($this$render, "<this>");
+      Intrinsics.checkNotNullParameter($this$render, "this");
       Level level = $this$render.getPlayer().level();
       PoseStack poseStack = $this$render.getGuiGraphics().pose();
       poseStack.pushPose();

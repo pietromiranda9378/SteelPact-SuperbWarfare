@@ -34,7 +34,7 @@ public final class StaminaOverlay extends CommonOverlay {
 
    @Override
    public void render(@NotNull RenderContext $this$render) {
-      Intrinsics.checkNotNullParameter($this$render, "<this>");
+      Intrinsics.checkNotNullParameter($this$render, "this");
       Entity vehicle = $this$render.getPlayer().getVehicle();
       if (!(vehicle instanceof VehicleEntity) || !((VehicleEntity)vehicle).banHand((LivingEntity)$this$render.getPlayer())) {
          if (!(ClientEventHandler.switchTime <= 0.0)) {

@@ -17,7 +17,7 @@ import org.jetbrains.annotations.NotNull;
 public final class AmmoBoxItemKt {
    @NotNull
    public static final AmmoBoxItem.AmmoBoxData getAmmoBoxData(@NotNull ItemStack $this$ammoBoxData) {
-      Intrinsics.checkNotNullParameter($this$ammoBoxData, "<this>");
+      Intrinsics.checkNotNullParameter($this$ammoBoxData, "this");
       CompoundTag tag = $this$ammoBoxData.getOrCreateTag();
       Iterable $this$associateWith$iv = (Iterable)AmmoBoxItemKt.EntriesMappings.entries$0;
       int $i$f$associateWith = 0;
@@ -52,7 +52,7 @@ public final class AmmoBoxItemKt {
    }
 
    public static final void setAmmoBoxData(@NotNull ItemStack $this$ammoBoxData, @NotNull AmmoBoxItem.AmmoBoxData value) {
-      Intrinsics.checkNotNullParameter($this$ammoBoxData, "<this>");
+      Intrinsics.checkNotNullParameter($this$ammoBoxData, "this");
       Intrinsics.checkNotNullParameter(value, "value");
       if (!Intrinsics.areEqual(value, $this$ammoBoxData)) {
          CompoundTag tag;

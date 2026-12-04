@@ -47,7 +47,7 @@ public final class AimVillagerMessage extends ServerPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       ServerPlayer sender = this.sender($this$handler);
       Entity var4 = sender.level().getEntity(this.villagerId);
       AbstractVillager var10000 = var4 instanceof AbstractVillager ? (AbstractVillager)var4 : null;

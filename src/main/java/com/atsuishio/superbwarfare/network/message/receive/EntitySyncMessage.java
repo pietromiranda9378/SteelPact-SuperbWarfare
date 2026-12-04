@@ -76,7 +76,7 @@ public final class EntitySyncMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       ClientSyncedEntityHandler.INSTANCE.sync(this.dim, this.list, this.friendly);
    }
 

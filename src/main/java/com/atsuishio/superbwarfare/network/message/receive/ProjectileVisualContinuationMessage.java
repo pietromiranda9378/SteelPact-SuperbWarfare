@@ -67,7 +67,7 @@ public final class ProjectileVisualContinuationMessage extends ClientPacketPaylo
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       ClientProjectileVisuals.INSTANCE.transfer$superbwarfare(this);
    }
 

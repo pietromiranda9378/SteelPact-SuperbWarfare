@@ -84,7 +84,7 @@ public final class KillMessageOverlay extends CommonOverlay {
 
    @Override
    public void render(@NotNull RenderContext $this$render) {
-      Intrinsics.checkNotNullParameter($this$render, "<this>");
+      Intrinsics.checkNotNullParameter($this$render, "this");
       KillMessageConfig.KillMessagePosition pos = (KillMessageConfig.KillMessagePosition)KillMessageConfig.KILL_MESSAGE_POSITION.get();
       int posX = 0;
       float posY = 0.0F;

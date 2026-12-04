@@ -55,7 +55,7 @@ public final class SetPerkLevelMessage extends ServerPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       ServerPlayer player = this.sender($this$handler);
       AbstractContainerMenu var5 = player.containerMenu;
       ReforgingTableMenu var10000 = var5 instanceof ReforgingTableMenu ? (ReforgingTableMenu)var5 : null;

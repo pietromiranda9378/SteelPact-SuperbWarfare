@@ -113,7 +113,7 @@ public final class StringComponent extends BaseComponent {
 
    @Override
    public void renderComponent(@NotNull RenderContext $this$renderComponent) {
-      Intrinsics.checkNotNullParameter($this$renderComponent, "<this>");
+      Intrinsics.checkNotNullParameter($this$renderComponent, "this");
       $this$renderComponent.getGuiGraphics()
          .drawString(
             this.font, this.component.getVisualOrderText(), this.getX($this$renderComponent), this.getY($this$renderComponent), this.color, this.dropShadow

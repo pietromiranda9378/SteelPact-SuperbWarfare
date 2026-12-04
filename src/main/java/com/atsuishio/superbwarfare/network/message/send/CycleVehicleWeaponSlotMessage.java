@@ -119,7 +119,7 @@ public final class CycleVehicleWeaponSlotMessage extends ServerPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       VehicleWeaponSlotCycleTransport.admit(this.sender($this$handler), this);
    }
 

@@ -78,7 +78,7 @@ public final class ShootMessage extends ServerPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       ServerPlayer player = this.sender($this$handler);
       ItemStack stack = player.getMainHandItem();
       if (stack.getItem() instanceof GunItem) {

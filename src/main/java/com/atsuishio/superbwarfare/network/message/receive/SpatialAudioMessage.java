@@ -177,7 +177,7 @@ public final class SpatialAudioMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       double var2 = this.x;
       if (!Double.isInfinite(var2) && !Double.isNaN(var2)) {
          var2 = this.y;

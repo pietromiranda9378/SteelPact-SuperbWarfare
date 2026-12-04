@@ -88,23 +88,23 @@ public final class MinecraftUtil {
    }
 
    public static final int component1(@NotNull BlockPos $this$component1) {
-      Intrinsics.checkNotNullParameter($this$component1, "<this>");
+      Intrinsics.checkNotNullParameter($this$component1, "this");
       return $this$component1.getX();
    }
 
    public static final int component2(@NotNull BlockPos $this$component2) {
-      Intrinsics.checkNotNullParameter($this$component2, "<this>");
+      Intrinsics.checkNotNullParameter($this$component2, "this");
       return $this$component2.getY();
    }
 
    public static final int component3(@NotNull BlockPos $this$component3) {
-      Intrinsics.checkNotNullParameter($this$component3, "<this>");
+      Intrinsics.checkNotNullParameter($this$component3, "this");
       return $this$component3.getZ();
    }
 
    @NotNull
    public static final MutableComponent plus(@NotNull MutableComponent $this$plus, @NotNull Component other) {
-      Intrinsics.checkNotNullParameter($this$plus, "<this>");
+      Intrinsics.checkNotNullParameter($this$plus, "this");
       Intrinsics.checkNotNullParameter(other, "other");
       MutableComponent var10000 = $this$plus.append(other);
       Intrinsics.checkNotNullExpressionValue(var10000, "append(...)");
@@ -113,7 +113,7 @@ public final class MinecraftUtil {
 
    @NotNull
    public static final MutableComponent plus(@NotNull MutableComponent $this$plus, @NotNull String other) {
-      Intrinsics.checkNotNullParameter($this$plus, "<this>");
+      Intrinsics.checkNotNullParameter($this$plus, "this");
       Intrinsics.checkNotNullParameter(other, "other");
       MutableComponent var10000 = $this$plus.append((Component)Component.literal(other));
       Intrinsics.checkNotNullExpressionValue(var10000, "append(...)");
@@ -144,7 +144,7 @@ public final class MinecraftUtil {
    }
 
    public static final boolean sameWith(@NotNull ItemStack $this$sameWith, @Nullable ItemStack that) {
-      Intrinsics.checkNotNullParameter($this$sameWith, "<this>");
+      Intrinsics.checkNotNullParameter($this$sameWith, "this");
       if (that == null) {
          return false;
       } else if (($this$sameWith.getTag() != null || !hasEmptyTag(that)) && (that.getTag() != null || !hasEmptyTag($this$sameWith))) {
@@ -166,7 +166,7 @@ public final class MinecraftUtil {
    }
 
    public static final void sendPacket(@NotNull Player $this$sendPacket, @NotNull Object packet) {
-      Intrinsics.checkNotNullParameter($this$sendPacket, "<this>");
+      Intrinsics.checkNotNullParameter($this$sendPacket, "this");
       Intrinsics.checkNotNullParameter(packet, "packet");
       sendPacketTo($this$sendPacket, packet);
    }
@@ -217,7 +217,7 @@ public final class MinecraftUtil {
    }
 
    public static final void sendPacketToTrackingThis(@NotNull Entity $this$sendPacketToTrackingThis, @NotNull Object packet) {
-      Intrinsics.checkNotNullParameter($this$sendPacketToTrackingThis, "<this>");
+      Intrinsics.checkNotNullParameter($this$sendPacketToTrackingThis, "this");
       Intrinsics.checkNotNullParameter(packet, "packet");
       sendPacketToTrackingEntity($this$sendPacketToTrackingThis, packet);
    }
@@ -243,7 +243,7 @@ public final class MinecraftUtil {
    }
 
    public static final boolean is(@NotNull ItemStack $this$is, @NotNull RegistryObject<Item>... itemsRegistry) {
-      Intrinsics.checkNotNullParameter($this$is, "<this>");
+      Intrinsics.checkNotNullParameter($this$is, "this");
       Intrinsics.checkNotNullParameter(itemsRegistry, "itemsRegistry");
       Object[] $this$any$iv = itemsRegistry;
       int $i$f$any = 0;
@@ -271,7 +271,7 @@ public final class MinecraftUtil {
    }
 
    public static final boolean is(@NotNull ItemStack $this$is, @NotNull Item... items) {
-      Intrinsics.checkNotNullParameter($this$is, "<this>");
+      Intrinsics.checkNotNullParameter($this$is, "this");
       Intrinsics.checkNotNullParameter(items, "items");
       Object[] $this$any$iv = items;
       int $i$f$any = 0;

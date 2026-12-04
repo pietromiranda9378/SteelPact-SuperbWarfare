@@ -48,7 +48,7 @@ public final class FiredVisualMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       FiredVisualProviders.dispatch(this.record);
    }
 

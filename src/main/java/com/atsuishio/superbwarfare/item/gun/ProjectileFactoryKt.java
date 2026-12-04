@@ -11,7 +11,7 @@ import org.jetbrains.annotations.Nullable;
 public final class ProjectileFactoryKt {
    @Nullable
    public static final ResourceLocation resolvedProfileId(@NotNull ProjectileInfo $this$resolvedProfileId) {
-      Intrinsics.checkNotNullParameter($this$resolvedProfileId, "<this>");
+      Intrinsics.checkNotNullParameter($this$resolvedProfileId, "this");
       ResourceLocation var10000 = $this$resolvedProfileId.getProfile();
       if (var10000 == null) {
          ProjectileInfo var1 = CustomData.LAUNCHABLE_ENTITY.get(StringsKt.trim($this$resolvedProfileId.getItemId()).toString());

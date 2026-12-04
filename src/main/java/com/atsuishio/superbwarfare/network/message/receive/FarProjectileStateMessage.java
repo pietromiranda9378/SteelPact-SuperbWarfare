@@ -188,7 +188,7 @@ public final class FarProjectileStateMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       if (this.valid()) {
          FarProjectilePlayback.INSTANCE.accept(this);
       }

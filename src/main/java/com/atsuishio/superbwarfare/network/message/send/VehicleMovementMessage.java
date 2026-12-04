@@ -68,7 +68,7 @@ public final class VehicleMovementMessage extends ServerPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       ServerPlayer player = this.sender($this$handler);
       Entity entity = player.getVehicle();
       if (entity instanceof VehicleEntity) {

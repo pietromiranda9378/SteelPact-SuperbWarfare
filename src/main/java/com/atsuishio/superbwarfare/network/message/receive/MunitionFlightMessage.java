@@ -104,7 +104,7 @@ public final class MunitionFlightMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       ClientLevel var10000 = MinecraftUtil.getClientLevel();
       Entity var3 = var10000 != null ? var10000.getEntity(this.id) : null;
       FastThrowableProjectile var4 = var3 instanceof FastThrowableProjectile ? (FastThrowableProjectile)var3 : null;

@@ -132,7 +132,7 @@ public final class VehicleReloadSoundMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       if (!StringsKt.isBlank(this.weaponIdentity) && this.weaponIdentity.length() <= 128 && this.reloadRevision > 0) {
          int var2 = this.remainingTicks;
          if (0 <= var2 ? var2 < 1201 : false) {

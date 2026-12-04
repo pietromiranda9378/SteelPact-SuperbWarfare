@@ -251,7 +251,7 @@ public final class VehicleAudioProfiles extends SimplePreparableReloadListener<M
       return null;
    }
 
-   private final float float(JsonObject $this$float, String key, float fallback) {
+   private final float readFloat(JsonObject $this$float, String key, float fallback) {
       JsonElement var10000 = $this$float.get(key);
       if (var10000 != null) {
          JsonElement var4 = var10000;
@@ -290,16 +290,16 @@ public final class VehicleAudioProfiles extends SimplePreparableReloadListener<M
                idle,
                drive,
                this.sound(o, "stop"),
-               RangesKt.coerceIn(this.float(o, "startSeconds", 1.5F), 0.0F, 30.0F),
-               RangesKt.coerceIn(this.float(o, "range", 96.0F), 8.0F, 1024.0F),
-               RangesKt.coerceIn(this.float(o, "volume", 1.0F), 0.0F, 2.0F),
-               RangesKt.coerceIn(this.float(o, "interiorVolume", 0.8F), 0.0F, 2.0F),
+               RangesKt.coerceIn(this.readFloat(o, "startSeconds", 1.5F), 0.0F, 30.0F),
+               RangesKt.coerceIn(this.readFloat(o, "range", 96.0F), 8.0F, 1024.0F),
+               RangesKt.coerceIn(this.readFloat(o, "volume", 1.0F), 0.0F, 2.0F),
+               RangesKt.coerceIn(this.readFloat(o, "interiorVolume", 0.8F), 0.0F, 2.0F),
                this.pair(o, "idlePitch", 1.0F, 1.1F),
                this.pair(o, "drivePitch", 0.9F, 1.3F),
                this.pair(o, "driveVolume", 0.15F, 1.0F),
                this.pair(o, "idleVolume", 1.0F, 1.0F),
-               RangesKt.coerceIn(this.float(o, "spoolUp", 0.0F), 0.0F, 30.0F),
-               RangesKt.coerceIn(this.float(o, "spoolDown", 0.0F), 0.0F, 30.0F)
+               RangesKt.coerceIn(this.readFloat(o, "spoolUp", 0.0F), 0.0F, 30.0F),
+               RangesKt.coerceIn(this.readFloat(o, "spoolDown", 0.0F), 0.0F, 30.0F)
             );
       }
    }
@@ -315,14 +315,14 @@ public final class VehicleAudioProfiles extends SimplePreparableReloadListener<M
             ResourceLocation loop = var10000;
             return new VehicleAudioProfiles.Layer(
                loop,
-               RangesKt.coerceIn(this.float(o, "range", range), 4.0F, 2048.0F),
+               RangesKt.coerceIn(this.readFloat(o, "range", range), 4.0F, 2048.0F),
                this.pair(o, "volume", 1.0F, 1.0F),
                this.pair(o, "pitch", 1.0F, 1.0F),
-               RangesKt.coerceIn(this.float(o, "from", from), 0.0F, 1.0F),
-               RangesKt.coerceIn(this.float(o, "near", near), 0.0F, 1024.0F),
+               RangesKt.coerceIn(this.readFloat(o, "from", from), 0.0F, 1.0F),
+               RangesKt.coerceIn(this.readFloat(o, "near", near), 0.0F, 1024.0F),
                this.sound(o, "start"),
-               RangesKt.coerceIn(this.float(o, "fullSpeed", 0.0F), 0.0F, 64.0F),
-               RangesKt.coerceIn(this.float(o, "lead", 1.5F), 0.0F, 5.0F)
+               RangesKt.coerceIn(this.readFloat(o, "fullSpeed", 0.0F), 0.0F, 64.0F),
+               RangesKt.coerceIn(this.readFloat(o, "lead", 1.5F), 0.0F, 5.0F)
             );
          }
       }
@@ -339,9 +339,9 @@ public final class VehicleAudioProfiles extends SimplePreparableReloadListener<M
             ResourceLocation loop = var10000;
             return new VehicleAudioProfiles.Tracks(
                loop,
-               RangesKt.coerceIn(this.float(o, "range", 48.0F), 4.0F, 512.0F),
-               RangesKt.coerceIn(this.float(o, "volume", 0.8F), 0.0F, 2.0F),
-               RangesKt.coerceIn(this.float(o, "fullSpeed", 0.5F), 0.05F, 5.0F)
+               RangesKt.coerceIn(this.readFloat(o, "range", 48.0F), 4.0F, 512.0F),
+               RangesKt.coerceIn(this.readFloat(o, "volume", 0.8F), 0.0F, 2.0F),
+               RangesKt.coerceIn(this.readFloat(o, "fullSpeed", 0.5F), 0.05F, 5.0F)
             );
          }
       }
@@ -360,9 +360,9 @@ public final class VehicleAudioProfiles extends SimplePreparableReloadListener<M
                loop,
                this.sound(o, "start"),
                this.sound(o, "stop"),
-               RangesKt.coerceIn(this.float(o, "range", 32.0F), 4.0F, 256.0F),
-               RangesKt.coerceIn(this.float(o, "volume", 0.7F), 0.0F, 2.0F),
-               RangesKt.coerceIn(this.float(o, "fullRate", 20.0F), 0.5F, 180.0F)
+               RangesKt.coerceIn(this.readFloat(o, "range", 32.0F), 4.0F, 256.0F),
+               RangesKt.coerceIn(this.readFloat(o, "volume", 0.7F), 0.0F, 2.0F),
+               RangesKt.coerceIn(this.readFloat(o, "fullRate", 20.0F), 0.5F, 180.0F)
             );
          }
       }

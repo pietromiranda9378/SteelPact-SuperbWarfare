@@ -45,7 +45,7 @@ public final class HeatBarOverlay extends CommonOverlay {
 
    @Override
    public void render(@NotNull RenderContext $this$render) {
-      Intrinsics.checkNotNullParameter($this$render, "<this>");
+      Intrinsics.checkNotNullParameter($this$render, "this");
       double heat = 0.0;
       Entity vehicle = $this$render.getPlayer().getVehicle();
       double var10000;

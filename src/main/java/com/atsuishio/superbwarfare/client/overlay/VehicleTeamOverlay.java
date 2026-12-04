@@ -145,7 +145,7 @@ public final class VehicleTeamOverlay extends CommonOverlay {
 
    @Override
    public void render(@NotNull RenderContext $this$render) {
-      Intrinsics.checkNotNullParameter($this$render, "<this>");
+      Intrinsics.checkNotNullParameter($this$render, "this");
       if (targetSnapshot != null) {
          VehicleTargetSnapshot snapshot = targetSnapshot;
          if (!this.renderTargetWithProvider($this$render, snapshot)) {

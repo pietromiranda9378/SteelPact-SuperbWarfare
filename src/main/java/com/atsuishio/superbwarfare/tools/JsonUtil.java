@@ -90,7 +90,7 @@ public final class JsonUtil {
 
    @NotNull
    public static final JsonElement toGson(@NotNull kotlinx.serialization.json.JsonElement $this$toGson) {
-      Intrinsics.checkNotNullParameter($this$toGson, "<this>");
+      Intrinsics.checkNotNullParameter($this$toGson, "this");
       return convertKxJsonToGson($this$toGson);
    }
 
@@ -150,7 +150,7 @@ public final class JsonUtil {
 
    @NotNull
    public static final kotlinx.serialization.json.JsonElement toKxJson(@NotNull JsonElement $this$toKxJson) {
-      Intrinsics.checkNotNullParameter($this$toKxJson, "<this>");
+      Intrinsics.checkNotNullParameter($this$toKxJson, "this");
       return convertGsonToKxJson($this$toKxJson);
    }
 }

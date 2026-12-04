@@ -76,7 +76,7 @@ public final class FireballMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       if (this.valid()) {
          BlastRadiusDebug.record(new Vec3(this.position.x, this.position.y, this.position.z), this.radius);
          FireballPresentations.emit(this);

@@ -29,7 +29,7 @@ public final class ParachuteMessage extends ServerPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       ServerPlayer player = this.sender($this$handler);
       CuriosApi.getCuriosInventory((LivingEntity)player).ifPresent(ParachuteMessage::handler$lambda$3);
    }

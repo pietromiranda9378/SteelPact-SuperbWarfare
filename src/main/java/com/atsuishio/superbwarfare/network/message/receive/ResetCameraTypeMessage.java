@@ -19,7 +19,7 @@ public final class ResetCameraTypeMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       Options var10000 = MinecraftUtil.getOptions();
       CameraType var10001 = ClientEventHandler.lastCameraType;
       if (ClientEventHandler.lastCameraType == null) {

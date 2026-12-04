@@ -26,7 +26,7 @@ public final class AoaLimitOverlay extends CommonOverlay {
 
    @Override
    public void render(@NotNull RenderContext $this$render) {
-      Intrinsics.checkNotNullParameter($this$render, "<this>");
+      Intrinsics.checkNotNullParameter($this$render, "this");
       if ($this$render.getMc().screen == null && ModKeyMappings.FIXED_WING_AOA_LIMIT_OVERRIDE.isDown()) {
          Entity text = $this$render.getPlayer().getVehicle();
          VehicleEntity var10000 = text instanceof VehicleEntity ? (VehicleEntity)text : null;

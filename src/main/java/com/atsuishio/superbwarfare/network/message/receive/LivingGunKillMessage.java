@@ -85,7 +85,7 @@ public final class LivingGunKillMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       ClientLevel var10000 = MinecraftUtil.getClientLevel();
       if (var10000 != null) {
          ClientLevel level = var10000;

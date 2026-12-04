@@ -50,7 +50,7 @@ public final class AircraftArmamentStateMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       if (this.body.length() <= 786432) {
          JsonObject p0;
          try {

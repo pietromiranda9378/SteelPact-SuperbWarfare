@@ -46,7 +46,7 @@ public final class HandsomeFrameOverlay extends CommonOverlay {
 
    @Override
    public void render(@NotNull RenderContext $this$render) {
-      Intrinsics.checkNotNullParameter($this$render, "<this>");
+      Intrinsics.checkNotNullParameter($this$render, "this");
       PoseStack poseStack = $this$render.getGuiGraphics().pose();
       ItemStack stack = $this$render.getPlayer().getMainHandItem();
       if (!ClientEventHandler.isEditing) {

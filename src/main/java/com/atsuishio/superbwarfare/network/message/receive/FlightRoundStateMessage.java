@@ -208,7 +208,7 @@ public final class FlightRoundStateMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       FlightRoundVisuals.receive(this);
    }
 

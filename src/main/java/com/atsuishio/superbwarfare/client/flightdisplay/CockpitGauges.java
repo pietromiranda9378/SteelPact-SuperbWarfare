@@ -335,7 +335,7 @@ public final class CockpitGauges {
                         CockpitGauges.Dial dial = var27;
                         Intrinsics.checkNotNull(caseConsumer);
                         Intrinsics.checkNotNull(pose);
-                        this.case(caseConsumer, pose, dial, packedLight, segments, !lean);
+                        this.renderCase(caseConsumer, pose, dial, packedLight, segments, !lean);
                      }
                   }
                }
@@ -369,7 +369,7 @@ public final class CockpitGauges {
       }
    }
 
-   private final void case(VertexConsumer consumer, Pose pose, CockpitGauges.Dial d, int light, int segments, boolean walls) {
+   private final void renderCase(VertexConsumer consumer, Pose pose, CockpitGauges.Dial d, int light, int segments, boolean walls) {
       float r = d.getRadius();
       float outer = r * 1.16F;
 

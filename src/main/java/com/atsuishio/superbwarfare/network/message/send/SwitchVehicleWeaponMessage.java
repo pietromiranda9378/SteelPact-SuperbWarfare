@@ -60,7 +60,7 @@ public final class SwitchVehicleWeaponMessage extends ServerPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       ServerPlayer player = this.sender($this$handler);
       Entity boundedValue = player.getVehicle();
       VehicleEntity var10000 = boundedValue instanceof VehicleEntity ? (VehicleEntity)boundedValue : null;

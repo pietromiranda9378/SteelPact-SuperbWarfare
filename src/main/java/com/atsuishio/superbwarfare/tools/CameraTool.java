@@ -21,7 +21,7 @@ public final class CameraTool {
    @OnlyIn(Dist.CLIENT)
    @NotNull
    public static final Vec3 maxZoom(@NotNull Vector4d $this$maxZoom, @NotNull Matrix4d transform) {
-      Intrinsics.checkNotNullParameter($this$maxZoom, "<this>");
+      Intrinsics.checkNotNullParameter($this$maxZoom, "this");
       Intrinsics.checkNotNullParameter(transform, "transform");
       return getMaxZoom(transform, $this$maxZoom);
    }

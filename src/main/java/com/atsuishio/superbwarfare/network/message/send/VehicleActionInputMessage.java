@@ -72,7 +72,7 @@ public final class VehicleActionInputMessage extends ServerPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       if (this.actionId.length() <= 128) {
          ResourceLocation var10000 = ResourceLocation.tryParse(this.actionId);
          if (var10000 != null) {

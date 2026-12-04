@@ -64,7 +64,7 @@ public final class IncomingMissileOverlay extends CommonOverlay {
 
    @Override
    public void render(@NotNull RenderContext $this$render) {
-      Intrinsics.checkNotNullParameter($this$render, "<this>");
+      Intrinsics.checkNotNullParameter($this$render, "this");
       Entity equipment = $this$render.getPlayer().getVehicle();
       VehicleEntity var10000 = equipment instanceof VehicleEntity ? (VehicleEntity)equipment : null;
       if ((equipment instanceof VehicleEntity ? (VehicleEntity)equipment : null) != null) {

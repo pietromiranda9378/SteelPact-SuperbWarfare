@@ -100,7 +100,7 @@ public final class ProjectileImpactPointMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       if (!this.valid()) {
          int $i$a$_check_ProjectileImpactPointMessage$handler$1 = 0;
          String var8 = "Invalid projectile impact point for entity " + this.id + ": (" + this.x + ", " + this.y + ", " + this.z + ") step " + this.step;

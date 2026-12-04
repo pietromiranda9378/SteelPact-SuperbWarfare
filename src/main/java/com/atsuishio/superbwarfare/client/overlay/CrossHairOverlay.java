@@ -102,7 +102,7 @@ public final class CrossHairOverlay extends CommonOverlay {
 
    @Override
    public void render(@NotNull RenderContext $this$render) {
-      Intrinsics.checkNotNullParameter($this$render, "<this>");
+      Intrinsics.checkNotNullParameter($this$render, "this");
       ItemStack stack = $this$render.getPlayer().getMainHandItem();
       Entity vehicle = $this$render.getPlayer().getVehicle();
       if (stack.getItem() instanceof GunItem

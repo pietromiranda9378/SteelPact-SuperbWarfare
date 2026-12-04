@@ -60,7 +60,7 @@ public final class MouseMoveMessage extends ServerPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       double player = this.speedX;
       if (!Double.isInfinite(player) && !Double.isNaN(player)) {
          player = this.speedY;

@@ -19,7 +19,7 @@ public final class BlueprintCraftMessage extends ServerPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       ServerPlayer player = this.sender($this$handler);
       AbstractContainerMenu var4 = player.containerMenu;
       BlueprintResearchTableMenu var10000 = var4 instanceof BlueprintResearchTableMenu ? (BlueprintResearchTableMenu)var4 : null;

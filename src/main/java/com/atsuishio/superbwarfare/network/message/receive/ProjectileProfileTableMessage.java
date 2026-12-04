@@ -60,7 +60,7 @@ public final class ProjectileProfileTableMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       ProjectileProfileTable.receive(this.handle, this.snapshot);
    }
 

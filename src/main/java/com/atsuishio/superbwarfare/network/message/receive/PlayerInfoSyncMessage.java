@@ -70,7 +70,7 @@ public final class PlayerInfoSyncMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       ClientSyncedEntityHandler.INSTANCE.syncPlayerInfo(this.dim, this.list);
    }
 

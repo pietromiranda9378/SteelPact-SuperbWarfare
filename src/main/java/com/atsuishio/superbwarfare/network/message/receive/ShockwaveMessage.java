@@ -93,7 +93,7 @@ public final class ShockwaveMessage extends ClientPacketPayload {
 
    @Override
    public void handler(@NotNull Supplier<Context> $this$handler) {
-      Intrinsics.checkNotNullParameter($this$handler, "<this>");
+      Intrinsics.checkNotNullParameter($this$handler, "this");
       if (this.valid()) {
          ShockwavePresentations.emit(this);
       }
