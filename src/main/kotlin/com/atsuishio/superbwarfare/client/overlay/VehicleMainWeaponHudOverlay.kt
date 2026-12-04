@@ -1,543 +1,521 @@
 package com.atsuishio.superbwarfare.client.overlay
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.client.RenderHelper
-import com.atsuishio.superbwarfare.client.overlay.weapon.*
+import com.atsuishio.superbwarfare.client.flightdisplay.ThirdPersonFlightHud
+import com.atsuishio.superbwarfare.client.overlay.weapon.AircraftHud
+import com.atsuishio.superbwarfare.client.overlay.weapon.ArtilleryHud
+import com.atsuishio.superbwarfare.client.overlay.weapon.HelicopterHud
+import com.atsuishio.superbwarfare.client.overlay.weapon.HelicopterWtHud
+import com.atsuishio.superbwarfare.client.overlay.weapon.LandVehicleHud
+import com.atsuishio.superbwarfare.client.overlay.weapon.OldAircraftHud
+import com.atsuishio.superbwarfare.client.overlay.weapon.PlaneNoseHud
 import com.atsuishio.superbwarfare.data.gun.GunData
 import com.atsuishio.superbwarfare.data.gun.GunProp
+import com.atsuishio.superbwarfare.data.gun.SeekWeaponInfo
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
 import com.atsuishio.superbwarfare.event.ClientEventHandler
 import com.atsuishio.superbwarfare.init.ModKeyMappings
 import com.atsuishio.superbwarfare.init.ModTags
-import com.atsuishio.superbwarfare.tools.*
-import com.atsuishio.superbwarfare.tools.MathTool.getGradientColor
-import com.atsuishio.superbwarfare.tools.RangeTool.calculateFiringSolution
-import com.atsuishio.superbwarfare.tools.VectorTool.lerpGetEntityBoundingBoxCenter
-import com.mojang.blaze3d.platform.GlStateManager
+import com.atsuishio.superbwarfare.tools.FormatTool
+import com.atsuishio.superbwarfare.tools.MathTool
+import com.atsuishio.superbwarfare.tools.MinecraftUtil
+import com.atsuishio.superbwarfare.tools.RangeTool
+import com.atsuishio.superbwarfare.tools.SeekTool
+import com.atsuishio.superbwarfare.tools.TraceTool
+import com.atsuishio.superbwarfare.tools.VectorTool
+import com.atsuishio.superbwarfare.tools.VectorToolKt
+import com.mojang.blaze3d.platform.GlStateManager.DestFactor
+import com.mojang.blaze3d.platform.GlStateManager.SourceFactor
 import com.mojang.blaze3d.systems.RenderSystem
+import com.mojang.blaze3d.vertex.PoseStack
+import net.minecraft.client.Camera
 import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.player.LocalPlayer
 import net.minecraft.client.renderer.GameRenderer
+import net.minecraft.client.renderer.ShaderInstance
 import net.minecraft.network.chat.Component
+import net.minecraft.network.chat.FormattedText
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.phys.Vec3
 import net.minecraftforge.api.distmarker.Dist
 import net.minecraftforge.api.distmarker.OnlyIn
-import net.minecraftforge.event.TickEvent
+import net.minecraftforge.event.TickEvent.ClientTickEvent
+import net.minecraftforge.event.TickEvent.Phase
 import net.minecraftforge.eventbus.api.SubscribeEvent
-import net.minecraftforge.fml.common.Mod
-import kotlin.math.cos
-import kotlin.math.sin
+import net.minecraftforge.fml.common.Mod.EventBusSubscriber
 
-/**
- * 控制载具主武器的玩家显示的HUD
- */
 @OnlyIn(Dist.CLIENT)
-@Mod.EventBusSubscriber(Dist.CLIENT)
-object VehicleMainWeaponHudOverlay : CommonOverlay("vehicle_main_weapon_hud") {
-    const val EMPTY = "@Empty"
+@EventBusSubscriber([Dist.CLIENT])
+public object VehicleMainWeaponHudOverlay : CommonOverlay("vehicle_main_weapon_hud") {
+   public const val EMPTY: String = "@Empty"
+   private final var lerpLock: Float = 1.0F
 
-    private var lerpLock = 1f
+   public final var lock: Boolean
+      private set
 
-    @JvmField
-    var lock: Boolean = false
+   private final val FRAME_GREEN: ResourceLocation = Mod.Companion.loc("textures/overlay/frame/frame_green.png")
+   private final val FRAME_TARGET: ResourceLocation = Mod.Companion.loc("textures/overlay/frame/frame_target.png")
+   private final val FRAME_TARGET_TRIANGLE: ResourceLocation = Mod.Companion.loc("textures/overlay/frame/frame_target_triangle.png")
+   private final val FRAME_LOCK: ResourceLocation = Mod.Companion.loc("textures/overlay/frame/frame_lock.png")
+   private final val IND_1: ResourceLocation = Mod.Companion.loc("textures/overlay/vehicle/aircraft/locking_ind1.png")
+   private final val IND_2: ResourceLocation = Mod.Companion.loc("textures/overlay/vehicle/aircraft/locking_ind2.png")
+   private final val IND_3: ResourceLocation = Mod.Companion.loc("textures/overlay/vehicle/aircraft/locking_ind3.png")
+   private final val IND_4: ResourceLocation = Mod.Companion.loc("textures/overlay/vehicle/aircraft/locking_ind4.png")
+   private final val SHOOT_INDICATOR: ResourceLocation = Mod.Companion.loc("textures/overlay/frame/frame_diamond.png")
+   private final val BLOCK: ResourceLocation = Mod.Companion.loc("textures/overlay/misc/block.png")
 
-    private val FRAME_GREEN = loc("textures/overlay/frame/frame_green.png")
-    private val FRAME_TARGET = loc("textures/overlay/frame/frame_target.png")
-    private val FRAME_TARGET_TRIANGLE = loc("textures/overlay/frame/frame_target_triangle.png")
-    private val FRAME_LOCK = loc("textures/overlay/frame/frame_lock.png")
+   public final var entities: List<Entity>?
+      internal set
 
-    private val IND_1 = loc("textures/overlay/vehicle/aircraft/locking_ind1.png")
-    private val IND_2 = loc("textures/overlay/vehicle/aircraft/locking_ind2.png")
-    private val IND_3 = loc("textures/overlay/vehicle/aircraft/locking_ind3.png")
-    private val IND_4 = loc("textures/overlay/vehicle/aircraft/locking_ind4.png")
+   public override fun shouldRender(): Boolean {
+      return super.shouldRender() && !ClientEventHandler.isEditing
+   }
 
-    private val SHOOT_INDICATOR = loc("textures/overlay/frame/frame_diamond.png")
-    private val BLOCK = loc("textures/overlay/misc/block.png")
+   @SubscribeEvent
+   public fun onVehicleMainWeaponHudOverlayClientTick(event: ClientTickEvent) {
+      if (event.phase != Phase.START) {
+         val var10000: LocalPlayer = MinecraftUtil.getLocalPlayer()
+         if (var10000 != null) {
+            val vehicle: Entity = var10000.getVehicle()
+            if (vehicle is VehicleEntity) {
+               val var9: GunData = (vehicle as VehicleEntity).getGunData(var10000 as Entity)
+               if (var9 != null) {
+                  val var10: SeekWeaponInfo = var9.get(GunProp.SEEK_WEAPON_INFO)
+                  if (var10 != null) {
+                     val camera: Camera = MinecraftUtil.getMc().gameRenderer.getMainCamera()
+                     var var11: Vec3 = (vehicle as VehicleEntity).getSeekPos(var10000 as Entity, 1.0F)
+                     if (var11 == null) {
+                        var11 = camera.getPosition()
+                     }
 
-    var entities: List<Entity>? = null
+                     entities = SeekTool.Builder(var10000 as Entity)
+                        .withinRangeSeekWeapon(var10.getSeekRange(), var10.getMaxGuidedRange(), var10.getAffectedByStealthTarget(), var10.getCanGuidedByRadar())
+                        .withinAngle(var11, (vehicle as VehicleEntity).getSeekVec(var10000 as Entity, 1.0F), var10.getSeekAngle())
+                        .baseFilter()
+                        .heightRange(var10.getMinTargetHeight(), var10.getMaxTargetHeight())
+                        .sizeBiggerThan(var10.getMinTargetSize())
+                        .smokeFilter()
+                        .noVehicle()
+                        .noClip()
+                        .notFriendly()
+                        .buildSeekWeapon(var10.getCanGuidedByRadar())
+                  }
+               }
+            }
+         }
+      }
+   }
 
-    override fun shouldRender() = super.shouldRender() && !ClientEventHandler.isEditing
-
-    @SubscribeEvent
-    fun onVehicleMainWeaponHudOverlayClientTick(event: TickEvent.ClientTickEvent) {
-        if (event.phase == TickEvent.Phase.START) return
-        val player = localPlayer ?: return
-        val vehicle = player.vehicle
-        if (vehicle !is VehicleEntity) return
-        val gunData = vehicle.getGunData(player) ?: return
-        val seekInfo = gunData.get(GunProp.SEEK_WEAPON_INFO) ?: return
-
-        val camera = mc.gameRenderer.mainCamera
-        val cameraPos = camera.position
-        val seekVec = vehicle.getSeekVec(player, 1f)
-
-        entities = SeekTool.Builder(player)
-            .withinRangeSeekWeapon(seekInfo.seekRange, seekInfo.maxGuidedRange, seekInfo.affectedByStealthTarget, seekInfo.canGuidedByRadar)
-            .withinAngle(cameraPos, seekVec, seekInfo.seekAngle)
-            .baseFilter()
-            .heightRange(seekInfo.minTargetHeight, seekInfo.maxTargetHeight)
-            .sizeBiggerThan(seekInfo.minTargetSize)
-            .smokeFilter()
-            .noVehicle()
-            .noClip()
-            .notFriendly()
-            .buildSeekWeapon(seekInfo.canGuidedByRadar)
-    }
-
-    override fun RenderContext.render() {
-        val vehicle = player.vehicle
-        if (vehicle !is VehicleEntity) return
-
-        val type: String = vehicle.computed().hudType
-        if (type == EMPTY) return
-
-        val gunData = vehicle.getGunData(player) ?: return
-
-        val poseStack = guiGraphics.pose()
-        poseStack.pushPose()
-
-        RenderSystem.disableDepthTest()
-        RenderSystem.depthMask(false)
-        RenderSystem.enableBlend()
-        RenderSystem.setShader { GameRenderer.getPositionTexShader() }
-        RenderSystem.blendFuncSeparate(
-            GlStateManager.SourceFactor.SRC_ALPHA,
-            GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,
-            GlStateManager.SourceFactor.ONE,
-            GlStateManager.DestFactor.ZERO
-        )
-        RenderSystem.setShaderColor(1f, 1f, 1f, 1f)
-
-        when (type) {
-            LandVehicleHud.ID -> LandVehicleHud.render(
-                vehicle,
-                player,
-                gui,
-                guiGraphics,
-                partialTick,
-                screenWidth,
-                screenHeight
+   public override fun RenderContext.render() {
+      val vehicle: Entity = `$this$render`.getPlayer().getVehicle()
+      if (vehicle is VehicleEntity) {
+         val aircraft: Boolean = AircraftHudRouting.INSTANCE.isAircraft(vehicle as VehicleEntity)
+         val suiteHud: Boolean = aircraft
+            && (
+               HelicopterWtHud.render(
+                     `$this$render`.getGuiGraphics(),
+                     vehicle as VehicleEntity,
+                     `$this$render`.getPlayer() as Player,
+                     `$this$render`.getPartialTick(),
+                     `$this$render`.getScreenWidth(),
+                     `$this$render`.getScreenHeight()
+                  )
+                  || PlaneNoseHud.render(
+                     `$this$render`.getGuiGraphics(),
+                     vehicle as VehicleEntity,
+                     `$this$render`.getPlayer() as Player,
+                     `$this$render`.getPartialTick(),
+                     `$this$render`.getScreenWidth(),
+                     `$this$render`.getScreenHeight()
+                  )
             )
-
-            HelicopterHud.ID -> HelicopterHud.render(
-                vehicle,
-                player,
-                gui,
-                guiGraphics,
-                partialTick,
-                screenWidth,
-                screenHeight
+         if (aircraft && !suiteHud) {
+            ThirdPersonFlightHud.render(
+               `$this$render`.getGuiGraphics(),
+               vehicle as VehicleEntity,
+               `$this$render`.getPartialTick(),
+               `$this$render`.getScreenWidth(),
+               `$this$render`.getScreenHeight()
             )
+         }
 
-            ArtilleryHud.ID -> ArtilleryHud.render(
-                vehicle,
-                player,
-                gui,
-                guiGraphics,
-                partialTick,
-                screenWidth,
-                screenHeight
-            )
+         val type: java.lang.String = (vehicle as VehicleEntity).computed().getHudType()
+         if (!(type == "@Empty")) {
+            val gunData: GunData = (vehicle as VehicleEntity).getGunData(`$this$render`.getPlayer() as Entity)
+            if (gunData != null || type == "@Aircraft") {
+               val poseStack: PoseStack = `$this$render`.getGuiGraphics().pose()
+               poseStack.pushPose()
+               RenderSystem.disableDepthTest()
+               RenderSystem.depthMask(false)
+               RenderSystem.enableBlend()
+               RenderSystem.setShader(VehicleMainWeaponHudOverlay::render$lambda$0)
+               RenderSystem.blendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ZERO)
+               RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F)
+               if (aircraft && !suiteHud && (!`$this$render`.isFirstPerson() || !(vehicle as VehicleEntity).isFixedWingFlightVehicle())) {
+                  AircraftHud.INSTANCE
+                     .renderFlightControls(
+                        vehicle as VehicleEntity,
+                        `$this$render`.getPlayer() as Player,
+                        `$this$render`.getGuiGraphics(),
+                        `$this$render`.getPartialTick(),
+                        `$this$render`.getScreenWidth(),
+                        `$this$render`.getScreenHeight()
+                     )
+               }
 
-            AircraftHud.ID -> AircraftHud.render(
-                vehicle,
-                player,
-                gui,
-                guiGraphics,
-                partialTick,
-                screenWidth,
-                screenHeight
-            )
+               if (!suiteHud && AircraftHudRouting.INSTANCE.legacyFlightHud(aircraft, `$this$render`.isFirstPerson())) {
+                  switch (type.hashCode()) {
+                     case -1585305545:
+                        if (type.equals("@Helicopter")) {
+                           HelicopterHud.INSTANCE
+                              .render(
+                                 vehicle as VehicleEntity,
+                                 `$this$render`.getPlayer() as Player,
+                                 `$this$render`.getGui(),
+                                 `$this$render`.getGuiGraphics(),
+                                 `$this$render`.getPartialTick(),
+                                 `$this$render`.getScreenWidth(),
+                                 `$this$render`.getScreenHeight()
+                              )
+                        }
+                        break
+                     case -1415139098:
+                        if (type.equals("@Artillery")) {
+                           ArtilleryHud.INSTANCE
+                              .render(
+                                 vehicle as VehicleEntity,
+                                 `$this$render`.getPlayer() as Player,
+                                 `$this$render`.getGui(),
+                                 `$this$render`.getGuiGraphics(),
+                                 `$this$render`.getPartialTick(),
+                                 `$this$render`.getScreenWidth(),
+                                 `$this$render`.getScreenHeight()
+                              )
+                        }
+                        break
+                     case -1283513859:
+                        if (type.equals("@OldAircraft")) {
+                           OldAircraftHud.INSTANCE
+                              .render(
+                                 vehicle as VehicleEntity,
+                                 `$this$render`.getPlayer() as Player,
+                                 `$this$render`.getGui(),
+                                 `$this$render`.getGuiGraphics(),
+                                 `$this$render`.getPartialTick(),
+                                 `$this$render`.getScreenWidth(),
+                                 `$this$render`.getScreenHeight()
+                              )
+                        }
+                        break
+                     case -337163402:
+                        if (type.equals("@Aircraft")) {
+                           AircraftHud.INSTANCE
+                              .render(
+                                 vehicle as VehicleEntity,
+                                 `$this$render`.getPlayer() as Player,
+                                 `$this$render`.getGui(),
+                                 `$this$render`.getGuiGraphics(),
+                                 `$this$render`.getPartialTick(),
+                                 `$this$render`.getScreenWidth(),
+                                 `$this$render`.getScreenHeight()
+                              )
+                        }
+                        break
+                     case 61466187:
+                        if (type.equals("@Land")) {
+                           LandVehicleHud.INSTANCE
+                              .render(
+                                 vehicle as VehicleEntity,
+                                 `$this$render`.getPlayer() as Player,
+                                 `$this$render`.getGui(),
+                                 `$this$render`.getGuiGraphics(),
+                                 `$this$render`.getPartialTick(),
+                                 `$this$render`.getScreenWidth(),
+                                 `$this$render`.getScreenHeight()
+                              )
+                        }
+                     default:
+                  }
+               }
 
-            OldAircraftHud.ID -> OldAircraftHud.render(
-                vehicle,
-                player,
-                gui,
-                guiGraphics,
-                partialTick,
-                screenWidth,
-                screenHeight
-            )
-        }
+               val seekInfo: SeekWeaponInfo = if (gunData != null) gunData.get(GunProp.SEEK_WEAPON_INFO) else null
+               if (seekInfo == null) {
+                  poseStack.popPose()
+               } else {
+                  val seekTime: Int = seekInfo.getSeekTime()
+                  if (seekInfo.getOnlyLockEntity() && entities != null) {
+                     val var35: Entity = ClientEventHandler.lockingEntityVehicle
+                     var var36: Entity = ClientEventHandler.nearestEntityVehicle
+                     val var10000: java.util.List = entities
 
-        val seekInfo = gunData.get(GunProp.SEEK_WEAPON_INFO)
-        if (seekInfo == null) {
-            poseStack.popPose()
-            return
-        }
+                     for (Entity e : var10000) {
+                        if (!var38.getType().is(ModTags.EntityTypes.DECOY)) {
+                           val var39: Vec3 = VectorTool.lerpGetEntityBoundingBoxCenter(var38, `$this$render`.getPartialTick())
+                           if (TraceTool.findLookDecoy(
+                                    `$this$render`.getPlayer() as Player,
+                                    `$this$render`.getCameraPos(),
+                                    `$this$render`.getCameraPos().vectorTo(var39).normalize(),
+                                    seekInfo.getSeekRange()
+                                 )
+                                 == null
+                              && VectorToolKt.canSee(var39)
+                              && !seekInfo.getOnlyLockBlock()) {
+                              var var41: Vec3
+                              var var42: Boolean
+                              label164: {
+                                 var41 = VectorToolKt.worldToScreen(var39)
+                                 var42 = ClientEventHandler.lockOnVehicle && var35 != null && var38.getId() == var35.getId()
+                                 val var48: Int = var38.getId()
+                                 val var10001: Int = if (ClientEventHandler.seekingEntityVehicle == null)
+                                    (if (var36 != null) var36.getId() else null)
+                                    else
+                                    (if (ClientEventHandler.seekingEntityVehicle != null) ClientEventHandler.seekingEntityVehicle.getId() else null)
+                                 if (var10001 != null) {
+                                    if (var48 == var10001) {
+                                       var49 = true
+                                       break label164
+                                    }
+                                 }
 
-        val seekTime = seekInfo.seekTime
+                                 var49 = false
+                              }
 
-        if (seekInfo.onlyLockEntity && entities != null) {
-            val targetEntity = ClientEventHandler.lockingEntityVehicle
-            var nearestEntity = ClientEventHandler.nearestEntityVehicle
+                              poseStack.pushPose()
+                              val x: Float = var41.x.toFloat()
+                              val y: Float = var41.y.toFloat()
+                              if (var42) {
+                                 lock = true
+                                 poseStack.pushPose()
+                                 poseStack.translate(x, y, 0.0F)
+                                 val var43: java.lang.String = "${var38.getDisplayName().getString()} [${FormatTool.format1D$default(
+                                    var38.distanceTo.toDouble()(`$this$render`.getPlayer() as Entity), null, 2, null
+                                 )}m]"
+                                 `$this$render`.getGuiGraphics()
+                                    .drawString(`$this$render`.getMc().font, var43, -`$this$render`.getMc().font.width(var43) / 2, -20, 16760191, false)
+                                 poseStack.popPose()
+                                 RenderHelper.blit(poseStack, FRAME_LOCK, x - 12.toFloat(), y - 12.toFloat(), 0.0F, 0.0F, 24.0F, 24.0F, 24.0F, 24.0F, 1.0F)
+                                 var36 = var35
+                                 if (seekInfo.getCalculateTrajectory()) {
+                                    val var50: Vec3 = (vehicle as VehicleEntity)
+                                       .getShootPos(`$this$render`.getPlayer() as Entity, `$this$render`.getPartialTick())
+                                    val var51: Vec3 = VectorTool.lerpGetEntityBoundingBoxCenter(var35, `$this$render`.getPartialTick())
+                                    val var10002: Vec3 = var35.getDeltaMovement().scale(1.25)
+                                    var point0: Vec3 = (vehicle as VehicleEntity)
+                                       .getShootPos(`$this$render`.getPlayer() as Entity, `$this$render`.getPartialTick())
+                                       .add(
+                                          RangeTool.calculateFiringSolution(
+                                                var50,
+                                                var51,
+                                                var10002,
+                                                (vehicle as VehicleEntity).toDouble().getProjectileVelocity(`$this$render`.getPlayer() as Entity),
+                                                (vehicle as VehicleEntity).toDouble().getProjectileGravity(`$this$render`.getPlayer() as Entity)
+                                             )
+                                             .normalize()
+                                             .scale(
+                                                (vehicle as VehicleEntity)
+                                                   .getShootPos(`$this$render`.getPlayer() as Entity, `$this$render`.getPartialTick())
+                                                   .distanceTo(VectorTool.lerpGetEntityBoundingBoxCenter(var35, `$this$render`.getPartialTick()))
+                                             )
+                                       )
+                                    point0 = VectorToolKt.worldToScreen(point0)
+                                    if (VectorToolKt.canSee(point0)) {
+                                       poseStack.pushPose()
+                                       val x0: Float = point0.x.toFloat()
+                                       val y0: Float = point0.y.toFloat()
+                                       val targetHudPos: Vec3 = Vec3(x, y, 0.0)
+                                       val shootHudPos: Vec3 = Vec3(x0, y0, 0.0)
+                                       RenderHelper.blit(
+                                          poseStack, SHOOT_INDICATOR, x0 - 12.toFloat(), y0 - 12.toFloat(), 0.0F, 0.0F, 24.0F, 24.0F, 24.0F, 24.0F, 1.0F
+                                       )
+                                       poseStack.popPose()
+                                       val dis: Double = targetHudPos.distanceTo(shootHudPos)
 
-            for (e in entities!!) {
-                if (e.type.`is`(ModTags.EntityTypes.DECOY)) continue
-                val pos3 = lerpGetEntityBoundingBoxCenter(e, partialTick)
-                val decoy = TraceTool.findLookDecoy(player, cameraPos, cameraPos.vectorTo(pos3).normalize(), seekInfo.seekRange)
+                                       for (double i = 3.0; i < dis - 3; i += 3.0) {
+                                          val p0: Vec3 = targetHudPos.add(targetHudPos.vectorTo(shootHudPos).normalize().scale(i))
+                                          RenderHelper.blit(
+                                             poseStack, BLOCK, (p0.x - 0.5).toFloat(), (p0.y - 0.5).toFloat(), 0.0F, 0.0F, 1.0F, 1.0F, 1.0F, 1.0F, 1.0F
+                                          )
+                                       }
+                                    }
+                                 }
+                              } else if (var49 && !lock) {
+                                 lerpLock = Mth.lerp(`$this$render`.getPartialTick(), lerpLock, ClientEventHandler.seekingTimeVehicle.toFloat())
+                                 val lockTime: Float = RangesKt.coerceIn((seekTime.toFloat() - lerpLock) * (20.0F / seekTime.toFloat()), 0.0F, 20.0F)
+                                 if (ClientEventHandler.seekingTimeVehicle > 0) {
+                                    RenderHelper.blit(poseStack, IND_1, x - 12.toFloat(), y - 12.toFloat() - lockTime, 0.0F, 0.0F, 24.0F, 24.0F, 24.0F, 24.0F, 1.0F)
+                                    RenderHelper.blit(poseStack, IND_2, x - 12.toFloat(), y - 12.toFloat() + lockTime, 0.0F, 0.0F, 24.0F, 24.0F, 24.0F, 24.0F, 1.0F)
+                                    RenderHelper.blit(poseStack, IND_3, x - 12.toFloat() - lockTime, y - 12.toFloat(), 0.0F, 0.0F, 24.0F, 24.0F, 24.0F, 24.0F, 1.0F)
+                                    RenderHelper.blit(poseStack, IND_4, x - 12.toFloat() + lockTime, y - 12.toFloat(), 0.0F, 0.0F, 24.0F, 24.0F, 24.0F, 24.0F, 1.0F)
+                                 }
 
-                if (decoy == null && pos3.canBeSeen() && !seekInfo.onlyLockBlock) {
-                    val point = pos3.worldToScreen()
-                    val lockOn = ClientEventHandler.lockOnVehicle && targetEntity != null && e.id == targetEntity.id
-                    val nearest =
-                        e.id == (if (ClientEventHandler.seekingEntityVehicle == null) nearestEntity?.id else ClientEventHandler.seekingEntityVehicle?.id)
+                                 if (ClientEventHandler.seekingTimeVehicle == 0) {
+                                    poseStack.pushPose()
+                                    poseStack.translate(x, y, 0.0F)
+                                    val str: java.lang.String = "[${ModKeyMappings.VEHICLE_SEEK.getKey().getDisplayName().getString()}]"
+                                    `$this$render`.getGuiGraphics()
+                                       .drawString(`$this$render`.getMc().font, str, -`$this$render`.getMc().font.width(str) / 2, 10, 16760191, false)
+                                    poseStack.popPose()
+                                 }
 
-                    poseStack.pushPose()
-                    val x = point.x.toFloat()
-                    val y = point.y.toFloat()
-
-                    if (lockOn) {
-                        lock = true
-
-                        poseStack.pushPose()
-                        poseStack.translate(x, y, 0f)
-                        val str = "${e.displayName.string} [${FormatTool.format1D(e.distanceTo(player).toDouble())}m]"
-                        guiGraphics.drawString(
-                            mc.font,
-                            str,
-                            -mc.font.width(str) / 2,
-                            -20,
-                            0xFFBD7F,
-                            false
-                        )
-                        poseStack.popPose()
-
-                        RenderHelper.blit(poseStack, FRAME_LOCK, x - 12, y - 12, 0f, 0f, 24f, 24f, 24f, 24f, 1f)
-                        nearestEntity = targetEntity
-                        if (seekInfo.calculateTrajectory) {
-                            val shootVector = calculateFiringSolution(
-                                vehicle.getShootPos(player, partialTick),
-                                lerpGetEntityBoundingBoxCenter(targetEntity, partialTick),
-                                targetEntity.deltaMovement.scale(1.25),
-                                vehicle.getProjectileVelocity(player).toDouble(),
-                                vehicle.getProjectileGravity(player).toDouble()
-                            ).normalize()
-                            val shootPos: Vec3 = vehicle.getShootPos(player, partialTick).add(
-                                shootVector.scale(
-                                    vehicle.getShootPos(player, partialTick).distanceTo(
-                                        lerpGetEntityBoundingBoxCenter(targetEntity, partialTick)
-                                    )
-                                )
-                            )
-                            val point0 = shootPos.worldToScreen()
-
-                            if (shootPos.canBeSeen()) {
-                                poseStack.pushPose()
-                                val x0 = point0.x.toFloat()
-                                val y0 = point0.y.toFloat()
-
-                                val targetHudPos = Vec3(x.toDouble(), y.toDouble(), 0.0)
-                                val shootHudPos = Vec3(x0.toDouble(), y0.toDouble(), 0.0)
-
-                                RenderHelper.blit(
+                                 poseStack.pushPose()
+                                 poseStack.translate(x, y, 0.0F)
+                                 val var44: java.lang.String = "${var38.getDisplayName().getString()} [${FormatTool.format1D$default(
+                                    var38.distanceTo.toDouble()(`$this$render`.getPlayer() as Entity), null, 2, null
+                                 )}m]"
+                                 `$this$render`.getGuiGraphics()
+                                    .drawString(`$this$render`.getMc().font, var44, -`$this$render`.getMc().font.width(var44) / 2, -20, 16760191, false)
+                                 poseStack.popPose()
+                                 RenderHelper.blit(
                                     poseStack,
-                                    SHOOT_INDICATOR,
-                                    x0 - 12,
-                                    y0 - 12,
-                                    0f,
-                                    0f,
-                                    24f,
-                                    24f,
-                                    24f,
-                                    24f,
-                                    1f
-                                )
-                                poseStack.popPose()
+                                    if (ClientEventHandler.seekingTimeVehicle > 0) FRAME_TARGET else FRAME_TARGET_TRIANGLE,
+                                    x - 12.toFloat(),
+                                    y - 12.toFloat(),
+                                    0.0F,
+                                    0.0F,
+                                    24.0F,
+                                    24.0F,
+                                    24.0F,
+                                    24.0F,
+                                    1.0F
+                                 )
+                              } else {
+                                 RenderHelper.blit(poseStack, FRAME_GREEN, x - 12.toFloat(), y - 12.toFloat(), 0.0F, 0.0F, 24.0F, 24.0F, 24.0F, 24.0F, 1.0F)
+                              }
 
-                                val dis = targetHudPos.distanceTo(shootHudPos)
-                                var i = 3.0
-                                while (i < dis - 3) {
-                                    val toVec = targetHudPos.vectorTo(shootHudPos).normalize()
-                                    val p0 = targetHudPos.add(toVec.scale(i))
-                                    RenderHelper.blit(
-                                        poseStack,
-                                        BLOCK,
-                                        (p0.x - 0.5).toFloat(),
-                                        (p0.y - 0.5).toFloat(),
-                                        0f,
-                                        0f,
-                                        1f,
-                                        1f,
-                                        1f,
-                                        1f,
-                                        1f
-                                    )
-                                    i += 3.0
-                                }
-                            }
+                              poseStack.popPose()
+                           }
                         }
-                    } else if (nearest && !lock) {
-                        lerpLock = Mth.lerp(partialTick, lerpLock, ClientEventHandler.seekingTimeVehicle.toFloat())
-                        val lockTime = ((seekTime - lerpLock) * (20f / seekTime)).coerceIn(0f, 20f)
-                        if (ClientEventHandler.seekingTimeVehicle > 0) {
-                            RenderHelper.blit(
-                                poseStack,
-                                IND_1,
-                                x - 12,
-                                y - 12 - lockTime,
-                                0f,
-                                0f,
-                                24f,
-                                24f,
-                                24f,
-                                24f,
-                                1f
-                            )
-                            RenderHelper.blit(
-                                poseStack,
-                                IND_2,
-                                x - 12,
-                                y - 12 + lockTime,
-                                0f,
-                                0f,
-                                24f,
-                                24f,
-                                24f,
-                                24f,
-                                1f
-                            )
-                            RenderHelper.blit(
-                                poseStack,
-                                IND_3,
-                                x - 12 - lockTime,
-                                y - 12,
-                                0f,
-                                0f,
-                                24f,
-                                24f,
-                                24f,
-                                24f,
-                                1f
-                            )
-                            RenderHelper.blit(
-                                poseStack,
-                                IND_4,
-                                x - 12 + lockTime,
-                                y - 12,
-                                0f,
-                                0f,
-                                24f,
-                                24f,
-                                24f,
-                                24f,
-                                1f
-                            )
+                     }
+                  } else {
+                     val pos: Vec3 = ClientEventHandler.lockingPosVehicle
+                     if (ClientEventHandler.lockingPosVehicle != null) {
+                        val lockOnx: Boolean = ClientEventHandler.lockOnVehicle
+                        val pointx: Vec3 = VectorToolKt.worldToScreen(ClientEventHandler.lockingPosVehicle)
+                        if (VectorToolKt.canSee(pos)) {
+                           poseStack.pushPose()
+                           val x: Float = pointx.x.toFloat()
+                           val y: Float = pointx.y.toFloat()
+                           lerpLock = Mth.lerp(`$this$render`.getPartialTick(), lerpLock, ClientEventHandler.seekingTimeVehicle.toFloat())
+                           val lockTimex: Float = RangesKt.coerceIn((seekTime.toFloat() - lerpLock) * (20.0F / seekTime.toFloat()), 0.0F, 20.0F)
+                           if (ClientEventHandler.seekingTimeVehicle > 0 && !lockOnx) {
+                              RenderHelper.blit(poseStack, IND_1, x - 12.toFloat(), y - 12.toFloat() - lockTimex, 0.0F, 0.0F, 24.0F, 24.0F, 24.0F, 24.0F, 1.0F)
+                              RenderHelper.blit(poseStack, IND_2, x - 12.toFloat(), y - 12.toFloat() + lockTimex, 0.0F, 0.0F, 24.0F, 24.0F, 24.0F, 24.0F, 1.0F)
+                              RenderHelper.blit(poseStack, IND_3, x - 12.toFloat() - lockTimex, y - 12.toFloat(), 0.0F, 0.0F, 24.0F, 24.0F, 24.0F, 24.0F, 1.0F)
+                              RenderHelper.blit(poseStack, IND_4, x - 12.toFloat() + lockTimex, y - 12.toFloat(), 0.0F, 0.0F, 24.0F, 24.0F, 24.0F, 24.0F, 1.0F)
+                           }
+
+                           if (ClientEventHandler.seekingTimeVehicle == 0) {
+                              poseStack.pushPose()
+                              poseStack.translate(x, y, 0.0F)
+                              val string: java.lang.String = "[${ModKeyMappings.VEHICLE_SEEK.getKey().getDisplayName().getString()}]"
+                              `$this$render`.getGuiGraphics()
+                                 .drawString(`$this$render`.getMc().font, string, -`$this$render`.getMc().font.width(string) / 2, 10, 16760191, false)
+                              poseStack.popPose()
+                           }
+
+                           RenderHelper.blit(
+                              poseStack, if (lockOnx) FRAME_LOCK else FRAME_TARGET, x - 12.toFloat(), y - 12.toFloat(), 0.0F, 0.0F, 24.0F, 24.0F, 24.0F, 24.0F, 1.0F
+                           )
+                           poseStack.popPose()
                         }
+                     }
+                  }
 
-                        if (ClientEventHandler.seekingTimeVehicle == 0) {
-                            poseStack.pushPose()
-                            poseStack.translate(x, y, 0f)
-                            val string = "[" + ModKeyMappings.VEHICLE_SEEK.key.displayName.string + "]"
-                            val width = mc.font.width(string)
-                            guiGraphics.drawString(
-                                mc.font,
-                                string,
-                                -width / 2,
-                                10,
-                                0xFFBD7F,
-                                false
-                            )
-                            poseStack.popPose()
-                        }
-
-                        poseStack.pushPose()
-                        poseStack.translate(x, y, 0f)
-                        val str = "${e.displayName.string} [${FormatTool.format1D(e.distanceTo(player).toDouble())}m]"
-                        guiGraphics.drawString(
-                            mc.font,
-                            str,
-                            -mc.font.width(str) / 2,
-                            -20,
-                            0xFFBD7F,
-                            false
-                        )
-                        poseStack.popPose()
-
-                        RenderHelper.blit(
-                            poseStack,
-                            if (ClientEventHandler.seekingTimeVehicle > 0) FRAME_TARGET else FRAME_TARGET_TRIANGLE,
-                            x - 12,
-                            y - 12,
-                            0f,
-                            0f,
-                            24f,
-                            24f,
-                            24f,
-                            24f,
-                            1f
-                        )
-                    } else {
-                        RenderHelper.blit(poseStack, FRAME_GREEN, x - 12, y - 12, 0f, 0f, 24f, 24f, 24f, 24f, 1f)
-                    }
-                    poseStack.popPose()
-                }
+                  poseStack.popPose()
+               }
             }
-        } else {
-            val pos = ClientEventHandler.lockingPosVehicle
-            if (pos != null) {
-                val lockOn = ClientEventHandler.lockOnVehicle
-                val point = pos.worldToScreen()
-                if (pos.canBeSeen()) {
-                    poseStack.pushPose()
-                    val x = point.x.toFloat()
-                    val y = point.y.toFloat()
-                    lerpLock = Mth.lerp(partialTick, lerpLock, ClientEventHandler.seekingTimeVehicle.toFloat())
-                    val lockTime = ((seekTime - lerpLock) * (20f / seekTime)).coerceIn(0f, 20f)
-                    if (ClientEventHandler.seekingTimeVehicle > 0 && !lockOn) {
-                        RenderHelper.blit(poseStack, IND_1, x - 12, y - 12 - lockTime, 0f, 0f, 24f, 24f, 24f, 24f, 1f)
-                        RenderHelper.blit(poseStack, IND_2, x - 12, y - 12 + lockTime, 0f, 0f, 24f, 24f, 24f, 24f, 1f)
-                        RenderHelper.blit(poseStack, IND_3, x - 12 - lockTime, y - 12, 0f, 0f, 24f, 24f, 24f, 24f, 1f)
-                        RenderHelper.blit(poseStack, IND_4, x - 12 + lockTime, y - 12, 0f, 0f, 24f, 24f, 24f, 24f, 1f)
-                    }
+         }
+      }
+   }
 
-                    if (ClientEventHandler.seekingTimeVehicle == 0) {
-                        poseStack.pushPose()
-                        poseStack.translate(x, y, 0f)
-                        val string = "[" + ModKeyMappings.VEHICLE_SEEK.key.displayName.string + "]"
-                        val width = mc.font.width(string)
-                        guiGraphics.drawString(
-                            mc.font,
-                            string,
-                            -width / 2,
-                            10,
-                            0xFFBD7F,
-                            false
-                        )
-                        poseStack.popPose()
-                    }
+   @JvmStatic
+   public fun renderEnergyInfo(vehicle: VehicleEntity, guiGraphics: GuiGraphics, screenWidth: Int, screenHeight: Int, font: Font) {
+      if (vehicle.isOperationalPowerLimited() && vehicle.hasEnergyStorage()) {
+         if (vehicle.getEnergy() < 0.02 * vehicle.getMaxEnergy()) {
+            guiGraphics.drawString(font, Component.literal("NO POWER!") as Component, screenWidth / 2 - 144, screenHeight / 2 + 14, -65536, false)
+         } else if (vehicle.getEnergy() < 0.2 * vehicle.getMaxEnergy()) {
+            guiGraphics.drawString(font, Component.literal("LOW POWER") as Component, screenWidth / 2 - 144, screenHeight / 2 + 14, 16739072, false)
+         }
+      }
+   }
 
-                    RenderHelper.blit(
-                        poseStack,
-                        if (lockOn) FRAME_LOCK else FRAME_TARGET,
-                        x - 12,
-                        y - 12,
-                        0f,
-                        0f,
-                        24f,
-                        24f,
-                        24f,
-                        24f,
-                        1f
-                    )
-                    poseStack.popPose()
-                }
-            }
-        }
+   @JvmStatic
+   public fun renderWeaponInfoFirst(
+      guiGraphics: GuiGraphics,
+      vehicle: VehicleEntity,
+      player: Player?,
+      data: GunData,
+      font: Font,
+      screenWidth: Int,
+      screenHeight: Int,
+      color: Int
+   ) {
+      if (!vehicle.usesGroundVehicleWeaponScheme()) {
+         val heat: Int = vehicle.getWeaponHeat(player as LivingEntity)
+         val component: Component = vehicle.firstPersonAmmoComponent(data, player)
+         guiGraphics.drawString(
+            font,
+            component,
+            (screenWidth - font.width(component as FormattedText)) / 2,
+            screenHeight - 65,
+            MathTool.getGradientColor(color, 16711680, heat, 2),
+            false
+         )
+      }
+   }
 
-        poseStack.popPose()
-    }
-
-    /**
-     * 通用渲染方法，在低电量时渲染警告
-     */
-    @JvmStatic
-    fun renderEnergyInfo(
-        vehicle: VehicleEntity,
-        guiGraphics: GuiGraphics,
-        screenWidth: Int,
-        screenHeight: Int,
-        font: Font
-    ) {
-        if (!vehicle.hasEnergyStorage()) return
-
-        if (vehicle.energy < 0.02 * vehicle.maxEnergy) {
+   @JvmStatic
+   public fun renderWeaponInfoThird(guiGraphics: GuiGraphics, vehicle: VehicleEntity, player: Player?, data: GunData, font: Font) {
+      if (!vehicle.usesGroundVehicleWeaponScheme()) {
+         if (vehicle.hasWeapon()) {
             guiGraphics.drawString(
-                font,
-                Component.literal("NO POWER!"),
-                screenWidth / 2 - 144,
-                screenHeight / 2 + 14,
-                -65536,
-                false
+               font,
+               vehicle.thirdPersonAmmoComponent(data, player),
+               30,
+               -9,
+               Mth.hsvToRgb(0.0F, vehicle.getWeaponHeat(player as LivingEntity).toFloat() / 100.0F, 1.0F),
+               false
             )
-        } else if (vehicle.energy < 0.2 * vehicle.maxEnergy) {
-            guiGraphics.drawString(
-                font,
-                Component.literal("LOW POWER"),
-                screenWidth / 2 - 144,
-                screenHeight / 2 + 14,
-                0xFF6B00,
-                false
-            )
-        }
-    }
+         }
+      }
+   }
 
-    @JvmStatic
-    fun renderWeaponInfoFirst(
-        guiGraphics: GuiGraphics,
-        vehicle: VehicleEntity,
-        player: Player?,
-        data: GunData,
-        font: Font,
-        screenWidth: Int,
-        screenHeight: Int,
-        color: Int
-    ) {
-        val heat = vehicle.getWeaponHeat(player)
-        val component = vehicle.firstPersonAmmoComponent(data, player)
+   @JvmStatic
+   public fun renderWeaponInfoThirdAir(guiGraphics: GuiGraphics, vehicle: VehicleEntity, player: Player?, data: GunData, font: Font) {
+      if (!vehicle.usesGroundVehicleWeaponScheme()) {
+         if (vehicle.hasWeapon()) {
+            val heat: Float = vehicle.getWeaponHeat(player as LivingEntity) / 100.0F
+            val component: Component = vehicle.thirdPersonAmmoComponent(data, player)
+            guiGraphics.drawString(font, component, -font.width(component as FormattedText) / 2, -9, Mth.hsvToRgb(0.0F, heat, 1.0F), false)
+         }
+      }
+   }
 
-        guiGraphics.drawString(
-            font, component, (screenWidth - font.width(component)) / 2, screenHeight - 65,
-            getGradientColor(color, 0xFF0000, heat, 2), false
-        )
-    }
+   public fun getAroundPos(direction: Vec3, center: Vec3, radius: Double): Vec3 {
+      val directionx: Vec3 = direction.normalize()
+      val u: Vec3 = this.getRandomPerpendicular(directionx).normalize()
+      val v: Vec3 = directionx.cross(u).normalize()
+      val var10000: Vec3 = center.add(
+         radius * (Math.cos(Math.PI * 2) * u.x + Math.sin(Math.PI * 2) * v.x),
+         radius * (Math.cos(Math.PI * 2) * u.y + Math.sin(Math.PI * 2) * v.y),
+         radius * (Math.cos(Math.PI * 2) * u.z + Math.sin(Math.PI * 2) * v.z)
+      )
+      return var10000
+   }
 
-    @JvmStatic
-    fun renderWeaponInfoThird(
-        guiGraphics: GuiGraphics,
-        vehicle: VehicleEntity,
-        player: Player?,
-        data: GunData,
-        font: Font
-    ) {
-        if (!vehicle.hasWeapon()) return
+   private fun getRandomPerpendicular(dir: Vec3): Vec3 {
+      val candidate1: Vec3 = Vec3(dir.y, -dir.x, 0.0)
+      return if (candidate1.lengthSqr() > 1.0E-4) candidate1 else Vec3(0.0, dir.z, -dir.y)
+   }
 
-        val heat = vehicle.getWeaponHeat(player) / 100f
-        val component = vehicle.thirdPersonAmmoComponent(data, player)
-
-        guiGraphics.drawString(font, component, 30, -9, Mth.hsvToRgb(0f, heat, 1f), false)
-    }
-
-    @JvmStatic
-    fun renderWeaponInfoThirdAir(
-        guiGraphics: GuiGraphics,
-        vehicle: VehicleEntity,
-        player: Player?,
-        data: GunData,
-        font: Font
-    ) {
-        if (!vehicle.hasWeapon()) return
-
-        val heat = vehicle.getWeaponHeat(player) / 100f
-        val component = vehicle.thirdPersonAmmoComponent(data, player)
-        val length = font.width(component)
-
-        guiGraphics.drawString(font, component, -length / 2, -9, Mth.hsvToRgb(0f, heat, 1f), false)
-    }
-
-    fun getAroundPos(direction: Vec3, center: Vec3, radius: Double): Vec3 {
-        var direction = direction
-        direction = direction.normalize()
-
-        // 构建垂直正交基
-        val randomPerp: Vec3 = getRandomPerpendicular(direction)
-        val u = randomPerp.normalize()
-        val v = direction.cross(u).normalize()
-
-        val theta = 2 * Math.PI
-        val xOffset = radius * (cos(theta) * u.x + sin(theta) * v.x)
-        val yOffset = radius * (cos(theta) * u.y + sin(theta) * v.y)
-        val zOffset = radius * (cos(theta) * u.z + sin(theta) * v.z)
-
-        return center.add(xOffset, yOffset, zOffset)
-    }
-
-    private fun getRandomPerpendicular(dir: Vec3): Vec3 {
-        val candidate1 = Vec3(dir.y, -dir.x, 0.0) // 在XY平面垂直
-        if (candidate1.lengthSqr() > 1e-4) return candidate1
-        return Vec3(0.0, dir.z, -dir.y) // 备用垂直向量
-    }
+   @JvmStatic
+   fun `render$lambda$0`(): ShaderInstance {
+      return GameRenderer.getPositionTexShader()
+   }
 }

@@ -1,331 +1,348 @@
 package com.atsuishio.superbwarfare.client.overlay
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.client.RenderHelper
-import com.atsuishio.superbwarfare.client.overlay.IFFOverlay.FRIENDLY_ARTILLERY
-import com.atsuishio.superbwarfare.client.overlay.IFFOverlay.FRIENDLY_INDICATOR
 import com.atsuishio.superbwarfare.entity.vehicle.DroneEntity
 import com.atsuishio.superbwarfare.event.ClientEventHandler
 import com.atsuishio.superbwarfare.init.ModItems
-import com.atsuishio.superbwarfare.item.misc.ArtilleryIndicatorItem
-import com.atsuishio.superbwarfare.item.misc.firingParameters
-import com.atsuishio.superbwarfare.tools.*
-import com.atsuishio.superbwarfare.tools.FormatTool.format1D
-import com.atsuishio.superbwarfare.tools.VectorTool.lerpGetEntityBoundingBoxCenter
-import com.mojang.blaze3d.platform.GlStateManager
+import com.atsuishio.superbwarfare.item.misc.FiringParametersItemKt
+import com.atsuishio.superbwarfare.tools.EntityFindUtil
+import com.atsuishio.superbwarfare.tools.FormatTool
+import com.atsuishio.superbwarfare.tools.MinecraftUtil
+import com.atsuishio.superbwarfare.tools.SeekTool
+import com.atsuishio.superbwarfare.tools.TraceTool
+import com.atsuishio.superbwarfare.tools.VectorTool
+import com.atsuishio.superbwarfare.tools.VectorToolKt
+import com.mojang.blaze3d.platform.GlStateManager.DestFactor
+import com.mojang.blaze3d.platform.GlStateManager.SourceFactor
 import com.mojang.blaze3d.systems.RenderSystem
+import com.mojang.blaze3d.vertex.PoseStack
 import net.minecraft.client.CameraType
 import net.minecraft.client.Minecraft
+import net.minecraft.client.gui.Font
+import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.multiplayer.ClientPacketListener
 import net.minecraft.client.renderer.GameRenderer
-import net.minecraft.nbt.Tag
+import net.minecraft.client.renderer.ShaderInstance
+import net.minecraft.core.BlockPos
+import net.minecraft.nbt.CompoundTag
+import net.minecraft.nbt.ListTag
 import net.minecraft.network.chat.Component
+import net.minecraft.network.chat.MutableComponent
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.Entity
+import net.minecraft.world.item.Item
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.ClipContext
+import net.minecraft.world.level.Level
+import net.minecraft.world.level.ClipContext.Block
+import net.minecraft.world.level.ClipContext.Fluid
 import net.minecraft.world.phys.Vec3
 import net.minecraftforge.api.distmarker.Dist
 import net.minecraftforge.api.distmarker.OnlyIn
 
 @OnlyIn(Dist.CLIENT)
-object DroneHudOverlay : CommonOverlay("drone_hud") {
-    private val FRAME = loc("textures/overlay/frame/frame.png")
-    private val TV_FRAME = loc("textures/overlay/vehicle/land/tv_frame.png")
-    private val CROSSHAIR = loc("textures/overlay/vehicle/crosshair/third_camera.png")
-    private val DRONE_FOV = loc("textures/overlay/drone/drone_fov.png")
-    private val DRONE_FOV_MOVE = loc("textures/overlay/drone/drone_fov_move.png")
+public object DroneHudOverlay : CommonOverlay("drone_hud") {
+   private final val FRAME: ResourceLocation = Mod.Companion.loc("textures/overlay/frame/frame.png")
+   private final val CROSSHAIR: ResourceLocation = Mod.Companion.loc("textures/overlay/vehicle/crosshair/third_camera.png")
+   private final val DRONE_FOV: ResourceLocation = Mod.Companion.loc("textures/overlay/drone/drone_fov.png")
+   private final val DRONE_FOV_MOVE: ResourceLocation = Mod.Companion.loc("textures/overlay/drone/drone_fov_move.png")
+   private final val INDICATOR: ResourceLocation = Mod.Companion.loc("textures/overlay/spyglass/indicator.png")
 
-    private val INDICATOR = loc("textures/overlay/spyglass/indicator.png")
+   public final val maxDistance: Int
+      public final get() {
+         val var10000: ClientPacketListener = MinecraftUtil.getMc().getConnection()
+         return (if (var10000 != null) var10000.serverSimulationDistance else 16) * 16
+      }
 
-    val maxDistance: Int
-        get() {
-            return (mc.connection?.serverSimulationDistance ?: 16) * 16
-        }
 
-    override fun RenderContext.render() {
-        val poseStack = guiGraphics.pose()
-        val stack = player.mainHandItem
-
-        poseStack.pushPose()
-
-        RenderSystem.disableDepthTest()
-        RenderSystem.depthMask(false)
-        RenderSystem.enableBlend()
-        RenderSystem.setShader { GameRenderer.getPositionTexShader() }
-        RenderSystem.blendFuncSeparate(
-            GlStateManager.SourceFactor.SRC_ALPHA,
-            GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,
-            GlStateManager.SourceFactor.ONE,
-            GlStateManager.DestFactor.ZERO
-        )
-        RenderSystem.setShaderColor(1f, 1f, 1f, 1f)
-
-        val firstPerson =
-            Minecraft.getInstance().options.cameraType == CameraType.FIRST_PERSON || Minecraft.getInstance().options.cameraType == CameraType.THIRD_PERSON_BACK
-
-        if (stack.`is`(ModItems.MONITOR.get()) && stack.getOrCreateTag().getBoolean("Using") && stack.getOrCreateTag()
-                .getBoolean("Linked")
-        ) {
-            if (firstPerson) {
-                guiGraphics.blit(CROSSHAIR, screenWidth / 2 - 16, screenHeight / 2 - 16, 0f, 0f, 32, 32, 32, 32)
-                guiGraphics.blit(DRONE_FOV, screenWidth / 2 + 100, screenHeight / 2 - 64, 0f, 0f, 64, 129, 64, 129)
-                val addW = (screenWidth / screenHeight) * 48
-                val addH = (screenWidth / screenHeight) * 27
-                RenderHelper.preciseBlit(
-                    guiGraphics,
-                    TV_FRAME,
-                    -addW.toFloat() / 2,
-                    -addH.toFloat() / 2,
-                    10f,
-                    0f,
-                    0f,
-                    (screenWidth + addW).toFloat(),
-                    (screenHeight + addH).toFloat(),
-                    (screenWidth + addW).toFloat(),
-                    (screenHeight + addH).toFloat()
-                )
-
-                RenderHelper.preciseBlit(
-                    guiGraphics,
-                    DRONE_FOV_MOVE,
-                    screenWidth.toFloat() / 2 + 100,
-                    (screenHeight / 2f - 64 - ((ClientEventHandler.droneFovLerp - 1) * 23.8)).toFloat(),
-                    0f,
-                    0f,
-                    64f,
-                    129f,
-                    64f,
-                    129f
-                )
-                guiGraphics.drawString(
-                    mc.font,
-                    Component.literal(format1D(ClientEventHandler.droneFovLerp, "x")),
-                    screenWidth / 2 + 144,
-                    screenHeight / 2 + 56 - ((ClientEventHandler.droneFovLerp - 1) * 23.8).toInt(),
-                    -1,
-                    false
-                )
-
-                val entity = EntityFindUtil.findDrone(player.level(), stack.getOrCreateTag().getString("LinkedDrone"))
-
-                if (entity != null) {
-                    var lookAtEntity = false
-                    val distance = player.position().subtract(entity.position()).horizontalDistance()
-
-                    val result = entity.level().clip(
-                        ClipContext(
-                            cameraPos, cameraPos.add(entity.getViewVector(1f).scale(512.0)),
-                            ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, entity
+   public override fun RenderContext.render() {
+      val poseStack: PoseStack = `$this$render`.getGuiGraphics().pose()
+      val stack: ItemStack = `$this$render`.getPlayer().getMainHandItem()
+      poseStack.pushPose()
+      RenderSystem.disableDepthTest()
+      RenderSystem.depthMask(false)
+      RenderSystem.enableBlend()
+      RenderSystem.setShader(DroneHudOverlay::render$lambda$0)
+      RenderSystem.blendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ZERO)
+      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F)
+      val firstPerson: Boolean = Minecraft.getInstance().options.getCameraType() === CameraType.FIRST_PERSON
+         || Minecraft.getInstance().options.getCameraType() === CameraType.THIRD_PERSON_BACK
+      if (stack.is(ModItems.MONITOR.get() as Item) && stack.getOrCreateTag().getBoolean("Using") && stack.getOrCreateTag().getBoolean("Linked")) {
+         if (firstPerson) {
+            `$this$render`.getGuiGraphics()
+               .blit(CROSSHAIR, `$this$render`.getScreenWidth() / 2 - 16, `$this$render`.getScreenHeight() / 2 - 16, 0.0F, 0.0F, 32, 32, 32, 32)
+            `$this$render`.getGuiGraphics()
+               .blit(DRONE_FOV, `$this$render`.getScreenWidth() / 2 + 100, `$this$render`.getScreenHeight() / 2 - 64, 0.0F, 0.0F, 64, 129, 64, 129)
+            RenderHelper.preciseBlit(
+               `$this$render`.getGuiGraphics(),
+               DRONE_FOV_MOVE,
+               (float)`$this$render`.getScreenWidth() / 2.toFloat() + 100.toFloat(),
+               (float)((double)((float)`$this$render`.getScreenHeight() / 2.0F - 64.toFloat()) - (ClientEventHandler.droneFovLerp - 1.toDouble()) * 23.8),
+               0.0F,
+               0.0F,
+               64.0F,
+               129.0F,
+               64.0F,
+               129.0F
+            )
+            `$this$render`.getGuiGraphics()
+               .drawString(
+                  `$this$render`.getMc().font,
+                  Component.literal(FormatTool.format1D(ClientEventHandler.droneFovLerp, "x")) as Component,
+                  `$this$render`.getScreenWidth() / 2 + 144,
+                  `$this$render`.getScreenHeight() / 2 + 56 - (int)((ClientEventHandler.droneFovLerp - 1.toDouble()) * 23.8),
+                  -1,
+                  false
+               )
+            var var10000: Level = `$this$render`.getPlayer().level()
+            val var10001: java.lang.String = stack.getOrCreateTag().getString("LinkedDrone")
+            val team: DroneEntity = EntityFindUtil.findDrone(var10000, var10001)
+            if (team != null) {
+               var pos: Boolean = false
+               val point: Double = `$this$render`.getPlayer().position().subtract(team.position()).horizontalDistance()
+               val targetY: Double = `$this$render`.getCameraPos()
+                  .distanceTo(
+                     team.level()
+                        .clip(
+                           ClipContext(
+                              `$this$render`.getCameraPos(),
+                              `$this$render`.getCameraPos().add(team.getViewVector(1.0F).scale(512.0)),
+                              Block.OUTLINE,
+                              Fluid.NONE,
+                              team
+                           )
                         )
-                    )
-                    val hitPos = result.getLocation()
+                        .getLocation()
+                  )
+               var targetZ: Double = 0.0
+               val posx: Entity = TraceTool.droneFindLookingEntity(team, `$this$render`.getCameraPos(), 512.0, `$this$render`.getPartialTick())
+               if (posx != null) {
+                  pos = true
+                  targetZ = team.distanceTo(posx)
+               }
 
-                    val blockRange = cameraPos.distanceTo(hitPos)
+               var tags: Int = -1
+               if (point > this.getMaxDistance() - 48) {
+                  `$this$render`.getGuiGraphics()
+                     .drawString(
+                        `$this$render`.getMc().font,
+                        Component.translatable("tips.superbwarfare.drone.warning") as Component,
+                        `$this$render`.getScreenWidth() / 2 - 18,
+                        `$this$render`.getScreenHeight() / 2 - 47,
+                        -65536,
+                        false
+                     )
+                  tags = -65536
+               }
 
-                    var entityRange = 0.0
+               val var48: GuiGraphics = `$this$render`.getGuiGraphics()
+               val var55: Font = `$this$render`.getMc().font
+               var var10002: MutableComponent = Component.translatable("tips.superbwarfare.drone.distance")
+               var var10003: MutableComponent = Component.literal(FormatTool.format1D(point, "m"))
+               var48.drawString(
+                  var55,
+                  MinecraftUtil.plus(var10002, var10003 as Component) as Component,
+                  `$this$render`.getScreenWidth() / 2 + 10,
+                  `$this$render`.getScreenHeight() / 2 + 33,
+                  tags,
+                  false
+               )
+               val var49: GuiGraphics = `$this$render`.getGuiGraphics()
+               val var56: Font = `$this$render`.getMc().font
+               var10002 = Component.translatable("tips.superbwarfare.drone.health")
+               var10003 = Component.literal(
+                  "${FormatTool.format1D$default(team.getHealth().toDouble(), null, 2, null)} / ${FormatTool.format1D$default(
+                     team.getMaxHealth().toDouble(), null, 2, null
+                  )}"
+               )
+               var49.drawString(
+                  var56,
+                  MinecraftUtil.plus(var10002, var10003 as Component) as Component,
+                  `$this$render`.getScreenWidth() / 2 - 77,
+                  `$this$render`.getScreenHeight() / 2 + 33,
+                  -1,
+                  false
+               )
+               if (!team.getEntityData().get(DroneEntity.IS_KAMIKAZE) as java.lang.Boolean) {
+                  val var50: GuiGraphics = `$this$render`.getGuiGraphics()
+                  val var57: Font = `$this$render`.getMc().font
+                  var10002 = Component.translatable("tips.superbwarfare.drone.ammo")
+                  var10003 = Component.literal("${team.getAmmo()} / ${team.getEntityData().get(DroneEntity.MAX_AMMO)}")
+                  var50.drawString(
+                     var57,
+                     MinecraftUtil.plus(var10002, var10003 as Component) as Component,
+                     `$this$render`.getScreenWidth() / 2 + 12,
+                     `$this$render`.getScreenHeight() / 2 - 37,
+                     -1,
+                     false
+                  )
+               } else {
+                  `$this$render`.getGuiGraphics()
+                     .drawString(
+                        `$this$render`.getMc().font,
+                        Component.translatable("tips.superbwarfare.drone.kamikaze") as Component,
+                        `$this$render`.getScreenWidth() / 2 + 12,
+                        `$this$render`.getScreenHeight() / 2 - 37,
+                        -65536,
+                        false
+                     )
+               }
 
-                    val lookingEntity = TraceTool.droneFindLookingEntity(entity, cameraPos, 512.0, partialTick)
-                    if (lookingEntity != null) {
-                        lookAtEntity = true
-                        entityRange = entity.distanceTo(lookingEntity).toDouble()
-                    }
+               if (pos) {
+                  val var51: GuiGraphics = `$this$render`.getGuiGraphics()
+                  val var58: Font = `$this$render`.getMc().font
+                  var10002 = Component.translatable("tips.superbwarfare.drone.range")
+                  val var64: java.lang.String = FormatTool.format1D(targetZ, "m ")
+                  var51.drawString(
+                     var58,
+                     var10002.append(Component.literal("$var64${posx.getDisplayName().getString()}") as Component) as Component,
+                     `$this$render`.getScreenWidth() / 2 + 12,
+                     `$this$render`.getScreenHeight() / 2 - 28,
+                     tags,
+                     false
+                  )
+               } else if (targetY > 500.0) {
+                  `$this$render`.getGuiGraphics()
+                     .drawString(
+                        `$this$render`.getMc().font,
+                        Component.translatable("tips.superbwarfare.drone.range").append(Component.literal("---m") as Component) as Component,
+                        `$this$render`.getScreenWidth() / 2 + 12,
+                        `$this$render`.getScreenHeight() / 2 - 28,
+                        tags,
+                        false
+                     )
+               } else {
+                  `$this$render`.getGuiGraphics()
+                     .drawString(
+                        `$this$render`.getMc().font,
+                        Component.translatable("tips.superbwarfare.drone.range").append(Component.literal(FormatTool.format1D(targetY, "m")) as Component) as Component,
+                        `$this$render`.getScreenWidth() / 2 + 12,
+                        `$this$render`.getScreenHeight() / 2 - 28,
+                        tags,
+                        false
+                     )
+               }
 
-                    var color = -1
-
-                    // 超出距离警告
-                    if (distance > maxDistance - 48) {
-                        guiGraphics.drawString(
-                            mc.font, Component.translatable("tips.superbwarfare.drone.warning"),
-                            screenWidth / 2 - 18, screenHeight / 2 - 47, -65536, false
-                        )
-                        color = -65536
-                    }
-
-                    // 距离
-                    guiGraphics.drawString(
-                        mc.font, Component.translatable("tips.superbwarfare.drone.distance")
-                                + Component.literal(format1D(distance, "m")),
-                        screenWidth / 2 + 10, screenHeight / 2 + 33, color, false
-                    )
-
-                    // 血量
-                    guiGraphics.drawString(
-                        mc.font, Component.translatable("tips.superbwarfare.drone.health") + Component.literal(
-                            format1D(entity.health.toDouble()) + " / " + format1D(
-                                entity.getMaxHealth().toDouble()
-                            )
-                        ),
-                        screenWidth / 2 - 77, screenHeight / 2 + 33, -1, false
-                    )
-                    if (!entity.getEntityData().get(DroneEntity.IS_KAMIKAZE)) {
-                        // 弹药
-                        guiGraphics.drawString(
-                            mc.font, Component.translatable("tips.superbwarfare.drone.ammo") + Component.literal(
-                                entity.ammo.toString() + " / " + entity.getEntityData()
-                                    .get(DroneEntity.MAX_AMMO)
-                            ),
-                            screenWidth / 2 + 12, screenHeight / 2 - 37, -1, false
-                        )
-                    } else {
-                        // 神风
-                        guiGraphics.drawString(
-                            mc.font, Component.translatable("tips.superbwarfare.drone.kamikaze"),
-                            screenWidth / 2 + 12, screenHeight / 2 - 37, -65536, false
-                        )
-                    }
-
-                    if (lookAtEntity) {
-                        // 实体距离
-                        guiGraphics.drawString(
-                            mc.font, Component.translatable("tips.superbwarfare.drone.range")
-                                .append(
-                                    Component.literal(
-                                        format1D(entityRange, "m ") + lookingEntity!!.displayName.string
-                                    )
-                                ),
-                            screenWidth / 2 + 12, screenHeight / 2 - 28, color, false
-                        )
-                    } else {
-                        // 方块距离
-                        if (blockRange > 500) {
-                            guiGraphics.drawString(
-                                mc.font,
-                                Component.translatable("tips.superbwarfare.drone.range")
-                                    .append(Component.literal("---m")),
-                                screenWidth / 2 + 12,
-                                screenHeight / 2 - 28,
-                                color,
-                                false
-                            )
-                        } else {
-                            guiGraphics.drawString(
-                                mc.font, Component.translatable("tips.superbwarfare.drone.range")
-                                    .append(Component.literal(format1D(blockRange, "m"))),
-                                screenWidth / 2 + 12, screenHeight / 2 - 28, color, false
-                            )
-                        }
-                    }
-
-                    val entities = SeekTool.seekLivingEntities(entity, 256.0, 30.0)
-                    for (e in entities) {
-                        val pos = Vec3(
-                            Mth.lerp(partialTick.toDouble(), e.xo, e.x),
-                            Mth.lerp(partialTick.toDouble(), e.yo + e.eyeHeight, e.eyeY),
-                            Mth.lerp(partialTick.toDouble(), e.zo, e.z)
-                        )
-                        val point = pos.worldToScreen()
-                        poseStack.pushPose()
-                        val x = point.x.toFloat()
-                        val y = point.y.toFloat()
-
-                        RenderHelper.blit(poseStack, FRAME, x - 12, y - 12, 0f, 0f, 24f, 24f, 24f, 24f, 1f)
-                        poseStack.popPose()
-                    }
-                }
-
-                // 射击诸元标记
-                val offStack = player.offhandItem
-                if (offStack.`is`(ModItems.FIRING_PARAMETERS, ModItems.ARTILLERY_INDICATOR)) {
-                    val parameters = offStack.firingParameters
-                    val blockPos = parameters.pos
-
-                    val targetX = blockPos.x.toDouble()
-                    val targetY = blockPos.y.toDouble()
-                    val targetZ = blockPos.z.toDouble()
-
-                    RenderSystem.disableDepthTest()
-                    RenderSystem.depthMask(false)
-                    RenderSystem.enableBlend()
-                    RenderSystem.setShader { GameRenderer.getPositionTexShader() }
-                    RenderSystem.blendFuncSeparate(
-                        GlStateManager.SourceFactor.SRC_ALPHA,
-                        GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,
-                        GlStateManager.SourceFactor.ONE,
-                        GlStateManager.DestFactor.ZERO
-                    )
-                    RenderSystem.setShaderColor(1f, 1f, 1f, 1f)
-
-                    // 标记位置
-                    val pos = Vec3(targetX, targetY, targetZ)
-                    if (pos.canBeSeen()) {
-                        val point = pos.worldToScreen()
-                        val x = point.x.toFloat()
-                        val y = point.y.toFloat()
-                        RenderHelper.preciseBlit(
-                            guiGraphics,
-                            INDICATOR,
-                            Mth.clamp(x - 6, 0f, (screenWidth - 12).toFloat()),
-                            Mth.clamp(y - 6, 0f, (screenHeight - 12).toFloat()),
-                            0f,
-                            0f,
-                            12f,
-                            12f,
-                            12f,
-                            12f
-                        )
-                    }
-
-                    // 火炮位置
-                    if (offStack.`is`(ModItems.ARTILLERY_INDICATOR.get())) {
-                        val tags =
-                            offStack.getOrCreateTag().getList(ArtilleryIndicatorItem.TAG_CANNON, Tag.TAG_COMPOUND.toInt())
-                        for (m in tags.indices) {
-                            val tag = tags.getCompound(m)
-                            val e = EntityFindUtil.findEntity(player.level(), tag.getString("UUID"))
-                            if (e != null && e.position().canBeSeen()) {
-                                val posF = lerpGetEntityBoundingBoxCenter(e, partialTick)
-                                val pointF = posF.worldToScreen()
-                                val xf = pointF.x.toFloat()
-                                val yf = pointF.y.toFloat()
-
-                                RenderHelper.preciseBlit(
-                                    guiGraphics,
-                                    FRIENDLY_ARTILLERY,
-                                    Mth.clamp(xf - 6, 0f, (screenWidth - 12).toFloat()),
-                                    Mth.clamp(yf - 6, 0f, (screenHeight - 12).toFloat()),
-                                    0f,
-                                    0f,
-                                    12f,
-                                    12f,
-                                    12f,
-                                    12f
-                                )
-                            }
-                        }
-                    }
-                }
-            } else {
-                if (player.position().canBeSeen()) {
-                    var team: Entity? = player
-                    if (player.vehicle != null) {
-                        team = player.vehicle
-                    }
-                    val pos = lerpGetEntityBoundingBoxCenter(team!!, partialTick)
-                    val point = pos.worldToScreen()
-                    val xf = point.x.toFloat()
-                    val yf = point.y.toFloat()
-
-                    RenderHelper.preciseBlit(
-                        guiGraphics,
-                        FRIENDLY_INDICATOR,
-                        Mth.clamp(xf - 6, 0f, (screenWidth - 12).toFloat()),
-                        Mth.clamp(yf - 6, 0f, (screenHeight - 12).toFloat()),
-                        0f,
-                        0f,
-                        12f,
-                        12f,
-                        12f,
-                        12f
-                    )
-                }
+               for (Entity e : SeekTool.seekLivingEntities(entity, 256.0, 30.0)) {
+                  val posF: Vec3 = VectorToolKt.worldToScreen(
+                     Vec3(
+                        Mth.lerp((double)`$this$render`.getPartialTick(), tag.xo, tag.getX()),
+                        Mth.lerp((double)`$this$render`.getPartialTick(), tag.yo + tag.getEyeHeight().toDouble(), tag.getEyeY()),
+                        Mth.lerp((double)`$this$render`.getPartialTick(), tag.zo, tag.getZ())
+                     )
+                  )
+                  poseStack.pushPose()
+                  RenderHelper.blit(poseStack, FRAME, posF.x.toFloat() - 12.toFloat(), posF.y.toFloat() - 12.toFloat(), 0.0F, 0.0F, 24.0F, 24.0F, 24.0F, 24.0F, 1.0F)
+                  poseStack.popPose()
+               }
             }
-        }
 
-        RenderSystem.depthMask(true)
-        RenderSystem.defaultBlendFunc()
-        RenderSystem.enableDepthTest()
-        RenderSystem.disableBlend()
-        RenderSystem.setShaderColor(1f, 1f, 1f, 1f)
+            val var26: ItemStack = `$this$render`.getPlayer().getOffhandItem()
+            if (MinecraftUtil.is(var26, ModItems.FIRING_PARAMETERS, ModItems.ARTILLERY_INDICATOR)) {
+               val xf: BlockPos = FiringParametersItemKt.getFiringParameters(var26).pos()
+               val var32: Double = xf.getX()
+               val var34: Double = xf.getY()
+               val var35: Double = xf.getZ()
+               RenderSystem.disableDepthTest()
+               RenderSystem.depthMask(false)
+               RenderSystem.enableBlend()
+               RenderSystem.setShader(DroneHudOverlay::render$lambda$1)
+               RenderSystem.blendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ZERO)
+               RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F)
+               val var36: Vec3 = Vec3(var32, var34, var35)
+               if (VectorToolKt.canSee(var36)) {
+                  val var37: Vec3 = VectorToolKt.worldToScreen(var36)
+                  val var39: Float = var37.x.toFloat()
+                  val var41: Float = var37.y.toFloat()
+                  RenderHelper.preciseBlit(
+                     `$this$render`.getGuiGraphics(),
+                     INDICATOR,
+                     Mth.clamp(var39 - 6.toFloat(), 0.0F, (float)(`$this$render`.getScreenWidth() - 12)),
+                     Mth.clamp(var41 - 6.toFloat(), 0.0F, (float)(`$this$render`.getScreenHeight() - 12)),
+                     0.0F,
+                     0.0F,
+                     12.0F,
+                     12.0F,
+                     12.0F,
+                     12.0F
+                  )
+               }
 
-        poseStack.popPose()
-    }
+               if (var26.is(ModItems.ARTILLERY_INDICATOR.get() as Item)) {
+                  val var38: ListTag = var26.getOrCreateTag().getList("Cannons", 10)
+                  var var40: Int = 0
+
+                  for (int var42 = ((java.util.Collection)tags).size(); m < var42; m++) {
+                     val var43: CompoundTag = var38.getCompound(var40)
+                     var10000 = `$this$render`.getPlayer().level()
+                     val var44: Entity = EntityFindUtil.findEntity(var10000, var43.getString("UUID"))
+                     if (var44 != null) {
+                        val var53: Vec3 = var44.position()
+                        if (VectorToolKt.canSee(var53)) {
+                           val var46: Vec3 = VectorToolKt.worldToScreen(VectorTool.lerpGetEntityBoundingBoxCenter(var44, `$this$render`.getPartialTick()))
+                           val var47: Float = var46.x.toFloat()
+                           val yf: Float = var46.y.toFloat()
+                           RenderHelper.preciseBlit(
+                              `$this$render`.getGuiGraphics(),
+                              IFFOverlay.INSTANCE.getFRIENDLY_ARTILLERY(),
+                              Mth.clamp(var47 - 6.toFloat(), 0.0F, (float)(`$this$render`.getScreenWidth() - 12)),
+                              Mth.clamp(yf - 6.toFloat(), 0.0F, (float)(`$this$render`.getScreenHeight() - 12)),
+                              0.0F,
+                              0.0F,
+                              12.0F,
+                              12.0F,
+                              12.0F,
+                              12.0F
+                           )
+                        }
+                     }
+                  }
+               }
+            }
+         } else {
+            val var54: Vec3 = `$this$render`.getPlayer().position()
+            if (VectorToolKt.canSee(var54)) {
+               var var25: Entity = `$this$render`.getPlayer() as Entity
+               if (`$this$render`.getPlayer().getVehicle() != null) {
+                  var25 = `$this$render`.getPlayer().getVehicle()
+               }
+
+               val var30: Vec3 = VectorToolKt.worldToScreen(VectorTool.lerpGetEntityBoundingBoxCenter(var25, `$this$render`.getPartialTick()))
+               val var31: Float = var30.x.toFloat()
+               val var33: Float = var30.y.toFloat()
+               RenderHelper.preciseBlit(
+                  `$this$render`.getGuiGraphics(),
+                  IFFOverlay.INSTANCE.getFRIENDLY_INDICATOR(),
+                  Mth.clamp(var31 - 6.toFloat(), 0.0F, (float)(`$this$render`.getScreenWidth() - 12)),
+                  Mth.clamp(var33 - 6.toFloat(), 0.0F, (float)(`$this$render`.getScreenHeight() - 12)),
+                  0.0F,
+                  0.0F,
+                  12.0F,
+                  12.0F,
+                  12.0F,
+                  12.0F
+               )
+            }
+         }
+      }
+
+      RenderSystem.depthMask(true)
+      RenderSystem.defaultBlendFunc()
+      RenderSystem.enableDepthTest()
+      RenderSystem.disableBlend()
+      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F)
+      poseStack.popPose()
+   }
+
+   @JvmStatic
+   fun `render$lambda$0`(): ShaderInstance {
+      return GameRenderer.getPositionTexShader()
+   }
+
+   @JvmStatic
+   fun `render$lambda$1`(): ShaderInstance {
+      return GameRenderer.getPositionTexShader()
+   }
 }
