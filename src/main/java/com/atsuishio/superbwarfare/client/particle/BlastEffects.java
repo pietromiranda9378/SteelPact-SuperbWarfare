@@ -407,9 +407,9 @@ public final class BlastEffects {
       try {
          $this$farRange_u24lambda_u245 = var1;
          int $i$a$_runCatching_BlastEffects$farRange$1 = 0;
-         $this$farRange_u24lambda_u245 = (FarVehicleRenderConfig.ENABLED.get() && FarTerrainClient.ready() ? FarTerrainClient.renderRadius() : 0.0F));
+         $this$farRange_u24lambda_u245 = (FarVehicleRenderConfig.ENABLED.get() && FarTerrainClient.ready() ? FarTerrainClient.renderRadius() : 0.0F);
       } catch (Throwable var4) {
-         $this$farRange_u24lambda_u245 = (ResultKt.createFailure(var4)));
+         $this$farRange_u24lambda_u245 = (ResultKt.createFailure(var4));
       }
 
       Float var7 = 0.0F;

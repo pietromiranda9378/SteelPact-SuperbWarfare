@@ -89,9 +89,9 @@ public final class MissileMotorTable {
       try {
          $this$resolve_u24lambda_u240 = var2;
          int $i$a$_runCatching_MissileMotorTable$resolve$1 = 0;
-         $this$resolve_u24lambda_u240 = (table.resolve(store)));
+         $this$resolve_u24lambda_u240 = (table.resolve(store));
       } catch (Throwable var5) {
-         $this$resolve_u24lambda_u240 = (ResultKt.createFailure(var5)));
+         $this$resolve_u24lambda_u240 = (ResultKt.createFailure(var5));
       }
 
       return (MissileMotorTable.Entry)((($this$resolve_u24lambda_u240) instanceof kotlin.Result.Failure) ? null : $this$resolve_u24lambda_u240);
@@ -1325,9 +1325,9 @@ public final class MissileMotorTable {
             try {
                $this$apply_u24lambda_u242_u24lambda_u240 = var20;
                int $i$a$_runCatching_MissileMotorTable$Listener$apply$files$1$1 = 0;
-               $this$apply_u24lambda_u242_u24lambda_u240 = (value.getAsJsonObject()));
+               $this$apply_u24lambda_u242_u24lambda_u240 = (value.getAsJsonObject());
             } catch (Throwable var27) {
-               $this$apply_u24lambda_u242_u24lambda_u240 = (ResultKt.createFailure(var27)));
+               $this$apply_u24lambda_u242_u24lambda_u240 = (ResultKt.createFailure(var27));
             }
 
             if ((($this$apply_u24lambda_u242_u24lambda_u240) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$apply_u24lambda_u242_u24lambda_u240)).exception : null) != null) {

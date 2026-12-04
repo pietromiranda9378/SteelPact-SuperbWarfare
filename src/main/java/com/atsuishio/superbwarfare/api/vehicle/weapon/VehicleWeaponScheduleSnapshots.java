@@ -126,9 +126,9 @@ public final class VehicleWeaponScheduleSnapshots {
                      Integer.parseInt((String)values.get(9)),
                      Long.parseLong((String)values.get(10)),
                      (String)values.get(11)
-                  )));
+                  ));
             } catch (Throwable var7) {
-               $this$decodeEntry_u24lambda_u241 = (ResultKt.createFailure(var7)));
+               $this$decodeEntry_u24lambda_u241 = (ResultKt.createFailure(var7));
             }
 
             return (VehicleWeaponScheduleSnapshot)((($this$decodeEntry_u24lambda_u241) instanceof kotlin.Result.Failure) ? null : $this$decodeEntry_u24lambda_u241);

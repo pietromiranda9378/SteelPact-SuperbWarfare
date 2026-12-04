@@ -740,9 +740,9 @@ public class FixedWingFlightStrategy extends VehicleFlightStrategy implements Pi
          int $i$a$_takeIf_FixedWingFlightStrategy$storeLoad$load$1$1 = 0;
          boolean var22 = !Double.isInfinite(it) && !Double.isNaN(it) && it >= 0.0;
          double var23 = (var22 ? var12 : null) != null ? var22 ? var12 : null : 0.0;
-         $this$storeLoad_u24lambda_u248 = (new FixedWingStoreLoad(var17, var15, var23)));
+         $this$storeLoad_u24lambda_u248 = (new FixedWingStoreLoad(var17, var15, var23));
       } catch (Throwable var29) {
-         $this$storeLoad_u24lambda_u248 = (ResultKt.createFailure(var29)));
+         $this$storeLoad_u24lambda_u248 = (ResultKt.createFailure(var29));
       }
 
       FixedWingStoreLoad var33 = FixedWingStoreLoad.CLEAN;

@@ -847,9 +847,9 @@ public class WireGuideMissileEntity extends MissileProjectile implements BasicGe
                         try {
                            $this$tick_u24lambda_u2418_u24lambda_u2417 = var104;
                            int $i$a$_runCatching_WireGuideMissileEntity$tick$10$1 = 0;
-                           $this$tick_u24lambda_u2418_u24lambda_u2417 = (UUID.fromString($this$tick_u24lambda_u2418_u24lambda_u2417.getTargetUUID())));
+                           $this$tick_u24lambda_u2418_u24lambda_u2417 = (UUID.fromString($this$tick_u24lambda_u2418_u24lambda_u2417.getTargetUUID()));
                         } catch (Throwable var55) {
-                           $this$tick_u24lambda_u2418_u24lambda_u2417 = (ResultKt.createFailure(var55)));
+                           $this$tick_u24lambda_u2418_u24lambda_u2417 = (ResultKt.createFailure(var55));
                         }
 
                         this.actualGuidanceTargetUUID = (UUID)(

@@ -168,9 +168,9 @@ public final class ProjectileFactory {
                   try {
                      $this$prepare_u24lambda_u241 = roundWeight;
                      int $i$a$_runCatching_ProjectileFactory$prepare$1 = 0;
-                     $this$prepare_u24lambda_u241 = (GunData.selectedAmmoConsumer$default(parameters.data, null, 1, null).getAmmo()));
+                     $this$prepare_u24lambda_u241 = (GunData.selectedAmmoConsumer$default(parameters.data, null, 1, null).getAmmo());
                   } catch (Throwable var23) {
-                     $this$prepare_u24lambda_u241 = (ResultKt.createFailure(var23)));
+                     $this$prepare_u24lambda_u241 = (ResultKt.createFailure(var23));
                   }
 
                   var19.setPresentationId(

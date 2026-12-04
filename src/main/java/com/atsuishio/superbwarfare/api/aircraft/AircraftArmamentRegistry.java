@@ -533,9 +533,9 @@ public final class AircraftArmamentRegistry {
             throw new IllegalArgumentException(var10.toString());
          }
 
-         $this$vector_u24lambda_u2413 = (v));
+         $this$vector_u24lambda_u2413 = (v);
       } catch (Throwable var11) {
-         $this$vector_u24lambda_u2413 = (ResultKt.createFailure(var11)));
+         $this$vector_u24lambda_u2413 = (ResultKt.createFailure(var11));
       }
 
       return (Vec3)((($this$vector_u24lambda_u2413) instanceof kotlin.Result.Failure) ? null : $this$vector_u24lambda_u2413);

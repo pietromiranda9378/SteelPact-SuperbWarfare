@@ -5598,9 +5598,9 @@ public final class AircraftArmamentManager {
             try {
                $this$updateSeeker_u24lambda_u24223 = var99;
                int $i$a$_runCatching_AircraftArmamentManager$updateSeeker$tuning$1 = 0;
-               $this$updateSeeker_u24lambda_u24223 = (AircraftMissileLauncher.INSTANCE.guidance(storexx)));
+               $this$updateSeeker_u24lambda_u24223 = (AircraftMissileLauncher.INSTANCE.guidance(storexx));
             } catch (Throwable var36) {
-               $this$updateSeeker_u24lambda_u24223 = (ResultKt.createFailure(var36)));
+               $this$updateSeeker_u24lambda_u24223 = (ResultKt.createFailure(var36));
             }
 
             label229: {
@@ -5843,9 +5843,9 @@ public final class AircraftArmamentManager {
                try {
                   $this$helmetReport_u24lambda_u24233 = var16;
                   int $i$a$_runCatching_AircraftArmamentManager$helmetReport$direction$1 = 0;
-                  $this$helmetReport_u24lambda_u24233 = (AircraftArmamentRegistry.INSTANCE.vector(body.get("Direction"))));
+                  $this$helmetReport_u24lambda_u24233 = (AircraftArmamentRegistry.INSTANCE.vector(body.get("Direction")));
                } catch (Throwable var15) {
-                  $this$helmetReport_u24lambda_u24233 = (ResultKt.createFailure(var15)));
+                  $this$helmetReport_u24lambda_u24233 = (ResultKt.createFailure(var15));
                }
 
                Vec3 var9 = (Vec3)((($this$helmetReport_u24lambda_u24233) instanceof kotlin.Result.Failure) ? null : $this$helmetReport_u24lambda_u24233);
@@ -5941,9 +5941,9 @@ public final class AircraftArmamentManager {
             $this$helmetLine_u24lambda_u24237 = local;
             int $i$a$_runCatching_AircraftArmamentManager$helmetLine$cone$1 = 0;
             AircraftMissileLauncher.Guidance var23 = AircraftMissileLauncher.INSTANCE.guidance(store);
-            $this$helmetLine_u24lambda_u24237 = (var23 != null ? var23.getCone() : null));
+            $this$helmetLine_u24lambda_u24237 = (var23 != null ? var23.getCone() : null);
          } catch (Throwable var16) {
-            $this$helmetLine_u24lambda_u24237 = (ResultKt.createFailure(var16)));
+            $this$helmetLine_u24lambda_u24237 = (ResultKt.createFailure(var16));
          }
 
          var10000 = (Double)((($this$helmetLine_u24lambda_u24237) instanceof kotlin.Result.Failure) ? null : $this$helmetLine_u24lambda_u24237);

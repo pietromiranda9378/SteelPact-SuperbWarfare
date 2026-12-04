@@ -382,9 +382,9 @@ public class CustomExplosion extends Explosion {
             try {
                $this$explode_u24lambda_u243 = var58;
                int $i$a$_runCatching_CustomExplosion$explode$vehicleBlast$1 = 0;
-               $this$explode_u24lambda_u243 = (GroundVehicleBlastPolicy.Companion.parse(blastProfile)));
+               $this$explode_u24lambda_u243 = (GroundVehicleBlastPolicy.Companion.parse(blastProfile));
             } catch (Throwable var49) {
-               $this$explode_u24lambda_u243 = (ResultKt.createFailure(var49)));
+               $this$explode_u24lambda_u243 = (ResultKt.createFailure(var49));
             }
 
             Throwable var89 = (($this$explode_u24lambda_u243) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$explode_u24lambda_u243)).exception : null);

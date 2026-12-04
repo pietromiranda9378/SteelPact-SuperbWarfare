@@ -141,9 +141,9 @@ public final class PerfProbe {
                         CharSequence batch = StringsKt.trim(FilesKt.readText$default(file, null, 1, null)).toString();
                         Regex $this$none$iv = new Regex("\\s+");
                         byte $i$f$none = 0;
-                        $this$onClientTick_u24lambda_u240 = ($this$none$iv.split(batch, $i$f$none)));
+                        $this$onClientTick_u24lambda_u240 = ($this$none$iv.split(batch, $i$f$none));
                      } catch (Throwable var16) {
-                        $this$onClientTick_u24lambda_u240 = (ResultKt.createFailure(var16)));
+                        $this$onClientTick_u24lambda_u240 = (ResultKt.createFailure(var16));
                      }
 
                      List var21 = CollectionsKt.emptyList();
@@ -656,9 +656,9 @@ public final class PerfProbe {
          com.sun.management.ThreadMXBean bean = (com.sun.management.ThreadMXBean)var10000;
          $this$allocatedBytes_u24lambda_u2424 = (bean.isThreadAllocatedMemorySupported() && bean.isThreadAllocatedMemoryEnabled()
                ? bean.getThreadAllocatedBytes(Thread.currentThread().getId())
-               : -1L));
+               : -1L);
       } catch (Throwable var5) {
-         $this$allocatedBytes_u24lambda_u2424 = (ResultKt.createFailure(var5)));
+         $this$allocatedBytes_u24lambda_u2424 = (ResultKt.createFailure(var5));
       }
 
       Long var8 = -1L;
