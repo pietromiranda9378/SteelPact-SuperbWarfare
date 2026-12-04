@@ -2946,93 +2946,6 @@ public final class AircraftLoadoutScreen extends Screen {
          int bx = 10;
 
 
-            public final AircraftLoadoutTab getTab() {
-               return this.tab;
-            }
-
-            public final int getX() {
-               return this.x;
-            }
-
-            public final int getRow() {
-               return this.row;
-            }
-
-            public final int getW() {
-               return this.w;
-            }
-
-            public final AircraftLoadoutTab component1() {
-               return this.tab;
-            }
-
-            public final int component2() {
-               return this.x;
-            }
-
-            public final int component3() {
-               return this.row;
-            }
-
-            public final int component4() {
-               return this.w;
-            }
-
-            public final TabPlace copy(AircraftLoadoutTab tab, int x, int row, int w) {
-               Intrinsics.checkNotNullParameter(tab, "tab");
-               return new TabPlace(tab, x, row, w);
-            }
-
-            // $VF: synthetic method
-            public static TabPlace copy$default(TabPlace var0, AircraftLoadoutTab var1, int var2, int var3, int var4, int var5, Object var6) {
-               if ((var5 & 1) != 0) {
-                  var1 = var0.tab;
-               }
-
-               if ((var5 & 2) != 0) {
-                  var2 = var0.x;
-               }
-
-               if ((var5 & 4) != 0) {
-                  var3 = var0.row;
-               }
-
-               if ((var5 & 8) != 0) {
-                  var4 = var0.w;
-               }
-
-               return var0.copy(var1, var2, var3, var4);
-            }
-
-            @Override
-            public String toString() {
-               return "TabPlace(tab=" + this.tab + ", x=" + this.x + ", row=" + this.row + ", w=" + this.w + ")";
-            }
-
-            @Override
-            public int hashCode() {
-               int result = this.tab.hashCode();
-               result = result * 31 + Integer.hashCode(this.x);
-               result = result * 31 + Integer.hashCode(this.row);
-               return result * 31 + Integer.hashCode(this.w);
-            }
-
-            @Override
-            public boolean equals(Object other) {
-               if (this == other) {
-                  return true;
-               } else if (!(other instanceof TabPlace var2)) {
-                  return false;
-               } else if (this.tab != var2.tab) {
-                  return false;
-               } else if (this.x != var2.x) {
-                  return false;
-               } else {
-                  return this.row != var2.row ? false : this.w == var2.w;
-               }
-            }
-         }
-
          button$default(
             this,
             g,
@@ -5892,5 +5805,92 @@ public final class AircraftLoadoutScreen extends Screen {
                this.row = row;
                this.w = w;
             }
+
+            public final AircraftLoadoutTab getTab() {
+               return this.tab;
+            }
+
+            public final int getX() {
+               return this.x;
+            }
+
+            public final int getRow() {
+               return this.row;
+            }
+
+            public final int getW() {
+               return this.w;
+            }
+
+            public final AircraftLoadoutTab component1() {
+               return this.tab;
+            }
+
+            public final int component2() {
+               return this.x;
+            }
+
+            public final int component3() {
+               return this.row;
+            }
+
+            public final int component4() {
+               return this.w;
+            }
+
+            public final TabPlace copy(AircraftLoadoutTab tab, int x, int row, int w) {
+               Intrinsics.checkNotNullParameter(tab, "tab");
+               return new TabPlace(tab, x, row, w);
+            }
+
+            // $VF: synthetic method
+            public static TabPlace copy$default(TabPlace var0, AircraftLoadoutTab var1, int var2, int var3, int var4, int var5, Object var6) {
+               if ((var5 & 1) != 0) {
+                  var1 = var0.tab;
+               }
+
+               if ((var5 & 2) != 0) {
+                  var2 = var0.x;
+               }
+
+               if ((var5 & 4) != 0) {
+                  var3 = var0.row;
+               }
+
+               if ((var5 & 8) != 0) {
+                  var4 = var0.w;
+               }
+
+               return var0.copy(var1, var2, var3, var4);
+            }
+
+            @Override
+            public String toString() {
+               return "TabPlace(tab=" + this.tab + ", x=" + this.x + ", row=" + this.row + ", w=" + this.w + ")";
+            }
+
+            @Override
+            public int hashCode() {
+               int result = this.tab.hashCode();
+               result = result * 31 + Integer.hashCode(this.x);
+               result = result * 31 + Integer.hashCode(this.row);
+               return result * 31 + Integer.hashCode(this.w);
+            }
+
+            @Override
+            public boolean equals(Object other) {
+               if (this == other) {
+                  return true;
+               } else if (!(other instanceof TabPlace var2)) {
+                  return false;
+               } else if (this.tab != var2.tab) {
+                  return false;
+               } else if (this.x != var2.x) {
+                  return false;
+               } else {
+                  return this.row != var2.row ? false : this.w == var2.w;
+               }
+            }
+         }
 
 }

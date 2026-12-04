@@ -20,6 +20,8 @@ object AircraftGuidanceLabels {
             }
     }
 
+    fun shortLabel(mode: String): String = short(mode)
+
     fun short(mode: String): String {
         return when (mode.uppercase(Locale.ROOT)) {
             "INFRARED", "GROUND_INFRARED" -> "IR"

@@ -2132,7 +2132,7 @@ public final class AircraftArmamentManager {
                   String var10003 = store.get("Name").getAsString();
                   Intrinsics.checkNotNullExpressionValue(var10003, "getAsString(...)");
                   return new AircraftWeaponPresentation(
-                     category, var10003, ammox, capacity, AircraftGuidanceLabels.INSTANCE.short(AircraftGuidanceLabels.INSTANCE.mode(store))
+                     category, var10003, ammox, capacity, AircraftGuidanceLabels.INSTANCE.shortLabel(AircraftGuidanceLabels.INSTANCE.mode(store))
                   );
                } else {
                   return null;
