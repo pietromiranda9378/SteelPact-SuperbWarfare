@@ -4,8 +4,8 @@ import com.atsuishio.superbwarfare.block.ContainerBlock
 import com.atsuishio.superbwarfare.block.entity.ContainerBlockEntity
 import com.atsuishio.superbwarfare.client.renderer.ModRenderTypes
 import com.atsuishio.superbwarfare.init.ModTags
-import com.atsuishio.superbwarfare.tools.localPlayer
-import com.atsuishio.superbwarfare.tools.mc
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.localPlayer
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.mc
 import net.minecraft.client.Minecraft
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.level.ClipContext

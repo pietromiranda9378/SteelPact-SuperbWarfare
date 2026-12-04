@@ -3,7 +3,7 @@ package com.atsuishio.superbwarfare.network.message.receive
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
 import com.atsuishio.superbwarfare.network.ClientPacketPayload
 import com.atsuishio.superbwarfare.network.PayloadContext
-import com.atsuishio.superbwarfare.tools.clientLevel
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.clientLevel
 import kotlinx.serialization.Serializable
 
 @Serializable

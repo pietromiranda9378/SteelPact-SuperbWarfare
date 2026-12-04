@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.screens.modsell
 
-import com.atsuishio.superbwarfare.tools.mc
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.mc
 import java.nio.charset.StandardCharsets
 import java.util.*
 import javax.crypto.Cipher

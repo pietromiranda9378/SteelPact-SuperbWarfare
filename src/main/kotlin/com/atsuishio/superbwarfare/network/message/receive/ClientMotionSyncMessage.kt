@@ -4,7 +4,7 @@ import com.atsuishio.superbwarfare.api.projectile.SmoothedBallisticProjectile
 import com.atsuishio.superbwarfare.client.ClientProjectileTerrainImpacts
 import com.atsuishio.superbwarfare.network.ClientPacketPayload
 import com.atsuishio.superbwarfare.network.PayloadContext
-import com.atsuishio.superbwarfare.tools.clientLevel
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.clientLevel
 import kotlinx.serialization.Serializable
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.phys.Vec3

@@ -4,7 +4,7 @@ import com.atsuishio.superbwarfare.Mod.Companion.loc
 import com.atsuishio.superbwarfare.block.entity.ChargingStationBlockEntity
 import com.atsuishio.superbwarfare.inventory.menu.ChargingStationMenu
 import com.atsuishio.superbwarfare.network.message.send.ShowChargingRangeMessage
-import com.atsuishio.superbwarfare.tools.sendPacketToServer
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.sendPacketToServer
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.AbstractButton
 import net.minecraft.client.gui.narration.NarrationElementOutput

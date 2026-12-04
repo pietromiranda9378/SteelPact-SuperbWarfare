@@ -3,8 +3,8 @@ package com.atsuishio.superbwarfare.network.message.receive
 import com.atsuishio.superbwarfare.client.screens.VehicleAssemblingScreen
 import com.atsuishio.superbwarfare.network.ClientPacketPayload
 import com.atsuishio.superbwarfare.network.PayloadContext
-import com.atsuishio.superbwarfare.tools.localPlayer
-import com.atsuishio.superbwarfare.tools.mc
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.localPlayer
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.mc
 import kotlinx.serialization.Serializable
 
 @Serializable

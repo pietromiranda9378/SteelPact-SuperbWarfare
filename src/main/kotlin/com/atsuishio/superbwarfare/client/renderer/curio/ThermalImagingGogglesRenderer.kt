@@ -2,7 +2,7 @@ package com.atsuishio.superbwarfare.client.renderer.curio
 
 import com.atsuishio.superbwarfare.Mod.Companion.loc
 import com.atsuishio.superbwarfare.client.model.curio.ThermalImagingGogglesModel
-import com.atsuishio.superbwarfare.tools.mc
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.mc
 import com.mojang.blaze3d.vertex.PoseStack
 import net.minecraft.client.model.EntityModel
 import net.minecraft.client.renderer.MultiBufferSource

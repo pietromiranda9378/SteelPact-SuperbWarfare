@@ -11,7 +11,7 @@ import com.atsuishio.superbwarfare.data.vehicle.AircraftTailMountDataValidator
 import com.atsuishio.superbwarfare.data.vehicle.DefaultVehicleData
 import com.atsuishio.superbwarfare.data.vehicle.EngineBoxDataValidator
 import com.atsuishio.superbwarfare.data.vehicle.VehicleAttachmentDataValidator
-import com.atsuishio.superbwarfare.tools.postEvent
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.postEvent
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive

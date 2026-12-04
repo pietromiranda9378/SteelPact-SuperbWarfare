@@ -1,7 +1,7 @@
 package com.atsuishio.superbwarfare.client
 
-import com.atsuishio.superbwarfare.tools.localPlayer
-import com.atsuishio.superbwarfare.tools.mc
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.localPlayer
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.mc
 import net.minecraft.client.MouseHandler
 import net.minecraft.world.phys.Vec2
 import org.joml.Vector3f

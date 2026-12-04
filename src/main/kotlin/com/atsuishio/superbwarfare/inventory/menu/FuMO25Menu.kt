@@ -10,7 +10,7 @@ import com.atsuishio.superbwarfare.network.dataslot.ContainerEnergyData
 import com.atsuishio.superbwarfare.network.dataslot.SimpleEnergyData
 import com.atsuishio.superbwarfare.network.message.receive.RadarMenuCloseMessage
 import com.atsuishio.superbwarfare.network.message.receive.RadarMenuOpenMessage
-import com.atsuishio.superbwarfare.tools.sendPacketTo
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.sendPacketTo
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.Container

@@ -2,8 +2,8 @@ package com.atsuishio.superbwarfare.world.saveddata
 
 import com.atsuishio.superbwarfare.event.ClientEventHandler
 import com.atsuishio.superbwarfare.network.message.receive.TDMSyncMessage
-import com.atsuishio.superbwarfare.tools.sendPacketTo
-import com.atsuishio.superbwarfare.tools.sendPacketToAll
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.sendPacketTo
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.sendPacketToAll
 import com.google.common.collect.Sets
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.ListTag

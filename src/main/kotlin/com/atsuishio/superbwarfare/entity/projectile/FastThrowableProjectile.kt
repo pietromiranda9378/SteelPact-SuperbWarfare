@@ -66,7 +66,7 @@ import com.atsuishio.superbwarfare.tools.CustomExplosion
 import com.atsuishio.superbwarfare.tools.ParticleTool
 import com.atsuishio.superbwarfare.tools.blast.TntBlast
 import com.atsuishio.superbwarfare.tools.blast.TntEquivalents
-import com.atsuishio.superbwarfare.tools.postEvent
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.postEvent
 import com.atsuishio.superbwarfare.tools.sendPacketToTrackingThis
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.nbt.CompoundTag

@@ -2,8 +2,8 @@ package com.atsuishio.superbwarfare.client.model.entity
 
 import com.atsuishio.superbwarfare.entity.vehicle.TowEntity
 import com.atsuishio.superbwarfare.event.ClientEventHandler
-import com.atsuishio.superbwarfare.tools.localPlayer
-import com.atsuishio.superbwarfare.tools.options
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.localPlayer
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.options
 import net.minecraft.client.CameraType
 
 class TowModel : VehicleModel<TowEntity>() {

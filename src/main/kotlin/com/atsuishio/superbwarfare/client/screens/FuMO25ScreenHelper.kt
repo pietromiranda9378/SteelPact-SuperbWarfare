@@ -3,7 +3,7 @@ package com.atsuishio.superbwarfare.client.screens
 import com.atsuishio.superbwarfare.block.entity.FuMO25BlockEntity
 import com.atsuishio.superbwarfare.inventory.menu.FuMO25Menu
 import com.atsuishio.superbwarfare.tools.SeekTool
-import com.atsuishio.superbwarfare.tools.mc
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.mc
 import net.minecraft.core.BlockPos
 import net.minecraft.world.entity.Entity
 import net.minecraftforge.api.distmarker.Dist

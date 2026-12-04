@@ -9,8 +9,8 @@ import com.atsuishio.superbwarfare.event.ClientEventHandler.onCloseEditScreen
 import com.atsuishio.superbwarfare.init.ModKeyMappings
 import com.atsuishio.superbwarfare.item.gun.GunItem
 import com.atsuishio.superbwarfare.network.message.send.EditMessage
-import com.atsuishio.superbwarfare.tools.localPlayer
-import com.atsuishio.superbwarfare.tools.sendPacketToServer
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.localPlayer
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.sendPacketToServer
 import com.mojang.blaze3d.platform.GlStateManager
 import com.mojang.blaze3d.systems.RenderSystem
 import net.minecraft.client.gui.GuiGraphics

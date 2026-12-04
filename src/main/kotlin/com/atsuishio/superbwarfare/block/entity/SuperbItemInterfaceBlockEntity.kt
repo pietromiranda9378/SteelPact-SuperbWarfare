@@ -3,7 +3,7 @@ package com.atsuishio.superbwarfare.block.entity
 import com.atsuishio.superbwarfare.block.SuperbItemInterfaceBlock
 import com.atsuishio.superbwarfare.init.ModBlockEntities
 import com.atsuishio.superbwarfare.inventory.menu.SuperbItemInterfaceMenu
-import com.atsuishio.superbwarfare.tools.isSameItemStack
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.isSameItemStack
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.NonNullList

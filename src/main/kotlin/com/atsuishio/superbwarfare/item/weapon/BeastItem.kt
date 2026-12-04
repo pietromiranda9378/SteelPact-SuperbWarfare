@@ -11,8 +11,8 @@ import com.atsuishio.superbwarfare.network.message.receive.ClientIndicatorMessag
 import com.atsuishio.superbwarfare.network.message.receive.LivingGunKillMessage
 import com.atsuishio.superbwarfare.tools.TraceTool
 import com.atsuishio.superbwarfare.tools.sendPacket
-import com.atsuishio.superbwarfare.tools.sendPacketTo
-import com.atsuishio.superbwarfare.tools.sendPacketToAll
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.sendPacketTo
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.sendPacketToAll
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Holder
 import net.minecraft.core.particles.ParticleTypes

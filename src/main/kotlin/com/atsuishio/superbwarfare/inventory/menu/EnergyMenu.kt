@@ -6,7 +6,7 @@ import com.atsuishio.superbwarfare.network.dataslot.ContainerEnergyDataSlot
 import com.atsuishio.superbwarfare.network.dataslot.ContainerEnergyDataSlot.Companion.forContainer
 import com.atsuishio.superbwarfare.network.message.receive.ContainerDataMessage
 import com.atsuishio.superbwarfare.tools.sendPacket
-import com.atsuishio.superbwarfare.tools.sendPacketTo
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.sendPacketTo
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.inventory.AbstractContainerMenu
 import net.minecraft.world.inventory.MenuType

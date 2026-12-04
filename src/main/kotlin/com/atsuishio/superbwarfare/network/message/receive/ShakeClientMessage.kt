@@ -11,7 +11,7 @@ import com.atsuishio.superbwarfare.event.ClientEventHandler.shakeType
 import com.atsuishio.superbwarfare.network.ClientPacketPayload
 import com.atsuishio.superbwarfare.network.PayloadContext
 import com.atsuishio.superbwarfare.tools.isNullOrSpector
-import com.atsuishio.superbwarfare.tools.localPlayer
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.localPlayer
 import com.atsuishio.superbwarfare.tools.queueClientWorkIfDelayed
 import com.atsuishio.superbwarfare.tools.sendPacket
 import kotlinx.serialization.Serializable

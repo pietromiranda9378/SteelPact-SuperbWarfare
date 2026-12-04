@@ -7,7 +7,7 @@ import com.atsuishio.superbwarfare.client.ContactEaseClient
 import com.atsuishio.superbwarfare.client.FarProjectilePlayback
 import com.atsuishio.superbwarfare.network.ClientPacketPayload
 import com.atsuishio.superbwarfare.network.PayloadContext
-import com.atsuishio.superbwarfare.tools.clientLevel
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.clientLevel
 import kotlinx.serialization.Serializable
 import net.minecraft.world.phys.Vec3
 import kotlin.math.abs

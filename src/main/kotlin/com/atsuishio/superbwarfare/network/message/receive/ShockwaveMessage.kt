@@ -7,7 +7,7 @@ import com.atsuishio.superbwarfare.network.ClientPacketPayload
 import com.atsuishio.superbwarfare.network.PayloadContext
 import com.atsuishio.superbwarfare.serialization.kserializer.SerializedVec3
 import com.atsuishio.superbwarfare.tools.blast.TntBlast
-import com.atsuishio.superbwarfare.tools.sendPacketTo
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.sendPacketTo
 import kotlinx.serialization.Serializable
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.phys.Vec3

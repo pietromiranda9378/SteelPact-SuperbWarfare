@@ -3,7 +3,7 @@ package com.atsuishio.superbwarfare.network.message.receive
 import com.atsuishio.superbwarfare.event.ClientEventHandler
 import com.atsuishio.superbwarfare.network.ClientPacketPayload
 import com.atsuishio.superbwarfare.network.PayloadContext
-import com.atsuishio.superbwarfare.tools.options
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.options
 import net.minecraft.client.CameraType
 
 object ResetCameraTypeMessage : ClientPacketPayload() {

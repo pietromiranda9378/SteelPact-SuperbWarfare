@@ -1,7 +1,7 @@
 package com.atsuishio.superbwarfare.client.screens.modsell
 
 import com.atsuishio.superbwarfare.config.client.EnvironmentChecksumConfig
-import com.atsuishio.superbwarfare.tools.mc
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.mc
 import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.components.AbstractButton
 import net.minecraft.client.gui.components.Button

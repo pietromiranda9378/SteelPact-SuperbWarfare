@@ -5,7 +5,7 @@ import com.atsuishio.superbwarfare.inventory.menu.ReforgingTableMenu
 import com.atsuishio.superbwarfare.network.message.send.GunReforgeMessage
 import com.atsuishio.superbwarfare.network.message.send.SetPerkLevelMessage
 import com.atsuishio.superbwarfare.perk.Perk
-import com.atsuishio.superbwarfare.tools.sendPacketToServer
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.sendPacketToServer
 import com.mojang.blaze3d.systems.RenderSystem
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.AbstractButton

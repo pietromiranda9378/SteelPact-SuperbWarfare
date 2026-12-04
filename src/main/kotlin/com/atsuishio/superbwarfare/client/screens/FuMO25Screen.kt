@@ -10,7 +10,7 @@ import com.atsuishio.superbwarfare.network.message.send.RadarSetParametersMessag
 import com.atsuishio.superbwarfare.network.message.send.RadarSetPosMessage
 import com.atsuishio.superbwarfare.network.message.send.RadarSetTargetMessage
 import com.atsuishio.superbwarfare.tools.FormatTool.format1D
-import com.atsuishio.superbwarfare.tools.sendPacketToServer
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.sendPacketToServer
 import com.mojang.blaze3d.platform.GlStateManager
 import com.mojang.blaze3d.systems.RenderSystem
 import com.mojang.math.Axis

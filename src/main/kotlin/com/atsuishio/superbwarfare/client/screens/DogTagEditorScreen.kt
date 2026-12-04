@@ -3,9 +3,9 @@ package com.atsuishio.superbwarfare.client.screens
 import com.atsuishio.superbwarfare.Mod.Companion.loc
 import com.atsuishio.superbwarfare.item.curio.DogTagItem.Companion.getColors
 import com.atsuishio.superbwarfare.network.message.send.DogTagFinishEditMessage
-import com.atsuishio.superbwarfare.tools.localPlayer
-import com.atsuishio.superbwarfare.tools.sendPacketTo
-import com.atsuishio.superbwarfare.tools.sendPacketToServer
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.localPlayer
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.sendPacketTo
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.sendPacketToServer
 import net.minecraft.SharedConstants
 import net.minecraft.Util
 import net.minecraft.client.GameNarrator

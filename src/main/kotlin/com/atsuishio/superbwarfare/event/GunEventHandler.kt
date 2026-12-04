@@ -14,7 +14,7 @@ import com.atsuishio.superbwarfare.item.gun.GunShotPairing
 import com.atsuishio.superbwarfare.perk.Perk
 import com.atsuishio.superbwarfare.tools.InventoryTool
 import com.atsuishio.superbwarfare.tools.SoundTool
-import com.atsuishio.superbwarfare.tools.postEvent
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.postEvent
 import net.minecraft.core.registries.Registries
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.entity.Entity

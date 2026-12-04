@@ -6,7 +6,7 @@ import com.atsuishio.superbwarfare.entity.vehicle.MortarEntity
 import com.atsuishio.superbwarfare.tools.FormatTool.format1D
 import com.atsuishio.superbwarfare.tools.RangeTool.getRange
 import com.atsuishio.superbwarfare.tools.TraceTool
-import com.atsuishio.superbwarfare.tools.localPlayer
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.localPlayer
 import com.atsuishio.superbwarfare.tools.plus
 import net.minecraft.network.chat.Component
 import net.minecraftforge.api.distmarker.Dist

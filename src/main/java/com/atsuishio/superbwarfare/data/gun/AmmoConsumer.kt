@@ -6,7 +6,7 @@ import com.atsuishio.superbwarfare.annotation.ServerOnly
 import com.atsuishio.superbwarfare.data.*
 import com.atsuishio.superbwarfare.serialization.kserializer.SerializedGsonObject
 import com.atsuishio.superbwarfare.tools.InventoryTool
-import com.atsuishio.superbwarfare.tools.isSameItemStack
+import com.atsuishio.superbwarfare.tools.MinecraftUtil.isSameItemStack
 import com.google.gson.JsonObject
 import com.google.gson.annotations.SerializedName
 import com.mojang.brigadier.exceptions.CommandSyntaxException
