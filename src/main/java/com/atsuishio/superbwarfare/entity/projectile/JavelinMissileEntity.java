@@ -75,10 +75,8 @@ public class JavelinMissileEntity extends MissileProjectile implements BasicGeoP
    public JavelinMissileEntity(
       @Nullable Entity entity, @NotNull Level level, float damage, float explosionDamage, float explosionRadius, int guideType, @Nullable Vec3 targetPos
    ) {
+      super((EntityType<? extends ThrowableItemProjectile>)ModEntities.JAVELIN_MISSILE.get(), entity, level);
       Intrinsics.checkNotNullParameter(level, "level");
-      Object var10001 = ModEntities.JAVELIN_MISSILE.get();
-      Intrinsics.checkNotNullExpressionValue(var10001, "get(...)");
-      super((EntityType<? extends ThrowableItemProjectile>)var10001, entity, level);
       super.noCulling = true;
       this.setDamageValue(damage);
       this.setExplosionDamageValue(explosionDamage);

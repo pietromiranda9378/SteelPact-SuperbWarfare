@@ -55,10 +55,8 @@ public class PtkmProjectileEntity extends FastThrowableProjectile implements Bas
    }
 
    public PtkmProjectileEntity(@Nullable LivingEntity entity, @NotNull Level level) {
+      super((EntityType<? extends ThrowableItemProjectile>)ModEntities.PTKM_PROJECTILE.get(), (Entity)entity, level);
       Intrinsics.checkNotNullParameter(level, "level");
-      Object var10001 = ModEntities.PTKM_PROJECTILE.get();
-      Intrinsics.checkNotNullExpressionValue(var10001, "get(...)");
-      super((EntityType<? extends ThrowableItemProjectile>)var10001, (Entity)entity, level);
       this.shootTime = 3;
       this.setDamageValue(((Number)ExplosionConfig.PTKM_1R_PROJECTILE_HIT_DAMAGE.get()).intValue());
       this.setExplosionDamageValue(((Number)ExplosionConfig.PTKM_1R_PROJECTILE_EXPLOSION_DAMAGE.get()).intValue());

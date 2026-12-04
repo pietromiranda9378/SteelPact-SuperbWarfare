@@ -554,10 +554,8 @@ public class ProjectileEntity
    }
 
    public ProjectileEntity(@NotNull Level level) {
+      this((EntityType<? extends ProjectileEntity>)ModEntities.PROJECTILE.get(), level);
       Intrinsics.checkNotNullParameter(level, "level");
-      Object var10001 = ModEntities.PROJECTILE.get();
-      Intrinsics.checkNotNullExpressionValue(var10001, "get(...)");
-      this((EntityType<? extends ProjectileEntity>)var10001, level);
    }
 
    protected void addAdditionalSaveData(@NotNull CompoundTag compound) {
@@ -2968,7 +2966,7 @@ public class ProjectileEntity
       return BallisticSync.INSTANCE.align($tick, k, $position, $velocity, (Function1<? super Vec3, ? extends Vec3>)(new Function1<Vec3, Vec3>() {
          public final Vec3 invoke(Vec3 p0) {
             Intrinsics.checkNotNullParameter(p0, "p0");
-            return ((ProjectileEntity)(thisthisthis.receiver)).ballisticStep(p0);
+            return ((ProjectileEntity)(this$0.receiver)).ballisticStep(p0);
          }
 
       }), $unstep);

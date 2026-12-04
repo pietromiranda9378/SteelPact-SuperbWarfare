@@ -46,7 +46,7 @@ public final class AircraftCruiseLauncher {
       Intrinsics.checkNotNullParameter(store, "store");
       AircraftCruiseLauncher var6 = this;
 
-      AircraftCruiseLauncher $this$launch_u24lambda_u247;
+      Object $this$launch_u24lambda_u247;
       try {
          $this$launch_u24lambda_u247 = var6;
          int $i$a$_runCatching_AircraftCruiseLauncher$launch$1 = 0;
@@ -131,20 +131,21 @@ public final class AircraftCruiseLauncher {
          $this$launch_u24lambda_u247 = (AircraftCruiseLauncher)((Object)(ResultKt.createFailure(var26)));
       }
 
-      Throwable var44 = (($this$launch_u24lambda_u247) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$launch_u24lambda_u247)).exception : null);
-      if (var44 == null) {
-         var44 = $this$launch_u24lambda_u247;
+      Throwable _thr44 = (($this$launch_u24lambda_u247) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$launch_u24lambda_u247)).exception : null);
+      Object _res44 = false;
+      if (_thr44 == null) {
+         _res44 = $this$launch_u24lambda_u247;
       } else {
-         $this$launch_u24lambda_u247 = var44;
+         Throwable _err7 = _thr44;
          int $i$a$_getOrElse_AircraftCruiseLauncher$launch$2 = 0;
          if ($this$launch_u24lambda_u247 instanceof AircraftCruiseLauncher.OutOfReach) {
             throw new IllegalArgumentException($this$launch_u24lambda_u247.getMessage());
          }
 
-         var44 = false;
+         _res44 = false;
       }
 
-      return (Boolean)var44;
+      return (Boolean)_res44;
    }
 
    // $VF: synthetic method

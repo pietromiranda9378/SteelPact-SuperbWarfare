@@ -1121,7 +1121,7 @@ public final class FxLights {
                      )) {
                      FxLights key = this;
 
-                     FxLights $this$onClientTick_u24lambda_u245;
+                     Object $this$onClientTick_u24lambda_u245;
                      try {
                         $this$onClientTick_u24lambda_u245 = key;
                         int $i$a$_runCatching_FxLights$onClientTick$nozzle$1 = 0;

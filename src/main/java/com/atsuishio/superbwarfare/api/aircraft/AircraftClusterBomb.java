@@ -460,7 +460,7 @@ public final class AircraftClusterBomb {
    private final void burst(AerialBombEntity bomb, Vec3 at) {
       AircraftClusterBomb var3 = this;
 
-      AircraftClusterBomb $this$burst_u24lambda_u2416;
+      Object $this$burst_u24lambda_u2416;
       try {
          $this$burst_u24lambda_u2416 = var3;
          int $i$a$_runCatching_AircraftClusterBomb$burst$1 = 0;

@@ -103,10 +103,8 @@ public class VehicleAssemblingTableVehicleEntity extends GeoVehicleEntity implem
    }
 
    public VehicleAssemblingTableVehicleEntity(@NotNull Level level) {
+      this((EntityType<?>)ModEntities.VEHICLE_ASSEMBLING_TABLE.get(), level);
       Intrinsics.checkNotNullParameter(level, "level");
-      Object var10001 = ModEntities.VEHICLE_ASSEMBLING_TABLE.get();
-      Intrinsics.checkNotNullExpressionValue(var10001, "get(...)");
-      this((EntityType<?>)var10001, level);
    }
 
    @NotNull

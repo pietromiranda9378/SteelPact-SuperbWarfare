@@ -79,10 +79,8 @@ public class ClaymoreEntity extends Entity implements OwnableEntity {
    }
 
    public ClaymoreEntity(@Nullable LivingEntity owner, @NotNull Level level) {
+      this((EntityType<ClaymoreEntity>)ModEntities.CLAYMORE.get(), level);
       Intrinsics.checkNotNullParameter(level, "level");
-      Object var10001 = ModEntities.CLAYMORE.get();
-      Intrinsics.checkNotNullExpressionValue(var10001, "get(...)");
-      this((EntityType<ClaymoreEntity>)var10001, level);
       if (owner != null) {
          this.setOwnerUUID(owner.getUUID());
       }

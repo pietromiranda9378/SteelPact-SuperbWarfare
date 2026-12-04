@@ -67,7 +67,7 @@ public final class FireLoopClipLength {
       Minecraft mc = Minecraft.getInstance();
       FireLoopClipLength var3 = this;
 
-      FireLoopClipLength $this$measure_u24lambda_u244;
+      Object $this$measure_u24lambda_u244;
       try {
          $this$measure_u24lambda_u244 = var3;
          int $i$a$_runCatching_FireLoopClipLength$measure$1 = 0;

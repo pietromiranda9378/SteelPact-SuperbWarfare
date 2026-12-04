@@ -109,11 +109,8 @@ public final class ClientMotionSyncMessage extends ClientPacketPayload {
    }
 
    public ClientMotionSyncMessage(@NotNull Entity entity) {
+      this(entity.getId(), (Vec3)(entity.getDeltaMovement()));
       Intrinsics.checkNotNullParameter(entity, "entity");
-      int var10001 = entity.getId();
-      Vec3 var10002 = entity.getDeltaMovement();
-      Intrinsics.checkNotNullExpressionValue(var10002, "getDeltaMovement(...)");
-      this(var10001, var10002);
    }
 
    @Override

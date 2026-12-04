@@ -56,10 +56,8 @@ public class RgoGrenadeEntity extends FastThrowableProjectile implements BasicGe
    }
 
    public RgoGrenadeEntity(@Nullable LivingEntity entity, @NotNull Level level) {
+      super((EntityType<? extends ThrowableItemProjectile>)ModEntities.RGO_GRENADE.get(), (Entity)entity, level);
       Intrinsics.checkNotNullParameter(level, "level");
-      Object var10001 = ModEntities.RGO_GRENADE.get();
-      Intrinsics.checkNotNullExpressionValue(var10001, "get(...)");
-      super((EntityType<? extends ThrowableItemProjectile>)var10001, (Entity)entity, level);
       super.noCulling = true;
       this.setExplosionDamageValue(((Number)ExplosionConfig.RGO_GRENADE_EXPLOSION_DAMAGE.get()).intValue());
       this.setExplosionRadiusValue(((Number)ExplosionConfig.RGO_GRENADE_EXPLOSION_RADIUS.get()).intValue());

@@ -2694,7 +2694,7 @@ public abstract class FastThrowableProjectile
          .alignAt($tick, k, $position, $velocity, (Function2<? super Integer, ? super Vec3, ? extends Vec3>)(new Function2<Integer, Vec3, Vec3>() {
             public final Vec3 invoke(int p0, Vec3 p1) {
                Intrinsics.checkNotNullParameter(p1, "p1");
-               return ((FastThrowableProjectile)(thisthisthis.receiver)).ballisticStepAt(p0, p1);
+               return ((FastThrowableProjectile)(this$0.receiver)).ballisticStepAt(p0, p1);
             }
 
          }), $unstep);

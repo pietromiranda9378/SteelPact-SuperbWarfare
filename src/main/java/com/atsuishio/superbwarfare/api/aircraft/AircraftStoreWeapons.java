@@ -45,7 +45,7 @@ public final class AircraftStoreWeapons {
    private final DefaultGunData withReleaseRate(DefaultGunData profile, int capacity) {
       AircraftStoreWeapons var3 = this;
 
-      AircraftStoreWeapons $this$withReleaseRate_u24lambda_u241;
+      Object $this$withReleaseRate_u24lambda_u241;
       try {
          $this$withReleaseRate_u24lambda_u241 = var3;
          int $i$a$_runCatching_AircraftStoreWeapons$withReleaseRate$1 = 0;

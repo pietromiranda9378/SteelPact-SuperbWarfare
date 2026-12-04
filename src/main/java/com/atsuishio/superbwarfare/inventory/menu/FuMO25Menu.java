@@ -59,13 +59,11 @@ public class FuMO25Menu extends EnergyMenu {
       @NotNull ContainerLevelAccess access,
       @NotNull ContainerEnergyData containerData
    ) {
+      super((MenuType<?>)ModMenuTypes.FUMO_25_MENU.get(), pContainerId, containerData);
       Intrinsics.checkNotNullParameter(inventory, "inventory");
       Intrinsics.checkNotNullParameter(container, "container");
       Intrinsics.checkNotNullParameter(access, "access");
       Intrinsics.checkNotNullParameter(containerData, "containerData");
-      Object var10001 = ModMenuTypes.FUMO_25_MENU.get();
-      Intrinsics.checkNotNullExpressionValue(var10001, "get(...)");
-      super((MenuType<?>)var10001, pContainerId, containerData);
       this.posX = Integer.MIN_VALUE;
       this.posY = Integer.MIN_VALUE;
       this.posZ = Integer.MIN_VALUE;
@@ -102,11 +100,8 @@ public class FuMO25Menu extends EnergyMenu {
    }
 
    public FuMO25Menu(int pContainerId, @NotNull Inventory pPlayerInventory) {
+      this(pContainerId, pPlayerInventory, (Container)(new SimpleContainer(1)), (ContainerLevelAccess)(ContainerLevelAccess.NULL), new SimpleEnergyData(5));
       Intrinsics.checkNotNullParameter(pPlayerInventory, "pPlayerInventory");
-      Container var10003 = (Container)(new SimpleContainer(1));
-      ContainerLevelAccess var10004 = ContainerLevelAccess.NULL;
-      Intrinsics.checkNotNullExpressionValue(ContainerLevelAccess.NULL, "NULL");
-      this(pContainerId, pPlayerInventory, var10003, var10004, new SimpleEnergyData(5));
    }
 
    public FuMO25Menu(int pContainerId, @NotNull Inventory pPlayerInventory, @NotNull ContainerLevelAccess access, @NotNull ContainerEnergyData containerData) {

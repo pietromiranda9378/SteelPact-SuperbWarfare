@@ -41,7 +41,7 @@ public final class DroneRenderer extends GeoEntityRenderer<DroneEntity> {
       this.entityNameCache = "";
       this.attachedTick = Integer.MAX_VALUE;
       this.addRenderLayer(new DroneLayer((GeoRenderer<DroneEntity>)this));
-      super.f_114477_ = 0.2F;
+      super.shadowRadius = 0.2F;
    }
 
    @NotNull

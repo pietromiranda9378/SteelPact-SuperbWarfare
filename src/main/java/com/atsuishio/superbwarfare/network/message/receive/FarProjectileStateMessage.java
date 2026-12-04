@@ -126,22 +126,8 @@ public final class FarProjectileStateMessage extends ClientPacketPayload {
    }
 
    public FarProjectileStateMessage(@NotNull Entity entity, boolean paused) {
+      this(entity.getId(), (String)(entity.getStringUUID()), paused, entity.getX(), entity.getY(), entity.getZ(), entity.getDeltaMovement().x, entity.getDeltaMovement().y, entity.getDeltaMovement().z, entity.tickCount);
       Intrinsics.checkNotNullParameter(entity, "entity");
-      int var10001 = entity.getId();
-      String var10002 = entity.getStringUUID();
-      Intrinsics.checkNotNullExpressionValue(var10002, "getStringUUID(...)");
-      this(
-         var10001,
-         var10002,
-         paused,
-         entity.getX(),
-         entity.getY(),
-         entity.getZ(),
-         entity.getDeltaMovement().x,
-         entity.getDeltaMovement().y,
-         entity.getDeltaMovement().z,
-         entity.tickCount
-      );
    }
 
    public final boolean valid() {

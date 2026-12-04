@@ -23,7 +23,7 @@ public final class VehicleAssemblingTableVehicleRenderer extends GeoEntityRender
    public VehicleAssemblingTableVehicleRenderer(@NotNull Context renderManager) {
       super(renderManager, new VehicleAssemblingTableVehicleModel());
       Intrinsics.checkNotNullParameter(renderManager, "renderManager");
-      super.f_114477_ = 0.5F;
+      super.shadowRadius = 0.5F;
    }
 
    @NotNull

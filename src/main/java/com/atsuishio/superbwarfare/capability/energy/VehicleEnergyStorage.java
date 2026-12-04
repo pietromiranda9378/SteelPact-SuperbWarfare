@@ -11,10 +11,8 @@ public class VehicleEnergyStorage extends SyncedEntityEnergyStorage {
    private VehicleEntity vehicle;
 
    public VehicleEnergyStorage(@NotNull VehicleEntity vehicle) {
+      super(Integer.MAX_VALUE, (SynchedEntityData)(vehicle.getEntityData()), vehicle.getEnergyDataAccessor());
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
-      SynchedEntityData var10002 = vehicle.getEntityData();
-      Intrinsics.checkNotNullExpressionValue(var10002, "getEntityData(...)");
-      super(Integer.MAX_VALUE, var10002, vehicle.getEnergyDataAccessor());
       this.vehicle = vehicle;
    }
 

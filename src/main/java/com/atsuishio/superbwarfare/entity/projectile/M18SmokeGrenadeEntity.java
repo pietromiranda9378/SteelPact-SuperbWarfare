@@ -88,10 +88,8 @@ public class M18SmokeGrenadeEntity extends FastThrowableProjectile implements Ba
    }
 
    public M18SmokeGrenadeEntity(@Nullable LivingEntity entity, @NotNull Level level, int fuse) {
+      super((EntityType<? extends ThrowableItemProjectile>)ModEntities.M18_SMOKE_GRENADE.get(), (Entity)entity, level);
       Intrinsics.checkNotNullParameter(level, "level");
-      Object var10001 = ModEntities.M18_SMOKE_GRENADE.get();
-      Intrinsics.checkNotNullExpressionValue(var10001, "get(...)");
-      super((EntityType<? extends ThrowableItemProjectile>)var10001, (Entity)entity, level);
       this.count = 8;
       this.fuse = 100;
       this.red = 1.0F;

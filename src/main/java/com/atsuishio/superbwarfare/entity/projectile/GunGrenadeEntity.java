@@ -35,10 +35,8 @@ public class GunGrenadeEntity extends FastThrowableProjectile implements BasicGe
    }
 
    public GunGrenadeEntity(@Nullable Entity entity, @NotNull Level level, float damage, float explosionDamage, float explosionRadius) {
+      super((EntityType<? extends ThrowableItemProjectile>)ModEntities.GUN_GRENADE.get(), entity, level);
       Intrinsics.checkNotNullParameter(level, "level");
-      Object var10001 = ModEntities.GUN_GRENADE.get();
-      Intrinsics.checkNotNullExpressionValue(var10001, "get(...)");
-      super((EntityType<? extends ThrowableItemProjectile>)var10001, entity, level);
       super.noCulling = true;
       this.setDamageValue(damage);
       this.setExplosionDamageValue(explosionDamage);

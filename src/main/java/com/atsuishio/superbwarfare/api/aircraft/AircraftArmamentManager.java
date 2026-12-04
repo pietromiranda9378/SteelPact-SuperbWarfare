@@ -2457,7 +2457,7 @@ public final class AircraftArmamentManager {
                JsonObject chosen = INSTANCE.selection(vehicle);
                var $this$any$iv = INSTANCE.mounts(def);
                int $i$f$any = 0;
-               boolean var92;
+               Object var92;
                if ($this$any$iv instanceof Collection && ((Collection)$this$any$iv).isEmpty()) {
                   var92 = false;
                } else {
@@ -2713,7 +2713,7 @@ public final class AircraftArmamentManager {
                   var92 = false;
                }
 
-               return var92;
+               Object var92;
             }
          }
       }
@@ -5290,6 +5290,7 @@ public final class AircraftArmamentManager {
 
                AircraftDesignationData.Mark var31 = (AircraftDesignationData.Mark)var10000;
                if ((AircraftDesignationData.Mark)var10000 != null) {
+                  UUID var32 = null;
                   var32 = var31.getTarget();
                   if (var32 != null) {
                      break label96;
@@ -5589,7 +5590,7 @@ public final class AircraftArmamentManager {
             : this.sharedLockStatus(AircraftMissileLauncher.INSTANCE.state(vehicle, weaponxx));
          if (displayChannel != null && Intrinsics.areEqual(weaponxx, displayChannel.getWeaponId())) {
             Object tuning = null;
-            com.google.gson.JsonObject var100 = null;
+            com.google.gson.JsonJsonObject var100 = null;
             String var127 = null;
             CompoundTag state = AircraftMissileLauncher.INSTANCE.state(vehicle, weaponxx);
             AircraftArmamentManager var99 = this;

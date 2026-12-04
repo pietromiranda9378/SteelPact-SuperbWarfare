@@ -195,7 +195,7 @@ public final class AircraftSensorDisplay {
             JsonObject feed = var10000;
             AircraftSensorDisplay var4 = this;
 
-            AircraftSensorDisplay $this$receive_u24lambda_u244;
+            Object $this$receive_u24lambda_u244;
             try {
                $this$receive_u24lambda_u244 = var4;
                int $i$a$_runCatching_AircraftSensorDisplay$receive$1 = 0;

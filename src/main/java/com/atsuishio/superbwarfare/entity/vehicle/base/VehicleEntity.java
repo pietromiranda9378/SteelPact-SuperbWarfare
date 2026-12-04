@@ -13654,7 +13654,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    private static final Vec3 move$lambda$202(VehicleEntity this$0, Vec3 nativeResolved) {
       Intrinsics.checkNotNullParameter(this$0, "this$0");
       Intrinsics.checkNotNullParameter(nativeResolved, "nativeResolved");
-      return this$0.fixedWingGroundContactService.constrainMovement(nativeResolved, _a0 -> VehicleEntity.move$lambda$202$lambda$201(thisthisthis, _a0));
+      return this$0.fixedWingGroundContactService.constrainMovement(nativeResolved, _a0 -> VehicleEntity.move$lambda$202$lambda$201(this$0, _a0));
    }
 
    private static final void playTrackSound$lambda$206(VehicleEntity it) {

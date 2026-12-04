@@ -60,10 +60,8 @@ public class IglaMissileEntity extends MissileProjectile implements BasicGeoProj
    }
 
    public IglaMissileEntity(@Nullable Entity entity, @NotNull Level level, float damage, float explosionDamage, float explosionRadius) {
+      super((EntityType<? extends ThrowableItemProjectile>)ModEntities.IGLA_MISSILE.get(), entity, level);
       Intrinsics.checkNotNullParameter(level, "level");
-      Object var10001 = ModEntities.IGLA_MISSILE.get();
-      Intrinsics.checkNotNullExpressionValue(var10001, "get(...)");
-      super((EntityType<? extends ThrowableItemProjectile>)var10001, entity, level);
       super.noCulling = true;
       this.setDamageValue(damage);
       this.setExplosionDamageValue(explosionDamage);
