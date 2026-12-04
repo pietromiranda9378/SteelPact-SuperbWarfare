@@ -1,193 +1,215 @@
 package com.atsuishio.superbwarfare.client.particle
 
-import com.atsuishio.superbwarfare.tools.clientLevel
-import com.atsuishio.superbwarfare.tools.mc
+import com.atsuishio.superbwarfare.tools.MinecraftUtil
 import com.mojang.blaze3d.vertex.VertexConsumer
 import net.minecraft.client.Camera
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.particle.ParticleProvider
 import net.minecraft.client.particle.ParticleRenderType
 import net.minecraft.client.particle.TextureSheetParticle
-import net.minecraft.client.renderer.LightTexture
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite
 import net.minecraft.client.renderer.texture.TextureAtlasSprite
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.util.Mth
 import net.minecraft.world.inventory.InventoryMenu
+import net.minecraft.world.level.BlockGetter
+import net.minecraft.world.level.Level
+import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.phys.Vec3
+import net.minecraft.world.phys.shapes.VoxelShape
 import net.minecraftforge.api.distmarker.Dist
 import net.minecraftforge.api.distmarker.OnlyIn
+import org.joml.Quaternionf
+import org.joml.Quaternionfc
 import org.joml.Vector3f
-import kotlin.math.max
 
-/**
- * @author Forked from MrCrayfish, continued by Timeless devs
- * Code based on TaC-Z
- */
-class BulletDecalParticle @JvmOverloads constructor(
-    level: ClientLevel,
-    x: Double,
-    y: Double,
-    z: Double,
-    direction: Direction,
-    pos: BlockPos,
-    rCol: Float = 0f,
-    gCol: Float = 0f,
-    bCol: Float = 0f
+public class BulletDecalParticle @JvmOverloads  public constructor(level: ClientLevel,
+   x: Double,
+   y: Double,
+   z: Double,
+   direction: Direction,
+   pos: BlockPos,
+   rCol: Float = 0.0F,
+   gCol: Float = 0.0F,
+   bCol: Float = 0.0F
 ) : TextureSheetParticle(level, x, y, z) {
-    private val direction: Direction
-    private val pos: BlockPos
-    private var uOffset = 0
-    private var vOffset = 0
-    private var textureDensity = 0f
+   private final val direction: Direction
+   private final val pos: BlockPos
+   private final var uOffset: Int
+   private final var vOffset: Int
+   private final var textureDensity: Float
+   private final var attachedTo: BlockState?
 
-    init {
-        this.setSprite(this.getSprite(pos))
-        this.direction = direction
-        this.pos = pos
-        this.lifetime = 200
-        this.hasPhysics = false
-        this.gravity = 0f
-        this.quadSize = 0.05f
+   init {
+      this.setSprite(this.getSprite(pos))
+      this.direction = direction
+      this.pos = pos
+      this.lifetime = 200
+      this.hasPhysics = false
+      this.gravity = 0.0F
+      this.quadSize = 0.05F
+      if (this.shouldRemove()) {
+         this.remove()
+      }
 
-        if (shouldRemove()) {
-            this.remove()
-        }
+      this.rCol = rCol
+      this.gCol = gCol
+      this.bCol = bCol
+      this.alpha = 0.9F
+   }
 
-        this.rCol = rCol
-        this.gCol = gCol
-        this.bCol = bCol
+   protected open fun setSprite(sprite: TextureAtlasSprite) {
+      super.setSprite(sprite)
+      this.uOffset = this.random.nextInt(16)
+      this.vOffset = this.random.nextInt(16)
+      this.textureDensity = (sprite.getU1() - sprite.getU0()) / 16.0F
+   }
 
-        this.alpha = 0.9f
-    }
+   private fun getSprite(pos: BlockPos): TextureAtlasSprite {
+      val clientLevel: ClientLevel = MinecraftUtil.getClientLevel()
+      if (clientLevel != null) {
+         val var4: TextureAtlasSprite = MinecraftUtil.getMc()
+            .getBlockRenderer()
+            .getBlockModelShaper()
+            .getTexture(clientLevel.getBlockState(pos), clientLevel as Level, pos)
+         return var4
+      } else {
+         val var10000: Any = MinecraftUtil.getMc().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(MissingTextureAtlasSprite.getLocation())
+         return var10000 as TextureAtlasSprite
+      }
+   }
 
-    override fun setSprite(sprite: TextureAtlasSprite) {
-        super.setSprite(sprite)
-        this.uOffset = this.random.nextInt(16)
-        this.vOffset = this.random.nextInt(16)
-        this.textureDensity = (sprite.u1 - sprite.u0) / 16f
-    }
+   protected open fun getU0(): Float {
+      return this.sprite.getU0() + this.uOffset * this.textureDensity
+   }
 
-    private fun getSprite(pos: BlockPos): TextureAtlasSprite {
-        val clientLevel = clientLevel
-        if (clientLevel != null) {
-            val state = clientLevel.getBlockState(pos)
-            return mc.blockRenderer.blockModelShaper.getTexture(state, clientLevel, pos)
-        }
-        return mc.getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(MissingTextureAtlasSprite.getLocation())
-    }
+   protected open fun getV0(): Float {
+      return this.sprite.getV0() + this.vOffset * this.textureDensity
+   }
 
-    override fun getU0(): Float = this.sprite.u0 + this.uOffset * this.textureDensity
+   protected open fun getU1(): Float {
+      return this.getU0() + this.textureDensity
+   }
 
-    override fun getV0(): Float = this.sprite.v0 + this.vOffset * this.textureDensity
+   protected open fun getV1(): Float {
+      return this.getV0() + this.textureDensity
+   }
 
-    override fun getU1(): Float = this.u0 + this.textureDensity
+   public open fun tick() {
+      super.tick()
+      if (this.shouldRemove()) {
+         this.remove()
+      }
+   }
 
-    override fun getV1(): Float = this.v0 + this.textureDensity
+   public open fun render(buffer: VertexConsumer, renderInfo: Camera, partialTicks: Float) {
+      val view: Vec3 = renderInfo.getPosition()
+      val particleX: Float = (float)(Mth.lerp(partialTicks.toDouble(), this.xo, this.x) - view.x())
+      val particleY: Float = (float)(Mth.lerp(partialTicks.toDouble(), this.yo, this.y) - view.y())
+      val particleZ: Float = (float)(Mth.lerp(partialTicks.toDouble(), this.zo, this.z) - view.z())
+      val quaternion: Quaternionf = this.direction.getRotation()
+      val points: Array<Vector3f> = new Vector3f[]{
+         Vector3f(-1.0F, 0.01F, -1.0F), Vector3f(-1.0F, 0.01F, 1.0F), Vector3f(1.0F, 0.01F, 1.0F), Vector3f(1.0F, 0.01F, -1.0F)
+      }
+      val var25: Float = this.getQuadSize(partialTicks)
 
-    override fun tick() {
-        super.tick()
-        if (shouldRemove()) {
-            this.remove()
-        }
-    }
+      for (int i = 0; i < 4; i++) {
+         val u1: Vector3f = points[u0]
+         points[u0].rotate(quaternion as Quaternionfc)
+         u1.mul(var25)
+         u1.add(particleX, particleY, particleZ)
+      }
 
-    override fun render(buffer: VertexConsumer, renderInfo: Camera, partialTicks: Float) {
-        val view = renderInfo.position
-        val particleX = (Mth.lerp(partialTicks.toDouble(), this.xo, this.x) - view.x()).toFloat()
-        val particleY = (Mth.lerp(partialTicks.toDouble(), this.yo, this.y) - view.y()).toFloat()
-        val particleZ = (Mth.lerp(partialTicks.toDouble(), this.zo, this.z) - view.z()).toFloat()
-        val quaternion = this.direction.getRotation()
-        val points = arrayOf( // Y 值稍微大一点点，防止 z-fight
-            Vector3f(-1f, 0.01f, -1f),
-            Vector3f(-1f, 0.01f, 1f),
-            Vector3f(1f, 0.01f, 1f),
-            Vector3f(1f, 0.01f, -1f)
-        )
-        val scale = this.getQuadSize(partialTicks)
+      val var26: Float = this.getU0()
+      val var27: Float = this.getU1()
+      val v0: Float = this.getV0()
+      val v1: Float = this.getV1()
+      val light: Int = Math.max(15 - this.age / 2, 0)
+      val colorPercent: Float = light / 15.0F
+      val red: Float = this.rCol * (light / 15.0F)
+      val green: Float = this.gCol * (light / 15.0F)
+      val blue: Float = this.bCol * colorPercent
+      val threshold: Double = 0.98 * this.lifetime
+      val alphaFade: Float = this.alpha * (1.0F - (float)(Math.max(this.age.toDouble() - 0.98 * this.lifetime.toDouble(), 0.0) / (this.lifetime - threshold)))
+      buffer.vertex(points.toDouble()[0].x(), points.toDouble()[0].y(), points.toDouble()[0].z())
+         .uv(var27, v1)
+         .color(red, green, blue, alphaFade)
+         .uv2(15728880)
+         .endVertex()
+      buffer.vertex(points.toDouble()[1].x(), points.toDouble()[1].y(), points.toDouble()[1].z())
+         .uv(var27, v0)
+         .color(red, green, blue, alphaFade)
+         .uv2(15728880)
+         .endVertex()
+      buffer.vertex(points.toDouble()[2].x(), points.toDouble()[2].y(), points.toDouble()[2].z())
+         .uv(var26, v0)
+         .color(red, green, blue, alphaFade)
+         .uv2(15728880)
+         .endVertex()
+      buffer.vertex(points.toDouble()[3].x(), points.toDouble()[3].y(), points.toDouble()[3].z())
+         .uv(var26, v1)
+         .color(red, green, blue, alphaFade)
+         .uv2(15728880)
+         .endVertex()
+   }
 
-        for (i in 0..3) {
-            val vector3f = points[i]
-            vector3f.rotate(quaternion)
-            vector3f.mul(scale)
-            vector3f.add(particleX, particleY, particleZ)
-        }
-
-        // UV 坐标
-        val u0 = this.u0
-        val u1 = this.u1
-        val v0 = this.v0
-        val v1 = this.v1
-
-        // 0 - 30 tick 内，从 15 亮度到 0 亮度
-        val light = max(15 - this.age / 2, 0)
-        val lightColor = LightTexture.FULL_BRIGHT
-
-        // 颜色，逐渐渐变到 0 0 0，也就是黑色
-        val colorPercent = light / 15.0f
-        val red = this.rCol * colorPercent
-        val green = this.gCol * colorPercent
-        val blue = this.bCol * colorPercent
-
-        // 透明度，逐渐变成 0，也就是透明
-        val threshold = 0.98 * this.lifetime
-        val fade = 1.0f - (max(this.age - threshold, 0.0) / (this.lifetime - threshold)).toFloat()
-        val alphaFade = this.alpha * fade
-
-        buffer.vertex(points[0].x().toDouble(), points[0].y().toDouble(), points[0].z().toDouble()).uv(u1, v1)
-            .color(red, green, blue, alphaFade).uv2(lightColor).endVertex()
-        buffer.vertex(points[1].x().toDouble(), points[1].y().toDouble(), points[1].z().toDouble()).uv(u1, v0)
-            .color(red, green, blue, alphaFade).uv2(lightColor).endVertex()
-        buffer.vertex(points[2].x().toDouble(), points[2].y().toDouble(), points[2].z().toDouble()).uv(u0, v0)
-            .color(red, green, blue, alphaFade).uv2(lightColor).endVertex()
-        buffer.vertex(points[3].x().toDouble(), points[3].y().toDouble(), points[3].z().toDouble()).uv(u0, v1)
-            .color(red, green, blue, alphaFade).uv2(lightColor).endVertex()
-    }
-
-    private fun shouldRemove(): Boolean {
-        val blockState = this.level.getBlockState(this.pos)
-        if (blockState.isAir) {
+   private fun shouldRemove(): Boolean {
+      val blockState: BlockState = this.level.getBlockState(this.pos)
+      if (blockState === this.attachedTo) {
+         return false
+      } else if (blockState.isAir()) {
+         return true
+      } else {
+         val shape: VoxelShape = blockState.getCollisionShape(this.level as BlockGetter, this.pos)
+         if (shape.isEmpty()) {
             return true
-        } else {
-            // 阻止弹孔在与方块不构成有效附着时继续渲染
-            val shape = blockState.getCollisionShape(this.level, this.pos)
-            if (shape.isEmpty) {
-                return true
+         } else {
+            val detached: Boolean = !shape.bounds()
+               .move(this.pos)
+               .intersects(this.x - 0.1, this.y - 0.1, this.z - 0.1, this.x + 0.1, this.y + 0.1, this.z + 0.1)
+            if (!detached) {
+               this.attachedTo = blockState
             }
-            val baseBlockBoundingBox = shape.bounds()
-            val blockBoundingBox = baseBlockBoundingBox.move(this.pos)
-            return !blockBoundingBox.intersects(
-                this.x - 0.1, this.y - 0.1, this.z - 0.1,
-                this.x + 0.1, this.y + 0.1, this.z + 0.1
-            )
-        }
-    }
 
-    override fun getRenderType(): ParticleRenderType = ParticleRenderType.TERRAIN_SHEET
+            return detached
+         }
+      }
+   }
 
-    @OnlyIn(Dist.CLIENT)
-    class Provider : ParticleProvider<BulletDecalOption> {
-        override fun createParticle(
-            option: BulletDecalOption,
-            world: ClientLevel,
-            x: Double,
-            y: Double,
-            z: Double,
-            pXSpeed: Double,
-            pYSpeed: Double,
-            pZSpeed: Double
-        ): BulletDecalParticle {
-            return BulletDecalParticle(
-                world,
-                x,
-                y,
-                z,
-                option.direction,
-                option.pos,
-                option.red,
-                option.green,
-                option.blue
-            )
-        }
-    }
+   public open fun getRenderType(): ParticleRenderType {
+      val var10000: ParticleRenderType = ParticleRenderType.TERRAIN_SHEET
+      return var10000
+   }
+
+   @JvmOverloads
+   fun BulletDecalParticle(level: ClientLevel, x: Double, y: Double, z: Double, direction: Direction, pos: BlockPos, rCol: Float, gCol: Float) {
+      this(level, x, y, z, direction, pos, rCol, gCol, 0.0F, 256, null)
+   }
+
+   @JvmOverloads
+   fun BulletDecalParticle(level: ClientLevel, x: Double, y: Double, z: Double, direction: Direction, pos: BlockPos, rCol: Float) {
+      this(level, x, y, z, direction, pos, rCol, 0.0F, 0.0F, 384, null)
+   }
+
+   @JvmOverloads
+   fun BulletDecalParticle(level: ClientLevel, x: Double, y: Double, z: Double, direction: Direction, pos: BlockPos) {
+      this(level, x, y, z, direction, pos, 0.0F, 0.0F, 0.0F, 448, null)
+   }
+
+   @OnlyIn(Dist.CLIENT)
+   public class Provider : ParticleProvider<BulletDecalOption> {
+      public open fun createParticle(
+         option: BulletDecalOption,
+         world: ClientLevel,
+         x: Double,
+         y: Double,
+         z: Double,
+         pXSpeed: Double,
+         pYSpeed: Double,
+         pZSpeed: Double
+      ): BulletDecalParticle {
+         return BulletDecalParticle(world, x, y, z, option.getDirection(), option.getPos(), option.getRed(), option.getGreen(), option.getBlue())
+      }
+   }
 }
