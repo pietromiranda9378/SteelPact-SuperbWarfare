@@ -434,7 +434,7 @@ public final class VehicleWeaponShotDiagnostics {
                }
             }
 
-            var10002 = "<unknown>";
+            var10002 = "Object";
          }
 
          recordBoundary(vehicle, var10001, var10002, boundary, detail);

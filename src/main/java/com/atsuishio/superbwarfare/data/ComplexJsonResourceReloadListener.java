@@ -335,7 +335,7 @@ public final class ComplexJsonResourceReloadListener extends SimplePreparableRel
                         if (!problems.isEmpty()) {
                            Pair var57 = (Pair)vehicleMeta.get(vehicleId);
                            if (var57 == null) {
-                              var57 = TuplesKt.to(vehicleId, "<unknown>");
+                              var57 = TuplesKt.to(vehicleId, "Object");
                            }
 
                            Pair var36 = var57;

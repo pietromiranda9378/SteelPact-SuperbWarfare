@@ -6135,7 +6135,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
             }
 
             VehicleAimOpticalCameraPolicy policy = var19;
-            <unknown> var20;
+            Object var20;
 
             return switch (policy) {
                case FOV_ONLY -> {

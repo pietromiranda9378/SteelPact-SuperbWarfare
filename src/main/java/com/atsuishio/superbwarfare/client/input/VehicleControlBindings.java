@@ -88,7 +88,7 @@ public final class VehicleControlBindings {
             return false;
          } else {
             long window = Minecraft.getInstance().getWindow().getWindow();
-            <unknown> var4;
+            Object var4;
 
             key.getType();
             return switch (var4 == null ? -1 : VehicleControlBindings.WhenMappings.$EnumSwitchMapping$0[var4.ordinal()]) {

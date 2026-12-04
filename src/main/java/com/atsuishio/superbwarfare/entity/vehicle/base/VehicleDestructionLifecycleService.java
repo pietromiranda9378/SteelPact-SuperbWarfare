@@ -230,7 +230,7 @@ public final class VehicleDestructionLifecycleService {
          this.vehicle.vehicleExplosion(destroyInfo);
       }
 
-      <unknown> var10000;
+      Object var10000;
 
       context.turretPolicy();
       boolean ejectTurret = switch (var10000 == null ? -1 : VehicleDestructionLifecycleService.WhenMappings.$EnumSwitchMapping$0[var10000.ordinal()]) {

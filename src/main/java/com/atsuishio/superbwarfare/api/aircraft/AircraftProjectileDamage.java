@@ -142,8 +142,8 @@ public final class AircraftProjectileDamage {
                Intrinsics.checkNotNullExpressionValue(var10002, "getPersistentData(...)");
                Object var10003;
                Intrinsics.checkNotNullExpressionValue(var10003, "getUUID(...)");
-               <unknown> var6;
-               <unknown> var10001;
+               Object var6;
+               Object var10001;
                AircraftProjectileDamageRoute route = var6.nativeRoute$superbwarfare(
                   var10001.contains((CompoundTag)var10002, (UUID)var10003),
                   !externalMissile && (source.is(DamageTypeTags.IS_EXPLOSION) || source.is(ModDamageTypes.CUSTOM_EXPLOSION)),

@@ -211,7 +211,7 @@ public final class FuMO25Screen extends AbstractContainerScreen<FuMO25Menu> {
       }
 
       Intrinsics.checkNotNull(super.menu);
-      <unknown> var10;
+      Object var10;
       int type = (int)((FuMO25Menu)var10_1).getFuncType();
 
       MutableComponent component = switch (type) {

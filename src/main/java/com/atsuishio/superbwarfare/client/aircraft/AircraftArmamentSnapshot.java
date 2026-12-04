@@ -2697,8 +2697,8 @@ public final class AircraftArmamentSnapshot {
                                                 throw new IllegalArgumentException(var352.toString());
                                              } else {
                                                 label637: {
-                                                   messageError = hasMessageError ? this.boolean(json, "MessageError", false) : false;
-                                                   ammoExempt = this.boolean(json, "AmmoExempt", false);
+                                                   messageError = hasMessageError ? this.readBoolean(json, "MessageError", false) : false;
+                                                   ammoExempt = this.readBoolean(json, "AmmoExempt", false);
                                                    JsonElement var376 = json.get("Paid");
                                                    if (var376 != null) {
                                                       int $i$a$_takeUnless_AircraftArmamentSnapshot$Companion$decodeResult$paid$1 = 0;
@@ -2915,7 +2915,7 @@ public final class AircraftArmamentSnapshot {
                                                 String var738;
                                                 String var747;
                                                 label584: {
-                                                   var734 = this.boolean(json, "PodActive", false) && pod != null;
+                                                   var734 = this.readBoolean(json, "PodActive", false) && pod != null;
                                                    var738 = message;
                                                    Map var387 = Collections.unmodifiableMap(destination$iv$ivxxxxxxx);
                                                    Intrinsics.checkNotNullExpressionValue(var387, "unmodifiableMap(...)");
@@ -3191,7 +3191,7 @@ public final class AircraftArmamentSnapshot {
                      }
 
                      Vec3 position = var44;
-                     boolean ready = this.boolean(json, "Ready", false);
+                     boolean ready = this.readBoolean(json, "Ready", false);
                      double progressx = this.number(json, "Progress", 0.0, 0.0, 1.0);
                      String weapon = this.string(json, "WeaponId", 128, true);
                      var10000 = json.get("TargetType");
@@ -3714,7 +3714,7 @@ public final class AircraftArmamentSnapshot {
          return var0.string(var1, var2, var3, var4);
       }
 
-      private final boolean boolean(JsonObject json, String key, boolean fallback) {
+      private final boolean readBoolean(JsonObject json, String key, boolean fallback) {
          JsonElement var10000 = json.get(key);
          if (var10000 == null) {
             return fallback;

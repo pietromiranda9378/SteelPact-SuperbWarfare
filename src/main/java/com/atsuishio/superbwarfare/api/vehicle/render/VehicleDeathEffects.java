@@ -43,8 +43,8 @@ public final class VehicleDeathEffects {
    public final void capture(@NotNull VehicleEntity vehicle) {
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       Set nativeVal = vehicle.level();
-      ServerLevel var10000 = nativeVal instanceof ServerLevel ? (ServerLevel)native : null;
-      if ((nativeVal instanceof ServerLevel ? (ServerLevel)native : null) != null) {
+      ServerLevel var10000 = nativeVal instanceof ServerLevel ? (ServerLevel)nativeVal : null;
+      if ((nativeVal instanceof ServerLevel ? (ServerLevel)nativeVal : null) != null) {
          ServerLevel level;
          label59: {
             level = var10000;
