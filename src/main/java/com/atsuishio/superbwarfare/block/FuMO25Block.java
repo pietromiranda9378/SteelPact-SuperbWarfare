@@ -117,23 +117,10 @@ public class FuMO25Block extends BaseEntityBlock {
       if (!pLevel.isClientSide) {
          BlockEntityType var10001 = (BlockEntityType)ModBlockEntities.FUMO_25.get();
          FuMO25BlockEntity.Companion var4 = FuMO25BlockEntity.Companion;
-         return BaseEntityBlock.createTickerHelper(pBlockEntityType, var10001, new BlockEntityTicker(var4) {
+         return BaseEntityBlock.createTickerHelper(pBlockEntityType, var10001, new BlockEntityTicker() {
             // $VF: synthetic field
-            final FuMO25BlockEntity.Companion $tmp0;
-
-            {
-               this.$tmp0 = $tmp0;
-            }
-
-            public final void tick(Level p0, BlockPos p1, BlockState p2, FuMO25BlockEntity p3) {
-               Intrinsics.checkNotNullParameter(p0, "p0");
-               Intrinsics.checkNotNullParameter(p1, "p1");
-               Intrinsics.checkNotNullParameter(p2, "p2");
-               Intrinsics.checkNotNullParameter(p3, "p3");
-               this.$tmp0.serverTick(p0, p1, p2, p3);
-            }
-
-         });
+            final FuMO25BlockEntity.Companion $tmp0 = var4;
+});
       } else {
          return null;
       }

@@ -180,11 +180,10 @@ public final class AircraftTerrainBox {
 
    // $VF: synthetic method
    public AircraftTerrainBox(int seen0, String bone, Vec3 minimum, Vec3 maximum, int wingSide, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if ((0 & seen0) != 0) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 0, AircraftTerrainBox.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       if ((seen0 & 1) == 0) {
          this.bone = "hull";
       } else {

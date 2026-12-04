@@ -127,7 +127,7 @@ public final class ProjectileObbTargets {
       Intrinsics.checkNotNullParameter(level, "level");
       Intrinsics.checkNotNullParameter(entity, "entity");
       if (entity instanceof OBBEntity) {
-         Object var10000 = levels.computeIfAbsent(level, _a0 -> ProjectileObbTargets.tracked$lambda$6(tmp0, _a0));
+         Object var10000 = levels.computeIfAbsent(level, _a0 -> ProjectileObbTargets.tracked$lambda$5((Level)_a0));
          Intrinsics.checkNotNullExpressionValue(var10000, "computeIfAbsent(...)");
          ProjectileObbTargets.State state = (ProjectileObbTargets.State)var10000;
          synchronized (state) {

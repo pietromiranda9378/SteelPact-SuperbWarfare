@@ -327,11 +327,10 @@ public final class SonicParticleBurst {
       double speed,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (511 != (511 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 511, SonicParticleBurst.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.particle = particle;
       this.x = x;
       this.y = y;

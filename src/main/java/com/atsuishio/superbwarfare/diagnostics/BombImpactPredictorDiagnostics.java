@@ -607,6 +607,7 @@ public final class BombImpactPredictorDiagnostics {
                   if ((JsonObject)var74 == null) {
                      throw new IllegalStateException("No su_25 mount carries berts_vehicle_pack:fab_250".toString());
                   } else {
+                     Object mountPoint = null;
                      Object var77 = null;
                      label193: {
                         JsonObject mountx = var75;

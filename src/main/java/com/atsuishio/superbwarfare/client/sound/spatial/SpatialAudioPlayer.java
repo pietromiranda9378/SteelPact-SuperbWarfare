@@ -291,12 +291,12 @@ public final class SpatialAudioPlayer {
          }
 
          if (lastPlayed.size() > 512) {
-            lastPlayed.entrySet().removeIf(_a0 -> SpatialAudioPlayer.play$lambda$5(tmp0, _a0));
+            lastPlayed.entrySet().removeIf(_a0 -> SpatialAudioPlayer.play$lambda$4(now, (Entry)_a0));
          }
 
          if (category != SpatialAudio.Category.EXPLOSION || message.getSourceId() >= 0 || impacts.admit(sound.hashCode(), pos.x, pos.y, pos.z, now)) {
             ArrayList voices = active[category.ordinal()];
-            voices.removeIf(_a0 -> SpatialAudioPlayer.play$lambda$7(tmp0, _a0));
+            voices.removeIf(_a0 -> SpatialAudioPlayer.play$lambda$6((SpatialAudioPlayer.OneShot)_a0));
             if (voices.size() >= category.getCap()) {
                long nanos = System.nanoTime();
                Iterable $this$minByOrNull$iv = voices;

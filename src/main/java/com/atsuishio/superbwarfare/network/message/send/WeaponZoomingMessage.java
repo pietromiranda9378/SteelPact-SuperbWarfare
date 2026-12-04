@@ -99,11 +99,10 @@ public final class WeaponZoomingMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public WeaponZoomingMessage(int seen0, boolean zooming, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, WeaponZoomingMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.zooming = zooming;
    }
 

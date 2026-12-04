@@ -144,7 +144,7 @@ public final class IncomingMissileOverlay extends CommonOverlay {
                   cells.add(TuplesKt.to(font.width(button.getText() + " " + button.getStatus()) + 6, button));
                }
 
-               String note = CollectionsKt.joinToString$default(missing, "  ", null, null, 0, null, null, 62, null);
+               String note = CollectionsKt.joinToString(missing, "  ", "", "", -1, "...", null);
                Iterable var32 = cells;
                int top = 0;
 
@@ -347,7 +347,7 @@ public final class IncomingMissileOverlay extends CommonOverlay {
             var49.add("NO CHAFF");
          }
 
-         String missing = CollectionsKt.joinToString$default(CollectionsKt.build(var49), "  ", null, null, 0, null, null, 62, null);
+         String missing = CollectionsKt.joinToString(CollectionsKt.build(var49), "  ", "", "", -1, "...", null);
          if (missing.length() > 0) {
             g.drawString(font, missing, (int)(cx - font.width(missing) / 2.0F), (int)(top + (font.lineHeight + 3) * 2.0F + 3), -46518, true);
          }

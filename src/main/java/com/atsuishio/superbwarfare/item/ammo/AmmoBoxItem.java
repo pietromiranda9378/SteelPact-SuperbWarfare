@@ -146,7 +146,7 @@ public class AmmoBoxItem extends Item {
          MutableComponent var10002 = Component.empty().withStyle(ChatFormatting.RESET);
          Intrinsics.checkNotNullExpressionValue(var10002, "withStyle(...)");
          var10001 = MinecraftUtil.plus(var10001, (Component)var10002);
-         var10002 = Component.literal(FormatTool.format0D$default(ammo.get(stack), null, 2, null) + (type != null && type != ammo ? " " : " ←-"))
+         var10002 = Component.literal(FormatTool.format0D(ammo.get(stack)) + (type != null && type != ammo ? " " : " ←-"))
             .withStyle(ChatFormatting.BOLD);
          Intrinsics.checkNotNullExpressionValue(var10002, "withStyle(...)");
          tooltipComponents.add(MinecraftUtil.plus(var10001, (Component)var10002));

@@ -238,11 +238,10 @@ public final class ProjectilePresentation {
    public ProjectilePresentation(
       int seen0, String weapon, String ammo, String visualProfile, JsonObject extensions, SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (5 != (5 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 5, ProjectilePresentation.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.weapon = weapon;
       if ((seen0 & 2) == 0) {
          this.ammo = null;

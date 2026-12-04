@@ -489,7 +489,7 @@ public final class AircraftArmamentRegistry {
          Map oldStores = stores;
          aircraft = MapsKt.plus(aircraft, TuplesKt.to(id, definition));
          stores = MapsKt.plus(stores, fixtureStores);
-         int var13 = revision++;
+         int var13 = (int)(revision++);
          return () -> AircraftArmamentRegistry.installDiagnosticFixture$lambda$12(oldAircraft, oldStores);
       }
    }
@@ -1972,6 +1972,7 @@ public final class AircraftArmamentRegistry {
                      Set ids = new LinkedHashSet();
 
                      for (JsonObject pair : this.mounts(json)) {
+                        Object allowed = null;
                         String id = pair.get("Id").getAsString();
                         Intrinsics.checkNotNull(id);
                         CharSequence $i$f$associate = id;

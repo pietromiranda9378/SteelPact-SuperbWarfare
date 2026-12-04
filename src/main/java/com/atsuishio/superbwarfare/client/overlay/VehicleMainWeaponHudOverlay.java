@@ -321,7 +321,7 @@ public final class VehicleMainWeaponHudOverlay extends CommonOverlay {
                                  poseStack.translate(x, y, 0.0F);
                                  String str = e.getDisplayName().getString()
                                     + " ["
-                                    + FormatTool.format1D$default(e.distanceTo((Entity)$this$render.getPlayer()), null, 2, null)
+                                    + FormatTool.format1D(e.distanceTo((Entity)$this$render.getPlayer()))
                                     + "m]";
                                  $this$render.getGuiGraphics()
                                     .drawString($this$render.getMc().font, str, -$this$render.getMc().font.width(str) / 2, -20, 16760191, false);
@@ -394,7 +394,7 @@ public final class VehicleMainWeaponHudOverlay extends CommonOverlay {
                                  poseStack.translate(x, y, 0.0F);
                                  String str = e.getDisplayName().getString()
                                     + " ["
-                                    + FormatTool.format1D$default(e.distanceTo((Entity)$this$render.getPlayer()), null, 2, null)
+                                    + FormatTool.format1D(e.distanceTo((Entity)$this$render.getPlayer()))
                                     + "m]";
                                  $this$render.getGuiGraphics()
                                     .drawString($this$render.getMc().font, str, -$this$render.getMc().font.width(str) / 2, -20, 16760191, false);

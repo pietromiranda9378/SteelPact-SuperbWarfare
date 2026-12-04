@@ -107,8 +107,8 @@ public final class ClientSyncedEntityHandler {
 
    public final void clean() {
       long tick = System.currentTimeMillis();
-      SYNCED_ENTITIES.values().removeIf(_a0 -> ClientSyncedEntityHandler.clean$lambda$1(tmp0, _a0));
-      SYNCED_PLAYERS.values().removeIf(_a0 -> ClientSyncedEntityHandler.clean$lambda$3(tmp0, _a0));
+      SYNCED_ENTITIES.values().removeIf(_a0 -> ClientSyncedEntityHandler.clean$lambda$0(tick, (ClientSyncedEntityHandler.ClientSyncedEntity)_a0));
+      SYNCED_PLAYERS.values().removeIf(_a0 -> ClientSyncedEntityHandler.clean$lambda$2(tick, (ClientSyncedEntityHandler.ClientSyncedPlayer)_a0));
    }
 
    @JvmStatic

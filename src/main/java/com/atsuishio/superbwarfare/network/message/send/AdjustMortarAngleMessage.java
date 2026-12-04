@@ -112,11 +112,10 @@ public final class AdjustMortarAngleMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public AdjustMortarAngleMessage(int seen0, double scroll, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, AdjustMortarAngleMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.scroll = scroll;
    }
 

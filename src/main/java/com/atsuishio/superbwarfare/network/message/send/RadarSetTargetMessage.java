@@ -69,7 +69,7 @@ public final class RadarSetTargetMessage extends ServerPacketPayload {
       if ((var4 instanceof FuMO25Menu ? (FuMO25Menu)var4 : null) != null) {
          FuMO25Menu menu = var10000;
          if (menu.stillValid((Player)player)) {
-            menu.getSelfPos().ifPresent(_a0 -> RadarSetTargetMessage.handler$lambda$3(tmp0, _a0));
+            menu.getSelfPos().ifPresent(_a0 -> RadarSetTargetMessage.handler$lambda$2(player, this, (BlockPos)_a0));
          }
       }
    }
@@ -122,11 +122,10 @@ public final class RadarSetTargetMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public RadarSetTargetMessage(int seen0, UUID target, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, RadarSetTargetMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.target = target;
    }
 

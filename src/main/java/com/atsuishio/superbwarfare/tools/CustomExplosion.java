@@ -349,7 +349,7 @@ public class CustomExplosion extends Explosion {
             );
             BlockPos minPos = new BlockPos((int)Math.floor(aabb.minX), (int)Math.floor(aabb.minY), (int)Math.floor(aabb.minZ));
             BlockPos maxPos = new BlockPos((int)Math.floor(aabb.maxX), (int)Math.floor(aabb.maxY), (int)Math.floor(aabb.maxZ));
-            BlockPos.betweenClosedStream(minPos, maxPos).forEach(_a0 -> CustomExplosion.explode$lambda$2(tmp0, _a0));
+            BlockPos.betweenClosedStream(minPos, maxPos).forEach(_a0 -> CustomExplosion.explode$lambda$1(this, center, random, set, (BlockPos)_a0));
             this.getToBlow().addAll(set);
          }
 
@@ -1810,6 +1810,7 @@ public class CustomExplosion extends Explosion {
             ForgeEventFactory.onExplosionStart(this.directSource.level(), customExplosion);
             customExplosion.finalizeExplosion(false);
             if (!PairedGunImpact.isAdditional(this.directSource)) {
+               float var21 = 0.0F;
                label84: {
                   if (plan != null) {
                      BlastRadii var20 = plan.getRadii();

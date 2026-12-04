@@ -277,8 +277,8 @@ public final class BlastEffects {
             if (!Minecraft.getInstance().isPaused()) {
                effectTicks++;
                long now = effectTicks;
-               blasts.removeIf(_a0 -> BlastEffects.onClientTick$lambda$1(tmp0, _a0));
-               shockwaves.removeIf(_a0 -> BlastEffects.onClientTick$lambda$3(tmp0, _a0));
+               blasts.removeIf(_a0 -> BlastEffects.onClientTick$lambda$0(level, now, (BlastEffects.Blast)_a0));
+               shockwaves.removeIf(_a0 -> BlastEffects.onClientTick$lambda$2(now, (BlastEffects.Shockwave)_a0));
             }
          }
       }

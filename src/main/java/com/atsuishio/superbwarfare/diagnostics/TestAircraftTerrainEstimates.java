@@ -57,13 +57,6 @@ public final class TestAircraftTerrainEstimates {
             return (Double)super.get(p0);
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         @Override
-         public final Object get(Object key) {
-            return !(key instanceof Long) ? null : this.get((Long)key);
-         }
-
          // $VF: bridge method
          public final Double get(Object key) {
             return !(key instanceof Long) ? null : this.get((Long)key);
@@ -72,13 +65,6 @@ public final class TestAircraftTerrainEstimates {
          // $VF: bridge method
          public Double getOrDefault(Long p0, Double p1) {
             return super.getOrDefault(p0, p1);
-         }
-
-         // $VF: synthetic method
-         // $VF: bridge method
-         @Override
-         public final Object getOrDefault(Object key, Object defaultValue) {
-            return !(key instanceof Long) ? defaultValue : this.getOrDefault((Long)key, (Double)defaultValue);
          }
 
          // $VF: bridge method
@@ -122,13 +108,6 @@ public final class TestAircraftTerrainEstimates {
          // $VF: bridge method
          public Double remove(Long p0) {
             return (Double)super.remove(p0);
-         }
-
-         // $VF: synthetic method
-         // $VF: bridge method
-         @Override
-         public final Object remove(Object key) {
-            return !(key instanceof Long) ? null : this.remove((Long)key);
          }
 
          // $VF: bridge method

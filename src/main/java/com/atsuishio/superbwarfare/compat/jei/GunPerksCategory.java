@@ -109,7 +109,7 @@ public final class GunPerksCategory implements IRecipeCategory<ItemStack> {
          GunData data = GunData.Companion.from$default(GunData.Companion, stack, null, 2, null);
          List perks = data.availablePerks();
          List sortedPerks = CollectionsKt.toMutableList(perks);
-         CollectionsKt.sortWith(sortedPerks, (_a0, _a1) -> GunPerksCategory.setRecipe$lambda$1(tmp0, _a0, _a1));
+         CollectionsKt.sortWith(sortedPerks, (_a0, _a1) -> GunPerksCategory.setRecipe$lambda$0((Perk)_a0, (Perk)_a1));
          builder.addSlot(RecipeIngredientRole.INPUT, 1, 1).addItemStack(stack);
          int i = 0;
 

@@ -176,11 +176,10 @@ public final class FireKeyMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public FireKeyMessage(int seen0, int type, double power, boolean zoom, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (7 != (7 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 7, FireKeyMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.type = type;
       this.power = power;
       this.zoom = zoom;

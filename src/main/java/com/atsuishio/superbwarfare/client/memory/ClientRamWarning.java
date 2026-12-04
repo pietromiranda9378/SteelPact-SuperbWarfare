@@ -280,7 +280,7 @@ public final class ClientRamWarning {
             Intrinsics.checkNotNullExpressionValue(var10000, "substring(...)");
             var10000 = (CharSequence)var10000;
             char[] var38 = new char[]{File.pathSeparatorChar};
-            Iterable $this$map$ivx = StringsKt.split$default((CharSequence)var10000, var38, false, 0, 6, null);
+            Iterable $this$map$ivx = StringsKt.split((CharSequence)var10000, var38, false, 0);
             $i$f$firstOrNull = 0;
             var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivx, 10));
             int $i$f$mapTo = 0;
@@ -305,7 +305,7 @@ public final class ClientRamWarning {
                      try {
                         Stream stream = (Stream)target;
                         int $i$a$_use_ClientRamWarning$preserveNatives$paths$1$files$1 = 0;
-                        var49 = stream.filter(_a0 -> ClientRamWarning.preserveNatives$lambda$31$lambda$24$lambda$23(tmp0, _a0)).limit(257L).toList();
+                        var49 = stream.filter(_a0 -> ClientRamWarning.preserveNatives$lambda$31$lambda$24$lambda$22((Path)_a0)).limit(257L).toList();
                      } catch (Throwable var35) {
                         var20 = var35;
                         throw var35;
@@ -396,7 +396,7 @@ public final class ClientRamWarning {
             Iterable var10003 = paths;
             String var10004 = File.pathSeparator;
             Intrinsics.checkNotNullExpressionValue(File.pathSeparator, "pathSeparator");
-            command.set(index, prefix + CollectionsKt.joinToString$default(var10003, var10004, null, null, 0, null, null, 62, null));
+            command.set(index, prefix + CollectionsKt.joinToString(var10003, var10004, "", "", -1, "...", null));
          }
       }
    }

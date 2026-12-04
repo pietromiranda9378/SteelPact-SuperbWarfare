@@ -21,11 +21,11 @@ public final class ClientSentinelImageTooltip extends ClientGunImageTooltip {
    @NotNull
    @Override
    protected Component getDamageComponent() {
-      Integer energy = this.getStack().getCapability(ForgeCapabilities.ENERGY).map(_a0 -> ClientSentinelImageTooltip._get_damageComponent_$lambda$1(tmp0, _a0)).orElse(0);
+      Integer energy = this.getStack().getCapability(ForgeCapabilities.ENERGY).map(_a0 -> ClientSentinelImageTooltip._get_damageComponent_$lambda$0((IEnergyStorage)_a0)).orElse(0);
       if (energy > 0) {
          double damage = this.getData().get(GunProp.DAMAGE).doubleValue();
          double explosionDamage = this.getData().get(GunProp.EXPLOSION_DAMAGE).doubleValue();
-         String dmgStr = FormatTool.format1D$default(damage, null, 2, null);
+         String dmgStr = FormatTool.format1D(damage);
          if (this.getData().get(GunProp.PROJECTILE_AMOUNT).intValue() > 1) {
             dmgStr = dmgStr + " * " + this.getData().get(GunProp.PROJECTILE_AMOUNT);
          }
@@ -35,7 +35,7 @@ public final class ClientSentinelImageTooltip extends ClientGunImageTooltip {
             .append((Component)Component.empty().withStyle(ChatFormatting.RESET))
             .append((Component)Component.literal(dmgStr).withStyle(ChatFormatting.AQUA).withStyle(ChatFormatting.BOLD));
          if (explosionDamage > 0.0) {
-            String expDmgStr = FormatTool.format1D$default(explosionDamage, null, 2, null);
+            String expDmgStr = FormatTool.format1D(explosionDamage);
             if (this.getData().get(GunProp.PROJECTILE_AMOUNT).intValue() > 1) {
                expDmgStr = expDmgStr + " * " + this.getData().get(GunProp.PROJECTILE_AMOUNT);
             }

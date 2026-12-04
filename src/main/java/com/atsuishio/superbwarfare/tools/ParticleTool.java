@@ -859,22 +859,16 @@ public final class ParticleTool {
    @Serializable
       public static enum ParticleType {
       @SerializedName("Mini")
-      @SerialName("Mini")
       MINI,
       @SerializedName("Small")
-      @SerialName("Small")
       SMALL,
       @SerializedName("Medium")
-      @SerialName("Medium")
       MEDIUM,
       @SerializedName("Large")
-      @SerialName("Large")
       LARGE,
       @SerializedName("Huge")
-      @SerialName("Huge")
       HUGE,
       @SerializedName("Giant")
-      @SerialName("Giant")
       GIANT;
 
       @NotNull

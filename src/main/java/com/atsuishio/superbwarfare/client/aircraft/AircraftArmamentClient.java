@@ -664,7 +664,7 @@ public final class AircraftArmamentClient {
                               $i$a$_takeIf_AircraftArmamentClient$receive$6 = 0;
                               aim.designate(itx.getPosition());
                               podStabilized = true;
-                              int var62 = stabilizeRequest++;
+                              int var62 = (int)(stabilizeRequest++);
                            }
                         }
                      }
@@ -957,7 +957,7 @@ public final class AircraftArmamentClient {
       aim.reset();
       podZoom = 1.0;
       podStabilized = false;
-      int var3 = stabilizeRequest++;
+      int var3 = (int)(stabilizeRequest++);
       stabilizePending = false;
       if (leavingActivePod) {
          FixedWingDynamicCamera.INSTANCE.reset();
@@ -1250,7 +1250,7 @@ public final class AircraftArmamentClient {
    }
 
    private final void requestStabilize(VehicleEntity vehicle, float partial) {
-      int var3 = stabilizeRequest++;
+      int var3 = (int)(stabilizeRequest++);
       JsonObject var17 = new JsonObject();
       String var15 = "STABILIZE";
       int $i$a$_apply_AircraftArmamentClient$requestStabilize$1 = 0;
@@ -1413,7 +1413,7 @@ public final class AircraftArmamentClient {
                   } else if (AircraftArmamentKeys.DESIGNATE.isActiveAndMatches(key)) {
                      lastDesignateMs = System.currentTimeMillis();
                      this.commitHold(false);
-                     int var32 = holdId++;
+                     int var32 = (int)(holdId++);
                      JsonObject var36 = new JsonObject();
                      String var71 = "DESIGNATE";
                      int $i$a$_apply_AircraftArmamentClient$press$sent$1 = 0;

@@ -319,6 +319,7 @@ public final class EliteDiagnostics {
    }
 
    private final EliteDiagnosticSink open(UUID session, String side, Set<UUID> entityIds) {
+      Object artifacts = null;
       Pair[] var40 = null;
       Path var63 = null;
       List var10000 = ModList.get().getMods();

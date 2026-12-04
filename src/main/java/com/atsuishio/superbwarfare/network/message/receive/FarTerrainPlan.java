@@ -239,11 +239,10 @@ public final class FarTerrainPlan extends ClientPacketPayload {
       List invalidated,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (63 != (63 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 63, FarTerrainPlan.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.token = token;
       this.dimension = dimension;
       this.revision = revision;

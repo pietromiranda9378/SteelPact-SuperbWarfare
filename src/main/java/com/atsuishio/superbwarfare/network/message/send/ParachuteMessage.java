@@ -31,7 +31,7 @@ public final class ParachuteMessage extends ServerPacketPayload {
    public void handler(@NotNull Supplier<Context> $this$handler) {
       Intrinsics.checkNotNullParameter($this$handler, "this");
       ServerPlayer player = this.sender($this$handler);
-      CuriosApi.getCuriosInventory((LivingEntity)player).ifPresent(_a0 -> ParachuteMessage.handler$lambda$3(tmp0, _a0));
+      CuriosApi.getCuriosInventory((LivingEntity)player).ifPresent(_a0 -> ParachuteMessage.handler$lambda$2(player, (ICuriosItemHandler)_a0));
    }
 
    private static final Unit handler$lambda$2$lambda$0(ServerPlayer $player, SlotResult s) {
@@ -64,7 +64,7 @@ public final class ParachuteMessage extends ServerPacketPayload {
    private static final Unit handler$lambda$2(ServerPlayer $player, ICuriosItemHandler c) {
       Intrinsics.checkNotNullParameter($player, "$player");
       Intrinsics.checkNotNullParameter(c, "c");
-      c.findFirstCurio((Item)ModItems.PARACHUTE.get()).ifPresent(_a0 -> ParachuteMessage.handler$lambda$2$lambda$1(tmp0, _a0));
+      c.findFirstCurio((Item)ModItems.PARACHUTE.get()).ifPresent(_a0 -> ParachuteMessage.handler$lambda$2$lambda$0(player, (SlotResult)_a0));
       return Unit.INSTANCE;
    }
 

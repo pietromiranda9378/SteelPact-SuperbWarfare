@@ -307,12 +307,12 @@ public class DPSGeneratorEntity extends LivingEntity {
                if (attacker instanceof Player && !this.level().isClientSide) {
                   float displayDamage = lastSource.is(ModDamageTypes.BEAST) ? Float.POSITIVE_INFINITY : this.damageDealt;
                   Player var10000 = (Player)attacker;
-                  Object[] var6 = new Object[]{FormatTool.format1DZ$default(displayDamage, null, 2, null)};
+                  Object[] var6 = new Object[]{FormatTool.format1DZ(displayDamage)};
                   var10000.displayClientMessage((Component)Component.translatable("tips.superbwarfare.dps_generator.dps", var6), true);
                }
             }
 
-            entityCap.ifPresent(_a0 -> DPSGeneratorEntity.tick$lambda$3(tmp0, _a0));
+            entityCap.ifPresent(_a0 -> DPSGeneratorEntity.tick$lambda$2(this, damage, (IEnergyStorage)_a0));
          }
 
          this.chargeBlockBelow();
@@ -384,7 +384,7 @@ public class DPSGeneratorEntity extends LivingEntity {
    protected final void chargeBlockBelow() {
       LazyOptional entityCap = this.energyCap;
       if (entityCap.isPresent()) {
-         entityCap.ifPresent(_a0 -> DPSGeneratorEntity.chargeBlockBelow$lambda$8(tmp0, _a0));
+         entityCap.ifPresent(_a0 -> DPSGeneratorEntity.chargeBlockBelow$lambda$7(this, (IEnergyStorage)_a0));
       }
    }
 
@@ -404,7 +404,7 @@ public class DPSGeneratorEntity extends LivingEntity {
    public final void beastCharge() {
       if (this.getGeneratorLevel() < 7) {
          this.setGeneratorLevel(7);
-         this.energyCap.ifPresent(_a0 -> DPSGeneratorEntity.beastCharge$lambda$10(tmp0, _a0));
+         this.energyCap.ifPresent(_a0 -> DPSGeneratorEntity.beastCharge$lambda$9(this, (IEnergyStorage)_a0));
       }
    }
 
@@ -480,7 +480,7 @@ public class DPSGeneratorEntity extends LivingEntity {
             return Unit.INSTANCE;
          } else {
             BlockEntity blockEntity = var10000;
-            blockEntity.getCapability(ForgeCapabilities.ENERGY, Direction.UP).ifPresent(_a0 -> DPSGeneratorEntity.chargeBlockBelow$lambda$7$lambda$6(tmp0, _a0));
+            blockEntity.getCapability(ForgeCapabilities.ENERGY, Direction.UP).ifPresent(_a0 -> DPSGeneratorEntity.chargeBlockBelow$lambda$7$lambda$5(cap, this, blockPos, (IEnergyStorage)_a0));
             return Unit.INSTANCE;
          }
       } else {

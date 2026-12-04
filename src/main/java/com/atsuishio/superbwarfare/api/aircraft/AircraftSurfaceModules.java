@@ -445,6 +445,7 @@ public final class AircraftSurfaceModules {
             throw new IllegalArgumentException(var27.toString());
          } else {
             for (Entry var25 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)data.getAircraftSurfaceTransforms().entrySet()) {
+               Object pose = null;
                String bone;
                boolean var10000;
                label264: {

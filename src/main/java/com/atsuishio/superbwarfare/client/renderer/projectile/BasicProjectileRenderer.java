@@ -93,7 +93,7 @@ public class BasicProjectileRenderer<T extends Entity & BasicGeoProjectileEntity
          Intrinsics.checkNotNullExpressionValue(var10001, "getDescriptionId(...)");
          CharSequence var10 = var10001;
          String[] var7 = new String[]{"."};
-         Object answer$iv = var9.loc("textures/bedrock/projectile/" + StringsKt.split$default(var10, var7, false, 0, 6, null).get(2) + ".png");
+         Object answer$iv = var9.loc("textures/bedrock/projectile/" + StringsKt.split(var10, var7, false, 0).get(2) + ".png");
          $this$getOrPut$iv.put(key$iv, answer$iv);
          var9 = (Mod.Companion)answer$iv;
       } else {

@@ -122,11 +122,10 @@ public final class NativeProjectileEventBatchMessage extends ClientPacketPayload
 
    // $VF: synthetic method
    public NativeProjectileEventBatchMessage(int seen0, List records, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, NativeProjectileEventBatchMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.records = records;
       int var4 = this.records.size();
       if (2 <= var4 ? var4 >= 65 : true) {

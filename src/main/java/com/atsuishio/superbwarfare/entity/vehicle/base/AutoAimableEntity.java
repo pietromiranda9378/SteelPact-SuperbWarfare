@@ -426,7 +426,7 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
       Intrinsics.checkNotNullParameter(pos, "pos");
       AABB box = new AABB(pos, pos).inflate(seekRange);
       int $i$a$_let_AutoAimableEntity$seekNearLivingEntity$1 = 0;
-      List target = this.level().getEntitiesOfClass(Entity.class, box, _a0 -> AutoAimableEntity.seekNearLivingEntity$lambda$4$lambda$2(tmp0, _a0));
+      List target = this.level().getEntitiesOfClass(Entity.class, box, _a0 -> AutoAimableEntity.seekNearLivingEntity$lambda$4$lambda$1((Entity)_a0));
       int $i$a$_also_AutoAimableEntity$seekNearLivingEntity$1$2 = 0;
       Level var10000 = this.level();
       Intrinsics.checkNotNullExpressionValue(var10000, "level(...)");

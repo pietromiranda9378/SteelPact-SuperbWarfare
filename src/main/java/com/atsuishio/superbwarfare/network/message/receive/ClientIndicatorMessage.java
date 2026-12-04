@@ -132,11 +132,10 @@ public final class ClientIndicatorMessage extends ClientPacketPayload {
 
    // $VF: synthetic method
    public ClientIndicatorMessage(int seen0, int type, int value, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (3 != (3 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 3, ClientIndicatorMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.type = type;
       this.value = value;
    }

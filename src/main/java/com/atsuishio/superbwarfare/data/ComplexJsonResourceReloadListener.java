@@ -221,6 +221,7 @@ public final class ComplexJsonResourceReloadListener extends SimplePreparableRel
                      label194:
                      while (true) {
                         if (var12.hasNext()) {
+                           String var58 = null;
                            String weaponName;
                            JsonObject weaponJson;
                            label189: {
@@ -281,6 +282,7 @@ public final class ComplexJsonResourceReloadListener extends SimplePreparableRel
                                        JsonObject overrideObj = var60;
                                        JsonElement var61 = (JsonElement)overrideObj.get("Projectile");
                                        if (var61 != null) {
+                                          String var62 = null;
                                           label166: {
                                              JsonElement projEl = var61;
                                              JsonObject projObjx = projEl instanceof JsonObject ? (JsonObject)projEl : null;
@@ -342,7 +344,7 @@ public final class ComplexJsonResourceReloadListener extends SimplePreparableRel
                                  + "' ("
                                  + location
                                  + ") has invalid/unresolved projectile profile(s): "
-                                 + CollectionsKt.joinToString$default(problems, "; ", null, null, 0, null, null, 62, null)
+                                 + CollectionsKt.joinToString(problems, "; ", "", "", -1, "...", null)
                            );
                            Mod.LOGGER.error("Couldn't validate vehicle data {} from {}", vehicleId, location, err);
                            refusals.add(new SbwDataFileRefusal("sbw/vehicles", vehicleId, location, packId, err));

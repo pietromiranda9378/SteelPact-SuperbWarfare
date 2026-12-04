@@ -130,11 +130,10 @@ public final class AssembleVehicleMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public AssembleVehicleMessage(int seen0, ResourceLocation id, int containerId, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (3 != (3 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 3, AssembleVehicleMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.id = id;
       this.containerId = containerId;
    }

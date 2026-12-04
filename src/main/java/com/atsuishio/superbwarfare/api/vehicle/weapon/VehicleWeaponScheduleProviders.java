@@ -259,9 +259,7 @@ public final class VehicleWeaponScheduleProviders {
 
    public final boolean isLargeUnguidedRocket$superbwarfare(@NotNull String... identifiers) {
       Intrinsics.checkNotNullParameter(identifiers, "identifiers");
-      String joined = CollectionsKt.joinToString$default(
-         ArraysKt.filterNotNull(identifiers), " ", null, null, 0, null, VehicleWeaponScheduleProviders::isLargeUnguidedRocket$lambda$1, 30, null
-      );
+      String joined = CollectionsKt.joinToString(ArraysKt.filterNotNull(identifiers), " ", "", "", -1, "...", VehicleWeaponScheduleProviders::isLargeUnguidedRocket$lambda$1);
       if (StringsKt.isBlank(joined)) {
          return false;
       } else {

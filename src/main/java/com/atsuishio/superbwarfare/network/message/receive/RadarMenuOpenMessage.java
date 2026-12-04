@@ -107,11 +107,10 @@ public final class RadarMenuOpenMessage extends ClientPacketPayload {
 
    // $VF: synthetic method
    public RadarMenuOpenMessage(int seen0, BlockPos pos, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, RadarMenuOpenMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.pos = pos;
    }
 

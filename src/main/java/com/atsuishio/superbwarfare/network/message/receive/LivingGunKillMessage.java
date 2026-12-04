@@ -210,11 +210,10 @@ public final class LivingGunKillMessage extends ClientPacketPayload {
    public LivingGunKillMessage(
       int seen0, int attackerId, int targetId, boolean headshot, ResourceKey damageType, SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (15 != (15 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 15, LivingGunKillMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.attackerId = attackerId;
       this.targetId = targetId;
       this.headshot = headshot;

@@ -268,9 +268,7 @@ public final class AircraftDamageSections {
             }
          }
 
-         return CollectionsKt.joinToString$default(
-            (Iterable & List)destination$iv$iv, ",", null, null, 0, null, AircraftDamageSections::brokenModules$lambda$2, 30, null
-         );
+         return CollectionsKt.joinToString((Iterable & List)destination$iv$iv, ",", "", "", -1, "...", AircraftDamageSections::brokenModules$lambda$2);
       }
    }
 
@@ -280,7 +278,7 @@ public final class AircraftDamageSections {
       Intrinsics.checkNotNullParameter(broken, "broken");
       CharSequence var10000 = broken;
       char[] $this$filter$iv = new char[]{','};
-      Iterable $this$filter$ivx = StringsKt.split$default(var10000, $this$filter$iv, false, 0, 6, null);
+      Iterable $this$filter$ivx = StringsKt.split(var10000, $this$filter$iv, false, 0);
       int $i$f$filter = 0;
       var destination$iv$iv = new ArrayList();
       int $i$f$filterTo = 0;
@@ -293,17 +291,7 @@ public final class AircraftDamageSections {
          }
       }
 
-      return CollectionsKt.joinToString$default(
-         CollectionsKt.sorted(CollectionsKt.take(CollectionsKt.distinct((Iterable & List)destination$iv$iv), 128)),
-         ";",
-         null,
-         null,
-         0,
-         null,
-         AircraftDamageSections::farModuleSnapshot$lambda$4,
-         30,
-         null
-      );
+      return CollectionsKt.joinToString(CollectionsKt.sorted(CollectionsKt.take(CollectionsKt.distinct((Iterable & List)destination$iv$iv), 128)), ";", "", "", -1, "...", AircraftDamageSections::farModuleSnapshot$lambda$4);
    }
 
    @JvmStatic
@@ -513,17 +501,7 @@ public final class AircraftDamageSections {
             "carrier="
                + ((AircraftTailMount.Event.Carried)event).getCarrier().getPath()
                + " elevators="
-               + CollectionsKt.joinToString$default(
-                  ((AircraftTailMount.Event.Carried)event).getElevators(),
-                  ",",
-                  null,
-                  null,
-                  0,
-                  null,
-                  AircraftDamageSections::reportTailMount$lambda$16,
-                  30,
-                  null
-               ),
+               + CollectionsKt.joinToString(((AircraftTailMount.Event.Carried)event).getElevators(), ",", "", "", -1, "...", AircraftDamageSections::reportTailMount$lambda$16),
             false,
             8,
             null
@@ -570,7 +548,7 @@ public final class AircraftDamageSections {
                   "cause="
                      + cause
                      + " elevators="
-                     + CollectionsKt.joinToString$default(elevators, ",", null, null, 0, null, AircraftDamageSections::enforceTailMount$lambda$19, 30, null),
+                     + CollectionsKt.joinToString(elevators, ",", "", "", -1, "...", AircraftDamageSections::enforceTailMount$lambda$19),
                   false,
                   8,
                   null
@@ -1095,7 +1073,7 @@ public final class AircraftDamageSections {
             Object[] var18 = new Object[]{
                total,
                splashRadius(severeRadius),
-               CollectionsKt.joinToString$default(shares.entrySet(), ",", null, null, 0, null, AircraftDamageSections::blast$lambda$34, 30, null),
+               CollectionsKt.joinToString(shares.entrySet(), ",", "", "", -1, "...", AircraftDamageSections::blast$lambda$34),
                before,
                vehicle.getHealth()
             };
@@ -1687,7 +1665,7 @@ public final class AircraftDamageSections {
 
             VehicleEntity var13 = vehicle;
             String var10001 = "KILL_BREAK";
-            CharSequence var11 = CollectionsKt.joinToString$default(broke, ",", null, null, 0, null, null, 62, null);
+            CharSequence var11 = CollectionsKt.joinToString(broke, ",", "", "", -1, "...", null);
             Object var10002;
             if (var11.length() == 0) {
                String var9 = "KILL_BREAK";

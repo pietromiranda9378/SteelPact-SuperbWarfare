@@ -471,6 +471,7 @@ public final class RadarDisplayState {
       public final RadarDisplayState sample(
          @NotNull VehicleEntity vehicle, float partialTick, @Nullable Double rangeOverride, @NotNull String modeOverride, boolean full360
       ) {
+         Object status = null;
          Object var141 = null;
          double var140 = 0.0;
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");

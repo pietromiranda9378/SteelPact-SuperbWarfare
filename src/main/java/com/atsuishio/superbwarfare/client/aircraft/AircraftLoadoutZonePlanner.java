@@ -654,6 +654,7 @@ public final class AircraftLoadoutZonePlanner {
       @NotNull AircraftStoreView store,
       @NotNull Function3<? super Map<String, String>, ? super String, ? super String, ? extends Map<String, String>> planChange
    ) {
+      int var169 = 0;
       Intrinsics.checkNotNullParameter(state, "state");
       Intrinsics.checkNotNullParameter(zone, "zone");
       Intrinsics.checkNotNullParameter(zoneMounts, "zoneMounts");
@@ -1236,6 +1237,7 @@ public final class AircraftLoadoutZonePlanner {
       try {
          var6 = new AircraftLoadoutZonePlanner.RuleChange.Ok((Map<String, String>)planChange.invoke(current, mountId, storeId));
       } catch (IllegalArgumentException var16) {
+         String var26 = null;
          Iterable $this$firstOrNull$iv = state.getDefinition().getMounts();
          int $i$f$firstOrNull = 0;
          Iterator it = $this$firstOrNull$iv.iterator();
@@ -1685,6 +1687,7 @@ public final class AircraftLoadoutZonePlanner {
          String id = (String)var5.getKey();
          String expectedStoreId = (String)var5.getValue();
          if (!Intrinsics.areEqual(proposed.get(id), expectedStoreId)) {
+            String var19 = null;
             Iterable $this$firstOrNull$iv = state.getDefinition().getMounts();
             int $i$f$firstOrNull = 0;
             Iterator var12 = $this$firstOrNull$iv.iterator();

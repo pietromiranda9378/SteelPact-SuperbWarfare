@@ -296,7 +296,7 @@ public final class FixedWingMouseAimMath {
             double it = var15.doubleValue();
             boolean var18 = false;
             var10000 = !Double.isInfinite(it) && !Double.isNaN(it) ? var15 : null;
-            return var10000 != null ? (float)RangesKt.coerceIn(var10000, -1.0, 1.0) : null;
+            return var10000 != null ? (float)RangesKt.coerceIn((double)((double)(var10000)), (double)((double)(-1.0)), (double)((double)(1.0))) : null;
          }
       } else {
          return null;

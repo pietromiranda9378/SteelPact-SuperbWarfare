@@ -104,11 +104,10 @@ public final class FinishAssemblingVehicleMessage extends ClientPacketPayload {
 
    // $VF: synthetic method
    public FinishAssemblingVehicleMessage(int seen0, int containerId, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, FinishAssemblingVehicleMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.containerId = containerId;
    }
 

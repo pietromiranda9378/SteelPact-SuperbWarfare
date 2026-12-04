@@ -113,7 +113,7 @@ public final class BattleOfWits extends Perk {
                      float rate = (count * 8.5F + length * 7.5F) / 100.0F;
                      tag.putFloat("DamageRate", rate);
                      tag.putInt("Cooldown", 100);
-                     Object[] var13 = new Object[]{FormatTool.format1DZ$default(rate * 100.0, null, 2, null) + "%"};
+                     Object[] var13 = new Object[]{FormatTool.format1DZ(rate * 100.0) + "%"};
                      player.displayClientMessage(
                         (Component)Component.translatable("tips.superbwarfare.battle_of_wits.active", var13).withStyle(ChatFormatting.LIGHT_PURPLE), false
                      );

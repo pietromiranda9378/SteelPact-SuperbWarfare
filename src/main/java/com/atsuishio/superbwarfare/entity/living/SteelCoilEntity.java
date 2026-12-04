@@ -309,7 +309,7 @@ public class SteelCoilEntity extends PathfinderMob implements NeutralMob {
          Vec3 vec3 = this.getDeltaMovement();
          if (!(vec3.lengthSqr() <= 1.0E-4)) {
             AABB frontBox = this.getBoundingBox().move(vec3);
-            List var4 = this.level().getEntities(EntityTypeTest.forClass(Entity.class), frontBox, _a0 -> SteelCoilEntity.crushEntities$lambda$1(tmp0, _a0));
+            List var4 = this.level().getEntities(EntityTypeTest.forClass(Entity.class), frontBox, _a0 -> SteelCoilEntity.crushEntities$lambda$0(this, (Entity)_a0));
             Intrinsics.checkNotNullExpressionValue(var4, "getEntities(...)");
 
             for (Entity entity : SequencesKt.toList(SequencesKt.filter(CollectionsKt.asSequence(var4), SteelCoilEntity::crushEntities$lambda$2))) {

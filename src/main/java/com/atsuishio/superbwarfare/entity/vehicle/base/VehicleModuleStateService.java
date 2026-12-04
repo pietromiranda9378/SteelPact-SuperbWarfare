@@ -326,10 +326,10 @@ public final class VehicleModuleStateService {
                CharSequence var10000 = payload;
                char[] encoded = new char[]{';'};
 
-               for (String encodedx : StringsKt.split$default(var10000, encoded, false, 0, 6, null)) {
+               for (String encodedx : StringsKt.split(var10000, encoded, false, 0)) {
                   var10000 = encodedx;
                   char[] id = new char[]{','};
-                  List fields = StringsKt.split$default(var10000, id, false, 4, 2, null);
+                  List fields = StringsKt.split(var10000, id, false, 4);
                   if (fields.size() == 4) {
                      ResourceLocation var19 = ResourceLocation.tryParse((String)fields.get(0));
                      if (var19 != null) {
@@ -348,7 +348,7 @@ public final class VehicleModuleStateService {
                                  int $i$a$_takeIf_VehicleModuleStateService$ensureClientSnapshot$healthValue$1 = 0;
                                  var9 = !Float.isInfinite(itx) && !Float.isNaN(itx) ? var8 : null;
                                  if (var9 != null) {
-                                    float healthValue = RangesKt.coerceIn(var9, 0.0F, maxHealth);
+                                    float healthValue = RangesKt.coerceIn((float)(var9), (float)(0.0F), (float)(maxHealth));
                                     this.states
                                        .put(
                                           idx,
@@ -376,17 +376,7 @@ public final class VehicleModuleStateService {
          Intrinsics.checkNotNullExpressionValue(var10000, "<get-entries>(...)");
          Iterable $this$sortedBy$iv = var10000;
          int $i$f$sortedBy = 0;
-         String payload = CollectionsKt.joinToString$default(
-            CollectionsKt.sortedWith($this$sortedBy$iv, new VehicleModuleStateService$syncGenericStates$$inlined$sortedBy$1()),
-            ";",
-            null,
-            null,
-            0,
-            null,
-            VehicleModuleStateService::syncGenericStates$lambda$10,
-            30,
-            null
-         );
+         String payload = CollectionsKt.joinToString(CollectionsKt.sortedWith($this$sortedBy$iv, new VehicleModuleStateService$syncGenericStates$$inlined$sortedBy$1()), ";", "", "", -1, "...", VehicleModuleStateService::syncGenericStates$lambda$10);
          this.snapshotCache = payload;
          this.access.publishSnapshot(payload);
       }

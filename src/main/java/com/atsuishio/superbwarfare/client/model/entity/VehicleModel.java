@@ -622,8 +622,8 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
             float phase = RunningGearTrackEvaluator.normalizePhase(left ? this.leftTrack : this.rightTrack, this.runningGearTrackAnimationLength)
                * track.side(side).getDirection();
             if (this.trackPoseCacheProfile != track) {
-               ArraysKt.fill$default(this.trackPoseCacheLeft, Float.NaN, 0, 0, 6, null);
-               ArraysKt.fill$default(this.trackPoseCacheRight, Float.NaN, 0, 0, 6, null);
+               java.util.Arrays.fill(this.trackPoseCacheLeft, Float.NaN);
+               java.util.Arrays.fill(this.trackPoseCacheRight, Float.NaN);
                this.trackPoseCacheProfile = track;
             }
 

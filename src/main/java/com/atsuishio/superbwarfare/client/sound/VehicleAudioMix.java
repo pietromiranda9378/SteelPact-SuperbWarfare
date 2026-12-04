@@ -266,7 +266,7 @@ public final class VehicleAudioMix {
 
    @JvmStatic
    public static final void resetForTest$superbwarfare() {
-      ArraysKt.fill$default(levels, 1.0F, 0, 0, 6, null);
+      java.util.Arrays.fill(levels, 1.0F);
    }
 
    static {

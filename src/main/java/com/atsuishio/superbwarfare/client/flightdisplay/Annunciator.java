@@ -592,7 +592,7 @@ public final class Annunciator {
    private final void caption(GuiGraphics g, String text) {
       CharSequence var10000 = text;
       char[] font = new char[]{'|'};
-      Iterable $this$map$iv = StringsKt.split$default(var10000, font, false, 0, 6, null);
+      Iterable $this$map$iv = StringsKt.split(var10000, font, false, 0);
       int $i$f$map = 0;
       var destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
       int $i$f$mapTo = 0;

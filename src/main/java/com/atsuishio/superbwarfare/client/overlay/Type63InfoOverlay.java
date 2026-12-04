@@ -241,11 +241,11 @@ public final class Type63InfoOverlay extends CommonOverlay {
                   (Component)Component.translatable("tips.superbwarfare.mortar.target_pos")
                      .append(
                         (Component)Component.literal(
-                           FormatTool.format0D$default(targetX, null, 2, null)
+                           FormatTool.format0D(targetX)
                               + " "
-                              + FormatTool.format0D$default(targetY, null, 2, null)
+                              + FormatTool.format0D(targetY)
                               + " "
-                              + FormatTool.format0D$default(targetZ, null, 2, null)
+                              + FormatTool.format0D(targetZ)
                         )
                      ),
                   $this$render.getScreenWidth() / 2 + 90,

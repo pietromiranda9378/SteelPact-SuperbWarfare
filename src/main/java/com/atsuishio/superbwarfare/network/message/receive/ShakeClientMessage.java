@@ -285,11 +285,10 @@ public final class ShakeClientMessage extends ClientPacketPayload {
    public ShakeClientMessage(
       int seen0, double time, double radius, double amplitude, double x, double y, double z, SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (63 != (63 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 63, ShakeClientMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.time = time;
       this.radius = radius;
       this.amplitude = amplitude;
@@ -462,7 +461,7 @@ public final class ShakeClientMessage extends ClientPacketPayload {
          Vec3 center = new Vec3(x, y, z);
 
          for (ServerPlayer serverPlayer : level.getEntitiesOfClass(
-            ServerPlayer.class, new AABB(center, center).inflate(sendRadius), _a0 -> ShakeClientMessage.Companion.send$lambda$1(tmp0, _a0)
+            ServerPlayer.class, new AABB(center, center).inflate(sendRadius), _a0 -> ShakeClientMessage.Companion.send$lambda$0((ServerPlayer)_a0)
          )) {
             Intrinsics.checkNotNull(serverPlayer);
             if (VehicleScreenEffects.receives((Entity)serverPlayer, source)) {

@@ -204,11 +204,10 @@ public final class RunningGearRenderState {
       int trackAnimationLength,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (63 != (63 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 63, RunningGearRenderState.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.leftWheelRotation = leftWheelRotation;
       this.rightWheelRotation = rightWheelRotation;
       this.leftTrackPhase = leftTrackPhase;

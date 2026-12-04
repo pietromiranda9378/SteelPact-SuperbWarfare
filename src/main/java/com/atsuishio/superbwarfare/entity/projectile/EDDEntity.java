@@ -420,7 +420,7 @@ public class EDDEntity extends HangingEntity implements OwnableEntity {
       Vector3f var10001 = facing.step();
       Intrinsics.checkNotNullExpressionValue(var10001, "step(...)");
       AABB aabb = var10000.expandTowards(VectorToolKt.toVec3(var10001).scale(((Number)ExplosionConfig.EDD_TRACE_RANGE.get()).intValue()));
-      List $this$firstOrNull$iv = this.level().getEntitiesOfClass(Entity.class, aabb, _a0 -> EDDEntity.tick$lambda$1(tmp0, _a0));
+      List $this$firstOrNull$iv = this.level().getEntitiesOfClass(Entity.class, aabb, _a0 -> EDDEntity.tick$lambda$0((Entity)_a0));
       Intrinsics.checkNotNullExpressionValue($this$firstOrNull$iv, "getEntitiesOfClass(...)");
       Iterable $this$firstOrNull$ivx = SequencesKt.toList(SequencesKt.filter(CollectionsKt.asSequence($this$firstOrNull$iv), _a0 -> EDDEntity.tick$lambda$2(this, _a0)));
       int $i$f$firstOrNull = 0;

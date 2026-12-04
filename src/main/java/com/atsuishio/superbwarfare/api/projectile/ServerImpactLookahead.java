@@ -117,7 +117,7 @@ public final class ServerImpactLookahead {
       }
 
       String cause = var10000;
-      int var23 = wrongPredictions++;
+      int var23 = (int)(wrongPredictions++);
       Logger var33 = Mod.LOGGER;
       String var34 = "[SBW PROJECTILE] Predicted contact did not happen: {} {} step {} at ({}, {}, {}) {}: {}";
       ResourceLocation var10002 = EntityType.getKey(round.getType());
@@ -210,7 +210,7 @@ public final class ServerImpactLookahead {
    @JvmStatic
    public static final void reportWithdrawn(@NotNull String cause) {
       Intrinsics.checkNotNullParameter(cause, "cause");
-      int var1 = withdrawnPredictions++;
+      int var1 = (int)(withdrawnPredictions++);
       withdrawnByCause.merge(cause, 1, (_a0, _a1) -> ServerImpactLookahead.reportWithdrawn$lambda$1(tmp0, _a0, _a1));
    }
 
@@ -228,7 +228,7 @@ public final class ServerImpactLookahead {
             var10000.warn(
                "[SBW PROJECTILE] Predicted contacts withdrawn: {} ({})",
                var3,
-               CollectionsKt.joinToString$default(var10003, "; ", null, null, 0, null, ServerImpactLookahead::flushWithdrawn$lambda$2, 30, null)
+               CollectionsKt.joinToString(var10003, "; ", "", "", -1, "...", ServerImpactLookahead::flushWithdrawn$lambda$2)
             );
             withdrawnByCause.clear();
          }
@@ -682,7 +682,7 @@ public final class ServerImpactLookahead {
          union = union.minmax(var10001);
       }
 
-      List var10 = level.getEntities(round, union, _a0 -> ServerImpactLookahead.loadedEntities$lambda$23(tmp0, _a0));
+      List var10 = level.getEntities(round, union, _a0 -> ServerImpactLookahead.loadedEntities$lambda$22(excluded, level, steps, sweeps, (Entity)_a0));
       Intrinsics.checkNotNullExpressionValue(var10, "getEntities(...)");
       return var10;
    }
@@ -807,9 +807,9 @@ public final class ServerImpactLookahead {
          () -> ServerImpactLookahead.predict$lambda$10$lambda$9$lambda$8$lambda$7(clip, context)
       );
       if (before == cache.getReused()) {
-         int var16 = blockClipsComputed++;
+         int var16 = (int)(blockClipsComputed++);
       } else {
-         int var17 = blockClipsReused++;
+         int var17 = (int)(blockClipsReused++);
       }
 
       return hit;

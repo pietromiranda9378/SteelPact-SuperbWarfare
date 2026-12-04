@@ -251,7 +251,7 @@ public final class VehicleHudOverlay extends CommonOverlay {
                   }
 
                   double distance = var20;
-                  var21 = "[" + key + "] Zero " + FormatTool.format1DZ$default(distance, null, 2, null) + " m";
+                  var21 = "[" + key + "] Zero " + FormatTool.format1DZ(distance) + " m";
                } else {
                   VehicleGeometricZeroWireStatus var22 = state != null ? state.getStatus() : null;
                   switch (var22 == null ? -1 : VehicleHudOverlay.WhenMappings.$EnumSwitchMapping$0[var22.ordinal()]) {
@@ -414,7 +414,7 @@ public final class VehicleHudOverlay extends CommonOverlay {
             }
 
             if (passenger instanceof Player) {
-               CuriosApi.getCuriosInventory((LivingEntity)passenger).ifPresent(_a0 -> VehicleHudOverlay.renderPassengerInfo$lambda$6(tmp0, _a0));
+               CuriosApi.getCuriosInventory((LivingEntity)passenger).ifPresent(_a0 -> VehicleHudOverlay.renderPassengerInfo$lambda$5(name, (ICuriosItemHandler)_a0));
             }
 
             guiGraphics.drawString(font, ground ? font.plainSubstrByWidth((String)name.element, 72) : (String)name.element, 42, y, 6749952, true);
@@ -596,7 +596,7 @@ public final class VehicleHudOverlay extends CommonOverlay {
 
    private final String sanitizeDisplayText(String value) {
       String result = value;
-      int marker = StringsKt.indexOf$default(value, '%', 0, false, 6, null);
+      int marker = StringsKt.indexOf(value, '%', 0, false);
 
       while (marker >= 0 && marker + 3 < result.length()) {
          int cursor = marker + 1;
@@ -611,9 +611,9 @@ public final class VehicleHudOverlay extends CommonOverlay {
             String var10001 = result.substring(cursor + 2);
             Intrinsics.checkNotNullExpressionValue(var10001, "substring(...)");
             result = StringsKt.trim(var10000 + var10001).toString();
-            marker = StringsKt.indexOf$default(result, '%', RangesKt.coerceAtMost(marker, result.length()), false, 4, null);
+            marker = StringsKt.indexOf(result, '%', RangesKt.coerceAtMost(marker, result.length()), false);
          } else {
-            marker = StringsKt.indexOf$default(result, '%', marker + 1, false, 4, null);
+            marker = StringsKt.indexOf(result, '%', marker + 1, false);
          }
       }
 
@@ -755,7 +755,7 @@ public final class VehicleHudOverlay extends CommonOverlay {
    private static final Unit renderPassengerInfo$lambda$5(ObjectRef $name, ICuriosItemHandler c) {
       Intrinsics.checkNotNullParameter($name, "$name");
       Intrinsics.checkNotNullParameter(c, "c");
-      c.findFirstCurio((Item)ModItems.DOG_TAG.get()).ifPresent(_a0 -> VehicleHudOverlay.renderPassengerInfo$lambda$5$lambda$4(tmp0, _a0));
+      c.findFirstCurio((Item)ModItems.DOG_TAG.get()).ifPresent(_a0 -> VehicleHudOverlay.renderPassengerInfo$lambda$5$lambda$3(name, (SlotResult)_a0));
       return Unit.INSTANCE;
    }
 

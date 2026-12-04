@@ -15,9 +15,7 @@ import org.jetbrains.annotations.NotNull;
 
 @Serializable
 public enum PassengerWeaponStationParent {
-   @SerialName("TURRET")
    TURRET,
-   @SerialName("HULL")
    HULL;
 
    @NotNull

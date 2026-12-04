@@ -225,7 +225,7 @@ public final class DistantVehicleAudio {
                   }
                }
 
-               loops.entrySet().removeIf(_a0 -> DistantVehicleAudio.tick$lambda$7(tmp0, _a0));
+               loops.entrySet().removeIf(_a0 -> DistantVehicleAudio.tick$lambda$6(wanted, mc, (Entry)_a0));
             }
          }
       }

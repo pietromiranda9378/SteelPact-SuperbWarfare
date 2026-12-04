@@ -466,11 +466,10 @@ public final class FixedWingPilotIntentMessage extends ServerPacketPayload {
       boolean inversionRequested,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (1023 != (1023 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1023, FixedWingPilotIntentMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.vehicleId = vehicleId;
       this.vehicleUuid = vehicleUuid;
       this.dimension = dimension;

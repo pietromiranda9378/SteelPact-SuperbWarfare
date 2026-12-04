@@ -129,11 +129,11 @@ public final class MinecraftUtil {
       return $this$toFormattedString == null
          ? "[ ---, ---, --- ]"
          : "[ "
-            + FormatTool.format0D$default($this$toFormattedString.x, null, 2, null)
+            + FormatTool.format0D($this$toFormattedString.x)
             + ", "
-            + FormatTool.format0D$default($this$toFormattedString.y, null, 2, null)
+            + FormatTool.format0D($this$toFormattedString.y)
             + ", "
-            + FormatTool.format0D$default($this$toFormattedString.z, null, 2, null)
+            + FormatTool.format0D($this$toFormattedString.z)
             + " ]";
    }
 

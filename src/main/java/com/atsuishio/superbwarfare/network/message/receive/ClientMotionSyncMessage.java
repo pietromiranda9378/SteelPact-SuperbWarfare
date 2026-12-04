@@ -357,11 +357,10 @@ public final class ClientMotionSyncMessage extends ClientPacketPayload {
       double pz,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (15 != (15 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 15, ClientMotionSyncMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.id = id;
       this.x = x;
       this.y = y;

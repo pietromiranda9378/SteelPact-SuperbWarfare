@@ -128,13 +128,6 @@ public final class ClientRenderHandler {
          return (ClientRenderHandler.BulletRenderOrigin)super.get(p0);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      @Override
-      public final Object get(Object key) {
-         return !(key instanceof UUID) ? null : this.get((UUID)key);
-      }
-
       // $VF: bridge method
       public final ClientRenderHandler.BulletRenderOrigin get(Object key) {
          return !(key instanceof UUID) ? null : this.get((UUID)key);
@@ -143,13 +136,6 @@ public final class ClientRenderHandler {
       // $VF: bridge method
       public ClientRenderHandler.BulletRenderOrigin getOrDefault(UUID p0, ClientRenderHandler.BulletRenderOrigin p1) {
          return super.getOrDefault(p0, p1);
-      }
-
-      // $VF: synthetic method
-      // $VF: bridge method
-      @Override
-      public final Object getOrDefault(Object key, Object defaultValue) {
-         return !(key instanceof UUID) ? defaultValue : this.getOrDefault((UUID)key, (ClientRenderHandler.BulletRenderOrigin)defaultValue);
       }
 
       // $VF: bridge method
@@ -193,13 +179,6 @@ public final class ClientRenderHandler {
       // $VF: bridge method
       public ClientRenderHandler.BulletRenderOrigin remove(UUID p0) {
          return (ClientRenderHandler.BulletRenderOrigin)super.remove(p0);
-      }
-
-      // $VF: synthetic method
-      // $VF: bridge method
-      @Override
-      public final Object remove(Object key) {
-         return !(key instanceof UUID) ? null : this.remove((UUID)key);
       }
 
       // $VF: bridge method
@@ -267,13 +246,6 @@ public final class ClientRenderHandler {
          return (ClientRenderHandler.AircraftDropOrigin)super.get(p0);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      @Override
-      public final Object get(Object key) {
-         return !(key instanceof UUID) ? null : this.get((UUID)key);
-      }
-
       // $VF: bridge method
       public final ClientRenderHandler.AircraftDropOrigin get(Object key) {
          return !(key instanceof UUID) ? null : this.get((UUID)key);
@@ -282,13 +254,6 @@ public final class ClientRenderHandler {
       // $VF: bridge method
       public ClientRenderHandler.AircraftDropOrigin getOrDefault(UUID p0, ClientRenderHandler.AircraftDropOrigin p1) {
          return super.getOrDefault(p0, p1);
-      }
-
-      // $VF: synthetic method
-      // $VF: bridge method
-      @Override
-      public final Object getOrDefault(Object key, Object defaultValue) {
-         return !(key instanceof UUID) ? defaultValue : this.getOrDefault((UUID)key, (ClientRenderHandler.AircraftDropOrigin)defaultValue);
       }
 
       // $VF: bridge method
@@ -332,13 +297,6 @@ public final class ClientRenderHandler {
       // $VF: bridge method
       public ClientRenderHandler.AircraftDropOrigin remove(UUID p0) {
          return (ClientRenderHandler.AircraftDropOrigin)super.remove(p0);
-      }
-
-      // $VF: synthetic method
-      // $VF: bridge method
-      @Override
-      public final Object remove(Object key) {
-         return !(key instanceof UUID) ? null : this.remove((UUID)key);
       }
 
       // $VF: bridge method
@@ -406,13 +364,6 @@ public final class ClientRenderHandler {
          return (Boolean)super.get(p0);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      @Override
-      public final Object get(Object key) {
-         return !(key instanceof UUID) ? null : this.get((UUID)key);
-      }
-
       // $VF: bridge method
       public final Boolean get(Object key) {
          return !(key instanceof UUID) ? null : this.get((UUID)key);
@@ -421,13 +372,6 @@ public final class ClientRenderHandler {
       // $VF: bridge method
       public Boolean getOrDefault(UUID p0, Boolean p1) {
          return super.getOrDefault(p0, p1);
-      }
-
-      // $VF: synthetic method
-      // $VF: bridge method
-      @Override
-      public final Object getOrDefault(Object key, Object defaultValue) {
-         return !(key instanceof UUID) ? defaultValue : this.getOrDefault((UUID)key, (Boolean)defaultValue);
       }
 
       // $VF: bridge method
@@ -471,13 +415,6 @@ public final class ClientRenderHandler {
       // $VF: bridge method
       public Boolean remove(UUID p0) {
          return (Boolean)super.remove(p0);
-      }
-
-      // $VF: synthetic method
-      // $VF: bridge method
-      @Override
-      public final Object remove(Object key) {
-         return !(key instanceof UUID) ? null : this.remove((UUID)key);
       }
 
       // $VF: bridge method
@@ -822,12 +759,12 @@ public final class ClientRenderHandler {
    @SubscribeEvent
    public final void registerTooltip(@NotNull RegisterClientTooltipComponentFactoriesEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
-      event.register(GunImageComponent.class, _a0 -> ClientRenderHandler.registerTooltip$lambda$7(tmp0, _a0));
-      event.register(BocekImageComponent.class, _a0 -> ClientRenderHandler.registerTooltip$lambda$9(tmp0, _a0));
-      event.register(CellImageComponent.class, _a0 -> ClientRenderHandler.registerTooltip$lambda$11(tmp0, _a0));
-      event.register(SentinelImageComponent.class, _a0 -> ClientRenderHandler.registerTooltip$lambda$13(tmp0, _a0));
-      event.register(ChargingStationImageComponent.class, _a0 -> ClientRenderHandler.registerTooltip$lambda$15(tmp0, _a0));
-      event.register(DogTagImageComponent.class, _a0 -> ClientRenderHandler.registerTooltip$lambda$17(tmp0, _a0));
+      event.register(GunImageComponent.class, _a0 -> ClientRenderHandler.registerTooltip$lambda$6((GunImageComponent)_a0));
+      event.register(BocekImageComponent.class, _a0 -> ClientRenderHandler.registerTooltip$lambda$8((BocekImageComponent)_a0));
+      event.register(CellImageComponent.class, _a0 -> ClientRenderHandler.registerTooltip$lambda$10((CellImageComponent)_a0));
+      event.register(SentinelImageComponent.class, _a0 -> ClientRenderHandler.registerTooltip$lambda$12((SentinelImageComponent)_a0));
+      event.register(ChargingStationImageComponent.class, _a0 -> ClientRenderHandler.registerTooltip$lambda$14((ChargingStationImageComponent)_a0));
+      event.register(DogTagImageComponent.class, _a0 -> ClientRenderHandler.registerTooltip$lambda$16((DogTagImageComponent)_a0));
    }
 
    @SubscribeEvent

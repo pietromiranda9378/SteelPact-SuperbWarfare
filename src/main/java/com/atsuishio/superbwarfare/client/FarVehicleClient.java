@@ -398,7 +398,7 @@ public final class FarVehicleClient {
    public final void tick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END && this.currentLevel() != null && !Minecraft.getInstance().isPaused()) {
-         int var2 = clock++;
+         int var2 = (int)(clock++);
          FarTerrainClient.INSTANCE.tick();
          store.expire(clock);
          this.prune();

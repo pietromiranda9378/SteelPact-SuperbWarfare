@@ -846,7 +846,7 @@ public final class FarProjectileTestScenario {
                   origin[7] = current != null;
                   origin[8] = currentWeapon != null;
                   origin[9] = ready;
-                  String state = CollectionsKt.joinToString$default(CollectionsKt.listOf(origin), null, null, null, 0, null, null, 63, null);
+                  String state = CollectionsKt.joinToString(CollectionsKt.listOf(origin), ", ", "", "", -1, "...", null);
                   if (!Intrinsics.areEqual(state, this.preconditionState) || this.ticks % 100 == 0) {
                      this.preconditionState = state;
                      origin = new Object[28];
@@ -1784,7 +1784,7 @@ public final class FarProjectileTestScenario {
                }
 
                List var18 = (List)destination$iv$iv;
-               var23[var17] = CollectionsKt.joinToString$default(var18, ",", null, null, 0, null, null, 62, null);
+               var23[var17] = CollectionsKt.joinToString(var18, ",", "", "", -1, "...", null);
                var23[22] = "review_required";
                var23[23] = "Verify far_projectile SIMULATED + native impact/contact/dispatch and wall block event; OBSERVED is not PASS";
                this.record(var15, var23);

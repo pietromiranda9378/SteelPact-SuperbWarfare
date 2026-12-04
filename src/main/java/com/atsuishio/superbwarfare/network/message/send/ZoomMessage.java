@@ -90,11 +90,10 @@ public final class ZoomMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public ZoomMessage(int seen0, int msgType, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, ZoomMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.msgType = msgType;
    }
 

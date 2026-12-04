@@ -107,11 +107,10 @@ public final class DetachedRoundBurstMessage extends ClientPacketPayload {
 
    // $VF: synthetic method
    public DetachedRoundBurstMessage(int seen0, byte[] records, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, DetachedRoundBurstMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.records = records;
    }
 

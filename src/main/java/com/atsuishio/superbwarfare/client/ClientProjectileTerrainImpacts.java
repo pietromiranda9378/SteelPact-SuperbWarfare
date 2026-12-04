@@ -199,7 +199,7 @@ public final class ClientProjectileTerrainImpacts {
       columns.clear();
       columnTick = Long.MIN_VALUE;
       tracking.clear();
-      ArraysKt.fill$default(recentDistances, 0.0, 0, 0, 6, null);
+      java.util.Arrays.fill(recentDistances, 0.0);
       renderRadius = 0;
    }
 

@@ -151,11 +151,10 @@ public final class ProjectileContactWithdrawnMessage extends ClientPacketPayload
 
    // $VF: synthetic method
    public ProjectileContactWithdrawnMessage(int seen0, int id, int step, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (3 != (3 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 3, ProjectileContactWithdrawnMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.id = id;
       this.step = step;
    }

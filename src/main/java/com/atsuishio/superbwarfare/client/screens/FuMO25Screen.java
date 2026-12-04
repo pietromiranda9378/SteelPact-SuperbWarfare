@@ -190,17 +190,17 @@ public final class FuMO25Screen extends AbstractContainerScreen<FuMO25Menu> {
          if (ct instanceof LivingEntity) {
             sb.append(
                " (HP: "
-                  + FormatTool.format1D$default(((LivingEntity)ct).getHealth(), null, 2, null)
+                  + FormatTool.format1D(((LivingEntity)ct).getHealth())
                   + "/"
-                  + FormatTool.format1D$default(((LivingEntity)ct).getMaxHealth(), null, 2, null)
+                  + FormatTool.format1D(((LivingEntity)ct).getMaxHealth())
                   + ")"
             );
          } else if (ct instanceof VehicleEntity) {
             sb.append(
                " (HP: "
-                  + FormatTool.format1D$default(((VehicleEntity)ct).getHealth(), null, 2, null)
+                  + FormatTool.format1D(((VehicleEntity)ct).getHealth())
                   + "/"
-                  + FormatTool.format1D$default(((VehicleEntity)ct).getMaxHealth(), null, 2, null)
+                  + FormatTool.format1D(((VehicleEntity)ct).getMaxHealth())
                   + ")"
             );
          }

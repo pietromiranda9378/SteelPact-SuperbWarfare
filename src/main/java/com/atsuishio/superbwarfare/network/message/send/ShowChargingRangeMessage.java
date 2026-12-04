@@ -103,11 +103,10 @@ public final class ShowChargingRangeMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public ShowChargingRangeMessage(int seen0, boolean operation, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, ShowChargingRangeMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.operation = operation;
    }
 

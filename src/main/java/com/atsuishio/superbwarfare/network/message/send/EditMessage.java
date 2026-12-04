@@ -249,11 +249,10 @@ public final class EditMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public EditMessage(int seen0, int type, boolean add, boolean isVehicle, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (7 != (7 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 7, EditMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.type = type;
       this.add = add;
       this.isVehicle = isVehicle;

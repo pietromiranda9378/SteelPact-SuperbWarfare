@@ -127,7 +127,7 @@ public final class FixedWingPilotIntentClient {
    public final void tick(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END) {
-         int minecraft = clientTick++;
+         int minecraft = (int)(clientTick++);
          Minecraft minecraftx = Minecraft.getInstance();
          LocalPlayer player = minecraftx.player;
          if (player == null) {

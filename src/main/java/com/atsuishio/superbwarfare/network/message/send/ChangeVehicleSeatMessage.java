@@ -100,11 +100,10 @@ public final class ChangeVehicleSeatMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public ChangeVehicleSeatMessage(int seen0, int index, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, ChangeVehicleSeatMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.index = index;
    }
 

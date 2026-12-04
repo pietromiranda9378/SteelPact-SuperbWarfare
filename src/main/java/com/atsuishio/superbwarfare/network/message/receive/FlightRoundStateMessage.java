@@ -412,11 +412,10 @@ public final class FlightRoundStateMessage extends ClientPacketPayload {
       boolean impact,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (127 != (127 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 127, FlightRoundStateMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.projectileId = projectileId;
       this.sourceId = sourceId;
       this.serverTime = serverTime;

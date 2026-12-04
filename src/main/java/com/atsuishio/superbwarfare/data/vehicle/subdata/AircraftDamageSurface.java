@@ -153,11 +153,10 @@ public final class AircraftDamageSurface {
    public AircraftDamageSurface(
       int seen0, String id, String kind, List sections, String mount, List carriers, SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if ((0 & seen0) != 0) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 0, AircraftDamageSurface.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       if ((seen0 & 1) == 0) {
          this.id = "";
       } else {

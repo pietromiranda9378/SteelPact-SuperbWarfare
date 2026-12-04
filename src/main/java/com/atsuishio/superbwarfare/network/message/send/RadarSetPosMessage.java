@@ -112,11 +112,10 @@ public final class RadarSetPosMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public RadarSetPosMessage(int seen0, BlockPos pos, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, RadarSetPosMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.pos = pos;
    }
 

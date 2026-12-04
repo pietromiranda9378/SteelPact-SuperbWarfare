@@ -59,7 +59,7 @@ public final class TurretLandingCrush {
    public final void tick(@NotNull ServerTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.END && !flights.isEmpty()) {
-         flights.removeIf(_a0 -> TurretLandingCrush.tick$lambda$1(tmp0, _a0));
+         flights.removeIf(_a0 -> TurretLandingCrush.tick$lambda$0(event, (TurretLandingCrush.Flight)_a0));
       }
    }
 
@@ -89,7 +89,7 @@ public final class TurretLandingCrush {
    @SubscribeEvent
    public final void stopping(@NotNull ServerStoppingEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
-      flights.removeIf(_a0 -> TurretLandingCrush.stopping$lambda$3(tmp0, _a0));
+      flights.removeIf(_a0 -> TurretLandingCrush.stopping$lambda$2(event, (TurretLandingCrush.Flight)_a0));
    }
 
    private static final boolean tick$lambda$0(ServerTickEvent $event, TurretLandingCrush.Flight flight) {

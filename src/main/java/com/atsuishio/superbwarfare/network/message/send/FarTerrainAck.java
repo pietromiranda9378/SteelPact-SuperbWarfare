@@ -180,11 +180,10 @@ public final class FarTerrainAck extends ServerPacketPayload {
 
    // $VF: synthetic method
    public FarTerrainAck(int seen0, String token, String dimension, long revision, List chunks, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (7 != (7 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 7, FarTerrainAck.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.token = token;
       this.dimension = dimension;
       this.revision = revision;

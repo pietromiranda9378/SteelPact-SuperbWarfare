@@ -151,11 +151,10 @@ public final class ProjectileInfo implements IDBasedData<ProjectileInfo>, Deseri
    public ProjectileInfo(
       int seen0, String itemId, JsonObject data, ResourceLocation profile, Double caliberMm, SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if ((0 & seen0) != 0) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 0, ProjectileInfo.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       if ((seen0 & 1) == 0) {
          this.itemId = "superbwarfare:projectile";
       } else {

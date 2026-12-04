@@ -104,11 +104,10 @@ public final class TDMSyncMessage extends ClientPacketPayload {
 
    // $VF: synthetic method
    public TDMSyncMessage(int seen0, Set data, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, TDMSyncMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.data = data;
    }
 

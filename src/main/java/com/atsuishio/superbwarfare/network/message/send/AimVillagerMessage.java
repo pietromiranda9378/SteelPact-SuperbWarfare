@@ -107,11 +107,10 @@ public final class AimVillagerMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public AimVillagerMessage(int seen0, int villagerId, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, AimVillagerMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.villagerId = villagerId;
    }
 

@@ -156,11 +156,10 @@ public final class VehicleBeltSelectMessage extends ServerPacketPayload {
    public VehicleBeltSelectMessage(
       int seen0, String weapon, int primary, int secondary, boolean save, SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (15 != (15 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 15, VehicleBeltSelectMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.weapon = weapon;
       this.primary = primary;
       this.secondary = secondary;

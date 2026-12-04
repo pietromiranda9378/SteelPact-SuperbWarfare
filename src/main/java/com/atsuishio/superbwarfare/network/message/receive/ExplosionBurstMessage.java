@@ -242,11 +242,10 @@ public final class ExplosionBurstMessage extends ClientPacketPayload {
       String vehicleUuid,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (15 != (15 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 15, ExplosionBurstMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.recipe = recipe;
       this.position = position;
       this.underwater = underwater;

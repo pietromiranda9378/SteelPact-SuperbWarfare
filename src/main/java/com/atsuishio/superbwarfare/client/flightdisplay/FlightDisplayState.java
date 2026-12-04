@@ -1229,7 +1229,7 @@ public final class FlightDisplayState {
                               int $i$a$_takeIf_FlightDisplayState$Companion$sample$rotorRpm$1 = 0;
                               Double level = !Double.isInfinite(itx) && !Double.isNaN(itx) ? ground : null;
                               if (level != null) {
-                                 var298 = RangesKt.coerceIn(level, 0.0, 1.25);
+                                 var298 = RangesKt.coerceIn((double)((double)(level)), (double)((double)(0.0)), (double)((double)(1.25)));
                                  break label720;
                               }
                            }
@@ -1313,7 +1313,7 @@ public final class FlightDisplayState {
                            Double hoverMode = var61 ? var173 : null;
                            double var312;
                            if (hoverMode != null) {
-                              double var174 = RangesKt.coerceIn(hoverMode, 0.0, 1.0);
+                              double var174 = RangesKt.coerceIn((double)((double)(hoverMode)), (double)((double)(0.0)), (double)((double)(1.0)));
                               var312 = var174;
                            } else {
                               var312 = 0.0;
@@ -1380,7 +1380,7 @@ public final class FlightDisplayState {
                            double v = var210.doubleValue();
                            int $i$a$_takeIf_FlightDisplayState$Companion$sample$sweepFraction$1$1 = 0;
                            Double var306 = !Double.isInfinite(v) && !Double.isNaN(v) ? var210 : null;
-                           var307 = var306 != null ? RangesKt.coerceIn(var306, 0.0, 1.0) : 0.0;
+                           var307 = var306 != null ? RangesKt.coerceIn((double)((double)(var306)), (double)((double)(0.0)), (double)((double)(1.0))) : 0.0;
                         } else {
                            var307 = null;
                         }
@@ -1567,7 +1567,7 @@ public final class FlightDisplayState {
                               var10013 = torque;
                               var192 = var81 ? fuel : null;
                               if (var192 != null) {
-                                 var10014 = RangesKt.coerceIn(var192, 0.0, 1.0);
+                                 var10014 = RangesKt.coerceIn((double)((double)(var192)), (double)((double)(0.0)), (double)((double)(1.0)));
                                  break label574;
                               }
                            }
@@ -1660,7 +1660,7 @@ public final class FlightDisplayState {
                               var10018 = var86;
                               Double var221 = var87 ? var227 : null;
                               if (var221 != null) {
-                                 double var228 = RangesKt.coerceIn(var221, 0.0, 1.0);
+                                 double var228 = RangesKt.coerceIn((double)((double)(var221)), (double)((double)(0.0)), (double)((double)(1.0)));
                                  var10019 = var228;
                                  break label551;
                               }

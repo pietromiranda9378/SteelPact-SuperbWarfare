@@ -210,7 +210,7 @@ public final class VehicleLaserRangefinder {
       Intrinsics.checkNotNullParameter(start, "start");
       Intrinsics.checkNotNullParameter(direction, "direction");
       CompletableFuture var10000 = this.measureReturnAsync(level, source, start, direction, range, includeVehicles)
-         .thenApply(_a0 -> VehicleLaserRangefinder.measureAsync$lambda$5(tmp0, _a0));
+         .thenApply(_a0 -> VehicleLaserRangefinder.measureAsync$lambda$4((VehicleLaserRangefinder.LaserReturn)_a0));
       Intrinsics.checkNotNullExpressionValue(var10000, "thenApply(...)");
       return var10000;
    }

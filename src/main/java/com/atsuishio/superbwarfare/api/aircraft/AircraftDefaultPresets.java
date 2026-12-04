@@ -64,7 +64,7 @@ public final class AircraftDefaultPresets {
    @SubscribeEvent
    public final void onAddReloadListeners(@NotNull AddReloadListenerEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
-      event.addListener((PreparableReloadListener)(AircraftDefaultPresets::onAddReloadListeners$lambda$0));
+      event.addListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener)(AircraftDefaultPresets::onAddReloadListeners$lambda$0));
    }
 
    @JvmStatic

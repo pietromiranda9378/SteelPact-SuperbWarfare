@@ -398,7 +398,7 @@ public final class VehicleWeaponRuntime {
             this.vehicle.publishWeaponRuntimeSnapshot$superbwarfare(snapshot);
             this.weaponState.published(snapshot);
             this.selectionCache.clear();
-            ArraysKt.fill$default(this.clientSelection, null, 0, 0, 6, null);
+            java.util.Arrays.fill(this.clientSelection, null);
             return true;
          }
       }
@@ -407,13 +407,13 @@ public final class VehicleWeaponRuntime {
    public final void invalidateResolvedGunData() {
       this.weaponState.clear();
       this.selectionCache.clear();
-      ArraysKt.fill$default(this.clientSelection, null, 0, 0, 6, null);
+      java.util.Arrays.fill(this.clientSelection, null);
    }
 
    public final void invalidateConfiguration() {
       this.weaponState.invalidateConfiguration();
       this.selectionCache.clear();
-      ArraysKt.fill$default(this.clientSelection, null, 0, 0, 6, null);
+      java.util.Arrays.fill(this.clientSelection, null);
       this.normalizationDataOwner = null;
       this.normalizationFingerprint = Integer.MIN_VALUE;
    }

@@ -251,11 +251,10 @@ public final class AircraftSurfaceTransform {
       double angleSign,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if ((0 & seen0) != 0) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 0, AircraftSurfaceTransform.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       if ((seen0 & 1) == 0) {
          this.nativeChannel = null;
       } else {

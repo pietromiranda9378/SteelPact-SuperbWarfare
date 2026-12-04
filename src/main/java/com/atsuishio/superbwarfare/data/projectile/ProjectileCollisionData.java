@@ -129,11 +129,10 @@ public final class ProjectileCollisionData {
 
    // $VF: synthetic method
    public ProjectileCollisionData(int seen0, float width, float height, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if ((0 & seen0) != 0) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 0, ProjectileCollisionData.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       if ((seen0 & 1) == 0) {
          this.width = 0.0F;
       } else {

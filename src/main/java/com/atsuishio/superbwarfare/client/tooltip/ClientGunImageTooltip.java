@@ -112,7 +112,7 @@ public class ClientGunImageTooltip implements ClientTooltipComponent {
    }
 
    protected final boolean shouldRenderEnergyTooltip() {
-      Object var1 = this.stack.getCapability(ForgeCapabilities.ENERGY).map(_a0 -> ClientGunImageTooltip.shouldRenderEnergyTooltip$lambda$1(tmp0, _a0)).orElse(false);
+      Object var1 = this.stack.getCapability(ForgeCapabilities.ENERGY).map(_a0 -> ClientGunImageTooltip.shouldRenderEnergyTooltip$lambda$0((IEnergyStorage)_a0)).orElse(false);
       Intrinsics.checkNotNullExpressionValue(var1, "orElse(...)");
       return (Boolean)var1;
    }
@@ -134,7 +134,7 @@ public class ClientGunImageTooltip implements ClientTooltipComponent {
    protected Component getDamageComponent() {
       double damage = this.data.get(GunProp.DAMAGE).doubleValue();
       double explosionDamage = this.data.get(GunProp.EXPLOSION_DAMAGE).doubleValue();
-      String dmgStr = FormatTool.format1D$default(damage, null, 2, null);
+      String dmgStr = FormatTool.format1D(damage);
       if (this.data.get(GunProp.PROJECTILE_AMOUNT).intValue() > 1) {
          dmgStr = dmgStr + " * " + this.data.get(GunProp.PROJECTILE_AMOUNT);
       }
@@ -144,7 +144,7 @@ public class ClientGunImageTooltip implements ClientTooltipComponent {
          .append((Component)Component.empty().withStyle(ChatFormatting.RESET))
          .append((Component)Component.literal(dmgStr).withStyle(ChatFormatting.GREEN));
       if (explosionDamage > 0.0) {
-         String expDmgStr = FormatTool.format1D$default(explosionDamage, null, 2, null);
+         String expDmgStr = FormatTool.format1D(explosionDamage);
          if (this.data.get(GunProp.PROJECTILE_AMOUNT).intValue() > 1) {
             expDmgStr = expDmgStr + " * " + this.data.get(GunProp.PROJECTILE_AMOUNT);
          }
@@ -175,7 +175,7 @@ public class ClientGunImageTooltip implements ClientTooltipComponent {
                .withStyle(ChatFormatting.GRAY)
                .append((Component)Component.empty().withStyle(ChatFormatting.RESET))
                .append(
-                  (Component)Component.literal(FormatTool.format0D$default(data.get(GunProp.RPM).intValue(), null, 2, null)).withStyle(ChatFormatting.GREEN)
+                  (Component)Component.literal(FormatTool.format0D(data.get(GunProp.RPM).intValue())).withStyle(ChatFormatting.GREEN)
                );
             Intrinsics.checkNotNullExpressionValue(var10000, "append(...)");
             return (Component)var10000;

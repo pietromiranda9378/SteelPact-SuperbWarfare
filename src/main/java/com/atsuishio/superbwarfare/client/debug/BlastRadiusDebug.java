@@ -202,7 +202,7 @@ public final class BlastRadiusDebug {
             List var10000;
             synchronized (pose) {
                int $i$a$_synchronized_BlastRadiusDebug$onRender$list$1 = 0;
-               blasts.removeIf(_a0 -> BlastRadiusDebug.onRender$lambda$11$lambda$10(tmp0, _a0));
+               blasts.removeIf(_a0 -> BlastRadiusDebug.onRender$lambda$11$lambda$9(now, (BlastRadiusDebug.Blast)_a0));
                List var18 = CollectionsKt.toList(blasts);
                var10000 = var18;
             }

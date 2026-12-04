@@ -95,7 +95,7 @@ public final class AircraftRocketPodOrder {
          Intrinsics.checkNotNullExpressionValue(var10000, "toLowerCase(...)");
          CharSequence var6 = var10000;
          char[] var5 = new char[]{'_', '-', ' ', '.', ':', '/'};
-         List words = StringsKt.split$default(var6, var5, false, 0, 6, null);
+         List words = StringsKt.split(var6, var5, false, 0);
          if (words.contains("left")) {
             return AircraftRocketPodOrder.Side.LEFT;
          }

@@ -120,11 +120,10 @@ public final class EliteDiagnosticsStateMessage extends ClientPacketPayload {
 
    // $VF: synthetic method
    public EliteDiagnosticsStateMessage(int seen0, UUID session, boolean enabled, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (3 != (3 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 3, EliteDiagnosticsStateMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.session = session;
       this.enabled = enabled;
    }

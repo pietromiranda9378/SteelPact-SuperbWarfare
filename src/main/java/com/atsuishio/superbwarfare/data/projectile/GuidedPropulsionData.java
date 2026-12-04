@@ -539,11 +539,10 @@ public final class GuidedPropulsionData {
       Double glideMassKg,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if ((0 & seen0) != 0) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 0, GuidedPropulsionData.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       if ((seen0 & 1) == 0) {
          this.initialSpeed = null;
       } else {

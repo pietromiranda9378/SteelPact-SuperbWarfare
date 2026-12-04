@@ -89,11 +89,11 @@ public final class TurretWreckRenderer extends EntityRenderer<TurretWreckEntity>
                }
 
                Optional barrelBone = bakedModel.getBone("barrel");
-               barrelBone.ifPresent(_a0 -> TurretWreckRenderer.renderWreck$lambda$1(tmp0, _a0));
+               barrelBone.ifPresent(_a0 -> TurretWreckRenderer.renderWreck$lambda$0(wreckEntity, (GeoBone)_a0));
                Optional passerWeaponPitch = bakedModel.getBone("passengerWeaponStationPitch");
-               passerWeaponPitch.ifPresent(_a0 -> TurretWreckRenderer.renderWreck$lambda$3(tmp0, _a0));
+               passerWeaponPitch.ifPresent(_a0 -> TurretWreckRenderer.renderWreck$lambda$2((GeoBone)_a0));
                Optional passerWeaponYaw = bakedModel.getBone("passengerWeaponStationYaw");
-               passerWeaponYaw.ifPresent(_a0 -> TurretWreckRenderer.renderWreck$lambda$5(tmp0, _a0));
+               passerWeaponYaw.ifPresent(_a0 -> TurretWreckRenderer.renderWreck$lambda$4((GeoBone)_a0));
                ((GeoBone)optionalBone.get()).setHidden(false);
                Vec3 turretPos = ((VehicleEntity)entity).getTurretPos();
                poseStack.pushPose();

@@ -153,7 +153,7 @@ public final class FarTerrainClient implements BlockAndTintGetter {
       Minecraft mc = Minecraft.getInstance();
       if (mc.level != null) {
          ClientLevel level = mc.level;
-         int nextView = ticks++;
+         int nextView = (int)(ticks++);
          SimpleChannel var10000 = (SimpleChannel)mc.options.renderDistance().get();
          Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
          nextView = RangesKt.coerceIn(((Number)var10000).intValue(), 2, 32);

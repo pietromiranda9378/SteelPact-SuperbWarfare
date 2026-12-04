@@ -220,7 +220,7 @@ public class ClaymoreEntity extends Entity implements OwnableEntity {
       if (super.tickCount >= 40) {
          Vec3 center = new Vec3(x + 1.5 * this.getLookAngle().x, y + 1.5 * this.getLookAngle().y, z + 1.5 * this.getLookAngle().z);
 
-         for (Entity target : level.getEntitiesOfClass(Entity.class, new AABB(center, center).inflate(1.25), _a0 -> ClaymoreEntity.tick$lambda$1(tmp0, _a0))) {
+         for (Entity target : level.getEntitiesOfClass(Entity.class, new AABB(center, center).inflate(1.25), _a0 -> ClaymoreEntity.tick$lambda$0((Entity)_a0))) {
             boolean var16;
             label92: {
                if (this.getOwner() != target

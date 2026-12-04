@@ -318,11 +318,10 @@ public final class FixedWingPilotIntentStateMessage extends ClientPacketPayload 
       FixedWingPilotIntentWireValue value,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (255 != (0xFF & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 255, FixedWingPilotIntentStateMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.vehicleId = vehicleId;
       this.vehicleUuid = vehicleUuid;
       this.dimension = dimension;

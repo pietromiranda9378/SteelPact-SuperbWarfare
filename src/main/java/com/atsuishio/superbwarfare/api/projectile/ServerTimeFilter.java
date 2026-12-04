@@ -59,7 +59,7 @@ public final class ServerTimeFilter {
       int s = this.slot(this.count);
       this.games[s] = gameTime;
       this.arrivals[s] = safeNowNs;
-      int var8 = this.count++;
+      int var8 = (int)(this.count++);
       this.fitRate();
    }
 

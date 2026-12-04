@@ -147,11 +147,11 @@ public class MonitorItem extends Item {
                list.add(var10001);
                var10001 = Component.literal(
                   "X: "
-                     + FormatTool.format1D$default(droneVec.x, null, 2, null)
+                     + FormatTool.format1D(droneVec.x)
                      + " Y: "
-                     + FormatTool.format1D$default(droneVec.y, null, 2, null)
+                     + FormatTool.format1D(droneVec.y)
                      + " Z: "
-                     + FormatTool.format1D$default(droneVec.z, null, 2, null)
+                     + FormatTool.format1D(droneVec.z)
                );
                Intrinsics.checkNotNullExpressionValue(var10001, "literal(...)");
                list.add(var10001);

@@ -178,7 +178,7 @@ public final class IFFOverlay extends CommonOverlay {
             ClientLevel var4 = MinecraftUtil.getClientLevel();
             if (var4 != null) {
                ClientLevel level = var4;
-               CuriosApi.getCuriosInventory((LivingEntity)player).ifPresent(_a0 -> IFFOverlay.onIFFClientTick$lambda$4(tmp0, _a0));
+               CuriosApi.getCuriosInventory((LivingEntity)player).ifPresent(_a0 -> IFFOverlay.onIFFClientTick$lambda$3(player, level, (ICuriosItemHandler)_a0));
             }
          }
       }
@@ -195,7 +195,7 @@ public final class IFFOverlay extends CommonOverlay {
       Level level = $this$render.getPlayer().level();
       PoseStack poseStack = $this$render.getGuiGraphics().pose();
       poseStack.pushPose();
-      CuriosApi.getCuriosInventory((LivingEntity)$this$render.getPlayer()).ifPresent(_a0 -> IFFOverlay.render$lambda$11(tmp0, _a0));
+      CuriosApi.getCuriosInventory((LivingEntity)$this$render.getPlayer()).ifPresent(_a0 -> IFFOverlay.render$lambda$10(level, this_render, poseStack, (ICuriosItemHandler)_a0));
       poseStack.popPose();
    }
 
@@ -315,7 +315,7 @@ public final class IFFOverlay extends CommonOverlay {
       Intrinsics.checkNotNullParameter($player, "$player");
       Intrinsics.checkNotNullParameter($level, "$level");
       Intrinsics.checkNotNullParameter(c, "c");
-      c.findFirstCurio((Item)ModItems.IFF.get()).ifPresent(_a0 -> IFFOverlay.onIFFClientTick$lambda$3$lambda$2(tmp0, _a0));
+      c.findFirstCurio((Item)ModItems.IFF.get()).ifPresent(_a0 -> IFFOverlay.onIFFClientTick$lambda$3$lambda$1(player, level, (SlotResult)_a0));
       return Unit.INSTANCE;
    }
 
@@ -394,7 +394,7 @@ public final class IFFOverlay extends CommonOverlay {
                   $poseStack.scale(0.75F, 0.75F, 1.0F);
                   String str = e.getDisplayName().getString()
                      + " ["
-                     + FormatTool.format1D$default(pos.distanceTo($this_render.getCameraPos()), null, 2, null)
+                     + FormatTool.format1D(pos.distanceTo($this_render.getCameraPos()))
                      + "m]";
                   $this_render.getGuiGraphics().drawString($this_render.getMc().font, str, -$this_render.getMc().font.width(str) / 2, 10, 8388525, false);
                   $poseStack.popPose();
@@ -464,7 +464,7 @@ public final class IFFOverlay extends CommonOverlay {
                      : (
                         otherPlayers.getOnVehicle()
                            ? ""
-                           : otherPlayers.getName() + " [" + FormatTool.format1D$default(pos.distanceTo($this_render.getCameraPos()), null, 2, null) + "m]"
+                           : otherPlayers.getName() + " [" + FormatTool.format1D(pos.distanceTo($this_render.getCameraPos())) + "m]"
                      );
                   $this_render.getGuiGraphics().drawString($this_render.getMc().font, str, -$this_render.getMc().font.width(str) / 2, height, 8388525, false);
                   $poseStack.popPose();
@@ -539,7 +539,7 @@ public final class IFFOverlay extends CommonOverlay {
                   $poseStack.scale(0.75F, 0.75F, 1.0F);
                   String str = e.getDisplayName().getString()
                      + " ["
-                     + FormatTool.format1D$default(posx.distanceTo($this_render.getCameraPos()), null, 2, null)
+                     + FormatTool.format1D(posx.distanceTo($this_render.getCameraPos()))
                      + "m]";
                   $this_render.getGuiGraphics().drawString($this_render.getMc().font, str, -$this_render.getMc().font.width(str) / 2, 10, color, false);
                   $poseStack.popPose();
@@ -561,7 +561,7 @@ public final class IFFOverlay extends CommonOverlay {
    private static final Unit render$lambda$10(Level $level, RenderContext $this_render, PoseStack $poseStack, ICuriosItemHandler c) {
       Intrinsics.checkNotNullParameter($this_render, "$this_render");
       Intrinsics.checkNotNullParameter(c, "c");
-      c.findFirstCurio((Item)ModItems.IFF.get()).ifPresent(_a0 -> IFFOverlay.render$lambda$10$lambda$9(tmp0, _a0));
+      c.findFirstCurio((Item)ModItems.IFF.get()).ifPresent(_a0 -> IFFOverlay.render$lambda$10$lambda$8(level, this_render, poseStack, (SlotResult)_a0));
       return Unit.INSTANCE;
    }
 

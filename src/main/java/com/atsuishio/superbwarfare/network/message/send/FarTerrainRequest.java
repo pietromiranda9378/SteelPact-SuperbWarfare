@@ -284,11 +284,10 @@ public final class FarTerrainRequest extends ServerPacketPayload {
       double cameraOffsetZ,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (15 != (15 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 15, FarTerrainRequest.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.token = token;
       this.dimension = dimension;
       this.viewChunks = viewChunks;

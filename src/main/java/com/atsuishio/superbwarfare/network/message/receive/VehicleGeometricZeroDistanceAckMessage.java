@@ -527,11 +527,10 @@ public final class VehicleGeometricZeroDistanceAckMessage extends ClientPacketPa
       long sourceTransformServerTick,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (65535 != (65535 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 65535, VehicleGeometricZeroDistanceAckMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.vehicleId = vehicleId;
       this.vehicleUuid = vehicleUuid;
       this.dimension = dimension;

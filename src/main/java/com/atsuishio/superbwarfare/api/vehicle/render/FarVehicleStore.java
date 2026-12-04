@@ -70,7 +70,7 @@ public final class FarVehicleStore {
 
    public final void clear() {
       this.entries.clear();
-      int var1 = this.revision++;
+      int var1 = (int)(this.revision++);
       this.pending = null;
       this.session = null;
       this.sequence = -1L;
@@ -312,6 +312,7 @@ public final class FarVehicleStore {
                         LinkedHashMap next = new LinkedHashMap();
 
                         for (FarVehicleSnapshot snapshot : complete) {
+                           FarVehicleSnapshot previous = null;
                            destination$iv$ivxx = this.entries.get(snapshot.getId());
                            boolean discontinuity = destination$iv$ivxx == null
                               || !destination$iv$ivxx.getCurrent().sameIdentity(snapshot)

@@ -118,7 +118,7 @@ public final class SoundTool {
       Intrinsics.checkNotNullParameter(serverLevel, "serverLevel");
       Intrinsics.checkNotNullParameter(soundEvent, "soundEvent");
       Intrinsics.checkNotNullParameter(pos, "pos");
-      List players = serverLevel.getPlayers(_a0 -> SoundTool.playDistantSound$lambda$1(tmp0, _a0));
+      List players = serverLevel.getPlayers(_a0 -> SoundTool.playDistantSound$lambda$0(pos, radius, (ServerPlayer)_a0));
       NetworkTelemetry.recordSystemWork$default(NetworkTelemetry.INSTANCE, "fx.sound_fanout", players.size(), players.size(), 0, 0, 0L, 56, null);
 
       for (ServerPlayer serverPlayer : players) {

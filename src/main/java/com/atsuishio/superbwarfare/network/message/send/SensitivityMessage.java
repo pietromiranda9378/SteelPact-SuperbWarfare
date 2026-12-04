@@ -111,11 +111,10 @@ public final class SensitivityMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public SensitivityMessage(int seen0, boolean isAdd, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, SensitivityMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.isAdd = isAdd;
    }
 

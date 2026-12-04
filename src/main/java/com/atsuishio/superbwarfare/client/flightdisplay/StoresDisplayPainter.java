@@ -311,7 +311,7 @@ public final class StoresDisplayPainter {
       String gunTag = theme.getCyrillic() ? "ПШК" : "GUN";
       String gun = s.getGuns().isEmpty()
          ? gunTag + " ---"
-         : gunTag + " " + CollectionsKt.joinToString$default(s.getGuns(), " ", null, null, 0, null, StoresDisplayPainter::footer$lambda$2, 30, null);
+         : gunTag + " " + CollectionsKt.joinToString(s.getGuns(), " ", "", "", -1, "...", StoresDisplayPainter::footer$lambda$2);
       DisplayDraw.INSTANCE.text(g, gun, 44.0F, 422.0F, 1.35F, p.getWhite(), DisplayDraw.Align.LEFT);
       String wtTag = theme.getCyrillic() ? "МАС" : "WT";
       DisplayDraw.INSTANCE.text(g, wtTag + " " + MathKt.roundToInt(s.getPayloadKg()) + " KG", 468.0F, 422.0F, 1.35F, p.getCyan(), DisplayDraw.Align.RIGHT);

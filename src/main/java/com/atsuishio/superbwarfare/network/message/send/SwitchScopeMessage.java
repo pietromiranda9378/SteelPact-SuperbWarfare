@@ -105,11 +105,10 @@ public final class SwitchScopeMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public SwitchScopeMessage(int seen0, double scroll, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, SwitchScopeMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.scroll = scroll;
    }
 

@@ -65,9 +65,7 @@ public final class VehicleSettingsScreen extends Screen {
          var10001 = super.font
             .split(
                (FormattedText)Component.literal(
-                  CollectionsKt.joinToString$default(
-                        ((VehicleSettings.Status.Obsolete)status).getFiles(), "\n", null, null, 0, null, VehicleSettingsScreen::init$lambda$0, 30, null
-                     )
+                  CollectionsKt.joinToString(((VehicleSettings.Status.Obsolete)status).getFiles(), "\n", "", "", -1, "...", VehicleSettingsScreen::init$lambda$0)
                      + "\nVehicle sound levels are NOT applied until this is done."
                ),
                super.width - 32
@@ -371,7 +369,7 @@ public final class VehicleSettingsScreen extends Screen {
                      "Vehicle Settings button on the Options screen ({}x{}): {}",
                      screen.width,
                      screen.height,
-                     CollectionsKt.joinToString$default(placementx.getProblems(), "; ", null, null, 0, null, null, 62, null)
+                     CollectionsKt.joinToString(placementx.getProblems(), "; ", "", "", -1, "...", null)
                   );
             }
 

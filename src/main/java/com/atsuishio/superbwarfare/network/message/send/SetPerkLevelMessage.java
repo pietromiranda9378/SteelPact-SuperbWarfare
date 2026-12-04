@@ -129,11 +129,10 @@ public final class SetPerkLevelMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public SetPerkLevelMessage(int seen0, int msgType, boolean add, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (3 != (3 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 3, SetPerkLevelMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.msgType = msgType;
       this.add = add;
    }

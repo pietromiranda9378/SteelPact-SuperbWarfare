@@ -145,9 +145,9 @@ public final class TowEntity extends GeoVehicleEntity {
                } else {
                   player.displayClientMessage(
                      (Component)Component.literal(
-                        FormatTool.format1DZ$default((double)(coolDown - this.getReloadCooldown()) / 20, null, 2, null)
+                        FormatTool.format1DZ((double)(coolDown - this.getReloadCooldown()) / 20)
                            + " / "
-                           + FormatTool.format1DZ$default((double)coolDown / 20, null, 2, null)
+                           + FormatTool.format1DZ((double)coolDown / 20)
                      ),
                      true
                   );
@@ -199,7 +199,7 @@ public final class TowEntity extends GeoVehicleEntity {
          int coolDown = (int)Math.ceil(20.0F / ((float)this.vehicleWeaponRpm(0) / 60));
          this.setReloadCooldown(coolDown);
 
-         for (Entity entity : this.level().getEntities(EntityTypeTest.forClass(Entity.class), ab, _a0 -> TowEntity.vehicleShootResult$lambda$3(tmp0, _a0))) {
+         for (Entity entity : this.level().getEntities(EntityTypeTest.forClass(Entity.class), ab, _a0 -> TowEntity.vehicleShootResult$lambda$2(this, (Entity)_a0))) {
             RegistryAccess var10001 = entity.level().registryAccess();
             Intrinsics.checkNotNullExpressionValue(var10001, "registryAccess(...)");
             entity.hurt(ModDamageTypes.causeBurnDamage(var10001, (Entity)living), 30 - 2 * entity.distanceTo(this));

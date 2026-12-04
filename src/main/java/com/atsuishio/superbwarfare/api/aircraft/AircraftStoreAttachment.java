@@ -2106,6 +2106,8 @@ public final class AircraftStoreAttachment {
          String var46 = context + ": cannot combine SideModels with RightModel/RightTexture";
          throw new IllegalArgumentException(var46.toString());
       } else {
+         com.google.gson.JsonElement texture = null;
+         com.google.gson.JsonElement model = null;
          Vec3 var113 = null;
          Set var125 = null;
          label236: {
@@ -2376,6 +2378,8 @@ public final class AircraftStoreAttachment {
          String var22 = "Unknown RackAdapter key";
          throw new IllegalArgumentException(var22.toString());
       } else {
+         Object effective = null;
+         com.google.gson.JsonElement model = null;
          Vec3 var69 = null;
          Object var67 = null;
          label133: {

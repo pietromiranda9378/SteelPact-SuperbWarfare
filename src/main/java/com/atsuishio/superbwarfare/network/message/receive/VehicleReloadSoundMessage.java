@@ -366,11 +366,10 @@ public final class VehicleReloadSoundMessage extends ClientPacketPayload {
       boolean stop,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (1023 != (1023 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1023, VehicleReloadSoundMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.cycleId = cycleId;
       this.dimension = dimension;
       this.vehicleId = vehicleId;

@@ -115,7 +115,7 @@ public final class RicochetTracers {
                   t.setAge(var8 + 1);
                }
 
-               tracers.removeIf(_a0 -> RicochetTracers.tick$lambda$2(tmp0, _a0));
+               tracers.removeIf(_a0 -> RicochetTracers.tick$lambda$1(level, (RicochetTracers.Tracer)_a0));
             }
          }
       }

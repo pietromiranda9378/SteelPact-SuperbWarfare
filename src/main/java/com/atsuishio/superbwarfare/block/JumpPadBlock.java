@@ -290,7 +290,7 @@ public class JumpPadBlock extends Block {
             level.playLocalSound(pos.getX(), pos.getY(), pos.getZ(), (SoundEvent)ModSounds.JUMP.get(), SoundSource.BLOCKS, 1.0F, 1.0F, false);
          }
 
-         entity.passengers.stream().filter(_a0 -> JumpPadBlock.entityInside$lambda$2(tmp0, _a0)).findFirst().ifPresent(_a0 -> JumpPadBlock.entityInside$lambda$5(tmp0, _a0));
+         entity.passengers.stream().filter(_a0 -> JumpPadBlock.entityInside$lambda$1((Entity)_a0)).findFirst().ifPresent(_a0 -> JumpPadBlock.entityInside$lambda$4((Entity)_a0));
          if (entity instanceof Player && entity.level().isClientSide) {
             Mod.Companion.queueClientWork(2, JumpPadBlock::entityInside$lambda$6);
          }

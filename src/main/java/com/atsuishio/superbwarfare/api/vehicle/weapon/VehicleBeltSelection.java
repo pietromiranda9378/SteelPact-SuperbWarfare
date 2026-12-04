@@ -322,7 +322,7 @@ public final class VehicleBeltSelection {
    @NotNull
    public static final String sequenceText(@NotNull List<VehicleBeltSelection.BeltRound> rounds) {
       Intrinsics.checkNotNullParameter(rounds, "rounds");
-      return CollectionsKt.joinToString$default(rounds, ", ", null, null, 0, null, VehicleBeltSelection::sequenceText$lambda$11, 30, null);
+      return CollectionsKt.joinToString(rounds, ", ", "", "", -1, "...", VehicleBeltSelection::sequenceText$lambda$11);
    }
 
    @JvmStatic

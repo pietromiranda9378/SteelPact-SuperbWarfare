@@ -113,7 +113,7 @@ public final class VehicleWeaponScheduler {
 
          VehicleWeaponShotDiagnostics.recordBoundary(var7, controller, var12, VehicleWeaponShotDiagnostics.Boundary.SCHEDULER, "NO_RESOLVED_SELECTION");
          VehicleWeaponShotDiagnostics.record(
-            this.vehicle, controller, "<selected>", ShotResult.Companion.rejected$default(ShotResult.Companion, ShotRejectionReason.NO_WEAPON, null, 2, null)
+            this.vehicle, controller, "<selected>", ShotResult.Companion.rejected(ShotRejectionReason.NO_WEAPON)
          );
          return false;
       } else {
@@ -153,7 +153,7 @@ public final class VehicleWeaponScheduler {
 
          VehicleWeaponShotDiagnostics.recordBoundary(var5, controller, var10, VehicleWeaponShotDiagnostics.Boundary.SCHEDULER, "NO_RESOLVED_SECONDARY");
          VehicleWeaponShotDiagnostics.record(
-            this.vehicle, controller, "<secondary>", ShotResult.Companion.rejected$default(ShotResult.Companion, ShotRejectionReason.NO_WEAPON, null, 2, null)
+            this.vehicle, controller, "<secondary>", ShotResult.Companion.rejected(ShotRejectionReason.NO_WEAPON)
          );
          return false;
       } else {
@@ -206,7 +206,7 @@ public final class VehicleWeaponScheduler {
             this.lastSeatHoldTicks.put(key, $i$f$forEach);
          }
 
-         this.lastSeatHoldTicks.entrySet().removeIf(_a0 -> VehicleWeaponScheduler.tick$lambda$9(tmp0, _a0));
+         this.lastSeatHoldTicks.entrySet().removeIf(_a0 -> VehicleWeaponScheduler.tick$lambda$8(tick, this, (Entry)_a0));
          if (this.activeTriggers.isEmpty()) {
             Collection var37 = this.states.values();
             Intrinsics.checkNotNullExpressionValue(var37, "<get-values>(...)");
@@ -896,7 +896,7 @@ public final class VehicleWeaponScheduler {
             this$0.vehicle,
             controller,
             $slot == VehicleWeaponSlot.PRIMARY ? "<selected>" : "<secondary>",
-            ShotResult.Companion.rejected$default(ShotResult.Companion, ShotRejectionReason.NO_WEAPON, null, 2, null)
+            ShotResult.Companion.rejected(ShotRejectionReason.NO_WEAPON)
          );
       }
 
@@ -1276,7 +1276,7 @@ public final class VehicleWeaponScheduler {
       }
 
       public final boolean recordAccepted(int tick) {
-         int firstShot = this.acceptedSequence++;
+         int firstShot = (int)(this.acceptedSequence++);
          this.acceptedOnCurrentPress = true;
          boolean firstShotx = this.firstSoundAfterPress;
          this.firstSoundAfterPress = false;

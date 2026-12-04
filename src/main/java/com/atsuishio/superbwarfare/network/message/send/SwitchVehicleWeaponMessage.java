@@ -148,11 +148,10 @@ public final class SwitchVehicleWeaponMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public SwitchVehicleWeaponMessage(int seen0, int index, double value, boolean isScroll, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (7 != (7 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 7, SwitchVehicleWeaponMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.index = index;
       this.value = value;
       this.isScroll = isScroll;

@@ -128,11 +128,10 @@ public final class AircraftSurfaceBox {
 
    // $VF: synthetic method
    public AircraftSurfaceBox(int seen0, String bone, Vec3 min, Vec3 max, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if ((0 & seen0) != 0) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 0, AircraftSurfaceBox.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       if ((seen0 & 1) == 0) {
          this.bone = "hull";
       } else {

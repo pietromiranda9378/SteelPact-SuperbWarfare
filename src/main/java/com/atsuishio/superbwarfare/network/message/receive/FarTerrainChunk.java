@@ -202,11 +202,10 @@ public final class FarTerrainChunk extends ClientPacketPayload {
    public FarTerrainChunk(
       int seen0, String token, String dimension, long revision, long chunk, byte[] data, SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (31 != (31 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 31, FarTerrainChunk.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.token = token;
       this.dimension = dimension;
       this.revision = revision;

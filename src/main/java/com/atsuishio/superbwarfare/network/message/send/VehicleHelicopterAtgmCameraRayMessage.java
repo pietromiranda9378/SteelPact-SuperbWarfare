@@ -360,11 +360,10 @@ public final class VehicleHelicopterAtgmCameraRayMessage extends ServerPacketPay
       Vector3f direction,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (1023 != (1023 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1023, VehicleHelicopterAtgmCameraRayMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.playerUuid = playerUuid;
       this.vehicleId = vehicleId;
       this.vehicleUuid = vehicleUuid;

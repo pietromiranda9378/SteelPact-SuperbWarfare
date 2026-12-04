@@ -156,11 +156,10 @@ public final class FriendlyVehicleStateMessage extends ClientPacketPayload {
 
    // $VF: synthetic method
    public FriendlyVehicleStateMessage(int seen0, String dimension, List vehicles, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (3 != (3 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 3, FriendlyVehicleStateMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.dimension = dimension;
       this.vehicles = vehicles;
    }

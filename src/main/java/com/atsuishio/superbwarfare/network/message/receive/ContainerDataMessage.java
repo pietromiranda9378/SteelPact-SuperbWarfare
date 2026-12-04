@@ -143,11 +143,10 @@ public final class ContainerDataMessage extends ClientPacketPayload {
 
    // $VF: synthetic method
    public ContainerDataMessage(int seen0, int containerId, List data, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (3 != (3 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 3, ContainerDataMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.containerId = containerId;
       this.data = data;
    }

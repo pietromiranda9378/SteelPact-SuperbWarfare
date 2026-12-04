@@ -293,7 +293,7 @@ public final class VehicleSystemsHud {
             if ((var50 ? speed : null) != null) {
                double var35 = var66.doubleValue();
                int $i$a$_let_VehicleSystemsHud$aircraft$4 = 0;
-               String var51 = FormatTool.format0D$default(var35, null, 2, null);
+               String var51 = FormatTool.format0D(var35);
                var10000 = g;
                var10001 = font;
                var10002 = x;
@@ -326,7 +326,7 @@ public final class VehicleSystemsHud {
          if ((var52 ? var36 : null) != null) {
             double var41 = var68.doubleValue();
             int $i$a$_let_VehicleSystemsHud$aircraft$6 = 0;
-            String var53 = FormatTool.format0D$default(var41, null, 2, null);
+            String var53 = FormatTool.format0D(var41);
             var10000 = g;
             var10001 = font;
             var10002 = x;
@@ -350,7 +350,7 @@ public final class VehicleSystemsHud {
          double it = var43.doubleValue();
          int $i$a$_takeIf_VehicleSystemsHud$aircraft$7$sweep$1 = 0;
          Double swept = !Double.isInfinite(it) && !Double.isNaN(it) ? var43 : null;
-         double sweep = swept != null ? RangesKt.coerceIn(swept, 0.0, 1.0) : 0.0;
+         double sweep = swept != null ? RangesKt.coerceIn((double)(swept), (double)(0.0), (double)(1.0)) : 0.0;
          boolean sweptx = v.isWingSweepSwept();
          boolean moving = (!(sweep <= 0.01) || sweptx) && (!(sweep >= 0.99) || !sweptx);
          String status = moving ? "MOVING" : (sweptx ? "SWEPT" : "EXTENDED");

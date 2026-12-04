@@ -435,7 +435,7 @@ public final class VehicleAimController {
                                  VehicleLaserRangefinder.INSTANCE.measure(level, this.vehicle, ray.getOrigin(), ray.getDirection(), 8192.0)
                               );
                            Executor serverExecutor = _a0 -> VehicleAimController.beginFcsZero$lambda$4(level, _a0);
-                           CompletableFuture var22 = measurement.thenApplyAsync(_a0 -> VehicleAimController.beginFcsZero$lambda$6(tmp0, _a0), serverExecutor);
+                           CompletableFuture var22 = measurement.thenApplyAsync(_a0 -> VehicleAimController.beginFcsZero$lambda$5(this, controller, epoch, requestSequence, context, level, snapshot, ray, muzzle, base, (Double)_a0), serverExecutor);
                            Intrinsics.checkNotNullExpressionValue(var22, "thenApplyAsync(...)");
                            return var22;
                         }

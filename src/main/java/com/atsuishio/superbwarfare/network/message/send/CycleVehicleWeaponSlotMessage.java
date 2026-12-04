@@ -289,11 +289,10 @@ public final class CycleVehicleWeaponSlotMessage extends ServerPacketPayload {
       int direction,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (63 != (63 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 63, CycleVehicleWeaponSlotMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.vehicleId = vehicleId;
       this.vehicleUuid = vehicleUuid;
       this.dimension = dimension;

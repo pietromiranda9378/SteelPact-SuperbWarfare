@@ -113,7 +113,7 @@ public final class VehicleSightConvergence {
       if (measured != null) {
          double var2 = measured;
          if (!Double.isInfinite(var2) && !Double.isNaN(var2)) {
-            return RangesKt.coerceIn(measured, 5.0, 512.0);
+            return RangesKt.coerceIn((double)((double)(measured)), (double)((double)(5.0)), (double)((double)(512.0)));
          }
       }
 

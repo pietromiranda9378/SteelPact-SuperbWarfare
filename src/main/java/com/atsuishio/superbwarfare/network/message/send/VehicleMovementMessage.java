@@ -162,11 +162,10 @@ public final class VehicleMovementMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public VehicleMovementMessage(int seen0, short keys, float opticalZoom, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, VehicleMovementMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.keys = keys;
       if ((seen0 & 2) == 0) {
          this.opticalZoom = 1.0F;

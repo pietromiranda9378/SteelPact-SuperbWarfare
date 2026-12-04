@@ -176,11 +176,10 @@ public final class FireballMessage extends ClientPacketPayload {
 
    // $VF: synthetic method
    public FireballMessage(int seen0, Vec3 position, float radius, long seed, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (7 != (7 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 7, FireballMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.position = position;
       this.radius = radius;
       this.seed = seed;

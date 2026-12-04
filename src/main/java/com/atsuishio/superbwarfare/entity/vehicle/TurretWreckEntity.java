@@ -722,7 +722,7 @@ public class TurretWreckEntity extends Entity {
          Vec3 vec3 = this.getDeltaMovement();
          List entities = null;
          AABB frontBox = this.getBoundingBox().move(vec3);
-         List $this$filter$iv = this.level().getEntities(EntityTypeTest.forClass(Entity.class), frontBox, _a0 -> TurretWreckEntity.crushEntities$lambda$6(tmp0, _a0));
+         List $this$filter$iv = this.level().getEntities(EntityTypeTest.forClass(Entity.class), frontBox, _a0 -> TurretWreckEntity.crushEntities$lambda$5(this, (Entity)_a0));
          Intrinsics.checkNotNullExpressionValue($this$filter$iv, "getEntities(...)");
          Iterable var19 = $this$filter$iv;
          int $i$f$filter = 0;

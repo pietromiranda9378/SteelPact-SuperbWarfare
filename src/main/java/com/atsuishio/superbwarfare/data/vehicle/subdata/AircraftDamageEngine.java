@@ -147,11 +147,10 @@ public final class AircraftDamageEngine {
    public AircraftDamageEngine(
       int seen0, String role, Vec3 exhaust, Vec3 direction, Vec3 minimum, Vec3 maximum, SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if ((0 & seen0) != 0) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 0, AircraftDamageEngine.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       if ((seen0 & 1) == 0) {
          this.role = "";
       } else {

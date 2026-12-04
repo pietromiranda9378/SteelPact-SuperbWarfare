@@ -401,11 +401,10 @@ public final class ProjectileVisualLaunchMessage extends ClientPacketPayload {
       float blue,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (4095 != (4095 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 4095, ProjectileVisualLaunchMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.id = id;
       this.position = position;
       this.velocity = velocity;

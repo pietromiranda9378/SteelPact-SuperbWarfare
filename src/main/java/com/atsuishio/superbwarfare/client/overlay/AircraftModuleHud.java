@@ -654,6 +654,7 @@ public final class AircraftModuleHud {
          if (!var129) {
             JsonObject var130 = bone.getAsJsonObject("poly_mesh");
             if (var130 != null) {
+               com.google.gson.JsonElement mesh = null;
                ResourceLocation var133 = null;
                label211: {
                   mesh = var130;

@@ -272,11 +272,10 @@ public final class VehicleBlastImpulseMessage extends ClientPacketPayload {
       float rollSpin,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (127 != (127 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 127, VehicleBlastImpulseMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.entityId = entityId;
       this.vx = vx;
       this.vy = vy;

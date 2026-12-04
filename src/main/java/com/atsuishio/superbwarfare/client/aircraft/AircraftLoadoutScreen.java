@@ -2153,6 +2153,7 @@ public final class AircraftLoadoutScreen extends Screen {
       }
 
       for (AircraftLoadoutHotbar.PositionedSlot placed : bar.getSlots()) {
+         boolean var28 = false;
          boolean inActiveZone;
          AircraftLoadoutHotbar.Slot slot;
          boolean isSelected;
@@ -2660,6 +2661,7 @@ public final class AircraftLoadoutScreen extends Screen {
          g.drawCenteredString(super.font, super.font.plainSubstrByWidth(reason, w - 12), x + w / 2, ctrlY + 2, -8681064);
          this.hits.add(new AircraftLoadoutScreen.Hit(x, ctrlY, w, ctrlH, () -> AircraftLoadoutScreen.renderSliderRow$lambda$104(this, reason)));
       } else {
+         boolean var81 = false;
          int prevIdx = RangesKt.coerceAtLeast(option.getCurrentStepIndex() - 1, 0);
          int nextIdx = RangesKt.coerceAtMost(option.getCurrentStepIndex() + 1, CollectionsKt.getLastIndex(option.getSteps()));
          AircraftLoadoutZonePlanner.SliderStep prevStep = option.getSteps().get(prevIdx);
@@ -3448,6 +3450,9 @@ public final class AircraftLoadoutScreen extends Screen {
 
          AircraftMountView var145 = (AircraftMountView)var332;
          if (var145 != null) {
+            Object store = null;
+            Object emptyNext = null;
+            Object var363 = null;
             AircraftMountView mount = var145;
             $i$f$filterTo = 0;
 
@@ -3598,9 +3603,7 @@ public final class AircraftLoadoutScreen extends Screen {
                   }
                }
 
-               var332 = CollectionsKt.joinToString$default(
-                     (Iterable & List)destination$iv$ivxxxx, " / ", null, null, 0, null, AircraftLoadoutScreen::render$lambda$154$lambda$136, 30, null
-                  )
+               var332 = CollectionsKt.joinToString((Iterable & List)destination$iv$ivxxxx, " / ", "", "", -1, "...", AircraftLoadoutScreen::render$lambda$154$lambda$136)
                   + (mount.getPositions().size() > 1 ? " · paired stations" : "");
             }
 
@@ -3722,6 +3725,7 @@ public final class AircraftLoadoutScreen extends Screen {
                }
 
                if ((ix <= mx ? mx < ix + 18 : false) && (iy <= my ? my < iy + 18 : false)) {
+                  Collection var360 = null;
                   g.fill(RenderType.guiOverlay(), ix + 1, iy + 1, ix + 17, iy + 17, 1627389951);
                   AircraftLoadoutZonePlanner.MirrorOutcome mo = next != null ? next.getMirrorOutcome() : null;
                   if (mo instanceof AircraftLoadoutZonePlanner.MirrorOutcome.BothSides) {
@@ -4008,6 +4012,8 @@ public final class AircraftLoadoutScreen extends Screen {
                null
             );
             if (bayControls) {
+               int var351 = 0;
+               Object var349 = null;
                int maxCopies;
                label912: {
                   store = this.state.getStores().get(this.state.getSelections().get(mount.getId()));
@@ -4397,7 +4403,7 @@ public final class AircraftLoadoutScreen extends Screen {
          )
        {
          this$0.notify(
-            CollectionsKt.joinToString$default($outside, "; ", null, null, 0, null, AircraftLoadoutScreen::renderZoneDrawer$lambda$90$lambda$89, 30, null),
+            CollectionsKt.joinToString($outside, "; ", "", "", -1, "...", AircraftLoadoutScreen::renderZoneDrawer$lambda$90$lambda$89),
             false
          );
       }

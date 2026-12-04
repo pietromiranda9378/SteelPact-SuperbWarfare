@@ -140,11 +140,10 @@ public final class PassengerWeaponFireExclusion {
 
    // $VF: synthetic method
    public PassengerWeaponFireExclusion(int seen0, List yaw, List pitch, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if ((0 & seen0) != 0) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 0, PassengerWeaponFireExclusion.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       if ((seen0 & 1) == 0) {
          this.yaw = CollectionsKt.emptyList();
       } else {

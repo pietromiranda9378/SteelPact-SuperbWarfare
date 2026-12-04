@@ -72,7 +72,7 @@ public final class VehicleWeaponScheduleSnapshots {
       } else {
          CharSequence var10000 = payload;
          char[] var17 = new char[]{';'};
-         Iterable var18 = StringsKt.split$default(var10000, var17, false, 0, 6, null);
+         Iterable var18 = StringsKt.split(var10000, var17, false, 0);
          VehicleWeaponScheduleSnapshots var2 = INSTANCE;
          int $i$f$mapNotNull = 0;
          var destination$iv$iv = new ArrayList();
@@ -98,7 +98,7 @@ public final class VehicleWeaponScheduleSnapshots {
    private final VehicleWeaponScheduleSnapshot decodeEntry(String entry) {
       CharSequence var10000 = entry;
       char[] profileId = new char[]{','};
-      List values = StringsKt.split$default(var10000, profileId, false, 12, 2, null);
+      List values = StringsKt.split(var10000, profileId, false, 12);
       if (values.size() != 12) {
          return null;
       } else {

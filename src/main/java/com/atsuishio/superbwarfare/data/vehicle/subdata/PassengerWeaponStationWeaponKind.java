@@ -15,17 +15,11 @@ import org.jetbrains.annotations.NotNull;
 
 @Serializable
 public enum PassengerWeaponStationWeaponKind {
-   @SerialName("HEAVY_MACHINE_GUN")
    HEAVY_MACHINE_GUN,
-   @SerialName("RECOILLESS_GUN")
    RECOILLESS_GUN,
-   @SerialName("LOW_PRESSURE_CANNON")
    LOW_PRESSURE_CANNON,
-   @SerialName("ROCKET_POD")
    ROCKET_POD,
-   @SerialName("AUTOCANNON")
    AUTOCANNON,
-   @SerialName("UNSPECIFIED")
    UNSPECIFIED;
 
    @NotNull

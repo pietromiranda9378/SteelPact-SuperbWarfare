@@ -95,16 +95,15 @@ public final class FiredVisualMessage extends ClientPacketPayload {
    // $VF: synthetic method
    @JvmStatic
    public static final void write$Self$superbwarfare(FiredVisualMessage self, CompositeEncoder output, SerialDescriptor serialDesc) {
-      output.encodeSerializableElement(serialDesc, 0, (SerializationStrategy)FiredVisualRecord.$serializer.INSTANCE, self.record);
+      output.encodeSerializableElement(serialDesc, 0, FiredVisualRecord.Companion.serializer(), self.record);
    }
 
    // $VF: synthetic method
    public FiredVisualMessage(int seen0, FiredVisualRecord record, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, FiredVisualMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.record = record;
    }
 
@@ -138,7 +137,7 @@ public final class FiredVisualMessage extends ClientPacketPayload {
          FiredVisualRecord var6 = null;
          CompositeDecoder var7 = decoder.beginStructure(var2);
          if (var7.decodeSequentially()) {
-            var6 = (FiredVisualRecord)var7.decodeSerializableElement(var2, 0, (DeserializationStrategy)FiredVisualRecord.$serializer.INSTANCE, var6);
+            var6 = (FiredVisualRecord)var7.decodeSerializableElement(var2, 0, FiredVisualRecord.Companion.serializer(), var6);
             var5 |= 1;
          } else {
             while (var3) {
@@ -148,7 +147,7 @@ public final class FiredVisualMessage extends ClientPacketPayload {
                      var3 = false;
                      break;
                   case 0:
-                     var6 = (FiredVisualRecord)var7.decodeSerializableElement(var2, 0, (DeserializationStrategy)FiredVisualRecord.$serializer.INSTANCE, var6);
+                     var6 = (FiredVisualRecord)var7.decodeSerializableElement(var2, 0, FiredVisualRecord.Companion.serializer(), var6);
                      var5 |= 1;
                      break;
                   default:
@@ -168,7 +167,7 @@ public final class FiredVisualMessage extends ClientPacketPayload {
 
       @NotNull
       public final KSerializer<?>[] childSerializers() {
-         return new KSerializer[]{FiredVisualRecord.$serializer.INSTANCE};
+         return new KSerializer[]{FiredVisualRecord.Companion.serializer()};
       }
 
       @NotNull

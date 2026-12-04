@@ -570,7 +570,7 @@ public final class RoundManager {
       if (rounds.getHoles()) {
          rounds.setHoles(false);
          int before = rounds.getList().size();
-         rounds.getList().removeIf(_a0 -> RoundManager.compact$lambda$4(tmp0, _a0));
+         rounds.getList().removeIf(_a0 -> RoundManager.compact$lambda$3((RoundManager.Round)_a0));
          count = count - (before - rounds.getList().size());
       }
    }

@@ -1527,7 +1527,7 @@ public final class AircraftSurfaceTestScenario {
             };
             Set var10004 = this.pending.keySet();
             Intrinsics.checkNotNullExpressionValue(var10004, "<get-keys>(...)");
-            var13[7] = CollectionsKt.joinToString$default(var10004, ",", null, null, 0, null, null, 62, null);
+            var13[7] = CollectionsKt.joinToString(var10004, ",", "", "", -1, "...", null);
             var13[8] = "cleanup_ticks";
             var13[9] = this.cleanupTicks;
             this.record("FINISHED", var13);

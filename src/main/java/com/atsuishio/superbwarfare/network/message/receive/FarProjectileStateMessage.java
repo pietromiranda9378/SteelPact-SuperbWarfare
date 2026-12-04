@@ -397,11 +397,10 @@ public final class FarProjectileStateMessage extends ClientPacketPayload {
       int simulationTick,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (511 != (511 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 511, FarProjectileStateMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.id = id;
       this.uuid = uuid;
       this.paused = paused;

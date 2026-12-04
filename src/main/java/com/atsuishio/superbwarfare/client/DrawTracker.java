@@ -58,13 +58,6 @@ public final class DrawTracker {
             return (DrawTracker.Drawn)super.get(p0);
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         @Override
-         public final Object get(Object key) {
-            return !(key instanceof UUID) ? null : this.get((UUID)key);
-         }
-
          // $VF: bridge method
          public final DrawTracker.Drawn get(Object key) {
             return !(key instanceof UUID) ? null : this.get((UUID)key);
@@ -73,13 +66,6 @@ public final class DrawTracker {
          // $VF: bridge method
          public DrawTracker.Drawn getOrDefault(UUID p0, DrawTracker.Drawn p1) {
             return super.getOrDefault(p0, p1);
-         }
-
-         // $VF: synthetic method
-         // $VF: bridge method
-         @Override
-         public final Object getOrDefault(Object key, Object defaultValue) {
-            return !(key instanceof UUID) ? defaultValue : this.getOrDefault((UUID)key, (DrawTracker.Drawn)defaultValue);
          }
 
          // $VF: bridge method
@@ -123,13 +109,6 @@ public final class DrawTracker {
          // $VF: bridge method
          public DrawTracker.Drawn remove(UUID p0) {
             return (DrawTracker.Drawn)super.remove(p0);
-         }
-
-         // $VF: synthetic method
-         // $VF: bridge method
-         @Override
-         public final Object remove(Object key) {
-            return !(key instanceof UUID) ? null : this.remove((UUID)key);
          }
 
          // $VF: bridge method
@@ -196,13 +175,6 @@ public final class DrawTracker {
             return (DrawTracker.Expected)super.get(p0);
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         @Override
-         public final Object get(Object key) {
-            return !(key instanceof UUID) ? null : this.get((UUID)key);
-         }
-
          // $VF: bridge method
          public final DrawTracker.Expected get(Object key) {
             return !(key instanceof UUID) ? null : this.get((UUID)key);
@@ -211,13 +183,6 @@ public final class DrawTracker {
          // $VF: bridge method
          public DrawTracker.Expected getOrDefault(UUID p0, DrawTracker.Expected p1) {
             return super.getOrDefault(p0, p1);
-         }
-
-         // $VF: synthetic method
-         // $VF: bridge method
-         @Override
-         public final Object getOrDefault(Object key, Object defaultValue) {
-            return !(key instanceof UUID) ? defaultValue : this.getOrDefault((UUID)key, (DrawTracker.Expected)defaultValue);
          }
 
          // $VF: bridge method
@@ -261,13 +226,6 @@ public final class DrawTracker {
          // $VF: bridge method
          public DrawTracker.Expected remove(UUID p0) {
             return (DrawTracker.Expected)super.remove(p0);
-         }
-
-         // $VF: synthetic method
-         // $VF: bridge method
-         @Override
-         public final Object remove(Object key) {
-            return !(key instanceof UUID) ? null : this.remove((UUID)key);
          }
 
          // $VF: bridge method

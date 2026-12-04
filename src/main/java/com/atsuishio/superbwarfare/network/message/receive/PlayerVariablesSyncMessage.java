@@ -158,11 +158,10 @@ public final class PlayerVariablesSyncMessage extends ClientPacketPayload {
 
    // $VF: synthetic method
    public PlayerVariablesSyncMessage(int seen0, int target, Map data, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (3 != (3 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 3, PlayerVariablesSyncMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.target = target;
       this.data = data;
    }

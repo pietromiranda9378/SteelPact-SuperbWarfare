@@ -221,7 +221,7 @@ public final class AircraftHelmetSightClient {
                   int $i$a$_takeIf_AircraftHelmetSightClient$render$radius$1 = 0;
                   Double var35 = !Double.isInfinite(it) && !Double.isNaN(it) ? previous : null;
                   if (var35 != null) {
-                     double radius = RangesKt.coerceIn(var35, 4.0, height * 0.25);
+                     double radius = RangesKt.coerceIn((double)((double)(var35)), (double)((double)(4.0)), (double)((double)(height * 0.25)));
                      int color = cue.getWithin() ? -12779676 : -1331650400;
                      graphics.enableScissor(0, 0, width, height);
 

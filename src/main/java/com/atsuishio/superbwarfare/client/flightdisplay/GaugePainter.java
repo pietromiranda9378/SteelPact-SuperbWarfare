@@ -897,7 +897,7 @@ public final class GaugePainter {
          } else {
             Locale var12 = Locale.ROOT;
             String $this$ammo_u24lambda_u2413 = "%4d";
-            Object[] var13 = new Object[]{RangesKt.coerceIn(rounds, 0, 9999)};
+            Object[] var13 = new Object[]{RangesKt.coerceIn((int)((int)(rounds)), (int)((int)(0)), (int)((int)(9999)))};
             var16 = String.format(var12, $this$ammo_u24lambda_u2413, Arrays.copyOf(var13, var13.length));
             Intrinsics.checkNotNullExpressionValue(var16, "format(...)");
          }

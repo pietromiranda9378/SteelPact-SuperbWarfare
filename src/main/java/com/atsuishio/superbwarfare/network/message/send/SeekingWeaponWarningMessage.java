@@ -145,11 +145,10 @@ public final class SeekingWeaponWarningMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public SeekingWeaponWarningMessage(int seen0, boolean lockOn, UUID uuid, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (3 != (3 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 3, SeekingWeaponWarningMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.lockOn = lockOn;
       this.uuid = uuid;
    }

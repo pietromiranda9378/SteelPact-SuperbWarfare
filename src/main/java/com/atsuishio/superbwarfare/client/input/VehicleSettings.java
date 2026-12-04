@@ -331,9 +331,7 @@ public final class VehicleSettings {
                String var10000;
                if (current instanceof VehicleSettings.Status.Obsolete) {
                   var10000 = "old settings file "
-                     + CollectionsKt.joinToString$default(
-                        ((VehicleSettings.Status.Obsolete)current).getFiles(), " and ", null, null, 0, null, VehicleSettings::announceStatus$lambda$2, 30, null
-                     )
+                     + CollectionsKt.joinToString(((VehicleSettings.Status.Obsolete)current).getFiles(), " and ", "", "", -1, "...", VehicleSettings::announceStatus$lambda$2)
                      + " is still present";
                } else {
                   if (!(current instanceof VehicleSettings.Status.ReadError)) {

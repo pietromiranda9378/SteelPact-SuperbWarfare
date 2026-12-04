@@ -95,11 +95,10 @@ public final class ActiveThermalImagingMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public ActiveThermalImagingMessage(int seen0, boolean active, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, ActiveThermalImagingMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.active = active;
    }
 

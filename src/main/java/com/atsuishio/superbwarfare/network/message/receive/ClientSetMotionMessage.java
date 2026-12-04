@@ -131,11 +131,10 @@ public final class ClientSetMotionMessage extends ClientPacketPayload {
 
    // $VF: synthetic method
    public ClientSetMotionMessage(int seen0, Vector3f motion, Vector3f position, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (3 != (3 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 3, ClientSetMotionMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.motion = motion;
       this.position = position;
    }

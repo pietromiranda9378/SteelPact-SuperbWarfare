@@ -161,7 +161,7 @@ public final class AircraftCountermeasureEffects {
                budgetTick = Long.MIN_VALUE;
             }
 
-            seen.entrySet().removeIf(_a0 -> AircraftCountermeasureEffects.tick$lambda$2(tmp0, _a0));
+            seen.entrySet().removeIf(_a0 -> AircraftCountermeasureEffects.tick$lambda$1(now, (Entry)_a0));
 
             for (Object var11 : seen.values()) {
                Intrinsics.checkNotNullExpressionValue(var11, "next(...)");
@@ -189,13 +189,13 @@ public final class AircraftCountermeasureEffects {
       if (mc.level != null && !mc.isPaused()) {
          CharSequence var10000 = current;
          char[] prev = new char[]{','};
-         List cur = StringsKt.split$default(var10000, prev, false, 0, 6, null);
+         List cur = StringsKt.split(var10000, prev, false, 0);
          if (cur.size() >= 5) {
             List var14;
             if (previous != null) {
                var10000 = previous;
                char[] curFlareSeq = new char[]{','};
-               var14 = StringsKt.split$default(var10000, curFlareSeq, false, 0, 6, null);
+               var14 = StringsKt.split(var10000, curFlareSeq, false, 0);
             } else {
                var14 = null;
             }

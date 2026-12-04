@@ -92,11 +92,10 @@ public final class ServerTickClockMessage extends ClientPacketPayload {
 
    // $VF: synthetic method
    public ServerTickClockMessage(int seen0, long gameTime, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, ServerTickClockMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.gameTime = gameTime;
    }
 

@@ -305,11 +305,10 @@ public final class PlayerStopRidingMessage extends ServerPacketPayload {
       long sequence,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (63 != (63 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 63, PlayerStopRidingMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.vehicleId = vehicleId;
       this.vehicleUuid = vehicleUuid;
       this.dimension = dimension;

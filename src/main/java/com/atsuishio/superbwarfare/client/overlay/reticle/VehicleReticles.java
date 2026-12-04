@@ -314,7 +314,7 @@ public final class VehicleReticles {
    ) {
       List problems = this.coverageProblems(state, vehicles, registered);
       if (!problems.isEmpty()) {
-         String shown = CollectionsKt.joinToString$default(CollectionsKt.take(problems, 40), "\n  ", null, null, 0, null, null, 62, null);
+         String shown = CollectionsKt.joinToString(CollectionsKt.take(problems, 40), "\n  ", "", "", -1, "...", null);
          String more = problems.size() > 40 ? "\n  ... and " + (problems.size() - 40) + " more" : "";
          throw new IllegalStateException(
             "Vehicle reticles do not cover the vehicle data ("
@@ -339,6 +339,7 @@ public final class VehicleReticles {
          Object data = item$iv$iv.getValue();
          DefaultVehicleData var10000 = data instanceof DefaultVehicleData ? (DefaultVehicleData)data : null;
          if ((data instanceof DefaultVehicleData ? (DefaultVehicleData)data : null) == null) {
+            Object var30 = null;
             String var31;
             label26: {
                // allocated below

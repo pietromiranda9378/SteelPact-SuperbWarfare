@@ -151,11 +151,10 @@ public final class MouseMoveMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public MouseMoveMessage(int seen0, double speedX, double speedY, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (3 != (3 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 3, MouseMoveMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.speedX = speedX;
       this.speedY = speedY;
    }

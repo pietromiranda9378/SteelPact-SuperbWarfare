@@ -241,7 +241,7 @@ public final class VehicleFreeCameraController {
             )
             : null;
          restorationObserved = false;
-         int var4 = releaseSequence++;
+         int var4 = (int)(releaseSequence++);
          this.resetMouseAtEdge();
       }
    }

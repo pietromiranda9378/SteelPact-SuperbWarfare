@@ -85,6 +85,7 @@ public final class AircraftTerrainCollisionService {
       this.wheelSupport.pivotOnMainGear();
       AircraftCollisionSnapshot var10000 = this.vehicle.getAircraftCollisionSnapshot(1.0F);
       if (var10000 != null) {
+         Object cells = null;
          boolean var131 = false;
          AircraftCollisionSnapshot snapshot = var10000;
          Vec3 incoming = this.vehicle.getDeltaMovement();

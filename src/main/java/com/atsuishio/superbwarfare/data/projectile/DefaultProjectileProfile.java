@@ -283,11 +283,10 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
       JsonObject extensions,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if ((0 & seen0) != 0) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 0, DefaultProjectileProfile.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.profileId = "";
       if ((seen0 & 1) == 0) {
          this.combat = null;

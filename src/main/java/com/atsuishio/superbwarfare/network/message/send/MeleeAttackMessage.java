@@ -289,11 +289,10 @@ public final class MeleeAttackMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public MeleeAttackMessage(int seen0, List uuidList, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, MeleeAttackMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.uuidList = uuidList;
    }
 

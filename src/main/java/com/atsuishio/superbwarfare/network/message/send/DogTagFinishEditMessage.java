@@ -178,11 +178,10 @@ public final class DogTagFinishEditMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public DogTagFinishEditMessage(int seen0, short[][] colors, String name, boolean mainHand, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (7 != (7 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 7, DogTagFinishEditMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.colors = colors;
       this.name = name;
       this.mainHand = mainHand;

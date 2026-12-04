@@ -106,11 +106,10 @@ public final class RadarChangeModeMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public RadarChangeModeMessage(int seen0, byte mode, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, RadarChangeModeMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.mode = mode;
    }
 

@@ -1635,12 +1635,12 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
       boolean var10000;
       if (output.shouldEncodeElementDefault(serialDesc, 2)) {
-         var10000 = 1;
+         var10000 = true;
       } else {
-         var10000 = self.repairCooldown;
+         var10000 = var _v10000 = self.repairCooldown;
          Object var10001 = Companion.getConfigOrDefault((ConfigValue)VehicleConfig.REPAIR_COOLDOWN);
          Intrinsics.checkNotNullExpressionValue(var10001, "access$getConfigOrDefault(...)");
-         var10000 = var10000 != ((Number)var10001).intValue();
+         var10000 = _v10000 != ((Number)var10001).intValue();
       }
 
       if (var10000) {
@@ -1670,12 +1670,12 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
       }
 
       if (output.shouldEncodeElementDefault(serialDesc, 8) ? true : self.aircraftDamageLayout != null) {
-         output.encodeNullableSerializableElement(serialDesc, 8, (SerializationStrategy)AircraftDamageLayout.$serializer.INSTANCE, self.aircraftDamageLayout);
+         output.encodeNullableSerializableElement(serialDesc, 8, AircraftDamageLayout.Companion.serializer(), self.aircraftDamageLayout);
       }
 
       if (output.shouldEncodeElementDefault(serialDesc, 9) ? true : self.aircraftTerrainContact != null) {
          output.encodeNullableSerializableElement(
-            serialDesc, 9, (SerializationStrategy)AircraftTerrainContact.$serializer.INSTANCE, self.aircraftTerrainContact
+            serialDesc, 9, AircraftTerrainContact.Companion.serializer(), self.aircraftTerrainContact
          );
       }
 
@@ -1692,11 +1692,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
       }
 
       if (output.shouldEncodeElementDefault(serialDesc, 13) ? true : self.roofCoaxPitch != null) {
-         output.encodeNullableSerializableElement(serialDesc, 13, (SerializationStrategy)VehicleRoofCoaxPitchFrame.$serializer.INSTANCE, self.roofCoaxPitch);
+         output.encodeNullableSerializableElement(serialDesc, 13, VehicleRoofCoaxPitchFrame.Companion.serializer(), self.roofCoaxPitch);
       }
 
       if (output.shouldEncodeElementDefault(serialDesc, 14) ? true : self.ags30Pitch != null) {
-         output.encodeNullableSerializableElement(serialDesc, 14, (SerializationStrategy)VehicleAgs30PitchFrame.$serializer.INSTANCE, self.ags30Pitch);
+         output.encodeNullableSerializableElement(serialDesc, 14, VehicleAgs30PitchFrame.Companion.serializer(), self.ags30Pitch);
       }
 
       if (output.shouldEncodeElementDefault(serialDesc, 15) ? true : !Intrinsics.areEqual(self.seats, new ObjectToList<>())) {
@@ -1741,7 +1741,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
       if (output.shouldEncodeElementDefault(serialDesc, 25) ? true : self.countermeasures != null) {
          output.encodeNullableSerializableElement(
-            serialDesc, 25, (SerializationStrategy)AircraftCountermeasureDefinition.$serializer.INSTANCE, self.countermeasures
+            serialDesc, 25, AircraftCountermeasureDefinition.Companion.serializer(), self.countermeasures
          );
       }
 
@@ -1778,11 +1778,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
       }
 
       if (output.shouldEncodeElementDefault(serialDesc, 34) ? true : !Intrinsics.areEqual(self.destroyInfo, new DestroyInfo())) {
-         output.encodeSerializableElement(serialDesc, 34, (SerializationStrategy)DestroyInfo.$serializer.INSTANCE, self.destroyInfo);
+         output.encodeSerializableElement(serialDesc, 34, DestroyInfo.Companion.serializer(), self.destroyInfo);
       }
 
       if (output.shouldEncodeElementDefault(serialDesc, 35) ? true : self.seekInfo != null) {
-         output.encodeNullableSerializableElement(serialDesc, 35, (SerializationStrategy)SeekInfo.$serializer.INSTANCE, self.seekInfo);
+         output.encodeNullableSerializableElement(serialDesc, 35, SeekInfo.Companion.serializer(), self.seekInfo);
       }
 
       if (output.shouldEncodeElementDefault(serialDesc, 36) ? true : self.vehicleContainerType != VehicleContainerType.MEDIUM) {
@@ -1879,7 +1879,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
       }
 
       if (output.shouldEncodeElementDefault(serialDesc, 54) ? true : !Intrinsics.areEqual(self.collisionLevel, new CollisionLevel())) {
-         output.encodeSerializableElement(serialDesc, 54, (SerializationStrategy)CollisionLevel.$serializer.INSTANCE, self.collisionLevel);
+         output.encodeSerializableElement(serialDesc, 54, CollisionLevel.Companion.serializer(), self.collisionLevel);
       }
 
       if (output.shouldEncodeElementDefault(serialDesc, 55) ? true : self.turretPos != null) {
@@ -1946,7 +1946,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
       if (output.shouldEncodeElementDefault(serialDesc, 66) ? true : self.passengerWeaponStationBinding != null) {
          output.encodeNullableSerializableElement(
-            serialDesc, 66, (SerializationStrategy)PassengerWeaponStationBinding.$serializer.INSTANCE, self.passengerWeaponStationBinding
+            serialDesc, 66, PassengerWeaponStationBinding.Companion.serializer(), self.passengerWeaponStationBinding
          );
       }
 
@@ -2120,13 +2120,12 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
       float inertiaRotateRate,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if ((0 & seen0) != 0 | (0 & seen1) != 0 | (0 & seen2) != 0) {
          int[] var95 = new int[]{seen0, seen1, seen2};
          int[] var96 = new int[]{0, 0, 0};
          PluginExceptionsKt.throwArrayMissingFieldException(var95, var96, DefaultVehicleData.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.id = "";
       this.isDefaultData = true;
       if ((seen0 & 1) == 0) {
@@ -2673,16 +2672,16 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
          null,
          null,
          null,
-         new ArrayListSerializer((KSerializer)OBBInfo.$serializer.INSTANCE),
+         new ArrayListSerializer((KSerializer)OBBInfo.Companion.serializer()),
          null,
          null,
-         new ArrayListSerializer((KSerializer)AircraftSurfaceModuleInfo.$serializer.INSTANCE),
+         new ArrayListSerializer((KSerializer)AircraftSurfaceModuleInfo.Companion.serializer()),
          new LinkedHashMapSerializer((KSerializer)StringSerializer.INSTANCE, (KSerializer)AircraftSurfaceTransform.$serializer.INSTANCE),
-         new LinkedHashMapSerializer((KSerializer)StringSerializer.INSTANCE, (KSerializer)VehicleAttachmentInfo.$serializer.INSTANCE),
+         new LinkedHashMapSerializer((KSerializer)StringSerializer.INSTANCE, (KSerializer)VehicleAttachmentInfo.Companion.serializer()),
          null,
          null,
-         ObjectToList.Companion.serializer((KSerializer)SeatInfo.$serializer.INSTANCE),
-         ObjectToList.Companion.serializer((KSerializer)VehicleWeaponPairData.$serializer.INSTANCE),
+         ObjectToList.Companion.serializer((KSerializer)SeatInfo.Companion.serializer()),
+         ObjectToList.Companion.serializer((KSerializer)VehicleWeaponPairData.Companion.serializer()),
          null,
          null,
          null,
@@ -2891,11 +2890,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
             var15 = (List)var98.decodeSerializableElement(var2, 7, (DeserializationStrategy)var99[7], var15);
             var5 |= 128;
             var16 = (AircraftDamageLayout)var98.decodeNullableSerializableElement(
-               var2, 8, (DeserializationStrategy)AircraftDamageLayout.$serializer.INSTANCE, var16
+               var2, 8, AircraftDamageLayout.Companion.serializer(), var16
             );
             var5 |= 256;
             var17 = (AircraftTerrainContact)var98.decodeNullableSerializableElement(
-               var2, 9, (DeserializationStrategy)AircraftTerrainContact.$serializer.INSTANCE, var17
+               var2, 9, AircraftTerrainContact.Companion.serializer(), var17
             );
             var5 |= 512;
             var18 = (List)var98.decodeSerializableElement(var2, 10, (DeserializationStrategy)var99[10], var18);
@@ -2905,11 +2904,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
             var20 = (Map)var98.decodeSerializableElement(var2, 12, (DeserializationStrategy)var99[12], var20);
             var5 |= 4096;
             var21 = (VehicleRoofCoaxPitchFrame)var98.decodeNullableSerializableElement(
-               var2, 13, (DeserializationStrategy)VehicleRoofCoaxPitchFrame.$serializer.INSTANCE, var21
+               var2, 13, VehicleRoofCoaxPitchFrame.Companion.serializer(), var21
             );
             var5 |= 8192;
             var22 = (VehicleAgs30PitchFrame)var98.decodeNullableSerializableElement(
-               var2, 14, (DeserializationStrategy)VehicleAgs30PitchFrame.$serializer.INSTANCE, var22
+               var2, 14, VehicleAgs30PitchFrame.Companion.serializer(), var22
             );
             var5 |= 16384;
             var23 = (ObjectToList)var98.decodeNullableSerializableElement(var2, 15, (DeserializationStrategy)var99[15], var23);
@@ -2933,7 +2932,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
             var34 = var98.decodeBooleanElement(var2, 24);
             var5 |= 16777216;
             var35 = (AircraftCountermeasureDefinition)var98.decodeNullableSerializableElement(
-               var2, 25, (DeserializationStrategy)AircraftCountermeasureDefinition.$serializer.INSTANCE, var35
+               var2, 25, AircraftCountermeasureDefinition.Companion.serializer(), var35
             );
             var5 |= 33554432;
             var36 = var98.decodeBooleanElement(var2, 26);
@@ -2952,9 +2951,9 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
             var6 |= 1;
             var44 = var98.decodeFloatElement(var2, 33);
             var6 |= 2;
-            var45 = (DestroyInfo)var98.decodeSerializableElement(var2, 34, (DeserializationStrategy)DestroyInfo.$serializer.INSTANCE, var45);
+            var45 = (DestroyInfo)var98.decodeSerializableElement(var2, 34, DestroyInfo.Companion.serializer(), var45);
             var6 |= 4;
-            var46 = (SeekInfo)var98.decodeNullableSerializableElement(var2, 35, (DeserializationStrategy)SeekInfo.$serializer.INSTANCE, var46);
+            var46 = (SeekInfo)var98.decodeNullableSerializableElement(var2, 35, SeekInfo.Companion.serializer(), var46);
             var6 |= 8;
             var47 = (VehicleContainerType)var98.decodeSerializableElement(var2, 36, (DeserializationStrategy)var99[36], var47);
             var6 |= 16;
@@ -2992,7 +2991,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
             var6 |= 1048576;
             var64 = (Map)var98.decodeSerializableElement(var2, 53, (DeserializationStrategy)var99[53], var64);
             var6 |= 2097152;
-            var65 = (CollisionLevel)var98.decodeSerializableElement(var2, 54, (DeserializationStrategy)CollisionLevel.$serializer.INSTANCE, var65);
+            var65 = (CollisionLevel)var98.decodeSerializableElement(var2, 54, CollisionLevel.Companion.serializer(), var65);
             var6 |= 4194304;
             var66 = (Vec3)var98.decodeNullableSerializableElement(var2, 55, (DeserializationStrategy)Vec3Serializer.INSTANCE, var66);
             var6 |= 8388608;
@@ -3017,7 +3016,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
             var76 = (Vec3)var98.decodeSerializableElement(var2, 65, (DeserializationStrategy)Vec3Serializer.INSTANCE, var76);
             var7 |= 2;
             var77 = (PassengerWeaponStationBinding)var98.decodeNullableSerializableElement(
-               var2, 66, (DeserializationStrategy)PassengerWeaponStationBinding.$serializer.INSTANCE, var77
+               var2, 66, PassengerWeaponStationBinding.Companion.serializer(), var77
             );
             var7 |= 4;
             var78 = (Vec2)var98.decodeSerializableElement(var2, 67, (DeserializationStrategy)Vec2Serializer.INSTANCE, var78);
@@ -3099,13 +3098,13 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
                      break;
                   case 8:
                      var16 = (AircraftDamageLayout)var98.decodeNullableSerializableElement(
-                        var2, 8, (DeserializationStrategy)AircraftDamageLayout.$serializer.INSTANCE, var16
+                        var2, 8, AircraftDamageLayout.Companion.serializer(), var16
                      );
                      var5 |= 256;
                      break;
                   case 9:
                      var17 = (AircraftTerrainContact)var98.decodeNullableSerializableElement(
-                        var2, 9, (DeserializationStrategy)AircraftTerrainContact.$serializer.INSTANCE, var17
+                        var2, 9, AircraftTerrainContact.Companion.serializer(), var17
                      );
                      var5 |= 512;
                      break;
@@ -3123,13 +3122,13 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
                      break;
                   case 13:
                      var21 = (VehicleRoofCoaxPitchFrame)var98.decodeNullableSerializableElement(
-                        var2, 13, (DeserializationStrategy)VehicleRoofCoaxPitchFrame.$serializer.INSTANCE, var21
+                        var2, 13, VehicleRoofCoaxPitchFrame.Companion.serializer(), var21
                      );
                      var5 |= 8192;
                      break;
                   case 14:
                      var22 = (VehicleAgs30PitchFrame)var98.decodeNullableSerializableElement(
-                        var2, 14, (DeserializationStrategy)VehicleAgs30PitchFrame.$serializer.INSTANCE, var22
+                        var2, 14, VehicleAgs30PitchFrame.Companion.serializer(), var22
                      );
                      var5 |= 16384;
                      break;
@@ -3175,7 +3174,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
                      break;
                   case 25:
                      var35 = (AircraftCountermeasureDefinition)var98.decodeNullableSerializableElement(
-                        var2, 25, (DeserializationStrategy)AircraftCountermeasureDefinition.$serializer.INSTANCE, var35
+                        var2, 25, AircraftCountermeasureDefinition.Companion.serializer(), var35
                      );
                      var5 |= 33554432;
                      break;
@@ -3212,11 +3211,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
                      var6 |= 2;
                      break;
                   case 34:
-                     var45 = (DestroyInfo)var98.decodeSerializableElement(var2, 34, (DeserializationStrategy)DestroyInfo.$serializer.INSTANCE, var45);
+                     var45 = (DestroyInfo)var98.decodeSerializableElement(var2, 34, DestroyInfo.Companion.serializer(), var45);
                      var6 |= 4;
                      break;
                   case 35:
-                     var46 = (SeekInfo)var98.decodeNullableSerializableElement(var2, 35, (DeserializationStrategy)SeekInfo.$serializer.INSTANCE, var46);
+                     var46 = (SeekInfo)var98.decodeNullableSerializableElement(var2, 35, SeekInfo.Companion.serializer(), var46);
                      var6 |= 8;
                      break;
                   case 36:
@@ -3296,7 +3295,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
                      var6 |= 2097152;
                      break;
                   case 54:
-                     var65 = (CollisionLevel)var98.decodeSerializableElement(var2, 54, (DeserializationStrategy)CollisionLevel.$serializer.INSTANCE, var65);
+                     var65 = (CollisionLevel)var98.decodeSerializableElement(var2, 54, CollisionLevel.Companion.serializer(), var65);
                      var6 |= 4194304;
                      break;
                   case 55:
@@ -3345,7 +3344,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
                      break;
                   case 66:
                      var77 = (PassengerWeaponStationBinding)var98.decodeNullableSerializableElement(
-                        var2, 66, (DeserializationStrategy)PassengerWeaponStationBinding.$serializer.INSTANCE, var77
+                        var2, 66, PassengerWeaponStationBinding.Companion.serializer(), var77
                      );
                      var7 |= 4;
                      break;
@@ -3543,13 +3542,13 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
             FloatSerializer.INSTANCE,
             IntSerializer.INSTANCE,
             var1[7],
-            BuiltinSerializersKt.getNullable((KSerializer)AircraftDamageLayout.$serializer.INSTANCE),
-            BuiltinSerializersKt.getNullable((KSerializer)AircraftTerrainContact.$serializer.INSTANCE),
+            BuiltinSerializersKt.getNullable((KSerializer)AircraftDamageLayout.Companion.serializer()),
+            BuiltinSerializersKt.getNullable((KSerializer)AircraftTerrainContact.Companion.serializer()),
             var1[10],
             var1[11],
             var1[12],
-            BuiltinSerializersKt.getNullable((KSerializer)VehicleRoofCoaxPitchFrame.$serializer.INSTANCE),
-            BuiltinSerializersKt.getNullable((KSerializer)VehicleAgs30PitchFrame.$serializer.INSTANCE),
+            BuiltinSerializersKt.getNullable((KSerializer)VehicleRoofCoaxPitchFrame.Companion.serializer()),
+            BuiltinSerializersKt.getNullable((KSerializer)VehicleAgs30PitchFrame.Companion.serializer()),
             BuiltinSerializersKt.getNullable(var1[15]),
             var1[16],
             FloatSerializer.INSTANCE,
@@ -3560,7 +3559,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
             FloatSerializer.INSTANCE,
             BooleanSerializer.INSTANCE,
             BooleanSerializer.INSTANCE,
-            BuiltinSerializersKt.getNullable((KSerializer)AircraftCountermeasureDefinition.$serializer.INSTANCE),
+            BuiltinSerializersKt.getNullable((KSerializer)AircraftCountermeasureDefinition.Companion.serializer()),
             BooleanSerializer.INSTANCE,
             BooleanSerializer.INSTANCE,
             BuiltinSerializersKt.getNullable((KSerializer)StringSerializer.INSTANCE),
@@ -3569,8 +3568,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
             BooleanSerializer.INSTANCE,
             var1[32],
             FloatSerializer.INSTANCE,
-            DestroyInfo.$serializer.INSTANCE,
-            BuiltinSerializersKt.getNullable((KSerializer)SeekInfo.$serializer.INSTANCE),
+            DestroyInfo.Companion.serializer(),
+            BuiltinSerializersKt.getNullable((KSerializer)SeekInfo.Companion.serializer()),
             var1[36],
             BooleanSerializer.INSTANCE,
             ResourceLocationSerializer.INSTANCE,
@@ -3589,7 +3588,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
             BooleanSerializer.INSTANCE,
             FloatSerializer.INSTANCE,
             var1[53],
-            CollisionLevel.$serializer.INSTANCE,
+            CollisionLevel.Companion.serializer(),
             BuiltinSerializersKt.getNullable(Vec3Serializer.INSTANCE),
             Vec2Serializer.INSTANCE,
             Vec2Serializer.INSTANCE,
@@ -3601,7 +3600,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
             Vec3Serializer.INSTANCE,
             BuiltinSerializersKt.getNullable(Vec3Serializer.INSTANCE),
             Vec3Serializer.INSTANCE,
-            BuiltinSerializersKt.getNullable((KSerializer)PassengerWeaponStationBinding.$serializer.INSTANCE),
+            BuiltinSerializersKt.getNullable((KSerializer)PassengerWeaponStationBinding.Companion.serializer()),
             Vec2Serializer.INSTANCE,
             Vec2Serializer.INSTANCE,
             Vec2Serializer.INSTANCE,

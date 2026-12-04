@@ -452,7 +452,7 @@ public final class AfterburnerPlumes {
                level = world;
             } else if (!plumes.isEmpty()) {
                double time = (double)world.getGameTime() + event.getPartialTick();
-               plumes.values().removeIf(_a0 -> AfterburnerPlumes.onRender$lambda$4(tmp0, _a0));
+               plumes.values().removeIf(_a0 -> AfterburnerPlumes.onRender$lambda$3(time, (AfterburnerPlumes.Plume)_a0));
                Vec3 cam = event.getCamera().getPosition();
                volQuadCount = 0;
                smokeQuadCount = 0;

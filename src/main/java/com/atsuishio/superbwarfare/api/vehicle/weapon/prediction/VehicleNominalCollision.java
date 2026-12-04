@@ -314,7 +314,7 @@ public final class VehicleNominalCollision {
             Entity sourceRoot = source.getRootVehicle();
             IntRef eligibleCount = new IntRef();
             BooleanRef overCandidateCap = new BooleanRef();
-            List candidates = level.getEntitiesOfClass(VehicleEntity.class, sweep, _a0 -> VehicleNominalCollision.captureCandidates$lambda$2(tmp0, _a0));
+            List candidates = level.getEntitiesOfClass(VehicleEntity.class, sweep, _a0 -> VehicleNominalCollision.captureCandidates$lambda$1(source, sourceRoot, eligibleCount, overCandidateCap, (VehicleEntity)_a0));
             if (!overCandidateCap.element && candidates.size() <= 64) {
                Intrinsics.checkNotNull(candidates);
                return new VehicleNominalCollision.Capture(

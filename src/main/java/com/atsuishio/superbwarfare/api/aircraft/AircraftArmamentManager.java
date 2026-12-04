@@ -581,6 +581,7 @@ public final class AircraftArmamentManager {
                   if (var42 == null) {
                      return null;
                   } else {
+                     Object store = null;
                      int var47 = 0;
                      store = var42;
                      $i$f$firstOrNull = INSTANCE.rackCount(vehicle, activeMountId);
@@ -1406,7 +1407,7 @@ public final class AircraftArmamentManager {
                } else {
                   CharSequence var20 = StringsKt.substringAfter$default(id, ':', null, 2, null);
                   char[] var14 = new char[]{'_', '/'};
-                  Iterable $this$filter$ivx = StringsKt.split$default(var20, var14, false, 0, 6, null);
+                  Iterable $this$filter$ivx = StringsKt.split(var20, var14, false, 0);
                   int $i$f$filterx = 0;
                   var destination$iv$ivx = new ArrayList();
                   $i$a$_takeIf_AircraftArmamentManager$ammoName$item$1 = 0;
@@ -1419,9 +1420,7 @@ public final class AircraftArmamentManager {
                      }
                   }
 
-                  var10000 = CollectionsKt.joinToString$default(
-                     (Iterable & List)destination$iv$ivx, " ", null, null, 0, null, AircraftArmamentManager::ammoName$lambda$45, 30, null
-                  );
+                  var10000 = CollectionsKt.joinToString((Iterable & List)destination$iv$ivx, " ", "", "", -1, "...", AircraftArmamentManager::ammoName$lambda$45);
                }
 
                return var10000;
@@ -4038,6 +4037,8 @@ public final class AircraftArmamentManager {
          String var39 = "Invalid loadout.";
          throw new IllegalArgumentException(var39.toString());
       } else {
+         Object counts = null;
+         Object definition = null;
          boolean var134 = false;
          JsonObject var10001 = definition(vehicle);
          Intrinsics.checkNotNull(var10001);
@@ -4373,7 +4374,7 @@ public final class AircraftArmamentManager {
                   List allErrors = CollectionsKt.plus(massErrors, ruleErrors);
                   if (!allErrors.isEmpty()) {
                      $i$f$associateWithTox = 0;
-                     String var105 = CollectionsKt.joinToString$default(allErrors, " ", null, null, 0, null, null, 62, null);
+                     String var105 = CollectionsKt.joinToString(allErrors, " ", "", "", -1, "...", null);
                      throw new IllegalArgumentException(var105.toString());
                   } else {
                      return var57;
@@ -5074,7 +5075,7 @@ public final class AircraftArmamentManager {
                   throw var29;
                }
 
-               var27.whenComplete((_a0, _a1) -> AircraftArmamentManager.designateAsync$lambda$203(tmp0, _a0, _a1));
+               var27.whenComplete((_a0, _a1) -> AircraftArmamentManager.designateAsync$lambda$202(level, stabilizeOnly, lease, player, generation, vehicle, podMode, equipmentRevision, range, hold, origin, direction, stabilizeRequest, (VehicleLaserRangefinder.LaserReturn)_a0, (Throwable)_a1));
             }
          }
       }
@@ -5587,6 +5588,7 @@ public final class AircraftArmamentManager {
             ? AircraftMissileLauncher.INSTANCE.update(vehicle, player, weaponxx, storexx, this.helmetLine(vehicle, player, weaponxx, storexx))
             : this.sharedLockStatus(AircraftMissileLauncher.INSTANCE.state(vehicle, weaponxx));
          if (displayChannel != null && Intrinsics.areEqual(weaponxx, displayChannel.getWeaponId())) {
+            Object tuning = null;
             Object var100 = null;
             String var127 = null;
             CompoundTag state = AircraftMissileLauncher.INSTANCE.state(vehicle, weaponxx);

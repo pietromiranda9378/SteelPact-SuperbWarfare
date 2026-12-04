@@ -181,7 +181,7 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
          RecipeManager recipeManager = level.getRecipeManager();
 
          for (VehicleAssemblingRecipe recipe : recipeManager.getAllRecipesFor((RecipeType)ModRecipes.VEHICLE_ASSEMBLING_TYPE.get())) {
-            this.recipes.computeIfAbsent(recipe.category, _a0 -> VehicleAssemblingScreen.initRecipes$lambda$1(tmp0, _a0)).add(recipe.getId());
+            this.recipes.computeIfAbsent(recipe.category, _a0 -> VehicleAssemblingScreen.initRecipes$lambda$0((VehicleAssemblingRecipe.Category)_a0)).add(recipe.getId());
          }
 
          this.currentRecipes = this.recipes.get(this.currentCategory);
@@ -603,7 +603,7 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
                if (Intrinsics.areEqual(this.entityNameCache, key) && this.entityCache != null) {
                   renderEntity = this.entityCache;
                } else {
-                  renderEntity = EntityType.byString(key).map(_a0 -> VehicleAssemblingScreen.renderModel$lambda$14(tmp0, _a0)).orElse(null);
+                  renderEntity = EntityType.byString(key).map(_a0 -> VehicleAssemblingScreen.renderModel$lambda$13(level, (EntityType)_a0)).orElse(null);
                   if (renderEntity != null) {
                      this.entityNameCache = key;
                      this.entityCache = renderEntity;
@@ -998,6 +998,7 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
          int size = inputs.size();
 
          for (int i = 0; i < size; i++) {
+            boolean var10 = false;
             Int2IntArrayMap var10001 = this$0.materialCount;
             Intrinsics.checkNotNull(this$0.materialCount);
             if (i >= var10001.size()) {

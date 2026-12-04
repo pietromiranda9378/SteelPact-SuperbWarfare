@@ -287,7 +287,7 @@ public final class FixedWingMouseAimInput {
    public final void frame(@NotNull RenderTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.START) {
-         int player = frame++;
+         int player = (int)(frame++);
          frameNanos = System.nanoTime();
          LocalPlayer playerx = Minecraft.getInstance().player;
          if (playerx != null) {

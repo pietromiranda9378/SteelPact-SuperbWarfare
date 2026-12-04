@@ -1234,6 +1234,7 @@ public final class MissileSeekerClasses {
                   MissileSeekerClasses.SeekerClass var32 = this.missiles.get(key);
                   MissileSeekerClasses.SeekerClass var34;
                   if (var32 != null) {
+                     boolean var33 = false;
                      MissileSeekerClasses.SeekerClass var23;
                      label105: {
                         label138: {

@@ -534,7 +534,7 @@ public final class ClientEventHandler {
    @JvmStatic
    public static final boolean hasThermalImagingGoggles() {
       Object var0 = CuriosApi.getCuriosInventory((LivingEntity)MinecraftUtil.getLocalPlayer())
-         .map(_a0 -> ClientEventHandler.hasThermalImagingGoggles$lambda$1(tmp0, _a0))
+         .map(_a0 -> ClientEventHandler.hasThermalImagingGoggles$lambda$0((ICuriosItemHandler)_a0))
          .orElse(false);
       Intrinsics.checkNotNullExpressionValue(var0, "orElse(...)");
       return (Boolean)var0;
@@ -1799,7 +1799,7 @@ public final class ClientEventHandler {
       Item item = stack.getItem();
       if (item instanceof GunItem) {
          if (Intrinsics.areEqual(item, ModItems.SENTINEL.get())) {
-            Boolean flag = stack.getCapability(ForgeCapabilities.ENERGY).map(_a0 -> ClientEventHandler.playGunClientSounds$lambda$7(tmp0, _a0)).orElse(false);
+            Boolean flag = stack.getCapability(ForgeCapabilities.ENERGY).map(_a0 -> ClientEventHandler.playGunClientSounds$lambda$6((IEnergyStorage)_a0)).orElse(false);
             if (flag) {
                player.playSound((SoundEvent)ModSounds.SENTINEL_CHARGE_FIRE_1P.get(), 2.0F, (float)((2 * Math.random() - 1) * 0.05F + 1));
                return;
@@ -1807,7 +1807,7 @@ public final class ClientEventHandler {
          }
 
          if (Intrinsics.areEqual(item, ModItems.SECONDARY_CATACLYSM.get())) {
-            Boolean hasEnoughEnergy = stack.getCapability(ForgeCapabilities.ENERGY).map(_a0 -> ClientEventHandler.playGunClientSounds$lambda$9(tmp0, _a0)).orElse(false);
+            Boolean hasEnoughEnergy = stack.getCapability(ForgeCapabilities.ENERGY).map(_a0 -> ClientEventHandler.playGunClientSounds$lambda$8((IEnergyStorage)_a0)).orElse(false);
             boolean isChargedFire = zoom && hasEnoughEnergy;
             if (isChargedFire) {
                player.playSound((SoundEvent)ModSounds.SECONDARY_CATACLYSM_FIRE_1P_CHARGE.get(), 2.0F, (float)((2 * Math.random() - 1) * 0.05F + 1.0F));

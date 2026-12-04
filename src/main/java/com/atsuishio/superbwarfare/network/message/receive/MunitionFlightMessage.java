@@ -321,11 +321,10 @@ public final class MunitionFlightMessage extends ClientPacketPayload {
       float xRot,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (1023 != (1023 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1023, MunitionFlightMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.id = id;
       this.stamp = stamp;
       this.x = x;

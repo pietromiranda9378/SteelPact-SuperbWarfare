@@ -164,7 +164,7 @@ public final class PerfProbe {
                               if (var10000 != null) {
                                  Double var62 = StringsKt.toDoubleOrNull(var10000);
                                  if (var62 != null) {
-                                    var63 = RangesKt.coerceIn(var62, 1.0, 300.0);
+                                    var63 = RangesKt.coerceIn((double)(var62), (double)(1.0), (double)(300.0));
                                     break label187;
                                  }
                               }

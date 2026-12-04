@@ -89,9 +89,9 @@ public final class VehicleMotionUtils {
             if ((!vehicle.enableAABB() || vehicle.usesAircraftPhysicalCollision$superbwarfare()) && !(vehicle instanceof Type63Entity)) {
                AABB frontBox = this.calculateCombinedAABBOptimized(vehicle).inflate(1.0);
                List entities = vehicle.level()
-                  .getEntities(EntityTypeTest.forClass(Entity.class), frontBox, _a0 -> VehicleMotionUtils.supportEntities$lambda$1(tmp0, _a0))
+                  .getEntities(EntityTypeTest.forClass(Entity.class), frontBox, _a0 -> VehicleMotionUtils.supportEntities$lambda$0(vehicle, (Entity)_a0))
                   .stream()
-                  .filter(_a0 -> VehicleMotionUtils.supportEntities$lambda$3(tmp0, _a0))
+                  .filter(_a0 -> VehicleMotionUtils.supportEntities$lambda$2(vehicle, (Entity)_a0))
                   .toList();
                Intrinsics.checkNotNull(entities);
                Iterable $this$forEach$iv = entities;
@@ -244,17 +244,17 @@ public final class VehicleMotionUtils {
                if (vehicle.enableAABB() && !vehicle.usesAircraftPhysicalCollision$superbwarfare()) {
                   AABB frontBox = vehicle.getBoundingBox().move(vec3);
                   entities = vehicle.level()
-                     .getEntities(EntityTypeTest.forClass(Entity.class), frontBox, _a0 -> VehicleMotionUtils.crushEntities$lambda$10(tmp0, _a0))
+                     .getEntities(EntityTypeTest.forClass(Entity.class), frontBox, _a0 -> VehicleMotionUtils.crushEntities$lambda$9(vehicle, (Entity)_a0))
                      .stream()
-                     .filter(_a0 -> VehicleMotionUtils.crushEntities$lambda$12(tmp0, _a0))
+                     .filter(_a0 -> VehicleMotionUtils.crushEntities$lambda$11((Entity)_a0))
                      .toList();
                } else {
                   AABB currentBox = this.calculateCombinedAABBOptimized(vehicle);
                   AABB frontBox = vehicle.usesAircraftPhysicalCollision$superbwarfare() ? currentBox.expandTowards(vec3) : currentBox;
                   entities = vehicle.level()
-                     .getEntities(EntityTypeTest.forClass(Entity.class), frontBox, _a0 -> VehicleMotionUtils.crushEntities$lambda$6(tmp0, _a0))
+                     .getEntities(EntityTypeTest.forClass(Entity.class), frontBox, _a0 -> VehicleMotionUtils.crushEntities$lambda$5(vehicle, (Entity)_a0))
                      .stream()
-                     .filter(_a0 -> VehicleMotionUtils.crushEntities$lambda$8(tmp0, _a0))
+                     .filter(_a0 -> VehicleMotionUtils.crushEntities$lambda$7(vehicle, vec3, (Entity)_a0))
                      .toList();
                }
 
@@ -381,11 +381,11 @@ public final class VehicleMotionUtils {
 
          if (!vehicle.enableAABB()) {
             AABB aabb = this.calculateCombinedAABBOptimized(vehicle);
-            BlockPos.betweenClosedStream(aabb).forEach(_a0 -> VehicleMotionUtils.collideBlocks$lambda$15(tmp0, _a0));
+            BlockPos.betweenClosedStream(aabb).forEach(_a0 -> VehicleMotionUtils.collideBlocks$lambda$14(vehicle, flags, (BlockPos)_a0));
          }
 
          AABB aabb = vehicle.getBoundingBox().inflate(0.25, 0.0, 0.25).move(vehicle.getDeltaMovement()).move(0.0, 0.5, 0.0);
-         BlockPos.betweenClosedStream(aabb).forEach(_a0 -> VehicleMotionUtils.collideBlocks$lambda$17(tmp0, _a0));
+         BlockPos.betweenClosedStream(aabb).forEach(_a0 -> VehicleMotionUtils.collideBlocks$lambda$16(vehicle, flags, (BlockPos)_a0));
       }
    }
 

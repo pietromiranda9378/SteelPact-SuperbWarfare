@@ -85,7 +85,7 @@ public final class VehicleImpactOutcomes {
       Intrinsics.checkNotNullParameter(target, "target");
       Intrinsics.checkNotNullParameter(hitVec, "hitVec");
       Object var10000 = externallyResolved.computeIfAbsent(
-         TuplesKt.to(target.getRootVehicle().getType(), target.getType()), _a0 -> VehicleImpactOutcomes.externallyResolved$lambda$1(tmp0, _a0)
+         TuplesKt.to(target.getRootVehicle().getType(), target.getType()), _a0 -> VehicleImpactOutcomes.externallyResolved$lambda$0(owner, projectile, target, hitVec, (Pair)_a0)
       );
       Intrinsics.checkNotNullExpressionValue(var10000, "computeIfAbsent(...)");
       return (Boolean)var10000;
@@ -95,7 +95,7 @@ public final class VehicleImpactOutcomes {
    public static final void reportMissingPredictor(@NotNull Entity target, @NotNull Entity projectile) {
       Intrinsics.checkNotNullParameter(target, "target");
       Intrinsics.checkNotNullParameter(projectile, "projectile");
-      Object var10000 = missingReported.computeIfAbsent(target.getRootVehicle().getType(), _a0 -> VehicleImpactOutcomes.reportMissingPredictor$lambda$3(tmp0, _a0));
+      Object var10000 = missingReported.computeIfAbsent(target.getRootVehicle().getType(), _a0 -> VehicleImpactOutcomes.reportMissingPredictor$lambda$2((EntityType)_a0));
       Intrinsics.checkNotNullExpressionValue(var10000, "computeIfAbsent(...)");
       int[] counter = (int[])var10000;
       int var3 = counter[0]++;

@@ -1243,9 +1243,7 @@ public final class AircraftRearmManager {
          Intrinsics.checkNotNullExpressionValue(var20, "toLowerCase(...)");
          CharSequence var21 = var20;
          char[] var14 = new char[]{'_'};
-         return CollectionsKt.joinToString$default(
-               StringsKt.split$default(var21, var14, false, 0, 6, null), " ", null, null, 0, null, AircraftRearmManager::describeAmmoKey$lambda$31, 30, null
-            )
+         return CollectionsKt.joinToString(StringsKt.split(var21, var14, false, 0), " ", "", "", -1, "...", AircraftRearmManager::describeAmmoKey$lambda$31)
             + " Ammo";
       } else {
          Item var10000 = this.resolveItem(key);
@@ -1262,7 +1260,7 @@ public final class AircraftRearmManager {
             } else {
                CharSequence var18 = StringsKt.substringAfter$default(key, ':', null, 2, null);
                char[] var15 = new char[]{'_', '/'};
-               Iterable $this$filter$iv = StringsKt.split$default(var18, var15, false, 0, 6, null);
+               Iterable $this$filter$iv = StringsKt.split(var18, var15, false, 0);
                int $i$f$filter = 0;
                var destination$iv$iv = new ArrayList();
                int $i$f$filterTo = 0;
@@ -1275,9 +1273,7 @@ public final class AircraftRearmManager {
                   }
                }
 
-               var17 = CollectionsKt.joinToString$default(
-                  (Iterable & List)destination$iv$iv, " ", null, null, 0, null, AircraftRearmManager::describeAmmoKey$lambda$34, 30, null
-               );
+               var17 = CollectionsKt.joinToString((Iterable & List)destination$iv$iv, " ", "", "", -1, "...", AircraftRearmManager::describeAmmoKey$lambda$34);
             }
 
             return var17;

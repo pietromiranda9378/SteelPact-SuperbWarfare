@@ -212,7 +212,7 @@ public final class FarEffectsClient {
    public final void view(@NotNull RenderLevelStageEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (Intrinsics.areEqual(event.getStage(), Stage.AFTER_SKY)) {
-         int var2 = frameCounter++;
+         int var2 = (int)(frameCounter++);
       }
    }
 
@@ -220,7 +220,7 @@ public final class FarEffectsClient {
    public final void tickView(@NotNull ClientTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.START) {
-         int var2 = frameCounter++;
+         int var2 = (int)(frameCounter++);
       }
    }
 
@@ -281,8 +281,8 @@ public final class FarEffectsClient {
          Set var10000 = retainedParticles;
          Intrinsics.checkNotNullExpressionValue(retainedParticles, "retainedParticles");
          if (!var10000.isEmpty()) {
-            retainedParticles.removeIf(_a0 -> FarEffectsClient.pruneRetained$lambda$2(tmp0, _a0));
-            terrainImpacts.removeIf(_a0 -> FarEffectsClient.pruneRetained$lambda$4(tmp0, _a0));
+            retainedParticles.removeIf(_a0 -> FarEffectsClient.pruneRetained$lambda$1((Particle)_a0));
+            terrainImpacts.removeIf(_a0 -> FarEffectsClient.pruneRetained$lambda$3((Particle)_a0));
          }
       }
    }
@@ -317,7 +317,7 @@ public final class FarEffectsClient {
                      if (cullParticles) {
                         Intrinsics.checkNotNull(particle);
                         if (!this.inView(particle, planes, origin, partialTick)) {
-                           int var20 = culledParticles++;
+                           int var20 = (int)(culledParticles++);
                            continue;
                         }
                      }

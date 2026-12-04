@@ -101,8 +101,8 @@ public final class AircraftWreckFire {
          }
 
          if (mc.level != null && !mc.isPaused()) {
-            int budget = tick++;
-            seen.entrySet().removeIf(_a0 -> AircraftWreckFire.tick$lambda$1(tmp0, _a0));
+            int budget = (int)(tick++);
+            seen.entrySet().removeIf(_a0 -> AircraftWreckFire.tick$lambda$0((Entry)_a0));
             budget = 0;
             budget = 64;
 

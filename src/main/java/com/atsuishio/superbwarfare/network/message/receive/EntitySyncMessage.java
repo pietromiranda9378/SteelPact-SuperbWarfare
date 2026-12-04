@@ -155,11 +155,10 @@ public final class EntitySyncMessage extends ClientPacketPayload {
 
    // $VF: synthetic method
    public EntitySyncMessage(int seen0, ResourceLocation dim, List list, boolean friendly, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (7 != (7 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 7, EntitySyncMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.dim = dim;
       this.list = list;
       this.friendly = friendly;
@@ -439,11 +438,10 @@ public final class EntitySyncMessage extends ClientPacketPayload {
       public SyncedEntity(
          int seen0, int id, ResourceLocation type, Vec3 pos, Vec3 motion, Tag tag, SerializationConstructorMarker serializationConstructorMarker
       ) {
+         super();
          if (31 != (31 & seen0)) {
             PluginExceptionsKt.throwMissingFieldException(seen0, 31, EntitySyncMessage.SyncedEntity.$serializer.INSTANCE.getDescriptor());
          }
-
-         super();
          this.id = id;
          this.type = type;
          this.pos = pos;

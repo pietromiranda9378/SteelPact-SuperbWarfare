@@ -53,13 +53,6 @@ public final class VehicleWeaponShotDiagnostics {
          return (VehicleWeaponShotDiagnostics.LastAttempt)super.get(p0);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      @Override
-      public final Object get(Object key) {
-         return !(key instanceof VehicleWeaponShotDiagnostics.AttemptKey) ? null : this.get((VehicleWeaponShotDiagnostics.AttemptKey)key);
-      }
-
       // $VF: bridge method
       public final VehicleWeaponShotDiagnostics.LastAttempt get(Object key) {
          return !(key instanceof VehicleWeaponShotDiagnostics.AttemptKey) ? null : this.get((VehicleWeaponShotDiagnostics.AttemptKey)key);
@@ -68,15 +61,6 @@ public final class VehicleWeaponShotDiagnostics {
       // $VF: bridge method
       public VehicleWeaponShotDiagnostics.LastAttempt getOrDefault(VehicleWeaponShotDiagnostics.AttemptKey p0, VehicleWeaponShotDiagnostics.LastAttempt p1) {
          return super.getOrDefault(p0, p1);
-      }
-
-      // $VF: synthetic method
-      // $VF: bridge method
-      @Override
-      public final Object getOrDefault(Object key, Object defaultValue) {
-         return !(key instanceof VehicleWeaponShotDiagnostics.AttemptKey)
-            ? defaultValue
-            : this.getOrDefault((VehicleWeaponShotDiagnostics.AttemptKey)key, (VehicleWeaponShotDiagnostics.LastAttempt)defaultValue);
       }
 
       // $VF: bridge method
@@ -122,13 +106,6 @@ public final class VehicleWeaponShotDiagnostics {
       // $VF: bridge method
       public VehicleWeaponShotDiagnostics.LastAttempt remove(VehicleWeaponShotDiagnostics.AttemptKey p0) {
          return (VehicleWeaponShotDiagnostics.LastAttempt)super.remove(p0);
-      }
-
-      // $VF: synthetic method
-      // $VF: bridge method
-      @Override
-      public final Object remove(Object key) {
-         return !(key instanceof VehicleWeaponShotDiagnostics.AttemptKey) ? null : this.remove((VehicleWeaponShotDiagnostics.AttemptKey)key);
       }
 
       // $VF: bridge method
@@ -397,7 +374,7 @@ public final class VehicleWeaponShotDiagnostics {
             controller,
             weaponName,
             VehicleWeaponShotDiagnostics.Boundary.CAN_SHOOT,
-            CollectionsKt.joinToString$default(failures, "+", null, null, 0, null, null, 62, null)
+            CollectionsKt.joinToString(failures, "+", "", "", -1, "...", null)
          );
       }
    }

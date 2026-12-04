@@ -173,7 +173,7 @@ public final class DroneHudOverlay extends CommonOverlay {
                var10002 = Component.translatable("tips.superbwarfare.drone.health");
                Intrinsics.checkNotNullExpressionValue(var10002, "translatable(...)");
                var10003 = Component.literal(
-                  FormatTool.format1D$default(entity.getHealth(), null, 2, null) + " / " + FormatTool.format1D$default(entity.getMaxHealth(), null, 2, null)
+                  FormatTool.format1D(entity.getHealth()) + " / " + FormatTool.format1D(entity.getMaxHealth())
                );
                Intrinsics.checkNotNullExpressionValue(var10003, "literal(...)");
                var49.drawString(

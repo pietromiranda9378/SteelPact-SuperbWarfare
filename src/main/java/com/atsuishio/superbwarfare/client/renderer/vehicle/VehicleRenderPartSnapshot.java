@@ -552,11 +552,10 @@ public final class VehicleRenderPartSnapshot {
       boolean turretHiddenByVehicleState,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (262143 != (262143 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 262143, VehicleRenderPartSnapshot.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.interpolatedHullYawDegrees = interpolatedHullYawDegrees;
       this.hullPitchDegrees = hullPitchDegrees;
       this.hullRollDegrees = hullRollDegrees;

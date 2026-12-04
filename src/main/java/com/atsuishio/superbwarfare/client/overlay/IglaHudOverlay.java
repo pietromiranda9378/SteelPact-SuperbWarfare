@@ -143,7 +143,7 @@ public final class IglaHudOverlay extends CommonOverlay {
                   }
 
                   poseStack.pushPose();
-                  String range = FormatTool.format0D$default($this$render.getPlayer().distanceTo(targetEntity), null, 2, null);
+                  String range = FormatTool.format0D($this$render.getPlayer().distanceTo(targetEntity));
                   int width = Minecraft.getInstance().font.width(range);
                   poseStack.scale(0.8F, 0.8F, 1.0F);
                   poseStack.translate(0.1F, 0.0F, 0.0F);

@@ -192,11 +192,10 @@ public final class VehicleActionInputMessage extends ServerPacketPayload {
    public VehicleActionInputMessage(
       int seen0, int vehicleId, String actionId, int sequence, boolean held, SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (15 != (15 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 15, VehicleActionInputMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.vehicleId = vehicleId;
       this.actionId = actionId;
       this.sequence = sequence;

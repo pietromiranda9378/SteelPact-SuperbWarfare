@@ -275,11 +275,10 @@ public final class ProjectileModelScale {
       JsonObject extensions,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, ProjectileModelScale.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.type = type;
       if ((seen0 & 2) == 0) {
          this.lengthScale = 1.0F;

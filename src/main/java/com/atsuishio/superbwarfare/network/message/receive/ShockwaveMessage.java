@@ -258,11 +258,10 @@ public final class ShockwaveMessage extends ClientPacketPayload {
       long seed,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (63 != (63 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 63, ShockwaveMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.position = position;
       this.fromRadius = fromRadius;
       this.toRadius = toRadius;

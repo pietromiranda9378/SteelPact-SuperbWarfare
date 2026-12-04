@@ -544,11 +544,10 @@ public final class SpatialAudioMessage extends ClientPacketPayload {
       byte vehicleCategory,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (131071 != (131071 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 131071, SpatialAudioMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.firstPerson = firstPerson;
       this.near = near;
       this.far = far;

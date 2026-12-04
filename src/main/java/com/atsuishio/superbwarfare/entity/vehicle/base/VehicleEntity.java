@@ -2614,7 +2614,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                this.clearFlightPilotControls();
             }
 
-            super.passengers = ImmutableList.copyOf(this.getPassengerSlots().stream().filter(_a0 -> VehicleEntity.addPassenger$lambda$12(tmp0, _a0)).toList());
+            super.passengers = ImmutableList.copyOf(this.getPassengerSlots().stream().filter(_a0 -> VehicleEntity.addPassenger$lambda$11((Entity)_a0)).toList());
             this.vehicleAimController.onControlContextChanged(pPassenger);
             this.gameEvent(GameEvent.ENTITY_MOUNT, pPassenger);
             this.applyInitialPassengerReloadProgress(pPassenger);
@@ -2669,7 +2669,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
             VehicleReloadAudio.detachListener(this, var10001, "passenger_dismounted");
          }
 
-         this.getAcceptedHelicopterAtgmCameraRays().entrySet().removeIf(_a0 -> VehicleEntity.removePassenger$lambda$17(tmp0, _a0));
+         this.getAcceptedHelicopterAtgmCameraRays().entrySet().removeIf(_a0 -> VehicleEntity.removePassenger$lambda$16(index, pPassenger, (Entry)_a0));
          if (this.level().isClientSide) {
             VehicleSeatPoseResolver var10000 = VehicleSeatPoseResolver.INSTANCE;
             UUID var6 = pPassenger.getUUID();
@@ -2685,7 +2685,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          }
 
          this.seatingStateOwner.remove(pPassenger);
-         super.passengers = ImmutableList.copyOf(this.getPassengerSlots().stream().filter(_a0 -> VehicleEntity.removePassenger$lambda$19(tmp0, _a0)).toList());
+         super.passengers = ImmutableList.copyOf(this.getPassengerSlots().stream().filter(_a0 -> VehicleEntity.removePassenger$lambda$18((Entity)_a0)).toList());
          this.vehicleAimController.onPassengerRemoved(pPassenger);
          pPassenger.boardingCooldown = 60;
          this.gameEvent(GameEvent.ENTITY_DISMOUNT, pPassenger);
@@ -2745,7 +2745,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
             if (previousIndex < 0) {
                return false;
             } else {
-               this.getAcceptedHelicopterAtgmCameraRays().entrySet().removeIf(_a0 -> VehicleEntity.changeSeat$lambda$21(tmp0, _a0));
+               this.getAcceptedHelicopterAtgmCameraRays().entrySet().removeIf(_a0 -> VehicleEntity.changeSeat$lambda$20(entity, previousIndex, (Entry)_a0));
                if (!this.seatingStateOwner.move(entity, index)) {
                   return false;
                } else {
@@ -2761,7 +2761,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                   this.vehicleAimController.onControlContextChanged(entity);
                   Level level = this.level();
                   if (level instanceof ServerLevel) {
-                     List var10000 = ((ServerLevel)level).getPlayers(_a0 -> VehicleEntity.changeSeat$lambda$23(tmp0, _a0));
+                     List var10000 = ((ServerLevel)level).getPlayers(_a0 -> VehicleEntity.changeSeat$lambda$22((ServerPlayer)_a0));
                      Intrinsics.checkNotNullExpressionValue(var10000, "getPlayers(...)");
                      Iterable $this$forEach$iv = var10000;
                      int $i$f$forEach = 0;
@@ -3358,7 +3358,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    public void vehicleShoot(@Nullable LivingEntity living, @Nullable UUID uuid, @Nullable Vec3 targetPos) {
       if (!this.isVehicleActionFireAllowed()) {
          this.reportVehicleShotResult(
-            living, null, ShotResult.Companion.rejected$default(ShotResult.Companion, ShotRejectionReason.ACTION_BLOCKED, null, 2, null)
+            living, null, ShotResult.Companion.rejected(ShotRejectionReason.ACTION_BLOCKED)
          );
       } else {
          this.vehicleShootResult(living, uuid, targetPos);
@@ -3422,10 +3422,10 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       return this.computed()
          .seats()
          .stream()
-         .filter(_a0 -> VehicleEntity.hasWeapon$lambda$36(tmp0, _a0))
-         .flatMap(_a0 -> VehicleEntity.hasWeapon$lambda$38(tmp0, _a0))
-         .filter(_a0 -> VehicleEntity.hasWeapon$lambda$40(tmp0, _a0))
-         .anyMatch(_a0 -> VehicleEntity.hasWeapon$lambda$42(tmp0, _a0));
+         .filter(_a0 -> VehicleEntity.hasWeapon$lambda$35((SeatInfo)_a0))
+         .flatMap(_a0 -> VehicleEntity.hasWeapon$lambda$37((SeatInfo)_a0))
+         .filter(_a0 -> VehicleEntity.hasWeapon$lambda$39((String)_a0))
+         .anyMatch(_a0 -> VehicleEntity.hasWeapon$lambda$41(this, (String)_a0));
    }
 
    public final boolean hasWeapon(int seatIndex) {
@@ -5398,7 +5398,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
    public final void clearArrow() {
       if (super.tickCount % 5 == 0) {
-         List $this$forEach$iv = this.level().getEntities(this, this.getBoundingBox().inflate(0.0, 0.5, 0.0), _a0 -> VehicleEntity.clearArrow$lambda$69(tmp0, _a0));
+         List $this$forEach$iv = this.level().getEntities(this, this.getBoundingBox().inflate(0.0, 0.5, 0.0), _a0 -> VehicleEntity.clearArrow$lambda$68((Entity)_a0));
          Intrinsics.checkNotNullExpressionValue($this$forEach$iv, "getEntities(...)");
          Iterable var7 = $this$forEach$iv;
          int $i$f$forEach = 0;
@@ -5925,7 +5925,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       List ordered = this.vehicleWeaponRuntime.validWeaponIndices(seatIndex);
       int primary = this.vehicleWeaponRuntime.resolvedPrimaryIndex(seatIndex, ordered);
       Integer secondary = this.vehicleWeaponRuntime.resolvedSecondaryIndex(seatIndex, ordered, primary);
-      String ids = CollectionsKt.joinToString$default(ordered, ",", null, null, 0, null, _a0 -> VehicleEntity.secondaryWeaponContextToken$lambda$79(this, seatIndex, _a0), 30, null);
+      String ids = CollectionsKt.joinToString(ordered, ",", "", "", 0, "...", _a0 -> VehicleEntity.secondaryWeaponContextToken$lambda$79(this);
       StringBuilder var6 = new StringBuilder();
       int $i$a$_buildString_VehicleEntity$secondaryWeaponContextToken$1 = 0;
       var6.append(super.uuid).append('|');
@@ -9125,6 +9125,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                            if (var96 == null) {
                               return buildAimPresentationFrame$reject(this, key, AimPresentationAdmissionReason.REJECT_ATTACHMENTS);
                            } else {
+                              Object sourceAttachments = null;
                               label446: {
                                  sourceAttachments = var96;
                                  var10000 = gunData.fireDirectionAttachment();

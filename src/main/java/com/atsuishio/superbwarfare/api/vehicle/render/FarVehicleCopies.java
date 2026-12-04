@@ -73,7 +73,7 @@ public final class FarVehicleCopies {
          String raw = var10000;
          CharSequence var4 = raw;
          char[] var3 = new char[]{','};
-         List parts = StringsKt.split$default(var4, var3, false, 0, 6, null);
+         List parts = StringsKt.split(var4, var3, false, 0);
          return parts.size() >= 4 && Intrinsics.areEqual(parts.get(3), "1");
       }
    }

@@ -168,11 +168,10 @@ public final class VehicleFireMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public VehicleFireMessage(int seen0, UUID uuid, Vector3f targetPos, boolean held, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (3 != (3 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 3, VehicleFireMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.uuid = uuid;
       this.targetPos = targetPos;
       if ((seen0 & 4) == 0) {

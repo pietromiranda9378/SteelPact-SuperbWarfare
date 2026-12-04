@@ -145,11 +145,10 @@ public final class ProjectileVisualContinuationMessage extends ClientPacketPaylo
 
    // $VF: synthetic method
    public ProjectileVisualContinuationMessage(int seen0, int nativeId, UUID id, int flight, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (7 != (7 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 7, ProjectileVisualContinuationMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.nativeId = nativeId;
       this.id = id;
       this.flight = flight;

@@ -121,11 +121,10 @@ public final class ClientPhosphorusFireMessage extends ClientPacketPayload {
 
    // $VF: synthetic method
    public ClientPhosphorusFireMessage(int seen0, int id, boolean flag, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (3 != (3 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 3, ClientPhosphorusFireMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.id = id;
       this.flag = flag;
    }

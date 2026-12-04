@@ -245,11 +245,10 @@ public final class AircraftArmamentRequestMessage extends ServerPacketPayload {
       String body,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (63 != (63 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 63, AircraftArmamentRequestMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.vehicle = vehicle;
       this.dimension = dimension;
       this.epoch = epoch;

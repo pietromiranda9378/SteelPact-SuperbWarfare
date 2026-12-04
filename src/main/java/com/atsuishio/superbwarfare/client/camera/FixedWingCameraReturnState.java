@@ -71,13 +71,13 @@ public final class FixedWingCameraReturnState {
          if (this.bodyFrame != Long.MIN_VALUE && frame > this.bodyFrame) {
             long var5 = nanos - this.bodyFrameNanos;
             if (0L <= var5 ? var5 < 250000001L : false) {
-               int var8 = this.rearms++;
+               int var8 = (int)(this.rearms++);
                this.clear();
                return true;
             }
          }
 
-         int var7 = this.suppressedGestures++;
+         int var7 = (int)(this.suppressedGestures++);
          return false;
       }
    }

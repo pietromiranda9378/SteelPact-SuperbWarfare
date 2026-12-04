@@ -238,7 +238,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
       Intrinsics.checkNotNullParameter(tag, "tag");
       super.load(tag);
       if (tag.contains("Energy")) {
-         this.getCapability(ForgeCapabilities.ENERGY).ifPresent(_a0 -> FuMO25BlockEntity.load$lambda$3(tmp0, _a0));
+         this.getCapability(ForgeCapabilities.ENERGY).ifPresent(_a0 -> FuMO25BlockEntity.load$lambda$2(tag, (IEnergyStorage)_a0));
       }
 
       this.type = (FuMO25BlockEntity.FuncType)FuMO25BlockEntity.FuncType.getEntries().get(RangesKt.coerceIn(tag.getInt("Type"), 0, 3));
@@ -253,7 +253,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
    protected void saveAdditional(@NotNull CompoundTag tag) {
       Intrinsics.checkNotNullParameter(tag, "tag");
       super.saveAdditional(tag);
-      this.getCapability(ForgeCapabilities.ENERGY).ifPresent(_a0 -> FuMO25BlockEntity.saveAdditional$lambda$5(tmp0, _a0));
+      this.getCapability(ForgeCapabilities.ENERGY).ifPresent(_a0 -> FuMO25BlockEntity.saveAdditional$lambda$4(tag, (IEnergyStorage)_a0));
       tag.putInt("Type", this.type.ordinal());
       tag.putBoolean("Powered", this.powered);
       tag.putInt("Tick", this.tick);
@@ -391,7 +391,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
          Intrinsics.checkNotNullParameter(pos, "pos");
          Intrinsics.checkNotNullParameter(state, "state");
          Intrinsics.checkNotNullParameter(blockEntity, "blockEntity");
-         Integer energy = blockEntity.energyHandler.map(_a0 -> FuMO25BlockEntity.Companion.serverTick$lambda$1(tmp0, _a0)).orElse(0);
+         Integer energy = blockEntity.energyHandler.map(_a0 -> FuMO25BlockEntity.Companion.serverTick$lambda$0((EnergyStorage)_a0)).orElse(0);
          blockEntity.setTickO(blockEntity.getTick());
          if ((Boolean)state.getValue((Property)FuMO25Block.POWERED)) {
             int funcType = blockEntity.getTick();
@@ -419,7 +419,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
                BlockEntity.setChanged(level, pos, state);
             }
          } else {
-            blockEntity.energyHandler.ifPresent(_a0 -> FuMO25BlockEntity.Companion.serverTick$lambda$3(tmp0, _a0));
+            blockEntity.energyHandler.ifPresent(_a0 -> FuMO25BlockEntity.Companion.serverTick$lambda$2(energyCost, (EnergyStorage)_a0));
             if (blockEntity.getTick() == 360) {
                level.playSound(null, pos, (SoundEvent)ModSounds.RADAR_SEARCH_IDLE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
             }

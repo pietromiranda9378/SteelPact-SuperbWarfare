@@ -148,7 +148,7 @@ public final class JettisonedParts {
          if (mc.level != null) {
             ClientLevel level = mc.level;
             if (!mc.isPaused() && !parts.isEmpty()) {
-               parts.removeIf(_a0 -> JettisonedParts.tick$lambda$3(tmp0, _a0));
+               parts.removeIf(_a0 -> JettisonedParts.tick$lambda$2(level, (JettisonedParts.Part)_a0));
                Iterator var10000 = parts.iterator();
                Intrinsics.checkNotNullExpressionValue(var10000, "iterator(...)");
                Iterator var4 = var10000;

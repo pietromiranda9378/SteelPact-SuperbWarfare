@@ -137,11 +137,10 @@ public final class PlayerInfoSyncMessage extends ClientPacketPayload {
 
    // $VF: synthetic method
    public PlayerInfoSyncMessage(int seen0, ResourceLocation dim, List list, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (3 != (3 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 3, PlayerInfoSyncMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.dim = dim;
       this.list = list;
    }
@@ -417,11 +416,10 @@ public final class PlayerInfoSyncMessage extends ClientPacketPayload {
       public SyncedPlayerInfo(
          int seen0, UUID uuid, Vec3 pos, String name, boolean onVehicle, boolean isDriver, SerializationConstructorMarker serializationConstructorMarker
       ) {
+         super();
          if (31 != (31 & seen0)) {
             PluginExceptionsKt.throwMissingFieldException(seen0, 31, PlayerInfoSyncMessage.SyncedPlayerInfo.$serializer.INSTANCE.getDescriptor());
          }
-
-         super();
          this.uuid = uuid;
          this.pos = pos;
          this.name = name;

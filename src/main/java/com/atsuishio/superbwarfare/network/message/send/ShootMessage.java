@@ -182,11 +182,10 @@ public final class ShootMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public ShootMessage(int seen0, double spread, boolean zoom, UUID uuid, Vector3f targetPos, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (15 != (15 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 15, ShootMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.spread = spread;
       this.zoom = zoom;
       this.uuid = uuid;

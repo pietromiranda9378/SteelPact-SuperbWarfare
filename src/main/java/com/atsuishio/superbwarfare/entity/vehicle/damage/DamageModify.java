@@ -448,11 +448,10 @@ public final class DamageModify implements DeserializeFromString {
 
    // $VF: synthetic method
    public DamageModify(int seen0, float value, DamageModify.ModifyType type, String source, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if ((0 & seen0) != 0) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 0, DamageModify.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       if ((seen0 & 1) == 0) {
          this.value = 0.0F;
       } else {

@@ -199,7 +199,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
       if (data.get(GunProp.MAX_DURABILITY).intValue() > 0) {
          return super.isBarVisible(stack);
       } else {
-         Object var3 = stack.getCapability(ForgeCapabilities.ENERGY).map(_a0 -> GunItem.isBarVisible$lambda$11(tmp0, _a0)).orElse(false);
+         Object var3 = stack.getCapability(ForgeCapabilities.ENERGY).map(_a0 -> GunItem.isBarVisible$lambda$10((IEnergyStorage)_a0)).orElse(false);
          Intrinsics.checkNotNullExpressionValue(var3, "orElse(...)");
          return (Boolean)var3;
       }
@@ -211,7 +211,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
       if (data.get(GunProp.MAX_DURABILITY).intValue() > 0) {
          return super.getBarWidth(stack);
       } else if (data.get(GunProp.MAX_ENERGY).intValue() > 0) {
-         Integer energy = stack.getCapability(ForgeCapabilities.ENERGY).map(_a0 -> GunItem.getBarWidth$lambda$13(tmp0, _a0)).orElse(0);
+         Integer energy = stack.getCapability(ForgeCapabilities.ENERGY).map(_a0 -> GunItem.getBarWidth$lambda$12((IEnergyStorage)_a0)).orElse(0);
          return Math.round(
             energy.intValue() * 13.0F / ((Number)GunData.Companion.get$default(GunData.Companion, stack, GunProp.MAX_ENERGY, false, 4, null)).floatValue()
          );
@@ -664,7 +664,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
       Entity ammoSupplier = parameters.ammoSupplier;
       boolean zoom = parameters.zoom;
       if (!data.canShoot(ammoSupplier)) {
-         return ShotResult.Companion.rejected$default(ShotResult.Companion, ShotRejectionReason.CANNOT_SHOOT, null, 2, null);
+         return ShotResult.Companion.rejected(ShotRejectionReason.CANNOT_SHOOT);
       } else {
          int requestedRoundWeight = AircraftRoundConsolidation.requestedWeight();
          int roundWeight = requestedRoundWeight <= 1

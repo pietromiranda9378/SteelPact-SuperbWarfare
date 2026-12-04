@@ -209,11 +209,10 @@ public final class RicochetCurve {
 
    // $VF: synthetic method
    public RicochetCurve(int seen0, List incidenceAnglesDegrees, List probability, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if ((0 & seen0) != 0) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 0, RicochetCurve.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       if ((seen0 & 1) == 0) {
          this.incidenceAnglesDegrees = CollectionsKt.emptyList();
       } else {

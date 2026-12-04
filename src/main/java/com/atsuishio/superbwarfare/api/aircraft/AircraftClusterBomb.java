@@ -253,7 +253,7 @@ public final class AircraftClusterBomb {
    }
 
    private final Map<UUID, Integer> engagementMap(ServerLevel level, UUID dropId) {
-      LinkedHashMap perLevel = dropEngagements.computeIfAbsent(level, _a0 -> AircraftClusterBomb.engagementMap$lambda$5(tmp0, _a0));
+      LinkedHashMap perLevel = dropEngagements.computeIfAbsent(level, _a0 -> AircraftClusterBomb.engagementMap$lambda$4((ServerLevel)_a0));
       if (!perLevel.containsKey(dropId) && perLevel.size() >= 256) {
          Set var10000 = perLevel.keySet();
          Intrinsics.checkNotNullExpressionValue(var10000, "<get-keys>(...)");
@@ -265,7 +265,7 @@ public final class AircraftClusterBomb {
          }
       }
 
-      Object var8 = perLevel.computeIfAbsent(dropId, _a0 -> AircraftClusterBomb.engagementMap$lambda$7(tmp0, _a0));
+      Object var8 = perLevel.computeIfAbsent(dropId, _a0 -> AircraftClusterBomb.engagementMap$lambda$6((UUID)_a0));
       Intrinsics.checkNotNullExpressionValue(var8, "computeIfAbsent(...)");
       return (Map<UUID, Integer>)var8;
    }
@@ -349,7 +349,7 @@ public final class AircraftClusterBomb {
 
                   Map engagements = var29;
                   List candidates = level.getEntitiesOfClass(
-                     VehicleEntity.class, AABB.ofSize(dispenser.position(), radius * 2, radius * 2, radius * 2), _a0 -> AircraftClusterBomb.sensorTick$lambda$10(tmp0, _a0)
+                     VehicleEntity.class, AABB.ofSize(dispenser.position(), radius * 2, radius * 2, radius * 2), _a0 -> AircraftClusterBomb.sensorTick$lambda$9(dispenser, radius, (VehicleEntity)_a0)
                   );
                   Intrinsics.checkNotNull(candidates);
                   Iterable var30 = candidates;

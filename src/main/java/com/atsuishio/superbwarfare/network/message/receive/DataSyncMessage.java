@@ -145,11 +145,10 @@ public final class DataSyncMessage extends ClientPacketPayload {
 
    // $VF: synthetic method
    public DataSyncMessage(int seen0, String path, String jsonData, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (3 != (3 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 3, DataSyncMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.path = path;
       this.jsonData = jsonData;
    }

@@ -62,7 +62,7 @@ public final class AircraftProximityIndex {
          ServerLevel level = var10000;
          if (INSTANCE.isTrackableAircraft(entity)) {
             VehicleEntity vehicle = (VehicleEntity)entity;
-            levels.computeIfAbsent(level, _a0 -> AircraftProximityIndex.tracked$lambda$1(tmp0, _a0)).add(vehicle);
+            levels.computeIfAbsent(level, _a0 -> AircraftProximityIndex.tracked$lambda$0((ServerLevel)_a0)).add(vehicle);
          }
       }
    }

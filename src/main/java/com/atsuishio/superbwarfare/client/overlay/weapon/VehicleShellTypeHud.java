@@ -65,7 +65,7 @@ public final class VehicleShellTypeHud {
                Component var10001 = selected.getDesignation();
                String designation = var45.separateDesignation(var10001 != null ? var10001.getString() : null, type);
                String[] var30 = new String[]{type, designation};
-               String var31 = CollectionsKt.joinToString$default(CollectionsKt.listOfNotNull(var30), " | ", null, null, 0, null, null, 62, null);
+               String var31 = CollectionsKt.joinToString(CollectionsKt.listOfNotNull(var30), " | ", "", "", -1, "...", null);
                int $i$a$_takeIf_VehicleShellTypeHud$render$text$1 = 0;
                String var46 = !StringsKt.isBlank(var31) ? var31 : null;
                if (var46 != null) {

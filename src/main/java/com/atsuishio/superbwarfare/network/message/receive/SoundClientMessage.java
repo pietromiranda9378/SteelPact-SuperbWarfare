@@ -447,11 +447,10 @@ public final class SoundClientMessage extends ClientPacketPayload {
       String channel,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (127 != (127 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 127, SoundClientMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.location = location;
       this.x = x;
       this.y = y;

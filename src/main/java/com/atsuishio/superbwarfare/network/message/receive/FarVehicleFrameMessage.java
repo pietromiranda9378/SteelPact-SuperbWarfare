@@ -406,11 +406,10 @@ public final class FarVehicleFrameMessage extends ClientPacketPayload {
       long terrainRevision,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (511 != (511 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 511, FarVehicleFrameMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.session = session;
       this.dimension = dimension;
       this.sequence = sequence;
@@ -435,7 +434,7 @@ public final class FarVehicleFrameMessage extends ClientPacketPayload {
 
    static {
       KSerializer[] var0 = new KSerializer[]{
-         null, null, null, null, null, null, null, null, new ArrayListSerializer((KSerializer)FarVehicleSnapshot.$serializer.INSTANCE), null, null
+         null, null, null, null, null, null, null, null, new ArrayListSerializer((KSerializer)FarVehicleSnapshot.Companion.serializer()), null, null
       };
       $childSerializers = var0;
    }

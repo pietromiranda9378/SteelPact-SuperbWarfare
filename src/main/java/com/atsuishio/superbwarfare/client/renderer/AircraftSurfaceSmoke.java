@@ -132,7 +132,7 @@ public final class AircraftSurfaceSmoke {
          }
 
          if (mc.level != null && !mc.isPaused()) {
-            int remaining = tick++;
+            int remaining = (int)(tick++);
             if (tick % 20L == 0L && EliteDiagnostics.isClientEnabled()) {
                ClientLevel var10000 = mc.level;
                Intrinsics.checkNotNull(mc.level);
@@ -141,7 +141,7 @@ public final class AircraftSurfaceSmoke {
                EliteDiagnostics.recordClient(var16, "aircraft_surface_smoke", "TICK", var13);
             }
 
-            seen.entrySet().removeIf(_a0 -> AircraftSurfaceSmoke.tick$lambda$1(tmp0, _a0));
+            seen.entrySet().removeIf(_a0 -> AircraftSurfaceSmoke.tick$lambda$0((Entry)_a0));
             if (tick % 4L == 0L) {
                remaining = 32;
 

@@ -275,11 +275,10 @@ public final class SetVehicleGeometricZeroDistanceMessage extends ServerPacketPa
       long requestSequence,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (127 != (127 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 127, SetVehicleGeometricZeroDistanceMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.vehicleId = vehicleId;
       this.vehicleUuid = vehicleUuid;
       this.dimension = dimension;

@@ -315,11 +315,10 @@ public final class RicochetTracerMessage extends ClientPacketPayload {
       float gravity,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (127 != (127 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 127, RicochetTracerMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.position = position;
       this.velocity = velocity;
       this.red = red;

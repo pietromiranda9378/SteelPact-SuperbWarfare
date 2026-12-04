@@ -22,7 +22,7 @@ public final class HudRasterPolicy {
       double it = var12.doubleValue();
       int $i$a$_takeIf_HudRasterPolicy$plan$fov$1 = 0;
       Double var10000 = !Double.isInfinite(it) && !Double.isNaN(it) && it > 0.0 ? var12 : null;
-      double fov = var10000 != null ? RangesKt.coerceIn(var10000, 0.01, 175.0) : 70.0;
+      double fov = var10000 != null ? RangesKt.coerceIn((double)((double)(var10000)), (double)((double)(0.01)), (double)((double)(175.0))) : 70.0;
       Double focal = baseFov;
       double itx = focal.doubleValue();
       int $i$a$_takeIf_HudRasterPolicy$plan$base$1 = 0;

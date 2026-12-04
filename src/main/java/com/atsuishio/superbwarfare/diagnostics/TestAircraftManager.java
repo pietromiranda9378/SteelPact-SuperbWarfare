@@ -169,7 +169,7 @@ public final class TestAircraftManager {
                + " "
                + role.getId()
                + " is registered ("
-               + CollectionsKt.joinToString$default(notes, null, null, null, 0, null, null, 63, null)
+               + CollectionsKt.joinToString(notes, ", ", "", "", -1, "...", null)
                + ").";
             throw new IllegalArgumentException(var36.toString());
          } else {
@@ -253,19 +253,19 @@ public final class TestAircraftManager {
             if (destination$iv$iv.isEmpty()) {
                int $i$a$_require_TestAircraftManager$spawn$5 = 0;
                String var42 = "No test aircraft spawned"
-                  + (notes.isEmpty() ? "" : " (" + CollectionsKt.joinToString$default(notes, "; ", null, null, 0, null, null, 62, null) + ")")
+                  + (notes.isEmpty() ? "" : " (" + CollectionsKt.joinToString(notes, "; ", "", "", -1, "...", null) + ")")
                   + ".";
                throw new IllegalArgumentException(var42.toString());
             } else {
                StringBuilder var39 = new StringBuilder();
                int $i$a$_buildString_TestAircraftManager$spawn$6 = 0;
                var39.append("Spawned " + destination$iv$iv.size() + " " + era.getId() + " " + role.getId() + (destination$iv$iv.size() == 1 ? "" : "s") + ": ");
-               var39.append(CollectionsKt.joinToString$default(destination$iv$iv, ", ", null, null, 0, null, null, 62, null));
+               var39.append(CollectionsKt.joinToString(destination$iv$iv, ", ", "", "", -1, "...", null));
                var39.append(distance == 0 ? ", right above you." : ", " + distance + " blocks out.");
                var39.append(" They despawn in 5:00, or use /sbw test terminate.");
                if (!notes.isEmpty()) {
                   var39.append(
-                     " Skipped: " + CollectionsKt.joinToString$default(CollectionsKt.distinct(notes), "; ", null, null, 0, null, null, 62, null) + "."
+                     " Skipped: " + CollectionsKt.joinToString(CollectionsKt.distinct(notes), "; ", "", "", -1, "...", null) + "."
                   );
                }
 

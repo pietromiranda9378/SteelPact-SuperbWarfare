@@ -91,7 +91,7 @@ public final class TestAircraftBrain {
       Intrinsics.checkNotNullParameter(s, "s");
       Intrinsics.checkNotNullParameter(a, "a");
       Intrinsics.checkNotNullParameter(area, "area");
-      int controls = this.tick++;
+      int controls = (int)(this.tick++);
       if (Double.isNaN(this.previousGamma)) {
          this.previousGamma = s.getGamma();
       }

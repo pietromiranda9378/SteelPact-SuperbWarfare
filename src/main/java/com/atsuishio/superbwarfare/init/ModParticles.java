@@ -52,161 +52,31 @@ public final class ModParticles {
       Intrinsics.checkNotNullParameter(event, "event");
       ExplosionBurstClient $this$registerParticles_u24lambda_u2410 = ExplosionBurstClient.INSTANCE;
       ExplosionBurstPresentations.registerClientEmitter(
-         new ExplosionBurstEmitter($this$registerParticles_u24lambda_u2410) {
+         new ExplosionBurstEmitter() {
             // $VF: synthetic field
-            final ExplosionBurstClient $tmp0;
-
-            {
-               this.$tmp0 = $tmp0;
-            }
-
-            @Override
-            public final void emit(ExplosionBurstMessage p0) {
-               Intrinsics.checkNotNullParameter(p0, "p0");
-               ExplosionBurstClient.spawn(p0);
-            }
-
-            public final Function<?> getFunctionDelegate() {
-               return (Function<?>)(
-                  new FunctionReferenceImpl(
-                     1,
-                     this.$tmp0,
-                     ExplosionBurstClient.class,
-                     "spawn",
-                     "spawn(Lcom/atsuishio/superbwarfare/network/message/receive/ExplosionBurstMessage;)V",
-                     0
-                  )
-               );
-            }
-
-            @Override
-            public final boolean equals(Object other) {
-               return other instanceof ExplosionBurstEmitter
-                  ? (other instanceof FunctionAdapter ? Intrinsics.areEqual(this.getFunctionDelegate(), ((FunctionAdapter)other).getFunctionDelegate()) : false)
-                  : false;
-            }
-
-            @Override
-            public final int hashCode() {
-               return this.getFunctionDelegate().hashCode();
-            }
-         }
+            final ExplosionBurstClient $tmp0 = $this$registerParticles_u24lambda_u2410;
+}
       );
       BlastEffects var4 = BlastEffects.INSTANCE;
       ShockwavePresentations.registerClientEmitter(
-         new ShockwaveEmitter(var4) {
+         new ShockwaveEmitter() {
             // $VF: synthetic field
-            final BlastEffects $tmp0;
-
-            {
-               this.$tmp0 = $tmp0;
-            }
-
-            @Override
-            public final void emit(ShockwaveMessage p0) {
-               Intrinsics.checkNotNullParameter(p0, "p0");
-               BlastEffects.onShockwave(p0);
-            }
-
-            public final Function<?> getFunctionDelegate() {
-               return (Function<?>)(
-                  new FunctionReferenceImpl(
-                     1,
-                     this.$tmp0,
-                     BlastEffects.class,
-                     "onShockwave",
-                     "onShockwave(Lcom/atsuishio/superbwarfare/network/message/receive/ShockwaveMessage;)V",
-                     0
-                  )
-               );
-            }
-
-            @Override
-            public final boolean equals(Object other) {
-               return other instanceof ShockwaveEmitter
-                  ? (other instanceof FunctionAdapter ? Intrinsics.areEqual(this.getFunctionDelegate(), ((FunctionAdapter)other).getFunctionDelegate()) : false)
-                  : false;
-            }
-
-            @Override
-            public final int hashCode() {
-               return this.getFunctionDelegate().hashCode();
-            }
-         }
+            final BlastEffects $tmp0 = var4;
+}
       );
       BlastEffects var5 = BlastEffects.INSTANCE;
       FireballPresentations.registerClientEmitter(
-         new FireballEmitter(var5) {
+         new FireballEmitter() {
             // $VF: synthetic field
-            final BlastEffects $tmp0;
-
-            {
-               this.$tmp0 = $tmp0;
-            }
-
-            @Override
-            public final void emit(FireballMessage p0) {
-               Intrinsics.checkNotNullParameter(p0, "p0");
-               BlastEffects.onFireball(p0);
-            }
-
-            public final Function<?> getFunctionDelegate() {
-               return (Function<?>)(
-                  new FunctionReferenceImpl(
-                     1, this.$tmp0, BlastEffects.class, "onFireball", "onFireball(Lcom/atsuishio/superbwarfare/network/message/receive/FireballMessage;)V", 0
-                  )
-               );
-            }
-
-            @Override
-            public final boolean equals(Object other) {
-               return other instanceof FireballEmitter
-                  ? (other instanceof FunctionAdapter ? Intrinsics.areEqual(this.getFunctionDelegate(), ((FunctionAdapter)other).getFunctionDelegate()) : false)
-                  : false;
-            }
-
-            @Override
-            public final int hashCode() {
-               return this.getFunctionDelegate().hashCode();
-            }
-         }
+            final BlastEffects $tmp0 = var5;
+}
       );
       RicochetTracers var6 = RicochetTracers.INSTANCE;
       RicochetTracerPresentations.registerClientEmitter(
-         new RicochetTracerEmitter(var6) {
+         new RicochetTracerEmitter() {
             // $VF: synthetic field
-            final RicochetTracers $tmp0;
-
-            {
-               this.$tmp0 = $tmp0;
-            }
-
-            @Override
-            public final void emit(RicochetTracerMessage p0) {
-               Intrinsics.checkNotNullParameter(p0, "p0");
-               RicochetTracers.spawn(p0);
-            }
-
-            public final Function<?> getFunctionDelegate() {
-               return (Function<?>)(
-                  new FunctionReferenceImpl(
-                     1, this.$tmp0, RicochetTracers.class, "spawn", "spawn(Lcom/atsuishio/superbwarfare/network/message/receive/RicochetTracerMessage;)V", 0
-                  )
-               );
-            }
-
-            @Override
-            public final boolean equals(Object other) {
-               return other instanceof RicochetTracerEmitter
-                  ? (other instanceof FunctionAdapter ? Intrinsics.areEqual(this.getFunctionDelegate(), ((FunctionAdapter)other).getFunctionDelegate()) : false)
-                  : false;
-            }
-
-            @Override
-            public final int hashCode() {
-               return this.getFunctionDelegate().hashCode();
-            }
-         }
+            final RicochetTracers $tmp0 = var6;
+}
       );
       int $i$a$_with_ModParticles$registerParticles$5 = 0;
       event.registerSpriteSet((ParticleType)ModParticleTypes.FIRE_STAR.get(), ModParticles::registerParticles$lambda$10$lambda$0);

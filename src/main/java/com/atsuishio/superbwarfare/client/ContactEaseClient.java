@@ -50,13 +50,6 @@ public final class ContactEaseClient {
          return (ContactEaseClient.Seen)super.get(p0);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      @Override
-      public final Object get(Object key) {
-         return !(key instanceof Integer) ? null : this.get((Integer)key);
-      }
-
       // $VF: bridge method
       public final ContactEaseClient.Seen get(Object key) {
          return !(key instanceof Integer) ? null : this.get((Integer)key);
@@ -65,13 +58,6 @@ public final class ContactEaseClient {
       // $VF: bridge method
       public ContactEaseClient.Seen getOrDefault(Integer p0, ContactEaseClient.Seen p1) {
          return super.getOrDefault(p0, p1);
-      }
-
-      // $VF: synthetic method
-      // $VF: bridge method
-      @Override
-      public final Object getOrDefault(Object key, Object defaultValue) {
-         return !(key instanceof Integer) ? defaultValue : this.getOrDefault((Integer)key, (ContactEaseClient.Seen)defaultValue);
       }
 
       // $VF: bridge method
@@ -115,13 +101,6 @@ public final class ContactEaseClient {
       // $VF: bridge method
       public ContactEaseClient.Seen remove(Integer p0) {
          return (ContactEaseClient.Seen)super.remove(p0);
-      }
-
-      // $VF: synthetic method
-      // $VF: bridge method
-      @Override
-      public final Object remove(Object key) {
-         return !(key instanceof Integer) ? null : this.remove((Integer)key);
       }
 
       // $VF: bridge method
@@ -302,7 +281,7 @@ public final class ContactEaseClient {
       Entity best = null;
       double bestDistance = 1.5;
 
-      for (Entity e : level.getEntities(round, new AABB(point, point).inflate(3.5), _a0 -> ContactEaseClient.bodyAt$lambda$4(tmp0, _a0))) {
+      for (Entity e : level.getEntities(round, new AABB(point, point).inflate(3.5), _a0 -> ContactEaseClient.bodyAt$lambda$3((Entity)_a0))) {
          if (shooterId == null || e.getId() != shooterId) {
             AABB var10001 = e.getBoundingBox();
             Intrinsics.checkNotNullExpressionValue(var10001, "getBoundingBox(...)");

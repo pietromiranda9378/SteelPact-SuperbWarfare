@@ -114,7 +114,7 @@ public final class FarVehiclePublisher {
          MinecraftServer var10000 = ServerLifecycleHooks.getCurrentServer();
          if (var10000 != null) {
             MinecraftServer server = var10000;
-            int interval = sequence++;
+            int interval = (int)(sequence++);
             Integer intervalx = (Integer)FarRenderConfig.INTERVAL.get();
             Integer limit = (Integer)FarRenderConfig.MAX_VEHICLES.get();
             boolean publishing = Math.floorMod(sequence, (long)intervalx.intValue()) == 0L;

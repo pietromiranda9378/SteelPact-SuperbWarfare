@@ -512,14 +512,14 @@ public final class AircraftDetachedWings {
          if (mc.level != null) {
             ClientLevel level = mc.level;
             if (!mc.isPaused()) {
-               int terrain = clock++;
+               int terrain = (int)(clock++);
                ClientDebrisTerrain terrainx = ClientDebrisTerrain.INSTANCE;
                terrainx.tick();
                int emissions = 0;
                int scrapes = 0;
                Vec3 camera = mc.gameRenderer.getMainCamera().getPosition();
                boolean diagnostics = EliteDiagnostics.isClientEnabled();
-               pieces.entrySet().removeIf(_a0 -> AircraftDetachedWings.tick$lambda$10(tmp0, _a0));
+               pieces.entrySet().removeIf(_a0 -> AircraftDetachedWings.tick$lambda$9(level, diagnostics, (Entry)_a0));
 
                for (Entry owners : (java.util.Set<Entry>)(java.util.Set)pieces.entrySet()) {
                   AircraftDetachedWings.Key key = (AircraftDetachedWings.Key)owners.getKey();
@@ -832,7 +832,7 @@ public final class AircraftDetachedWings {
                   }
                }
 
-               pieces.entrySet().removeIf(_a0 -> AircraftDetachedWings.tick$lambda$20(tmp0, _a0));
+               pieces.entrySet().removeIf(_a0 -> AircraftDetachedWings.tick$lambda$19(diagnostics, level, (Entry)_a0));
             }
          }
       }

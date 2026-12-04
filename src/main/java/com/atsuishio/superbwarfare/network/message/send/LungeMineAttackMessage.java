@@ -221,11 +221,10 @@ public final class LungeMineAttackMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public LungeMineAttackMessage(int seen0, int type, UUID uuid, Vec3 pos, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (7 != (7 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 7, LungeMineAttackMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.type = type;
       this.uuid = uuid;
       this.pos = pos;

@@ -15,7 +15,6 @@ import org.jetbrains.annotations.NotNull;
 
 @Serializable
 public enum VehicleRoofCoaxPitchParent {
-   @SerialName("Turret")
    TURRET;
 
    @NotNull

@@ -221,11 +221,10 @@ public final class FiringParametersEditMessage extends ServerPacketPayload {
    public FiringParametersEditMessage(
       int seen0, int x, int y, int z, int radius, boolean isDepressed, boolean mainHand, SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (63 != (63 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 63, FiringParametersEditMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.x = x;
       this.y = y;
       this.z = z;

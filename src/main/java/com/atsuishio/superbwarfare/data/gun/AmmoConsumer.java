@@ -329,7 +329,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
             }
 
             if (this.type == AmmoConsumer.AmmoConsumeType.ENERGY) {
-               Object var9 = data.getEnergyProvider(shooter).map(_a0 -> AmmoConsumer.consume$lambda$1(tmp0, _a0)).orElse(0);
+               Object var9 = data.getEnergyProvider(shooter).map(_a0 -> AmmoConsumer.consume$lambda$0(count, (IEnergyStorage)_a0)).orElse(0);
                Intrinsics.checkNotNullExpressionValue(var9, "orElse(...)");
                return ((Number)var9).intValue();
             } else {
@@ -366,7 +366,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
                return count;
             }
             case ENERGY: {
-               Object consumed = data.stack.getCapability(ForgeCapabilities.ENERGY).map(_a0 -> AmmoConsumer.consume$lambda$3(tmp0, _a0)).orElse(0);
+               Object consumed = data.stack.getCapability(ForgeCapabilities.ENERGY).map(_a0 -> AmmoConsumer.consume$lambda$2(count, (IEnergyStorage)_a0)).orElse(0);
                Intrinsics.checkNotNullExpressionValue(consumed, "orElse(...)");
                return ((Number)consumed).intValue();
             }
@@ -393,7 +393,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
             Intrinsics.checkNotNull(this.playerAmmoType);
             playerAmmoCount = var4.get((Player)entity);
          } else if (this.type == AmmoConsumer.AmmoConsumeType.ENERGY) {
-            Object var10000 = data.getEnergyProvider(entity).map(_a0 -> AmmoConsumer.count$lambda$6(tmp0, _a0)).orElse(0);
+            Object var10000 = data.getEnergyProvider(entity).map(_a0 -> AmmoConsumer.count$lambda$5((IEnergyStorage)_a0)).orElse(0);
             Intrinsics.checkNotNullExpressionValue(var10000, "orElse(...)");
             return ((Number)var10000).intValue();
          }
@@ -417,7 +417,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
       } else if (this.type == AmmoConsumer.AmmoConsumeType.ITEM) {
          return InventoryTool.countItem(handler, _a0 -> AmmoConsumer.count$lambda$7(this, _a0));
       } else if (this.type == AmmoConsumer.AmmoConsumeType.ENERGY) {
-         Object var10000 = data.stack.getCapability(ForgeCapabilities.ENERGY).map(_a0 -> AmmoConsumer.count$lambda$9(tmp0, _a0)).orElse(0);
+         Object var10000 = data.stack.getCapability(ForgeCapabilities.ENERGY).map(_a0 -> AmmoConsumer.count$lambda$8((IEnergyStorage)_a0)).orElse(0);
          Intrinsics.checkNotNullExpressionValue(var10000, "orElse(...)");
          return ((Number)var10000).intValue();
       } else {
@@ -815,11 +815,10 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
       boolean shouldUnload,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if ((0 & seen0) != 0) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 0, AmmoConsumer.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       if ((seen0 & 1) == 0) {
          this.ammo = null;
       } else {

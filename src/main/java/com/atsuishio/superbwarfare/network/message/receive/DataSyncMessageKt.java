@@ -32,7 +32,7 @@ public final class DataSyncMessageKt {
    }
 
    private static final ChunkDescriptor parseChunkDescriptor(String path) {
-      int markerIndex = StringsKt.indexOf$default(path, "#chunk/", 0, false, 6, null);
+      int markerIndex = StringsKt.indexOf(path, "#chunk/", 0, false);
       if (markerIndex < 0) {
          return null;
       } else {
@@ -43,7 +43,7 @@ public final class DataSyncMessageKt {
          Intrinsics.checkNotNullExpressionValue(var10000, "substring(...)");
          CharSequence var10 = var10000;
          char[] syncId = new char[]{'/'};
-         List parts = StringsKt.split$default(var10, syncId, false, 0, 6, null);
+         List parts = StringsKt.split(var10, syncId, false, 0);
          if (parts.size() != 3) {
             throw new IllegalStateException("Malformed data sync chunk header '" + path + "'");
          } else {

@@ -137,7 +137,7 @@ public final class AircraftProjectileDamage {
                return null;
             } else {
                boolean externalMissile = ExternalMunitionBlasts.isExternal((Entity)projectile)
-                  || source.typeHolder().unwrapKey().map(_a0 -> AircraftProjectileDamage.handleNativeDamage$lambda$1(tmp0, _a0)).orElse(false);
+                  || source.typeHolder().unwrapKey().map(_a0 -> AircraftProjectileDamage.handleNativeDamage$lambda$0((ResourceKey)_a0)).orElse(false);
                Object var10002;
                Intrinsics.checkNotNullExpressionValue(var10002, "getPersistentData(...)");
                Object var10003;
@@ -275,7 +275,7 @@ public final class AircraftProjectileDamage {
                   String list = var27;
                   CharSequence var28 = list;
                   char[] $this$mapNotNull$iv = new char[]{','};
-                  Iterable $this$filter$iv = StringsKt.split$default(var28, $this$mapNotNull$iv, false, 0, 6, null);
+                  Iterable $this$filter$iv = StringsKt.split(var28, $this$mapNotNull$iv, false, 0);
                   int $i$f$filter = 0;
                   var destination$iv$iv = new ArrayList();
                   int $i$f$filterTo = 0;
@@ -318,7 +318,7 @@ public final class AircraftProjectileDamage {
    private final void recordStruck(Projectile projectile, VehicleEntity vehicle, Collection<? extends ResourceLocation> ids) {
       CompoundTag tag = projectile.getPersistentData().getCompound("SBWAircraftStruckSections");
       if (tag.size() < 16 || tag.contains(vehicle.getStringUUID())) {
-         tag.putString(vehicle.getStringUUID(), CollectionsKt.joinToString$default(ids, ",", null, null, 0, null, null, 62, null));
+         tag.putString(vehicle.getStringUUID(), CollectionsKt.joinToString(ids, ",", "", "", -1, "...", null));
          projectile.getPersistentData().put("SBWAircraftStruckSections", (Tag)tag);
       }
    }

@@ -673,7 +673,7 @@ public final class RoundParityScenario {
       VehicleHitObserver.setListener(null);
       ProjectileHitDiagnostics.listener = null;
       run = null;
-      String textx = CollectionsKt.joinToString$default(r.getLines(), "\n", null, "\n", 0, null, null, 58, null);
+      String textx = CollectionsKt.joinToString(r.getLines(), "\n", "", "\n", -1, "...", null);
       File file = new File("parity", r.getLabel() + ".txt");
       file.getParentFile().mkdirs();
       FilesKt.writeText$default(file, textx, null, 2, null);

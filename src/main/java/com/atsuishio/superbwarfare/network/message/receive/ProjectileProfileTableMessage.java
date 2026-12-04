@@ -124,11 +124,10 @@ public final class ProjectileProfileTableMessage extends ClientPacketPayload {
 
    // $VF: synthetic method
    public ProjectileProfileTableMessage(int seen0, int handle, Tag snapshot, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (3 != (3 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 3, ProjectileProfileTableMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.handle = handle;
       this.snapshot = snapshot;
       if (this.handle <= 0) {

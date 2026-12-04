@@ -117,11 +117,10 @@ public final class AircraftArmamentStateMessage extends ClientPacketPayload {
 
    // $VF: synthetic method
    public AircraftArmamentStateMessage(int seen0, String body, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, AircraftArmamentStateMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.body = body;
    }
 

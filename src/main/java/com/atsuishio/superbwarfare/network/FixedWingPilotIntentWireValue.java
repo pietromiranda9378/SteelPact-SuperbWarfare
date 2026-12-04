@@ -299,11 +299,10 @@ public final class FixedWingPilotIntentWireValue {
       boolean inversionRequested,
       SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (31 != (31 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 31, FixedWingPilotIntentWireValue.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.acceptedSequence = acceptedSequence;
       this.worldX = worldX;
       this.worldY = worldY;

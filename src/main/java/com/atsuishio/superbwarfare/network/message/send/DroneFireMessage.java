@@ -163,11 +163,10 @@ public final class DroneFireMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public DroneFireMessage(int seen0, Vector3f pos, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, DroneFireMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.pos = pos;
    }
 

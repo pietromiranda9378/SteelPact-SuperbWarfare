@@ -135,11 +135,10 @@ public final class ClientVehicleItemMessage extends ClientPacketPayload {
 
    // $VF: synthetic method
    public ClientVehicleItemMessage(int seen0, int id, Tag tag, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (3 != (3 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 3, ClientVehicleItemMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.id = id;
       this.tag = tag;
    }

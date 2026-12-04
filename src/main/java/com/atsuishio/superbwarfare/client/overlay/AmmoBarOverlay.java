@@ -242,7 +242,7 @@ public final class AmmoBarOverlay extends CommonOverlay {
    private final String getGunAmmoString(GunData data, Player player, boolean unifiedReserve) {
       if (GunData.selectedAmmoConsumer$default(data, null, 1, null).getType() == AmmoConsumer.AmmoConsumeType.ENERGY) {
          Double energy = data.stack.getCapability(ForgeCapabilities.ENERGY).map(AmmoBarOverlay::getGunAmmoString$lambda$1).orElse(0.0);
-         return FormatTool.format1DZZ$default(energy * 100, null, 2, null) + "%";
+         return FormatTool.format1DZZ(energy * 100) + "%";
       } else if (!data.meleeOnly() && (!data.useBackpackAmmo() || !data.hasInfiniteBackupAmmo((Entity)player))) {
          int balance = !data.useBackpackAmmo()
             ? data.ammo.get()

@@ -126,11 +126,10 @@ public final class FireModeInfo implements DeserializeFromString, PropertyModifi
 
    // $VF: synthetic method
    public FireModeInfo(int seen0, FireMode mode, String name, JsonObject override, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if ((0 & seen0) != 0) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 0, FireModeInfo.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       if ((seen0 & 1) == 0) {
          this.mode = FireMode.SEMI;
       } else {

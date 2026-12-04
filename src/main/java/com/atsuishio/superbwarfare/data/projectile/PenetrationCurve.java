@@ -206,11 +206,10 @@ public final class PenetrationCurve {
 
    // $VF: synthetic method
    public PenetrationCurve(int seen0, List distancesMetres, List penetrationMm, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if ((0 & seen0) != 0) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 0, PenetrationCurve.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       if ((seen0 & 1) == 0) {
          this.distancesMetres = CollectionsKt.emptyList();
       } else {

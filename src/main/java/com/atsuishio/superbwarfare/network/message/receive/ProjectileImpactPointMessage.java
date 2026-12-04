@@ -271,11 +271,10 @@ public final class ProjectileImpactPointMessage extends ClientPacketPayload {
    public ProjectileImpactPointMessage(
       int seen0, int id, double x, double y, double z, int step, boolean var10, SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if (63 != (63 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 63, ProjectileImpactPointMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       Object var9 = null;
       this.id = id;
       this.x = x;

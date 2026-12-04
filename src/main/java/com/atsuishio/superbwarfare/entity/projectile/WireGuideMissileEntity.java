@@ -784,7 +784,7 @@ public class WireGuideMissileEntity extends MissileProjectile implements BasicGe
                         this.actualGuidanceTargetUUID = paintedTarget.getUUID();
                      } else if (activePoint != null) {
                         List var116 = this.level()
-                           .getEntitiesOfClass(VehicleEntity.class, new AABB(activePoint, activePoint).inflate(0.001), _a0 -> WireGuideMissileEntity.tick$lambda$15(tmp0, _a0));
+                           .getEntitiesOfClass(VehicleEntity.class, new AABB(activePoint, activePoint).inflate(0.001), _a0 -> WireGuideMissileEntity.tick$lambda$14(activePoint, (VehicleEntity)_a0));
                         Intrinsics.checkNotNullExpressionValue(var116, "getEntitiesOfClass(...)");
                         Iterable var117 = var116;
                         int $i$f$minByOrNull = 0;

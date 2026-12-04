@@ -41,16 +41,16 @@ public final class ClientBocekImageTooltip extends ClientGunImageTooltip {
                (Component)Component.literal(
                      explosionDamage > 0.0
                         ? "( "
-                           + FormatTool.format1D$default(shotDamage, null, 2, null)
+                           + FormatTool.format1D(shotDamage)
                            + " + "
-                           + FormatTool.format1D$default(explosionDamage, null, 2, null)
+                           + FormatTool.format1D(explosionDamage)
                            + ") * 10"
                         : FormatTool.format1D(shotDamage, " * 10")
                   )
                   .withStyle(ChatFormatting.GREEN)
             )
             .append((Component)Component.literal(" / ").withStyle(ChatFormatting.RESET))
-            .append((Component)Component.literal(FormatTool.format1D$default(damage, null, 2, null)).withStyle(ChatFormatting.GREEN));
+            .append((Component)Component.literal(FormatTool.format1D(damage)).withStyle(ChatFormatting.GREEN));
          Intrinsics.checkNotNullExpressionValue(var10000, "append(...)");
          return (Component)var10000;
       }

@@ -70,7 +70,7 @@ public final class AdjustZoomFovMessage extends ServerPacketPayload {
             int targetCustomRPM = (int)Mth.clamp(customRPM + 50 * this.scroll, minRpm, maxRpm);
             targetCustomRPM = targetCustomRPM == -50 ? -55 : MathKt.roundToInt(targetCustomRPM / 50.0) * 50;
             data.putInt("CustomRPM", targetCustomRPM);
-            player.displayClientMessage((Component)Component.literal("RPM: " + FormatTool.format0D$default(customRPM + 1200, null, 2, null)), true);
+            player.displayClientMessage((Component)Component.literal("RPM: " + FormatTool.format0D(customRPM + 1200)), true);
             if (customRPM > minRpm && customRPM < maxRpm) {
                Object var10001 = ModSounds.ADJUST_FOV.get();
                Intrinsics.checkNotNullExpressionValue(var10001, "get(...)");
@@ -138,11 +138,10 @@ public final class AdjustZoomFovMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public AdjustZoomFovMessage(int seen0, double scroll, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, AdjustZoomFovMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.scroll = scroll;
    }
 

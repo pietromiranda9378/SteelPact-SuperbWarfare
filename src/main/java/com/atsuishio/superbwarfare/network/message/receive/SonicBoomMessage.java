@@ -239,11 +239,10 @@ public final class SonicBoomMessage extends ClientPacketPayload {
 
    // $VF: synthetic method
    public SonicBoomMessage(int seen0, Vec3 position, Vec3 forward, float size, List nativeBursts, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (7 != (7 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 7, SonicBoomMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.position = position;
       this.forward = forward;
       this.size = size;

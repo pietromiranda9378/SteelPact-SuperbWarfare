@@ -652,10 +652,10 @@ public final class VehicleCameraResolver {
 
    public final void invalidateVehicle(@NotNull UUID vehicleUuid) {
       Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
-      thirdPersonFlightViews.entrySet().removeIf(_a0 -> VehicleCameraResolver.invalidateVehicle$lambda$19(tmp0, _a0));
-      heldWeaponViews.entrySet().removeIf(_a0 -> VehicleCameraResolver.invalidateVehicle$lambda$21(tmp0, _a0));
-      cachedSeatPoses.entrySet().removeIf(_a0 -> VehicleCameraResolver.invalidateVehicle$lambda$23(tmp0, _a0));
-      cameraSessions.entrySet().removeIf(_a0 -> VehicleCameraResolver.invalidateVehicle$lambda$25(tmp0, _a0));
+      thirdPersonFlightViews.entrySet().removeIf(_a0 -> VehicleCameraResolver.invalidateVehicle$lambda$18(vehicleUuid, (Entry)_a0));
+      heldWeaponViews.entrySet().removeIf(_a0 -> VehicleCameraResolver.invalidateVehicle$lambda$20(vehicleUuid, (Entry)_a0));
+      cachedSeatPoses.entrySet().removeIf(_a0 -> VehicleCameraResolver.invalidateVehicle$lambda$22(vehicleUuid, (Entry)_a0));
+      cameraSessions.entrySet().removeIf(_a0 -> VehicleCameraResolver.invalidateVehicle$lambda$24(vehicleUuid, (Entry)_a0));
    }
 
    @JvmStatic

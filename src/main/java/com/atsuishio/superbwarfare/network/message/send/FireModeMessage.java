@@ -86,7 +86,7 @@ public final class FireModeMessage extends ServerPacketPayload {
                   ItemStack cell = (ItemStack)mode.next();
                   if (cell.is((Item)ModItems.CELL.get())) {
                      boolean[] var10 = new boolean[]{false};
-                     cell.getCapability(ForgeCapabilities.ENERGY).ifPresent(_a0 -> FireModeMessage.handler$lambda$1(tmp0, _a0));
+                     cell.getCapability(ForgeCapabilities.ENERGY).ifPresent(_a0 -> FireModeMessage.handler$lambda$0(flag, (IEnergyStorage)_a0));
                      if (var10[0]) {
                         data.charge.starter.markStart();
                      }
@@ -151,11 +151,10 @@ public final class FireModeMessage extends ServerPacketPayload {
 
    // $VF: synthetic method
    public FireModeMessage(int seen0, boolean forward, SerializationConstructorMarker serializationConstructorMarker) {
+      super();
       if (1 != (1 & seen0)) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 1, FireModeMessage.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       this.forward = forward;
    }
 

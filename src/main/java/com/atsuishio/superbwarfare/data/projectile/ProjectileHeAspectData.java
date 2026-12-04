@@ -174,11 +174,10 @@ public final class ProjectileHeAspectData {
    public ProjectileHeAspectData(
       int seen0, Double penetrationMm, Integer hullDamage, Integer moduleDamage, SerializationConstructorMarker serializationConstructorMarker
    ) {
+      super();
       if ((0 & seen0) != 0) {
          PluginExceptionsKt.throwMissingFieldException(seen0, 0, ProjectileHeAspectData.$serializer.INSTANCE.getDescriptor());
       }
-
-      super();
       if ((seen0 & 1) == 0) {
          this.penetrationMm = null;
       } else {

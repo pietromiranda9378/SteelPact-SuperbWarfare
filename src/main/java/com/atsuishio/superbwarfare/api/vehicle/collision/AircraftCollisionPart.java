@@ -248,7 +248,7 @@ public final class AircraftCollisionPart {
       OBB box = this.toObb$superbwarfare();
       return box.contains(start)
          ? start
-         : box.clip(new Vector3d(start.x, start.y, start.z), new Vector3d(end.x, end.y, end.z)).map(_a0 -> AircraftCollisionPart.clip$lambda$9(tmp0, _a0)).orElse(null);
+         : box.clip(new Vector3d(start.x, start.y, start.z), new Vector3d(end.x, end.y, end.z)).map(_a0 -> AircraftCollisionPart.clip$lambda$8((Vector3d)_a0)).orElse(null);
    }
 
    private static final Vec3 clip$lambda$8(Vector3d it) {

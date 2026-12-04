@@ -1754,6 +1754,7 @@ public final class AircraftArmamentSnapshot {
                                  String var205 = "Failed requirement.";
                                  throw new IllegalArgumentException(var205.toString());
                               } else {
+                                 Object pod = null;
                                  Object var657 = null;
                                  label890: {
                                     JsonElement var202 = rawx.get("Pod");
@@ -1944,6 +1945,7 @@ public final class AircraftArmamentSnapshot {
                                     int $i$f$associateTo = 0;
 
                                     for (Object element$iv$iv : $this$associate$iv) {
+                                       ResourceLocation ammoItem = null;
                                        double var741 = 0.0;
                                        Double var670 = 0.0;
                                        Entry var344 = (Entry)element$iv$iv;

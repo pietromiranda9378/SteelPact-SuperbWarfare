@@ -77,7 +77,7 @@ public final class VehicleCollisionResponseService {
 
                   AABB bounds = VehicleMotionUtils.INSTANCE.calculateCombinedAABBOptimized(this.vehicle);
                   AABB query = bounds.expandTowards(this.vehicle.getDeltaMovement()).inflate(12.0);
-                  List candidates = this.vehicle.level().getEntitiesOfClass(VehicleEntity.class, query, _a0 -> VehicleCollisionResponseService.tick$lambda$1(tmp0, _a0));
+                  List candidates = this.vehicle.level().getEntitiesOfClass(VehicleEntity.class, query, _a0 -> VehicleCollisionResponseService.tick$lambda$0(this, (VehicleEntity)_a0));
                   if (!candidates.isEmpty()) {
                      Object own = null;
 
@@ -233,9 +233,9 @@ public final class VehicleCollisionResponseService {
                   "other_damage_fraction",
                   outcome.getDamageB(),
                   "zones",
-                  CollectionsKt.joinToString$default(impact.getOwnZones(), null, null, null, 0, null, null, 63, null),
+                  CollectionsKt.joinToString(impact.getOwnZones(), ", ", "", "", -1, "...", null),
                   "other_zones",
-                  CollectionsKt.joinToString$default(impact.getOtherZones(), null, null, null, 0, null, null, 63, null)
+                  CollectionsKt.joinToString(impact.getOtherZones(), ", ", "", "", -1, "...", null)
                };
                EliteDiagnostics.record(var19, "vehicle_impact", "HIT", var14);
             }
@@ -325,8 +325,8 @@ public final class VehicleCollisionResponseService {
    }
 
    private final void prune(long gameTime) {
-      this.resolvedTick.values().removeIf(_a0 -> VehicleCollisionResponseService.prune$lambda$4(tmp0, _a0));
-      this.lastHit.values().removeIf(_a0 -> VehicleCollisionResponseService.prune$lambda$6(tmp0, _a0));
+      this.resolvedTick.values().removeIf(_a0 -> VehicleCollisionResponseService.prune$lambda$3(gameTime, (Long)_a0));
+      this.lastHit.values().removeIf(_a0 -> VehicleCollisionResponseService.prune$lambda$5(gameTime, (Pair)_a0));
    }
 
    private static final boolean tick$lambda$0(VehicleCollisionResponseService this$0, VehicleEntity other) {

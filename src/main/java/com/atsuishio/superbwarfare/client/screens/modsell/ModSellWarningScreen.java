@@ -109,7 +109,7 @@ public final class ModSellWarningScreen extends WarningScreen {
             "stupidNoPayWarningChecksum"
          };
          List environmentInfo = CollectionsKt.listOf(var2);
-         return this.sha256(CollectionsKt.joinToString$default(environmentInfo, "|", null, null, 0, null, null, 62, null));
+         return this.sha256(CollectionsKt.joinToString(environmentInfo, "|", "", "", -1, "...", null));
       }
 
       private final String getHostName() {

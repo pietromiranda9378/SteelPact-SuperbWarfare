@@ -49,7 +49,7 @@ public final class AircraftEntityCollisionService {
          && !(entity instanceof Projectile)
          && (!(entity instanceof VehicleEntity) || ((VehicleEntity)entity).getAircraftCollisionSnapshot(1.0F) == null)) {
          AABB broad = bounds.expandTowards(requested).inflate(RangesKt.coerceAtLeast(stepHeight, 0.0) + 1.0E-7);
-         List candidates = entity.level().getEntities(entity, broad, _a0 -> AircraftEntityCollisionService.tryCollide$lambda$1(tmp0, _a0));
+         List candidates = entity.level().getEntities(entity, broad, _a0 -> AircraftEntityCollisionService.tryCollide$lambda$0(entity, (Entity)_a0));
          Intrinsics.checkNotNull(candidates);
          Iterable $this$filterIsInstance$iv = candidates;
          int $i$f$filterIsInstance = 0;
@@ -141,7 +141,7 @@ public final class AircraftEntityCollisionService {
                if (EliteDiagnostics.isEnabled(var53)) {
                   Object[] var36 = new Object[]{
                      "aircraft_ids",
-                     CollectionsKt.joinToString$default(aircraft, ",", null, null, 0, null, AircraftEntityCollisionService::tryCollide$lambda$8, 30, null),
+                     CollectionsKt.joinToString(aircraft, ",", "", "", -1, "...", AircraftEntityCollisionService::tryCollide$lambda$8),
                      "active_parts",
                      parts.size(),
                      "requested_x",

@@ -161,7 +161,7 @@ public final class EliteVehicleDiagnostics {
             }
 
             List var17 = (List)destination$iv$iv;
-            var19[var16] = CollectionsKt.joinToString$default(var17, ",", null, null, 0, null, null, 62, null);
+            var19[var16] = CollectionsKt.joinToString(var17, ",", "", "", -1, "...", null);
             EliteDiagnostics.record(var12, var13, var14, var19);
             if (flight != null) {
                VehicleFlightInstrumentSnapshot instrumentsx = vehicle.getVehicleFlightInstrumentSnapshot(1.0F);

@@ -1778,7 +1778,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
          String id = item.getDescriptionId();
          Intrinsics.checkNotNull(id);
          Intrinsics.checkNotNull(id);
-         int var4 = StringsKt.indexOf$default(id, ".", 0, false, 6, null) + 1;
+         int var4 = StringsKt.indexOf(id, ".", 0, false) + 1;
          String var10000 = id.substring(var4);
          Intrinsics.checkNotNullExpressionValue(var10000, "substring(...)");
          return StringsKt.replace(var10000, '.', ':', false);

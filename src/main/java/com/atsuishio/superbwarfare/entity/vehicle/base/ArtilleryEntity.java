@@ -314,11 +314,11 @@ public class ArtilleryEntity extends GeoVehicleEntity {
             .append(
                (Component)Component.literal(
                   " X:"
-                     + FormatTool.format0D$default(this.getX(), null, 2, null)
+                     + FormatTool.format0D(this.getX())
                      + " Y:"
-                     + FormatTool.format0D$default(this.getY(), null, 2, null)
+                     + FormatTool.format0D(this.getY())
                      + " Z:"
-                     + FormatTool.format0D$default(this.getZ(), null, 2, null)
+                     + FormatTool.format0D(this.getZ())
                      + " "
                )
             );

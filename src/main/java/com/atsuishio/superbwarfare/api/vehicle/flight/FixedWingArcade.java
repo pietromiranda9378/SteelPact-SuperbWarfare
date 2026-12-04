@@ -56,37 +56,37 @@ public final class FixedWingArcade {
       double it = var1.doubleValue();
       int $i$a$_takeIf_FixedWingArcade$set$1 = 0;
       Double var10000 = !Double.isInfinite(it) && !Double.isNaN(it) ? var1 : null;
-      accelerationAssist = var10000 != null ? RangesKt.coerceIn(var10000, 1.0, 6.0) : 1.0;
+      accelerationAssist = var10000 != null ? RangesKt.coerceIn((double)((double)(var10000)), (double)((double)(1.0)), (double)((double)(6.0))) : 1.0;
       var1 = f.getSpoolMultiplier();
       it = var1.doubleValue();
       $i$a$_takeIf_FixedWingArcade$set$1 = 0;
       var10000 = !Double.isInfinite(it) && !Double.isNaN(it) ? var1 : null;
-      spoolMultiplier = var10000 != null ? RangesKt.coerceIn(var10000, 0.25, 6.0) : 1.0;
+      spoolMultiplier = var10000 != null ? RangesKt.coerceIn((double)((double)(var10000)), (double)((double)(0.25)), (double)((double)(6.0))) : 1.0;
       var1 = f.getInducedDragScale();
       it = var1.doubleValue();
       $i$a$_takeIf_FixedWingArcade$set$1 = 0;
       var10000 = !Double.isInfinite(it) && !Double.isNaN(it) ? var1 : null;
-      inducedDragScale = var10000 != null ? RangesKt.coerceIn(var10000, 0.2, 2.0) : 1.0;
+      inducedDragScale = var10000 != null ? RangesKt.coerceIn((double)((double)(var10000)), (double)((double)(0.2)), (double)((double)(2.0))) : 1.0;
       var1 = f.getTurnLoadAssist();
       it = var1.doubleValue();
       $i$a$_takeIf_FixedWingArcade$set$1 = 0;
       var10000 = !Double.isInfinite(it) && !Double.isNaN(it) ? var1 : null;
-      turnLoadAssist = var10000 != null ? RangesKt.coerceIn(var10000, 1.0, 2.0) : 1.12;
+      turnLoadAssist = var10000 != null ? RangesKt.coerceIn((double)((double)(var10000)), (double)((double)(1.0)), (double)((double)(2.0))) : 1.12;
       var1 = f.getControlResponseMultiplier();
       it = var1.doubleValue();
       $i$a$_takeIf_FixedWingArcade$set$1 = 0;
       var10000 = !Double.isInfinite(it) && !Double.isNaN(it) ? var1 : null;
-      controlResponseMultiplier = var10000 != null ? RangesKt.coerceIn(var10000, 0.5, 3.0) : 1.0;
+      controlResponseMultiplier = var10000 != null ? RangesKt.coerceIn((double)((double)(var10000)), (double)((double)(0.5)), (double)((double)(3.0))) : 1.0;
       var1 = f.getPitchRateMultiplier();
       it = var1.doubleValue();
       $i$a$_takeIf_FixedWingArcade$set$1 = 0;
       var10000 = !Double.isInfinite(it) && !Double.isNaN(it) ? var1 : null;
-      pitchRateMultiplier = var10000 != null ? RangesKt.coerceIn(var10000, 0.5, 2.0) : 1.0;
+      pitchRateMultiplier = var10000 != null ? RangesKt.coerceIn((double)((double)(var10000)), (double)((double)(0.5)), (double)((double)(2.0))) : 1.0;
       var1 = f.getRollRateMultiplier();
       it = var1.doubleValue();
       $i$a$_takeIf_FixedWingArcade$set$1 = 0;
       var10000 = !Double.isInfinite(it) && !Double.isNaN(it) ? var1 : null;
-      rollRateMultiplier = var10000 != null ? RangesKt.coerceIn(var10000, 0.5, 2.0) : 1.0;
+      rollRateMultiplier = var10000 != null ? RangesKt.coerceIn((double)((double)(var10000)), (double)((double)(0.5)), (double)((double)(2.0))) : 1.0;
    }
 
    @JvmStatic
@@ -107,7 +107,7 @@ public final class FixedWingArcade {
       double it = var5.doubleValue();
       int $i$a$_takeIf_FixedWingArcade$storeEffect$k$1 = 0;
       Double var10000 = !Double.isInfinite(it) && !Double.isNaN(it) ? var5 : null;
-      double k = var10000 != null ? RangesKt.coerceIn(var10000, 0.0, 1.0) : 1.0;
+      double k = var10000 != null ? RangesKt.coerceIn((double)((double)(var10000)), (double)((double)(0.0)), (double)((double)(1.0))) : 1.0;
       return AircraftLoadoutLoad.INSTANCE
          .effect(referenceMassKg, AircraftLoadoutLoad.Load.copy$default(load, load.getMassKg() * k, 0.0, load.getRollInertiaKgM2() * k, 0.0, 10, null));
    }
