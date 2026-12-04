@@ -573,7 +573,7 @@ public final class GroundSamLauncher {
          super(new Gson(), "sbw/ground_sams");
       }
 
-      protected void apply(@NotNull Map<ResourceLocation, ? extends JsonElement> input, @NotNull ResourceManager resources, @NotNull ProfilerFiller profiler) {
+      protected void apply(@NotNull Map<ResourceLocation, JsonElement> input, @NotNull ResourceManager resources, @NotNull ProfilerFiller profiler) {
          Intrinsics.checkNotNullParameter(input, "input");
          Intrinsics.checkNotNullParameter(resources, "resources");
          Intrinsics.checkNotNullParameter(profiler, "profiler");

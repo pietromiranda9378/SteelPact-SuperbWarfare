@@ -35,10 +35,10 @@ public final class VehicleShotTransaction {
          return ShotResult.Companion.rejected(ShotRejectionReason.WRECKED, weaponName);
       } else if (!serverAuthority) {
          return ShotResult.Companion.rejected(ShotRejectionReason.NOT_SERVER_AUTHORITY, weaponName);
-      } else if (!(Boolean)((kotlin.jvm.functions.Function1)allowsFire).invoke()) {
+      } else if (!(Boolean)((kotlin.jvm.functions.Function0)allowsFire).invoke()) {
          return ShotResult.Companion.rejected(ShotRejectionReason.ACTION_BLOCKED, weaponName);
       } else {
-         Object var10000 = ((kotlin.jvm.functions.Function1)resolve).invoke();
+         Object var10000 = ((kotlin.jvm.functions.Function0)resolve).invoke();
          if (var10000 == null) {
             return ShotResult.Companion.rejected(ShotRejectionReason.NO_WEAPON, weaponName);
          } else {

@@ -69,12 +69,12 @@ public final class SuperStarShooterItem extends GunGeoItem {
    @NotNull
    @Override
    public IClientItemExtensions getClientExtensions() {
-      return new IClientItemExtensions(this) {
+      return new IClientItemExtensions() {
          private final BlockEntityWithoutLevelRenderer renderer;
          private final ArmPose POSE;
 
          {
-            Object var10001 = $receiver.getRenderer().get();
+            Object var10001 = SuperStarShooterItem.this.getRenderer().get();
             Intrinsics.checkNotNullExpressionValue(var10001, "get(...)");
             this.renderer = (BlockEntityWithoutLevelRenderer)var10001;
             var10001 = ArmPose.create("SuperStarShooterItem", false, (model, entity, arm) -> POSE$lambda$0(model, entity, arm));

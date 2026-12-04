@@ -55,18 +55,8 @@ public final class VehicleActionInputClient {
       }
 
       List stale = CollectionsKt.toList(result$iv.keySet());
-      Iterable var13 = stale;
-      Function1 action$iv = (Function1)(new Function1<ResourceLocation, Unit>(INSTANCE) {
-         public final void invoke(ResourceLocation p0) {
-            Intrinsics.checkNotNullParameter(p0, "p0");
-            VehicleActionInputClient.clear(p0);
-         }
-
-      });
-      int $i$f$forEach = 0;
-
-      for (Object element$iv : var13) {
-         action$iv.invoke(element$iv);
+      for (Object element$iv : stale) {
+         VehicleActionInputClient.clear((ResourceLocation)element$iv);
       }
 
       String var10003 = vehicle.level().dimension().location().toString();
@@ -117,17 +107,8 @@ public final class VehicleActionInputClient {
       Set var10000 = contexts.keySet();
       Intrinsics.checkNotNullExpressionValue(var10000, "<get-keys>(...)");
       Iterable $this$forEach$iv = CollectionsKt.toList(var10000);
-      Function1 action$iv = (Function1)(new Function1<ResourceLocation, Unit>(INSTANCE) {
-         public final void invoke(ResourceLocation p0) {
-            Intrinsics.checkNotNullParameter(p0, "p0");
-            VehicleActionInputClient.clear(p0);
-         }
-
-      });
-      int $i$f$forEach = 0;
-
       for (Object element$iv : $this$forEach$iv) {
-         action$iv.invoke(element$iv);
+         VehicleActionInputClient.clear((ResourceLocation)element$iv);
       }
    }
 

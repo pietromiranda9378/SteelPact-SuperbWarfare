@@ -478,7 +478,7 @@ public final class AircraftTvClient {
             color
          );
          if (munition != null) {
-            Object var29 = null;
+            net.minecraft.world.phys.Vec3 var29 = null;
             Vec3 var10001;
             label32: {
                int $i$a$_let_AircraftTvClient$renderHud$1 = 0;

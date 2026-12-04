@@ -2378,7 +2378,7 @@ public final class AircraftStoreAttachment {
          String var22 = "Unknown RackAdapter key";
          throw new IllegalArgumentException(var22.toString());
       } else {
-         Object effective = null;
+         JsonObject effective = null;
          com.google.gson.JsonElement model = null;
          Vec3 var69 = null;
          Object var67 = null;

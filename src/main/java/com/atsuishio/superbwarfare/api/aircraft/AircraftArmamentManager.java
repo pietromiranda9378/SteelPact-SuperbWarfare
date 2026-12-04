@@ -5589,7 +5589,7 @@ public final class AircraftArmamentManager {
             : this.sharedLockStatus(AircraftMissileLauncher.INSTANCE.state(vehicle, weaponxx));
          if (displayChannel != null && Intrinsics.areEqual(weaponxx, displayChannel.getWeaponId())) {
             Object tuning = null;
-            Object var100 = null;
+            com.google.gson.JsonObject var100 = null;
             String var127 = null;
             CompoundTag state = AircraftMissileLauncher.INSTANCE.state(vehicle, weaponxx);
             AircraftArmamentManager var99 = this;

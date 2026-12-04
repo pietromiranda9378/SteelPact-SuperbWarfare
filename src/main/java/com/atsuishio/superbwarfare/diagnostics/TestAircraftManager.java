@@ -306,7 +306,7 @@ public final class TestAircraftManager {
          boolean bomber = role == TestAircraftRoster.Role.BOMBER;
          Double var10000 = TestAircraftPlacement.INSTANCE.altitude(origin.y, terrain, bomber, index, amount, level.getMaxBuildHeight());
          if (var10000 != null) {
-            Object var46 = null;
+            net.minecraft.nbt.CompoundTag var46 = null;
             double y = var10000;
             float heading = (float)TestAircraftPlacement.INSTANCE.heading(bearing, distance, direction);
             double speed = TestAircraftPilotLogic.INSTANCE.cruiseSpeed(strategy.getHandling());

@@ -711,7 +711,7 @@ public final class AircraftArmamentRegistry {
          throw new IllegalArgumentException(var78.toString());
       } else {
          Integer var545 = null;
-         Object var39 = null;
+         net.minecraft.nbt.CompoundTag var39 = null;
          label2651: {
             var39 = new IntRange(1, 64);
             JsonElement singles = json.get("Name");
@@ -2797,7 +2797,7 @@ public final class AircraftArmamentRegistry {
          this.isStore = isStore;
       }
 
-      protected void apply(@NotNull Map<ResourceLocation, ? extends JsonElement> input, @NotNull ResourceManager resources, @NotNull ProfilerFiller profiler) {
+      protected void apply(@NotNull Map<ResourceLocation, JsonElement> input, @NotNull ResourceManager resources, @NotNull ProfilerFiller profiler) {
          Intrinsics.checkNotNullParameter(input, "input");
          Intrinsics.checkNotNullParameter(resources, "resources");
          Intrinsics.checkNotNullParameter(profiler, "profiler");

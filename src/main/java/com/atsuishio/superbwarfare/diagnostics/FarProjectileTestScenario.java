@@ -1854,7 +1854,7 @@ public final class FarProjectileTestScenario {
       }
 
       private static final double solveAim$arrival(double $speed, Vec3 flat, double range, FarProjectileTestScenario.Run this$0, double $gravity, double angle) {
-         Object position = null;
+         net.minecraft.world.phys.Vec3 position = null;
          position = Vec3.ZERO;
          Object motion = null;
          motion = solveAim$direction(flat, angle).scale($speed);

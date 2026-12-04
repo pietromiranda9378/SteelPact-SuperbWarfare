@@ -492,7 +492,7 @@ public final class MissileSeekerClasses {
          super(new Gson(), "sbw/countermeasure_tolerance");
       }
 
-      protected void apply(@NotNull Map<ResourceLocation, ? extends JsonElement> input, @NotNull ResourceManager resources, @NotNull ProfilerFiller profiler) {
+      protected void apply(@NotNull Map<ResourceLocation, JsonElement> input, @NotNull ResourceManager resources, @NotNull ProfilerFiller profiler) {
          Object var29 = null;
          Intrinsics.checkNotNullParameter(input, "input");
          Intrinsics.checkNotNullParameter(resources, "resources");

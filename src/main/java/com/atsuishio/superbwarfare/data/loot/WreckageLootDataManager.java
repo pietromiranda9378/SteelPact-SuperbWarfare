@@ -37,7 +37,7 @@ public final class WreckageLootDataManager extends SimpleJsonResourceReloadListe
    }
 
    protected void apply(
-      @NotNull Map<ResourceLocation, ? extends JsonElement> pObject, @NotNull ResourceManager pResourceManager, @NotNull ProfilerFiller pProfiler
+      @NotNull Map<ResourceLocation, JsonElement> pObject, @NotNull ResourceManager pResourceManager, @NotNull ProfilerFiller pProfiler
    ) {
       Intrinsics.checkNotNullParameter(pObject, "pObject");
       Intrinsics.checkNotNullParameter(pResourceManager, "pResourceManager");
