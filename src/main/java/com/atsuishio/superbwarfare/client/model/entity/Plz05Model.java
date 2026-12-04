@@ -17,7 +17,7 @@ public final class Plz05Model extends VehicleModel<Plz05Entity> {
       Intrinsics.checkNotNullParameter(boneName, "boneName");
       VehicleModel.TransformContext var10000;
       if (Intrinsics.areEqual(boneName, "titop1")) {
-         var10000 = Plz05Model::collectTransform$lambda$0;
+         var10000 = (_a0, _a1, _a2) -> Plz05Model.collectTransform$lambda$0((CoreGeoBone)_a0, (Plz05Entity)_a1, (AnimationState)_a2);
       } else {
          if (Intrinsics.areEqual(boneName, "barrel")) {
             return (_a0, _a1, _a2) -> Plz05Model.collectTransform$lambda$1(this, _a0, _a1, _a2);

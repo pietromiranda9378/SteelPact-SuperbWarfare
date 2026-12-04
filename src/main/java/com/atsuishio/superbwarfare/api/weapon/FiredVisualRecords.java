@@ -85,13 +85,13 @@ public final class FiredVisualRecords {
             int var10006 = shooter != null ? shooter.getId() : -1;
             UUID var10007 = shooter != null ? shooter.getUUID() : null;
             List var10012 = result.getSpawnedProjectileIds();
-            Vec3 var10013 = parameters.effectPosition;
-            if (parameters.effectPosition == null) {
+            Vec3 var10013 = parameters.effectPosition();
+            if (parameters.effectPosition() == null) {
                var10013 = ballisticPosition;
             }
 
-            Vec3 var10014 = parameters.effectDirection;
-            if (parameters.effectDirection == null) {
+            Vec3 var10014 = parameters.effectDirection();
+            if (parameters.effectDirection() == null) {
                var10014 = ballisticDirection;
             }
 
@@ -109,7 +109,7 @@ public final class FiredVisualRecords {
                var10012,
                var10013,
                var10014,
-               FiredVisualFrameReference.Companion.from(parameters.frameReference),
+               FiredVisualFrameReference.Companion.from(parameters.frameReference()),
                FlightRoundVisuals.INSTANCE.capture(source instanceof VehicleEntity ? (VehicleEntity)source : null, result.getSpawnedProjectileIds())
             );
             FiredVisualRecord record = var15;

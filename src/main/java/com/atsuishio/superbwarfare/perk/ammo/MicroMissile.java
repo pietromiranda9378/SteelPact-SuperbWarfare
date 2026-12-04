@@ -42,10 +42,10 @@ public final class MicroMissile extends AmmoPerk {
       super.modifyProperty(modifier);
       GunProp.Companion $this$modifyProperty_u24lambda_u241 = GunProp.Companion;
       int $i$a$_with_MicroMissile$modifyProperty$1 = 0;
-      GunProp var4 = GunProp.EXPLOSION_DAMAGE;
-      modifier.set(var4, modifier.get(var4).doubleValue() * (0.8 + ((GunData)modifier.getData()).perk.getLevel(INSTANCE) * 0.1));
-      var4 = GunProp.EXPLOSION_RADIUS;
-      modifier.set(var4, modifier.get(var4).doubleValue() * 0.5);
+
+      modifier.set(GunProp.EXPLOSION_DAMAGE, modifier.get(GunProp.EXPLOSION_DAMAGE).doubleValue() * (0.8 + ((GunData)modifier.getData()).perk.getLevel(INSTANCE) * 0.1));
+
+      modifier.set(GunProp.EXPLOSION_RADIUS, modifier.get(GunProp.EXPLOSION_RADIUS).doubleValue() * 0.5);
       modifier.set(GunProp.GRAVITY, 0.0);
    }
 }

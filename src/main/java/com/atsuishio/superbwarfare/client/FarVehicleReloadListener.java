@@ -22,7 +22,7 @@ public final class FarVehicleReloadListener {
    @SubscribeEvent
    public final void register(@NotNull RegisterClientReloadListenersEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
-      event.registerReloadListener((PreparableReloadListener)(FarVehicleReloadListener::register$lambda$1));
+      event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener)(_a0 -> FarVehicleReloadListener.register$lambda$1((ResourceManager)_a0)));
    }
 
    private static final void register$lambda$1$lambda$0() {

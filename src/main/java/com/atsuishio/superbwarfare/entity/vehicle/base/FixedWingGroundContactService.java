@@ -320,7 +320,7 @@ public final class FixedWingGroundContactService {
             int $i$a$_let_FixedWingGroundContactService$afterMove$supported$1 = 0;
             var10000 = it < 1.0E-10;
          } else {
-            var10000 = 0;
+            var10000 = false;
          }
 
          boolean supported = (boolean)var10000;
@@ -424,8 +424,9 @@ public final class FixedWingGroundContactService {
                String var33 = "fixed_wing_contact";
                Entity var75 = var84;
                int $i$f$count = 0;
-               if (var65 instanceof Collection && ((Collection)var65).isEmpty()) {
-                  var10000 = 0;
+               int _var10000_cnt;
+if (var65 instanceof Collection && ((Collection)var65).isEmpty()) {
+                  _var10000_cnt = 0;
                } else {
                   int count$iv = 0;
 
@@ -439,10 +440,10 @@ public final class FixedWingGroundContactService {
                      }
                   }
 
-                  var10000 = count$iv;
+                  _var10000_cnt = count$iv;
                }
 
-               int var37 = var10000;
+               int var37 = _var10000_cnt;
                var60[var36] = var37;
                EliteDiagnostics.record(var75, var33, var78, var60);
             }

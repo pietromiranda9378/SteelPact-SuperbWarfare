@@ -258,7 +258,7 @@ public final class VehicleMotionUtils {
                      .toList();
                }
 
-               for (Entity entity : entities) {
+               for (Entity entity : (java.util.List<Entity>)(entities)) {
                   VehicleEntityContacts.Contact var23;
                   if (vehicle.usesAircraftPhysicalCollision$superbwarfare()) {
                      VehicleEntityContacts var10000 = VehicleEntityContacts.INSTANCE;

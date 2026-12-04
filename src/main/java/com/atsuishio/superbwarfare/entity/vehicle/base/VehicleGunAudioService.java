@@ -87,7 +87,7 @@ public final class VehicleGunAudioService {
                float pitch = weaponHeatx <= 60 ? 1.0F : (float)(1 - 0.011 * Math.abs(60 - weaponHeatx));
                Entity listener = null;
                if (living == null || living.getVehicle() == this.vehicle && living.getVehicle() != null) {
-                  listener = (Entity & LivingEntity)(living != null && gunData.item.nativeFireSoundOwnsListener(gunData, (Entity)living) ? living : null);
+                  listener = (LivingEntity)(living != null && gunData.item.nativeFireSoundOwnsListener(gunData, (Entity)living) ? living : null);
                } else {
                   listener = null;
                }

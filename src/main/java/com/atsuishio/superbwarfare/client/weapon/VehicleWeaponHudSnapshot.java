@@ -366,7 +366,7 @@ public final class VehicleWeaponHudSnapshot {
                      WeaponSystemKind authoredKind;
                      label250: {
                         authoredKind = WeaponSystemMetadata.Companion
-                           .resolve(vehicleTypeId, name, var152, VehicleWeaponHudSnapshot.Companion::capture$lambda$15$lambda$7);
+                           .resolve(vehicleTypeId, name, var152, _a0 -> VehicleWeaponHudSnapshot.Companion.capture$lambda$15$lambda$7((String)_a0));
                         if (station != null) {
                            int $i$a$_takeIf_VehicleWeaponHudSnapshot$Companion$capture$rows$1$stationKind$1 = 0;
                            PassengerWeaponStationBinding var142 = station.containsWeapon(name) ? station : null;

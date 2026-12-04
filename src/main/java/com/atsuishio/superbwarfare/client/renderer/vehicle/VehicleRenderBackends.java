@@ -67,7 +67,7 @@ public final class VehicleRenderBackends {
    @SubscribeEvent
    public final void onRegisterReloadListeners(@NotNull RegisterClientReloadListenersEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
-      event.registerReloadListener((PreparableReloadListener)(VehicleRenderBackends::onRegisterReloadListeners$lambda$2));
+      event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener)(_a0 -> VehicleRenderBackends.onRegisterReloadListeners$lambda$2((ResourceManager)_a0)));
    }
 
    // $VF: Extended synchronized range to monitorexit

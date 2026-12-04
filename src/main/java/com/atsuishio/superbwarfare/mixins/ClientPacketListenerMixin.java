@@ -31,7 +31,7 @@ public abstract class ClientPacketListenerMixin {
       cancellable = true
    )
    public void vehicleEntityUpdate(ClientboundSetPassengersPacket pPacket, CallbackInfo ci) {
-      PacketUtils.ensureRunningOnSameThread(pPacket, (ClientPacketListener)this, this.minecraft);
+      PacketUtils.ensureRunningOnSameThread(pPacket, (ClientPacketListener)(Object)this, this.minecraft);
       Entity entity = this.level.getEntity(pPacket.getVehicle());
       if (entity instanceof VehicleEntity vehicle) {
          ci.cancel();

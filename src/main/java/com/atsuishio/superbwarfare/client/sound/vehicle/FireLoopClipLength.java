@@ -82,7 +82,7 @@ public final class FireLoopClipLength {
             try {
                InputStream input = var7;
                int $i$a$_use_FireLoopClipLength$measure$1$1 = 0;
-               var var12 = (Closeable & OggAudioStream)(new OggAudioStream(input));
+               var var12 = (OggAudioStream)(new OggAudioStream(input));
                Throwable var13 = null;
 
                double var38;

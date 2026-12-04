@@ -22,9 +22,9 @@ public final class PowerfulCooler extends Perk {
       super.modifyProperty(modifier);
       GunProp.Companion $this$modifyProperty_u24lambda_u240 = GunProp.Companion;
       int $i$a$_with_PowerfulCooler$modifyProperty$1 = 0;
-      GunProp var4 = GunProp.NATURAL_COOLDOWN;
-      modifier.set(var4, modifier.get(var4).doubleValue() * (1 + 0.05 * ((GunData)modifier.getData()).perk.getLevel(INSTANCE)));
-      var4 = GunProp.HEAT_PER_SHOOT;
-      modifier.set(var4, modifier.get(var4).doubleValue() * (1 - 0.02 * ((GunData)modifier.getData()).perk.getLevel(INSTANCE)));
+
+      modifier.set(GunProp.NATURAL_COOLDOWN, modifier.get(GunProp.NATURAL_COOLDOWN).doubleValue() * (1 + 0.05 * ((GunData)modifier.getData()).perk.getLevel(INSTANCE)));
+
+      modifier.set(GunProp.HEAT_PER_SHOOT, modifier.get(GunProp.HEAT_PER_SHOOT).doubleValue() * (1 - 0.02 * ((GunData)modifier.getData()).perk.getLevel(INSTANCE)));
    }
 }

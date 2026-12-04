@@ -80,7 +80,7 @@ public enum ReticleUnit {
                "unknown Units '"
                   + key
                   + "' (known: "
-                  + CollectionsKt.joinToString((Iterable)ReticleUnit.getEntries(), ", ", "", "", -1, "...", ReticleUnit.Companion::of$lambda$1)
+                  + CollectionsKt.joinToString((Iterable)ReticleUnit.getEntries(), ", ", "", "", -1, "...", _a0 -> ReticleUnit.Companion.of$lambda$1((ReticleUnit)_a0))
                   + ")"
             );
          } else {

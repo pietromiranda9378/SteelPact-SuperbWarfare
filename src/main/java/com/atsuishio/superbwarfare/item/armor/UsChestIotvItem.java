@@ -68,7 +68,7 @@ public final class UsChestIotvItem extends ArmorItem {
       Multimap map = super.getDefaultAttributeModifiers(slot);
       UUID uuid = new UUID(slot.toString().hashCode(), 0L);
       if (slot == EquipmentSlot.CHEST) {
-         map = (Multimap & HashMultimap)HashMultimap.create(map);
+         map = (HashMultimap)HashMultimap.create(map);
          ((HashMultimap)map)
             .put(
                ModAttributes.BULLET_RESISTANCE.get(),

@@ -375,7 +375,7 @@ public final class ClientImpactRemoval {
             384,
             null
          );
-         return var5 != null ? var5.point : null;
+         return var5 != null ? var5.getPoint() : null;
       }
    }
 

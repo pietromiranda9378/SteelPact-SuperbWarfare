@@ -69,13 +69,13 @@ public final class MissileSeekerClasses {
       Intrinsics.checkNotNullParameter(store, "store");
       MissileSeekerClasses var2 = this;
 
-      MissileSeekerClasses $this$resolve_u24lambda_u240;
+      Object $this$resolve_u24lambda_u240;
       try {
          $this$resolve_u24lambda_u240 = var2;
          int $i$a$_runCatching_MissileSeekerClasses$resolve$1 = 0;
-         $this$resolve_u24lambda_u240 = (MissileSeekerClasses)((Object)(table.resolve(store)));
+         $this$resolve_u24lambda_u240 = (table.resolve(store)));
       } catch (Throwable var5) {
-         $this$resolve_u24lambda_u240 = (MissileSeekerClasses)((Object)(ResultKt.createFailure(var5)));
+         $this$resolve_u24lambda_u240 = (ResultKt.createFailure(var5)));
       }
 
       return (MissileSeekerClasses.SeekerClass)((($this$resolve_u24lambda_u240) instanceof kotlin.Result.Failure) ? null : $this$resolve_u24lambda_u240);
@@ -454,7 +454,7 @@ public final class MissileSeekerClasses {
    // $VF: synthetic method
    public static MissileSeekerClasses.Table parse$superbwarfare$default(MissileSeekerClasses var0, Collection var1, Function2 var2, int var3, Object var4) {
       if ((var3 & 2) != 0) {
-         var2 = MissileSeekerClasses::parse$lambda$6;
+         var2 = (_a0, _a1) -> MissileSeekerClasses.parse$lambda$6((String)_a0, (Exception)_a1);
       }
 
       return var0.parse$superbwarfare(var1, var2);
@@ -509,13 +509,13 @@ public final class MissileSeekerClasses {
             JsonElement value = (JsonElement)element$iv$iv$iv.getValue();
             MissileSeekerClasses.Listener var20 = this;
 
-            MissileSeekerClasses.Listener $this$apply_u24lambda_u242_u24lambda_u240;
+            Object $this$apply_u24lambda_u242_u24lambda_u240;
             try {
                $this$apply_u24lambda_u242_u24lambda_u240 = var20;
                int $i$a$_runCatching_MissileSeekerClasses$Listener$apply$files$1$1 = 0;
-               $this$apply_u24lambda_u242_u24lambda_u240 = (MissileSeekerClasses.Listener)((Object)(value.getAsJsonObject()));
+               $this$apply_u24lambda_u242_u24lambda_u240 = (value.getAsJsonObject()));
             } catch (Throwable var27) {
-               $this$apply_u24lambda_u242_u24lambda_u240 = (MissileSeekerClasses.Listener)((Object)(ResultKt.createFailure(var27)));
+               $this$apply_u24lambda_u242_u24lambda_u240 = (ResultKt.createFailure(var27)));
             }
 
             if ((($this$apply_u24lambda_u242_u24lambda_u240) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$apply_u24lambda_u242_u24lambda_u240)).exception : null) != null) {
@@ -1151,7 +1151,7 @@ public final class MissileSeekerClasses {
          Intrinsics.checkNotNullParameter(store, "store");
          MissileSeekerClasses.Table var4 = this;
 
-         MissileSeekerClasses.Table $this$resolve_u24lambda_u240;
+         Object $this$resolve_u24lambda_u240;
          try {
             String var25;
             label131: {
@@ -1169,9 +1169,9 @@ public final class MissileSeekerClasses {
                var25 = null;
             }
 
-            $this$resolve_u24lambda_u240 = (MissileSeekerClasses.Table)((Object)(var25));
+            $this$resolve_u24lambda_u240 = (var25));
          } catch (Throwable var12) {
-            $this$resolve_u24lambda_u240 = (MissileSeekerClasses.Table)((Object)(ResultKt.createFailure(var12)));
+            $this$resolve_u24lambda_u240 = (ResultKt.createFailure(var12)));
          }
 
          String var26 = (String)((($this$resolve_u24lambda_u240) instanceof kotlin.Result.Failure) ? null : $this$resolve_u24lambda_u240);

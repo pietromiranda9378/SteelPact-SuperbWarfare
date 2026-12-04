@@ -16,7 +16,7 @@ public abstract class DryProjectileFluidMixin {
       cancellable = true
    )
    private void sbw$emptyFluidMap(CallbackInfoReturnable<Boolean> result) {
-      if (NativeProjectileSweep.finishDryFluidUpdate((Entity)this)) {
+      if (NativeProjectileSweep.finishDryFluidUpdate((Entity)(Object)this)) {
          result.setReturnValue(false);
       }
    }

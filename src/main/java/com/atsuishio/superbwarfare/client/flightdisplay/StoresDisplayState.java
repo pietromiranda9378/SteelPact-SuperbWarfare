@@ -428,7 +428,7 @@ public final class StoresDisplayState {
                }
             }
 
-            for (String weapon : activeWeapons) {
+            for (String weapon : (java.util.List<String>)(activeWeapons)) {
                String var108 = AircraftStoreWeapons.INSTANCE.mountId(weapon);
                if (var108 != null) {
                   String mountId = var108;

@@ -40,7 +40,7 @@ public abstract class ProjectileChunkCacheMixin implements ProjectileColumnResid
 
    @Override
    public boolean sbw$columnsAbsent(int x0, int z0, int x1, int z1) {
-      FarProjectileChunkMapAccessor map = (FarProjectileChunkMapAccessor)((ServerChunkCache)this).chunkMap;
+      FarProjectileChunkMapAccessor map = (FarProjectileChunkMapAccessor)((ServerChunkCache)(Object)this).chunkMap;
       return this.sbw$projectileTiles.absent(map.sbw$visibleChunkHolders(), this.lastChunkPos, x0, z0, x1, z1, this.level.getServer().getTickCount());
    }
 

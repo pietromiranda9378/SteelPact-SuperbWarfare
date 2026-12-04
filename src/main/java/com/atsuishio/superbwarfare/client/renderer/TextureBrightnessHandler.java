@@ -47,7 +47,7 @@ public final class TextureBrightnessHandler {
             try {
                InputStream stream = newTextureLoc;
                int $i$a$_use_TextureBrightnessHandler$getBrightenedTexture$brightenedImage$1 = 0;
-               var var11 = (AutoCloseable & NativeImage)NativeImage.read(stream);
+               var var11 = (NativeImage)NativeImage.read(stream);
                Throwable var12 = null;
 
                NativeImage original;

@@ -288,7 +288,7 @@ public final class FlightRoundVisuals {
                || round instanceof SmallCannonShellEntity
                || round instanceof SmallRocketEntity
                || round instanceof MediumRocketEntity) {
-               FiredVisualFrameReference var48 = FiredVisualFrameReference.Companion.from(parameters.frameReference);
+               FiredVisualFrameReference var48 = FiredVisualFrameReference.Companion.from(parameters.frameReference());
                if (var48 != null) {
                   FiredVisualFrameReference frame = var48;
                   ResolvedProjectileProfile var49 = ProjectileProfiles.resolve(round);

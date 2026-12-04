@@ -244,7 +244,7 @@ public final class GunsightPainter {
             break;
          case SIKTE_S6:
             this.fixedTopCross(c, bx, by, paintCanvas$mil(k, 5.0), paintCanvas$mil(k, 15.0), wThin, dimColor);
-            float r = paintCanvas$mil(k, 50.0);
+            r = paintCanvas$mil(k, 50.0);
 
             for (int i = 0; i < 6; i++) {
                double start = i * 60.0 + 10.0;
@@ -292,7 +292,7 @@ public final class GunsightPainter {
             c.line(bx - paintCanvas$mil(k, 18.0), by, bx + paintCanvas$mil(k, 18.0), by, wThin, dimColor);
             c.line(bx, by - paintCanvas$mil(k, 16.0), bx, by + paintCanvas$mil(k, 6.0), wThin, dimColor);
             paintCanvas$solidPipper$default(c, pipR, color, px, py, 0.0F, 32, null);
-            float r = paintCanvas$mil(k, 46.0);
+            r = paintCanvas$mil(k, 46.0);
             float dHalf = Math.max(stroke.width(13.0F), stroke.guiSize(4.8F, 13.0F)) / 2.0F;
             this.diamondRing(c, px, py, r, 6, dHalf, color, 0.0);
             float rArc = paintCanvas$mil(k, 60.0);
@@ -308,7 +308,7 @@ public final class GunsightPainter {
             break;
          }
          case US_MG10:
-            float r = paintCanvas$mil(k, 55.0);
+            r = paintCanvas$mil(k, 55.0);
             c.ring(bx, by, r, baseStroke, color, paintCanvas$segs(targetSize, logicalSpan, r));
             paintCanvas$hollowDot(c, dotOut, dotIn, color, bx, by);
             c.line(bx - paintCanvas$mil(k, 95.0), by, bx - r - paintCanvas$mil(k, 6.0), by, wBold, color);
@@ -329,7 +329,7 @@ public final class GunsightPainter {
             break;
          case US_ASG14:
             this.brokenCross(c, bx, by, paintCanvas$mil(k, 5.0), paintCanvas$mil(k, 16.0), wThin, dimColor);
-            float r = paintCanvas$mil(k, 50.0);
+            r = paintCanvas$mil(k, 50.0);
 
             for (int q = 0; q < 4; q++) {
                double base = q * 90.0;
@@ -352,7 +352,7 @@ public final class GunsightPainter {
             float ch = paintCanvas$mil(k, 8.0);
             c.line(bx - ch, by + ch * 0.6F, bx, by, wThin, dimColor);
             c.line(bx + ch, by + ch * 0.6F, bx, by, wThin, dimColor);
-            float r = paintCanvas$mil(k, 40.0);
+            r = paintCanvas$mil(k, 40.0);
             c.ring(px, py, r, baseStroke, color, paintCanvas$segs(targetSize, logicalSpan, r));
             double[] var179 = new double[]{0.0, 90.0, 180.0, 270.0};
             double[] var137 = var179;
@@ -387,7 +387,7 @@ public final class GunsightPainter {
          }
          case UK_FERRANTI:
             c.ring(bx, by, paintCanvas$mil(k, 7.0), wThin, dimColor, 24);
-            float r = paintCanvas$mil(k, 48.0);
+            r = paintCanvas$mil(k, 48.0);
             paintCanvas$solidPipper$default(c, pipR, color, px, py, 0.0F, 32, null);
 
             for (int i = 0; i < 6; i++) {
@@ -406,7 +406,7 @@ public final class GunsightPainter {
             }
             break;
          case FR_TYPE83:
-            float r = paintCanvas$mil(k, 45.0);
+            r = paintCanvas$mil(k, 45.0);
             c.ring(bx, by, r, baseStroke, color, paintCanvas$segs(targetSize, logicalSpan, r));
             paintCanvas$hollowDot(c, dotOut, dotIn, color, bx, by);
             double[] var130 = new double[]{0.0, 90.0, 180.0, 270.0};
@@ -431,7 +431,7 @@ public final class GunsightPainter {
             break;
          case FR_T100: {
             this.brokenCross(c, bx, by, paintCanvas$mil(k, 5.0), paintCanvas$mil(k, 16.0), wThin, dimColor);
-            float r = paintCanvas$mil(k, 48.0);
+            r = paintCanvas$mil(k, 48.0);
 
             for (int i = 0; i < 8; i++) {
                c.arc(px, py, r + wThin / 2.0F, RangesKt.coerceAtLeast(r - wThin / 2.0F, 0.0F), i * 45.0 + 8.0, i * 45.0 + 37.0, color, 10);
@@ -452,7 +452,7 @@ public final class GunsightPainter {
                c.line(bx + ch, by + ch * 0.6F, bx, by, wThin, dimColor);
             }
 
-            float r = paintCanvas$mil(k, 52.0);
+            r = paintCanvas$mil(k, 52.0);
 
             for (int i = 0; i < 4; i++) {
                double start = i * 90.0 + 12.0;
@@ -514,7 +514,7 @@ public final class GunsightPainter {
             }
             break;
          case RU_PKI: {
-            float r = paintCanvas$mil(k, 50.0);
+            r = paintCanvas$mil(k, 50.0);
             c.ring(bx, by, r, baseStroke, color, paintCanvas$segs(targetSize, logicalSpan, r));
             paintCanvas$hollowDot(c, dotOut, dotIn, color, bx, by);
             this.brokenCross(c, bx, by, paintCanvas$mil(k, 10.0), paintCanvas$mil(k, 44.0), wThin, color);
@@ -552,7 +552,7 @@ public final class GunsightPainter {
          case RU_ASP5N:
             this.brokenCross(c, bx, by, paintCanvas$mil(k, 5.0), paintCanvas$mil(k, 16.0), wThin, dimColor);
             paintCanvas$solidPipper$default(c, pipR, color, px, py, 0.0F, 32, null);
-            float r = paintCanvas$mil(k, 48.0);
+            r = paintCanvas$mil(k, 48.0);
 
             for (int i = 0; i < 6; i++) {
                c.arc(px, py, r + wMain / 2.0F, RangesKt.coerceAtLeast(r - wMain / 2.0F, 0.0F), i * 60.0 + 10.0, i * 60.0 + 50.0, color, 14);
@@ -572,7 +572,7 @@ public final class GunsightPainter {
             float ch = paintCanvas$mil(k, 8.0);
             c.line(bx - ch, by + ch * 0.6F, bx, by, wThin, dimColor);
             c.line(bx + ch, by + ch * 0.6F, bx, by, wThin, dimColor);
-            float r = paintCanvas$mil(k, 48.0);
+            r = paintCanvas$mil(k, 48.0);
             c.ring(px, py, r, baseStroke, color, paintCanvas$segs(targetSize, logicalSpan, r));
             c.arc(px, py, r - paintCanvas$mil(k, 4.0), RangesKt.coerceAtLeast(r - paintCanvas$mil(k, 4.0) - wBold, 0.0F), 0.0, 225.0, color, 40);
             double[] var162 = new double[]{0.0, 90.0, 180.0, 270.0};
@@ -597,7 +597,7 @@ public final class GunsightPainter {
             break;
          case RU_ASP17:
             this.brokenCross(c, bx, by, paintCanvas$mil(k, 5.0), paintCanvas$mil(k, 15.0), wThin, dimColor);
-            float r = paintCanvas$mil(k, 50.0);
+            r = paintCanvas$mil(k, 50.0);
             c.ring(px, py, r, baseStroke, color, paintCanvas$segs(targetSize, logicalSpan, r));
 
             for (int i = 0; i < 9; i++) {
@@ -661,7 +661,7 @@ public final class GunsightPainter {
             }
             break;
          case HELI_PKV:
-            float r = paintCanvas$mil(k, 45.0);
+            r = paintCanvas$mil(k, 45.0);
             c.ring(bx, by, r, baseStroke, color, paintCanvas$segs(targetSize, logicalSpan, r));
             paintCanvas$hollowDot(c, dotOut, dotIn, color, bx, by);
             c.line(bx - paintCanvas$mil(k, 82.0), by, bx - paintCanvas$mil(k, 7.0), by, baseStroke, color);
@@ -692,7 +692,7 @@ public final class GunsightPainter {
             break;
          case HELI_ASP17V:
             this.brokenCross(c, bx, by, paintCanvas$mil(k, 5.0), paintCanvas$mil(k, 15.0), wThin, dimColor);
-            float r = paintCanvas$mil(k, 45.0);
+            r = paintCanvas$mil(k, 45.0);
             c.ring(px, py, r, baseStroke, color, paintCanvas$segs(targetSize, logicalSpan, r));
             c.arc(px, py, r - paintCanvas$mil(k, 4.0), RangesKt.coerceAtLeast(r - paintCanvas$mil(k, 4.0) - baseStroke, 0.0F), 0.0, 240.0, color, 32);
             c.line(px - paintCanvas$mil(k, 78.0), py, px - r - paintCanvas$mil(k, 5.0), py, wBold, color);
@@ -718,7 +718,7 @@ public final class GunsightPainter {
             }
             break;
          case HELI_Z9:
-            float r = paintCanvas$mil(k, 50.0);
+            r = paintCanvas$mil(k, 50.0);
             c.ring(bx, by, r, baseStroke, color, paintCanvas$segs(targetSize, logicalSpan, r));
             paintCanvas$hollowDot(c, dotOut, dotIn, color, bx, by);
             double[] deg = new double[]{0.0, 90.0, 180.0, 270.0};

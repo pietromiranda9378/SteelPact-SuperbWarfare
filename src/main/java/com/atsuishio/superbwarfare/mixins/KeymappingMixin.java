@@ -23,14 +23,14 @@ public class KeymappingMixin {
 
    @Inject(method = "isDown()Z", at = @At("HEAD"), cancellable = true)
    private void superbwarfare$suppressOrdinaryVehicleOverlap(CallbackInfoReturnable<Boolean> cir) {
-      if (VehicleControlBindings.shouldSuppress((KeyMapping)this)) {
+      if (VehicleControlBindings.shouldSuppress((KeyMapping)(Object)this)) {
          cir.setReturnValue(false);
       }
    }
 
    @Inject(method = "consumeClick()Z", at = @At("HEAD"), cancellable = true)
    public void consumeClick(CallbackInfoReturnable<Boolean> cir) {
-      if (VehicleControlBindings.shouldSuppress((KeyMapping)this)) {
+      if (VehicleControlBindings.shouldSuppress((KeyMapping)(Object)this)) {
          this.clickCount = 0;
          cir.setReturnValue(false);
       } else {
@@ -61,7 +61,7 @@ public class KeymappingMixin {
 
    @Inject(method = "same(Lnet/minecraft/client/KeyMapping;)Z", at = @At("HEAD"), cancellable = true)
    private void superbwarfare$hideManagedControlConflict(KeyMapping other, CallbackInfoReturnable<Boolean> cir) {
-      KeyMapping self = (KeyMapping)this;
+      KeyMapping self = (KeyMapping)(Object)this;
       if (VehicleControlBindings.shouldSuppressConflict(self, other)) {
          cir.setReturnValue(false);
       } else if (VehicleControlBindings.hasSameGroupKeyConflict(self, other)) {
@@ -71,7 +71,7 @@ public class KeymappingMixin {
 
    @Inject(method = "compareTo(Lnet/minecraft/client/KeyMapping;)I", at = @At("HEAD"), cancellable = true)
    private void superbwarfare$orderManagedControlCategories(KeyMapping other, CallbackInfoReturnable<Integer> cir) {
-      KeyMapping self = (KeyMapping)this;
+      KeyMapping self = (KeyMapping)(Object)this;
       String selfCategory = self.getCategory();
       String otherCategory = other.getCategory();
       if (!selfCategory.equals(otherCategory)) {
@@ -84,7 +84,7 @@ public class KeymappingMixin {
    }
 
    public boolean hasKeyModifierConflict(KeyMapping other) {
-      KeyMapping self = (KeyMapping)this;
+      KeyMapping self = (KeyMapping)(Object)this;
       if (VehicleControlBindings.shouldSuppressConflict(self, other)) {
          return false;
       } else {

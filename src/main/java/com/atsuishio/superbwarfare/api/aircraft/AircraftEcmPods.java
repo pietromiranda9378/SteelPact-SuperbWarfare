@@ -164,26 +164,26 @@ public final class AircraftEcmPods {
       int extraChaff = 0;
       AircraftEcmPods sharedPylons = this;
 
-      AircraftEcmPods $this$extraCartridges_u24lambda_u246;
+      Object $this$extraCartridges_u24lambda_u246;
       try {
          $this$extraCartridges_u24lambda_u246 = sharedPylons;
          int $i$a$_runCatching_AircraftEcmPods$extraCartridges$shared$1 = 0;
-         $this$extraCartridges_u24lambda_u246 = (AircraftEcmPods)((Object)(AircraftStoreAttachment.INSTANCE.sharedAdapters(definition)));
+         $this$extraCartridges_u24lambda_u246 = (AircraftStoreAttachment.INSTANCE.sharedAdapters(definition)));
       } catch (Throwable var32) {
-         $this$extraCartridges_u24lambda_u246 = (AircraftEcmPods)((Object)(ResultKt.createFailure(var32)));
+         $this$extraCartridges_u24lambda_u246 = (ResultKt.createFailure(var32)));
       }
 
       Map var36 = MapsKt.emptyMap();
       Map shared = (Map)((($this$extraCartridges_u24lambda_u246) instanceof kotlin.Result.Failure) ? var36 : $this$extraCartridges_u24lambda_u246);
       $this$extraCartridges_u24lambda_u246 = this;
 
-      AircraftEcmPods $this$extraCartridges_u24lambda_u247;
+      Object $this$extraCartridges_u24lambda_u247;
       try {
          $this$extraCartridges_u24lambda_u247 = $this$extraCartridges_u24lambda_u246;
          int $i$a$_runCatching_AircraftEcmPods$extraCartridges$sharedPylons$1 = 0;
-         $this$extraCartridges_u24lambda_u247 = (AircraftEcmPods)((Object)(AircraftStoreAttachment.INSTANCE.sharedPylonAdapters(definition)));
+         $this$extraCartridges_u24lambda_u247 = (AircraftStoreAttachment.INSTANCE.sharedPylonAdapters(definition)));
       } catch (Throwable var31) {
-         $this$extraCartridges_u24lambda_u247 = (AircraftEcmPods)((Object)(ResultKt.createFailure(var31)));
+         $this$extraCartridges_u24lambda_u247 = (ResultKt.createFailure(var31)));
       }
 
       Map var42 = MapsKt.emptyMap();
@@ -297,13 +297,13 @@ public final class AircraftEcmPods {
 
                   AircraftEcmPods var50 = this;
 
-                  AircraftEcmPods $this$extraCartridges_u24lambda_u2412;
+                  Object $this$extraCartridges_u24lambda_u2412;
                   try {
                      $this$extraCartridges_u24lambda_u2412 = var50;
                      int $i$a$_runCatching_AircraftEcmPods$extraCartridges$pylon$1 = 0;
-                     $this$extraCartridges_u24lambda_u2412 = (AircraftEcmPods)((Object)(AircraftStoreAttachment.INSTANCE.pylonAdapter(mount, sharedPylonsx, shared)));
+                     $this$extraCartridges_u24lambda_u2412 = (AircraftStoreAttachment.INSTANCE.pylonAdapter(mount, sharedPylonsx, shared)));
                   } catch (Throwable var30) {
-                     $this$extraCartridges_u24lambda_u2412 = (AircraftEcmPods)((Object)(ResultKt.createFailure(var30)));
+                     $this$extraCartridges_u24lambda_u2412 = (ResultKt.createFailure(var30)));
                   }
 
                   AircraftStoreAttachment.PylonAdapter pylon = (AircraftStoreAttachment.PylonAdapter)(
@@ -316,13 +316,13 @@ public final class AircraftEcmPods {
 
                   $this$extraCartridges_u24lambda_u2412 = this;
 
-                  AircraftEcmPods $this$extraCartridges_u24lambda_u2413;
+                  Object $this$extraCartridges_u24lambda_u2413;
                   try {
                      $this$extraCartridges_u24lambda_u2413 = $this$extraCartridges_u24lambda_u2412;
                      int $i$a$_runCatching_AircraftEcmPods$extraCartridges$adapter$1 = 0;
-                     $this$extraCartridges_u24lambda_u2413 = (AircraftEcmPods)((Object)(AircraftStoreAttachment.INSTANCE.adapter(mount, fitted, id, shared)));
+                     $this$extraCartridges_u24lambda_u2413 = (AircraftStoreAttachment.INSTANCE.adapter(mount, fitted, id, shared)));
                   } catch (Throwable var29) {
-                     $this$extraCartridges_u24lambda_u2413 = (AircraftEcmPods)((Object)(ResultKt.createFailure(var29)));
+                     $this$extraCartridges_u24lambda_u2413 = (ResultKt.createFailure(var29)));
                   }
 
                   AircraftStoreAttachment.RackAdapter adapter = (AircraftStoreAttachment.RackAdapter)(

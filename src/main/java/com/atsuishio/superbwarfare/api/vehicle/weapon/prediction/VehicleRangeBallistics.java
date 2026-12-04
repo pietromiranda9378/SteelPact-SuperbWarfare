@@ -116,7 +116,7 @@ public final class VehicleRangeBallistics {
       VehicleRangeBallistics var0, NominalShotSnapshot var1, Vec3 var2, Function1 var3, int var4, Object var5
    ) {
       if ((var4 & 4) != 0) {
-         var3 = VehicleRangeBallistics::solve$lambda$0;
+         var3 = _a0 -> VehicleRangeBallistics.solve$lambda$0((Vec3)_a0);
       }
 
       return var0.solve(var1, var2, var3);

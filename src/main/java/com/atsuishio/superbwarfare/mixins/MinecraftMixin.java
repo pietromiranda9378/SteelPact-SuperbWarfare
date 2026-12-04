@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class MinecraftMixin {
    @Inject(method = "handleKeybinds()V", at = @At("HEAD"), cancellable = true)
    private void handleKeybinds(CallbackInfo ci) {
-      Minecraft minecraft = (Minecraft)this;
+      Minecraft minecraft = (Minecraft)(Object)this;
       LocalPlayer player = minecraft.player;
       Options options = minecraft.options;
       if (player != null && player.getVehicle() instanceof VehicleEntity vehicle) {

@@ -431,7 +431,7 @@ public final class AircraftRearmPolicy {
                String item = var10000;
                $i$f$filterTo = line.getItemsNeeded();
                if ($i$f$filterTo > 0) {
-                  totalRequired.merge(item, $i$f$filterTo, (_a0, _a1) -> AircraftRearmPolicy.plan$lambda$6(tmp0, _a0, _a1));
+                  totalRequired.merge(item, $i$f$filterTo, Integer::sum);
                }
             }
          }
@@ -487,7 +487,7 @@ public final class AircraftRearmPolicy {
                int totalRestored = freeUnits + addedUnits;
                if (takeItems > 0) {
                   pool.put(item, haveItems - takeItems);
-                  consume.merge(item, takeItems, (_a0, _a1) -> AircraftRearmPolicy.plan$lambda$8(tmp0, _a0, _a1));
+                  consume.merge(item, takeItems, Integer::sum);
                }
 
                if (totalRestored > 0 || linex.getFreePylonRestore()) {

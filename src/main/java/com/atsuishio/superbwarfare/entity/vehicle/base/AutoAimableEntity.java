@@ -303,7 +303,7 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
                      }
 
                      label160: {
-                        Level var28 = this.level();
+                        Level var28 = (Level)this.level();
                         Intrinsics.checkNotNullExpressionValue(var28, "level(...)");
                         Entity target = EntityFindUtil.findEntity(var28, this.getTargetUUID());
                         if (target != null && SeekTool.NOT_IN_SMOKE.test(target)) {
@@ -428,7 +428,7 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
       int $i$a$_let_AutoAimableEntity$seekNearLivingEntity$1 = 0;
       List target = this.level().getEntitiesOfClass(Entity.class, box, _a0 -> AutoAimableEntity.seekNearLivingEntity$lambda$4$lambda$1((Entity)_a0));
       int $i$a$_also_AutoAimableEntity$seekNearLivingEntity$1$2 = 0;
-      Level var10000 = this.level();
+      Level var10000 = (Level)this.level();
       Intrinsics.checkNotNullExpressionValue(var10000, "level(...)");
       Intrinsics.checkNotNull(box);
       Intrinsics.checkNotNull(target);
@@ -503,7 +503,7 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
    public void rayShoot(@Nullable LivingEntity living, @NotNull Entity target, @NotNull GunData gunData) {
       Intrinsics.checkNotNullParameter(target, "target");
       Intrinsics.checkNotNullParameter(gunData, "gunData");
-      Level var10000 = this.level();
+      Level var10000 = (Level)this.level();
       Intrinsics.checkNotNull(var10000, "null cannot be cast to non-null type net.minecraft.server.level.ServerLevel");
       ServerLevel serverLevel = (ServerLevel)var10000;
       SimpleParticleType var10001 = ParticleTypes.END_ROD;
@@ -546,7 +546,7 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
    public final void findNearEntity(@NotNull Vec3 vec, @NotNull GunData gunData, @Nullable Entity shooter) {
       Intrinsics.checkNotNullParameter(vec, "vec");
       Intrinsics.checkNotNullParameter(gunData, "gunData");
-      Level var6 = this.level();
+      Level var6 = (Level)this.level();
       ServerLevel var10000 = var6 instanceof ServerLevel ? (ServerLevel)var6 : null;
       if ((var6 instanceof ServerLevel ? (ServerLevel)var6 : null) != null) {
          ServerLevel serverLevel = var10000;

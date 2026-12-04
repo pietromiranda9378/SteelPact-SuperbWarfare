@@ -1272,7 +1272,7 @@ public final class AircraftLoadoutScreen extends Screen {
 
    private final AircraftLoadoutZonePlanner.AffordableCap baySliderCap(AircraftMountView mount, AircraftStoreView store, int maxCopies) {
       List ladder = CollectionsKt.toList((Iterable)(new IntRange(1, RangesKt.coerceAtLeast(maxCopies, 1))));
-      return AircraftLoadoutZonePlanner.INSTANCE.findAffordableCap(ladder, _a0 -> AircraftLoadoutScreen.baySliderCap$lambda$45(this, mount, store, _a0));
+      return AircraftLoadoutZonePlanner.INSTANCE.findAffordableCap(ladder, _a0 -> AircraftLoadoutScreen.baySliderCap$lambda$45(this, mount, store, ((Number)_a0).intValue()));
    }
 
    private final void hover(int mx, int my, int x, int y, int w, int h, AircraftLoadoutScreen.Quote quote, String title) {

@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ClientImpactRemovalMixin {
    @Inject(method = "removeEntity", at = @At("HEAD"), cancellable = true)
    private void sbw$showImpactBeforeRemoval(int id, RemovalReason reason, CallbackInfo callback) {
-      if (ClientImpactRemoval.defer((ClientLevel)this, id, reason)) {
+      if (ClientImpactRemoval.defer((ClientLevel)(Object)this, id, reason)) {
          callback.cancel();
       }
    }

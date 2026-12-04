@@ -66,17 +66,17 @@ public final class CustomData {
    @JvmField
    @NotNull
    public static final DataMap<DefaultMobGunData> MOB_GUNS = DataLoader.createData$default(
-      DataLoader.INSTANCE, "sbw/mob_guns", DefaultMobGunData.class, false, false, CustomData::MOB_GUNS$lambda$5, 12, null
+      DataLoader.INSTANCE, "sbw/mob_guns", DefaultMobGunData.class, false, false, _a0 -> CustomData.MOB_GUNS$lambda$5((Map)_a0), 12, null
    );
    @JvmField
    @NotNull
    public static final DataMap<DefaultGunResource> GUN_RESOURCE = DataLoader.createResource$default(
-      DataLoader.INSTANCE, "sbw/guns", DefaultGunResource.class, false, CustomData::GUN_RESOURCE$lambda$6, 4, null
+      DataLoader.INSTANCE, "sbw/guns", DefaultGunResource.class, false, _a0 -> CustomData.GUN_RESOURCE$lambda$6((Map)_a0), 4, null
    );
    @JvmField
    @NotNull
    public static final DataMap<DefaultVehicleResource> VEHICLE_RESOURCE = DataLoader.createResource$default(
-      DataLoader.INSTANCE, "sbw/vehicles", DefaultVehicleResource.class, false, CustomData::VEHICLE_RESOURCE$lambda$7, 4, null
+      DataLoader.INSTANCE, "sbw/vehicles", DefaultVehicleResource.class, false, _a0 -> CustomData.VEHICLE_RESOURCE$lambda$7((Map)_a0), 4, null
    );
 
    private CustomData() {

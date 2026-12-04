@@ -134,16 +134,16 @@ public final class PerfProbe {
                   if (file.isFile()) {
                      PerfProbe label = this;
 
-                     PerfProbe $this$onClientTick_u24lambda_u240;
+                     Object $this$onClientTick_u24lambda_u240;
                      try {
                         $this$onClientTick_u24lambda_u240 = label;
                         int $i$a$_runCatching_PerfProbe$onClientTick$parts$1 = 0;
                         CharSequence batch = StringsKt.trim(FilesKt.readText$default(file, null, 1, null)).toString();
                         Regex $this$none$iv = new Regex("\\s+");
                         byte $i$f$none = 0;
-                        $this$onClientTick_u24lambda_u240 = (PerfProbe)((Object)($this$none$iv.split(batch, $i$f$none)));
+                        $this$onClientTick_u24lambda_u240 = ($this$none$iv.split(batch, $i$f$none)));
                      } catch (Throwable var16) {
-                        $this$onClientTick_u24lambda_u240 = (PerfProbe)((Object)(ResultKt.createFailure(var16)));
+                        $this$onClientTick_u24lambda_u240 = (ResultKt.createFailure(var16)));
                      }
 
                      List var21 = CollectionsKt.emptyList();
@@ -647,18 +647,18 @@ public final class PerfProbe {
    private final long allocatedBytes() {
       PerfProbe var1 = this;
 
-      PerfProbe $this$allocatedBytes_u24lambda_u2424;
+      Object $this$allocatedBytes_u24lambda_u2424;
       try {
          $this$allocatedBytes_u24lambda_u2424 = var1;
          int $i$a$_runCatching_PerfProbe$allocatedBytes$1 = 0;
          ThreadMXBean var10000 = ManagementFactory.getThreadMXBean();
          Intrinsics.checkNotNull(var10000, "null cannot be cast to non-null type com.sun.management.ThreadMXBean");
          com.sun.management.ThreadMXBean bean = (com.sun.management.ThreadMXBean)var10000;
-         $this$allocatedBytes_u24lambda_u2424 = (PerfProbe)((Object)(bean.isThreadAllocatedMemorySupported() && bean.isThreadAllocatedMemoryEnabled()
+         $this$allocatedBytes_u24lambda_u2424 = (bean.isThreadAllocatedMemorySupported() && bean.isThreadAllocatedMemoryEnabled()
                ? bean.getThreadAllocatedBytes(Thread.currentThread().getId())
                : -1L));
       } catch (Throwable var5) {
-         $this$allocatedBytes_u24lambda_u2424 = (PerfProbe)((Object)(ResultKt.createFailure(var5)));
+         $this$allocatedBytes_u24lambda_u2424 = (ResultKt.createFailure(var5)));
       }
 
       Long var8 = -1L;
@@ -687,7 +687,7 @@ public final class PerfProbe {
                var20 = "?";
             }
 
-            counts.merge(var20, 1, (_a0, _a1) -> PerfProbe.entityTypes$lambda$25(tmp0, _a0, _a1));
+            counts.merge(var20, 1, Integer::sum);
          }
 
          Set var19 = counts.entrySet();

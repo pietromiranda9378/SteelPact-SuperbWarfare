@@ -102,7 +102,7 @@ public class IffItem extends Item implements ICurioItem {
                      long scanStarted = NetworkTelemetry.INSTANCE.isEnabled() ? System.nanoTime() : 0L;
                      Iterable var11 = level.getAllEntities();
                      Intrinsics.checkNotNullExpressionValue(var11, "getAllEntities(...)");
-                     List entities = SequencesKt.toList(SequencesKt.filter(CollectionsKt.asSequence(var11), IffItem.Companion::onIFFItemServerTick$lambda$0));
+                     List entities = SequencesKt.toList(SequencesKt.filter(CollectionsKt.asSequence(var11), _a0 -> IffItem.Companion.onIFFItemServerTick$lambda$0((Entity)_a0)));
                      List players = server.getPlayerList().getPlayers();
 
                      for (ServerPlayer player : players) {

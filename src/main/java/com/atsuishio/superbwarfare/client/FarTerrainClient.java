@@ -184,7 +184,7 @@ public final class FarTerrainClient implements BlockAndTintGetter {
             radius = 0;
          } else if (ticks % 5L == 0L) {
             Iterable var23 = terrain.keySet();
-            var destination$iv = (Collection & LongOpenHashSet)(new LongOpenHashSet());
+            var destination$iv = (LongOpenHashSet)(new LongOpenHashSet());
             int $i$f$filterTo = 0;
 
             for (Object element$iv : var23) {

@@ -65,13 +65,7 @@ public final class ClientProjectileTerrainImpacts {
    @NotNull
    private static final ClientVisualTerrainContacts<ClientProjectileTerrainImpacts.Step, ClientProjectileTerrainImpacts.Contact> contacts = new ClientVisualTerrainContacts<>(
       (Function1<? super ClientProjectileTerrainImpacts.Step, ClientVisualTerrainContacts.Read<ClientProjectileTerrainImpacts.Contact>>)(
-         new Function1<ClientProjectileTerrainImpacts.Step, ClientVisualTerrainContacts.Read<ClientProjectileTerrainImpacts.Contact>>(INSTANCE) {
-            public final ClientVisualTerrainContacts.Read<ClientProjectileTerrainImpacts.Contact> invoke(ClientProjectileTerrainImpacts.Step p0) {
-               Intrinsics.checkNotNullParameter(p0, "p0");
-               return ((ClientProjectileTerrainImpacts)this.receiver).read(p0);
-            }
-
-         }
+         (p -> ((ClientProjectileTerrainImpacts)(INSTANCE)).read(p0))
       ),
       (Function2<? super UUID, ? super ClientProjectileTerrainImpacts.Contact, Unit>)(
          new Function2<UUID, ClientProjectileTerrainImpacts.Contact, Unit>() {

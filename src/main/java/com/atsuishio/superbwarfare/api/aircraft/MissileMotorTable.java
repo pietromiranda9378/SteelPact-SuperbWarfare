@@ -85,13 +85,13 @@ public final class MissileMotorTable {
       Intrinsics.checkNotNullParameter(store, "store");
       MissileMotorTable var2 = this;
 
-      MissileMotorTable $this$resolve_u24lambda_u240;
+      Object $this$resolve_u24lambda_u240;
       try {
          $this$resolve_u24lambda_u240 = var2;
          int $i$a$_runCatching_MissileMotorTable$resolve$1 = 0;
-         $this$resolve_u24lambda_u240 = (MissileMotorTable)((Object)(table.resolve(store)));
+         $this$resolve_u24lambda_u240 = (table.resolve(store)));
       } catch (Throwable var5) {
-         $this$resolve_u24lambda_u240 = (MissileMotorTable)((Object)(ResultKt.createFailure(var5)));
+         $this$resolve_u24lambda_u240 = (ResultKt.createFailure(var5)));
       }
 
       return (MissileMotorTable.Entry)((($this$resolve_u24lambda_u240) instanceof kotlin.Result.Failure) ? null : $this$resolve_u24lambda_u240);
@@ -533,7 +533,7 @@ public final class MissileMotorTable {
    // $VF: synthetic method
    public static MissileMotorTable.Table parse$superbwarfare$default(MissileMotorTable var0, Collection var1, Function2 var2, int var3, Object var4) {
       if ((var3 & 2) != 0) {
-         var2 = MissileMotorTable::parse$lambda$18;
+         var2 = (_a0, _a1) -> MissileMotorTable.parse$lambda$18((String)_a0, (Exception)_a1);
       }
 
       return var0.parse$superbwarfare(var1, var2);
@@ -1321,13 +1321,13 @@ public final class MissileMotorTable {
             JsonElement value = (JsonElement)element$iv$iv$iv.getValue();
             MissileMotorTable.Listener var20 = this;
 
-            MissileMotorTable.Listener $this$apply_u24lambda_u242_u24lambda_u240;
+            Object $this$apply_u24lambda_u242_u24lambda_u240;
             try {
                $this$apply_u24lambda_u242_u24lambda_u240 = var20;
                int $i$a$_runCatching_MissileMotorTable$Listener$apply$files$1$1 = 0;
-               $this$apply_u24lambda_u242_u24lambda_u240 = (MissileMotorTable.Listener)((Object)(value.getAsJsonObject()));
+               $this$apply_u24lambda_u242_u24lambda_u240 = (value.getAsJsonObject()));
             } catch (Throwable var27) {
-               $this$apply_u24lambda_u242_u24lambda_u240 = (MissileMotorTable.Listener)((Object)(ResultKt.createFailure(var27)));
+               $this$apply_u24lambda_u242_u24lambda_u240 = (ResultKt.createFailure(var27)));
             }
 
             if ((($this$apply_u24lambda_u242_u24lambda_u240) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$apply_u24lambda_u242_u24lambda_u240)).exception : null) != null) {

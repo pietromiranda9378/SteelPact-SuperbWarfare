@@ -233,13 +233,13 @@ public final class AircraftArmamentNetwork {
 
          AircraftArmamentNetwork var10 = this;
 
-         AircraftArmamentNetwork $this$parseRequest_u24lambda_u244x;
+         Object $this$parseRequest_u24lambda_u244x;
          try {
             $this$parseRequest_u24lambda_u244x = var10;
             int $i$a$_runCatching_AircraftArmamentNetwork$parseRequest$1 = 0;
-            $this$parseRequest_u24lambda_u244x = (AircraftArmamentNetwork)((Object)(JsonParser.parseString(text).getAsJsonObject()));
+            $this$parseRequest_u24lambda_u244x = (JsonParser.parseString(text).getAsJsonObject()));
          } catch (Throwable var9) {
-            $this$parseRequest_u24lambda_u244x = (AircraftArmamentNetwork)((Object)(ResultKt.createFailure(var9)));
+            $this$parseRequest_u24lambda_u244x = (ResultKt.createFailure(var9)));
          }
 
          return (JsonObject)((($this$parseRequest_u24lambda_u244x) instanceof kotlin.Result.Failure) ? null : $this$parseRequest_u24lambda_u244x);

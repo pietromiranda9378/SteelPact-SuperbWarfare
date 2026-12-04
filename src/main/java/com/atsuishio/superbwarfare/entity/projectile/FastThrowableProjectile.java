@@ -1447,16 +1447,16 @@ public abstract class FastThrowableProjectile
                         ClientImpactClip.Contact var36;
                         if (touched != null) {
                            int $i$a$_takeUnless_FastThrowableProjectile$stepOnce$contact$1 = 0;
-                           var36 = !touched.passes ? touched : null;
+                           var36 = !touched.getPasses() ? touched : null;
                         } else {
                            var36 = null;
                         }
 
                         ClientImpactClip.Contact contact = var36;
-                        if (touched != null && touched.passes) {
-                           Entity var40 = touched.entity;
-                           Intrinsics.checkNotNull(touched.entity);
-                           var44 = touched.point;
+                        if (touched != null && touched.getPasses()) {
+                           Entity var40 = touched.getEntity();
+                           Intrinsics.checkNotNull(touched.getEntity());
+                           var44 = touched.getPoint();
                            Intrinsics.checkNotNull(stepVelocity);
                            double factor = this.contactPassVelocityFactor(var40, var44, stepStart, stepVelocity);
                            if (factor != 1.0) {
@@ -1465,21 +1465,21 @@ public abstract class FastThrowableProjectile
                               this.setPos(pass.end.add(blend));
                               this.setDeltaMovement(pass.velocity);
                               PassedBody var37 = this.passedBody;
-                              Entity var41 = touched.entity;
-                              Intrinsics.checkNotNull(touched.entity);
+                              Entity var41 = touched.getEntity();
+                              Intrinsics.checkNotNull(touched.getEntity());
                               var37.passed(var41.getId(), super.tickCount);
                            }
                         }
 
                         Vec3 predicted = this.clientImpact.predictedFor(super.tickCount);
-                        Vec3 stopAt = this.clientImpact.nearer(stepStart, contact != null ? contact.point : null, predicted);
+                        Vec3 stopAt = this.clientImpact.nearer(stepStart, contact != null ? contact.getPoint() : null, predicted);
                         if (stopAt != null) {
                            boolean own;
                            label207: {
-                              own = contact != null && stopAt == contact.point;
+                              own = contact != null && stopAt == contact.getPoint();
                               if (own) {
                                  Intrinsics.checkNotNull(contact);
-                                 if (contact.entity != null) {
+                                 if (contact.getEntity() != null) {
                                     var46 = true;
                                     break label207;
                                  }
@@ -1492,7 +1492,7 @@ public abstract class FastThrowableProjectile
                            int var10005;
                            if (own) {
                               Intrinsics.checkNotNull(contact);
-                              var10005 = contact.entity != null ? contact.entity.getId() : -1;
+                              var10005 = contact.getEntity() != null ? contact.getEntity().getId() : -1;
                            } else {
                               var10005 = -1;
                            }
@@ -2206,8 +2206,8 @@ public abstract class FastThrowableProjectile
                double gravity = this.getGravity();
                double dragProduct = 0.9999999607572647;
                RocketMotorFlight motor = this.rocketMotorFlight;
-               Function2 unstep = (_a0, _a1) -> FastThrowableProjectile.acceptBallisticState$lambda$47(motor, gravity, dragProduct, _a0, _a1);
-               Function1 pathAt = _a0 -> FastThrowableProjectile.acceptBallisticState$lambda$48(tick, position, velocity, this, unstep, _a0);
+               Function2 unstep = (_a0, _a1) -> FastThrowableProjectile.acceptBallisticState$lambda$47(motor, gravity, dragProduct, ((Number)_a0).intValue(), (Vec3)_a1);
+               Function1 pathAt = _a0 -> FastThrowableProjectile.acceptBallisticState$lambda$48(tick, position, velocity, this, unstep, ((Number)_a0).intValue());
                Pair aligned = BallisticSync.INSTANCE
                   .alignAt(
                      tick,

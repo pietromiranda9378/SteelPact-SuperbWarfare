@@ -20,7 +20,7 @@ public abstract class FarParticleDeliveryMixin {
    private boolean sbw$farParticleRange(
       BlockPos origin, Position target, double normal, ServerPlayer player, boolean force, double x, double y, double z, Packet<?> packet
    ) {
-      return ProjectileCollisionQueries.allowsEffectCenter((ServerLevel)this, x, y, z)
+      return ProjectileCollisionQueries.allowsEffectCenter((ServerLevel)(Object)this, x, y, z)
          && (origin.closerToCenterThan(target, normal) || force && FarTerrainServer.admitsEffect(player, x, z));
    }
 }

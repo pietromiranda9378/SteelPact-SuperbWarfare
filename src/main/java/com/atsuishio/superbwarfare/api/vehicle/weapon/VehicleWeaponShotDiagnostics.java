@@ -404,8 +404,8 @@ public final class VehicleWeaponShotDiagnostics {
             vehicle = var10000;
             Entity var4 = parameters.shooter;
             var10001 = var4 instanceof LivingEntity ? (LivingEntity)var4 : null;
-            if (parameters.frameReference != null) {
-               var10002 = parameters.frameReference.getWeaponName();
+            if (parameters.frameReference() != null) {
+               var10002 = parameters.frameReference().getWeaponName();
                if (var10002 != null) {
                   break label35;
                }

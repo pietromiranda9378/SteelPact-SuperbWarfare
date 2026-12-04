@@ -584,14 +584,7 @@ public final class AircraftLoadoutZonePlanner {
    ) {
       if ((var6 & 16) != 0) {
          var5 = (Function3)(
-            new Function3<Map<String, ? extends String>, String, String, Map<String, ? extends String>>(var1.getDefinition().getLoadoutRules()) {
-               public final Map<String, String> invoke(Map<String, String> p0, String p1, String p2) {
-                  Intrinsics.checkNotNullParameter(p0, "p0");
-                  Intrinsics.checkNotNullParameter(p1, "p1");
-                  return ((AircraftLoadoutRules)this.receiver).planChange(p0, p1, p2);
-               }
-
-            }
+            ((p0, p1, p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, p1, p2))
          );
       }
 
@@ -632,14 +625,7 @@ public final class AircraftLoadoutZonePlanner {
    ) {
       if ((var4 & 4) != 0) {
          var3 = (Function3)(
-            new Function3<Map<String, ? extends String>, String, String, Map<String, ? extends String>>(var1.getDefinition().getLoadoutRules()) {
-               public final Map<String, String> invoke(Map<String, String> p0, String p1, String p2) {
-                  Intrinsics.checkNotNullParameter(p0, "p0");
-                  Intrinsics.checkNotNullParameter(p1, "p1");
-                  return ((AircraftLoadoutRules)this.receiver).planChange(p0, p1, p2);
-               }
-
-            }
+            ((p0, p1, p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, p1, p2))
          );
       }
 
@@ -1049,14 +1035,7 @@ public final class AircraftLoadoutZonePlanner {
    ) {
       if ((var6 & 16) != 0) {
          var5 = (Function3)(
-            new Function3<Map<String, ? extends String>, String, String, Map<String, ? extends String>>(var1.getDefinition().getLoadoutRules()) {
-               public final Map<String, String> invoke(Map<String, String> p0, String p1, String p2) {
-                  Intrinsics.checkNotNullParameter(p0, "p0");
-                  Intrinsics.checkNotNullParameter(p1, "p1");
-                  return ((AircraftLoadoutRules)this.receiver).planChange(p0, p1, p2);
-               }
-
-            }
+            ((p0, p1, p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, p1, p2))
          );
       }
 
@@ -1212,14 +1191,7 @@ public final class AircraftLoadoutZonePlanner {
    ) {
       if ((var4 & 4) != 0) {
          var3 = (Function3)(
-            new Function3<Map<String, ? extends String>, String, String, Map<String, ? extends String>>(var1.getDefinition().getLoadoutRules()) {
-               public final Map<String, String> invoke(Map<String, String> p0, String p1, String p2) {
-                  Intrinsics.checkNotNullParameter(p0, "p0");
-                  Intrinsics.checkNotNullParameter(p1, "p1");
-                  return ((AircraftLoadoutRules)this.receiver).planChange(p0, p1, p2);
-               }
-
-            }
+            ((p0, p1, p2) -> ((AircraftLoadoutRules)(var1.getDefinition().getLoadoutRules())).planChange((Map)p0, p1, p2))
          );
       }
 

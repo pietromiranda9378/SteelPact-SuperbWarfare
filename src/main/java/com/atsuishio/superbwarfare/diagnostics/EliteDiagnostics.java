@@ -433,7 +433,7 @@ public final class EliteDiagnostics {
 
       var10003[var10004] = TuplesKt.to(var10005, var67);
       Map var64 = MapsKt.mapOf(var40);
-      Function1 var68 = _a0 -> EliteDiagnostics.open$lambda$12(side, _a0);
+      Function1 var68 = _a0 -> EliteDiagnostics.open$lambda$12(side, (String)_a0);
       Object var26 = null;
       byte var27 = 48;
       Function1 var28 = var68;

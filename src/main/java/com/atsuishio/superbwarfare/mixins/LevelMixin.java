@@ -34,7 +34,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class LevelMixin {
    @Inject(method = "getBlockState", at = @At("HEAD"), cancellable = true)
    private void sbw$loadedProjectileBlock(BlockPos pos, CallbackInfoReturnable<BlockState> cir) {
-      Level level = (Level)this;
+      Level level = (Level)(Object)this;
       if (ProjectileCollisionQueries.inScope(level)) {
          cir.setReturnValue(ProjectileCollisionQueries.blockState((ServerLevel)level, pos));
       }
@@ -42,7 +42,7 @@ public abstract class LevelMixin {
 
    @Inject(method = "getFluidState", at = @At("HEAD"), cancellable = true)
    private void sbw$loadedProjectileFluid(BlockPos pos, CallbackInfoReturnable<FluidState> cir) {
-      Level level = (Level)this;
+      Level level = (Level)(Object)this;
       if (ProjectileCollisionQueries.inScope(level)) {
          cir.setReturnValue(ProjectileCollisionQueries.fluidState((ServerLevel)level, pos));
       }
@@ -50,7 +50,7 @@ public abstract class LevelMixin {
 
    @Inject(method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z", at = @At("HEAD"), cancellable = true)
    private void sbw$loadedProjectileWrite(BlockPos pos, BlockState state, int flags, int depth, CallbackInfoReturnable<Boolean> cir) {
-      if (!ProjectileCollisionQueries.allowsInteraction((Level)this, pos.getX(), pos.getZ())) {
+      if (!ProjectileCollisionQueries.allowsInteraction((Level)(Object)this, pos.getX(), pos.getZ())) {
          cir.setReturnValue(false);
       }
    }
@@ -58,21 +58,21 @@ public abstract class LevelMixin {
    @Inject(method = "setBlockEntity", at = @At("HEAD"), cancellable = true)
    private void sbw$loadedProjectileBlockEntity(BlockEntity block, CallbackInfo ci) {
       BlockPos pos = block.getBlockPos();
-      if (!ProjectileCollisionQueries.allowsInteraction((Level)this, pos.getX(), pos.getZ())) {
+      if (!ProjectileCollisionQueries.allowsInteraction((Level)(Object)this, pos.getX(), pos.getZ())) {
          ci.cancel();
       }
    }
 
    @Inject(method = "removeBlockEntity", at = @At("HEAD"), cancellable = true)
    private void sbw$loadedProjectileRemoveBlockEntity(BlockPos pos, CallbackInfo ci) {
-      if (!ProjectileCollisionQueries.allowsInteraction((Level)this, pos.getX(), pos.getZ())) {
+      if (!ProjectileCollisionQueries.allowsInteraction((Level)(Object)this, pos.getX(), pos.getZ())) {
          ci.cancel();
       }
    }
 
    @Inject(method = "getBlockEntity", at = @At("HEAD"), cancellable = true)
    private void sbw$loadedProjectileReadBlockEntity(BlockPos pos, CallbackInfoReturnable<BlockEntity> cir) {
-      if (!ProjectileCollisionQueries.allowsInteraction((Level)this, pos.getX(), pos.getZ())) {
+      if (!ProjectileCollisionQueries.allowsInteraction((Level)(Object)this, pos.getX(), pos.getZ())) {
          cir.setReturnValue(null);
       }
    }
@@ -86,7 +86,7 @@ public abstract class LevelMixin {
       argsOnly = true
    )
    private <T extends Entity> Predicate<? super T> sbw$loadedProjectileTargets(Predicate<? super T> predicate) {
-      Level level = (Level)this;
+      Level level = (Level)(Object)this;
       return !ProjectileCollisionQueries.inScope(level)
          ? predicate
          : entity -> ProjectileCollisionQueries.allowsInteraction(level, entity.getX(), entity.getZ()) && predicate.test(entity);
@@ -98,19 +98,19 @@ public abstract class LevelMixin {
    )
    public void getEntities(Entity pEntity, AABB pBoundingBox, Predicate<? super Entity> pPredicate, CallbackInfoReturnable<List<Entity>> cir) {
       if (!(pEntity instanceof Projectile)) {
-         for (Entity aircraft : AircraftCollisionIndex.query((Level)this, pBoundingBox)) {
+         for (Entity aircraft : AircraftCollisionIndex.query((Level)(Object)this, pBoundingBox)) {
             if (aircraft != pEntity && pPredicate.test(aircraft) && !((List)cir.getReturnValue()).contains(aircraft)) {
                ((List)cir.getReturnValue()).add(aircraft);
             }
          }
 
-         for (Entity deck : DeckRegistry.near((Level)this, pBoundingBox)) {
+         for (Entity deck : DeckRegistry.near((Level)(Object)this, pBoundingBox)) {
             if (deck != pEntity && pPredicate.test(deck) && !((List)cir.getReturnValue()).contains(deck)) {
                ((List)cir.getReturnValue()).add(deck);
             }
          }
       } else {
-         Level level = (Level)this;
+         Level level = (Level)(Object)this;
          List<Entity> result = (List<Entity>)cir.getReturnValue();
 
          for (Entity aircraftx : AircraftSurfaceProjectileIndex.query(level, pBoundingBox)) {
@@ -145,7 +145,7 @@ public abstract class LevelMixin {
       EntityTypeTest<Entity, T> type, AABB bounds, Predicate<? super T> predicate, List<? super T> result, int limit, CallbackInfo ci
    ) {
       if (result.size() < limit) {
-         for (Entity aircraft : AircraftCollisionIndex.query((Level)this, bounds)) {
+         for (Entity aircraft : AircraftCollisionIndex.query((Level)(Object)this, bounds)) {
             T candidate = (T)type.tryCast(aircraft);
             if (candidate != null && predicate.test(candidate) && !result.contains(candidate)) {
                result.add(candidate);
@@ -175,7 +175,7 @@ public abstract class LevelMixin {
       boolean particles,
       CallbackInfoReturnable<Explosion> result
    ) {
-      Explosion empty = ProjectileExplosionEffects.emptyAtMissingCenter((Level)this, source, damage, calculator, x, y, z, radius);
+      Explosion empty = ProjectileExplosionEffects.emptyAtMissingCenter((Level)(Object)this, source, damage, calculator, x, y, z, radius);
       if (empty != null) {
          result.setReturnValue(empty);
       }

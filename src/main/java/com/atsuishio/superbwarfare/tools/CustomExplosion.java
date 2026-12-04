@@ -378,13 +378,13 @@ public class CustomExplosion extends Explosion {
          if (diagnostics) {
             CustomExplosion var58 = this;
 
-            CustomExplosion $this$explode_u24lambda_u243;
+            Object $this$explode_u24lambda_u243;
             try {
                $this$explode_u24lambda_u243 = var58;
                int $i$a$_runCatching_CustomExplosion$explode$vehicleBlast$1 = 0;
-               $this$explode_u24lambda_u243 = (CustomExplosion)((Object)(GroundVehicleBlastPolicy.Companion.parse(blastProfile)));
+               $this$explode_u24lambda_u243 = (GroundVehicleBlastPolicy.Companion.parse(blastProfile)));
             } catch (Throwable var49) {
-               $this$explode_u24lambda_u243 = (CustomExplosion)((Object)(ResultKt.createFailure(var49)));
+               $this$explode_u24lambda_u243 = (ResultKt.createFailure(var49)));
             }
 
             Throwable var89 = (($this$explode_u24lambda_u243) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$explode_u24lambda_u243)).exception : null);
@@ -532,7 +532,7 @@ public class CustomExplosion extends Explosion {
             : new LinkedHashMap();
          boolean hit = false;
 
-         for (Entity entity : list) {
+         for (Entity entity : (java.util.List<Entity>)(list)) {
             boolean ignoresExplosion = entity.ignoreExplosion();
             if (diagnostics && entity instanceof VehicleEntity) {
                AABB bounds = ((VehicleEntity)entity).getBoundingBox();
@@ -875,7 +875,7 @@ public class CustomExplosion extends Explosion {
       double heShellInfantry = heShell ? 1.3 : 1.0;
       BlastRadii infantryRadii = heShell ? BlastRadii.copy$default(radii, 0.0, Math.min(radii.getSevere() * 1.25, radii.getModerate()), 0.0, 5, null) : radii;
 
-      for (Entity entity : list) {
+      for (Entity entity : (java.util.List<Entity>)(list)) {
          if (!entity.ignoreExplosion()) {
             AABB box = entity.getBoundingBox();
             double distance = entity instanceof VehicleEntity && munitionBlast

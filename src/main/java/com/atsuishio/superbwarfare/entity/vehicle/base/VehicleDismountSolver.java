@@ -227,7 +227,7 @@ public final class VehicleDismountSolver {
             double rightX = -fwdZ;
             double rightZ = fwdX;
             Vec3 bestOutwardFallback = null;
-            Predicate alwaysWorldClear = VehicleDismountSolver::solveInternal$lambda$2;
+            Predicate alwaysWorldClear = _a0 -> VehicleDismountSolver.solveInternal$lambda$2((AABB)_a0);
             double[] var31 = RADIAL_STEP_RINGS;
             int var32 = 0;
 

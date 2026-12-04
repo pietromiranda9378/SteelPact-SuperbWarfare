@@ -23,7 +23,7 @@ public final class BackpackLinkedMagazine extends Perk {
       GunProp.Companion $this$modifyProperty_u24lambda_u240 = GunProp.Companion;
       int $i$a$_with_BackpackLinkedMagazine$modifyProperty$1 = 0;
       modifier.set(GunProp.MAGAZINE, 0);
-      GunProp var4 = GunProp.HEAT_PER_SHOOT;
-      modifier.set(var4, modifier.get(var4).doubleValue() + (20 - ((GunData)modifier.getData()).perk.getLevel(INSTANCE)) * 0.15);
+
+      modifier.set(GunProp.HEAT_PER_SHOOT, modifier.get(GunProp.HEAT_PER_SHOOT).doubleValue() + (20 - ((GunData)modifier.getData()).perk.getLevel(INSTANCE)) * 0.15);
    }
 }

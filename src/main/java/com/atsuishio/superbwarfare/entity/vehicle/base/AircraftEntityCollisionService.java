@@ -108,7 +108,7 @@ public final class AircraftEntityCollisionService {
             List parts = (List)destination$iv$ivx;
             ArrayList nativeVal = new ArrayList();
 
-            for (Entity other : candidates) {
+            for (Entity other : (java.util.List<Entity>)(candidates)) {
                var $this$any$iv = aircraft;
                $i$f$flatMapTo = 0;
                boolean var52;

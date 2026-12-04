@@ -24,7 +24,7 @@ public final class APBullet extends AmmoPerk {
       super.modifyProperty(modifier);
       GunProp.Companion $this$modifyProperty_u24lambda_u240 = GunProp.Companion;
       int $i$a$_with_APBullet$modifyProperty$1 = 0;
-      GunProp var4 = GunProp.BYPASSES_ARMOR;
-      modifier.set(var4, modifier.get(var4).doubleValue() + RangesKt.coerceAtLeast(0.0, 0.05 * (((GunData)modifier.getData()).perk.getLevel(INSTANCE) - 1)));
+
+      modifier.set(GunProp.BYPASSES_ARMOR, modifier.get(GunProp.BYPASSES_ARMOR).doubleValue() + RangesKt.coerceAtLeast(0.0, 0.05 * (((GunData)modifier.getData()).perk.getLevel(INSTANCE) - 1)));
    }
 }

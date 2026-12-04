@@ -28,7 +28,7 @@ public abstract class FarProjectileServerTrackingMixin {
       )
    )
    private void sbw$releaseVehicleBullet(RemovalReason reason, CallbackInfo callback) {
-      Entity entity = (Entity)this;
+      Entity entity = (Entity)(Object)this;
       if (entity.level() instanceof ServerLevel) {
          ActiveProjectileReduction.committedRemoval(entity);
       }
@@ -36,7 +36,7 @@ public abstract class FarProjectileServerTrackingMixin {
 
    @Inject(method = "saveWithoutId", at = @At("HEAD"))
    private void sbw$writeFlightClock(CompoundTag tag, CallbackInfoReturnable<CompoundTag> callback) {
-      Entity entity = (Entity)this;
+      Entity entity = (Entity)(Object)this;
       if (entity instanceof Projectile && entity instanceof FarProjectileAccess && entity.level() instanceof ServerLevel) {
          FarProjectileSimulation.flushClock(entity);
       }
@@ -44,7 +44,7 @@ public abstract class FarProjectileServerTrackingMixin {
 
    @Inject(method = "load", at = @At("RETURN"))
    private void sbw$reloadFlightClock(CompoundTag tag, CallbackInfo callback) {
-      Entity entity = (Entity)this;
+      Entity entity = (Entity)(Object)this;
       if (entity instanceof Projectile && entity instanceof FarProjectileAccess && entity.level() instanceof ServerLevel) {
          FarProjectileSimulation.restored(entity);
       }
@@ -52,7 +52,7 @@ public abstract class FarProjectileServerTrackingMixin {
 
    @Inject(method = "load", at = @At("HEAD"))
    private void sbw$preserveExistingClock(CompoundTag tag, CallbackInfo callback) {
-      Entity entity = (Entity)this;
+      Entity entity = (Entity)(Object)this;
       if (entity instanceof Projectile && entity instanceof FarProjectileAccess && entity.level() instanceof ServerLevel && !tag.contains("ForgeData", 10)) {
          FarProjectileSimulation.flushClock(entity);
       }
@@ -65,7 +65,7 @@ public abstract class FarProjectileServerTrackingMixin {
 
    @Inject(method = "shouldBeSaved", at = @At("HEAD"), cancellable = true)
    private void sbw$keepFlyingRoundInMemory(CallbackInfoReturnable<Boolean> callback) {
-      Entity entity = (Entity)this;
+      Entity entity = (Entity)(Object)this;
       if (entity instanceof Projectile && entity instanceof FarProjectileAccess && entity.level() instanceof ServerLevel level) {
          if (!entity.getType().canSerialize() || level.getChunkSource().getChunkNow(entity.chunkPosition().x, entity.chunkPosition().z) == null) {
             callback.setReturnValue(false);
@@ -75,7 +75,7 @@ public abstract class FarProjectileServerTrackingMixin {
 
    @Inject(method = "isAlwaysTicking", at = @At("HEAD"), cancellable = true)
    private void sbw$trackRoundAcrossUnloadedColumns(CallbackInfoReturnable<Boolean> callback) {
-      Entity entity = (Entity)this;
+      Entity entity = (Entity)(Object)this;
       if (entity instanceof Projectile && entity instanceof FarProjectileAccess && !entity.level().isClientSide) {
          callback.setReturnValue(true);
       }

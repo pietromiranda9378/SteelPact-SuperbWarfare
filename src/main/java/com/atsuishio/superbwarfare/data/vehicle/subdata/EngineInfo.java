@@ -321,10 +321,6 @@ public abstract class EngineInfo {
          float resistance,
          SerializationConstructorMarker serializationConstructorMarker
       ) {
-         if ((0 & seen0) != 0) {
-            PluginExceptionsKt.throwMissingFieldException(seen0, 0, EngineInfo.Aircraft.$serializer.INSTANCE.getDescriptor());
-         }
-
          super(
             seen0,
             energyCostRate,
@@ -340,6 +336,9 @@ public abstract class EngineInfo {
             engineStartSound,
             serializationConstructorMarker
          );
+         if ((0 & seen0) != 0) {
+            PluginExceptionsKt.throwMissingFieldException(seen0, 0, EngineInfo.Aircraft.$serializer.INSTANCE.getDescriptor());
+         }
          if ((seen0 & 2048) == 0) {
             this.speedRate = 1.0F;
          } else {
@@ -784,11 +783,10 @@ public abstract class EngineInfo {
          SoundEvent engineStartSound,
          SerializationConstructorMarker serializationConstructorMarker
       ) {
+         super(seen0, energyCostRate, buoyancy, increment, decrement, engineSoundVolume, serializationConstructorMarker);
          if ((0 & seen0) != 0) {
             PluginExceptionsKt.throwMissingFieldException(seen0, 0, EngineInfo.Helicopter.$serializer.INSTANCE.getDescriptor());
          }
-
-         super(seen0, energyCostRate, buoyancy, increment, decrement, engineSoundVolume, serializationConstructorMarker);
          if ((seen0 & 32) == 0) {
             this.pitchSpeed = 1.0F;
          } else {
@@ -1120,11 +1118,10 @@ public abstract class EngineInfo {
          float maxBackwardSpeedRate,
          SerializationConstructorMarker serializationConstructorMarker
       ) {
+         super(seen0, energyCostRate, buoyancy, increment, decrement, engineSoundVolume, serializationConstructorMarker);
          if ((0 & seen0) != 0) {
             PluginExceptionsKt.throwMissingFieldException(seen0, 0, EngineInfo.Ship.$serializer.INSTANCE.getDescriptor());
          }
-
-         super(seen0, energyCostRate, buoyancy, increment, decrement, engineSoundVolume, serializationConstructorMarker);
          if ((seen0 & 32) == 0) {
             this.bodyPitchRate = 1.0;
          } else {
@@ -1360,10 +1357,6 @@ public abstract class EngineInfo {
          float resistance,
          SerializationConstructorMarker serializationConstructorMarker
       ) {
-         if ((0 & seen0) != 0) {
-            PluginExceptionsKt.throwMissingFieldException(seen0, 0, EngineInfo.Tom6.$serializer.INSTANCE.getDescriptor());
-         }
-
          super(
             seen0,
             energyCostRate,
@@ -1384,6 +1377,9 @@ public abstract class EngineInfo {
             resistance,
             serializationConstructorMarker
          );
+         if ((0 & seen0) != 0) {
+            PluginExceptionsKt.throwMissingFieldException(seen0, 0, EngineInfo.Tom6.$serializer.INSTANCE.getDescriptor());
+         }
       }
 
       /** @deprecated */
@@ -1690,10 +1686,6 @@ public abstract class EngineInfo {
          double trackDifferential,
          SerializationConstructorMarker serializationConstructorMarker
       ) {
-         if ((0 & seen0) != 0) {
-            PluginExceptionsKt.throwMissingFieldException(seen0, 0, EngineInfo.Track.$serializer.INSTANCE.getDescriptor());
-         }
-
          super(
             seen0,
             energyCostRate,
@@ -1708,6 +1700,9 @@ public abstract class EngineInfo {
             maxBackwardSpeedRate,
             serializationConstructorMarker
          );
+         if ((0 & seen0) != 0) {
+            PluginExceptionsKt.throwMissingFieldException(seen0, 0, EngineInfo.Track.$serializer.INSTANCE.getDescriptor());
+         }
          if ((seen0 & 1024) == 0) {
             this.trackRotSpeed = 0.0;
          } else {
@@ -2041,11 +2036,10 @@ public abstract class EngineInfo {
          float maxBackwardSpeedRate,
          SerializationConstructorMarker serializationConstructorMarker
       ) {
+         super(seen0, energyCostRate, buoyancy, increment, decrement, engineSoundVolume, serializationConstructorMarker);
          if ((0 & seen0) != 0) {
             PluginExceptionsKt.throwMissingFieldException(seen0, 0, EngineInfo.Wheel.$serializer.INSTANCE.getDescriptor());
          }
-
-         super(seen0, energyCostRate, buoyancy, increment, decrement, engineSoundVolume, serializationConstructorMarker);
          if ((seen0 & 32) == 0) {
             this.wheelRotSpeed = 0.0;
          } else {
@@ -2365,10 +2359,6 @@ public abstract class EngineInfo {
          double jumpForce,
          SerializationConstructorMarker serializationConstructorMarker
       ) {
-         if ((0 & seen0) != 0) {
-            PluginExceptionsKt.throwMissingFieldException(seen0, 0, EngineInfo.WheelChair.$serializer.INSTANCE.getDescriptor());
-         }
-
          super(
             seen0,
             energyCostRate,
@@ -2383,6 +2373,9 @@ public abstract class EngineInfo {
             maxBackwardSpeedRate,
             serializationConstructorMarker
          );
+         if ((0 & seen0) != 0) {
+            PluginExceptionsKt.throwMissingFieldException(seen0, 0, EngineInfo.WheelChair.$serializer.INSTANCE.getDescriptor());
+         }
          if ((seen0 & 1024) == 0) {
             this.canJump = false;
          } else {

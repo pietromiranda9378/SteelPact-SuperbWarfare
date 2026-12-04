@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class FarParticleLightMixin {
    @Inject(method = "getLightColor", at = @At("HEAD"), cancellable = true)
    private void sbw$sampleFarLight(float partialTick, CallbackInfoReturnable<Integer> callback) {
-      Integer light = FarEffectsClient.light((Particle)this);
+      Integer light = FarEffectsClient.light((Particle)(Object)this);
       if (light != null) {
          callback.setReturnValue(light);
       }

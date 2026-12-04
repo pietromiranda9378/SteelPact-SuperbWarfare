@@ -304,13 +304,13 @@ public final class VehicleOpticalZoomController {
    private final ZoomBounds authoredGroundBounds(VehicleEntity vehicle, ZoomBounds fallback) {
       VehicleOpticalZoomController var5 = this;
 
-      VehicleOpticalZoomController $this$authoredGroundBounds_u24lambda_u243;
+      Object $this$authoredGroundBounds_u24lambda_u243;
       try {
          $this$authoredGroundBounds_u24lambda_u243 = var5;
          int $i$a$_runCatching_VehicleOpticalZoomController$authoredGroundBounds$range$1 = 0;
-         $this$authoredGroundBounds_u24lambda_u243 = (VehicleOpticalZoomController)((Object)(vehicle.computed().getOpticalZoomRange()));
+         $this$authoredGroundBounds_u24lambda_u243 = (vehicle.computed().getOpticalZoomRange()));
       } catch (Throwable var10) {
-         $this$authoredGroundBounds_u24lambda_u243 = (VehicleOpticalZoomController)((Object)(ResultKt.createFailure(var10)));
+         $this$authoredGroundBounds_u24lambda_u243 = (ResultKt.createFailure(var10)));
       }
 
       Vec2 var10000 = (Vec2)((($this$authoredGroundBounds_u24lambda_u243) instanceof kotlin.Result.Failure) ? null : $this$authoredGroundBounds_u24lambda_u243);

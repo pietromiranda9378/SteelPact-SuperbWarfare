@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class RoundManagerServerLevelMixin {
    @Inject(method = "addEntity(Lnet/minecraft/world/entity/Entity;)Z", at = @At("HEAD"), cancellable = true)
    private void sbw$detachGunRound(Entity entity, CallbackInfoReturnable<Boolean> callback) {
-      Boolean added = RoundManager.add((ServerLevel)this, entity);
+      Boolean added = RoundManager.add((ServerLevel)(Object)this, entity);
       if (added != null) {
          callback.setReturnValue(added);
       }
@@ -24,7 +24,7 @@ public abstract class RoundManagerServerLevelMixin {
 
    @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/entity/EntityTickList;forEach(Ljava/util/function/Consumer;)V"))
    private void sbw$entityLoopStarts(BooleanSupplier hasTime, CallbackInfo callback) {
-      RoundManager.entityLoop((ServerLevel)this);
+      RoundManager.entityLoop((ServerLevel)(Object)this);
    }
 
    @Inject(
@@ -32,13 +32,13 @@ public abstract class RoundManagerServerLevelMixin {
       at = @At(value = "INVOKE", shift = Shift.AFTER, target = "Lnet/minecraft/world/level/entity/EntityTickList;forEach(Ljava/util/function/Consumer;)V")
    )
    private void sbw$entityLoopEnds(BooleanSupplier hasTime, CallbackInfo callback) {
-      RoundManager.tick((ServerLevel)this);
+      RoundManager.tick((ServerLevel)(Object)this);
    }
 
    @Inject(method = "getEntity(I)Lnet/minecraft/world/entity/Entity;", at = @At("RETURN"), cancellable = true)
    private void sbw$findRoundById(int id, CallbackInfoReturnable<Entity> callback) {
       if (callback.getReturnValue() == null && RoundManager.active()) {
-         Entity round = RoundManager.find((ServerLevel)this, id);
+         Entity round = RoundManager.find((ServerLevel)(Object)this, id);
          if (round != null) {
             callback.setReturnValue(round);
          }
@@ -48,7 +48,7 @@ public abstract class RoundManagerServerLevelMixin {
    @Inject(method = "getEntity(Ljava/util/UUID;)Lnet/minecraft/world/entity/Entity;", at = @At("RETURN"), cancellable = true)
    private void sbw$findRoundByUuid(UUID id, CallbackInfoReturnable<Entity> callback) {
       if (callback.getReturnValue() == null && RoundManager.active()) {
-         Entity round = RoundManager.find((ServerLevel)this, id);
+         Entity round = RoundManager.find((ServerLevel)(Object)this, id);
          if (round != null) {
             callback.setReturnValue(round);
          }

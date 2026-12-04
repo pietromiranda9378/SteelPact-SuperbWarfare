@@ -1558,9 +1558,9 @@ public final class WarDiagnostics {
             if (result.isAccepted()) {
                int var15 = current.getAccepted();
                current.setAccepted(var15 + 1);
-               var10000 = current.getFiredByWeapon().merge(unit.getId() + "/" + name, 1, (_a0, _a1) -> WarDiagnostics.Run.shoot$lambda$21(tmp0, _a0, _a1));
+               var10000 = current.getFiredByWeapon().merge(unit.getId() + "/" + name, 1, Integer::sum);
             } else {
-               var10000 = current.getRejected().merge(result.getReason().toString(), 1, (_a0, _a1) -> WarDiagnostics.Run.shoot$lambda$22(tmp0, _a0, _a1));
+               var10000 = current.getRejected().merge(result.getReason().toString(), 1, Integer::sum);
             }
          }
 
@@ -1691,7 +1691,7 @@ public final class WarDiagnostics {
                   if ((this.age + unit.getSlot() * 7) % 40 == 0) {
                      if (StringsKt.startsWith(nextKind, "FFA", false)) {
                         if (unit.getFfaLock() != 2) {
-                           current.getRejected().merge("FFA_NOT_LOCKED_" + nextKind, 1, (_a0, _a1) -> WarDiagnostics.Run.fireAir$lambda$27(tmp0, _a0, _a1));
+                           current.getRejected().merge("FFA_NOT_LOCKED_" + nextKind, 1, Integer::sum);
                            unit.setFfaWait(unit.getFfaWait() + 1);
                            if (unit.getFfaWait() >= 3) {
                               unit.setFfaWait(0);
@@ -1777,10 +1777,10 @@ public final class WarDiagnostics {
 
                            boolean ok = var80;
                            if (ok) {
-                              current.getReleasesByGuidance().merge(kind, 1, (_a0, _a1) -> WarDiagnostics.Run.fireAir$lambda$29(tmp0, _a0, _a1));
-                              Integer var82 = current.getFiredByWeapon().merge(unit.getId() + "/" + id, 1, (_a0, _a1) -> WarDiagnostics.Run.fireAir$lambda$30(tmp0, _a0, _a1));
+                              current.getReleasesByGuidance().merge(kind, 1, Integer::sum);
+                              Integer var82 = current.getFiredByWeapon().merge(unit.getId() + "/" + id, 1, Integer::sum);
                            } else {
-                              Integer var83 = current.getRejected().merge("RELEASE_FAILED_" + kind, 1, (_a0, _a1) -> WarDiagnostics.Run.fireAir$lambda$31(tmp0, _a0, _a1));
+                              Integer var83 = current.getRejected().merge("RELEASE_FAILED_" + kind, 1, Integer::sum);
                            }
                         }
                      }
@@ -1824,7 +1824,7 @@ public final class WarDiagnostics {
             if (vehicle.isRemoved() || vehicle.isWreck() || vehicle.getHealth() <= 0.0F) {
                if (unit.getWreckedAt() < 0) {
                   unit.setWreckedAt(this.age);
-                  this.kills.merge(unit.getId(), 1, (_a0, _a1) -> WarDiagnostics.Run.lifecycle$lambda$36(tmp0, _a0, _a1));
+                  this.kills.merge(unit.getId(), 1, Integer::sum);
                }
 
                if (this.age - unit.getWreckedAt() >= 100 || vehicle.isRemoved()) {
@@ -1991,7 +1991,7 @@ public final class WarDiagnostics {
                      var53 = "?";
                   }
 
-                  var10000.merge(var53, 1L, (_a0, _a1) -> WarDiagnostics.Run.tick$lambda$43(tmp0, _a0, _a1));
+                  var10000.merge(var53, 1L, Integer::sum);
                }
             }
 

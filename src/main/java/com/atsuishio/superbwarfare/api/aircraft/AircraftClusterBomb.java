@@ -428,7 +428,7 @@ public final class AircraftClusterBomb {
                   ProjectileProfiles.assign((Entity)child, profile);
                   if (level.addFreshEntity((Entity)child)) {
                      if (engagements != null) {
-                        Integer var36 = engagements.merge(target.getUUID(), 1, (_a0, _a1) -> AircraftClusterBomb.sensorTick$lambda$15(tmp0, _a0, _a1));
+                        Integer var36 = engagements.merge(target.getUUID(), 1, Integer::sum);
                      }
 
                      tag.putInt("Shots", remaining - 1);

@@ -14,7 +14,7 @@ public abstract class FarTerrainChunkChangeMixin {
    @Inject(method = "setBlockState", at = @At("RETURN"))
    private void sbw$terrainChanged(BlockPos pos, BlockState state, boolean moving, CallbackInfoReturnable<BlockState> result) {
       if (result.getReturnValue() != null) {
-         LevelChunk chunk = (LevelChunk)this;
+         LevelChunk chunk = (LevelChunk)(Object)this;
          FarTerrainServer.changed(chunk.getLevel(), chunk.getPos().toLong());
       }
    }

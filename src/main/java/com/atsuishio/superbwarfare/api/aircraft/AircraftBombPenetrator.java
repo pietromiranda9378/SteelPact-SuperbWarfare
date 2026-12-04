@@ -102,7 +102,7 @@ public final class AircraftBombPenetrator {
       } else {
          AircraftBombPenetrator var6 = this;
 
-         AircraftBombPenetrator $this$protectedAt_u24lambda_u244;
+         Object $this$protectedAt_u24lambda_u244;
          try {
             $this$protectedAt_u24lambda_u244 = var6;
             int $i$a$_runCatching_AircraftBombPenetrator$protectedAt$queried$1 = 0;
@@ -115,9 +115,9 @@ public final class AircraftBombPenetrator {
             }
 
             Object var10 = var10000;
-            $this$protectedAt_u24lambda_u244 = (AircraftBombPenetrator)((Object)(var10 instanceof Boolean ? (Boolean)var10 : null));
+            $this$protectedAt_u24lambda_u244 = (var10 instanceof Boolean ? (Boolean)var10 : null));
          } catch (Throwable var11) {
-            $this$protectedAt_u24lambda_u244 = (AircraftBombPenetrator)((Object)(ResultKt.createFailure(var11)));
+            $this$protectedAt_u24lambda_u244 = (ResultKt.createFailure(var11)));
          }
 
          Boolean queried = (Boolean)((($this$protectedAt_u24lambda_u244) instanceof kotlin.Result.Failure) ? null : $this$protectedAt_u24lambda_u244);

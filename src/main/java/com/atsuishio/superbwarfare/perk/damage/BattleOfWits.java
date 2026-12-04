@@ -46,8 +46,8 @@ public final class BattleOfWits extends Perk {
          CompoundTag tag = var10000;
          float rate = tag.getFloat("DamageRate");
          if (rate > 0.0F) {
-            GunProp var4 = GunProp.DAMAGE;
-            modifier.set(var4, modifier.get(var4).doubleValue() * (1 + rate));
+
+            modifier.set(GunProp.DAMAGE, modifier.get(GunProp.DAMAGE).doubleValue() * (1 + rate));
          }
       }
    }

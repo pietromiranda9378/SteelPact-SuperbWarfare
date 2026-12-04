@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class FarProjectileClientTickMixin {
    @Inject(method = "isAlwaysTicking", at = @At("HEAD"), cancellable = true)
    private void sbw$tickTrackedProjectile(CallbackInfoReturnable<Boolean> callback) {
-      Entity entity = (Entity)this;
+      Entity entity = (Entity)(Object)this;
       if (entity.level() instanceof ClientLevel level
          && entity instanceof FarProjectileAccess
          && ((Boolean)FarVehicleRenderConfig.ENABLED.get() || FarProjectileTracking.holdsFreeFlight(entity) || ClientProjectileTerrainImpacts.available(level))

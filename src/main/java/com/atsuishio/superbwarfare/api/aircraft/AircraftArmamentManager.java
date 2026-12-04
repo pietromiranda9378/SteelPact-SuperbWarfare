@@ -429,7 +429,7 @@ public final class AircraftArmamentManager {
                   CompoundTag firedTag = state.getCompound("Fired");
                   CompoundTag paidTag = state.getCompound("Paid");
 
-                  for (String mountId : toDrop) {
+                  for (String mountId : (java.util.List<String>)(toDrop)) {
                      selTag.remove(mountId);
                      countsTag.remove(mountId);
                      firedTag.remove(mountId);
@@ -1470,7 +1470,7 @@ public final class AircraftArmamentManager {
                   throw new IllegalArgumentException(var19.toString());
                }
             } else {
-               items.merge(item, delta, (_a0, _a1) -> AircraftArmamentManager.settle$lambda$50(tmp0, _a0, _a1));
+               items.merge(item, delta, Integer::sum);
             }
          }
 
@@ -2312,7 +2312,7 @@ public final class AircraftArmamentManager {
             CompoundTag cursors = INSTANCE.equipment(vehicle).getCompound("GroupCursor");
 
             for (String mount : AircraftWeaponGroups.INSTANCE
-               .orderedLiveMounts(mounts, cursors.getInt(weaponId), _a0 -> AircraftArmamentManager.tryFireStore$lambda$78(vehicle, _a0))) {
+               .orderedLiveMounts(mounts, cursors.getInt(weaponId), _a0 -> AircraftArmamentManager.tryFireStore$lambda$78(vehicle, (String)_a0))) {
                try {
                   AircraftArmamentManager var25 = INSTANCE;
                   JsonObject var12 = new JsonObject();
@@ -4091,7 +4091,7 @@ public final class AircraftArmamentManager {
             }
          }
 
-         for (String keyx : turrets) {
+         for (String keyx : (java.util.List<String>)(turrets)) {
             if (!nbt.contains(keyx)) {
                $i$f$associateByTo = 0;
                String var50 = "Choose a fit for " + ((JsonObject)MapsKt.getValue(available, keyx)).get("Name").getAsString() + ".";
@@ -5594,13 +5594,13 @@ public final class AircraftArmamentManager {
             CompoundTag state = AircraftMissileLauncher.INSTANCE.state(vehicle, weaponxx);
             AircraftArmamentManager var99 = this;
 
-            AircraftArmamentManager $this$updateSeeker_u24lambda_u24223;
+            Object $this$updateSeeker_u24lambda_u24223;
             try {
                $this$updateSeeker_u24lambda_u24223 = var99;
                int $i$a$_runCatching_AircraftArmamentManager$updateSeeker$tuning$1 = 0;
-               $this$updateSeeker_u24lambda_u24223 = (AircraftArmamentManager)((Object)(AircraftMissileLauncher.INSTANCE.guidance(storexx)));
+               $this$updateSeeker_u24lambda_u24223 = (AircraftMissileLauncher.INSTANCE.guidance(storexx)));
             } catch (Throwable var36) {
-               $this$updateSeeker_u24lambda_u24223 = (AircraftArmamentManager)((Object)(ResultKt.createFailure(var36)));
+               $this$updateSeeker_u24lambda_u24223 = (ResultKt.createFailure(var36)));
             }
 
             label229: {
@@ -5839,13 +5839,13 @@ public final class AircraftArmamentManager {
             } else {
                AircraftArmamentManager var16 = this;
 
-               AircraftArmamentManager $this$helmetReport_u24lambda_u24233;
+               Object $this$helmetReport_u24lambda_u24233;
                try {
                   $this$helmetReport_u24lambda_u24233 = var16;
                   int $i$a$_runCatching_AircraftArmamentManager$helmetReport$direction$1 = 0;
-                  $this$helmetReport_u24lambda_u24233 = (AircraftArmamentManager)((Object)(AircraftArmamentRegistry.INSTANCE.vector(body.get("Direction"))));
+                  $this$helmetReport_u24lambda_u24233 = (AircraftArmamentRegistry.INSTANCE.vector(body.get("Direction"))));
                } catch (Throwable var15) {
-                  $this$helmetReport_u24lambda_u24233 = (AircraftArmamentManager)((Object)(ResultKt.createFailure(var15)));
+                  $this$helmetReport_u24lambda_u24233 = (ResultKt.createFailure(var15)));
                }
 
                Vec3 var9 = (Vec3)((($this$helmetReport_u24lambda_u24233) instanceof kotlin.Result.Failure) ? null : $this$helmetReport_u24lambda_u24233);
@@ -5936,14 +5936,14 @@ public final class AircraftArmamentManager {
          double limit = var10000;
          AircraftArmamentManager local = this;
 
-         AircraftArmamentManager $this$helmetLine_u24lambda_u24237;
+         Object $this$helmetLine_u24lambda_u24237;
          try {
             $this$helmetLine_u24lambda_u24237 = local;
             int $i$a$_runCatching_AircraftArmamentManager$helmetLine$cone$1 = 0;
             AircraftMissileLauncher.Guidance var23 = AircraftMissileLauncher.INSTANCE.guidance(store);
-            $this$helmetLine_u24lambda_u24237 = (AircraftArmamentManager)((Object)(var23 != null ? var23.getCone() : null));
+            $this$helmetLine_u24lambda_u24237 = (var23 != null ? var23.getCone() : null));
          } catch (Throwable var16) {
-            $this$helmetLine_u24lambda_u24237 = (AircraftArmamentManager)((Object)(ResultKt.createFailure(var16)));
+            $this$helmetLine_u24lambda_u24237 = (ResultKt.createFailure(var16)));
          }
 
          var10000 = (Double)((($this$helmetLine_u24lambda_u24237) instanceof kotlin.Result.Failure) ? null : $this$helmetLine_u24lambda_u24237);

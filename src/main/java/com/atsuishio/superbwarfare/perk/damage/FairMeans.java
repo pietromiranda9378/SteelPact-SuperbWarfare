@@ -31,11 +31,11 @@ public final class FairMeans extends Perk {
          GunProp.Companion $this$modifyProperty_u24lambda_u240 = GunProp.Companion;
          int $i$a$_with_FairMeans$modifyProperty$1 = 0;
          if (tag.getBoolean("FairMeans")) {
-            GunProp var5 = GunProp.DAMAGE;
-            modifier.set(var5, modifier.get(var5).doubleValue() * (1.5 + 0.225 * ((GunData)modifier.getData()).perk.getLevel(INSTANCE)));
+
+            modifier.set(GunProp.DAMAGE, modifier.get(GunProp.DAMAGE).doubleValue() * (1.5 + 0.225 * ((GunData)modifier.getData()).perk.getLevel(INSTANCE)));
          } else {
-            GunProp var6 = GunProp.DAMAGE;
-            modifier.set(var6, modifier.get(var6).doubleValue() * (0.2 + 0.04 * ((GunData)modifier.getData()).perk.getLevel(INSTANCE)));
+
+            modifier.set(GunProp.DAMAGE, modifier.get(GunProp.DAMAGE).doubleValue() * (0.2 + 0.04 * ((GunData)modifier.getData()).perk.getLevel(INSTANCE)));
          }
       }
    }

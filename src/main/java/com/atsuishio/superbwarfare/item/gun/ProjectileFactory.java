@@ -123,8 +123,8 @@ public final class ProjectileFactory {
    @Nullable
    public final PreparedProjectile prepare$superbwarfare(@NotNull ShootParameters parameters) {
       Intrinsics.checkNotNullParameter(parameters, "parameters");
-      GunData var10000 = parameters.projectileData;
-      if (parameters.projectileData == null) {
+      GunData var10000 = parameters.projectileData();
+      if (parameters.projectileData() == null) {
          var10000 = parameters.data;
       }
 
@@ -164,13 +164,13 @@ public final class ProjectileFactory {
                   String var20 = var10001;
                   PresentedProjectile var19 = var52;
 
-                  ProjectileFactory $this$prepare_u24lambda_u241;
+                  Object $this$prepare_u24lambda_u241;
                   try {
                      $this$prepare_u24lambda_u241 = roundWeight;
                      int $i$a$_runCatching_ProjectileFactory$prepare$1 = 0;
-                     $this$prepare_u24lambda_u241 = (ProjectileFactory)((Object)(GunData.selectedAmmoConsumer$default(parameters.data, null, 1, null).getAmmo()));
+                     $this$prepare_u24lambda_u241 = (GunData.selectedAmmoConsumer$default(parameters.data, null, 1, null).getAmmo()));
                   } catch (Throwable var23) {
-                     $this$prepare_u24lambda_u241 = (ProjectileFactory)((Object)(ResultKt.createFailure(var23)));
+                     $this$prepare_u24lambda_u241 = (ResultKt.createFailure(var23)));
                   }
 
                   var19.setPresentationId(
@@ -215,7 +215,7 @@ public final class ProjectileFactory {
                try {
                   ProjectileFactory $this$prepare_u24lambda_u242 = var28;
                   int $i$a$_runCatching_ProjectileFactory$prepare$2 = 0;
-                  $this$prepare_u24lambda_u242 = (ProjectileFactory)((Object)(ProjectileProfiles.assignShotTracerPolicy(entity, parameters.projectileBeltTracer)));
+                  $this$prepare_u24lambda_u242 = (ProjectileFactory)((Object)(ProjectileProfiles.assignShotTracerPolicy(entity, parameters.projectileBeltTracer())));
                } catch (Throwable var22) {
                   Object var31 = ((Object)(ResultKt.createFailure(var22)));
                }
@@ -399,8 +399,8 @@ public final class ProjectileFactory {
       }
 
       Vec3 physicalLaunchAxis = var10000;
-      GunData var34 = parameters.projectileData;
-      if (parameters.projectileData == null) {
+      GunData var34 = parameters.projectileData();
+      if (parameters.projectileData() == null) {
          var34 = parameters.data;
       }
 
@@ -579,8 +579,8 @@ public final class ProjectileFactory {
    }
 
    private final float adjustedVelocity(ShootParameters parameters) {
-      GunData var10000 = parameters.projectileData;
-      if (parameters.projectileData == null) {
+      GunData var10000 = parameters.projectileData();
+      if (parameters.projectileData() == null) {
          var10000 = parameters.data;
       }
 
@@ -740,8 +740,8 @@ public final class ProjectileFactory {
          Entity var10001 = shooter.getVehicle();
          Intrinsics.checkNotNull(var10001);
          var10000.setLauncherVehicle(var10001.getUUID());
-         if (parameters.weaponGuidanceContext != null) {
-            VehicleWeaponGuidanceContext var5 = parameters.weaponGuidanceContext;
+         if (parameters.weaponGuidanceContext() != null) {
+            VehicleWeaponGuidanceContext var5 = parameters.weaponGuidanceContext();
             WireGuideMissileEntity var6 = (WireGuideMissileEntity)entity;
             int $i$a$_let_ProjectileFactory$configureGuidance$1 = 0;
             var6.setLauncherWeaponGuidanceContext(var5);

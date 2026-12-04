@@ -692,13 +692,13 @@ public final class AircraftStorePerformance {
             ResolvedProjectileProfile profile = var10000;
             AircraftStorePerformance.LoadedProfiles motor = this;
 
-            AircraftStorePerformance.LoadedProfiles $this$propulsion_u24lambda_u241;
+            Object $this$propulsion_u24lambda_u241;
             try {
                $this$propulsion_u24lambda_u241 = motor;
                int $i$a$_runCatching_AircraftStorePerformance$LoadedProfiles$propulsion$tv$1 = 0;
-               $this$propulsion_u24lambda_u241 = (AircraftStorePerformance.LoadedProfiles)((Object)(TvPhysicalRocketFlight.Companion.fromProfile(profile)));
+               $this$propulsion_u24lambda_u241 = (TvPhysicalRocketFlight.Companion.fromProfile(profile)));
             } catch (Throwable var22) {
-               $this$propulsion_u24lambda_u241 = (AircraftStorePerformance.LoadedProfiles)((Object)(ResultKt.createFailure(var22)));
+               $this$propulsion_u24lambda_u241 = (ResultKt.createFailure(var22)));
             }
 
             TvPhysicalRocketFlight.Configuration tv = (TvPhysicalRocketFlight.Configuration)(
@@ -764,7 +764,7 @@ public final class AircraftStorePerformance {
                } else {
                   AircraftStorePerformance.LoadedProfiles var30 = this;
 
-                  AircraftStorePerformance.LoadedProfiles $this$propulsion_u24lambda_u245;
+                  Object $this$propulsion_u24lambda_u245;
                   try {
                      Object var44 = null;
                      label74: {
@@ -785,9 +785,9 @@ public final class AircraftStorePerformance {
                         var44 = null;
                      }
 
-                     $this$propulsion_u24lambda_u245 = (AircraftStorePerformance.LoadedProfiles)((Object)(var44));
+                     $this$propulsion_u24lambda_u245 = (var44));
                   } catch (Throwable var23) {
-                     $this$propulsion_u24lambda_u245 = (AircraftStorePerformance.LoadedProfiles)((Object)(ResultKt.createFailure(var23)));
+                     $this$propulsion_u24lambda_u245 = (ResultKt.createFailure(var23)));
                   }
 
                   PhysicalRocketFlight.Configuration var26 = (PhysicalRocketFlight.Configuration)(

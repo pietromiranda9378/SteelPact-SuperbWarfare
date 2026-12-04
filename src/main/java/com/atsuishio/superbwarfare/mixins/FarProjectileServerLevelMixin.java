@@ -35,7 +35,7 @@ public abstract class FarProjectileServerLevelMixin {
       ExplosionInteraction interaction,
       CallbackInfoReturnable<Explosion> result
    ) {
-      Explosion empty = ProjectileExplosionEffects.emptyAtMissingCenter((ServerLevel)this, source, damage, calculator, x, y, z, radius);
+      Explosion empty = ProjectileExplosionEffects.emptyAtMissingCenter((ServerLevel)(Object)this, source, damage, calculator, x, y, z, radius);
       if (empty != null) {
          result.setReturnValue(empty);
       }
@@ -43,7 +43,7 @@ public abstract class FarProjectileServerLevelMixin {
 
    @Inject(method = "tickNonPassenger", at = @At("HEAD"), cancellable = true)
    private void sbw$projectileTickBoundary(Entity entity, CallbackInfo callback) {
-      if (!FarProjectileSimulation.beforeEntityTick((ServerLevel)this, entity)) {
+      if (!FarProjectileSimulation.beforeEntityTick((ServerLevel)(Object)this, entity)) {
          callback.cancel();
       }
    }

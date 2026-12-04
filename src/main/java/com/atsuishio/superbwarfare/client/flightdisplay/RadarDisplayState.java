@@ -479,14 +479,14 @@ public final class RadarDisplayState {
          Level level = vehicle.level();
          RadarDisplayState.Companion hasRadarDef = this;
 
-         RadarDisplayState.Companion $this$sample_u24lambda_u240;
+         Object $this$sample_u24lambda_u240;
          try {
             $this$sample_u24lambda_u240 = hasRadarDef;
             int $i$a$_runCatching_RadarDisplayState$Companion$sample$radar$1 = 0;
             JsonObject var10000 = AircraftArmamentManager.definition(vehicle);
-            $this$sample_u24lambda_u240 = (RadarDisplayState.Companion)((Object)(var10000 != null ? var10000.getAsJsonObject("Radar") : null));
+            $this$sample_u24lambda_u240 = (var10000 != null ? var10000.getAsJsonObject("Radar") : null));
          } catch (Throwable var83) {
-            $this$sample_u24lambda_u240 = (RadarDisplayState.Companion)((Object)(ResultKt.createFailure(var83)));
+            $this$sample_u24lambda_u240 = (ResultKt.createFailure(var83)));
          }
 
          JsonObject radar;
@@ -507,13 +507,13 @@ public final class RadarDisplayState {
          boolean hasRadarDefx = var137 || AircraftMobileRadar.hasRadar(vehicle);
          RadarDisplayState.Companion var87 = this;
 
-         RadarDisplayState.Companion $this$sample_u24lambda_u241;
+         Object $this$sample_u24lambda_u241;
          try {
             $this$sample_u24lambda_u241 = var87;
             int $i$a$_runCatching_RadarDisplayState$Companion$sample$radarOffFlag$1 = 0;
-            $this$sample_u24lambda_u241 = (RadarDisplayState.Companion)((Object)(vehicle.getPersistentData().getBoolean("FfaRadarOff")));
+            $this$sample_u24lambda_u241 = (vehicle.getPersistentData().getBoolean("FfaRadarOff")));
          } catch (Throwable var82) {
-            $this$sample_u24lambda_u241 = (RadarDisplayState.Companion)((Object)(ResultKt.createFailure(var82)));
+            $this$sample_u24lambda_u241 = (ResultKt.createFailure(var82)));
          }
 
          label416: {

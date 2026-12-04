@@ -80,10 +80,10 @@ public final class HeadUpDisplay {
    private static final HudStillSlots<DefaultVehicleResource.HeadUpDisplayResource, Pair<RenderTarget, ResourceLocation>> stills = new HudStillSlots<>(
       16,
       HeadUpDisplay::stills$lambda$1,
-      (Function1<? super Pair<RenderTarget, ResourceLocation>, Unit>)(new Function1<Pair<? extends RenderTarget, ? extends ResourceLocation>, Unit>(INSTANCE) {
+      (Function1<? super Pair<RenderTarget, ResourceLocation>, Unit>)(new Function1<Pair<? extends RenderTarget, ? extends ResourceLocation>, Unit>() {
          public final void invoke(Pair<? extends RenderTarget, ? extends ResourceLocation> p0) {
             Intrinsics.checkNotNullParameter(p0, "p0");
-            ((HeadUpDisplay)this.receiver).disposeTarget(p0);
+            ((HeadUpDisplay)(INSTANCE)).disposeTarget(p0);
          }
 
       })

@@ -1768,13 +1768,13 @@ public final class ProjectileProfiles {
       } else {
          ProjectileProfiles var3 = this;
 
-         ProjectileProfiles $this$readExtensions_u24lambda_u2464;
+         Object $this$readExtensions_u24lambda_u2464;
          try {
             $this$readExtensions_u24lambda_u2464 = var3;
             int $i$a$_runCatching_ProjectileProfiles$readExtensions$1 = 0;
-            $this$readExtensions_u24lambda_u2464 = (ProjectileProfiles)((Object)(JsonParser.parseString(tag.getString("Extensions"))));
+            $this$readExtensions_u24lambda_u2464 = (JsonParser.parseString(tag.getString("Extensions"))));
          } catch (Throwable var7) {
-            $this$readExtensions_u24lambda_u2464 = (ProjectileProfiles)((Object)(ResultKt.createFailure(var7)));
+            $this$readExtensions_u24lambda_u2464 = (ResultKt.createFailure(var7)));
          }
 
          JsonElement var2 = (JsonElement)((($this$readExtensions_u24lambda_u2464) instanceof kotlin.Result.Failure) ? null : $this$readExtensions_u24lambda_u2464);
@@ -1784,7 +1784,7 @@ public final class ProjectileProfiles {
             if (var8 != null) {
                $this$readExtensions_u24lambda_u2464 = var8.getAsJsonObject();
                if ($this$readExtensions_u24lambda_u2464 != null) {
-                  return $this$readExtensions_u24lambda_u2464;
+                  Object $this$readExtensions_u24lambda_u2464;
                }
             }
          }

@@ -375,15 +375,15 @@ public final class GroundSamLauncher {
 
                GroundSamLauncher var19 = this;
 
-               GroundSamLauncher $this$parse_u24lambda_u249;
+               Object $this$parse_u24lambda_u249;
                try {
                   $this$parse_u24lambda_u249 = var19;
                   int $i$a$_runCatching_GroundSamLauncher$parse$5 = 0;
                   String var34 = store.get("AirHitClass").getAsString();
                   Intrinsics.checkNotNullExpressionValue(var34, "getAsString(...)");
-                  $this$parse_u24lambda_u249 = (GroundSamLauncher)((Object)(AircraftHitRules.MissileClass.valueOf(var34)));
+                  $this$parse_u24lambda_u249 = (AircraftHitRules.MissileClass.valueOf(var34)));
                } catch (Throwable var12) {
-                  $this$parse_u24lambda_u249 = (GroundSamLauncher)((Object)(ResultKt.createFailure(var12)));
+                  $this$parse_u24lambda_u249 = (ResultKt.createFailure(var12)));
                }
 
                if (((($this$parse_u24lambda_u249) instanceof kotlin.Result.Failure) ? null : $this$parse_u24lambda_u249) == null) {

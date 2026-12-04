@@ -422,7 +422,7 @@ public class EDDEntity extends HangingEntity implements OwnableEntity {
       AABB aabb = var10000.expandTowards(VectorToolKt.toVec3(var10001).scale(((Number)ExplosionConfig.EDD_TRACE_RANGE.get()).intValue()));
       List $this$firstOrNull$iv = this.level().getEntitiesOfClass(Entity.class, aabb, _a0 -> EDDEntity.tick$lambda$0((Entity)_a0));
       Intrinsics.checkNotNullExpressionValue($this$firstOrNull$iv, "getEntitiesOfClass(...)");
-      Iterable $this$firstOrNull$ivx = SequencesKt.toList(SequencesKt.filter(CollectionsKt.asSequence($this$firstOrNull$iv), _a0 -> EDDEntity.tick$lambda$2(this, _a0)));
+      Iterable $this$firstOrNull$ivx = SequencesKt.toList(SequencesKt.filter(CollectionsKt.asSequence($this$firstOrNull$iv), _a0 -> EDDEntity.tick$lambda$2(this, (Entity)_a0)));
       int $i$f$firstOrNull = 0;
       Iterator var6 = $this$firstOrNull$ivx.iterator();
 
@@ -448,7 +448,7 @@ public class EDDEntity extends HangingEntity implements OwnableEntity {
          Vec3 var13 = entity.position();
          Intrinsics.checkNotNullExpressionValue(var13, "position(...)");
          this.triggerExplode(var13);
-         Level var12 = this.level();
+         Level var12 = (Level)this.level();
          Intrinsics.checkNotNullExpressionValue(var12, "level(...)");
          Vec3 var14 = entity.position();
          Intrinsics.checkNotNullExpressionValue(var14, "position(...)");

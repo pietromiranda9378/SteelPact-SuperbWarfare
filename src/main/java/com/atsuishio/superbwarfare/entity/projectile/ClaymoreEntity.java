@@ -109,7 +109,7 @@ public class ClaymoreEntity extends Entity implements OwnableEntity {
          var10000.set(var10001, var10002.getStringUUID());
       }
 
-      Level level = this.level();
+      Level level = (Level)this.level();
       if (level instanceof ServerLevel var5) {
          Object var6 = ModParticleTypes.FIRE_STAR.get();
          Intrinsics.checkNotNullExpressionValue(var6, "get(...)");
@@ -209,7 +209,7 @@ public class ClaymoreEntity extends Entity implements OwnableEntity {
 
    public void tick() {
       super.tick();
-      Level level = this.level();
+      Level level = (Level)this.level();
       double x = this.getX();
       double y = this.getY();
       double z = this.getZ();
@@ -277,7 +277,7 @@ public class ClaymoreEntity extends Entity implements OwnableEntity {
 
             boolean condition = var16;
             if (condition) {
-               Level var17 = this.level();
+               Level var17 = (Level)this.level();
                Vec3 var10001 = this.position();
                Intrinsics.checkNotNullExpressionValue(var10001, "position(...)");
                ParticleTool.spawnMediumExplosionParticles$default(var17, var10001, false, 4, null);
@@ -314,7 +314,7 @@ public class ClaymoreEntity extends Entity implements OwnableEntity {
 
    public final void destroy() {
       if (this.level() instanceof ServerLevel) {
-         Level var10000 = this.level();
+         Level var10000 = (Level)this.level();
          Intrinsics.checkNotNullExpressionValue(var10000, "level(...)");
          Entity attacker = EntityFindUtil.findEntity(var10000, (String)super.entityData.get(LAST_ATTACKER_UUID));
          CustomExplosion.Builder var2;

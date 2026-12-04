@@ -935,7 +935,7 @@ public final class AircraftSurfaceModules {
    // $VF: synthetic method
    public static ResourceLocation nearest$default(AircraftSurfaceModules var0, List var1, Vec3 var2, Vec3 var3, Function1 var4, int var5, Object var6) {
       if ((var5 & 8) != 0) {
-         var4 = AircraftSurfaceModules::nearest$lambda$24;
+         var4 = _a0 -> AircraftSurfaceModules.nearest$lambda$24((String)_a0);
       }
 
       return var0.nearest(var1, var2, var3, var4);
@@ -1018,7 +1018,7 @@ public final class AircraftSurfaceModules {
       AircraftSurfaceModules var0, List var1, Vec3 var2, Vec3 var3, Function1 var4, int var5, Object var6
    ) {
       if ((var5 & 8) != 0) {
-         var4 = AircraftSurfaceModules::nearestContact$lambda$25;
+         var4 = _a0 -> AircraftSurfaceModules.nearestContact$lambda$25((String)_a0);
       }
 
       return var0.nearestContact$superbwarfare(var1, var2, var3, var4);

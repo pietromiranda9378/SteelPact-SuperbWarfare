@@ -101,7 +101,7 @@ public final class FixedWingMouseAimState {
       Object var17
    ) {
       if ((var16 & 512) != 0) {
-         var15 = FixedWingMouseAimState::sample$lambda$0;
+         var15 = _a0 -> FixedWingMouseAimState.sample$lambda$0((FixedWingPilotIntent)_a0);
       }
 
       return var0.sample(var1, var3, var5, var6, var7, var9, var11, var13, var14, var15);
@@ -148,7 +148,7 @@ public final class FixedWingMouseAimState {
       Object var18
    ) {
       if ((var17 & 1024) != 0) {
-         var16 = FixedWingMouseAimState::sampleHeld$lambda$1;
+         var16 = _a0 -> FixedWingMouseAimState.sampleHeld$lambda$1((FixedWingPilotIntent)_a0);
       }
 
       return var0.sampleHeld(var1, var3, var5, var6, var7, var8, var10, var12, var14, var15, var16);

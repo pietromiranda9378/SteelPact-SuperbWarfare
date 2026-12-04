@@ -50,8 +50,8 @@ public final class FarVehicleHandoff {
       Intrinsics.checkNotNullParameter(identity, "identity");
       Intrinsics.checkNotNullParameter(input, "input");
       if (!Double.isInfinite(tick) && !Double.isNaN(tick) && this.finite(input.getAnchor())) {
-         float old = input.getChassisYawDegrees();
-         if (!Float.isInfinite(old) && !Float.isNaN(old)) {
+         float _initYaw = input.getChassisYawDegrees();
+         if (!Float.isInfinite(_initYaw) && !Float.isNaN(_initYaw)) {
             Vec3 var37 = null;
             FarVehicleHandoff.State var10000 = this.states.get(id);
             if (var10000 != null) {
@@ -68,7 +68,7 @@ public final class FarVehicleHandoff {
             }
 
             label161: {
-               old = var10000;
+               FarVehicleHandoff.State old = var10000;
                if (old != null) {
                   var37 = old.getOffset();
                   if (var37 != null) {

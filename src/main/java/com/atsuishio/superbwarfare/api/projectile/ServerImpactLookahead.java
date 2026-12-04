@@ -211,7 +211,7 @@ public final class ServerImpactLookahead {
    public static final void reportWithdrawn(@NotNull String cause) {
       Intrinsics.checkNotNullParameter(cause, "cause");
       int var1 = (int)(withdrawnPredictions++);
-      withdrawnByCause.merge(cause, 1, (_a0, _a1) -> ServerImpactLookahead.reportWithdrawn$lambda$1(tmp0, _a0, _a1));
+      withdrawnByCause.merge(cause, 1, Integer::sum);
    }
 
    @JvmStatic
@@ -428,7 +428,7 @@ public final class ServerImpactLookahead {
       ClientImpactClip.BodyTest bodies,
       Function3<? super Entity, ? super Vec3, ? super Vec3, Boolean> passes
    ) {
-      Function1 excluded = _a0 -> ServerImpactLookahead.predictPaths$lambda$12(shooterId, shooterRootId, _a0);
+      Function1 excluded = _a0 -> ServerImpactLookahead.predictPaths$lambda$12(shooterId, shooterRootId, (Entity)_a0);
       boolean standardBullet = round.getClass() == ProjectileEntity.class && ballistic == round;
       Vec3 start = round.position();
       Vec3 velocity = round.getDeltaMovement();
@@ -599,7 +599,7 @@ public final class ServerImpactLookahead {
                int step = round.tickCount + decided + k;
                Function3 stepPasses = ballistic.bodiesPassOnStep(step) ? PASS_EVERY_BODY : passes;
                int passedId = passed.excludedOn(step);
-               Function1 stepExcluded = passedId < 0 ? excluded : _a0 -> ServerImpactLookahead.predictPaths$lambda$18$lambda$17(excluded, passedId, _a0);
+               Function1 stepExcluded = passedId < 0 ? excluded : _a0 -> ServerImpactLookahead.predictPaths$lambda$18$lambda$17(excluded, passedId, (Entity)_a0);
                Function1 stepBlocks = needsBlocks[k - 1] ? blocks : null;
                if (stepBlocks != null || !candidates.isEmpty()) {
                   Level var77 = (Level)level;
@@ -610,9 +610,9 @@ public final class ServerImpactLookahead {
                   );
                   if (var78 != null) {
                      ClientImpactClip.Contact contact = var78;
-                     if (!contact.passes) {
+                     if (!contact.getPasses()) {
                         result = new ServerImpactLookahead.PathOutcome(
-                           new ServerImpactLookahead.Prediction(step, contact.point, contact.entity != null ? contact.entity.getId() : -1, from), null, k
+                           new ServerImpactLookahead.Prediction(step, contact.getPoint(), contact.getEntity() != null ? contact.getEntity().getId() : -1, from), null, k
                         );
                         break;
                      }
@@ -620,12 +620,12 @@ public final class ServerImpactLookahead {
                      Vec3 var79 = stepVelocityx[k - 1];
                      Intrinsics.checkNotNull(stepVelocityx[k - 1]);
                      Vec3 sv = var79;
-                     Entity var10001 = contact.entity;
-                     Intrinsics.checkNotNull(contact.entity);
-                     double factor = ballistic.contactPassVelocityFactor(var10001, contact.point, from, sv);
+                     Entity var10001 = contact.getEntity();
+                     Intrinsics.checkNotNull(contact.getEntity());
+                     double factor = ballistic.contactPassVelocityFactor(var10001, contact.getPoint(), from, sv);
                      if (factor != 1.0) {
-                        var10001 = contact.entity;
-                        Intrinsics.checkNotNull(contact.entity);
+                        var10001 = contact.getEntity();
+                        Intrinsics.checkNotNull(contact.getEntity());
                         passed.passed(var10001.getId(), step);
                         result = new ServerImpactLookahead.PathOutcome(null, BallisticPass.after(ballistic, from, sv, factor, step), k);
                         break;
@@ -780,7 +780,7 @@ public final class ServerImpactLookahead {
          Object value$iv = $this$getOrPut$iv.get($round);
          if (value$iv == null) {
             int $i$a$_getOrPut_ServerImpactLookahead$predict$1$1$1$cache$1 = 0;
-            Object answer$iv = new BlockClipCache(ServerImpactLookahead::predict$lambda$10$lambda$9$lambda$8$lambda$4$lambda$3);
+            Object answer$iv = new BlockClipCache(_a0 -> ServerImpactLookahead.predict$lambda$10$lambda$9$lambda$8$lambda$4$lambda$3((LevelChunk)_a0));
             $this$getOrPut$iv.put($round, answer$iv);
             var10000 = (BlockClipCache)answer$iv;
          } else {

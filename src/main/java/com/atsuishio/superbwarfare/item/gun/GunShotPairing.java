@@ -198,7 +198,7 @@ public final class GunShotPairing {
       VehicleEntity mounted = var10000;
       String var7 = data.vehicleWeaponIdentity;
       if (data.vehicleWeaponIdentity == null) {
-         var7 = parameters.frameReference != null ? parameters.frameReference.getWeaponName() : null;
+         var7 = parameters.frameReference() != null ? parameters.frameReference().getWeaponName() : null;
       }
 
       String name = var7;

@@ -215,19 +215,19 @@ public final class ModPerks {
    }
 
    private final RegistryObject<Perk> registerAmmoPerk(String id, Function0<? extends Perk> perk) {
-      RegistryObject var10000 = AMMO_PERKS.register(id, () -> ModPerks.registerAmmoPerk$lambda$0(tmp0));
+      RegistryObject var10000 = AMMO_PERKS.register(id, perk::invoke);
       Intrinsics.checkNotNullExpressionValue(var10000, "register(...)");
       return var10000;
    }
 
    private final RegistryObject<Perk> registerFuncPerk(String id, Function0<? extends Perk> perk) {
-      RegistryObject var10000 = FUNC_PERKS.register(id, () -> ModPerks.registerFuncPerk$lambda$16(tmp0));
+      RegistryObject var10000 = FUNC_PERKS.register(id, perk::invoke);
       Intrinsics.checkNotNullExpressionValue(var10000, "register(...)");
       return var10000;
    }
 
    private final RegistryObject<Perk> registerDamagePerk(String id, Function0<? extends Perk> perk) {
-      RegistryObject var10000 = DAMAGE_PERKS.register(id, () -> ModPerks.registerDamagePerk$lambda$28(tmp0));
+      RegistryObject var10000 = DAMAGE_PERKS.register(id, perk::invoke);
       Intrinsics.checkNotNullExpressionValue(var10000, "register(...)");
       return var10000;
    }

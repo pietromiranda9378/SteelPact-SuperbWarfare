@@ -30,7 +30,7 @@ public abstract class NativeProjectileConnectionMixin implements NativeProjectil
       }
 
       if (this.sbw$eventQueue == null) {
-         Connection connection = (Connection)this;
+         Connection connection = (Connection)(Object)this;
          this.sbw$eventQueue = new NativeProjectileEventQueue(
             payload -> connection.send(NetworkRegistry.PACKET_HANDLER.toVanillaPacket(payload, NetworkDirection.PLAY_TO_CLIENT))
          );

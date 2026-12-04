@@ -154,26 +154,26 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
       GunProp.Companion $this$modifyProperty_u24lambda_u241 = GunProp.Companion;
       int $i$a$_with_GunItem$modifyProperty$1 = 0;
       GunData data = (GunData)modifier.getData();
-      GunProp var5 = GunProp.DAMAGE;
-      modifier.set(var5, modifier.get(var5).doubleValue() + this.getCustomDamage(data));
-      var5 = GunProp.HEADSHOT;
-      modifier.set(var5, modifier.get(var5).doubleValue() + this.getCustomHeadshot(data));
-      var5 = GunProp.BYPASSES_ARMOR;
-      modifier.set(var5, modifier.get(var5).doubleValue() + this.getCustomBypassArmor(data));
-      var5 = GunProp.MAGAZINE;
-      modifier.set(var5, modifier.get(var5).intValue() + this.getCustomMagazine(data));
-      var5 = GunProp.DEFAULT_ZOOM;
-      modifier.set(var5, modifier.get(var5).doubleValue() + this.getCustomZoom(data));
-      var5 = GunProp.RPM;
-      modifier.set(var5, modifier.get(var5).intValue() + this.getCustomRPM(data));
-      var5 = GunProp.WEIGHT;
-      modifier.set(var5, modifier.get(var5).doubleValue() + this.getCustomWeight(data));
-      var5 = GunProp.VELOCITY;
-      modifier.set(var5, modifier.get(var5).doubleValue() + this.getCustomVelocity(data));
-      var5 = GunProp.SOUND_RADIUS;
-      modifier.set(var5, modifier.get(var5).doubleValue() + this.getCustomSoundRadius(data));
-      var5 = GunProp.BOLT_ACTION_TIME;
-      modifier.set(var5, modifier.get(var5).intValue() + this.getCustomBoltActionTime(data));
+
+      modifier.set(GunProp.DAMAGE, modifier.get(GunProp.DAMAGE).doubleValue() + this.getCustomDamage(data));
+
+      modifier.set(GunProp.HEADSHOT, modifier.get(GunProp.HEADSHOT).doubleValue() + this.getCustomHeadshot(data));
+
+      modifier.set(GunProp.BYPASSES_ARMOR, modifier.get(GunProp.BYPASSES_ARMOR).doubleValue() + this.getCustomBypassArmor(data));
+
+      modifier.set(GunProp.MAGAZINE, modifier.get(GunProp.MAGAZINE).intValue() + this.getCustomMagazine(data));
+
+      modifier.set(GunProp.DEFAULT_ZOOM, modifier.get(GunProp.DEFAULT_ZOOM).doubleValue() + this.getCustomZoom(data));
+
+      modifier.set(GunProp.RPM, modifier.get(GunProp.RPM).intValue() + this.getCustomRPM(data));
+
+      modifier.set(GunProp.WEIGHT, modifier.get(GunProp.WEIGHT).doubleValue() + this.getCustomWeight(data));
+
+      modifier.set(GunProp.VELOCITY, modifier.get(GunProp.VELOCITY).doubleValue() + this.getCustomVelocity(data));
+
+      modifier.set(GunProp.SOUND_RADIUS, modifier.get(GunProp.SOUND_RADIUS).doubleValue() + this.getCustomSoundRadius(data));
+
+      modifier.set(GunProp.BOLT_ACTION_TIME, modifier.get(GunProp.BOLT_ACTION_TIME).intValue() + this.getCustomBoltActionTime(data));
    }
 
    @Nullable
@@ -293,7 +293,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
          return map;
       } else {
          GunData data = GunData.Companion.from$default(GunData.Companion, stack, null, 2, null);
-         map = (Multimap & HashMultimap)HashMultimap.create(map);
+         map = (HashMultimap)HashMultimap.create(map);
          ((HashMultimap)map)
             .put(
                Attributes.MOVEMENT_SPEED,
@@ -676,8 +676,8 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
          boolean hideBulletChainBeforeShoot = data.hideBulletChain.get();
          data.item.beforeShoot(parameters);
          int projectileAmount = data.get(GunProp.PROJECTILE_AMOUNT).intValue();
-         GunData var10000 = parameters.projectileData;
-         if (parameters.projectileData == null) {
+         GunData var10000 = parameters.projectileData();
+         if (parameters.projectileData() == null) {
             var10000 = data;
          }
 
@@ -777,7 +777,7 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
                }
             }
 
-            if (parameters.emitNativeSound) {
+            if (parameters.emitNativeSound()) {
                this.playFireSounds(data, shooter, zoom);
             }
 
@@ -937,8 +937,8 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
 
    public boolean shootBullet(@NotNull ShootParameters parameters) {
       Intrinsics.checkNotNullParameter(parameters, "parameters");
-      GunData var10000 = parameters.projectileData;
-      if (parameters.projectileData == null) {
+      GunData var10000 = parameters.projectileData();
+      if (parameters.projectileData() == null) {
          var10000 = parameters.data;
       }
 

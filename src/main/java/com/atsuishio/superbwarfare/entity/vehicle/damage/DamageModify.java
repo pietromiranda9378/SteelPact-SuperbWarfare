@@ -681,16 +681,16 @@ public final class DamageModify implements DeserializeFromString {
    @Serializable
       public static enum ModifyType {
       @SerializedName("Immunity")
-      @SerialName("Immunity")
+      
       IMMUNITY,
       @SerializedName("Reduce")
-      @SerialName("Reduce")
+      
       REDUCE,
       @SerializedName("Multiply")
-      @SerialName("Multiply")
+      
       MULTIPLY,
       @SerializedName("Invalid")
-      @SerialName("Invalid")
+      
       INVALID;
 
       @NotNull

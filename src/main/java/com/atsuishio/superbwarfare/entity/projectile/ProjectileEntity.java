@@ -966,8 +966,8 @@ public class ProjectileEntity
             if (var10000 != null) {
                ClientFlightPresentation presentation = var10000;
                double gravity = this.gravity;
-               Function1 unstep = _a0 -> ProjectileEntity.acceptBallisticState$lambda$27(gravity, _a0);
-               Function1 pathAt = _a0 -> ProjectileEntity.acceptBallisticState$lambda$28(tick, position, velocity, this, unstep, _a0);
+               Function1 unstep = _a0 -> ProjectileEntity.acceptBallisticState$lambda$27(gravity, (Vec3)_a0);
+               Function1 pathAt = _a0 -> ProjectileEntity.acceptBallisticState$lambda$28(tick, position, velocity, this, unstep, ((Number)_a0).intValue());
                Pair aligned = BallisticSync.INSTANCE
                   .align(tick, super.tickCount, position, velocity, (Function1<? super Vec3, ? extends Vec3>)(new Function1<Vec3, Vec3>() {
                      public final Vec3 invoke(Vec3 p0) {
@@ -1402,7 +1402,7 @@ public class ProjectileEntity
          .getEntities((Entity)this, this.getBoundingBox().expandTowards(this.getDeltaMovement()).inflate(this.beast ? 3 : 1), PROJECTILE_TARGETS);
       double closestDistance = Double.MAX_VALUE;
 
-      for (Entity entity : entities) {
+      for (Entity entity : (java.util.List<Entity>)(entities)) {
          if (!Intrinsics.areEqual(entity, this.getShooter())) {
             if (this.getShooter() != null) {
                Entity var10001 = this.getShooter();
@@ -1714,7 +1714,7 @@ public class ProjectileEntity
                ClipContext var10002 = new ClipContext(startVec, endVec, Block.COLLIDER, Fluid.ANY, (Entity)this);
                Predicate var10003;
                if (this.isPenetrating || this.beast) {
-                  var10003 = ProjectileEntity::stepOnce$lambda$46;
+                  var10003 = _a0 -> ProjectileEntity.stepOnce$lambda$46((BlockState)_a0);
                } else if (ProjectileConfig.projectilesBreakBlocks()) {
                   var10003 = IGNORE_LIST.and(ProjectileEntity::stepOnce$lambda$47);
                   Intrinsics.checkNotNullExpressionValue(var10003, "and(...)");
@@ -1796,15 +1796,15 @@ public class ProjectileEntity
                Vec3 predicted = this.clientImpact.predictedFor(super.tickCount);
                ClientImpactState var48 = this.clientImpact;
                Intrinsics.checkNotNull(from);
-               Vec3 stopAt = var48.nearer(from, contact != null ? contact.point : null, predicted);
+               Vec3 stopAt = var48.nearer(from, contact != null ? contact.getPoint() : null, predicted);
                if (stopAt != null) {
                   boolean own;
                   boolean var59;
                   label228: {
-                     own = contact != null && stopAt == contact.point;
+                     own = contact != null && stopAt == contact.getPoint();
                      if (own) {
                         Intrinsics.checkNotNull(contact);
-                        if (contact.entity != null) {
+                        if (contact.getEntity() != null) {
                            var59 = true;
                            break label228;
                         }
@@ -1817,7 +1817,7 @@ public class ProjectileEntity
                   int var10005;
                   if (own) {
                      Intrinsics.checkNotNull(contact);
-                     var10005 = contact.entity != null ? contact.entity.getId() : -1;
+                     var10005 = contact.getEntity() != null ? contact.getEntity().getId() : -1;
                   } else {
                      var10005 = -1;
                   }
@@ -3196,7 +3196,7 @@ public class ProjectileEntity
       private final Predicate<BlockState> nominalBlockIgnorePredicate() {
          Predicate var10000;
          if (ProjectileConfig.projectilesBreakBlocks()) {
-            Predicate var1 = ProjectileEntity.IGNORE_LIST.and(ProjectileEntity.Companion::nominalBlockIgnorePredicate$lambda$0);
+            Predicate var1 = ProjectileEntity.IGNORE_LIST.and(_a0 -> ProjectileEntity.Companion.nominalBlockIgnorePredicate$lambda$0((BlockState)_a0));
             Intrinsics.checkNotNull(var1);
             var10000 = var1;
          } else {
@@ -3212,7 +3212,7 @@ public class ProjectileEntity
          Intrinsics.checkNotNullParameter(world, "world");
          Intrinsics.checkNotNullParameter(context, "context");
          Intrinsics.checkNotNullParameter(ignorePredicate, "ignorePredicate");
-         return this.performRayTrace(context, (_a0, _a1) -> ProjectileEntity.Companion.rayTraceBlocks$lambda$1(world, ignorePredicate, _a0, _a1), ProjectileEntity.Companion::rayTraceBlocks$lambda$2);
+         return this.performRayTrace(context, (_a0, _a1) -> ProjectileEntity.Companion.rayTraceBlocks$lambda$1(world, ignorePredicate, (ClipContext)_a0, (BlockPos)_a1), _a0 -> ProjectileEntity.Companion.rayTraceBlocks$lambda$2((ClipContext)_a0));
       }
 
       private final BlockHitResult rayTraceCell(Level world, ClipContext context, BlockPos blockPos, Predicate<BlockState> ignorePredicate) {

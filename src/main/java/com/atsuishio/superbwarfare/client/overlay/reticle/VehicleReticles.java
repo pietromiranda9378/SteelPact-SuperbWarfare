@@ -77,7 +77,7 @@ public final class VehicleReticles {
    @SubscribeEvent
    public final void register(@NotNull RegisterClientReloadListenersEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
-      event.registerReloadListener((PreparableReloadListener)(VehicleReticles::register$lambda$1));
+      event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener)(_a0 -> VehicleReticles.register$lambda$1((ResourceManager)_a0)));
    }
 
    @SubscribeEvent
@@ -276,7 +276,7 @@ public final class VehicleReticles {
             $i$f$filterTo = var29++;
             List weapons = (List)var26.next();
 
-            for (String weapon : weapons) {
+            for (String weapon : (java.util.List<String>)(weapons)) {
                if (state.resolve(vehicle.getId(), $i$f$filterTo, weapon) == null) {
                   problems.add(vehicle.getId() + " (" + vehicle.getType() + ") seat " + $i$f$filterTo + " weapon '" + weapon + "' has no reticle family");
                }

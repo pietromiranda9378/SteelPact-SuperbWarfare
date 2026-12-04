@@ -563,7 +563,7 @@ public final class VehicleFixedGunBanks {
       }
 
       if ((var5 & 8) != 0) {
-         var4 = VehicleFixedGunBanks::validGun$lambda$5;
+         var4 = _a0 -> VehicleFixedGunBanks.validGun$lambda$5((String)_a0);
       }
 
       return var0.validGun(var1, var2, var3, var4);

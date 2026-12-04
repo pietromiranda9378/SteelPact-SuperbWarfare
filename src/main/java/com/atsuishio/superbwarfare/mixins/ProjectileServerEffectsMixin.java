@@ -22,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class ProjectileServerEffectsMixin {
    @Inject(method = "addEntity", at = @At("HEAD"), cancellable = true)
    private void sbw$loadedProjectileSpawn(Entity entity, CallbackInfoReturnable<Boolean> cir) {
-      ServerLevel level = (ServerLevel)this;
+      ServerLevel level = (ServerLevel)(Object)this;
       if (!ProjectileCollisionQueries.allowsInteraction(level, entity.getX(), entity.getZ())
          || !ProjectileCollisionQueries.allowsEffectCenter(level, entity.getX(), entity.getY(), entity.getZ())) {
          cir.setReturnValue(false);
@@ -31,28 +31,28 @@ public abstract class ProjectileServerEffectsMixin {
 
    @Inject(method = "gameEvent", at = @At("HEAD"), cancellable = true)
    private void sbw$loadedProjectileGameEvent(GameEvent event, Vec3 pos, Context context, CallbackInfo ci) {
-      if (!ProjectileCollisionQueries.allowsEffectCenter((ServerLevel)this, pos.x, pos.y, pos.z)) {
+      if (!ProjectileCollisionQueries.allowsEffectCenter((ServerLevel)(Object)this, pos.x, pos.y, pos.z)) {
          ci.cancel();
       }
    }
 
    @Inject(method = "levelEvent", at = @At("HEAD"), cancellable = true)
    private void sbw$loadedProjectileLevelEvent(Player player, int event, BlockPos pos, int data, CallbackInfo ci) {
-      if (!ProjectileCollisionQueries.allowsInteraction((ServerLevel)this, pos.getX(), pos.getZ())) {
+      if (!ProjectileCollisionQueries.allowsInteraction((ServerLevel)(Object)this, pos.getX(), pos.getZ())) {
          ci.cancel();
       }
    }
 
    @Inject(method = "globalLevelEvent", at = @At("HEAD"), cancellable = true)
    private void sbw$loadedProjectileGlobalEvent(int event, BlockPos pos, int data, CallbackInfo ci) {
-      if (!ProjectileCollisionQueries.allowsInteraction((ServerLevel)this, pos.getX(), pos.getZ())) {
+      if (!ProjectileCollisionQueries.allowsInteraction((ServerLevel)(Object)this, pos.getX(), pos.getZ())) {
          ci.cancel();
       }
    }
 
    @Inject(method = "blockEvent", at = @At("HEAD"), cancellable = true)
    private void sbw$loadedProjectileBlockEvent(BlockPos pos, Block block, int event, int data, CallbackInfo ci) {
-      if (!ProjectileCollisionQueries.allowsInteraction((ServerLevel)this, pos.getX(), pos.getZ())) {
+      if (!ProjectileCollisionQueries.allowsInteraction((ServerLevel)(Object)this, pos.getX(), pos.getZ())) {
          ci.cancel();
       }
    }
@@ -65,7 +65,7 @@ public abstract class ProjectileServerEffectsMixin {
    private void sbw$loadedProjectileSound(
       Player player, double x, double y, double z, Holder<SoundEvent> sound, SoundSource source, float volume, float pitch, long seed, CallbackInfo ci
    ) {
-      if (!ProjectileCollisionQueries.allowsEffectCenter((ServerLevel)this, x, y, z)) {
+      if (!ProjectileCollisionQueries.allowsEffectCenter((ServerLevel)(Object)this, x, y, z)) {
          ci.cancel();
       }
    }
@@ -78,7 +78,7 @@ public abstract class ProjectileServerEffectsMixin {
    private void sbw$loadedProjectileEntitySound(
       Player player, Entity entity, Holder<SoundEvent> sound, SoundSource source, float volume, float pitch, long seed, CallbackInfo ci
    ) {
-      if (!ProjectileCollisionQueries.allowsEffectCenter((ServerLevel)this, entity.getX(), entity.getY(), entity.getZ())) {
+      if (!ProjectileCollisionQueries.allowsEffectCenter((ServerLevel)(Object)this, entity.getX(), entity.getY(), entity.getZ())) {
          ci.cancel();
       }
    }

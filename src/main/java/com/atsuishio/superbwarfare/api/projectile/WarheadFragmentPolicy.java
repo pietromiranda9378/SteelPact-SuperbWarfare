@@ -344,7 +344,7 @@ public final class WarheadFragmentPolicy {
                      WarheadFragmentPolicy.Pattern pattern = var13 == null || StringsKt.isBlank(var13)
                         ? WarheadFragmentPolicy.Pattern.ISOTROPIC
                         : WarheadFragmentPolicy.Pattern.valueOf(patternName);
-                     $this$from_u24lambda_u240 = (WarheadFragmentPolicy.Companion)((Object)(new WarheadFragmentPolicy((int)count, j.get("Range").getAsDouble(), j.get("Damage").getAsFloat(), (int)hits, pattern)));
+                     $this$from_u24lambda_u240 = (new WarheadFragmentPolicy((int)count, j.get("Range").getAsDouble(), j.get("Damage").getAsFloat(), (int)hits, pattern)));
                      return (WarheadFragmentPolicy)((($this$from_u24lambda_u240) instanceof kotlin.Result.Failure) ? null : $this$from_u24lambda_u240);
                   }
                }

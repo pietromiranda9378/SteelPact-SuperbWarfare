@@ -26,8 +26,8 @@ public final class PhasePenetratingBullet extends AmmoPerk {
       super.modifyProperty(modifier);
       GunProp.Companion $this$modifyProperty_u24lambda_u240 = GunProp.Companion;
       int $i$a$_with_PhasePenetratingBullet$modifyProperty$1 = 0;
-      GunProp var4 = GunProp.DAMAGE;
-      modifier.set(var4, modifier.get(var4).doubleValue() * (0.2 + 0.04 * ((GunData)modifier.getData()).perk.getLevel(INSTANCE)));
+
+      modifier.set(GunProp.DAMAGE, modifier.get(GunProp.DAMAGE).doubleValue() * (0.2 + 0.04 * ((GunData)modifier.getData()).perk.getLevel(INSTANCE)));
    }
 
    @Override

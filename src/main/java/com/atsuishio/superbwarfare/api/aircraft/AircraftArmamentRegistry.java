@@ -498,7 +498,7 @@ public final class AircraftArmamentRegistry {
    public final Vec3 vector(@Nullable JsonElement value) {
       AircraftArmamentRegistry var2 = this;
 
-      AircraftArmamentRegistry $this$vector_u24lambda_u2413;
+      Object $this$vector_u24lambda_u2413;
       try {
          $this$vector_u24lambda_u2413 = var2;
          int $i$a$_runCatching_AircraftArmamentRegistry$vector$1 = 0;
@@ -533,9 +533,9 @@ public final class AircraftArmamentRegistry {
             throw new IllegalArgumentException(var10.toString());
          }
 
-         $this$vector_u24lambda_u2413 = (AircraftArmamentRegistry)((Object)(v));
+         $this$vector_u24lambda_u2413 = (v));
       } catch (Throwable var11) {
-         $this$vector_u24lambda_u2413 = (AircraftArmamentRegistry)((Object)(ResultKt.createFailure(var11)));
+         $this$vector_u24lambda_u2413 = (ResultKt.createFailure(var11)));
       }
 
       return (Vec3)((($this$vector_u24lambda_u2413) instanceof kotlin.Result.Failure) ? null : $this$vector_u24lambda_u2413);
@@ -2303,7 +2303,7 @@ public final class AircraftArmamentRegistry {
                                  throw new IllegalArgumentException(var487.toString());
                               }
 
-                              for (String name : names) {
+                              for (String name : (java.util.List<String>)(names)) {
                                  int var495 = name.length();
                                  if (1 <= var495 ? var495 >= 129 : true) {
                                     String var506 = "Failed requirement.";

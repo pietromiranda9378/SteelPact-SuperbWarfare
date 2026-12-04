@@ -58,7 +58,7 @@ public abstract class LivingEntityMixin implements ICustomKnockback, DamageAcces
 
    @Inject(method = "setSprinting(Z)V", at = @At("HEAD"), cancellable = true)
    public void setSprinting(boolean pSprinting, CallbackInfo ci) {
-      LivingEntity var4 = (LivingEntity)this;
+      LivingEntity var4 = (LivingEntity)(Object)this;
       if (var4 instanceof Player player && player.level().isClientSide && pSprinting && ClientEventHandler.zoom) {
          ci.cancel();
       }
@@ -97,7 +97,7 @@ public abstract class LivingEntityMixin implements ICustomKnockback, DamageAcces
    @Inject(method = "dismountVehicle", at = @At("RETURN"))
    private void dismountVehicle(Entity pVehicle, CallbackInfo ci) {
       if (pVehicle instanceof VehicleEntity vehicle) {
-         vehicle.removeSeatIndexTag((LivingEntity)this);
+         vehicle.removeSeatIndexTag((LivingEntity)(Object)this);
       }
    }
 }

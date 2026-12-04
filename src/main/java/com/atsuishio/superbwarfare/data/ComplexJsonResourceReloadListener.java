@@ -169,16 +169,7 @@ public final class ComplexJsonResourceReloadListener extends SimplePreparableRel
    // $VF: synthetic method
    public static List prepareAll$superbwarfare$default(ComplexJsonResourceReloadListener var0, ResourceManager var1, Function4 var2, int var3, Object var4) {
       if ((var3 & 2) != 0) {
-         var2 = (Function4)(new Function4<DataLoader.GeneralData<?>, String, String, String, Object>(var0) {
-            public final Object invoke(DataLoader.GeneralData<?> p0, String p1, String p2, String p3) {
-               Intrinsics.checkNotNullParameter(p0, "p0");
-               Intrinsics.checkNotNullParameter(p1, "p1");
-               Intrinsics.checkNotNullParameter(p2, "p2");
-               Intrinsics.checkNotNullParameter(p3, "p3");
-               return ((ComplexJsonResourceReloadListener)this.receiver).loadFile$superbwarfare(p0, p1, p2, p3);
-            }
-
-         });
+         var2 = (Function4)(((p0, p1, p2, p3) -> ((ComplexJsonResourceReloadListener)(var0)).loadFile$superbwarfare(p0, p1, p2, p3)));
       }
 
       return var0.prepareAll$superbwarfare(var1, var2);

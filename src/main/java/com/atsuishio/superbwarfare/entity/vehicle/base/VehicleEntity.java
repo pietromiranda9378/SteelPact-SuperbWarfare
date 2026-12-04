@@ -4992,7 +4992,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
                         IntRef losChecks = new IntRef();
                         Iterable var19 = ((ServerLevel)level).getAllEntities();
                         Intrinsics.checkNotNullExpressionValue(var19, "getAllEntities(...)");
-                        List hostileList = SequencesKt.toList(SequencesKt.mapNotNull(CollectionsKt.asSequence(var19), _a0 -> VehicleEntity.vehicleRadar$lambda$62(candidates, this, seekRange, minTargetHeight, maxTargetHeight, player, losChecks, _a0)));
+                        List hostileList = SequencesKt.toList(SequencesKt.mapNotNull(CollectionsKt.asSequence(var19), _a0 -> VehicleEntity.vehicleRadar$lambda$62(candidates, this, seekRange, minTargetHeight, maxTargetHeight, player, losChecks, (Entity)_a0)));
                         ResourceLocation var10003 = ((ServerLevel)level).dimension().location();
                         Intrinsics.checkNotNullExpressionValue(var10003, "location(...)");
                         MinecraftUtil.sendPacketTo(player, new EntitySyncMessage(var10003, hostileList, false));
@@ -10604,7 +10604,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          while (var14.hasNext()) {
             Pose entityPose = (Pose)var14.next();
 
-            for (Vec3 vec3d2 : list) {
+            for (Vec3 vec3d2 : (java.util.List<Vec3>)(list)) {
                if (DismountHelper.canDismountTo((CollisionGetter)this.level(), vec3d2, passenger, entityPose)) {
                   passenger.setPose(entityPose);
                   return vec3d2;

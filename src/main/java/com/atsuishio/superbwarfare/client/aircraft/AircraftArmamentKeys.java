@@ -155,7 +155,7 @@ public final class AircraftArmamentKeys {
    @SubscribeEvent
    public final void reload(@NotNull RegisterClientReloadListenersEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
-      event.registerReloadListener((PreparableReloadListener)(AircraftArmamentKeys::reload$lambda$1));
+      event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener)(_a0 -> AircraftArmamentKeys.reload$lambda$1((ResourceManager)_a0)));
    }
 
    @SubscribeEvent

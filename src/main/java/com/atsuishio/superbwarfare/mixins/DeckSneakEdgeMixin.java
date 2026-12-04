@@ -18,7 +18,7 @@ public abstract class DeckSneakEdgeMixin {
       cancellable = true
    )
    private void sbw$deckEdge(Vec3 movement, MoverType type, CallbackInfoReturnable<Vec3> cir) {
-      Player self = (Player)this;
+      Player self = (Player)(Object)this;
       if (!DeckRegistry.isEmpty(self.level())) {
          if (!self.getAbilities().flying
             && !(movement.y > 0.0)

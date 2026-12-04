@@ -100,7 +100,7 @@ public final class VehicleLaserSavedTerrain {
             try {
                var15 = trace$next(chunks, known, start, deadlinex, pending, chunkMap, current, dimension, storage, level, end, 0)
                   .orTimeout(8L, TimeUnit.SECONDS)
-                  .exceptionally(VehicleLaserSavedTerrain::trace$lambda$9)
+                  .exceptionally(_a0 -> VehicleLaserSavedTerrain.trace$lambda$9((Throwable)_a0))
                   .whenComplete((_a0, _a1) -> VehicleLaserSavedTerrain.trace$lambda$10((Double)_a0, (Throwable)_a1));
             } catch (RuntimeException var17) {
                reads.release();

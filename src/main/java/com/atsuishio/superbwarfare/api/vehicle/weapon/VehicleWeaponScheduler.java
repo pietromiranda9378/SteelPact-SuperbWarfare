@@ -197,7 +197,7 @@ public final class VehicleWeaponScheduler {
          this.refreshActiveTriggers();
          Set var10000 = this.states.keySet();
          Intrinsics.checkNotNullExpressionValue(var10000, "<get-keys>(...)");
-         boolean removedStaleState = CollectionsKt.removeAll(var10000, _a0 -> VehicleWeaponScheduler.tick$lambda$7(this, _a0));
+         boolean removedStaleState = CollectionsKt.removeAll(var10000, _a0 -> VehicleWeaponScheduler.tick$lambda$7(this, (String)_a0));
 
          for (Object var36 : this.activeTriggers.keySet()) {
             Intrinsics.checkNotNullExpressionValue(var36, "next(...)");

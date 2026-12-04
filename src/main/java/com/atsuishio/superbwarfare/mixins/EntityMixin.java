@@ -42,12 +42,12 @@ public abstract class EntityMixin implements OBBHitter {
 
    @Inject(method = "setRemoved", at = @At("HEAD"))
    private void sbw$releasePaidGunRounds(RemovalReason reason, CallbackInfo ci) {
-      PairedGunImpact.removed((Entity)this, reason);
+      PairedGunImpact.removed((Entity)(Object)this, reason);
    }
 
    @Inject(method = "collide(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;", at = @At("HEAD"), cancellable = true)
    private void sbw$collideAircraftParts(Vec3 requested, CallbackInfoReturnable<Vec3> cir) {
-      Vec3 admitted = AircraftEntityCollisionService.tryCollide((Entity)this, requested);
+      Vec3 admitted = AircraftEntityCollisionService.tryCollide((Entity)(Object)this, requested);
       if (admitted != null) {
          cir.setReturnValue(admitted);
       }
@@ -84,7 +84,7 @@ public abstract class EntityMixin implements OBBHitter {
 
    @Inject(method = "turn(DD)V", at = @At("HEAD"), cancellable = true)
    public void turn(double pYRot, double pXRot, CallbackInfo ci) {
-      Entity entity = (Entity)this;
+      Entity entity = (Entity)(Object)this;
       if (entity instanceof Player player && player.getMainHandItem().getItem() instanceof GunItem && player.getPose() == Pose.SWIMMING && !player.isSwimming()
          )
        {

@@ -68,7 +68,7 @@ public final class RuHelmet6b47Item extends ArmorItem {
       Multimap map = super.getDefaultAttributeModifiers(slot);
       UUID uuid = new UUID(slot.toString().hashCode(), 0L);
       if (slot == EquipmentSlot.HEAD) {
-         map = (Multimap & HashMultimap)HashMultimap.create(map);
+         map = (HashMultimap)HashMultimap.create(map);
          ((HashMultimap)map)
             .put(
                ModAttributes.BULLET_RESISTANCE.get(),

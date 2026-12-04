@@ -1445,13 +1445,13 @@ public final class VehicleAimController {
    private final boolean gunStabilizerSimulationEnabled() {
       VehicleAimController var1 = this;
 
-      VehicleAimController $this$gunStabilizerSimulationEnabled_u24lambda_u2431;
+      Object $this$gunStabilizerSimulationEnabled_u24lambda_u2431;
       try {
          $this$gunStabilizerSimulationEnabled_u24lambda_u2431 = var1;
          int $i$a$_runCatching_VehicleAimController$gunStabilizerSimulationEnabled$1 = 0;
-         $this$gunStabilizerSimulationEnabled_u24lambda_u2431 = (VehicleAimController)((Object)((Boolean)VehicleConfig.GUN_STABILIZER_SIMULATION.get()));
+         $this$gunStabilizerSimulationEnabled_u24lambda_u2431 = ((Boolean)VehicleConfig.GUN_STABILIZER_SIMULATION.get()));
       } catch (Throwable var4) {
-         $this$gunStabilizerSimulationEnabled_u24lambda_u2431 = (VehicleAimController)((Object)(ResultKt.createFailure(var4)));
+         $this$gunStabilizerSimulationEnabled_u24lambda_u2431 = (ResultKt.createFailure(var4)));
       }
 
       Boolean var7 = true;
