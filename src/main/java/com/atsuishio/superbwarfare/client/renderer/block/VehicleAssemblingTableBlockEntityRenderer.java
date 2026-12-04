@@ -29,7 +29,7 @@ public final class VehicleAssemblingTableBlockEntityRenderer extends GeoBlockRen
       @NotNull VehicleAssemblingTableBlockEntity animatable, @Nullable ResourceLocation texture, @Nullable MultiBufferSource bufferSource, float partialTick
    ) {
       Intrinsics.checkNotNullParameter(animatable, "animatable");
-      RenderType var10000 = RenderType.entityTranslucent(this.getTextureLocation((GeoAnimatable)animatable));
+      RenderType var10000 = RenderType.entityTranslucent(this.getTextureLocation(animatable));
       Intrinsics.checkNotNullExpressionValue(var10000, "entityTranslucent(...)");
       return var10000;
    }

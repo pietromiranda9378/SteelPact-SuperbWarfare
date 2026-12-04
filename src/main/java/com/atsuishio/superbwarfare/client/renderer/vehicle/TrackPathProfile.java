@@ -31,8 +31,8 @@ public final class TrackPathProfile {
       @NotNull List<TrackPathKeyframe> moveZ,
       @NotNull List<TrackPathKeyframe> rotationX
    ) {
-      TrackPathProfile var10000;
       super();
+      TrackPathProfile var10000;
       boolean var10001;
       label37: {
          Intrinsics.checkNotNullParameter(moveY, "moveY");

@@ -936,9 +936,9 @@ public final class FlightDisplays {
                                           Iterator var67 = var83;
 
                                           while (var67.hasNext()) {
-                                             var10000 = (VehicleEntity)var67.next();
-                                             Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-                                             FlightDisplays.RenderSpec specx = (FlightDisplays.RenderSpec)var10000;
+                                             Object _specElem = var67.next();
+                                             Intrinsics.checkNotNullExpressionValue(_specElem, "next(...)");
+                                             FlightDisplays.RenderSpec specx = (FlightDisplays.RenderSpec)_specElem;
                                              FlightDisplays.LiveSlot slot = this.acquireLiveSlot($i$f$anyxxx++);
                                              RadarDisplayState radar = specx.getKind().getFull360Radar() ? radarPpi : radarBScope;
                                              this.paint(slot.getTarget(), specx, state, radar, stores, rwr);
@@ -1067,7 +1067,7 @@ public final class FlightDisplays {
                                        }
                                     }
 
-                                    texture = var84;
+                                    texture = (ResourceLocation)var84;
                                     useCrt = spec.getPalette().getCrt() && crtDetail && texture != null;
                                     drawHousing = !Intrinsics.areEqual(display.housing, false);
                                  }
@@ -1077,9 +1077,8 @@ public final class FlightDisplays {
                                        drawPool.add(new FlightDisplays.DrawItem(null, null, false, false, 15, null));
                                     }
 
-                                    var10000 = drawPool.get(drawCount++);
-                                    Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
-                                    FlightDisplays.DrawItem item = (FlightDisplays.DrawItem)var10000;
+                                    FlightDisplays.DrawItem item = drawPool.get(drawCount++);
+                                    Intrinsics.checkNotNullExpressionValue(item, "get(...)");
                                     item.setGeom(geom);
                                     item.setTexture(texture);
                                     item.setDrawHousing(drawHousing);
@@ -1101,9 +1100,8 @@ public final class FlightDisplays {
                                  int kx = 0;
 
                                  for (int var51 = drawCount; kx < var51; kx++) {
-                                    var10000 = drawPool.get(kx);
-                                    Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
-                                    FlightDisplays.DrawItem itemx = (FlightDisplays.DrawItem)var10000;
+                                    FlightDisplays.DrawItem itemx = drawPool.get(kx);
+                                    Intrinsics.checkNotNullExpressionValue(itemx, "get(...)");
                                     if (itemx.getDrawHousing()) {
                                        FlightDisplays.CachedDisplayGeometry var89 = itemx.getGeom();
                                        Intrinsics.checkNotNull(var89);
@@ -1121,9 +1119,8 @@ public final class FlightDisplays {
                               i = 0;
 
                               for (int var46 = drawCount; i < var46; i++) {
-                                 var10000 = drawPool.get(i);
-                                 Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
-                                 FlightDisplays.DrawItem itemx = (FlightDisplays.DrawItem)var10000;
+                                 FlightDisplays.DrawItem itemx = drawPool.get(i);
+                                 Intrinsics.checkNotNullExpressionValue(itemx, "get(...)");
                                  ResourceLocation var92 = itemx.getTexture();
                                  if (var92 != null) {
                                     ResourceLocation tex = var92;
@@ -1144,19 +1141,16 @@ public final class FlightDisplays {
                               i = 0;
 
                               for (int var47 = texGroupOrder.size(); i < var47; i++) {
-                                 var10000 = texGroupOrder.get(i);
-                                 Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
-                                 ResourceLocation texx = (ResourceLocation)var10000;
-                                 var10000 = texGroupItems.get(texx);
-                                 Intrinsics.checkNotNull(var10000);
-                                 ArrayList groupx = (ArrayList)var10000;
+                                 ResourceLocation texx = texGroupOrder.get(i);
+                                 Intrinsics.checkNotNullExpressionValue(texx, "get(...)");
+                                 ArrayList groupx = texGroupItems.get(texx);
+                                 Intrinsics.checkNotNull(groupx);
                                  VertexConsumer consumer = buffers.getBuffer(RenderType.text(texx));
                                  int m = 0;
 
                                  for (int var70 = groupx.size(); m < var70; m++) {
-                                    var10000 = (DefaultVehicleResource.FlightDisplaysResource)groupx.get(m);
-                                    Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
-                                    FlightDisplays.DrawItem itemx = (FlightDisplays.DrawItem)var10000;
+                                    FlightDisplays.DrawItem itemx = (FlightDisplays.DrawItem)groupx.get(m);
+                                    Intrinsics.checkNotNullExpressionValue(itemx, "get(...)");
                                     FlightDisplays.CachedDisplayGeometry var96 = itemx.getGeom();
                                     Intrinsics.checkNotNull(var96);
                                     FlightDisplays.CachedDisplayGeometry geomx = var96;
@@ -1179,12 +1173,10 @@ public final class FlightDisplays {
                                  i = 0;
 
                                  for (int var48 = texGroupOrder.size(); i < var48; i++) {
-                                    var10000 = texGroupOrder.get(i);
-                                    Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
-                                    ResourceLocation texx = (ResourceLocation)var10000;
-                                    var10000 = texGroupItems.get(texx);
-                                    Intrinsics.checkNotNull(var10000);
-                                    ArrayList groupx = (ArrayList)var10000;
+                                    ResourceLocation texx = texGroupOrder.get(i);
+                                    Intrinsics.checkNotNullExpressionValue(texx, "get(...)");
+                                    ArrayList groupx = texGroupItems.get(texx);
+                                    Intrinsics.checkNotNull(groupx);
                                     boolean hasCrtInGroup = false;
                                     int m = 0;
 
@@ -1200,9 +1192,8 @@ public final class FlightDisplays {
                                        int mx = 0;
 
                                        for (int var75 = groupx.size(); mx < var75; mx++) {
-                                          var10000 = (DefaultVehicleResource.FlightDisplaysResource)groupx.get(mx);
-                                          Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
-                                          FlightDisplays.DrawItem itemx = (FlightDisplays.DrawItem)var10000;
+                                          FlightDisplays.DrawItem itemx = (FlightDisplays.DrawItem)groupx.get(mx);
+                                          Intrinsics.checkNotNullExpressionValue(itemx, "get(...)");
                                           if (itemx.getCrt()) {
                                              FlightDisplays var102 = INSTANCE;
                                              Intrinsics.checkNotNull(glow);
@@ -1219,9 +1210,8 @@ public final class FlightDisplays {
                                  int kx = 0;
 
                                  for (int var55 = drawCount; kx < var55; kx++) {
-                                    var10000 = drawPool.get(kx);
-                                    Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
-                                    FlightDisplays.DrawItem itemx = (FlightDisplays.DrawItem)var10000;
+                                    FlightDisplays.DrawItem itemx = drawPool.get(kx);
+                                    Intrinsics.checkNotNullExpressionValue(itemx, "get(...)");
                                     if (itemx.getCrt()) {
                                        FlightDisplays var104 = INSTANCE;
                                        Intrinsics.checkNotNull(sheen);
@@ -1696,7 +1686,7 @@ public final class FlightDisplays {
                }
             }
 
-            var $this$toTypedArray$iv = (Collection & List)destination$iv$iv;
+            Collection<double[]> $this$toTypedArray$iv = (Collection<double[]>)destination$iv$iv;
             $i$f$filter = 0;
             var26 = $this$toTypedArray$iv.toArray(new double[0][]);
          }

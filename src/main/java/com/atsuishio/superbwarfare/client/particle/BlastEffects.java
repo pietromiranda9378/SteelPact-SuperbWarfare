@@ -693,16 +693,16 @@ public final class BlastEffects {
          double quality,
          @Nullable ClientTerrainImpact contact
       ) {
+         super();
          Random random;
          double var67;
          label165: {
             Intrinsics.checkNotNullParameter(level, "level");
-            super();
             this.x = x;
             this.y = y;
             this.z = z;
             this.start = start;
-            this.kg = BlastVisuals.chargeFromFireballRadius(fireballRadius, BlastParameters.Companion.getDEFAULT().getFireballK());
+            this.kg = BlastVisuals.chargeFromFireballRadius(fireballRadius, com.atsuishio.superbwarfare.tools.blast.BlastParameters.Companion.getDEFAULT().getFireballK());
             this.radius = BlastVisuals.visualRadius(fireballRadius);
             this.scale = BlastVisuals.scale(this.kg);
             this.mushroom = BlastVisuals.producesMushroom(this.kg);

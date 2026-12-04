@@ -411,18 +411,17 @@ public final class AircraftWreckFire {
       if (Intrinsics.areEqual(afterburner != null ? afterburner.frame : null, "VEHICLE_LOCAL_BLOCKS")) {
          Object[] $this$orEmpty$iv = afterburner.outlets;
          int $i$f$orEmpty = 0;
-         var47 = $this$orEmpty$iv;
          if ($this$orEmpty$iv == null) {
-            var47 = new DefaultVehicleResource.AfterburnerResource.Outlet[0];
+            $this$orEmpty$iv = new DefaultVehicleResource.AfterburnerResource.Outlet[0];
          }
 
-         $this$orEmpty$iv = CollectionsKt.take((Iterable)var47, 4);
+         List taken1 = kotlin.collections.ArraysKt.take($this$orEmpty$iv, 4);
          $i$f$orEmpty = 0;
          var destination$iv$iv = new ArrayList();
          int $i$f$mapNotNullTo = 0;
          int $i$f$forEach = 0;
 
-         for (Object element$iv$iv$iv : $this$orEmpty$iv) {
+         for (Object element$iv$iv$iv : taken1) {
             int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
             DefaultVehicleResource.AfterburnerResource.Outlet it = (DefaultVehicleResource.AfterburnerResource.Outlet)element$iv$iv$iv;
             int $i$a$_mapNotNull_AircraftWreckFire$engines$locals$1 = 0;
@@ -459,18 +458,17 @@ public final class AircraftWreckFire {
 
          Object[] $this$orEmpty$iv = var50;
          int $i$f$orEmpty = 0;
-         var47 = $this$orEmpty$iv;
          if ($this$orEmpty$iv == null) {
-            var47 = new DefaultVehicleResource.EngineExhaustResource.Origin[0];
+            $this$orEmpty$iv = new DefaultVehicleResource.EngineExhaustResource.Origin[0];
          }
 
-         $this$orEmpty$iv = CollectionsKt.take((Iterable)var47, 4);
+         List taken2 = kotlin.collections.ArraysKt.take($this$orEmpty$iv, 4);
          $i$f$orEmpty = 0;
          var destination$iv$iv = new ArrayList();
          int $i$f$mapNotNullTo = 0;
          int $i$f$forEach = 0;
 
-         for (Object element$iv$iv$ivx : $this$orEmpty$iv) {
+         for (Object element$iv$iv$ivx : taken2) {
             int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
             DefaultVehicleResource.EngineExhaustResource.Origin it = (DefaultVehicleResource.EngineExhaustResource.Origin)element$iv$iv$ivx;
             int $i$a$_mapNotNull_AircraftWreckFire$engines$2 = 0;

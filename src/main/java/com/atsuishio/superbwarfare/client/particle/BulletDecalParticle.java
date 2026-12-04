@@ -236,11 +236,5 @@ public final class BulletDecalParticle extends TextureSheetParticle {
          Intrinsics.checkNotNullParameter(world, "world");
          return new BulletDecalParticle(world, x, y, z, option.getDirection(), option.getPos(), option.getRed(), option.getGreen(), option.getBlue());
       }
-
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Particle createParticle(ParticleOptions p0, ClientLevel p1, double p2, double p3, double p4, double p5, double p6, double p7) {
-         return (Particle)this.createParticle((BulletDecalOption)p0, p1, p2, p3, p4, p5, p6, p7);
-      }
    }
 }
