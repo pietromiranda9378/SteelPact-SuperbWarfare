@@ -1,5 +1,6 @@
 package com.atsuishio.superbwarfare.data.vehicle.subdata
 
+import com.atsuishio.superbwarfare.api.vehicle.camera.VehicleCameraMode
 import com.atsuishio.superbwarfare.data.StringOrVec3
 import com.atsuishio.superbwarfare.serialization.kserializer.SerializedVec2
 import com.atsuishio.superbwarfare.serialization.kserializer.SerializedVec3
@@ -16,6 +17,24 @@ class CameraPos {
     @SerialName("Position")
     var position: SerializedVec3 = Vec3.ZERO
 
+    @SerialName("EyeAttachment")
+    var eyeAttachment: String? = null
+
+    @SerialName("ZoomEyeAttachment")
+    var zoomEyeAttachment: String? = null
+
+    @SerialName("DirectionAttachment")
+    var directionAttachment: String? = null
+
+    @SerialName("ZoomDirectionAttachment")
+    var zoomDirectionAttachment: String? = null
+
+    @SerialName("CameraMode")
+    var cameraMode: VehicleCameraMode? = null
+
+    @SerialName("AimCameraMode")
+    var aimCameraMode: VehicleCameraMode? = null
+
     @SerialName("Direction")
     var direction: StringOrVec3 = StringOrVec3("Default")
 
@@ -24,6 +43,15 @@ class CameraPos {
 
     @SerialName("ZoomDirection")
     var zoomDirection: StringOrVec3? = null
+
+    @SerialName("ZoomYawRange")
+    var zoomYawRange: SerializedVec2? = null
+
+    @SerialName("ZoomPitchRange")
+    var zoomPitchRange: SerializedVec2? = null
+
+    @SerialName("PodMaxZoom")
+    var podMaxZoom: Double? = null
 
     @SerialName("UseFixedCameraPos")
     var useFixedCameraPos: Boolean = false

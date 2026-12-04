@@ -1,5 +1,6 @@
 package com.atsuishio.superbwarfare.compat.clothconfig
 
+import com.atsuishio.superbwarfare.compat.clothconfig.client.BvpSettingsClothConfig
 import com.atsuishio.superbwarfare.compat.clothconfig.client.ControlClothConfig
 import com.atsuishio.superbwarfare.compat.clothconfig.client.DisplayClothConfig
 import com.atsuishio.superbwarfare.compat.clothconfig.client.KillMessageClothConfig
@@ -26,6 +27,7 @@ object ClothConfigHelper {
             ControlClothConfig.init(root, entryBuilder)
 
             GameplayClothConfig.init(root, entryBuilder)
+            BvpSettingsClothConfig.init(root, entryBuilder)
 
             return root
         }

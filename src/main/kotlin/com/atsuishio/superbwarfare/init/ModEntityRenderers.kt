@@ -17,6 +17,7 @@ object ModEntityRenderers {
             registerEntityRenderer(ModEntities.CLAYMORE.get(), ::ClaymoreRenderer)
             registerEntityRenderer(ModEntities.C4.get(), ::C4Renderer)
             registerEntityRenderer(ModEntities.TASER_BULLET.get(), ::BasicProjectileRenderer)
+            registerEntityRenderer(ModEntities.TRANSIENT_LIGHT.get(), ::TransientLightRenderer)
             registerEntityRenderer(ModEntities.GUN_GRENADE.get(), ::BasicProjectileRenderer)
             registerEntityRenderer(ModEntities.TARGET.get(), ::TargetRenderer)
             registerEntityRenderer(ModEntities.DPS_GENERATOR.get(), ::DPSGeneratorRenderer)

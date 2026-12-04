@@ -1,5 +1,7 @@
 package com.atsuishio.superbwarfare.serialization.kserializer
 
+import com.atsuishio.superbwarfare.serialization.ByteBufDecoder
+import com.atsuishio.superbwarfare.serialization.ByteBufEncoder
 import com.google.common.cache.CacheBuilder
 import com.google.common.cache.CacheLoader
 import kotlinx.serialization.KSerializer
@@ -28,13 +30,16 @@ object CompressedStringSerializer : KSerializer<String> {
         return outputStream.toByteArray()
     }
 
-    private fun decompress(compressedData: ByteArray): ByteArray {
+    private fun decompress(compressedData: ByteArray, maximumBytes: Int): ByteArray {
         val outputStream = ByteArrayOutputStream()
 
         GZIPInputStream(ByteArrayInputStream(compressedData)).use { input ->
             val buffer = ByteArray(1024)
             var len: Int
             while ((input.read(buffer).also { len = it }) != -1) {
+                require(outputStream.size() <= maximumBytes - len) {
+                    "Decompressed string exceeds $maximumBytes bytes"
+                }
                 outputStream.write(buffer, 0, len)
             }
         }
@@ -42,30 +47,34 @@ object CompressedStringSerializer : KSerializer<String> {
     }
 
     private val CACHE = CacheBuilder.newBuilder()
+        .maximumSize(32)
         .expireAfterWrite(5, TimeUnit.MINUTES)
         .build(object : CacheLoader<String, ByteArray>() {
             override fun load(str: String): ByteArray {
-                return compress(str.toByteArray())
+                return compress(str.toByteArray(Charsets.UTF_8))
             }
         })
 
-    override fun serialize(encoder: Encoder, value: String) {
-        val compressed = CACHE.getUnchecked(value)
+    internal fun compressedBytes(value: String): ByteArray = CACHE.getUnchecked(value)
 
-        encoder.encodeInt(compressed.size)
-        compressed.forEach {
-            encoder.encodeByte(it)
+    override fun serialize(encoder: Encoder, value: String) {
+        require(encoder is ByteBufEncoder) {
+            "CompressedString requires the bounded SBW byte-buffer encoder"
         }
+        val uncompressedBytes = value.toByteArray(Charsets.UTF_8)
+        require(uncompressedBytes.size <= encoder.packetLimits.maxDecompressedBytes) {
+            "Uncompressed string size ${uncompressedBytes.size} exceeds ${encoder.packetLimits.maxDecompressedBytes} bytes"
+        }
+        val compressed = compressedBytes(value)
+        encoder.encodeBoundedByteArray(compressed, encoder.packetLimits.maxCompressedBytes)
     }
 
     override fun deserialize(decoder: Decoder): String {
-        val size = decoder.decodeInt()
-        val bytes = ByteArray(size)
-
-        repeat(size) { index ->
-            bytes[index] = decoder.decodeByte()
+        require(decoder is ByteBufDecoder) {
+            "CompressedString requires the bounded SBW byte-buffer decoder"
         }
-
-        return String(decompress(bytes))
+        val compressed = decoder.decodeBoundedByteArray(decoder.packetLimits.maxCompressedBytes)
+        val decompressed = decompress(compressed, decoder.packetLimits.maxDecompressedBytes)
+        return String(decompressed, Charsets.UTF_8)
     }
 }

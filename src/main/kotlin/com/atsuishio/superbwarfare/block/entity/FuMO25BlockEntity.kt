@@ -7,6 +7,7 @@ import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
 import com.atsuishio.superbwarfare.init.ModBlockEntities
 import com.atsuishio.superbwarfare.init.ModSounds
 import com.atsuishio.superbwarfare.inventory.menu.FuMO25Menu
+import com.atsuishio.superbwarfare.network.NetworkTelemetry
 import com.atsuishio.superbwarfare.network.dataslot.ContainerEnergyData
 import com.atsuishio.superbwarfare.network.message.receive.EntitySyncMessage
 import com.atsuishio.superbwarfare.tools.SeekTool
@@ -338,10 +339,14 @@ open class FuMO25BlockEntity(pPos: BlockPos, pBlockState: BlockState) :
             if (level.server.tickCount % MiscConfig.SYNC_ENTITY_INTERVAL.get() != 0) return
 
             val range = if (blockEntity.type == FuncType.WIDER) 2048 else 1024
+            val scanStarted = if (NetworkTelemetry.isEnabled()) System.nanoTime() else 0L
+            var candidates = 0
+            var losChecks = 0
             val hostileList = level.allEntities.asSequence().mapNotNull {
+                candidates++
                 val seekRange =
                     range * range * if (it is VehicleEntity && !it.isWreck) it.computed().trackDistanceMultiply * it.computed().trackDistanceMultiply else 1.0
-                val flag = (it is VehicleEntity || VehicleConfig.inScanList(it.type))
+                val preLosMatch = (it is VehicleEntity || VehicleConfig.inScanList(it.type))
                         && SeekTool.NOT_IN_SMOKE.test(it)
                         && it.distanceToSqr(pos.x.toDouble(), pos.y.toDouble(), pos.z.toDouble()) <= seekRange
                         && !SeekTool.IS_FRIENDLY.test(player, it)
@@ -351,12 +356,17 @@ open class FuMO25BlockEntity(pPos: BlockPos, pBlockState: BlockState) :
                         pos.y.toDouble() + 2.5,
                         pos.z.toDouble() + 0.5
                     ), vec3, it
-                ) < 60 && VectorTool.checkNoClip(Vec3(
-                    pos.x.toDouble() + 0.5,
-                    pos.y.toDouble() + 2.5,
-                    pos.z.toDouble() + 0.5
-                ), it.eyePosition, level)
-                if (!flag) return@mapNotNull null
+                ) < 60
+                if (!preLosMatch) return@mapNotNull null
+                losChecks++
+                if (!VectorTool.checkNoClip(
+                        Vec3(
+                            pos.x.toDouble() + 0.5,
+                            pos.y.toDouble() + 2.5,
+                            pos.z.toDouble() + 0.5
+                        ), it.eyePosition, level
+                    )
+                ) return@mapNotNull null
                 EntitySyncMessage.SyncedEntity(
                     it.id,
                     ForgeRegistries.ENTITY_TYPES.getKey(it.type)!!,
@@ -366,10 +376,23 @@ open class FuMO25BlockEntity(pPos: BlockPos, pBlockState: BlockState) :
                 )
             }.toList()
 
+            var recipients = 0
             level.players()
                 .asSequence()
                 .filter { SeekTool.IS_FRIENDLY.test(player, it) }
-                .forEach { sendPacketTo(it, EntitySyncMessage(level.dimension().location(), hostileList, false)) }
+                .forEach {
+                    recipients++
+                    sendPacketTo(it, EntitySyncMessage(level.dimension().location(), hostileList, false))
+                }
+
+            NetworkTelemetry.recordSystemWork(
+                "contact.fumo25",
+                candidates,
+                recipients,
+                hostileList.size,
+                losChecks,
+                if (scanStarted == 0L) 0L else System.nanoTime() - scanStarted
+            )
         }
     }
 }

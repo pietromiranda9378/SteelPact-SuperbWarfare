@@ -60,6 +60,12 @@ class PMC<DATA : DefaultDataSupplier<DEFAULT_DATA>, DEFAULT_DATA>(val data: DATA
         currentProps.clear()
     }
 
+    fun copyFor(other: DATA): PMC<DATA, DEFAULT_DATA> {
+        return PMC(other).also {
+            it.currentProps.putAll(currentProps)
+        }
+    }
+
     fun <T : Prop<DATA, DEFAULT_DATA, *, RESULT, *>, RESULT : Any> modify(
         prop: T,
         modifier: (RESULT) -> RESULT

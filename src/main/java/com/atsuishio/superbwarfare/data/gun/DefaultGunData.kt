@@ -125,6 +125,20 @@ class DefaultGunData : IDBasedData<DefaultGunData> {
     }
 
     @ServerOnly
+    @SerialName("ProjectileBelt")
+    var projectileBelt: ProjectileBeltProfile? = null
+
+    @ServerOnly
+    @SerialName("ProjectileBeltAmmoType")
+    var projectileBeltAmmoType: ObjectToList<StringToObject<AmmoConsumer>> = ObjectToList()
+
+    @SerialName("RequiresRetractedLandingGear")
+    var requiresRetractedLandingGear = false
+
+    @SerialName("NominalBallistics")
+    var nominalBallistics: NominalBallisticsDescriptor? = null
+
+    @ServerOnly
     @SerialName("ShootPos")
     var shootPos = ShootPos()
 
@@ -211,21 +225,35 @@ class DefaultGunData : IDBasedData<DefaultGunData> {
     val fireModes: List<FireModeInfo>
         get() {
             if (fireModesCache == null) {
-                this.fireModesCache = this.availableFireModes.list
-                    .map { c ->
-                        c.value.init()
-                        c.value
-                    }
+                this.fireModesCache = this.availableFireModes.list.map { it.value }
             }
 
             return this.fireModesCache!!
         }
+
+    @SerialName("BeltFed")
+    var beltFed = false
 
     @SerialName("NormalReloadTime")
     var normalReloadTime = 0
 
     @SerialName("EmptyReloadTime")
     var emptyReloadTime = 0
+
+    @SerialName("BarrelMarker")
+    var barrelMarker = false
+
+    @SerialName("DepletionReload")
+    var depletionReload: List<List<Double>> = emptyList()
+
+    @SerialName("MountGroup")
+    var mountGroup = ""
+
+    @SerialName("SimultaneousFireGroup")
+    var simultaneousFireGroup = ""
+
+    @SerialName("SimultaneousFireSpreadMultiplier")
+    var simultaneousFireSpreadMultiplier = 1.0
 
     @SerialName("BoltActionTime")
     var boltActionTime = 0
@@ -275,11 +303,20 @@ class DefaultGunData : IDBasedData<DefaultGunData> {
     @SerialName("ExplosionRadius")
     var explosionRadius = 0.0
 
+    @SerialName("TntEquivalentKg")
+    var tntEquivalentKg = 0.0
+
     @SerialName("Gravity")
     var gravity = 0.05
 
     @SerialName("ShootDelay")
     var shootDelay = 0
+
+    @SerialName("OverheatEnabled")
+    var overheatEnabled = true
+
+    @SerialName("VehicleDirectDamageScale")
+    var vehicleDirectDamageScale = 1.0
 
     @ServerOnly
     @SerialName("HeatPerShoot")
@@ -385,6 +422,14 @@ class DefaultGunData : IDBasedData<DefaultGunData> {
     @ServerOnly
     @SerialName("ProjectileLife")
     var projectileLife = 400
+
+    @ServerOnly
+    @SerialName("ProximityFuzeRadius")
+    var proximityFuzeRadius = 0.0
+
+    @ServerOnly
+    @SerialName("ProximityArmDistance")
+    var proximityArmDistance = 15.0
 
     @SerialName("AddShooterDeltaMovement")
     var addShooterDeltaMovement = false

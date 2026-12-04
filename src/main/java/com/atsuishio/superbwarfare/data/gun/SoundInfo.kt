@@ -15,6 +15,10 @@ class SoundInfo {
     @SerialName("Fire1P")
     var fire1P: SerializedSoundEvent? = null
 
+    @SerializedName("Fire1PGain")
+    @SerialName("Fire1PGain")
+    var fire1PGain: Float = 1.0f
+
     @JvmField
     @ServerOnly
     @SerializedName("Fire3P")
@@ -23,14 +27,37 @@ class SoundInfo {
 
     @JvmField
     @ServerOnly
+    @SerializedName("Fire3PGain")
+    @SerialName("Fire3PGain")
+    var fire3PGain: Float = 1.0f
+
+    @JvmField
+    @ServerOnly
     @SerializedName("Fire3PFar")
     @SerialName("Fire3PFar")
     var fire3PFar: SerializedSoundEvent? = null
+
+    @JvmField
+    @ServerOnly
+    @SerializedName("Fire3PFarGain")
+    @SerialName("Fire3PFarGain")
+    var fire3PFarGain: Float = 1.0f
+
+    @JvmField
+    @ServerOnly
+    @SerializedName("Volume")
+    @SerialName("Volume")
+    var volume: Float = 1.0f
 
     @ServerOnly
     @SerializedName("Fire3PVeryFar")
     @SerialName("Fire3PVeryFar")
     var fire3PVeryFar: SerializedSoundEvent? = null
+
+    @ServerOnly
+    @SerializedName("Fire3PVeryFarGain")
+    @SerialName("Fire3PVeryFarGain")
+    var fire3PVeryFarGain: Float = 1.0f
 
     // 装备消音器时的开火音效
     @SerializedName("Fire1PSilent")
@@ -74,6 +101,12 @@ class SoundInfo {
     @SerialName("VehicleReloadSoundTime")
     var vehicleReloadSoundTime: Int = 0
 
+    @JvmField
+    @ServerOnly
+    @SerializedName("VehicleReloadClipDurationTicks")
+    @SerialName("VehicleReloadClipDurationTicks")
+    var vehicleReloadClipDurationTicks: Int = 0
+
     @SerializedName("ReloadPrepare")
     @SerialName("ReloadPrepare")
     var reloadPrepare: SerializedSoundEvent? = null
@@ -113,6 +146,10 @@ class SoundInfo {
     @SerializedName("FireSoundInstances")
     @SerialName("FireSoundInstances")
     var fireSoundInstances: SerializedSoundEvent? = null
+
+    @SerializedName("FireLoop")
+    @SerialName("FireLoop")
+    var fireLoop: FireLoopInfo? = null
 
     // 切枪时应该被中止播放的音效
     @SerializedName("CancellableSounds")

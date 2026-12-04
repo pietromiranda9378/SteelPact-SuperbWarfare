@@ -1,5 +1,6 @@
 package com.atsuishio.superbwarfare.network.message.send
 
+import com.atsuishio.superbwarfare.api.aircraft.AircraftCountermeasures
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
 import com.atsuishio.superbwarfare.init.ModItems
 import com.atsuishio.superbwarfare.network.PayloadContext
@@ -8,15 +9,25 @@ import com.atsuishio.superbwarfare.tools.EntityFindUtil
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class VehicleMovementMessage(val keys: Short) : ServerPacketPayload() {
+data class VehicleMovementMessage(
+    val keys: Short,
+    val opticalZoom: Float = 1f,
+) : ServerPacketPayload() {
     override fun PayloadContext.handler() {
         val player = sender()
         val entity = player.vehicle
+        if (entity is VehicleEntity) {
+            entity.acceptVehicleAimOpticalZoom(player, opticalZoom)
+        }
+
         val stack = player.mainHandItem
         val tag = stack.getOrCreateTag()
 
         val vehicle = if (entity is VehicleEntity && entity.getFirstPassenger() === player) {
             entity
+        } else if (entity is VehicleEntity && AircraftCountermeasures.isAircraft(entity)) {
+            entity.acceptCrewCountermeasureInput(player, keys)
+            return
         } else if (stack.`is`(ModItems.MONITOR.get())
             && tag.getBoolean("Using")
             && tag.getBoolean("Linked")

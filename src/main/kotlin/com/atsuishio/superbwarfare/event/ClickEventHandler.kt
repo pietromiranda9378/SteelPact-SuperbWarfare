@@ -1,5 +1,18 @@
 package com.atsuishio.superbwarfare.event
 
+import com.atsuishio.superbwarfare.api.vehicle.weapon.VehicleBeltSelection
+import com.atsuishio.superbwarfare.api.vehicle.weapon.VehicleBeltSetupState
+import com.atsuishio.superbwarfare.api.vehicle.weapon.VehicleWeaponSlot
+import com.atsuishio.superbwarfare.client.VehicleGeometricZeroDistanceClient
+import com.atsuishio.superbwarfare.client.VehicleWeaponSlotCycleClient
+import com.atsuishio.superbwarfare.client.aircraft.AircraftArmamentClient
+import com.atsuishio.superbwarfare.client.camera.AircraftChaseCameraOffset
+import com.atsuishio.superbwarfare.client.camera.VehicleFreeCameraController
+import com.atsuishio.superbwarfare.client.camera.VehicleOpticalZoomController
+import com.atsuishio.superbwarfare.client.input.VehicleControlBindings
+import com.atsuishio.superbwarfare.client.input.VehicleDismountInput
+import com.atsuishio.superbwarfare.client.input.VehicleWeaponSelectionInput
+import com.atsuishio.superbwarfare.client.screens.VehicleBeltScreen
 import com.atsuishio.superbwarfare.client.screens.WeaponEditScreen
 import com.atsuishio.superbwarfare.compat.CompatHolder
 import com.atsuishio.superbwarfare.compat.clothconfig.ClothConfigHelper
@@ -20,7 +33,6 @@ import com.mojang.blaze3d.platform.InputConstants
 import net.minecraft.ChatFormatting
 import net.minecraft.client.KeyMapping
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.screens.Screen
 import net.minecraft.network.chat.Component
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.InteractionHand
@@ -31,7 +43,7 @@ import net.minecraft.world.level.ClipContext
 import net.minecraft.world.phys.Vec3
 import net.minecraftforge.api.distmarker.Dist
 import net.minecraftforge.client.event.InputEvent
-import net.minecraftforge.client.settings.KeyConflictContext
+import net.minecraftforge.event.TickEvent
 import net.minecraftforge.eventbus.api.SubscribeEvent
 import net.minecraftforge.fml.ModList
 import net.minecraftforge.fml.common.Mod
@@ -46,23 +58,188 @@ object ClickEventHandler {
     @JvmField
     var switchZoom: Boolean = false
 
+    private var pressedFireInput: InputConstants.Key? = null
+    private var pressedHoldZoomInput: InputConstants.Key? = null
+    private var pressedSwitchZoomInput: InputConstants.Key? = null
+    private val pendingScroll = ScrollPacketCoalescer()
+
+    private fun profileMapping(ordinary: KeyMapping, vehicle: KeyMapping): KeyMapping {
+        return if (VehicleControlBindings.isActive()) vehicle else ordinary
+    }
+
+    private fun fireMapping(): KeyMapping = profileMapping(ModKeyMappings.FIRE, ModKeyMappings.VEHICLE_FIRE)
+
+    private fun holdZoomMapping(): KeyMapping = profileMapping(ModKeyMappings.HOLD_ZOOM, ModKeyMappings.VEHICLE_HOLD_ZOOM)
+
+    private fun switchZoomMapping(): KeyMapping = profileMapping(ModKeyMappings.SWITCH_ZOOM, ModKeyMappings.VEHICLE_SWITCH_ZOOM)
+
+    private fun reloadMapping(): KeyMapping = profileMapping(ModKeyMappings.RELOAD, ModKeyMappings.VEHICLE_RELOAD)
+
+    private fun cycleAmmoMapping(): KeyMapping = profileMapping(ModKeyMappings.FIRE_MODE, ModKeyMappings.VEHICLE_CYCLE_AMMO)
+
+    private fun changeAmmoForwardMapping(): KeyMapping =
+        profileMapping(ModKeyMappings.CHANGE_AMMO_FORWARD, ModKeyMappings.VEHICLE_CHANGE_AMMO_FORWARD)
+
+    private fun changeAmmoBackwardMapping(): KeyMapping =
+        profileMapping(ModKeyMappings.CHANGE_AMMO_BACKWARD, ModKeyMappings.VEHICLE_CHANGE_AMMO_BACKWARD)
+
+    private fun thermalMapping(): KeyMapping =
+        profileMapping(ModKeyMappings.ACTIVE_THERMAL_IMAGING, ModKeyMappings.VEHICLE_ACTIVE_THERMAL_IMAGING)
+
+    private fun ordinaryMappingMatches(mapping: KeyMapping, input: InputConstants.Key): Boolean {
+        return !VehicleControlBindings.shouldSuppress(mapping) && mapping.isActiveAndMatches(input)
+    }
+
+    private fun mouseInput(button: Int): InputConstants.Key = InputConstants.Type.MOUSE.getOrCreate(button)
+
+    private fun keyboardInput(event: InputEvent.Key): InputConstants.Key = InputConstants.getKey(event.key, event.scanCode)
+
+    private fun controlledVehicleGunData(player: Player): GunData? {
+        val vehicle = player.vehicle as? VehicleEntity ?: return null
+        return if (vehicle.banHand(player) && vehicle.hasWeapon(vehicle.getSeatIndex(player))) {
+            vehicle.getGunData(player)
+        } else {
+            null
+        }
+    }
+
+    private fun handleReloadPress() {
+        ClientEventHandler.burstFireAmount = 0
+        ClientEventHandler.isEditing = false
+        ClientEventHandler.seekingTime = 0
+        ClientEventHandler.lockOn = false
+        ClientEventHandler.lockingEntity = null
+        ClientEventHandler.seekingEntity = null
+        ClientEventHandler.lockingPos = null
+        sendPacketToServer(ReloadMessage)
+    }
+
+    private fun openBeltMenu(player: Player): Boolean {
+        val vehicle = player.vehicle as? VehicleEntity ?: return false
+        if (!VehicleBeltSelection.canEdit(vehicle)) return false
+        val seat = vehicle.getSeatIndex(player)
+        if (VehicleBeltSelection.beltGuns(vehicle, seat).isEmpty()) return false
+        Minecraft.getInstance().setScreen(VehicleBeltScreen(vehicle, seat))
+        return true
+    }
+
+    private fun handleBeltMenuPress(player: Player) {
+        val vehicle = player.vehicle as? VehicleEntity ?: return
+        if (!openBeltMenu(player)) {
+            player.displayClientMessage(
+                Component.literal(
+                    if (VehicleBeltSelection.canEdit(vehicle)) {
+                        "No belts to choose for this seat"
+                    } else {
+                        "Stop on the ground to change belts"
+                    }
+                ),
+                true
+            )
+        }
+    }
+
+    private fun handleCycleAmmoPress(player: Player, stack: ItemStack) {
+        val vehicleData = controlledVehicleGunData(player)
+        if (vehicleData != null) {
+            if (vehicleData.get(GunProp.AMMO_CONSUMER).size > 1) {
+                sendPacketToServer(EditMessage(5, add = true, isVehicle = true))
+            }
+        } else if (stack.item is GunItem) {
+            sendPacketToServer(FireModeMessage(false))
+        }
+        ClientEventHandler.burstFireAmount = 0
+    }
+
+    private fun handleBeltSetupInput(player: Player, input: InputConstants.Key): Boolean {
+        val setup = ModKeyMappings.VEHICLE_BELT_MENU.isActiveAndMatches(input)
+        val cycle = cycleAmmoMapping().isActiveAndMatches(input)
+        if (!setup && !cycle) return false
+        val data = controlledVehicleGunData(player)
+        val action = VehicleBeltSetupState.route(
+            true,
+            Minecraft.getInstance().screen != null,
+            setup,
+            cycle,
+            data != null && VehicleBeltSelection.belts(data).isNotEmpty(),
+            data != null && VehicleBeltSelection.configured(data)
+        )
+        if (action != VehicleBeltSetupState.Action.SETUP) return false
+        handleBeltMenuPress(player)
+        return true
+    }
+
+    private fun handleChangeAmmoPress(player: Player, stack: ItemStack, add: Boolean) {
+        if (AircraftArmamentClient.isPodActive(player.vehicle as? VehicleEntity)) return
+        val vehicleData = controlledVehicleGunData(player)
+        if (vehicleData != null) {
+            if (vehicleData.get(GunProp.AMMO_CONSUMER).size > 1) {
+                sendPacketToServer(EditMessage(5, add = add, isVehicle = true))
+                ClientEventHandler.burstFireAmount = 0
+            }
+        } else if (stack.item is GunItem && GunData.from(stack).get(GunProp.AMMO_CONSUMER).size > 1) {
+            sendPacketToServer(EditMessage(5, add = add, isVehicle = false))
+            ClientEventHandler.burstFireAmount = 0
+        }
+    }
+
+    private fun handleThermalPress(player: Player) {
+        val vehicle = player.vehicle
+        if (vehicle is VehicleEntity) {
+            val index = vehicle.getSeatIndex(player)
+            val seat = vehicle.computed().seats().getOrNull(index) ?: return
+            if (seat.hasThermalImaging) {
+                ClientEventHandler.activeThermalImaging = !ClientEventHandler.activeThermalImaging
+                if (ClientEventHandler.activeThermalImaging) {
+                    player.playSound(ModSounds.CANNON_ZOOM_IN.get())
+                } else {
+                    player.playSound(ModSounds.CANNON_ZOOM_OUT.get())
+                }
+            }
+            return
+        }
+
+        if (!VehicleControlBindings.isActive()) {
+            CuriosApi.getCuriosInventory(player).ifPresent {
+                it.findFirstCurio(ModItems.THERMAL_IMAGING_GOGGLES.get()).ifPresent {
+                    ClientEventHandler.activeThermalImaging = !ClientEventHandler.activeThermalImaging
+                    if (ClientEventHandler.activeThermalImaging) {
+                        player.playSound(ModSounds.NIGHT_VISION_ACTIVATE.get())
+                    } else {
+                        player.playSound(ModSounds.CANNON_ZOOM_OUT.get())
+                    }
+                }
+            }
+        }
+    }
+
     @SubscribeEvent
     fun onButtonReleased(event: InputEvent.MouseButton.Pre) {
-        if (notInGame) return
         if (event.action != InputConstants.RELEASE) return
 
+        val input = mouseInput(event.button)
+        VehicleDismountInput.handleInput(input, event.action)
+        VehicleFreeCameraController.handleInput(input, event.action)
+        VehicleOpticalZoomController.releaseHold(input)
+
+        if (notInGame) return
         val player = localPlayer ?: return
         if (player.hasEffect(ModMobEffects.SHOCK.get())) return
 
-        val button = event.button
-        if (button == ModKeyMappings.FIRE.key.value) {
+        if (input == pressedFireInput) {
             handleWeaponFireRelease()
+            pressedFireInput = null
         }
 
-        if (button == ModKeyMappings.HOLD_ZOOM.key.value) {
+        if (input == pressedHoldZoomInput) {
             handleWeaponZoomRelease()
-        } else if (button == ModKeyMappings.SWITCH_ZOOM.key.value && !switchZoom) {
+            pressedHoldZoomInput = null
+        } else if (input == pressedSwitchZoomInput && !switchZoom) {
             handleWeaponZoomRelease()
+        }
+
+        if (input == pressedSwitchZoomInput) {
+            pressedSwitchZoomInput = null
         }
     }
 
@@ -81,9 +258,17 @@ object ClickEventHandler {
 
     @SubscribeEvent
     fun onButtonPressed(event: InputEvent.MouseButton.Pre) {
-        if (notInGame) return
+        if (VehicleWeaponSelectionInput.handleInput(mouseInput(event.button), event.action)) {
+            event.isCanceled = true
+            return
+        }
         if (event.action != InputConstants.PRESS) return
 
+        val input = mouseInput(event.button)
+        VehicleDismountInput.handleInput(input, event.action)
+        VehicleFreeCameraController.handleInput(input, event.action)
+
+        if (notInGame) return
         val player = localPlayer ?: return
         if (player.isSpectator) return
 
@@ -92,22 +277,21 @@ object ClickEventHandler {
             return
         }
 
+        if (handleBeltSetupInput(player, input)) {
+            event.isCanceled = true
+            return
+        }
+
         val stack = player.mainHandItem
         val button = event.button
 
-        val fireKey = ModKeyMappings.FIRE.key
-        if (fireKey.type == InputConstants.Type.MOUSE
-            && fireKey.value == button
-            && cancelFireKey(player, stack)
-        ) {
+        val fireKey = fireMapping()
+        if (fireKey.isActiveAndMatches(input) && cancelFireKey(player, stack)) {
             event.isCanceled = true
         }
 
-        val zoomKey = ModKeyMappings.HOLD_ZOOM.key
-        if (zoomKey.type == InputConstants.Type.MOUSE
-            && zoomKey.value == button
-            && cancelZoomKey(player, stack)
-        ) {
+        val zoomKey = holdZoomMapping()
+        if (zoomKey.isActiveAndMatches(input) && cancelZoomKey(player, stack)) {
             event.isCanceled = true
         }
 
@@ -120,7 +304,7 @@ object ClickEventHandler {
             }
         }
 
-        if (button == ModKeyMappings.MARK.key.value) {
+        if (ordinaryMappingMatches(ModKeyMappings.MARK, input)) {
             if (stack.`is`(ModItems.ARTILLERY_INDICATOR.get())) {
                 sendPacketToServer(SetFiringParametersMessage)
             }
@@ -136,31 +320,41 @@ object ClickEventHandler {
             || (stack.`is`(Items.SPYGLASS) && player.isScoping && player.offhandItem.`is`(ModItems.FIRING_PARAMETERS.get()))
             || stack.`is`(ModItems.ARTILLERY_INDICATOR.get())
         ) {
-            if (button == ModKeyMappings.FIRE.key.value) {
+            if (fireKey.isActiveAndMatches(input)) {
+                pressedFireInput = input
                 handleWeaponFirePress(player, stack)
             }
 
-            if (button == ModKeyMappings.HOLD_ZOOM.key.value) {
+            if (zoomKey.isActiveAndMatches(input)) {
+                pressedHoldZoomInput = input
                 handleWeaponZoomPress(player, stack)
+                VehicleOpticalZoomController.beginHold(player, input)
                 switchZoom = false
-            } else if (button == ModKeyMappings.SWITCH_ZOOM.key.value) {
+            } else if (switchZoomMapping().isActiveAndMatches(input)) {
+                pressedSwitchZoomInput = input
                 handleWeaponZoomPress(player, stack)
                 switchZoom = !switchZoom
             }
         }
 
-        val fireModeKey = ModKeyMappings.FIRE_MODE.key
-        if (fireModeKey.type == InputConstants.Type.MOUSE && button == fireModeKey.value) {
-            val vehicle = player.vehicle
-            if (vehicle is VehicleEntity) {
-                val data = vehicle.getGunData(player)
-                if (data != null && data.get(GunProp.AMMO_CONSUMER).size > 1) {
-                    sendPacketToServer(EditMessage(5, add = true, isVehicle = true))
-                }
-            } else {
-                sendPacketToServer(FireModeMessage(false))
-            }
-            ClientEventHandler.burstFireAmount = 0
+        if (reloadMapping().isActiveAndMatches(input)) {
+            handleReloadPress()
+        }
+
+        if (cycleAmmoMapping().isActiveAndMatches(input)) {
+            handleCycleAmmoPress(player, stack)
+        }
+
+        if (changeAmmoForwardMapping().isActiveAndMatches(input)) {
+            handleChangeAmmoPress(player, stack, false)
+        }
+
+        if (changeAmmoBackwardMapping().isActiveAndMatches(input)) {
+            handleChangeAmmoPress(player, stack, true)
+        }
+
+        if (thermalMapping().isActiveAndMatches(input)) {
+            handleThermalPress(player)
         }
     }
 
@@ -188,9 +382,16 @@ object ClickEventHandler {
         val vehicle = player.vehicle
 
         // 按下自由视角键时，为载具调整相机距离
-        if (vehicle is VehicleEntity && player == vehicle.firstPassenger && ModKeyMappings.FREE_CAMERA.isDown()) {
-            ClientMouseHandler.custom3pDistance =
-                (ClientMouseHandler.custom3pDistance - event.scrollDelta).coerceIn(-3.0, 8.0)
+        if (vehicle is VehicleEntity && VehicleFreeCameraController.isActive(player)) {
+            if (player == vehicle.firstPassenger) {
+                ClientMouseHandler.custom3pDistance =
+                    AircraftChaseCameraOffset.freeLookDistance(vehicle.vehicleType, ClientMouseHandler.custom3pDistance, event.scrollDelta)
+            }
+            event.isCanceled = true
+            return
+        }
+
+        if (VehicleOpticalZoomController.adjustFromScroll(player, scroll)) {
             event.isCanceled = true
             return
         }
@@ -202,8 +403,8 @@ object ClickEventHandler {
             && vehicle.banHand(player)
         ) {
             if (ClientEventHandler.switchVehicleWeaponCooldown <= 0) {
-                val index = vehicle.getSeatIndex(player)
-                sendPacketToServer(SwitchVehicleWeaponMessage(index, -scroll, true))
+                if (scroll == 0.0) return
+                VehicleWeaponSlotCycleClient.request(VehicleWeaponSlot.SECONDARY, if (scroll > 0.0) -1 else 1)
                 ClientEventHandler.switchVehicleWeaponCooldown = 3
             }
             event.isCanceled = true
@@ -212,9 +413,9 @@ object ClickEventHandler {
         if (stack.item is GunItem && ClientEventHandler.zoom) {
             val data = GunData.from(stack)
             if (data.canSwitchScope()) {
-                sendPacketToServer(SwitchScopeMessage(scroll))
+                pendingScroll.addScopeSwitch(scroll)
             } else if (data.canAdjustZoom() || stack.`is`(ModItems.MINIGUN.get())) {
-                sendPacketToServer(AdjustZoomFovMessage(scroll))
+                pendingScroll.addZoomFov(scroll)
             }
             event.isCanceled = true
         }
@@ -234,85 +435,94 @@ object ClickEventHandler {
 
         val looking = TraceTool.findLookingEntity(player, 6.0)
         if (looking is MortarEntity && player.isShiftKeyDown) {
-            sendPacketToServer(AdjustMortarAngleMessage(scroll))
+            pendingScroll.addMortarAngle(scroll)
             event.isCanceled = true
+        }
+    }
+
+    fun clearPendingScroll() {
+        pendingScroll.clear()
+    }
+
+    @SubscribeEvent
+    fun flushPendingScroll(event: TickEvent.ClientTickEvent) {
+        if (event.phase != TickEvent.Phase.END) return
+        val flush = pendingScroll.drain()
+        if (flush.isEmpty || localPlayer == null) return
+
+        if (flush.switchScope) {
+            sendPacketToServer(SwitchScopeMessage(1.0))
+        }
+        if (flush.zoomFov != 0.0) {
+            sendPacketToServer(AdjustZoomFovMessage(flush.zoomFov))
+        }
+        if (flush.mortarAngle != 0.0) {
+            sendPacketToServer(AdjustMortarAngleMessage(flush.mortarAngle))
         }
     }
 
     @SubscribeEvent
     fun onKeyPressed(event: InputEvent.Key) {
+        if (event.key < 0) return
+
+        val input = keyboardInput(event)
+        if (VehicleWeaponSelectionInput.handleInput(input, event.action)) {
+            return
+        }
+        VehicleDismountInput.handleInput(input, event.action)
+        VehicleFreeCameraController.handleInput(input, event.action)
+        if (event.action == InputConstants.RELEASE) {
+            VehicleOpticalZoomController.releaseHold(input)
+        }
+
         if (notInGame) return
-
         val player = localPlayer ?: return
-
-        val key = event.key
-        if (key < 0) return
-
         if (player.isSpectator) return
         if (player.hasEffect(ModMobEffects.SHOCK.get())) return
+
+        if (event.action == InputConstants.PRESS && handleBeltSetupInput(player, input)) {
+            return
+        }
 
         val stack = player.mainHandItem
         val vehicle = player.vehicle
 
-        if (event.action == GLFW.GLFW_PRESS) {
-            if (key == ModKeyMappings.ACTIVE_THERMAL_IMAGING.key.value) {
-                if (vehicle is VehicleEntity) {
-                    val index = vehicle.getSeatIndex(player)
-                    val seat = vehicle.computed().seats().getOrNull(index) ?: return
-                    if (seat.hasThermalImaging) {
-                        ClientEventHandler.activeThermalImaging = !ClientEventHandler.activeThermalImaging
-                        if (ClientEventHandler.activeThermalImaging) {
-                            player.playSound(ModSounds.CANNON_ZOOM_IN.get())
-                        } else {
-                            player.playSound(ModSounds.CANNON_ZOOM_OUT.get())
-                        }
-                    }
-                    return
-                }
-
-                CuriosApi.getCuriosInventory(player).ifPresent {
-                    it.findFirstCurio(ModItems.THERMAL_IMAGING_GOGGLES.get()).ifPresent {
-                        ClientEventHandler.activeThermalImaging = !ClientEventHandler.activeThermalImaging
-                        if (ClientEventHandler.activeThermalImaging) {
-                            player.playSound(ModSounds.NIGHT_VISION_ACTIVATE.get())
-                        } else {
-                            player.playSound(ModSounds.CANNON_ZOOM_OUT.get())
-                        }
-                    }
-                }
+        if (event.action == InputConstants.PRESS) {
+            if (ModKeyMappings.VEHICLE_SWITCH_PRIMARY.isActiveAndMatches(input)) {
+                VehicleWeaponSlotCycleClient.request(VehicleWeaponSlot.PRIMARY)
             }
 
-            if (key == ModKeyMappings.DISMOUNT.key.value) {
-                handleDismountPress(player)
+            if (ModKeyMappings.VEHICLE_CYCLE_SIGHT_ZERO.isActiveAndMatches(input)) {
+                VehicleGeometricZeroDistanceClient.requestCycle(player)
             }
 
-            if (key == Minecraft.getInstance().options.keyJump.key.value) {
+            if (thermalMapping().isActiveAndMatches(input)) {
+                handleThermalPress(player)
+            }
+
+            if (ordinaryMappingMatches(Minecraft.getInstance().options.keyJump, input)) {
                 handleDoubleJump(player)
                 handleParachute()
             }
 
-            if (key == ModKeyMappings.CONFIG.key.value && ModKeyMappings.CONFIG.keyModifier.isActive(KeyConflictContext.IN_GAME)) {
+            if (ordinaryMappingMatches(ModKeyMappings.CONFIG, input)) {
                 handleConfigScreen(player)
             }
-            if (key == ModKeyMappings.RELOAD.key.value) {
-                ClientEventHandler.burstFireAmount = 0
-                ClientEventHandler.isEditing = false
-                ClientEventHandler.seekingTime = 0
-                ClientEventHandler.lockOn = false
-                ClientEventHandler.lockingEntity = null
-                ClientEventHandler.seekingEntity = null
-                ClientEventHandler.lockingPos = null
-                sendPacketToServer(ReloadMessage)
+            if (reloadMapping().isActiveAndMatches(input)) {
+                handleReloadPress()
             }
-            if (key == ModKeyMappings.FIRE_MODE.key.value || key == ModKeyMappings.CHANGE_FIRE_MODE_BACKWARD.key.value) {
+            if (cycleAmmoMapping().isActiveAndMatches(input)) {
+                handleCycleAmmoPress(player, stack)
+            }
+            if (ordinaryMappingMatches(ModKeyMappings.CHANGE_FIRE_MODE_BACKWARD, input)) {
                 sendPacketToServer(FireModeMessage(false))
                 ClientEventHandler.burstFireAmount = 0
             }
-            if (key == ModKeyMappings.CHANGE_FIRE_MODE_FORWARD.key.value) {
+            if (ordinaryMappingMatches(ModKeyMappings.CHANGE_FIRE_MODE_FORWARD, input)) {
                 sendPacketToServer(FireModeMessage(true))
                 ClientEventHandler.burstFireAmount = 0
             }
-            if (key == ModKeyMappings.INTERACT.key.value) {
+            if (ordinaryMappingMatches(ModKeyMappings.INTERACT, input)) {
                 if (stack.item is GunItem) {
                     KeyMapping.click(mc.options.keyUse.key)
                 } else if (stack.`is`(ModItems.MONITOR.get())) {
@@ -320,42 +530,24 @@ object ClickEventHandler {
                 }
             }
 
-            // 玩家手持枪械时，处理卸弹/切换弹种
-            if (stack.item is GunItem) {
+            // 玩家手持枪械时，处理卸弹
+            if (controlledVehicleGunData(player) == null && stack.item is GunItem) {
                 val data = GunData.from(stack)
-                if (key == ModKeyMappings.UNLOAD.key.value) {
+                if (ordinaryMappingMatches(ModKeyMappings.UNLOAD, input)) {
                     if (data.useBackpackAmmo() || data.ammo.get() + data.virtualAmmo.get() <= 0) return
                     sendPacketToServer(UnloadMessage)
                     ClientEventHandler.burstFireAmount = 0
                 }
-                if (data.get(GunProp.AMMO_CONSUMER).size > 1) {
-                    if (key == ModKeyMappings.CHANGE_AMMO_FORWARD.key.value) {
-                        sendPacketToServer(EditMessage(5, add = false, isVehicle = false))
-                        ClientEventHandler.burstFireAmount = 0
-                    }
-                    if (key == ModKeyMappings.CHANGE_AMMO_BACKWARD.key.value) {
-                        sendPacketToServer(EditMessage(5, add = true, isVehicle = false))
-                        ClientEventHandler.burstFireAmount = 0
-                    }
-                }
             }
 
-            // 玩家位于载具上时，处理切换弹种
-            if (vehicle is VehicleEntity) {
-                val data = vehicle.getGunData(player)
-                if (data != null && data.get(GunProp.AMMO_CONSUMER).size > 1) {
-                    if (key == ModKeyMappings.CHANGE_AMMO_FORWARD.key.value) {
-                        sendPacketToServer(EditMessage(5, add = false, isVehicle = true))
-                        ClientEventHandler.burstFireAmount = 0
-                    }
-                    if (key == ModKeyMappings.CHANGE_AMMO_BACKWARD.key.value || key == ModKeyMappings.FIRE_MODE.key.value) {
-                        sendPacketToServer(EditMessage(5, add = true, isVehicle = true))
-                        ClientEventHandler.burstFireAmount = 0
-                    }
-                }
+            if (changeAmmoForwardMapping().isActiveAndMatches(input)) {
+                handleChangeAmmoPress(player, stack, false)
+            }
+            if (changeAmmoBackwardMapping().isActiveAndMatches(input)) {
+                handleChangeAmmoPress(player, stack, true)
             }
 
-            if (key == ModKeyMappings.EDIT_MODE.key.value) {
+            if (ordinaryMappingMatches(ModKeyMappings.EDIT_MODE, input)) {
                 val item = stack.item
                 if (item is ItemScreenProvider) {
                     val screen = item.getItemScreen(stack, player, InteractionHand.MAIN_HAND)
@@ -379,39 +571,43 @@ object ClickEventHandler {
                 }
             }
 
-            if (key == ModKeyMappings.BREATH.key.value && !ClientEventHandler.exhaustion && ClientEventHandler.zoom) {
+            if (ordinaryMappingMatches(ModKeyMappings.BREATH, input) && !ClientEventHandler.exhaustion && ClientEventHandler.zoom) {
                 ClientEventHandler.breath = true
             }
-            if (key == ModKeyMappings.SENSITIVITY_INCREASE.key.value) {
+            if (ordinaryMappingMatches(ModKeyMappings.SENSITIVITY_INCREASE, input)) {
                 sendPacketToServer(SensitivityMessage(true))
             }
-            if (key == ModKeyMappings.SENSITIVITY_REDUCE.key.value) {
+            if (ordinaryMappingMatches(ModKeyMappings.SENSITIVITY_REDUCE, input)) {
                 sendPacketToServer(SensitivityMessage(false))
             }
 
             if (stack.item is GunItem
-                || (vehicle is VehicleEntity && vehicle.firstPassenger == player)
+                || vehicle is VehicleEntity
                 || stack.`is`(ModItems.MONITOR.get())
                 || (stack.`is`(Items.SPYGLASS) && player.isScoping && player.offhandItem.`is`(ModItems.FIRING_PARAMETERS.get()))
                 || (stack.`is`(ModItems.ARTILLERY_INDICATOR.get()))
             ) {
-                if (key == ModKeyMappings.FIRE.key.value) {
+                if (fireMapping().isActiveAndMatches(input)) {
+                    pressedFireInput = input
                     handleWeaponFirePress(player, stack)
                 }
 
-                if (key == ModKeyMappings.HOLD_ZOOM.key.value) {
+                if (holdZoomMapping().isActiveAndMatches(input)) {
+                    pressedHoldZoomInput = input
                     handleWeaponZoomPress(player, stack)
+                    VehicleOpticalZoomController.beginHold(player, input)
                     switchZoom = false
                     return
                 }
 
-                if (key == ModKeyMappings.SWITCH_ZOOM.key.value) {
+                if (switchZoomMapping().isActiveAndMatches(input)) {
+                    pressedSwitchZoomInput = input
                     handleWeaponZoomPress(player, stack)
                     switchZoom = !switchZoom
                 }
             }
 
-            if (key == ModKeyMappings.MARK.key.value) {
+            if (ordinaryMappingMatches(ModKeyMappings.MARK, input)) {
                 if (stack.`is`(ModItems.ARTILLERY_INDICATOR.get())) {
                     sendPacketToServer(SetFiringParametersMessage)
                 }
@@ -419,21 +615,25 @@ object ClickEventHandler {
                     droneLeftClick(stack, player)
                 }
             }
-        } else {
-            if (key == ModKeyMappings.FIRE.key.value) {
+        } else if (event.action == InputConstants.RELEASE) {
+            if (input == pressedFireInput) {
                 handleWeaponFireRelease()
+                pressedFireInput = null
             }
 
-            if (key == ModKeyMappings.HOLD_ZOOM.key.value) {
+            if (input == pressedHoldZoomInput) {
                 handleWeaponZoomRelease()
-            } else if (key == ModKeyMappings.SWITCH_ZOOM.key.value && !switchZoom) {
+                pressedHoldZoomInput = null
+            } else if (input == pressedSwitchZoomInput && !switchZoom) {
                 handleWeaponZoomRelease()
             }
 
-            if (event.action == GLFW.GLFW_RELEASE) {
-                if (key == ModKeyMappings.BREATH.key.value) {
-                    ClientEventHandler.breath = false
-                }
+            if (input == pressedSwitchZoomInput) {
+                pressedSwitchZoomInput = null
+            }
+
+            if (ModKeyMappings.BREATH.key == input) {
+                ClientEventHandler.breath = false
             }
         }
     }
@@ -518,7 +718,7 @@ object ClickEventHandler {
                 }
             } else {
                 sendPacketToServer(FireKeyMessage(0, ClientEventHandler.bowPower, ClientEventHandler.zoom))
-                if ( ClientEventHandler.drawTime < 0.01) {
+                if (ClientEventHandler.drawTime < 0.01) {
                     val fireMode = data.selectedFireModeInfo().mode
                     if (fireMode == FireMode.BURST) {
                         if (ClientEventHandler.burstFireAmount == 0) {
@@ -573,8 +773,6 @@ object ClickEventHandler {
     }
 
     fun handleWeaponZoomPress(player: Player, stack: ItemStack) {
-        sendPacketToServer(ZoomMessage(0))
-
         ClientEventHandler.isEditing = false
 
         val vehicle = player.vehicle
@@ -603,7 +801,6 @@ object ClickEventHandler {
     }
 
     fun handleWeaponZoomRelease() {
-        sendPacketToServer(ZoomMessage(1))
         ClientEventHandler.zoom = false
         ClientEventHandler.zoomVehicle = false
         ClientEventHandler.lockedEntity = null
@@ -643,33 +840,6 @@ object ClickEventHandler {
                 Component.translatable("tips.superbwarfare.no_cloth_config").withStyle(ChatFormatting.RED), true
             )
         }
-    }
-
-    private fun handleDismountPress(player: Player) {
-        val vehicle = player.vehicle as? VehicleEntity ?: return
-
-        if ((!vehicle.onGround() || vehicle.deltaMovement.length() >= 0.1) && ClientEventHandler.dismountCountdown <= 0) {
-            if (vehicle.allowEjection(vehicle.getSeatIndex(player))) {
-                player.displayClientMessage(
-                    Component.translatable(
-                        "tips.superbwarfare.mount.onboard",
-                        ModKeyMappings.DISMOUNT.translatedKeyMessage
-                    ), true
-                )
-            } else {
-                player.displayClientMessage(
-                    Component.translatable(
-                        "mount.onboard",
-                        ModKeyMappings.DISMOUNT.translatedKeyMessage
-                    ), true
-                )
-            }
-
-            ClientEventHandler.dismountCountdown = 20
-            return
-        }
-        sendPacketToServer(PlayerStopRidingMessage(false))
-        ClientEventHandler.stopVehicleReloadSound(player)
     }
 
     fun droneLeftClick(stack: ItemStack, player: Player) {

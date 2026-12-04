@@ -1,21 +1,24 @@
 package com.atsuishio.superbwarfare.event
 
+import com.atsuishio.superbwarfare.api.aircraft.AircraftRearmPolicy
 import com.atsuishio.superbwarfare.api.event.ReloadEvent
-import com.atsuishio.superbwarfare.capability.player.PlayerVariable
+import com.atsuishio.superbwarfare.api.weapon.DepletionReload
+import com.atsuishio.superbwarfare.api.weapon.VehicleReloadAudio
 import com.atsuishio.superbwarfare.data.gun.*
 import com.atsuishio.superbwarfare.data.gun.value.ReloadState
+import com.atsuishio.superbwarfare.diagnostics.VehicleWeaponAudioDiagnostics
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
 import com.atsuishio.superbwarfare.init.ModItems
 import com.atsuishio.superbwarfare.init.ModSounds
+import com.atsuishio.superbwarfare.item.gun.GunShotPairing
 import com.atsuishio.superbwarfare.perk.Perk
 import com.atsuishio.superbwarfare.tools.InventoryTool
 import com.atsuishio.superbwarfare.tools.SoundTool
 import com.atsuishio.superbwarfare.tools.postEvent
 import net.minecraft.core.registries.Registries
 import net.minecraft.server.level.ServerPlayer
-import net.minecraft.sounds.SoundSource
-import net.minecraft.util.Mth
 import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.ClipContext
 import net.minecraft.world.phys.Vec3
@@ -157,6 +160,7 @@ object GunEventHandler {
 
     fun tryStartReload(shooter: Entity?, data: GunData) {
         if (data.useBackpackAmmo() || data.meleeOnly()) return
+        if (!AircraftRearmPolicy.canInAirReload(shooter, data)) return
 
         if ((shooter == null || !shooter.isSpectator)
             && !data.charging() && !data.reloading() && data.reload.time() == 0 && data.bolt.actionTimer.get() == 0
@@ -193,6 +197,12 @@ object GunEventHandler {
      * 减少过热值
      */
     fun handleCooldown(shooter: Entity?, data: GunData) {
+        if (!data.get(GunProp.OVERHEAT_ENABLED) || (shooter is VehicleEntity && shooter.isTankMountedHeavyMachineGun(data))) {
+            data.heat.set(0.0)
+            data.overHeat.set(false)
+            return
+        }
+
         var rate = 1.0
 
         if (shooter != null) {
@@ -222,24 +232,19 @@ object GunEventHandler {
         val ammoCount = data.ammo.get()
         val magazine = data.get(GunProp.MAGAZINE)
 
-        // TODO 修改为更正确的退弹药方式？
         if ((hasBulletInBarrel && ammoCount > magazine + 1) || (!hasBulletInBarrel && ammoCount > magazine)) {
-            val count = ammoCount - magazine - (if (hasBulletInBarrel) 1 else 0)
-
-            if (shooter is Player) {
-                PlayerVariable.modify(shooter) {
-                    if (data.selectedAmmoConsumer().type == AmmoConsumer.AmmoConsumeType.PLAYER_AMMO) {
-                        val ammoType = data.selectedAmmoConsumer().playerAmmoType
-                        ammoType?.add(it, count)
-                    }
-                }
+            val excessRounds = ammoCount - magazine - (if (hasBulletInBarrel) 1 else 0)
+            if (shooter != null) {
+                data.withdrawAmmoRounds(shooter, excessRounds)
             }
-
-            data.ammo.set(magazine + (if (hasBulletInBarrel) 1 else 0))
         }
     }
 
     fun gunTick(shooter: Entity?, data: GunData, inMainHand: Boolean) {
+        if (inMainHand && shooter is ServerPlayer) {
+            GunShotPairing.checkReload(shooter, data)
+        }
+
         init(shooter, data)
         autoReload(shooter, data, inMainHand)
         tickPerk(shooter, data)
@@ -252,31 +257,38 @@ object GunEventHandler {
         if (inMainHand) {
             handleGunBolt(data)
 
-            // 启动换弹
-            if (data.reload.reloadStarter.start()) {
-                postEvent(ReloadEvent.Pre(shooter, data))
-                startReload(shooter, data)
+            val vehicleShooter = shooter as? VehicleEntity
+            if (vehicleShooter != null) {
+                VehicleReloadAudio.reconcile(vehicleShooter, data, vehicleShooter.level().gameTime)
             }
 
-            val soundInfo = data.get(GunProp.SOUND_INFO)
-            val sound1p = soundInfo.vehicleReload
-
-            if (data.reload.time() == (if (soundInfo.vehicleReloadSoundTime != 0) Mth.clamp(
-                    soundInfo.vehicleReloadSoundTime,
-                    1,
-                    data.get(GunProp.EMPTY_RELOAD_TIME) - 1
-                ) else data.get(GunProp.EMPTY_RELOAD_TIME) - 1)
-            ) {
-                if (shooter is VehicleEntity) {
-                    for (passenger in shooter.getPassengers()) {
-                        if (passenger is ServerPlayer) {
-                            SoundTool.playLocalSound(passenger, sound1p, 3f, 1f)
-                        }
-                    }
-
-                    val sound = soundInfo.vehicleReload3p
-                    shooter.level().playSound(shooter, shooter.onPos, sound, SoundSource.PLAYERS, 2f, 1f)
+            // 启动换弹
+            val reloadStarted = data.reload.reloadStarter.start()
+            if (reloadStarted) {
+                postEvent(ReloadEvent.Pre(shooter, data))
+                if (vehicleShooter != null) {
+                    data.reload.beginSoundCycle()
                 }
+                startReload(shooter, data)
+                if (vehicleShooter != null) {
+                    data.reload.applyPendingProgress()
+                }
+            }
+
+            if (reloadStarted && vehicleShooter != null) {
+                VehicleReloadAudio.begin(vehicleShooter, data, vehicleShooter.level().gameTime)
+                val controller = vehicleShooter.controllingPassenger as? LivingEntity
+                VehicleWeaponAudioDiagnostics.recordServer(
+                    vehicleShooter,
+                    controller,
+                    data,
+                    "RELOAD_LIFECYCLE",
+                    VehicleWeaponAudioDiagnostics.Disposition.RELOAD_STARTED
+                )
+            }
+
+            if (vehicleShooter != null) {
+                VehicleReloadAudio.tick(vehicleShooter, data)
             }
 
             // 减少换弹剩余时间
@@ -286,8 +298,21 @@ object GunEventHandler {
             data.item.reloadTimeBehaviors[data.reload.time()]?.accept(data)
 
             // 换弹完成
-            if (data.reload.time() == 1) {
+            if (data.reload.countdownFinished()) {
+                if (vehicleShooter != null) {
+                    val controller = vehicleShooter.controllingPassenger as? LivingEntity
+                    VehicleWeaponAudioDiagnostics.recordServer(
+                        vehicleShooter,
+                        controller,
+                        data,
+                        "RELOAD_LIFECYCLE",
+                        VehicleWeaponAudioDiagnostics.Disposition.RELOAD_FINISHED
+                    )
+                }
                 finishReload(shooter, data)
+                if (vehicleShooter != null) {
+                    VehicleReloadAudio.finish(vehicleShooter, data)
+                }
             }
 
             handleGunSingleReload(shooter, data)
@@ -310,21 +335,59 @@ object GunEventHandler {
 
     private fun startReload(shooter: Entity?, data: GunData) {
         val reload = data.reload
+        if (!AircraftRearmPolicy.canInAirReload(shooter, data)) {
+            reload.setTime(0)
+            reload.setState(ReloadState.NOT_RELOADING)
+            reload.reloadStarter.finish()
+            return
+        }
+
+        val typedVehicleReloadOwnsAudio = VehicleReloadAudio.owns(shooter, data)
+        val reloadDurationOverride = AircraftRearmPolicy.reloadDurationOverrideTicks(shooter, data)
+            ?: DepletionReload.ticks(data, reload.consumeFullChange())
+        reload.setTotal(reloadDurationOverride ?: 0)
 
         if (data.item.isOpenBolt(data)) {
             if (!data.hasEnoughAmmoToShoot(shooter)) {
-                reload.setTime(data.get(GunProp.EMPTY_RELOAD_TIME) + 1)
+                reload.setTime((reloadDurationOverride ?: data.get(GunProp.EMPTY_RELOAD_TIME)) + 1)
                 reload.setState(ReloadState.EMPTY_RELOADING)
-                playGunEmptyReloadSounds(shooter, data)
+                if (!typedVehicleReloadOwnsAudio) {
+                    playGunEmptyReloadSounds(shooter, data)
+                } else {
+                    VehicleReloadAudio.recordFallbackSuppressed(
+                        shooter,
+                        data,
+                        "NATIVE_RELOAD_EMPTY",
+                        data.get(GunProp.SOUND_INFO).reloadEmpty
+                    )
+                }
             } else {
-                reload.setTime(data.get(GunProp.NORMAL_RELOAD_TIME) + 1)
+                reload.setTime((reloadDurationOverride ?: data.get(GunProp.NORMAL_RELOAD_TIME)) + 1)
                 reload.setState(ReloadState.NORMAL_RELOADING)
-                playGunNormalReloadSounds(shooter, data)
+                if (!typedVehicleReloadOwnsAudio) {
+                    playGunNormalReloadSounds(shooter, data)
+                } else {
+                    VehicleReloadAudio.recordFallbackSuppressed(
+                        shooter,
+                        data,
+                        "NATIVE_RELOAD_NORMAL",
+                        data.get(GunProp.SOUND_INFO).reloadNormal
+                    )
+                }
             }
         } else {
-            reload.setTime(data.get(GunProp.EMPTY_RELOAD_TIME) + 2)
+            reload.setTime((reloadDurationOverride ?: data.get(GunProp.EMPTY_RELOAD_TIME)) + 2)
             reload.setState(ReloadState.EMPTY_RELOADING)
-            playGunEmptyReloadSounds(shooter, data)
+            if (!typedVehicleReloadOwnsAudio) {
+                playGunEmptyReloadSounds(shooter, data)
+            } else {
+                VehicleReloadAudio.recordFallbackSuppressed(
+                    shooter,
+                    data,
+                    "NATIVE_RELOAD_EMPTY",
+                    data.get(GunProp.SOUND_INFO).reloadEmpty
+                )
+            }
         }
     }
 
@@ -345,6 +408,7 @@ object GunEventHandler {
         val sound = soundInfo.reloadEmpty
 
         if (sound != null) {
+            VehicleReloadAudio.recordNativePlayed(shooter, data, "NATIVE_RELOAD_EMPTY", sound)
             SoundTool.playLocalSound(shooter, sound, 8f, 1f)
         }
     }
@@ -356,6 +420,7 @@ object GunEventHandler {
         val sound = soundInfo.reloadNormal
 
         if (sound != null) {
+            VehicleReloadAudio.recordNativePlayed(shooter, data, "NATIVE_RELOAD_NORMAL", sound)
             SoundTool.playLocalSound(shooter, sound, 8f, 1f)
         }
     }
@@ -366,6 +431,7 @@ object GunEventHandler {
     private fun handleGunSingleReload(shooter: Entity?, data: GunData) {
         val stack = data.stack()
         val reload = data.reload
+        val typedVehicleReloadOwnsAudio by lazy(LazyThreadSafetyMode.NONE) { VehicleReloadAudio.owns(shooter, data) }
 
         // 换弹流程计时器
         reload.prepareTimer.reduce()
@@ -375,21 +441,53 @@ object GunEventHandler {
 
         // 一阶段
         if (reload.singleReloadStarter.start()) {
+            if (!AircraftRearmPolicy.canInAirReload(shooter, data)) {
+                reload.singleReloadStarter.finish()
+                return
+            }
+
             postEvent(ReloadEvent.Pre(shooter, data))
 
             if (data.get(GunProp.PREPARE_LOAD_TIME) != 0 && (!data.hasEnoughAmmoToShoot(shooter) || stack.`is`(
                     ModItems.SECONDARY_CATACLYSM.get()))) {
                 // 此处判断空仓换弹的时候，是否在准备阶段就需要装填一发，如M870
-                playGunPrepareLoadReloadSounds(shooter, data)
+                if (!typedVehicleReloadOwnsAudio) {
+                    playGunPrepareLoadReloadSounds(shooter, data)
+                } else {
+                    VehicleReloadAudio.recordFallbackSuppressed(
+                        shooter,
+                        data,
+                        "NATIVE_RELOAD_PREPARE_LOAD",
+                        data.get(GunProp.SOUND_INFO).reloadPrepareLoad
+                    )
+                }
                 val prepareLoadTime = data.get(GunProp.PREPARE_LOAD_TIME)
                 reload.prepareLoadTimer.set(prepareLoadTime + 1)
             } else if (data.get(GunProp.PREPARE_EMPTY_TIME) != 0 && !data.hasEnoughAmmoToShoot(shooter)) {
                 // 此处判断空仓换弹，如莫辛纳甘
-                playGunEmptyPrepareSounds(shooter, data)
+                if (!typedVehicleReloadOwnsAudio) {
+                    playGunEmptyPrepareSounds(shooter, data)
+                } else {
+                    VehicleReloadAudio.recordFallbackSuppressed(
+                        shooter,
+                        data,
+                        "NATIVE_RELOAD_PREPARE_EMPTY",
+                        data.get(GunProp.SOUND_INFO).reloadPrepareEmpty
+                    )
+                }
                 val prepareEmptyTime = data.get(GunProp.PREPARE_EMPTY_TIME)
                 reload.prepareTimer.set(prepareEmptyTime + 1)
             } else {
-                playGunPrepareReloadSounds(shooter, data)
+                if (!typedVehicleReloadOwnsAudio) {
+                    playGunPrepareReloadSounds(shooter, data)
+                } else {
+                    VehicleReloadAudio.recordFallbackSuppressed(
+                        shooter,
+                        data,
+                        "NATIVE_RELOAD_PREPARE",
+                        data.get(GunProp.SOUND_INFO).reloadPrepare
+                    )
+                }
                 val prepareTime = data.get(GunProp.PREPARE_TIME)
                 reload.prepareTimer.set(prepareTime + 1)
             }
@@ -424,7 +522,16 @@ object GunEventHandler {
                 GunProp.MAGAZINE
             )
         ) {
-            playGunLoopReloadSounds(shooter, data)
+            if (!typedVehicleReloadOwnsAudio) {
+                playGunLoopReloadSounds(shooter, data)
+            } else {
+                VehicleReloadAudio.recordFallbackSuppressed(
+                    shooter,
+                    data,
+                    "NATIVE_RELOAD_LOOP",
+                    data.get(GunProp.SOUND_INFO).reloadLoop
+                )
+            }
             val iterativeTime = data.get(GunProp.ITERATIVE_TIME)
             reload.iterativeLoadTimer.set(iterativeTime)
 
@@ -460,7 +567,16 @@ object GunEventHandler {
             val finishTime = data.get(GunProp.FINISH_TIME)
             reload.finishTimer.set(finishTime + 2)
 
-            playGunEndReloadSounds(shooter, data)
+            if (!typedVehicleReloadOwnsAudio) {
+                playGunEndReloadSounds(shooter, data)
+            } else {
+                VehicleReloadAudio.recordFallbackSuppressed(
+                    shooter,
+                    data,
+                    "NATIVE_RELOAD_END",
+                    data.get(GunProp.SOUND_INFO).reloadEnd
+                )
+            }
         }
 
         if (stack.item === ModItems.MARLIN.get() && reload.finishTimer.get() == 10) {
@@ -511,6 +627,7 @@ object GunEventHandler {
         val sound = soundInfo.reloadPrepare
 
         if (sound != null) {
+            VehicleReloadAudio.recordNativePlayed(shooter, data, "NATIVE_RELOAD_PREPARE", sound)
             SoundTool.playLocalSound(shooter, sound, 10f, 1f)
         }
     }
@@ -522,6 +639,7 @@ object GunEventHandler {
         val sound = soundInfo.reloadPrepareEmpty
 
         if (sound != null) {
+            VehicleReloadAudio.recordNativePlayed(shooter, data, "NATIVE_RELOAD_PREPARE_EMPTY", sound)
             SoundTool.playLocalSound(shooter, sound, 10f, 1f)
         }
 
@@ -579,6 +697,7 @@ object GunEventHandler {
         val sound = soundInfo.reloadPrepareLoad
 
         if (sound != null) {
+            VehicleReloadAudio.recordNativePlayed(shooter, data, "NATIVE_RELOAD_PREPARE_LOAD", sound)
             SoundTool.playLocalSound(shooter, sound, 10f, 1f)
         }
 
@@ -636,6 +755,7 @@ object GunEventHandler {
         val sound = soundInfo.reloadLoop
 
         if (sound != null) {
+            VehicleReloadAudio.recordNativePlayed(shooter, data, "NATIVE_RELOAD_LOOP", sound)
             SoundTool.playLocalSound(shooter, sound, 10f, 1f)
         }
     }
@@ -647,6 +767,7 @@ object GunEventHandler {
         val sound = soundInfo.reloadEnd
 
         if (sound != null) {
+            VehicleReloadAudio.recordNativePlayed(shooter, data, "NATIVE_RELOAD_END", sound)
             SoundTool.playLocalSound(shooter, sound, 10f, 1f)
         }
 

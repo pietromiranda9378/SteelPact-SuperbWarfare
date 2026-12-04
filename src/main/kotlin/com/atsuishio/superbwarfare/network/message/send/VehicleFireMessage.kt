@@ -12,15 +12,12 @@ import net.minecraft.world.phys.Vec3
 data class VehicleFireMessage(
     val uuid: SerializedUUID?,
     val targetPos: SerializedVector3f?,
+    val held: Boolean = true,
 ) : ServerPacketPayload() {
     override fun PayloadContext.handler() {
         val player = sender()
         val vehicle = player.vehicle as? VehicleEntity ?: return
-
-        if (targetPos != null) {
-            vehicle.vehicleShoot(player, uuid, Vec3(targetPos))
-        } else {
-            vehicle.vehicleShoot(player, uuid, null)
-        }
+        val target = targetPos?.let { Vec3(it) }
+        vehicle.updateScheduledWeaponTrigger(player, held, uuid, target)
     }
 }

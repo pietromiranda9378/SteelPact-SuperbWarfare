@@ -5,7 +5,9 @@ import com.atsuishio.superbwarfare.data.ModColor.ModColorAdapter
 import com.atsuishio.superbwarfare.data.StringOrVec3.StringOrVec3Adapter
 import com.atsuishio.superbwarfare.data.vehicle.subdata.CollisionLevel
 import com.atsuishio.superbwarfare.data.vehicle.subdata.CollisionLevel.LimitAdapter
+import com.atsuishio.superbwarfare.network.PacketLimitProfiles
 import com.atsuishio.superbwarfare.network.message.receive.DataSyncMessage
+import com.atsuishio.superbwarfare.serialization.kserializer.CompressedStringSerializer
 import com.atsuishio.superbwarfare.tools.sendPacket
 import com.google.common.cache.CacheBuilder
 import com.google.common.cache.CacheLoader
@@ -19,14 +21,19 @@ import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.serializer
 import net.minecraft.resources.ResourceLocation
+import net.minecraft.server.packs.PackType
 import net.minecraft.sounds.SoundEvent
 import net.minecraft.world.phys.Vec2
 import net.minecraft.world.phys.Vec3
+import net.minecraftforge.api.distmarker.Dist
 import net.minecraftforge.client.event.RegisterClientReloadListenersEvent
 import net.minecraftforge.event.AddReloadListenerEvent
 import net.minecraftforge.event.OnDatapackSyncEvent
 import net.minecraftforge.eventbus.api.SubscribeEvent
+import java.nio.charset.StandardCharsets
+import java.util.concurrent.atomic.AtomicLong
 import java.util.function.Consumer
+import kotlin.math.ceil
 
 @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = Mod.MODID)
 object DataLoader {
@@ -55,8 +62,15 @@ object DataLoader {
     val LOADED_DATA = mutableMapOf<String, GeneralData<*>>()
     val LOADED_RESOURCE = mutableMapOf<String, GeneralData<*>>()
 
-    val SERVER_LISTENER: ComplexJsonResourceReloadListener = ComplexJsonResourceReloadListener(LOADED_DATA)
-    val CLIENT_LISTENER: ComplexJsonResourceReloadListener = ComplexJsonResourceReloadListener(LOADED_RESOURCE)
+    val SERVER_LISTENER: ComplexJsonResourceReloadListener =
+        ComplexJsonResourceReloadListener(LOADED_DATA, PackType.SERVER_DATA)
+    val CLIENT_LISTENER: ComplexJsonResourceReloadListener =
+        ComplexJsonResourceReloadListener(LOADED_RESOURCE, PackType.CLIENT_RESOURCES)
+
+    internal const val DATA_SYNC_TARGET_COMPRESSED_BYTES = 524288
+    internal const val DATA_SYNC_MAX_COMPRESSED_BYTES = 1047552
+    internal const val DATA_SYNC_MAX_DECOMPRESSED_BYTES = 12582912
+    private val NEXT_SYNC_ID = AtomicLong(0L)
 
     @SubscribeEvent
     fun addDataReloadListener(event: AddReloadListenerEvent) {
@@ -133,10 +147,111 @@ object DataLoader {
         }
     }
 
+    internal fun buildSyncPackets(key: String, data: GeneralData<*>): List<DataSyncMessage> {
+        val source = data.dataMap
+        val cachedPackets = data.cachedSyncPackets
+        if (cachedPackets != null && data.cachedSyncSource === source) {
+            return cachedPackets
+        }
+
+        val fullJson = data.serializeMapToString(source)
+        val fullUtf8Bytes = fullJson.toByteArray(StandardCharsets.UTF_8).size
+        val fullCompressedBytes = if (fullUtf8Bytes <= DATA_SYNC_MAX_DECOMPRESSED_BYTES) {
+            CompressedStringSerializer.compressedBytes(fullJson).size
+        } else {
+            Int.MAX_VALUE
+        }
+
+        val built = if (fullUtf8Bytes <= DATA_SYNC_MAX_DECOMPRESSED_BYTES && fullCompressedBytes <= DATA_SYNC_TARGET_COMPRESSED_BYTES) {
+            listOf(DataSyncMessage(key, fullJson))
+        } else {
+            buildChunkedSyncPackets(key, data, source, fullUtf8Bytes, fullCompressedBytes)
+        }
+
+        data.cachedSyncSource = source
+        data.cachedSyncPackets = built
+        return built
+    }
+
+    private fun buildChunkedSyncPackets(
+        key: String,
+        data: GeneralData<*>,
+        source: Map<String, Any>,
+        fullUtf8Bytes: Int,
+        fullCompressedBytes: Int
+    ): List<DataSyncMessage> {
+        if (source.isEmpty()) return listOf(DataSyncMessage(key, "{}"))
+
+        val entries = source.entries.sortedBy { it.key }
+        val estByRaw = ceil(fullUtf8Bytes.toDouble() / DATA_SYNC_MAX_DECOMPRESSED_BYTES).toInt()
+        val estByCompressed = if (fullCompressedBytes == Int.MAX_VALUE) {
+            estByRaw
+        } else {
+            ceil(fullCompressedBytes.toDouble() / DATA_SYNC_TARGET_COMPRESSED_BYTES).toInt()
+        }
+        val initialChunks = maxOf(2, estByRaw, estByCompressed).coerceAtMost(entries.size)
+        val chunkPayloads = ArrayList<String>(initialChunks)
+
+        fun emitRange(start: Int, endExclusive: Int) {
+            val subset = LinkedHashMap<String, Any>(endExclusive - start)
+            for (i in start until endExclusive) {
+                val entry = entries[i]
+                subset[entry.key] = entry.value
+            }
+
+            val json = data.serializeMapToString(subset)
+            val utf8Bytes = json.toByteArray(StandardCharsets.UTF_8).size
+            val compressedBytes = if (utf8Bytes <= PacketLimitProfiles.DATASET.maxDecompressedBytes) {
+                CompressedStringSerializer.compressedBytes(json).size
+            } else {
+                Int.MAX_VALUE
+            }
+
+            val fits = utf8Bytes <= DATA_SYNC_MAX_DECOMPRESSED_BYTES && compressedBytes <= DATA_SYNC_TARGET_COMPRESSED_BYTES
+            if (fits) {
+                chunkPayloads.add(json)
+            } else {
+                val count = endExclusive - start
+                if (count > 1) {
+                    val mid = start + count / 2
+                    emitRange(start, mid)
+                    emitRange(mid, endExclusive)
+                } else {
+                    require(utf8Bytes <= PacketLimitProfiles.DATASET.maxDecompressedBytes && compressedBytes <= DATA_SYNC_MAX_COMPRESSED_BYTES) {
+                        "Single data sync entry '${entries[start].key}' in '$key' exceeds wire limits ($utf8Bytes UTF-8 bytes, $compressedBytes compressed bytes)"
+                    }
+                    chunkPayloads.add(json)
+                }
+            }
+        }
+
+        val step = (entries.size + initialChunks - 1) / initialChunks
+        var pos = 0
+        while (pos < entries.size) {
+            val next = (pos + step).coerceAtMost(entries.size)
+            emitRange(pos, next)
+            pos = next
+        }
+
+        if (chunkPayloads.size == 1) {
+            return listOf(DataSyncMessage(key, chunkPayloads[0]))
+        }
+
+        require(chunkPayloads.size <= 128) {
+            "Data sync '$key' required ${chunkPayloads.size} chunks (limit=128)"
+        }
+
+        val syncId = NEXT_SYNC_ID.incrementAndGet()
+        return chunkPayloads.mapIndexed { index, payload ->
+            DataSyncMessage(DataSyncMessage.chunkPath(key, syncId, index, chunkPayloads.size), payload)
+        }
+    }
+
     data class GeneralData<T>(
         val type: Class<*>,
         val proxyMap: DataMap<T>,
-        val dataMap: HashMap<String, Any>,
+        @Volatile
+        var dataMap: HashMap<String, Any>,
         val synced: Boolean,
         val isKtData: Boolean = false,
         val onReload: Consumer<Map<String, Any>>?
@@ -145,11 +260,21 @@ object DataLoader {
             TypeToken.getParameterized(HashMap::class.java, String::class.java, type)!!
         }
 
+        @Volatile
+        internal var cachedSyncSource: HashMap<String, Any>? = null
+
+        @Volatile
+        internal var cachedSyncPackets: List<DataSyncMessage>? = null
+
         fun serializeToString(): String {
+            return serializeMapToString(dataMap)
+        }
+
+        internal fun serializeMapToString(map: Map<String, Any>): String {
             return if (isKtData) {
-                JSON.encodeToString(serializer(mapType.type), dataMap)
+                JSON.encodeToString(serializer(mapType.type), map)
             } else {
-                GSON.toJson(dataMap)!!
+                GSON.toJson(map)!!
             }
         }
     }
@@ -159,18 +284,21 @@ object DataLoader {
         val server = event.playerList.server
 
         LOADED_DATA.filter { it.value.synced }.forEach { (key, data) ->
-            val packet = DataSyncMessage(key, data.serializeToString())
+            val packets = buildSyncPackets(key, data)
 
             val player = event.player
             for (player in if (player != null) listOf(player) else event.playerList.players) {
                 if (server.isSingleplayerOwner(player.gameProfile)) continue
 
-                player.sendPacket(packet)
+                for (packet in packets) {
+                    player.sendPacket(packet)
+                }
             }
         }
     }
 
     @net.minecraftforge.fml.common.Mod.EventBusSubscriber(
+        value = [Dist.CLIENT],
         modid = Mod.MODID,
         bus = net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus.MOD
     )

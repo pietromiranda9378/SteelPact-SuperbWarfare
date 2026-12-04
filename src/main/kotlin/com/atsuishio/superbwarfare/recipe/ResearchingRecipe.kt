@@ -1,13 +1,10 @@
 package com.atsuishio.superbwarfare.recipe
 
-import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.data.DataLoader
 import com.atsuishio.superbwarfare.init.ModRecipes
-import com.atsuishio.superbwarfare.tools.TagDataParser
 import com.google.gson.JsonObject
 import com.google.gson.annotations.SerializedName
 import net.minecraft.core.RegistryAccess
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.FriendlyByteBuf
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.tags.ItemTags
@@ -76,40 +73,19 @@ class ResearchingRecipe(
         var list: MutableList<Item>? = null
 
         fun getResult(): ItemStack {
-            if (this.resultStack != null) return this.resultStack!!
-            if (!item.isEmpty()) {
-                val item = ForgeRegistries.ITEMS.getValue(ResourceLocation(item))
-                if (item == null) {
-                    Mod.LOGGER.warn("invalid item: $item")
-                    this.resultStack = ItemStack.EMPTY
-                } else {
-                    if (nbt != null) {
-                        val tag = TagDataParser.parse(nbt)
-                        val tmp = CompoundTag()
-                        if (tag.contains("ForgeCaps")) {
-                            tmp.put("ForgeCaps", tag.get("ForgeCaps"))
-                            tag.remove("ForgeCaps")
-                        }
-
-                        tmp.put("tag", tag)
-                        tmp.putString("id", this.item)
-                        tmp.putInt("Count", count)
-                        this.resultStack = ItemStack.of(tmp)
-                    } else {
-                        this.resultStack = ItemStack(item, count)
-                    }
-                }
-            } else if (!this.getResultList().isEmpty()) {
-                this.resultStack = ItemStack(this.getResultList().random(), count)
+            this.resultStack?.let { return it }
+            val resolved = if (item.isNotEmpty()) {
+                RecipeItemResult.create(item, count, nbt)
             } else {
-                this.resultStack = ItemStack.EMPTY
+                val items = this.getResultList()
+                if (items.isEmpty()) ItemStack.EMPTY else ItemStack(items.random(), count)
             }
-
-            return this.resultStack!!
+            this.resultStack = resolved
+            return resolved
         }
 
         fun getResultList(): MutableList<Item> {
-            if (this.list != null && !this.list!!.isEmpty()) return this.list!!
+            this.list?.takeIf { it.isNotEmpty() }?.let { return it }
             if (this.tag.isEmpty()) return mutableListOf()
 
             val tags = ForgeRegistries.ITEMS.tags() ?: return mutableListOf()
@@ -119,7 +95,7 @@ class ResearchingRecipe(
             itemTag.forEach { list.add(it) }
             list.sortBy { it.descriptionId }
             this.list = list
-            return this.list!!
+            return list
         }
 
         fun getItemByIndex(index: Int): ItemStack {

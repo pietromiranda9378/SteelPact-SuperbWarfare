@@ -11,10 +11,14 @@ import net.minecraft.util.profiling.ProfilerFiller
 import net.minecraftforge.event.AddReloadListenerEvent
 import net.minecraftforge.eventbus.api.SubscribeEvent
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber
+import java.util.concurrent.ConcurrentHashMap
 
 @EventBusSubscriber(bus = EventBusSubscriber.Bus.FORGE)
 object ContainerDataManager : SimpleJsonResourceReloadListener(Gson(), "sbw/containers") {
     private val containerData: MutableMap<ResourceLocation, MutableList<Pair<String, Int>>> = hashMapOf()
+
+    @JvmField
+    val hiddenTypes: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
     override fun apply(
         pObject: MutableMap<ResourceLocation, JsonElement>,
@@ -37,9 +41,10 @@ object ContainerDataManager : SimpleJsonResourceReloadListener(Gson(), "sbw/cont
                         list.add(Pair.of(arr.asString, 1))
                     }
                 }
+                list.removeIf { it.first() in hiddenTypes }
                 containerData[id] = list
-            } catch (_: Exception) {
-                Mod.LOGGER.error("Failed to load container data for {}", id)
+            } catch (e: Exception) {
+                Mod.LOGGER.error("Failed to load container data for {}", id, e)
             }
         }
     }

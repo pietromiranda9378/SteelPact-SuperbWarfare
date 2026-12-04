@@ -125,7 +125,7 @@ object VectorTool {
         // 1. 获取三个独立的旋转四元数
         val yawRot = Axis.YP.rotationDegrees(-Mth.lerp(partialTicks, entity.yRotO, entity.yRot))
         val pitchRot = Axis.XP.rotationDegrees(Mth.lerp(partialTicks, entity.xRotO, entity.xRot))
-        val rollRot = Axis.ZP.rotationDegrees(Mth.lerp(partialTicks, entity.prevRoll, entity.roll))
+        val rollRot = Axis.ZP.rotationDegrees(Mth.rotLerp(partialTicks, entity.prevRoll, entity.roll))
 
         // 2. 按照正确顺序合并：先Yaw，再Pitch，最后Roll
         return Quaterniond(yawRot)  // 初始化为Yaw旋转
@@ -141,7 +141,7 @@ object VectorTool {
 
     @JvmStatic
     fun combineRotationsTurret(partialTicks: Float, entity: VehicleEntity): Quaterniond {
-        val turretYawRot = Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entity.turretYRotO, entity.turretYRot))
+        val turretYawRot = Axis.YP.rotationDegrees(Mth.rotLerp(partialTicks, entity.turretYRotO, entity.turretYRot))
         val turretPitchRot = Axis.XP.rotationDegrees(entity.turretCustomPitch)
         return combineRotations(partialTicks, entity)
             .mul(Quaterniond(turretPitchRot))
@@ -157,12 +157,23 @@ object VectorTool {
 
     @JvmStatic
     fun combineRotationsPassengerWeaponStation(partialTicks: Float, entity: VehicleEntity): Quaterniond {
+        val hullParented = entity.isHullParentedPassengerWeaponStation
+        val stationYaw = Mth.rotLerp(partialTicks, entity.gunYRotO, entity.gunYRot)
+        val base = if (hullParented) {
+            combineRotations(partialTicks, entity)
+        } else {
+            combineRotationsTurret(partialTicks, entity)
+        }
         val passengerWeaponStationYawRot = Axis.YP.rotationDegrees(
-            Mth.lerp(partialTicks, entity.gunYRotO, entity.gunYRot)
-                    - Mth.lerp(partialTicks, entity.turretYRotO, entity.turretYRot)
+            Mth.wrapDegrees(
+                if (hullParented) {
+                    stationYaw
+                } else {
+                    stationYaw - Mth.rotLerp(partialTicks, entity.turretYRotO, entity.turretYRot)
+                }
+            )
         )
-        return combineRotationsTurret(partialTicks, entity)
-            .mul(Quaterniond(passengerWeaponStationYawRot))
+        return base.mul(Quaterniond(passengerWeaponStationYawRot))
     }
 
     @JvmStatic

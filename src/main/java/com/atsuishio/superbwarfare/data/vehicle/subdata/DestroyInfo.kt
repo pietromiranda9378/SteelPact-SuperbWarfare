@@ -36,6 +36,12 @@ class DestroyInfo {
     @SerialName("NoWreck")
     var noWreck: Boolean = false
 
+    @SerialName("WreckLifetimeTicks")
+    var wreckLifetimeTicks: Int = 0
+
+    @SerialName("DeathBurst")
+    var deathBurst: Boolean = true
+
     constructor(
         crashPassengers: Boolean,
         explodePassengers: Boolean,

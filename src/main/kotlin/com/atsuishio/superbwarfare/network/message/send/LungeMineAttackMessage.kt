@@ -11,6 +11,7 @@ import com.atsuishio.superbwarfare.serialization.kserializer.SerializedVec3
 import com.atsuishio.superbwarfare.tools.CustomExplosion
 import com.atsuishio.superbwarfare.tools.EntityFindUtil
 import com.atsuishio.superbwarfare.tools.ParticleTool
+import com.atsuishio.superbwarfare.tools.blast.TntBlast
 import com.atsuishio.superbwarfare.tools.forceHurt
 import kotlinx.serialization.Serializable
 import net.minecraft.world.InteractionHand
@@ -28,19 +29,28 @@ data class LungeMineAttackMessage(
 
         if (stack.`is`(ModItems.LUNGE_MINE.get())) {
             if (type == 0) {
+                val lookingEntity = EntityFindUtil.findEntity(player.level(), uuid.toString())
+                if (lookingEntity == null || lookingEntity === player || !lookingEntity.isAlive || lookingEntity.level() !== player.level()) {
+                    return
+                }
+                val strikeReach = player.entityReach + 2.5 + 6.0 * lookingEntity.deltaMovement.length()
+                if (lookingEntity.boundingBox.distanceToSqr(player.eyePosition) > strikeReach * strikeReach) {
+                    return
+                }
                 if (!player.isCreative) {
                     stack.shrink(1)
                 }
-                val lookingEntity = EntityFindUtil.findEntity(player.level(), uuid.toString())
-                if (lookingEntity != null) {
-                    val damage = ExplosionConfig.LUNGE_MINE_ATTACK_DAMAGE.get().toFloat()
-                    lookingEntity.forceHurt(
-                        ModDamageTypes.causeLungeMineDamage(player.level().registryAccess(), player, player),
-                        if (lookingEntity is VehicleEntity) damage else damage / 4f
-                    )
-                    causeLungeMineExplode(player, lookingEntity)
-                }
+                val damage = ExplosionConfig.LUNGE_MINE_ATTACK_DAMAGE.get().toFloat()
+                lookingEntity.forceHurt(
+                    ModDamageTypes.causeLungeMineDamage(player.level().registryAccess(), player, player),
+                    if (lookingEntity is VehicleEntity) damage else damage / 4f
+                )
+                causeLungeMineExplode(player, lookingEntity)
             } else if (type == 1) {
+                val blastReach = player.blockReach + 1.5
+                if (!(pos.distanceToSqr(player.eyePosition) <= blastReach * blastReach)) {
+                    return
+                }
                 if (!player.isCreative) {
                     stack.shrink(1)
                 }
@@ -50,6 +60,7 @@ data class LungeMineAttackMessage(
                     .radius(ExplosionConfig.LUNGE_MINE_EXPLOSION_RADIUS.get().toFloat())
                     .withParticleType(ParticleTool.ParticleType.MEDIUM)
                     .position(pos)
+                    .tntEquivalent(TntBlast.configuredCharge(null, ExplosionConfig.LUNGE_MINE_TNT_EQUIVALENT_KG, "superbwarfare:lunge_mine"))
                     .explode()
             }
             player.swing(InteractionHand.MAIN_HAND)
@@ -62,6 +73,7 @@ data class LungeMineAttackMessage(
             .radius(ExplosionConfig.LUNGE_MINE_EXPLOSION_RADIUS.get().toFloat())
             .attacker(attacker)
             .withParticleType(ParticleTool.ParticleType.MEDIUM)
+            .tntEquivalent(TntBlast.configuredCharge(null, ExplosionConfig.LUNGE_MINE_TNT_EQUIVALENT_KG, "superbwarfare:lunge_mine"))
             .explode()
     }
 }

@@ -2,6 +2,7 @@ package com.atsuishio.superbwarfare.serialization.kserializer
 
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.encoding.Decoder
@@ -18,6 +19,7 @@ object ResourceLocationSerializer : KSerializer<ResourceLocation> {
     }
 
     override fun deserialize(decoder: Decoder): ResourceLocation {
-        return ResourceLocation.tryParse(decoder.decodeString())!!
+        return ResourceLocation.tryParse(decoder.decodeString())
+            ?: throw SerializationException("Invalid resource location")
     }
 }

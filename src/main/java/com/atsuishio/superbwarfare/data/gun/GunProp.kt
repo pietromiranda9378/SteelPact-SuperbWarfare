@@ -72,6 +72,12 @@ class GunProp<T, R>(
         val SPREAD = plainProp(DefaultGunData::spread)
 
         @JvmField
+        val SIMULTANEOUS_FIRE_GROUP = plainProp(DefaultGunData::simultaneousFireGroup)
+
+        @JvmField
+        val SIMULTANEOUS_FIRE_SPREAD_MULTIPLIER = plainProp(DefaultGunData::simultaneousFireSpreadMultiplier)
+
+        @JvmField
         val DAMAGE = plainProp(DefaultGunData::damage)
 
         @JvmField
@@ -130,6 +136,20 @@ class GunProp<T, R>(
         val PROJECTILE = complexProp(DefaultGunData::projectile) { it.value }
 
         @JvmField
+        val PROJECTILE_BELT = plainProp(DefaultGunData::projectileBelt)
+
+        @JvmField
+        val PROJECTILE_BELT_AMMO_TYPE = complexProp(
+            DefaultGunData::projectileBeltAmmoType
+        ) { it.list.map { l -> l.value.also { consumer -> consumer.init() } } }
+
+        @JvmField
+        val REQUIRES_RETRACTED_LANDING_GEAR = plainProp(DefaultGunData::requiresRetractedLandingGear)
+
+        @JvmField
+        val NOMINAL_BALLISTICS = plainProp(DefaultGunData::nominalBallistics)
+
+        @JvmField
         val AMMO_COST_PER_SHOOT = plainProp(DefaultGunData::ammoCostPerShoot)
 
         @JvmField
@@ -186,6 +206,9 @@ class GunProp<T, R>(
         ) { it.list.map { l -> l.value.also { consumer -> consumer.init() } } }
 
         @JvmField
+        val BELT_FED = plainProp(DefaultGunData::beltFed)
+
+        @JvmField
         val NORMAL_RELOAD_TIME = plainProp(DefaultGunData::normalReloadTime)
 
         @JvmField
@@ -234,10 +257,19 @@ class GunProp<T, R>(
         val EXPLOSION_RADIUS = plainProp(DefaultGunData::explosionRadius)
 
         @JvmField
+        val TNT_EQUIVALENT_KG = plainProp(DefaultGunData::tntEquivalentKg)
+
+        @JvmField
         val GRAVITY = plainProp(DefaultGunData::gravity)
 
         @JvmField
         val SHOOT_DELAY = plainProp(DefaultGunData::shootDelay)
+
+        @JvmField
+        val OVERHEAT_ENABLED = plainProp(DefaultGunData::overheatEnabled)
+
+        @JvmField
+        val VEHICLE_DIRECT_DAMAGE_SCALE = plainProp(DefaultGunData::vehicleDirectDamageScale)
 
         @JvmField
         val HEAT_PER_SHOOT = plainProp(DefaultGunData::heatPerShoot)
@@ -349,6 +381,12 @@ class GunProp<T, R>(
 
         @JvmField
         val PROJECTILE_LIFE = plainProp(DefaultGunData::projectileLife)
+
+        @JvmField
+        val PROXIMITY_FUZE_RADIUS = plainProp(DefaultGunData::proximityFuzeRadius)
+
+        @JvmField
+        val PROXIMITY_ARM_DISTANCE = plainProp(DefaultGunData::proximityArmDistance)
 
         @JvmField
         val AP_DURABILITY = plainProp(DefaultGunData::apDurability)

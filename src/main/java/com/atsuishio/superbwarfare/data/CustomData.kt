@@ -1,13 +1,21 @@
 package com.atsuishio.superbwarfare.data
 
+import com.atsuishio.superbwarfare.api.projectile.ProjectileProfiles
+import com.atsuishio.superbwarfare.api.vehicle.VehicleDataChecks
 import com.atsuishio.superbwarfare.data.drone_attachment.DroneAttachmentData
 import com.atsuishio.superbwarfare.data.gun.DefaultGunData
 import com.atsuishio.superbwarfare.data.gun.GunData
 import com.atsuishio.superbwarfare.data.gun.ProjectileInfo
 import com.atsuishio.superbwarfare.data.mob_guns.DefaultMobGunData
 import com.atsuishio.superbwarfare.data.mob_guns.MobGunData
+import com.atsuishio.superbwarfare.data.projectile.DefaultProjectileProfile
+import com.atsuishio.superbwarfare.data.projectile.ProjectileModelScale
+import com.atsuishio.superbwarfare.data.projectile.ProjectileModelScales
+import com.atsuishio.superbwarfare.data.projectile.ProjectilePresentation
+import com.atsuishio.superbwarfare.data.projectile.ProjectilePresentations
 import com.atsuishio.superbwarfare.data.vehicle.DefaultVehicleData
 import com.atsuishio.superbwarfare.data.vehicle.VehicleData
+import com.atsuishio.superbwarfare.data.vehicle.WeaponSystemMetadata
 import com.atsuishio.superbwarfare.resource.gun.DefaultGunResource
 import com.atsuishio.superbwarfare.resource.gun.GunResource
 import com.atsuishio.superbwarfare.resource.vehicle.DefaultVehicleResource
@@ -21,14 +29,37 @@ object CustomData {
     val LAUNCHABLE_ENTITY = DataLoader.createData("sbw/launchable", ProjectileInfo::class.java)
 
     @JvmField
+    val PROJECTILE_PROFILE = DataLoader.createData(
+        "sbw/projectile_profiles", DefaultProjectileProfile::class.java, true, isKtData = true
+    ) { _ -> ProjectileProfiles.invalidateCache() }
+
+    @JvmField
+    val PROJECTILE_MODEL_SCALE = DataLoader.createData(
+        "sbw/projectile_model_scale", ProjectileModelScale::class.java, true, isKtData = true
+    ) { map -> ProjectileModelScales.reload(map) }
+
+    @JvmField
+    val PROJECTILE_PRESENTATION = DataLoader.createData(
+        "sbw/projectile_presentation", ProjectilePresentation::class.java, true, isKtData = true
+    ) { map -> ProjectilePresentations.reload(map) }
+
+    @JvmField
     val VEHICLE_DATA = DataLoader.createData(
         "sbw/vehicles", DefaultVehicleData::class.java, true, isKtData = true
-    ) { _ -> VehicleData.dataCache.invalidateAll() }
+    ) { map ->
+        VehicleData.invalidateAll()
+        VehicleDataChecks.run(map)
+    }
+
+    @JvmField
+    val WEAPON_SYSTEM_METADATA = DataLoader.createData(
+        "sbw/weapon_system_metadata", WeaponSystemMetadata::class.java, true, isKtData = true
+    )
 
     @JvmField
     val GUN_DATA = DataLoader.createData(
         "sbw/guns", DefaultGunData::class.java, true, isKtData = true
-    ) { _ -> GunData.DATA_CACHE.invalidateAll() }
+    ) { _ -> GunData.invalidateCache() }
 
     @JvmField
     val DRONE_ATTACHMENT = DataLoader.createData("sbw/drone_attachments", DroneAttachmentData::class.java)

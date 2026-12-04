@@ -5,6 +5,7 @@ import com.atsuishio.superbwarfare.data.gun.GunData.Companion.from
 import com.atsuishio.superbwarfare.data.gun.GunProp
 import com.atsuishio.superbwarfare.event.GunEventHandler.playGunBoltSounds
 import com.atsuishio.superbwarfare.item.gun.GunItem
+import com.atsuishio.superbwarfare.item.gun.GunShotPairing
 import com.atsuishio.superbwarfare.network.PayloadContext
 import com.atsuishio.superbwarfare.network.ServerPacketPayload
 import kotlinx.serialization.Serializable
@@ -20,6 +21,9 @@ data class FireKeyMessage(val type: Int, val power: Double, val zoom: Boolean) :
     override fun PayloadContext.handler() {
         val player = sender()
         if (player.isSpectator) return
+        if (type == 1) {
+            GunShotPairing.release(player)
+        }
         val stack = player.mainHandItem
         if (stack.item !is GunItem) return
         val data = from(stack)
@@ -29,7 +33,7 @@ data class FireKeyMessage(val type: Int, val power: Double, val zoom: Boolean) :
             data.item.onFireKeyPress(data, player, zoom)
         } else if (type == 1) {
             // 松开开火
-            data.item.onFireKeyRelease(data, player, power, zoom)
+            data.item.onFireKeyRelease(data, player, if (power.isNaN()) 0.0 else power.coerceIn(0.0, 1.0), zoom)
             queueServerWork(4) { handleGunBolt(player, stack) }
         }
 

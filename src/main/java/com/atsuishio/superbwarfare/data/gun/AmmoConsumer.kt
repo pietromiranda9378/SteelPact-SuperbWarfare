@@ -7,6 +7,7 @@ import com.atsuishio.superbwarfare.data.*
 import com.atsuishio.superbwarfare.serialization.kserializer.SerializedGsonObject
 import com.atsuishio.superbwarfare.tools.InventoryTool
 import com.atsuishio.superbwarfare.tools.isSameItemStack
+import com.google.gson.JsonObject
 import com.google.gson.annotations.SerializedName
 import com.mojang.brigadier.exceptions.CommandSyntaxException
 import kotlinx.serialization.SerialName
@@ -31,6 +32,10 @@ class AmmoConsumer : DeserializeFromString, PropertyModifier<GunData, DefaultGun
     @SerializedName("Ammo")
     @SerialName("Ammo")
     var ammo: String? = null
+
+    @SerializedName("ConsumptionItem")
+    @SerialName("ConsumptionItem")
+    var consumptionItem: String? = null
 
     @SerializedName("AmmoSlot")
     @SerialName("AmmoSlot")
@@ -221,16 +226,22 @@ class AmmoConsumer : DeserializeFromString, PropertyModifier<GunData, DefaultGun
 
         if (type == AmmoConsumeType.PLAYER_AMMO) {
             if (ammoSupplier is Player) {
-                if (playerAmmoType != null) {
-                    val countToWithdraw = min(count, playerAmmoType!!.limit - playerAmmoType!!.get(ammoSupplier))
-                    playerAmmoType!!.add(ammoSupplier, countToWithdraw)
-
-                    val restItemCount = count - countToWithdraw
-                    if (restItemCount > 0) {
-                        InventoryTool.insertItem(ammoSupplier, playerAmmoType!!.itemStack, restItemCount)
+                val ammoType = playerAmmoType
+                if (ammoType != null) {
+                    val previousPlayerAmmo = ammoType.get(ammoSupplier)
+                    val availablePlayerAmmoSpace =
+                        (ammoType.limit.toLong() - previousPlayerAmmo).coerceIn(0L, Int.MAX_VALUE.toLong()).toInt()
+                    val countToWithdraw = min(count, availablePlayerAmmoSpace)
+                    ammoType.add(ammoSupplier, countToWithdraw)
+                    val addedPlayerAmmo =
+                        (ammoType.get(ammoSupplier).toLong() - previousPlayerAmmo).coerceIn(0L, countToWithdraw.toLong()).toInt()
+                    val restItemCount = count - addedPlayerAmmo
+                    val insertedItemCount = if (restItemCount > 0) {
+                        InventoryTool.insertItem(ammoSupplier, ammoType.itemStack, restItemCount)
+                    } else {
+                        0
                     }
-
-                    return count
+                    return addedPlayerAmmo + insertedItemCount
                 } else {
                     Mod.LOGGER.warn("withdraw player ammo failed: invalid player ammo type")
                 }
@@ -244,8 +255,7 @@ class AmmoConsumer : DeserializeFromString, PropertyModifier<GunData, DefaultGun
             }
         } else {
             if (ammoSupplier is Player) {
-                InventoryTool.insertItem(ammoSupplier, this.stack, count)
-                return count
+                return InventoryTool.insertItem(ammoSupplier, this.stack, count)
             } else {
                 val itemHandler = ammoSupplier.getCapability(ForgeCapabilities.ITEM_HANDLER).resolve().orElse(null)
                 if (itemHandler != null) {
@@ -281,6 +291,10 @@ class AmmoConsumer : DeserializeFromString, PropertyModifier<GunData, DefaultGun
     @kotlinx.serialization.Transient
     private val jsonPropModifier = JsonPropertyModifier(GunProp.entries)
 
+    @Transient
+    @kotlinx.serialization.Transient
+    private val projectileBeltJsonPropModifier = JsonPropertyModifier(GunProp.entries)
+
     override fun modifyProperty(modifier: PMC<GunData, DefaultGunData>) {
         if (this.projectile != null) {
             modifier[GunProp.PROJECTILE] = projectile!!.value
@@ -288,6 +302,24 @@ class AmmoConsumer : DeserializeFromString, PropertyModifier<GunData, DefaultGun
 
         jsonPropModifier.update(override)
         jsonPropModifier.modifyProperty(modifier)
+    }
+
+    fun modifyProjectileBeltProperties(modifier: PMC<GunData, DefaultGunData>) {
+        if (this.projectile != null) {
+            modifier[GunProp.PROJECTILE] = projectile!!.value
+        }
+
+        val source = this.override ?: return
+        val filtered = JsonObject()
+        for ((key, value) in source.entrySet()) {
+            if (key in PROJECTILE_BELT_PROPERTY_NAMES) {
+                filtered.add(key, value.deepCopy())
+            }
+        }
+        if (filtered.size() != 0) {
+            projectileBeltJsonPropModifier.update(filtered)
+            projectileBeltJsonPropModifier.modifyProperty(modifier)
+        }
     }
 
     fun init() {
@@ -355,6 +387,24 @@ class AmmoConsumer : DeserializeFromString, PropertyModifier<GunData, DefaultGun
             this.type = AmmoConsumeType.ITEM
         }
 
+        val physicalName = this.consumptionItem
+        if (physicalName != null) {
+            if (this.type != AmmoConsumeType.ITEM && this.type != AmmoConsumeType.PLAYER_AMMO) {
+                Mod.LOGGER.warn("ConsumptionItem requires item or player-ammo selector: {}", this.ammo)
+                return
+            }
+
+            val physicalId = ResourceLocation.tryParse(physicalName)
+            val physicalItem = physicalId?.let { ForgeRegistries.ITEMS.getValue(it) }
+            if (physicalId == null || physicalItem == null || physicalItem == Items.AIR) {
+                Mod.LOGGER.warn("invalid consumption item: {}", physicalName)
+                return
+            }
+
+            this.stack = ItemStack(physicalItem)
+            this.type = AmmoConsumeType.ITEM
+        }
+
         this.initialized = true
     }
 
@@ -372,6 +422,27 @@ class AmmoConsumer : DeserializeFromString, PropertyModifier<GunData, DefaultGun
 
     companion object {
         val INVALID: AmmoConsumer = AmmoConsumer()
+
+        private val PROJECTILE_BELT_PROPERTY_NAMES: Set<String> = setOf(
+            "Projectile",
+            "Velocity",
+            "Damage",
+            "Headshot",
+            "Gravity",
+            "ProjectileLife",
+            "ShellType",
+            "ApDurability",
+            "ExplosionDamage",
+            "ExplosionRadius",
+            "ProximityFuzeRadius",
+            "ProximityArmDistance",
+            "TntEquivalentKg",
+            "BypassesArmor",
+            "Spread",
+            "SpreadAmount",
+            "SpreadAngle",
+            "AddShooterDeltaMovement",
+        )
 
         private val AMMO_PATTERN: Pattern =
             Pattern.compile("^(?<count>(\\d+)?)\\s*(?<prefix>[@#]?)(?<id>\\w+(:\\w+)?)\\s*(?<data>(\\{.*})?)$")

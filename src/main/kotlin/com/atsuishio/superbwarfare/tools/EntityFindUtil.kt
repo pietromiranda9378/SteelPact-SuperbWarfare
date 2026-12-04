@@ -34,7 +34,7 @@ object EntityFindUtil {
      */
     @JvmStatic
     fun findEntity(level: Level, uuidString: String?): Entity? {
-        if (uuidString == null) return null
+        if (uuidString == null || uuidString.indexOf('-') < 0) return null
         try {
             val uuid = UUID.fromString(uuidString)
             val target: Entity?

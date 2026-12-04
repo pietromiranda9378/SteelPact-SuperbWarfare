@@ -1,5 +1,7 @@
 package com.atsuishio.superbwarfare.serialization.kserializer
 
+import com.atsuishio.superbwarfare.serialization.ByteBufDecoder
+import com.atsuishio.superbwarfare.serialization.ByteBufEncoder
 import com.google.common.io.ByteStreams
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
@@ -21,6 +23,8 @@ object TagSerializer : KSerializer<Tag> {
     }
 
     private val byteArraySerializer = ByteArraySerializer()
+    private const val MIN_TAG_TYPE = 1
+    private const val MAX_TAG_TYPE = 12
 
     override fun serialize(encoder: Encoder, value: Tag) {
         val byteArray = ByteStreams.newDataOutput()
@@ -28,13 +32,29 @@ object TagSerializer : KSerializer<Tag> {
             .toByteArray()
 
         encoder.encodeByte(value.id)
-        encoder.encodeSerializableValue(byteArraySerializer, byteArray)
+        if (encoder is ByteBufEncoder) {
+            encoder.encodeBoundedByteArray(byteArray, encoder.packetLimits.maxNbtBytes)
+        } else {
+            encoder.encodeSerializableValue(byteArraySerializer, byteArray)
+        }
     }
 
     override fun deserialize(decoder: Decoder): Tag {
         val type = decoder.decodeByte().toInt()
-        val byteArray = decoder.decodeSerializableValue(byteArraySerializer)
+        require(type in MIN_TAG_TYPE..MAX_TAG_TYPE) {
+            "Invalid NBT type id $type"
+        }
+        val byteArray = if (decoder is ByteBufDecoder) {
+            decoder.decodeBoundedByteArray(decoder.packetLimits.maxNbtBytes)
+        } else {
+            decoder.decodeSerializableValue(byteArraySerializer)
+        }
+        val accounter = if (decoder is ByteBufDecoder) {
+            NbtAccounter(decoder.packetLimits.maxNbtBytes.toLong())
+        } else {
+            NbtAccounter.UNLIMITED
+        }
 
-        return TagTypes.getType(type).load(ByteStreams.newDataInput(byteArray), 0, NbtAccounter.UNLIMITED)
+        return TagTypes.getType(type).load(ByteStreams.newDataInput(byteArray), 0, accounter)
     }
 }

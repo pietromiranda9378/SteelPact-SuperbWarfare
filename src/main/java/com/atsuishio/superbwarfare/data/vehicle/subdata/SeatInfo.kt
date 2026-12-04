@@ -16,6 +16,10 @@ class SeatInfo {
     @ServerOnly
     var isEnclosed: Boolean? = null
 
+    @SerialName("ExposedToFire")
+    @ServerOnly
+    var exposedToFire: Boolean = false
+
     @JvmField
     @SerialName("Transform")
     var transform: String = "Default"
@@ -24,8 +28,14 @@ class SeatInfo {
     @SerialName("Pose")
     var pose: String = "Default"
 
+    @SerialName("OperatorPose")
+    var operatorPose: VehicleOperatorPoseInfo? = null
+
     @SerialName("Position")
     var position: SerializedVec3 = Vec3.ZERO
+
+    @SerialName("BodyAttachment")
+    var bodyAttachment: String? = null
 
     @SerialName("Orientation")
     var orientation: Float = 0f
@@ -54,6 +64,9 @@ class SeatInfo {
 
     @SerialName("Weapons")
     private var weapons: ObjectToList<String>? = ObjectToList()
+
+    @SerialName("FixedGunBank")
+    var fixedGunBank: List<String> = emptyList()
 
     fun weapons() = weapons?.list ?: mutableListOf()
 

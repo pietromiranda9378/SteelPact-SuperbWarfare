@@ -1,21 +1,29 @@
 package com.atsuishio.superbwarfare.tools
 
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.Mod.Companion.queueServerWork
+import com.atsuishio.superbwarfare.api.audio.SpatialAudio
+import com.atsuishio.superbwarfare.api.effect.MissilePresentation
+import com.atsuishio.superbwarfare.api.vehicle.render.FarTerrainServer
+import com.atsuishio.superbwarfare.api.vehicle.render.VehicleDeathEffects
 import com.atsuishio.superbwarfare.client.particle.CannonMuzzleFlareOption
 import com.atsuishio.superbwarfare.client.particle.CustomCloudOption
+import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
 import com.atsuishio.superbwarfare.init.ModParticleTypes
 import com.atsuishio.superbwarfare.init.ModSounds
+import com.atsuishio.superbwarfare.network.NetworkTelemetry
+import com.atsuishio.superbwarfare.network.message.receive.ExplosionBurstMessage
 import com.atsuishio.superbwarfare.network.message.receive.ShakeClientMessage.Companion.sendToNearbyPlayers
-import com.atsuishio.superbwarfare.tools.SoundTool.playDistantSound
 import com.google.gson.annotations.SerializedName
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import net.minecraft.core.BlockPos
 import net.minecraft.core.particles.ParticleOptions
 import net.minecraft.core.particles.ParticleTypes
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
-import net.minecraft.sounds.SoundSource
+import net.minecraft.sounds.SoundEvent
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
@@ -24,12 +32,30 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 object ParticleTool {
+    private val explosionFxHandlers = linkedMapOf<ResourceLocation, ExplosionFxHandler>()
+
+    @JvmStatic
+    fun registerExplosionFxHandler(id: ResourceLocation, handler: ExplosionFxHandler) {
+        synchronized(explosionFxHandlers) {
+            explosionFxHandlers[id] = handler
+        }
+    }
+
+    @JvmStatic
+    fun unregisterExplosionFxHandler(id: ResourceLocation): Boolean {
+        synchronized(explosionFxHandlers) {
+            return explosionFxHandlers.remove(id) != null
+        }
+    }
+
     @JvmStatic
     fun <T : ParticleOptions> sendParticle(
         level: ServerLevel, particle: T, x: Double, y: Double, z: Double, count: Int,
         xOffset: Double, yOffset: Double, zOffset: Double, speed: Double, force: Boolean
     ) {
-        for (serverPlayer in level.players()) {
+        val players = level.players()
+        NetworkTelemetry.recordSystemWork("fx.particle_fanout", items = count, recipients = players.size)
+        for (serverPlayer in players) {
             sendParticle(level, particle, x, y, z, count, xOffset, yOffset, zOffset, speed, force, serverPlayer)
         }
     }
@@ -39,69 +65,226 @@ object ParticleTool {
         level: ServerLevel, particle: T, x: Double, y: Double, z: Double, count: Int,
         xOffset: Double, yOffset: Double, zOffset: Double, speed: Double, force: Boolean, viewer: ServerPlayer
     ) {
+        if (!VehicleDeathEffects.allowsFullFx(viewer.uuid)) return
+        if (particle.type == ModParticleTypes.FIRE_STAR.get()) return
         level.sendParticles(viewer, particle, force, x, y, z, count, xOffset, yOffset, zOffset, speed)
     }
 
     @JvmStatic
     fun spawnExplosionParticles(type: ParticleType?, level: Level, pos: Vec3) {
-        var type = type
-        if (type == null) {
-            type = ParticleType.MINI
+        dispatchExplosionFx(
+            level,
+            ExplosionFxContext(
+                directSource = null,
+                attacker = null,
+                gameplayPosition = pos,
+                particlePosition = pos,
+                radius = 0f,
+                emitFx = true,
+                particleType = type ?: ParticleType.MINI,
+                causeId = null,
+                profileId = null,
+            )
+        )
+    }
+
+    @JvmStatic
+    fun dispatchExplosionFx(level: Level, context: ExplosionFxContext) {
+        if (!context.emitFx) return
+        val source = context.directSource as? VehicleEntity
+        val excluded = if (level is ServerLevel && source != null && (source.health <= 0f || source.isWreck)) {
+            VehicleDeathEffects.exclusionsFor(source)
+        } else {
+            null
+        }
+        VehicleDeathEffects.withRetainedAircraft(source) {
+            VehicleDeathEffects.withExclusions(excluded) {
+                dispatchExplosionFxToAudience(level, context)
+            }
+        }
+    }
+
+    internal fun usesFallbackMissileBurst(context: ExplosionFxContext): Boolean {
+        return context.fireballRadius <= 0f && context.radius > 0f
+    }
+
+    private fun dispatchExplosionFxToAudience(level: Level, context: ExplosionFxContext) {
+        val vehicle = context.directSource as? VehicleEntity
+        val type = if (
+            vehicle != null &&
+            (vehicle.health <= 0f || vehicle.isWreck) &&
+            (context.particleType == ParticleType.HUGE || context.particleType == ParticleType.GIANT)
+        ) {
+            ParticleType.LARGE
+        } else {
+            context.particleType
         }
 
+        if (MissilePresentation.impact(level, context.particlePosition, context.directSource, context.radius)) {
+            playExplosionSound(level, context.particlePosition, type)
+            return
+        }
+
+        if (level is ServerLevel) {
+            FarTerrainServer.rememberEffect(level, context.particlePosition, maxOf(8.0, context.radius * 2.0))
+        }
+
+        val handlers = synchronized(explosionFxHandlers) {
+            explosionFxHandlers.toList()
+        }
+        for ((id, handler) in handlers) {
+            try {
+                if (handler.handle(level, context)) {
+                    return
+                }
+            } catch (e: RuntimeException) {
+                Mod.LOGGER.warn("Explosion FX handler {} failed for {}", id, context.directSource, e)
+            }
+        }
+
+        if (usesFallbackMissileBurst(context) && MissilePresentation.effect(level, context.particlePosition, context.radius, false)) {
+            playExplosionSound(level, context.particlePosition, type)
+            return
+        }
+
+        val burst = context.fireballRadius <= 0f
         when (type) {
-            ParticleType.MINI -> spawnMiniExplosionParticles(level, pos)
-            ParticleType.SMALL -> spawnSmallExplosionParticles(level, pos)
-            ParticleType.MEDIUM -> spawnMediumExplosionParticles(level, pos)
-            ParticleType.LARGE -> spawnLargeExplosionParticles(level, pos)
-            ParticleType.HUGE -> spawnHugeExplosionParticles(level, pos)
-            ParticleType.GIANT -> spawnGiantExplosionParticles(level, pos)
+            ParticleType.MINI -> spawnMiniExplosionParticles(level, context.particlePosition, burst)
+            ParticleType.SMALL -> spawnSmallExplosionParticles(level, context.particlePosition, burst)
+            ParticleType.MEDIUM -> spawnMediumExplosionParticles(level, context.particlePosition, burst)
+            ParticleType.LARGE -> spawnLargeExplosionParticles(level, context.particlePosition, burst)
+            ParticleType.HUGE -> spawnHugeExplosionParticles(level, context.particlePosition, burst)
+            ParticleType.GIANT -> spawnGiantExplosionParticles(level, context.particlePosition, burst)
+        }
+    }
+
+    private fun playExplosionSoundLayers(
+        level: ServerLevel,
+        pos: Vec3,
+        close: SoundEvent,
+        closeVolume: Float,
+        far: SoundEvent,
+        farVolume: Float,
+        veryFar: SoundEvent,
+        veryFarVolume: Float,
+        gain: Float = 1.0f,
+    ) {
+        SpatialAudio.emit(
+            level,
+            pos,
+            SpatialAudio.weaponCue(null, close, far, veryFar, closeVolume, farVolume, veryFarVolume),
+            gain = gain,
+            category = SpatialAudio.Category.EXPLOSION,
+        )
+    }
+
+    private fun explosionGain(type: ParticleType): Float = when (type) {
+        ParticleType.MINI -> 0.7f
+        ParticleType.SMALL -> 1.0f
+        ParticleType.MEDIUM -> 1.6f
+        ParticleType.LARGE -> 2.4f
+        ParticleType.HUGE -> 3.0f
+        ParticleType.GIANT -> 3.6f
+    }
+
+    @JvmStatic
+    fun playExplosionSound(level: Level?, pos: Vec3, type: ParticleType) {
+        if (level !is ServerLevel) return
+
+        when (type) {
+            ParticleType.MINI -> SpatialAudio.emit(
+                level,
+                pos,
+                SpatialAudio.Cue(null, ModSounds.MINI_EXPLOSION.get(), null, null, 16f, 48f, 48f),
+                gain = explosionGain(type),
+                category = SpatialAudio.Category.EXPLOSION,
+            )
+            ParticleType.SMALL -> playExplosionSoundLayers(
+                level, pos,
+                ModSounds.EXPLOSION_CLOSE.get(), 2f,
+                ModSounds.EXPLOSION_FAR.get(), 8f,
+                ModSounds.EXPLOSION_VERY_FAR.get(), 32f,
+                explosionGain(type),
+            )
+            ParticleType.MEDIUM -> playExplosionSoundLayers(
+                level, pos,
+                ModSounds.EXPLOSION_CLOSE.get(), 4f,
+                ModSounds.EXPLOSION_FAR.get(), 16f,
+                ModSounds.EXPLOSION_VERY_FAR.get(), 32f,
+                explosionGain(type),
+            )
+            ParticleType.LARGE -> playExplosionSoundLayers(
+                level, pos,
+                ModSounds.HUGE_EXPLOSION_CLOSE.get(), 6f,
+                ModSounds.HUGE_EXPLOSION_FAR.get(), 20f,
+                ModSounds.HUGE_EXPLOSION_VERY_FAR.get(), 64f,
+                explosionGain(type),
+            )
+            ParticleType.HUGE -> playExplosionSoundLayers(
+                level, pos,
+                ModSounds.HUGE_EXPLOSION_CLOSE.get(), 8f,
+                ModSounds.HUGE_EXPLOSION_FAR.get(), 24f,
+                ModSounds.HUGE_EXPLOSION_VERY_FAR.get(), 128f,
+                explosionGain(type),
+            )
+            ParticleType.GIANT -> playExplosionSoundLayers(
+                level, pos,
+                ModSounds.HUGE_EXPLOSION_CLOSE.get(), 12f,
+                ModSounds.HUGE_EXPLOSION_FAR.get(), 32f,
+                ModSounds.HUGE_EXPLOSION_VERY_FAR.get(), 192f,
+                explosionGain(type),
+            )
         }
     }
 
     //@formatter:off
+    @JvmOverloads
     @JvmStatic
-    fun spawnMiniExplosionParticles(level: Level, pos: Vec3) {
+    fun spawnMiniExplosionParticles(level: Level, pos: Vec3, burst: Boolean = true) {
         val x = pos.x
         val y = pos.y
         val z = pos.z
 
         if (level is ServerLevel) {
-            level.playSound(null, BlockPos.containing(x, y + 1, z), ModSounds.MINI_EXPLOSION.get(), SoundSource.BLOCKS, 4f, 1f)
+            playExplosionSound(level, pos, ParticleType.MINI)
+            if (!burst) return
+
             sendParticle(level, ParticleTypes.CAMPFIRE_COSY_SMOKE, x, y, z, 2, 0.1, 0.1, 0.1, 0.02, true)
-            sendParticle(level, ParticleTypes.EXPLOSION, x, y, z, 2, 0.05, 0.05, 0.05, 1.0, true)
+            sendFireBurst(level, x, y, z, 2, 0.05, 6.0f)
             sendParticle(level, ParticleTypes.LARGE_SMOKE, x, y, z, 1, 0.2, 0.2, 0.2, 0.02, true)
-            sendParticle(level, ModParticleTypes.FIRE_STAR.get(), x, y, z, 7, 0.0, 0.0, 0.0, 0.4, true)
-            sendParticle(level, ParticleTypes.FLASH, x, y, z, 1, 0.0, 0.0, 0.0, 20.0, true)
         }
     }
 
+    @JvmOverloads
     @JvmStatic
-    fun spawnSmallExplosionParticles(level: Level?, pos: Vec3) {
+    fun spawnSmallExplosionParticles(level: Level?, pos: Vec3, burst: Boolean = true) {
         val x = pos.x
         val y = pos.y
         val z = pos.z
 
         if (level is ServerLevel) {
-            playDistantSound(level, ModSounds.EXPLOSION_CLOSE.get(), pos, 2f, 1f, null)
-            playDistantSound(level, ModSounds.EXPLOSION_FAR.get(), pos, 8f, 1f, null)
-            playDistantSound(level, ModSounds.EXPLOSION_VERY_FAR.get(), pos, 32f, 1f, null)
+            playExplosionSound(level, pos, ParticleType.SMALL)
+            if (!burst) return
 
-            sendParticle(level, ParticleTypes.EXPLOSION, x, y, z, 2, 0.05, 0.05, 0.05, 1.0, true)
+            sendFireBurst(level, x, y, z, 3, 0.1, 8.0f)
             sendParticle(level, ParticleTypes.CAMPFIRE_COSY_SMOKE, x, y, z, 3, 0.1, 0.1, 0.1, 0.02, true)
             sendParticle(level, ParticleTypes.LARGE_SMOKE, x, y, z, 4, 0.2, 0.2, 0.2, 0.02, true)
-            sendParticle(level, ModParticleTypes.FIRE_STAR.get(), x, y, z, 12, 0.0, 0.0, 0.0, 0.6, true)
-            sendParticle(level, ParticleTypes.FLASH, x, y, z, 3, 0.1, 0.1, 0.1, 20.0, true)
         }
     }
 
+    @JvmOverloads
     @JvmStatic
-    fun spawnMediumExplosionParticles(level: Level?, pos: Vec3) {
+    fun spawnMediumExplosionParticles(level: Level?, pos: Vec3, burst: Boolean = true) {
         val x = pos.x
         val y = pos.y
         val z = pos.z
 
         if (level is ServerLevel) {
+            if (!burst) {
+                playExplosionSound(level, pos, ParticleType.MEDIUM)
+                return
+            }
+
             if ((level.getBlockState(BlockPos.containing(x, y, z))).block === Blocks.WATER) {
                 sendParticle(level, ParticleTypes.CLOUD, x, y + 3, z, 20, 1.0, 3.0, 1.0, 0.01, true)
                 sendParticle(level, ParticleTypes.CLOUD, x, y + 3, z, 30, 2.0, 1.0, 2.0, 0.01, true)
@@ -109,141 +292,83 @@ object ParticleTool {
                 sendParticle(level, ParticleTypes.BUBBLE_COLUMN_UP, x, y, z, 60, 3.0, 0.5, 3.0, 0.1, true)
             }
 
-            playDistantSound(level, ModSounds.EXPLOSION_CLOSE.get(), pos, 4f, 1f, null)
-            playDistantSound(level, ModSounds.EXPLOSION_FAR.get(), pos, 16f, 1f, null)
-            playDistantSound(level, ModSounds.EXPLOSION_VERY_FAR.get(), pos, 32f, 1f, null)
-
-            sendParticle(level, ParticleTypes.EXPLOSION, x, y + 1, z, 5, 0.7, 0.7, 0.7, 1.0, true)
+            playExplosionSound(level, pos, ParticleType.MEDIUM)
+            sendFireBurst(level, x, y + 0.5, z, 6, 0.6, 12.0f)
             sendParticle(level, ParticleTypes.CAMPFIRE_COSY_SMOKE, x, y + 1, z, 20, 0.2, 1.0, 0.2, 0.02, true)
             sendParticle(level, ParticleTypes.LARGE_SMOKE, x, y + 1, z, 10, 0.4, 1.0, 0.4, 0.02, true)
             sendParticle(level, ParticleTypes.CAMPFIRE_COSY_SMOKE, x, y + 0.25, z, 40, 2.0, 0.001, 2.0, 0.01, true)
-            sendParticle(level, ModParticleTypes.FIRE_STAR.get(), x, y + 0.2, z, 50, 0.0, 0.0, 0.0, 0.8, true)
-            sendParticle(level, ParticleTypes.FLASH, x, y + 0.5, z, 50, 0.2, 0.2, 0.2, 20.0, true)
         }
     }
 
+    private fun sendFireBurst(level: ServerLevel, x: Double, y: Double, z: Double, count: Int, spread: Double, size: Float) {
+        sendParticle(
+            level,
+            CustomCloudOption(1.0f, 0.55f, 0.12f, 10, size, 0.0f, cooldown = true, light = true),
+            x, y, z, count, spread, spread, spread, 0.0, true
+        )
+        sendParticle(
+            level,
+            CustomCloudOption(1.0f, 0.92f, 0.75f, 3, size * 1.6f, 0.0f, cooldown = false, light = true),
+            x, y, z, 1, 0.0, 0.0, 0.0, 0.0, true
+        )
+    }
+
+    @JvmOverloads
     @JvmStatic
-    fun spawnLargeExplosionParticles(level: Level?, pos: Vec3) {
+    fun spawnLargeExplosionParticles(level: Level?, pos: Vec3, burst: Boolean = true) {
+        if (level is ServerLevel) {
+            if (burst) {
+                ExplosionBurstMessage.send(
+                    level,
+                    ExplosionBurstMessage.Recipe.LARGE,
+                    pos,
+                    level.getBlockState(BlockPos.containing(pos)).block === Blocks.WATER
+                )
+            }
+            playExplosionSound(level, pos, ParticleType.LARGE)
+        }
+    }
+
+    @JvmOverloads
+    @JvmStatic
+    fun spawnHugeExplosionParticles(level: Level?, pos: Vec3, burst: Boolean = true) {
         val x = pos.x
         val y = pos.y
         val z = pos.z
 
         if (level is ServerLevel) {
-            if ((level.getBlockState(BlockPos.containing(x, y, z))).block === Blocks.WATER) {
-                sendParticle(level, ParticleTypes.CLOUD, x, y + 3, z, 100, 2.0, 6.0, 2.0, 0.01, true)
-                sendParticle(level, ParticleTypes.CLOUD, x, y + 3, z, 200, 4.0, 2.0, 4.0, 0.01, true)
-                sendParticle(level, ParticleTypes.FALLING_WATER, x, y + 3, z, 500, 3.0, 8.0, 3.0, 1.0, true)
-                sendParticle(level, ParticleTypes.BUBBLE_COLUMN_UP, x, y, z, 350, 6.0, 1.0, 6.0, 0.1, true)
+            playExplosionSound(level, pos, ParticleType.HUGE)
+            if (burst) {
+                ExplosionBurstMessage.send(
+                    level,
+                    ExplosionBurstMessage.Recipe.HUGE,
+                    pos,
+                    level.getBlockState(BlockPos.containing(pos)).block === Blocks.WATER
+                )
             }
-
-            playDistantSound(level, ModSounds.HUGE_EXPLOSION_CLOSE.get(), pos, 6f, 1f, null)
-            playDistantSound(level, ModSounds.HUGE_EXPLOSION_FAR.get(), pos, 20f, 1f, null)
-            playDistantSound(level, ModSounds.HUGE_EXPLOSION_VERY_FAR.get(), pos, 64f, 1f, null)
-
-            sendParticle(level, ParticleTypes.CAMPFIRE_COSY_SMOKE, x, y + 1, z, 60, 0.5, 2.0, 0.5, 0.02, true)
-            sendParticle(level, ParticleTypes.CAMPFIRE_COSY_SMOKE, x, y + 0.25, z, 120, 5.0, 0.001, 5.0, 0.01, true)
-            sendParticle(level, ModParticleTypes.FIRE_STAR.get(), x, y + 0.2, z, 100, 0.0, 0.0, 0.0, 1.2, true)
-            sendParticle(level, ParticleTypes.EXPLOSION, x, y + 1, z, 35, 1.5, 1.5, 1.5, 1.0, true)
-            sendParticle(level, ParticleTypes.FLASH, x, y + 1, z, 120, 3.0, 3.0, 3.0, 20.0, true)
-
-            for (h in 0..1) {
-                for (i in 0..149) {
-                    val v = Vec3(1.0, 0.0, 0.0).yRot((i * Math.random()).toFloat())
-                    sendParticle(
-                        level, CustomCloudOption(0xFFFFFF, 25, 2f, 0f, cooldown = false, light = false), x, y + 0.2, z,
-                        0, v.x, v.y, v.z, (140 - 2 * h).toDouble(), true
-                    )
-                }
-            }
-        }
-    }
-
-    @JvmStatic
-    fun spawnHugeExplosionParticles(level: Level?, pos: Vec3) {
-        val x = pos.x
-        val y = pos.y
-        val z = pos.z
-
-        if (level is ServerLevel) {
-            playDistantSound(level, ModSounds.HUGE_EXPLOSION_CLOSE.get(), pos, 8f, 1f, null)
-            playDistantSound(level, ModSounds.HUGE_EXPLOSION_FAR.get(), pos, 24f, 1f, null)
-            playDistantSound(level, ModSounds.HUGE_EXPLOSION_VERY_FAR.get(), pos, 128f, 1f, null)
-
-            if ((level.getBlockState(BlockPos.containing(x, y, z))).block === Blocks.WATER) {
-                sendParticle(level, ParticleTypes.CLOUD, x, y + 3, z, 100, 2.0, 6.0, 2.0, 0.01, true)
-                sendParticle(level, ParticleTypes.CLOUD, x, y + 3, z, 200, 4.0, 2.0, 4.0, 0.01, true)
-                sendParticle(level, ParticleTypes.FALLING_WATER, x, y + 3, z, 500, 3.0, 8.0, 3.0, 1.0, true)
-                sendParticle(level, ParticleTypes.BUBBLE_COLUMN_UP, x, y, z, 350, 6.0, 1.0, 6.0, 0.1, true)
-            }
-
-            for (h in 0..3) {
-                for (i in 0..199) {
-                    val v = Vec3(1.0, 0.0, 0.0).yRot((i * Math.random()).toFloat())
-                    sendParticle(
-                        level, CustomCloudOption(0xFFFFFF, 25, 4f, 0f, cooldown = false, light = false), x, y + 0.5, z,
-                        0, v.x, v.y, v.z, (200 - 2 * h).toDouble(), true
-                    )
-                }
-            }
-
-            sendParticle(level, ParticleTypes.EXPLOSION, x, y + 3, z, 75, 2.5, 2.5, 2.5, 1.0, true)
-            sendParticle(level, ParticleTypes.FLASH, x, y + 3, z, 200, 5.0, 5.0, 5.0, 20.0, true)
-            sendParticle(level, ModParticleTypes.FIRE_STAR.get(), x, y + 1, z, 400, 0.0, 0.0, 0.0, 1.5, true)
-            sendParticle(level, ParticleTypes.CAMPFIRE_COSY_SMOKE, x, y + 3, z, 75, 2.0, 3.0, 2.0, 0.005, true)
-            sendParticle(level, ParticleTypes.CAMPFIRE_COSY_SMOKE, x, y, z, 150, 7.0, 0.1, 7.0, 0.005, true)
-            sendParticle(level, ParticleTypes.CLOUD, x, y + 1, z, 200, 3.0, 4.0, 3.0, 0.4, true)
 
             sendToNearbyPlayers(level, x, y, z, 192.0, 30.0, 12.0)
         }
     }
 
+    @JvmOverloads
     @JvmStatic
-    fun spawnGiantExplosionParticles(level: Level?, pos: Vec3) {
+    fun spawnGiantExplosionParticles(level: Level?, pos: Vec3, burst: Boolean = true) {
         val x = pos.x
         val y = pos.y
         val z = pos.z
 
         if (level is ServerLevel) {
-            playDistantSound(level, ModSounds.HUGE_EXPLOSION_CLOSE.get(), pos, 12f, 1f, null)
-            playDistantSound(level, ModSounds.HUGE_EXPLOSION_FAR.get(), pos, 32f, 1f, null)
-            playDistantSound(level, ModSounds.HUGE_EXPLOSION_VERY_FAR.get(), pos, 192f, 1f, null)
-
-            if ((level.getBlockState(BlockPos.containing(x, y, z))).block === Blocks.WATER) {
-                sendParticle(level, ParticleTypes.CLOUD, x, y + 3, z, 100, 2.0, 6.0, 2.0, 0.01, true)
-                sendParticle(level, ParticleTypes.CLOUD, x, y + 3, z, 200, 4.0, 2.0, 4.0, 0.01, true)
-                sendParticle(level, ParticleTypes.FALLING_WATER, x, y + 3, z, 500, 3.0, 8.0, 3.0, 1.0, true)
-                sendParticle(level, ParticleTypes.BUBBLE_COLUMN_UP, x, y, z, 350, 6.0, 1.0, 6.0, 0.1, true)
+            playExplosionSound(level, pos, ParticleType.GIANT)
+            if (burst) {
+                ExplosionBurstMessage.send(
+                    level,
+                    ExplosionBurstMessage.Recipe.GIANT,
+                    pos,
+                    level.getBlockState(BlockPos.containing(pos)).block === Blocks.WATER
+                )
             }
 
-            sendParticle(level, ParticleTypes.EXPLOSION, x, y + 6, z, 100, 6.0, 6.0, 6.0, 1.0, true)
-            sendParticle(level, ParticleTypes.FLASH, x, y + 7, z, 200, 7.0, 7.0, 7.0, 1.0, true)
-            sendParticle(level, ModParticleTypes.FIRE_STAR.get(), x, y + 3, z, 800, 0.0, 0.0, 0.0, 2.0, true)
-
-            for (h in 0..4) {
-                for (i in 0..199) {
-                    val v = Vec3(1.0, 0.0, 0.0).yRot((i * Math.random()).toFloat())
-                    sendParticle(
-                        level, CustomCloudOption(1f, 1f, 1f, 25, 4f, 0f, cooldown = false, light = false), x, y + 1, z,
-                        0, v.x, v.y, v.z, (500 - 3 * h).toDouble(), true
-                    )
-                }
-            }
-
-            for (i in 0..23) {
-                queueServerWork(i) {
-                    if (i < 12) {
-                        sendParticle(level, CustomCloudOption(1 - (i.toFloat() / 24), 0.5f - (i.toFloat() / 48), 0f, 100, 4f, 0f, cooldown = true, light = true), x, y + 2 * i, z, 35, 2 - 0.1 * i, 0.5, 2 - 0.1 * i, 0.005, true)
-                        sendParticle(level, CustomCloudOption(0.8f - (i.toFloat() / 24), 0.4f - (i.toFloat() / 48), 0f, 100, 4f, 0f, cooldown = true, light = true), x, y + 0.5, z, 55, 3 + 0.5 * i, 0.3, 3 + 0.5 * i, 0.005, true)
-                    }
-                    if (i in 8..<16) {
-                        val k = i - 8
-                        sendParticle(level, CustomCloudOption(1f, 0.5f, 0f, 100, 6f, 0f, cooldown = true, light = true), x, y + 20, z, 20 * k, 1 + 0.5 * k, 1 + 0.2 * k, 1 + 0.5 * k, 0.005, true)
-                        sendParticle(level, CustomCloudOption(0.5f, 0.25f, 0f, 100, 6f, 0f, cooldown = true, light = true), x, y + 20, z, 10 * k, 1 + 0.5 * k, 1 + 0.2 * k, 1 + 0.5 * k, 0.005, true)
-                        sendParticle(level, CustomCloudOption(0.25f, 0.125f, 0f, 100, 8f, 0f, cooldown = true, light = true), x, y + 20, z, 10 * k, 1 + 0.5 * k, 1 + 0.2 * k, 1 + 0.5 * k, 0.005, true)
-                    }
-                    sendParticle(level, CustomCloudOption(0.667f, 0.631f, 0.592f, 100, 4f, 0f, cooldown = false, light = false), x, y + 0.2, z, 4 * i, i.toDouble(), 0.1, i.toDouble(), 0.0003 * i, true)
-                }
-            }
             sendToNearbyPlayers(level, x, y, z, 384.0, 30.0, 16.0)
         }
     }
@@ -255,30 +380,12 @@ object ParticleTool {
         val z = pos.z
 
         if (level is ServerLevel) {
-            for (i in 0..59) {
-                val v = Vec3(1.0, 0.0, 0.0).yRot((i * Math.random()).toFloat())
-                sendParticle(
-                    level, CustomCloudOption(1f, 1f, 1f, 20, 0.3f, 0f, cooldown = false, light = false), x, y, z,
-                    0, v.x, v.y, v.z, 8.0, true
-                )
-            }
+            spawnRadialParticles(level, CustomCloudOption(1f, 1f, 1f, 20, 0.3f, 0f, cooldown = false, light = false), pos, 60, 8.0)
             queueServerWork(8) {
-                for (i in 0..44) {
-                    val v = Vec3(1.0, 0.0, 0.0).yRot((i * Math.random()).toFloat())
-                    sendParticle(
-                        level, CustomCloudOption(1f, 1f, 1f, 17, 0.3f, 0f, cooldown = false, light = false), x, y, z,
-                        0, v.x, v.y, v.z, 8.0, true
-                    )
-                }
+                spawnRadialParticles(level, CustomCloudOption(1f, 1f, 1f, 17, 0.3f, 0f, cooldown = false, light = false), pos, 45, 8.0)
             }
             queueServerWork(14) {
-                for (i in 0..29) {
-                    val v = Vec3(1.0, 0.0, 0.0).yRot((i * Math.random()).toFloat())
-                    sendParticle(
-                        level, CustomCloudOption(1f, 1f, 1f, 15, 0.3f, 0f, cooldown = false, light = false), x, y, z,
-                        0, v.x, v.y, v.z, 4.0, true
-                    )
-                }
+                spawnRadialParticles(level, CustomCloudOption(1f, 1f, 1f, 15, 0.3f, 0f, cooldown = false, light = false), pos, 30, 4.0)
             }
             sendParticle(level, ParticleTypes.CLOUD, x, y - 0.2, z, 3, 0.2, 0.0, 0.2, 0.002, false)
             sendParticle(level, ParticleTypes.BUBBLE_COLUMN_UP, x, y - 0.5, z, 5, 0.4, 0.2, 0.4, 0.005, false)
@@ -287,9 +394,7 @@ object ParticleTool {
 
     @JvmStatic
     fun cannonHitParticles(serverLevel: ServerLevel, pos: Vec3) {
-        sendParticle(serverLevel, ParticleTypes.EXPLOSION, pos.x, pos.y, pos.z, 2, 0.5, 0.5, 0.5, 1.0, true)
-        sendParticle(serverLevel, ParticleTypes.FLASH, pos.x, pos.y, pos.z, 2, 0.2, 0.2, 0.2, 10.0, true)
-        sendParticle(serverLevel, ModParticleTypes.FIRE_STAR.get(), pos.x, pos.y, pos.z, 15, 0.0, 0.0, 0.0, 1.5, true)
+        sendFireBurst(serverLevel, pos.x, pos.y, pos.z, 2, 0.5, 8.0f)
     }
 
     @JvmStatic
@@ -351,6 +456,20 @@ object ParticleTool {
         val v = direction.cross(u).normalize()
 
         spawnCircularParticles(level, pos, u, v, count, radius, particle, direct, speed)
+    }
+
+    private fun spawnRadialParticles(
+        level: ServerLevel,
+        particle: ParticleOptions,
+        center: Vec3,
+        count: Int,
+        speed: Double,
+    ) {
+        val phase = Math.random() * Math.PI * 2
+        repeat(count) { i ->
+            val direction = Vec3(1.0, 0.0, 0.0).yRot((phase + Math.PI * 2 * i / count).toFloat())
+            sendParticle(level, particle, center.x, center.y, center.z, 0, direction.x, direction.y, direction.z, speed, true)
+        }
     }
 
     private fun getRandomPerpendicular(dir: Vec3): Vec3 {
@@ -443,7 +562,7 @@ object ParticleTool {
         speed: Double
     ) {
         val vec3 = Vec3(xOffset, yOffset, zOffset).normalize().scale(speed * (0.75 + Math.random() * 0.5))
-        level.addAlwaysVisibleParticle(particle, true, x, y, z, vec3.x, vec3.y, vec3.z)
+        level.addParticle(particle, x, y, z, vec3.x, vec3.y, vec3.z)
     }
 
     @JvmStatic

@@ -2,6 +2,7 @@ package com.atsuishio.superbwarfare.init
 
 import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.config.server.SpawnConfig
+import com.atsuishio.superbwarfare.entity.effect.TransientLightEntity
 import com.atsuishio.superbwarfare.entity.living.DPSGeneratorEntity
 import com.atsuishio.superbwarfare.entity.living.SenpaiEntity
 import com.atsuishio.superbwarfare.entity.living.SteelCoilEntity
@@ -54,6 +55,12 @@ object ModEntities {
     )
 
     // Misc Entities
+    @JvmField
+    val TRANSIENT_LIGHT = register(
+        "transient_light",
+        misc(::TransientLightEntity).setTrackingRange(64).setUpdateInterval(1).noSave().noSummon().sized(0.05f, 0.05f)
+    )
+
     @JvmField
     val FLARE_DECOY = register(
         "flare_decoy",
@@ -123,7 +130,7 @@ object ModEntities {
 
     @JvmField
     val SMALL_CANNON_SHELL =
-        register("small_cannon_shell", fastProjectile(::SmallCannonShellEntity).sized(0.25f, 0.25f))
+        register("small_cannon_shell", ballisticProjectile(::SmallCannonShellEntity).sized(0.25f, 0.25f))
 
     @JvmField
     val RPG_ROCKET_TBG = register("rpg_rocket_tbg", fastProjectile(::RpgRocketTBGEntity).sized(0.5f, 0.5f))
@@ -136,7 +143,7 @@ object ModEntities {
     val MORTAR_SHELL = register("mortar_shell", fastProjectile(::MortarShellEntity).sized(0.5f, 0.5f))
 
     @JvmField
-    val PROJECTILE = register("projectile", fastProjectile(::ProjectileEntity).sized(0.25f, 0.25f))
+    val PROJECTILE = register("projectile", ballisticProjectile(::ProjectileEntity).sized(0.25f, 0.25f))
 
     @JvmField
     val CANNON_SHELL = register("cannon_shell", fastProjectile(::CannonShellEntity).sized(0.75f, 0.75f))
@@ -347,6 +354,10 @@ object ModEntities {
         .setTrackingRange(64)
         .setUpdateInterval(1)
         .noSave()
+
+    private fun <T : Entity> ballisticProjectile(
+        entity: (EntityType<T>, Level) -> T
+    ): EntityType.Builder<T> = fastProjectile(entity).setUpdateInterval(20)
 
     @SubscribeEvent
     fun onRegisterSpawnPlacement(event: SpawnPlacementRegisterEvent) {

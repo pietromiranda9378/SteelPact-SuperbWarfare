@@ -12,9 +12,8 @@ object ColdSweatCompatHandler {
         val player = event.player ?: return
         val vehicle = player.vehicle
         if (vehicle is VehicleEntity
-            && vehicle.hasEnergyStorage()
             && vehicle.isEnclosed(vehicle.getSeatIndex(player))
-            && vehicle.energy > 0
+            && vehicle.hasOperationalPower(1)
         ) {
             Temperature.set(player, Temperature.Trait.CORE, 1.0)
         }

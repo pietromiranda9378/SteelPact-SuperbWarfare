@@ -1,16 +1,53 @@
 package com.atsuishio.superbwarfare.tools
 
+import com.atsuishio.superbwarfare.api.aircraft.AircraftDamageSections
+import com.atsuishio.superbwarfare.api.aircraft.AircraftHitRules
+import com.atsuishio.superbwarfare.api.aircraft.AircraftProjectileDamage
+import com.atsuishio.superbwarfare.api.aircraft.AircraftProjectileHitReceipts
+import com.atsuishio.superbwarfare.api.aircraft.AircraftSurfaceModules
+import com.atsuishio.superbwarfare.api.projectile.GroundVehicleBlastPolicy
+import com.atsuishio.superbwarfare.api.projectile.HeavyWarheadBlastPolicy
+import com.atsuishio.superbwarfare.api.projectile.PairedGunImpact
+import com.atsuishio.superbwarfare.api.projectile.ProjectileCollisionQueries
+import com.atsuishio.superbwarfare.api.projectile.ProjectileProfiles
+import com.atsuishio.superbwarfare.api.projectile.WarheadFragmentPolicy
+import com.atsuishio.superbwarfare.api.projectile.WarheadFragments
+import com.atsuishio.superbwarfare.api.vehicle.damage.ResolvedVehicleDamageRequest
+import com.atsuishio.superbwarfare.api.vehicle.damage.ResolvedVehicleModulePolicy
 import com.atsuishio.superbwarfare.config.server.ExplosionConfig
+import com.atsuishio.superbwarfare.data.vehicle.subdata.VehicleType
+import com.atsuishio.superbwarfare.diagnostics.EliteDiagnostics
+import com.atsuishio.superbwarfare.entity.projectile.CannonShellEntity
+import com.atsuishio.superbwarfare.entity.projectile.MediumRocketEntity
+import com.atsuishio.superbwarfare.entity.projectile.MissileProjectile
+import com.atsuishio.superbwarfare.entity.projectile.MortarShellEntity
+import com.atsuishio.superbwarfare.entity.projectile.SmallCannonShellEntity
+import com.atsuishio.superbwarfare.entity.projectile.SmallRocketEntity
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
 import com.atsuishio.superbwarfare.init.ModDamageTypes
 import com.atsuishio.superbwarfare.init.ModSounds
 import com.atsuishio.superbwarfare.network.message.receive.ClientIndicatorMessage
+import com.atsuishio.superbwarfare.network.message.receive.FireballMessage
 import com.atsuishio.superbwarfare.network.message.receive.ShakeClientMessage.Companion.sendToNearbyPlayers
+import com.atsuishio.superbwarfare.network.message.receive.ShockwaveMessage
 import com.atsuishio.superbwarfare.tools.DamageHandler.doDamage
-import com.mojang.datafixers.util.Pair
+import com.atsuishio.superbwarfare.tools.blast.BlastCylinder
+import com.atsuishio.superbwarfare.tools.blast.BlastDamageLog
+import com.atsuishio.superbwarfare.tools.blast.BlastDistance
+import com.atsuishio.superbwarfare.tools.blast.BlastExposure
+import com.atsuishio.superbwarfare.tools.blast.BlastModel
+import com.atsuishio.superbwarfare.tools.blast.BlastParameters
+import com.atsuishio.superbwarfare.tools.blast.BlastPush
+import com.atsuishio.superbwarfare.tools.blast.BlastRadii
+import com.atsuishio.superbwarfare.tools.blast.ExternalMunitionBlasts
+import com.atsuishio.superbwarfare.tools.blast.ProjectileExplosionEffects
+import com.atsuishio.superbwarfare.tools.blast.StruckVehicles
+import com.atsuishio.superbwarfare.tools.blast.TntBlast
+import com.atsuishio.superbwarfare.tools.blast.TntEquivalents
+import com.atsuishio.superbwarfare.tools.blast.VehicleDamageClass
 import it.unimi.dsi.fastutil.objects.ObjectArrayList
 import net.minecraft.core.BlockPos
-import net.minecraft.core.particles.ParticleTypes
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundEvents
@@ -23,6 +60,7 @@ import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.entity.item.PrimedTnt
 import net.minecraft.world.entity.monster.Monster
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.entity.projectile.Projectile
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.enchantment.ProtectionEnchantment
 import net.minecraft.world.level.Explosion
@@ -38,6 +76,11 @@ import net.minecraft.world.phys.Vec3
 import net.minecraftforge.event.ForgeEventFactory
 import java.util.function.Supplier
 import kotlin.math.floor
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.sign
+import kotlin.math.sin
+import kotlin.math.cos
 import kotlin.math.sqrt
 
 open class CustomExplosion(
@@ -63,11 +106,63 @@ open class CustomExplosion(
     private val damageCalculator: ExplosionDamageCalculator
     private var fireTime = 0
     private var damageMultiplier = 1f
+    private var activeGroundVehicleBlast: GroundVehicleBlastPolicy? = null
+    private var activeHeavyWarheadBlast: HeavyWarheadBlastPolicy? = null
+    private var tntPlan: TntBlast.Plan? = null
+    private var fragmentPatternOverride: WarheadFragmentPolicy.Pattern? = null
+    private var fragmentAxisOverride: Vec3? = null
+    private var fallbackFragmentPolicy: WarheadFragmentPolicy? = null
 
     init {
         this.damageSource = source ?: level.damageSources().explosion(this)
         this.damageCalculator = pDamageCalculator ?: ExplosionDamageCalculator()
     }
+
+    fun setFragmentPattern(
+        pattern: WarheadFragmentPolicy.Pattern?,
+        axis: Vec3? = null,
+        fallbackPolicy: WarheadFragmentPolicy? = null,
+    ): CustomExplosion {
+        this.fragmentPatternOverride = pattern
+        this.fragmentAxisOverride = axis
+        this.fallbackFragmentPolicy = fallbackPolicy
+        return this
+    }
+
+    private fun inferredFragmentPatternAndAxis(): Pair<WarheadFragmentPolicy.Pattern?, Vec3?> {
+        if (this.fragmentPatternOverride != null) {
+            return this.fragmentPatternOverride to (this.fragmentAxisOverride ?: this.pSource?.deltaMovement)
+        }
+        val source = this.pSource ?: return null to null
+        val motion = source.deltaMovement
+        if (motion.lengthSqr() <= 1.0e-4) {
+            return null to null
+        }
+        val inferred = when {
+            source is MissileProjectile || ExternalMunitionBlasts.isExternal(source) ->
+                WarheadFragmentPolicy.Pattern.ANNULAR_ROD
+            source is SmallCannonShellEntity || source is CannonShellEntity ->
+                WarheadFragmentPolicy.Pattern.FORWARD_CONE
+            else -> null
+        }
+        return inferred to motion
+    }
+
+    fun ownsGroundVehicleBlast(entity: VehicleEntity): Boolean =
+        this.tntPlan != null ||
+            this.activeHeavyWarheadBlast != null ||
+            (this.activeGroundVehicleBlast != null && this.activeGroundVehicleBlast!!.appliesTo(entity.vehicleType))
+
+    fun usesTntModel(): Boolean = this.tntPlan != null
+
+    fun tntEquivalentKg(): Double = this.tntPlan?.kg ?: 0.0
+
+    fun setTntPlan(plan: TntBlast.Plan?): CustomExplosion {
+        this.tntPlan = plan
+        return this
+    }
+
+    fun hasLegacyVehicleBlastDamage(): Boolean = this.damage.isFinite() && this.damage > 0f
 
     constructor(
         pLevel: Level,
@@ -126,6 +221,12 @@ open class CustomExplosion(
     }
 
     override fun explode() {
+        val plan = this.tntPlan
+        if (plan != null) {
+            explodeTnt(plan)
+            return
+        }
+
         // 这个效果更好但是性能损耗巨大
 //        int sampleCount = (int) Mth.clamp(Math.PI * this.radius * this.radius, 64, 4096);
 //
@@ -180,7 +281,7 @@ open class CustomExplosion(
 //            }
 //        }
 
-        if (ExplosionConfig.EXPLOSION_DESTROY.get()) {
+        if (ExplosionConfig.explosionsBreakBlocks()) {
             this.level.gameEvent(this.pSource, GameEvent.EXPLODE, Vec3(this.x, this.y, this.z))
             val set = hashSetOf<BlockPos>()
 
@@ -219,7 +320,7 @@ open class CustomExplosion(
                 if (level.isInWorldBounds(blockpos) &&
                     blockpos.center.distanceToSqr(center) <= effectiveRadius * effectiveRadius
                 ) {
-                    val blockState = this.level.getBlockState(blockpos)
+                    val blockState = ProjectileExplosionEffects.blockState(this.level, blockpos) ?: return@forEach
                     var resistance = blockState.block.defaultDestroyTime()
                     if (blockState.soundType === SoundType.METAL || blockState.soundType === SoundType.COPPER || blockState.soundType === SoundType.NETHERITE_BLOCK) {
                         resistance *= 3f
@@ -242,24 +343,211 @@ open class CustomExplosion(
             this.toBlow.addAll(set)
         }
 
-        val diameter = this.radius * 2
-        val x0 = Mth.floor(this.x - diameter.toDouble() - 1)
-        val x1 = Mth.floor(this.x + diameter.toDouble() + 1)
-        val y0 = Mth.floor(this.y - diameter.toDouble() - 1)
-        val y1 = Mth.floor(this.y + diameter.toDouble() + 1)
-        val z0 = Mth.floor(this.z - diameter.toDouble() - 1)
-        val z1 = Mth.floor(this.z + diameter.toDouble() + 1)
+        val diagnosticSubject = this.pSource ?: this.damageSource.directEntity ?: this.damageSource.entity
+        val diagnostics = diagnosticSubject != null && EliteDiagnostics.isEnabled(this.level)
+        val blastProfile = this.pSource?.let { ProjectileProfiles.resolve(it) }
+        var policyFailure: Throwable? = null
+        val vehicleBlast = if (diagnostics) {
+            runCatching { GroundVehicleBlastPolicy.parse(blastProfile) }
+                .onFailure { policyFailure = it }
+                .getOrNull()
+        } else {
+            GroundVehicleBlastPolicy.from(blastProfile)
+        }
+        this.activeGroundVehicleBlast = vehicleBlast
+        val heavyBlast = HeavyWarheadBlastPolicy.from(blastProfile)
+        this.activeHeavyWarheadBlast = heavyBlast
+
+        if (diagnostics) {
+            EliteDiagnostics.record(
+                diagnosticSubject!!,
+                "ground_vehicle_blast",
+                "POLICY",
+                "source_uuid", this.pSource?.uuid,
+                "damage_direct_uuid", this.damageSource.directEntity?.uuid,
+                "attacker_uuid", this.damageSource.entity?.uuid,
+                "profile", blastProfile?.id,
+                "extension", blastProfile?.extension(GroundVehicleBlastPolicy.ID)?.toString()?.take(1024),
+                "policy_resolved", vehicleBlast != null,
+                "inner", vehicleBlast?.innerRadius,
+                "outer", vehicleBlast?.outerRadius,
+                "edge_damage", vehicleBlast?.edgeDamage,
+                "parser_exception", policyFailure?.javaClass?.name,
+                "parser_message", policyFailure?.message?.take(512),
+                "raw_damage", this.damage,
+                "raw_radius", this.radius,
+                "position", Vec3(this.x, this.y, this.z),
+            )
+        }
+
+        val fragmentPolicy = WarheadFragmentPolicy.from(blastProfile) ?: this.fallbackFragmentPolicy
+
+        val diameter = max(
+            this.radius * 2,
+            max(vehicleBlast?.outerRadius?.toFloat() ?: 0f, heavyBlast?.outerRadius?.toFloat() ?: 0f)
+        )
+        val queryRadius = max(diameter.toDouble(), fragmentPolicy?.range ?: 0.0)
+        val x0 = Mth.floor(this.x - queryRadius - 1)
+        val x1 = Mth.floor(this.x + queryRadius + 1)
+        val y0 = Mth.floor(this.y - queryRadius - 1)
+        val y1 = Mth.floor(this.y + queryRadius + 1)
+        val z0 = Mth.floor(this.z - queryRadius - 1)
+        val z1 = Mth.floor(this.z + queryRadius + 1)
         val list = this.level.getEntities(
             this.pSource,
             AABB(x0.toDouble(), y0.toDouble(), z0.toDouble(), x1.toDouble(), y1.toDouble(), z1.toDouble())
         )
-        ForgeEventFactory.onExplosionDetonate(this.level, this, list, diameter.toDouble())
+        val candidatesBeforeEvent = if (diagnostics) list.size else 0
+        ProjectileExplosionEffects.detonate(this.level, this, list, queryRadius)
         val position = Vec3(this.x, this.y, this.z)
+
+        if (diagnostics) {
+            EliteDiagnostics.record(
+                diagnosticSubject!!,
+                "ground_vehicle_blast",
+                "QUERY",
+                "source_uuid", this.pSource?.uuid,
+                "profile", blastProfile?.id,
+                "query_radius", diameter,
+                "candidates_before_event", candidatesBeforeEvent,
+                "candidates_after_event", list.size,
+            )
+        }
+
+        val (inferredPattern, inferredAxis) = inferredFragmentPatternAndAxis()
+        val pendingFragments = if (fragmentPolicy != null && this.level is ServerLevel) {
+            WarheadFragments.compute(
+                this.level,
+                this.pSource,
+                position,
+                list,
+                fragmentPolicy,
+                inferredPattern,
+                inferredAxis,
+            ) {
+                it is VehicleEntity && heavyBlast?.affects(sqrt(it.boundingBox.distanceToSqr(position))) == true
+            }
+        } else {
+            linkedMapOf()
+        }
 
         var hit = false
 
         for (entity in list) {
-            if (!entity.ignoreExplosion()) {
+            val ignoresExplosion = entity.ignoreExplosion()
+            if (diagnostics && entity is VehicleEntity) {
+                val bounds = entity.boundingBox
+                val nearest = Vec3(
+                    position.x.coerceIn(bounds.minX, bounds.maxX),
+                    position.y.coerceIn(bounds.minY, bounds.maxY),
+                    position.z.coerceIn(bounds.minZ, bounds.maxZ),
+                )
+                val route = when {
+                    ignoresExplosion -> "IGNORES_EXPLOSION"
+                    vehicleBlast == null -> "NATIVE_NO_POLICY"
+                    entity.vehicleType != VehicleType.AIRPLANE && entity.vehicleType != VehicleType.HELICOPTER -> "RESOLVED_GROUND"
+                    else -> "NATIVE_AIRCRAFT"
+                }
+                EliteDiagnostics.record(
+                    entity,
+                    "ground_vehicle_blast",
+                    "TARGET_ROUTE",
+                    "source_uuid", this.pSource?.uuid,
+                    "profile", blastProfile?.id,
+                    "policy_resolved", vehicleBlast != null,
+                    "vehicle_type", entity.vehicleType,
+                    "bounds", bounds,
+                    "nearest", nearest,
+                    "distance", nearest.distanceTo(position),
+                    "route", route,
+                )
+            }
+
+            if (ignoresExplosion) continue
+
+            if (heavyBlast != null && entity is VehicleEntity) {
+                val sectioned = AircraftDamageSections.segmented(entity)
+                val distance = if (sectioned) {
+                    BlastDistance.toVehicle(entity, position)
+                } else {
+                    sqrt(entity.boundingBox.distanceToSqr(position))
+                }
+                val resolved = heavyBlast.damage(
+                    distance,
+                    entity.vehicleType,
+                    entity.isLightlyArmored,
+                    entity.health,
+                    entity.maxHealth,
+                )
+                val lethal = heavyBlast.lethal(distance, entity.vehicleType)
+                if (resolved > 0f && sectioned && !lethal) {
+                    if (AircraftDamageSections.blast(entity, position, resolved.toDouble(), heavyBlast.outerRadius, this.damageSource) > 0.0) {
+                        hit = true
+                    }
+                } else if (resolved > 0f) {
+                    if (entity.applyResolvedDamage(
+                            ResolvedVehicleDamageRequest(
+                                this.damageSource,
+                                resolved,
+                                lethal = lethal,
+                            ),
+                        ).accepted
+                    ) {
+                        hit = true
+                    }
+                }
+            } else if (vehicleBlast != null && entity is VehicleEntity && vehicleBlast.appliesTo(entity.vehicleType)) {
+                val box = entity.boundingBox
+                val nearest = Vec3(
+                    position.x.coerceIn(box.minX, box.maxX),
+                    position.y.coerceIn(box.minY, box.maxY),
+                    position.z.coerceIn(box.minZ, box.maxZ),
+                )
+                val distance = nearest.distanceTo(position)
+                val lethal = vehicleBlast.lethal(distance)
+                val resolved = if (lethal) max(entity.health, entity.maxHealth) else vehicleBlast.damage(distance)
+                if (resolved > 0f) {
+                    val healthBefore = entity.health
+                    val result = entity.applyResolvedDamage(
+                        ResolvedVehicleDamageRequest(
+                            this.damageSource,
+                            resolved,
+                            lethal = lethal,
+                        ),
+                    )
+                    hit = hit || result.accepted
+                    if (diagnostics) {
+                        EliteDiagnostics.record(
+                            entity,
+                            "ground_vehicle_blast",
+                            "RESOLVED_RESULT",
+                            "source_uuid", this.pSource?.uuid,
+                            "profile", blastProfile?.id,
+                            "nearest", nearest,
+                            "distance", distance,
+                            "lethal", lethal,
+                            "resolved_damage", resolved,
+                            "health_before", healthBefore,
+                            "health_after", entity.health,
+                            "accepted", result.accepted,
+                            "applied_damage", result.appliedDamage,
+                            "destroyed", result.destroyed,
+                            "rejection", result.rejection,
+                        )
+                    }
+                } else if (diagnostics) {
+                    EliteDiagnostics.record(
+                        entity,
+                        "ground_vehicle_blast",
+                        "ZERO_OUTSIDE_RADIUS",
+                        "source_uuid", this.pSource?.uuid,
+                        "profile", blastProfile?.id,
+                        "nearest", nearest,
+                        "distance", distance,
+                        "resolved_damage", resolved,
+                    )
+                }
+            } else {
                 val distanceRate = sqrt(entity.distanceToSqr(position)) / diameter.toDouble()
                 if (distanceRate <= 1) {
                     val xDistance = entity.x - this.x
@@ -274,7 +562,22 @@ open class CustomExplosion(
                                 Double.POSITIVE_INFINITY
                             )
                         val damagePercent = (1 - distanceRate) * seenPercent
-                        val damageFinal = (damagePercent * damagePercent + damagePercent) / 2 * damage
+                        val fragBonus = pendingFragments.remove(entity)?.toDouble() ?: 0.0
+                        val damageFinal = (damagePercent * damagePercent + damagePercent) / 2 * damage + fragBonus
+
+                        if (diagnostics && entity is VehicleEntity) {
+                            EliteDiagnostics.record(
+                                entity,
+                                "ground_vehicle_blast",
+                                "NATIVE_DAMAGE",
+                                "source_uuid", this.pSource?.uuid,
+                                "profile", blastProfile?.id,
+                                "distance_rate", distanceRate,
+                                "seen_percent", seenPercent,
+                                "raw_damage", this.damage,
+                                "requested_damage", damageFinal,
+                            )
+                        }
 
                         if (entity is Monster) {
                             doDamage(
@@ -311,13 +614,584 @@ open class CustomExplosion(
             }
         }
 
-        if (hit) {
+        if (pendingFragments.isNotEmpty()) {
+            hit = WarheadFragments.commitRemaining(pendingFragments, this.damageSource) || hit
+        }
+
+        if (hit && !PairedGunImpact.isAdditional(this.pSource)) {
             val player = this.damageSource.entity
             if (player is ServerPlayer) {
                 SoundTool.playLocalSound(player, ModSounds.INDICATION.get())
                 player.sendPacket(ClientIndicatorMessage(0, 5))
             }
         }
+    }
+
+    private fun explodeTnt(plan: TntBlast.Plan) {
+        val center = Vec3(this.x, this.y, this.z)
+        val parameters = plan.parameters
+        val radii = plan.radii
+        val cylinder = plan.penetratorDirection?.let {
+            BlastModel.penetratorCylinder(
+                this.x,
+                this.y,
+                this.z,
+                it.x,
+                it.y,
+                it.z,
+                radii.fireball,
+                parameters,
+            )
+        }
+
+        if (ExplosionConfig.explosionsBreakBlocks()) {
+            this.level.gameEvent(this.pSource, GameEvent.EXPLODE, center)
+            if (cylinder != null) {
+                collectCylinderBlocks(cylinder, plan)
+            } else {
+                collectFireballBlocks(plan)
+            }
+        }
+
+        val diagnosticSubject = this.pSource ?: this.damageSource.directEntity ?: this.damageSource.entity
+        val diagnostics = diagnosticSubject != null && EliteDiagnostics.isEnabled(this.level)
+        val blastProfile = this.pSource?.let { ProjectileProfiles.resolve(it) }
+        val fragmentPolicy = WarheadFragmentPolicy.from(blastProfile) ?: this.fallbackFragmentPolicy
+        val rawShaped = HeavyWarheadBlastPolicy.from(blastProfile)
+            ?: this.pSource?.let { ExternalMunitionBlasts.shapedBlast(it) }
+        val shapedVehicleBlast = rawShaped?.takeIf { it.overridesTntVehicleBlast }
+
+        val reach = max(
+            BlastModel.queryRadius(radii, parameters, cylinder),
+            max(fragmentPolicy?.range ?: 0.0, shapedVehicleBlast?.outerRadius ?: 0.0),
+        )
+        val queryReach = reach + 1 + BlastDistance.VEHICLE_QUERY_MARGIN
+        val list = this.level.getEntities(
+            this.pSource,
+            AABB(
+                this.x - queryReach,
+                this.y - queryReach,
+                this.z - queryReach,
+                this.x + queryReach,
+                this.y + queryReach,
+                this.z + queryReach,
+            ),
+        )
+        ProjectileExplosionEffects.detonate(this.level, this, list, reach)
+
+        if (diagnostics) {
+            EliteDiagnostics.record(
+                diagnosticSubject!!,
+                "tnt_blast",
+                "PLAN",
+                "source_uuid", this.pSource?.uuid,
+                "profile", blastProfile?.id,
+                "tnt_kg", plan.kg,
+                "fireball", radii.fireball,
+                "severe", radii.severe,
+                "moderate", radii.moderate,
+                "penetrator", cylinder != null,
+                "cylinder_length", cylinder?.length,
+                "position", center,
+                "candidates", list.size,
+                "blocks", this.toBlow.size,
+            )
+        }
+
+        val (inferredPattern, inferredAxis) = inferredFragmentPatternAndAxis()
+        val pendingFragments = if (fragmentPolicy != null && this.level is ServerLevel) {
+            WarheadFragments.compute(
+                this.level,
+                this.pSource,
+                center,
+                list,
+                fragmentPolicy,
+                inferredPattern,
+                inferredAxis,
+            ) { it is VehicleEntity }
+        } else {
+            linkedMapOf()
+        }
+
+        var hit = false
+        val heShell = this.pSource is CannonShellEntity ||
+            this.pSource is SmallCannonShellEntity ||
+            this.pSource is MortarShellEntity ||
+            this.pSource is SmallRocketEntity ||
+            this.pSource is MediumRocketEntity
+        val munitionBlast = this.pSource is Projectile
+        val heShellInfantry = if (heShell) HE_SHELL_INFANTRY_DAMAGE else 1.0
+        val infantryRadii = if (heShell) {
+            radii.copy(severe = min(radii.severe * HE_SHELL_INFANTRY_REACH, radii.moderate))
+        } else {
+            radii
+        }
+
+        for (entity in list) {
+            if (entity.ignoreExplosion()) continue
+            val box = entity.boundingBox
+            val distance = if (entity is VehicleEntity && munitionBlast) {
+                BlastDistance.toVehicle(entity, center)
+            } else {
+                sqrt(box.distanceToSqr(center))
+            }
+            val inCylinder = cylinder?.intersectsBox(box.minX, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ) == true
+
+            if (entity is VehicleEntity) {
+                val damaged = if (shapedVehicleBlast != null) {
+                    applyShapedBlastToVehicle(entity, shapedVehicleBlast, plan, center, distance)
+                } else {
+                    applyTntToVehicle(entity, plan, center, distance, cylinder, inCylinder, diagnostics)
+                }
+                if (damaged) hit = true
+            } else {
+                val mount = entity.vehicle
+                if (mount is VehicleEntity && mount.isEnclosed(entity)) continue
+
+                val blastDamage = when {
+                    inCylinder -> parameters.infantryCentreDamage * BlastModel.infantryPeakScale(plan.kg)
+                    distance < infantryRadii.severe -> heShellInfantry * BlastModel.infantryDamageFor(
+                        plan.kg,
+                        distance,
+                        BlastExposure.seenFraction(this.level, center, entity),
+                        infantryRadii,
+                        parameters,
+                    )
+                    else -> 0.0
+                }
+                val fragDamage = pendingFragments.remove(entity)?.toDouble() ?: 0.0
+                val combinedDamage = blastDamage + fragDamage
+                if (combinedDamage > 0.0) {
+                    applyBlastDamage(entity, center, combinedDamage)
+                    if (entity is LivingEntity) hit = true
+                }
+            }
+        }
+
+        if (pendingFragments.isNotEmpty()) {
+            hit = WarheadFragments.commitRemaining(pendingFragments, this.damageSource) || hit
+        }
+
+        if (hit && !PairedGunImpact.isAdditional(this.pSource)) {
+            val player = this.damageSource.entity
+            if (player is ServerPlayer) {
+                SoundTool.playLocalSound(player, ModSounds.INDICATION.get())
+                player.sendPacket(ClientIndicatorMessage(0, 5))
+            }
+        }
+    }
+
+    private fun applyShapedBlastToVehicle(
+        vehicle: VehicleEntity,
+        policy: HeavyWarheadBlastPolicy,
+        plan: TntBlast.Plan,
+        center: Vec3,
+        distance: Double,
+    ): Boolean {
+        val healthBefore = vehicle.health
+        val rawDamage = policy.damage(
+            distance,
+            vehicle.vehicleType,
+            vehicle.isLightlyArmored,
+            healthBefore,
+            vehicle.maxHealth,
+        )
+        val direct = StruckVehicles.directDamage(this.pSource, vehicle)
+        val damage = StruckVehicles.remainingBlast(rawDamage.toDouble(), direct).toFloat()
+        val lethal = policy.lethal(distance, vehicle.vehicleType) && (direct == null || damage > 0f)
+        var hit = false
+
+        if (damage > 0f && !lethal && AircraftDamageSections.segmented(vehicle)) {
+            val struckIds = if (direct != null) AircraftProjectileDamage.directlyStruck(this.pSource, vehicle) else emptySet()
+            hit = AircraftDamageSections.blast(
+                vehicle,
+                center,
+                damage.toDouble(),
+                plan.radii.severe,
+                this.damageSource,
+                struckIds,
+            ) > 0.0
+        } else if (damage > 0f) {
+            hit = vehicle.applyResolvedDamage(
+                ResolvedVehicleDamageRequest(
+                    this.damageSource,
+                    damage,
+                    lethal = lethal,
+                ),
+            ).accepted
+        }
+
+        if (vehicle.isAlive) {
+            applyBlastPush(vehicle, plan, center, distance)
+        }
+
+        if (damage > 0f) {
+            val className = VehicleDamageClass.of(vehicle)?.name ?: "UNCLASSED"
+            BlastDamageLog.vehicle(
+                vehicle,
+                this.pSource,
+                className,
+                "shaped_warhead",
+                plan.kg,
+                distance,
+                policy.outerRadius,
+                damage.toDouble(),
+                healthBefore,
+            )
+        }
+        return hit
+    }
+
+    private fun applyTntToVehicle(
+        vehicle: VehicleEntity,
+        plan: TntBlast.Plan,
+        center: Vec3,
+        distance: Double,
+        cylinder: BlastCylinder?,
+        inCylinder: Boolean,
+        diagnostics: Boolean,
+    ): Boolean {
+        val damageClass = VehicleDamageClass.of(vehicle)
+            ?: return applyLegacyTntToVehicle(vehicle, plan, center, distance, cylinder, inCylinder, diagnostics)
+
+        val parameters = plan.parameters
+        val radii = plan.radii
+        var hit = false
+        val healthBefore = vehicle.health
+        val direct = StruckVehicles.directDamage(this.pSource, vehicle)
+        val struck = direct != null
+        val missile = damageClass.aircraft && missileSource(this.pSource)
+
+        var rule: String
+        val blast: Double
+        when {
+            missile -> {
+                rule = "missile_proximity"
+                val proximity = AircraftHitRules.proximity(distance, radii.severe)
+                blast = if (proximity > 0.0) AircraftHitRules.missile(plan.kg, vehicle.maxHealth.toDouble(), proximity) else 0.0
+            }
+            cylinder != null && inCylinder -> {
+                rule = "penetrator"
+                blast = parameters.vehicleDamagePerKg * plan.kg * damageClass.blastMultiplier
+            }
+            cylinder != null -> {
+                rule = "outside_penetrator"
+                blast = classBlast(plan.kg, distance, radii, damageClass, parameters)
+            }
+            else -> {
+                rule = "class_blast"
+                blast = classBlast(plan.kg, distance, radii, damageClass, parameters)
+            }
+        }
+
+        val sectioned = AircraftDamageSections.segmented(vehicle)
+        val receipt = sectioned && this.pSource != null &&
+            AircraftProjectileHitReceipts.contains(this.pSource.persistentData, vehicle.uuid)
+        val damage = StruckVehicles.remainingBlast(blast, direct)
+        if (struck) {
+            rule = if (damage > 0.0) "$rule+struck" else "struck_directly"
+        }
+
+        if (damage > 0.0 && sectioned) {
+            val splashed = this.pSource?.persistentData?.getCompound(AIRCRAFT_SPLASHED)
+            if (!vehicle.isWreck && (splashed == null || !splashed.contains(vehicle.stringUUID))) {
+                val struckIds = if (receipt) AircraftProjectileDamage.directlyStruck(this.pSource, vehicle) else emptySet()
+                hit = AircraftDamageSections.blast(
+                    vehicle,
+                    center,
+                    damage,
+                    radii.severe,
+                    this.damageSource,
+                    struckIds,
+                ) > 0.0
+                if (this.pSource != null && splashed != null) {
+                    splashed.putBoolean(vehicle.stringUUID, true)
+                    this.pSource.persistentData.put(AIRCRAFT_SPLASHED, splashed)
+                }
+                if (missile) {
+                    StruckVehicles.mark(this.pSource, vehicle)
+                }
+            }
+        } else if (damage > 0.0) {
+            val result = vehicle.applyResolvedDamage(
+                ResolvedVehicleDamageRequest(
+                    this.damageSource,
+                    damage.toFloat(),
+                    modulePolicy = ResolvedVehicleModulePolicy.SKIP_NATIVE,
+                ),
+            )
+            hit = result.accepted
+            if (result.accepted && missile) {
+                StruckVehicles.mark(this.pSource, vehicle)
+            }
+            if (result.accepted && damageClass == VehicleDamageClass.AIRPLANE) {
+                AircraftSurfaceModules.applyBlast(vehicle, center, result.appliedDamage.toDouble())
+            }
+        }
+
+        if (vehicle.isAlive) {
+            applyBlastPush(vehicle, plan, center, distance)
+        }
+
+        if (damage >= 5.0 || (diagnostics && (damage > 0.0 || struck))) {
+            BlastDamageLog.vehicle(
+                vehicle,
+                this.pSource,
+                damageClass.name,
+                rule,
+                plan.kg,
+                distance,
+                radii.severe,
+                damage,
+                healthBefore,
+            )
+        }
+
+        if (diagnostics && damage > 0.0) {
+            EliteDiagnostics.record(
+                vehicle,
+                "tnt_blast",
+                "VEHICLE",
+                "source_uuid", this.pSource?.uuid,
+                "tnt_kg", plan.kg,
+                "distance", distance,
+                "class", damageClass.name,
+                "rule", rule,
+                "damage", damage,
+                "health_before", healthBefore,
+                "health_after", vehicle.health,
+            )
+        }
+
+        return hit
+    }
+
+    private fun classBlast(
+        kg: Double,
+        distance: Double,
+        radii: BlastRadii,
+        damageClass: VehicleDamageClass,
+        parameters: BlastParameters,
+    ): Double = if (damageClass.ground) {
+        BlastModel.groundBlastDamage(kg, distance, radii, damageClass.blastMultiplier, parameters)
+    } else {
+        BlastModel.classBlastDamage(kg, distance, radii, damageClass.blastMultiplier, parameters)
+    }
+
+    private fun missileSource(source: Entity?): Boolean {
+        if (source == null) return false
+        if (ExternalMunitionBlasts.isExternal(source)) return true
+        val projectile = source as? Projectile ?: return false
+        return AircraftProjectileDamage.kindOf(projectile, null) === AircraftHitRules.Kind.MISSILE
+    }
+
+    private fun applyLegacyTntToVehicle(
+        vehicle: VehicleEntity,
+        plan: TntBlast.Plan,
+        center: Vec3,
+        distance: Double,
+        cylinder: BlastCylinder?,
+        inCylinder: Boolean,
+        diagnostics: Boolean,
+    ): Boolean {
+        val parameters = plan.parameters
+        val radii = plan.radii
+        var hit = false
+        val trueDamage = if (cylinder != null) {
+            if (inCylinder) BlastModel.vehicleTrueDamageInCylinder(plan.kg, parameters) else 0.0
+        } else {
+            BlastModel.vehicleTrueDamage(plan.kg, distance, radii, parameters)
+        }
+        val healthBefore = vehicle.health
+        if (trueDamage > 0.0) {
+            hit = vehicle.applyResolvedDamage(
+                ResolvedVehicleDamageRequest(
+                    this.damageSource,
+                    trueDamage.toFloat(),
+                    modulePolicy = ResolvedVehicleModulePolicy.SKIP_NATIVE,
+                ),
+            ).accepted
+        }
+
+        if (vehicle.isAlive) {
+            applyBlastPush(vehicle, plan, center, distance)
+        }
+
+        val hasArmor = vehicle.hasArmorHitboxes()
+        var softDamage = 0.0
+        if (!hasArmor && vehicle.isAlive) {
+            softDamage = when {
+                inCylinder -> parameters.softVehicleCentreDamage
+                distance < radii.severe -> BlastModel.softVehicleDamage(
+                    distance,
+                    BlastExposure.seenFraction(this.level, center, vehicle),
+                    radii,
+                    parameters,
+                )
+                else -> 0.0
+            }
+            if (softDamage > 0.0 && vehicle.hurt(this.damageSource, softDamage.toFloat())) {
+                hit = true
+            }
+        }
+
+        if (diagnostics && (trueDamage > 0.0 || softDamage > 0.0)) {
+            EliteDiagnostics.record(
+                vehicle,
+                "tnt_blast",
+                "VEHICLE",
+                "source_uuid", this.pSource?.uuid,
+                "tnt_kg", plan.kg,
+                "distance", distance,
+                "in_cylinder", inCylinder,
+                "armor_hitboxes", hasArmor,
+                "true_damage", trueDamage,
+                "soft_damage", softDamage,
+                "health_before", healthBefore,
+                "health_after", vehicle.health,
+            )
+        }
+
+        return hit
+    }
+
+    private fun applyBlastPush(vehicle: VehicleEntity, plan: TntBlast.Plan, center: Vec3, distance: Double) {
+        if (vehicle.vehicleType !in PUSHED_TYPES || vehicle.isFixedWingFlightVehicle()) return
+        val pushRadius = plan.radii.severe
+        val speed = BlastPush.speedMps(plan.kg, distance, pushRadius, vehicle.mass.toDouble())
+        if (speed <= 0.0) return
+
+        val target = vehicle.boundingBox.center
+        var hx = target.x - center.x
+        var hz = target.z - center.z
+        val horizontal = sqrt(hx * hx + hz * hz)
+        if (horizontal > 1.0e-4) {
+            hx /= horizontal
+            hz /= horizontal
+        } else {
+            hx = 0.0
+            hz = 0.0
+        }
+
+        val lift = BlastPush.liftShare(distance, pushRadius)
+        val side = sqrt((1.0 - lift * lift).coerceAtLeast(0.0))
+        val perTick = speed / 20.0
+        val vx = hx * side * perTick
+        val vy = lift * perTick
+        val vz = hz * side * perTick
+
+        val yawRadians = Math.toRadians(vehicle.yRot.toDouble())
+        val forwardX = -sin(yawRadians)
+        val forwardZ = cos(yawRadians)
+        val along = hx * forwardX + hz * forwardZ
+        val across = hx * forwardZ - hz * forwardX
+        val spin = (speed * 1.6).coerceAtMost(40.0)
+        val yawSpin = ((this.level.random.nextDouble() - 0.5) * 0.8 + 0.4 * across * sign(along)) * spin * 0.6
+        val pitchSpin = -along * spin * 0.5
+        val rollSpin = across * spin * 0.5
+
+        vehicle.applyBlastPush(vx, vy, vz, yawSpin.toFloat(), pitchSpin.toFloat(), rollSpin.toFloat())
+    }
+
+    private fun applyBlastDamage(entity: Entity, center: Vec3, damage: Double) {
+        if (entity is Monster) {
+            doDamage(entity, this.damageSource, damage.toFloat() * (1 + 0.2f * this.damageMultiplier))
+        } else {
+            doDamage(entity, this.damageSource, damage.toFloat())
+        }
+
+        if (entity is LivingEntity) {
+            val force = ProtectionEnchantment.getExplosionKnockbackAfterDampener(entity, damage * 0.015)
+            val direction = center.vectorTo(entity.boundingBox.center)
+            if (direction.lengthSqr() > 1.0e-8) {
+                entity.deltaMovement = entity.deltaMovement.add(direction.normalize().scale(force))
+            }
+        }
+
+        entity.invulnerableTime = 1
+        if (fireTime > 0) {
+            entity.setSecondsOnFire(fireTime)
+        }
+    }
+
+    private fun collectFireballBlocks(plan: TntBlast.Plan) {
+        val fireball = plan.radii.fireball
+        if (fireball <= 0.0) return
+
+        val random = this.level.random
+        val limit = fireball * fireball
+        val cursor = BlockPos.MutableBlockPos()
+        val set = linkedSetOf<BlockPos>()
+        val minX = Mth.floor(this.x - fireball)
+        val maxX = Mth.floor(this.x + fireball)
+        val minY = Mth.floor(this.y - fireball)
+        val maxY = Mth.floor(this.y + fireball)
+        val minZ = Mth.floor(this.z - fireball)
+        val maxZ = Mth.floor(this.z + fireball)
+
+        for (bx in minX..maxX) {
+            for (by in minY..maxY) {
+                for (bz in minZ..maxZ) {
+                    val dx = bx + 0.5 - this.x
+                    val dy = by + 0.5 - this.y
+                    val dz = bz + 0.5 - this.z
+                    val distanceSqr = dx * dx + dy * dy + dz * dz
+                    if (distanceSqr > limit) continue
+
+                    cursor.set(bx, by, bz)
+                    if (!this.level.isInWorldBounds(cursor)) continue
+                    val state = ProjectileExplosionEffects.blockState(this.level, cursor) ?: continue
+                    if (state.isAir) continue
+
+                    var resistance = state.block.defaultDestroyTime()
+                    if (resistance < 0f) continue
+                    if (state.soundType === SoundType.METAL || state.soundType === SoundType.COPPER || state.soundType === SoundType.NETHERITE_BLOCK) {
+                        resistance *= 3f
+                    }
+                    val force = BlastModel.blockForce(
+                        plan.kg,
+                        sqrt(distanceSqr),
+                        fireball,
+                        random.nextDouble(),
+                        plan.parameters,
+                    )
+                    if (force > resistance && this.damageCalculator.shouldBlockExplode(this, this.level, cursor, state, force.toFloat())) {
+                        set.add(cursor.immutable())
+                    }
+                }
+            }
+        }
+        this.toBlow.addAll(set)
+    }
+
+    private fun collectCylinderBlocks(cylinder: BlastCylinder, plan: TntBlast.Plan) {
+        val bounds = cylinder.bounds()
+        val force = BlastModel.cylinderBlockForce(plan.kg, plan.parameters).toFloat()
+        val cursor = BlockPos.MutableBlockPos()
+        val set = linkedSetOf<BlockPos>()
+        val minX = Mth.floor(bounds[0])
+        val maxX = Mth.floor(bounds[3])
+        val minY = Mth.floor(bounds[1])
+        val maxY = Mth.floor(bounds[4])
+        val minZ = Mth.floor(bounds[2])
+        val maxZ = Mth.floor(bounds[5])
+
+        for (bx in minX..maxX) {
+            for (by in minY..maxY) {
+                for (bz in minZ..maxZ) {
+                    if (!cylinder.contains(bx + 0.5, by + 0.5, bz + 0.5)) continue
+                    cursor.set(bx, by, bz)
+                    if (!this.level.isInWorldBounds(cursor)) continue
+                    val state = ProjectileExplosionEffects.blockState(this.level, cursor) ?: continue
+                    if (state.isAir) continue
+                    if (state.block.defaultDestroyTime() < 0f) continue
+                    if (this.damageCalculator.shouldBlockExplode(this, this.level, cursor, state, force)) {
+                        set.add(cursor.immutable())
+                    }
+                }
+            }
+        }
+        this.toBlow.addAll(set)
     }
 
     override fun finalizeExplosion(pSpawnParticles: Boolean) {
@@ -335,36 +1209,35 @@ open class CustomExplosion(
         }
 
         val flag = this.interactsWithBlocks()
-        if (pSpawnParticles) {
-            if (!(this.radius < 2.0f) && flag) {
-                this.level.addParticle(ParticleTypes.EXPLOSION_EMITTER, this.x, this.y, this.z, 1.0, 0.0, 0.0)
-            } else {
-                this.level.addParticle(ParticleTypes.EXPLOSION, this.x, this.y, this.z, 1.0, 0.0, 0.0)
-            }
+        if (flag && !ExplosionConfig.MUNITION_BLOCK_DAMAGE.get()) {
+            this.toBlow.clear()
         }
 
-        if (flag) {
-            val list = ObjectArrayList<Pair<ItemStack, BlockPos>>()
+        if (flag && this.toBlow.isNotEmpty()) {
+            val list = ObjectArrayList<com.mojang.datafixers.util.Pair<ItemStack, BlockPos>>()
             val flag1 = this.indirectSourceEntity is Player
 
-            val blowList = this.toBlow.stream().filter { !this.level.getBlockState(it).isAir }.toList()
+            val blowList = this.toBlow.filter {
+                val state = ProjectileExplosionEffects.blockState(this.level, it)
+                state != null && !state.isAir
+            }
 
             for (blockpos in blowList) {
-                val blockstate = this.level.getBlockState(blockpos)
+                val blockstate = ProjectileExplosionEffects.blockState(this.level, blockpos) ?: continue
 
                 val blockpos1 = blockpos.immutable()
                 this.level.profiler.push("explosion_blocks")
 
                 if (this.level is ServerLevel) {
                     val blockEntity = if (blockstate.hasBlockEntity()) this.level.getBlockEntity(blockpos) else null
-                    val lootParamsBuilder = (LootParams.Builder(level))
+                    val lootParamsBuilder = LootParams.Builder(this.level)
                         .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(blockpos))
                         .withParameter(LootContextParams.TOOL, ItemStack.EMPTY)
                         .withOptionalParameter(LootContextParams.BLOCK_ENTITY, blockEntity)
                         .withOptionalParameter(LootContextParams.THIS_ENTITY, this.pSource)
                         .withParameter(LootContextParams.EXPLOSION_RADIUS, this.radius)
 
-                    blockstate.spawnAfterBreak(level, blockpos, ItemStack.EMPTY, flag1)
+                    blockstate.spawnAfterBreak(this.level, blockpos, ItemStack.EMPTY, flag1)
                     blockstate.getDrops(lootParamsBuilder).forEach {
                         addBlockDrops(list, it, blockpos1)
                     }
@@ -375,36 +1248,33 @@ open class CustomExplosion(
             }
 
             for (pair in list) {
-                Block.popResource(this.level, pair.getSecond(), pair.getFirst())
+                Block.popResource(this.level, pair.second, pair.first)
             }
         }
     }
 
-    class Builder(private var directSource: Entity) {
+    class Builder(private val directSource: Entity) {
         private val level: Level = directSource.level()
-        private var sourceEntity: Entity?
-        private var attackerEntity: Entity?
+        private var sourceEntity: Entity? = directSource
+        private var attackerEntity: Entity? = directSource
         private var damage = 0f
         private var radius = 0f
         private var particleType: ParticleTool.ParticleType = ParticleTool.ParticleType.MINI
         private var destroyBlock: Supplier<BlockInteraction> =
-            Supplier { if (ExplosionConfig.EXPLOSION_DESTROY.get()) BlockInteraction.DESTROY else BlockInteraction.KEEP }
+            Supplier { if (ExplosionConfig.explosionsBreakBlocks()) BlockInteraction.DESTROY else BlockInteraction.KEEP }
         private var fireTime = 0
         private var damageMultiplier = 1f
         private var damageSource: DamageSource? = null
         private var particlePosition: Vec3? = null
-        var position: Vec3
-
-        init {
-            this.sourceEntity = directSource
-            this.attackerEntity = directSource
-            this.position = Vec3(directSource.x, directSource.eyeY, directSource.z)
-        }
-
-        fun directSource(directSource: Entity): Builder {
-            this.directSource = directSource
-            return this
-        }
+        private var emitFx = true
+        private var explosionCauseId: ResourceLocation? = null
+        private var explosionProfileId: ResourceLocation? = null
+        private var tntEquivalentKg: Double? = null
+        private var penetratorDirection: Vec3? = null
+        private var fragmentPattern: WarheadFragmentPolicy.Pattern? = null
+        private var fragmentAxis: Vec3? = null
+        private var fallbackFragmentPolicy: WarheadFragmentPolicy? = null
+        var position: Vec3 = Vec3(directSource.x, directSource.eyeY, directSource.z)
 
         fun source(source: Entity?): Builder {
             this.sourceEntity = source
@@ -428,6 +1298,21 @@ open class CustomExplosion(
 
         fun withParticleType(particleType: ParticleTool.ParticleType): Builder {
             this.particleType = particleType
+            return this
+        }
+
+        fun emitFx(emitFx: Boolean): Builder {
+            this.emitFx = emitFx
+            return this
+        }
+
+        fun explosionCause(causeId: ResourceLocation?): Builder {
+            this.explosionCauseId = causeId
+            return this
+        }
+
+        fun explosionProfile(profileId: ResourceLocation?): Builder {
+            this.explosionProfileId = profileId
             return this
         }
 
@@ -466,39 +1351,119 @@ open class CustomExplosion(
             return this
         }
 
+        fun tntEquivalent(kg: Double): Builder {
+            this.tntEquivalentKg = kg
+            return this
+        }
+
+        fun penetrator(direction: Vec3?): Builder {
+            this.penetratorDirection = direction
+            return this
+        }
+
+        fun fragmentPattern(
+            pattern: WarheadFragmentPolicy.Pattern?,
+            axis: Vec3? = null,
+            fallbackPolicy: WarheadFragmentPolicy? = null,
+        ): Builder {
+            this.fragmentPattern = pattern
+            this.fragmentAxis = axis
+            this.fallbackFragmentPolicy = fallbackPolicy
+            return this
+        }
+
         fun explode() {
-            if (level.isClientSide) return
+            val server = level as? ServerLevel ?: return
+            ProjectileExplosionEffects.scoped(server, directSource, ::explodeInScope)
+        }
+
+        private fun explodeInScope() {
+            if (!ProjectileCollisionQueries.allowsEffectCenter(level, position.x, position.y, position.z)) return
 
             val source =
-                (if (this.damageSource != null) this.damageSource else ModDamageTypes.causeCustomExplosionDamage(
+                this.damageSource ?: ModDamageTypes.causeCustomExplosionDamage(
                     level.registryAccess(),
                     sourceEntity,
                     attackerEntity
-                ))!!
+                )
+
+            val blockInteraction = if (ProjectileProfiles.suppressesVehicleBlockDamage(directSource)) {
+                BlockInteraction.KEEP
+            } else {
+                destroyBlock.get()
+            }
+
+            val kg = tntEquivalentKg
+                ?: if (directSource is VehicleEntity) 0.0 else TntEquivalents.resolve(directSource)
+            val plan = TntBlast.plan(kg, penetratorDirection)
+            val explosionRadius = if (plan != null) max(radius, plan.radii.moderate.toFloat()) else radius
 
             val customExplosion = CustomExplosion(
-                level, directSource,
-                source, damage,
-                position.x, position.y, position.z, radius, destroyBlock.get()
+                level,
+                directSource,
+                source,
+                damage,
+                position.x,
+                position.y,
+                position.z,
+                explosionRadius,
+                blockInteraction,
             )
                 .setFireTime(fireTime)
                 .setDamageMultiplier(damageMultiplier)
+                .setTntPlan(plan)
+                .setFragmentPattern(fragmentPattern, fragmentAxis, fallbackFragmentPolicy)
             customExplosion.explode()
             ForgeEventFactory.onExplosionStart(directSource.level(), customExplosion)
             customExplosion.finalizeExplosion(false)
 
-            ParticleTool.spawnExplosionParticles(
-                particleType,
+            if (PairedGunImpact.isAdditional(directSource)) return
+
+            val fireball = plan?.radii?.fireball?.toFloat() ?: 0f
+            val presentationRadius =
+                if (plan != null) BlastModel.presentationRadius(radius.toDouble(), plan.radii).toFloat() else radius
+            val visualAt = particlePosition ?: position
+            if (!ProjectileCollisionQueries.allowsEffectCenter(level, visualAt.x, visualAt.y, visualAt.z)) return
+
+            ParticleTool.dispatchExplosionFx(
                 directSource.level(),
-                if (particlePosition != null) particlePosition!! else position
+                ExplosionFxContext(
+                    directSource,
+                    attackerEntity,
+                    position,
+                    visualAt,
+                    presentationRadius,
+                    emitFx,
+                    if (plan != null) TntBlast.particleType(particleType, presentationRadius.toDouble()) else particleType,
+                    explosionCauseId,
+                    explosionProfileId,
+                    fireball,
+                ),
             )
+            if (plan != null) {
+                (level as? ServerLevel)?.let { FireballMessage.send(it, visualAt, plan.radii.fireball) }
+            }
+            if (plan != null && plan.producesShockwave) {
+                (level as? ServerLevel)?.let { ShockwaveMessage.send(it, visualAt, plan) }
+            }
         }
     }
 
     companion object {
+        const val HE_SHELL_INFANTRY_DAMAGE = 1.3
+        private const val AIRCRAFT_SPLASHED = "SbwAircraftSplashed"
+        const val HE_SHELL_INFANTRY_REACH = 1.25
+        private val PUSHED_TYPES = setOf(
+            VehicleType.TANK,
+            VehicleType.APC,
+            VehicleType.AA,
+            VehicleType.CAR,
+            VehicleType.ARTILLERY,
+        )
+
         @JvmStatic
         fun addBlockDrops(
-            pDropPositionArray: ObjectArrayList<Pair<ItemStack, BlockPos>>,
+            pDropPositionArray: ObjectArrayList<com.mojang.datafixers.util.Pair<ItemStack, BlockPos>>,
             pStack: ItemStack,
             pPos: BlockPos
         ) {
@@ -506,17 +1471,17 @@ open class CustomExplosion(
 
             for (j in 0..<i) {
                 val pair = pDropPositionArray[j]
-                val itemstack = pair.getFirst()
+                val itemstack = pair.first
                 if (ItemEntity.areMergable(itemstack, pStack)) {
                     val itemstack1 = ItemEntity.merge(itemstack, pStack, 16)
-                    pDropPositionArray[j] = Pair.of(itemstack1, pair.getSecond())
+                    pDropPositionArray[j] = com.mojang.datafixers.util.Pair.of(itemstack1, pair.second)
                     if (pStack.isEmpty) {
                         return
                     }
                 }
             }
 
-            pDropPositionArray.add(Pair.of(pStack, pPos))
+            pDropPositionArray.add(com.mojang.datafixers.util.Pair.of(pStack, pPos))
         }
     }
 }

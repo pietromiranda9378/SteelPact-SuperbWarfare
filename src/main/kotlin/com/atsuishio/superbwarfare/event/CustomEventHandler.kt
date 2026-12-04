@@ -2,6 +2,7 @@ package com.atsuishio.superbwarfare.event
 
 import com.atsuishio.superbwarfare.api.event.ProjectileHitEvent
 import com.atsuishio.superbwarfare.api.event.ReloadEvent
+import com.atsuishio.superbwarfare.api.projectile.ProjectileProfiles
 import com.atsuishio.superbwarfare.config.server.ProjectileConfig
 import com.atsuishio.superbwarfare.data.gun.GunData
 import com.atsuishio.superbwarfare.data.gun.GunProp
@@ -81,7 +82,10 @@ object CustomEventHandler {
         }
 
         if (projectile is ProjectileEntity) {
-            if (ProjectileConfig.PROJECTILE_DESTROY_BLOCKS.get() && state.`is`(ModTags.Blocks.BULLET_CAN_DESTROY)) {
+            if (ProjectileConfig.projectilesBreakBlocks() &&
+                !ProjectileProfiles.suppressesVehicleBlockDamage(projectile) &&
+                state.`is`(ModTags.Blocks.BULLET_CAN_DESTROY)
+            ) {
                 projectile.level().destroyBlock(pos, false, projectile.shooter)
             }
 
@@ -91,7 +95,7 @@ object CustomEventHandler {
         }
 
         if (projectile is GrapeshotEntity) {
-            if (ProjectileConfig.PROJECTILE_DESTROY_BLOCKS.get() && state.`is`(ModTags.Blocks.CANNON_SHOT_CAN_DESTROY)) {
+            if (ProjectileConfig.projectilesBreakBlocks() && state.`is`(ModTags.Blocks.CANNON_SHOT_CAN_DESTROY)) {
                 projectile.level().destroyBlock(pos, false, projectile.owner)
             }
         }

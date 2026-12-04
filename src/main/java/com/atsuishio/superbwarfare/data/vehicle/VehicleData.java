@@ -8,44 +8,41 @@ import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.atsuishio.superbwarfare.entity.vehicle.damage.DamageModifier;
 import com.atsuishio.superbwarfare.entity.vehicle.damage.DamageModify;
 import com.atsuishio.superbwarfare.init.ModDamageTypes;
-import com.google.common.cache.CacheBuilder;
-import com.google.common.cache.CacheLoader;
-import com.google.common.cache.LoadingCache;
 import net.minecraft.world.entity.EntityType;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
 public class VehicleData implements DefaultDataSupplier<DefaultVehicleData> {
+    private static volatile int dataRevision;
 
     public final String id;
     public final VehicleEntity vehicle;
 
-    private VehicleData(VehicleEntity entity) {
+    private final JsonPropertyModifier<VehicleData, DefaultVehicleData> jsonPropModifier = new JsonPropertyModifier<>();
+    private DefaultVehicleData cache = null;
+    private int cacheRevision = -1;
+
+    public VehicleData(VehicleEntity entity) {
         this.id = getRegistryId(entity.getType());
         this.vehicle = entity;
     }
 
-    private final JsonPropertyModifier<VehicleData, DefaultVehicleData> jsonPropModifier = new JsonPropertyModifier<>();
-
-    public static @NotNull DefaultVehicleData compute(VehicleEntity vehicle) {
-        return from(vehicle).compute();
-    }
-
-    private DefaultVehicleData cache = null;
-
     public DefaultVehicleData compute() {
-        if (cache != null) return cache;
+        int revision = dataRevision;
+        if (this.cache != null && this.cacheRevision == revision) {
+            return this.cache;
+        }
 
-        var raw = getDefault().copy();
+        DefaultVehicleData raw = getDefault().copy();
 
-        if (vehicle.isInitialized()) {
-            jsonPropModifier.update(this.vehicle.getOverride());
-            raw = jsonPropModifier.computeProperties(this, raw);
+        if (this.vehicle.isInitialized()) {
+            this.jsonPropModifier.update(this.vehicle.getOverride());
+            raw = this.jsonPropModifier.computeProperties(this, raw);
         }
 
         raw.limit();
-        cache = raw;
+        this.cache = raw;
+        this.cacheRevision = revision;
 
         return raw;
     }
@@ -54,13 +51,17 @@ public class VehicleData implements DefaultDataSupplier<DefaultVehicleData> {
         this.cache = null;
     }
 
+    public static void invalidateAll() {
+        dataRevision++;
+    }
+
     public static DefaultVehicleData getDefault(String id) {
-        var isDefault = !CustomData.VEHICLE_DATA.containsKey(id);
-        var data = CustomData.VEHICLE_DATA.getOrElseGet(id, DefaultVehicleData::new);
-        data.isDefaultData = isDefault;
+        DefaultVehicleData data = CustomData.VEHICLE_DATA.getOrThrow(id, "vehicle");
+        data.isDefaultData = false;
         return data;
     }
 
+    @Override
     public DefaultVehicleData getDefault() {
         return getDefault(this.id);
     }
@@ -77,27 +78,14 @@ public class VehicleData implements DefaultDataSupplier<DefaultVehicleData> {
         return EntityType.getKey(type).toString();
     }
 
-    public static final LoadingCache<VehicleEntity, VehicleData> dataCache = CacheBuilder.newBuilder()
-            .weakKeys()
-            .weakValues()
-            .build(new CacheLoader<>() {
-                public @NotNull VehicleData load(@NotNull VehicleEntity entity) {
-                    return new VehicleData(entity);
-                }
-            });
-
-    public static @NotNull VehicleData from(VehicleEntity entity) {
-        return dataCache.getUnchecked(entity);
-    }
-
     @SuppressWarnings("unchecked")
     public DamageModifier damageModifier() {
-        var modifier = new DamageModifier();
-        var data = compute();
+        DamageModifier modifier = new DamageModifier();
+        DefaultVehicleData data = compute();
 
         if (data.applyDefaultDamageModifiers) {
             modifier.addAll(DamageModifier.createDefaultModifier().toList());
-            modifier.reduce(5, ModDamageTypes.VEHICLE_STRIKE);
+            modifier.reduce(5.0F, ModDamageTypes.VEHICLE_STRIKE);
         }
 
         return modifier.addAll((List<DamageModify>) DataLoader.processValue(data.damageModifiers));

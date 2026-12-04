@@ -1,5 +1,6 @@
 package com.atsuishio.superbwarfare.network.message.receive
 
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.client.overlay.CrossHairOverlay
 import com.atsuishio.superbwarfare.network.ClientPacketPayload
 import com.atsuishio.superbwarfare.network.PayloadContext
@@ -12,6 +13,15 @@ data class ClientIndicatorMessage(
 ) : ClientPacketPayload() {
 
     override fun PayloadContext.handler() {
+        if (java.lang.Boolean.getBoolean("bvp.diagnostics.scenarios")) {
+            val label = when (type) {
+                1 -> "headshot"
+                2 -> "kill"
+                3 -> "vehicle"
+                else -> "hit"
+            }
+            Mod.LOGGER.info("Hit indicator received: type {} ({}) for {} ticks", type, label, value)
+        }
         when (type) {
             1 -> CrossHairOverlay.headIndicator = value
             2 -> CrossHairOverlay.killIndicator = value

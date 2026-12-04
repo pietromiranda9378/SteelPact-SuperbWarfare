@@ -16,12 +16,18 @@ data class SwitchVehicleWeaponMessage(
         val player = sender()
 
         val vehicle = player.vehicle as? VehicleEntity ?: return
-        if (vehicle.hasWeapon(vehicle.getSeatIndex(player))) {
-            val value = if (isScroll) {
-                (if (value > 0) Mth.ceil(value) else Mth.floor(value)).coerceIn(-1, 1).toDouble()
-            } else value
+        val actualSeatIndex = vehicle.getSeatIndex(player)
+        if (index != actualSeatIndex) return
+        if (!value.isFinite()) return
 
-            vehicle.changeWeapon(index, value.toInt(), isScroll)
+        if (vehicle.hasWeapon(actualSeatIndex)) {
+            val boundedValue = if (isScroll) {
+                (if (value > 0) Mth.ceil(value) else Mth.floor(value)).coerceIn(-1, 1)
+            } else {
+                value.toInt()
+            }
+
+            vehicle.changeWeapon(actualSeatIndex, boundedValue, isScroll)
         }
     }
 }

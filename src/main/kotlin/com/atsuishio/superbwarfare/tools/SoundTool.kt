@@ -1,5 +1,6 @@
 package com.atsuishio.superbwarfare.tools
 
+import com.atsuishio.superbwarfare.network.NetworkTelemetry
 import com.atsuishio.superbwarfare.network.message.receive.SoundClientMessage
 import net.minecraft.core.Holder
 import net.minecraft.network.protocol.game.ClientboundSoundPacket
@@ -63,15 +64,20 @@ object SoundTool {
     }
 
     @JvmStatic
+    @JvmOverloads
     fun playDistantSound(
         serverLevel: ServerLevel,
         soundEvent: SoundEvent,
         pos: Vec3,
         radius: Float,
         pitch: Float,
-        sender: Entity?
+        sender: Entity?,
+        sourceEntity: Entity? = null,
+        sourceWeapon: String? = null,
+        channel: String? = null
     ) {
         val players = serverLevel.getPlayers { it.distanceToSqr(pos) < radius * radius * 256 }
+        NetworkTelemetry.recordSystemWork("fx.sound_fanout", items = players.size, recipients = players.size)
         for (serverPlayer in players) {
             sendPacketTo(
                 serverPlayer,
@@ -82,7 +88,10 @@ object SoundTool {
                     pos.z,
                     radius,
                     pitch,
-                    if (sender == null) UUID.randomUUID() else sender.getUUID()
+                    if (sender == null) UUID.randomUUID() else sender.getUUID(),
+                    sourceEntity?.getUUID(),
+                    sourceWeapon,
+                    channel
                 )
             )
         }

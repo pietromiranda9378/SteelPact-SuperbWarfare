@@ -1,5 +1,8 @@
 package com.atsuishio.superbwarfare.compat.clothconfig.client
 
+import com.atsuishio.superbwarfare.client.camera.FixedWingDynamicCamera
+import com.atsuishio.superbwarfare.client.input.FixedWingJoystickSensitivity
+import com.atsuishio.superbwarfare.client.input.FixedWingPitchControl
 import com.atsuishio.superbwarfare.config.client.ControlConfig
 import me.shedaniel.clothconfig2.api.ConfigBuilder
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder
@@ -31,7 +34,48 @@ object ControlClothConfig {
                 )
                 .setDefaultValue(100)
                 .setSaveConsumer { ControlConfig.MOUSE_SENSITIVITY.set(it) }
-                .setTooltip(Component.translatable("config.superbwarfare.client.control.mouse_sensitivity.des")).build()
+                .setTooltip(Component.translatable("config.superbwarfare.client.control.mouse_sensitivity.des"))
+                .build()
+        )
+
+        root.getOrCreateCategory(Component.translatable("key.categories.berts_vehicle_pack.plane")).addEntry(
+            entryBuilder
+                .startBooleanToggle(
+                    Component.translatable("config.superbwarfare.client.plane.invert_mouse_pitch"),
+                    FixedWingPitchControl.isInverted()
+                )
+                .setDefaultValue(false)
+                .setSaveConsumer { FixedWingPitchControl.setAndSave(it) }
+                .setTooltip(Component.translatable("config.superbwarfare.client.plane.invert_mouse_pitch.des"))
+                .build()
+        )
+
+        root.getOrCreateCategory(Component.translatable("key.categories.berts_vehicle_pack.plane")).addEntry(
+            entryBuilder
+                .startIntSlider(
+                    Component.translatable("config.superbwarfare.client.plane.joystick_sensitivity"),
+                    (FixedWingJoystickSensitivity.get() * 100).toInt(),
+                    10,
+                    200
+                )
+                .setDefaultValue(100)
+                .setSaveConsumer { FixedWingJoystickSensitivity.setAndSave(it / 100.0) }
+                .setTooltip(Component.translatable("config.superbwarfare.client.plane.joystick_sensitivity.des"))
+                .build()
+        )
+
+        root.getOrCreateCategory(Component.translatable("key.categories.berts_vehicle_pack.plane")).addEntry(
+            entryBuilder
+                .startIntSlider(
+                    Component.translatable("config.superbwarfare.client.plane.dynamic_camera"),
+                    (FixedWingDynamicCamera.getStrength() * 100).toInt(),
+                    0,
+                    100
+                )
+                .setDefaultValue(50)
+                .setSaveConsumer { FixedWingDynamicCamera.setStrength(it / 100.0) }
+                .setTooltip(Component.translatable("config.superbwarfare.client.plane.dynamic_camera.des"))
+                .build()
         )
     }
 }

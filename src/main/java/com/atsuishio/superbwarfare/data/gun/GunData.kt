@@ -1,5 +1,12 @@
 package com.atsuishio.superbwarfare.data.gun
 
+import com.atsuishio.superbwarfare.api.weapon.ReloadTransitionAction
+import com.atsuishio.superbwarfare.api.weapon.ReloadTransitionCause
+import com.atsuishio.superbwarfare.api.weapon.ReloadTransitionMode
+import com.atsuishio.superbwarfare.api.weapon.ReloadTransitionPolicy
+import com.atsuishio.superbwarfare.api.weapon.ReloadTransitionResult
+import com.atsuishio.superbwarfare.api.weapon.ShotResult
+import com.atsuishio.superbwarfare.data.CustomData
 import com.atsuishio.superbwarfare.data.DefaultDataSupplier
 import com.atsuishio.superbwarfare.data.JsonPropertyModifier
 import com.atsuishio.superbwarfare.data.PMC
@@ -8,20 +15,29 @@ import com.atsuishio.superbwarfare.data.gun.GunProp.Companion.AMMO_CONSUMER
 import com.atsuishio.superbwarfare.data.gun.GunProp.Companion.AMMO_COST_PER_SHOOT
 import com.atsuishio.superbwarfare.data.gun.GunProp.Companion.AVAILABLE_FIRE_MODES
 import com.atsuishio.superbwarfare.data.gun.GunProp.Companion.AVAILABLE_PERKS
+import com.atsuishio.superbwarfare.data.gun.GunProp.Companion.BELT_FED
 import com.atsuishio.superbwarfare.data.gun.GunProp.Companion.BOLT_ACTION_TIME
 import com.atsuishio.superbwarfare.data.gun.GunProp.Companion.DEFAULT_ZOOM
+import com.atsuishio.superbwarfare.data.gun.GunProp.Companion.EMPTY_RELOAD_TIME
+import com.atsuishio.superbwarfare.data.gun.GunProp.Companion.HEAT_PER_SHOOT
 import com.atsuishio.superbwarfare.data.gun.GunProp.Companion.MAGAZINE
 import com.atsuishio.superbwarfare.data.gun.GunProp.Companion.MELEE_DAMAGE
+import com.atsuishio.superbwarfare.data.gun.GunProp.Companion.NORMAL_RELOAD_TIME
+import com.atsuishio.superbwarfare.data.gun.GunProp.Companion.OVERHEAT_ENABLED
 import com.atsuishio.superbwarfare.data.gun.GunProp.Companion.PROJECTILE_AMOUNT
+import com.atsuishio.superbwarfare.data.gun.GunProp.Companion.PROJECTILE_BELT
+import com.atsuishio.superbwarfare.data.gun.GunProp.Companion.PROJECTILE_BELT_AMMO_TYPE
 import com.atsuishio.superbwarfare.data.gun.GunProp.Companion.SHOOT_POS
 import com.atsuishio.superbwarfare.data.gun.GunProp.Companion.SHOOT_SHAKE
 import com.atsuishio.superbwarfare.data.gun.subdata.*
 import com.atsuishio.superbwarfare.data.gun.value.*
 import com.atsuishio.superbwarfare.event.GunEventHandler
 import com.atsuishio.superbwarfare.item.gun.GunItem
+import com.atsuishio.superbwarfare.item.gun.vehicle.VehicleGun
 import com.atsuishio.superbwarfare.network.message.receive.ShakeClientMessage
 import com.atsuishio.superbwarfare.perk.Perk
 import com.atsuishio.superbwarfare.tools.InventoryTool
+import com.atsuishio.superbwarfare.tools.MinecraftUtil
 import com.atsuishio.superbwarfare.tools.sameWith
 import com.google.common.cache.CacheBuilder
 import com.google.common.cache.CacheLoader
@@ -37,9 +53,8 @@ import net.minecraft.world.phys.Vec3
 import net.minecraftforge.common.util.LazyOptional
 import net.minecraftforge.energy.IEnergyStorage
 import net.minecraftforge.items.IItemHandler
-import org.jetbrains.annotations.ApiStatus
 import java.util.*
-import java.util.function.Function
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.max
 import kotlin.math.min
 
@@ -101,78 +116,59 @@ class GunData private constructor(
 
     override fun getDefault() = this.defaultDataSupplier()
 
-    fun setTempModifications(modification: Function<DefaultGunData, DefaultGunData>) {
-        tempModifications = modification
-    }
-
-    fun clearTempModifications() {
-        tempModifications = null
-    }
-
     private val jsonPropModifier = JsonPropertyModifier(GunProp.entries)
 
-    private var cache: DefaultGunData? = null
-
-    private var tempModifications: Function<DefaultGunData, DefaultGunData>? = null
-
-    @JvmOverloads
-    @Deprecated("Use get() instead")
-    @ApiStatus.ScheduledForRemoval
-    fun compute(useCache: Boolean = true): DefaultGunData {
-        if (cache != null && useCache) return cache!!
-
-        var rawData = getDefault().copy()
-//
-//        // property override tag
-//        jsonPropModifier.update(propertyOverrideString.get())
-//        rawData = jsonPropModifier.computeProperties(this, rawData)
-//
-//        // gun modifiers
-//        rawData = item.computeProperties(this, rawData)
-//
-//        // FireMode
-//        rawData = selectedFireModeInfo(rawData.availableFireModes()).computeProperties(this, rawData)
-//
-//        // AmmoConsumer
-//        rawData = selectedAmmoConsumer(rawData.getProcessedAmmoConsumers()).computeProperties(this, rawData)
-//
-//        // perk
-//        for (type in Perk.Type.entries.toTypedArray()) {
-//            val instance = perk.get(type) ?: continue
-//
-//            rawData = instance.computeProperties(this, rawData)
-//        }
-//
-//        // 临时属性修改
-//        if (tempModifications != null) {
-//            rawData = tempModifications!!.apply(rawData)
-//        }
-//
-//        rawData.limit()
-//        if (useCache) {
-//            cache = rawData
-//        }
-
-        return rawData
-    }
-
     private var pmc: PMC<GunData, DefaultGunData>? = null
+    private var resolvedDataRevision: Int = -1
+
+    @Transient
+    private var projectileBeltComponentOverride: AmmoConsumer? = null
+
+    @JvmField
+    @Transient
+    var vehicleWeaponIdentity: String? = null
+
+    private var vehiclePropertyKey: VehiclePropertyKey? = null
+
+    private fun vehiclePropertyKey(): VehiclePropertyKey? {
+        if (item !is VehicleGun || !perkTag.isEmpty) {
+            return null
+        }
+
+        val override = gunDataTag.getString("Override")
+        val ammoType = gunDataTag.getInt("SelectedAmmoType")
+        val fireMode = gunDataTag.getInt("SelectedFireMode")
+        val attachmentHash = attachmentTag.hashCode()
+        val attachmentSize = attachmentTag.size()
+        val previous = this.vehiclePropertyKey
+        return if (previous != null
+            && previous.override == override
+            && previous.ammoType == ammoType
+            && previous.fireMode == fireMode
+            && previous.attachmentHash == attachmentHash
+            && previous.attachmentSize == attachmentSize
+        ) {
+            previous
+        } else {
+            VehiclePropertyKey(override, ammoType, fireMode, attachmentHash, attachmentSize)
+        }
+    }
 
     @Suppress("unchecked_cast")
     fun <T> get(prop: GunProp<*, T>): T {
-        val currentStack = this.stack
-        val pmc = if (this.pmc == null || !(currentStack sameWith lastTimeStack)) {
-            PMC(this).also { this.pmc = it }
-        } else {
-            this.pmc!!
+        val revision = dataRevision.get()
+        val cached = this.pmc
+        val key = vehiclePropertyKey()
+        val unchanged = if (key != null) key == this.vehiclePropertyKey else (this.stack sameWith lastTimeStack)
+        if (unchanged && resolvedDataRevision == revision && cached != null) {
+            return cached[prop]
         }
 
-        if (!(currentStack sameWith lastTimeStack)) {
-            lastTimeStack = currentStack.copy()
-        } else {
-            // 务必在初始化之后再调用缓存
-            return pmc[prop]
-        }
+        val pmc = PMC(this)
+        this.pmc = pmc
+        this.vehiclePropertyKey = key
+        this.lastTimeStack = if (key == null) this.stack.copy() else null
+        this.resolvedDataRevision = revision
 
         // property override tag
         jsonPropModifier.update(propertyOverrideString.get())
@@ -186,6 +182,7 @@ class GunData private constructor(
 
         // AmmoConsumer
         selectedAmmoConsumer(pmc[AMMO_CONSUMER]).modifyProperty(pmc)
+        projectileBeltComponentOverride?.modifyProjectileBeltProperties(pmc)
 
         // perk
         for (type in Perk.Type.entries.toTypedArray()) {
@@ -195,13 +192,24 @@ class GunData private constructor(
             }
         }
 
-        // TODO 临时属性修改
-//        if (tempModifications != null) {
-//            rawData = tempModifications!!.apply(rawData)
-//        }
-
         // limit
         GunProp.modifyProperty(pmc)
+
+        if (item is VehicleGun) {
+            val defaultData = getDefault()
+            if (!defaultData.overheatEnabled) {
+                pmc[OVERHEAT_ENABLED] = false
+                pmc[HEAT_PER_SHOOT] = 0.0
+            }
+            if (defaultData.beltFed && defaultData.magazine > 0) {
+                pmc[BELT_FED] = true
+                pmc[MAGAZINE] = defaultData.magazine
+                pmc[NORMAL_RELOAD_TIME] = defaultData.normalReloadTime
+                pmc[EMPTY_RELOAD_TIME] = defaultData.emptyReloadTime
+                pmc[AMMO_COST_PER_SHOOT] = defaultData.ammoCostPerShoot
+                pmc[PROJECTILE_AMOUNT] = defaultData.projectileAmount
+            }
+        }
 
         return pmc[prop]
     }
@@ -245,20 +253,178 @@ class GunData private constructor(
         return consumers[this.selectedAmmoType.get().coerceIn(consumers.indices)]
     }
 
-    fun changeAmmoConsumer(index: Int, ammoSupplier: Entity?) {
+    fun resolveProjectileBelt(): ProjectileBeltResolution {
+        val belt = get(PROJECTILE_BELT)
+            ?: return ProjectileBeltResolution(status = ProjectileBeltResolutionStatus.NONE)
+        if (!belt.isValid()) {
+            return ProjectileBeltResolution(
+                status = ProjectileBeltResolutionStatus.INVALID,
+                failure = ProjectileBeltResolutionFailure.INVALID_PROFILE,
+            )
+        }
+
+        val slot = projectileBeltSlot()
+        val round = belt.roundAt(ProjectileBeltFeed.roundIndex(projectileBeltPhase.get(), slot))
+            ?: return ProjectileBeltResolution(
+                status = ProjectileBeltResolutionStatus.INVALID,
+                failure = ProjectileBeltResolutionFailure.INVALID_PHASE,
+            )
+
+        val ammoIdentity = round.ammo
+        val ammoResolution = ammoIdentity?.let { copyForProjectileBeltAmmo(it) }
+        if (ammoResolution?.failure != null) {
+            return ProjectileBeltResolution(
+                status = ProjectileBeltResolutionStatus.INVALID,
+                round = round,
+                beltName = belt.name.ifBlank { null },
+                failure = ammoResolution.failure,
+            )
+        }
+
+        val resolvedProjectileData = ammoResolution?.data ?: this
+        return ProjectileBeltResolution(
+            status = ProjectileBeltResolutionStatus.READY,
+            round = round,
+            projectileData = resolvedProjectileData,
+            beltName = belt.name.ifBlank { null },
+            barrelSlot = slot,
+        )
+    }
+
+    fun projectileBeltBarrels(): Int {
+        val shootPos = get(SHOOT_POS)
+        return if (shootPos.boundUpWithAmmoAmount) 1 else shootPos.positions.size.coerceAtLeast(1)
+    }
+
+    fun projectileBeltSlot(): Int {
+        val barrels = projectileBeltBarrels()
+        return if (barrels <= 1) 0 else Math.floorMod(fireIndex.get(), barrels)
+    }
+
+    @JvmOverloads
+    fun projectileBeltPhaseAfterShot(firedSlot: Int = projectileBeltSlot()): Int {
+        val belt = get(PROJECTILE_BELT) ?: return projectileBeltPhase.get()
+        return ProjectileBeltFeed.phaseAfterShot(
+            projectileBeltPhase.get(),
+            firedSlot,
+            projectileBeltBarrels(),
+            belt.cycleLength(),
+        )
+    }
+
+    fun advanceProjectileBelt(firedSlot: Int) {
+        val belt = get(PROJECTILE_BELT) ?: return
+        if (belt.cycleLength() <= 0) {
+            projectileBeltPhase.reset()
+        } else {
+            projectileBeltPhase.set(projectileBeltPhaseAfterShot(firedSlot))
+        }
+    }
+
+    private fun copyForProjectileBeltAmmo(ammoIdentity: String): ProjectileBeltAmmoResolution {
         val consumers = get(AMMO_CONSUMER)
+        val componentConsumers = get(PROJECTILE_BELT_AMMO_TYPE)
+        if (consumers.isEmpty() && componentConsumers.isEmpty()) {
+            return ProjectileBeltAmmoResolution(failure = ProjectileBeltResolutionFailure.EMPTY_CONSUMER_SET)
+        }
+
+        val seen = HashSet<String>(consumers.size + componentConsumers.size)
+        var target: AmmoConsumer? = null
+        var targetIndex = -1
+        var targetIsComponent = false
+
+        for (index in consumers.indices) {
+            val consumer = consumers[index]
+            val identity = consumer.ammo?.takeIf { it.isNotBlank() }
+                ?: return ProjectileBeltAmmoResolution(failure = ProjectileBeltResolutionFailure.BLANK_CONSUMER_IDENTITY)
+            if (!seen.add(identity)) {
+                return ProjectileBeltAmmoResolution(failure = ProjectileBeltResolutionFailure.DUPLICATE_CONSUMER_IDENTITY)
+            }
+            if (identity == ammoIdentity) {
+                target = consumer
+                targetIndex = index
+            }
+        }
+
+        for (consumer in componentConsumers) {
+            val identity = consumer.ammo?.takeIf { it.isNotBlank() }
+                ?: return ProjectileBeltAmmoResolution(failure = ProjectileBeltResolutionFailure.BLANK_CONSUMER_IDENTITY)
+            if (!seen.add(identity)) {
+                return ProjectileBeltAmmoResolution(failure = ProjectileBeltResolutionFailure.DUPLICATE_CONSUMER_IDENTITY)
+            }
+            if (identity == ammoIdentity) {
+                if (target != null) {
+                    return ProjectileBeltAmmoResolution(failure = ProjectileBeltResolutionFailure.DUPLICATE_CONSUMER_IDENTITY)
+                }
+                target = consumer
+                targetIsComponent = true
+            }
+        }
+
+        if (target == null) {
+            return ProjectileBeltAmmoResolution(failure = ProjectileBeltResolutionFailure.MISSING_COMPONENT_TARGET)
+        }
+
+        if (targetIsComponent) {
+            val resolved = this.copy().also {
+                it.projectileBeltComponentOverride = target
+                it.pmc = null
+                it.resolvedDataRevision = -1
+            }
+            return ProjectileBeltAmmoResolution(data = resolved)
+        }
+
+        if (targetIndex == selectedAmmoType.get().coerceIn(consumers.indices)) {
+            return ProjectileBeltAmmoResolution(data = this)
+        }
+
+        val resolved = this.copy().also {
+            it.selectedAmmoType.set(targetIndex)
+        }
+        return ProjectileBeltAmmoResolution(data = resolved)
+    }
+
+    fun changeAmmoConsumer(index: Int, ammoSupplier: Entity?) {
+        changeAmmoConsumerWithResult(index, ammoSupplier)
+    }
+
+    @JvmOverloads
+    fun changeAmmoConsumerWithResult(
+        index: Int,
+        ammoSupplier: Entity?,
+        policy: ReloadTransitionPolicy = ReloadTransitionPolicy.LEGACY,
+    ): ReloadTransitionResult {
+        val consumers = get(AMMO_CONSUMER)
+        val previousIndex = selectedAmmoType.get()
+        val previousState = reload.state()
+        val previousRemainingTicks = reload.time()
+        if (consumers.isEmpty()) {
+            return unchangedAmmoConsumerResult(previousState, previousRemainingTicks, previousIndex)
+        }
+
         val targetIndex = index.coerceIn(consumers.indices)
-        if (targetIndex == selectedAmmoType.get()) return
+        if (targetIndex == previousIndex) {
+            return unchangedAmmoConsumerResult(previousState, previousRemainingTicks, previousIndex)
+        }
+
+        val wasReloading = reloading()
+        val hadMagazineAmmo = this.ammo.get() > 0
+        var restoredRounds = 0
 
         if (!(ammoSupplier is Player && ammoSupplier.isCreative)) {
-            val currentConsumer = selectedAmmoConsumer()
-            val targetConsumer = consumers[selectedAmmoType.get()]
+            val currentConsumer = selectedAmmoConsumer(consumers)
+            val targetConsumer = consumers[targetIndex]
 
             val currentSlot = currentConsumer.ammoSlot
             val targetSlot = targetConsumer.ammoSlot
 
-            if (currentSlot == targetSlot && ammoSupplier != null && targetConsumer.shouldUnload) {
-                this.withdrawAmmo(ammoSupplier)
+            if (currentSlot == targetSlot && targetConsumer.shouldUnload) {
+                if (ammoSupplier != null) {
+                    withdrawAmmoWithResult(ammoSupplier)
+                }
+                if (storedAmmoRounds() > 0L) {
+                    return unchangedAmmoConsumerResult(previousState, previousRemainingTicks, previousIndex)
+                }
             } else {
                 val ammo = this.ammo.get()
                 val virtualAmmo = this.virtualAmmo.get()
@@ -267,6 +433,7 @@ class GunData private constructor(
                 this.ammo.set(this.ammoSlot.getAmmo(targetSlot))
                 this.virtualAmmo.set(this.ammoSlot.getVirtualAmmo(targetSlot))
                 this.ammoSlot.reset(targetSlot)
+                restoredRounds = this.ammo.get()
             }
         }
 
@@ -280,10 +447,52 @@ class GunData private constructor(
         this.closeHammer.set(false)
         this.fireIndex.reset()
 
-        resetStatus()
+        val transition = applyReloadTransition(
+            ReloadTransitionCause.AMMO_CONSUMER_CHANGE,
+            policy.forConsumerSwitch(wasReloading, hadMagazineAmmo),
+            resetBeforeStart = true,
+            previousState = previousState,
+            previousRemainingTicks = previousRemainingTicks,
+            previousAmmoConsumerIndex = previousIndex,
+            selectedAmmoConsumerIndex = targetIndex,
+        )
+        if (transition.reloadRequested() && restoredRounds <= 0) {
+            reload.markFullChange()
+        }
+        return transition
+    }
+
+    private fun unchangedAmmoConsumerResult(
+        previousState: ReloadState,
+        previousRemainingTicks: Int,
+        previousIndex: Int,
+    ): ReloadTransitionResult {
+        return ReloadTransitionResult(
+            ReloadTransitionCause.AMMO_CONSUMER_CHANGE,
+            ReloadTransitionMode.NO_CHANGE,
+            previousState,
+            previousRemainingTicks,
+            0,
+            previousIndex,
+            previousIndex,
+        )
     }
 
     fun resetStatus() {
+        resetStatusWithResult()
+    }
+
+    fun resetStatusWithResult(): ReloadTransitionResult {
+        return applyReloadTransition(
+            ReloadTransitionCause.STATUS_RESET,
+            ReloadTransitionAction.RESET,
+            resetBeforeStart = false,
+            previousState = reload.state(),
+            previousRemainingTicks = reload.time(),
+        )
+    }
+
+    private fun resetStatusInternal() {
         this.reload.stage.reset()
         this.reload.setState(ReloadState.NOT_RELOADING)
         this.reload.iterativeLoadTimer.reset()
@@ -293,11 +502,43 @@ class GunData private constructor(
         this.reload.prepareLoadTimer.reset()
         this.reload.reloadStarter.finish()
         this.reload.singleReloadStarter.finish()
-        this.reload.singleReloadStarter.finish()
+        this.reload.clearPendingProgress()
+        this.reload.clearFullChange()
         this.bolt.actionTimer.reset()
         this.bolt.needed.reset()
         this.charge.starter.finish()
         this.charge.timer.reset()
+    }
+
+    private fun applyReloadTransition(
+        cause: ReloadTransitionCause,
+        action: ReloadTransitionAction,
+        resetBeforeStart: Boolean,
+        previousState: ReloadState,
+        previousRemainingTicks: Int,
+        previousAmmoConsumerIndex: Int? = null,
+        selectedAmmoConsumerIndex: Int? = null,
+    ): ReloadTransitionResult {
+        when (action.mode) {
+            ReloadTransitionMode.NO_CHANGE -> Unit
+            ReloadTransitionMode.RESET -> resetStatusInternal()
+            ReloadTransitionMode.START_RELOAD -> {
+                if (resetBeforeStart) {
+                    resetStatusInternal()
+                }
+                reload.setPendingProgressPercent(action.progressPercent)
+                reload.reloadStarter.markStart()
+            }
+        }
+        return ReloadTransitionResult(
+            cause,
+            action.mode,
+            previousState,
+            previousRemainingTicks,
+            action.progressPercent,
+            previousAmmoConsumerIndex,
+            selectedAmmoConsumerIndex,
+        )
     }
 
     @JvmOverloads
@@ -338,7 +579,17 @@ class GunData private constructor(
      * 开始换弹流程，换弹将在tick内被执行
      */
     fun startReload() {
-        this.reload.reloadStarter.markStart()
+        startReloadWithResult()
+    }
+
+    fun startReloadWithResult(): ReloadTransitionResult {
+        return applyReloadTransition(
+            ReloadTransitionCause.DIRECT_REQUEST,
+            ReloadTransitionAction.startAtProgress(reload.pendingProgressPercent()),
+            resetBeforeStart = false,
+            previousState = reload.state(),
+            previousRemainingTicks = reload.time(),
+        )
     }
 
     /**
@@ -397,30 +648,12 @@ class GunData private constructor(
      * 消耗额外弹药（不影响枪内弹药）
      */
     fun consumeBackupAmmo(entity: Entity?, count: Int) {
-        var count = count
-        if (count <= 0 || entity is Player && entity.isCreative || InventoryTool.hasCreativeAmmoBox(entity)) return
-
-        if (virtualAmmo.get() > 0) {
-            val consumed = min(virtualAmmo.get(), count)
-            virtualAmmo.add(-consumed)
-            count -= consumed
-            save()
-        }
-        if (count <= 0 || entity == null) return
-
-        val consumer = this.selectedAmmoConsumer()
-        val loadAmount = consumer.loadAmount
-        if (count % loadAmount != 0) {
-            val required = (count / loadAmount) + 1
-            val consumed = consumer.consume(this, entity, required)
-            count -= consumed * loadAmount
-
-            // 迫真过载装填
-            if (count <= 0) {
-                this.virtualAmmo.add(-count)
-            }
-        } else {
-            consumer.consume(this, entity, count / loadAmount)
+        val remaining = consumeVirtualBackupAmmo(
+            count,
+            entity is Player && entity.isCreative || InventoryTool.hasCreativeAmmoBox(entity),
+        )
+        if (entity != null && remaining > 0) {
+            consumeSourceAmmo(remaining) { consumer, amount -> consumer.consume(this, entity, amount) }
         }
     }
 
@@ -428,31 +661,33 @@ class GunData private constructor(
      * 消耗额外弹药（不影响枪内弹药）
      */
     fun consumeBackupAmmo(handler: IItemHandler?, count: Int) {
-        var count = count
-        if (count <= 0 || InventoryTool.hasCreativeAmmoBox(handler)) return
+        val remaining = consumeVirtualBackupAmmo(count, InventoryTool.hasCreativeAmmoBox(handler))
+        if (handler != null && remaining > 0) {
+            consumeSourceAmmo(remaining) { consumer, amount -> consumer.consume(this, handler, amount) }
+        }
+    }
 
-        if (virtualAmmo.get() > 0) {
-            val consumed = min(virtualAmmo.get(), count)
+    private fun consumeVirtualBackupAmmo(count: Int, hasInfiniteAmmo: Boolean): Int {
+        if (count <= 0 || hasInfiniteAmmo) return 0
+
+        val consumed = min(virtualAmmo.get().coerceAtLeast(0), count)
+        if (consumed > 0) {
             virtualAmmo.add(-consumed)
-            count -= consumed
             save()
         }
-        if (count <= 0 || handler == null) return
+        return count - consumed
+    }
 
+    private inline fun consumeSourceAmmo(count: Int, consumeItems: (AmmoConsumer, Int) -> Int) {
         val consumer = selectedAmmoConsumer()
         val loadAmount = consumer.loadAmount
-
-        if (count % loadAmount != 0) {
-            val required = (count / loadAmount) + 1
-            val consumed = consumer.consume(this, handler, required)
-            count -= consumed * loadAmount
-
-            // 迫真过载装填
-            if (count <= 0) {
-                this.virtualAmmo.add(-count)
-            }
+        if (count % loadAmount == 0) {
+            consumeItems(consumer, count / loadAmount)
         } else {
-            consumer.consume(this, handler, count / loadAmount)
+            val excessRounds = consumeItems(consumer, count / loadAmount + 1) * loadAmount - count
+            if (excessRounds >= 0) {
+                virtualAmmo.add(excessRounds)
+            }
         }
     }
 
@@ -538,6 +773,10 @@ class GunData private constructor(
         this.item.shoot(parameters)
     }
 
+    fun shootWithResult(parameters: ShootParameters): ShotResult {
+        return this.item.shootWithResult(parameters)
+    }
+
     /**
      * 执行tick更新枪械数据
      * <br></br>
@@ -549,6 +788,7 @@ class GunData private constructor(
      */
     fun tick(shooter: Entity?, inMainHand: Boolean) {
         GunEventHandler.gunTick(shooter, this, inMainHand)
+        reload.applyPendingProgress()
     }
 
     // 开火相关流程结束
@@ -556,29 +796,63 @@ class GunData private constructor(
      * 返还弹匣内弹药，在换弹和切换弹匣配件时调用
      */
     fun withdrawAmmo(ammoSupplier: Entity) {
-        val itemAmount = withdrawAmmoCount()
-
-        this.virtualAmmo.reset()
-        this.ammo.reset()
-
-        selectedAmmoConsumer().withdraw(ammoSupplier, itemAmount)
+        withdrawAmmoWithResult(ammoSupplier)
     }
 
     fun withdrawAmmoCount(): Int {
-        return (this.virtualAmmo.get() + this.ammo.get()) / selectedAmmoConsumer().loadAmount
+        return min(
+            storedAmmoRounds() / selectedAmmoConsumer().loadAmount.coerceAtLeast(1),
+            Int.MAX_VALUE.toLong(),
+        ).toInt()
     }
 
     /**
      * 返还弹匣内弹药，在换弹和切换弹匣配件时调用
      */
     fun withdrawAmmo(handler: IItemHandler) {
-        val itemAmount = withdrawAmmoCount()
+        withdrawRepresentableAmmo(Long.MAX_VALUE) { consumer, amount -> consumer.withdraw(handler, amount) }
+    }
 
-        this.virtualAmmo.reset()
-        this.ammo.reset()
+    fun withdrawAmmoRounds(ammoSupplier: Entity, maxRounds: Int): Int {
+        return withdrawRepresentableAmmo(maxRounds.coerceAtLeast(0).toLong()) { consumer, amount ->
+            consumer.withdraw(ammoSupplier, amount)
+        }.toInt()
+    }
 
-        // 直接丢弃余数（恼）
-        selectedAmmoConsumer().withdraw(handler, itemAmount)
+    private fun withdrawAmmoWithResult(ammoSupplier: Entity): Long {
+        return withdrawRepresentableAmmo(Long.MAX_VALUE) { consumer, amount -> consumer.withdraw(ammoSupplier, amount) }
+    }
+
+    private inline fun withdrawRepresentableAmmo(maxRounds: Long, withdrawItems: (AmmoConsumer, Int) -> Int): Long {
+        val consumer = selectedAmmoConsumer()
+        val loadAmount = consumer.loadAmount.coerceAtLeast(1)
+        val itemAmount = min(
+            min(storedAmmoRounds(), maxRounds.coerceAtLeast(0L)) / loadAmount,
+            Int.MAX_VALUE.toLong(),
+        ).toInt()
+        if (itemAmount <= 0) return 0L
+
+        val returnedRounds = withdrawItems(consumer, itemAmount).coerceIn(0, itemAmount).toLong() * loadAmount
+        removeStoredAmmoRounds(returnedRounds)
+        return returnedRounds
+    }
+
+    private fun storedAmmoRounds(): Long {
+        return ammo.get().coerceAtLeast(0).toLong() + virtualAmmo.get().coerceAtLeast(0).toLong()
+    }
+
+    private fun removeStoredAmmoRounds(rounds: Long) {
+        var remaining = min(rounds.coerceAtLeast(0L), storedAmmoRounds())
+        val magazineRounds = min(ammo.get().coerceAtLeast(0).toLong(), remaining)
+        if (magazineRounds > 0L) {
+            ammo.add(-magazineRounds.toInt())
+            remaining -= magazineRounds
+        }
+
+        val virtualRounds = min(virtualAmmo.get().coerceAtLeast(0).toLong(), remaining)
+        if (virtualRounds > 0L) {
+            virtualAmmo.add(-virtualRounds.toInt())
+        }
     }
 
     fun availablePerks() = get(AVAILABLE_PERKS)
@@ -614,35 +888,73 @@ class GunData private constructor(
         get() = get(PROJECTILE_AMOUNT) > 1
 
     fun firePosition(): Vec3 {
-        val list = get(SHOOT_POS).positions
-        val size = list.size
-        if (size == 0) {
-            return Vec3.ZERO
-        }
-
-        return if (get(SHOOT_POS).boundUpWithAmmoAmount) {
-            list.getOrNull(Mth.clamp(this.ammo.get() - 1, 0, size)) ?: Vec3.ZERO
-        } else {
-            list.getOrNull(this.fireIndex.get() % size) ?: Vec3.ZERO
-        }
+        val shootPos = get(SHOOT_POS)
+        return selectedMuzzleValue(shootPos.positions, shootPos.positions.size, shootPos.boundUpWithAmmoAmount) ?: Vec3.ZERO
     }
 
     fun firePositionForHud(): Vec3 {
         return get(SHOOT_POS).shootPositionForHud ?: firePosition()
     }
 
-    fun fireDirection(): StringOrVec3 {
-        val list = get(SHOOT_POS).directions
-        val size = list.size
-        if (size == 0) {
-            return StringOrVec3("Default")
-        }
+    fun firePositionAttachment(): String? {
+        val shootPos = get(SHOOT_POS)
+        return positionAttachment(shootPos, shootPos.muzzleAttachments)
+    }
 
-        return list.getOrNull(this.fireIndex.get() % size) ?: StringOrVec3("Default")
+    fun firePositionSlot(): Int? {
+        val shootPos = get(SHOOT_POS)
+        return selectedMuzzleIndex(shootPos.positions.size, shootPos.boundUpWithAmmoAmount)
+    }
+
+    fun fireDirection(): StringOrVec3 {
+        val shootPos = get(SHOOT_POS)
+        return selectedMuzzleValue(shootPos.directions, shootPos.directions.size, false) ?: StringOrVec3("Default")
+    }
+
+    fun fireDirectionAttachment(): String? {
+        val shootPos = get(SHOOT_POS)
+        return directionAttachment(shootPos, shootPos.muzzleDirectionAttachments)
+    }
+
+    fun fireDirectionSlot(): Int? {
+        return selectedMuzzleIndex(get(SHOOT_POS).directions.size, false)
+    }
+
+    fun fireEffectAttachment(): String? {
+        val shootPos = get(SHOOT_POS)
+        return positionAttachment(shootPos, shootPos.effectAttachments)
+    }
+
+    fun fireEffectDirectionAttachment(): String? {
+        val shootPos = get(SHOOT_POS)
+        return directionAttachment(shootPos, shootPos.effectDirectionAttachments)
     }
 
     fun fireDirectionForHud(): StringOrVec3? {
         return get(SHOOT_POS).shootDirectionForHud
+    }
+
+    private fun positionAttachment(shootPos: ShootPos, list: List<String>): String? {
+        return selectedMuzzleValue(list, shootPos.positions.size, shootPos.boundUpWithAmmoAmount)
+    }
+
+    private fun directionAttachment(shootPos: ShootPos, list: List<String>): String? {
+        return selectedMuzzleValue(list, shootPos.directions.size, false)
+    }
+
+    private fun <T> selectedMuzzleValue(values: List<T>, sourceSize: Int, boundToAmmo: Boolean): T? {
+        if (values.isEmpty()) return null
+        val index = selectedMuzzleIndex(sourceSize, boundToAmmo) ?: return null
+        return values.getOrNull(index)
+    }
+
+    private fun selectedMuzzleIndex(sourceSize: Int, boundToAmmo: Boolean): Int? {
+        if (sourceSize <= 0) return null
+        return if (boundToAmmo) {
+            (ammo.get() - 1).coerceIn(0, sourceSize - 1)
+        } else {
+            Math.floorMod(fireIndex.get(), sourceSize)
+        }
     }
 
     fun getEnergyProvider(ammoSupplier: Entity?): LazyOptional<IEnergyStorage> {
@@ -682,6 +994,9 @@ class GunData private constructor(
 
     @JvmField
     val fireIndex: IntValue
+
+    @JvmField
+    val projectileBeltPhase: IntValue
 
     @JvmField
     val level: IntValue
@@ -760,28 +1075,6 @@ class GunData private constructor(
     val perk: Perks
 
     fun save() {
-        if (stack sameWith originalItemStack) return
-
-        // TODO 实现正确的清理空tag的方式
-//        var keysToRemove = new ArrayList<String>();
-//        for (var key : perkTag.getAllKeys()) {
-//            if (perkTag.get(key) instanceof CompoundTag compoundTag && compoundTag.isEmpty()) {
-//                keysToRemove.add(key);
-//            }
-//        }
-//        keysToRemove.forEach(perkTag::remove);
-//
-//        if (perkTag.isEmpty()) {
-//            stack.removeTagKey("Perks");
-//        }
-//
-//        if (attachmentTag.isEmpty()) {
-//            stack.removeTagKey("Attachments");
-//        }
-//
-//        if (gunDataTag.isEmpty()) {
-//            stack.removeTagKey("GunData");
-//        }
     }
 
     override fun equals(other: Any?): Boolean {
@@ -791,31 +1084,26 @@ class GunData private constructor(
     }
 
     fun copy(): GunData {
-        val data = from(this.stack.copy(), this.defaultDataSupplier)
-        return data
-    }
-
-    // TODO 删了这个，这个是为了临时适配女仆mod用的
-    @Deprecated("use selectedFireModeInfo() instead", ReplaceWith("selectedFireModeInfo()"))
-    @Suppress("unused")
-    @JvmField
-    val fireMode: StringEnumValue<FireMode> = object : StringEnumValue<FireMode>(
-        CompoundTag(),
-        "DeprecatedFireMode",
-        FireMode.SEMI,
-        { _ -> FireMode.SEMI }) {
-
-        override fun get(): FireMode {
-            return this@GunData.selectedFireModeInfo().mode ?: FireMode.SEMI
+        copySource.set(takeIf { projectileBeltComponentOverride == null && propertyCacheValid() })
+        return try {
+            from(this.stack.copy(), this.defaultDataSupplier).also {
+                it.vehicleWeaponIdentity = this.vehicleWeaponIdentity
+            }
+        } finally {
+            copySource.remove()
         }
     }
 
-    private val originalItemStack: ItemStack
+    private fun propertyCacheValid(): Boolean {
+        if (pmc == null) return false
+        val key = vehiclePropertyKey()
+        val unchanged = if (key != null) key == this.vehiclePropertyKey else (this.stack sameWith lastTimeStack)
+        return unchanged && resolvedDataRevision == dataRevision.get()
+    }
 
     init {
         require(stack.item is GunItem) { "stack is not GunItem!" }
 
-        originalItemStack = stack.copy()
         val gunItem = stack.item as GunItem
         this.item = gunItem
         this.stack = stack
@@ -833,6 +1121,7 @@ class GunData private constructor(
         selectedAmmoType = IntValue(gunDataTag, "SelectedAmmoType")
         selectedFireMode = IntValue(gunDataTag, "SelectedFireMode", 0)
         fireIndex = IntValue(gunDataTag, "FireIndex", 0)
+        projectileBeltPhase = IntValue(gunDataTag, "ProjectileBeltPhase", 0)
 
         // 可持久化属性
         reload = Reload(this)
@@ -865,7 +1154,14 @@ class GunData private constructor(
         overHeat = BooleanValue(gunDataTag, "OverHeat")
         zooming = BooleanValue(gunDataTag, "Zooming")
 
-        var defaultFireMode = get(GunProp.DEFAULT_FIRE_MODE)
+        copySource.get()?.let { source ->
+            this.pmc = source.pmc?.copyFor(this)
+            this.vehiclePropertyKey = source.vehiclePropertyKey
+            this.resolvedDataRevision = source.resolvedDataRevision
+            this.lastTimeStack = source.lastTimeStack
+        }
+
+        val defaultFireMode = get(GunProp.DEFAULT_FIRE_MODE)
 
         val fireModes = get(AVAILABLE_FIRE_MODES)
         for (i in fireModes.indices) {
@@ -877,7 +1173,8 @@ class GunData private constructor(
     }
 
     companion object {
-        private val itemStackDefaultDataSupplier = mutableMapOf<ItemStack, () -> DefaultGunData>()
+        private val dataRevision = AtomicInteger()
+        private val copySource = ThreadLocal<GunData?>()
 
         @JvmField
         val DATA_CACHE: LoadingCache<ItemStack, GunData> = CacheBuilder.newBuilder()
@@ -885,9 +1182,14 @@ class GunData private constructor(
             .weakValues()
             .build(object : CacheLoader<ItemStack, GunData>() {
                 override fun load(stack: ItemStack): GunData {
-                    return GunData(stack, itemStackDefaultDataSupplier[stack])
+                    return GunData(stack)
                 }
             })
+
+        fun invalidateCache() {
+            dataRevision.incrementAndGet()
+            DATA_CACHE.invalidateAll()
+        }
 
         fun create(item: Item): GunData {
             return from(ItemStack(item))
@@ -896,9 +1198,26 @@ class GunData private constructor(
         @JvmStatic
         @JvmOverloads
         fun from(stack: ItemStack, defaultDataSupplier: (() -> DefaultGunData)? = null): GunData {
-            defaultDataSupplier?.let { itemStackDefaultDataSupplier[stack] = it }
-            return DATA_CACHE.getUnchecked(stack)
-                .also { itemStackDefaultDataSupplier -= stack }
+            return if (defaultDataSupplier != null) {
+                GunData(stack, defaultDataSupplier)
+            } else {
+                DATA_CACHE.getUnchecked(stack)
+            }
+        }
+
+        fun fromSeeded(stack: ItemStack, defaultDataSupplier: () -> DefaultGunData, seed: GunData?): GunData {
+            copySource.set(
+                seed?.takeIf {
+                    it.projectileBeltComponentOverride == null &&
+                        it.propertyCacheValid() &&
+                        it.getDefault() == defaultDataSupplier()
+                }
+            )
+            return try {
+                GunData(stack, defaultDataSupplier)
+            } finally {
+                copySource.remove()
+            }
         }
 
         @JvmOverloads
@@ -909,9 +1228,8 @@ class GunData private constructor(
 
         @JvmStatic
         fun getDefault(id: String): DefaultGunData {
-            val isDefault = !com.atsuishio.superbwarfare.data.CustomData.GUN_DATA.containsKey(id)
-            val data = com.atsuishio.superbwarfare.data.CustomData.GUN_DATA.getOrElseGet(id) { DefaultGunData() }
-            data.isDefaultData = isDefault
+            val data = CustomData.GUN_DATA.getOrThrow(id, "gun")
+            data.isDefaultData = false
             return data
         }
 
@@ -929,14 +1247,6 @@ class GunData private constructor(
             return id
         }
 
-        @JvmStatic
-        @Suppress("unused")
-        @Deprecated("use get() instead", level = DeprecationLevel.ERROR)
-        @ApiStatus.ScheduledForRemoval
-        fun compute(stack: ItemStack): DefaultGunData {
-            error("use get() instead!")
-        }
-
         fun getPerkPriority(s: String): Int {
             if (s.isEmpty()) return 2
 
@@ -948,5 +1258,20 @@ class GunData private constructor(
         }
     }
 
-    override fun hashCode() = stack.hashCode()
+    override fun hashCode(): Int {
+        return 31 * stack.item.hashCode() + (stack.tag?.takeUnless { it.isEmpty }?.hashCode() ?: 0)
+    }
+
+    private data class ProjectileBeltAmmoResolution(
+        val data: GunData? = null,
+        val failure: ProjectileBeltResolutionFailure? = null,
+    )
+
+    private data class VehiclePropertyKey(
+        val override: String?,
+        val ammoType: Int,
+        val fireMode: Int,
+        val attachmentHash: Int,
+        val attachmentSize: Int,
+    )
 }

@@ -3,7 +3,11 @@
 package com.atsuishio.superbwarfare.tools
 
 import com.atsuishio.superbwarfare.Mod.Companion.queueClientWork
+import com.atsuishio.superbwarfare.api.projectile.RoundManager
+import com.atsuishio.superbwarfare.network.ClientPacketBudget
+import com.atsuishio.superbwarfare.network.NativeProjectileEvents
 import com.atsuishio.superbwarfare.network.NetworkRegistry
+import com.atsuishio.superbwarfare.network.NetworkTelemetry
 import com.atsuishio.superbwarfare.tools.FormatTool.format0D
 import net.minecraft.client.Minecraft
 import net.minecraft.client.Options
@@ -99,23 +103,31 @@ fun sendPacketTo(player: Player, packet: Any) {
     if (packet is Packet<*>) {
         player.connection.send(packet)
     } else {
+        NetworkTelemetry.recordSystemWork("dispatch.direct", recipients = 1)
         NetworkRegistry.PACKET_HANDLER.send(PacketDistributor.PLAYER.with { player }, packet)
     }
 }
 
 fun sendPacketTo(target: PacketDistributor.PacketTarget, packet: Any) {
+    NetworkTelemetry.recordSystemWork("dispatch.target")
     NetworkRegistry.PACKET_HANDLER.send(target, packet)
 }
 
 fun sendPacketToAll(packet: Any) {
+    NetworkTelemetry.recordSystemWork("dispatch.all")
     NetworkRegistry.PACKET_HANDLER.send(PacketDistributor.ALL.noArg(), packet)
 }
 
 fun sendPacketToServer(packet: Any) {
+    if (!ClientPacketBudget.admit(packet)) return
+    NetworkTelemetry.recordSystemWork("dispatch.to_server")
     NetworkRegistry.PACKET_HANDLER.sendToServer(packet)
 }
 
 fun sendPacketToTrackingEntity(entity: Entity, packet: Any) {
+    NetworkTelemetry.recordSystemWork("dispatch.tracking")
+    if (RoundManager.sendToTracking(entity, packet)) return
+    if (NativeProjectileEvents.sendToTracking(entity, packet)) return
     NetworkRegistry.PACKET_HANDLER.send(
         PacketDistributor.TRACKING_ENTITY.with { entity },
         packet

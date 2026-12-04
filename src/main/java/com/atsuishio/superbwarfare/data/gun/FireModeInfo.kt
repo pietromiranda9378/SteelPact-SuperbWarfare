@@ -12,7 +12,7 @@ class FireModeInfo : DeserializeFromString, PropertyModifier<GunData, DefaultGun
     @JvmField
     @SerializedName("Mode")
     @SerialName("Mode")
-    var mode: FireMode? = FireMode.SEMI
+    var mode: FireMode = FireMode.SEMI
 
     @JvmField
     @SerializedName("Name")
@@ -32,19 +32,13 @@ class FireModeInfo : DeserializeFromString, PropertyModifier<GunData, DefaultGun
         jsonPropModifier.modifyProperty(modifier)
     }
 
-    fun init() {
-    }
-
     override fun deserializeFromString(str: String) {
-        init()
-
         this.mode = FireMode.tryParse(str)
         this.name = str
     }
 
     object FireModeInfoInstanceBuilder : StringInstanceBuilder<FireModeInfo> {
         override fun fromString(value: String) = FireModeInfo().apply {
-            init()
             this.mode = FireMode.tryParse(value)
             this.name = value
         }

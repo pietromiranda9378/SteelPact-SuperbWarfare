@@ -6,7 +6,7 @@ import net.minecraftforge.common.ForgeConfigSpec
 import kotlin.reflect.KProperty0
 
 val CONFIG_COMMAND = buildCommand("config") {
-    requirePermission(0)
+    requirePermission(2)
 
     buildDestroyTypesCommand()
 
@@ -14,12 +14,12 @@ val CONFIG_COMMAND = buildCommand("config") {
     booleanConfig(SpawnConfig::SPAWN_MOB_WITH_GUNS)
     booleanConfig(SpawnConfig::SPAWN_STEEL_COIL)
 
+    booleanConfig(ExplosionConfig::MUNITION_BLOCK_DAMAGE)
     booleanConfig(ExplosionConfig::EXPLOSION_DESTROY)
     booleanConfig(ExplosionConfig::EXTRA_EXPLOSION_EFFECT)
     booleanConfig(ExplosionConfig::FRIENDLY_MINES)
 
     booleanConfig(ProjectileConfig::PROJECTILE_DESTROY_BLOCKS)
-    booleanConfig(ProjectileConfig::PROJECTILE_CHUNK_LOADING)
 
     booleanConfig(VehicleConfig::COLLECT_DROPS_BY_CRASHING)
     booleanConfig(VehicleConfig::VEHICLE_ITEM_PICKUP)

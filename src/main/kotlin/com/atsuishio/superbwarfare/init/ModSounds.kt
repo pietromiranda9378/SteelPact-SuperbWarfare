@@ -13,6 +13,7 @@ object ModSounds {
 
     // @formatter:off
     @JvmField val SHOCK = register("shock")
+    @JvmField val DISTANT_JET_ENGINE = register("distant_jet_engine")
     @JvmField val ELECTRIC = register("electric")
     @JvmField val MELEE_HIT = register("melee_hit")
 
@@ -33,6 +34,7 @@ object ModSounds {
     @JvmField val HUGE_EXPLOSION_VERY_FAR = register("huge_explosion_very_far")
     @JvmField val EXPLOSION_WATER = register("explosion_water")
     @JvmField val EXPLOSION_AIR = register("explosion_air")
+    @JvmField val SONIC_BOOM = register("sonic_boom")
 
     @JvmField val OUCH = register("ouch")
     @JvmField val STEP = register("step")
@@ -43,6 +45,7 @@ object ModSounds {
     @JvmField val STEEL_COIL_MOVE = register("steel_coil_move")
 
     @JvmField val LAND = register("land")
+    @JvmField val AIRCRAFT_TIRE_TOUCHDOWN = register("aircraft_tire_touchdown")
     @JvmField val HIT_WATER = register("hit_water")
     @JvmField val HEADSHOT = register("headshot")
 
@@ -142,6 +145,7 @@ object ModSounds {
 
     @JvmField val SMALL_ROCKET_FIRE_3P = register("small_rocket_fire_3p")
     @JvmField val DECOY_RELEASE = register("decoy_release")
+    @JvmField val AIRCRAFT_FLARE_RELEASE = register("aircraft_flare_release")
     @JvmField val DECOY_RELEASE_FIRST = register("decoy_release_first")
     @JvmField val DECOY_RELOAD = register("decoy_reload")
 

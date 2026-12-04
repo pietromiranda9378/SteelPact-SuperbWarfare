@@ -1,5 +1,6 @@
 package com.atsuishio.superbwarfare.tools;
 
+import com.atsuishio.superbwarfare.api.projectile.ProjectileCollisionQueries;
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity;
 import com.atsuishio.superbwarfare.init.ModTags;
 import net.minecraft.core.BlockPos;
@@ -253,6 +254,7 @@ public class TraceTool {
      */
     public static List<RayTraceResultEntity> getEntitiesAlongVector(Level world, Vec3 start, Vec3 direction, Predicate<Entity> filterPredicate) {
         List<RayTraceResultEntity> hitEntities = new ArrayList<>();
+        Entity round = ProjectileCollisionQueries.currentProjectile();
         double maxDistance = direction.length();
 
         // 1. 标准化方向向量并计算终点
@@ -282,6 +284,13 @@ public class TraceTool {
 
             if (distanceToHit != null) {
                 Vec3 hitVec = start.add(normalizedDirection.scale(distanceToHit)); // 计算实际交点坐标
+                if (round != null && round.level() == world && !ProjectileCollisionQueries.permitsContact(round, hitVec)) {
+                    hitVec = ProjectileCollisionQueries.loadedBoxHit(round, entityBoundingBox, start, end, true);
+                    if (hitVec == null) {
+                        continue;
+                    }
+                    distanceToHit = start.distanceTo(hitVec);
+                }
                 hitEntities.add(new RayTraceResultEntity(entity, distanceToHit, hitVec));
             }
         }
@@ -289,6 +298,16 @@ public class TraceTool {
         // 5. 根据距离排序，返回从近到远的列表
         hitEntities.sort(Comparator.comparingDouble(o -> o.distance));
         return hitEntities;
+    }
+
+    public static boolean onVector(Vec3 start, Vec3 direction, AABB box) {
+        double maxDistance = direction.length();
+        Vec3 normalizedDirection = direction.normalize();
+        Vec3 end = start.add(normalizedDirection.scale(maxDistance));
+        if (!box.intersects(new AABB(start, end).inflate(1))) {
+            return false;
+        }
+        return rayIntersectsAABB(start, normalizedDirection, box.inflate(0.3), maxDistance) != null;
     }
 
     /**

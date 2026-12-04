@@ -4,9 +4,11 @@ import com.atsuishio.superbwarfare.Mod.Companion.queueClientWork
 import com.atsuishio.superbwarfare.entity.living.TargetEntity
 import com.atsuishio.superbwarfare.event.ClientEventHandler
 import com.atsuishio.superbwarfare.init.ModSounds
+import com.atsuishio.superbwarfare.network.message.send.DoubleJumpMessage
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundSource
 import net.minecraft.util.RandomSource
 import net.minecraft.world.entity.Entity
@@ -181,6 +183,9 @@ open class JumpPadBlock : Block(
         }
 
         if (!level.isClientSide()) {
+            if (entity is ServerPlayer) {
+                DoubleJumpMessage.recordJumpPadBounce(entity, level.gameTime)
+            }
             level.playSound(
                 null,
                 BlockPos.containing(pos.x.toDouble(), pos.y.toDouble(), pos.z.toDouble()),

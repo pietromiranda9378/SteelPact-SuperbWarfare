@@ -1,6 +1,8 @@
 package com.atsuishio.superbwarfare.network.message.receive
 
+import com.atsuishio.superbwarfare.api.vehicle.presentation.VehicleScreenEffects
 import com.atsuishio.superbwarfare.config.client.DisplayConfig
+import com.atsuishio.superbwarfare.diagnostics.EliteDiagnostics
 import com.atsuishio.superbwarfare.event.ClientEventHandler.shakeAmplitude
 import com.atsuishio.superbwarfare.event.ClientEventHandler.shakePos
 import com.atsuishio.superbwarfare.event.ClientEventHandler.shakeRadius
@@ -27,7 +29,7 @@ data class ShakeClientMessage(
     var amplitude: Double,
     var x: Double,
     var y: Double,
-    var z: Double
+    var z: Double,
 ) : ClientPacketPayload() {
 
     private val shakeStrength by lazy {
@@ -42,12 +44,33 @@ data class ShakeClientMessage(
         val distance = player.position().distanceTo(Vec3(x, y, z))
 
         queueClientWorkIfDelayed((distance / 17).toInt()) {
+            if (EliteDiagnostics.isClientEnabled()) {
+                EliteDiagnostics.recordClient(
+                    player.level().gameTime,
+                    "fx.screen",
+                    "shake",
+                    "time",
+                    time,
+                    "radius",
+                    radius,
+                    "amplitude",
+                    amplitude,
+                    "scale",
+                    shakeStrength,
+                    "x",
+                    x,
+                    "y",
+                    y,
+                    "z",
+                    z,
+                )
+            }
             shakeTime = time
             shakeRadius = radius
             shakeAmplitude = amplitude * DEG_TO_RAD * shakeStrength
-            shakePos[0] = x * shakeStrength
-            shakePos[1] = y * shakeStrength
-            shakePos[2] = z * shakeStrength
+            shakePos[0] = x
+            shakePos[1] = y
+            shakePos[2] = z
             shakeType = 2 * (Math.random() - 0.5)
         }
     }
@@ -62,15 +85,30 @@ data class ShakeClientMessage(
             z: Double,
             sendRadius: Double,
             time: Double,
-            amplitude: Double
+            amplitude: Double,
+        ) {
+            send(level, x, y, z, sendRadius, time, amplitude, null)
+        }
+
+        private fun send(
+            level: Level,
+            x: Double,
+            y: Double,
+            z: Double,
+            sendRadius: Double,
+            time: Double,
+            amplitude: Double,
+            source: Entity?,
         ) {
             val center = Vec3(x, y, z)
 
             for (serverPlayer in level.getEntitiesOfClass(
                 ServerPlayer::class.java,
-                AABB(center, center).inflate(sendRadius)
+                AABB(center, center).inflate(sendRadius),
             ) { true }) {
-                serverPlayer.sendPacket(ShakeClientMessage(time, sendRadius, amplitude, x, y, z))
+                if (VehicleScreenEffects.receives(serverPlayer, source)) {
+                    serverPlayer.sendPacket(ShakeClientMessage(time, sendRadius, amplitude, x, y, z))
+                }
             }
         }
 
@@ -78,14 +116,15 @@ data class ShakeClientMessage(
         fun sendToNearbyPlayers(source: Entity, sendRadius: Double, time: Double, amplitude: Double) {
             if (sendRadius <= 0 || time <= 0 || amplitude <= 0) return
 
-            sendToNearbyPlayers(
+            send(
                 source.level(),
                 source.x,
                 source.y,
                 source.z,
                 sendRadius,
                 time,
-                amplitude
+                amplitude,
+                source,
             )
         }
     }

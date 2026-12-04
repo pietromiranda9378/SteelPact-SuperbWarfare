@@ -5,6 +5,7 @@ import com.atsuishio.superbwarfare.data.IDBasedData
 import com.atsuishio.superbwarfare.data.STOFactory
 import com.atsuishio.superbwarfare.data.StringInstanceBuilder
 import com.atsuishio.superbwarfare.serialization.kserializer.SerializedGsonObject
+import com.atsuishio.superbwarfare.serialization.kserializer.SerializedResourceLocation
 import com.google.gson.annotations.SerializedName
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -26,6 +27,14 @@ class ProjectileInfo : IDBasedData<ProjectileInfo>, DeserializeFromString {
     @SerializedName("Data")
     @SerialName("Data")
     var data: SerializedGsonObject? = null
+
+    @SerializedName("Profile")
+    @SerialName("Profile")
+    var profile: SerializedResourceLocation? = null
+
+    @SerializedName("CaliberMm")
+    @SerialName("CaliberMm")
+    var caliberMm: Double? = null
 
     override fun deserializeFromString(str: String) {
         this.itemId = str

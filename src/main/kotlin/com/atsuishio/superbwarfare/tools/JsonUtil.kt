@@ -2,7 +2,6 @@
 
 package com.atsuishio.superbwarfare.tools
 
-import com.google.gson.Gson
 import kotlinx.serialization.json.*
 
 typealias GsonElement = com.google.gson.JsonElement
@@ -45,8 +44,23 @@ fun convertKxJsonToGson(kxJson: JsonElement): GsonElement {
 fun JsonElement.toGson() = convertKxJsonToGson(this)
 
 fun convertGsonToKxJson(gson: GsonElement): JsonElement {
-    val str = Gson().toJson(gson)
-    return Json.parseToJsonElement(str)
+    return when (gson) {
+        is GsonNull -> JsonNull
+        is GsonObject -> JsonObject(buildMap(gson.size()) {
+            for ((key, value) in gson.entrySet()) {
+                put(key, convertGsonToKxJson(value))
+            }
+        })
+
+        is GsonArray -> JsonArray(gson.map { convertGsonToKxJson(it) })
+        is GsonPrimitive -> when {
+            gson.isBoolean -> JsonPrimitive(gson.asBoolean)
+            gson.isNumber -> JsonPrimitive(gson.asNumber)
+            else -> JsonPrimitive(gson.asString)
+        }
+
+        else -> JsonNull
+    }
 }
 
 fun GsonElement.toKxJson() = convertGsonToKxJson(this)

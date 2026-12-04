@@ -5,6 +5,7 @@ import com.atsuishio.superbwarfare.client.particle.BulletDecalOption
 import com.atsuishio.superbwarfare.client.particle.CannonMuzzleFlareOption
 import com.atsuishio.superbwarfare.client.particle.CustomCloudOption
 import com.atsuishio.superbwarfare.client.particle.CustomSmokeOption
+import com.atsuishio.superbwarfare.client.particle.ImpactDebrisOption
 import com.mojang.serialization.Codec
 import net.minecraft.core.particles.ParticleOptions
 import net.minecraft.core.particles.ParticleType
@@ -23,7 +24,19 @@ object ModParticleTypes {
     val WHITE_STAR = registerSimpleParticle("white_star")
 
     @JvmField
+    val CHAFF_BURST = registerSimpleParticle("chaff_burst")
+
+    @JvmField
     val RISING_SMOKE = registerSimpleParticle("rising_smoke")
+
+    @JvmField
+    val BLAST_FIREBALL = registerSimpleParticle("blast_fireball")
+
+    @JvmField
+    val BLAST_SOOT = registerSimpleParticle("blast_soot")
+
+    @JvmField
+    val BLAST_SHOCKWAVE = registerSimpleParticle("blast_shockwave")
 
     @JvmField
     val BULLET_DECAL: RegistryObject<ParticleType<BulletDecalOption>> =
@@ -52,6 +65,16 @@ object ModParticleTypes {
                 CannonMuzzleFlareOption.CODEC,
                 true,
                 CannonMuzzleFlareOption.DESERIALIZER
+            )
+        }
+
+    @JvmField
+    val IMPACT_DEBRIS: RegistryObject<ParticleType<ImpactDebrisOption>> =
+        REGISTRY.register("impact_debris") {
+            createOptions<ImpactDebrisOption>(
+                ImpactDebrisOption.CODEC,
+                false,
+                ImpactDebrisOption.DESERIALIZER
             )
         }
 

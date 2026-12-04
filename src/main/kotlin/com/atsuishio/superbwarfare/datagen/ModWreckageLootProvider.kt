@@ -2,12 +2,10 @@ package com.atsuishio.superbwarfare.datagen
 
 import com.atsuishio.superbwarfare.data.loot.WreckageLootData
 import com.atsuishio.superbwarfare.datagen.base.SbwWreckageLootProvider
-import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
 import com.atsuishio.superbwarfare.init.ModDamageTypes
 import com.atsuishio.superbwarfare.init.ModEntities
 import com.atsuishio.superbwarfare.init.ModItems
 import net.minecraft.data.PackOutput
-import net.minecraft.world.entity.EntityType
 import net.minecraft.world.item.Items
 import net.minecraftforge.common.data.ExistingFileHelper
 
@@ -764,22 +762,4 @@ class ModWreckageLootProvider(output: PackOutput, existingFileHelper: ExistingFi
     }
 
     override fun getName(): String = "Superb Warfare Wreckage Loot"
-
-    private fun createDefaultLoot(type: EntityType<out VehicleEntity>) {
-        this.add(
-            type,
-            LootBuilder()
-                .addPool(
-                    PoolBuilder(type = Type.COMPLETE)
-                        .source(ModDamageTypes.REPAIR_TOOL)
-                        .addEntry(
-                            Entry(ModItems.STEEL_BLOCK.get(), 1, 1.0),
-                        ),
-                    PoolBuilder(type = Type.COMPLETE)
-                        .addEntry(
-                            Entry(ModItems.STEEL_BLOCK.get(), 1, 0.2),
-                        ),
-                )
-        )
-    }
 }

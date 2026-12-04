@@ -14,9 +14,23 @@ class Perks(gun: GunData) {
     private val rootTag: CompoundTag = gun.perk()
 
     private fun findPerkByName(name: String): Perk? {
+        if (name.isEmpty()) return null
+
+        byName?.let { return it[name] }
+
         val allEntries = ModPerks.AMMO_PERKS.entries +
                 ModPerks.FUNC_PERKS.entries +
                 ModPerks.DAMAGE_PERKS.entries
+
+        if (allEntries.isNotEmpty() && allEntries.all { it.isPresent }) {
+            val index = HashMap<String, Perk>()
+            for (entry in allEntries) {
+                val perk = entry.get()
+                index.putIfAbsent(perk.name, perk)
+            }
+            byName = index
+            return index[name]
+        }
 
         return allEntries.firstOrNull { it.get().name == name }?.get()
     }
@@ -182,5 +196,10 @@ class Perks(gun: GunData) {
             rootTag.put(type.typeName, typeTag)
         }
         return rootTag.getCompound(type.typeName)
+    }
+
+    companion object {
+        @Volatile
+        private var byName: Map<String, Perk>? = null
     }
 }

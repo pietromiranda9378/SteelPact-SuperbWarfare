@@ -31,8 +31,8 @@ object WreckageLootDataManager : SimpleJsonResourceReloadListener(Gson(), "sbw/l
                 val obj = json.asJsonObject
                 val json = Json.decodeFromJsonElement<WreckageLootData>(obj.toKxJson())
                 data[id] = json
-            } catch (_: Exception) {
-                Mod.LOGGER.error("Failed to load wreckage loot data for {}", id)
+            } catch (e: Exception) {
+                Mod.LOGGER.error("Failed to load wreckage loot data for {}", id, e)
             }
         }
     }

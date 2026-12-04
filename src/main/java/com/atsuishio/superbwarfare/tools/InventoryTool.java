@@ -24,6 +24,8 @@ import java.util.function.Predicate;
 
 public class InventoryTool {
 
+    private static volatile long lastWithdrawWarning;
+
     public static int countItem(@Nullable IItemHandler handler, @NotNull Item item) {
         return countItem(handler, stack -> stack.is(item));
     }
@@ -361,7 +363,11 @@ public class InventoryTool {
             inserted += toInsert - result.getCount();
 
             if (!result.isEmpty()) {
-                Mod.LOGGER.warn("trying to withdraw ammo {} with count {}, but only {} is inserted", stack, count, inserted);
+                long now = System.currentTimeMillis();
+                if (now - lastWithdrawWarning > 10000L) {
+                    lastWithdrawWarning = now;
+                    Mod.LOGGER.warn("trying to withdraw ammo {} with count {}, but only {} is inserted (further warnings suppressed for 10 s)", stack, count, inserted);
+                }
                 break;
             }
         }
