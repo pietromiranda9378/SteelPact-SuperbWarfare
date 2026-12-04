@@ -1,60 +1,64 @@
 package com.atsuishio.superbwarfare.client.camera
 
 import org.joml.Vector4d
-import kotlin.math.IEEEremainder
-import kotlin.math.abs
-import kotlin.math.cos
-import kotlin.math.sin
 
 internal object FixedWingCameraOrbit {
-    fun pitchOffsetForBranch(canonicalYaw: Float, viewYaw: Float, pitchOffset: Float): Float {
-        return if (abs((viewYaw - canonicalYaw).toDouble().IEEEremainder(360.0)) > 90.0) -pitchOffset else pitchOffset
-    }
+   public fun pitchOffsetForBranch(canonicalYaw: Float, viewYaw: Float, pitchOffset: Float): Float {
+      return if (Math.abs(Math.IEEEremainder((viewYaw - canonicalYaw).toDouble(), 360.0)) > 90.0) -pitchOffset else pitchOffset
+   }
 
-    fun apply(
-        position: Vector4d,
-        pivotX: Double,
-        pivotY: Double,
-        pivotZ: Double,
-        baseYaw: Float,
-        yawOffset: Float,
-        pitchOffset: Float
-    ): Boolean {
-        if (!position.x.isFinite() ||
-            !position.y.isFinite() ||
-            !position.z.isFinite() ||
-            !pivotX.isFinite() ||
-            !pivotY.isFinite() ||
-            !pivotZ.isFinite() ||
-            !baseYaw.isFinite() ||
-            !yawOffset.isFinite() ||
-            !pitchOffset.isFinite()
-        ) {
-            return false
-        }
+   public fun apply(position: Vector4d, pivotX: Double, pivotY: Double, pivotZ: Double, baseYaw: Float, yawOffset: Float, pitchOffset: Float): Boolean {
+      var yaw: Double = position.x
+      if (!java.lang.Double.isInfinite(position.x) && !java.lang.Double.isNaN(yaw)) {
+         yaw = position.y
+         if (!java.lang.Double.isInfinite(position.y) && !java.lang.Double.isNaN(yaw)) {
+            yaw = position.z
+            if (!java.lang.Double.isInfinite(position.z)
+               && !java.lang.Double.isNaN(yaw)
+               && !java.lang.Double.isInfinite(pivotX)
+               && !java.lang.Double.isNaN(pivotX)
+               && !java.lang.Double.isInfinite(pivotY)
+               && !java.lang.Double.isNaN(pivotY)
+               && !java.lang.Double.isInfinite(pivotZ)
+               && !java.lang.Double.isNaN(pivotZ)
+               && !java.lang.Float.isInfinite(baseYaw)
+               && !java.lang.Float.isNaN(baseYaw)
+               && !java.lang.Float.isInfinite(yawOffset)
+               && !java.lang.Float.isNaN(yawOffset)
+               && !java.lang.Float.isInfinite(pitchOffset)
+               && !java.lang.Float.isNaN(pitchOffset)) {
+               if (yawOffset == 0.0F && pitchOffset == 0.0F) {
+                  return true
+               }
 
-        if (yawOffset == 0.0F && pitchOffset == 0.0F) {
-            return true
-        }
+               yaw = Math.toRadians(baseYaw.toDouble())
+               val targetYaw: Double = Math.toRadians(baseYaw.toDouble() + yawOffset.toDouble())
+               val pitch: Double = Math.toRadians(pitchOffset.toDouble())
+               val dx: Double = position.x - pivotX
+               val dy: Double = position.y - pivotY
+               val dz: Double = position.z - pivotZ
+               val localX: Double = Math.cos(yaw) * dx + Math.sin(yaw) * dz
+               val localZ: Double = -Math.sin(yaw) * dx + Math.cos(yaw) * dz
+               val pitchedY: Double = Math.cos(pitch) * dy - Math.sin(pitch) * localZ
+               val pitchedZ: Double = Math.sin(pitch) * dy + Math.cos(pitch) * localZ
+               val x: Double = pivotX + Math.cos(targetYaw) * localX - Math.sin(targetYaw) * pitchedZ
+               val y: Double = pivotY + pitchedY
+               val z: Double = pivotZ + Math.sin(targetYaw) * localX + Math.cos(targetYaw) * pitchedZ
+               if (!java.lang.Double.isInfinite(x)
+                  && !java.lang.Double.isNaN(x)
+                  && !java.lang.Double.isInfinite(y)
+                  && !java.lang.Double.isNaN(y)
+                  && !java.lang.Double.isInfinite(z)
+                  && !java.lang.Double.isNaN(z)) {
+                  position.set(x, y, z, position.w)
+                  return true
+               }
 
-        val yaw = Math.toRadians(baseYaw.toDouble())
-        val targetYaw = Math.toRadians(baseYaw.toDouble() + yawOffset.toDouble())
-        val pitch = Math.toRadians(pitchOffset.toDouble())
-        val dx = position.x - pivotX
-        val dy = position.y - pivotY
-        val dz = position.z - pivotZ
-        val localX = cos(yaw) * dx + sin(yaw) * dz
-        val localZ = -sin(yaw) * dx + cos(yaw) * dz
-        val pitchedY = cos(pitch) * dy - sin(pitch) * localZ
-        val pitchedZ = sin(pitch) * dy + cos(pitch) * localZ
-        val x = pivotX + cos(targetYaw) * localX - sin(targetYaw) * pitchedZ
-        val y = pivotY + pitchedY
-        val z = pivotZ + sin(targetYaw) * localX + cos(targetYaw) * pitchedZ
-        if (!x.isFinite() || !y.isFinite() || !z.isFinite()) {
-            return false
-        }
+               return false
+            }
+         }
+      }
 
-        position.set(x, y, z, position.w)
-        return true
-    }
+      return false
+   }
 }

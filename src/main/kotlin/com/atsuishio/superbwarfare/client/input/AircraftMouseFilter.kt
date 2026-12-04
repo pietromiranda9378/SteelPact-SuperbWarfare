@@ -1,16 +1,15 @@
 package com.atsuishio.superbwarfare.client.input
 
-import kotlin.math.abs
-
 internal object AircraftMouseFilter {
-    fun advance(previous: Double, target: Double, activity: Double, gain: Double, minimum: Double): Double {
-        if (!target.isFinite() || !activity.isFinite()) {
-            return 0.0
-        }
-        return if (!previous.isFinite()) {
+   public fun advance(previous: Double, target: Double, activity: Double, gain: Double, minimum: Double): Double {
+      label35:
+      if (java.lang.Double.isInfinite(target) || java.lang.Double.isNaN(target) || java.lang.Double.isInfinite(activity) || java.lang.Double.isNaN(activity)) {
+         return 0.0
+      } else {
+         return if (java.lang.Double.isInfinite(previous) || java.lang.Double.isNaN(previous))
             target
-        } else {
-            previous + (gain * abs(activity)).coerceIn(minimum, 1.0) * (target - previous)
-        }
-    }
+            else
+            previous + RangesKt.coerceIn(gain * Math.abs(activity), minimum, 1.0) * (target - previous)
+      }
+   }
 }
