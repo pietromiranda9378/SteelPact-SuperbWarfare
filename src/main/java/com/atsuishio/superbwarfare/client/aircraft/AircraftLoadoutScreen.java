@@ -4397,7 +4397,7 @@ public final class AircraftLoadoutScreen extends Screen {
          )
        {
          this$0.notify(
-            CollectionsKt.joinToString$default($outside, "; ", null, null, 0, null, () -> AircraftLoadoutScreen.renderZoneDrawer$lambda$90(clearPlanned, this, outside)$lambda$89, 30, null),
+            CollectionsKt.joinToString$default($outside, "; ", null, null, 0, null, AircraftLoadoutScreen::renderZoneDrawer$lambda$90$lambda$89, 30, null),
             false
          );
       }

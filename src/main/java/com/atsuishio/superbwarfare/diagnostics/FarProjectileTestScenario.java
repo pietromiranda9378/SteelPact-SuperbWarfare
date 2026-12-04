@@ -1355,7 +1355,7 @@ public final class FarProjectileTestScenario {
                      var10000 = null;
                   }
 
-                  var10000.modifyGunData(name, FarProjectileTestScenario._a0 -> Run.fire$lambda$18(this, _a0));
+                  var10000.modifyGunData(name, _a0 -> FarProjectileTestScenario.Run.fire$lambda$18(this, _a0));
                   var10000 = this.weapon;
                   if (this.weapon == null) {
                      Intrinsics.throwUninitializedPropertyAccessException("weapon");

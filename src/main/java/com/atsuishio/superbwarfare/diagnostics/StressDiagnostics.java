@@ -907,7 +907,7 @@ public final class StressDiagnostics {
       }
 
       public final void observeHits(boolean on) {
-         VehicleHitObserver.setListener(!on ? null : StressDiagnostics.(_a0, _a1, _a2, _a3) -> Run.observeHits$lambda$9(this, _a0, _a1, _a2, _a3));
+         VehicleHitObserver.setListener(!on ? null : (_a0, _a1, _a2, _a3) -> StressDiagnostics.Run.observeHits$lambda$9(this, _a0, _a1, _a2, _a3));
       }
 
       public final void rearm() {

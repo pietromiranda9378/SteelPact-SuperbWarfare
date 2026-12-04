@@ -780,7 +780,7 @@ public final class ServerImpactLookahead {
          Object value$iv = $this$getOrPut$iv.get($round);
          if (value$iv == null) {
             int $i$a$_getOrPut_ServerImpactLookahead$predict$1$1$1$cache$1 = 0;
-            Object answer$iv = new BlockClipCache(_a0 -> ServerImpactLookahead.predict$lambda$10$lambda$9$lambda$8(usedCache, round, level, work, clip, _a0)$lambda$4$lambda$3);
+            Object answer$iv = new BlockClipCache(ServerImpactLookahead::predict$lambda$10$lambda$9$lambda$8$lambda$4$lambda$3);
             $this$getOrPut$iv.put($round, answer$iv);
             var10000 = (BlockClipCache)answer$iv;
          } else {

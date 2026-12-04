@@ -470,7 +470,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
                Iterable var19 = level.getAllEntities();
                Intrinsics.checkNotNullExpressionValue(var19, "getAllEntities(...)");
                List hostileList = SequencesKt.toList(
-                  SequencesKt.mapNotNull(CollectionsKt.asSequence(var19), FuMO25BlockEntity._a0 -> Companion.scanEntities$lambda$4(candidates, range, pos, player, vec3, losChecks, level, _a0))
+                  SequencesKt.mapNotNull(CollectionsKt.asSequence(var19), _a0 -> FuMO25BlockEntity.Companion.scanEntities$lambda$4(candidates, range, pos, player, vec3, losChecks, level, _a0))
                );
                int recipients = 0;
                List var20 = level.players();

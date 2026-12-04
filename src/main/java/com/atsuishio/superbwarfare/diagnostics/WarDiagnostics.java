@@ -1810,7 +1810,7 @@ public final class WarDiagnostics {
       }
 
       public final void observeHits(boolean on) {
-         VehicleHitObserver.setListener(!on ? null : WarDiagnostics.(_a0, _a1, _a2, _a3) -> Run.observeHits$lambda$35(this, _a0, _a1, _a2, _a3));
+         VehicleHitObserver.setListener(!on ? null : (_a0, _a1, _a2, _a3) -> WarDiagnostics.Run.observeHits$lambda$35(this, _a0, _a1, _a2, _a3));
       }
 
       public final void lifecycle(@NotNull WarDiagnostics.Unit unit) {

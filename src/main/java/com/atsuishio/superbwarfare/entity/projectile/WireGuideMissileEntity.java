@@ -1737,7 +1737,7 @@ public class WireGuideMissileEntity extends MissileProjectile implements BasicGe
             ObjectRef bestAircraft = new ObjectRef();
             DoubleRef bestScore = new DoubleRef();
             bestScore.element = Double.POSITIVE_INFINITY;
-            AircraftProximityIndex.forEachAirborne(level, WireGuideMissileEntity._a0 -> Companion.saclosAirLeadDirection$lambda$0(launcher, rayOrigin, dir, minCos, bestScore, bestAircraft, _a0));
+            AircraftProximityIndex.forEachAirborne(level, _a0 -> WireGuideMissileEntity.Companion.saclosAirLeadDirection$lambda$0(launcher, rayOrigin, dir, minCos, bestScore, bestAircraft, _a0));
             VehicleEntity var10000 = (VehicleEntity)bestAircraft.element;
             if ((VehicleEntity)bestAircraft.element == null) {
                return null;

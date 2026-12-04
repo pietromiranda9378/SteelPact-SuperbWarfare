@@ -1063,7 +1063,7 @@ public final class AircraftSurfaceTestScenario {
 
       private final String states() {
          return CollectionsKt.joinToString$default(
-            AircraftSurfaceModules.ids, ";", null, null, 0, null, AircraftSurfaceTestScenario._a0 -> Run.states$lambda$12(this, _a0), 30, null
+            AircraftSurfaceModules.ids, ";", null, null, 0, null, _a0 -> AircraftSurfaceTestScenario.Run.states$lambda$12(this, _a0), 30, null
          );
       }
 

@@ -6650,7 +6650,7 @@ public final class AircraftArmamentManager {
       Intrinsics.checkNotNullParameter($origin, "$origin");
       Intrinsics.checkNotNullParameter($direction, "$direction");
       Double distance = laser != null ? laser.getDistance() : null;
-      $level.getServer().execute((_a0, _a1) -> AircraftArmamentManager.designateAsync$lambda$202(level, stabilizeOnly, lease, player, generation, vehicle, podMode, equipmentRevision, range, hold, origin, direction, stabilizeRequest, _a0, _a1)$lambda$201);
+      $level.getServer().execute(() -> AircraftArmamentManager.designateAsync$lambda$202$lambda$201(stabilizeOnly, lease, player, generation, vehicle, level, podMode, equipmentRevision, error, distance, range, hold, origin, direction, laser, stabilizeRequest));
       return Unit.INSTANCE;
    }
 

@@ -527,7 +527,7 @@ public final class DataLoader {
          this.synced = synced;
          this.isKtData = isKtData;
          this.onReload = onReload;
-         this.mapType$delegate = LazyKt.lazy(DataLoader.() -> GeneralData.mapType_delegate$lambda$0(this));
+         this.mapType$delegate = LazyKt.lazy(() -> DataLoader.GeneralData.mapType_delegate$lambda$0(this));
       }
 
       // $VF: synthetic method
