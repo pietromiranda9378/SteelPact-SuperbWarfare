@@ -832,10 +832,10 @@ public final class RoundParityScenario {
       private final IdentityHashMap<Entity, Float> health;
 
       public Run(@NotNull ServerLevel level, @NotNull String label, boolean detached, int fireTicks, @NotNull BlockPos origin) {
+         super();
          Intrinsics.checkNotNullParameter(level, "level");
          Intrinsics.checkNotNullParameter(label, "label");
          Intrinsics.checkNotNullParameter(origin, "origin");
-         super();
          this.level = level;
          this.label = label;
          this.detached = detached;
@@ -926,7 +926,7 @@ public final class RoundParityScenario {
       }
 
       public final void setShotCount(int var1) {
-         this.shotCount = value;
+         this.shotCount = var1;
       }
 
       public final int getAge() {
@@ -934,7 +934,7 @@ public final class RoundParityScenario {
       }
 
       public final void setAge(int var1) {
-         this.age = value;
+         this.age = var1;
       }
 
       public final boolean getCapturing() {
@@ -942,7 +942,7 @@ public final class RoundParityScenario {
       }
 
       public final void setCapturing(boolean var1) {
-         this.capturing = value;
+         this.capturing = var1;
       }
 
       public final double getSpeed() {
@@ -950,7 +950,7 @@ public final class RoundParityScenario {
       }
 
       public final void setSpeed(double var1) {
-         this.speed = value;
+         this.speed = var1;
       }
 
       public final int getPeakDetached() {
@@ -958,7 +958,7 @@ public final class RoundParityScenario {
       }
 
       public final void setPeakDetached(int var1) {
-         this.peakDetached = value;
+         this.peakDetached = var1;
       }
 
       public final int getPeakStored() {
@@ -966,7 +966,7 @@ public final class RoundParityScenario {
       }
 
       public final void setPeakStored(int var1) {
-         this.peakStored = value;
+         this.peakStored = var1;
       }
 
       @NotNull

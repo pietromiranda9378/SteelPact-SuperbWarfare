@@ -130,12 +130,12 @@ public final class TurretLandingCrush {
       public Flight(
          @NotNull ServerLevel level, @NotNull TurretWreckEntity probe, @NotNull Vec3 position, @NotNull Vec3 velocity, @NotNull ResourceLocation policy
       ) {
+         super();
          Intrinsics.checkNotNullParameter(level, "level");
          Intrinsics.checkNotNullParameter(probe, "probe");
          Intrinsics.checkNotNullParameter(position, "position");
          Intrinsics.checkNotNullParameter(velocity, "velocity");
          Intrinsics.checkNotNullParameter(policy, "policy");
-         super();
          this.level = level;
          this.probe = probe;
          this.position = position;
@@ -160,7 +160,7 @@ public final class TurretLandingCrush {
 
       public final void setPosition(@NotNull Vec3 var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.position = value;
+         this.position = var1;
       }
 
       @NotNull
@@ -170,7 +170,7 @@ public final class TurretLandingCrush {
 
       public final void setVelocity(@NotNull Vec3 var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.velocity = value;
+         this.velocity = var1;
       }
 
       @NotNull
@@ -183,7 +183,7 @@ public final class TurretLandingCrush {
       }
 
       public final void setTicks(int var1) {
-         this.ticks = value;
+         this.ticks = var1;
       }
    }
 }

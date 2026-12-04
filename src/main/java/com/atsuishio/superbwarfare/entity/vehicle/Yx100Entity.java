@@ -17,9 +17,9 @@ import software.bernie.geckolib.core.object.PlayState;
 
 public final class Yx100Entity extends GeoVehicleEntity {
    public Yx100Entity(@NotNull EntityType<Yx100Entity> type, @NotNull Level world) {
+      super(type, world);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(world, "world");
-      super(type, world);
    }
 
    @NotNull

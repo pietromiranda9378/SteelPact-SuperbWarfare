@@ -69,8 +69,8 @@ public final class VehicleWeaponScheduler {
    private static final Set<String> refusedBanks;
 
    public VehicleWeaponScheduler(@NotNull VehicleEntity vehicle) {
-      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       super();
+      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       this.vehicle = vehicle;
       this.triggerIntents = new VehicleWeaponTriggerIntents<>(VehicleWeaponScheduler::triggerIntents$lambda$1, VehicleWeaponScheduler::triggerIntents$lambda$3);
       this.states = new LinkedHashMap<>();
@@ -968,12 +968,12 @@ public final class VehicleWeaponScheduler {
          @NotNull DefaultVehicleData definition,
          @Nullable List<String> fixedBank
       ) {
+         super();
          Intrinsics.checkNotNullParameter(resolved, "resolved");
          Intrinsics.checkNotNullParameter(intent, "intent");
          Intrinsics.checkNotNullParameter(origin, "origin");
          Intrinsics.checkNotNullParameter(slot, "slot");
          Intrinsics.checkNotNullParameter(definition, "definition");
-         super();
          this.resolved = resolved;
          this.intent = intent;
          this.origin = origin;
@@ -1196,8 +1196,8 @@ public final class VehicleWeaponScheduler {
       private int spinUpRemaining;
 
       public RuntimeState(@NotNull VehicleWeaponScheduleProfile profile) {
-         Intrinsics.checkNotNullParameter(profile, "profile");
          super();
+         Intrinsics.checkNotNullParameter(profile, "profile");
          this.profile = profile;
          this.recentProjectileTicks = new ArrayDeque<>();
          this.lastCreditTick = Integer.MIN_VALUE;
@@ -1481,8 +1481,8 @@ public final class VehicleWeaponScheduler {
       private final String weaponName;
 
       public ScheduleKey(int seatIndex, int weaponIndex, @NotNull String weaponName) {
-         Intrinsics.checkNotNullParameter(weaponName, "weaponName");
          super();
+         Intrinsics.checkNotNullParameter(weaponName, "weaponName");
          this.seatIndex = seatIndex;
          this.weaponIndex = weaponIndex;
          this.weaponName = weaponName;

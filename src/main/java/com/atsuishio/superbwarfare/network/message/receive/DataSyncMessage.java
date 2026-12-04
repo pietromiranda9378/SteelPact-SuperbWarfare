@@ -45,9 +45,9 @@ public final class DataSyncMessage extends ClientPacketPayload {
    public static final int MAX_SYNC_CHUNKS = 128;
 
    public DataSyncMessage(@NotNull String path, @NotNull String jsonData) {
+      super();
       Intrinsics.checkNotNullParameter(path, "path");
       Intrinsics.checkNotNullParameter(jsonData, "jsonData");
-      super();
       this.path = path;
       this.jsonData = jsonData;
    }
@@ -229,17 +229,7 @@ public final class DataSyncMessage extends ClientPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (DataSyncMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(
@@ -258,7 +248,7 @@ public final class DataSyncMessage extends ClientPacketPayload {
       @NotNull
       public final String chunkPath$superbwarfare(@NotNull String directory, long syncId, int index, int total) {
          Intrinsics.checkNotNullParameter(directory, "directory");
-         if (StringsKt.contains$default(directory, "#chunk/", false, 2, null)) {
+         if (StringsKt.contains(directory, "#chunk/", false)) {
             int $i$a$_require_DataSyncMessage$Companion$chunkPath$1 = 0;
             String var11 = "Data directory '" + directory + "' must not contain '#chunk/'";
             throw new IllegalArgumentException(var11.toString());

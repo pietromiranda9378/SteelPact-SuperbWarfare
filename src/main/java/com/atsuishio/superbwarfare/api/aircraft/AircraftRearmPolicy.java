@@ -291,7 +291,7 @@ public final class AircraftRearmPolicy {
             Object element$iv = $i$f$anyx.next();
             String it = (String)element$iv;
             int $i$a$_any_AircraftRearmPolicy$isNativeBulletOrAutocannon$1 = 0;
-            if (StringsKt.contains$default(lower, it, false, 2, null)) {
+            if (StringsKt.contains(lower, it, false)) {
                var19 = true;
                break;
             }
@@ -342,7 +342,7 @@ public final class AircraftRearmPolicy {
                Object element$iv = var15.next();
                String it = (String)element$iv;
                int $i$a$_any_AircraftRearmPolicy$isNativeBulletOrAutocannon$2 = 0;
-               if (StringsKt.contains$default(projectileId, it, false, 2, null)) {
+               if (StringsKt.contains(projectileId, it, false)) {
                   var24 = true;
                   break;
                }
@@ -585,8 +585,8 @@ public final class AircraftRearmPolicy {
       private final int itemsToConsume;
 
       public AllocatedLine(@NotNull AircraftRearmPolicy.DemandLine line, int unitsToRestore, int itemsToConsume) {
-         Intrinsics.checkNotNullParameter(line, "line");
          super();
+         Intrinsics.checkNotNullParameter(line, "line");
          this.line = line;
          this.unitsToRestore = unitsToRestore;
          this.itemsToConsume = itemsToConsume;
@@ -691,9 +691,9 @@ public final class AircraftRearmPolicy {
          int freeVirtualUnits,
          boolean freePylonRestore
       ) {
+         super();
          Intrinsics.checkNotNullParameter(id, "id");
          Intrinsics.checkNotNullParameter(kind, "kind");
-         super();
          this.id = id;
          this.kind = kind;
          this.unitsMissing = unitsMissing;
@@ -969,12 +969,12 @@ public final class AircraftRearmPolicy {
          @NotNull List<AircraftRearmPolicy.AllocatedLine> allocations,
          @NotNull Map<String, Integer> itemsToConsume
       ) {
+         super();
          Intrinsics.checkNotNullParameter(outcome, "outcome");
          Intrinsics.checkNotNullParameter(totalRequired, "totalRequired");
          Intrinsics.checkNotNullParameter(shortfalls, "shortfalls");
          Intrinsics.checkNotNullParameter(allocations, "allocations");
          Intrinsics.checkNotNullParameter(itemsToConsume, "itemsToConsume");
-         super();
          this.outcome = outcome;
          this.totalRequired = totalRequired;
          this.shortfalls = shortfalls;
@@ -1129,8 +1129,8 @@ public final class AircraftRearmPolicy {
       private final int have;
 
       public Shortfall(@NotNull String ammoItemId, int needed, int have) {
-         Intrinsics.checkNotNullParameter(ammoItemId, "ammoItemId");
          super();
+         Intrinsics.checkNotNullParameter(ammoItemId, "ammoItemId");
          this.ammoItemId = ammoItemId;
          this.needed = needed;
          this.have = have;

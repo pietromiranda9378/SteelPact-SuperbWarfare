@@ -545,11 +545,11 @@ public final class VehicleGeometricZeroDistanceClient {
          int sourceTransformSequence,
          long sourceTransformServerTick
       ) {
+         super();
          Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
          Intrinsics.checkNotNullParameter(dimension, "dimension");
          Intrinsics.checkNotNullParameter(operatorUuid, "operatorUuid");
          Intrinsics.checkNotNullParameter(status, "status");
-         super();
          this.vehicleId = vehicleId;
          this.vehicleUuid = vehicleUuid;
          this.dimension = dimension;
@@ -944,12 +944,12 @@ public final class VehicleGeometricZeroDistanceClient {
          @NotNull VehicleAimProfile profile,
          boolean hasFcs
       ) {
+         super();
          Intrinsics.checkNotNullParameter(level, "level");
          Intrinsics.checkNotNullParameter(dimension, "dimension");
          Intrinsics.checkNotNullParameter(playerUuid, "playerUuid");
          Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
          Intrinsics.checkNotNullParameter(profile, "profile");
-         super();
          this.level = level;
          this.dimension = dimension;
          this.playerUuid = playerUuid;
@@ -1204,8 +1204,8 @@ public final class VehicleGeometricZeroDistanceClient {
          long lastSentSequence,
          long lastAcknowledgedSequence
       ) {
-         Intrinsics.checkNotNullParameter(context, "context");
          super();
+         Intrinsics.checkNotNullParameter(context, "context");
          this.context = context;
          this.authoritativeDistance = authoritativeDistance;
          this.pendingDistance = pendingDistance;
@@ -1261,7 +1261,7 @@ public final class VehicleGeometricZeroDistanceClient {
 
       public final void setContext(@NotNull VehicleGeometricZeroDistanceClient.Context var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.context = value;
+         this.context = var1;
       }
 
       public final int getAuthoritativeDistance() {
@@ -1269,7 +1269,7 @@ public final class VehicleGeometricZeroDistanceClient {
       }
 
       public final void setAuthoritativeDistance(int var1) {
-         this.authoritativeDistance = value;
+         this.authoritativeDistance = var1;
       }
 
       @Nullable
@@ -1278,7 +1278,7 @@ public final class VehicleGeometricZeroDistanceClient {
       }
 
       public final void setPendingDistance(@Nullable Integer var1) {
-         this.pendingDistance = value;
+         this.pendingDistance = var1;
       }
 
       @Nullable
@@ -1287,7 +1287,7 @@ public final class VehicleGeometricZeroDistanceClient {
       }
 
       public final void setFcsState(@Nullable VehicleGeometricZeroDistanceClient.ActiveFcsView var1) {
-         this.fcsState = value;
+         this.fcsState = var1;
       }
 
       @Nullable
@@ -1296,7 +1296,7 @@ public final class VehicleGeometricZeroDistanceClient {
       }
 
       public final void setPendingFcsSequence(@Nullable Long var1) {
-         this.pendingFcsSequence = value;
+         this.pendingFcsSequence = var1;
       }
 
       public final long getLastSentSequence() {
@@ -1304,7 +1304,7 @@ public final class VehicleGeometricZeroDistanceClient {
       }
 
       public final void setLastSentSequence(long var1) {
-         this.lastSentSequence = value;
+         this.lastSentSequence = var1;
       }
 
       public final long getLastAcknowledgedSequence() {
@@ -1312,7 +1312,7 @@ public final class VehicleGeometricZeroDistanceClient {
       }
 
       public final void setLastAcknowledgedSequence(long var1) {
-         this.lastAcknowledgedSequence = value;
+         this.lastAcknowledgedSequence = var1;
       }
 
       @NotNull

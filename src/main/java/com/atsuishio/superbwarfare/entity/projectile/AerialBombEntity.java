@@ -48,9 +48,9 @@ public class AerialBombEntity extends DestroyableProjectile {
    private AircraftBombRetarder retarder;
 
    public AerialBombEntity(@NotNull EntityType<? extends AerialBombEntity> type, @NotNull Level level) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
    }
 
    public boolean ignoreExplosion() {

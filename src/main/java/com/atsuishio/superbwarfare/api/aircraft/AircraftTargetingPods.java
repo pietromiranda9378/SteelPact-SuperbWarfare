@@ -771,9 +771,9 @@ public final class AircraftTargetingPods {
       private final JsonObject definition;
 
       public Universal(@NotNull Map<ResourceLocation, JsonObject> stores, @NotNull JsonObject definition) {
+         super();
          Intrinsics.checkNotNullParameter(stores, "stores");
          Intrinsics.checkNotNullParameter(definition, "definition");
-         super();
          this.stores = stores;
          this.definition = definition;
       }

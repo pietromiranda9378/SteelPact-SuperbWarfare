@@ -183,8 +183,8 @@ public final class AircraftManualCommand {
       private final int pitch;
 
       public Sample(@NotNull UUID controller, long tick, int yaw, int pitch) {
-         Intrinsics.checkNotNullParameter(controller, "controller");
          super();
+         Intrinsics.checkNotNullParameter(controller, "controller");
          this.controller = controller;
          this.tick = tick;
          this.yaw = yaw;

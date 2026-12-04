@@ -22,9 +22,9 @@ public class RisingSmokeParticle extends TextureSheetParticle {
    private final SpriteSet spriteSet;
 
    protected RisingSmokeParticle(@NotNull ClientLevel world, double x, double y, double z, double vx, double vy, double vz, @NotNull SpriteSet spriteSet) {
+      super(world, x, y, z);
       Intrinsics.checkNotNullParameter(world, "world");
       Intrinsics.checkNotNullParameter(spriteSet, "spriteSet");
-      super(world, x, y, z);
       this.spriteSet = spriteSet;
       this.scale(3.0F);
       this.setSize(0.25F, 0.25F);
@@ -71,8 +71,8 @@ public class RisingSmokeParticle extends TextureSheetParticle {
       private final SpriteSet spriteSet;
 
       public RisingSmokeParticleProvider(@NotNull SpriteSet spriteSet) {
-         Intrinsics.checkNotNullParameter(spriteSet, "spriteSet");
          super();
+         Intrinsics.checkNotNullParameter(spriteSet, "spriteSet");
          this.spriteSet = spriteSet;
       }
 

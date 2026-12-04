@@ -49,8 +49,8 @@ public final class VehicleBeltScreen extends Screen {
    private static final Regex SUFFIX = new Regex("(.+)( #\\d+)");
 
    public VehicleBeltScreen(@NotNull VehicleEntity vehicle, int seat) {
-      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       super((Component)Component.literal("Belts"));
+      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       this.vehicle = vehicle;
       this.seat = seat;
       this.rows = new ArrayList<>();
@@ -461,10 +461,10 @@ public final class VehicleBeltScreen extends Screen {
          int loadedSecondary,
          boolean configured
       ) {
+         super();
          Intrinsics.checkNotNullParameter(weapon, "weapon");
          Intrinsics.checkNotNullParameter(name, "name");
          Intrinsics.checkNotNullParameter(belts, "belts");
-         super();
          this.weapon = weapon;
          this.name = name;
          this.belts = belts;
@@ -495,7 +495,7 @@ public final class VehicleBeltScreen extends Screen {
       }
 
       public final void setPrimary(int var1) {
-         this.primary = value;
+         this.primary = var1;
       }
 
       public final int getSecondary() {
@@ -503,7 +503,7 @@ public final class VehicleBeltScreen extends Screen {
       }
 
       public final void setSecondary(int var1) {
-         this.secondary = value;
+         this.secondary = var1;
       }
 
       public final int getLoadedPrimary() {

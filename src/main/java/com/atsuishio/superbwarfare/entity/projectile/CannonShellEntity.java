@@ -61,9 +61,9 @@ public class CannonShellEntity extends FastThrowableProjectile implements BasicG
    public static final double AP_PASS_RESISTANCE = 0.95;
 
    public CannonShellEntity(@NotNull EntityType<? extends CannonShellEntity> type, @NotNull Level level) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
       this.type = CannonShellEntity.Type.AP;
       this.spreadAmount = 50;
       this.spreadAngle = 15;

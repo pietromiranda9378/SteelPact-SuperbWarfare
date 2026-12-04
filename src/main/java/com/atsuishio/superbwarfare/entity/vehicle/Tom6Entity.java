@@ -32,9 +32,9 @@ import org.joml.Vector4d;
 
 public class Tom6Entity extends GeoVehicleEntity {
    public Tom6Entity(@NotNull EntityType<Tom6Entity> type, @NotNull Level world) {
+      super(type, world);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(world, "world");
-      super(type, world);
    }
 
    public final boolean getHasMelon() {

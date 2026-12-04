@@ -30,8 +30,8 @@ public final class FlareDecoyEntityRenderer extends EntityRenderer<FlareDecoyEnt
    private static final ResourceLocation TEXTURE = Mod.Companion.loc("textures/particle/tap_flare.png");
 
    public FlareDecoyEntityRenderer(@NotNull Context pContext) {
-      Intrinsics.checkNotNullParameter(pContext, "pContext");
       super(pContext);
+      Intrinsics.checkNotNullParameter(pContext, "pContext");
    }
 
    protected int getBlockLightLevel(@NotNull FlareDecoyEntity pEntity, @NotNull BlockPos pPos) {

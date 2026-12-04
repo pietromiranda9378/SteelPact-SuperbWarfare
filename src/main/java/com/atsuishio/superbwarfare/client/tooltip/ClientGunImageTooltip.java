@@ -43,8 +43,8 @@ public class ClientGunImageTooltip implements ClientTooltipComponent {
    public static final int PAGE_SIZE = 4;
 
    public ClientGunImageTooltip(@NotNull GunImageComponent tooltip) {
-      Intrinsics.checkNotNullParameter(tooltip, "tooltip");
       super();
+      Intrinsics.checkNotNullParameter(tooltip, "tooltip");
       this.tipWidth = tooltip.getWidth();
       this.tipHeight = tooltip.getHeight();
       this.stack = tooltip.getStack();

@@ -44,13 +44,13 @@ public final class TrackRenderProfile {
       @NotNull TrackLinkFit linkFit,
       @NotNull TrackAutoProfile auto
    ) {
+      super();
       Intrinsics.checkNotNullParameter(mode, "mode");
       Intrinsics.checkNotNullParameter(evaluationLayout, "evaluationLayout");
       Intrinsics.checkNotNullParameter(sides, "sides");
       Intrinsics.checkNotNullParameter(path, "path");
       Intrinsics.checkNotNullParameter(linkFit, "linkFit");
       Intrinsics.checkNotNullParameter(auto, "auto");
-      super();
       this.mode = mode;
       this.linkCount = linkCount;
       this.phaseDistance = phaseDistance;
@@ -376,12 +376,12 @@ public final class TrackRenderProfile {
       float linkHalfThickness,
       @NotNull TrackLinkFit linkFit
    ) {
+      this(mode, linkCount, phaseDistance, travelScale, evaluationLayout, sides, path, linkHalfThickness, linkFit, null, 512, null);
       Intrinsics.checkNotNullParameter(mode, "mode");
       Intrinsics.checkNotNullParameter(evaluationLayout, "evaluationLayout");
       Intrinsics.checkNotNullParameter(sides, "sides");
       Intrinsics.checkNotNullParameter(path, "path");
       Intrinsics.checkNotNullParameter(linkFit, "linkFit");
-      this(mode, linkCount, phaseDistance, travelScale, evaluationLayout, sides, path, linkHalfThickness, linkFit, null, 512, null);
    }
 
    @JvmOverloads
@@ -395,11 +395,11 @@ public final class TrackRenderProfile {
       @NotNull TrackPathProfile path,
       float linkHalfThickness
    ) {
+      this(mode, linkCount, phaseDistance, travelScale, evaluationLayout, sides, path, linkHalfThickness, null, null, 768, null);
       Intrinsics.checkNotNullParameter(mode, "mode");
       Intrinsics.checkNotNullParameter(evaluationLayout, "evaluationLayout");
       Intrinsics.checkNotNullParameter(sides, "sides");
       Intrinsics.checkNotNullParameter(path, "path");
-      this(mode, linkCount, phaseDistance, travelScale, evaluationLayout, sides, path, linkHalfThickness, null, null, 768, null);
    }
 
    @JvmOverloads
@@ -412,10 +412,10 @@ public final class TrackRenderProfile {
       @NotNull Map<RunningGearSide, TrackSideProfile> sides,
       @NotNull TrackPathProfile path
    ) {
+      this(mode, linkCount, phaseDistance, travelScale, evaluationLayout, sides, path, 0.0F, null, null, 896, null);
       Intrinsics.checkNotNullParameter(mode, "mode");
       Intrinsics.checkNotNullParameter(evaluationLayout, "evaluationLayout");
       Intrinsics.checkNotNullParameter(sides, "sides");
       Intrinsics.checkNotNullParameter(path, "path");
-      this(mode, linkCount, phaseDistance, travelScale, evaluationLayout, sides, path, 0.0F, null, null, 896, null);
    }
 }

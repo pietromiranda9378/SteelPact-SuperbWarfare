@@ -19,9 +19,9 @@ import org.jetbrains.annotations.Nullable;
 
 public final class Kv16Entity extends GeoVehicleEntity {
    public Kv16Entity(@NotNull EntityType<Kv16Entity> type, @NotNull Level world) {
+      super(type, world);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(world, "world");
-      super(type, world);
    }
 
    @NotNull

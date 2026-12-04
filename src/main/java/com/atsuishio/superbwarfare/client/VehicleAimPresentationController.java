@@ -376,8 +376,8 @@ public final class VehicleAimPresentationController {
       private final int selectedWeaponIndex;
 
       public Context(@NotNull UUID controllerId, int seatIndex, int selectedWeaponIndex) {
-         Intrinsics.checkNotNullParameter(controllerId, "controllerId");
          super();
+         Intrinsics.checkNotNullParameter(controllerId, "controllerId");
          this.controllerId = controllerId;
          this.seatIndex = seatIndex;
          this.selectedWeaponIndex = selectedWeaponIndex;
@@ -469,8 +469,8 @@ public final class VehicleAimPresentationController {
       private boolean locked;
 
       public State(@NotNull VehicleAimPresentationController.Context context, float yaw, float pitch, boolean locked) {
-         Intrinsics.checkNotNullParameter(context, "context");
          super();
+         Intrinsics.checkNotNullParameter(context, "context");
          this.context = context;
          this.yaw = yaw;
          this.pitch = pitch;
@@ -487,7 +487,7 @@ public final class VehicleAimPresentationController {
       }
 
       public final void setYaw(float var1) {
-         this.yaw = value;
+         this.yaw = var1;
       }
 
       public final float getPitch() {
@@ -495,7 +495,7 @@ public final class VehicleAimPresentationController {
       }
 
       public final void setPitch(float var1) {
-         this.pitch = value;
+         this.pitch = var1;
       }
 
       public final boolean getLocked() {
@@ -503,7 +503,7 @@ public final class VehicleAimPresentationController {
       }
 
       public final void setLocked(boolean var1) {
-         this.locked = value;
+         this.locked = var1;
       }
 
       @NotNull

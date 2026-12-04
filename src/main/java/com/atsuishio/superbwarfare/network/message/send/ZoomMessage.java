@@ -166,17 +166,7 @@ public final class ZoomMessage extends ServerPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (ZoomMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor("com.atsuishio.superbwarfare.network.message.send.ZoomMessage", INSTANCE, 1);

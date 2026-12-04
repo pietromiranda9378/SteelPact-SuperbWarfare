@@ -69,7 +69,7 @@ public final class ShakeClientMessage extends ClientPacketPayload {
    }
 
    public final void setTime(double var1) {
-      this.time = value;
+      this.time = var1;
    }
 
    public final double getRadius() {
@@ -77,7 +77,7 @@ public final class ShakeClientMessage extends ClientPacketPayload {
    }
 
    public final void setRadius(double var1) {
-      this.radius = value;
+      this.radius = var1;
    }
 
    public final double getAmplitude() {
@@ -85,7 +85,7 @@ public final class ShakeClientMessage extends ClientPacketPayload {
    }
 
    public final void setAmplitude(double var1) {
-      this.amplitude = value;
+      this.amplitude = var1;
    }
 
    public final double getX() {
@@ -93,7 +93,7 @@ public final class ShakeClientMessage extends ClientPacketPayload {
    }
 
    public final void setX(double var1) {
-      this.x = value;
+      this.x = var1;
    }
 
    public final double getY() {
@@ -101,7 +101,7 @@ public final class ShakeClientMessage extends ClientPacketPayload {
    }
 
    public final void setY(double var1) {
-      this.y = value;
+      this.y = var1;
    }
 
    public final double getZ() {
@@ -109,7 +109,7 @@ public final class ShakeClientMessage extends ClientPacketPayload {
    }
 
    public final void setZ(double var1) {
-      this.z = value;
+      this.z = var1;
    }
 
    private final float getShakeStrength() {
@@ -432,17 +432,7 @@ public final class ShakeClientMessage extends ClientPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (ShakeClientMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

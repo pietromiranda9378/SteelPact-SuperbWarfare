@@ -39,6 +39,7 @@ public final class VehicleReticleFamily {
       @NotNull List<? extends ReticleMark> thermalMarks,
       @NotNull List<ReticleReadout> readouts
    ) {
+      super();
       Intrinsics.checkNotNullParameter(id, "id");
       Intrinsics.checkNotNullParameter(title, "title");
       Intrinsics.checkNotNullParameter(scale, "scale");
@@ -48,7 +49,6 @@ public final class VehicleReticleFamily {
       Intrinsics.checkNotNullParameter(dayMarks, "dayMarks");
       Intrinsics.checkNotNullParameter(thermalMarks, "thermalMarks");
       Intrinsics.checkNotNullParameter(readouts, "readouts");
-      super();
       this.id = id;
       this.title = title;
       this.scale = scale;

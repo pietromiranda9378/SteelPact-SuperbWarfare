@@ -451,18 +451,18 @@ public final class AircraftLoadoutHotbar {
                }
 
                String path = var5;
-               return StringsKt.contains$default(path, "extra_small", false, 2, null)
-                     || StringsKt.contains$default(path, "tiny", false, 2, null)
-                     || StringsKt.contains$default(path, "small", false, 2, null)
+               return StringsKt.contains(path, "extra_small", false)
+                     || StringsKt.contains(path, "tiny", false)
+                     || StringsKt.contains(path, "small", false)
                   ? "Small Bomb"
                   : (
-                     StringsKt.contains$default(path, "medium", false, 2, null)
+                     StringsKt.contains(path, "medium", false)
                         ? "Medium Bomb"
                         : (
-                           StringsKt.contains$default(path, "large", false, 2, null)
+                           StringsKt.contains(path, "large", false)
                               ? "Large Bomb"
                               : (
-                                 !StringsKt.contains$default(path, "huge", false, 2, null) && !StringsKt.contains$default(path, "massive", false, 2, null)
+                                 !StringsKt.contains(path, "huge", false) && !StringsKt.contains(path, "massive", false)
                                     ? (
                                        store.getMassKg() > 0.0 && store.getMassKg() <= 350.0
                                           ? "Small Bomb"
@@ -846,8 +846,8 @@ public final class AircraftLoadoutHotbar {
          @Nullable Integer prevArrowX,
          @Nullable Integer nextArrowX
       ) {
-         Intrinsics.checkNotNullParameter(slots, "slots");
          super();
+         Intrinsics.checkNotNullParameter(slots, "slots");
          this.x = x;
          this.y = y;
          this.width = width;
@@ -1100,8 +1100,8 @@ public final class AircraftLoadoutHotbar {
       private final int size;
 
       public PositionedSlot(@NotNull AircraftLoadoutHotbar.Slot slot, int x, int y, int size) {
-         Intrinsics.checkNotNullParameter(slot, "slot");
          super();
+         Intrinsics.checkNotNullParameter(slot, "slot");
          this.slot = slot;
          this.x = x;
          this.y = y;
@@ -1239,9 +1239,9 @@ public final class AircraftLoadoutHotbar {
          double massKg,
          boolean supportsSingleWingShift
       ) {
+         super();
          Intrinsics.checkNotNullParameter(station, "station");
          Intrinsics.checkNotNullParameter(shortType, "shortType");
-         super();
          this.station = station;
          this.store = store;
          this.count = count;
@@ -1467,9 +1467,9 @@ public final class AircraftLoadoutHotbar {
       private final int positionIndex;
 
       public Station(@NotNull AircraftMountView mount, @NotNull Vec3 position, int number, int positionIndex) {
+         super();
          Intrinsics.checkNotNullParameter(mount, "mount");
          Intrinsics.checkNotNullParameter(position, "position");
-         super();
          this.mount = mount;
          this.position = position;
          this.number = number;

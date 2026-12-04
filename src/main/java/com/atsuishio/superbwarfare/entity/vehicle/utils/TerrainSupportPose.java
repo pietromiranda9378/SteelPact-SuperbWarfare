@@ -17,8 +17,8 @@ public final class TerrainSupportPose implements VehiclePoseProvider {
    private List<? extends Pair<? extends Vec3, Double>> contacts;
 
    public TerrainSupportPose(@NotNull VehicleEntity vehicle) {
-      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       super();
+      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       this.vehicle = vehicle;
       this.contacts = CollectionsKt.emptyList();
    }
@@ -30,7 +30,7 @@ public final class TerrainSupportPose implements VehiclePoseProvider {
 
    public final void setContacts(@NotNull List<? extends Pair<? extends Vec3, Double>> var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.contacts = value;
+      this.contacts = var1;
    }
 
    @Override

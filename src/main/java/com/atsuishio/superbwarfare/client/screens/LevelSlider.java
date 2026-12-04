@@ -15,9 +15,9 @@ final class LevelSlider extends AbstractSliderButton {
    private final Function1<Float, Unit> apply;
 
    public LevelSlider(int x, int y, int width, @NotNull String label, float initial, @NotNull Function1<? super Float, Unit> apply) {
+      super(x, y, width, 20, (Component)Component.empty(), initial / 2.0F);
       Intrinsics.checkNotNullParameter(label, "label");
       Intrinsics.checkNotNullParameter(apply, "apply");
-      super(x, y, width, 20, (Component)Component.empty(), initial / 2.0F);
       this.label = label;
       this.apply = apply;
       this.updateMessage();

@@ -29,16 +29,16 @@ public abstract class EnergyMenu extends AbstractContainerMenu {
    private final List<ServerPlayer> usingPlayers;
 
    public EnergyMenu(@NotNull MenuType<?> pMenuType, int pContainerId) {
-      Intrinsics.checkNotNullParameter(pMenuType, "pMenuType");
       super(pMenuType, pContainerId);
+      Intrinsics.checkNotNullParameter(pMenuType, "pMenuType");
       this.containerEnergyDataSlots = new ArrayList<>();
       this.usingPlayers = new ArrayList<>();
    }
 
    public EnergyMenu(@NotNull MenuType<?> pMenuType, int id, @NotNull ContainerEnergyData containerData) {
+      super(pMenuType, id);
       Intrinsics.checkNotNullParameter(pMenuType, "pMenuType");
       Intrinsics.checkNotNullParameter(containerData, "containerData");
-      super(pMenuType, id);
       this.containerEnergyDataSlots = new ArrayList<>();
       this.usingPlayers = new ArrayList<>();
       int i = 0;

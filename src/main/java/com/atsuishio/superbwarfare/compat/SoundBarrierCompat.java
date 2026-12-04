@@ -270,9 +270,9 @@ public final class SoundBarrierCompat {
       private final List<SonicParticleBurst> bursts;
 
       public Capture(@NotNull VehicleEntity vehicle, @NotNull List<SonicParticleBurst> bursts) {
+         super();
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");
          Intrinsics.checkNotNullParameter(bursts, "bursts");
-         super();
          this.vehicle = vehicle;
          this.bursts = bursts;
       }

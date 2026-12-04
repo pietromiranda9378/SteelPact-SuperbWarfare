@@ -16,9 +16,9 @@ import software.bernie.geckolib.core.object.PlayState;
 
 public final class Plz05Entity extends ArtilleryEntity {
    public Plz05Entity(@NotNull EntityType<Plz05Entity> type, @NotNull Level world) {
+      super(type, world);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(world, "world");
-      super(type, world);
    }
 
    @NotNull

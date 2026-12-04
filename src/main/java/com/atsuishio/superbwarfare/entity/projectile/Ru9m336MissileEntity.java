@@ -27,9 +27,9 @@ import org.jetbrains.annotations.Nullable;
 
 public class Ru9m336MissileEntity extends MissileProjectile implements BasicGeoProjectileEntity {
    public Ru9m336MissileEntity(@NotNull EntityType<? extends Ru9m336MissileEntity> type, @NotNull Level level) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
       super.noCulling = true;
    }
 

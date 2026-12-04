@@ -48,8 +48,8 @@ public final class VehicleSettingsScreen extends Screen {
    private int seenRevision;
 
    public VehicleSettingsScreen(@NotNull Screen parent) {
-      Intrinsics.checkNotNullParameter(parent, "parent");
       super((Component)Component.literal("Vehicle Settings"));
+      Intrinsics.checkNotNullParameter(parent, "parent");
       this.parent = parent;
       this.panel = CollectionsKt.emptyList();
       this.seenRevision = -1;

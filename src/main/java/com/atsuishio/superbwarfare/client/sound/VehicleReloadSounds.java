@@ -174,9 +174,9 @@ public final class VehicleReloadSounds {
       private boolean played;
 
       public ReloadSound(@NotNull VehicleReloadSoundMessage origin, @NotNull VehicleEntity vehicle) {
+         super(SoundEvent.createVariableRangeEvent(origin.getSoundEvent()), SoundSource.PLAYERS, RandomSource.create());
          Intrinsics.checkNotNullParameter(origin, "origin");
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");
-         super(SoundEvent.createVariableRangeEvent(origin.getSoundEvent()), SoundSource.PLAYERS, RandomSource.create());
          this.origin = origin;
          this.vehicle = vehicle;
          this.remaining = this.origin.getRemainingTicks();

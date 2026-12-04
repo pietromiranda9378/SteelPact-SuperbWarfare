@@ -235,8 +235,8 @@ public final class GroundVehicleHullHud {
       private ResourceLocation texture;
 
       public Entry(@NotNull CompletableFuture<VehicleHullRaster.Image> future, @Nullable ResourceLocation texture) {
-         Intrinsics.checkNotNullParameter(future, "future");
          super();
+         Intrinsics.checkNotNullParameter(future, "future");
          this.future = future;
          this.texture = texture;
       }
@@ -261,7 +261,7 @@ public final class GroundVehicleHullHud {
       }
 
       public final void setTexture(@Nullable ResourceLocation var1) {
-         this.texture = value;
+         this.texture = var1;
       }
 
       @NotNull

@@ -630,9 +630,9 @@ public final class FixedWingMouseAimInput {
       private final KeyModifier modifier;
 
       public Press(@NotNull Key key, @NotNull KeyModifier modifier) {
+         super();
          Intrinsics.checkNotNullParameter(key, "key");
          Intrinsics.checkNotNullParameter(modifier, "modifier");
-         super();
          this.key = key;
          this.modifier = modifier;
       }

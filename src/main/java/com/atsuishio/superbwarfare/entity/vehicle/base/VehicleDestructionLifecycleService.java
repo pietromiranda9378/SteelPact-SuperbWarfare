@@ -43,8 +43,8 @@ public final class VehicleDestructionLifecycleService {
    private boolean farDeathPublished;
 
    public VehicleDestructionLifecycleService(@NotNull VehicleEntity vehicle) {
-      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       super();
+      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       this.vehicle = vehicle;
    }
 
@@ -54,7 +54,7 @@ public final class VehicleDestructionLifecycleService {
    }
 
    public final void setActiveContext(@Nullable VehicleDestructionContext var1) {
-      this.activeContext = value;
+      this.activeContext = var1;
    }
 
    private final boolean getAircraft() {

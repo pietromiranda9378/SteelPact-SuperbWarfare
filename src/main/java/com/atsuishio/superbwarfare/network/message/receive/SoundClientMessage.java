@@ -81,9 +81,9 @@ public final class SoundClientMessage extends ClientPacketPayload {
       @Nullable String sourceWeapon,
       @Nullable String channel
    ) {
+      super();
       Intrinsics.checkNotNullParameter(location, "location");
       Intrinsics.checkNotNullParameter(sender, "sender");
-      super();
       this.location = location;
       this.x = x;
       this.y = y;
@@ -632,17 +632,7 @@ public final class SoundClientMessage extends ClientPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (SoundClientMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

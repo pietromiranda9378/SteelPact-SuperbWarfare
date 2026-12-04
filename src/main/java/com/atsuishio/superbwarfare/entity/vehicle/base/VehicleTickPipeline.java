@@ -10,8 +10,8 @@ public final class VehicleTickPipeline {
    private final VehicleEntity vehicle;
 
    public VehicleTickPipeline(@NotNull VehicleEntity vehicle) {
-      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       super();
+      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       this.vehicle = vehicle;
    }
 

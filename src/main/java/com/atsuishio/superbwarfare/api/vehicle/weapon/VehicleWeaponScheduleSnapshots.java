@@ -53,7 +53,7 @@ public final class VehicleWeaponScheduleSnapshots {
             $this$encode_u24lambda_u240.append(snapshot.getOverheatTicks()).append(',');
             $this$encode_u24lambda_u240.append(snapshot.getAcceptedSequence()).append(',');
             $this$encode_u24lambda_u240.append(
-               StringsKt.replace$default(StringsKt.replace$default(snapshot.getLastDecision(), ',', '_', false, 4, null), ';', '_', false, 4, null)
+               StringsKt.replace(StringsKt.replace$default(snapshot.getLastDecision(), ',', '_', false, 4, null), ';', '_', false)
             );
          }
 

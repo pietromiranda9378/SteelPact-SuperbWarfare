@@ -11,8 +11,8 @@ import org.jetbrains.annotations.NotNull;
 
 public final class TransientLightRenderer extends EntityRenderer<TransientLightEntity> {
    public TransientLightRenderer(@NotNull Context context) {
-      Intrinsics.checkNotNullParameter(context, "context");
       super(context);
+      Intrinsics.checkNotNullParameter(context, "context");
    }
 
    @NotNull

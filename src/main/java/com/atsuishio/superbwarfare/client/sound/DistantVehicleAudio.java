@@ -269,9 +269,9 @@ public final class DistantVehicleAudio {
       private final Float authoredRange;
 
       public EngineLoop(@NotNull VehicleEntity vehicle, @NotNull SoundEvent sound, boolean jet, @Nullable Float authoredRange) {
+         super(sound, SoundSource.NEUTRAL, RandomSource.create());
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");
          Intrinsics.checkNotNullParameter(sound, "sound");
-         super(sound, SoundSource.NEUTRAL, RandomSource.create());
          this.vehicle = vehicle;
          this.jet = jet;
          this.authoredRange = authoredRange;
@@ -297,7 +297,7 @@ public final class DistantVehicleAudio {
 
       public final void setVehicle(@NotNull VehicleEntity var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.vehicle = value;
+         this.vehicle = var1;
       }
 
       public final boolean getJet() {

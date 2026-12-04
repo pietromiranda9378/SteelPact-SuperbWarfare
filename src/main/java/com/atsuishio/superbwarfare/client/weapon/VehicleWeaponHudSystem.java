@@ -47,11 +47,11 @@ public final class VehicleWeaponHudSystem {
       @NotNull String guidance,
       int multiplier
    ) {
+      super();
       Intrinsics.checkNotNullParameter(weaponId, "weaponId");
       Intrinsics.checkNotNullParameter(displayName, "displayName");
       Intrinsics.checkNotNullParameter(kind, "kind");
       Intrinsics.checkNotNullParameter(guidance, "guidance");
-      super();
       this.slotIndex = slotIndex;
       this.weaponId = weaponId;
       this.displayName = displayName;

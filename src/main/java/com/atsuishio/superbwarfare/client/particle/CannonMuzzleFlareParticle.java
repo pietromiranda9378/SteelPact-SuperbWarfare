@@ -38,9 +38,9 @@ public class CannonMuzzleFlareParticle extends TextureSheetParticle {
       int animationSpeed,
       float sizeAdd
    ) {
+      super(world, x, y, z);
       Intrinsics.checkNotNullParameter(world, "world");
       Intrinsics.checkNotNullParameter(spriteSet, "spriteSet");
-      super(world, x, y, z);
       this.spriteSet = spriteSet;
       FxLights.flash(x, y, z, 9.0, 13.0, 3.0);
       this.setSize(0.35F, 0.35F);
@@ -66,7 +66,7 @@ public class CannonMuzzleFlareParticle extends TextureSheetParticle {
    }
 
    public final void setFade(float var1) {
-      this.fade = value;
+      this.fade = var1;
    }
 
    public final int getAnimationSpeed() {
@@ -74,7 +74,7 @@ public class CannonMuzzleFlareParticle extends TextureSheetParticle {
    }
 
    public final void setAnimationSpeed(int var1) {
-      this.animationSpeed = value;
+      this.animationSpeed = var1;
    }
 
    public final float getSizeAdd() {
@@ -82,7 +82,7 @@ public class CannonMuzzleFlareParticle extends TextureSheetParticle {
    }
 
    public final void setSizeAdd(float var1) {
-      this.sizeAdd = value;
+      this.sizeAdd = var1;
    }
 
    public int getLightColor(float partialTick) {
@@ -113,8 +113,8 @@ public class CannonMuzzleFlareParticle extends TextureSheetParticle {
       private final SpriteSet spriteSet;
 
       public Provider(@NotNull SpriteSet spriteSet) {
-         Intrinsics.checkNotNullParameter(spriteSet, "spriteSet");
          super();
+         Intrinsics.checkNotNullParameter(spriteSet, "spriteSet");
          this.spriteSet = spriteSet;
       }
 

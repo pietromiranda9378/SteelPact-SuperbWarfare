@@ -39,9 +39,9 @@ import org.jetbrains.annotations.Nullable;
 
 public final class PrismTankEntity extends GeoVehicleEntity {
    public PrismTankEntity(@NotNull EntityType<PrismTankEntity> type, @NotNull Level world) {
+      super(type, world);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(world, "world");
-      super(type, world);
       super.noCulling = true;
    }
 

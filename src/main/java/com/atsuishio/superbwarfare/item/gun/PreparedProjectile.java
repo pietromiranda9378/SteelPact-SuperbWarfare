@@ -32,8 +32,8 @@ public final class PreparedProjectile {
       @Nullable TvPhysicalRocketFlight.Configuration physicalTv,
       @Nullable RocketMotorFlight.Motor rocketMotor
    ) {
-      Intrinsics.checkNotNullParameter(entity, "entity");
       super();
+      Intrinsics.checkNotNullParameter(entity, "entity");
       this.entity = entity;
       this.velocity = velocity;
       this.physicalRocket = physicalRocket;
@@ -106,7 +106,7 @@ public final class PreparedProjectile {
    }
 
    public final void setVisualOnly(boolean var1) {
-      this.visualOnly = value;
+      this.visualOnly = var1;
    }
 
    @NotNull

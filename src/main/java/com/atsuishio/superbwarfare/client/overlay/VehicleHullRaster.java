@@ -652,8 +652,8 @@ public final class VehicleHullRaster {
       private final double span;
 
       public Image(int size, @NotNull byte[] alpha, int polygonCount, double centerX, double centerZ, double span) {
-         Intrinsics.checkNotNullParameter(alpha, "alpha");
          super();
+         Intrinsics.checkNotNullParameter(alpha, "alpha");
          this.size = size;
          this.alpha = alpha;
          this.polygonCount = polygonCount;

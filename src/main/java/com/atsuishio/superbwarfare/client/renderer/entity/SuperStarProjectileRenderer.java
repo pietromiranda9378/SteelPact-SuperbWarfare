@@ -28,8 +28,8 @@ public final class SuperStarProjectileRenderer extends EntityRenderer<SuperStarP
    private static final ResourceLocation TEXTURE = Mod.Companion.loc("textures/particle/white_star.png");
 
    public SuperStarProjectileRenderer(@NotNull Context pContext) {
-      Intrinsics.checkNotNullParameter(pContext, "pContext");
       super(pContext);
+      Intrinsics.checkNotNullParameter(pContext, "pContext");
    }
 
    protected int getBlockLightLevel(@NotNull SuperStarProjectileEntity pEntity, @NotNull BlockPos pPos) {

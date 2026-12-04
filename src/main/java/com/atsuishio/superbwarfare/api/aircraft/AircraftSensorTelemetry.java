@@ -336,10 +336,10 @@ public final class AircraftSensorTelemetry {
       public Track(
          @NotNull ServerPlayer operator, @NotNull VehicleEntity aircraft, @NotNull Entity missile, @Nullable UUID target, @Nullable Vec3 point, long sequence
       ) {
+         super();
          Intrinsics.checkNotNullParameter(operator, "operator");
          Intrinsics.checkNotNullParameter(aircraft, "aircraft");
          Intrinsics.checkNotNullParameter(missile, "missile");
-         super();
          this.operator = operator;
          this.aircraft = aircraft;
          this.missile = missile;

@@ -69,9 +69,9 @@ public final class RocketLaunchCloud {
       private final Vec3 velocity;
 
       public Particle(boolean campfire, @NotNull Vec3 position, @NotNull Vec3 velocity) {
+         super();
          Intrinsics.checkNotNullParameter(position, "position");
          Intrinsics.checkNotNullParameter(velocity, "velocity");
-         super();
          this.campfire = campfire;
          this.position = position;
          this.velocity = velocity;

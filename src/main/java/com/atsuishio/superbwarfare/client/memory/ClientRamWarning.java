@@ -127,7 +127,7 @@ public final class ClientRamWarning {
          Intrinsics.checkNotNullExpressionValue(Locale.ROOT, "ROOT");
          var10000 = pointer.toLowerCase(var13);
          Intrinsics.checkNotNullExpressionValue(var10000, "toLowerCase(...)");
-         if (!StringsKt.contains$default(var10000, "win", false, 2, null)) {
+         if (!StringsKt.contains(var10000, "win", false)) {
             int $i$a$_check_ClientRamWarning$currentCommand$1 = 0;
             String var10 = "Original Java arguments are unavailable";
             throw new IllegalStateException(var10.toString());
@@ -166,7 +166,7 @@ public final class ClientRamWarning {
       Intrinsics.checkNotNullExpressionValue(Locale.ROOT, "ROOT");
       var10000 = proc.toLowerCase(var8);
       Intrinsics.checkNotNullExpressionValue(var10000, "toLowerCase(...)");
-      if (StringsKt.contains$default(var10000, "win", false, 2, null)) {
+      if (StringsKt.contains(var10000, "win", false)) {
          char[] buffer = new char[32768];
          Function var11 = Function.getFunction("kernel32", "GetCurrentDirectoryW", 63);
          Serializable[] var3 = new Serializable[]{buffer.length, buffer};
@@ -217,7 +217,7 @@ public final class ClientRamWarning {
       for (Class type : (List)destination$iv$iv) {
          String var30 = type.getName();
          Intrinsics.checkNotNullExpressionValue(var30, "getName(...)");
-         String entry = StringsKt.replace$default(var30, '.', '/', false, 4, null) + ".class";
+         String entry = StringsKt.replace(var30, '.', '/', false) + ".class";
          Path destination = path.resolve(entry);
          Files.createDirectories(destination.getParent());
          destination$iv$iv = type.getResourceAsStream("/" + entry);
@@ -267,7 +267,7 @@ public final class ClientRamWarning {
             Object element$iv = $this$mapTo$iv$iv.next();
             String it = (String)element$iv;
             int $i$a$_firstOrNull_ClientRamWarning$preserveNatives$prefix$1 = 0;
-            if (StringsKt.startsWith$default((String)command.get(index), it, false, 2, null)) {
+            if (StringsKt.startsWith((String)command.get(index), it, false)) {
                var10000 = element$iv;
                break;
             }
@@ -338,9 +338,9 @@ public final class ClientRamWarning {
                            Intrinsics.checkNotNullExpressionValue(var10000, "toLowerCase(...)");
                            String name = (String)var10000;
                            int $i$a$_let_ClientRamWarning$preserveNatives$paths$1$2$1 = 0;
-                           if (StringsKt.contains$default(name, "lwjgl", false, 2, null)
-                              || StringsKt.contains$default(name, "glfw", false, 2, null)
-                              || StringsKt.contains$default(name, "openal", false, 2, null)) {
+                           if (StringsKt.contains(name, "lwjgl", false)
+                              || StringsKt.contains(name, "glfw", false)
+                              || StringsKt.contains(name, "openal", false)) {
                               var69 = false;
                               break;
                            }
@@ -496,7 +496,7 @@ public final class ClientRamWarning {
                   Intrinsics.checkNotNullExpressionValue(Locale.ROOT, "ROOT");
                   String var84 = var42.toLowerCase(var83);
                   Intrinsics.checkNotNullExpressionValue(var84, "toLowerCase(...)");
-                  boolean windows = StringsKt.contains$default(var84, "win", false, 2, null);
+                  boolean windows = StringsKt.contains(var84, "win", false);
                   String var85 = System.getProperty("java.home");
                   String[] var44 = new String[]{"bin", windows ? "javaw.exe" : "java"};
                   Path javax = Path.of(var85, var44);
@@ -653,10 +653,10 @@ public final class ClientRamWarning {
          Intrinsics.checkNotNullExpressionValue(var5, "toLowerCase(...)");
          String it = var5;
          int $i$a$_let_ClientRamWarning$preserveNatives$paths$1$files$1$1$1 = 0;
-         if (StringsKt.endsWith$default(it, ".dll", false, 2, null)
-            || StringsKt.endsWith$default(it, ".so", false, 2, null)
-            || StringsKt.endsWith$default(it, ".dylib", false, 2, null)
-            || StringsKt.endsWith$default(it, ".jnilib", false, 2, null)) {
+         if (StringsKt.endsWith(it, ".dll", false)
+            || StringsKt.endsWith(it, ".so", false)
+            || StringsKt.endsWith(it, ".dylib", false)
+            || StringsKt.endsWith(it, ".jnilib", false)) {
             return true;
          }
       }
@@ -689,7 +689,7 @@ public final class ClientRamWarning {
       }
 
       public final void setHelper$superbwarfare(@Nullable Process var1) {
-         this.helper = value;
+         this.helper = var1;
       }
 
       @Nullable
@@ -698,7 +698,7 @@ public final class ClientRamWarning {
       }
 
       public final void setTemporary$superbwarfare(@Nullable Path var1) {
-         this.temporary = value;
+         this.temporary = var1;
       }
 
       public final boolean getCommitted$superbwarfare() {
@@ -706,7 +706,7 @@ public final class ClientRamWarning {
       }
 
       public final void setCommitted$superbwarfare(boolean var1) {
-         this.committed = value;
+         this.committed = var1;
       }
 
       public final void cancel() {

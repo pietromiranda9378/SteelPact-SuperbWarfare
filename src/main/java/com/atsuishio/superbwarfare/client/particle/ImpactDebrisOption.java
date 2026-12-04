@@ -83,8 +83,8 @@ public final class ImpactDebrisOption implements ParticleOptions {
    };
 
    public ImpactDebrisOption(@NotNull BlockState state, float nx, float ny, float nz, float speed) {
-      Intrinsics.checkNotNullParameter(state, "state");
       super();
+      Intrinsics.checkNotNullParameter(state, "state");
       this.state = state;
       this.nx = nx;
       this.ny = ny;
@@ -114,9 +114,9 @@ public final class ImpactDebrisOption implements ParticleOptions {
    }
 
    public ImpactDebrisOption(@NotNull BlockState state, @NotNull Vec3 normal, double speed) {
+      this(state, (float)normal.x, (float)normal.y, (float)normal.z, (float)speed);
       Intrinsics.checkNotNullParameter(state, "state");
       Intrinsics.checkNotNullParameter(normal, "normal");
-      this(state, (float)normal.x, (float)normal.y, (float)normal.z, (float)speed);
    }
 
    @NotNull

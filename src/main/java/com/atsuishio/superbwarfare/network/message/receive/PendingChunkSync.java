@@ -12,8 +12,8 @@ final class PendingChunkSync {
    private final HashMap<String, Object> merged;
 
    public PendingChunkSync(long syncId, int total, int nextIndex, @NotNull HashMap<String, Object> merged) {
-      Intrinsics.checkNotNullParameter(merged, "merged");
       super();
+      Intrinsics.checkNotNullParameter(merged, "merged");
       this.syncId = syncId;
       this.total = total;
       this.nextIndex = nextIndex;
@@ -33,7 +33,7 @@ final class PendingChunkSync {
    }
 
    public final void setNextIndex(int var1) {
-      this.nextIndex = value;
+      this.nextIndex = var1;
    }
 
    @NotNull

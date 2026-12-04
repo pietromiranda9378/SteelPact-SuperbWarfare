@@ -85,8 +85,8 @@ public final class MeleeAttackMessage extends ServerPacketPayload {
    private static final MeleeAttackMessage.Companion.CooldownTracker cooldownTracker = new MeleeAttackMessage.Companion.CooldownTracker();
 
    public MeleeAttackMessage(@NotNull List<UUID> uuidList) {
-      Intrinsics.checkNotNullParameter(uuidList, "uuidList");
       super();
+      Intrinsics.checkNotNullParameter(uuidList, "uuidList");
       this.uuidList = uuidList;
    }
 
@@ -412,17 +412,7 @@ public final class MeleeAttackMessage extends ServerPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (MeleeAttackMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

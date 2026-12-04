@@ -39,9 +39,9 @@ public class CustomCloudParticle extends TextureSheetParticle {
       boolean cooldown,
       boolean light
    ) {
+      super(world, x, y, z);
       Intrinsics.checkNotNullParameter(world, "world");
       Intrinsics.checkNotNullParameter(spriteSet, "spriteSet");
-      super(world, x, y, z);
       this.spriteSet = spriteSet;
       this.distantLight = new DistantParticleLight();
       this.setSize(0.4F, 0.4F);
@@ -115,8 +115,8 @@ public class CustomCloudParticle extends TextureSheetParticle {
       private final SpriteSet spriteSet;
 
       public Provider(@NotNull SpriteSet spriteSet) {
-         Intrinsics.checkNotNullParameter(spriteSet, "spriteSet");
          super();
+         Intrinsics.checkNotNullParameter(spriteSet, "spriteSet");
          this.spriteSet = spriteSet;
       }
 

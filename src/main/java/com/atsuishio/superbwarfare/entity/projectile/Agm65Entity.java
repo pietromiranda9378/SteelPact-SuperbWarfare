@@ -34,9 +34,9 @@ import org.jetbrains.annotations.Nullable;
 
 public class Agm65Entity extends MissileProjectile implements BasicGeoProjectileEntity {
    public Agm65Entity(@NotNull EntityType<? extends Agm65Entity> type, @NotNull Level level) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
       super.noCulling = true;
       this.setDamageValue(825.0F);
       this.setExplosionDamageValue(135.0F);

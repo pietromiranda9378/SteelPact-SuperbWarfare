@@ -54,8 +54,8 @@ public final class AircraftTerrainCollisionService {
    private Vec3 gearTravelDirection;
 
    public AircraftTerrainCollisionService(@NotNull VehicleEntity vehicle) {
-      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       super();
+      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       this.vehicle = vehicle;
       this.probe = new FixedWingWorldContactProbe(this.vehicle);
       this.gearImpactGate = new AircraftGearImpactGate(0.0, 1, null);

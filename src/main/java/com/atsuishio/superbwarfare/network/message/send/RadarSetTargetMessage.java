@@ -50,8 +50,8 @@ public final class RadarSetTargetMessage extends ServerPacketPayload {
    private final UUID target;
 
    public RadarSetTargetMessage(@NotNull UUID target) {
-      Intrinsics.checkNotNullParameter(target, "target");
       super();
+      Intrinsics.checkNotNullParameter(target, "target");
       this.target = target;
    }
 
@@ -235,17 +235,7 @@ public final class RadarSetTargetMessage extends ServerPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (RadarSetTargetMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

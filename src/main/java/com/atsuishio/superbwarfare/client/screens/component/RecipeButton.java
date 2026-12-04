@@ -22,9 +22,9 @@ public final class RecipeButton extends Button {
    private boolean isSelected;
 
    public RecipeButton(int x, int y, @NotNull ItemStack stack, @NotNull OnPress onPress) {
+      super(x, y, 80, 18, (Component)Component.empty(), onPress, Button.DEFAULT_NARRATION);
       Intrinsics.checkNotNullParameter(stack, "stack");
       Intrinsics.checkNotNullParameter(onPress, "onPress");
-      super(x, y, 80, 18, (Component)Component.empty(), onPress, Button.DEFAULT_NARRATION);
       this.stack = stack;
    }
 

@@ -52,9 +52,9 @@ public class HandGrenadeEntity extends FastThrowableProjectile implements BasicG
    }
 
    public HandGrenadeEntity(@NotNull EntityType<? extends HandGrenadeEntity> type, @NotNull Level level) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
       super.noCulling = true;
       this.setDamageValue(1.0F);
       this.setExplosionDamageValue(((Number)ExplosionConfig.M67_GRENADE_EXPLOSION_DAMAGE.get()).intValue());
@@ -62,9 +62,9 @@ public class HandGrenadeEntity extends FastThrowableProjectile implements BasicG
    }
 
    public HandGrenadeEntity(@NotNull EntityType<? extends HandGrenadeEntity> type, double x, double y, double z, @NotNull Level level) {
+      super(type, x, y, z, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, x, y, z, level);
       super.noCulling = true;
       this.setDamageValue(1.0F);
       this.setExplosionDamageValue(((Number)ExplosionConfig.M67_GRENADE_EXPLOSION_DAMAGE.get()).intValue());

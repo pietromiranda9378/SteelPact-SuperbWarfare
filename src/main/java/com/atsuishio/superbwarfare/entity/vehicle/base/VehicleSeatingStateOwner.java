@@ -15,8 +15,8 @@ public final class VehicleSeatingStateOwner<T> {
    private boolean resizing;
 
    public VehicleSeatingStateOwner(@NotNull List<T> slots) {
-      Intrinsics.checkNotNullParameter(slots, "slots");
       super();
+      Intrinsics.checkNotNullParameter(slots, "slots");
       this.slots = slots;
    }
 

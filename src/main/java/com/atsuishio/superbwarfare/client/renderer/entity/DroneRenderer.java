@@ -36,8 +36,8 @@ public final class DroneRenderer extends GeoEntityRenderer<DroneEntity> {
    private int attachedTick;
 
    public DroneRenderer(@NotNull Context renderManager) {
-      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
       super(renderManager, new DroneModel());
+      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
       this.entityNameCache = "";
       this.attachedTick = Integer.MAX_VALUE;
       this.addRenderLayer(new DroneLayer((GeoRenderer<DroneEntity>)this));

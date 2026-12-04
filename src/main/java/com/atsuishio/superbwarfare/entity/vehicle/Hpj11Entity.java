@@ -24,9 +24,9 @@ public final class Hpj11Entity extends AutoAimableEntity {
    public static final float FULL_TURN = (float) (Math.PI * 2);
 
    public Hpj11Entity(@NotNull EntityType<Hpj11Entity> type, @NotNull Level world) {
+      super(type, world);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(world, "world");
-      super(type, world);
    }
 
    public final float getBarrelRoll() {
@@ -34,7 +34,7 @@ public final class Hpj11Entity extends AutoAimableEntity {
    }
 
    public final void setBarrelRoll(float var1) {
-      this.barrelRoll = value;
+      this.barrelRoll = var1;
    }
 
    public final float getPrevBarrelRoll() {
@@ -42,7 +42,7 @@ public final class Hpj11Entity extends AutoAimableEntity {
    }
 
    public final void setPrevBarrelRoll(float var1) {
-      this.prevBarrelRoll = value;
+      this.prevBarrelRoll = var1;
    }
 
    @Override

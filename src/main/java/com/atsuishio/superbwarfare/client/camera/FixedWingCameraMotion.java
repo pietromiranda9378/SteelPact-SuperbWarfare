@@ -140,7 +140,7 @@ public final class FixedWingCameraMotion {
       }
 
       public final void setValue(double var1) {
-         this.value = value;
+         this.value = var1;
       }
 
       public final double getVelocity() {
@@ -148,7 +148,7 @@ public final class FixedWingCameraMotion {
       }
 
       public final void setVelocity(double var1) {
-         this.velocity = value;
+         this.velocity = var1;
       }
 
       public final void advance(double target, double seconds, double frequency) {

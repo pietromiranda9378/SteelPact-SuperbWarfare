@@ -165,10 +165,10 @@ public final class VehicleNativeLoopSoundLifecycle {
       public ActiveLoop(
          @NotNull VehicleEntity vehicle, @NotNull ClientLevel level, @NotNull VehicleSoundInstance sound, long lastSeenGameTime, long nextRetryGameTime
       ) {
+         super();
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");
          Intrinsics.checkNotNullParameter(level, "level");
          Intrinsics.checkNotNullParameter(sound, "sound");
-         super();
          this.vehicle = vehicle;
          this.level = level;
          this.sound = sound;
@@ -196,7 +196,7 @@ public final class VehicleNativeLoopSoundLifecycle {
       }
 
       public final void setLastSeenGameTime(long var1) {
-         this.lastSeenGameTime = value;
+         this.lastSeenGameTime = var1;
       }
 
       public final long getNextRetryGameTime() {
@@ -339,9 +339,9 @@ public final class VehicleNativeLoopSoundLifecycle {
       private final VehicleNativeLoopSoundLifecycle.Channel channel;
 
       public Key(@NotNull UUID vehicleUuid, @NotNull VehicleNativeLoopSoundLifecycle.Channel channel) {
+         super();
          Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
          Intrinsics.checkNotNullParameter(channel, "channel");
-         super();
          this.vehicleUuid = vehicleUuid;
          this.channel = channel;
       }

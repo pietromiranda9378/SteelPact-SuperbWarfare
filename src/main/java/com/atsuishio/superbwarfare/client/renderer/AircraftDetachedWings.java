@@ -1038,8 +1038,8 @@ public final class AircraftDetachedWings {
       private final long started;
 
       public Key(@NotNull UUID id, int side, long started) {
-         Intrinsics.checkNotNullParameter(id, "id");
          super();
+         Intrinsics.checkNotNullParameter(id, "id");
          this.id = id;
          this.side = side;
          this.started = started;
@@ -1142,11 +1142,11 @@ public final class AircraftDetachedWings {
          @NotNull UUID owner,
          boolean fuselage
       ) {
+         super();
          Intrinsics.checkNotNullParameter(motion, "motion");
          Intrinsics.checkNotNullParameter(visual, "visual");
          Intrinsics.checkNotNullParameter(halfExtents, "halfExtents");
          Intrinsics.checkNotNullParameter(owner, "owner");
-         super();
          this.motion = motion;
          this.visual = visual;
          this.radius = radius;
@@ -1188,7 +1188,7 @@ public final class AircraftDetachedWings {
       }
 
       public final void setReported(boolean var1) {
-         this.reported = value;
+         this.reported = var1;
       }
 
       @NotNull

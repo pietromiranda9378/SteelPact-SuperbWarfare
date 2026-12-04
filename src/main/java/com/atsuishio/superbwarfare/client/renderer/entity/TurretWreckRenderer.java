@@ -41,8 +41,8 @@ public final class TurretWreckRenderer extends EntityRenderer<TurretWreckEntity>
    private static final ResourceLocation TEXTURE = Mod.Companion.loc("textures/entity/empty.png");
 
    public TurretWreckRenderer(@NotNull Context renderManager) {
-      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
       super(renderManager);
+      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
       this.visualHost = new TurretWreckVisualHost();
       super.shadowRadius = 1.0F;
    }

@@ -29,8 +29,8 @@ public final class C4Renderer extends EntityRenderer<C4Entity> {
    private static final ResourceLocation TEXTURE_ALTER = Mod.Companion.loc("textures/bedrock/projectile/c4_alter.png");
 
    public C4Renderer(@NotNull Context renderManager) {
-      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
       super(renderManager);
+      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
       super.shadowRadius = 0.0F;
    }
 

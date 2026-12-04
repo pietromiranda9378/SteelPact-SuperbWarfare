@@ -68,10 +68,10 @@ public final class ProjectileExhaustPresentation {
       private final double age;
 
       public Segment(@NotNull Vec3 start, @NotNull Vec3 end, @NotNull Vec3 velocity, double previousAge, double age) {
+         super();
          Intrinsics.checkNotNullParameter(start, "start");
          Intrinsics.checkNotNullParameter(end, "end");
          Intrinsics.checkNotNullParameter(velocity, "velocity");
-         super();
          this.start = start;
          this.end = end;
          this.velocity = velocity;

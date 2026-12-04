@@ -23,8 +23,8 @@ public sealed interface ReticleMark permits ReticleMark.Stroke, ReticleMark.Text
       private final ReticleAnchor anchor;
 
       public Circle(double cx, double cy, double radius, double weight, @Nullable Integer ink, @NotNull ReticleAnchor anchor) {
-         Intrinsics.checkNotNullParameter(anchor, "anchor");
          super();
+         Intrinsics.checkNotNullParameter(anchor, "anchor");
          this.cx = cx;
          this.cy = cy;
          this.radius = radius;
@@ -185,8 +185,8 @@ public sealed interface ReticleMark permits ReticleMark.Stroke, ReticleMark.Text
       private final ReticleAnchor anchor;
 
       public Line(double x0, double y0, double x1, double y1, double weight, @Nullable Integer ink, @NotNull ReticleAnchor anchor) {
-         Intrinsics.checkNotNullParameter(anchor, "anchor");
          super();
+         Intrinsics.checkNotNullParameter(anchor, "anchor");
          this.x0 = x0;
          this.y0 = y0;
          this.x1 = x1;
@@ -363,9 +363,9 @@ public sealed interface ReticleMark permits ReticleMark.Stroke, ReticleMark.Text
       private final ReticleAnchor anchor;
 
       public Path(@NotNull List<Double> points, double weight, @Nullable Integer ink, @NotNull ReticleAnchor anchor) {
+         super();
          Intrinsics.checkNotNullParameter(points, "points");
          Intrinsics.checkNotNullParameter(anchor, "anchor");
-         super();
          this.points = points;
          this.weight = weight;
          this.ink = ink;
@@ -489,10 +489,10 @@ public sealed interface ReticleMark permits ReticleMark.Stroke, ReticleMark.Text
       private final ReticleAnchor anchor;
 
       public Text(@NotNull String text, double x, double y, double size, @NotNull ReticleTextAlign align, @Nullable Integer ink, @NotNull ReticleAnchor anchor) {
+         super();
          Intrinsics.checkNotNullParameter(text, "text");
          Intrinsics.checkNotNullParameter(align, "align");
          Intrinsics.checkNotNullParameter(anchor, "anchor");
-         super();
          this.text = text;
          this.x = x;
          this.y = y;
@@ -684,9 +684,9 @@ public sealed interface ReticleMark permits ReticleMark.Stroke, ReticleMark.Text
       private final ReticleAnchor anchor;
 
       public Triangle(@NotNull List<Double> points, @Nullable Integer ink, @NotNull ReticleAnchor anchor) {
+         super();
          Intrinsics.checkNotNullParameter(points, "points");
          Intrinsics.checkNotNullParameter(anchor, "anchor");
-         super();
          this.points = points;
          this.ink = ink;
          this.anchor = anchor;

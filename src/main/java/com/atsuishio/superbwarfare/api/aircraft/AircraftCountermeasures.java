@@ -132,8 +132,8 @@ public final class AircraftCountermeasures {
    );
 
    public AircraftCountermeasures(@NotNull VehicleEntity vehicle) {
-      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       super();
+      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       this.vehicle = vehicle;
       this.state = new AircraftCountermeasureState();
       this.sentLevels = -1;
@@ -1265,8 +1265,8 @@ public final class AircraftCountermeasures {
       private final long cadence;
 
       public ToneSpec(@NotNull SoundEvent sound, float volume, float pitch, long cadence) {
-         Intrinsics.checkNotNullParameter(sound, "sound");
          super();
+         Intrinsics.checkNotNullParameter(sound, "sound");
          this.sound = sound;
          this.volume = volume;
          this.pitch = pitch;

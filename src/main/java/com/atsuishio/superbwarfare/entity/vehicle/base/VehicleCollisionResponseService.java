@@ -47,8 +47,8 @@ public final class VehicleCollisionResponseService {
    public static final double MERGED_DEPTH = 0.3;
 
    public VehicleCollisionResponseService(@NotNull VehicleEntity vehicle) {
-      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       super();
+      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       this.vehicle = vehicle;
       this.resolvedTick = new HashMap<>();
       this.lastHit = new HashMap<>();

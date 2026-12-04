@@ -86,10 +86,10 @@ public final class VehicleGeometricZeroDistanceAckMessage extends ClientPacketPa
       int sourceTransformSequence,
       long sourceTransformServerTick
    ) {
+      super();
       Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
       Intrinsics.checkNotNullParameter(dimension, "dimension");
       Intrinsics.checkNotNullParameter(status, "status");
-      super();
       this.vehicleId = vehicleId;
       this.vehicleUuid = vehicleUuid;
       this.dimension = dimension;
@@ -751,17 +751,7 @@ public final class VehicleGeometricZeroDistanceAckMessage extends ClientPacketPa
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (VehicleGeometricZeroDistanceAckMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

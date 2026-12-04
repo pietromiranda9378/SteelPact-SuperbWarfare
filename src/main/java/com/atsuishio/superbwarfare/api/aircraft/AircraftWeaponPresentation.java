@@ -16,10 +16,10 @@ public final class AircraftWeaponPresentation {
    private final String guidance;
 
    public AircraftWeaponPresentation(@NotNull String category, @NotNull String name, int ammo, int capacity, @NotNull String guidance) {
+      super();
       Intrinsics.checkNotNullParameter(category, "category");
       Intrinsics.checkNotNullParameter(name, "name");
       Intrinsics.checkNotNullParameter(guidance, "guidance");
-      super();
       this.category = category;
       this.name = name;
       this.ammo = ammo;

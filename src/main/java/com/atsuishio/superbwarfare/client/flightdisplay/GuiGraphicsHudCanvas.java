@@ -12,8 +12,8 @@ public final class GuiGraphicsHudCanvas implements HudCanvas {
    private DisplayDraw.Shapes batch;
 
    public GuiGraphicsHudCanvas(@NotNull GuiGraphics g) {
-      Intrinsics.checkNotNullParameter(g, "g");
       super();
+      Intrinsics.checkNotNullParameter(g, "g");
       this.g = g;
    }
 

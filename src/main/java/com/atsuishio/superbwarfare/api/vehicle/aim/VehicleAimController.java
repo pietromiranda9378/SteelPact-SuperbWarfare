@@ -124,8 +124,8 @@ public final class VehicleAimController {
    private static final float PITCH_LIMIT_EPSILON = 1.0E-4F;
 
    public VehicleAimController(@NotNull VehicleEntity vehicle) {
-      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       super();
+      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       this.vehicle = vehicle;
       this.snapshots = new EnumMap<>(VehicleAimChannel.class);
       this.clientPresentationTimeline = new VehicleAimPresentationTimeline();
@@ -1682,7 +1682,7 @@ public final class VehicleAimController {
                   return true;
                } else {
                   String rawType = StringsKt.trim(data.get(GunProp.PROJECTILE).getItemId()).toString();
-                  return StringsKt.contains$default(rawType, "missile", false, 2, null) || StringsKt.contains$default(rawType, "atgm", false, 2, null);
+                  return StringsKt.contains(rawType, "missile", false) || StringsKt.contains(rawType, "atgm", false);
                }
             }
          }
@@ -3049,9 +3049,9 @@ public final class VehicleAimController {
       private final Double ownerDistanceLimitBlocks;
 
       public FcsNominalModel(@NotNull NominalBlockCollisionModel collision, @NotNull NominalMotionModel motion, @Nullable Double ownerDistanceLimitBlocks) {
+         super();
          Intrinsics.checkNotNullParameter(collision, "collision");
          Intrinsics.checkNotNullParameter(motion, "motion");
-         super();
          this.collision = collision;
          this.motion = motion;
          this.ownerDistanceLimitBlocks = ownerDistanceLimitBlocks;
@@ -3160,9 +3160,9 @@ public final class VehicleAimController {
       private final VehicleAimProfile profile;
 
       public LiveTurretContext(@NotNull Entity controller, int seatIndex, int weaponIndex, @NotNull VehicleAimProfile profile) {
+         super();
          Intrinsics.checkNotNullParameter(controller, "controller");
          Intrinsics.checkNotNullParameter(profile, "profile");
-         super();
          this.controller = controller;
          this.seatIndex = seatIndex;
          this.weaponIndex = weaponIndex;
@@ -3279,8 +3279,8 @@ public final class VehicleAimController {
       private final int seatIndex;
 
       public StabilizerContext(@NotNull UUID controller, int seatIndex) {
-         Intrinsics.checkNotNullParameter(controller, "controller");
          super();
+         Intrinsics.checkNotNullParameter(controller, "controller");
          this.controller = controller;
          this.seatIndex = seatIndex;
       }
@@ -3353,8 +3353,8 @@ public final class VehicleAimController {
       private final VehicleGunStabilizerSpec spec;
 
       public StabilizerResidual(float yaw, float pitch, @NotNull VehicleGunStabilizerSpec spec) {
-         Intrinsics.checkNotNullParameter(spec, "spec");
          super();
+         Intrinsics.checkNotNullParameter(spec, "spec");
          this.yaw = yaw;
          this.pitch = pitch;
          this.spec = spec;

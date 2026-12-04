@@ -174,9 +174,9 @@ public final class AircraftLoadoutLayout {
       private final int y;
 
       public Anchor(@NotNull String id, @NotNull String name, int x, int y) {
+         super();
          Intrinsics.checkNotNullParameter(id, "id");
          Intrinsics.checkNotNullParameter(name, "name");
-         super();
          this.id = id;
          this.name = name;
          this.x = x;
@@ -286,8 +286,8 @@ public final class AircraftLoadoutLayout {
       private final int y;
 
       public Placement(@NotNull AircraftLoadoutLayout.Anchor anchor, int x, int y) {
-         Intrinsics.checkNotNullParameter(anchor, "anchor");
          super();
+         Intrinsics.checkNotNullParameter(anchor, "anchor");
          this.anchor = anchor;
          this.x = x;
          this.y = y;

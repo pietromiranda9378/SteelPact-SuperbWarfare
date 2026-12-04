@@ -219,7 +219,7 @@ public final class AircraftDamageSections {
       if (Intrinsics.areEqual(id.getNamespace(), "superbwarfare")) {
          String var10000 = id.getPath();
          Intrinsics.checkNotNullExpressionValue(var10000, "getPath(...)");
-         if (StringsKt.startsWith$default(var10000, "sec_", false, 2, null)) {
+         if (StringsKt.startsWith(var10000, "sec_", false)) {
             var10000 = id.getPath();
             Intrinsics.checkNotNullExpressionValue(var10000, "getPath(...)");
             int cut = StringsKt.lastIndexOf$default(var10000, '_', 0, false, 6, null);
@@ -1400,13 +1400,13 @@ public final class AircraftDamageSections {
          int index = ((Number)var1.component2()).intValue();
          float shade = 1.0F - 0.2F * index;
          float[] var11;
-         if (StringsKt.startsWith$default(part, "wing", false, 2, null)) {
+         if (StringsKt.startsWith(part, "wing", false)) {
             float[] var5 = new float[]{0.0F, 0.85F * shade, 1.0F * shade};
             var11 = var5;
-         } else if (StringsKt.startsWith$default(part, "elevator", false, 2, null)) {
+         } else if (StringsKt.startsWith(part, "elevator", false)) {
             float[] var6 = new float[]{1.0F * shade, 0.85F * shade, 0.0F};
             var11 = var6;
-         } else if (StringsKt.startsWith$default(part, "rudder", false, 2, null)) {
+         } else if (StringsKt.startsWith(part, "rudder", false)) {
             float[] var7 = new float[]{1.0F * shade, 0.0F, 1.0F * shade};
             var11 = var7;
          } else if (Intrinsics.areEqual(part, "tail")) {
@@ -2471,8 +2471,8 @@ public final class AircraftDamageSections {
       private final double distance;
 
       public BlastTarget(@NotNull ResourceLocation id, double distance) {
-         Intrinsics.checkNotNullParameter(id, "id");
          super();
+         Intrinsics.checkNotNullParameter(id, "id");
          this.id = id;
          this.distance = distance;
       }
@@ -2554,8 +2554,8 @@ public final class AircraftDamageSections {
       public final boolean engine;
 
       public DebugBox(@NotNull OBB box, float red, float green, float blue, boolean engine) {
-         Intrinsics.checkNotNullParameter(box, "box");
          super();
+         Intrinsics.checkNotNullParameter(box, "box");
          this.box = box;
          this.red = red;
          this.green = green;

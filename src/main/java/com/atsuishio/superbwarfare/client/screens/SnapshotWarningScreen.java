@@ -43,8 +43,8 @@ public final class SnapshotWarningScreen extends Screen {
    private static boolean firstTimeStart;
 
    public SnapshotWarningScreen(@NotNull Screen lastScreen) {
-      Intrinsics.checkNotNullParameter(lastScreen, "lastScreen");
       super((Component)Component.translatable("warning.superbwarfare.title.snapshot").withStyle(ChatFormatting.BOLD));
+      Intrinsics.checkNotNullParameter(lastScreen, "lastScreen");
       this.lastScreen = lastScreen;
       MultiLineLabel var10001 = MultiLineLabel.EMPTY;
       Intrinsics.checkNotNullExpressionValue(MultiLineLabel.EMPTY, "EMPTY");
@@ -125,7 +125,7 @@ public final class SnapshotWarningScreen extends Screen {
       }
 
       public final void setFirstTimeStart(boolean var1) {
-         SnapshotWarningScreen.firstTimeStart = value;
+         SnapshotWarningScreen.firstTimeStart = var1;
       }
 
       @SubscribeEvent(priority = EventPriority.HIGH)
@@ -140,7 +140,7 @@ public final class SnapshotWarningScreen extends Screen {
                   Intrinsics.checkNotNullExpressionValue(var3, "toString(...)");
                   String var4 = var3.toLowerCase(Locale.ROOT);
                   Intrinsics.checkNotNullExpressionValue(var4, "toLowerCase(...)");
-                  if (StringsKt.contains$default(var4, "snapshot", false, 2, null)) {
+                  if (StringsKt.contains(var4, "snapshot", false)) {
                      Minecraft var5 = MinecraftUtil.getMc();
                      Screen var10003 = event.getScreen();
                      Intrinsics.checkNotNullExpressionValue(var10003, "getScreen(...)");

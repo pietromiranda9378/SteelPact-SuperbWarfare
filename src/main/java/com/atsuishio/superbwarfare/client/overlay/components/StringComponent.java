@@ -25,11 +25,11 @@ public final class StringComponent extends BaseComponent {
       int color,
       boolean dropShadow
    ) {
+      super(baseAnchorPoint, componentAnchorPoint);
       Intrinsics.checkNotNullParameter(baseAnchorPoint, "baseAnchorPoint");
       Intrinsics.checkNotNullParameter(componentAnchorPoint, "componentAnchorPoint");
       Intrinsics.checkNotNullParameter(font, "font");
       Intrinsics.checkNotNullParameter(component, "component");
-      super(baseAnchorPoint, componentAnchorPoint);
       this.font = font;
       this.component = component;
       this.color = color;
@@ -72,7 +72,7 @@ public final class StringComponent extends BaseComponent {
 
    public final void setFont(@NotNull Font var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.font = value;
+      this.font = var1;
    }
 
    @NotNull
@@ -82,7 +82,7 @@ public final class StringComponent extends BaseComponent {
 
    public final void setComponent(@NotNull MutableComponent var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.component = value;
+      this.component = var1;
    }
 
    public final int getColor() {
@@ -90,7 +90,7 @@ public final class StringComponent extends BaseComponent {
    }
 
    public final void setColor(int var1) {
-      this.color = value;
+      this.color = var1;
    }
 
    public final boolean getDropShadow() {
@@ -98,7 +98,7 @@ public final class StringComponent extends BaseComponent {
    }
 
    public final void setDropShadow(boolean var1) {
-      this.dropShadow = value;
+      this.dropShadow = var1;
    }
 
    @Override

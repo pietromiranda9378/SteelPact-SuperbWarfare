@@ -501,7 +501,7 @@ public final class FarTerrainTestScenario {
       }
 
       public final void setNear(@Nullable UUID var1) {
-         this.near = value;
+         this.near = var1;
       }
 
       @Nullable
@@ -510,7 +510,7 @@ public final class FarTerrainTestScenario {
       }
 
       public final void setOutside(@Nullable UUID var1) {
-         this.outside = value;
+         this.outside = var1;
       }
 
       @NotNull

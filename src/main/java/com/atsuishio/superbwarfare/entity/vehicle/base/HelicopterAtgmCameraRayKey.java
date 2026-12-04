@@ -11,8 +11,8 @@ public final class HelicopterAtgmCameraRayKey {
    private final int seatIndex;
 
    public HelicopterAtgmCameraRayKey(@NotNull UUID controllerUuid, int seatIndex) {
-      Intrinsics.checkNotNullParameter(controllerUuid, "controllerUuid");
       super();
+      Intrinsics.checkNotNullParameter(controllerUuid, "controllerUuid");
       this.controllerUuid = controllerUuid;
       this.seatIndex = seatIndex;
    }

@@ -12,9 +12,9 @@ public final class ProjectilePresentationPatch {
    private final JsonObject extensionData;
 
    public ProjectilePresentationPatch(@NotNull ProjectileTrailMode trailMode, float renderScale, @NotNull JsonObject extensions) {
+      super();
       Intrinsics.checkNotNullParameter(trailMode, "trailMode");
       Intrinsics.checkNotNullParameter(extensions, "extensions");
-      super();
       this.trailMode = trailMode;
       this.renderScale = renderScale;
       this.extensionData = extensions.deepCopy();

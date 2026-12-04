@@ -47,10 +47,10 @@ public final class ProjectilePresentation {
    private static final Regex WEAPON = new Regex("[a-z0-9_.-]+:[a-z0-9_./-]+(/[A-Za-z0-9_@.-]+)?");
 
    public ProjectilePresentation(@NotNull String weapon, @Nullable String ammo, @NotNull String visualProfile, @NotNull JsonObject extensions) {
+      super();
       Intrinsics.checkNotNullParameter(weapon, "weapon");
       Intrinsics.checkNotNullParameter(visualProfile, "visualProfile");
       Intrinsics.checkNotNullParameter(extensions, "extensions");
-      super();
       this.weapon = weapon;
       this.ammo = ammo;
       this.visualProfile = visualProfile;
@@ -109,7 +109,6 @@ public final class ProjectilePresentation {
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Weapon")
    public static void getWeapon$annotations() {
    }
 
@@ -120,7 +119,6 @@ public final class ProjectilePresentation {
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Ammo")
    public static void getAmmo$annotations() {
    }
 
@@ -131,7 +129,6 @@ public final class ProjectilePresentation {
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("VisualProfile")
    public static void getVisualProfile$annotations() {
    }
 
@@ -142,7 +139,6 @@ public final class ProjectilePresentation {
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Extensions")
    public static void getExtensions$annotations() {
    }
 
@@ -397,17 +393,7 @@ public final class ProjectilePresentation {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (ProjectilePresentation)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

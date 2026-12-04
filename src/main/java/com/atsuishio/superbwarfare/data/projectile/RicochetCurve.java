@@ -43,9 +43,9 @@ public final class RicochetCurve {
    private static final int MAX_SAMPLES = 32;
 
    public RicochetCurve(@NotNull List<Double> incidenceAnglesDegrees, @NotNull List<Double> probability) {
+      super();
       Intrinsics.checkNotNullParameter(incidenceAnglesDegrees, "incidenceAnglesDegrees");
       Intrinsics.checkNotNullParameter(probability, "probability");
-      super();
       this.incidenceAnglesDegrees = incidenceAnglesDegrees;
       this.probability = probability;
    }
@@ -70,7 +70,6 @@ public final class RicochetCurve {
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("IncidenceAnglesDegrees")
    public static void getIncidenceAnglesDegrees$annotations() {
    }
 
@@ -81,7 +80,6 @@ public final class RicochetCurve {
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Probability")
    public static void getProbability$annotations() {
    }
 
@@ -325,17 +323,7 @@ public final class RicochetCurve {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (RicochetCurve)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor("com.atsuishio.superbwarfare.data.projectile.RicochetCurve", INSTANCE, 2);

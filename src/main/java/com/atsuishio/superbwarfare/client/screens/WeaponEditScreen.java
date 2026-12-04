@@ -66,8 +66,8 @@ public final class WeaponEditScreen extends Screen {
    private static final ResourceLocation NOT_CHOSEN = Mod.Companion.loc("textures/gui/attachment/not_chosen.png");
 
    public WeaponEditScreen(@NotNull ItemStack stack) {
-      Intrinsics.checkNotNullParameter(stack, "stack");
       super((Component)Component.empty());
+      Intrinsics.checkNotNullParameter(stack, "stack");
       this.stack = stack;
    }
 
@@ -247,7 +247,7 @@ public final class WeaponEditScreen extends Screen {
       }
 
       public final void setType(int var1) {
-         this.type = value;
+         this.type = var1;
       }
 
       public final boolean getLeft() {
@@ -255,7 +255,7 @@ public final class WeaponEditScreen extends Screen {
       }
 
       public final void setLeft(boolean var1) {
-         this.left = value;
+         this.left = var1;
       }
 
       protected void renderWidget(@NotNull GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {

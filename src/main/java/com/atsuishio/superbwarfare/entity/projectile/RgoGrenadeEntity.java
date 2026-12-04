@@ -38,18 +38,18 @@ import org.jetbrains.annotations.Nullable;
 
 public class RgoGrenadeEntity extends FastThrowableProjectile implements BasicGeoProjectileEntity {
    public RgoGrenadeEntity(@NotNull EntityType<? extends RgoGrenadeEntity> type, @NotNull Level level) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
       super.noCulling = true;
       this.setExplosionDamageValue(((Number)ExplosionConfig.RGO_GRENADE_EXPLOSION_DAMAGE.get()).intValue());
       this.setExplosionRadiusValue(((Number)ExplosionConfig.RGO_GRENADE_EXPLOSION_RADIUS.get()).intValue());
    }
 
    public RgoGrenadeEntity(@NotNull EntityType<? extends RgoGrenadeEntity> type, double x, double y, double z, @NotNull Level level) {
+      super(type, x, y, z, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, x, y, z, level);
       super.noCulling = true;
       this.setExplosionDamageValue(((Number)ExplosionConfig.RGO_GRENADE_EXPLOSION_DAMAGE.get()).intValue());
       this.setExplosionRadiusValue(((Number)ExplosionConfig.RGO_GRENADE_EXPLOSION_RADIUS.get()).intValue());
@@ -66,8 +66,8 @@ public class RgoGrenadeEntity extends FastThrowableProjectile implements BasicGe
    }
 
    public RgoGrenadeEntity(@Nullable LivingEntity entity, @NotNull Level level, int life) {
-      Intrinsics.checkNotNullParameter(level, "level");
       this(entity, level);
+      Intrinsics.checkNotNullParameter(level, "level");
       this.setLifeValue(life);
    }
 

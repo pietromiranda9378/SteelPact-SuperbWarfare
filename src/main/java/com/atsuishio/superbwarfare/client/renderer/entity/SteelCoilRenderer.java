@@ -28,8 +28,8 @@ public final class SteelCoilRenderer extends EntityRenderer<SteelCoilEntity> {
    private static final ResourceLocation TEXTURE_ALTER = Mod.Companion.loc("textures/bedrock/entity/steel_coil_alter.png");
 
    public SteelCoilRenderer(@NotNull Context renderManager) {
-      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
       super(renderManager);
+      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
    }
 
    public void render(

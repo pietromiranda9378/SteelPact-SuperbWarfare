@@ -319,8 +319,8 @@ public final class HudPainter {
          @NotNull HudPainter.StrokeStyle strokeStyle,
          @Nullable Double screenBankDegrees
       ) {
-         Intrinsics.checkNotNullParameter(strokeStyle, "strokeStyle");
          super();
+         Intrinsics.checkNotNullParameter(strokeStyle, "strokeStyle");
          this.pxPerDeg = pxPerDeg;
          this.boreX = boreX;
          this.boreY = boreY;

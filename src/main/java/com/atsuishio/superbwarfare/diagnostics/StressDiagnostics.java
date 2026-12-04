@@ -298,8 +298,8 @@ public final class StressDiagnostics {
       private final LinkedHashMap<String, Integer> firedByType;
 
       public Phase(@NotNull String name) {
-         Intrinsics.checkNotNullParameter(name, "name");
          super();
+         Intrinsics.checkNotNullParameter(name, "name");
          this.name = name;
          this.wall = new ArrayList<>();
          this.cpu = new ArrayList<>();
@@ -333,7 +333,7 @@ public final class StressDiagnostics {
       }
 
       public final void setAccepted(int var1) {
-         this.accepted = value;
+         this.accepted = var1;
       }
 
       @NotNull
@@ -408,9 +408,9 @@ public final class StressDiagnostics {
       private final HashMap<VehicleEntity, Integer> bombCursor;
 
       public Run(@NotNull ServerPlayer player, @NotNull String label) {
+         super();
          Intrinsics.checkNotNullParameter(player, "player");
          Intrinsics.checkNotNullParameter(label, "label");
-         super();
          this.player = player;
          this.label = label;
          this.server = this.player.server;
@@ -512,7 +512,7 @@ public final class StressDiagnostics {
       }
 
       public final void setPhase(@Nullable StressDiagnostics.Phase var1) {
-         this.phase = value;
+         this.phase = var1;
       }
 
       public final int getAge() {
@@ -520,7 +520,7 @@ public final class StressDiagnostics {
       }
 
       public final void setAge(int var1) {
-         this.age = value;
+         this.age = var1;
       }
 
       @NotNull
@@ -538,7 +538,7 @@ public final class StressDiagnostics {
       }
 
       public final void setTickStartNanos(long var1) {
-         this.tickStartNanos = value;
+         this.tickStartNanos = var1;
       }
 
       public final long getTickStartCpu() {
@@ -546,7 +546,7 @@ public final class StressDiagnostics {
       }
 
       public final void setTickStartCpu(long var1) {
-         this.tickStartCpu = value;
+         this.tickStartCpu = var1;
       }
 
       public final boolean getFinished() {
@@ -554,7 +554,7 @@ public final class StressDiagnostics {
       }
 
       public final void setFinished(boolean var1) {
-         this.finished = value;
+         this.finished = var1;
       }
 
       public final int getLostFixtures() {
@@ -562,7 +562,7 @@ public final class StressDiagnostics {
       }
 
       public final void setLostFixtures(int var1) {
-         this.lostFixtures = value;
+         this.lostFixtures = var1;
       }
 
       public final void prepare() {
@@ -1496,9 +1496,9 @@ public final class StressDiagnostics {
          private int respawnAt;
 
          public Target(@NotNull String id, @NotNull Vec3 point) {
+            super();
             Intrinsics.checkNotNullParameter(id, "id");
             Intrinsics.checkNotNullParameter(point, "point");
-            super();
             this.id = id;
             this.point = point;
             this.wreckedAt = -1;
@@ -1520,7 +1520,7 @@ public final class StressDiagnostics {
          }
 
          public final void setEntity(@Nullable VehicleEntity var1) {
-            this.entity = value;
+            this.entity = var1;
          }
 
          public final int getWreckedAt() {
@@ -1528,7 +1528,7 @@ public final class StressDiagnostics {
          }
 
          public final void setWreckedAt(int var1) {
-            this.wreckedAt = value;
+            this.wreckedAt = var1;
          }
 
          public final int getRespawnAt() {
@@ -1536,7 +1536,7 @@ public final class StressDiagnostics {
          }
 
          public final void setRespawnAt(int var1) {
-            this.respawnAt = value;
+            this.respawnAt = var1;
          }
       }
    }

@@ -29,8 +29,8 @@ public final class FixedWingGearSupportProbe {
    private final VehicleEntity vehicle;
 
    public FixedWingGearSupportProbe(@NotNull VehicleEntity vehicle) {
-      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       super();
+      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       this.vehicle = vehicle;
    }
 

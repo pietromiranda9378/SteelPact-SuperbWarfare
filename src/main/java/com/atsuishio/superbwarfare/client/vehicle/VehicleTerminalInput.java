@@ -151,9 +151,9 @@ public final class VehicleTerminalInput {
       private final Method requestOpen;
 
       public Api(@NotNull Method canOpen, @NotNull Method requestOpen) {
+         super();
          Intrinsics.checkNotNullParameter(canOpen, "canOpen");
          Intrinsics.checkNotNullParameter(requestOpen, "requestOpen");
-         super();
          this.canOpen = canOpen;
          this.requestOpen = requestOpen;
       }

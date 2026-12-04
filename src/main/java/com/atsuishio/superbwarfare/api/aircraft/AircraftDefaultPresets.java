@@ -76,9 +76,7 @@ public final class AircraftDefaultPresets {
       Intrinsics.checkNotNullExpressionValue(Locale.ROOT, "ROOT");
       String var3 = var2.toLowerCase(var10000);
       Intrinsics.checkNotNullExpressionValue(var3, "toLowerCase(...)");
-      String var1 = StringsKt.replace$default(
-         StringsKt.replace$default(StringsKt.replace$default(var3, "-", "", false, 4, null), "_", "", false, 4, null), " ", "", false, 4, null
-      );
+      String var1 = StringsKt.replace(StringsKt.replace$default(StringsKt.replace$default(var3, "-", "", false, 4, null), "_", "", false, 4, null), " ", "", false);
       switch (var1.hashCode()) {
          case -1206054609:
             if (var1.equals("multirole")) {

@@ -38,8 +38,8 @@ public final class NativeProjectileEventBatchMessage extends ClientPacketPayload
    public static final int MAX_WIRE_BYTES = 3073;
 
    public NativeProjectileEventBatchMessage(@NotNull List<? extends ClientPacketPayload> records) {
-      Intrinsics.checkNotNullParameter(records, "records");
       super();
+      Intrinsics.checkNotNullParameter(records, "records");
       this.records = records;
       int var2 = this.records.size();
       if (2 <= var2 ? var2 >= 65 : true) {
@@ -203,17 +203,7 @@ public final class NativeProjectileEventBatchMessage extends ClientPacketPayload
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (NativeProjectileEventBatchMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

@@ -26,9 +26,9 @@ public final class Ztz99aEntity extends GeoVehicleEntity {
    private float turretXRotO;
 
    public Ztz99aEntity(@NotNull EntityType<Ztz99aEntity> type, @NotNull Level world) {
+      super(type, world);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(world, "world");
-      super(type, world);
       this.turretXRot = -3.0F;
       this.turretXRotO = -3.0F;
    }
@@ -40,7 +40,7 @@ public final class Ztz99aEntity extends GeoVehicleEntity {
 
    @Override
    public void setTurretXRot(float var1) {
-      this.turretXRot = value;
+      this.turretXRot = var1;
    }
 
    @Override
@@ -50,7 +50,7 @@ public final class Ztz99aEntity extends GeoVehicleEntity {
 
    @Override
    public void setTurretXRotO(float var1) {
-      this.turretXRotO = value;
+      this.turretXRotO = var1;
    }
 
    @NotNull

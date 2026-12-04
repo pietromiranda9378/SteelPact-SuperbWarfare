@@ -813,8 +813,8 @@ public final class VehicleChassisPresentationTimeline {
       private final float yaw;
 
       public Prediction(long serverTick, @NotNull Vec3 anchor, float yaw) {
-         Intrinsics.checkNotNullParameter(anchor, "anchor");
          super();
+         Intrinsics.checkNotNullParameter(anchor, "anchor");
          this.serverTick = serverTick;
          this.anchor = anchor;
          this.yaw = yaw;

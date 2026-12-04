@@ -82,9 +82,9 @@ public final class RwrDisplayState {
       @NotNull String cmProgram,
       boolean ecmActive
    ) {
+      super();
       Intrinsics.checkNotNullParameter(threats, "threats");
       Intrinsics.checkNotNullParameter(cmProgram, "cmProgram");
-      super();
       this.threats = threats;
       this.locked = locked;
       this.launch = launch;
@@ -312,29 +312,29 @@ public final class RwrDisplayState {
       @Nullable Integer chaff,
       @NotNull String cmProgram
    ) {
+      this(threats, locked, launch, live, flares, chaff, cmProgram, false, 128, null);
       Intrinsics.checkNotNullParameter(threats, "threats");
       Intrinsics.checkNotNullParameter(cmProgram, "cmProgram");
-      this(threats, locked, launch, live, flares, chaff, cmProgram, false, 128, null);
    }
 
    @JvmOverloads
    public RwrDisplayState(
       @NotNull List<RwrDisplayState.Threat> threats, boolean locked, boolean launch, boolean live, @Nullable Integer flares, @Nullable Integer chaff
    ) {
-      Intrinsics.checkNotNullParameter(threats, "threats");
       this(threats, locked, launch, live, flares, chaff, null, false, 192, null);
+      Intrinsics.checkNotNullParameter(threats, "threats");
    }
 
    @JvmOverloads
    public RwrDisplayState(@NotNull List<RwrDisplayState.Threat> threats, boolean locked, boolean launch, boolean live, @Nullable Integer flares) {
-      Intrinsics.checkNotNullParameter(threats, "threats");
       this(threats, locked, launch, live, flares, null, null, false, 224, null);
+      Intrinsics.checkNotNullParameter(threats, "threats");
    }
 
    @JvmOverloads
    public RwrDisplayState(@NotNull List<RwrDisplayState.Threat> threats, boolean locked, boolean launch, boolean live) {
-      Intrinsics.checkNotNullParameter(threats, "threats");
       this(threats, locked, launch, live, null, null, null, false, 240, null);
+      Intrinsics.checkNotNullParameter(threats, "threats");
    }
 
    @JvmStatic
@@ -926,8 +926,8 @@ public final class RwrDisplayState {
          private final boolean friendly;
 
          public Candidate(@NotNull RwrDisplayState.Threat threat, boolean friendly) {
-            Intrinsics.checkNotNullParameter(threat, "threat");
             super();
+            Intrinsics.checkNotNullParameter(threat, "threat");
             this.threat = threat;
             this.friendly = friendly;
          }
@@ -939,7 +939,7 @@ public final class RwrDisplayState {
 
          public final void setThreat(@NotNull RwrDisplayState.Threat var1) {
             Intrinsics.checkNotNullParameter(value, "value");
-            this.threat = value;
+            this.threat = var1;
          }
 
          public final boolean getFriendly() {
@@ -954,8 +954,8 @@ public final class RwrDisplayState {
          private final List<RwrDisplayState.Companion.ServerThreat> threats;
 
          public ServerFeed(int vehicleId, long receivedAt, @NotNull List<RwrDisplayState.Companion.ServerThreat> threats) {
-            Intrinsics.checkNotNullParameter(threats, "threats");
             super();
+            Intrinsics.checkNotNullParameter(threats, "threats");
             this.vehicleId = vehicleId;
             this.receivedAt = receivedAt;
             this.threats = threats;
@@ -1051,10 +1051,10 @@ public final class RwrDisplayState {
          private final double range;
 
          public ServerThreat(@NotNull String kind, @NotNull String mode, boolean pitbull, @NotNull Vec3 pos, int entityId, double range) {
+            super();
             Intrinsics.checkNotNullParameter(kind, "kind");
             Intrinsics.checkNotNullParameter(mode, "mode");
             Intrinsics.checkNotNullParameter(pos, "pos");
-            super();
             this.kind = kind;
             this.mode = mode;
             this.pitbull = pitbull;
@@ -1215,8 +1215,8 @@ public final class RwrDisplayState {
       private final boolean tracking;
 
       public Threat(double bearing, double proximity, @NotNull RwrDisplayState.Type type, boolean tracking) {
-         Intrinsics.checkNotNullParameter(type, "type");
          super();
+         Intrinsics.checkNotNullParameter(type, "type");
          this.bearing = bearing;
          this.proximity = proximity;
          this.type = type;

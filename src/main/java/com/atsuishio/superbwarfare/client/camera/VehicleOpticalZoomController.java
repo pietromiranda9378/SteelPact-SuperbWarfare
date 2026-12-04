@@ -354,10 +354,10 @@ public final class VehicleOpticalZoomController {
       private final ZoomBounds bounds;
 
       public Context(@NotNull VehicleEntity vehicle, int seatIndex, @NotNull VehicleOpticalZoomProfile profile, @NotNull ZoomBounds bounds) {
+         super();
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");
          Intrinsics.checkNotNullParameter(profile, "profile");
          Intrinsics.checkNotNullParameter(bounds, "bounds");
-         super();
          this.vehicle = vehicle;
          this.seatIndex = seatIndex;
          this.profile = profile;
@@ -491,13 +491,13 @@ public final class VehicleOpticalZoomController {
          @NotNull Key pressedInput,
          double scrollRemainder
       ) {
+         super();
          Intrinsics.checkNotNullParameter(playerUuid, "playerUuid");
          Intrinsics.checkNotNullParameter(level, "level");
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");
          Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
          Intrinsics.checkNotNullParameter(profile, "profile");
          Intrinsics.checkNotNullParameter(pressedInput, "pressedInput");
-         super();
          this.playerUuid = playerUuid;
          this.level = level;
          this.vehicle = vehicle;
@@ -567,7 +567,7 @@ public final class VehicleOpticalZoomController {
       }
 
       public final void setScrollRemainder(double var1) {
-         this.scrollRemainder = value;
+         this.scrollRemainder = var1;
       }
 
       @NotNull

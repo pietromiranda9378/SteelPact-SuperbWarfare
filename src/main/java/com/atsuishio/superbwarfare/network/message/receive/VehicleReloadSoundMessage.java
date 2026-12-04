@@ -67,12 +67,12 @@ public final class VehicleReloadSoundMessage extends ClientPacketPayload {
       boolean localOnly,
       boolean stop
    ) {
+      super();
       Intrinsics.checkNotNullParameter(cycleId, "cycleId");
       Intrinsics.checkNotNullParameter(dimension, "dimension");
       Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
       Intrinsics.checkNotNullParameter(weaponIdentity, "weaponIdentity");
       Intrinsics.checkNotNullParameter(soundEvent, "soundEvent");
-      super();
       this.cycleId = cycleId;
       this.dimension = dimension;
       this.vehicleId = vehicleId;
@@ -525,17 +525,7 @@ public final class VehicleReloadSoundMessage extends ClientPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (VehicleReloadSoundMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

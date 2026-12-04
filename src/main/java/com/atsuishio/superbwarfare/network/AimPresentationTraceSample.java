@@ -56,9 +56,9 @@ public final class AimPresentationTraceSample {
       float presentedYaw,
       float presentedPitch
    ) {
+      super();
       Intrinsics.checkNotNullParameter(stage, "stage");
       Intrinsics.checkNotNullParameter(reason, "reason");
-      super();
       this.stage = stage;
       this.entityId = entityId;
       this.clientTick = clientTick;

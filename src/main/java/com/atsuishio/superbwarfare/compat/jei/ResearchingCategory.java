@@ -53,8 +53,8 @@ public final class ResearchingCategory implements IRecipeCategory<ResearchingRec
    private static final RecipeType<ResearchingRecipe> TYPE = new RecipeType(Mod.Companion.loc("researching"), ResearchingRecipe.class);
 
    public ResearchingCategory(@NotNull IGuiHelper helper) {
-      Intrinsics.checkNotNullParameter(helper, "helper");
       super();
+      Intrinsics.checkNotNullParameter(helper, "helper");
       IDrawableStatic var10001 = helper.drawableBuilder(TEXTURE, 0, 0, 138, 58).setTextureSize(256, 128).build();
       Intrinsics.checkNotNullExpressionValue(var10001, "build(...)");
       this.background = (IDrawable)var10001;

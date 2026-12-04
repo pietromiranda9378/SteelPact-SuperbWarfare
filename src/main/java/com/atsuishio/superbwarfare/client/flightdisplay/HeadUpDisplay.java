@@ -997,11 +997,11 @@ public final class HeadUpDisplay {
       private final String style;
 
       public Combiner(@NotNull Vector3f[][] points, @NotNull float[][][] uvs, @NotNull HudPainter.Frame frame, int rgb, @NotNull String style) {
+         super();
          Intrinsics.checkNotNullParameter(points, "points");
          Intrinsics.checkNotNullParameter(uvs, "uvs");
          Intrinsics.checkNotNullParameter(frame, "frame");
          Intrinsics.checkNotNullParameter(style, "style");
-         super();
          this.points = points;
          this.uvs = uvs;
          this.frame = frame;
@@ -1039,8 +1039,8 @@ public final class HeadUpDisplay {
       private final RenderTarget target;
 
       public TargetTexture(@NotNull RenderTarget target) {
-         Intrinsics.checkNotNullParameter(target, "target");
          super();
+         Intrinsics.checkNotNullParameter(target, "target");
          this.target = target;
       }
 

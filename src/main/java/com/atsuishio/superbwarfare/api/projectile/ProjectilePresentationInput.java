@@ -17,9 +17,9 @@ public final class ProjectilePresentationInput {
    public ProjectilePresentationInput(
       @NotNull ResolvedProjectileProfile template, @NotNull ProjectilePresentationPurpose purpose, @Nullable ProjectileBeltTracer tracer, float renderScale
    ) {
+      super();
       Intrinsics.checkNotNullParameter(template, "template");
       Intrinsics.checkNotNullParameter(purpose, "purpose");
-      super();
       this.template = template;
       this.purpose = purpose;
       this.tracer = tracer;

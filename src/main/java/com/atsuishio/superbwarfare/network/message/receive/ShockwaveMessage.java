@@ -56,8 +56,8 @@ public final class ShockwaveMessage extends ClientPacketPayload {
    private static final double AUDIENCE_RANGE = 512.0;
 
    public ShockwaveMessage(@NotNull Vec3 position, float fromRadius, float toRadius, int durationTicks, int maxParticles, long seed) {
-      Intrinsics.checkNotNullParameter(position, "position");
       super();
+      Intrinsics.checkNotNullParameter(position, "position");
       this.position = position;
       this.fromRadius = fromRadius;
       this.toRadius = toRadius;
@@ -386,17 +386,7 @@ public final class ShockwaveMessage extends ClientPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (ShockwaveMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

@@ -80,7 +80,7 @@ public final class AircraftStoreWeapons {
    public final String mountId(@NotNull String weapon) {
       Intrinsics.checkNotNullParameter(weapon, "weapon");
       int $i$a$_takeIf_AircraftStoreWeapons$mountId$1 = 0;
-      String var10000 = StringsKt.startsWith$default(weapon, "AircraftStore:", false, 2, null) ? weapon : null;
+      String var10000 = StringsKt.startsWith(weapon, "AircraftStore:", false) ? weapon : null;
       return var10000 != null ? StringsKt.removePrefix(var10000, "AircraftStore:") : null;
    }
 
@@ -325,9 +325,9 @@ public final class AircraftStoreWeapons {
       private final GunData data;
 
       public Cached(@NotNull JsonObject store, int capacity, @NotNull GunData data) {
+         super();
          Intrinsics.checkNotNullParameter(store, "store");
          Intrinsics.checkNotNullParameter(data, "data");
-         super();
          this.store = store;
          this.capacity = capacity;
          this.data = data;

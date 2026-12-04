@@ -27,9 +27,9 @@ public final class HudStillSlots<K, V> {
    private long clock;
 
    public HudStillSlots(int capacity, @NotNull Function2<? super K, ? super Integer, ? extends V> create, @NotNull Function1<? super V, Unit> dispose) {
+      super();
       Intrinsics.checkNotNullParameter(create, "create");
       Intrinsics.checkNotNullParameter(dispose, "dispose");
-      super();
       this.capacity = capacity;
       this.create = create;
       this.dispose = dispose;
@@ -266,7 +266,7 @@ public final class HudStillSlots<K, V> {
       }
 
       public final void setUsed(long var1) {
-         this.used = value;
+         this.used = var1;
       }
 
       public final boolean getLeased() {
@@ -274,7 +274,7 @@ public final class HudStillSlots<K, V> {
       }
 
       public final void setLeased(boolean var1) {
-         this.leased = value;
+         this.leased = var1;
       }
    }
 }

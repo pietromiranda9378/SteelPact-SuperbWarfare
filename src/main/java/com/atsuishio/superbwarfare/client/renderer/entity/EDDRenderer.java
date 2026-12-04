@@ -29,8 +29,8 @@ public final class EDDRenderer extends EntityRenderer<EDDEntity> {
    private static final ResourceLocation TEXTURE_ALTER = Mod.Companion.loc("textures/bedrock/projectile/edd_alter.png");
 
    public EDDRenderer(@NotNull Context renderManager) {
-      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
       super(renderManager);
+      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
    }
 
    public void render(@NotNull EDDEntity entity, float yaw, float partialTick, @NotNull PoseStack poseStack, @NotNull MultiBufferSource buffer, int packedLight) {

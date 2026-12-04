@@ -537,10 +537,10 @@ public final class VehicleWeaponShotDiagnostics {
       private final String weaponName;
 
       public AttemptKey(@NotNull UUID vehicleUuid, @NotNull String dimension, @Nullable UUID controllerUuid, int seatIndex, @NotNull String weaponName) {
+         super();
          Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
          Intrinsics.checkNotNullParameter(dimension, "dimension");
          Intrinsics.checkNotNullParameter(weaponName, "weaponName");
-         super();
          this.vehicleUuid = vehicleUuid;
          this.dimension = dimension;
          this.controllerUuid = controllerUuid;
@@ -706,8 +706,8 @@ public final class VehicleWeaponShotDiagnostics {
       private final String reason;
 
       public LastAttempt(long tick, @NotNull String reason) {
-         Intrinsics.checkNotNullParameter(reason, "reason");
          super();
+         Intrinsics.checkNotNullParameter(reason, "reason");
          this.tick = tick;
          this.reason = reason;
       }

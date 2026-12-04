@@ -57,9 +57,9 @@ public class VehicleAssemblingTableVehicleEntity extends GeoVehicleEntity implem
    private int jumpCooldown;
 
    public VehicleAssemblingTableVehicleEntity(@NotNull EntityType<?> type, @NotNull Level level) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
    }
 
    public final float getDeltaXo() {
@@ -67,7 +67,7 @@ public class VehicleAssemblingTableVehicleEntity extends GeoVehicleEntity implem
    }
 
    public final void setDeltaXo(float var1) {
-      this.deltaXo = value;
+      this.deltaXo = var1;
    }
 
    public final float getDeltaYo() {
@@ -75,7 +75,7 @@ public class VehicleAssemblingTableVehicleEntity extends GeoVehicleEntity implem
    }
 
    public final void setDeltaYo(float var1) {
-      this.deltaYo = value;
+      this.deltaYo = var1;
    }
 
    public final float getDeltaX() {
@@ -83,7 +83,7 @@ public class VehicleAssemblingTableVehicleEntity extends GeoVehicleEntity implem
    }
 
    public final void setDeltaX(float var1) {
-      this.deltaX = value;
+      this.deltaX = var1;
    }
 
    public final float getDeltaY() {
@@ -91,7 +91,7 @@ public class VehicleAssemblingTableVehicleEntity extends GeoVehicleEntity implem
    }
 
    public final void setDeltaY(float var1) {
-      this.deltaY = value;
+      this.deltaY = var1;
    }
 
    public final int getJumpCooldown() {
@@ -99,7 +99,7 @@ public class VehicleAssemblingTableVehicleEntity extends GeoVehicleEntity implem
    }
 
    public final void setJumpCooldown(int var1) {
-      this.jumpCooldown = value;
+      this.jumpCooldown = var1;
    }
 
    public VehicleAssemblingTableVehicleEntity(@NotNull Level level) {

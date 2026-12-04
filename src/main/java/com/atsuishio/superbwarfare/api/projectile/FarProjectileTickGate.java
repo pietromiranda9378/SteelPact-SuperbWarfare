@@ -38,7 +38,7 @@ public final class FarProjectileTickGate {
    }
 
    public final void setLifetime(@Nullable FarProjectileLifetime.Accepted var1) {
-      this.lifetime = value;
+      this.lifetime = var1;
    }
 
    public final long getLifetimeValidAt() {
@@ -46,7 +46,7 @@ public final class FarProjectileTickGate {
    }
 
    public final void setLifetimeValidAt(long var1) {
-      this.lifetimeValidAt = value;
+      this.lifetimeValidAt = var1;
    }
 
    public final boolean awaitingFirstTick(long tick) {

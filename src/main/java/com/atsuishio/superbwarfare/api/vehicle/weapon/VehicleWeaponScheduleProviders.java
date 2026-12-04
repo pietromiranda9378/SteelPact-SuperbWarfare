@@ -264,10 +264,10 @@ public final class VehicleWeaponScheduleProviders {
       if (StringsKt.isBlank(joined)) {
          return false;
       } else {
-         return !StringsKt.contains$default(joined, "laser", false, 2, null)
-               && !StringsKt.contains$default(joined, "apkws", false, 2, null)
-               && !StringsKt.contains$default(joined, "himars", false, 2, null)
-               && !StringsKt.contains$default(joined, "scud", false, 2, null)
+         return !StringsKt.contains(joined, "laser", false)
+               && !StringsKt.contains(joined, "apkws", false)
+               && !StringsKt.contains(joined, "himars", false)
+               && !StringsKt.contains(joined, "scud", false)
             ? LARGE_UNGUIDED_ROCKET_PATTERN.containsMatchIn(joined)
             : false;
       }

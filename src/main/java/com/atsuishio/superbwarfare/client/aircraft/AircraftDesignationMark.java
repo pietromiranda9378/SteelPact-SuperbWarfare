@@ -31,8 +31,8 @@ public final class AircraftDesignationMark {
    public static final int MAX_MARKS = 16;
 
    public AircraftDesignationMark(@NotNull Vec3 position, @Nullable Integer entityId, @Nullable Vec3 offset) {
-      Intrinsics.checkNotNullParameter(position, "position");
       super();
+      Intrinsics.checkNotNullParameter(position, "position");
       this.position = position;
       this.entityId = entityId;
       this.offset = offset;

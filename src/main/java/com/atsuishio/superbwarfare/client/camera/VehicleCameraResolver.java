@@ -856,8 +856,8 @@ public final class VehicleCameraResolver {
       private final VehicleSeatPoseSnapshot pose;
 
       public CachedSeatPose(@NotNull VehicleCameraResolver.SeatPoseKey key, @Nullable VehicleSeatPoseSnapshot pose) {
-         Intrinsics.checkNotNullParameter(key, "key");
          super();
+         Intrinsics.checkNotNullParameter(key, "key");
          this.key = key;
          this.pose = pose;
       }
@@ -949,11 +949,11 @@ public final class VehicleCameraResolver {
          @NotNull VehicleAimOpticalCameraPolicy opticalPolicy,
          int presentationEpoch
       ) {
+         super();
          Intrinsics.checkNotNullParameter(level, "level");
          Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
          Intrinsics.checkNotNullParameter(controllerUuid, "controllerUuid");
          Intrinsics.checkNotNullParameter(opticalPolicy, "opticalPolicy");
-         super();
          this.level = level;
          this.vehicleUuid = vehicleUuid;
          this.controllerUuid = controllerUuid;
@@ -1147,8 +1147,8 @@ public final class VehicleCameraResolver {
       private final double radius;
 
       public ChaseFrame(@NotNull Vec3 center, double radius) {
-         Intrinsics.checkNotNullParameter(center, "center");
          super();
+         Intrinsics.checkNotNullParameter(center, "center");
          this.center = center;
          this.radius = radius;
       }
@@ -1222,9 +1222,9 @@ public final class VehicleCameraResolver {
       private final long capturedGameTime;
 
       public HeldWeaponView(@NotNull VehicleCameraResolver.WeaponViewKey key, @NotNull VehicleAimPresentationFrame authoritativeFrame, long capturedGameTime) {
+         super();
          Intrinsics.checkNotNullParameter(key, "key");
          Intrinsics.checkNotNullParameter(authoritativeFrame, "authoritativeFrame");
-         super();
          this.key = key;
          this.authoritativeFrame = authoritativeFrame;
          this.capturedGameTime = capturedGameTime;
@@ -1326,9 +1326,9 @@ public final class VehicleCameraResolver {
       private final Vec2 rotation;
 
       public HelicopterChaseView(@NotNull Vec3 center, double radius, @NotNull Vec2 rotation) {
+         super();
          Intrinsics.checkNotNullParameter(center, "center");
          Intrinsics.checkNotNullParameter(rotation, "rotation");
-         super();
          this.center = center;
          this.radius = radius;
          this.rotation = rotation;
@@ -1440,10 +1440,10 @@ public final class VehicleCameraResolver {
          long gameTime,
          int partialBits
       ) {
+         super();
          Intrinsics.checkNotNullParameter(level, "level");
          Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
          Intrinsics.checkNotNullParameter(controllerUuid, "controllerUuid");
-         super();
          this.level = level;
          this.vehicleUuid = vehicleUuid;
          this.controllerUuid = controllerUuid;
@@ -1685,11 +1685,11 @@ public final class VehicleCameraResolver {
       public ThirdPersonFlightView(
          @NotNull VehicleEntity vehicle, @NotNull Level level, int seat, @NotNull CameraType view, int tick, @NotNull FixedWingThirdPersonAngles angles
       ) {
+         super();
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");
          Intrinsics.checkNotNullParameter(level, "level");
          Intrinsics.checkNotNullParameter(view, "view");
          Intrinsics.checkNotNullParameter(angles, "angles");
-         super();
          this.vehicle = vehicle;
          this.level = level;
          this.seat = seat;
@@ -1733,7 +1733,7 @@ public final class VehicleCameraResolver {
       }
 
       public final void setTick(int var1) {
-         this.tick = value;
+         this.tick = var1;
       }
 
       @NotNull
@@ -1769,12 +1769,12 @@ public final class VehicleCameraResolver {
          @NotNull String positionAttachment,
          @NotNull String directionAttachment
       ) {
+         super();
          Intrinsics.checkNotNullParameter(level, "level");
          Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
          Intrinsics.checkNotNullParameter(controllerUuid, "controllerUuid");
          Intrinsics.checkNotNullParameter(positionAttachment, "positionAttachment");
          Intrinsics.checkNotNullParameter(directionAttachment, "directionAttachment");
-         super();
          this.level = level;
          this.vehicleUuid = vehicleUuid;
          this.controllerUuid = controllerUuid;
@@ -2016,9 +2016,9 @@ public final class VehicleCameraResolver {
       private final Vec2 rotation;
 
       public WeaponViewPose(@NotNull Vec3 position, @NotNull Vec2 rotation) {
+         super();
          Intrinsics.checkNotNullParameter(position, "position");
          Intrinsics.checkNotNullParameter(rotation, "rotation");
-         super();
          this.position = position;
          this.rotation = rotation;
       }

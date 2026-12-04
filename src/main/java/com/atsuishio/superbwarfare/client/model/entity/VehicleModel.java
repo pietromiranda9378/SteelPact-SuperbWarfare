@@ -380,7 +380,7 @@ public class VehicleModel<T extends VehicleEntity & GeoAnimatable> extends GeoMo
             Matcher wheelMatcher = WHEEL_PATTERN.matcher(boneName);
             if (wheelMatcher.matches()) {
                boolean isL = Intrinsics.areEqual(wheelMatcher.group("direction"), "L");
-               return StringsKt.endsWith$default(boneName, "Turn", false, 2, null)
+               return StringsKt.endsWith(boneName, "Turn", false)
                   ? VehicleModel::collectTransform$lambda$12
                   : VehicleModel::collectTransform$lambda$13;
             } else {

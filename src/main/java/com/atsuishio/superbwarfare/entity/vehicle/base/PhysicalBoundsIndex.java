@@ -269,9 +269,9 @@ public final class PhysicalBoundsIndex<T> {
       private final WeakReference<T> owner;
 
       public Entry(@NotNull T owner, @NotNull AABB bounds, @Nullable Set<Long> cells) {
+         super();
          Intrinsics.checkNotNullParameter(owner, "owner");
          Intrinsics.checkNotNullParameter(bounds, "bounds");
-         super();
          this.bounds = bounds;
          this.cells = cells;
          this.owner = new WeakReference<>((T)owner);
@@ -284,7 +284,7 @@ public final class PhysicalBoundsIndex<T> {
 
       public final void setBounds(@NotNull AABB var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.bounds = value;
+         this.bounds = var1;
       }
 
       @Nullable

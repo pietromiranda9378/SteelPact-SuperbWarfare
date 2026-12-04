@@ -40,9 +40,9 @@ public abstract class Prop<DATA extends DefaultDataSupplier<DEFAULT_DATA>, DEFAU
    public static final List<Prop<?, ?, ?, ?, ?>> props = new ArrayList<>();
 
    protected Prop(@NotNull KMutableProperty1<DEFAULT_DATA, FIELD> prop, @NotNull Function1<? super FIELD, ? extends RESULT> transform) {
+      super();
       Intrinsics.checkNotNullParameter(prop, "prop");
       Intrinsics.checkNotNullParameter(transform, "transform");
-      super();
       this.prop = prop;
       this.transform = transform;
       this.type = TypesJVMKt.getJavaType(this.prop.getReturnType());

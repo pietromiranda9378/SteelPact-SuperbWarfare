@@ -412,9 +412,9 @@ public final class IncomingMissileOverlay extends CommonOverlay {
       private final boolean effective;
 
       public Button(@NotNull String text, @NotNull String status, boolean ready, boolean effective) {
+         super();
          Intrinsics.checkNotNullParameter(text, "text");
          Intrinsics.checkNotNullParameter(status, "status");
-         super();
          this.text = text;
          this.status = status;
          this.ready = ready;

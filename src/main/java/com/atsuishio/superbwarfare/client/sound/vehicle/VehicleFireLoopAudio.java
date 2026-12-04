@@ -466,9 +466,9 @@ public final class VehicleFireLoopAudio {
       private long seen;
 
       public Burst(@NotNull VehicleEntity vehicle, @NotNull VehicleFireLoopAudio.LoopChannel channel) {
+         super();
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");
          Intrinsics.checkNotNullParameter(channel, "channel");
-         super();
          this.vehicle = vehicle;
          this.channel = channel;
          this.info = this.channel.getInfo();
@@ -501,7 +501,7 @@ public final class VehicleFireLoopAudio {
       }
 
       public final void setNear(@Nullable VehicleFireLoopAudio.Voice var1) {
-         this.near = value;
+         this.near = var1;
       }
 
       @Nullable
@@ -510,7 +510,7 @@ public final class VehicleFireLoopAudio {
       }
 
       public final void setFar(@Nullable VehicleFireLoopAudio.Voice var1) {
-         this.far = value;
+         this.far = var1;
       }
 
       public final long getSeen() {
@@ -518,7 +518,7 @@ public final class VehicleFireLoopAudio {
       }
 
       public final void setSeen(long var1) {
-         this.seen = value;
+         this.seen = var1;
       }
    }
 
@@ -529,9 +529,9 @@ public final class VehicleFireLoopAudio {
       private final Map<String, Integer> holdTicks;
 
       public LoopChannel(@NotNull FireLoopInfo info, @NotNull Map<String, Integer> holdTicks) {
+         super();
          Intrinsics.checkNotNullParameter(info, "info");
          Intrinsics.checkNotNullParameter(holdTicks, "holdTicks");
-         super();
          this.info = info;
          this.holdTicks = holdTicks;
       }
@@ -555,9 +555,9 @@ public final class VehicleFireLoopAudio {
       private float releaseStep;
 
       public Voice(@NotNull SoundEvent event, @NotNull VehicleEntity vehicle, boolean loop, float level, int lag, boolean relative) {
+         super(event, SoundSource.BLOCKS, RandomSource.create());
          Intrinsics.checkNotNullParameter(event, "event");
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");
-         super(event, SoundSource.BLOCKS, RandomSource.create());
          this.vehicle = vehicle;
          this.lag = lag;
          this.targetVolume = level;

@@ -354,12 +354,12 @@ public final class VehicleControlBindings {
          @NotNull KeyMapping down,
          @Nullable KeyMapping auxiliary
       ) {
+         super();
          Intrinsics.checkNotNullParameter(left, "left");
          Intrinsics.checkNotNullParameter(right, "right");
          Intrinsics.checkNotNullParameter(forward, "forward");
          Intrinsics.checkNotNullParameter(backward, "backward");
          Intrinsics.checkNotNullParameter(down, "down");
-         super();
          this.left = left;
          this.right = right;
          this.forward = forward;

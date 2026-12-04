@@ -49,10 +49,10 @@ public final class FarTerrainAck extends ServerPacketPayload {
    private static final KSerializer<Object>[] $childSerializers;
 
    public FarTerrainAck(@NotNull String token, @NotNull String dimension, long revision, @NotNull List<Long> chunks) {
+      super();
       Intrinsics.checkNotNullParameter(token, "token");
       Intrinsics.checkNotNullParameter(dimension, "dimension");
       Intrinsics.checkNotNullParameter(chunks, "chunks");
-      super();
       this.token = token;
       this.dimension = dimension;
       this.revision = revision;
@@ -295,17 +295,7 @@ public final class FarTerrainAck extends ServerPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (FarTerrainAck)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

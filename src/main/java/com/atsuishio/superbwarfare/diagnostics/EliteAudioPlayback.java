@@ -326,8 +326,8 @@ public final class EliteAudioPlayback {
       private final boolean preexisting;
 
       public Playback(@NotNull UUID id, long startTick, long startedNs, boolean active, boolean preexisting) {
-         Intrinsics.checkNotNullParameter(id, "id");
          super();
+         Intrinsics.checkNotNullParameter(id, "id");
          this.id = id;
          this.startTick = startTick;
          this.startedNs = startedNs;
@@ -366,7 +366,7 @@ public final class EliteAudioPlayback {
       }
 
       public final void setActive(boolean var1) {
-         this.active = value;
+         this.active = var1;
       }
 
       public final boolean getPreexisting() {

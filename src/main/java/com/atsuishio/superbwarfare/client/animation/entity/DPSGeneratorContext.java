@@ -9,8 +9,8 @@ import org.jetbrains.annotations.NotNull;
 
 public final class DPSGeneratorContext extends BasicEntityContext<DPSGeneratorEntity> {
    public DPSGeneratorContext(@NotNull DPSGeneratorEntity entity) {
-      Intrinsics.checkNotNullParameter(entity, "entity");
       super((Entity)entity, (ResourceLocation)BedrockModelLoader.INSTANCE.getDPS_GENERATOR_MA().getSecond());
+      Intrinsics.checkNotNullParameter(entity, "entity");
    }
 
    public final boolean isDown() {

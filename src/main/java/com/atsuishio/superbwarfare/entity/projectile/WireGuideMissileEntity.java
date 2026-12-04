@@ -128,9 +128,9 @@ public class WireGuideMissileEntity extends MissileProjectile implements BasicGe
    public static final double MAX_INTERCEPTION_RADIUS = 0.2;
 
    public WireGuideMissileEntity(@NotNull EntityType<? extends WireGuideMissileEntity> type, @NotNull Level level) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
       this.inheritedPlatformMotion = Vec3.ZERO;
       super.noCulling = true;
       this.previousFlightWobble = Vec3.ZERO;
@@ -142,7 +142,7 @@ public class WireGuideMissileEntity extends MissileProjectile implements BasicGe
    }
 
    public final void setLauncherVehicleUUID(@Nullable UUID var1) {
-      this.launcherVehicleUUID = value;
+      this.launcherVehicleUUID = var1;
    }
 
    @Nullable

@@ -14,10 +14,10 @@ public final class ProjectileVisualSeed {
    private final Vec3 velocity;
 
    public ProjectileVisualSeed(@NotNull Vec3 previous, @NotNull Vec3 position, @NotNull Vec3 velocity) {
+      super();
       Intrinsics.checkNotNullParameter(previous, "previous");
       Intrinsics.checkNotNullParameter(position, "position");
       Intrinsics.checkNotNullParameter(velocity, "velocity");
-      super();
       this.previous = previous;
       this.position = position;
       this.velocity = velocity;

@@ -16,8 +16,8 @@ public final class Ptkm1rAnimationInstance {
    private final AnimationStateMachine<BasicEntityContext<Ptkm1rEntity>> stateMachine;
 
    public Ptkm1rAnimationInstance(@NotNull Ptkm1rEntity entity) {
-      Intrinsics.checkNotNullParameter(entity, "entity");
       super();
+      Intrinsics.checkNotNullParameter(entity, "entity");
       this.context = new BasicEntityContext<>(entity, (ResourceLocation)BedrockModelLoader.INSTANCE.getPTKM_1R_MA().getSecond());
       this.stateMachine = new AnimationStateMachine(
          (IAnimationState)Ptkm1rStates.INSTANCE.getINIT(), this.context, Ptkm1rAnimationInstance::stateMachine$lambda$0

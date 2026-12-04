@@ -13,8 +13,8 @@ public final class GroundDriveControlResult {
    private final double targetSpeed;
 
    public GroundDriveControlResult(@NotNull GroundDriveControls controls, float power, float rotation, int holdTicks, double targetSpeed) {
-      Intrinsics.checkNotNullParameter(controls, "controls");
       super();
+      Intrinsics.checkNotNullParameter(controls, "controls");
       this.controls = controls;
       this.power = power;
       this.rotation = rotation;

@@ -162,9 +162,9 @@ public final class VehicleImpactModel {
       private final Set<VehicleImpactModel.Zone> zones;
 
       public Body(double mass, @NotNull Vec3 velocity, boolean aircraft, @NotNull Set<? extends VehicleImpactModel.Zone> zones) {
+         super();
          Intrinsics.checkNotNullParameter(velocity, "velocity");
          Intrinsics.checkNotNullParameter(zones, "zones");
-         super();
          this.mass = mass;
          this.velocity = velocity;
          this.aircraft = aircraft;
@@ -302,9 +302,9 @@ public final class VehicleImpactModel {
          boolean protectedA,
          boolean protectedB
       ) {
+         super();
          Intrinsics.checkNotNullParameter(deltaA, "deltaA");
          Intrinsics.checkNotNullParameter(deltaB, "deltaB");
-         super();
          this.deltaA = deltaA;
          this.deltaB = deltaB;
          this.closingSpeed = closingSpeed;

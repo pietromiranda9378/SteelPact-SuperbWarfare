@@ -578,8 +578,8 @@ public final class TestAircraftPilotLogic {
       private final String mode;
 
       public Controls(double elevator, double aileron, double rudder, boolean afterburner, @NotNull String mode) {
-         Intrinsics.checkNotNullParameter(mode, "mode");
          super();
+         Intrinsics.checkNotNullParameter(mode, "mode");
          this.elevator = elevator;
          this.aileron = aileron;
          this.rudder = rudder;
@@ -910,8 +910,8 @@ public final class TestAircraftPilotLogic {
          double terrainBelow,
          @NotNull double[] terrainAhead
       ) {
-         Intrinsics.checkNotNullParameter(terrainAhead, "terrainAhead");
          super();
+         Intrinsics.checkNotNullParameter(terrainAhead, "terrainAhead");
          this.x = x;
          this.y = y;
          this.z = z;

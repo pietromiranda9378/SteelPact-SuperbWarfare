@@ -26,8 +26,8 @@ public final class MedicalKitEntityRenderer extends EntityRenderer<MedicalKitEnt
    private static final ResourceLocation TEXTURE = Mod.Companion.loc("textures/bedrock/projectile/medical_kit.png");
 
    public MedicalKitEntityRenderer(@NotNull Context renderManager) {
-      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
       super(renderManager);
+      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
       super.shadowRadius = 0.0F;
    }
 

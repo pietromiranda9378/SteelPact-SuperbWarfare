@@ -969,7 +969,7 @@ public final class BlastEffects {
       }
 
       public final void setChunkRed(float var1) {
-         this.chunkRed = value;
+         this.chunkRed = var1;
       }
 
       public final float getChunkGreen() {
@@ -977,7 +977,7 @@ public final class BlastEffects {
       }
 
       public final void setChunkGreen(float var1) {
-         this.chunkGreen = value;
+         this.chunkGreen = var1;
       }
 
       public final float getChunkBlue() {
@@ -985,7 +985,7 @@ public final class BlastEffects {
       }
 
       public final void setChunkBlue(float var1) {
-         this.chunkBlue = value;
+         this.chunkBlue = var1;
       }
 
       @NotNull
@@ -1306,8 +1306,8 @@ public final class BlastEffects {
 
       @JvmOverloads
       public Blast(@NotNull ClientLevel level, double x, double y, double z, double fireballRadius, long seed, long start, double quality) {
-         Intrinsics.checkNotNullParameter(level, "level");
          this(level, x, y, z, fireballRadius, seed, start, quality, null, 256, null);
+         Intrinsics.checkNotNullParameter(level, "level");
       }
    }
 
@@ -1375,7 +1375,7 @@ public final class BlastEffects {
       }
 
       public final void setX(double var1) {
-         this.x = value;
+         this.x = var1;
       }
 
       public final double getY() {
@@ -1383,7 +1383,7 @@ public final class BlastEffects {
       }
 
       public final void setY(double var1) {
-         this.y = value;
+         this.y = var1;
       }
 
       public final double getZ() {
@@ -1391,7 +1391,7 @@ public final class BlastEffects {
       }
 
       public final void setZ(double var1) {
-         this.z = value;
+         this.z = var1;
       }
 
       public final double getVx() {
@@ -1399,7 +1399,7 @@ public final class BlastEffects {
       }
 
       public final void setVx(double var1) {
-         this.vx = value;
+         this.vx = var1;
       }
 
       public final double getVy() {
@@ -1407,7 +1407,7 @@ public final class BlastEffects {
       }
 
       public final void setVy(double var1) {
-         this.vy = value;
+         this.vy = var1;
       }
 
       public final double getVz() {
@@ -1415,7 +1415,7 @@ public final class BlastEffects {
       }
 
       public final void setVz(double var1) {
-         this.vz = value;
+         this.vz = var1;
       }
 
       public final double getSize() {
@@ -1439,7 +1439,7 @@ public final class BlastEffects {
       }
 
       public final void setSpin(double var1) {
-         this.spin = value;
+         this.spin = var1;
       }
 
       public final double getU0() {
@@ -1459,7 +1459,7 @@ public final class BlastEffects {
       }
 
       public final void setPx(double var1) {
-         this.px = value;
+         this.px = var1;
       }
 
       public final double getPy() {
@@ -1467,7 +1467,7 @@ public final class BlastEffects {
       }
 
       public final void setPy(double var1) {
-         this.py = value;
+         this.py = var1;
       }
 
       public final double getPz() {
@@ -1475,7 +1475,7 @@ public final class BlastEffects {
       }
 
       public final void setPz(double var1) {
-         this.pz = value;
+         this.pz = var1;
       }
 
       public final double getAngle() {
@@ -1483,7 +1483,7 @@ public final class BlastEffects {
       }
 
       public final void setAngle(double var1) {
-         this.angle = value;
+         this.angle = var1;
       }
 
       public final double getLandedAt() {
@@ -1491,7 +1491,7 @@ public final class BlastEffects {
       }
 
       public final void setLandedAt(double var1) {
-         this.landedAt = value;
+         this.landedAt = var1;
       }
 
       public final double getRestTicks() {
@@ -1499,7 +1499,7 @@ public final class BlastEffects {
       }
 
       public final void setRestTicks(double var1) {
-         this.restTicks = value;
+         this.restTicks = var1;
       }
 
       public final double scale(double time) {
@@ -1803,11 +1803,11 @@ public final class BlastEffects {
       public Sprites(
          @NotNull TextureAtlasSprite[] fire, @NotNull TextureAtlasSprite[] smoke, @NotNull TextureAtlasSprite flash, @NotNull TextureAtlasSprite ring
       ) {
+         super();
          Intrinsics.checkNotNullParameter(fire, "fire");
          Intrinsics.checkNotNullParameter(smoke, "smoke");
          Intrinsics.checkNotNullParameter(flash, "flash");
          Intrinsics.checkNotNullParameter(ring, "ring");
-         super();
          this.fire = fire;
          this.smoke = smoke;
          this.flash = flash;

@@ -396,10 +396,10 @@ public final class VehicleSettings {
       private final String problem;
 
       public ObsoleteFile(@NotNull String name, @NotNull String label, @NotNull String problem) {
+         super();
          Intrinsics.checkNotNullParameter(name, "name");
          Intrinsics.checkNotNullParameter(label, "label");
          Intrinsics.checkNotNullParameter(problem, "problem");
-         super();
          this.name = name;
          this.label = label;
          this.problem = problem;
@@ -505,8 +505,8 @@ public final class VehicleSettings {
          private final List<VehicleSettings.ObsoleteFile> files;
 
          public Obsolete(@NotNull List<VehicleSettings.ObsoleteFile> files) {
-            Intrinsics.checkNotNullParameter(files, "files");
             super();
+            Intrinsics.checkNotNullParameter(files, "files");
             this.files = files;
          }
 
@@ -521,8 +521,8 @@ public final class VehicleSettings {
          private final String message;
 
          public ReadError(@NotNull String message) {
-            Intrinsics.checkNotNullParameter(message, "message");
             super();
+            Intrinsics.checkNotNullParameter(message, "message");
             this.message = message;
          }
 
@@ -537,8 +537,8 @@ public final class VehicleSettings {
          private final VehicleSettingsStore store;
 
          public Ready(@NotNull VehicleSettingsStore store) {
-            Intrinsics.checkNotNullParameter(store, "store");
             super();
+            Intrinsics.checkNotNullParameter(store, "store");
             this.store = store;
          }
 

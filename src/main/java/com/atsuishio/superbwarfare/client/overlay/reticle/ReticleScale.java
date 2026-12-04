@@ -11,8 +11,8 @@ public sealed interface ReticleScale permits ReticleScale.Angular, ReticleScale.
       private final double ratedMagnification;
 
       public Angular(@NotNull ReticleUnit unit, double ratedMagnification) {
-         Intrinsics.checkNotNullParameter(unit, "unit");
          super();
+         Intrinsics.checkNotNullParameter(unit, "unit");
          this.unit = unit;
          this.ratedMagnification = ratedMagnification;
       }

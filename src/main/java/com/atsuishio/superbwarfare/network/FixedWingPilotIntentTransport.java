@@ -641,10 +641,10 @@ public final class FixedWingPilotIntentTransport {
       private final FixedWingPilotInputIdentity<Connection, ServerPlayer, VehicleEntity, Level> identity;
 
       public ReservedInput(@NotNull FixedWingPilotInputReservation token, @NotNull ServerPlayer player, @NotNull VehicleEntity vehicle) {
+         super();
          Intrinsics.checkNotNullParameter(token, "token");
          Intrinsics.checkNotNullParameter(player, "player");
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");
-         super();
          this.token = token;
          Connection var10003 = player.connection.connection;
          Intrinsics.checkNotNullExpressionValue(player.connection.connection, "connection");
@@ -700,7 +700,7 @@ public final class FixedWingPilotIntentTransport {
       }
 
       public final void setKey(@Nullable FixedWingPilotIntentKey var1) {
-         this.key = value;
+         this.key = var1;
       }
 
       public final long getEpoch() {
@@ -708,7 +708,7 @@ public final class FixedWingPilotIntentTransport {
       }
 
       public final void setEpoch(long var1) {
-         this.epoch = value;
+         this.epoch = var1;
       }
 
       @Nullable
@@ -717,7 +717,7 @@ public final class FixedWingPilotIntentTransport {
       }
 
       public final void setLastPublished(@Nullable FixedWingPilotIntentSnapshot var1) {
-         this.lastPublished = value;
+         this.lastPublished = var1;
       }
 
       public final long getLastPublishTick() {
@@ -725,7 +725,7 @@ public final class FixedWingPilotIntentTransport {
       }
 
       public final void setLastPublishTick(long var1) {
-         this.lastPublishTick = value;
+         this.lastPublishTick = var1;
       }
 
       @Nullable
@@ -734,7 +734,7 @@ public final class FixedWingPilotIntentTransport {
       }
 
       public final void setReservedInput(@Nullable FixedWingPilotIntentTransport.ReservedInput var1) {
-         this.reservedInput = value;
+         this.reservedInput = var1;
       }
    }
 }

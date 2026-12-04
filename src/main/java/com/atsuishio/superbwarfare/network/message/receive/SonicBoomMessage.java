@@ -51,10 +51,10 @@ public final class SonicBoomMessage extends ClientPacketPayload {
    private static final KSerializer<Object>[] $childSerializers;
 
    public SonicBoomMessage(@NotNull Vec3 position, @NotNull Vec3 forward, float size, @NotNull List<SonicParticleBurst> nativeBursts) {
+      super();
       Intrinsics.checkNotNullParameter(position, "position");
       Intrinsics.checkNotNullParameter(forward, "forward");
       Intrinsics.checkNotNullParameter(nativeBursts, "nativeBursts");
-      super();
       this.position = position;
       this.forward = forward;
       this.size = size;
@@ -354,17 +354,7 @@ public final class SonicBoomMessage extends ClientPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (SonicBoomMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

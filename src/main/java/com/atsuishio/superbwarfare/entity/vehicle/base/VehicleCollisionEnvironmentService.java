@@ -20,8 +20,8 @@ public final class VehicleCollisionEnvironmentService {
    private final VehicleEntity vehicle;
 
    public VehicleCollisionEnvironmentService(@NotNull VehicleEntity vehicle) {
-      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       super();
+      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       this.vehicle = vehicle;
    }
 

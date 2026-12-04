@@ -51,12 +51,11 @@ public final class AircraftDamageEngine {
 
    public final void setRole(@NotNull String var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.role = value;
+      this.role = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Role")
    public static void getRole$annotations() {
    }
 
@@ -67,12 +66,11 @@ public final class AircraftDamageEngine {
 
    public final void setExhaust(@NotNull Vec3 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.exhaust = value;
+      this.exhaust = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Exhaust")
    public static void getExhaust$annotations() {
    }
 
@@ -83,12 +81,11 @@ public final class AircraftDamageEngine {
 
    public final void setDirection(@NotNull Vec3 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.direction = value;
+      this.direction = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Direction")
    public static void getDirection$annotations() {
    }
 
@@ -99,12 +96,11 @@ public final class AircraftDamageEngine {
 
    public final void setMinimum(@NotNull Vec3 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.minimum = value;
+      this.minimum = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Min")
    public static void getMinimum$annotations() {
    }
 
@@ -115,12 +111,11 @@ public final class AircraftDamageEngine {
 
    public final void setMaximum(@NotNull Vec3 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.maximum = value;
+      this.maximum = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Max")
    public static void getMaximum$annotations() {
    }
 
@@ -286,17 +281,7 @@ public final class AircraftDamageEngine {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (AircraftDamageEngine)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

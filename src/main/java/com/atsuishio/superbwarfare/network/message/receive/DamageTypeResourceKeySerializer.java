@@ -47,15 +47,5 @@ final class DamageTypeResourceKeySerializer implements KSerializer<ResourceKey<D
       return var10000;
    }
 
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void serialize(Encoder encoder, Object value) {
-      this.serialize(encoder, (ResourceKey<DamageType>)value);
-   }
 
-   // $VF: synthetic method
-   // $VF: bridge method
-   public Object deserialize(Decoder decoder) {
-      return this.deserialize(decoder);
-   }
 }

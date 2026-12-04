@@ -43,9 +43,9 @@ public final class PenetrationCurve {
    private static final int MAX_SAMPLES = 32;
 
    public PenetrationCurve(@NotNull List<Double> distancesMetres, @NotNull List<Double> penetrationMm) {
+      super();
       Intrinsics.checkNotNullParameter(distancesMetres, "distancesMetres");
       Intrinsics.checkNotNullParameter(penetrationMm, "penetrationMm");
-      super();
       this.distancesMetres = distancesMetres;
       this.penetrationMm = penetrationMm;
    }
@@ -70,7 +70,6 @@ public final class PenetrationCurve {
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("DistancesMetres")
    public static void getDistancesMetres$annotations() {
    }
 
@@ -81,7 +80,6 @@ public final class PenetrationCurve {
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("PenetrationMm")
    public static void getPenetrationMm$annotations() {
    }
 
@@ -322,17 +320,7 @@ public final class PenetrationCurve {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (PenetrationCurve)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor("com.atsuishio.superbwarfare.data.projectile.PenetrationCurve", INSTANCE, 2);

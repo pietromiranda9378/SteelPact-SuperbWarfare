@@ -328,13 +328,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    /** @deprecated */
    // $VF: synthetic method
-   @Transient
    private static void getId$annotations() {
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @Transient
    public static void isDefaultData$annotations() {
    }
 
@@ -355,12 +353,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setMaxHealth(float var1) {
-      this.maxHealth = value;
+      this.maxHealth = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("MaxHealth")
    public static void getMaxHealth$annotations() {
    }
 
@@ -370,12 +367,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setLethalDirectCaliberMm(@Nullable Double var1) {
-      this.lethalDirectCaliberMm = value;
+      this.lethalDirectCaliberMm = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("LethalDirectCaliberMm")
    public static void getLethalDirectCaliberMm$annotations() {
    }
 
@@ -384,12 +380,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setRepairCooldown(int var1) {
-      this.repairCooldown = value;
+      this.repairCooldown = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("RepairCooldown")
    public static void getRepairCooldown$annotations() {
    }
 
@@ -398,12 +393,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setRepairAmount(float var1) {
-      this.repairAmount = value;
+      this.repairAmount = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("RepairAmount")
    public static void getRepairAmount$annotations() {
    }
 
@@ -412,12 +406,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setSelfHurtPercent(float var1) {
-      this.selfHurtPercent = value;
+      this.selfHurtPercent = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("SelfHurtPercent")
    public static void getSelfHurtPercent$annotations() {
    }
 
@@ -426,12 +419,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setSelfHurtAmount(float var1) {
-      this.selfHurtAmount = value;
+      this.selfHurtAmount = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("SelfHurtAmount")
    public static void getSelfHurtAmount$annotations() {
    }
 
@@ -440,12 +432,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setMaxEnergy(int var1) {
-      this.maxEnergy = value;
+      this.maxEnergy = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("MaxEnergy")
    public static void getMaxEnergy$annotations() {
    }
 
@@ -456,12 +447,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setObb(@NotNull List<OBBInfo> var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.obb = value;
+      this.obb = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("OBB")
    public static void getObb$annotations() {
    }
 
@@ -471,12 +461,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setAircraftDamageLayout(@Nullable AircraftDamageLayout var1) {
-      this.aircraftDamageLayout = value;
+      this.aircraftDamageLayout = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("AircraftDamageLayout")
    public static void getAircraftDamageLayout$annotations() {
    }
 
@@ -486,12 +475,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setAircraftTerrainContact(@Nullable AircraftTerrainContact var1) {
-      this.aircraftTerrainContact = value;
+      this.aircraftTerrainContact = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("AircraftTerrainContact")
    public static void getAircraftTerrainContact$annotations() {
    }
 
@@ -502,12 +490,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setAircraftSurfaceModules(@NotNull List<AircraftSurfaceModuleInfo> var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.aircraftSurfaceModules = value;
+      this.aircraftSurfaceModules = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("AircraftSurfaceModules")
    public static void getAircraftSurfaceModules$annotations() {
    }
 
@@ -518,12 +505,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setAircraftSurfaceTransforms(@NotNull Map<String, AircraftSurfaceTransform> var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.aircraftSurfaceTransforms = value;
+      this.aircraftSurfaceTransforms = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("AircraftSurfaceTransforms")
    public static void getAircraftSurfaceTransforms$annotations() {
    }
 
@@ -534,12 +520,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setAttachments(@NotNull Map<String, VehicleAttachmentInfo> var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.attachments = value;
+      this.attachments = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Attachments")
    public static void getAttachments$annotations() {
    }
 
@@ -549,12 +534,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setRoofCoaxPitch(@Nullable VehicleRoofCoaxPitchFrame var1) {
-      this.roofCoaxPitch = value;
+      this.roofCoaxPitch = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("RoofCoaxPitch")
    public static void getRoofCoaxPitch$annotations() {
    }
 
@@ -564,24 +548,21 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setAgs30Pitch(@Nullable VehicleAgs30PitchFrame var1) {
-      this.ags30Pitch = value;
+      this.ags30Pitch = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Ags30Pitch")
    public static void getAgs30Pitch$annotations() {
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Seats")
    private static void getSeats$annotations() {
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @Transient
    private static void getSeatListView$annotations() {
    }
 
@@ -611,12 +592,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setWeaponPairs(@NotNull ObjectToList<VehicleWeaponPairData> var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.weaponPairs = value;
+      this.weaponPairs = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("WeaponPairs")
    public static void getWeaponPairs$annotations() {
    }
 
@@ -625,18 +605,16 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setUpStep(float var1) {
-      this.upStep = value;
+      this.upStep = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("UpStep")
    public static void getUpStep$annotations() {
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("TrackDistanceMultiply")
    public static void getTrackDistanceMultiply$annotations() {
    }
 
@@ -645,12 +623,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setKeepChunkLoaded(boolean var1) {
-      this.keepChunkLoaded = value;
+      this.keepChunkLoaded = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("KeepChunkLoaded")
    public static void getKeepChunkLoaded$annotations() {
    }
 
@@ -659,12 +636,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setParkingBrakeWhenUnoccupied(boolean var1) {
-      this.parkingBrakeWhenUnoccupied = value;
+      this.parkingBrakeWhenUnoccupied = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("ParkingBrakeWhenUnoccupied")
    public static void getParkingBrakeWhenUnoccupied$annotations() {
    }
 
@@ -673,12 +649,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setMouseSensitivity(double var1) {
-      this.mouseSensitivity = value;
+      this.mouseSensitivity = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("MouseSensitivity")
    public static void getMouseSensitivity$annotations() {
    }
 
@@ -687,12 +662,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setPassengerRenderScale(float var1) {
-      this.passengerRenderScale = value;
+      this.passengerRenderScale = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("PassengerRenderScale")
    public static void getPassengerRenderScale$annotations() {
    }
 
@@ -701,12 +675,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setAllowFreeCam(boolean var1) {
-      this.allowFreeCam = value;
+      this.allowFreeCam = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("AllowFreeCam")
    public static void getAllowFreeCam$annotations() {
    }
 
@@ -715,12 +688,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHasDecoy(boolean var1) {
-      this.hasDecoy = value;
+      this.hasDecoy = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("HasDecoy")
    public static void getHasDecoy$annotations() {
    }
 
@@ -730,18 +702,16 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setCountermeasures(@Nullable AircraftCountermeasureDefinition var1) {
-      this.countermeasures = value;
+      this.countermeasures = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Countermeasures")
    public static void getCountermeasures$annotations() {
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("ApplyDefaultDamageModifiers")
    public static void getApplyDefaultDamageModifiers$annotations() {
    }
 
@@ -750,12 +720,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setLightlyArmored(boolean var1) {
-      this.lightlyArmored = value;
+      this.lightlyArmored = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("LightlyArmored")
    public static void getLightlyArmored$annotations() {
    }
 
@@ -765,12 +734,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setDamageClass(@Nullable String var1) {
-      this.damageClass = value;
+      this.damageClass = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("DamageClass")
    public static void getDamageClass$annotations() {
    }
 
@@ -779,12 +747,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setDeathChargeKg(double var1) {
-      this.deathChargeKg = value;
+      this.deathChargeKg = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("DeathChargeKg")
    public static void getDeathChargeKg$annotations() {
    }
 
@@ -793,12 +760,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setAfterburner(boolean var1) {
-      this.afterburner = value;
+      this.afterburner = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Afterburner")
    public static void getAfterburner$annotations() {
    }
 
@@ -807,18 +773,16 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setSendHitParticles(boolean var1) {
-      this.sendHitParticles = value;
+      this.sendHitParticles = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("SendHitParticles")
    public static void getSendHitParticles$annotations() {
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("DamageModifiers")
    public static void getDamageModifiers$annotations() {
    }
 
@@ -827,12 +791,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setMass(float var1) {
-      this.mass = value;
+      this.mass = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Mass")
    public static void getMass$annotations() {
    }
 
@@ -843,12 +806,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setDestroyInfo(@NotNull DestroyInfo var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.destroyInfo = value;
+      this.destroyInfo = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("DestroyInfo")
    public static void getDestroyInfo$annotations() {
    }
 
@@ -858,12 +820,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setSeekInfo(@Nullable SeekInfo var1) {
-      this.seekInfo = value;
+      this.seekInfo = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("SeekInfo")
    public static void getSeekInfo$annotations() {
    }
 
@@ -874,12 +835,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setVehicleContainerType(@NotNull VehicleContainerType var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.vehicleContainerType = value;
+      this.vehicleContainerType = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("VehicleContainerType")
    public static void getVehicleContainerType$annotations() {
    }
 
@@ -888,12 +848,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHasUpgradeSlots(boolean var1) {
-      this.hasUpgradeSlots = value;
+      this.hasUpgradeSlots = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("HasUpgradeSlots")
    public static void getHasUpgradeSlots$annotations() {
    }
 
@@ -904,12 +863,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setVehicleIcon(@NotNull ResourceLocation var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.vehicleIcon = value;
+      this.vehicleIcon = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("VehicleIcon")
    public static void getVehicleIcon$annotations() {
    }
 
@@ -919,12 +877,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setContainerIcon(@Nullable ResourceLocation var1) {
-      this.containerIcon = value;
+      this.containerIcon = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("ContainerIcon")
    public static void getContainerIcon$annotations() {
    }
 
@@ -935,12 +892,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setHudColor(@NotNull ModColor var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.hudColor = value;
+      this.hudColor = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("HUDColor")
    public static void getHudColor$annotations() {
    }
 
@@ -951,12 +907,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setType(@NotNull VehicleType var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.type = value;
+      this.type = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Type")
    public static void getType$annotations() {
    }
 
@@ -967,12 +922,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setEngineType(@NotNull EngineType var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.engineType = value;
+      this.engineType = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("EngineType")
    public static void getEngineType$annotations() {
    }
 
@@ -981,12 +935,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setDriveAuthority(boolean var1) {
-      this.driveAuthority = value;
+      this.driveAuthority = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("DriveAuthority")
    public static void getDriveAuthority$annotations() {
    }
 
@@ -997,12 +950,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setEngineInfo(@NotNull JsonObject var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.engineInfo = value;
+      this.engineInfo = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("EngineInfo")
    public static void getEngineInfo$annotations() {
    }
 
@@ -1013,12 +965,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setEngineSound(@NotNull SoundEvent var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.engineSound = value;
+      this.engineSound = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("EngineSound")
    public static void getEngineSound$annotations() {
    }
 
@@ -1029,12 +980,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setEngineSoundMode(@NotNull VehicleLoopSoundMode var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.engineSoundMode = value;
+      this.engineSoundMode = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("EngineSoundMode")
    public static void getEngineSoundMode$annotations() {
    }
 
@@ -1045,12 +995,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setTrackSoundMode(@NotNull VehicleLoopSoundMode var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.trackSoundMode = value;
+      this.trackSoundMode = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("TrackSoundMode")
    public static void getTrackSoundMode$annotations() {
    }
 
@@ -1060,12 +1009,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setCustomSoundProfileId(@Nullable ResourceLocation var1) {
-      this.customSoundProfileId = value;
+      this.customSoundProfileId = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("CustomSoundProfileId")
    public static void getCustomSoundProfileId$annotations() {
    }
 
@@ -1076,12 +1024,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setHornSound(@NotNull SoundEvent var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.hornSound = value;
+      this.hornSound = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("HornSound")
    public static void getHornSound$annotations() {
    }
 
@@ -1092,12 +1039,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setThirdPersonCameraPos(@NotNull Vec3 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.thirdPersonCameraPos = value;
+      this.thirdPersonCameraPos = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("ThirdPersonCameraPos")
    public static void getThirdPersonCameraPos$annotations() {
    }
 
@@ -1106,12 +1052,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHasLowHealthWarning(boolean var1) {
-      this.hasLowHealthWarning = value;
+      this.hasLowHealthWarning = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("HasLowHealthWarning")
    public static void getHasLowHealthWarning$annotations() {
    }
 
@@ -1120,24 +1065,21 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setRotateOffsetHeight(float var1) {
-      this.rotateOffsetHeight = value;
+      this.rotateOffsetHeight = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("RotateOffsetHeight")
    public static void getRotateOffsetHeight$annotations() {
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Weapons")
    private static void getWeapons$annotations() {
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @Transient
    private static void getProcessedWeapons$annotations() {
    }
 
@@ -1213,12 +1155,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setCollisionLevel(@NotNull CollisionLevel var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.collisionLevel = value;
+      this.collisionLevel = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("CollisionLevel")
    public static void getCollisionLevel$annotations() {
    }
 
@@ -1228,12 +1169,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setTurretPos(@Nullable Vec3 var1) {
-      this.turretPos = value;
+      this.turretPos = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("TurretPos")
    public static void getTurretPos$annotations() {
    }
 
@@ -1244,12 +1184,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setTurretTurnSpeed(@NotNull Vec2 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.turretTurnSpeed = value;
+      this.turretTurnSpeed = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("TurretTurnSpeed")
    public static void getTurretTurnSpeed$annotations() {
    }
 
@@ -1260,12 +1199,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setTurretYawRange(@NotNull Vec2 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.turretYawRange = value;
+      this.turretYawRange = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("TurretYawRange")
    public static void getTurretYawRange$annotations() {
    }
 
@@ -1276,12 +1214,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setTurretPitchRange(@NotNull Vec2 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.turretPitchRange = value;
+      this.turretPitchRange = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("TurretPitchRange")
    public static void getTurretPitchRange$annotations() {
    }
 
@@ -1290,12 +1227,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHullAimTraverseSpeed(float var1) {
-      this.hullAimTraverseSpeed = value;
+      this.hullAimTraverseSpeed = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("HullAimTraverseSpeed")
    public static void getHullAimTraverseSpeed$annotations() {
    }
 
@@ -1304,12 +1240,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setTurretControllerIndex(int var1) {
-      this.turretControllerIndex = value;
+      this.turretControllerIndex = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("TurretControllerIndex")
    public static void getTurretControllerIndex$annotations() {
    }
 
@@ -1318,12 +1253,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setTurretCustomPitch(float var1) {
-      this.turretCustomPitch = value;
+      this.turretCustomPitch = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("TurretCustomPitch")
    public static void getTurretCustomPitch$annotations() {
    }
 
@@ -1334,12 +1268,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setHudType(@NotNull String var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.hudType = value;
+      this.hudType = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("HudType")
    public static void getHudType$annotations() {
    }
 
@@ -1350,12 +1283,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setBarrelPos(@NotNull Vec3 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.barrelPos = value;
+      this.barrelPos = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("BarrelPos")
    public static void getBarrelPos$annotations() {
    }
 
@@ -1365,12 +1297,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setPassengerWeaponStationPos(@Nullable Vec3 var1) {
-      this.passengerWeaponStationPos = value;
+      this.passengerWeaponStationPos = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("PassengerWeaponStationPos")
    public static void getPassengerWeaponStationPos$annotations() {
    }
 
@@ -1381,12 +1312,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setPassengerWeaponStationBarrelPos(@NotNull Vec3 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.passengerWeaponStationBarrelPos = value;
+      this.passengerWeaponStationBarrelPos = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("PassengerWeaponStationBarrelPos")
    public static void getPassengerWeaponStationBarrelPos$annotations() {
    }
 
@@ -1396,12 +1326,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setPassengerWeaponStationBinding(@Nullable PassengerWeaponStationBinding var1) {
-      this.passengerWeaponStationBinding = value;
+      this.passengerWeaponStationBinding = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("PassengerWeaponStationBinding")
    public static void getPassengerWeaponStationBinding$annotations() {
    }
 
@@ -1412,12 +1341,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setPassengerWeaponStationTurnSpeed(@NotNull Vec2 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.passengerWeaponStationTurnSpeed = value;
+      this.passengerWeaponStationTurnSpeed = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("PassengerWeaponStationTurnSpeed")
    public static void getPassengerWeaponStationTurnSpeed$annotations() {
    }
 
@@ -1428,12 +1356,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setPassengerWeaponStationYawRange(@NotNull Vec2 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.passengerWeaponStationYawRange = value;
+      this.passengerWeaponStationYawRange = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("PassengerWeaponStationYawRange")
    public static void getPassengerWeaponStationYawRange$annotations() {
    }
 
@@ -1444,12 +1371,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setPassengerWeaponStationPitchRange(@NotNull Vec2 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.passengerWeaponStationPitchRange = value;
+      this.passengerWeaponStationPitchRange = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("PassengerWeaponStationPitchRange")
    public static void getPassengerWeaponStationPitchRange$annotations() {
    }
 
@@ -1458,12 +1384,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setPassengerWeaponStationControllerIndex(int var1) {
-      this.passengerWeaponStationControllerIndex = value;
+      this.passengerWeaponStationControllerIndex = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("PassengerWeaponStationControllerIndex")
    public static void getPassengerWeaponStationControllerIndex$annotations() {
    }
 
@@ -1472,12 +1397,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setRemoteWeaponStation(boolean var1) {
-      this.remoteWeaponStation = value;
+      this.remoteWeaponStation = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("RemoteWeaponStation")
    public static void getRemoteWeaponStation$annotations() {
    }
 
@@ -1486,12 +1410,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHasCCIP(boolean var1) {
-      this.hasCCIP = value;
+      this.hasCCIP = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("HasCCIP")
    public static void getHasCCIP$annotations() {
    }
 
@@ -1500,12 +1423,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHasFCS(boolean var1) {
-      this.hasFCS = value;
+      this.hasFCS = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("HasFCS")
    public static void getHasFCS$annotations() {
    }
 
@@ -1514,12 +1436,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHasERA(boolean var1) {
-      this.hasERA = value;
+      this.hasERA = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("HasERA")
    public static void getHasERA$annotations() {
    }
 
@@ -1530,12 +1451,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setOpticalZoomRange(@NotNull Vec2 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.opticalZoomRange = value;
+      this.opticalZoomRange = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("OpticalZoomRange")
    public static void getOpticalZoomRange$annotations() {
    }
 
@@ -1544,12 +1464,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHasNVD(boolean var1) {
-      this.hasNVD = value;
+      this.hasNVD = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("HasNVD")
    public static void getHasNVD$annotations() {
    }
 
@@ -1558,12 +1477,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHasTVD(boolean var1) {
-      this.hasTVD = value;
+      this.hasTVD = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("HasTVD")
    public static void getHasTVD$annotations() {
    }
 
@@ -1572,12 +1490,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setHasAutoloader(boolean var1) {
-      this.hasAutoloader = value;
+      this.hasAutoloader = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("HasAutoloader")
    public static void getHasAutoloader$annotations() {
    }
 
@@ -1588,18 +1505,16 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setFires(@NotNull List<String> var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.fires = value;
+      this.fires = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Fires")
    public static void getFires$annotations() {
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("UsePassengerCreativeAmmoBox")
    public static void getUsePassengerCreativeAmmoBox$annotations() {
    }
 
@@ -1608,12 +1523,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setGravity(double var1) {
-      this.gravity = value;
+      this.gravity = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Gravity")
    public static void getGravity$annotations() {
    }
 
@@ -1624,12 +1538,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
    public final void setTerrainCompat(@NotNull List<Vec3> var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.terrainCompat = value;
+      this.terrainCompat = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("TerrainCompat")
    public static void getTerrainCompat$annotations() {
    }
 
@@ -1638,12 +1551,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setTerrainCompatRotateRate(float var1) {
-      this.terrainCompatRotateRate = value;
+      this.terrainCompatRotateRate = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("TerrainCompatRotateRate")
    public static void getTerrainCompatRotateRate$annotations() {
    }
 
@@ -1652,12 +1564,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setTerrainCompatFitPlane(boolean var1) {
-      this.terrainCompatFitPlane = value;
+      this.terrainCompatFitPlane = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("TerrainCompatFitPlane")
    public static void getTerrainCompatFitPlane$annotations() {
    }
 
@@ -1666,12 +1577,11 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
    }
 
    public final void setInertiaRotateRate(float var1) {
-      this.inertiaRotateRate = value;
+      this.inertiaRotateRate = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("InertiaRotateRate")
    public static void getInertiaRotateRate$annotations() {
    }
 
@@ -3719,17 +3629,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (DefaultVehicleData)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor("com.atsuishio.superbwarfare.data.vehicle.DefaultVehicleData", INSTANCE, 86);
@@ -3893,8 +3793,8 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
       private final List<SeatInfo> view;
 
       public SeatListView(@NotNull List<SeatInfo> source) {
-         Intrinsics.checkNotNullParameter(source, "source");
          super();
+         Intrinsics.checkNotNullParameter(source, "source");
          this.source = source;
          List var10001 = Collections.unmodifiableList(this.source);
          Intrinsics.checkNotNullExpressionValue(var10001, "unmodifiableList(...)");

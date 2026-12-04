@@ -91,9 +91,9 @@ public class DPSGeneratorEntity extends LivingEntity {
    private static final DamageModifier DAMAGE_MODIFIER;
 
    public DPSGeneratorEntity(@NotNull EntityType<DPSGeneratorEntity> type, @NotNull Level level) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
       this.animationInstance = this.level().isClientSide ? new DPSGeneratorAnimationInstance(this) : null;
       SynchedEntityData var10006 = super.entityData;
       Intrinsics.checkNotNullExpressionValue(super.entityData, "entityData");

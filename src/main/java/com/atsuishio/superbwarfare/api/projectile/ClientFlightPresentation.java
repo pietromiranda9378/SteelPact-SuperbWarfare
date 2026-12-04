@@ -25,8 +25,8 @@ public final class ClientFlightPresentation {
    private Pair<Integer, ? extends Vec3> stopAhead;
 
    public ClientFlightPresentation(int spawnStep, @NotNull Vec3 spawnPosition) {
-      Intrinsics.checkNotNullParameter(spawnPosition, "spawnPosition");
       super();
+      Intrinsics.checkNotNullParameter(spawnPosition, "spawnPosition");
       this.clock = new PresentationClock(spawnStep, spawnPosition);
       this.physical = spawnPosition;
       this.drawn = spawnPosition;
@@ -52,7 +52,7 @@ public final class ClientFlightPresentation {
    }
 
    public final void setServerPaused(boolean var1) {
-      this.serverPaused = value;
+      this.serverPaused = var1;
    }
 
    public final boolean getFarFlightHeld() {
@@ -65,7 +65,7 @@ public final class ClientFlightPresentation {
    }
 
    public final void setStopAhead(@Nullable Pair<Integer, ? extends Vec3> var1) {
-      this.stopAhead = value;
+      this.stopAhead = var1;
    }
 
    public final void tick(

@@ -201,8 +201,8 @@ public final class AircraftArmamentDiagnostics {
       private List<? extends Entity> launched;
 
       public Run(@NotNull ServerPlayer player, boolean preview) {
-         Intrinsics.checkNotNullParameter(player, "player");
          super();
+         Intrinsics.checkNotNullParameter(player, "player");
          this.player = player;
          this.preview = preview;
          this.level = this.player.serverLevel();
@@ -272,7 +272,7 @@ public final class AircraftArmamentDiagnostics {
 
       public final void setAircraft(@NotNull VehicleEntity var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.aircraft = value;
+         this.aircraft = var1;
       }
 
       @Nullable
@@ -281,7 +281,7 @@ public final class AircraftArmamentDiagnostics {
       }
 
       public final void setRestore(@Nullable Function0<Unit> var1) {
-         this.restore = value;
+         this.restore = var1;
       }
 
       @Nullable
@@ -290,7 +290,7 @@ public final class AircraftArmamentDiagnostics {
       }
 
       public final void setPreviousGun(@Nullable DefaultGunData var1) {
-         this.previousGun = value;
+         this.previousGun = var1;
       }
 
       public final boolean getGunInstalled() {
@@ -298,7 +298,7 @@ public final class AircraftArmamentDiagnostics {
       }
 
       public final void setGunInstalled(boolean var1) {
-         this.gunInstalled = value;
+         this.gunInstalled = var1;
       }
 
       public final int getAge() {
@@ -306,7 +306,7 @@ public final class AircraftArmamentDiagnostics {
       }
 
       public final void setAge(int var1) {
-         this.age = value;
+         this.age = var1;
       }
 
       @Nullable
@@ -315,7 +315,7 @@ public final class AircraftArmamentDiagnostics {
       }
 
       public final void setPointA(@Nullable Vec3 var1) {
-         this.pointA = value;
+         this.pointA = var1;
       }
 
       @NotNull
@@ -325,7 +325,7 @@ public final class AircraftArmamentDiagnostics {
 
       public final void setLaunched(@NotNull List<? extends Entity> var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.launched = value;
+         this.launched = var1;
       }
 
       public final JsonObject json(@NotNull String text) {

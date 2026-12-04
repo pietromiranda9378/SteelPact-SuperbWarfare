@@ -276,8 +276,8 @@ public final class RetainedProjectileModels {
       private boolean burstShown;
 
       public Entry(@NotNull Entity entity, @Nullable Long removedAt, boolean burstShown) {
-         Intrinsics.checkNotNullParameter(entity, "entity");
          super();
+         Intrinsics.checkNotNullParameter(entity, "entity");
          this.entity = entity;
          this.removedAt = removedAt;
          this.burstShown = burstShown;
@@ -303,7 +303,7 @@ public final class RetainedProjectileModels {
 
       public final void setEntity(@NotNull Entity var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.entity = value;
+         this.entity = var1;
       }
 
       @Nullable
@@ -312,7 +312,7 @@ public final class RetainedProjectileModels {
       }
 
       public final void setRemovedAt(@Nullable Long var1) {
-         this.removedAt = value;
+         this.removedAt = var1;
       }
 
       public final boolean getBurstShown() {
@@ -320,7 +320,7 @@ public final class RetainedProjectileModels {
       }
 
       public final void setBurstShown(boolean var1) {
-         this.burstShown = value;
+         this.burstShown = var1;
       }
 
       @NotNull

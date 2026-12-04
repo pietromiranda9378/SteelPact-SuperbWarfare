@@ -156,12 +156,11 @@ public final class DamageModify implements DeserializeFromString {
    }
 
    public final void setValue(float var1) {
-      this.value = value;
+      this.value = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Value")
    public static void getValue$annotations() {
    }
 
@@ -171,12 +170,11 @@ public final class DamageModify implements DeserializeFromString {
    }
 
    public final void setType(@Nullable DamageModify.ModifyType var1) {
-      this.type = value;
+      this.type = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Type")
    public static void getType$annotations() {
    }
 
@@ -187,12 +185,11 @@ public final class DamageModify implements DeserializeFromString {
 
    public final void setSource(@NotNull String var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.source = value;
+      this.source = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Source")
    public static void getSource$annotations() {
    }
 
@@ -202,12 +199,11 @@ public final class DamageModify implements DeserializeFromString {
    }
 
    public final void setEntityId(@Nullable String var1) {
-      this.entityId = value;
+      this.entityId = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @Transient
    public static void getEntityId$annotations() {
    }
 
@@ -217,12 +213,11 @@ public final class DamageModify implements DeserializeFromString {
    }
 
    public final void setSourceType(@Nullable DamageModify.SourceType var1) {
-      this.sourceType = value;
+      this.sourceType = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @Transient
    public static void getSourceType$annotations() {
    }
 
@@ -232,12 +227,11 @@ public final class DamageModify implements DeserializeFromString {
    }
 
    public final void setSourceTagKey(@Nullable TagKey<DamageType> var1) {
-      this.sourceTagKey = value;
+      this.sourceTagKey = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @Transient
    public static void getSourceTagKey$annotations() {
    }
 
@@ -247,12 +241,11 @@ public final class DamageModify implements DeserializeFromString {
    }
 
    public final void setSourceKey(@Nullable ResourceKey<DamageType> var1) {
-      this.sourceKey = value;
+      this.sourceKey = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @Transient
    public static void getSourceKey$annotations() {
    }
 
@@ -262,12 +255,11 @@ public final class DamageModify implements DeserializeFromString {
    }
 
    public final void setEntityTag(@Nullable TagKey<EntityType<?>> var1) {
-      this.entityTag = value;
+      this.entityTag = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @Transient
    public static void getEntityTag$annotations() {
    }
 
@@ -277,12 +269,11 @@ public final class DamageModify implements DeserializeFromString {
    }
 
    public final void setCondition(@Nullable Function<DamageSource, Boolean> var1) {
-      this.condition = value;
+      this.condition = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @Transient
    public static void getCondition$annotations() {
    }
 
@@ -317,8 +308,8 @@ public final class DamageModify implements DeserializeFromString {
    }
 
    public DamageModify(@NotNull DamageModify.ModifyType type, float value, @Nullable String entityId) {
-      Intrinsics.checkNotNullParameter(type, "type");
       super();
+      Intrinsics.checkNotNullParameter(type, "type");
       this.type = DamageModify.ModifyType.IMMUNITY;
       this.source = "All";
       this.entityId = "";
@@ -329,19 +320,19 @@ public final class DamageModify implements DeserializeFromString {
    }
 
    private final void generateSourceType() {
-      if (StringsKt.startsWith$default(this.source, "#", false, 2, null)) {
+      if (StringsKt.startsWith(this.source, "#", false)) {
          this.sourceType = DamageModify.SourceType.TAG_KEY;
          ResourceKey var10001 = Registries.DAMAGE_TYPE;
          String var10002 = this.source.substring(1);
          Intrinsics.checkNotNullExpressionValue(var10002, "substring(...)");
          this.sourceTagKey = TagKey.create(var10001, ResourceLocation.tryParse(var10002));
-      } else if (StringsKt.startsWith$default(this.source, "@#", false, 2, null)) {
+      } else if (StringsKt.startsWith(this.source, "@#", false)) {
          this.sourceType = DamageModify.SourceType.ENTITY_TAG;
          ResourceKey var1 = Registries.ENTITY_TYPE;
          String var3 = this.source.substring(2);
          Intrinsics.checkNotNullExpressionValue(var3, "substring(...)");
          this.entityTag = TagKey.create(var1, ResourceLocation.tryParse(var3));
-      } else if (StringsKt.startsWith$default(this.source, "@", false, 2, null)) {
+      } else if (StringsKt.startsWith(this.source, "@", false)) {
          this.sourceType = DamageModify.SourceType.ENTITY_ID;
          String var2 = this.source.substring(1);
          Intrinsics.checkNotNullExpressionValue(var2, "substring(...)");
@@ -580,17 +571,7 @@ public final class DamageModify implements DeserializeFromString {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (DamageModify)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(
@@ -734,12 +715,6 @@ public final class DamageModify implements DeserializeFromString {
          return var2;
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      @Override
-      public Object fromString(String value) {
-         return this.fromString(value);
-      }
    }
 
    @Serializable

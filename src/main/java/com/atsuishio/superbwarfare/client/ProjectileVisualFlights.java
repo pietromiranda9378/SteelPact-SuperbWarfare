@@ -255,9 +255,9 @@ public final class ProjectileVisualFlights {
          boolean transferred,
          boolean mayExtend
       ) {
+         super();
          Intrinsics.checkNotNullParameter(id, "id");
          Intrinsics.checkNotNullParameter(seed, "seed");
-         super();
          this.id = id;
          this.fast = fast;
          this.gravity = gravity;
@@ -319,7 +319,7 @@ public final class ProjectileVisualFlights {
       }
 
       public final void setRemaining(int var1) {
-         this.remaining = value;
+         this.remaining = var1;
       }
 
       public final boolean getTerrain() {
@@ -335,7 +335,7 @@ public final class ProjectileVisualFlights {
       }
 
       public final void setMayExtend(boolean var1) {
-         this.mayExtend = value;
+         this.mayExtend = var1;
       }
 
       @NotNull
@@ -345,7 +345,7 @@ public final class ProjectileVisualFlights {
 
       public final void setPosition(@NotNull Vec3 var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.position = value;
+         this.position = var1;
       }
 
       @NotNull
@@ -355,7 +355,7 @@ public final class ProjectileVisualFlights {
 
       public final void setVelocity(@NotNull Vec3 var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.velocity = value;
+         this.velocity = var1;
       }
 
       @Nullable
@@ -364,7 +364,7 @@ public final class ProjectileVisualFlights {
       }
 
       public final void setContact(@Nullable Vec3 var1) {
-         this.contact = value;
+         this.contact = var1;
       }
 
       @NotNull

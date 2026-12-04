@@ -35,9 +35,9 @@ public final class TruckEntity extends GeoVehicleEntity {
    public static final EntityDataAccessor<Boolean> GREEN;
 
    public TruckEntity(@NotNull EntityType<TruckEntity> type, @NotNull Level world) {
+      super(type, world);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(world, "world");
-      super(type, world);
    }
 
    @Override

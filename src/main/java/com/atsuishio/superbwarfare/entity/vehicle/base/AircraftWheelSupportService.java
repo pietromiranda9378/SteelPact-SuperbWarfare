@@ -65,9 +65,9 @@ public final class AircraftWheelSupportService {
    public static final double MAX_PIVOT_DEGREES = 10.0;
 
    public AircraftWheelSupportService(@NotNull VehicleEntity vehicle, @NotNull FixedWingWorldContactProbe probe) {
+      super();
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       Intrinsics.checkNotNullParameter(probe, "probe");
-      super();
       this.vehicle = vehicle;
       this.probe = probe;
       this.wheels = CollectionsKt.emptyList();

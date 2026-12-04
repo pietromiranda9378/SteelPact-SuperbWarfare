@@ -45,8 +45,8 @@ public final class VehicleActionInputMessage extends ServerPacketPayload {
    private static final int MAX_ACTION_ID_LENGTH = 128;
 
    public VehicleActionInputMessage(int vehicleId, @NotNull String actionId, int sequence, boolean held) {
-      Intrinsics.checkNotNullParameter(actionId, "actionId");
       super();
+      Intrinsics.checkNotNullParameter(actionId, "actionId");
       this.vehicleId = vehicleId;
       this.actionId = actionId;
       this.sequence = sequence;
@@ -292,17 +292,7 @@ public final class VehicleActionInputMessage extends ServerPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (VehicleActionInputMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

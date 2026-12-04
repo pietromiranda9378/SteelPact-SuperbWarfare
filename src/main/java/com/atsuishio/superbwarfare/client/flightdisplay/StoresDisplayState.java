@@ -67,11 +67,11 @@ public final class StoresDisplayState {
       @Nullable Integer chaff,
       @NotNull String cmProgram
    ) {
+      super();
       Intrinsics.checkNotNullParameter(planform, "planform");
       Intrinsics.checkNotNullParameter(stations, "stations");
       Intrinsics.checkNotNullParameter(guns, "guns");
       Intrinsics.checkNotNullParameter(cmProgram, "cmProgram");
-      super();
       this.planform = planform;
       this.stations = stations;
       this.guns = guns;
@@ -286,10 +286,10 @@ public final class StoresDisplayState {
       @Nullable Integer flares,
       @Nullable Integer chaff
    ) {
+      this(planform, stations, guns, payloadKg, live, flares, chaff, null, 128, null);
       Intrinsics.checkNotNullParameter(planform, "planform");
       Intrinsics.checkNotNullParameter(stations, "stations");
       Intrinsics.checkNotNullParameter(guns, "guns");
-      this(planform, stations, guns, payloadKg, live, flares, chaff, null, 128, null);
    }
 
    @JvmOverloads
@@ -301,20 +301,20 @@ public final class StoresDisplayState {
       boolean live,
       @Nullable Integer flares
    ) {
+      this(planform, stations, guns, payloadKg, live, flares, null, null, 192, null);
       Intrinsics.checkNotNullParameter(planform, "planform");
       Intrinsics.checkNotNullParameter(stations, "stations");
       Intrinsics.checkNotNullParameter(guns, "guns");
-      this(planform, stations, guns, payloadKg, live, flares, null, null, 192, null);
    }
 
    @JvmOverloads
    public StoresDisplayState(
       @NotNull double[][] planform, @NotNull List<StoresDisplayState.Station> stations, @NotNull List<String> guns, double payloadKg, boolean live
    ) {
+      this(planform, stations, guns, payloadKg, live, null, null, null, 224, null);
       Intrinsics.checkNotNullParameter(planform, "planform");
       Intrinsics.checkNotNullParameter(stations, "stations");
       Intrinsics.checkNotNullParameter(guns, "guns");
-      this(planform, stations, guns, payloadKg, live, null, null, null, 224, null);
    }
 
    @JvmStatic
@@ -699,8 +699,8 @@ public final class StoresDisplayState {
          boolean internal,
          boolean selected
       ) {
-         Intrinsics.checkNotNullParameter(mount, "mount");
          super();
+         Intrinsics.checkNotNullParameter(mount, "mount");
          this.x = x;
          this.z = z;
          this.mount = mount;

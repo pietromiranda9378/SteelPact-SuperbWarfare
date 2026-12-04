@@ -53,8 +53,8 @@ public final class PlayerVariablesSyncMessage extends ClientPacketPayload {
    private static final KSerializer<Object>[] $childSerializers;
 
    public PlayerVariablesSyncMessage(int target, @NotNull Map<Byte, Integer> data) {
-      Intrinsics.checkNotNullParameter(data, "data");
       super();
+      Intrinsics.checkNotNullParameter(data, "data");
       this.target = target;
       this.data = data;
    }
@@ -249,17 +249,7 @@ public final class PlayerVariablesSyncMessage extends ClientPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (PlayerVariablesSyncMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

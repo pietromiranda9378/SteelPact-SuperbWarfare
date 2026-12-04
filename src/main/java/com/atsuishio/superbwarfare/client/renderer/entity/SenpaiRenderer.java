@@ -36,8 +36,8 @@ public final class SenpaiRenderer extends EntityRenderer<SenpaiEntity> {
    );
 
    public SenpaiRenderer(@NotNull Context renderManager) {
-      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
       super(renderManager);
+      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
       super.shadowRadius = 0.5F;
    }
 
@@ -100,7 +100,7 @@ public final class SenpaiRenderer extends EntityRenderer<SenpaiEntity> {
 
       public final void setTEXTURE(@NotNull ResourceLocation var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         SenpaiRenderer.TEXTURE = value;
+         SenpaiRenderer.TEXTURE = var1;
       }
 
       @NotNull

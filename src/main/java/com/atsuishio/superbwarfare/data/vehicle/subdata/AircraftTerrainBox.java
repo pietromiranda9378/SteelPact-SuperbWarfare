@@ -57,12 +57,11 @@ public final class AircraftTerrainBox {
 
    public final void setBone(@NotNull String var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.bone = value;
+      this.bone = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Bone")
    public static void getBone$annotations() {
    }
 
@@ -73,12 +72,11 @@ public final class AircraftTerrainBox {
 
    public final void setMinimum(@NotNull Vec3 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.minimum = value;
+      this.minimum = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Min")
    public static void getMinimum$annotations() {
    }
 
@@ -89,12 +87,11 @@ public final class AircraftTerrainBox {
 
    public final void setMaximum(@NotNull Vec3 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.maximum = value;
+      this.maximum = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Max")
    public static void getMaximum$annotations() {
    }
 
@@ -103,12 +100,11 @@ public final class AircraftTerrainBox {
    }
 
    public final void setWingSide(int var1) {
-      this.wingSide = value;
+      this.wingSide = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("WingSide")
    public static void getWingSide$annotations() {
    }
 
@@ -307,17 +303,7 @@ public final class AircraftTerrainBox {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (AircraftTerrainBox)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

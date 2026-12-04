@@ -26,9 +26,9 @@ public final class RenderContext {
    private int screenHeight;
 
    public RenderContext(@NotNull ForgeGui gui, @NotNull GuiGraphics guiGraphics, float partialTick, int screenWidth, int screenHeight) {
+      super();
       Intrinsics.checkNotNullParameter(gui, "gui");
       Intrinsics.checkNotNullParameter(guiGraphics, "guiGraphics");
-      super();
       this.gui = gui;
       this.guiGraphics = guiGraphics;
       this.partialTick = partialTick;
@@ -43,7 +43,7 @@ public final class RenderContext {
 
    public final void setGui(@NotNull ForgeGui var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.gui = value;
+      this.gui = var1;
    }
 
    @NotNull
@@ -53,7 +53,7 @@ public final class RenderContext {
 
    public final void setGuiGraphics(@NotNull GuiGraphics var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.guiGraphics = value;
+      this.guiGraphics = var1;
    }
 
    public final float getPartialTick() {
@@ -61,7 +61,7 @@ public final class RenderContext {
    }
 
    public final void setPartialTick(float var1) {
-      this.partialTick = value;
+      this.partialTick = var1;
    }
 
    public final int getScreenWidth() {
@@ -69,7 +69,7 @@ public final class RenderContext {
    }
 
    public final void setScreenWidth(int var1) {
-      this.screenWidth = value;
+      this.screenWidth = var1;
    }
 
    public final int getScreenHeight() {
@@ -77,7 +77,7 @@ public final class RenderContext {
    }
 
    public final void setScreenHeight(int var1) {
-      this.screenHeight = value;
+      this.screenHeight = var1;
    }
 
    public final int getW() {

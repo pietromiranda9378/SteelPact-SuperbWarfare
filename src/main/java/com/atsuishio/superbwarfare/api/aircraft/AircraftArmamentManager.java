@@ -6633,9 +6633,9 @@ public final class AircraftArmamentManager {
       private final List<AircraftWeaponGroups.Group> groups;
 
       public GroupCache(int tick, long revision, long catalogue, @NotNull JsonObject definition, @NotNull List<AircraftWeaponGroups.Group> groups) {
+         super();
          Intrinsics.checkNotNullParameter(definition, "definition");
          Intrinsics.checkNotNullParameter(groups, "groups");
-         super();
          this.tick = tick;
          this.revision = revision;
          this.catalogue = catalogue;
@@ -6775,8 +6775,8 @@ public final class AircraftArmamentManager {
       private final VehicleEntity paintedTarget;
 
       public LaserDesignation(@NotNull Vec3 point, @Nullable VehicleEntity designator, @Nullable VehicleEntity paintedTarget) {
-         Intrinsics.checkNotNullParameter(point, "point");
          super();
+         Intrinsics.checkNotNullParameter(point, "point");
          this.point = point;
          this.designator = designator;
          this.paintedTarget = paintedTarget;
@@ -6911,12 +6911,12 @@ public final class AircraftArmamentManager {
          @Nullable Vec3 helmet,
          long helmetTick
       ) {
+         super();
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");
          Intrinsics.checkNotNullParameter(seek, "seek");
          Intrinsics.checkNotNullParameter(seekFingerprint, "seekFingerprint");
          Intrinsics.checkNotNullParameter(seekChannels, "seekChannels");
          Intrinsics.checkNotNullParameter(last, "last");
-         super();
          this.vehicle = vehicle;
          this.epoch = epoch;
          this.catalogue = catalogue;
@@ -7041,7 +7041,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setPod(boolean var1) {
-         this.pod = value;
+         this.pod = var1;
       }
 
       @NotNull
@@ -7051,7 +7051,7 @@ public final class AircraftArmamentManager {
 
       public final void setSeek(@NotNull JsonObject var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.seek = value;
+         this.seek = var1;
       }
 
       public final long getSeekRevision() {
@@ -7059,7 +7059,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setSeekRevision(long var1) {
-         this.seekRevision = value;
+         this.seekRevision = var1;
       }
 
       public final boolean getSight() {
@@ -7067,7 +7067,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setSight(boolean var1) {
-         this.sight = value;
+         this.sight = var1;
       }
 
       public final int getSightSeat() {
@@ -7075,7 +7075,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setSightSeat(int var1) {
-         this.sightSeat = value;
+         this.sightSeat = var1;
       }
 
       @NotNull
@@ -7085,7 +7085,7 @@ public final class AircraftArmamentManager {
 
       public final void setSeekFingerprint(@NotNull String var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.seekFingerprint = value;
+         this.seekFingerprint = var1;
       }
 
       @NotNull
@@ -7095,7 +7095,7 @@ public final class AircraftArmamentManager {
 
       public final void setSeekChannels(@NotNull Set<String> var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.seekChannels = value;
+         this.seekChannels = var1;
       }
 
       public final long getDesignationGeneration() {
@@ -7103,7 +7103,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setDesignationGeneration(long var1) {
-         this.designationGeneration = value;
+         this.designationGeneration = var1;
       }
 
       public final boolean getDesignating() {
@@ -7111,7 +7111,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setDesignating(boolean var1) {
-         this.designating = value;
+         this.designating = var1;
       }
 
       public final long getStabilizeGeneration() {
@@ -7119,7 +7119,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setStabilizeGeneration(long var1) {
-         this.stabilizeGeneration = value;
+         this.stabilizeGeneration = var1;
       }
 
       public final boolean getStabilizing() {
@@ -7127,7 +7127,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setStabilizing(boolean var1) {
-         this.stabilizing = value;
+         this.stabilizing = var1;
       }
 
       @Nullable
@@ -7136,7 +7136,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setHold(@Nullable AircraftArmamentManager.PendingHold var1) {
-         this.hold = value;
+         this.hold = var1;
       }
 
       @NotNull
@@ -7150,7 +7150,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setHelmet(@Nullable Vec3 var1) {
-         this.helmet = value;
+         this.helmet = var1;
       }
 
       public final long getHelmetTick() {
@@ -7158,7 +7158,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setHelmetTick(long var1) {
-         this.helmetTick = value;
+         this.helmetTick = var1;
       }
 
       @NotNull
@@ -7524,7 +7524,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setMode(@Nullable String var1) {
-         this.mode = value;
+         this.mode = var1;
       }
 
       @Nullable
@@ -7533,7 +7533,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setPoint(@Nullable Vec3 var1) {
-         this.point = value;
+         this.point = var1;
       }
 
       @Nullable
@@ -7542,7 +7542,7 @@ public final class AircraftArmamentManager {
       }
 
       public final void setPainted(@Nullable VehicleEntity var1) {
-         this.painted = value;
+         this.painted = var1;
       }
    }
 
@@ -7553,8 +7553,8 @@ public final class AircraftArmamentManager {
       private final List<String> channels;
 
       public PodChannelMemo(@Nullable Object stores, @NotNull List<String> channels) {
-         Intrinsics.checkNotNullParameter(channels, "channels");
          super();
+         Intrinsics.checkNotNullParameter(channels, "channels");
          this.stores = stores;
          this.channels = channels;
       }
@@ -7581,9 +7581,9 @@ public final class AircraftArmamentManager {
       private final JsonObject json;
 
       public SelectionMemo(@NotNull CompoundTag tag, int hash, long catalogue, @Nullable JsonObject definition, @NotNull JsonObject json) {
+         super();
          Intrinsics.checkNotNullParameter(tag, "tag");
          Intrinsics.checkNotNullParameter(json, "json");
-         super();
          this.tag = tag;
          this.hash = hash;
          this.catalogue = catalogue;
@@ -7623,8 +7623,8 @@ public final class AircraftArmamentManager {
       private final long revision;
 
       public VisualReceipt(int entityId, @NotNull ResourceLocation dimension, long catalogue, long revision) {
-         Intrinsics.checkNotNullParameter(dimension, "dimension");
          super();
+         Intrinsics.checkNotNullParameter(dimension, "dimension");
          this.entityId = entityId;
          this.dimension = dimension;
          this.catalogue = catalogue;

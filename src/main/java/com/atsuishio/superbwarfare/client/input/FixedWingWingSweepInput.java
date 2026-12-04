@@ -173,13 +173,13 @@ public final class FixedWingWingSweepInput {
          @NotNull Key key,
          @NotNull KeyModifier modifier
       ) {
+         super();
          Intrinsics.checkNotNullParameter(connection, "connection");
          Intrinsics.checkNotNullParameter(level, "level");
          Intrinsics.checkNotNullParameter(player, "player");
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");
          Intrinsics.checkNotNullParameter(key, "key");
          Intrinsics.checkNotNullParameter(modifier, "modifier");
-         super();
          this.connection = connection;
          this.level = level;
          this.player = player;

@@ -23,8 +23,8 @@ public final class VehicleGroundMotionService {
    private final VehicleEntity vehicle;
 
    public VehicleGroundMotionService(@NotNull VehicleEntity vehicle) {
-      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       super();
+      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       this.vehicle = vehicle;
    }
 

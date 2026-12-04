@@ -187,9 +187,9 @@ public final class VehicleImpactOutcomes {
       private final VehicleImpactOutcomes.Predictor predictor;
 
       public Registered(@NotNull ResourceLocation id, @NotNull VehicleImpactOutcomes.Predictor predictor) {
+         super();
          Intrinsics.checkNotNullParameter(id, "id");
          Intrinsics.checkNotNullParameter(predictor, "predictor");
-         super();
          this.id = id;
          this.predictor = predictor;
       }

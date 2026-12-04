@@ -418,9 +418,9 @@ public final class FarVehicleClient {
       private final VehicleEntity entity;
 
       public Copy(@NotNull FarVehicleSnapshot identity, @NotNull VehicleEntity entity) {
+         super();
          Intrinsics.checkNotNullParameter(identity, "identity");
          Intrinsics.checkNotNullParameter(entity, "entity");
-         super();
          this.identity = identity;
          this.entity = entity;
       }

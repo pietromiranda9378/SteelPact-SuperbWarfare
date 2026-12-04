@@ -36,9 +36,9 @@ public class SwarmDroneEntity extends MissileProjectile implements BasicGeoProje
    private float randomFloat;
 
    public SwarmDroneEntity(@NotNull EntityType<? extends SwarmDroneEntity> type, @NotNull Level level) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
       this.anim = this.level().isClientSide ? new BasicProjectileAnimationInstance((Entity)this, true) : null;
       super.noCulling = true;
       this.setExplosionDamageValue(80.0F);
@@ -56,7 +56,7 @@ public class SwarmDroneEntity extends MissileProjectile implements BasicGeoProje
    }
 
    public final void setRandomFloat(float var1) {
-      this.randomFloat = value;
+      this.randomFloat = var1;
    }
 
    @Override

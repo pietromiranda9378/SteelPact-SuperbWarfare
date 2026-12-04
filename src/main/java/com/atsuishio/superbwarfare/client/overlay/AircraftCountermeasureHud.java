@@ -170,11 +170,11 @@ public final class AircraftCountermeasureHud {
       private final boolean respond;
 
       public Row(@NotNull String label, @NotNull String ammo, @NotNull String keyLabel, @Nullable String cooldown, @NotNull String status, boolean respond) {
+         super();
          Intrinsics.checkNotNullParameter(label, "label");
          Intrinsics.checkNotNullParameter(ammo, "ammo");
          Intrinsics.checkNotNullParameter(keyLabel, "keyLabel");
          Intrinsics.checkNotNullParameter(status, "status");
-         super();
          this.label = label;
          this.ammo = ammo;
          this.keyLabel = keyLabel;

@@ -37,8 +37,8 @@ public final class DetachedRoundBurstMessage extends ClientPacketPayload {
    public static final int MAX_BYTES = 122880;
 
    public DetachedRoundBurstMessage(@NotNull byte[] records) {
-      Intrinsics.checkNotNullParameter(records, "records");
       super();
+      Intrinsics.checkNotNullParameter(records, "records");
       this.records = records;
    }
 
@@ -183,17 +183,7 @@ public final class DetachedRoundBurstMessage extends ClientPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (DetachedRoundBurstMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

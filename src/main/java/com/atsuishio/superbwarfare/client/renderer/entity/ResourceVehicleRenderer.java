@@ -8,8 +8,8 @@ import org.jetbrains.annotations.NotNull;
 
 public final class ResourceVehicleRenderer<T extends GeoVehicleEntity> extends VehicleRenderer<T> {
    public ResourceVehicleRenderer(@NotNull Context renderManager) {
-      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
       super(renderManager, new VehicleModel());
+      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
       super.f_114477_ = 1.8F;
    }
 }

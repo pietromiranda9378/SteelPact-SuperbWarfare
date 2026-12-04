@@ -12,8 +12,8 @@ public abstract class VehicleProfileKeyConflictContext implements IKeyConflictCo
    private final VehicleControlProfile profile;
 
    public VehicleProfileKeyConflictContext(@NotNull VehicleControlProfile profile) {
-      Intrinsics.checkNotNullParameter(profile, "profile");
       super();
+      Intrinsics.checkNotNullParameter(profile, "profile");
       this.profile = profile;
    }
 

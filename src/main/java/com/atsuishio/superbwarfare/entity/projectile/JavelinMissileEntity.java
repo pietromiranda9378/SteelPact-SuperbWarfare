@@ -66,9 +66,9 @@ public class JavelinMissileEntity extends MissileProjectile implements BasicGeoP
    }
 
    public JavelinMissileEntity(@NotNull EntityType<? extends JavelinMissileEntity> type, @NotNull Level level) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
       super.noCulling = true;
    }
 

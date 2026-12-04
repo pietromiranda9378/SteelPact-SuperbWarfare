@@ -119,6 +119,7 @@ public final class AircraftArmamentSnapshot {
       @NotNull Map<String, ? extends Map<String, Integer>> presetCosts,
       @Nullable AircraftHelmetSight.Sight helmetSight
    ) {
+      super();
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       Intrinsics.checkNotNullParameter(definition, "definition");
       Intrinsics.checkNotNullParameter(stores, "stores");
@@ -131,7 +132,6 @@ public final class AircraftArmamentSnapshot {
       Intrinsics.checkNotNullParameter(marks, "marks");
       Intrinsics.checkNotNullParameter(paid, "paid");
       Intrinsics.checkNotNullParameter(presetCosts, "presetCosts");
-      super();
       this.vehicle = vehicle;
       this.entityId = entityId;
       this.revision = revision;
@@ -3798,8 +3798,8 @@ public final class AircraftArmamentSnapshot {
          private final String reason;
 
          public Invalid(@NotNull String reason) {
-            Intrinsics.checkNotNullParameter(reason, "reason");
             super(null);
+            Intrinsics.checkNotNullParameter(reason, "reason");
             this.reason = reason;
          }
 
@@ -3856,8 +3856,8 @@ public final class AircraftArmamentSnapshot {
          private final AircraftArmamentSnapshot snapshot;
 
          public Ok(@NotNull AircraftArmamentSnapshot snapshot) {
-            Intrinsics.checkNotNullParameter(snapshot, "snapshot");
             super(null);
+            Intrinsics.checkNotNullParameter(snapshot, "snapshot");
             this.snapshot = snapshot;
          }
 

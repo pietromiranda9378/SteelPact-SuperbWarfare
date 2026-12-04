@@ -329,8 +329,8 @@ public final class BlastRadiusDebug {
       private final long until;
 
       public Blast(@NotNull Vec3 position, double fireball, double severe, long until) {
-         Intrinsics.checkNotNullParameter(position, "position");
          super();
+         Intrinsics.checkNotNullParameter(position, "position");
          this.position = position;
          this.fireball = fireball;
          this.severe = severe;

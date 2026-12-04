@@ -23,8 +23,8 @@ public abstract class CommonOverlay implements IGuiOverlay {
    private RenderContext context;
 
    public CommonOverlay(@NotNull String id) {
-      Intrinsics.checkNotNullParameter(id, "id");
       super();
+      Intrinsics.checkNotNullParameter(id, "id");
       this.ID = "superbwarfare_" + id;
       this.components = new ArrayList<>();
    }

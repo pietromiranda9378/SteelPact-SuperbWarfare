@@ -454,9 +454,9 @@ public final class ClientImpactRemoval {
       private final RemovalReason reason;
 
       public Pending(@NotNull ClientLevel level, int id, @NotNull RemovalReason reason) {
+         super();
          Intrinsics.checkNotNullParameter(level, "level");
          Intrinsics.checkNotNullParameter(reason, "reason");
-         super();
          this.level = level;
          this.id = id;
          this.reason = reason;

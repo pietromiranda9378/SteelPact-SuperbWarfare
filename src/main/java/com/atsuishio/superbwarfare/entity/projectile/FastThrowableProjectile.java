@@ -306,7 +306,7 @@ public abstract class FastThrowableProjectile
    }
 
    public final void setDamageValue(float var1) {
-      this.damageValue = value;
+      this.damageValue = var1;
    }
 
    public final float getExplosionDamageValue() {
@@ -314,7 +314,7 @@ public abstract class FastThrowableProjectile
    }
 
    public final void setExplosionDamageValue(float var1) {
-      this.explosionDamageValue = value;
+      this.explosionDamageValue = var1;
    }
 
    public final float getExplosionRadiusValue() {
@@ -322,7 +322,7 @@ public abstract class FastThrowableProjectile
    }
 
    public final void setExplosionRadiusValue(float var1) {
-      this.explosionRadiusValue = value;
+      this.explosionRadiusValue = var1;
    }
 
    @NotNull
@@ -335,7 +335,7 @@ public abstract class FastThrowableProjectile
    }
 
    public final void setGravityValue(float var1) {
-      this.gravityValue = value;
+      this.gravityValue = var1;
    }
 
    public final int getLifeValue() {
@@ -343,7 +343,7 @@ public abstract class FastThrowableProjectile
    }
 
    public final void setLifeValue(int var1) {
-      this.lifeValue = value;
+      this.lifeValue = var1;
    }
 
    public final int getDurability() {
@@ -351,7 +351,7 @@ public abstract class FastThrowableProjectile
    }
 
    public final void setDurability(int var1) {
-      this.durability = value;
+      this.durability = var1;
    }
 
    public final boolean getFirstHit() {
@@ -359,7 +359,7 @@ public abstract class FastThrowableProjectile
    }
 
    public final void setFirstHit(boolean var1) {
-      this.firstHit = value;
+      this.firstHit = var1;
    }
 
    public final boolean getExploded() {
@@ -367,7 +367,7 @@ public abstract class FastThrowableProjectile
    }
 
    public final void setExploded(boolean var1) {
-      this.exploded = value;
+      this.exploded = var1;
    }
 
    public final void setSyncedTick(int value) {
@@ -375,9 +375,9 @@ public abstract class FastThrowableProjectile
    }
 
    public FastThrowableProjectile(@NotNull EntityType<? extends ThrowableItemProjectile> pEntityType, @NotNull Level pLevel) {
+      super(pEntityType, pLevel);
       Intrinsics.checkNotNullParameter(pEntityType, "pEntityType");
       Intrinsics.checkNotNullParameter(pLevel, "pLevel");
-      super(pEntityType, pLevel);
       this.farTntRadius = Double.NaN;
       Vec3 var10001 = Vec3.ZERO;
       Intrinsics.checkNotNullExpressionValue(Vec3.ZERO, "ZERO");
@@ -432,9 +432,9 @@ public abstract class FastThrowableProjectile
    }
 
    public FastThrowableProjectile(@NotNull EntityType<? extends ThrowableItemProjectile> pEntityType, double pX, double pY, double pZ, @NotNull Level pLevel) {
+      super(pEntityType, pX, pY, pZ, pLevel);
       Intrinsics.checkNotNullParameter(pEntityType, "pEntityType");
       Intrinsics.checkNotNullParameter(pLevel, "pLevel");
-      super(pEntityType, pX, pY, pZ, pLevel);
       this.farTntRadius = Double.NaN;
       Vec3 var10001 = Vec3.ZERO;
       Intrinsics.checkNotNullExpressionValue(Vec3.ZERO, "ZERO");
@@ -489,9 +489,9 @@ public abstract class FastThrowableProjectile
    }
 
    public FastThrowableProjectile(@NotNull EntityType<? extends ThrowableItemProjectile> pEntityType, @Nullable Entity pShooter, @NotNull Level pLevel) {
+      super(pEntityType, pLevel);
       Intrinsics.checkNotNullParameter(pEntityType, "pEntityType");
       Intrinsics.checkNotNullParameter(pLevel, "pLevel");
-      super(pEntityType, pLevel);
       this.farTntRadius = Double.NaN;
       Vec3 var10001 = Vec3.ZERO;
       Intrinsics.checkNotNullExpressionValue(Vec3.ZERO, "ZERO");
@@ -2764,7 +2764,7 @@ public abstract class FastThrowableProjectile
 
       public final void setPlayFlySound(@NotNull Consumer<FastThrowableProjectile> var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         FastThrowableProjectile.playFlySound = value;
+         FastThrowableProjectile.playFlySound = var1;
       }
 
       @NotNull
@@ -2774,7 +2774,7 @@ public abstract class FastThrowableProjectile
 
       public final void setPlayCoastSound(@NotNull Consumer<FastThrowableProjectile> var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         FastThrowableProjectile.playCoastSound = value;
+         FastThrowableProjectile.playCoastSound = var1;
       }
 
       @NotNull
@@ -2784,7 +2784,7 @@ public abstract class FastThrowableProjectile
 
       public final void setPlayNearFlySound(@NotNull Consumer<FastThrowableProjectile> var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         FastThrowableProjectile.playNearFlySound = value;
+         FastThrowableProjectile.playNearFlySound = var1;
       }
 
       // $VF: synthetic method

@@ -711,12 +711,12 @@ public final class FarVehicleStore {
          double clockOffset,
          @NotNull List<FarVehicleStore.Entry> earlierSegments
       ) {
+         super();
          Intrinsics.checkNotNullParameter(previous, "previous");
          Intrinsics.checkNotNullParameter(current, "current");
          Intrinsics.checkNotNullParameter(previousPose, "previousPose");
          Intrinsics.checkNotNullParameter(currentPose, "currentPose");
          Intrinsics.checkNotNullParameter(earlierSegments, "earlierSegments");
-         super();
          this.previous = previous;
          this.current = current;
          this.previousPose = previousPose;
@@ -1056,11 +1056,11 @@ public final class FarVehicleStore {
          double endTick,
          double clockOffset
       ) {
+         this(previous, current, previousPose, currentPose, receivedTick, interval, sourceTick, startTick, endTick, clockOffset, null, 1024, null);
          Intrinsics.checkNotNullParameter(previous, "previous");
          Intrinsics.checkNotNullParameter(current, "current");
          Intrinsics.checkNotNullParameter(previousPose, "previousPose");
          Intrinsics.checkNotNullParameter(currentPose, "currentPose");
-         this(previous, current, previousPose, currentPose, receivedTick, interval, sourceTick, startTick, endTick, clockOffset, null, 1024, null);
       }
 
       @JvmOverloads
@@ -1075,11 +1075,11 @@ public final class FarVehicleStore {
          double startTick,
          double endTick
       ) {
+         this(previous, current, previousPose, currentPose, receivedTick, interval, sourceTick, startTick, endTick, 0.0, null, 1536, null);
          Intrinsics.checkNotNullParameter(previous, "previous");
          Intrinsics.checkNotNullParameter(current, "current");
          Intrinsics.checkNotNullParameter(previousPose, "previousPose");
          Intrinsics.checkNotNullParameter(currentPose, "currentPose");
-         this(previous, current, previousPose, currentPose, receivedTick, interval, sourceTick, startTick, endTick, 0.0, null, 1536, null);
       }
 
       @JvmOverloads
@@ -1093,11 +1093,11 @@ public final class FarVehicleStore {
          long sourceTick,
          double startTick
       ) {
+         this(previous, current, previousPose, currentPose, receivedTick, interval, sourceTick, startTick, 0.0, 0.0, null, 1792, null);
          Intrinsics.checkNotNullParameter(previous, "previous");
          Intrinsics.checkNotNullParameter(current, "current");
          Intrinsics.checkNotNullParameter(previousPose, "previousPose");
          Intrinsics.checkNotNullParameter(currentPose, "currentPose");
-         this(previous, current, previousPose, currentPose, receivedTick, interval, sourceTick, startTick, 0.0, 0.0, null, 1792, null);
       }
 
       @JvmOverloads
@@ -1110,11 +1110,11 @@ public final class FarVehicleStore {
          int interval,
          long sourceTick
       ) {
+         this(previous, current, previousPose, currentPose, receivedTick, interval, sourceTick, 0.0, 0.0, 0.0, null, 1920, null);
          Intrinsics.checkNotNullParameter(previous, "previous");
          Intrinsics.checkNotNullParameter(current, "current");
          Intrinsics.checkNotNullParameter(previousPose, "previousPose");
          Intrinsics.checkNotNullParameter(currentPose, "currentPose");
-         this(previous, current, previousPose, currentPose, receivedTick, interval, sourceTick, 0.0, 0.0, 0.0, null, 1920, null);
       }
 
       @JvmOverloads
@@ -1126,11 +1126,11 @@ public final class FarVehicleStore {
          long receivedTick,
          int interval
       ) {
+         this(previous, current, previousPose, currentPose, receivedTick, interval, 0L, 0.0, 0.0, 0.0, null, 1984, null);
          Intrinsics.checkNotNullParameter(previous, "previous");
          Intrinsics.checkNotNullParameter(current, "current");
          Intrinsics.checkNotNullParameter(previousPose, "previousPose");
          Intrinsics.checkNotNullParameter(currentPose, "currentPose");
-         this(previous, current, previousPose, currentPose, receivedTick, interval, 0L, 0.0, 0.0, 0.0, null, 1984, null);
       }
    }
 
@@ -1147,8 +1147,8 @@ public final class FarVehicleStore {
       public Pending(
          long sequence, int partCount, long startedTick, long serverTick, int interval, int range, @NotNull Map<Integer, List<FarVehicleSnapshot>> parts
       ) {
-         Intrinsics.checkNotNullParameter(parts, "parts");
          super();
+         Intrinsics.checkNotNullParameter(parts, "parts");
          this.sequence = sequence;
          this.partCount = partCount;
          this.startedTick = startedTick;

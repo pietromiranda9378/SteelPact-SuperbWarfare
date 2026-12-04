@@ -126,9 +126,9 @@ public class TurretWreckEntity extends Entity {
    private static final int DARK_CLOUD_INTERVAL_TICKS = 4;
 
    public TurretWreckEntity(@NotNull EntityType<TurretWreckEntity> type, @NotNull Level level) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
       this.qwO = 1.0F;
    }
 
@@ -239,7 +239,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setQxO(float var1) {
-      this.qxO = value;
+      this.qxO = var1;
    }
 
    public float getQyO() {
@@ -247,7 +247,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setQyO(float var1) {
-      this.qyO = value;
+      this.qyO = var1;
    }
 
    public float getQzO() {
@@ -255,7 +255,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setQzO(float var1) {
-      this.qzO = value;
+      this.qzO = var1;
    }
 
    public float getQwO() {
@@ -263,7 +263,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setQwO(float var1) {
-      this.qwO = value;
+      this.qwO = var1;
    }
 
    public boolean getSupportByVehicle() {
@@ -271,7 +271,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setSupportByVehicle(boolean var1) {
-      this.supportByVehicle = value;
+      this.supportByVehicle = var1;
    }
 
    public double getLastTickSpeed() {
@@ -279,7 +279,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setLastTickSpeed(double var1) {
-      this.lastTickSpeed = value;
+      this.lastTickSpeed = var1;
    }
 
    public double getLastTickVerticalSpeed() {
@@ -287,7 +287,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setLastTickVerticalSpeed(double var1) {
-      this.lastTickVerticalSpeed = value;
+      this.lastTickVerticalSpeed = var1;
    }
 
    public int getCollisionCoolDown() {
@@ -295,7 +295,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setCollisionCoolDown(int var1) {
-      this.collisionCoolDown = value;
+      this.collisionCoolDown = var1;
    }
 
    @Nullable
@@ -308,7 +308,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setLastDamageSource(@Nullable DamageSource var1) {
-      this.lastDamageSource = value;
+      this.lastDamageSource = var1;
    }
 
    public long getLastDamageStamp() {
@@ -316,7 +316,7 @@ public class TurretWreckEntity extends Entity {
    }
 
    public void setLastDamageStamp(long var1) {
-      this.lastDamageStamp = value;
+      this.lastDamageStamp = var1;
    }
 
    public boolean canBeCollidedWith() {

@@ -1820,7 +1820,7 @@ public final class AfterburnerPlumes {
       }
 
       public final void setX(double var1) {
-         this.x = value;
+         this.x = var1;
       }
 
       public final double getY() {
@@ -1828,7 +1828,7 @@ public final class AfterburnerPlumes {
       }
 
       public final void setY(double var1) {
-         this.y = value;
+         this.y = var1;
       }
 
       public final double getZ() {
@@ -1836,7 +1836,7 @@ public final class AfterburnerPlumes {
       }
 
       public final void setZ(double var1) {
-         this.z = value;
+         this.z = var1;
       }
 
       public final double getDx() {
@@ -1844,7 +1844,7 @@ public final class AfterburnerPlumes {
       }
 
       public final void setDx(double var1) {
-         this.dx = value;
+         this.dx = var1;
       }
 
       public final double getDy() {
@@ -1852,7 +1852,7 @@ public final class AfterburnerPlumes {
       }
 
       public final void setDy(double var1) {
-         this.dy = value;
+         this.dy = var1;
       }
 
       public final double getDz() {
@@ -1860,7 +1860,7 @@ public final class AfterburnerPlumes {
       }
 
       public final void setDz(double var1) {
-         this.dz = value;
+         this.dz = var1;
       }
 
       public final double getRadius() {
@@ -1868,7 +1868,7 @@ public final class AfterburnerPlumes {
       }
 
       public final void setRadius(double var1) {
-         this.radius = value;
+         this.radius = var1;
       }
 
       public final double getInset() {
@@ -1876,7 +1876,7 @@ public final class AfterburnerPlumes {
       }
 
       public final void setInset(double var1) {
-         this.inset = value;
+         this.inset = var1;
       }
 
       public final double getCavityDepth() {
@@ -1884,7 +1884,7 @@ public final class AfterburnerPlumes {
       }
 
       public final void setCavityDepth(double var1) {
-         this.cavityDepth = value;
+         this.cavityDepth = var1;
       }
 
       public final boolean getActive() {
@@ -1892,7 +1892,7 @@ public final class AfterburnerPlumes {
       }
 
       public final void setActive(boolean var1) {
-         this.active = value;
+         this.active = var1;
       }
 
       public final double getIntensity() {
@@ -1900,7 +1900,7 @@ public final class AfterburnerPlumes {
       }
 
       public final void setIntensity(double var1) {
-         this.intensity = value;
+         this.intensity = var1;
       }
 
       public final double getChamberGlow() {
@@ -1908,7 +1908,7 @@ public final class AfterburnerPlumes {
       }
 
       public final void setChamberGlow(double var1) {
-         this.chamberGlow = value;
+         this.chamberGlow = var1;
       }
 
       public final double getClock() {
@@ -1916,7 +1916,7 @@ public final class AfterburnerPlumes {
       }
 
       public final void setClock(double var1) {
-         this.clock = value;
+         this.clock = var1;
       }
 
       public final double getIgnitedAt() {
@@ -1924,7 +1924,7 @@ public final class AfterburnerPlumes {
       }
 
       public final void setIgnitedAt(double var1) {
-         this.ignitedAt = value;
+         this.ignitedAt = var1;
       }
 
       public final double getSeenAt() {
@@ -1932,7 +1932,7 @@ public final class AfterburnerPlumes {
       }
 
       public final void setSeenAt(double var1) {
-         this.seenAt = value;
+         this.seenAt = var1;
       }
 
       public final double getSeed() {
@@ -1946,7 +1946,7 @@ public final class AfterburnerPlumes {
 
       public final void setPalette(@NotNull float[] var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.palette = value;
+         this.palette = var1;
       }
 
       public final int getTier() {
@@ -1954,7 +1954,7 @@ public final class AfterburnerPlumes {
       }
 
       public final void setTier(int var1) {
-         this.tier = value;
+         this.tier = var1;
       }
 
       public final double getThrottle() {
@@ -1962,7 +1962,7 @@ public final class AfterburnerPlumes {
       }
 
       public final void setThrottle(double var1) {
-         this.throttle = value;
+         this.throttle = var1;
       }
 
       public final double getHaze() {
@@ -1970,7 +1970,7 @@ public final class AfterburnerPlumes {
       }
 
       public final void setHaze(double var1) {
-         this.haze = value;
+         this.haze = var1;
       }
 
       public final double getHazeTarget() {
@@ -1978,7 +1978,7 @@ public final class AfterburnerPlumes {
       }
 
       public final void setHazeTarget(double var1) {
-         this.hazeTarget = value;
+         this.hazeTarget = var1;
       }
 
       public final double getHazeScale() {
@@ -1986,7 +1986,7 @@ public final class AfterburnerPlumes {
       }
 
       public final void setHazeScale(double var1) {
-         this.hazeScale = value;
+         this.hazeScale = var1;
       }
 
       public final double getCamDistSq() {
@@ -1994,7 +1994,7 @@ public final class AfterburnerPlumes {
       }
 
       public final void setCamDistSq(double var1) {
-         this.camDistSq = value;
+         this.camDistSq = var1;
       }
 
       public final void palette(@Nullable float[] source, int tier) {

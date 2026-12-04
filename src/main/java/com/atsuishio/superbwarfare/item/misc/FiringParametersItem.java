@@ -94,22 +94,22 @@ public final class FiringParametersItem extends Item implements ItemScreenProvid
 
       public record Parameters(@NotNull BlockPos pos, int radius, boolean isDepressed) {
       public Parameters(@NotNull BlockPos pos, int radius, boolean isDepressed) {
-         Intrinsics.checkNotNullParameter(pos, "pos");
          super();
+         Intrinsics.checkNotNullParameter(pos, "pos");
          this.pos = pos;
          this.radius = radius;
          this.isDepressed = isDepressed;
       }
 
       public Parameters(@NotNull BlockPos pos, boolean isDepressed) {
-         Intrinsics.checkNotNullParameter(pos, "pos");
          this(pos, 0, isDepressed);
+         Intrinsics.checkNotNullParameter(pos, "pos");
       }
 
       @JvmOverloads
       public Parameters(@NotNull BlockPos pos) {
-         Intrinsics.checkNotNullParameter(pos, "pos");
          this(pos, 0, false);
+         Intrinsics.checkNotNullParameter(pos, "pos");
       }
 
       // $VF: synthetic method

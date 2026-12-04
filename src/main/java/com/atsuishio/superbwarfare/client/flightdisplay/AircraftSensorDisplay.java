@@ -746,11 +746,11 @@ public final class AircraftSensorDisplay {
       private final Vec3 velocity;
 
       public Telemetry(long sequence, long tick, @NotNull UUID missile, @NotNull Vec3 origin, @NotNull Vec3 point, @NotNull Vec3 velocity) {
+         super();
          Intrinsics.checkNotNullParameter(missile, "missile");
          Intrinsics.checkNotNullParameter(origin, "origin");
          Intrinsics.checkNotNullParameter(point, "point");
          Intrinsics.checkNotNullParameter(velocity, "velocity");
-         super();
          this.sequence = sequence;
          this.tick = tick;
          this.missile = missile;
@@ -918,10 +918,10 @@ public final class AircraftSensorDisplay {
       private final boolean laserActive;
 
       public View(@NotNull Vec3 eye, @NotNull Vec3 look, @NotNull String label, float fov, float azDeg, float elDeg, boolean laserActive) {
+         super();
          Intrinsics.checkNotNullParameter(eye, "eye");
          Intrinsics.checkNotNullParameter(look, "look");
          Intrinsics.checkNotNullParameter(label, "label");
-         super();
          this.eye = eye;
          this.look = look;
          this.label = label;

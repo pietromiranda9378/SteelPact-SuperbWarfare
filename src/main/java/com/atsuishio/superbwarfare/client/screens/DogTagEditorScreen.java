@@ -54,9 +54,9 @@ public class DogTagEditorScreen extends Screen {
    private static final ResourceLocation TEXTURE = Mod.Companion.loc("textures/gui/dog_tag_editor.png");
 
    public DogTagEditorScreen(@NotNull ItemStack stack, @NotNull InteractionHand hand) {
+      super(GameNarrator.NO_TITLE);
       Intrinsics.checkNotNullParameter(stack, "stack");
       Intrinsics.checkNotNullParameter(hand, "hand");
-      super(GameNarrator.NO_TITLE);
       this.stack = stack;
       this.hand = hand;
       int var3 = 0;
@@ -78,7 +78,7 @@ public class DogTagEditorScreen extends Screen {
 
    public final void setStack(@NotNull ItemStack var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.stack = value;
+      this.stack = var1;
    }
 
    @NotNull
@@ -93,7 +93,7 @@ public class DogTagEditorScreen extends Screen {
 
    public final void setName(@NotNull EditBox var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.name = value;
+      this.name = var1;
    }
 
    protected final int getImageWidth() {
@@ -290,7 +290,7 @@ public class DogTagEditorScreen extends Screen {
       }
 
       public final void setColor(short var1) {
-         this.color = value;
+         this.color = var1;
       }
 
       public void onPress() {

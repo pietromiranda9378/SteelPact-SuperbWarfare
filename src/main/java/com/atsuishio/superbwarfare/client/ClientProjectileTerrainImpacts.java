@@ -770,9 +770,9 @@ public final class ClientProjectileTerrainImpacts {
       private final ClientProjectileTerrainImpacts.Step step;
 
       public Contact(@NotNull BlockHitResult hit, @Nullable BlockState state, @NotNull ClientProjectileTerrainImpacts.Step step) {
+         super();
          Intrinsics.checkNotNullParameter(hit, "hit");
          Intrinsics.checkNotNullParameter(step, "step");
-         super();
          this.hit = hit;
          this.state = state;
          this.step = step;
@@ -813,9 +813,9 @@ public final class ClientProjectileTerrainImpacts {
          @Nullable ResolvedProjectileProfile profile,
          @Nullable ProjectileTerrainPayload payload
       ) {
+         super(from, to, Block.COLLIDER, Fluid.NONE, projectile);
          Intrinsics.checkNotNullParameter(from, "from");
          Intrinsics.checkNotNullParameter(to, "to");
-         super(from, to, Block.COLLIDER, Fluid.NONE, projectile);
          this.projectile = projectile;
          this.visualOnly = visualOnly;
          this.nativeBullet = nativeBullet;

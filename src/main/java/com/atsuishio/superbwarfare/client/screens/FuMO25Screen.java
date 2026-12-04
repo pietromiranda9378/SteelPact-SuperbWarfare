@@ -57,10 +57,10 @@ public final class FuMO25Screen extends AbstractContainerScreen<FuMO25Menu> {
    private static final ResourceLocation SCAN = Mod.Companion.loc("textures/gui/radar_scan.png");
 
    public FuMO25Screen(@NotNull FuMO25Menu pMenu, @NotNull Inventory pPlayerInventory, @NotNull Component pTitle) {
+      super(pMenu, pPlayerInventory, pTitle);
       Intrinsics.checkNotNullParameter(pMenu, "pMenu");
       Intrinsics.checkNotNullParameter(pPlayerInventory, "pPlayerInventory");
       Intrinsics.checkNotNullParameter(pTitle, "pTitle");
-      super(pMenu, pPlayerInventory, pTitle);
       super.imageWidth = 340;
       super.imageHeight = 166;
    }

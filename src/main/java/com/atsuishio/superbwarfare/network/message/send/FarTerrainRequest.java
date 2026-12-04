@@ -62,10 +62,10 @@ public final class FarTerrainRequest extends ServerPacketPayload {
       double cameraOffsetX,
       double cameraOffsetZ
    ) {
+      super();
       Intrinsics.checkNotNullParameter(token, "token");
       Intrinsics.checkNotNullParameter(dimension, "dimension");
       Intrinsics.checkNotNullParameter(visibleVehicles, "visibleVehicles");
-      super();
       this.token = token;
       this.dimension = dimension;
       this.viewChunks = viewChunks;
@@ -449,17 +449,7 @@ public final class FarTerrainRequest extends ServerPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (FarTerrainRequest)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

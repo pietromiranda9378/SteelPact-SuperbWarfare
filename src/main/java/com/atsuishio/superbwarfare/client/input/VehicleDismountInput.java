@@ -189,13 +189,13 @@ public final class VehicleDismountInput {
          @NotNull Key input,
          @NotNull KeyModifier modifier
       ) {
+         super();
          Intrinsics.checkNotNullParameter(player, "player");
          Intrinsics.checkNotNullParameter(level, "level");
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");
          Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
          Intrinsics.checkNotNullParameter(input, "input");
          Intrinsics.checkNotNullParameter(modifier, "modifier");
-         super();
          this.player = player;
          this.level = level;
          this.vehicle = vehicle;

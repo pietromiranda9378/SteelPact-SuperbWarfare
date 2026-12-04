@@ -816,9 +816,9 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    public static final EntityDataAccessor<Boolean> WING_SWEEP_SWEPT;
 
    public VehicleEntity(@NotNull EntityType<?> pEntityType, @NotNull Level pLevel) {
+      super(pEntityType, pLevel);
       Intrinsics.checkNotNullParameter(pEntityType, "pEntityType");
       Intrinsics.checkNotNullParameter(pLevel, "pLevel");
-      super(pEntityType, pLevel);
       this.persistentStateOwner = new VehiclePersistentStateOwner();
       this.synchronizedStateOwner = new VehicleSynchronizedStateOwner();
       this.vehicleWeaponRuntime = new VehicleWeaponRuntime(this, VehicleEntity::vehicleWeaponRuntime$lambda$0, VehicleEntity::vehicleWeaponRuntime$lambda$1);
@@ -1322,7 +1322,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setEngineInfo(@Nullable EngineInfo var1) {
-      this.engineInfo = value;
+      this.engineInfo = var1;
    }
 
    protected final int getInterpolationSteps() {
@@ -1371,7 +1371,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setPrevRoll(float var1) {
-      this.prevRoll = value;
+      this.prevRoll = var1;
    }
 
    public final int getRepairCoolDown() {
@@ -1379,7 +1379,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setRepairCoolDown(int var1) {
-      this.repairCoolDown = value;
+      this.repairCoolDown = var1;
    }
 
    public final boolean getCrash() {
@@ -1387,7 +1387,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setCrash(boolean var1) {
-      this.crash = value;
+      this.crash = var1;
    }
 
    public float getTurretYRot() {
@@ -1395,7 +1395,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public void setTurretYRot(float var1) {
-      this.turretYRot = value;
+      this.turretYRot = var1;
    }
 
    public float getTurretXRot() {
@@ -1403,7 +1403,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public void setTurretXRot(float var1) {
-      this.turretXRot = value;
+      this.turretXRot = var1;
    }
 
    public float getTurretYRotO() {
@@ -1411,7 +1411,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public void setTurretYRotO(float var1) {
-      this.turretYRotO = value;
+      this.turretYRotO = var1;
    }
 
    public float getTurretXRotO() {
@@ -1419,7 +1419,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public void setTurretXRotO(float var1) {
-      this.turretXRotO = value;
+      this.turretXRotO = var1;
    }
 
    public final float getTurretYRotLock() {
@@ -1427,7 +1427,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setTurretYRotLock(float var1) {
-      this.turretYRotLock = value;
+      this.turretYRotLock = var1;
    }
 
    public final float getGunYRot() {
@@ -1435,7 +1435,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setGunYRot(float var1) {
-      this.gunYRot = value;
+      this.gunYRot = var1;
    }
 
    public final float getGunXRot() {
@@ -1443,7 +1443,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setGunXRot(float var1) {
-      this.gunXRot = value;
+      this.gunXRot = var1;
    }
 
    public final float getGunYRotO() {
@@ -1451,7 +1451,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setGunYRotO(float var1) {
-      this.gunYRotO = value;
+      this.gunYRotO = var1;
    }
 
    public final float getGunXRotO() {
@@ -1459,7 +1459,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setGunXRotO(float var1) {
-      this.gunXRotO = value;
+      this.gunXRotO = var1;
    }
 
    protected final int getNoPassengerTime() {
@@ -1484,7 +1484,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setDecoyReloadCoolDown(int var1) {
-      this.decoyReloadCoolDown = value;
+      this.decoyReloadCoolDown = var1;
    }
 
    public final double getLastTickSpeed() {
@@ -1492,7 +1492,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setLastTickSpeed(double var1) {
-      this.lastTickSpeed = value;
+      this.lastTickSpeed = var1;
    }
 
    protected final double getLastTickVerticalSpeed() {
@@ -1508,7 +1508,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setCollisionCoolDown(int var1) {
-      this.collisionCoolDown = value;
+      this.collisionCoolDown = var1;
    }
 
    private final boolean getWasEngineRunning() {
@@ -1564,7 +1564,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public void setTargetSpeed(double var1) {
-      this.targetSpeed = value;
+      this.targetSpeed = var1;
    }
 
    public final float getRudderRot() {
@@ -1572,7 +1572,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setRudderRot(float var1) {
-      this.rudderRot = value;
+      this.rudderRot = var1;
    }
 
    public final float getRudderRotO() {
@@ -1580,7 +1580,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setRudderRotO(float var1) {
-      this.rudderRotO = value;
+      this.rudderRotO = var1;
    }
 
    public final float getLeftWheelRot() {
@@ -1588,7 +1588,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setLeftWheelRot(float var1) {
-      this.leftWheelRot = value;
+      this.leftWheelRot = var1;
    }
 
    public final float getRightWheelRot() {
@@ -1596,7 +1596,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setRightWheelRot(float var1) {
-      this.rightWheelRot = value;
+      this.rightWheelRot = var1;
    }
 
    public final float getLeftWheelRotO() {
@@ -1604,7 +1604,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setLeftWheelRotO(float var1) {
-      this.leftWheelRotO = value;
+      this.leftWheelRotO = var1;
    }
 
    public final float getRightWheelRotO() {
@@ -1612,7 +1612,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setRightWheelRotO(float var1) {
-      this.rightWheelRotO = value;
+      this.rightWheelRotO = var1;
    }
 
    public final float getLeftTrackO() {
@@ -1620,7 +1620,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setLeftTrackO(float var1) {
-      this.leftTrackO = value;
+      this.leftTrackO = var1;
    }
 
    public final float getRightTrackO() {
@@ -1628,7 +1628,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setRightTrackO(float var1) {
-      this.rightTrackO = value;
+      this.rightTrackO = var1;
    }
 
    public final float getLeftTrack() {
@@ -1636,7 +1636,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setLeftTrack(float var1) {
-      this.leftTrack = value;
+      this.leftTrack = var1;
    }
 
    public final float getRightTrack() {
@@ -1644,7 +1644,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setRightTrack(float var1) {
-      this.rightTrack = value;
+      this.rightTrack = var1;
    }
 
    public final float getPropellerRot() {
@@ -1652,7 +1652,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setPropellerRot(float var1) {
-      this.propellerRot = value;
+      this.propellerRot = var1;
    }
 
    public final float getPropellerRotO() {
@@ -1660,7 +1660,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setPropellerRotO(float var1) {
-      this.propellerRotO = value;
+      this.propellerRotO = var1;
    }
 
    public final double getRecoilShake() {
@@ -1668,7 +1668,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setRecoilShake(double var1) {
-      this.recoilShake = value;
+      this.recoilShake = var1;
    }
 
    public final double getRecoilShakeO() {
@@ -1676,7 +1676,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setRecoilShakeO(double var1) {
-      this.recoilShakeO = value;
+      this.recoilShakeO = var1;
    }
 
    public final float getFlap1LRot() {
@@ -1684,7 +1684,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setFlap1LRot(float var1) {
-      this.flap1LRot = value;
+      this.flap1LRot = var1;
    }
 
    public final float getFlap1LRotO() {
@@ -1692,7 +1692,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setFlap1LRotO(float var1) {
-      this.flap1LRotO = value;
+      this.flap1LRotO = var1;
    }
 
    public final float getFlap1RRot() {
@@ -1700,7 +1700,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setFlap1RRot(float var1) {
-      this.flap1RRot = value;
+      this.flap1RRot = var1;
    }
 
    public final float getFlap1RRotO() {
@@ -1708,7 +1708,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setFlap1RRotO(float var1) {
-      this.flap1RRotO = value;
+      this.flap1RRotO = var1;
    }
 
    public final float getFlap1L2Rot() {
@@ -1716,7 +1716,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setFlap1L2Rot(float var1) {
-      this.flap1L2Rot = value;
+      this.flap1L2Rot = var1;
    }
 
    public final float getFlap1L2RotO() {
@@ -1724,7 +1724,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setFlap1L2RotO(float var1) {
-      this.flap1L2RotO = value;
+      this.flap1L2RotO = var1;
    }
 
    public final float getFlap1R2Rot() {
@@ -1732,7 +1732,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setFlap1R2Rot(float var1) {
-      this.flap1R2Rot = value;
+      this.flap1R2Rot = var1;
    }
 
    public final float getFlap1R2RotO() {
@@ -1740,7 +1740,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setFlap1R2RotO(float var1) {
-      this.flap1R2RotO = value;
+      this.flap1R2RotO = var1;
    }
 
    public final float getFlap2LRot() {
@@ -1748,7 +1748,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setFlap2LRot(float var1) {
-      this.flap2LRot = value;
+      this.flap2LRot = var1;
    }
 
    public final float getFlap2LRotO() {
@@ -1756,7 +1756,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setFlap2LRotO(float var1) {
-      this.flap2LRotO = value;
+      this.flap2LRotO = var1;
    }
 
    public final float getFlap2RRot() {
@@ -1764,7 +1764,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setFlap2RRot(float var1) {
-      this.flap2RRot = value;
+      this.flap2RRot = var1;
    }
 
    public final float getFlap2RRotO() {
@@ -1772,7 +1772,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setFlap2RRotO(float var1) {
-      this.flap2RRotO = value;
+      this.flap2RRotO = var1;
    }
 
    public final float getFlap3Rot() {
@@ -1780,7 +1780,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setFlap3Rot(float var1) {
-      this.flap3Rot = value;
+      this.flap3Rot = var1;
    }
 
    public final float getFlap3RotO() {
@@ -1788,7 +1788,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setFlap3RotO(float var1) {
-      this.flap3RotO = value;
+      this.flap3RotO = var1;
    }
 
    public final float getGearRot() {
@@ -1796,7 +1796,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setGearRot(float var1) {
-      this.gearRot = value;
+      this.gearRot = var1;
    }
 
    public final float getWingSweepO() {
@@ -1804,7 +1804,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setWingSweepO(float var1) {
-      this.wingSweepO = value;
+      this.wingSweepO = var1;
    }
 
    public final float getWingSweep() {
@@ -1812,7 +1812,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setWingSweep(float var1) {
-      this.wingSweep = value;
+      this.wingSweep = var1;
    }
 
    public final boolean getEngineStart() {
@@ -1820,7 +1820,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setEngineStart(boolean var1) {
-      this.engineStart = value;
+      this.engineStart = var1;
    }
 
    public final boolean getEngineStartOver() {
@@ -1828,7 +1828,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setEngineStartOver(boolean var1) {
-      this.engineStartOver = value;
+      this.engineStartOver = var1;
    }
 
    public final int getHoldTick() {
@@ -1836,7 +1836,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setHoldTick(int var1) {
-      this.holdTick = value;
+      this.holdTick = var1;
    }
 
    public final int getHoldPowerTick() {
@@ -1844,7 +1844,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setHoldPowerTick(int var1) {
-      this.holdPowerTick = value;
+      this.holdPowerTick = var1;
    }
 
    public final float getDestroyRot() {
@@ -1852,7 +1852,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setDestroyRot(float var1) {
-      this.destroyRot = value;
+      this.destroyRot = var1;
    }
 
    public final int getJumpCoolDown() {
@@ -1860,7 +1860,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setJumpCoolDown(int var1) {
-      this.jumpCoolDown = value;
+      this.jumpCoolDown = var1;
    }
 
    @NotNull
@@ -1870,7 +1870,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
    public final void setDeltaMovementO(@NotNull Vec3 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.deltaMovementO = value;
+      this.deltaMovementO = var1;
    }
 
    @NotNull
@@ -1880,7 +1880,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
 
    public final void setPositionO(@NotNull Vec3 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.positionO = value;
+      this.positionO = var1;
    }
 
    public final double getAbsoluteSpeed() {
@@ -1888,7 +1888,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setAbsoluteSpeed(double var1) {
-      this.absoluteSpeed = value;
+      this.absoluteSpeed = var1;
    }
 
    public final double getAbsoluteSpeedO() {
@@ -1896,7 +1896,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setAbsoluteSpeedO(double var1) {
-      this.absoluteSpeedO = value;
+      this.absoluteSpeedO = var1;
    }
 
    public final double getAbsoluteSpeedLerp() {
@@ -1904,7 +1904,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setAbsoluteSpeedLerp(double var1) {
-      this.absoluteSpeedLerp = value;
+      this.absoluteSpeedLerp = var1;
    }
 
    public final float getPitchAngle() {
@@ -1912,7 +1912,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setPitchAngle(float var1) {
-      this.pitchAngle = value;
+      this.pitchAngle = var1;
    }
 
    public final float getPitchVelocity() {
@@ -1920,7 +1920,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setPitchVelocity(float var1) {
-      this.pitchVelocity = value;
+      this.pitchVelocity = var1;
    }
 
    public final float getPrevPitchAngle() {
@@ -1928,7 +1928,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setPrevPitchAngle(float var1) {
-      this.prevPitchAngle = value;
+      this.prevPitchAngle = var1;
    }
 
    public final float getRollAngle() {
@@ -1936,7 +1936,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setRollAngle(float var1) {
-      this.rollAngle = value;
+      this.rollAngle = var1;
    }
 
    public final float getRollVelocity() {
@@ -1944,7 +1944,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setRollVelocity(float var1) {
-      this.rollVelocity = value;
+      this.rollVelocity = var1;
    }
 
    public final float getPrevRollAngle() {
@@ -1952,7 +1952,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setPrevRollAngle(float var1) {
-      this.prevRollAngle = value;
+      this.prevRollAngle = var1;
    }
 
    @Nullable
@@ -1961,7 +1961,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setPrevMotion(@Nullable Vec3 var1) {
-      this.prevMotion = value;
+      this.prevMotion = var1;
    }
 
    @Nullable
@@ -1974,7 +1974,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setLastDamageSource(@Nullable DamageSource var1) {
-      this.lastDamageSource = value;
+      this.lastDamageSource = var1;
    }
 
    public final long getLastDamageStamp() {
@@ -1982,7 +1982,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setLastDamageStamp(long var1) {
-      this.lastDamageStamp = value;
+      this.lastDamageStamp = var1;
    }
 
    private final void initOBB() {
@@ -2437,7 +2437,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public void setMaxStackSize(int var1) {
-      this.maxStackSize = value;
+      this.maxStackSize = var1;
    }
 
    public final void setItem(int slot, @NotNull ItemStack pStack) {
@@ -2593,7 +2593,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setEntityIndexOverride(@Nullable Function<Entity, Integer> var1) {
-      this.entityIndexOverride = value;
+      this.entityIndexOverride = var1;
    }
 
    protected void addPassenger(@NotNull Entity pPassenger) {
@@ -5044,8 +5044,8 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
          if (this.hasTurret()
             && this.getSympatheticDetonated()
             && (
-               StringsKt.equals$default(obbInfo.getTransform(), "Turret", false, 2, null)
-                  || StringsKt.equals$default(obbInfo.getTransform(), "Barrel", false, 2, null)
+               StringsKt.equals(obbInfo.getTransform(), "Turret", false)
+                  || StringsKt.equals(obbInfo.getTransform(), "Barrel", false)
             )) {
             obbx.setExtents(new Vector3d(0.0, 0.0, 0.0));
          }
@@ -6893,7 +6893,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       if (var10000 != null) {
          String name = var10000;
          int $i$a$_let_VehicleEntity$getShootPos$1 = 0;
-         if (StringsKt.startsWith$default(name, "AircraftStore:", false, 2, null)) {
+         if (StringsKt.startsWith(name, "AircraftStore:", false)) {
             Vec3 var8 = AircraftArmamentManager.activeLaunchPosition(this, name, ticks);
             if (var8 != null) {
                int $i$a$_let_VehicleEntity$getShootPos$1$1 = 0;
@@ -6925,7 +6925,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    @NotNull
    public final Vec3 getShootPos(@NotNull String weaponName, float ticks) {
       Intrinsics.checkNotNullParameter(weaponName, "weaponName");
-      if (StringsKt.startsWith$default(weaponName, "AircraftStore:", false, 2, null)) {
+      if (StringsKt.startsWith(weaponName, "AircraftStore:", false)) {
          Vec3 data = AircraftArmamentManager.activeLaunchPosition(this, weaponName, ticks);
          if (data != null) {
             int $i$a$_let_VehicleEntity$getShootPos$3 = 0;
@@ -7042,7 +7042,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
       if (var10000 != null) {
          String name = var10000;
          int $i$a$_let_VehicleEntity$getShootPosForHud$1 = 0;
-         if (StringsKt.startsWith$default(name, "AircraftStore:", false, 2, null)) {
+         if (StringsKt.startsWith(name, "AircraftStore:", false)) {
             Vec3 var8 = AircraftArmamentManager.activeLaunchPosition(this, name, ticks);
             if (var8 != null) {
                int $i$a$_let_VehicleEntity$getShootPosForHud$1$1 = 0;
@@ -11529,7 +11529,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setLastAircraftGLoad$superbwarfare(double var1) {
-      this.lastAircraftGLoad = value;
+      this.lastAircraftGLoad = var1;
    }
 
    public final int getFlareLevel() {
@@ -12852,7 +12852,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setAircraftWreckBounces$superbwarfare(int var1) {
-      this.aircraftWreckBounces = value;
+      this.aircraftWreckBounces = var1;
    }
 
    public final long getAircraftLastWreckBounce$superbwarfare() {
@@ -12860,7 +12860,7 @@ public abstract class VehicleEntity extends Entity implements VehiclePropertyMod
    }
 
    public final void setAircraftLastWreckBounce$superbwarfare(long var1) {
-      this.aircraftLastWreckBounce = value;
+      this.aircraftLastWreckBounce = var1;
    }
 
    public final boolean getSympatheticDetonated() {

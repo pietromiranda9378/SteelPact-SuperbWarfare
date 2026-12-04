@@ -63,10 +63,10 @@ public final class FixedWingPilotIntentStateMessage extends ClientPacketPayload 
       boolean active,
       @Nullable FixedWingPilotIntentWireValue value
    ) {
+      super();
       Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
       Intrinsics.checkNotNullParameter(dimension, "dimension");
       Intrinsics.checkNotNullParameter(operatorUuid, "operatorUuid");
-      super();
       this.vehicleId = vehicleId;
       this.vehicleUuid = vehicleUuid;
       this.dimension = dimension;
@@ -463,17 +463,7 @@ public final class FixedWingPilotIntentStateMessage extends ClientPacketPayload 
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (FixedWingPilotIntentStateMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

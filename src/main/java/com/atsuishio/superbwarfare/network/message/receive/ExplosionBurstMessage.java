@@ -72,10 +72,10 @@ public final class ExplosionBurstMessage extends ClientPacketPayload {
    public ExplosionBurstMessage(
       @NotNull ExplosionBurstMessage.Recipe recipe, @NotNull Vec3 position, boolean underwater, long seed, @NotNull String vehicleUuid
    ) {
+      super();
       Intrinsics.checkNotNullParameter(recipe, "recipe");
       Intrinsics.checkNotNullParameter(position, "position");
       Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
-      super();
       this.recipe = recipe;
       this.position = position;
       this.underwater = underwater;
@@ -375,17 +375,7 @@ public final class ExplosionBurstMessage extends ClientPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (ExplosionBurstMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

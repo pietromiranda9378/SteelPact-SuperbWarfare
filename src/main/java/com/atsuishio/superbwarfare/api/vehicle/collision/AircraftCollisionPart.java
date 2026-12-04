@@ -48,11 +48,11 @@ public final class AircraftCollisionPart {
       int wingSide,
       boolean onSection
    ) {
+      super();
       Intrinsics.checkNotNullParameter(role, "role");
       Intrinsics.checkNotNullParameter(center, "center");
       Intrinsics.checkNotNullParameter(halfExtents, "halfExtents");
       Intrinsics.checkNotNullParameter(rotation, "rotation");
-      super();
       this.role = role;
       this.active = active;
       this.center = center;

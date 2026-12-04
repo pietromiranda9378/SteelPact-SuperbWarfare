@@ -29,9 +29,9 @@ import org.jetbrains.annotations.Nullable;
 
 public class RpgRocketTBGEntity extends FastThrowableProjectile implements BasicGeoProjectileEntity {
    public RpgRocketTBGEntity(@NotNull EntityType<? extends RpgRocketTBGEntity> type, @NotNull Level level) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
       super.noCulling = true;
       this.setDurability(20);
       this.setDamageValue(250.0F);
@@ -50,9 +50,9 @@ public class RpgRocketTBGEntity extends FastThrowableProjectile implements Basic
       float explosionDamage,
       float explosionRadius
    ) {
+      super(pEntityType, pX, pY, pZ, pLevel);
       Intrinsics.checkNotNullParameter(pEntityType, "pEntityType");
       Intrinsics.checkNotNullParameter(pLevel, "pLevel");
-      super(pEntityType, pX, pY, pZ, pLevel);
       super.noCulling = true;
       this.setDurability(20);
       this.setDamageValue(damage);

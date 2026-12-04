@@ -612,9 +612,9 @@ public final class MissileSeekerClasses {
          boolean antiRadiation,
          boolean groundInfrared
       ) {
+         super();
          Intrinsics.checkNotNullParameter(id, "id");
          Intrinsics.checkNotNullParameter(irccmMode, "irccmMode");
-         super();
          this.id = id;
          this.infrared = infrared;
          this.threshold = threshold;
@@ -1200,9 +1200,9 @@ public final class MissileSeekerClasses {
       private final Map<String, MissileSeekerClasses.SeekerClass> missiles;
 
       public Table(@NotNull Map<String, MissileSeekerClasses.SeekerClass> classes, @NotNull Map<String, MissileSeekerClasses.SeekerClass> missiles) {
+         super();
          Intrinsics.checkNotNullParameter(classes, "classes");
          Intrinsics.checkNotNullParameter(missiles, "missiles");
-         super();
          this.classes = classes;
          this.missiles = missiles;
       }

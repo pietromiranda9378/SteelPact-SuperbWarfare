@@ -27,8 +27,8 @@ public final class GroundDriveSteeringInput {
       boolean rightDamaged,
       boolean engineDamaged
    ) {
-      Intrinsics.checkNotNullParameter(controls, "controls");
       super();
+      Intrinsics.checkNotNullParameter(controls, "controls");
       this.controls = controls;
       this.power = power;
       this.rotation = rotation;

@@ -699,8 +699,8 @@ public final class VehicleShotPredictionService {
       private final NominalShotDiagnostic diagnostic;
 
       public BallisticsResolution(@Nullable VehicleShotPredictionService.ResolvedBallistics ballistics, @NotNull NominalShotDiagnostic diagnostic) {
-         Intrinsics.checkNotNullParameter(diagnostic, "diagnostic");
          super();
+         Intrinsics.checkNotNullParameter(diagnostic, "diagnostic");
          this.ballistics = ballistics;
          this.diagnostic = diagnostic;
       }
@@ -801,8 +801,8 @@ public final class VehicleShotPredictionService {
       private final int projectileLife;
 
       public ResolvedBallistics(@NotNull ResourceLocation projectileTypeId, @Nullable ResourceLocation projectileProfileId, int projectileLife) {
-         Intrinsics.checkNotNullParameter(projectileTypeId, "projectileTypeId");
          super();
+         Intrinsics.checkNotNullParameter(projectileTypeId, "projectileTypeId");
          this.projectileTypeId = projectileTypeId;
          this.projectileProfileId = projectileProfileId;
          this.projectileLife = projectileLife;

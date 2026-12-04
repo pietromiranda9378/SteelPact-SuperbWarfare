@@ -11,9 +11,9 @@ import org.jetbrains.annotations.Nullable;
 
 public final class Sc250Entity extends AerialBombEntity implements BasicGeoProjectileEntity {
    public Sc250Entity(@NotNull EntityType<? extends Sc250Entity> type, @NotNull Level level) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
       super.noCulling = true;
       this.setExplosionRadiusValue(20.0F);
       this.setExplosionDamageValue(500.0F);

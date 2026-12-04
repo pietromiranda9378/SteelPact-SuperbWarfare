@@ -253,9 +253,9 @@ public final class FarProjectilePlayback {
       private final Vec3 velocity;
 
       public PausedFlight(@NotNull Vec3 position, @NotNull Vec3 velocity) {
+         super();
          Intrinsics.checkNotNullParameter(position, "position");
          Intrinsics.checkNotNullParameter(velocity, "velocity");
-         super();
          this.position = position;
          this.velocity = velocity;
       }

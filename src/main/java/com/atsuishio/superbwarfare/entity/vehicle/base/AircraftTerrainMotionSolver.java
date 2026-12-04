@@ -672,10 +672,10 @@ public final class AircraftTerrainMotionSolver {
          double supportAdjustmentBlocks,
          boolean gearStepUsed
       ) {
+         super();
          Intrinsics.checkNotNullParameter(movement, "movement");
          Intrinsics.checkNotNullParameter(velocity, "velocity");
          Intrinsics.checkNotNullParameter(damage, "damage");
-         super();
          this.movement = movement;
          this.velocity = velocity;
          this.below = below;

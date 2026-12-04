@@ -371,9 +371,9 @@ public final class FixedWingMouseAimMath {
       private final Vector3d up;
 
       public Basis(@NotNull Vector3d right, @NotNull Vector3d up) {
+         super();
          Intrinsics.checkNotNullParameter(right, "right");
          Intrinsics.checkNotNullParameter(up, "up");
-         super();
          this.right = right;
          this.up = up;
       }

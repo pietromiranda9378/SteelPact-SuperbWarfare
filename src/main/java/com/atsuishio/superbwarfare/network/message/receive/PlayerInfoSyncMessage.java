@@ -51,9 +51,9 @@ public final class PlayerInfoSyncMessage extends ClientPacketPayload {
    private static final KSerializer<Object>[] $childSerializers;
 
    public PlayerInfoSyncMessage(@NotNull ResourceLocation dim, @NotNull List<PlayerInfoSyncMessage.SyncedPlayerInfo> list) {
+      super();
       Intrinsics.checkNotNullParameter(dim, "dim");
       Intrinsics.checkNotNullParameter(list, "list");
-      super();
       this.dim = dim;
       this.list = list;
    }
@@ -228,17 +228,7 @@ public final class PlayerInfoSyncMessage extends ClientPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (PlayerInfoSyncMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(
@@ -279,10 +269,10 @@ public final class PlayerInfoSyncMessage extends ClientPacketPayload {
       private final boolean isDriver;
 
       public SyncedPlayerInfo(@NotNull UUID uuid, @NotNull Vec3 pos, @NotNull String name, boolean onVehicle, boolean isDriver) {
+         super();
          Intrinsics.checkNotNullParameter(uuid, "uuid");
          Intrinsics.checkNotNullParameter(pos, "pos");
          Intrinsics.checkNotNullParameter(name, "name");
-         super();
          this.uuid = uuid;
          this.pos = pos;
          this.name = name;
@@ -537,17 +527,7 @@ public final class PlayerInfoSyncMessage extends ClientPacketPayload {
             return DefaultImpls.typeParametersSerializers(this);
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public void serialize(Encoder encoder, Object value) {
-            this.serialize(encoder, (PlayerInfoSyncMessage.SyncedPlayerInfo)value);
-         }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public Object deserialize(Decoder decoder) {
-            return this.deserialize(decoder);
-         }
 
          static {
             PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

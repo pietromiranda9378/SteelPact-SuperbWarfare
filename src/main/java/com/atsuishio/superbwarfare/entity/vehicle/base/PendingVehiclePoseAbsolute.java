@@ -13,8 +13,8 @@ public final class PendingVehiclePoseAbsolute {
    private final boolean hardDiscontinuity;
 
    public PendingVehiclePoseAbsolute(@NotNull Vec3 target, float wireYaw, int afterSequence, boolean hardDiscontinuity) {
-      Intrinsics.checkNotNullParameter(target, "target");
       super();
+      Intrinsics.checkNotNullParameter(target, "target");
       this.target = target;
       this.wireYaw = wireYaw;
       this.afterSequence = afterSequence;

@@ -31,9 +31,9 @@ public final class AircraftPodView {
       @Nullable String mount,
       int mountPosition
    ) {
+      super();
       Intrinsics.checkNotNullParameter(position, "position");
       Intrinsics.checkNotNullParameter(source, "source");
-      super();
       this.position = position;
       this.yawLimit = yawLimit;
       this.pitchMin = pitchMin;

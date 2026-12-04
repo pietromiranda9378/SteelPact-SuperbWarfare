@@ -354,8 +354,8 @@ public final class AircraftCountermeasureEffects {
       private long nextSustainedBurst;
 
       public Seen(@NotNull VehicleEntity vehicle, long observed, int lastChaffSeq, long nextSustainedBurst) {
-         Intrinsics.checkNotNullParameter(vehicle, "vehicle");
          super();
+         Intrinsics.checkNotNullParameter(vehicle, "vehicle");
          this.vehicle = vehicle;
          this.observed = observed;
          this.lastChaffSeq = lastChaffSeq;
@@ -382,7 +382,7 @@ public final class AircraftCountermeasureEffects {
 
       public final void setVehicle(@NotNull VehicleEntity var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.vehicle = value;
+         this.vehicle = var1;
       }
 
       public final long getObserved() {
@@ -390,7 +390,7 @@ public final class AircraftCountermeasureEffects {
       }
 
       public final void setObserved(long var1) {
-         this.observed = value;
+         this.observed = var1;
       }
 
       public final int getLastChaffSeq() {
@@ -398,7 +398,7 @@ public final class AircraftCountermeasureEffects {
       }
 
       public final void setLastChaffSeq(int var1) {
-         this.lastChaffSeq = value;
+         this.lastChaffSeq = var1;
       }
 
       public final long getNextSustainedBurst() {
@@ -406,7 +406,7 @@ public final class AircraftCountermeasureEffects {
       }
 
       public final void setNextSustainedBurst(long var1) {
-         this.nextSustainedBurst = value;
+         this.nextSustainedBurst = var1;
       }
 
       @NotNull

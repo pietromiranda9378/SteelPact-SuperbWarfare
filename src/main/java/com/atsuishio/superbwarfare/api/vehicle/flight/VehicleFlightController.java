@@ -44,8 +44,8 @@ public final class VehicleFlightController {
    private boolean strategyOwnsAttitudeThisTick;
 
    public VehicleFlightController(@NotNull VehicleEntity vehicle) {
-      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       super();
+      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       this.vehicle = vehicle;
       this.wreckStrategy = new AircraftWreckFlightStrategy();
       this.payload = "";

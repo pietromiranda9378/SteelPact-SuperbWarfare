@@ -394,8 +394,8 @@ public final class FarVehicleRenderer {
       private final BufferSource buffers;
 
       public VehicleFog(float start, float end, @NotNull BufferSource buffers) {
-         Intrinsics.checkNotNullParameter(buffers, "buffers");
          super();
+         Intrinsics.checkNotNullParameter(buffers, "buffers");
          this.start = start;
          this.end = end;
          this.buffers = buffers;

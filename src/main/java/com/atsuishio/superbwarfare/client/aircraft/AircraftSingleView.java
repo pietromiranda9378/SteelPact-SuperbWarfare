@@ -60,6 +60,7 @@ public final class AircraftSingleView implements AircraftMountView {
       @Nullable String mirror,
       @Nullable AircraftStoreAttachment.PylonAdapter pylonAdapter
    ) {
+      super();
       Intrinsics.checkNotNullParameter(id, "id");
       Intrinsics.checkNotNullParameter(name, "name");
       Intrinsics.checkNotNullParameter(position, "position");
@@ -69,7 +70,6 @@ public final class AircraftSingleView implements AircraftMountView {
       Intrinsics.checkNotNullParameter(stations, "stations");
       Intrinsics.checkNotNullParameter(rackAdapters, "rackAdapters");
       Intrinsics.checkNotNullParameter(nativeWeaponIds, "nativeWeaponIds");
-      super();
       this.id = id;
       this.name = name;
       this.position = position;

@@ -64,12 +64,11 @@ public abstract class EngineInfo {
    }
 
    public final void setEnergyCostRate(double var1) {
-      this.energyCostRate = value;
+      this.energyCostRate = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("EnergyCostRate")
    public static void getEnergyCostRate$annotations() {
    }
 
@@ -78,12 +77,11 @@ public abstract class EngineInfo {
    }
 
    public final void setBuoyancy(double var1) {
-      this.buoyancy = value;
+      this.buoyancy = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Buoyancy")
    public static void getBuoyancy$annotations() {
    }
 
@@ -92,12 +90,11 @@ public abstract class EngineInfo {
    }
 
    public final void setIncrement(float var1) {
-      this.increment = value;
+      this.increment = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Increment")
    public static void getIncrement$annotations() {
    }
 
@@ -106,12 +103,11 @@ public abstract class EngineInfo {
    }
 
    public final void setDecrement(float var1) {
-      this.decrement = value;
+      this.decrement = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Decrement")
    public static void getDecrement$annotations() {
    }
 
@@ -120,12 +116,11 @@ public abstract class EngineInfo {
    }
 
    public final void setEngineSoundVolume(float var1) {
-      this.engineSoundVolume = value;
+      this.engineSoundVolume = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("EngineSoundVolume")
    public static void getEngineSoundVolume$annotations() {
    }
 
@@ -214,12 +209,11 @@ public abstract class EngineInfo {
       }
 
       public final void setSpeedRate(float var1) {
-         this.speedRate = value;
+         this.speedRate = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("SpeedRate")
       public static void getSpeedRate$annotations() {
       }
 
@@ -228,12 +222,11 @@ public abstract class EngineInfo {
       }
 
       public final void setGearRotateAngle(float var1) {
-         this.gearRotateAngle = value;
+         this.gearRotateAngle = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("GearRotateAngle")
       public static void getGearRotateAngle$annotations() {
       }
 
@@ -242,12 +235,11 @@ public abstract class EngineInfo {
       }
 
       public final void setHasGear(boolean var1) {
-         this.hasGear = value;
+         this.hasGear = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("HasGear")
       public static void getHasGear$annotations() {
       }
 
@@ -256,12 +248,11 @@ public abstract class EngineInfo {
       }
 
       public final void setHasStukaSound(boolean var1) {
-         this.hasStukaSound = value;
+         this.hasStukaSound = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("HasStukaSound")
       public static void getHasStukaSound$annotations() {
       }
 
@@ -270,12 +261,11 @@ public abstract class EngineInfo {
       }
 
       public final void setResistance(float var1) {
-         this.resistance = value;
+         this.resistance = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("Resistance")
       public static void getResistance$annotations() {
       }
 
@@ -573,17 +563,7 @@ public abstract class EngineInfo {
             return DefaultImpls.typeParametersSerializers(this);
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public void serialize(Encoder encoder, Object value) {
-            this.serialize(encoder, (EngineInfo.Aircraft)value);
-         }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public Object deserialize(Decoder decoder) {
-            return this.deserialize(decoder);
-         }
 
          static {
             PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(
@@ -668,12 +648,11 @@ public abstract class EngineInfo {
       }
 
       public final void setPitchSpeed(float var1) {
-         this.pitchSpeed = value;
+         this.pitchSpeed = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("PitchSpeed")
       public static void getPitchSpeed$annotations() {
       }
 
@@ -682,12 +661,11 @@ public abstract class EngineInfo {
       }
 
       public final void setYawSpeed(float var1) {
-         this.yawSpeed = value;
+         this.yawSpeed = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("YawSpeed")
       public static void getYawSpeed$annotations() {
       }
 
@@ -696,12 +674,11 @@ public abstract class EngineInfo {
       }
 
       public final void setRollSpeed(float var1) {
-         this.rollSpeed = value;
+         this.rollSpeed = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("RollSpeed")
       public static void getRollSpeed$annotations() {
       }
 
@@ -710,12 +687,11 @@ public abstract class EngineInfo {
       }
 
       public final void setLiftSpeed(float var1) {
-         this.liftSpeed = value;
+         this.liftSpeed = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("LiftSpeed")
       public static void getLiftSpeed$annotations() {
       }
 
@@ -724,12 +700,11 @@ public abstract class EngineInfo {
       }
 
       public final void setSpeed(float var1) {
-         this.speed = value;
+         this.speed = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("Speed")
       public static void getSpeed$annotations() {
       }
 
@@ -740,12 +715,11 @@ public abstract class EngineInfo {
 
       public final void setEngineStartSound(@NotNull SoundEvent var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.engineStartSound = value;
+         this.engineStartSound = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("EngineStartSound")
       public static void getEngineStartSound$annotations() {
       }
 
@@ -1004,17 +978,7 @@ public abstract class EngineInfo {
             return DefaultImpls.typeParametersSerializers(this);
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public void serialize(Encoder encoder, Object value) {
-            this.serialize(encoder, (EngineInfo.Helicopter)value);
-         }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public Object deserialize(Decoder decoder) {
-            return this.deserialize(decoder);
-         }
 
          static {
             PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(
@@ -1068,12 +1032,11 @@ public abstract class EngineInfo {
       }
 
       public final void setBodyPitchRate(double var1) {
-         this.bodyPitchRate = value;
+         this.bodyPitchRate = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("BodyPitchRate")
       public static void getBodyPitchRate$annotations() {
       }
 
@@ -1082,12 +1045,11 @@ public abstract class EngineInfo {
       }
 
       public final void setSteeringSpeed(float var1) {
-         this.steeringSpeed = value;
+         this.steeringSpeed = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("SteeringSpeed")
       public static void getSteeringSpeed$annotations() {
       }
 
@@ -1096,12 +1058,11 @@ public abstract class EngineInfo {
       }
 
       public final void setMaxForwardSpeedRate(float var1) {
-         this.maxForwardSpeedRate = value;
+         this.maxForwardSpeedRate = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("MaxForwardSpeedRate")
       public static void getMaxForwardSpeedRate$annotations() {
       }
 
@@ -1110,12 +1071,11 @@ public abstract class EngineInfo {
       }
 
       public final void setMaxBackwardSpeedRate(float var1) {
-         this.maxBackwardSpeedRate = value;
+         this.maxBackwardSpeedRate = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("MaxBackwardSpeedRate")
       public static void getMaxBackwardSpeedRate$annotations() {
       }
 
@@ -1324,17 +1284,7 @@ public abstract class EngineInfo {
             return DefaultImpls.typeParametersSerializers(this);
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public void serialize(Encoder encoder, Object value) {
-            this.serialize(encoder, (EngineInfo.Ship)value);
-         }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public Object deserialize(Decoder decoder) {
-            return this.deserialize(decoder);
-         }
 
          static {
             PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(
@@ -1626,17 +1576,7 @@ public abstract class EngineInfo {
             return DefaultImpls.typeParametersSerializers(this);
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public void serialize(Encoder encoder, Object value) {
-            this.serialize(encoder, (EngineInfo.Tom6)value);
-         }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public Object deserialize(Decoder decoder) {
-            return this.deserialize(decoder);
-         }
 
          static {
             PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(
@@ -1693,12 +1633,11 @@ public abstract class EngineInfo {
       }
 
       public final void setTrackRotSpeed(double var1) {
-         this.trackRotSpeed = value;
+         this.trackRotSpeed = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("TrackRotSpeed")
       public static void getTrackRotSpeed$annotations() {
       }
 
@@ -1707,12 +1646,11 @@ public abstract class EngineInfo {
       }
 
       public final void setTrackDifferential(double var1) {
-         this.trackDifferential = value;
+         this.trackDifferential = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("TrackDifferential")
       public static void getTrackDifferential$annotations() {
       }
 
@@ -1941,17 +1879,7 @@ public abstract class EngineInfo {
             return DefaultImpls.typeParametersSerializers(this);
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public void serialize(Encoder encoder, Object value) {
-            this.serialize(encoder, (EngineInfo.Track)value);
-         }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public Object deserialize(Decoder decoder) {
-            return this.deserialize(decoder);
-         }
 
          static {
             PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(
@@ -2007,12 +1935,11 @@ public abstract class EngineInfo {
       }
 
       public final void setWheelRotSpeed(double var1) {
-         this.wheelRotSpeed = value;
+         this.wheelRotSpeed = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("WheelRotSpeed")
       public static void getWheelRotSpeed$annotations() {
       }
 
@@ -2021,12 +1948,11 @@ public abstract class EngineInfo {
       }
 
       public final void setWheelDifferential(double var1) {
-         this.wheelDifferential = value;
+         this.wheelDifferential = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("WheelDifferential")
       public static void getWheelDifferential$annotations() {
       }
 
@@ -2035,12 +1961,11 @@ public abstract class EngineInfo {
       }
 
       public final void setSteeringSpeed(float var1) {
-         this.steeringSpeed = value;
+         this.steeringSpeed = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("SteeringSpeed")
       public static void getSteeringSpeed$annotations() {
       }
 
@@ -2049,12 +1974,11 @@ public abstract class EngineInfo {
       }
 
       public final void setMaxForwardSpeedRate(float var1) {
-         this.maxForwardSpeedRate = value;
+         this.maxForwardSpeedRate = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("MaxForwardSpeedRate")
       public static void getMaxForwardSpeedRate$annotations() {
       }
 
@@ -2063,12 +1987,11 @@ public abstract class EngineInfo {
       }
 
       public final void setMaxBackwardSpeedRate(float var1) {
-         this.maxBackwardSpeedRate = value;
+         this.maxBackwardSpeedRate = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("MaxBackwardSpeedRate")
       public static void getMaxBackwardSpeedRate$annotations() {
       }
 
@@ -2296,17 +2219,7 @@ public abstract class EngineInfo {
             return DefaultImpls.typeParametersSerializers(this);
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public void serialize(Encoder encoder, Object value) {
-            this.serialize(encoder, (EngineInfo.Wheel)value);
-         }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public Object deserialize(Decoder decoder) {
-            return this.deserialize(decoder);
-         }
 
          static {
             PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(
@@ -2359,12 +2272,11 @@ public abstract class EngineInfo {
       }
 
       public final void setCanJump(boolean var1) {
-         this.canJump = value;
+         this.canJump = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("CanJump")
       public static void getCanJump$annotations() {
       }
 
@@ -2373,12 +2285,11 @@ public abstract class EngineInfo {
       }
 
       public final void setJumpEnergyCost(int var1) {
-         this.jumpEnergyCost = value;
+         this.jumpEnergyCost = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("JumpEnergyCost")
       public static void getJumpEnergyCost$annotations() {
       }
 
@@ -2387,12 +2298,11 @@ public abstract class EngineInfo {
       }
 
       public final void setJumpCoolDown(int var1) {
-         this.jumpCoolDown = value;
+         this.jumpCoolDown = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("JumpCoolDown")
       public static void getJumpCoolDown$annotations() {
       }
 
@@ -2401,12 +2311,11 @@ public abstract class EngineInfo {
       }
 
       public final void setJumpForce(double var1) {
-         this.jumpForce = value;
+         this.jumpForce = var1;
       }
 
       /** @deprecated */
       // $VF: synthetic method
-      @SerialName("JumpForce")
       public static void getJumpForce$annotations() {
       }
 
@@ -2673,17 +2582,7 @@ public abstract class EngineInfo {
             return DefaultImpls.typeParametersSerializers(this);
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public void serialize(Encoder encoder, Object value) {
-            this.serialize(encoder, (EngineInfo.WheelChair)value);
-         }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public Object deserialize(Decoder decoder) {
-            return this.deserialize(decoder);
-         }
 
          static {
             PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

@@ -13,8 +13,8 @@ import org.jetbrains.annotations.NotNull;
 
 public final class AssembleButton extends Button {
    public AssembleButton(int x, int y, @NotNull OnPress onPress) {
-      Intrinsics.checkNotNullParameter(onPress, "onPress");
       super(x, y, 56, 13, (Component)Component.empty(), onPress, Button.DEFAULT_NARRATION);
+      Intrinsics.checkNotNullParameter(onPress, "onPress");
    }
 
    protected void renderWidget(@NotNull GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {

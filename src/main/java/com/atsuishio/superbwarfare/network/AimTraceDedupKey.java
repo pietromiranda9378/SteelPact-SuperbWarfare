@@ -12,8 +12,8 @@ final class AimTraceDedupKey {
    private final int clientTick;
 
    public AimTraceDedupKey(int entityId, int channel, @NotNull String stage, int clientTick) {
-      Intrinsics.checkNotNullParameter(stage, "stage");
       super();
+      Intrinsics.checkNotNullParameter(stage, "stage");
       this.entityId = entityId;
       this.channel = channel;
       this.stage = stage;

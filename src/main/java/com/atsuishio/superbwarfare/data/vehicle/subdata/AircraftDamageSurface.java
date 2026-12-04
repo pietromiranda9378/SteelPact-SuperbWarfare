@@ -58,12 +58,11 @@ public final class AircraftDamageSurface {
 
    public final void setId(@NotNull String var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.id = value;
+      this.id = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Id")
    public static void getId$annotations() {
    }
 
@@ -74,12 +73,11 @@ public final class AircraftDamageSurface {
 
    public final void setKind(@NotNull String var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.kind = value;
+      this.kind = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Kind")
    public static void getKind$annotations() {
    }
 
@@ -90,12 +88,11 @@ public final class AircraftDamageSurface {
 
    public final void setSections(@NotNull List<AircraftTerrainBox> var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.sections = value;
+      this.sections = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Sections")
    public static void getSections$annotations() {
    }
 
@@ -105,12 +102,11 @@ public final class AircraftDamageSurface {
    }
 
    public final void setMount(@Nullable String var1) {
-      this.mount = value;
+      this.mount = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Mount")
    public static void getMount$annotations() {
    }
 
@@ -120,12 +116,11 @@ public final class AircraftDamageSurface {
    }
 
    public final void setCarriers(@Nullable List<String> var1) {
-      this.carriers = value;
+      this.carriers = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Carriers")
    public static void getCarriers$annotations() {
    }
 
@@ -309,17 +304,7 @@ public final class AircraftDamageSurface {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (AircraftDamageSurface)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

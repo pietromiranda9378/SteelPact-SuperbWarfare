@@ -45,8 +45,8 @@ public final class DPSGeneratorRenderer extends EntityRenderer<DPSGeneratorEntit
    private static final EulerAdditiveBlender BLENDER;
 
    public DPSGeneratorRenderer(@NotNull Context renderManager) {
-      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
       super(renderManager);
+      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
    }
 
    @NotNull

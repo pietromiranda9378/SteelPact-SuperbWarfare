@@ -43,9 +43,9 @@ public final class ModAdvancement {
    private static final ResourceLocation MAIN_BACKGROUND = Mod.Companion.loc("textures/block/sandbag.png");
 
    public ModAdvancement(@NotNull String id, @NotNull UnaryOperator<ModAdvancement.Builder> b) {
+      super();
       Intrinsics.checkNotNullParameter(id, "id");
       Intrinsics.checkNotNullParameter(b, "b");
-      super();
       this.id = id;
       net.minecraft.advancements.Advancement.Builder var10001 = net.minecraft.advancements.Advancement.Builder.advancement();
       Intrinsics.checkNotNullExpressionValue(var10001, "advancement(...)");
@@ -78,7 +78,7 @@ public final class ModAdvancement {
    }
 
    public final void setResult(@Nullable Advancement var1) {
-      this.result = value;
+      this.result = var1;
    }
 
    private final String title() {
@@ -123,7 +123,7 @@ public final class ModAdvancement {
 
       public final void setType(@NotNull ModAdvancement.Type var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.type = value;
+         this.type = var1;
       }
 
       public final int getKeyIndex() {
@@ -131,7 +131,7 @@ public final class ModAdvancement {
       }
 
       public final void setKeyIndex(int var1) {
-         this.keyIndex = value;
+         this.keyIndex = var1;
       }
 
       @Nullable
@@ -140,7 +140,7 @@ public final class ModAdvancement {
       }
 
       public final void setIcon(@Nullable ItemStack var1) {
-         this.icon = value;
+         this.icon = var1;
       }
 
       @NotNull

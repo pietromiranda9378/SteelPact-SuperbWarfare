@@ -64,9 +64,9 @@ public class M18SmokeGrenadeEntity extends FastThrowableProjectile implements Ba
    }
 
    public M18SmokeGrenadeEntity(@NotNull EntityType<? extends M18SmokeGrenadeEntity> type, @NotNull Level level) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
       this.count = 8;
       this.fuse = 100;
       this.red = 1.0F;
@@ -76,9 +76,9 @@ public class M18SmokeGrenadeEntity extends FastThrowableProjectile implements Ba
    }
 
    public M18SmokeGrenadeEntity(@NotNull EntityType<? extends M18SmokeGrenadeEntity> type, double x, double y, double z, @NotNull Level world) {
+      super(type, x, y, z, world);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(world, "world");
-      super(type, x, y, z, world);
       this.count = 8;
       this.fuse = 100;
       this.red = 1.0F;

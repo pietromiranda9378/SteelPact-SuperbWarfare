@@ -318,10 +318,10 @@ public final class VehicleEntityContacts {
          @NotNull Set<? extends VehicleImpactModel.Zone> ownZones,
          @NotNull Set<? extends VehicleImpactModel.Zone> otherZones
       ) {
+         super();
          Intrinsics.checkNotNullParameter(normal, "normal");
          Intrinsics.checkNotNullParameter(ownZones, "ownZones");
          Intrinsics.checkNotNullParameter(otherZones, "otherZones");
-         super();
          this.fraction = fraction;
          this.normal = normal;
          this.depth = depth;
@@ -467,9 +467,9 @@ public final class VehicleEntityContacts {
       private final VehicleImpactModel.Zone zone;
 
       public Part(@NotNull OBB box, boolean body, @NotNull VehicleImpactModel.Zone zone) {
+         super();
          Intrinsics.checkNotNullParameter(box, "box");
          Intrinsics.checkNotNullParameter(zone, "zone");
-         super();
          this.box = box;
          this.body = body;
          this.zone = zone;

@@ -124,8 +124,8 @@ public final class ClientMotionSyncMessage extends ClientPacketPayload {
    }
 
    public ClientMotionSyncMessage(int id, @NotNull Vec3 motion) {
-      Intrinsics.checkNotNullParameter(motion, "motion");
       this(id, (float)motion.x, (float)motion.y, (float)motion.z, 0, false, 0.0, 0.0, 0.0, 496, null);
+      Intrinsics.checkNotNullParameter(motion, "motion");
    }
 
    public ClientMotionSyncMessage(@NotNull Entity entity) {
@@ -557,17 +557,7 @@ public final class ClientMotionSyncMessage extends ClientPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (ClientMotionSyncMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

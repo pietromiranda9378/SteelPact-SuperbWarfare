@@ -38,8 +38,8 @@ public final class AircraftArmamentStateMessage extends ClientPacketPayload {
    private final String body;
 
    public AircraftArmamentStateMessage(@NotNull String body) {
-      Intrinsics.checkNotNullParameter(body, "body");
       super();
+      Intrinsics.checkNotNullParameter(body, "body");
       this.body = body;
    }
 
@@ -193,17 +193,7 @@ public final class AircraftArmamentStateMessage extends ClientPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (AircraftArmamentStateMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

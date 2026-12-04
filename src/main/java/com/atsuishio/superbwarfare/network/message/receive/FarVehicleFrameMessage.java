@@ -70,11 +70,11 @@ public final class FarVehicleFrameMessage extends ClientPacketPayload {
       @NotNull String terrainToken,
       long terrainRevision
    ) {
+      super();
       Intrinsics.checkNotNullParameter(session, "session");
       Intrinsics.checkNotNullParameter(dimension, "dimension");
       Intrinsics.checkNotNullParameter(vehicles, "vehicles");
       Intrinsics.checkNotNullParameter(terrainToken, "terrainToken");
-      super();
       this.session = session;
       this.dimension = dimension;
       this.sequence = sequence;
@@ -600,17 +600,7 @@ public final class FarVehicleFrameMessage extends ClientPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (FarVehicleFrameMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

@@ -17,9 +17,9 @@ public final class LoadedBlockTrace {
    private final Vec3 frontier;
 
    public LoadedBlockTrace(@NotNull LoadedTraceEvent event, @Nullable BlockHitResult hit, double completedFraction, @NotNull Vec3 frontier) {
+      super();
       Intrinsics.checkNotNullParameter(event, "event");
       Intrinsics.checkNotNullParameter(frontier, "frontier");
-      super();
       this.event = event;
       this.hit = hit;
       this.completedFraction = completedFraction;

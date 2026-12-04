@@ -612,9 +612,9 @@ public final class VehicleNominalCollision {
       private final List<VehicleEntity> vehicles;
 
       public Candidates(@NotNull VehicleEntity source, @NotNull List<? extends VehicleEntity> vehicles) {
+         super();
          Intrinsics.checkNotNullParameter(source, "source");
          Intrinsics.checkNotNullParameter(vehicles, "vehicles");
-         super();
          this.source = source;
          this.vehicles = vehicles;
       }
@@ -895,11 +895,11 @@ public final class VehicleNominalCollision {
          int index,
          @Nullable VehicleNominalCollision.Hit nearest
       ) {
+         super();
          Intrinsics.checkNotNullParameter(start, "start");
          Intrinsics.checkNotNullParameter(end, "end");
          Intrinsics.checkNotNullParameter(source, "source");
          Intrinsics.checkNotNullParameter(candidates, "candidates");
-         super();
          this.start = start;
          this.end = end;
          this.source = source;
@@ -1089,8 +1089,8 @@ public final class VehicleNominalCollision {
       private final int entityId;
 
       public Hit(@NotNull Vec3 point, double fraction, int entityId) {
-         Intrinsics.checkNotNullParameter(point, "point");
          super();
+         Intrinsics.checkNotNullParameter(point, "point");
          this.point = point;
          this.fraction = fraction;
          this.entityId = entityId;

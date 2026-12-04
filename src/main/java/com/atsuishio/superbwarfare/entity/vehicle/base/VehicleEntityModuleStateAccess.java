@@ -15,8 +15,8 @@ public final class VehicleEntityModuleStateAccess implements VehicleModuleStateA
    private final VehicleEntity vehicle;
 
    public VehicleEntityModuleStateAccess(@NotNull VehicleEntity vehicle) {
-      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       super();
+      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       this.vehicle = vehicle;
    }
 

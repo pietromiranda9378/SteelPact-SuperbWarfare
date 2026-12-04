@@ -25,8 +25,8 @@ public final class Blu43Renderer extends EntityRenderer<Blu43Entity> {
    private static final ResourceLocation TEXTURE = Mod.Companion.loc("textures/bedrock/projectile/blu_43.png");
 
    public Blu43Renderer(@NotNull Context renderManager) {
-      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
       super(renderManager);
+      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
    }
 
    @NotNull

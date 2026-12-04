@@ -60,9 +60,9 @@ public final class TowEntity extends GeoVehicleEntity {
    private static final EntityDataAccessor<Integer> RELOAD_COOLDOWN;
 
    public TowEntity(@NotNull EntityType<TowEntity> type, @NotNull Level world) {
+      super(type, world);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(world, "world");
-      super(type, world);
    }
 
    @Override

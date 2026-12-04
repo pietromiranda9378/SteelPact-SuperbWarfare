@@ -74,9 +74,9 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
    private final IdentityHashMap<Object, Boolean> dogTagModels;
 
    public VehicleRenderer(@NotNull Context renderManager, @NotNull GeoModel<T> model) {
+      super(renderManager, model);
       Intrinsics.checkNotNullParameter(renderManager, "renderManager");
       Intrinsics.checkNotNullParameter(model, "model");
-      super(renderManager, model);
       this.vehicleRenderBackendHost = new VehicleRenderBackendHost(renderManager);
       this.dogTagModels = new IdentityHashMap<>();
    }
@@ -387,7 +387,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
 
       String namex = bone.getName();
       Intrinsics.checkNotNull(namex);
-      if (StringsKt.endsWith$default(namex, "_dogTag", false, 2, null)) {
+      if (StringsKt.endsWith(namex, "_dogTag", false)) {
          bone.setHidden(true);
          VehicleDogTagRenderer.INSTANCE.render(poseStack, animatable, bone, bufferSource, packedLight, this.getTextureLocation((T)animatable));
       }
@@ -417,7 +417,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
                int $i$a$_any_VehicleRenderer$hasDogTag$1 = 0;
                String var10000 = it.getName();
                Intrinsics.checkNotNullExpressionValue(var10000, "getName(...)");
-               if (!StringsKt.endsWith$default(var10000, "_dogTag", false, 2, null)) {
+               if (!StringsKt.endsWith(var10000, "_dogTag", false)) {
                   List var10001 = it.getChildBones();
                   Intrinsics.checkNotNullExpressionValue(var10001, "getChildBones(...)");
                   if (!this.hasDogTag(var10001)) {
@@ -455,7 +455,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
          poseStack.pushPose();
          String var10000 = bone.getName();
          Intrinsics.checkNotNullExpressionValue(var10000, "getName(...)");
-         if (StringsKt.endsWith$default(var10000, "_dogTag", false, 2, null)) {
+         if (StringsKt.endsWith(var10000, "_dogTag", false)) {
             bone.setHidden(true);
             VehicleDogTagRenderer.INSTANCE.render(poseStack, animatable, bone, bufferSource, packedLight, this.getTextureLocation((T)animatable));
          }
@@ -606,8 +606,8 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
       private boolean handled;
 
       public BackendPass(@NotNull VehicleRenderBackendContext context, boolean attempted, boolean handled) {
-         Intrinsics.checkNotNullParameter(context, "context");
          super();
+         Intrinsics.checkNotNullParameter(context, "context");
          this.context = context;
          this.attempted = attempted;
          this.handled = handled;
@@ -636,7 +636,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
       }
 
       public final void setAttempted(boolean var1) {
-         this.attempted = value;
+         this.attempted = var1;
       }
 
       public final boolean getHandled() {
@@ -644,7 +644,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
       }
 
       public final void setHandled(boolean var1) {
-         this.handled = value;
+         this.handled = var1;
       }
 
       @NotNull
@@ -733,12 +733,12 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
          @NotNull Matrix4f preVehicleAxisPose,
          @NotNull Matrix3f preVehicleAxisNormal
       ) {
+         super();
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");
          Intrinsics.checkNotNullParameter(backendId, "backendId");
          Intrinsics.checkNotNullParameter(chassisPresentation, "chassisPresentation");
          Intrinsics.checkNotNullParameter(preVehicleAxisPose, "preVehicleAxisPose");
          Intrinsics.checkNotNullParameter(preVehicleAxisNormal, "preVehicleAxisNormal");
-         super();
          this.vehicle = vehicle;
          this.backendId = backendId;
          this.chassisPresentation = chassisPresentation;

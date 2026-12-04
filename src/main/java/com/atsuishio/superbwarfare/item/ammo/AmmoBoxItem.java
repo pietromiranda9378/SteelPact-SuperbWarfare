@@ -243,8 +243,8 @@ public class AmmoBoxItem extends Item {
       private final Ammo type;
 
       public AmmoBoxData(@Nullable Ammo selectedType, boolean isDrop, @NotNull Map<Ammo, Integer> storedAmmo) {
-         Intrinsics.checkNotNullParameter(storedAmmo, "storedAmmo");
          super();
+         Intrinsics.checkNotNullParameter(storedAmmo, "storedAmmo");
          this.selectedType = selectedType;
          this.isDrop = isDrop;
          this.storedAmmo = storedAmmo;

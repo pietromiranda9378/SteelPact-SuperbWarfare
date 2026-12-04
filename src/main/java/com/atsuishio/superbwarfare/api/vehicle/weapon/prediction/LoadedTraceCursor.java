@@ -48,10 +48,10 @@ public final class LoadedTraceCursor {
       double nextZ,
       boolean initialCellPending
    ) {
+      super();
       Intrinsics.checkNotNullParameter(start, "start");
       Intrinsics.checkNotNullParameter(end, "end");
       Intrinsics.checkNotNullParameter(collisionModel, "collisionModel");
-      super();
       this.start = start;
       this.end = end;
       this.collisionModel = collisionModel;

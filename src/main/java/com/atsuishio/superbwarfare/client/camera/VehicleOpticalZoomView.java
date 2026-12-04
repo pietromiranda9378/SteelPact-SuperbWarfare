@@ -15,8 +15,8 @@ public final class VehicleOpticalZoomView {
    public VehicleOpticalZoomView(
       @NotNull VehicleOpticalZoomProfile profile, double magnification, double minMagnification, double maxMagnification, boolean heldActive
    ) {
-      Intrinsics.checkNotNullParameter(profile, "profile");
       super();
+      Intrinsics.checkNotNullParameter(profile, "profile");
       this.profile = profile;
       this.magnification = magnification;
       this.minMagnification = minMagnification;

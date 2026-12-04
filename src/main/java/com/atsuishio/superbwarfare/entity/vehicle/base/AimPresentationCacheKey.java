@@ -12,8 +12,8 @@ public final class AimPresentationCacheKey {
    private final int weaponIndex;
 
    public AimPresentationCacheKey(@NotNull VehicleAimChannel channel, int seatIndex, int weaponIndex) {
-      Intrinsics.checkNotNullParameter(channel, "channel");
       super();
+      Intrinsics.checkNotNullParameter(channel, "channel");
       this.channel = channel;
       this.seatIndex = seatIndex;
       this.weaponIndex = weaponIndex;

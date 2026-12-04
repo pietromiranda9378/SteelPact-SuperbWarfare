@@ -149,7 +149,7 @@ public final class VehicleLoopSoundProviderRegistry {
       if (Intrinsics.areEqual(it.getKey().getNamespace(), $profileId.getNamespace())) {
          String var10000 = $profileId.getPath();
          Intrinsics.checkNotNullExpressionValue(var10000, "getPath(...)");
-         if (StringsKt.startsWith$default(var10000, it.getKey().getPathPrefix(), false, 2, null)) {
+         if (StringsKt.startsWith(var10000, it.getKey().getPathPrefix(), false)) {
             return true;
          }
       }
@@ -169,9 +169,9 @@ public final class VehicleLoopSoundProviderRegistry {
       private final VehicleLoopSoundProvider provider;
 
       public PrefixEntry(@NotNull VehicleLoopSoundProviderRegistry.PrefixKey key, @NotNull VehicleLoopSoundProvider provider) {
+         super();
          Intrinsics.checkNotNullParameter(key, "key");
          Intrinsics.checkNotNullParameter(provider, "provider");
-         super();
          this.key = key;
          this.provider = provider;
       }
@@ -255,9 +255,9 @@ public final class VehicleLoopSoundProviderRegistry {
       private final String pathPrefix;
 
       public PrefixKey(@NotNull String namespace, @NotNull String pathPrefix) {
+         super();
          Intrinsics.checkNotNullParameter(namespace, "namespace");
          Intrinsics.checkNotNullParameter(pathPrefix, "pathPrefix");
-         super();
          this.namespace = namespace;
          this.pathPrefix = pathPrefix;
       }

@@ -39,8 +39,8 @@ public final class EliteDiagnosticsStateMessage extends ClientPacketPayload {
    private final boolean enabled;
 
    public EliteDiagnosticsStateMessage(@NotNull UUID session, boolean enabled) {
-      Intrinsics.checkNotNullParameter(session, "session");
       super();
+      Intrinsics.checkNotNullParameter(session, "session");
       this.session = session;
       this.enabled = enabled;
    }
@@ -204,17 +204,7 @@ public final class EliteDiagnosticsStateMessage extends ClientPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (EliteDiagnosticsStateMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

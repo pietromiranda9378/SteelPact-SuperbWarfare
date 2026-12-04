@@ -84,9 +84,9 @@ public final class RadarDisplayState {
       double ppiSweepDeg,
       double maxRange
    ) {
+      super();
       Intrinsics.checkNotNullParameter(contacts, "contacts");
       Intrinsics.checkNotNullParameter(mode, "mode");
-      super();
       this.rangeScale = rangeScale;
       this.heading = heading;
       this.sweep = sweep;
@@ -384,9 +384,9 @@ public final class RadarDisplayState {
       @NotNull String mode,
       double ppiSweepDeg
    ) {
+      this(rangeScale, heading, sweep, contacts, live, hasRadar, emitting, mode, ppiSweepDeg, 0.0, 512, null);
       Intrinsics.checkNotNullParameter(contacts, "contacts");
       Intrinsics.checkNotNullParameter(mode, "mode");
-      this(rangeScale, heading, sweep, contacts, live, hasRadar, emitting, mode, ppiSweepDeg, 0.0, 512, null);
    }
 
    @JvmOverloads
@@ -400,29 +400,29 @@ public final class RadarDisplayState {
       boolean emitting,
       @NotNull String mode
    ) {
+      this(rangeScale, heading, sweep, contacts, live, hasRadar, emitting, mode, 0.0, 0.0, 768, null);
       Intrinsics.checkNotNullParameter(contacts, "contacts");
       Intrinsics.checkNotNullParameter(mode, "mode");
-      this(rangeScale, heading, sweep, contacts, live, hasRadar, emitting, mode, 0.0, 0.0, 768, null);
    }
 
    @JvmOverloads
    public RadarDisplayState(
       double rangeScale, double heading, double sweep, @NotNull List<RadarDisplayState.Contact> contacts, boolean live, boolean hasRadar, boolean emitting
    ) {
-      Intrinsics.checkNotNullParameter(contacts, "contacts");
       this(rangeScale, heading, sweep, contacts, live, hasRadar, emitting, null, 0.0, 0.0, 896, null);
+      Intrinsics.checkNotNullParameter(contacts, "contacts");
    }
 
    @JvmOverloads
    public RadarDisplayState(double rangeScale, double heading, double sweep, @NotNull List<RadarDisplayState.Contact> contacts, boolean live, boolean hasRadar) {
-      Intrinsics.checkNotNullParameter(contacts, "contacts");
       this(rangeScale, heading, sweep, contacts, live, hasRadar, false, null, 0.0, 0.0, 960, null);
+      Intrinsics.checkNotNullParameter(contacts, "contacts");
    }
 
    @JvmOverloads
    public RadarDisplayState(double rangeScale, double heading, double sweep, @NotNull List<RadarDisplayState.Contact> contacts, boolean live) {
-      Intrinsics.checkNotNullParameter(contacts, "contacts");
       this(rangeScale, heading, sweep, contacts, live, false, false, null, 0.0, 0.0, 992, null);
+      Intrinsics.checkNotNullParameter(contacts, "contacts");
    }
 
    @JvmStatic

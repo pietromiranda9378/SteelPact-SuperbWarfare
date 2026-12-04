@@ -143,12 +143,11 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
    }
 
    public final void setAmmo(@Nullable String var1) {
-      this.ammo = value;
+      this.ammo = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Ammo")
    public static void getAmmo$annotations() {
    }
 
@@ -158,12 +157,11 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
    }
 
    public final void setConsumptionItem(@Nullable String var1) {
-      this.consumptionItem = value;
+      this.consumptionItem = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("ConsumptionItem")
    public static void getConsumptionItem$annotations() {
    }
 
@@ -174,12 +172,11 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
 
    public final void setAmmoSlot(@NotNull String var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.ammoSlot = value;
+      this.ammoSlot = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("AmmoSlot")
    public static void getAmmoSlot$annotations() {
    }
 
@@ -189,12 +186,11 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
    }
 
    public final void setProjectile(@Nullable StringToObject<ProjectileInfo> var1) {
-      this.projectile = value;
+      this.projectile = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Projectile")
    public static void getProjectile$annotations() {
    }
 
@@ -204,12 +200,11 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
    }
 
    public final void setOverride(@Nullable JsonObject var1) {
-      this.override = value;
+      this.override = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Override")
    public static void getOverride$annotations() {
    }
 
@@ -220,12 +215,11 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
 
    public final void setIcon(@NotNull String var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.icon = value;
+      this.icon = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Icon")
    public static void getIcon$annotations() {
    }
 
@@ -234,12 +228,11 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
    }
 
    public final void setShouldUnload(boolean var1) {
-      this.shouldUnload = value;
+      this.shouldUnload = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("ShouldUnload")
    public static void getShouldUnload$annotations() {
    }
 
@@ -250,12 +243,11 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
 
    public final void setType(@NotNull AmmoConsumer.AmmoConsumeType var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.type = value;
+      this.type = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @Transient
    public static void getType$annotations() {
    }
 
@@ -264,18 +256,16 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
    }
 
    public final void setLoadAmount(int var1) {
-      this.loadAmount = value;
+      this.loadAmount = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @Transient
    public static void getLoadAmount$annotations() {
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @Transient
    private static void getInitialized$annotations() {
    }
 
@@ -286,13 +276,11 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
 
    /** @deprecated */
    // $VF: synthetic method
-   @Transient
    public static void getPlayerAmmoType$annotations() {
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @Transient
    private static void getStack$annotations() {
    }
 
@@ -506,13 +494,11 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
 
    /** @deprecated */
    // $VF: synthetic method
-   @Transient
    private static void getJsonPropModifier$annotations() {
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @Transient
    private static void getProjectileBeltJsonPropModifier$annotations() {
    }
 
@@ -1096,17 +1082,7 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (AmmoConsumer)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor("com.atsuishio.superbwarfare.data.gun.AmmoConsumer", INSTANCE, 7);
@@ -1201,12 +1177,6 @@ public final class AmmoConsumer implements DeserializeFromString, PropertyModifi
          return var2;
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      @Override
-      public Object fromString(String value) {
-         return this.fromString(value);
-      }
    }
 
       public static final class Companion {

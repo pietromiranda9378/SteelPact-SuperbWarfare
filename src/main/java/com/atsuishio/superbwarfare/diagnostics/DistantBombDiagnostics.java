@@ -164,8 +164,8 @@ public final class DistantBombDiagnostics {
       private int age;
 
       public Run(@NotNull ServerPlayer player) {
-         Intrinsics.checkNotNullParameter(player, "player");
          super();
+         Intrinsics.checkNotNullParameter(player, "player");
          this.player = player;
          this.level = this.player.serverLevel();
          this.previous = this.player.position();
@@ -212,7 +212,7 @@ public final class DistantBombDiagnostics {
       }
 
       public final void setCarrier(@Nullable VehicleEntity var1) {
-         this.carrier = value;
+         this.carrier = var1;
       }
 
       @Nullable
@@ -221,7 +221,7 @@ public final class DistantBombDiagnostics {
       }
 
       public final void setBomb(@Nullable AerialBombEntity var1) {
-         this.bomb = value;
+         this.bomb = var1;
       }
 
       @Nullable
@@ -230,7 +230,7 @@ public final class DistantBombDiagnostics {
       }
 
       public final void setImpact(@Nullable Vec3 var1) {
-         this.impact = value;
+         this.impact = var1;
       }
 
       public final int getAge() {
@@ -238,7 +238,7 @@ public final class DistantBombDiagnostics {
       }
 
       public final void setAge(int var1) {
-         this.age = value;
+         this.age = var1;
       }
 
       public final void checkCase(@NotNull String name, boolean pass) {

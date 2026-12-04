@@ -28,8 +28,8 @@ public final class ClaymoreRenderer extends EntityRenderer<ClaymoreEntity> {
    private static final ResourceLocation TEXTURE_ALTER = Mod.Companion.loc("textures/bedrock/projectile/claymore_alter.png");
 
    public ClaymoreRenderer(@NotNull Context renderManager) {
-      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
       super(renderManager);
+      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
       super.shadowRadius = 0.0F;
    }
 

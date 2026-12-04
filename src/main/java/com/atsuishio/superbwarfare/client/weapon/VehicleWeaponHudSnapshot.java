@@ -58,9 +58,9 @@ public final class VehicleWeaponHudSnapshot {
    public VehicleWeaponHudSnapshot(
       int seatIndex, @NotNull List<VehicleWeaponHudSystem> systems, @Nullable Float secondaryHoldProgress, @NotNull Component ammoCycleKeyLabel
    ) {
+      super();
       Intrinsics.checkNotNullParameter(systems, "systems");
       Intrinsics.checkNotNullParameter(ammoCycleKeyLabel, "ammoCycleKeyLabel");
-      super();
       this.seatIndex = seatIndex;
       this.systems = systems;
       this.secondaryHoldProgress = secondaryHoldProgress;

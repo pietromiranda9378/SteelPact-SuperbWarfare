@@ -40,8 +40,8 @@ public final class ProjectileVisualContinuationMessage extends ClientPacketPaylo
    private final int flight;
 
    public ProjectileVisualContinuationMessage(int nativeId, @NotNull UUID id, int flight) {
-      Intrinsics.checkNotNullParameter(id, "id");
       super();
+      Intrinsics.checkNotNullParameter(id, "id");
       this.nativeId = nativeId;
       this.id = id;
       this.flight = flight;
@@ -242,17 +242,7 @@ public final class ProjectileVisualContinuationMessage extends ClientPacketPaylo
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (ProjectileVisualContinuationMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

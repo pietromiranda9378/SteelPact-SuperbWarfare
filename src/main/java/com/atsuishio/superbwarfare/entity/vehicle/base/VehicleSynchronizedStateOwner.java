@@ -9,6 +9,6 @@ public final class VehicleSynchronizedStateOwner {
    }
 
    public final void setVehicleInputBits(short var1) {
-      this.vehicleInputBits = value;
+      this.vehicleInputBits = var1;
    }
 }

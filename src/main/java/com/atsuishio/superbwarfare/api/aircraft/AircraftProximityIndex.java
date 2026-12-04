@@ -337,8 +337,8 @@ public final class AircraftProximityIndex {
       private final double distance;
 
       public ProximityHit(double fraction, @NotNull Vec3 burstPoint, double distance) {
-         Intrinsics.checkNotNullParameter(burstPoint, "burstPoint");
          super();
+         Intrinsics.checkNotNullParameter(burstPoint, "burstPoint");
          this.fraction = fraction;
          this.burstPoint = burstPoint;
          this.distance = distance;

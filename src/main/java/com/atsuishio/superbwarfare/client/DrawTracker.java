@@ -592,8 +592,8 @@ public final class DrawTracker {
       private final long firstNs;
 
       public Drawn(@NotNull Vec3 point, long firstNs) {
-         Intrinsics.checkNotNullParameter(point, "point");
          super();
+         Intrinsics.checkNotNullParameter(point, "point");
          this.point = point;
          this.firstNs = firstNs;
       }
@@ -605,7 +605,7 @@ public final class DrawTracker {
 
       public final void setPoint(@NotNull Vec3 var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.point = value;
+         this.point = var1;
       }
 
       public final long getFirstNs() {
@@ -619,8 +619,8 @@ public final class DrawTracker {
       private final long untilNs;
 
       public Expected(@NotNull ContactEase.Allowance allowance, long untilNs) {
-         Intrinsics.checkNotNullParameter(allowance, "allowance");
          super();
+         Intrinsics.checkNotNullParameter(allowance, "allowance");
          this.allowance = allowance;
          this.untilNs = untilNs;
       }

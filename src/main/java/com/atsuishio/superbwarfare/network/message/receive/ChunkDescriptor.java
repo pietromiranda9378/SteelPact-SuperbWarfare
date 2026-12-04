@@ -12,8 +12,8 @@ final class ChunkDescriptor {
    private final int total;
 
    public ChunkDescriptor(@NotNull String directory, long syncId, int index, int total) {
-      Intrinsics.checkNotNullParameter(directory, "directory");
       super();
+      Intrinsics.checkNotNullParameter(directory, "directory");
       this.directory = directory;
       this.syncId = syncId;
       this.index = index;

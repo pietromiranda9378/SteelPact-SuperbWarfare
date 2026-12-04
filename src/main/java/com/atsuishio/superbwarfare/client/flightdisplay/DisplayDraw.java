@@ -248,8 +248,8 @@ public final class DisplayDraw {
       private final Matrix4f matrix;
 
       public Shapes(@NotNull GuiGraphics g) {
-         Intrinsics.checkNotNullParameter(g, "g");
          super();
+         Intrinsics.checkNotNullParameter(g, "g");
          this.g = g;
          this.buffer = Tesselator.getInstance().getBuilder();
          this.matrix = this.g.pose().last().pose();

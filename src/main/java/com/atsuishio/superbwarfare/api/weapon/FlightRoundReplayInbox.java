@@ -156,9 +156,9 @@ public final class FlightRoundReplayInbox {
       private final FlightRoundReplay replay;
 
       public Entry(@NotNull UUID source, @NotNull FlightRoundReplay replay) {
+         super();
          Intrinsics.checkNotNullParameter(source, "source");
          Intrinsics.checkNotNullParameter(replay, "replay");
-         super();
          this.source = source;
          this.replay = replay;
       }

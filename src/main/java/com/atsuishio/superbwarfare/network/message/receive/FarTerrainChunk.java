@@ -44,10 +44,10 @@ public final class FarTerrainChunk extends ClientPacketPayload {
    private final byte[] data;
 
    public FarTerrainChunk(@NotNull String token, @NotNull String dimension, long revision, long chunk, @NotNull byte[] data) {
+      super();
       Intrinsics.checkNotNullParameter(token, "token");
       Intrinsics.checkNotNullParameter(dimension, "dimension");
       Intrinsics.checkNotNullParameter(data, "data");
-      super();
       this.token = token;
       this.dimension = dimension;
       this.revision = revision;
@@ -312,17 +312,7 @@ public final class FarTerrainChunk extends ClientPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (FarTerrainChunk)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

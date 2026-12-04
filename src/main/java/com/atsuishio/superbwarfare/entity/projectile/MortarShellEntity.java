@@ -76,9 +76,9 @@ public class MortarShellEntity extends FastThrowableProjectile implements BasicG
    }
 
    public MortarShellEntity(@NotNull EntityType<? extends MortarShellEntity> type, @NotNull Level level) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
       this.type = MortarShellEntity.Type.NORMAL;
       Potion var10001 = Potions.EMPTY;
       Intrinsics.checkNotNullExpressionValue(Potions.EMPTY, "EMPTY");
@@ -91,9 +91,9 @@ public class MortarShellEntity extends FastThrowableProjectile implements BasicG
    }
 
    public MortarShellEntity(@NotNull EntityType<? extends MortarShellEntity> type, double x, double y, double z, @NotNull Level level, float gravity) {
+      super(type, x, y, z, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, x, y, z, level);
       this.type = MortarShellEntity.Type.NORMAL;
       Potion var10001 = Potions.EMPTY;
       Intrinsics.checkNotNullExpressionValue(Potions.EMPTY, "EMPTY");

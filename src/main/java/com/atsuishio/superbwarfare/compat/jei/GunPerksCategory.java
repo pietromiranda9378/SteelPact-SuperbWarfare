@@ -48,8 +48,8 @@ public final class GunPerksCategory implements IRecipeCategory<ItemStack> {
    private static final RecipeType<ItemStack> TYPE;
 
    public GunPerksCategory(@NotNull IGuiHelper helper) {
-      Intrinsics.checkNotNullParameter(helper, "helper");
       super();
+      Intrinsics.checkNotNullParameter(helper, "helper");
       IDrawableStatic var10001 = helper.drawableBuilder(TEXTURE, 0, 0, 144, 128).setTextureSize(144, 128).build();
       Intrinsics.checkNotNullExpressionValue(var10001, "build(...)");
       this.background = (IDrawable)var10001;

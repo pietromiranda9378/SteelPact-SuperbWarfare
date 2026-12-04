@@ -34,9 +34,9 @@ public abstract class SbwWreckageLootProvider implements DataProvider {
    private final List<WreckageLootData> lootData;
 
    public SbwWreckageLootProvider(@NotNull PackOutput output, @NotNull ExistingFileHelper existingFileHelper) {
+      super();
       Intrinsics.checkNotNullParameter(output, "output");
       Intrinsics.checkNotNullParameter(existingFileHelper, "existingFileHelper");
-      super();
       this.output = output;
       this.existingFileHelper = existingFileHelper;
       this.lootData = new ArrayList<>();

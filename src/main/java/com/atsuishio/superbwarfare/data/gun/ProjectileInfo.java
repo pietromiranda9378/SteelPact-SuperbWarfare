@@ -68,12 +68,11 @@ public final class ProjectileInfo implements IDBasedData<ProjectileInfo>, Deseri
 
    public final void setItemId(@NotNull String var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.itemId = value;
+      this.itemId = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Type")
    public static void getItemId$annotations() {
    }
 
@@ -91,7 +90,6 @@ public final class ProjectileInfo implements IDBasedData<ProjectileInfo>, Deseri
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Data")
    public static void getData$annotations() {
    }
 
@@ -101,12 +99,11 @@ public final class ProjectileInfo implements IDBasedData<ProjectileInfo>, Deseri
    }
 
    public final void setProfile(@Nullable ResourceLocation var1) {
-      this.profile = value;
+      this.profile = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Profile")
    public static void getProfile$annotations() {
    }
 
@@ -116,12 +113,11 @@ public final class ProjectileInfo implements IDBasedData<ProjectileInfo>, Deseri
    }
 
    public final void setCaliberMm(@Nullable Double var1) {
-      this.caliberMm = value;
+      this.caliberMm = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("CaliberMm")
    public static void getCaliberMm$annotations() {
    }
 
@@ -281,17 +277,7 @@ public final class ProjectileInfo implements IDBasedData<ProjectileInfo>, Deseri
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (ProjectileInfo)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor("com.atsuishio.superbwarfare.data.gun.ProjectileInfo", INSTANCE, 4);
@@ -375,11 +361,5 @@ public final class ProjectileInfo implements IDBasedData<ProjectileInfo>, Deseri
          return var2;
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      @Override
-      public Object fromString(String value) {
-         return this.fromString(value);
-      }
    }
 }

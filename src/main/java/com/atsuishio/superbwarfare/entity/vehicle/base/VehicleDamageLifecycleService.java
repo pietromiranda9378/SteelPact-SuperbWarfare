@@ -37,8 +37,8 @@ public final class VehicleDamageLifecycleService {
    private final VehicleDamageTransaction<DamageSource, VehicleDestructionContext> transaction;
 
    public VehicleDamageLifecycleService(@NotNull VehicleEntity vehicle) {
-      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       super();
+      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       this.vehicle = vehicle;
       this.transaction = new VehicleDamageTransaction<>(new VehicleDamageAccess<DamageSource, VehicleDestructionContext>() {
          @Override

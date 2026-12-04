@@ -25,9 +25,9 @@ public final class Tm62ItemRenderer extends BlockEntityWithoutLevelRenderer {
    private static final ResourceLocation TEXTURE = Mod.Companion.loc("textures/bedrock/projectile/tm_62.png");
 
    public Tm62ItemRenderer(@NotNull BlockEntityRenderDispatcher dispatcher, @NotNull EntityModelSet set) {
+      super(dispatcher, set);
       Intrinsics.checkNotNullParameter(dispatcher, "dispatcher");
       Intrinsics.checkNotNullParameter(set, "set");
-      super(dispatcher, set);
    }
 
    public void renderByItem(

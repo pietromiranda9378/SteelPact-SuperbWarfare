@@ -218,8 +218,8 @@ public final class VehicleDeathEffects {
       private final Set<UUID> excluded;
 
       public Audience(long tick, @NotNull Set<UUID> excluded) {
-         Intrinsics.checkNotNullParameter(excluded, "excluded");
          super();
+         Intrinsics.checkNotNullParameter(excluded, "excluded");
          this.tick = tick;
          this.excluded = excluded;
       }

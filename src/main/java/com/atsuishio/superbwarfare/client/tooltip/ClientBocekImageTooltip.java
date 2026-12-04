@@ -14,8 +14,8 @@ import org.jetbrains.annotations.NotNull;
 
 public final class ClientBocekImageTooltip extends ClientGunImageTooltip {
    public ClientBocekImageTooltip(@NotNull GunImageComponent tooltip) {
-      Intrinsics.checkNotNullParameter(tooltip, "tooltip");
       super(tooltip);
+      Intrinsics.checkNotNullParameter(tooltip, "tooltip");
    }
 
    @NotNull

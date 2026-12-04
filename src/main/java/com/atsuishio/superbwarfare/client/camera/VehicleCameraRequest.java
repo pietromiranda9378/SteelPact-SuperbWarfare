@@ -16,9 +16,9 @@ public final class VehicleCameraRequest {
    private final boolean firstPerson;
 
    public VehicleCameraRequest(@NotNull VehicleEntity vehicle, @NotNull Player player, float partialTicks, boolean zoom, boolean firstPerson) {
+      super();
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       Intrinsics.checkNotNullParameter(player, "player");
-      super();
       this.vehicle = vehicle;
       this.player = player;
       this.partialTicks = partialTicks;

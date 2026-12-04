@@ -26,8 +26,8 @@ public final class STOSerializer<T extends DeserializeFromString> implements KSe
    private final SerialDescriptor descriptor;
 
    public STOSerializer(@NotNull KSerializer<T> serializer) {
-      Intrinsics.checkNotNullParameter(serializer, "serializer");
       super();
+      Intrinsics.checkNotNullParameter(serializer, "serializer");
       this.serializer = serializer;
       this.descriptor = this.serializer.getDescriptor();
    }
@@ -83,15 +83,5 @@ public final class STOSerializer<T extends DeserializeFromString> implements KSe
       }
    }
 
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void serialize(Encoder encoder, Object value) {
-      this.serialize(encoder, (StringToObject<T>)value);
-   }
 
-   // $VF: synthetic method
-   // $VF: bridge method
-   public Object deserialize(Decoder decoder) {
-      return this.deserialize(decoder);
-   }
 }

@@ -352,7 +352,7 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
                         ResourceLocation texture = null;
                         if (!(sightReticle instanceof VehicleReticles.Choice.Authored)) {
                            texture = CROSSHAIR_MAP.get("@NoCross");
-                        } else if (StringsKt.startsWith$default(crosshairPath, "@", false, 2, null)) {
+                        } else if (StringsKt.startsWith(crosshairPath, "@", false)) {
                            texture = CROSSHAIR_MAP.get(crosshairPath);
                         } else {
                            texture = ResourceLocation.tryParse(crosshairPath);
@@ -2004,8 +2004,8 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
          private final Double edgeAngle;
 
          public Projected(@NotNull VehicleCrosshairOverlay.BarrelReticle reticle, @Nullable Double edgeAngle) {
-            Intrinsics.checkNotNullParameter(reticle, "reticle");
             super(null);
+            Intrinsics.checkNotNullParameter(reticle, "reticle");
             this.reticle = reticle;
             this.edgeAngle = edgeAngle;
          }
@@ -2228,9 +2228,9 @@ public final class VehicleCrosshairOverlay extends CommonOverlay {
       private final Vec3 direction;
 
       public HudRay(@NotNull Vec3 origin, @NotNull Vec3 direction) {
+         super();
          Intrinsics.checkNotNullParameter(origin, "origin");
          Intrinsics.checkNotNullParameter(direction, "direction");
-         super();
          this.origin = origin;
          this.direction = direction;
       }

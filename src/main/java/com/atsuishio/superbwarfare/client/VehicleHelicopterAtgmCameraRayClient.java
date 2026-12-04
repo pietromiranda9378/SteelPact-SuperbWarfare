@@ -274,10 +274,10 @@ public final class VehicleHelicopterAtgmCameraRayClient {
       private final int seatIndex;
 
       public Context(int levelIdentity, @NotNull ResourceLocation dimension, @NotNull UUID playerUuid, int vehicleId, @NotNull UUID vehicleUuid, int seatIndex) {
+         super();
          Intrinsics.checkNotNullParameter(dimension, "dimension");
          Intrinsics.checkNotNullParameter(playerUuid, "playerUuid");
          Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
-         super();
          this.levelIdentity = levelIdentity;
          this.dimension = dimension;
          this.playerUuid = playerUuid;
@@ -438,10 +438,10 @@ public final class VehicleHelicopterAtgmCameraRayClient {
       private final Vec3 direction;
 
       public PendingSample(@NotNull VehicleHelicopterAtgmCameraRayClient.Context context, @NotNull Vec3 origin, @NotNull Vec3 direction) {
+         super();
          Intrinsics.checkNotNullParameter(context, "context");
          Intrinsics.checkNotNullParameter(origin, "origin");
          Intrinsics.checkNotNullParameter(direction, "direction");
-         super();
          this.context = context;
          this.origin = origin;
          this.direction = direction;

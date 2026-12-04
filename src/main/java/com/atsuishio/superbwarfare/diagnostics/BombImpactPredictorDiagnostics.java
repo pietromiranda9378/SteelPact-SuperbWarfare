@@ -216,8 +216,8 @@ public final class BombImpactPredictorDiagnostics {
       private final double agl;
 
       public Case(@NotNull String name, double speed, double pitch, double yaw, double agl) {
-         Intrinsics.checkNotNullParameter(name, "name");
          super();
+         Intrinsics.checkNotNullParameter(name, "name");
          this.name = name;
          this.speed = speed;
          this.pitch = pitch;
@@ -279,9 +279,9 @@ public final class BombImpactPredictorDiagnostics {
       private final double drag;
 
       public Run(@NotNull ServerLevel level, @NotNull ServerPlayer player) {
+         super();
          Intrinsics.checkNotNullParameter(level, "level");
          Intrinsics.checkNotNullParameter(player, "player");
-         super();
          this.level = level;
          this.player = player;
          this.results = new JsonArray();
@@ -321,7 +321,7 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void setIndex(int var1) {
-         this.index = value;
+         this.index = var1;
       }
 
       public final int getWaiting() {
@@ -329,7 +329,7 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void setWaiting(int var1) {
-         this.waiting = value;
+         this.waiting = var1;
       }
 
       @Nullable
@@ -338,7 +338,7 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void setSite(@Nullable Vec3 var1) {
-         this.site = value;
+         this.site = var1;
       }
 
       public final double getGround() {
@@ -346,7 +346,7 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void setGround(double var1) {
-         this.ground = value;
+         this.ground = var1;
       }
 
       @Nullable
@@ -355,7 +355,7 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void setBomb(@Nullable AerialBombEntity var1) {
-         this.bomb = value;
+         this.bomb = var1;
       }
 
       @Nullable
@@ -364,7 +364,7 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void setImpact(@Nullable Vec3 var1) {
-         this.impact = value;
+         this.impact = var1;
       }
 
       @Nullable
@@ -373,7 +373,7 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void setImpactBlock(@Nullable String var1) {
-         this.impactBlock = value;
+         this.impactBlock = var1;
       }
 
       public final int getAge() {
@@ -381,7 +381,7 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void setAge(int var1) {
-         this.age = value;
+         this.age = var1;
       }
 
       @Nullable
@@ -390,7 +390,7 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void setViaHud(@Nullable Vec3 var1) {
-         this.viaHud = value;
+         this.viaHud = var1;
       }
 
       @Nullable
@@ -399,7 +399,7 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void setViaTrace(@Nullable Vec3 var1) {
-         this.viaTrace = value;
+         this.viaTrace = var1;
       }
 
       public final int getFailures() {
@@ -407,7 +407,7 @@ public final class BombImpactPredictorDiagnostics {
       }
 
       public final void setFailures(int var1) {
-         this.failures = value;
+         this.failures = var1;
       }
 
       @NotNull

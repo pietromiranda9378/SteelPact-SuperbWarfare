@@ -33,10 +33,10 @@ public final class VehicleClientPresentationService {
    public VehicleClientPresentationService(
       @NotNull VehicleEntity vehicle, @NotNull VehicleClientPresentationStateOwner state, @NotNull VehicleAimController aimController
    ) {
+      super();
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       Intrinsics.checkNotNullParameter(state, "state");
       Intrinsics.checkNotNullParameter(aimController, "aimController");
-      super();
       this.vehicle = vehicle;
       this.state = state;
       this.aimController = aimController;

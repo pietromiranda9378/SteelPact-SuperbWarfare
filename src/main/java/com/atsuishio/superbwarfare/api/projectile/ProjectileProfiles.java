@@ -1802,8 +1802,8 @@ public final class ProjectileProfiles {
       private final ResolvedProjectileProfile profile;
 
       public CachedProfile(long generation, @NotNull ResolvedProjectileProfile profile) {
-         Intrinsics.checkNotNullParameter(profile, "profile");
          super();
+         Intrinsics.checkNotNullParameter(profile, "profile");
          this.generation = generation;
          this.profile = profile;
       }
@@ -1878,9 +1878,9 @@ public final class ProjectileProfiles {
       private final ResolvedProjectileProfile profile;
 
       public SnapshotProfileSource(@NotNull ResourceLocation id, @NotNull ResolvedProjectileProfile profile) {
+         super();
          Intrinsics.checkNotNullParameter(id, "id");
          Intrinsics.checkNotNullParameter(profile, "profile");
-         super();
          this.id = id;
          this.profile = profile;
       }

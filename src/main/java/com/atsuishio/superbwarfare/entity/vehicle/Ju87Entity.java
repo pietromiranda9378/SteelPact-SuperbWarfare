@@ -27,9 +27,9 @@ public final class Ju87Entity extends GeoVehicleEntity {
    private float turretYRotO;
 
    public Ju87Entity(@NotNull EntityType<Ju87Entity> type, @NotNull Level world) {
+      super(type, world);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(world, "world");
-      super(type, world);
       this.turretYRot = 180.0F;
       this.turretYRotO = 180.0F;
    }
@@ -41,7 +41,7 @@ public final class Ju87Entity extends GeoVehicleEntity {
 
    @Override
    public void setTurretYRot(float var1) {
-      this.turretYRot = value;
+      this.turretYRot = var1;
    }
 
    @Override
@@ -51,7 +51,7 @@ public final class Ju87Entity extends GeoVehicleEntity {
 
    @Override
    public void setTurretYRotO(float var1) {
-      this.turretYRotO = value;
+      this.turretYRotO = var1;
    }
 
    @NotNull

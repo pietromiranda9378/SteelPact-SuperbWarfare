@@ -60,15 +60,5 @@ final class ContainerDataPairSerializer implements KSerializer<ContainerDataMess
       return Unit.INSTANCE;
    }
 
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void serialize(Encoder encoder, Object value) {
-      this.serialize(encoder, (ContainerDataMessage.Pair)value);
-   }
 
-   // $VF: synthetic method
-   // $VF: bridge method
-   public Object deserialize(Decoder decoder) {
-      return this.deserialize(decoder);
-   }
 }

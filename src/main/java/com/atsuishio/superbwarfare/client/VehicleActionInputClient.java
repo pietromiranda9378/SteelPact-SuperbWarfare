@@ -186,11 +186,11 @@ public final class VehicleActionInputClient {
       public Context(
          int levelIdentity, @NotNull String dimension, int vehicleId, @NotNull UUID vehicleUuid, @NotNull ResourceLocation actionId, @NotNull String contextKey
       ) {
+         super();
          Intrinsics.checkNotNullParameter(dimension, "dimension");
          Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
          Intrinsics.checkNotNullParameter(actionId, "actionId");
          Intrinsics.checkNotNullParameter(contextKey, "contextKey");
-         super();
          this.levelIdentity = levelIdentity;
          this.dimension = dimension;
          this.vehicleId = vehicleId;
@@ -351,8 +351,8 @@ public final class VehicleActionInputClient {
       private boolean lastHeld;
 
       public ContextState(@NotNull VehicleActionInputClient.Context context, boolean lastHeld) {
-         Intrinsics.checkNotNullParameter(context, "context");
          super();
+         Intrinsics.checkNotNullParameter(context, "context");
          this.context = context;
          this.lastHeld = lastHeld;
       }
@@ -367,7 +367,7 @@ public final class VehicleActionInputClient {
       }
 
       public final void setLastHeld(boolean var1) {
-         this.lastHeld = value;
+         this.lastHeld = var1;
       }
 
       @NotNull

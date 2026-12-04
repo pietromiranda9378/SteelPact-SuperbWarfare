@@ -27,8 +27,8 @@ public final class StringToObject<T extends DeserializeFromString> {
    public T value;
 
    public StringToObject(@NotNull T value) {
-      Intrinsics.checkNotNullParameter(value, "value");
       super();
+      Intrinsics.checkNotNullParameter(value, "value");
       this.value = (T)value;
    }
 
@@ -69,9 +69,9 @@ public final class StringToObject<T extends DeserializeFromString> {
       private final Type type;
 
       public StringOrObjectAdapter(@NotNull Type type, @NotNull Gson gson) {
+         super();
          Intrinsics.checkNotNullParameter(type, "type");
          Intrinsics.checkNotNullParameter(gson, "gson");
-         super();
          this.gson = gson;
          this.type = ((ParameterizedType)type).getActualTypeArguments()[0];
       }

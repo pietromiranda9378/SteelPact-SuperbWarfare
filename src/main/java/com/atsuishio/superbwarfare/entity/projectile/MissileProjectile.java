@@ -107,15 +107,15 @@ public abstract class MissileProjectile extends DestroyableProjectile implements
    }
 
    public MissileProjectile(@NotNull EntityType<? extends ThrowableItemProjectile> pEntityType, @NotNull Level pLevel) {
+      super(pEntityType, pLevel);
       Intrinsics.checkNotNullParameter(pEntityType, "pEntityType");
       Intrinsics.checkNotNullParameter(pLevel, "pLevel");
-      super(pEntityType, pLevel);
    }
 
    public MissileProjectile(@NotNull EntityType<? extends ThrowableItemProjectile> pEntityType, @Nullable Entity pShooter, @NotNull Level pLevel) {
+      super(pEntityType, pLevel);
       Intrinsics.checkNotNullParameter(pEntityType, "pEntityType");
       Intrinsics.checkNotNullParameter(pLevel, "pLevel");
-      super(pEntityType, pLevel);
       this.setOwner(pShooter);
       if (pShooter != null) {
          this.setPos(pShooter.getX(), pShooter.getEyeY() - 0.1, pShooter.getZ());

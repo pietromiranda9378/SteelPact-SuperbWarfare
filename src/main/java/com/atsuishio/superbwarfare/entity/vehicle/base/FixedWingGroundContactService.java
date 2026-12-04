@@ -54,8 +54,8 @@ public final class FixedWingGroundContactService {
    private List<FixedWingContactSweep.Body> initialSupportBodies;
 
    public FixedWingGroundContactService(@NotNull VehicleEntity vehicle) {
-      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       super();
+      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       this.vehicle = vehicle;
       this.probe = new FixedWingWorldContactProbe(this.vehicle);
       this.gearProbe = new FixedWingGearSupportProbe(this.vehicle);

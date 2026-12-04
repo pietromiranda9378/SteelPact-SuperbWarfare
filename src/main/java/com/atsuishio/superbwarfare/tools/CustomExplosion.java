@@ -163,9 +163,9 @@ public class CustomExplosion extends Explosion {
       float radius,
       @NotNull BlockInteraction pBlockInteraction
    ) {
+      super(level, pSource, source, null, x, y, z, radius, false, pBlockInteraction);
       Intrinsics.checkNotNullParameter(level, "level");
       Intrinsics.checkNotNullParameter(pBlockInteraction, "pBlockInteraction");
-      super(level, pSource, source, null, x, y, z, radius, false, pBlockInteraction);
       this.level = level;
       this.pSource = pSource;
       this.damage = damage;
@@ -278,9 +278,9 @@ public class CustomExplosion extends Explosion {
       float pRadius,
       @NotNull BlockInteraction pBlockInteraction
    ) {
+      this(pLevel, pSource, null, null, damage, pToBlowX, pToBlowY, pToBlowZ, pRadius, pBlockInteraction);
       Intrinsics.checkNotNullParameter(pLevel, "pLevel");
       Intrinsics.checkNotNullParameter(pBlockInteraction, "pBlockInteraction");
-      this(pLevel, pSource, null, null, damage, pToBlowX, pToBlowY, pToBlowZ, pRadius, pBlockInteraction);
    }
 
    public CustomExplosion(
@@ -294,9 +294,9 @@ public class CustomExplosion extends Explosion {
       float pRadius,
       @NotNull BlockInteraction pBlockInteraction
    ) {
+      this(pLevel, pSource, source, null, damage, pToBlowX, pToBlowY, pToBlowZ, pRadius, pBlockInteraction);
       Intrinsics.checkNotNullParameter(pLevel, "pLevel");
       Intrinsics.checkNotNullParameter(pBlockInteraction, "pBlockInteraction");
-      this(pLevel, pSource, source, null, damage, pToBlowX, pToBlowY, pToBlowZ, pRadius, pBlockInteraction);
       ShakeClientMessage.Companion
          .sendToNearbyPlayers(this.level, pToBlowX, pToBlowY, pToBlowZ, 4 * this.radius, 20 + 0.2 * this.radius, 50 + 0.5 * this.radius);
    }
@@ -311,8 +311,8 @@ public class CustomExplosion extends Explosion {
       double pToBlowZ,
       float pRadius
    ) {
-      Intrinsics.checkNotNullParameter(pLevel, "pLevel");
       this(pLevel, pSource, source, null, damage, pToBlowX, pToBlowY, pToBlowZ, pRadius, BlockInteraction.KEEP);
+      Intrinsics.checkNotNullParameter(pLevel, "pLevel");
       ShakeClientMessage.Companion.sendToNearbyPlayers(this.level, pToBlowX, pToBlowY, pToBlowZ, this.radius, 5 + 0.2 * this.radius, 2 + 0.02 * this.radius);
    }
 
@@ -1600,8 +1600,8 @@ public class CustomExplosion extends Explosion {
       private Vec3 position;
 
       public Builder(@NotNull Entity directSource) {
-         Intrinsics.checkNotNullParameter(directSource, "directSource");
          super();
+         Intrinsics.checkNotNullParameter(directSource, "directSource");
          this.directSource = directSource;
          Level var10001 = this.directSource.level();
          Intrinsics.checkNotNullExpressionValue(var10001, "level(...)");
@@ -1622,7 +1622,7 @@ public class CustomExplosion extends Explosion {
 
       public final void setPosition(@NotNull Vec3 var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.position = value;
+         this.position = var1;
       }
 
       @NotNull

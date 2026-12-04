@@ -18,9 +18,9 @@ public final class VehicleWeaponSlots {
    private final List<Integer> secondary;
 
    public VehicleWeaponSlots(@NotNull List<Integer> primary, @NotNull List<Integer> secondary) {
+      super();
       Intrinsics.checkNotNullParameter(primary, "primary");
       Intrinsics.checkNotNullParameter(secondary, "secondary");
-      super();
       this.primary = primary;
       this.secondary = secondary;
    }

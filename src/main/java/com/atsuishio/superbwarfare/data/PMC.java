@@ -13,8 +13,8 @@ public final class PMC<DATA extends DefaultDataSupplier<DEFAULT_DATA>, DEFAULT_D
    private final Map<Prop<DATA, ?, ?, ?, ?>, Object> currentProps;
 
    public PMC(@NotNull DATA data) {
-      Intrinsics.checkNotNullParameter(data, "data");
       super();
+      Intrinsics.checkNotNullParameter(data, "data");
       this.data = (DATA)data;
       this.currentProps = new LinkedHashMap<>();
    }

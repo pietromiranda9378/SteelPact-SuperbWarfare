@@ -52,8 +52,8 @@ public final class FarProjectileStateMessage extends ClientPacketPayload {
    public FarProjectileStateMessage(
       int id, @NotNull String uuid, boolean paused, double x, double y, double z, double vx, double vy, double vz, int simulationTick
    ) {
-      Intrinsics.checkNotNullParameter(uuid, "uuid");
       super();
+      Intrinsics.checkNotNullParameter(uuid, "uuid");
       this.id = id;
       this.uuid = uuid;
       this.paused = paused;
@@ -564,17 +564,7 @@ public final class FarProjectileStateMessage extends ClientPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (FarProjectileStateMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

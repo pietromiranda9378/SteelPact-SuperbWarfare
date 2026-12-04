@@ -58,9 +58,9 @@ public class MediumRocketEntity extends FastThrowableProjectile implements Basic
    }
 
    public MediumRocketEntity(@NotNull EntityType<? extends MediumRocketEntity> type, @NotNull Level world) {
+      super(type, world);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(world, "world");
-      super(type, world);
       this.type = MediumRocketEntity.Type.AP;
       this.spreadAmount = 50;
       this.spreadAngle = 15;
@@ -82,9 +82,9 @@ public class MediumRocketEntity extends FastThrowableProjectile implements Basic
       int spreadAmount,
       int spreadAngle
    ) {
+      super(pEntityType, pX, pY, pZ, pLevel);
       Intrinsics.checkNotNullParameter(pEntityType, "pEntityType");
       Intrinsics.checkNotNullParameter(pLevel, "pLevel");
-      super(pEntityType, pX, pY, pZ, pLevel);
       this.type = MediumRocketEntity.Type.AP;
       this.spreadAmount = 50;
       this.spreadAngle = 15;

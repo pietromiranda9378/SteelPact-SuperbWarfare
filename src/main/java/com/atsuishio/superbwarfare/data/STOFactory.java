@@ -26,8 +26,8 @@ public @interface STOFactory {
       private final Class factory;
 
       public Impl(@NotNull KClass<? extends StringInstanceBuilder<?>> factory) {
-         Intrinsics.checkNotNullParameter(factory, "factory");
          super();
+         Intrinsics.checkNotNullParameter(factory, "factory");
          this.factory = JvmClassMappingKt.getJavaClass(factory);
       }
 

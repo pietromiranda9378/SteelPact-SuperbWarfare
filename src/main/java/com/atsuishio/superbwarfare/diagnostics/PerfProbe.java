@@ -830,8 +830,8 @@ public final class PerfProbe {
       private final Map<String, Integer> entities0;
 
       public Capture(@NotNull String label, double seconds, boolean batch) {
-         Intrinsics.checkNotNullParameter(label, "label");
          super();
+         Intrinsics.checkNotNullParameter(label, "label");
          this.label = label;
          this.seconds = seconds;
          this.batch = batch;
@@ -877,7 +877,7 @@ public final class PerfProbe {
 
       public final void setFrames(@NotNull float[] var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.frames = value;
+         this.frames = var1;
       }
 
       @NotNull
@@ -887,7 +887,7 @@ public final class PerfProbe {
 
       public final void setPhases(@NotNull float[] var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.phases = value;
+         this.phases = var1;
       }
 
       public final int getCount() {
@@ -895,7 +895,7 @@ public final class PerfProbe {
       }
 
       public final void setCount(int var1) {
-         this.count = value;
+         this.count = var1;
       }
 
       public final long getLastFrame() {
@@ -903,7 +903,7 @@ public final class PerfProbe {
       }
 
       public final void setLastFrame(long var1) {
-         this.lastFrame = value;
+         this.lastFrame = var1;
       }
 
       public final long getGcCount0() {

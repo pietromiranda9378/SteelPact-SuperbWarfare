@@ -199,9 +199,9 @@ public final class AircraftRocketPodOrder {
       private final AircraftRocketPodOrder.Side side;
 
       public Candidate(@NotNull String name, @NotNull AircraftRocketPodOrder.Side side) {
+         super();
          Intrinsics.checkNotNullParameter(name, "name");
          Intrinsics.checkNotNullParameter(side, "side");
-         super();
          this.name = name;
          this.side = side;
       }

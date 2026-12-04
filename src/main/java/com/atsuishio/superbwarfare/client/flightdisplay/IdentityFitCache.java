@@ -13,8 +13,8 @@ public final class IdentityFitCache<K, V> {
    private final IdentityHashMap<K, V> entries;
 
    public IdentityFitCache(@NotNull Function1<? super K, ? extends V> build) {
-      Intrinsics.checkNotNullParameter(build, "build");
       super();
+      Intrinsics.checkNotNullParameter(build, "build");
       this.build = build;
       this.entries = new IdentityHashMap<>();
    }

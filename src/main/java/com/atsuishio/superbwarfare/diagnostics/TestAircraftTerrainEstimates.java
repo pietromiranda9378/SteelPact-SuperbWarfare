@@ -31,8 +31,8 @@ public final class TestAircraftTerrainEstimates {
    public static final int MAX_COLUMNS = 16384;
 
    public TestAircraftTerrainEstimates(@NotNull Executor executor, int maxPending) {
-      Intrinsics.checkNotNullParameter(executor, "executor");
       super();
+      Intrinsics.checkNotNullParameter(executor, "executor");
       this.executor = executor;
       this.maxPending = maxPending;
       this.columns = new LinkedHashMap<Long, Double>() {

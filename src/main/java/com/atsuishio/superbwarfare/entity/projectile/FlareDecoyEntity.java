@@ -31,19 +31,19 @@ public class FlareDecoyEntity extends Entity {
    }
 
    public final void setCountermeasureLifetimeTicks(int var1) {
-      this.countermeasureLifetimeTicks = value;
+      this.countermeasureLifetimeTicks = var1;
    }
 
    public FlareDecoyEntity(@NotNull EntityType<? extends FlareDecoyEntity> type, @NotNull Level world) {
+      super(type, world);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(world, "world");
-      super(type, world);
       this.countermeasureLifetimeTicks = 200;
    }
 
    public FlareDecoyEntity(@NotNull Level level) {
-      Intrinsics.checkNotNullParameter(level, "level");
       super((EntityType)ModEntities.FLARE_DECOY.get(), level);
+      Intrinsics.checkNotNullParameter(level, "level");
       this.countermeasureLifetimeTicks = 200;
    }
 

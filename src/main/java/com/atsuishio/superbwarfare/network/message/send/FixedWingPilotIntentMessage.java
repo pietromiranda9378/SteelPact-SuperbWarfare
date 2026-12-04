@@ -76,9 +76,9 @@ public final class FixedWingPilotIntentMessage extends ServerPacketPayload {
       boolean firstPerson,
       boolean inversionRequested
    ) {
+      super();
       Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
       Intrinsics.checkNotNullParameter(dimension, "dimension");
-      super();
       this.vehicleId = vehicleId;
       this.vehicleUuid = vehicleUuid;
       this.dimension = dimension;
@@ -527,8 +527,6 @@ public final class FixedWingPilotIntentMessage extends ServerPacketPayload {
       @Nullable Float screenRollInput,
       boolean firstPerson
    ) {
-      Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
-      Intrinsics.checkNotNullParameter(dimension, "dimension");
       this(
          vehicleId,
          vehicleUuid,
@@ -546,6 +544,8 @@ public final class FixedWingPilotIntentMessage extends ServerPacketPayload {
          4096,
          null
       );
+      Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
+      Intrinsics.checkNotNullParameter(dimension, "dimension");
    }
 
    @JvmOverloads
@@ -562,9 +562,9 @@ public final class FixedWingPilotIntentMessage extends ServerPacketPayload {
       boolean centerAim,
       @Nullable Float screenRollInput
    ) {
+      this(vehicleId, vehicleUuid, dimension, controlEpoch, sequence, worldX, worldY, worldZ, manualMask, centerAim, screenRollInput, false, false, 6144, null);
       Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
       Intrinsics.checkNotNullParameter(dimension, "dimension");
-      this(vehicleId, vehicleUuid, dimension, controlEpoch, sequence, worldX, worldY, worldZ, manualMask, centerAim, screenRollInput, false, false, 6144, null);
    }
 
    @JvmOverloads
@@ -580,9 +580,9 @@ public final class FixedWingPilotIntentMessage extends ServerPacketPayload {
       byte manualMask,
       boolean centerAim
    ) {
+      this(vehicleId, vehicleUuid, dimension, controlEpoch, sequence, worldX, worldY, worldZ, manualMask, centerAim, null, false, false, 7168, null);
       Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
       Intrinsics.checkNotNullParameter(dimension, "dimension");
-      this(vehicleId, vehicleUuid, dimension, controlEpoch, sequence, worldX, worldY, worldZ, manualMask, centerAim, null, false, false, 7168, null);
    }
 
    /** @deprecated */
@@ -751,17 +751,7 @@ public final class FixedWingPilotIntentMessage extends ServerPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (FixedWingPilotIntentMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

@@ -617,9 +617,9 @@ public final class DeckCollisions {
       public final boolean fromAbove;
 
       public Hit(@NotNull Vec3 location, @NotNull Entity owner, boolean fromAbove) {
+         super();
          Intrinsics.checkNotNullParameter(location, "location");
          Intrinsics.checkNotNullParameter(owner, "owner");
-         super();
          this.location = location;
          this.owner = owner;
          this.fromAbove = fromAbove;

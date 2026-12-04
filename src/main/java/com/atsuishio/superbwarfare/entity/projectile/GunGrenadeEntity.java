@@ -28,9 +28,9 @@ import org.jetbrains.annotations.Nullable;
 
 public class GunGrenadeEntity extends FastThrowableProjectile implements BasicGeoProjectileEntity {
    public GunGrenadeEntity(@NotNull EntityType<? extends GunGrenadeEntity> type, @NotNull Level world) {
+      super(type, world);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(world, "world");
-      super(type, world);
       super.noCulling = true;
    }
 

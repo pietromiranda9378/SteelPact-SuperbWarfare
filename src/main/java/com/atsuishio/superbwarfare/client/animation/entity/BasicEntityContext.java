@@ -29,9 +29,9 @@ public class BasicEntityContext<T extends Entity> {
    private AnimationRunner animationRunner;
 
    public BasicEntityContext(@NotNull T entity, @NotNull ResourceLocation location) {
+      super();
       Intrinsics.checkNotNullParameter(entity, "entity");
       Intrinsics.checkNotNullParameter(location, "location");
-      super();
       this.entity = (T)entity;
       this.animations = new HashMap<>();
       List ani = BedrockModelLoader.getAnimations(location);
@@ -57,7 +57,7 @@ public class BasicEntityContext<T extends Entity> {
    }
 
    public final void setPartialTick(float var1) {
-      this.partialTick = value;
+      this.partialTick = var1;
    }
 
    public final void tick() {

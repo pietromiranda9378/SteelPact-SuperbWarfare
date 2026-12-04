@@ -45,9 +45,9 @@ public final class FriendlyVehicleStateMessage extends ClientPacketPayload {
    private static final KSerializer<Object>[] $childSerializers;
 
    public FriendlyVehicleStateMessage(@NotNull String dimension, @NotNull List<String> vehicles) {
+      super();
       Intrinsics.checkNotNullParameter(dimension, "dimension");
       Intrinsics.checkNotNullParameter(vehicles, "vehicles");
-      super();
       this.dimension = dimension;
       this.vehicles = vehicles;
    }
@@ -247,17 +247,7 @@ public final class FriendlyVehicleStateMessage extends ClientPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (FriendlyVehicleStateMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

@@ -21,9 +21,9 @@ import org.joml.Math;
 
 public class WheelChairEntity extends GeoVehicleEntity {
    public WheelChairEntity(@NotNull EntityType<WheelChairEntity> type, @NotNull Level level) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
    }
 
    public void playerTouch(@NotNull Player pPlayer) {

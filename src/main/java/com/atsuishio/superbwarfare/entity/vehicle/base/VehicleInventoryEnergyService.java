@@ -31,8 +31,8 @@ public final class VehicleInventoryEnergyService {
    private LazyOptional<IEnergyStorage> energyHandler;
 
    public VehicleInventoryEnergyService(@NotNull VehicleEntity vehicle) {
-      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       super();
+      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       this.vehicle = vehicle;
       this.inventory = new VehicleContainerHandler(102, this.vehicle);
       this.itemHandler = LazyOptional.of(VehicleInventoryEnergyService::itemHandler$lambda$0);

@@ -997,9 +997,9 @@ public final class ServerImpactLookahead {
       public final Vec3 from;
 
       public Prediction(int step, @NotNull Vec3 point, int entityId, @NotNull Vec3 from) {
+         super();
          Intrinsics.checkNotNullParameter(point, "point");
          Intrinsics.checkNotNullParameter(from, "from");
-         super();
          this.step = step;
          this.point = point;
          this.entityId = entityId;
@@ -1053,7 +1053,7 @@ public final class ServerImpactLookahead {
       }
 
       public final void setInUse(boolean var1) {
-         this.inUse = value;
+         this.inUse = var1;
       }
    }
 }

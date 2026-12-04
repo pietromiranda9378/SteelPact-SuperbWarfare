@@ -51,8 +51,8 @@ public final class FixedWingWorldContactProbe {
    public static final int MAX_SHAPES = 2048;
 
    public FixedWingWorldContactProbe(@NotNull VehicleEntity vehicle) {
-      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       super();
+      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       this.vehicle = vehicle;
    }
 

@@ -47,10 +47,10 @@ public final class BulletDecalParticle extends TextureSheetParticle {
    public BulletDecalParticle(
       @NotNull ClientLevel level, double x, double y, double z, @NotNull Direction direction, @NotNull BlockPos pos, float rCol, float gCol, float bCol
    ) {
+      super(level, x, y, z);
       Intrinsics.checkNotNullParameter(level, "level");
       Intrinsics.checkNotNullParameter(direction, "direction");
       Intrinsics.checkNotNullParameter(pos, "pos");
-      super(level, x, y, z);
       this.setSprite(this.getSprite(pos));
       this.direction = direction;
       this.pos = pos;
@@ -216,26 +216,26 @@ public final class BulletDecalParticle extends TextureSheetParticle {
    public BulletDecalParticle(
       @NotNull ClientLevel level, double x, double y, double z, @NotNull Direction direction, @NotNull BlockPos pos, float rCol, float gCol
    ) {
+      this(level, x, y, z, direction, pos, rCol, gCol, 0.0F, 256, null);
       Intrinsics.checkNotNullParameter(level, "level");
       Intrinsics.checkNotNullParameter(direction, "direction");
       Intrinsics.checkNotNullParameter(pos, "pos");
-      this(level, x, y, z, direction, pos, rCol, gCol, 0.0F, 256, null);
    }
 
    @JvmOverloads
    public BulletDecalParticle(@NotNull ClientLevel level, double x, double y, double z, @NotNull Direction direction, @NotNull BlockPos pos, float rCol) {
+      this(level, x, y, z, direction, pos, rCol, 0.0F, 0.0F, 384, null);
       Intrinsics.checkNotNullParameter(level, "level");
       Intrinsics.checkNotNullParameter(direction, "direction");
       Intrinsics.checkNotNullParameter(pos, "pos");
-      this(level, x, y, z, direction, pos, rCol, 0.0F, 0.0F, 384, null);
    }
 
    @JvmOverloads
    public BulletDecalParticle(@NotNull ClientLevel level, double x, double y, double z, @NotNull Direction direction, @NotNull BlockPos pos) {
+      this(level, x, y, z, direction, pos, 0.0F, 0.0F, 0.0F, 448, null);
       Intrinsics.checkNotNullParameter(level, "level");
       Intrinsics.checkNotNullParameter(direction, "direction");
       Intrinsics.checkNotNullParameter(pos, "pos");
-      this(level, x, y, z, direction, pos, 0.0F, 0.0F, 0.0F, 448, null);
    }
 
    @OnlyIn(Dist.CLIENT)

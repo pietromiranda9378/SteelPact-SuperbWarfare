@@ -608,8 +608,8 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
       private final Map<String, VehicleHudLayout.ScaledZone> scaledZones;
 
       public ScaledLayout(@NotNull VehicleHudLayout.Snapshot snapshot, int width, int height, int lineHeight) {
-         Intrinsics.checkNotNullParameter(snapshot, "snapshot");
          super();
+         Intrinsics.checkNotNullParameter(snapshot, "snapshot");
          this.snapshot = snapshot;
          this.width = width;
          this.height = height;
@@ -689,8 +689,8 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
       public final int baseline;
 
       public ScaledZone(@NotNull VehicleHudLayout.ZoneSpec spec, int viewportWidth, int viewportHeight, int lineHeight) {
-         Intrinsics.checkNotNullParameter(spec, "spec");
          super();
+         Intrinsics.checkNotNullParameter(spec, "spec");
          this.lineHeight = lineHeight;
          this.left = MathKt.roundToInt((spec.x + spec.safePadding) * viewportWidth);
          this.top = MathKt.roundToInt((spec.y + spec.safePadding) * viewportHeight);
@@ -727,9 +727,9 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
       private final Map<String, String> assignments;
 
       public Snapshot(@NotNull Map<String, VehicleHudLayout.ZoneSpec> zones, @NotNull Map<String, String> assignments) {
+         super();
          Intrinsics.checkNotNullParameter(zones, "zones");
          Intrinsics.checkNotNullParameter(assignments, "assignments");
-         super();
          Map var10001 = Collections.unmodifiableMap(new LinkedHashMap(zones));
          Intrinsics.checkNotNullExpressionValue(var10001, "unmodifiableMap(...)");
          this.zones = var10001;
@@ -790,8 +790,8 @@ public final class VehicleHudLayout extends SimplePreparableReloadListener<JsonE
       public final float minTextScale;
 
       public ZoneSpec(@NotNull String id, float x, float y, float width, float height, float safePadding, float minTextScale) {
-         Intrinsics.checkNotNullParameter(id, "id");
          super();
+         Intrinsics.checkNotNullParameter(id, "id");
          this.id = id;
          this.x = x;
          this.y = y;

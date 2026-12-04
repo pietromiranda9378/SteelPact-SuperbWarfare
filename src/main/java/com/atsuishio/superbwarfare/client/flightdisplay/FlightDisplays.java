@@ -142,7 +142,7 @@ public final class FlightDisplays {
       String var10000 = StringsKt.substringAfter$default(id, ':', null, 2, null).toLowerCase(Locale.ROOT);
       Intrinsics.checkNotNullExpressionValue(var10000, "toLowerCase(...)");
       String name = var10000;
-      return StringsKt.contains$default(name, "757", false, 2, null) || StringsKt.contains$default(name, "md_11", false, 2, null);
+      return StringsKt.contains(name, "757", false) || StringsKt.contains(name, "md_11", false);
    }
 
    public final int quantizeAspect$superbwarfare(float aspect) {
@@ -1966,11 +1966,11 @@ public final class FlightDisplays {
          @NotNull FlightDisplays.HousingMesh housingFull,
          @NotNull FlightDisplays.HousingMesh housingLean
       ) {
+         super();
          Intrinsics.checkNotNullParameter(quad, "quad");
          Intrinsics.checkNotNullParameter(flatScreenVerts, "flatScreenVerts");
          Intrinsics.checkNotNullParameter(housingFull, "housingFull");
          Intrinsics.checkNotNullParameter(housingLean, "housingLean");
-         super();
          this.quad = quad;
          this.aspectBucket = aspectBucket;
          this.flatScreenVerts = flatScreenVerts;
@@ -2061,13 +2061,13 @@ public final class FlightDisplays {
          @NotNull float[] sheenPos,
          @NotNull float[] sheenAlpha
       ) {
+         super();
          Intrinsics.checkNotNullParameter(glassPos, "glassPos");
          Intrinsics.checkNotNullParameter(rasterPos, "rasterPos");
          Intrinsics.checkNotNullParameter(rasterUv, "rasterUv");
          Intrinsics.checkNotNullParameter(bloomPos, "bloomPos");
          Intrinsics.checkNotNullParameter(sheenPos, "sheenPos");
          Intrinsics.checkNotNullParameter(sheenAlpha, "sheenAlpha");
-         super();
          this.vertexCount = vertexCount;
          this.glassPos = glassPos;
          this.rasterPos = rasterPos;
@@ -2154,7 +2154,7 @@ public final class FlightDisplays {
       }
 
       public final void setGeom(@Nullable FlightDisplays.CachedDisplayGeometry var1) {
-         this.geom = value;
+         this.geom = var1;
       }
 
       @Nullable
@@ -2163,7 +2163,7 @@ public final class FlightDisplays {
       }
 
       public final void setTexture(@Nullable ResourceLocation var1) {
-         this.texture = value;
+         this.texture = var1;
       }
 
       public final boolean getDrawHousing() {
@@ -2171,7 +2171,7 @@ public final class FlightDisplays {
       }
 
       public final void setDrawHousing(boolean var1) {
-         this.drawHousing = value;
+         this.drawHousing = var1;
       }
 
       public final boolean getCrt() {
@@ -2179,7 +2179,7 @@ public final class FlightDisplays {
       }
 
       public final void setCrt(boolean var1) {
-         this.crt = value;
+         this.crt = var1;
       }
 
       public DrawItem() {
@@ -2343,11 +2343,11 @@ public final class FlightDisplays {
       private final int[] shade;
 
       public HousingMesh(int vertexCount, @NotNull float[] pos, @NotNull float[] norm, @NotNull float[] uv, @NotNull int[] shade) {
+         super();
          Intrinsics.checkNotNullParameter(pos, "pos");
          Intrinsics.checkNotNullParameter(norm, "norm");
          Intrinsics.checkNotNullParameter(uv, "uv");
          Intrinsics.checkNotNullParameter(shade, "shade");
-         super();
          this.vertexCount = vertexCount;
          this.pos = pos;
          this.norm = norm;
@@ -2388,9 +2388,9 @@ public final class FlightDisplays {
       private final RenderTarget target;
 
       public LiveSlot(int index, @NotNull ResourceLocation texture, @NotNull RenderTarget target) {
+         super();
          Intrinsics.checkNotNullParameter(texture, "texture");
          Intrinsics.checkNotNullParameter(target, "target");
-         super();
          this.index = index;
          this.texture = texture;
          this.target = target;
@@ -2579,11 +2579,11 @@ public final class FlightDisplays {
       private final float depth;
 
       public Quad(@NotNull Vector3f centre, @NotNull Vector3f normal, @NotNull Vector3f up, @NotNull Vector3f right, float half, float halfHeight, float depth) {
+         super();
          Intrinsics.checkNotNullParameter(centre, "centre");
          Intrinsics.checkNotNullParameter(normal, "normal");
          Intrinsics.checkNotNullParameter(up, "up");
          Intrinsics.checkNotNullParameter(right, "right");
-         super();
          this.centre = centre;
          this.normal = normal;
          this.up = up;
@@ -2774,10 +2774,10 @@ public final class FlightDisplays {
       private final boolean airlinerFailures;
 
       public RenderSpec(@NotNull DisplayPageKind kind, @NotNull DisplayPalette palette, @NotNull DisplayTheme theme, int aspectBucket, boolean airlinerFailures) {
+         super();
          Intrinsics.checkNotNullParameter(kind, "kind");
          Intrinsics.checkNotNullParameter(palette, "palette");
          Intrinsics.checkNotNullParameter(theme, "theme");
-         super();
          this.kind = kind;
          this.palette = palette;
          this.theme = theme;
@@ -2935,9 +2935,9 @@ public final class FlightDisplays {
       private long lastUsed;
 
       public StillSlot(int index, @NotNull ResourceLocation texture, @NotNull RenderTarget target, @Nullable FlightDisplays.RenderSpec spec, long lastUsed) {
+         super();
          Intrinsics.checkNotNullParameter(texture, "texture");
          Intrinsics.checkNotNullParameter(target, "target");
-         super();
          this.index = index;
          this.texture = texture;
          this.target = target;
@@ -2978,7 +2978,7 @@ public final class FlightDisplays {
       }
 
       public final void setSpec(@Nullable FlightDisplays.RenderSpec var1) {
-         this.spec = value;
+         this.spec = var1;
       }
 
       public final long getLastUsed() {
@@ -2986,7 +2986,7 @@ public final class FlightDisplays {
       }
 
       public final void setLastUsed(long var1) {
-         this.lastUsed = value;
+         this.lastUsed = var1;
       }
    }
 
@@ -2995,8 +2995,8 @@ public final class FlightDisplays {
       private final RenderTarget target;
 
       public TargetTexture(@NotNull RenderTarget target) {
-         Intrinsics.checkNotNullParameter(target, "target");
          super();
+         Intrinsics.checkNotNullParameter(target, "target");
          this.target = target;
       }
 

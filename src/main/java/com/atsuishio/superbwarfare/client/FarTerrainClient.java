@@ -905,10 +905,10 @@ public final class FarTerrainClient implements BlockAndTintGetter {
       private final Map<Integer, DataLayer> block;
 
       public Terrain(@NotNull LevelChunk chunk, @NotNull Map<Integer, ? extends DataLayer> sky, @NotNull Map<Integer, ? extends DataLayer> block) {
+         super();
          Intrinsics.checkNotNullParameter(chunk, "chunk");
          Intrinsics.checkNotNullParameter(sky, "sky");
          Intrinsics.checkNotNullParameter(block, "block");
-         super();
          this.chunk = chunk;
          this.sky = sky;
          this.block = block;

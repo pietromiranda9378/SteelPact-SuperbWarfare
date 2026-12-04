@@ -76,7 +76,7 @@ public final class TextureBrightnessHandler {
             String var10003 = originalTextureLoc.getPath();
             Intrinsics.checkNotNullExpressionValue(var10003, "getPath(...)");
             ResourceLocation var31 = new ResourceLocation(
-               var10002, StringsKt.replace$default(var10003, ".png", "_bright_" + key.getSecond() + ".png", false, 4, null)
+               var10002, StringsKt.replace(var10003, ".png", "_bright_" + key.getSecond() + ".png", false)
             );
             TextureBrightnessHandler.UploadedTexture var33 = new TextureBrightnessHandler.UploadedTexture(var34);
             MinecraftUtil.getMc().textureManager.register(var31, (AbstractTexture)var33);
@@ -121,8 +121,8 @@ public final class TextureBrightnessHandler {
 
       private static final class UploadedTexture extends DynamicTexture {
       public UploadedTexture(@NotNull NativeImage image) {
-         Intrinsics.checkNotNullParameter(image, "image");
          super(image);
+         Intrinsics.checkNotNullParameter(image, "image");
       }
 
       public void close() {

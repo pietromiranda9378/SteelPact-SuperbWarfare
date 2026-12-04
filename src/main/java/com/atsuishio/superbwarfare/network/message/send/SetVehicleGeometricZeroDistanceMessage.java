@@ -58,9 +58,9 @@ public final class SetVehicleGeometricZeroDistanceMessage extends ServerPacketPa
       @Nullable Integer requestedDistanceBlocks,
       long requestSequence
    ) {
+      super();
       Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
       Intrinsics.checkNotNullParameter(dimension, "dimension");
-      super();
       this.vehicleId = vehicleId;
       this.vehicleUuid = vehicleUuid;
       this.dimension = dimension;
@@ -407,17 +407,7 @@ public final class SetVehicleGeometricZeroDistanceMessage extends ServerPacketPa
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (SetVehicleGeometricZeroDistanceMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

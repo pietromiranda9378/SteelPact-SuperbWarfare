@@ -611,6 +611,7 @@ public final class FlightRoundVisuals {
          double stepAge,
          @NotNull FlightRoundStepBoundary boundary
       ) {
+         super();
          Intrinsics.checkNotNullParameter(source, "source");
          Intrinsics.checkNotNullParameter(launch, "launch");
          Intrinsics.checkNotNullParameter(frame, "frame");
@@ -618,7 +619,6 @@ public final class FlightRoundVisuals {
          Intrinsics.checkNotNullParameter(stepStart, "stepStart");
          Intrinsics.checkNotNullParameter(stepVelocity, "stepVelocity");
          Intrinsics.checkNotNullParameter(boundary, "boundary");
-         super();
          this.source = source;
          this.launch = launch;
          this.frame = frame;
@@ -698,7 +698,7 @@ public final class FlightRoundVisuals {
 
       public final void setStepStart(@NotNull Vec3 var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.stepStart = value;
+         this.stepStart = var1;
       }
 
       @NotNull
@@ -708,7 +708,7 @@ public final class FlightRoundVisuals {
 
       public final void setStepVelocity(@NotNull Vec3 var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.stepVelocity = value;
+         this.stepVelocity = var1;
       }
 
       public final double getStepTime() {
@@ -716,7 +716,7 @@ public final class FlightRoundVisuals {
       }
 
       public final void setStepTime(double var1) {
-         this.stepTime = value;
+         this.stepTime = var1;
       }
 
       public final boolean getHeld() {
@@ -724,7 +724,7 @@ public final class FlightRoundVisuals {
       }
 
       public final void setHeld(boolean var1) {
-         this.held = value;
+         this.held = var1;
       }
 
       public final long getLastStepWorldEnd() {
@@ -732,7 +732,7 @@ public final class FlightRoundVisuals {
       }
 
       public final void setLastStepWorldEnd(long var1) {
-         this.lastStepWorldEnd = value;
+         this.lastStepWorldEnd = var1;
       }
 
       public final double getStepAge() {
@@ -740,7 +740,7 @@ public final class FlightRoundVisuals {
       }
 
       public final void setStepAge(double var1) {
-         this.stepAge = value;
+         this.stepAge = var1;
       }
 
       @NotNull

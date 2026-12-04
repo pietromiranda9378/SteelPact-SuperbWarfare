@@ -48,10 +48,10 @@ public final class BlueprintResearchTableScreen extends AbstractContainerScreen<
    public static final int PAGE_SIZE = 27;
 
    public BlueprintResearchTableScreen(@NotNull BlueprintResearchTableMenu menu, @NotNull Inventory playerInventory, @NotNull Component title) {
+      super(menu, playerInventory, title);
       Intrinsics.checkNotNullParameter(menu, "menu");
       Intrinsics.checkNotNullParameter(playerInventory, "playerInventory");
       Intrinsics.checkNotNullParameter(title, "title");
-      super(menu, playerInventory, title);
       this.currentResultList = new ArrayList<>();
       super.imageWidth = 240;
       super.imageHeight = 177;

@@ -94,15 +94,5 @@ public final class NativeProjectileEventRecords implements KSerializer<List<? ex
       }
    }
 
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void serialize(Encoder encoder, Object value) {
-      this.serialize(encoder, (List<? extends ClientPacketPayload>)value);
-   }
 
-   // $VF: synthetic method
-   // $VF: bridge method
-   public Object deserialize(Decoder decoder) {
-      return this.deserialize(decoder);
-   }
 }

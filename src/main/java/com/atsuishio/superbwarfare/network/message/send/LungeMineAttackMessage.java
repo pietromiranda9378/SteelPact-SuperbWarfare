@@ -58,9 +58,9 @@ public final class LungeMineAttackMessage extends ServerPacketPayload {
    private final Vec3 pos;
 
    public LungeMineAttackMessage(int type, @NotNull UUID uuid, @NotNull Vec3 pos) {
+      super();
       Intrinsics.checkNotNullParameter(uuid, "uuid");
       Intrinsics.checkNotNullParameter(pos, "pos");
-      super();
       this.type = type;
       this.uuid = uuid;
       this.pos = pos;
@@ -313,17 +313,7 @@ public final class LungeMineAttackMessage extends ServerPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (LungeMineAttackMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

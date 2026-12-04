@@ -1543,12 +1543,12 @@ public final class AircraftMissileLauncher {
          @Nullable Method updateSeeker,
          @Nullable Method seekerLock
       ) {
+         super();
          Intrinsics.checkNotNullParameter(update, "update");
          Intrinsics.checkNotNullParameter(launch, "launch");
          Intrinsics.checkNotNullParameter(clear, "clear");
          Intrinsics.checkNotNullParameter(clearChannel, "clearChannel");
          Intrinsics.checkNotNullParameter(state, "state");
-         super();
          this.update = update;
          this.launch = launch;
          this.launchProfile = launchProfile;
@@ -1818,8 +1818,8 @@ public final class AircraftMissileLauncher {
       private final double vulnerability;
 
       public Guidance(@NotNull String mode, int lockTicks, double range, double cone, double vulnerability) {
-         Intrinsics.checkNotNullParameter(mode, "mode");
          super();
+         Intrinsics.checkNotNullParameter(mode, "mode");
          this.mode = mode;
          this.lockTicks = lockTicks;
          this.range = range;

@@ -151,12 +151,11 @@ public final class GuidedPropulsionData {
    }
 
    public final void setInitialSpeed(@Nullable Double var1) {
-      this.initialSpeed = value;
+      this.initialSpeed = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("InitialSpeed")
    public static void getInitialSpeed$annotations() {
    }
 
@@ -166,12 +165,11 @@ public final class GuidedPropulsionData {
    }
 
    public final void setMaxSpeed(@Nullable Double var1) {
-      this.maxSpeed = value;
+      this.maxSpeed = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("MaxSpeed")
    public static void getMaxSpeed$annotations() {
    }
 
@@ -181,12 +179,11 @@ public final class GuidedPropulsionData {
    }
 
    public final void setAccelerationPerTick(@Nullable Double var1) {
-      this.accelerationPerTick = value;
+      this.accelerationPerTick = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("AccelerationPerTick")
    public static void getAccelerationPerTick$annotations() {
    }
 
@@ -196,12 +193,11 @@ public final class GuidedPropulsionData {
    }
 
    public final void setThrustDurationTicks(@Nullable Integer var1) {
-      this.thrustDurationTicks = value;
+      this.thrustDurationTicks = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("ThrustDurationTicks")
    public static void getThrustDurationTicks$annotations() {
    }
 
@@ -211,12 +207,11 @@ public final class GuidedPropulsionData {
    }
 
    public final void setMaxTurnRateDegreesPerSecond(@Nullable Double var1) {
-      this.maxTurnRateDegreesPerSecond = value;
+      this.maxTurnRateDegreesPerSecond = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("MaxTurnRateDegreesPerSecond")
    public static void getMaxTurnRateDegreesPerSecond$annotations() {
    }
 
@@ -226,12 +221,11 @@ public final class GuidedPropulsionData {
    }
 
    public final void setGuidanceLookAheadTicks(@Nullable Integer var1) {
-      this.guidanceLookAheadTicks = value;
+      this.guidanceLookAheadTicks = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("GuidanceLookAheadTicks")
    public static void getGuidanceLookAheadTicks$annotations() {
    }
 
@@ -241,12 +235,11 @@ public final class GuidedPropulsionData {
    }
 
    public final void setIgnitionDelayTicks(@Nullable Integer var1) {
-      this.ignitionDelayTicks = value;
+      this.ignitionDelayTicks = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("IgnitionDelayTicks")
    public static void getIgnitionDelayTicks$annotations() {
    }
 
@@ -256,12 +249,11 @@ public final class GuidedPropulsionData {
    }
 
    public final void setEjectionSpeed(@Nullable Double var1) {
-      this.ejectionSpeed = value;
+      this.ejectionSpeed = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("EjectionSpeed")
    public static void getEjectionSpeed$annotations() {
    }
 
@@ -271,12 +263,11 @@ public final class GuidedPropulsionData {
    }
 
    public final void setEjectionGravityPerTick(@Nullable Double var1) {
-      this.ejectionGravityPerTick = value;
+      this.ejectionGravityPerTick = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("EjectionGravityPerTick")
    public static void getEjectionGravityPerTick$annotations() {
    }
 
@@ -286,12 +277,11 @@ public final class GuidedPropulsionData {
    }
 
    public final void setGlideDragAreaM2(@Nullable Double var1) {
-      this.glideDragAreaM2 = value;
+      this.glideDragAreaM2 = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("GlideDragAreaM2")
    public static void getGlideDragAreaM2$annotations() {
    }
 
@@ -301,12 +291,11 @@ public final class GuidedPropulsionData {
    }
 
    public final void setGlideMassKg(@Nullable Double var1) {
-      this.glideMassKg = value;
+      this.glideMassKg = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("GlideMassKg")
    public static void getGlideMassKg$annotations() {
    }
 
@@ -994,17 +983,7 @@ public final class GuidedPropulsionData {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (GuidedPropulsionData)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

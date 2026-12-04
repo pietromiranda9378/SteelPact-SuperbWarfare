@@ -39,8 +39,8 @@ public final class ProjectileProfileTableMessage extends ClientPacketPayload {
    private final Tag snapshot;
 
    public ProjectileProfileTableMessage(int handle, @NotNull Tag snapshot) {
-      Intrinsics.checkNotNullParameter(snapshot, "snapshot");
       super();
+      Intrinsics.checkNotNullParameter(snapshot, "snapshot");
       this.handle = handle;
       this.snapshot = snapshot;
       if (this.handle <= 0) {
@@ -212,17 +212,7 @@ public final class ProjectileProfileTableMessage extends ClientPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (ProjectileProfileTableMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

@@ -32,10 +32,10 @@ public class ReforgingTableScreen extends AbstractContainerScreen<ReforgingTable
    private static final ResourceLocation TEXTURE = Mod.Companion.loc("textures/gui/reforging_table.png");
 
    public ReforgingTableScreen(@NotNull ReforgingTableMenu pMenu, @NotNull Inventory pPlayerInventory, @NotNull Component pTitle) {
+      super(pMenu, pPlayerInventory, pTitle);
       Intrinsics.checkNotNullParameter(pMenu, "pMenu");
       Intrinsics.checkNotNullParameter(pPlayerInventory, "pPlayerInventory");
       Intrinsics.checkNotNullParameter(pTitle, "pTitle");
-      super(pMenu, pPlayerInventory, pTitle);
       super.imageWidth = 176;
       super.imageHeight = 177;
    }
@@ -133,8 +133,8 @@ public class ReforgingTableScreen extends AbstractContainerScreen<ReforgingTable
       private Perk.Type type;
 
       public DowngradeButton(int pX, int pY, @NotNull Perk.Type type) {
-         Intrinsics.checkNotNullParameter(type, "type");
          super(pX, pY, 12, 12, (Component)Component.empty());
+         Intrinsics.checkNotNullParameter(type, "type");
          this.type = type;
       }
 
@@ -145,7 +145,7 @@ public class ReforgingTableScreen extends AbstractContainerScreen<ReforgingTable
 
       public final void setType(@NotNull Perk.Type var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.type = value;
+         this.type = var1;
       }
 
       protected void renderWidget(@NotNull GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
@@ -245,8 +245,8 @@ public class ReforgingTableScreen extends AbstractContainerScreen<ReforgingTable
       private Perk.Type type;
 
       public UpgradeButton(int pX, int pY, @NotNull Perk.Type type) {
-         Intrinsics.checkNotNullParameter(type, "type");
          super(pX, pY, 9, 9, (Component)Component.empty());
+         Intrinsics.checkNotNullParameter(type, "type");
          this.type = type;
       }
 
@@ -257,7 +257,7 @@ public class ReforgingTableScreen extends AbstractContainerScreen<ReforgingTable
 
       public final void setType(@NotNull Perk.Type var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.type = value;
+         this.type = var1;
       }
 
       protected void renderWidget(@NotNull GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {

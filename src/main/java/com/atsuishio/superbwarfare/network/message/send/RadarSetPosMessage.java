@@ -40,8 +40,8 @@ public final class RadarSetPosMessage extends ServerPacketPayload {
    private final BlockPos pos;
 
    public RadarSetPosMessage(@NotNull BlockPos pos) {
-      Intrinsics.checkNotNullParameter(pos, "pos");
       super();
+      Intrinsics.checkNotNullParameter(pos, "pos");
       this.pos = pos;
    }
 
@@ -188,17 +188,7 @@ public final class RadarSetPosMessage extends ServerPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (RadarSetPosMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

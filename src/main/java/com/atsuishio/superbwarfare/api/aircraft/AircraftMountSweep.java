@@ -36,10 +36,10 @@ public final class AircraftMountSweep {
 
    @JvmOverloads
    public AircraftMountSweep(@NotNull Vec3 pivot, @NotNull Vec3 axis, double maxDegrees, @NotNull List<Pair<Double, Double>> points, @Nullable Vec3 swivelPivot) {
+      super();
       Intrinsics.checkNotNullParameter(pivot, "pivot");
       Intrinsics.checkNotNullParameter(axis, "axis");
       Intrinsics.checkNotNullParameter(points, "points");
-      super();
       this.pivot = pivot;
       this.axis = axis;
       this.maxDegrees = maxDegrees;
@@ -234,10 +234,10 @@ public final class AircraftMountSweep {
 
    @JvmOverloads
    public AircraftMountSweep(@NotNull Vec3 pivot, @NotNull Vec3 axis, double maxDegrees, @NotNull List<Pair<Double, Double>> points) {
+      this(pivot, axis, maxDegrees, points, null, 16, null);
       Intrinsics.checkNotNullParameter(pivot, "pivot");
       Intrinsics.checkNotNullParameter(axis, "axis");
       Intrinsics.checkNotNullParameter(points, "points");
-      this(pivot, axis, maxDegrees, points, null, 16, null);
    }
 
    @JvmStatic

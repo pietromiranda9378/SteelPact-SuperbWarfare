@@ -82,9 +82,9 @@ public final class VehicleSettingsScreenLayout {
          @Nullable Triple<VehicleSettingsMenuLayout.Box, VehicleSettingsMenuLayout.Box, VehicleSettingsMenuLayout.Box> plane,
          @NotNull VehicleSettingsMenuLayout.Box done
       ) {
+         super();
          Intrinsics.checkNotNullParameter(levels, "levels");
          Intrinsics.checkNotNullParameter(done, "done");
-         super();
          this.action = action;
          this.levels = levels;
          this.effects = effects;

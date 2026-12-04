@@ -25,8 +25,8 @@ public final class VehicleSecondaryFireAction extends VehicleAction {
    private String contextToken;
 
    public VehicleSecondaryFireAction(@NotNull VehicleEntity vehicle) {
-      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       super();
+      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       this.vehicle = vehicle;
       this.seatIndex = -1;
    }

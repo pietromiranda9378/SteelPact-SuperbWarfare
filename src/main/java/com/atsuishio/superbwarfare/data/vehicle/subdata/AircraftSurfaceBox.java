@@ -53,12 +53,11 @@ public final class AircraftSurfaceBox {
 
    public final void setBone(@NotNull String var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.bone = value;
+      this.bone = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Bone")
    public static void getBone$annotations() {
    }
 
@@ -69,12 +68,11 @@ public final class AircraftSurfaceBox {
 
    public final void setMin(@NotNull Vec3 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.min = value;
+      this.min = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Min")
    public static void getMin$annotations() {
    }
 
@@ -85,12 +83,11 @@ public final class AircraftSurfaceBox {
 
    public final void setMax(@NotNull Vec3 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.max = value;
+      this.max = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Max")
    public static void getMax$annotations() {
    }
 
@@ -241,17 +238,7 @@ public final class AircraftSurfaceBox {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (AircraftSurfaceBox)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

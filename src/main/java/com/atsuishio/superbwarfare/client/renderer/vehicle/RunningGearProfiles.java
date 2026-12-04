@@ -1085,7 +1085,7 @@ public final class RunningGearProfiles {
       }
 
       public final void setErrorLogged(boolean var1) {
-         this.errorLogged = value;
+         this.errorLogged = var1;
       }
 
       @Nullable

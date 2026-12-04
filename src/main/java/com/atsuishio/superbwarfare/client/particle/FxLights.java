@@ -1260,7 +1260,7 @@ public final class FxLights {
       }
 
       public final void setKey(long var1) {
-         this.key = value;
+         this.key = var1;
       }
 
       public final double getX() {
@@ -1268,7 +1268,7 @@ public final class FxLights {
       }
 
       public final void setX(double var1) {
-         this.x = value;
+         this.x = var1;
       }
 
       public final double getY() {
@@ -1276,7 +1276,7 @@ public final class FxLights {
       }
 
       public final void setY(double var1) {
-         this.y = value;
+         this.y = var1;
       }
 
       public final double getZ() {
@@ -1284,7 +1284,7 @@ public final class FxLights {
       }
 
       public final void setZ(double var1) {
-         this.z = value;
+         this.z = var1;
       }
 
       public final double getRadius() {
@@ -1292,7 +1292,7 @@ public final class FxLights {
       }
 
       public final void setRadius(double var1) {
-         this.radius = value;
+         this.radius = var1;
       }
 
       public final double getLevel() {
@@ -1300,7 +1300,7 @@ public final class FxLights {
       }
 
       public final void setLevel(double var1) {
-         this.level = value;
+         this.level = var1;
       }
 
       public final double getBorn() {
@@ -1308,7 +1308,7 @@ public final class FxLights {
       }
 
       public final void setBorn(double var1) {
-         this.born = value;
+         this.born = var1;
       }
 
       public final double getLife() {
@@ -1316,7 +1316,7 @@ public final class FxLights {
       }
 
       public final void setLife(double var1) {
-         this.life = value;
+         this.life = var1;
       }
 
       public final double getSeen() {
@@ -1324,7 +1324,7 @@ public final class FxLights {
       }
 
       public final void setSeen(double var1) {
-         this.seen = value;
+         this.seen = var1;
       }
 
       public final double getBoost() {
@@ -1332,7 +1332,7 @@ public final class FxLights {
       }
 
       public final void setBoost(double var1) {
-         this.boost = value;
+         this.boost = var1;
       }
 
       public final float getR() {
@@ -1340,7 +1340,7 @@ public final class FxLights {
       }
 
       public final void setR(float var1) {
-         this.r = value;
+         this.r = var1;
       }
 
       public final float getG() {
@@ -1348,7 +1348,7 @@ public final class FxLights {
       }
 
       public final void setG(float var1) {
-         this.g = value;
+         this.g = var1;
       }
 
       public final float getB() {
@@ -1356,7 +1356,7 @@ public final class FxLights {
       }
 
       public final void setB(float var1) {
-         this.b = value;
+         this.b = var1;
       }
 
       public final long getFaceKey() {
@@ -1364,7 +1364,7 @@ public final class FxLights {
       }
 
       public final void setFaceKey(long var1) {
-         this.faceKey = value;
+         this.faceKey = var1;
       }
 
       @NotNull
@@ -1374,7 +1374,7 @@ public final class FxLights {
 
       public final void setFaces(@NotNull float[] var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.faces = value;
+         this.faces = var1;
       }
 
       public final int getFaceCount() {
@@ -1382,7 +1382,7 @@ public final class FxLights {
       }
 
       public final void setFaceCount(int var1) {
-         this.faceCount = value;
+         this.faceCount = var1;
       }
 
       public final boolean getCovered() {
@@ -1390,7 +1390,7 @@ public final class FxLights {
       }
 
       public final void setCovered(boolean var1) {
-         this.covered = value;
+         this.covered = var1;
       }
 
       public final double current(double now) {

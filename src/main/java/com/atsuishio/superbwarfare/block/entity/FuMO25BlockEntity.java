@@ -91,9 +91,9 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
    public static final int MAX_DATA_COUNT = 5;
 
    public FuMO25BlockEntity(@NotNull BlockPos pPos, @NotNull BlockState pBlockState) {
+      super((BlockEntityType)ModBlockEntities.FUMO_25.get(), pPos, pBlockState);
       Intrinsics.checkNotNullParameter(pPos, "pPos");
       Intrinsics.checkNotNullParameter(pBlockState, "pBlockState");
-      super((BlockEntityType)ModBlockEntities.FUMO_25.get(), pPos, pBlockState);
       LazyOptional var10001 = LazyOptional.of(FuMO25BlockEntity::energyHandler$lambda$0);
       Intrinsics.checkNotNullExpressionValue(var10001, "of(...)");
       this.energyHandler = var10001;
@@ -172,7 +172,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
 
    public final void setType(@NotNull FuMO25BlockEntity.FuncType var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.type = value;
+      this.type = var1;
    }
 
    public final boolean getPowered() {
@@ -180,7 +180,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
    }
 
    public final void setPowered(boolean var1) {
-      this.powered = value;
+      this.powered = var1;
    }
 
    public final int getTickO() {
@@ -188,7 +188,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
    }
 
    public final void setTickO(int var1) {
-      this.tickO = value;
+      this.tickO = var1;
    }
 
    public final int getTick() {
@@ -196,7 +196,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
    }
 
    public final void setTick(int var1) {
-      this.tick = value;
+      this.tick = var1;
    }
 
    @Nullable
@@ -205,7 +205,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
    }
 
    public final void setOwnerUUID(@Nullable UUID var1) {
-      this.ownerUUID = value;
+      this.ownerUUID = var1;
    }
 
    @NotNull

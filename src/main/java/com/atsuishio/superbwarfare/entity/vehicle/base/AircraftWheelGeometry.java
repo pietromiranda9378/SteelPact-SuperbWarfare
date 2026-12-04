@@ -496,12 +496,12 @@ public final class AircraftWheelGeometry {
       public Wheel(
          @NotNull AircraftWheelContact definition, @NotNull Vec3 world, @NotNull Quaterniond orientation, @NotNull Vec3 localSupport, @NotNull Vec3 center
       ) {
+         super();
          Intrinsics.checkNotNullParameter(definition, "definition");
          Intrinsics.checkNotNullParameter(world, "world");
          Intrinsics.checkNotNullParameter(orientation, "orientation");
          Intrinsics.checkNotNullParameter(localSupport, "localSupport");
          Intrinsics.checkNotNullParameter(center, "center");
-         super();
          this.definition = definition;
          this.world = world;
          this.orientation = orientation;

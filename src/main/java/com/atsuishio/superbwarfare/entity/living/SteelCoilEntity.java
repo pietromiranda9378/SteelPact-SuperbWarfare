@@ -85,9 +85,9 @@ public class SteelCoilEntity extends PathfinderMob implements NeutralMob {
    private static Consumer<SteelCoilEntity> playMoveSound = SteelCoilEntity::playMoveSound$lambda$3;
 
    public SteelCoilEntity(@NotNull EntityType<SteelCoilEntity> type, @NotNull Level level) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
       this.targetPosition = new Vec3(0.0, 0.0, 0.0);
    }
 
@@ -96,7 +96,7 @@ public class SteelCoilEntity extends PathfinderMob implements NeutralMob {
    }
 
    public final void setWheelRot(float var1) {
-      this.wheelRot = value;
+      this.wheelRot = var1;
    }
 
    public final float getWheelRotO() {
@@ -104,7 +104,7 @@ public class SteelCoilEntity extends PathfinderMob implements NeutralMob {
    }
 
    public final void setWheelRotO(float var1) {
-      this.wheelRotO = value;
+      this.wheelRotO = var1;
    }
 
    @NotNull
@@ -114,7 +114,7 @@ public class SteelCoilEntity extends PathfinderMob implements NeutralMob {
 
    public void setTargetPosition(@NotNull Vec3 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.targetPosition = value;
+      this.targetPosition = var1;
    }
 
    public boolean getStartCrush() {
@@ -122,7 +122,7 @@ public class SteelCoilEntity extends PathfinderMob implements NeutralMob {
    }
 
    public void setStartCrush(boolean var1) {
-      this.startCrush = value;
+      this.startCrush = var1;
    }
 
    public int getRestartCrushTimer() {
@@ -130,7 +130,7 @@ public class SteelCoilEntity extends PathfinderMob implements NeutralMob {
    }
 
    public void setRestartCrushTimer(int var1) {
-      this.restartCrushTimer = value;
+      this.restartCrushTimer = var1;
    }
 
    public void addAdditionalSaveData(@NotNull CompoundTag pCompound) {
@@ -499,7 +499,7 @@ public class SteelCoilEntity extends PathfinderMob implements NeutralMob {
 
       public final void setPlayMoveSound(@NotNull Consumer<SteelCoilEntity> var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         SteelCoilEntity.playMoveSound = value;
+         SteelCoilEntity.playMoveSound = var1;
       }
 
       // $VF: synthetic method
@@ -513,8 +513,8 @@ public class SteelCoilEntity extends PathfinderMob implements NeutralMob {
       private final SteelCoilEntity entity;
 
       public SteelCoilCrushGoal(@NotNull SteelCoilEntity entity) {
-         Intrinsics.checkNotNullParameter(entity, "entity");
          super();
+         Intrinsics.checkNotNullParameter(entity, "entity");
          this.entity = entity;
          this.setFlags(EnumSet.of((Enum)Flag.MOVE));
       }

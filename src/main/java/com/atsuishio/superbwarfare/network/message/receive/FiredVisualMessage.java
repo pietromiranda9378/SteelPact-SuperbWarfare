@@ -36,8 +36,8 @@ public final class FiredVisualMessage extends ClientPacketPayload {
    private final FiredVisualRecord record;
 
    public FiredVisualMessage(@NotNull FiredVisualRecord record) {
-      Intrinsics.checkNotNullParameter(record, "record");
       super();
+      Intrinsics.checkNotNullParameter(record, "record");
       this.record = record;
    }
 
@@ -176,17 +176,7 @@ public final class FiredVisualMessage extends ClientPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (FiredVisualMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

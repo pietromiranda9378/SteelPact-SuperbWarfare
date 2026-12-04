@@ -52,12 +52,11 @@ public final class PassengerWeaponFireExclusion {
 
    public final void setYaw(@NotNull List<Float> var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.yaw = value;
+      this.yaw = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Yaw")
    public static void getYaw$annotations() {
    }
 
@@ -68,12 +67,11 @@ public final class PassengerWeaponFireExclusion {
 
    public final void setPitch(@NotNull List<Float> var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.pitch = value;
+      this.pitch = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Pitch")
    public static void getPitch$annotations() {
    }
 
@@ -244,17 +242,7 @@ public final class PassengerWeaponFireExclusion {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (PassengerWeaponFireExclusion)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

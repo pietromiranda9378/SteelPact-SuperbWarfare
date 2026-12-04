@@ -224,7 +224,7 @@ public final class VehicleAudioMix {
             if (Intrinsics.areEqual(id.getNamespace(), "supersonic")) {
                String var1 = id.getPath();
                Intrinsics.checkNotNullExpressionValue(var1, "getPath(...)");
-               if (StringsKt.startsWith$default(var1, "sonic_boom", false, 2, null)) {
+               if (StringsKt.startsWith(var1, "sonic_boom", false)) {
                   return VehicleAudioMix.Category.AIRCRAFT_EFFECTS;
                }
             }
@@ -242,25 +242,25 @@ public final class VehicleAudioMix {
       if (Intrinsics.areEqual(id.getNamespace(), "bvp_audio")) {
          String var10000 = id.getPath();
          Intrinsics.checkNotNullExpressionValue(var10000, "getPath(...)");
-         if (StringsKt.startsWith$default(var10000, "air/", false, 2, null)) {
+         if (StringsKt.startsWith(var10000, "air/", false)) {
             return true;
          }
 
          var10000 = id.getPath();
          Intrinsics.checkNotNullExpressionValue(var10000, "getPath(...)");
-         if (StringsKt.startsWith$default(var10000, "engine/", false, 2, null)) {
+         if (StringsKt.startsWith(var10000, "engine/", false)) {
             return true;
          }
 
          var10000 = id.getPath();
          Intrinsics.checkNotNullExpressionValue(var10000, "getPath(...)");
-         if (StringsKt.startsWith$default(var10000, "tracks/", false, 2, null)) {
+         if (StringsKt.startsWith(var10000, "tracks/", false)) {
             return true;
          }
 
          var10000 = id.getPath();
          Intrinsics.checkNotNullExpressionValue(var10000, "getPath(...)");
-         if (StringsKt.startsWith$default(var10000, "turret/", false, 2, null)) {
+         if (StringsKt.startsWith(var10000, "turret/", false)) {
             return true;
          }
       }

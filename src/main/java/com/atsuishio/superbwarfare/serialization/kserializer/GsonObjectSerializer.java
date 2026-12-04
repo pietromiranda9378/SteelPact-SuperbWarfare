@@ -60,15 +60,5 @@ public final class GsonObjectSerializer implements KSerializer<JsonObject> {
       }
    }
 
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void serialize(Encoder encoder, Object value) {
-      this.serialize(encoder, (JsonObject)value);
-   }
 
-   // $VF: synthetic method
-   // $VF: bridge method
-   public Object deserialize(Decoder decoder) {
-      return this.deserialize(decoder);
-   }
 }

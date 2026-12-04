@@ -24,12 +24,12 @@ public final class VehicleKeyMapping extends KeyMapping {
       @NotNull String category,
       @NotNull IKeyConflictContext inputContext
    ) {
+      super(description, inputContext, modifier, type, defaultKey, category);
       Intrinsics.checkNotNullParameter(description, "description");
       Intrinsics.checkNotNullParameter(modifier, "modifier");
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(category, "category");
       Intrinsics.checkNotNullParameter(inputContext, "inputContext");
-      super(description, inputContext, modifier, type, defaultKey, category);
       this.inputContext = inputContext;
    }
 
@@ -65,10 +65,10 @@ public final class VehicleKeyMapping extends KeyMapping {
 
    @JvmOverloads
    public VehicleKeyMapping(@NotNull String description, @NotNull KeyModifier modifier, @NotNull Type type, int defaultKey, @NotNull String category) {
+      this(description, modifier, type, defaultKey, category, null, 32, null);
       Intrinsics.checkNotNullParameter(description, "description");
       Intrinsics.checkNotNullParameter(modifier, "modifier");
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(category, "category");
-      this(description, modifier, type, defaultKey, category, null, 32, null);
    }
 }

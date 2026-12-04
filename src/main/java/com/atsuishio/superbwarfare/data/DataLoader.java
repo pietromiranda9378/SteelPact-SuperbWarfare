@@ -522,10 +522,10 @@ public final class DataLoader {
          boolean isKtData,
          @Nullable Consumer<Map<String, Object>> onReload
       ) {
+         super();
          Intrinsics.checkNotNullParameter(type, "type");
          Intrinsics.checkNotNullParameter(proxyMap, "proxyMap");
          Intrinsics.checkNotNullParameter(dataMap, "dataMap");
-         super();
          this.type = type;
          this.proxyMap = proxyMap;
          this.dataMap = dataMap;
@@ -561,7 +561,7 @@ public final class DataLoader {
 
       public final void setDataMap(@NotNull HashMap<String, Object> var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.dataMap = value;
+         this.dataMap = var1;
       }
 
       public final boolean getSynced() {
@@ -589,7 +589,7 @@ public final class DataLoader {
       }
 
       public final void setCachedSyncSource$superbwarfare(@Nullable HashMap<String, Object> var1) {
-         this.cachedSyncSource = value;
+         this.cachedSyncSource = var1;
       }
 
       @Nullable
@@ -598,7 +598,7 @@ public final class DataLoader {
       }
 
       public final void setCachedSyncPackets$superbwarfare(@Nullable List<DataSyncMessage> var1) {
-         this.cachedSyncPackets = value;
+         this.cachedSyncPackets = var1;
       }
 
       @NotNull

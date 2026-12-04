@@ -15,8 +15,8 @@ public final class FixedWingGroundControlGate {
    private boolean rollEnabled;
 
    public FixedWingGroundControlGate(@NotNull FixedWingHandlingProfile handling) {
-      Intrinsics.checkNotNullParameter(handling, "handling");
       super();
+      Intrinsics.checkNotNullParameter(handling, "handling");
       this.handling = handling;
       this.rotationReferenceSpeedMps = this.handling.getLiftReferenceSpeedMps()
          / Math.sqrt(

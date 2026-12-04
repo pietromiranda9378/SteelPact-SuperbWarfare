@@ -275,9 +275,9 @@ public final class JettisonedParts {
       private final int life;
 
       public Part(@NotNull AircraftDebrisMotion motion, @NotNull JettisonedParts.Visual visual, double radius, int life) {
+         super();
          Intrinsics.checkNotNullParameter(motion, "motion");
          Intrinsics.checkNotNullParameter(visual, "visual");
-         super();
          this.motion = motion;
          this.visual = visual;
          this.radius = radius;

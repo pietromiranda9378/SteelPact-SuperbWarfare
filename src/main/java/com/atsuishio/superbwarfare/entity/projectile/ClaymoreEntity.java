@@ -72,9 +72,9 @@ public class ClaymoreEntity extends Entity implements OwnableEntity {
       .multiply(0.2F, ModDamageTypes.PROJECTILE_EXPLOSION);
 
    public ClaymoreEntity(@NotNull EntityType<ClaymoreEntity> type, @NotNull Level level) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
       super.noCulling = true;
    }
 

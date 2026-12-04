@@ -20,8 +20,8 @@ public class ClientDogTagImageTooltip implements ClientTooltipComponent {
    private final ItemStack stack;
 
    public ClientDogTagImageTooltip(@NotNull DogTagImageComponent tooltip) {
-      Intrinsics.checkNotNullParameter(tooltip, "tooltip");
       super();
+      Intrinsics.checkNotNullParameter(tooltip, "tooltip");
       this.tipWidth = tooltip.getWidth();
       this.tipHeight = tooltip.getHeight();
       this.stack = tooltip.getStack();

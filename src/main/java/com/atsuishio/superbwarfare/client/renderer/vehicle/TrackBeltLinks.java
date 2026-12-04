@@ -19,8 +19,8 @@ public final class TrackBeltLinks {
    private final float[] scratch;
 
    public TrackBeltLinks(@NotNull TrackBeltPath path, int count, float pitch, float halfThickness) {
-      Intrinsics.checkNotNullParameter(path, "path");
       super();
+      Intrinsics.checkNotNullParameter(path, "path");
       this.path = path;
       this.count = count;
       this.pitch = pitch;

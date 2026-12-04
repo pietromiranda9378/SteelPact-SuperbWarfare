@@ -11,9 +11,9 @@ public final class ReticleSight {
    private final String sight;
 
    public ReticleSight(@NotNull String family, @NotNull String sight) {
+      super();
       Intrinsics.checkNotNullParameter(family, "family");
       Intrinsics.checkNotNullParameter(sight, "sight");
-      super();
       this.family = family;
       this.sight = sight;
    }

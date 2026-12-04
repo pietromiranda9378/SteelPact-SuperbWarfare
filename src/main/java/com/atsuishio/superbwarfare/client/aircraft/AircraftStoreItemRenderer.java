@@ -83,9 +83,9 @@ public final class AircraftStoreItemRenderer {
       private final BakedModel model;
 
       public Asset(@NotNull ItemStack stack, @NotNull BakedModel model) {
+         super();
          Intrinsics.checkNotNullParameter(stack, "stack");
          Intrinsics.checkNotNullParameter(model, "model");
-         super();
          this.stack = stack;
          this.model = model;
       }

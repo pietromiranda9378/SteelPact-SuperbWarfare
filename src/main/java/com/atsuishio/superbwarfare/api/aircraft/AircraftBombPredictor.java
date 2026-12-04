@@ -506,9 +506,9 @@ public final class AircraftBombPredictor {
       private final Vec3 motion;
 
       public Release(@NotNull Vec3 position, @NotNull Vec3 motion) {
+         super();
          Intrinsics.checkNotNullParameter(position, "position");
          Intrinsics.checkNotNullParameter(motion, "motion");
-         super();
          this.position = position;
          this.motion = motion;
       }

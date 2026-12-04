@@ -19,9 +19,9 @@ public final class FarVehiclePresentation {
    public FarVehiclePresentation(
       @NotNull FarVehicleSnapshot snapshot, @NotNull VehicleChassisPresentation chassis, @Nullable FarFixedWingVisualState fixedWingControls
    ) {
+      super();
       Intrinsics.checkNotNullParameter(snapshot, "snapshot");
       Intrinsics.checkNotNullParameter(chassis, "chassis");
-      super();
       this.snapshot = snapshot;
       this.chassis = chassis;
       this.fixedWingControls = fixedWingControls;
@@ -124,8 +124,8 @@ public final class FarVehiclePresentation {
 
    @JvmOverloads
    public FarVehiclePresentation(@NotNull FarVehicleSnapshot snapshot, @NotNull VehicleChassisPresentation chassis) {
+      this(snapshot, chassis, null, 4, null);
       Intrinsics.checkNotNullParameter(snapshot, "snapshot");
       Intrinsics.checkNotNullParameter(chassis, "chassis");
-      this(snapshot, chassis, null, 4, null);
    }
 }

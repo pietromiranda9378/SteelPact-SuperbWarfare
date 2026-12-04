@@ -16,10 +16,10 @@ public final class FixedWingPilotIntentKey {
    private final ResourceLocation dimension;
 
    public FixedWingPilotIntentKey(@NotNull UUID operatorUuid, int vehicleId, @NotNull UUID vehicleUuid, @NotNull ResourceLocation dimension) {
+      super();
       Intrinsics.checkNotNullParameter(operatorUuid, "operatorUuid");
       Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
       Intrinsics.checkNotNullParameter(dimension, "dimension");
-      super();
       this.operatorUuid = operatorUuid;
       this.vehicleId = vehicleId;
       this.vehicleUuid = vehicleUuid;

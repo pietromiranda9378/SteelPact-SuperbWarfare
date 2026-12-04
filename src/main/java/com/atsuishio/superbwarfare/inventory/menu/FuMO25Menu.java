@@ -110,10 +110,10 @@ public class FuMO25Menu extends EnergyMenu {
    }
 
    public FuMO25Menu(int pContainerId, @NotNull Inventory pPlayerInventory, @NotNull ContainerLevelAccess access, @NotNull ContainerEnergyData containerData) {
+      this(pContainerId, pPlayerInventory, (Container)(new SimpleContainer(1)), access, containerData);
       Intrinsics.checkNotNullParameter(pPlayerInventory, "pPlayerInventory");
       Intrinsics.checkNotNullParameter(access, "access");
       Intrinsics.checkNotNullParameter(containerData, "containerData");
-      this(pContainerId, pPlayerInventory, (Container)(new SimpleContainer(1)), access, containerData);
    }
 
    public final void setPos(int x, int y, int z) {
@@ -326,8 +326,8 @@ public class FuMO25Menu extends EnergyMenu {
 
       public static final class ParaSlot extends Slot {
       public ParaSlot(@NotNull Container pContainer, int pSlot, int pX, int pY) {
-         Intrinsics.checkNotNullParameter(pContainer, "pContainer");
          super(pContainer, pSlot, pX, pY);
+         Intrinsics.checkNotNullParameter(pContainer, "pContainer");
       }
 
       public boolean mayPlace(@NotNull ItemStack pStack) {

@@ -58,6 +58,7 @@ public final class AircraftPairView implements AircraftMountView {
       int oneSidedPosition,
       @Nullable AircraftStoreAttachment.PylonAdapter pylonAdapter
    ) {
+      super();
       Intrinsics.checkNotNullParameter(id, "id");
       Intrinsics.checkNotNullParameter(name, "name");
       Intrinsics.checkNotNullParameter(left, "left");
@@ -68,7 +69,6 @@ public final class AircraftPairView implements AircraftMountView {
       Intrinsics.checkNotNullParameter(stations, "stations");
       Intrinsics.checkNotNullParameter(rackAdapters, "rackAdapters");
       Intrinsics.checkNotNullParameter(nativeWeaponIds, "nativeWeaponIds");
-      super();
       this.id = id;
       this.name = name;
       this.left = left;

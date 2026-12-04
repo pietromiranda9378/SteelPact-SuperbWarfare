@@ -55,7 +55,7 @@ public final class AircraftGunPodGroups {
 
    public final boolean isAlias(@NotNull String name) {
       Intrinsics.checkNotNullParameter(name, "name");
-      return Intrinsics.areEqual(name, "AircraftGunPods") || StringsKt.startsWith$default(name, "AircraftGunPods:", false, 2, null);
+      return Intrinsics.areEqual(name, "AircraftGunPods") || StringsKt.startsWith(name, "AircraftGunPods:", false);
    }
 
    @NotNull
@@ -496,10 +496,10 @@ public final class AircraftGunPodGroups {
       private final GunData data;
 
       public Alias(@NotNull GunData source, int tick, @NotNull String identity, @NotNull GunData data) {
+         super();
          Intrinsics.checkNotNullParameter(source, "source");
          Intrinsics.checkNotNullParameter(identity, "identity");
          Intrinsics.checkNotNullParameter(data, "data");
-         super();
          this.source = source;
          this.tick = tick;
          this.identity = identity;

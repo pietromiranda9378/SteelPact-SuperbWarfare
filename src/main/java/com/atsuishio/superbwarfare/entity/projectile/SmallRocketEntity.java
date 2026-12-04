@@ -35,9 +35,9 @@ import org.jetbrains.annotations.Nullable;
 
 public class SmallRocketEntity extends FastThrowableProjectile implements BasicGeoProjectileEntity {
    public SmallRocketEntity(@NotNull EntityType<? extends SmallRocketEntity> type, @NotNull Level level) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
       super.noCulling = true;
       this.setDamageValue(140.0F);
       this.setExplosionDamageValue(60.0F);

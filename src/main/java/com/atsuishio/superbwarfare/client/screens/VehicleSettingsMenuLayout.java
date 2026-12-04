@@ -253,9 +253,9 @@ public final class VehicleSettingsMenuLayout {
       private final List<String> problems;
 
       public Placement(@NotNull VehicleSettingsMenuLayout.Box box, @NotNull List<String> problems) {
+         super();
          Intrinsics.checkNotNullParameter(box, "box");
          Intrinsics.checkNotNullParameter(problems, "problems");
-         super();
          this.box = box;
          this.problems = problems;
       }

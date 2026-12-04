@@ -50,8 +50,8 @@ public final class VehicleWeaponScheduleProfile {
       int roundWeight,
       int spinUpTicks
    ) {
-      Intrinsics.checkNotNullParameter(id, "id");
       super();
+      Intrinsics.checkNotNullParameter(id, "id");
       this.id = id;
       this.bulletRpm = bulletRpm;
       this.eventRpm = eventRpm;
@@ -573,7 +573,6 @@ public final class VehicleWeaponScheduleProfile {
       boolean emitNativeSound,
       int roundWeight
    ) {
-      Intrinsics.checkNotNullParameter(id, "id");
       this(
          id,
          bulletRpm,
@@ -594,6 +593,7 @@ public final class VehicleWeaponScheduleProfile {
          32768,
          null
       );
+      Intrinsics.checkNotNullParameter(id, "id");
    }
 
    @JvmOverloads
@@ -613,7 +613,6 @@ public final class VehicleWeaponScheduleProfile {
       float nineTenthsHeatPitch,
       boolean emitNativeSound
    ) {
-      Intrinsics.checkNotNullParameter(id, "id");
       this(
          id,
          bulletRpm,
@@ -634,6 +633,7 @@ public final class VehicleWeaponScheduleProfile {
          49152,
          null
       );
+      Intrinsics.checkNotNullParameter(id, "id");
    }
 
    @JvmOverloads
@@ -652,7 +652,6 @@ public final class VehicleWeaponScheduleProfile {
       float threeQuarterHeatPitch,
       float nineTenthsHeatPitch
    ) {
-      Intrinsics.checkNotNullParameter(id, "id");
       this(
          id,
          bulletRpm,
@@ -673,6 +672,7 @@ public final class VehicleWeaponScheduleProfile {
          57344,
          null
       );
+      Intrinsics.checkNotNullParameter(id, "id");
    }
 
    @JvmOverloads
@@ -690,7 +690,6 @@ public final class VehicleWeaponScheduleProfile {
       float halfHeatPitch,
       float threeQuarterHeatPitch
    ) {
-      Intrinsics.checkNotNullParameter(id, "id");
       this(
          id,
          bulletRpm,
@@ -711,6 +710,7 @@ public final class VehicleWeaponScheduleProfile {
          61440,
          null
       );
+      Intrinsics.checkNotNullParameter(id, "id");
    }
 
    @JvmOverloads
@@ -727,7 +727,6 @@ public final class VehicleWeaponScheduleProfile {
       int maxCatchUpEvents,
       float halfHeatPitch
    ) {
-      Intrinsics.checkNotNullParameter(id, "id");
       this(
          id,
          bulletRpm,
@@ -748,6 +747,7 @@ public final class VehicleWeaponScheduleProfile {
          63488,
          null
       );
+      Intrinsics.checkNotNullParameter(id, "id");
    }
 
    @JvmOverloads
@@ -763,7 +763,6 @@ public final class VehicleWeaponScheduleProfile {
       int releaseGraceTicks,
       int maxCatchUpEvents
    ) {
-      Intrinsics.checkNotNullParameter(id, "id");
       this(
          id,
          bulletRpm,
@@ -784,6 +783,7 @@ public final class VehicleWeaponScheduleProfile {
          64512,
          null
       );
+      Intrinsics.checkNotNullParameter(id, "id");
    }
 
    @JvmOverloads
@@ -798,7 +798,6 @@ public final class VehicleWeaponScheduleProfile {
       boolean preserveAcceptedCadenceAcrossPresses,
       int releaseGraceTicks
    ) {
-      Intrinsics.checkNotNullParameter(id, "id");
       this(
          id,
          bulletRpm,
@@ -819,6 +818,7 @@ public final class VehicleWeaponScheduleProfile {
          65024,
          null
       );
+      Intrinsics.checkNotNullParameter(id, "id");
    }
 
    @JvmOverloads
@@ -832,7 +832,6 @@ public final class VehicleWeaponScheduleProfile {
       boolean repeatWhileHeld,
       boolean preserveAcceptedCadenceAcrossPresses
    ) {
-      Intrinsics.checkNotNullParameter(id, "id");
       this(
          id,
          bulletRpm,
@@ -853,6 +852,7 @@ public final class VehicleWeaponScheduleProfile {
          65280,
          null
       );
+      Intrinsics.checkNotNullParameter(id, "id");
    }
 
    @JvmOverloads
@@ -865,7 +865,6 @@ public final class VehicleWeaponScheduleProfile {
       @Nullable VehicleWeaponHeatPolicy heatPolicy,
       boolean repeatWhileHeld
    ) {
-      Intrinsics.checkNotNullParameter(id, "id");
       this(
          id,
          bulletRpm,
@@ -886,6 +885,7 @@ public final class VehicleWeaponScheduleProfile {
          65408,
          null
       );
+      Intrinsics.checkNotNullParameter(id, "id");
    }
 
    @JvmOverloads
@@ -897,14 +897,14 @@ public final class VehicleWeaponScheduleProfile {
       int soundIntervalProjectiles,
       @Nullable VehicleWeaponHeatPolicy heatPolicy
    ) {
-      Intrinsics.checkNotNullParameter(id, "id");
       this(id, bulletRpm, eventRpm, projectilesPerEvent, soundIntervalProjectiles, heatPolicy, false, false, 0, 0, 0.0F, 0.0F, 0.0F, false, 0, 0, 65472, null);
+      Intrinsics.checkNotNullParameter(id, "id");
    }
 
    @JvmOverloads
    public VehicleWeaponScheduleProfile(@NotNull ResourceLocation id, int bulletRpm, int eventRpm, int projectilesPerEvent, int soundIntervalProjectiles) {
-      Intrinsics.checkNotNullParameter(id, "id");
       this(id, bulletRpm, eventRpm, projectilesPerEvent, soundIntervalProjectiles, null, false, false, 0, 0, 0.0F, 0.0F, 0.0F, false, 0, 0, 65504, null);
+      Intrinsics.checkNotNullParameter(id, "id");
    }
 
    @JvmStatic

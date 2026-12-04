@@ -24,9 +24,9 @@ import org.jetbrains.annotations.Nullable;
 
 public final class SodayoPickUpTowEntity extends GeoVehicleEntity {
    public SodayoPickUpTowEntity(@NotNull EntityType<SodayoPickUpTowEntity> type, @NotNull Level world) {
+      super(type, world);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(world, "world");
-      super(type, world);
    }
 
    @NotNull

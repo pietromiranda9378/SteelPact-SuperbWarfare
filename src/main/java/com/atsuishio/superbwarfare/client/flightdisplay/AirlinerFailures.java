@@ -327,9 +327,9 @@ public final class AirlinerFailures {
       private final long at;
 
       public Message(@NotNull String text, @NotNull AirlinerFailures.Level level, long at) {
+         super();
          Intrinsics.checkNotNullParameter(text, "text");
          Intrinsics.checkNotNullParameter(level, "level");
-         super();
          this.text = text;
          this.level = level;
          this.at = at;

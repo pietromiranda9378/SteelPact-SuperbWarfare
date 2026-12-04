@@ -44,8 +44,8 @@ public final class SonicParticleBurst {
    private final double speed;
 
    public SonicParticleBurst(@NotNull String particle, double x, double y, double z, int count, double dx, double dy, double dz, double speed) {
-      Intrinsics.checkNotNullParameter(particle, "particle");
       super();
+      Intrinsics.checkNotNullParameter(particle, "particle");
       this.particle = particle;
       this.x = x;
       this.y = y;
@@ -477,17 +477,7 @@ public final class SonicParticleBurst {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (SonicParticleBurst)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

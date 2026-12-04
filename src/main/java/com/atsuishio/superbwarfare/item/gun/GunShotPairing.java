@@ -281,8 +281,8 @@ public final class GunShotPairing {
       private final int eventRpm;
 
       public ScheduledRate(@NotNull ShootParameters parameters, int eventRpm) {
-         Intrinsics.checkNotNullParameter(parameters, "parameters");
          super();
+         Intrinsics.checkNotNullParameter(parameters, "parameters");
          this.parameters = parameters;
          this.eventRpm = eventRpm;
       }
@@ -355,8 +355,8 @@ public final class GunShotPairing {
       private final int bonus;
 
       public Spin(@NotNull ItemStack stack, int mode, int bonus) {
-         Intrinsics.checkNotNullParameter(stack, "stack");
          super();
+         Intrinsics.checkNotNullParameter(stack, "stack");
          this.stack = stack;
          this.mode = mode;
          this.bonus = bonus;
@@ -448,8 +448,8 @@ public final class GunShotPairing {
       private final int mode;
 
       public Stream(@NotNull Object gun, @Nullable String station, @Nullable UUID controller, int mode) {
-         Intrinsics.checkNotNullParameter(gun, "gun");
          super();
+         Intrinsics.checkNotNullParameter(gun, "gun");
          this.gun = gun;
          this.station = station;
          this.controller = controller;

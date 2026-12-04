@@ -22,11 +22,11 @@ public final class TestAircraftTerrain {
       @NotNull Function2<? super Integer, ? super Integer, Integer> estimate,
       @NotNull TestAircraftTerrainEstimates estimates
    ) {
+      super();
       Intrinsics.checkNotNullParameter(loaded, "loaded");
       Intrinsics.checkNotNullParameter(exact, "exact");
       Intrinsics.checkNotNullParameter(estimate, "estimate");
       Intrinsics.checkNotNullParameter(estimates, "estimates");
-      super();
       this.loaded = loaded;
       this.exact = exact;
       this.estimate = estimate;

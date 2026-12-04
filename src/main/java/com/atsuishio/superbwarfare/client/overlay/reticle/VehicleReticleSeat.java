@@ -13,9 +13,9 @@ public final class VehicleReticleSeat {
    private final Map<String, ReticleSight> weapons;
 
    public VehicleReticleSeat(int seat, @NotNull ReticleSight sight, @NotNull Map<String, ReticleSight> weapons) {
+      super();
       Intrinsics.checkNotNullParameter(sight, "sight");
       Intrinsics.checkNotNullParameter(weapons, "weapons");
-      super();
       this.seat = seat;
       this.sight = sight;
       this.weapons = weapons;

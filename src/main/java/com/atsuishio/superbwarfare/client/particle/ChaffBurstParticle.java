@@ -32,9 +32,9 @@ public final class ChaffBurstParticle extends TextureSheetParticle {
    private static final Pair<Float, Float>[] CORNERS;
 
    public ChaffBurstParticle(@NotNull ClientLevel level, double x, double y, double z, double vx, double vy, double vz, @NotNull SpriteSet sprites) {
+      super(level, x, y, z);
       Intrinsics.checkNotNullParameter(level, "level");
       Intrinsics.checkNotNullParameter(sprites, "sprites");
-      super(level, x, y, z);
       this.phase = super.random.nextFloat() * (float) (Math.PI * 2);
       Vector3f it = new Vector3f((float)vx, (float)vy, (float)vz);
       int $i$a$_let_ChaffBurstParticle$fan$1 = 0;
@@ -56,7 +56,7 @@ public final class ChaffBurstParticle extends TextureSheetParticle {
    }
 
    public final void setStrength(float var1) {
-      this.strength = value;
+      this.strength = var1;
    }
 
    @NotNull
@@ -127,8 +127,8 @@ public final class ChaffBurstParticle extends TextureSheetParticle {
       private final SpriteSet sprites;
 
       public Provider(@NotNull SpriteSet sprites) {
-         Intrinsics.checkNotNullParameter(sprites, "sprites");
          super();
+         Intrinsics.checkNotNullParameter(sprites, "sprites");
          this.sprites = sprites;
       }
 

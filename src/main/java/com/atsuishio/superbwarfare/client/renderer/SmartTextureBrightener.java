@@ -198,7 +198,7 @@ public final class SmartTextureBrightener {
             String var10002 = originalLoc.getNamespace();
             String var10003 = originalLoc.getPath();
             Intrinsics.checkNotNullExpressionValue(var10003, "getPath(...)");
-            ResourceLocation newTextureLoc = new ResourceLocation(var10002, StringsKt.replace$default(var10003, ".png", "_smartbright.png", false, 4, null));
+            ResourceLocation newTextureLoc = new ResourceLocation(var10002, StringsKt.replace(var10003, ".png", "_smartbright.png", false));
             Minecraft.getInstance().getTextureManager().register(newTextureLoc, (AbstractTexture)(new DynamicTexture(brightenedImage)));
             float usedFactor = INSTANCE.calculateDynamicBrightnessFactor(brightenedImage);
             Float var8 = usedFactor;

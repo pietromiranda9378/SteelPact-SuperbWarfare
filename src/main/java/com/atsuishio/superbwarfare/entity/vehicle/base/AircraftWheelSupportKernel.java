@@ -40,8 +40,8 @@ public final class AircraftWheelSupportKernel {
    public static final double CONTACT_EPSILON = 0.003;
 
    public AircraftWheelSupportKernel(@NotNull Function3<? super List<OBBInfo>, ? super Vec3, ? super Vec3, AircraftWheelSupportKernel.Probe> query) {
-      Intrinsics.checkNotNullParameter(query, "query");
       super();
+      Intrinsics.checkNotNullParameter(query, "query");
       this.query = query;
    }
 
@@ -717,9 +717,9 @@ public final class AircraftWheelSupportKernel {
       private final Vec3 point;
 
       public Contact(@NotNull AircraftWheelGeometry.Wheel wheel, @NotNull Vec3 point) {
+         super();
          Intrinsics.checkNotNullParameter(wheel, "wheel");
          Intrinsics.checkNotNullParameter(point, "point");
-         super();
          this.wheel = wheel;
          this.point = point;
       }
@@ -796,8 +796,8 @@ public final class AircraftWheelSupportKernel {
       private final boolean complete;
 
       public Contacts(@NotNull List<AircraftWheelSupportKernel.Contact> rows, boolean complete) {
-         Intrinsics.checkNotNullParameter(rows, "rows");
          super();
+         Intrinsics.checkNotNullParameter(rows, "rows");
          this.rows = rows;
          this.complete = complete;
       }
@@ -941,9 +941,9 @@ public final class AircraftWheelSupportKernel {
       private final AircraftWheelSupportKernel.Contacts contacts;
 
       public Plan(@NotNull Matrix4d frame, double deltaPitch, @NotNull AircraftWheelSupportKernel.Contacts contacts) {
+         super();
          Intrinsics.checkNotNullParameter(frame, "frame");
          Intrinsics.checkNotNullParameter(contacts, "contacts");
-         super();
          this.frame = frame;
          this.deltaPitch = deltaPitch;
          this.contacts = contacts;

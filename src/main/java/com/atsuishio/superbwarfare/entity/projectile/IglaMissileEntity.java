@@ -53,9 +53,9 @@ public class IglaMissileEntity extends MissileProjectile implements BasicGeoProj
    private static final double FLARE_GATE_HALF_DEG = 30.0;
 
    public IglaMissileEntity(@NotNull EntityType<? extends IglaMissileEntity> type, @NotNull Level level) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
       super.noCulling = true;
    }
 

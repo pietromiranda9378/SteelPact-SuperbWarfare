@@ -52,9 +52,9 @@ public final class EntitySyncMessage extends ClientPacketPayload {
    private static final KSerializer<Object>[] $childSerializers;
 
    public EntitySyncMessage(@NotNull ResourceLocation dim, @NotNull List<EntitySyncMessage.SyncedEntity> list, boolean friendly) {
+      super();
       Intrinsics.checkNotNullParameter(dim, "dim");
       Intrinsics.checkNotNullParameter(list, "list");
-      super();
       this.dim = dim;
       this.list = list;
       this.friendly = friendly;
@@ -254,17 +254,7 @@ public final class EntitySyncMessage extends ClientPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (EntitySyncMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(
@@ -307,11 +297,11 @@ public final class EntitySyncMessage extends ClientPacketPayload {
       private final Tag tag;
 
       public SyncedEntity(int id, @NotNull ResourceLocation type, @NotNull Vec3 pos, @NotNull Vec3 motion, @NotNull Tag tag) {
+         super();
          Intrinsics.checkNotNullParameter(type, "type");
          Intrinsics.checkNotNullParameter(pos, "pos");
          Intrinsics.checkNotNullParameter(motion, "motion");
          Intrinsics.checkNotNullParameter(tag, "tag");
-         super();
          this.id = id;
          this.type = type;
          this.pos = pos;
@@ -559,17 +549,7 @@ public final class EntitySyncMessage extends ClientPacketPayload {
             return DefaultImpls.typeParametersSerializers(this);
          }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public void serialize(Encoder encoder, Object value) {
-            this.serialize(encoder, (EntitySyncMessage.SyncedEntity)value);
-         }
 
-         // $VF: synthetic method
-         // $VF: bridge method
-         public Object deserialize(Decoder decoder) {
-            return this.deserialize(decoder);
-         }
 
          static {
             PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

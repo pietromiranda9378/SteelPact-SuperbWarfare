@@ -29,8 +29,8 @@ public final class VehicleRenderBackendHost {
    public static final int MAX_ENTITY_RENDER_FAILURES = 3;
 
    public VehicleRenderBackendHost(@NotNull Context rendererContext) {
-      Intrinsics.checkNotNullParameter(rendererContext, "rendererContext");
       super();
+      Intrinsics.checkNotNullParameter(rendererContext, "rendererContext");
       this.rendererContext = rendererContext;
       this.instances = new HashMap<>();
       this.unavailable = new HashSet<>();

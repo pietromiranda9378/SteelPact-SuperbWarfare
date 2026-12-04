@@ -38,10 +38,10 @@ public final class TrackAutoProfile {
       @NotNull List<String> rightOrder,
       float farLinksBlocks
    ) {
+      super();
       Intrinsics.checkNotNullParameter(radii, "radii");
       Intrinsics.checkNotNullParameter(leftOrder, "leftOrder");
       Intrinsics.checkNotNullParameter(rightOrder, "rightOrder");
-      super();
       this.enabled = enabled;
       this.offsetX = offsetX;
       this.offsetY = offsetY;
@@ -259,23 +259,23 @@ public final class TrackAutoProfile {
    public TrackAutoProfile(
       boolean enabled, float offsetX, float offsetY, @NotNull Map<String, Float> radii, @NotNull List<String> leftOrder, @NotNull List<String> rightOrder
    ) {
+      this(enabled, offsetX, offsetY, radii, leftOrder, rightOrder, 0.0F, 64, null);
       Intrinsics.checkNotNullParameter(radii, "radii");
       Intrinsics.checkNotNullParameter(leftOrder, "leftOrder");
       Intrinsics.checkNotNullParameter(rightOrder, "rightOrder");
-      this(enabled, offsetX, offsetY, radii, leftOrder, rightOrder, 0.0F, 64, null);
    }
 
    @JvmOverloads
    public TrackAutoProfile(boolean enabled, float offsetX, float offsetY, @NotNull Map<String, Float> radii, @NotNull List<String> leftOrder) {
+      this(enabled, offsetX, offsetY, radii, leftOrder, null, 0.0F, 96, null);
       Intrinsics.checkNotNullParameter(radii, "radii");
       Intrinsics.checkNotNullParameter(leftOrder, "leftOrder");
-      this(enabled, offsetX, offsetY, radii, leftOrder, null, 0.0F, 96, null);
    }
 
    @JvmOverloads
    public TrackAutoProfile(boolean enabled, float offsetX, float offsetY, @NotNull Map<String, Float> radii) {
-      Intrinsics.checkNotNullParameter(radii, "radii");
       this(enabled, offsetX, offsetY, radii, null, null, 0.0F, 112, null);
+      Intrinsics.checkNotNullParameter(radii, "radii");
    }
 
    @JvmOverloads

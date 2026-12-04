@@ -77,7 +77,7 @@ public class LungeMineRenderer extends GeoItemRenderer<LungeMine> {
    }
 
    public final void setTransformType(@Nullable ItemDisplayContext var1) {
-      this.transformType = value;
+      this.transformType = var1;
    }
 
    @Nullable

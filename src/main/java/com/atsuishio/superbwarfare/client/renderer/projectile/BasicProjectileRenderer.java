@@ -58,8 +58,8 @@ public class BasicProjectileRenderer<T extends Entity & BasicGeoProjectileEntity
    private static final boolean DIAGNOSTICS = Boolean.getBoolean("bvp.diagnostics.scenarios");
 
    public BasicProjectileRenderer(@NotNull Context manager) {
-      Intrinsics.checkNotNullParameter(manager, "manager");
       super(manager);
+      Intrinsics.checkNotNullParameter(manager, "manager");
       this.visualHost = new ProjectileVisualRenderHost(manager);
       this.diagnosticSamples = new WeakHashMap<>();
       this.textures = new IdentityHashMap<>();

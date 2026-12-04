@@ -65,9 +65,9 @@ public class TargetEntity extends LivingEntity {
    private static final DamageModifier DAMAGE_MODIFIER;
 
    public TargetEntity(@NotNull EntityType<TargetEntity> type, @NotNull Level level) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
       this.animationInstance = this.level().isClientSide ? new TargetAnimationInstance(this) : null;
       super.noCulling = true;
    }

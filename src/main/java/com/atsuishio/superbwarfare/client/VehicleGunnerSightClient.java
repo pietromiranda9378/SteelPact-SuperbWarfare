@@ -480,9 +480,9 @@ public final class VehicleGunnerSightClient {
       private final double rangeBlocks;
 
       public DesiredAim(@NotNull Vec3 point, @NotNull Vec3 fallback, double rangeBlocks) {
+         super();
          Intrinsics.checkNotNullParameter(point, "point");
          Intrinsics.checkNotNullParameter(fallback, "fallback");
-         super();
          this.point = point;
          this.fallback = fallback;
          this.rangeBlocks = rangeBlocks;
@@ -551,9 +551,9 @@ public final class VehicleGunnerSightClient {
       private final double range;
 
       public Sight(@NotNull Vec3 origin, @NotNull Vec3 direction, double range) {
+         super();
          Intrinsics.checkNotNullParameter(origin, "origin");
          Intrinsics.checkNotNullParameter(direction, "direction");
-         super();
          this.origin = origin;
          this.direction = direction;
          this.range = range;

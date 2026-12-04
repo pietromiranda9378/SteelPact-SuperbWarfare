@@ -46,9 +46,9 @@ public class ArtilleryIndicatorScreen extends Screen {
    private static final ResourceLocation TEXTURE = Mod.Companion.loc("textures/gui/artillery_indicator.png");
 
    public ArtilleryIndicatorScreen(@NotNull ItemStack stack, @NotNull InteractionHand hand) {
+      super((Component)Component.translatable("item.superbwarfare.artillery_indicator"));
       Intrinsics.checkNotNullParameter(stack, "stack");
       Intrinsics.checkNotNullParameter(hand, "hand");
-      super((Component)Component.translatable("item.superbwarfare.artillery_indicator"));
       this.stack = stack;
       this.hand = hand;
       this.imageWidth = 176;
@@ -70,7 +70,7 @@ public class ArtilleryIndicatorScreen extends Screen {
 
    public final void setPosX(@NotNull EditBox var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.posX = value;
+      this.posX = var1;
    }
 
    @NotNull
@@ -85,7 +85,7 @@ public class ArtilleryIndicatorScreen extends Screen {
 
    public final void setPosY(@NotNull EditBox var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.posY = value;
+      this.posY = var1;
    }
 
    @NotNull
@@ -100,7 +100,7 @@ public class ArtilleryIndicatorScreen extends Screen {
 
    public final void setPosZ(@NotNull EditBox var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.posZ = value;
+      this.posZ = var1;
    }
 
    @NotNull
@@ -115,7 +115,7 @@ public class ArtilleryIndicatorScreen extends Screen {
 
    public final void setRadius(@NotNull EditBox var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.radius = value;
+      this.radius = var1;
    }
 
    public final boolean isDepressed() {
@@ -123,7 +123,7 @@ public class ArtilleryIndicatorScreen extends Screen {
    }
 
    public final void setDepressed(boolean var1) {
-      this.isDepressed = value;
+      this.isDepressed = var1;
    }
 
    protected final int getImageWidth() {

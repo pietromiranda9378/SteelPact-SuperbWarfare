@@ -30,11 +30,11 @@ public final class TurretWreckVisualContext {
       int packedLight,
       int packedOverlay
    ) {
+      super();
       Intrinsics.checkNotNullParameter(visualId, "visualId");
       Intrinsics.checkNotNullParameter(wreckEntity, "wreckEntity");
       Intrinsics.checkNotNullParameter(poseStack, "poseStack");
       Intrinsics.checkNotNullParameter(bufferSource, "bufferSource");
-      super();
       this.visualId = visualId;
       this.wreckEntity = wreckEntity;
       this.poseStack = poseStack;

@@ -515,10 +515,10 @@ public final class VehicleSightConvergence {
       private final Vec3 muzzle;
 
       public TurretBoreGeometry(@NotNull Vec3 ring, @NotNull Vec3 trunnion, @NotNull Vec3 muzzle) {
+         super();
          Intrinsics.checkNotNullParameter(ring, "ring");
          Intrinsics.checkNotNullParameter(trunnion, "trunnion");
          Intrinsics.checkNotNullParameter(muzzle, "muzzle");
-         super();
          this.ring = ring;
          this.trunnion = trunnion;
          this.muzzle = muzzle;
@@ -556,11 +556,11 @@ public final class VehicleSightConvergence {
          @NotNull Vec3 ringWorld,
          @NotNull Vec3 trunnionWorld
       ) {
+         super();
          Intrinsics.checkNotNullParameter(base, "base");
          Intrinsics.checkNotNullParameter(geometry, "geometry");
          Intrinsics.checkNotNullParameter(ringWorld, "ringWorld");
          Intrinsics.checkNotNullParameter(trunnionWorld, "trunnionWorld");
-         super();
          this.base = base;
          this.geometry = geometry;
          this.ringWorld = ringWorld;

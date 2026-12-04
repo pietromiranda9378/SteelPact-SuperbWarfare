@@ -43,13 +43,13 @@ public final class AircraftDefinitionView {
       int maxWeaponsPerPylon,
       @NotNull AircraftLoadoutRules loadoutRules
    ) {
+      super();
       Intrinsics.checkNotNullParameter(name, "name");
       Intrinsics.checkNotNullParameter(builtIn, "builtIn");
       Intrinsics.checkNotNullParameter(pairs, "pairs");
       Intrinsics.checkNotNullParameter(neutralGroups, "neutralGroups");
       Intrinsics.checkNotNullParameter(singles, "singles");
       Intrinsics.checkNotNullParameter(loadoutRules, "loadoutRules");
-      super();
       this.name = name;
       this.builtIn = builtIn;
       this.pairs = pairs;
@@ -336,12 +336,12 @@ public final class AircraftDefinitionView {
       double maxPayloadKg,
       int maxWeaponsPerPylon
    ) {
+      this(name, builtIn, pairs, pod, neutralGroups, singles, maxPayloadKg, maxWeaponsPerPylon, null, 256, null);
       Intrinsics.checkNotNullParameter(name, "name");
       Intrinsics.checkNotNullParameter(builtIn, "builtIn");
       Intrinsics.checkNotNullParameter(pairs, "pairs");
       Intrinsics.checkNotNullParameter(neutralGroups, "neutralGroups");
       Intrinsics.checkNotNullParameter(singles, "singles");
-      this(name, builtIn, pairs, pod, neutralGroups, singles, maxPayloadKg, maxWeaponsPerPylon, null, 256, null);
    }
 
    @JvmOverloads
@@ -354,12 +354,12 @@ public final class AircraftDefinitionView {
       @NotNull List<AircraftSingleView> singles,
       double maxPayloadKg
    ) {
+      this(name, builtIn, pairs, pod, neutralGroups, singles, maxPayloadKg, 0, null, 384, null);
       Intrinsics.checkNotNullParameter(name, "name");
       Intrinsics.checkNotNullParameter(builtIn, "builtIn");
       Intrinsics.checkNotNullParameter(pairs, "pairs");
       Intrinsics.checkNotNullParameter(neutralGroups, "neutralGroups");
       Intrinsics.checkNotNullParameter(singles, "singles");
-      this(name, builtIn, pairs, pod, neutralGroups, singles, maxPayloadKg, 0, null, 384, null);
    }
 
    @JvmOverloads
@@ -371,12 +371,12 @@ public final class AircraftDefinitionView {
       @NotNull Map<String, ? extends List<String>> neutralGroups,
       @NotNull List<AircraftSingleView> singles
    ) {
+      this(name, builtIn, pairs, pod, neutralGroups, singles, 0.0, 0, null, 448, null);
       Intrinsics.checkNotNullParameter(name, "name");
       Intrinsics.checkNotNullParameter(builtIn, "builtIn");
       Intrinsics.checkNotNullParameter(pairs, "pairs");
       Intrinsics.checkNotNullParameter(neutralGroups, "neutralGroups");
       Intrinsics.checkNotNullParameter(singles, "singles");
-      this(name, builtIn, pairs, pod, neutralGroups, singles, 0.0, 0, null, 448, null);
    }
 
    @JvmOverloads
@@ -387,10 +387,10 @@ public final class AircraftDefinitionView {
       @Nullable AircraftPodView pod,
       @NotNull Map<String, ? extends List<String>> neutralGroups
    ) {
+      this(name, builtIn, pairs, pod, neutralGroups, null, 0.0, 0, null, 480, null);
       Intrinsics.checkNotNullParameter(name, "name");
       Intrinsics.checkNotNullParameter(builtIn, "builtIn");
       Intrinsics.checkNotNullParameter(pairs, "pairs");
       Intrinsics.checkNotNullParameter(neutralGroups, "neutralGroups");
-      this(name, builtIn, pairs, pod, neutralGroups, null, 0.0, 0, null, 480, null);
    }
 }

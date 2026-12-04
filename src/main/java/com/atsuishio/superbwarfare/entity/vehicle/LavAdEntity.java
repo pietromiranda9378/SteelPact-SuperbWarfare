@@ -22,9 +22,9 @@ public final class LavAdEntity extends GeoVehicleEntity {
    public static final float FULL_TURN = (float) (Math.PI * 2);
 
    public LavAdEntity(@NotNull EntityType<LavAdEntity> type, @NotNull Level world) {
+      super(type, world);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(world, "world");
-      super(type, world);
    }
 
    public final float getBarrelSpin() {
@@ -32,7 +32,7 @@ public final class LavAdEntity extends GeoVehicleEntity {
    }
 
    public final void setBarrelSpin(float var1) {
-      this.barrelSpin = value;
+      this.barrelSpin = var1;
    }
 
    public final float getBarrelSpinO() {
@@ -40,7 +40,7 @@ public final class LavAdEntity extends GeoVehicleEntity {
    }
 
    public final void setBarrelSpinO(float var1) {
-      this.barrelSpinO = value;
+      this.barrelSpinO = var1;
    }
 
    @NotNull

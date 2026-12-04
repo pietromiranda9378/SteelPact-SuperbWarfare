@@ -689,10 +689,10 @@ public final class VehicleCcipPresentation {
          int selectedWeaponIndex,
          @NotNull String weaponName
       ) {
+         super();
          Intrinsics.checkNotNullParameter(playerUuid, "playerUuid");
          Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
          Intrinsics.checkNotNullParameter(weaponName, "weaponName");
-         super();
          this.levelIdentity = levelIdentity;
          this.playerUuid = playerUuid;
          this.vehicleId = vehicleId;
@@ -928,10 +928,10 @@ public final class VehicleCcipPresentation {
       private final NominalShotResult result;
 
       public View(@NotNull UUID vehicleUuid, int seatIndex, int selectedWeaponIndex, @NotNull String weaponName, @NotNull NominalShotResult result) {
+         super();
          Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
          Intrinsics.checkNotNullParameter(weaponName, "weaponName");
          Intrinsics.checkNotNullParameter(result, "result");
-         super();
          this.vehicleUuid = vehicleUuid;
          this.seatIndex = seatIndex;
          this.selectedWeaponIndex = selectedWeaponIndex;

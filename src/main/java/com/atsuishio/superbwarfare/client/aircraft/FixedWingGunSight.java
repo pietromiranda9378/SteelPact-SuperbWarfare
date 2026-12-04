@@ -413,18 +413,18 @@ public final class FixedWingGunSight {
          if (var6 != null) {
             List seat = var6;
             String var7;
-            if (StringsKt.contains$default(weaponName, "_left", false, 2, null)) {
-               var7 = StringsKt.replaceFirst$default(weaponName, "_left", "_right", false, 4, null);
-            } else if (StringsKt.contains$default(weaponName, "_right", false, 2, null)) {
-               var7 = StringsKt.replaceFirst$default(weaponName, "_right", "_left", false, 4, null);
-            } else if (StringsKt.contains$default(weaponName, "Left", false, 2, null)) {
-               var7 = StringsKt.replaceFirst$default(weaponName, "Left", "Right", false, 4, null);
+            if (StringsKt.contains(weaponName, "_left", false)) {
+               var7 = StringsKt.replaceFirst(weaponName, "_left", "_right", false);
+            } else if (StringsKt.contains(weaponName, "_right", false)) {
+               var7 = StringsKt.replaceFirst(weaponName, "_right", "_left", false);
+            } else if (StringsKt.contains(weaponName, "Left", false)) {
+               var7 = StringsKt.replaceFirst(weaponName, "Left", "Right", false);
             } else {
-               if (!StringsKt.contains$default(weaponName, "Right", false, 2, null)) {
+               if (!StringsKt.contains(weaponName, "Right", false)) {
                   return false;
                }
 
-               var7 = StringsKt.replaceFirst$default(weaponName, "Right", "Left", false, 4, null);
+               var7 = StringsKt.replaceFirst(weaponName, "Right", "Left", false);
             }
 
             String opposite = var7;
@@ -515,8 +515,8 @@ public final class FixedWingGunSight {
       private final boolean gunSolved;
 
       public Sight(@NotNull Vec3 point, double range, boolean gunSolved) {
-         Intrinsics.checkNotNullParameter(point, "point");
          super();
+         Intrinsics.checkNotNullParameter(point, "point");
          this.point = point;
          this.range = range;
          this.gunSolved = gunSolved;

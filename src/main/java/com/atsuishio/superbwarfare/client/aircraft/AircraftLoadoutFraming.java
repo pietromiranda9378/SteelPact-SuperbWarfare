@@ -557,8 +557,8 @@ public final class AircraftLoadoutFraming {
       private final float yaw;
 
       public Fit(@NotNull Vec3 position, double distance, float pitch, float yaw) {
-         Intrinsics.checkNotNullParameter(position, "position");
          super();
+         Intrinsics.checkNotNullParameter(position, "position");
          this.position = position;
          this.distance = distance;
          this.pitch = pitch;
@@ -679,9 +679,9 @@ public final class AircraftLoadoutFraming {
       private final int wingSide;
 
       public LocalBox(@NotNull Vec3 min, @NotNull Vec3 max, int wingSide) {
+         super();
          Intrinsics.checkNotNullParameter(min, "min");
          Intrinsics.checkNotNullParameter(max, "max");
-         super();
          this.min = min;
          this.max = max;
          this.wingSide = wingSide;
@@ -809,9 +809,9 @@ public final class AircraftLoadoutFraming {
       private final List<Vec3> localPoints;
 
       public WingTarget(@NotNull Vec3 localCenter, @NotNull List<? extends Vec3> localPoints) {
+         super();
          Intrinsics.checkNotNullParameter(localCenter, "localCenter");
          Intrinsics.checkNotNullParameter(localPoints, "localPoints");
-         super();
          this.localCenter = localCenter;
          this.localPoints = localPoints;
       }

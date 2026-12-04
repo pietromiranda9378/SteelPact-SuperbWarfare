@@ -182,8 +182,8 @@ public final class DisplayPalette {
       int background,
       int dim
    ) {
-      Intrinsics.checkNotNullParameter(id, "id");
       super();
+      Intrinsics.checkNotNullParameter(id, "id");
       this.id = id;
       this.crt = crt;
       this.monochrome = monochrome;

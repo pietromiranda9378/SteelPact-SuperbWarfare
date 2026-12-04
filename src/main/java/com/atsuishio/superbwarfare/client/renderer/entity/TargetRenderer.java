@@ -39,8 +39,8 @@ public final class TargetRenderer extends EntityRenderer<TargetEntity> {
    );
 
    public TargetRenderer(@NotNull Context renderManager) {
-      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
       super(renderManager);
+      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
    }
 
    @NotNull

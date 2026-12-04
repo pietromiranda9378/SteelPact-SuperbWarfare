@@ -882,8 +882,8 @@ public final class RoundManager {
       private final IntArrayList removed;
 
       public Out(@NotNull ServerPlayer player) {
-         Intrinsics.checkNotNullParameter(player, "player");
          super();
+         Intrinsics.checkNotNullParameter(player, "player");
          this.player = player;
          this.spawns = new ArrayList<>();
          this.removed = new IntArrayList();
@@ -921,9 +921,9 @@ public final class RoundManager {
       private long chunk;
 
       public Round(@NotNull Entity entity, @NotNull RoundManager.Rounds rounds) {
+         super();
          Intrinsics.checkNotNullParameter(entity, "entity");
          Intrinsics.checkNotNullParameter(rounds, "rounds");
-         super();
          this.entity = entity;
          this.rounds = rounds;
          this.skipTick = Long.MIN_VALUE;
@@ -948,7 +948,7 @@ public final class RoundManager {
       }
 
       public final void setSkipTick(long var1) {
-         this.skipTick = value;
+         this.skipTick = var1;
       }
 
       @NotNull
@@ -967,7 +967,7 @@ public final class RoundManager {
       }
 
       public final void setRecord(@Nullable byte[] var1) {
-         this.record = value;
+         this.record = var1;
       }
 
       public final long getRecordTick() {
@@ -975,7 +975,7 @@ public final class RoundManager {
       }
 
       public final void setRecordTick(long var1) {
-         this.recordTick = value;
+         this.recordTick = var1;
       }
 
       public final long getChunk() {
@@ -983,7 +983,7 @@ public final class RoundManager {
       }
 
       public final void setChunk(long var1) {
-         this.chunk = value;
+         this.chunk = var1;
       }
 
       public void onMove() {
@@ -1012,8 +1012,8 @@ public final class RoundManager {
       private boolean holes;
 
       public Rounds(@NotNull ServerLevel level) {
-         Intrinsics.checkNotNullParameter(level, "level");
          super();
+         Intrinsics.checkNotNullParameter(level, "level");
          this.level = level;
          this.list = new ArrayList<>();
          this.byId = new Int2ObjectOpenHashMap();
@@ -1051,7 +1051,7 @@ public final class RoundManager {
       }
 
       public final void setHoles(boolean var1) {
-         this.holes = value;
+         this.holes = var1;
       }
 
       public final void index(@NotNull RoundManager.Round round) {

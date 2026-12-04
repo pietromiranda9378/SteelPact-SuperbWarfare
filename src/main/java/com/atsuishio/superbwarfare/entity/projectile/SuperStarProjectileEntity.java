@@ -48,9 +48,9 @@ public class SuperStarProjectileEntity extends FastThrowableProjectile {
    private int tick;
 
    public SuperStarProjectileEntity(@NotNull EntityType<? extends SuperStarProjectileEntity> type, @NotNull Level world) {
+      super(type, world);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(world, "world");
-      super(type, world);
       super.noCulling = true;
    }
 
@@ -59,7 +59,7 @@ public class SuperStarProjectileEntity extends FastThrowableProjectile {
    }
 
    public final void setTickO(int var1) {
-      this.tickO = value;
+      this.tickO = var1;
    }
 
    public final int getTick() {
@@ -67,7 +67,7 @@ public class SuperStarProjectileEntity extends FastThrowableProjectile {
    }
 
    public final void setTick(int var1) {
-      this.tick = value;
+      this.tick = var1;
    }
 
    @NotNull

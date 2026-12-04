@@ -31,8 +31,8 @@ public final class RamWarningScreen extends Screen {
    private Button cancelButton;
 
    public RamWarningScreen(@NotNull Screen parent, long maximumHeap) {
-      Intrinsics.checkNotNullParameter(parent, "parent");
       super((Component)Component.literal("Bert’s Vehicle Pack: low memory"));
+      Intrinsics.checkNotNullParameter(parent, "parent");
       this.parent = parent;
       this.maximumHeap = maximumHeap;
       this.message = MultiLineLabel.EMPTY;

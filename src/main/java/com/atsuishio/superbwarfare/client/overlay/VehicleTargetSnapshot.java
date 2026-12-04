@@ -23,11 +23,11 @@ public final class VehicleTargetSnapshot {
    public VehicleTargetSnapshot(
       @NotNull VehicleEntity target, double range, @NotNull Vec3 tracePosition, @NotNull Vec3 traceDirection, @NotNull VehicleTargetTraceSource traceSource
    ) {
+      super();
       Intrinsics.checkNotNullParameter(target, "target");
       Intrinsics.checkNotNullParameter(tracePosition, "tracePosition");
       Intrinsics.checkNotNullParameter(traceDirection, "traceDirection");
       Intrinsics.checkNotNullParameter(traceSource, "traceSource");
-      super();
       this.target = target;
       this.range = range;
       this.tracePosition = tracePosition;

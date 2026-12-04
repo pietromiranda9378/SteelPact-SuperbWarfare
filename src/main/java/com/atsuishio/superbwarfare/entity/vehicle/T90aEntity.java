@@ -23,9 +23,9 @@ import software.bernie.geckolib.core.object.PlayState;
 
 public final class T90aEntity extends GeoVehicleEntity {
    public T90aEntity(@NotNull EntityType<T90aEntity> type, @NotNull Level world) {
+      super(type, world);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(world, "world");
-      super(type, world);
    }
 
    @NotNull

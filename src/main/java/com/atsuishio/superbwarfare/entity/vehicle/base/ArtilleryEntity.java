@@ -81,9 +81,9 @@ public class ArtilleryEntity extends GeoVehicleEntity {
    public static final EntityDataAccessor<Boolean> LOCK_TURRET;
 
    public ArtilleryEntity(@NotNull EntityType<?> type, @NotNull Level world) {
+      super(type, world);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(world, "world");
-      super(type, world);
       int var3 = Math.max(4, this.getMaxBarrel());
       ArrayList var4 = new ArrayList(var3);
 

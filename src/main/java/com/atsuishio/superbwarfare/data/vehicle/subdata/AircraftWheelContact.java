@@ -60,12 +60,11 @@ public final class AircraftWheelContact {
 
    public final void setId(@NotNull String var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.id = value;
+      this.id = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Id")
    public static void getId$annotations() {
    }
 
@@ -76,12 +75,11 @@ public final class AircraftWheelContact {
 
    public final void setGroup(@NotNull AircraftWheelContactGroup var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.group = value;
+      this.group = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Group")
    public static void getGroup$annotations() {
    }
 
@@ -92,12 +90,11 @@ public final class AircraftWheelContact {
 
    public final void setPosition(@NotNull Vec3 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.position = value;
+      this.position = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Position")
    public static void getPosition$annotations() {
    }
 
@@ -107,12 +104,11 @@ public final class AircraftWheelContact {
    }
 
    public final void setBounds(@Nullable AircraftTerrainBox var1) {
-      this.bounds = value;
+      this.bounds = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Bounds")
    public static void getBounds$annotations() {
    }
 
@@ -305,17 +301,7 @@ public final class AircraftWheelContact {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (AircraftWheelContact)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

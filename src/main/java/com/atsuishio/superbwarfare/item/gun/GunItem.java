@@ -131,8 +131,8 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
    private static final String PROJECTILE_SHOT_SEQUENCES_TAG = "SBWProjectileShotSequences";
 
    public GunItem(@NotNull Properties properties) {
-      Intrinsics.checkNotNullParameter(properties, "properties");
       super(properties.stacksTo(1));
+      Intrinsics.checkNotNullParameter(properties, "properties");
       RandomSource var10001 = RandomSource.create();
       Intrinsics.checkNotNullExpressionValue(var10001, "create(...)");
       this.random = var10001;
@@ -1490,9 +1490,9 @@ public abstract class GunItem extends Item implements ItemScreenProvider, Proper
       private final long next;
 
       public ShotSequenceReservation(@NotNull Entity source, @NotNull String key, long previous, long next) {
+         super();
          Intrinsics.checkNotNullParameter(source, "source");
          Intrinsics.checkNotNullParameter(key, "key");
-         super();
          this.source = source;
          this.key = key;
          this.previous = previous;

@@ -2888,9 +2888,9 @@ public final class AircraftStoreAttachment {
 
       @JvmOverloads
       public AdapterPlacement(int position, @NotNull Vec3 point, @NotNull AircraftStoreAttachment.RackAdapter adapter, @Nullable Vec3 rotationDeg) {
+         super();
          Intrinsics.checkNotNullParameter(point, "point");
          Intrinsics.checkNotNullParameter(adapter, "adapter");
-         super();
          this.position = position;
          this.point = point;
          this.adapter = adapter;
@@ -3023,9 +3023,9 @@ public final class AircraftStoreAttachment {
 
       @JvmOverloads
       public AdapterPlacement(int position, @NotNull Vec3 point, @NotNull AircraftStoreAttachment.RackAdapter adapter) {
+         this(position, point, adapter, null, 8, null);
          Intrinsics.checkNotNullParameter(point, "point");
          Intrinsics.checkNotNullParameter(adapter, "adapter");
-         this(position, point, adapter, null, 8, null);
       }
    }
 
@@ -3056,10 +3056,10 @@ public final class AircraftStoreAttachment {
          @NotNull Vec3 launchOffset,
          boolean launchOffsetOverride
       ) {
+         super();
          Intrinsics.checkNotNullParameter(top, "top");
          Intrinsics.checkNotNullParameter(modelForward, "modelForward");
          Intrinsics.checkNotNullParameter(launchOffset, "launchOffset");
-         super();
          this.top = top;
          this.left = left;
          this.right = right;
@@ -3384,48 +3384,48 @@ public final class AircraftStoreAttachment {
          double scale,
          @NotNull Vec3 launchOffset
       ) {
+         this(top, left, right, axis, modelForward, scale, launchOffset, false, 128, null);
          Intrinsics.checkNotNullParameter(top, "top");
          Intrinsics.checkNotNullParameter(modelForward, "modelForward");
          Intrinsics.checkNotNullParameter(launchOffset, "launchOffset");
-         this(top, left, right, axis, modelForward, scale, launchOffset, false, 128, null);
       }
 
       @JvmOverloads
       public Anchors(@NotNull Vec3 top, @Nullable Vec3 left, @Nullable Vec3 right, @Nullable Vec3 axis, @NotNull String modelForward, double scale) {
+         this(top, left, right, axis, modelForward, scale, null, false, 192, null);
          Intrinsics.checkNotNullParameter(top, "top");
          Intrinsics.checkNotNullParameter(modelForward, "modelForward");
-         this(top, left, right, axis, modelForward, scale, null, false, 192, null);
       }
 
       @JvmOverloads
       public Anchors(@NotNull Vec3 top, @Nullable Vec3 left, @Nullable Vec3 right, @Nullable Vec3 axis, @NotNull String modelForward) {
+         this(top, left, right, axis, modelForward, 0.0, null, false, 224, null);
          Intrinsics.checkNotNullParameter(top, "top");
          Intrinsics.checkNotNullParameter(modelForward, "modelForward");
-         this(top, left, right, axis, modelForward, 0.0, null, false, 224, null);
       }
 
       @JvmOverloads
       public Anchors(@NotNull Vec3 top, @Nullable Vec3 left, @Nullable Vec3 right, @Nullable Vec3 axis) {
-         Intrinsics.checkNotNullParameter(top, "top");
          this(top, left, right, axis, null, 0.0, null, false, 240, null);
+         Intrinsics.checkNotNullParameter(top, "top");
       }
 
       @JvmOverloads
       public Anchors(@NotNull Vec3 top, @Nullable Vec3 left, @Nullable Vec3 right) {
-         Intrinsics.checkNotNullParameter(top, "top");
          this(top, left, right, null, null, 0.0, null, false, 248, null);
+         Intrinsics.checkNotNullParameter(top, "top");
       }
 
       @JvmOverloads
       public Anchors(@NotNull Vec3 top, @Nullable Vec3 left) {
-         Intrinsics.checkNotNullParameter(top, "top");
          this(top, left, null, null, null, 0.0, null, false, 252, null);
+         Intrinsics.checkNotNullParameter(top, "top");
       }
 
       @JvmOverloads
       public Anchors(@NotNull Vec3 top) {
-         Intrinsics.checkNotNullParameter(top, "top");
          this(top, null, null, null, null, 0.0, null, false, 254, null);
+         Intrinsics.checkNotNullParameter(top, "top");
       }
 
       @JvmOverloads
@@ -3595,9 +3595,9 @@ public final class AircraftStoreAttachment {
       private final List<AircraftStoreAttachment.AdapterPlacement> adapters;
 
       public Layout(@NotNull List<AircraftStoreAttachment.Placement> placements, @NotNull List<AircraftStoreAttachment.AdapterPlacement> adapters) {
+         super();
          Intrinsics.checkNotNullParameter(placements, "placements");
          Intrinsics.checkNotNullParameter(adapters, "adapters");
-         super();
          this.placements = placements;
          this.adapters = adapters;
       }
@@ -3701,11 +3701,11 @@ public final class AircraftStoreAttachment {
       public Placement(
          @NotNull Vec3 point, @NotNull AircraftStoreAttachment.Face face, @NotNull Vec3 anchor, @NotNull Vec3 launch, int position, @Nullable Vec3 rotationDeg
       ) {
+         super();
          Intrinsics.checkNotNullParameter(point, "point");
          Intrinsics.checkNotNullParameter(face, "face");
          Intrinsics.checkNotNullParameter(anchor, "anchor");
          Intrinsics.checkNotNullParameter(launch, "launch");
-         super();
          this.point = point;
          this.face = face;
          this.anchor = anchor;
@@ -3886,20 +3886,20 @@ public final class AircraftStoreAttachment {
 
       @JvmOverloads
       public Placement(@NotNull Vec3 point, @NotNull AircraftStoreAttachment.Face face, @NotNull Vec3 anchor, @NotNull Vec3 launch, int position) {
+         this(point, face, anchor, launch, position, null, 32, null);
          Intrinsics.checkNotNullParameter(point, "point");
          Intrinsics.checkNotNullParameter(face, "face");
          Intrinsics.checkNotNullParameter(anchor, "anchor");
          Intrinsics.checkNotNullParameter(launch, "launch");
-         this(point, face, anchor, launch, position, null, 32, null);
       }
 
       @JvmOverloads
       public Placement(@NotNull Vec3 point, @NotNull AircraftStoreAttachment.Face face, @NotNull Vec3 anchor, @NotNull Vec3 launch) {
+         this(point, face, anchor, launch, 0, null, 48, null);
          Intrinsics.checkNotNullParameter(point, "point");
          Intrinsics.checkNotNullParameter(face, "face");
          Intrinsics.checkNotNullParameter(anchor, "anchor");
          Intrinsics.checkNotNullParameter(launch, "launch");
-         this(point, face, anchor, launch, 0, null, 48, null);
       }
    }
 
@@ -3929,11 +3929,11 @@ public final class AircraftStoreAttachment {
          @Nullable Set<String> onlyStores,
          @Nullable Boolean mirrorRight
       ) {
+         super();
          Intrinsics.checkNotNullParameter(adapter, "adapter");
          Intrinsics.checkNotNullParameter(lugOffset, "lugOffset");
          Intrinsics.checkNotNullParameter(lugFace, "lugFace");
          Intrinsics.checkNotNullParameter(exceptStores, "exceptStores");
-         super();
          this.adapter = adapter;
          this.lugOffset = lugOffset;
          this.lugFace = lugFace;
@@ -4280,11 +4280,11 @@ public final class AircraftStoreAttachment {
          @NotNull Set<String> exceptStores,
          @Nullable Set<String> onlyStores
       ) {
+         this(adapter, lugOffset, lugFace, lugRotationDeg, exceptStores, onlyStores, null, 64, null);
          Intrinsics.checkNotNullParameter(adapter, "adapter");
          Intrinsics.checkNotNullParameter(lugOffset, "lugOffset");
          Intrinsics.checkNotNullParameter(lugFace, "lugFace");
          Intrinsics.checkNotNullParameter(exceptStores, "exceptStores");
-         this(adapter, lugOffset, lugFace, lugRotationDeg, exceptStores, onlyStores, null, 64, null);
       }
 
       @JvmOverloads
@@ -4295,11 +4295,11 @@ public final class AircraftStoreAttachment {
          @Nullable Vec3 lugRotationDeg,
          @NotNull Set<String> exceptStores
       ) {
+         this(adapter, lugOffset, lugFace, lugRotationDeg, exceptStores, null, null, 96, null);
          Intrinsics.checkNotNullParameter(adapter, "adapter");
          Intrinsics.checkNotNullParameter(lugOffset, "lugOffset");
          Intrinsics.checkNotNullParameter(lugFace, "lugFace");
          Intrinsics.checkNotNullParameter(exceptStores, "exceptStores");
-         this(adapter, lugOffset, lugFace, lugRotationDeg, exceptStores, null, null, 96, null);
       }
 
       @JvmOverloads
@@ -4309,31 +4309,31 @@ public final class AircraftStoreAttachment {
          @NotNull AircraftStoreAttachment.Face lugFace,
          @Nullable Vec3 lugRotationDeg
       ) {
+         this(adapter, lugOffset, lugFace, lugRotationDeg, null, null, null, 112, null);
          Intrinsics.checkNotNullParameter(adapter, "adapter");
          Intrinsics.checkNotNullParameter(lugOffset, "lugOffset");
          Intrinsics.checkNotNullParameter(lugFace, "lugFace");
-         this(adapter, lugOffset, lugFace, lugRotationDeg, null, null, null, 112, null);
       }
 
       @JvmOverloads
       public PylonAdapter(@NotNull AircraftStoreAttachment.RackAdapter adapter, @NotNull Vec3 lugOffset, @NotNull AircraftStoreAttachment.Face lugFace) {
+         this(adapter, lugOffset, lugFace, null, null, null, null, 120, null);
          Intrinsics.checkNotNullParameter(adapter, "adapter");
          Intrinsics.checkNotNullParameter(lugOffset, "lugOffset");
          Intrinsics.checkNotNullParameter(lugFace, "lugFace");
-         this(adapter, lugOffset, lugFace, null, null, null, null, 120, null);
       }
 
       @JvmOverloads
       public PylonAdapter(@NotNull AircraftStoreAttachment.RackAdapter adapter, @NotNull Vec3 lugOffset) {
+         this(adapter, lugOffset, null, null, null, null, null, 124, null);
          Intrinsics.checkNotNullParameter(adapter, "adapter");
          Intrinsics.checkNotNullParameter(lugOffset, "lugOffset");
-         this(adapter, lugOffset, null, null, null, null, null, 124, null);
       }
 
       @JvmOverloads
       public PylonAdapter(@NotNull AircraftStoreAttachment.RackAdapter adapter) {
-         Intrinsics.checkNotNullParameter(adapter, "adapter");
          this(adapter, null, null, null, null, null, null, 126, null);
+         Intrinsics.checkNotNullParameter(adapter, "adapter");
       }
    }
 
@@ -4369,12 +4369,12 @@ public final class AircraftStoreAttachment {
          int extraFlares,
          int extraChaff
       ) {
+         super();
          Intrinsics.checkNotNullParameter(model, "model");
          Intrinsics.checkNotNullParameter(texture, "texture");
          Intrinsics.checkNotNullParameter(anchor, "anchor");
          Intrinsics.checkNotNullParameter(stations, "stations");
          Intrinsics.checkNotNullParameter(modelForward, "modelForward");
-         super();
          this.model = model;
          this.texture = texture;
          this.anchor = anchor;
@@ -4698,12 +4698,12 @@ public final class AircraftStoreAttachment {
          @NotNull String modelForward,
          int extraFlares
       ) {
+         this(model, texture, anchor, stations, rotationDeg, rightModel, scale, modelForward, extraFlares, 0, 512, null);
          Intrinsics.checkNotNullParameter(model, "model");
          Intrinsics.checkNotNullParameter(texture, "texture");
          Intrinsics.checkNotNullParameter(anchor, "anchor");
          Intrinsics.checkNotNullParameter(stations, "stations");
          Intrinsics.checkNotNullParameter(modelForward, "modelForward");
-         this(model, texture, anchor, stations, rotationDeg, rightModel, scale, modelForward, extraFlares, 0, 512, null);
       }
 
       @JvmOverloads
@@ -4717,12 +4717,12 @@ public final class AircraftStoreAttachment {
          double scale,
          @NotNull String modelForward
       ) {
+         this(model, texture, anchor, stations, rotationDeg, rightModel, scale, modelForward, 0, 0, 768, null);
          Intrinsics.checkNotNullParameter(model, "model");
          Intrinsics.checkNotNullParameter(texture, "texture");
          Intrinsics.checkNotNullParameter(anchor, "anchor");
          Intrinsics.checkNotNullParameter(stations, "stations");
          Intrinsics.checkNotNullParameter(modelForward, "modelForward");
-         this(model, texture, anchor, stations, rotationDeg, rightModel, scale, modelForward, 0, 0, 768, null);
       }
 
       @JvmOverloads
@@ -4735,11 +4735,11 @@ public final class AircraftStoreAttachment {
          @Nullable AircraftStoreAttachment.SideModel rightModel,
          double scale
       ) {
+         this(model, texture, anchor, stations, rotationDeg, rightModel, scale, null, 0, 0, 896, null);
          Intrinsics.checkNotNullParameter(model, "model");
          Intrinsics.checkNotNullParameter(texture, "texture");
          Intrinsics.checkNotNullParameter(anchor, "anchor");
          Intrinsics.checkNotNullParameter(stations, "stations");
-         this(model, texture, anchor, stations, rotationDeg, rightModel, scale, null, 0, 0, 896, null);
       }
 
       @JvmOverloads
@@ -4751,11 +4751,11 @@ public final class AircraftStoreAttachment {
          @Nullable Vec3 rotationDeg,
          @Nullable AircraftStoreAttachment.SideModel rightModel
       ) {
+         this(model, texture, anchor, stations, rotationDeg, rightModel, 0.0, null, 0, 0, 960, null);
          Intrinsics.checkNotNullParameter(model, "model");
          Intrinsics.checkNotNullParameter(texture, "texture");
          Intrinsics.checkNotNullParameter(anchor, "anchor");
          Intrinsics.checkNotNullParameter(stations, "stations");
-         this(model, texture, anchor, stations, rotationDeg, rightModel, 0.0, null, 0, 0, 960, null);
       }
 
       @JvmOverloads
@@ -4766,22 +4766,22 @@ public final class AircraftStoreAttachment {
          @NotNull List<AircraftStoreAttachment.Station> stations,
          @Nullable Vec3 rotationDeg
       ) {
+         this(model, texture, anchor, stations, rotationDeg, null, 0.0, null, 0, 0, 992, null);
          Intrinsics.checkNotNullParameter(model, "model");
          Intrinsics.checkNotNullParameter(texture, "texture");
          Intrinsics.checkNotNullParameter(anchor, "anchor");
          Intrinsics.checkNotNullParameter(stations, "stations");
-         this(model, texture, anchor, stations, rotationDeg, null, 0.0, null, 0, 0, 992, null);
       }
 
       @JvmOverloads
       public RackAdapter(
          @NotNull ResourceLocation model, @NotNull ResourceLocation texture, @NotNull Vec3 anchor, @NotNull List<AircraftStoreAttachment.Station> stations
       ) {
+         this(model, texture, anchor, stations, null, null, 0.0, null, 0, 0, 1008, null);
          Intrinsics.checkNotNullParameter(model, "model");
          Intrinsics.checkNotNullParameter(texture, "texture");
          Intrinsics.checkNotNullParameter(anchor, "anchor");
          Intrinsics.checkNotNullParameter(stations, "stations");
-         this(model, texture, anchor, stations, null, null, 0.0, null, 0, 0, 1008, null);
       }
    }
 
@@ -4792,9 +4792,9 @@ public final class AircraftStoreAttachment {
       private final ResourceLocation texture;
 
       public SideModel(@NotNull ResourceLocation model, @NotNull ResourceLocation texture) {
+         super();
          Intrinsics.checkNotNullParameter(model, "model");
          Intrinsics.checkNotNullParameter(texture, "texture");
-         super();
          this.model = model;
          this.texture = texture;
       }
@@ -4888,10 +4888,10 @@ public final class AircraftStoreAttachment {
          @NotNull Set<String> except,
          @Nullable Vec3 rotationDeg
       ) {
+         super();
          Intrinsics.checkNotNullParameter(point, "point");
          Intrinsics.checkNotNullParameter(face, "face");
          Intrinsics.checkNotNullParameter(except, "except");
-         super();
          this.point = point;
          this.face = face;
          this.copies = copies;
@@ -5124,37 +5124,37 @@ public final class AircraftStoreAttachment {
          @Nullable Set<String> stores,
          @NotNull Set<String> except
       ) {
+         this(point, face, copies, stores, except, null, 32, null);
          Intrinsics.checkNotNullParameter(point, "point");
          Intrinsics.checkNotNullParameter(face, "face");
          Intrinsics.checkNotNullParameter(except, "except");
-         this(point, face, copies, stores, except, null, 32, null);
       }
 
       @JvmOverloads
       public Station(@NotNull Vec3 point, @NotNull AircraftStoreAttachment.Face face, @Nullable Set<Integer> copies, @Nullable Set<String> stores) {
+         this(point, face, copies, stores, null, null, 48, null);
          Intrinsics.checkNotNullParameter(point, "point");
          Intrinsics.checkNotNullParameter(face, "face");
-         this(point, face, copies, stores, null, null, 48, null);
       }
 
       @JvmOverloads
       public Station(@NotNull Vec3 point, @NotNull AircraftStoreAttachment.Face face, @Nullable Set<Integer> copies) {
+         this(point, face, copies, null, null, null, 56, null);
          Intrinsics.checkNotNullParameter(point, "point");
          Intrinsics.checkNotNullParameter(face, "face");
-         this(point, face, copies, null, null, null, 56, null);
       }
 
       @JvmOverloads
       public Station(@NotNull Vec3 point, @NotNull AircraftStoreAttachment.Face face) {
+         this(point, face, null, null, null, null, 60, null);
          Intrinsics.checkNotNullParameter(point, "point");
          Intrinsics.checkNotNullParameter(face, "face");
-         this(point, face, null, null, null, null, 60, null);
       }
 
       @JvmOverloads
       public Station(@NotNull Vec3 point) {
-         Intrinsics.checkNotNullParameter(point, "point");
          this(point, null, null, null, null, null, 62, null);
+         Intrinsics.checkNotNullParameter(point, "point");
       }
    }
 }

@@ -37,8 +37,8 @@ public final class Ptkm1rRenderer extends EntityRenderer<Ptkm1rEntity> {
    );
 
    public Ptkm1rRenderer(@NotNull Context renderManager) {
-      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
       super(renderManager);
+      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
    }
 
    protected boolean shouldShowName(@NotNull Ptkm1rEntity pEntity) {

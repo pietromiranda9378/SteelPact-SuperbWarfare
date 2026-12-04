@@ -612,11 +612,11 @@ public final class CockpitGauges {
       private final float depth;
 
       public Dial(@NotNull Vector3f centre, @NotNull Vector3f normal, @NotNull Vector3f up, @NotNull Vector3f right, float radius, float depth) {
+         super();
          Intrinsics.checkNotNullParameter(centre, "centre");
          Intrinsics.checkNotNullParameter(normal, "normal");
          Intrinsics.checkNotNullParameter(up, "up");
          Intrinsics.checkNotNullParameter(right, "right");
-         super();
          this.centre = centre;
          this.normal = normal;
          this.up = up;
@@ -774,8 +774,8 @@ public final class CockpitGauges {
       private final RenderTarget target;
 
       public TargetTexture(@NotNull RenderTarget target) {
-         Intrinsics.checkNotNullParameter(target, "target");
          super();
+         Intrinsics.checkNotNullParameter(target, "target");
          this.target = target;
       }
 

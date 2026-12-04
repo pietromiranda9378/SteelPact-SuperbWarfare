@@ -41,8 +41,8 @@ public final class AssembleVehicleMessage extends ServerPacketPayload {
    private final int containerId;
 
    public AssembleVehicleMessage(@NotNull ResourceLocation id, int containerId) {
-      Intrinsics.checkNotNullParameter(id, "id");
       super();
+      Intrinsics.checkNotNullParameter(id, "id");
       this.id = id;
       this.containerId = containerId;
    }
@@ -214,17 +214,7 @@ public final class AssembleVehicleMessage extends ServerPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (AssembleVehicleMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

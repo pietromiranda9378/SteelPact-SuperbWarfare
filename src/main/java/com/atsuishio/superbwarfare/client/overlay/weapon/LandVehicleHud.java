@@ -54,7 +54,7 @@ public final class LandVehicleHud {
    }
 
    public final void setLerpRecoil(float var1) {
-      lerpRecoil = value;
+      lerpRecoil = var1;
    }
 
    public final void render(

@@ -10,9 +10,9 @@ import org.jetbrains.annotations.NotNull;
 
 public final class SodayoPickUpEntity extends GeoVehicleEntity {
    public SodayoPickUpEntity(@NotNull EntityType<SodayoPickUpEntity> type, @NotNull Level world) {
+      super(type, world);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(world, "world");
-      super(type, world);
    }
 
    @NotNull

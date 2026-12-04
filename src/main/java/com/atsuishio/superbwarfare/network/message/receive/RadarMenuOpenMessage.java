@@ -37,8 +37,8 @@ public final class RadarMenuOpenMessage extends ClientPacketPayload {
    private BlockPos pos;
 
    public RadarMenuOpenMessage(@NotNull BlockPos pos) {
-      Intrinsics.checkNotNullParameter(pos, "pos");
       super();
+      Intrinsics.checkNotNullParameter(pos, "pos");
       this.pos = pos;
    }
 
@@ -49,7 +49,7 @@ public final class RadarMenuOpenMessage extends ClientPacketPayload {
 
    public final void setPos(@NotNull BlockPos var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.pos = value;
+      this.pos = var1;
    }
 
    @Override
@@ -183,17 +183,7 @@ public final class RadarMenuOpenMessage extends ClientPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (RadarMenuOpenMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

@@ -47,8 +47,8 @@ public final class SeekingWeaponWarningMessage extends ServerPacketPayload {
    private final UUID uuid;
 
    public SeekingWeaponWarningMessage(boolean lockOn, @NotNull UUID uuid) {
-      Intrinsics.checkNotNullParameter(uuid, "uuid");
       super();
+      Intrinsics.checkNotNullParameter(uuid, "uuid");
       this.lockOn = lockOn;
       this.uuid = uuid;
    }
@@ -229,17 +229,7 @@ public final class SeekingWeaponWarningMessage extends ServerPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (SeekingWeaponWarningMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

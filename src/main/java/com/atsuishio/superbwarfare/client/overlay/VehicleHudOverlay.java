@@ -485,10 +485,10 @@ public final class VehicleHudOverlay extends CommonOverlay {
          Intrinsics.checkNotNullExpressionValue(var10000, "toLowerCase(...)");
          String resourceId = var10000;
          String display = consumer.stack().getHoverName().getString();
-         if (!StringsKt.contains$default(resourceId, "level_", false, 2, null)
-            && !StringsKt.contains$default(resourceId, "anti_ground", false, 2, null)
-            && !StringsKt.contains$default(resourceId, "large_caliber", false, 2, null)
-            && !StringsKt.endsWith$default(resourceId, "_ammo", false, 2, null)
+         if (!StringsKt.contains(resourceId, "level_", false)
+            && !StringsKt.contains(resourceId, "anti_ground", false)
+            && !StringsKt.contains(resourceId, "large_caliber", false)
+            && !StringsKt.endsWith(resourceId, "_ammo", false)
             && !this.isGenericDescriptor(resourceId)
             && !this.isGenericDescriptor(display)) {
             Intrinsics.checkNotNull(display);
@@ -669,17 +669,17 @@ public final class VehicleHudOverlay extends CommonOverlay {
          String var10000 = value.toLowerCase(Locale.ROOT);
          Intrinsics.checkNotNullExpressionValue(var10000, "toLowerCase(...)");
          if (var10000 != null) {
-            var10000 = StringsKt.replace$default(var10000, '_', ' ', false, 4, null);
+            var10000 = StringsKt.replace(var10000, '_', ' ', false);
             if (var10000 != null) {
-               var10000 = StringsKt.replace$default(var10000, '-', ' ', false, 4, null);
+               var10000 = StringsKt.replace(var10000, '-', ' ', false);
                if (var10000 != null) {
                   String normalized = var10000;
-                  return StringsKt.contains$default(normalized, "level 2 ap shell", false, 2, null)
-                     || StringsKt.contains$default(normalized, "small caliber armor piercing", false, 2, null)
-                     || StringsKt.contains$default(normalized, "large caliber armor piercing", false, 2, null)
-                     || StringsKt.contains$default(normalized, "medium anti ground missile", false, 2, null)
-                     || StringsKt.contains$default(normalized, "small anti ground missile", false, 2, null)
-                     || StringsKt.contains$default(normalized, "large anti ground missile", false, 2, null);
+                  return StringsKt.contains(normalized, "level 2 ap shell", false)
+                     || StringsKt.contains(normalized, "small caliber armor piercing", false)
+                     || StringsKt.contains(normalized, "large caliber armor piercing", false)
+                     || StringsKt.contains(normalized, "medium anti ground missile", false)
+                     || StringsKt.contains(normalized, "small anti ground missile", false)
+                     || StringsKt.contains(normalized, "large anti ground missile", false);
                }
             }
          }

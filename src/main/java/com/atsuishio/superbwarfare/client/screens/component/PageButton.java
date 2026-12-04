@@ -13,8 +13,8 @@ public final class PageButton extends Button {
    private final boolean left;
 
    public PageButton(int x, int y, boolean left, @NotNull OnPress onPress) {
-      Intrinsics.checkNotNullParameter(onPress, "onPress");
       super(x, y, 10, 15, (Component)Component.empty(), onPress, Button.DEFAULT_NARRATION);
+      Intrinsics.checkNotNullParameter(onPress, "onPress");
       this.left = left;
    }
 

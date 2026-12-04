@@ -49,8 +49,8 @@ public final class FixedWingMouseAimController implements FixedWingSurfaceInput 
    private static final double DEGREES = 180.0 / Math.PI;
 
    public FixedWingMouseAimController(@NotNull FixedWingHandlingProfile handling) {
-      Intrinsics.checkNotNullParameter(handling, "handling");
       super();
+      Intrinsics.checkNotNullParameter(handling, "handling");
       this.handling = handling;
       this.ground = new FixedWingGroundControlGate(this.handling);
       this.positiveTurnPlane = true;

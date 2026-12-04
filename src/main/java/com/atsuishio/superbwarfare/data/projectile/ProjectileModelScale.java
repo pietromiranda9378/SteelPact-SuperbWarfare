@@ -47,9 +47,9 @@ public final class ProjectileModelScale {
    private static final Regex RESOURCE_ID = new Regex("[a-z0-9_.-]+:[a-z0-9_./-]+");
 
    public ProjectileModelScale(@NotNull String type, float lengthScale, float diameterScale, @Nullable String visualProfile, @NotNull JsonObject extensions) {
+      super();
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(extensions, "extensions");
-      super();
       this.type = type;
       this.lengthScale = lengthScale;
       this.diameterScale = diameterScale;
@@ -118,7 +118,6 @@ public final class ProjectileModelScale {
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Type")
    public static void getType$annotations() {
    }
 
@@ -128,7 +127,6 @@ public final class ProjectileModelScale {
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("LengthScale")
    public static void getLengthScale$annotations() {
    }
 
@@ -138,7 +136,6 @@ public final class ProjectileModelScale {
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("DiameterScale")
    public static void getDiameterScale$annotations() {
    }
 
@@ -149,7 +146,6 @@ public final class ProjectileModelScale {
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("VisualProfile")
    public static void getVisualProfile$annotations() {
    }
 
@@ -160,7 +156,6 @@ public final class ProjectileModelScale {
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Extensions")
    public static void getExtensions$annotations() {
    }
 
@@ -463,17 +458,7 @@ public final class ProjectileModelScale {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (ProjectileModelScale)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

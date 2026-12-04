@@ -13,8 +13,8 @@ public final class VehicleDamageTransaction<Source, Destruction> {
    private final VehicleDamageAccess<Source, Destruction> access;
 
    public VehicleDamageTransaction(@NotNull VehicleDamageAccess<Source, Destruction> access) {
-      Intrinsics.checkNotNullParameter(access, "access");
       super();
+      Intrinsics.checkNotNullParameter(access, "access");
       this.access = access;
    }
 

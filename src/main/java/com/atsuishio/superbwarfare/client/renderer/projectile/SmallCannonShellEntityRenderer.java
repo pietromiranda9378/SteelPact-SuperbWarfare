@@ -44,8 +44,8 @@ public final class SmallCannonShellEntityRenderer extends EntityRenderer<SmallCa
    private static final Lazy<RenderType> RENDER_TYPE$delegate = LazyKt.lazy(SmallCannonShellEntityRenderer::RENDER_TYPE_delegate$lambda$0);
 
    public SmallCannonShellEntityRenderer(@NotNull Context manager) {
-      Intrinsics.checkNotNullParameter(manager, "manager");
       super(manager);
+      Intrinsics.checkNotNullParameter(manager, "manager");
       this.visualHost = new ProjectileVisualRenderHost(manager);
    }
 

@@ -667,9 +667,9 @@ public final class VehicleBeltSelection {
       private final List<VehicleBeltSelection.BeltRound> rounds;
 
       public Belt(int index, @NotNull String name, @NotNull List<VehicleBeltSelection.BeltRound> rounds) {
+         super();
          Intrinsics.checkNotNullParameter(name, "name");
          Intrinsics.checkNotNullParameter(rounds, "rounds");
-         super();
          this.index = index;
          this.name = name;
          this.rounds = rounds;
@@ -762,9 +762,9 @@ public final class VehicleBeltSelection {
       private final String tracer;
 
       public BeltRound(int shots, @NotNull String label, @NotNull String tracer) {
+         super();
          Intrinsics.checkNotNullParameter(label, "label");
          Intrinsics.checkNotNullParameter(tracer, "tracer");
-         super();
          this.shots = shots;
          this.label = label;
          this.tracer = tracer;

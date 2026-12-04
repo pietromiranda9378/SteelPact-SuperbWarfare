@@ -73,12 +73,11 @@ public final class AircraftSurfaceTransform {
    }
 
    public final void setNativeChannel(@Nullable String var1) {
-      this.nativeChannel = value;
+      this.nativeChannel = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("NativeChannel")
    public static void getNativeChannel$annotations() {
    }
 
@@ -89,12 +88,11 @@ public final class AircraftSurfaceTransform {
 
    public final void setParent(@NotNull String var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.parent = value;
+      this.parent = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Parent")
    public static void getParent$annotations() {
    }
 
@@ -105,12 +103,11 @@ public final class AircraftSurfaceTransform {
 
    public final void setPivot(@NotNull Vec3 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.pivot = value;
+      this.pivot = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Pivot")
    public static void getPivot$annotations() {
    }
 
@@ -121,12 +118,11 @@ public final class AircraftSurfaceTransform {
 
    public final void setAxis(@NotNull Vec3 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.axis = value;
+      this.axis = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Axis")
    public static void getAxis$annotations() {
    }
 
@@ -137,12 +133,11 @@ public final class AircraftSurfaceTransform {
 
    public final void setControlWeights(@NotNull Vec3 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.controlWeights = value;
+      this.controlWeights = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("ControlWeights")
    public static void getControlWeights$annotations() {
    }
 
@@ -151,12 +146,11 @@ public final class AircraftSurfaceTransform {
    }
 
    public final void setMaxDeflectionDegrees(double var1) {
-      this.maxDeflectionDegrees = value;
+      this.maxDeflectionDegrees = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("MaxDeflectionDegrees")
    public static void getMaxDeflectionDegrees$annotations() {
    }
 
@@ -167,12 +161,11 @@ public final class AircraftSurfaceTransform {
 
    public final void setSpeedSchedule(@NotNull List<? extends List<Double>> var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.speedSchedule = value;
+      this.speedSchedule = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("SpeedSchedule")
    public static void getSpeedSchedule$annotations() {
    }
 
@@ -181,12 +174,11 @@ public final class AircraftSurfaceTransform {
    }
 
    public final void setAngleSign(double var1) {
-      this.angleSign = value;
+      this.angleSign = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("AngleSign")
    public static void getAngleSign$annotations() {
    }
 
@@ -452,17 +444,7 @@ public final class AircraftSurfaceTransform {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (AircraftSurfaceTransform)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

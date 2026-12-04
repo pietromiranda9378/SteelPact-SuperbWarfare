@@ -359,8 +359,8 @@ public final class ProjectileObbTargets {
       private boolean published;
 
       public Target(@NotNull Entity entity) {
-         Intrinsics.checkNotNullParameter(entity, "entity");
          super();
+         Intrinsics.checkNotNullParameter(entity, "entity");
          this.entity = entity;
       }
 
@@ -375,7 +375,7 @@ public final class ProjectileObbTargets {
       }
 
       public final void setBounds$superbwarfare(@Nullable AABB var1) {
-         this.bounds = value;
+         this.bounds = var1;
       }
 
       public final boolean getPublished$superbwarfare() {
@@ -383,7 +383,7 @@ public final class ProjectileObbTargets {
       }
 
       public final void setPublished$superbwarfare(boolean var1) {
-         this.published = value;
+         this.published = var1;
       }
 
       public final boolean mayOverlap(@NotNull AABB bounds) {

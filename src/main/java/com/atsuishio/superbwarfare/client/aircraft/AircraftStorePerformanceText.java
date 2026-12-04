@@ -175,9 +175,9 @@ public final class AircraftStorePerformanceText {
       private final String langKey;
 
       public Line(@NotNull String label, @NotNull String value, boolean known, @Nullable String langKey) {
+         super();
          Intrinsics.checkNotNullParameter(label, "label");
          Intrinsics.checkNotNullParameter(value, "value");
-         super();
          this.label = label;
          this.value = value;
          this.known = known;

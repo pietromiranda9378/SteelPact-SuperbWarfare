@@ -66,13 +66,11 @@ public final class FireModeInfo implements DeserializeFromString, PropertyModifi
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Mode")
    public static void getMode$annotations() {
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Name")
    public static void getName$annotations() {
    }
 
@@ -82,18 +80,16 @@ public final class FireModeInfo implements DeserializeFromString, PropertyModifi
    }
 
    public final void setOverride(@Nullable JsonObject var1) {
-      this.override = value;
+      this.override = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Override")
    public static void getOverride$annotations() {
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @Transient
    private static void getJsonPropModifier$annotations() {
    }
 
@@ -245,17 +241,7 @@ public final class FireModeInfo implements DeserializeFromString, PropertyModifi
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (FireModeInfo)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor("com.atsuishio.superbwarfare.data.gun.FireModeInfo", INSTANCE, 3);
@@ -339,11 +325,5 @@ public final class FireModeInfo implements DeserializeFromString, PropertyModifi
          return var2;
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      @Override
-      public Object fromString(String value) {
-         return this.fromString(value);
-      }
    }
 }

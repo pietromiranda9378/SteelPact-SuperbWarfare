@@ -34,6 +34,7 @@ public final class TrackSideProfile {
       @NotNull String legacyFramePrefix,
       @Nullable TrackPathProfile path
    ) {
+      super();
       Intrinsics.checkNotNullParameter(side, "side");
       Intrinsics.checkNotNullParameter(trackBone, "trackBone");
       Intrinsics.checkNotNullParameter(brokenBone, "brokenBone");
@@ -41,7 +42,6 @@ public final class TrackSideProfile {
       Intrinsics.checkNotNullParameter(linkMovePrefix, "linkMovePrefix");
       Intrinsics.checkNotNullParameter(linkRotationPrefix, "linkRotationPrefix");
       Intrinsics.checkNotNullParameter(legacyFramePrefix, "legacyFramePrefix");
-      super();
       this.side = side;
       this.direction = direction;
       this.trackBone = trackBone;

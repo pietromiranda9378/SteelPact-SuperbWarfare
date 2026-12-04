@@ -277,10 +277,10 @@ public final class AircraftHelmetSightClient {
       private final double limit;
 
       public Cue(@NotNull VehicleEntity vehicle, @NotNull Vec3 view, @NotNull Vec3 local, double offDegrees, double limit) {
+         super();
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");
          Intrinsics.checkNotNullParameter(view, "view");
          Intrinsics.checkNotNullParameter(local, "local");
-         super();
          this.vehicle = vehicle;
          this.view = view;
          this.local = local;

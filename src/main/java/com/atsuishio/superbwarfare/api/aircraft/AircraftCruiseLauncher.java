@@ -204,8 +204,8 @@ public final class AircraftCruiseLauncher {
 
       private static final class OutOfReach extends IllegalArgumentException {
       public OutOfReach(@NotNull String message) {
-         Intrinsics.checkNotNullParameter(message, "message");
          super(message);
+         Intrinsics.checkNotNullParameter(message, "message");
       }
    }
 }

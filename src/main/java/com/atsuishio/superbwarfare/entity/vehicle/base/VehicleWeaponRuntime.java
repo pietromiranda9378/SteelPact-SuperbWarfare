@@ -84,10 +84,10 @@ public final class VehicleWeaponRuntime {
    public VehicleWeaponRuntime(
       @NotNull VehicleEntity vehicle, @NotNull Function0<Boolean> shouldEmitNativeSound, @NotNull Function1<? super String, Integer> executingEventRpm
    ) {
+      super();
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       Intrinsics.checkNotNullParameter(shouldEmitNativeSound, "shouldEmitNativeSound");
       Intrinsics.checkNotNullParameter(executingEventRpm, "executingEventRpm");
-      super();
       this.vehicle = vehicle;
       this.shouldEmitNativeSound = shouldEmitNativeSound;
       this.executingEventRpm = executingEventRpm;
@@ -960,11 +960,11 @@ public final class VehicleWeaponRuntime {
          @NotNull List<String> weapons,
          @NotNull List<Integer> indices
       ) {
+         super();
          Intrinsics.checkNotNullParameter(owner, "owner");
          Intrinsics.checkNotNullParameter(nativeAmmo, "nativeAmmo");
          Intrinsics.checkNotNullParameter(weapons, "weapons");
          Intrinsics.checkNotNullParameter(indices, "indices");
-         super();
          this.tick = tick;
          this.revision = revision;
          this.owner = owner;

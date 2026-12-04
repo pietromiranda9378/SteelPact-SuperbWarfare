@@ -53,13 +53,13 @@ public final class AircraftSeekView {
       @NotNull List<AircraftTargetReach.Reach> reach,
       double fovDegrees
    ) {
+      super();
       Intrinsics.checkNotNullParameter(weaponId, "weaponId");
       Intrinsics.checkNotNullParameter(status, "status");
       Intrinsics.checkNotNullParameter(category, "category");
       Intrinsics.checkNotNullParameter(guidanceMode, "guidanceMode");
       Intrinsics.checkNotNullParameter(slot, "slot");
       Intrinsics.checkNotNullParameter(reach, "reach");
-      super();
       this.revision = revision;
       this.weaponId = weaponId;
       this.target = target;

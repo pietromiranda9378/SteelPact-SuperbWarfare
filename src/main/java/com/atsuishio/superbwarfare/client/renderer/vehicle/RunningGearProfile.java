@@ -25,10 +25,10 @@ public final class RunningGearProfile {
       @Nullable TrackRenderProfile trackRender,
       @NotNull List<WheelSteeringProfile> wheelSteering
    ) {
+      super();
       Intrinsics.checkNotNullParameter(leftWheelBones, "leftWheelBones");
       Intrinsics.checkNotNullParameter(rightWheelBones, "rightWheelBones");
       Intrinsics.checkNotNullParameter(wheelSteering, "wheelSteering");
-      super();
       this.leftWheelBones = leftWheelBones;
       this.rightWheelBones = rightWheelBones;
       this.trackRender = trackRender;
@@ -157,8 +157,8 @@ public final class RunningGearProfile {
 
    @JvmOverloads
    public RunningGearProfile(@NotNull List<String> leftWheelBones, @NotNull List<String> rightWheelBones, @Nullable TrackRenderProfile trackRender) {
+      this(leftWheelBones, rightWheelBones, trackRender, null, 8, null);
       Intrinsics.checkNotNullParameter(leftWheelBones, "leftWheelBones");
       Intrinsics.checkNotNullParameter(rightWheelBones, "rightWheelBones");
-      this(leftWheelBones, rightWheelBones, trackRender, null, 8, null);
    }
 }

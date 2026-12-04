@@ -25,9 +25,9 @@ public final class BlueprintResearchingTableBlockItemRenderer extends BlockEntit
    private static final ResourceLocation TEXTURE = Mod.Companion.loc("textures/bedrock/block/blueprint_research_table.png");
 
    public BlueprintResearchingTableBlockItemRenderer(@NotNull BlockEntityRenderDispatcher dispatcher, @NotNull EntityModelSet set) {
+      super(dispatcher, set);
       Intrinsics.checkNotNullParameter(dispatcher, "dispatcher");
       Intrinsics.checkNotNullParameter(set, "set");
-      super(dispatcher, set);
    }
 
    public void renderByItem(

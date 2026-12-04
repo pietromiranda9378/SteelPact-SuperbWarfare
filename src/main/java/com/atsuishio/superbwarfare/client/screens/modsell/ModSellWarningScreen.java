@@ -34,7 +34,6 @@ public final class ModSellWarningScreen extends WarningScreen {
    private static final String ENVIRONMENT_CHECKSUM = Companion.generateEnvironmentHash();
 
    public ModSellWarningScreen(@NotNull Screen lastScreen) {
-      Intrinsics.checkNotNullParameter(lastScreen, "lastScreen");
       super(
          (Component)Component.literal(TranslationRecord.INSTANCE.get(TranslationRecord.INSTANCE.getTITLE())).withStyle(ChatFormatting.BOLD),
          (Component)Component.literal(TranslationRecord.INSTANCE.get(TranslationRecord.INSTANCE.getCONTENT())),
@@ -44,6 +43,7 @@ public final class ModSellWarningScreen extends WarningScreen {
             .append("\n")
             .append((Component)Component.literal(TranslationRecord.INSTANCE.get(TranslationRecord.INSTANCE.getCONTENT())))
       );
+      Intrinsics.checkNotNullParameter(lastScreen, "lastScreen");
       this.lastScreen = lastScreen;
    }
 

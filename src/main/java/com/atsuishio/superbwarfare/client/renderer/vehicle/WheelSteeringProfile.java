@@ -13,9 +13,9 @@ public final class WheelSteeringProfile {
    private final int sign;
 
    public WheelSteeringProfile(@NotNull String steeringBone, @NotNull String wheelBone, float maxAngleDegrees, int sign) {
+      super();
       Intrinsics.checkNotNullParameter(steeringBone, "steeringBone");
       Intrinsics.checkNotNullParameter(wheelBone, "wheelBone");
-      super();
       this.steeringBone = steeringBone;
       this.wheelBone = wheelBone;
       this.maxAngleDegrees = maxAngleDegrees;

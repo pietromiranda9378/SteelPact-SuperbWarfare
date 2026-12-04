@@ -44,8 +44,8 @@ public final class TestAircraftPilot implements FixedWingExternalPilot {
    private static final WeakHashMap<ServerLevel, TestAircraftTerrainEstimates> estimatesByLevel = new WeakHashMap<>();
 
    public TestAircraftPilot(boolean fighter, long seed, int orbitDirection, @NotNull TestAircraftArea area) {
-      Intrinsics.checkNotNullParameter(area, "area");
       super();
+      Intrinsics.checkNotNullParameter(area, "area");
       this.fighter = fighter;
       this.area = area;
       this.brain = new TestAircraftBrain(this.fighter, new Random(seed), orbitDirection);
@@ -59,7 +59,7 @@ public final class TestAircraftPilot implements FixedWingExternalPilot {
 
    public final void setArea(@NotNull TestAircraftArea var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.area = value;
+      this.area = var1;
    }
 
    @NotNull

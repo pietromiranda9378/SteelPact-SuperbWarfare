@@ -53,11 +53,11 @@ public final class AircraftArmamentRequestMessage extends ServerPacketPayload {
    public AircraftArmamentRequestMessage(
       @NotNull UUID vehicle, @NotNull ResourceLocation dimension, long epoch, long sequence, @NotNull String operation, @NotNull String body
    ) {
+      super();
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       Intrinsics.checkNotNullParameter(dimension, "dimension");
       Intrinsics.checkNotNullParameter(operation, "operation");
       Intrinsics.checkNotNullParameter(body, "body");
-      super();
       this.vehicle = vehicle;
       this.dimension = dimension;
       this.epoch = epoch;
@@ -368,17 +368,7 @@ public final class AircraftArmamentRequestMessage extends ServerPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (AircraftArmamentRequestMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

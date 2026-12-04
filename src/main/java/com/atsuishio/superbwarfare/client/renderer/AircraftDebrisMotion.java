@@ -1052,9 +1052,9 @@ public final class AircraftDebrisMotion {
       private final Double fraction;
 
       public Contact(@NotNull Vec3 position, @NotNull Vec3 normal, @Nullable Vec3 point, @Nullable Double fraction) {
+         super();
          Intrinsics.checkNotNullParameter(position, "position");
          Intrinsics.checkNotNullParameter(normal, "normal");
-         super();
          this.position = position;
          this.normal = normal;
          this.point = point;

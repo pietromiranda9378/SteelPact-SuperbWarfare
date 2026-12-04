@@ -618,11 +618,11 @@ public final class MissileMotorTable {
          double fuseArmDistance,
          @NotNull String armMemoryMode
       ) {
+         super();
          Intrinsics.checkNotNullParameter(id, "id");
          Intrinsics.checkNotNullParameter(stages, "stages");
          Intrinsics.checkNotNullParameter(smokeProfile, "smokeProfile");
          Intrinsics.checkNotNullParameter(armMemoryMode, "armMemoryMode");
-         super();
          this.id = id;
          this.massKg = massKg;
          this.motorDelaySeconds = motorDelaySeconds;
@@ -1471,8 +1471,8 @@ public final class MissileMotorTable {
          boolean radarDesignation,
          double warmUpSeconds
       ) {
-         Intrinsics.checkNotNullParameter(kind, "kind");
          super();
+         Intrinsics.checkNotNullParameter(kind, "kind");
          this.kind = kind;
          this.fovDegrees = fovDegrees;
          this.lockAngleMaxDegrees = lockAngleMaxDegrees;
@@ -1832,10 +1832,10 @@ public final class MissileMotorTable {
       private final Set<String> unresolved;
 
       public Table(@NotNull Map<String, MissileMotorTable.Entry> entries, @NotNull Map<String, String> aliases, @NotNull Set<String> unresolved) {
+         super();
          Intrinsics.checkNotNullParameter(entries, "entries");
          Intrinsics.checkNotNullParameter(aliases, "aliases");
          Intrinsics.checkNotNullParameter(unresolved, "unresolved");
-         super();
          this.entries = entries;
          this.aliases = aliases;
          this.unresolved = unresolved;

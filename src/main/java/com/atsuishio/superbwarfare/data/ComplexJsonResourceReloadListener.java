@@ -56,9 +56,9 @@ public final class ComplexJsonResourceReloadListener extends SimplePreparableRel
    private final PackType packType;
 
    public ComplexJsonResourceReloadListener(@NotNull Map<String, DataLoader.GeneralData<?>> data, @NotNull PackType packType) {
+      super();
       Intrinsics.checkNotNullParameter(data, "data");
       Intrinsics.checkNotNullParameter(packType, "packType");
-      super();
       this.data = data;
       this.packType = packType;
    }
@@ -215,7 +215,7 @@ public final class ComplexJsonResourceReloadListener extends SimplePreparableRel
             for (Object var55 : CollectionsKt.sorted(var54)) {
                Intrinsics.checkNotNullExpressionValue(var55, "next(...)");
                String vehicleId = (String)var55;
-               if (StringsKt.startsWith$default(vehicleId, "berts_vehicle_pack:", false, 2, null)) {
+               if (StringsKt.startsWith(vehicleId, "berts_vehicle_pack:", false)) {
                   Iterator var12 = (Iterator)vehiclesMap.get(vehicleId);
                   DefaultVehicleData var56 = var12 instanceof DefaultVehicleData ? (DefaultVehicleData)var12 : null;
                   if ((var12 instanceof DefaultVehicleData ? (DefaultVehicleData)var12 : null) != null) {
@@ -445,9 +445,9 @@ public final class ComplexJsonResourceReloadListener extends SimplePreparableRel
       private final HashMap<String, Object> map;
 
       public PreparedData(@NotNull DataLoader.GeneralData<?> data, @NotNull HashMap<String, Object> map) {
+         super();
          Intrinsics.checkNotNullParameter(data, "data");
          Intrinsics.checkNotNullParameter(map, "map");
-         super();
          this.data = data;
          this.map = map;
       }

@@ -67,7 +67,6 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
 
    /** @deprecated */
    // $VF: synthetic method
-   @Transient
    private static void getProfileId$annotations() {
    }
 
@@ -89,12 +88,11 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
    }
 
    public final void setCombat(@Nullable ProjectileCombatData var1) {
-      this.combat = value;
+      this.combat = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Combat")
    public static void getCombat$annotations() {
    }
 
@@ -104,12 +102,11 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
    }
 
    public final void setVisualProfile(@Nullable ResourceLocation var1) {
-      this.visualProfile = value;
+      this.visualProfile = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("VisualProfile")
    public static void getVisualProfile$annotations() {
    }
 
@@ -119,12 +116,11 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
    }
 
    public final void setImpactVisualProfile(@Nullable ResourceLocation var1) {
-      this.impactVisualProfile = value;
+      this.impactVisualProfile = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("ImpactVisualProfile")
    public static void getImpactVisualProfile$annotations() {
    }
 
@@ -135,12 +131,11 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
 
    public final void setMotionSync(@NotNull MotionSyncPolicy var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.motionSync = value;
+      this.motionSync = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("MotionSync")
    public static void getMotionSync$annotations() {
    }
 
@@ -150,12 +145,11 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
    }
 
    public final void setCollision(@Nullable ProjectileCollisionData var1) {
-      this.collision = value;
+      this.collision = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Collision")
    public static void getCollision$annotations() {
    }
 
@@ -164,12 +158,11 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
    }
 
    public final void setLuminance(int var1) {
-      this.luminance = value;
+      this.luminance = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Luminance")
    public static void getLuminance$annotations() {
    }
 
@@ -180,12 +173,11 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
 
    public final void setTrailMode(@NotNull ProjectileTrailMode var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.trailMode = value;
+      this.trailMode = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("TrailMode")
    public static void getTrailMode$annotations() {
    }
 
@@ -194,12 +186,11 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
    }
 
    public final void setRenderScale(float var1) {
-      this.renderScale = value;
+      this.renderScale = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("RenderScale")
    public static void getRenderScale$annotations() {
    }
 
@@ -209,12 +200,11 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
    }
 
    public final void setGuidedPropulsion(@Nullable GuidedPropulsionData var1) {
-      this.guidedPropulsion = value;
+      this.guidedPropulsion = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("GuidedPropulsion")
    public static void getGuidedPropulsion$annotations() {
    }
 
@@ -225,12 +215,11 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
 
    public final void setExtensions(@NotNull JsonObject var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.extensions = value;
+      this.extensions = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Extensions")
    public static void getExtensions$annotations() {
    }
 
@@ -528,17 +517,7 @@ public final class DefaultProjectileProfile implements IDBasedData<DefaultProjec
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (DefaultProjectileProfile)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

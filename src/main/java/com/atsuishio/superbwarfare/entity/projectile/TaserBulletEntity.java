@@ -52,9 +52,9 @@ public class TaserBulletEntity extends AbstractArrow implements BasicGeoProjecti
    private boolean stopped;
 
    public TaserBulletEntity(@NotNull EntityType<? extends TaserBulletEntity> type, @NotNull Level level) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
       this.damage = 1.0F;
       super.noCulling = true;
    }
@@ -64,7 +64,7 @@ public class TaserBulletEntity extends AbstractArrow implements BasicGeoProjecti
    }
 
    public final void setVolt(int var1) {
-      this.volt = value;
+      this.volt = var1;
    }
 
    public final int getWireLength() {
@@ -72,7 +72,7 @@ public class TaserBulletEntity extends AbstractArrow implements BasicGeoProjecti
    }
 
    public final void setWireLength(int var1) {
-      this.wireLength = value;
+      this.wireLength = var1;
    }
 
    public final float getDamage() {

@@ -26,9 +26,9 @@ import org.jetbrains.annotations.NotNull;
 
 public final class ModItemModelProvider extends ItemModelProvider {
    public ModItemModelProvider(@NotNull PackOutput output, @NotNull ExistingFileHelper existingFileHelper) {
+      super(output, "superbwarfare", existingFileHelper);
       Intrinsics.checkNotNullParameter(output, "output");
       Intrinsics.checkNotNullParameter(existingFileHelper, "existingFileHelper");
-      super(output, "superbwarfare", existingFileHelper);
    }
 
    protected void registerModels() {

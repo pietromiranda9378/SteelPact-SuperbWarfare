@@ -314,9 +314,9 @@ public final class FarProjectileTestScenario {
       private final Vec3 muzzle;
 
       public Run(@NotNull ServerPlayer player, @NotNull String kind, boolean wall, boolean denied, boolean aircraft) {
+         super();
          Intrinsics.checkNotNullParameter(player, "player");
          Intrinsics.checkNotNullParameter(kind, "kind");
-         super();
          this.player = player;
          this.kind = kind;
          this.wall = wall;
@@ -462,7 +462,7 @@ public final class FarProjectileTestScenario {
 
       private final VehicleEntity vehicle(String id) {
          EntityType type = (EntityType)BuiltInRegistries.ENTITY_TYPE
-            .getOptional(StringsKt.contains$default(id, ':', false, 2, null) ? new ResourceLocation(id) : new ResourceLocation("superbwarfare", id))
+            .getOptional(StringsKt.contains(id, ':', false) ? new ResourceLocation(id) : new ResourceLocation("superbwarfare", id))
             .orElseThrow();
          Entity var3 = type.create((Level)this.level);
          VehicleEntity var10000 = var3 instanceof VehicleEntity ? (VehicleEntity)var3 : null;
@@ -934,7 +934,7 @@ public final class FarProjectileTestScenario {
                      String var45 = "Cold target chunk entered native simulation before first shot";
                      throw new IllegalStateException(var45.toString());
                   } else if (full && entitiesLoaded && leased && current != null && currentWeapon != null && ready) {
-                     if (StringsKt.startsWith$default(this.kind, "aircraft_tracer", false, 2, null)) {
+                     if (StringsKt.startsWith(this.kind, "aircraft_tracer", false)) {
                         var48 = this.weapon;
                         if (this.weapon == null) {
                            Intrinsics.throwUninitializedPropertyAccessException("weapon");
@@ -1856,7 +1856,7 @@ public final class FarProjectileTestScenario {
          data.reload.setPendingProgressPercent(0);
          data.ammo.set(10);
          data.selectedAmmoType.set(0);
-         data.projectileBeltPhase.set(StringsKt.startsWith$default(this$0.kind, "aircraft_tracer", false, 2, null) ? 3 : 0);
+         data.projectileBeltPhase.set(StringsKt.startsWith(this$0.kind, "aircraft_tracer", false) ? 3 : 0);
          data.fireIndex.reset();
          data.virtualAmmo.set(data.useBackpackAmmo() ? data.get(GunProp.AMMO_COST_PER_SHOOT).intValue() : 0);
          data.heat.set(0.0);

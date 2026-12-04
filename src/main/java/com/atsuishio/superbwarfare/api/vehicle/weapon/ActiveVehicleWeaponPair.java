@@ -11,8 +11,8 @@ public final class ActiveVehicleWeaponPair {
    private final String secondaryWeaponId;
 
    public ActiveVehicleWeaponPair(@NotNull String primaryWeaponId, @Nullable String secondaryWeaponId) {
-      Intrinsics.checkNotNullParameter(primaryWeaponId, "primaryWeaponId");
       super();
+      Intrinsics.checkNotNullParameter(primaryWeaponId, "primaryWeaponId");
       this.primaryWeaponId = primaryWeaponId;
       this.secondaryWeaponId = secondaryWeaponId;
    }

@@ -71,8 +71,8 @@ public final class LeadWindow<K> {
       private int paid;
 
       public Group(@NotNull UUID id, int limit) {
-         Intrinsics.checkNotNullParameter(id, "id");
          super();
+         Intrinsics.checkNotNullParameter(id, "id");
          this.id = id;
          this.limit = limit;
          this.paid = 1;

@@ -21,9 +21,9 @@ public final class CategoryButton extends Button {
    private boolean isSelected;
 
    public CategoryButton(int x, int y, @NotNull VehicleAssemblingRecipe.Category category, @NotNull OnPress onPress) {
+      super(x, y, 20, 22, (Component)Component.empty(), onPress, Button.DEFAULT_NARRATION);
       Intrinsics.checkNotNullParameter(category, "category");
       Intrinsics.checkNotNullParameter(onPress, "onPress");
-      super(x, y, 20, 22, (Component)Component.empty(), onPress, Button.DEFAULT_NARRATION);
       this.category = category;
    }
 
@@ -34,7 +34,7 @@ public final class CategoryButton extends Button {
 
    public final void setCategory(@NotNull VehicleAssemblingRecipe.Category var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.category = value;
+      this.category = var1;
    }
 
    protected void renderWidget(@NotNull GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {

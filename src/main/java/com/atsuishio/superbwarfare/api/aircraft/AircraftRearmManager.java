@@ -873,7 +873,7 @@ public final class AircraftRearmManager {
                      };
 
                      String key = var71;
-                     if (key != null && StringsKt.startsWith$default(key, "player_ammo:", false, 2, null)) {
+                     if (key != null && StringsKt.startsWith(key, "player_ammo:", false)) {
                         gunConsumers.put(key, TuplesKt.to(data, consumer));
                      }
 
@@ -1098,7 +1098,7 @@ public final class AircraftRearmManager {
          var33 = (Iterator)$this$forEach$iv$iv.next();
          Intrinsics.checkNotNullExpressionValue(var33, "next(...)");
          String key = (String)var33;
-         if (StringsKt.startsWith$default(key, "player_ammo:", false, 2, null)) {
+         if (StringsKt.startsWith(key, "player_ammo:", false)) {
             String ammoName = StringsKt.removePrefix(key, "player_ammo:");
             Iterable $this$firstOrNull$iv = (Iterable)AircraftRearmManager.EntriesMappings.entries$0;
             int $i$f$firstOrNull = 0;
@@ -1148,7 +1148,7 @@ public final class AircraftRearmManager {
          String key = (String)var8.getKey();
          int amount = ((Number)var8.getValue()).intValue();
          if (amount > 0) {
-            if (StringsKt.startsWith$default(key, "player_ammo:", false, 2, null)) {
+            if (StringsKt.startsWith(key, "player_ammo:", false)) {
                String ammoName = StringsKt.removePrefix(key, "player_ammo:");
                Iterable $this$firstOrNull$iv = (Iterable)AircraftRearmManager.EntriesMappings.entries$0;
                int $i$f$firstOrNull = 0;
@@ -1250,7 +1250,7 @@ public final class AircraftRearmManager {
    }
 
    private final String describeAmmoKey(String key) {
-      if (StringsKt.startsWith$default(key, "player_ammo:", false, 2, null)) {
+      if (StringsKt.startsWith(key, "player_ammo:", false)) {
          String var13 = StringsKt.removePrefix(key, "player_ammo:");
          Locale var19 = Locale.ROOT;
          Intrinsics.checkNotNullExpressionValue(Locale.ROOT, "ROOT");
@@ -1422,9 +1422,9 @@ public final class AircraftRearmManager {
       private final String keyLabel;
 
       public ActiveRearm(@NotNull UUID pilotId, boolean partial, int ticksRemaining, @NotNull String keyLabel) {
+         super();
          Intrinsics.checkNotNullParameter(pilotId, "pilotId");
          Intrinsics.checkNotNullParameter(keyLabel, "keyLabel");
-         super();
          this.pilotId = pilotId;
          this.partial = partial;
          this.ticksRemaining = ticksRemaining;
@@ -1445,7 +1445,7 @@ public final class AircraftRearmManager {
       }
 
       public final void setTicksRemaining(int var1) {
-         this.ticksRemaining = value;
+         this.ticksRemaining = var1;
       }
 
       @NotNull
@@ -1486,7 +1486,7 @@ public final class AircraftRearmManager {
       }
 
       public final void setWasOnGround(boolean var1) {
-         this.wasOnGround = value;
+         this.wasOnGround = var1;
       }
 
       @Nullable
@@ -1495,7 +1495,7 @@ public final class AircraftRearmManager {
       }
 
       public final void setActive(@Nullable AircraftRearmManager.ActiveRearm var1) {
-         this.active = value;
+         this.active = var1;
       }
 
       @Nullable
@@ -1504,7 +1504,7 @@ public final class AircraftRearmManager {
       }
 
       public final void setPartialConfirmPilot(@Nullable UUID var1) {
-         this.partialConfirmPilot = value;
+         this.partialConfirmPilot = var1;
       }
 
       public final long getPartialConfirmUntil() {
@@ -1512,7 +1512,7 @@ public final class AircraftRearmManager {
       }
 
       public final void setPartialConfirmUntil(long var1) {
-         this.partialConfirmUntil = value;
+         this.partialConfirmUntil = var1;
       }
 
       @NotNull
@@ -1522,7 +1522,7 @@ public final class AircraftRearmManager {
 
       public final void setNoticeText(@NotNull String var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.noticeText = value;
+         this.noticeText = var1;
       }
 
       @NotNull
@@ -1532,7 +1532,7 @@ public final class AircraftRearmManager {
 
       public final void setNoticeMissing(@NotNull String var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.noticeMissing = value;
+         this.noticeMissing = var1;
       }
 
       public final long getNoticeUntil() {
@@ -1540,7 +1540,7 @@ public final class AircraftRearmManager {
       }
 
       public final void setNoticeUntil(long var1) {
-         this.noticeUntil = value;
+         this.noticeUntil = var1;
       }
 
       @NotNull
@@ -1550,7 +1550,7 @@ public final class AircraftRearmManager {
 
       public final void setLastSentJson(@NotNull String var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.lastSentJson = value;
+         this.lastSentJson = var1;
       }
 
       @Nullable
@@ -1559,7 +1559,7 @@ public final class AircraftRearmManager {
       }
 
       public final void setLastSentPilot(@Nullable UUID var1) {
-         this.lastSentPilot = value;
+         this.lastSentPilot = var1;
       }
 
       public final long getLastCheckTick() {
@@ -1567,7 +1567,7 @@ public final class AircraftRearmManager {
       }
 
       public final void setLastCheckTick(long var1) {
-         this.lastCheckTick = value;
+         this.lastCheckTick = var1;
       }
    }
 

@@ -273,9 +273,9 @@ public final class AircraftSurfaceTestScenario {
       private final GunData toolData;
 
       public Run(@NotNull ServerPlayer player, @NotNull String type) {
+         super();
          Intrinsics.checkNotNullParameter(player, "player");
          Intrinsics.checkNotNullParameter(type, "type");
-         super();
          this.player = player;
          this.type = type;
          this.level = this.player.serverLevel();

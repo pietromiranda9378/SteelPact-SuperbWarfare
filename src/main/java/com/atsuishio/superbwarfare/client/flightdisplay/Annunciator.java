@@ -1132,10 +1132,10 @@ public final class Annunciator {
       private final Annunciator.Colour colour;
 
       public Lamp(@NotNull String text, @NotNull Annunciator.Condition condition, @NotNull Annunciator.Colour colour) {
+         super();
          Intrinsics.checkNotNullParameter(text, "text");
          Intrinsics.checkNotNullParameter(condition, "condition");
          Intrinsics.checkNotNullParameter(colour, "colour");
-         super();
          this.text = text;
          this.condition = condition;
          this.colour = colour;
@@ -1187,12 +1187,12 @@ public final class Annunciator {
          int columns,
          @NotNull List<Annunciator.Lamp> lamps
       ) {
+         super();
          Intrinsics.checkNotNullParameter(centre, "centre");
          Intrinsics.checkNotNullParameter(normal, "normal");
          Intrinsics.checkNotNullParameter(up, "up");
          Intrinsics.checkNotNullParameter(right, "right");
          Intrinsics.checkNotNullParameter(lamps, "lamps");
-         super();
          this.centre = centre;
          this.normal = normal;
          this.up = up;
@@ -1250,7 +1250,7 @@ public final class Annunciator {
       }
 
       public final void setSeat(int var1) {
-         this.seat = value;
+         this.seat = var1;
       }
 
       @NotNull
@@ -1432,8 +1432,8 @@ public final class Annunciator {
       private final boolean hasGearLamp;
 
       public ParsedPanels(@NotNull List<Annunciator.Panel> panels, boolean hasGearLamp) {
-         Intrinsics.checkNotNullParameter(panels, "panels");
          super();
+         Intrinsics.checkNotNullParameter(panels, "panels");
          this.panels = panels;
          this.hasGearLamp = hasGearLamp;
       }
@@ -1453,8 +1453,8 @@ public final class Annunciator {
       private final RenderTarget target;
 
       public TargetTexture(@NotNull RenderTarget target) {
-         Intrinsics.checkNotNullParameter(target, "target");
          super();
+         Intrinsics.checkNotNullParameter(target, "target");
          this.target = target;
       }
 

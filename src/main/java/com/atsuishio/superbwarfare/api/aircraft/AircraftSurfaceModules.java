@@ -1506,8 +1506,8 @@ public final class AircraftSurfaceModules {
       private final double fraction;
 
       public SurfaceContact(@NotNull ResourceLocation id, double fraction) {
-         Intrinsics.checkNotNullParameter(id, "id");
          super();
+         Intrinsics.checkNotNullParameter(id, "id");
          this.id = id;
          this.fraction = fraction;
       }

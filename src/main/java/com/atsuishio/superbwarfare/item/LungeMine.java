@@ -194,7 +194,7 @@ public class LungeMine extends Item implements GeoItem {
       }
 
       public final void setTransformType(@Nullable ItemDisplayContext var1) {
-         LungeMine.transformType = value;
+         LungeMine.transformType = var1;
       }
 
       // $VF: synthetic method

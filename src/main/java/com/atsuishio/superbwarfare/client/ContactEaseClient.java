@@ -345,8 +345,8 @@ public final class ContactEaseClient {
       private final int ticksAhead;
 
       public Seen(int step, int bodyId, @NotNull Vec3 velocity, int ticksAhead) {
-         Intrinsics.checkNotNullParameter(velocity, "velocity");
          super();
+         Intrinsics.checkNotNullParameter(velocity, "velocity");
          this.step = step;
          this.bodyId = bodyId;
          this.velocity = velocity;

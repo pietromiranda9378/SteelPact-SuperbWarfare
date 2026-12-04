@@ -575,9 +575,9 @@ public final class AircraftModuleHud {
          private final int label;
 
          public Tri(double[] xs, double[] zs, double height, int label) {
+            super();
             Intrinsics.checkNotNullParameter(xs, "xs");
             Intrinsics.checkNotNullParameter(zs, "zs");
-            super();
             this.xs = xs;
             this.zs = zs;
             this.height = height;
@@ -643,7 +643,7 @@ public final class AircraftModuleHud {
                Object element$iv = var77.next();
                String it = (String)element$iv;
                int $i$a$_any_AircraftModuleHud$build$2 = 0;
-               if (StringsKt.contains$default(var65, it, false, 2, null)) {
+               if (StringsKt.contains(var65, it, false)) {
                   var129 = true;
                   break;
                }
@@ -668,7 +668,7 @@ public final class AircraftModuleHud {
                         int $i$a$_takeIf_AircraftModuleHud$build$id$2 = 0;
                         String var132 = var85.getPath();
                         Intrinsics.checkNotNullExpressionValue(var132, "getPath(...)");
-                        ResourceLocation var89 = !StringsKt.startsWith$default(var132, "sec_fuselage_", false, 2, null) ? var85 : null;
+                        ResourceLocation var89 = !StringsKt.startsWith(var132, "sec_fuselage_", false) ? var85 : null;
                         if (var89 != null) {
                            var133 = var89;
                            break label211;
@@ -1010,8 +1010,8 @@ public final class AircraftModuleHud {
       private final boolean descending;
 
       public Cuts(int axis, double root, @NotNull double[] dividers, boolean descending) {
-         Intrinsics.checkNotNullParameter(dividers, "dividers");
          super();
+         Intrinsics.checkNotNullParameter(dividers, "dividers");
          this.axis = axis;
          this.root = root;
          this.dividers = dividers;
@@ -1065,8 +1065,8 @@ public final class AircraftModuleHud {
       private long stateKey;
 
       public Entry(@NotNull CompletableFuture<AircraftModuleHud.Raster> future) {
-         Intrinsics.checkNotNullParameter(future, "future");
          super();
+         Intrinsics.checkNotNullParameter(future, "future");
          this.future = future;
          this.stateKey = Long.MIN_VALUE;
       }
@@ -1082,7 +1082,7 @@ public final class AircraftModuleHud {
       }
 
       public final void setTexture(@Nullable DynamicTexture var1) {
-         this.texture = value;
+         this.texture = var1;
       }
 
       @Nullable
@@ -1091,7 +1091,7 @@ public final class AircraftModuleHud {
       }
 
       public final void setLocation(@Nullable ResourceLocation var1) {
-         this.location = value;
+         this.location = var1;
       }
 
       public final long getStateKey() {
@@ -1099,7 +1099,7 @@ public final class AircraftModuleHud {
       }
 
       public final void setStateKey(long var1) {
-         this.stateKey = value;
+         this.stateKey = var1;
       }
    }
 
@@ -1113,9 +1113,9 @@ public final class AircraftModuleHud {
       private final double scale;
 
       public Raster(@NotNull int[] labels, @NotNull List<? extends ResourceLocation> modules, double centreX, double centreZ, double scale) {
+         super();
          Intrinsics.checkNotNullParameter(labels, "labels");
          Intrinsics.checkNotNullParameter(modules, "modules");
-         super();
          this.labels = labels;
          this.modules = modules;
          this.centreX = centreX;

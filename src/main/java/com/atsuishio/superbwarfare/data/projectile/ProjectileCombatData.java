@@ -183,12 +183,11 @@ public final class ProjectileCombatData {
    }
 
    public final void setWeaponId(@Nullable ResourceLocation var1) {
-      this.weaponId = value;
+      this.weaponId = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("WeaponId")
    public static void getWeaponId$annotations() {
    }
 
@@ -198,12 +197,11 @@ public final class ProjectileCombatData {
    }
 
    public final void setRoundId(@Nullable ResourceLocation var1) {
-      this.roundId = value;
+      this.roundId = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("RoundId")
    public static void getRoundId$annotations() {
    }
 
@@ -213,12 +211,11 @@ public final class ProjectileCombatData {
    }
 
    public final void setMunitionType(@Nullable ResourceLocation var1) {
-      this.munitionType = value;
+      this.munitionType = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("MunitionType")
    public static void getMunitionType$annotations() {
    }
 
@@ -228,12 +225,11 @@ public final class ProjectileCombatData {
    }
 
    public final void setDamageType(@Nullable ResourceLocation var1) {
-      this.damageType = value;
+      this.damageType = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("DamageType")
    public static void getDamageType$annotations() {
    }
 
@@ -243,12 +239,11 @@ public final class ProjectileCombatData {
    }
 
    public final void setCaliberMm(@Nullable Double var1) {
-      this.caliberMm = value;
+      this.caliberMm = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("CaliberMm")
    public static void getCaliberMm$annotations() {
    }
 
@@ -258,12 +253,11 @@ public final class ProjectileCombatData {
    }
 
    public final void setDiameterMm(@Nullable Double var1) {
-      this.diameterMm = value;
+      this.diameterMm = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("DiameterMm")
    public static void getDiameterMm$annotations() {
    }
 
@@ -273,12 +267,11 @@ public final class ProjectileCombatData {
    }
 
    public final void setHullDamageClass(@Nullable ProjectileHullDamageClass var1) {
-      this.hullDamageClass = value;
+      this.hullDamageClass = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("HullDamageClass")
    public static void getHullDamageClass$annotations() {
    }
 
@@ -288,12 +281,11 @@ public final class ProjectileCombatData {
    }
 
    public final void setHullDamage(@Nullable Integer var1) {
-      this.hullDamage = value;
+      this.hullDamage = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("HullDamage")
    public static void getHullDamage$annotations() {
    }
 
@@ -303,12 +295,11 @@ public final class ProjectileCombatData {
    }
 
    public final void setModuleDamage(@Nullable Integer var1) {
-      this.moduleDamage = value;
+      this.moduleDamage = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("ModuleDamage")
    public static void getModuleDamage$annotations() {
    }
 
@@ -318,12 +309,11 @@ public final class ProjectileCombatData {
    }
 
    public final void setPenetrationMm(@Nullable Double var1) {
-      this.penetrationMm = value;
+      this.penetrationMm = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("PenetrationMm")
    public static void getPenetrationMm$annotations() {
    }
 
@@ -333,12 +323,11 @@ public final class ProjectileCombatData {
    }
 
    public final void setPenetrationCurve(@Nullable PenetrationCurve var1) {
-      this.penetrationCurve = value;
+      this.penetrationCurve = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("PenetrationCurve")
    public static void getPenetrationCurve$annotations() {
    }
 
@@ -348,12 +337,11 @@ public final class ProjectileCombatData {
    }
 
    public final void setRicochetCurve(@Nullable RicochetCurve var1) {
-      this.ricochetCurve = value;
+      this.ricochetCurve = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("RicochetCurve")
    public static void getRicochetCurve$annotations() {
    }
 
@@ -362,12 +350,11 @@ public final class ProjectileCombatData {
    }
 
    public final void setTandem(boolean var1) {
-      this.tandem = value;
+      this.tandem = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Tandem")
    public static void getTandem$annotations() {
    }
 
@@ -377,12 +364,11 @@ public final class ProjectileCombatData {
    }
 
    public final void setHeAspect(@Nullable ProjectileHeAspectData var1) {
-      this.heAspect = value;
+      this.heAspect = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("HeAspect")
    public static void getHeAspect$annotations() {
    }
 
@@ -1029,17 +1015,7 @@ public final class ProjectileCombatData {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (ProjectileCombatData)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

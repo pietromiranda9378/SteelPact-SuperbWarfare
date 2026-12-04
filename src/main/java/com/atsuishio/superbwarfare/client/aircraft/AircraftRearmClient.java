@@ -170,9 +170,9 @@ public final class AircraftRearmClient {
                } else if (!StringsKt.isBlank(current.getNotice())) {
                   long ageMs = System.currentTimeMillis() - current.getReceivedMs();
                   if (ageMs < 7000L) {
-                     int color = !StringsKt.startsWith$default(current.getNotice(), "Re-arm complete", false, 2, null)
-                           && !StringsKt.startsWith$default(current.getNotice(), "Partial re-arm complete", false, 2, null)
-                        ? (StringsKt.startsWith$default(current.getNotice(), "Re-arm cancelled", false, 2, null) ? -30080 : -13960)
+                     int color = !StringsKt.startsWith(current.getNotice(), "Re-arm complete", false)
+                           && !StringsKt.startsWith(current.getNotice(), "Partial re-arm complete", false)
+                        ? (StringsKt.startsWith(current.getNotice(), "Re-arm cancelled", false) ? -30080 : -13960)
                         : -8656756;
                      var10000 = INSTANCE;
                      Intrinsics.checkNotNull(font);
@@ -224,10 +224,10 @@ public final class AircraftRearmClient {
          @NotNull String missing,
          long receivedMs
       ) {
+         super();
          Intrinsics.checkNotNullParameter(vehicleId, "vehicleId");
          Intrinsics.checkNotNullParameter(notice, "notice");
          Intrinsics.checkNotNullParameter(missing, "missing");
-         super();
          this.vehicleId = vehicleId;
          this.entityId = entityId;
          this.showPrompt = showPrompt;

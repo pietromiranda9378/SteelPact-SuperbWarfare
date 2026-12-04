@@ -43,8 +43,8 @@ public final class ProjectileEntityRenderer extends EntityRenderer<ProjectileEnt
    private static final Lazy<RenderType> RENDER_TYPE$delegate = LazyKt.lazy(ProjectileEntityRenderer::RENDER_TYPE_delegate$lambda$0);
 
    public ProjectileEntityRenderer(@NotNull Context manager) {
-      Intrinsics.checkNotNullParameter(manager, "manager");
       super(manager);
+      Intrinsics.checkNotNullParameter(manager, "manager");
       this.visualHost = new ProjectileVisualRenderHost(manager);
    }
 

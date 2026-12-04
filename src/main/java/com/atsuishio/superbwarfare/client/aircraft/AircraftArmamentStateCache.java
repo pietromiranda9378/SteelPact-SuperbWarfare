@@ -505,11 +505,11 @@ public final class AircraftArmamentStateCache {
          long catalogueRevision,
          long pointRevision
       ) {
+         super();
          Intrinsics.checkNotNullParameter(snapshot, "snapshot");
          Intrinsics.checkNotNullParameter(json, "json");
          Intrinsics.checkNotNullParameter(allBones, "allBones");
          Intrinsics.checkNotNullParameter(visibleBones, "visibleBones");
-         super();
          this.snapshot = snapshot;
          this.json = json;
          this.allBones = allBones;
@@ -694,8 +694,8 @@ public final class AircraftArmamentStateCache {
          private final AircraftArmamentStateCache.Entry entry;
 
          public Accepted(@NotNull AircraftArmamentStateCache.Entry entry) {
-            Intrinsics.checkNotNullParameter(entry, "entry");
             super(null);
+            Intrinsics.checkNotNullParameter(entry, "entry");
             this.entry = entry;
          }
 
@@ -754,8 +754,8 @@ public final class AircraftArmamentStateCache {
          private final String reason;
 
          public Rejected(@Nullable UUID vehicle, @NotNull String reason) {
-            Intrinsics.checkNotNullParameter(reason, "reason");
             super(null);
+            Intrinsics.checkNotNullParameter(reason, "reason");
             this.vehicle = vehicle;
             this.reason = reason;
          }
@@ -832,8 +832,8 @@ public final class AircraftArmamentStateCache {
          private final String reason;
 
          public Stale(@Nullable UUID vehicle, @NotNull String reason) {
-            Intrinsics.checkNotNullParameter(reason, "reason");
             super(null);
+            Intrinsics.checkNotNullParameter(reason, "reason");
             this.vehicle = vehicle;
             this.reason = reason;
          }

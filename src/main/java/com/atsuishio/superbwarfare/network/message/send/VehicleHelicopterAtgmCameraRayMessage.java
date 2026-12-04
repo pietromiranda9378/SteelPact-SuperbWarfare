@@ -67,12 +67,12 @@ public final class VehicleHelicopterAtgmCameraRayMessage extends ServerPacketPay
       @NotNull Vector3f origin,
       @NotNull Vector3f direction
    ) {
+      super();
       Intrinsics.checkNotNullParameter(playerUuid, "playerUuid");
       Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
       Intrinsics.checkNotNullParameter(dimension, "dimension");
       Intrinsics.checkNotNullParameter(origin, "origin");
       Intrinsics.checkNotNullParameter(direction, "direction");
-      super();
       this.playerUuid = playerUuid;
       this.vehicleId = vehicleId;
       this.vehicleUuid = vehicleUuid;
@@ -519,17 +519,7 @@ public final class VehicleHelicopterAtgmCameraRayMessage extends ServerPacketPay
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (VehicleHelicopterAtgmCameraRayMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

@@ -44,8 +44,8 @@ public final class VehicleModuleStateService {
    private static final LinkedHashMap<ResourceLocation, VehicleModuleAdapter> LEGACY_MODULES;
 
    public VehicleModuleStateService(@NotNull VehicleModuleStateAccess access) {
-      Intrinsics.checkNotNullParameter(access, "access");
       super();
+      Intrinsics.checkNotNullParameter(access, "access");
       this.access = access;
       this.states = new LinkedHashMap<>();
    }

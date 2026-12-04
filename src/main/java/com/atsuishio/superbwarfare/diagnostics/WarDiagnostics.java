@@ -401,8 +401,8 @@ public final class WarDiagnostics {
       private final ArrayList<Integer> liveVehicles;
 
       public Phase(@NotNull String name) {
-         Intrinsics.checkNotNullParameter(name, "name");
          super();
+         Intrinsics.checkNotNullParameter(name, "name");
          this.name = name;
          this.wall = new ArrayList<>();
          this.cpu = new ArrayList<>();
@@ -450,7 +450,7 @@ public final class WarDiagnostics {
       }
 
       public final void setEntitySampleCount(int var1) {
-         this.entitySampleCount = value;
+         this.entitySampleCount = var1;
       }
 
       public final int getAccepted() {
@@ -458,7 +458,7 @@ public final class WarDiagnostics {
       }
 
       public final void setAccepted(int var1) {
-         this.accepted = value;
+         this.accepted = var1;
       }
 
       @NotNull
@@ -587,10 +587,10 @@ public final class WarDiagnostics {
       private boolean finished;
 
       public Run(@NotNull ServerPlayer player, @NotNull String label, @NotNull WarDiagnostics.Size size) {
+         super();
          Intrinsics.checkNotNullParameter(player, "player");
          Intrinsics.checkNotNullParameter(label, "label");
          Intrinsics.checkNotNullParameter(size, "size");
-         super();
          this.player = player;
          this.label = label;
          this.size = size;
@@ -705,7 +705,7 @@ public final class WarDiagnostics {
       }
 
       public final void setPhase(@Nullable WarDiagnostics.Phase var1) {
-         this.phase = value;
+         this.phase = var1;
       }
 
       public final int getAge() {
@@ -713,7 +713,7 @@ public final class WarDiagnostics {
       }
 
       public final void setAge(int var1) {
-         this.age = value;
+         this.age = var1;
       }
 
       public final long getTickStartNanos() {
@@ -721,7 +721,7 @@ public final class WarDiagnostics {
       }
 
       public final void setTickStartNanos(long var1) {
-         this.tickStartNanos = value;
+         this.tickStartNanos = var1;
       }
 
       public final long getTickStartCpu() {
@@ -729,7 +729,7 @@ public final class WarDiagnostics {
       }
 
       public final void setTickStartCpu(long var1) {
-         this.tickStartCpu = value;
+         this.tickStartCpu = var1;
       }
 
       public final long getHarnessNanos() {
@@ -737,7 +737,7 @@ public final class WarDiagnostics {
       }
 
       public final void setHarnessNanos(long var1) {
-         this.harnessNanos = value;
+         this.harnessNanos = var1;
       }
 
       public final boolean getFinished() {
@@ -745,7 +745,7 @@ public final class WarDiagnostics {
       }
 
       public final void setFinished(boolean var1) {
-         this.finished = value;
+         this.finished = var1;
       }
 
       public final void prepare() {
@@ -1617,7 +1617,7 @@ public final class WarDiagnostics {
                if (var69 != null) {
                   JsonObject nextStore = var69;
                   String nextKind = this.guidance(nextStore);
-                  if (!StringsKt.startsWith$default(nextKind, "FFA", false, 2, null)) {
+                  if (!StringsKt.startsWith(nextKind, "FFA", false)) {
                      var10000 = null;
                   } else {
                      JsonElement var71 = nextStore.get("Category");
@@ -1680,12 +1680,12 @@ public final class WarDiagnostics {
                      Vec3 var10005 = ffaTarget.getBoundingBox().getCenter().subtract(vehicle.position()).normalize();
                      Intrinsics.checkNotNullExpressionValue(var10005, "normalize(...)");
                      unit.setFfaLock(var10001.updateToward(vehicle, var10003, var10004, var10005, nextStore));
-                  } else if (StringsKt.startsWith$default(nextKind, "FFA", false, 2, null)) {
+                  } else if (StringsKt.startsWith(nextKind, "FFA", false)) {
                      unit.setFfaLock(-1);
                   }
 
                   if ((this.age + unit.getSlot() * 7) % 40 == 0) {
-                     if (StringsKt.startsWith$default(nextKind, "FFA", false, 2, null)) {
+                     if (StringsKt.startsWith(nextKind, "FFA", false)) {
                         if (unit.getFfaLock() != 2) {
                            current.getRejected().merge("FFA_NOT_LOCKED_" + nextKind, 1, WarDiagnostics.Run::fireAir$lambda$27);
                            unit.setFfaWait(unit.getFfaWait() + 1);
@@ -1724,8 +1724,8 @@ public final class WarDiagnostics {
                         if (var77 != null) {
                            Vec3 mount = var77;
                            String channel = "AircraftStore:" + pair.get("Id").getAsString();
-                           if (StringsKt.contains$default(kind, "LASER", false, 2, null)
-                              || StringsKt.contains$default(kind, "TV", false, 2, null)
+                           if (StringsKt.contains(kind, "LASER", false)
+                              || StringsKt.contains(kind, "TV", false)
                               || Intrinsics.areEqual(kind, "MISSILE_TV")) {
                               AircraftDesignationData.Companion var78 = AircraftDesignationData.Companion;
                               ServerLevel var84 = this.level;
@@ -1743,11 +1743,11 @@ public final class WarDiagnostics {
                            }
 
                            boolean var80;
-                           if (StringsKt.startsWith$default(kind, "BOMB", false, 2, null)) {
+                           if (StringsKt.startsWith(kind, "BOMB", false)) {
                               var80 = AircraftBombLauncher.launch(vehicle, this.player, mount, store, null, new Vec3(0.0, -2.5, 0.0));
-                           } else if (StringsKt.startsWith$default(kind, "MISSILE", false, 2, null)) {
+                           } else if (StringsKt.startsWith(kind, "MISSILE", false)) {
                               var80 = AircraftLaserLauncher.launch$default(vehicle, this.player, mount, store, channel, null, 32, null);
-                           } else if (StringsKt.startsWith$default(kind, "FFA", false, 2, null)) {
+                           } else if (StringsKt.startsWith(kind, "FFA", false)) {
                               Vec3 origin = vehicle.position().add(0.0, -1.5, 0.0);
                               AircraftMissileLauncher var81 = AircraftMissileLauncher.INSTANCE;
                               ServerPlayer var10002 = this.player;
@@ -2460,10 +2460,10 @@ public final class WarDiagnostics {
       private final HashMap<String, Double> cadence;
 
       public Unit(@NotNull String id, int team, @NotNull WarDiagnostics.Kind kind, @NotNull Vec3 home, int slot) {
+         super();
          Intrinsics.checkNotNullParameter(id, "id");
          Intrinsics.checkNotNullParameter(kind, "kind");
          Intrinsics.checkNotNullParameter(home, "home");
-         super();
          this.id = id;
          this.team = team;
          this.kind = kind;
@@ -2507,7 +2507,7 @@ public final class WarDiagnostics {
       }
 
       public final void setVehicle(@Nullable VehicleEntity var1) {
-         this.vehicle = value;
+         this.vehicle = var1;
       }
 
       @NotNull
@@ -2521,7 +2521,7 @@ public final class WarDiagnostics {
       }
 
       public final void setGunner(@Nullable Mob var1) {
-         this.gunner = value;
+         this.gunner = var1;
       }
 
       public final int getRespawnAt() {
@@ -2529,7 +2529,7 @@ public final class WarDiagnostics {
       }
 
       public final void setRespawnAt(int var1) {
-         this.respawnAt = value;
+         this.respawnAt = var1;
       }
 
       public final int getWreckedAt() {
@@ -2537,7 +2537,7 @@ public final class WarDiagnostics {
       }
 
       public final void setWreckedAt(int var1) {
-         this.wreckedAt = value;
+         this.wreckedAt = var1;
       }
 
       public final int getWaypoint() {
@@ -2545,7 +2545,7 @@ public final class WarDiagnostics {
       }
 
       public final void setWaypoint(int var1) {
-         this.waypoint = value;
+         this.waypoint = var1;
       }
 
       public final int getSteerSign() {
@@ -2553,7 +2553,7 @@ public final class WarDiagnostics {
       }
 
       public final void setSteerSign(int var1) {
-         this.steerSign = value;
+         this.steerSign = var1;
       }
 
       public final double getBestDistance() {
@@ -2561,7 +2561,7 @@ public final class WarDiagnostics {
       }
 
       public final void setBestDistance(double var1) {
-         this.bestDistance = value;
+         this.bestDistance = var1;
       }
 
       public final int getProgressAt() {
@@ -2569,7 +2569,7 @@ public final class WarDiagnostics {
       }
 
       public final void setProgressAt(int var1) {
-         this.progressAt = value;
+         this.progressAt = var1;
       }
 
       @Nullable
@@ -2578,7 +2578,7 @@ public final class WarDiagnostics {
       }
 
       public final void setTarget(@Nullable VehicleEntity var1) {
-         this.target = value;
+         this.target = var1;
       }
 
       public final boolean getAligned() {
@@ -2586,7 +2586,7 @@ public final class WarDiagnostics {
       }
 
       public final void setAligned(boolean var1) {
-         this.aligned = value;
+         this.aligned = var1;
       }
 
       public final int getReleaseCursor() {
@@ -2594,7 +2594,7 @@ public final class WarDiagnostics {
       }
 
       public final void setReleaseCursor(int var1) {
-         this.releaseCursor = value;
+         this.releaseCursor = var1;
       }
 
       public final int getFfaLock() {
@@ -2602,7 +2602,7 @@ public final class WarDiagnostics {
       }
 
       public final void setFfaLock(int var1) {
-         this.ffaLock = value;
+         this.ffaLock = var1;
       }
 
       public final int getFfaWait() {
@@ -2610,7 +2610,7 @@ public final class WarDiagnostics {
       }
 
       public final void setFfaWait(int var1) {
-         this.ffaWait = value;
+         this.ffaWait = var1;
       }
 
       @NotNull
@@ -2636,8 +2636,8 @@ public final class WarDiagnostics {
       private double angle;
 
       public WarFlight(@NotNull Vec3 center, double radius, double speed, int direction, boolean heli, @Nullable Vec3 face, double start) {
-         Intrinsics.checkNotNullParameter(center, "center");
          super();
+         Intrinsics.checkNotNullParameter(center, "center");
          this.center = center;
          this.radius = radius;
          this.speed = speed;
@@ -2674,7 +2674,7 @@ public final class WarDiagnostics {
       }
 
       public final void setFace(@Nullable Vec3 var1) {
-         this.face = value;
+         this.face = var1;
       }
 
       public final double getAngle() {
@@ -2682,7 +2682,7 @@ public final class WarDiagnostics {
       }
 
       public final void setAngle(double var1) {
-         this.angle = value;
+         this.angle = var1;
       }
 
       @NotNull

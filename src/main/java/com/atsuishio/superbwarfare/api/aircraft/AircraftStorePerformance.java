@@ -1030,11 +1030,11 @@ public final class AircraftStorePerformance {
          @Nullable Double motorBurnSeconds,
          @Nullable Double topSpeedMach
       ) {
+         super();
          Intrinsics.checkNotNullParameter(turnRateDegreesPerSecond, "turnRateDegreesPerSecond");
          Intrinsics.checkNotNullParameter(explosiveKgTnt, "explosiveKgTnt");
          Intrinsics.checkNotNullParameter(accelerationBlocksPerTickSquared, "accelerationBlocksPerTickSquared");
          Intrinsics.checkNotNullParameter(topSpeedBlocksPerTick, "topSpeedBlocksPerTick");
-         super();
          this.turnRateDegreesPerSecond = turnRateDegreesPerSecond;
          this.explosiveKgTnt = explosiveKgTnt;
          this.accelerationBlocksPerTickSquared = accelerationBlocksPerTickSquared;

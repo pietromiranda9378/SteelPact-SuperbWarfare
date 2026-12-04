@@ -256,10 +256,10 @@ public final class FarVehicleHandoff {
       private final Vec3 trackedAuthority;
 
       public ClockOverlap(@NotNull Vec3 farAnchor, float farYaw, @NotNull Vec3 farAuthority, @NotNull Vec3 trackedAuthority) {
+         super();
          Intrinsics.checkNotNullParameter(farAnchor, "farAnchor");
          Intrinsics.checkNotNullParameter(farAuthority, "farAuthority");
          Intrinsics.checkNotNullParameter(trackedAuthority, "trackedAuthority");
-         super();
          this.farAnchor = farAnchor;
          this.farYaw = farYaw;
          this.farAuthority = farAuthority;
@@ -412,11 +412,11 @@ public final class FarVehicleHandoff {
          double started,
          @Nullable FarVehicleHandoff.ClockOverlap overlap
       ) {
+         super();
          Intrinsics.checkNotNullParameter(identity, "identity");
          Intrinsics.checkNotNullParameter(anchor, "anchor");
          Intrinsics.checkNotNullParameter(velocity, "velocity");
          Intrinsics.checkNotNullParameter(offset, "offset");
-         super();
          this.identity = identity;
          this.copy = copy;
          this.tick = tick;

@@ -19,8 +19,8 @@ public final class ProjectileVisualRenderHost {
    private final HashMap<ResourceLocation, ProjectileVisualProvider> providers;
 
    public ProjectileVisualRenderHost(@NotNull Context context) {
-      Intrinsics.checkNotNullParameter(context, "context");
       super();
+      Intrinsics.checkNotNullParameter(context, "context");
       this.context = context;
       this.providers = new HashMap<>();
    }

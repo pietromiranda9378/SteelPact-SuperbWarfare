@@ -419,8 +419,8 @@ public final class GroundSamLauncher {
       private final Map<String, JsonObject> weapons;
 
       public Definition(@Nullable Integer radarRange, @NotNull Map<String, JsonObject> weapons) {
-         Intrinsics.checkNotNullParameter(weapons, "weapons");
          super();
+         Intrinsics.checkNotNullParameter(weapons, "weapons");
          this.radarRange = radarRange;
          this.weapons = weapons;
       }
@@ -495,9 +495,9 @@ public final class GroundSamLauncher {
       private final String channel;
 
       public Engagement(@NotNull VehicleEntity vehicle, @NotNull String channel) {
+         super();
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");
          Intrinsics.checkNotNullParameter(channel, "channel");
-         super();
          this.vehicle = vehicle;
          this.channel = channel;
       }

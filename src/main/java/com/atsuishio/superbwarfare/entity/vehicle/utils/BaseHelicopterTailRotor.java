@@ -113,8 +113,8 @@ public final class BaseHelicopterTailRotor {
       private long lastTick;
 
       public State(@NotNull TailRotorYaw tail) {
-         Intrinsics.checkNotNullParameter(tail, "tail");
          super();
+         Intrinsics.checkNotNullParameter(tail, "tail");
          this.tail = tail;
          this.lastTick = Long.MIN_VALUE;
       }
@@ -129,7 +129,7 @@ public final class BaseHelicopterTailRotor {
       }
 
       public final void setLastTick(long var1) {
-         this.lastTick = value;
+         this.lastTick = var1;
       }
    }
 }

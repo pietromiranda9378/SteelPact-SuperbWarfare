@@ -40,13 +40,13 @@ public final class ClientTerrainImpact {
       @Nullable ResolvedProjectileProfile profile,
       @NotNull ProjectileTerrainPayload payload
    ) {
+      super();
       Intrinsics.checkNotNullParameter(level, "level");
       Intrinsics.checkNotNullParameter(id, "id");
       Intrinsics.checkNotNullParameter(hit, "hit");
       Intrinsics.checkNotNullParameter(state, "state");
       Intrinsics.checkNotNullParameter(incoming, "incoming");
       Intrinsics.checkNotNullParameter(payload, "payload");
-      super();
       this.level = level;
       this.id = id;
       this.hit = hit;

@@ -15,8 +15,8 @@ public final class ThrottledCount {
    private long last;
 
    public ThrottledCount(long everyNs, @NotNull Function3<? super Integer, ? super String, ? super String, Unit> log) {
-      Intrinsics.checkNotNullParameter(log, "log");
       super();
+      Intrinsics.checkNotNullParameter(log, "log");
       this.everyNs = everyNs;
       this.log = log;
       this.example = "";

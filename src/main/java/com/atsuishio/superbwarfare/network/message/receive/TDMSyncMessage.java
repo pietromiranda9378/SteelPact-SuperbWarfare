@@ -44,8 +44,8 @@ public final class TDMSyncMessage extends ClientPacketPayload {
    private static final KSerializer<Object>[] $childSerializers;
 
    public TDMSyncMessage(@NotNull Set<String> data) {
-      Intrinsics.checkNotNullParameter(data, "data");
       super();
+      Intrinsics.checkNotNullParameter(data, "data");
       this.data = data;
    }
 
@@ -187,17 +187,7 @@ public final class TDMSyncMessage extends ClientPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (TDMSyncMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

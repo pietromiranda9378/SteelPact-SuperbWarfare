@@ -67,12 +67,11 @@ public final class ProjectileHeAspectData {
    }
 
    public final void setPenetrationMm(@Nullable Double var1) {
-      this.penetrationMm = value;
+      this.penetrationMm = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("PenetrationMm")
    public static void getPenetrationMm$annotations() {
    }
 
@@ -82,12 +81,11 @@ public final class ProjectileHeAspectData {
    }
 
    public final void setHullDamage(@Nullable Integer var1) {
-      this.hullDamage = value;
+      this.hullDamage = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("HullDamage")
    public static void getHullDamage$annotations() {
    }
 
@@ -97,12 +95,11 @@ public final class ProjectileHeAspectData {
    }
 
    public final void setModuleDamage(@Nullable Integer var1) {
-      this.moduleDamage = value;
+      this.moduleDamage = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("ModuleDamage")
    public static void getModuleDamage$annotations() {
    }
 
@@ -303,17 +300,7 @@ public final class ProjectileHeAspectData {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (ProjectileHeAspectData)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

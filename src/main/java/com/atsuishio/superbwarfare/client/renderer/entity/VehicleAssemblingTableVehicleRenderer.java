@@ -21,8 +21,8 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public final class VehicleAssemblingTableVehicleRenderer extends GeoEntityRenderer<VehicleAssemblingTableVehicleEntity> {
    public VehicleAssemblingTableVehicleRenderer(@NotNull Context renderManager) {
-      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
       super(renderManager, new VehicleAssemblingTableVehicleModel());
+      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
       super.f_114477_ = 0.5F;
    }
 

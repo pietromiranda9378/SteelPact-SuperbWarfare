@@ -35,8 +35,8 @@ public final class GroundDriveControlInput {
       float maxForwardSpeedRate,
       float maxBackwardSpeedRate
    ) {
-      Intrinsics.checkNotNullParameter(controls, "controls");
       super();
+      Intrinsics.checkNotNullParameter(controls, "controls");
       this.controls = controls;
       this.power = power;
       this.rotation = rotation;

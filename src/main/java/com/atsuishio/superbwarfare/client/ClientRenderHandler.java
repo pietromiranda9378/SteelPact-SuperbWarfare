@@ -1009,8 +1009,8 @@ public final class ClientRenderHandler {
       private Vec3 initialLagOffset;
 
       public AircraftDropOrigin(int aircraftEntityId, @NotNull Vec3 localAttachment) {
-         Intrinsics.checkNotNullParameter(localAttachment, "localAttachment");
          super();
+         Intrinsics.checkNotNullParameter(localAttachment, "localAttachment");
          this.aircraftEntityId = aircraftEntityId;
          this.localAttachment = localAttachment;
          Vec3 var10001 = Vec3.ZERO;
@@ -1033,7 +1033,7 @@ public final class ClientRenderHandler {
       }
 
       public final void setFirstAge(@Nullable Double var1) {
-         this.firstAge = value;
+         this.firstAge = var1;
       }
 
       @NotNull
@@ -1043,7 +1043,7 @@ public final class ClientRenderHandler {
 
       public final void setInitialLagOffset(@NotNull Vec3 var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.initialLagOffset = value;
+         this.initialLagOffset = var1;
       }
    }
 
@@ -1058,8 +1058,8 @@ public final class ClientRenderHandler {
       private Double firstVisibleAge;
 
       public BulletRenderOrigin(@NotNull Vec3 fallback, @Nullable ClientRenderHandler.BulletRenderOriginResolver resolver) {
-         Intrinsics.checkNotNullParameter(fallback, "fallback");
          super();
+         Intrinsics.checkNotNullParameter(fallback, "fallback");
          this.fallback = fallback;
          this.resolver = resolver;
       }
@@ -1070,7 +1070,7 @@ public final class ClientRenderHandler {
       }
 
       public final void setResolvedOrigin(@Nullable Vec3 var1) {
-         this.resolvedOrigin = value;
+         this.resolvedOrigin = var1;
       }
 
       @Nullable
@@ -1079,7 +1079,7 @@ public final class ClientRenderHandler {
       }
 
       public final void setFirstVisibleAge(@Nullable Double var1) {
-         this.firstVisibleAge = value;
+         this.firstVisibleAge = var1;
       }
 
       @NotNull

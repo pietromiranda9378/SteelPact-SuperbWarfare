@@ -26,8 +26,8 @@ public final class Tm62Renderer extends EntityRenderer<Tm62Entity> {
    private static final ResourceLocation TEXTURE = Mod.Companion.loc("textures/bedrock/projectile/tm_62.png");
 
    public Tm62Renderer(@NotNull Context renderManager) {
-      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
       super(renderManager);
+      Intrinsics.checkNotNullParameter(renderManager, "renderManager");
    }
 
    public void render(

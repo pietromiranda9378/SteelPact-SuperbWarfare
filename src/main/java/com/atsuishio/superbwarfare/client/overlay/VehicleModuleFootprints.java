@@ -235,30 +235,30 @@ public final class VehicleModuleFootprints {
             var10000 = "GUN";
             break;
          case TRACK:
-            var10000 = StringsKt.startsWith$default(id, "left", false, 2, null)
+            var10000 = StringsKt.startsWith(id, "left", false)
                ? "L TRK"
-               : (StringsKt.startsWith$default(id, "right", false, 2, null) ? "R TRK" : "TRK");
+               : (StringsKt.startsWith(id, "right", false) ? "R TRK" : "TRK");
             break;
          case WHEEL:
             var10000 = "WHL";
             break;
          case MODULE:
-            if (StringsKt.contains$default(id, "fuel", false, 2, null)) {
+            if (StringsKt.contains(id, "fuel", false)) {
                var10000 = "FUEL";
-            } else if (StringsKt.contains$default(id, "optic", false, 2, null) || StringsKt.contains$default(id, "sight", false, 2, null)) {
+            } else if (StringsKt.contains(id, "optic", false) || StringsKt.contains(id, "sight", false)) {
                var10000 = "OPT";
-            } else if (StringsKt.contains$default(id, "radio", false, 2, null)) {
+            } else if (StringsKt.contains(id, "radio", false)) {
                var10000 = "RAD";
-            } else if (StringsKt.contains$default(id, "crew", false, 2, null)
-               || StringsKt.contains$default(id, "driver", false, 2, null)
-               || StringsKt.contains$default(id, "gunner", false, 2, null)
-               || StringsKt.contains$default(id, "commander", false, 2, null)) {
+            } else if (StringsKt.contains(id, "crew", false)
+               || StringsKt.contains(id, "driver", false)
+               || StringsKt.contains(id, "gunner", false)
+               || StringsKt.contains(id, "commander", false)) {
                var10000 = "CREW";
-            } else if (StringsKt.contains$default(id, "trans", false, 2, null) || StringsKt.contains$default(id, "gearbox", false, 2, null)) {
+            } else if (StringsKt.contains(id, "trans", false) || StringsKt.contains(id, "gearbox", false)) {
                var10000 = "TRANS";
-            } else if (StringsKt.contains$default(id, "turret", false, 2, null) || StringsKt.contains$default(id, "drive", false, 2, null)) {
+            } else if (StringsKt.contains(id, "turret", false) || StringsKt.contains(id, "drive", false)) {
                var10000 = "TUR";
-            } else if (StringsKt.contains$default(id, "rotor", false, 2, null)) {
+            } else if (StringsKt.contains(id, "rotor", false)) {
                var10000 = "ROTOR";
             } else {
                String $this$filter$iv = StringsKt.substringBefore$default(id, ':', null, 2, null);

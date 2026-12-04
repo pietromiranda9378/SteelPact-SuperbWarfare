@@ -88,8 +88,8 @@ public final class NetworkTelemetry {
       String owner = registered.getSchema().getHandlerOwner();
       if ((queueNanos >= 250000000L || handlerNanos >= 250000000L)
          && (
-            StringsKt.startsWith$default(owner, "projectile.", false, 2, null)
-               || StringsKt.startsWith$default(owner, "weapon.", false, 2, null)
+            StringsKt.startsWith(owner, "projectile.", false)
+               || StringsKt.startsWith(owner, "weapon.", false)
                || Intrinsics.areEqual(owner, "gun.fire")
                || Intrinsics.areEqual(owner, "gun.input")
                || Intrinsics.areEqual(owner, "vehicle.input")

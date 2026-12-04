@@ -15,9 +15,9 @@ import software.bernie.geckolib.core.object.PlayState;
 
 public final class SodayoPickUpHmgEntity extends GeoVehicleEntity {
    public SodayoPickUpHmgEntity(@NotNull EntityType<SodayoPickUpHmgEntity> type, @NotNull Level world) {
+      super(type, world);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(world, "world");
-      super(type, world);
    }
 
    @NotNull

@@ -23,8 +23,8 @@ public final class FireLoopChannelState {
    private final FireLoopTimeline timeline;
 
    public FireLoopChannelState(@NotNull Map<String, Integer> holdTicks, int startTicks) {
-      Intrinsics.checkNotNullParameter(holdTicks, "holdTicks");
       super();
+      Intrinsics.checkNotNullParameter(holdTicks, "holdTicks");
       int $i$f$map = 0;
       var destination$iv$iv = new ArrayList(holdTicks.size());
       int $i$f$mapTo = 0;

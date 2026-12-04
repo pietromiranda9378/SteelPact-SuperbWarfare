@@ -458,10 +458,10 @@ public final class SpatialAudioPlayer {
          @NotNull SpatialAudioMessage origin,
          @Nullable VehicleAudioMix.Category mix
       ) {
+         super(event, SoundSource.BLOCKS, RandomSource.create());
          Intrinsics.checkNotNullParameter(event, "event");
          Intrinsics.checkNotNullParameter(pos, "pos");
          Intrinsics.checkNotNullParameter(origin, "origin");
-         super(event, SoundSource.BLOCKS, RandomSource.create());
          this.level = level;
          this.velocity = velocity;
          this.origin = origin;

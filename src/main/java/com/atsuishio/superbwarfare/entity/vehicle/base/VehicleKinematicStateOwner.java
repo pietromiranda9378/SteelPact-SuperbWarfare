@@ -28,7 +28,7 @@ public final class VehicleKinematicStateOwner {
 
    public final void setLastRequestedMovement(@NotNull Vec3 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.lastRequestedMovement = value;
+      this.lastRequestedMovement = var1;
    }
 
    @NotNull
@@ -38,7 +38,7 @@ public final class VehicleKinematicStateOwner {
 
    public final void setLastResolvedMovement(@NotNull Vec3 var1) {
       Intrinsics.checkNotNullParameter(value, "value");
-      this.lastResolvedMovement = value;
+      this.lastResolvedMovement = var1;
    }
 
    public final double getLastCollisionStepCandidateDeltaY() {
@@ -46,7 +46,7 @@ public final class VehicleKinematicStateOwner {
    }
 
    public final void setLastCollisionStepCandidateDeltaY(double var1) {
-      this.lastCollisionStepCandidateDeltaY = value;
+      this.lastCollisionStepCandidateDeltaY = var1;
    }
 
    public final double getLastCollisionStepAppliedDeltaY() {
@@ -54,6 +54,6 @@ public final class VehicleKinematicStateOwner {
    }
 
    public final void setLastCollisionStepAppliedDeltaY(double var1) {
-      this.lastCollisionStepAppliedDeltaY = value;
+      this.lastCollisionStepAppliedDeltaY = var1;
    }
 }

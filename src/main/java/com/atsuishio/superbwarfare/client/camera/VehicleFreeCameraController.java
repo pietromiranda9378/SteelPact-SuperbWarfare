@@ -394,11 +394,11 @@ public final class VehicleFreeCameraController {
          float pitch,
          int clientTicks
       ) {
+         super();
          Intrinsics.checkNotNullParameter(playerUuid, "playerUuid");
          Intrinsics.checkNotNullParameter(level, "level");
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");
          Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
-         super();
          this.playerUuid = playerUuid;
          this.level = level;
          this.vehicle = vehicle;
@@ -457,7 +457,7 @@ public final class VehicleFreeCameraController {
       }
 
       public final void setClientTicks(int var1) {
-         this.clientTicks = value;
+         this.clientTicks = var1;
       }
 
       @NotNull
@@ -661,12 +661,12 @@ public final class VehicleFreeCameraController {
          @Nullable AircraftHeadLook.Angles head,
          int clientTicks
       ) {
+         super();
          Intrinsics.checkNotNullParameter(playerUuid, "playerUuid");
          Intrinsics.checkNotNullParameter(level, "level");
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");
          Intrinsics.checkNotNullParameter(vehicleUuid, "vehicleUuid");
          Intrinsics.checkNotNullParameter(pressedInput, "pressedInput");
-         super();
          this.playerUuid = playerUuid;
          this.level = level;
          this.vehicle = vehicle;
@@ -760,7 +760,7 @@ public final class VehicleFreeCameraController {
       }
 
       public final void setYaw(float var1) {
-         this.yaw = value;
+         this.yaw = var1;
       }
 
       public final float getPitch() {
@@ -768,7 +768,7 @@ public final class VehicleFreeCameraController {
       }
 
       public final void setPitch(float var1) {
-         this.pitch = value;
+         this.pitch = var1;
       }
 
       @Nullable
@@ -781,7 +781,7 @@ public final class VehicleFreeCameraController {
       }
 
       public final void setClientTicks(int var1) {
-         this.clientTicks = value;
+         this.clientTicks = var1;
       }
 
       @NotNull

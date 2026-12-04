@@ -116,7 +116,7 @@ public final class VehicleAudioProfiles extends SimplePreparableReloadListener<M
       for (ResourceLocation id : raw.keySet()) {
          String var10000 = id.getPath();
          Intrinsics.checkNotNullExpressionValue(var10000, "getPath(...)");
-         if (!StringsKt.startsWith$default(var10000, "shared/", false, 2, null)) {
+         if (!StringsKt.startsWith(var10000, "shared/", false)) {
             JsonObject var10 = this.flatten(id, raw, 0);
             if (var10 != null) {
                JsonObject merged = var10;
@@ -377,7 +377,7 @@ public final class VehicleAudioProfiles extends SimplePreparableReloadListener<M
    private static final boolean prepare$lambda$0(ResourceLocation it) {
       String var10000 = it.getPath();
       Intrinsics.checkNotNullExpressionValue(var10000, "getPath(...)");
-      return StringsKt.endsWith$default(var10000, ".json", false, 2, null);
+      return StringsKt.endsWith(var10000, ".json", false);
    }
 
    // $VF: synthetic method
@@ -432,11 +432,11 @@ public final class VehicleAudioProfiles extends SimplePreparableReloadListener<M
          float spoolUp,
          float spoolDown
       ) {
+         super();
          Intrinsics.checkNotNullParameter(idlePitch, "idlePitch");
          Intrinsics.checkNotNullParameter(drivePitch, "drivePitch");
          Intrinsics.checkNotNullParameter(driveVolume, "driveVolume");
          Intrinsics.checkNotNullParameter(idleVolume, "idleVolume");
-         super();
          this.start = start;
          this.idle = idle;
          this.drive = drive;
@@ -835,10 +835,10 @@ public final class VehicleAudioProfiles extends SimplePreparableReloadListener<M
          float fullSpeed,
          float lead
       ) {
+         super();
          Intrinsics.checkNotNullParameter(loop, "loop");
          Intrinsics.checkNotNullParameter(volume, "volume");
          Intrinsics.checkNotNullParameter(pitch, "pitch");
-         super();
          this.loop = loop;
          this.range = range;
          this.volume = volume;
@@ -1134,8 +1134,8 @@ public final class VehicleAudioProfiles extends SimplePreparableReloadListener<M
          @Nullable VehicleAudioProfiles.Layer flyby,
          @Nullable VehicleAudioProfiles.Layer afterburnerBody
       ) {
-         Intrinsics.checkNotNullParameter(id, "id");
          super();
+         Intrinsics.checkNotNullParameter(id, "id");
          this.id = id;
          this.engine = engine;
          this.tracks = tracks;
@@ -1510,8 +1510,8 @@ public final class VehicleAudioProfiles extends SimplePreparableReloadListener<M
       private final float fullSpeed;
 
       public Tracks(@NotNull ResourceLocation loop, float range, float volume, float fullSpeed) {
-         Intrinsics.checkNotNullParameter(loop, "loop");
          super();
+         Intrinsics.checkNotNullParameter(loop, "loop");
          this.loop = loop;
          this.range = range;
          this.volume = volume;
@@ -1625,8 +1625,8 @@ public final class VehicleAudioProfiles extends SimplePreparableReloadListener<M
       public Turret(
          @NotNull ResourceLocation loop, @Nullable ResourceLocation start, @Nullable ResourceLocation stop, float range, float volume, float fullRate
       ) {
-         Intrinsics.checkNotNullParameter(loop, "loop");
          super();
+         Intrinsics.checkNotNullParameter(loop, "loop");
          this.loop = loop;
          this.start = start;
          this.stop = stop;

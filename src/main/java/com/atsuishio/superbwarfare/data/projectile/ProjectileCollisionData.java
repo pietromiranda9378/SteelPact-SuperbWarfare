@@ -53,12 +53,11 @@ public final class ProjectileCollisionData {
    }
 
    public final void setWidth(float var1) {
-      this.width = value;
+      this.width = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Width")
    public static void getWidth$annotations() {
    }
 
@@ -67,12 +66,11 @@ public final class ProjectileCollisionData {
    }
 
    public final void setHeight(float var1) {
-      this.height = value;
+      this.height = var1;
    }
 
    /** @deprecated */
    // $VF: synthetic method
-   @SerialName("Height")
    public static void getHeight$annotations() {
    }
 
@@ -236,17 +234,7 @@ public final class ProjectileCollisionData {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (ProjectileCollisionData)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

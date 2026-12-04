@@ -530,9 +530,9 @@ public final class CanopyGlass {
       private final float[] normals;
 
       public Mesh(@NotNull float[] points, @NotNull float[] normals) {
+         super();
          Intrinsics.checkNotNullParameter(points, "points");
          Intrinsics.checkNotNullParameter(normals, "normals");
-         super();
          this.points = points;
          this.normals = normals;
       }

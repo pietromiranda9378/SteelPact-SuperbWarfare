@@ -94,6 +94,7 @@ public final class AircraftStoreView {
       @Nullable Double helmetLimitDegrees,
       @Nullable AircraftStorePerformance.Stats performanceStats
    ) {
+      super();
       Intrinsics.checkNotNullParameter(id, "id");
       Intrinsics.checkNotNullParameter(name, "name");
       Intrinsics.checkNotNullParameter(category, "category");
@@ -102,7 +103,6 @@ public final class AircraftStoreView {
       Intrinsics.checkNotNullParameter(modelForward, "modelForward");
       Intrinsics.checkNotNullParameter(mountAnchor, "mountAnchor");
       Intrinsics.checkNotNullParameter(anchors, "anchors");
-      super();
       this.id = id;
       this.name = name;
       this.category = category;

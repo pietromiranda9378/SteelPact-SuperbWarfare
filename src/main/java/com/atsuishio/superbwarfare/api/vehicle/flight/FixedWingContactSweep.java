@@ -139,8 +139,8 @@ public final class FixedWingContactSweep {
       private final AABB bounds;
 
       public Body(@NotNull OBB box) {
-         Intrinsics.checkNotNullParameter(box, "box");
          super();
+         Intrinsics.checkNotNullParameter(box, "box");
          this.center = new Vector3d((Vector3dc)box.center);
          this.basis = box.getAxes();
          this.extents = new Vector3d((Vector3dc)box.extents());
@@ -366,8 +366,8 @@ public final class FixedWingContactSweep {
       private final double penetrationDepth;
 
       public Contact(double fraction, @NotNull Vec3 normal, boolean initiallyOverlapping, double penetrationDepth) {
-         Intrinsics.checkNotNullParameter(normal, "normal");
          super();
+         Intrinsics.checkNotNullParameter(normal, "normal");
          this.fraction = fraction;
          this.normal = normal;
          this.initiallyOverlapping = initiallyOverlapping;

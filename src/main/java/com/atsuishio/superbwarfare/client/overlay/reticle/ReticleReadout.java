@@ -17,9 +17,9 @@ public final class ReticleReadout {
    private final Integer ink;
 
    public ReticleReadout(double x, double y, double size, @NotNull ReticleTextAlign align, @NotNull String format, @Nullable Integer ink) {
+      super();
       Intrinsics.checkNotNullParameter(align, "align");
       Intrinsics.checkNotNullParameter(format, "format");
-      super();
       this.x = x;
       this.y = y;
       this.size = size;
@@ -59,7 +59,7 @@ public final class ReticleReadout {
    public final String text(@NotNull String range, @NotNull String zoom) {
       Intrinsics.checkNotNullParameter(range, "range");
       Intrinsics.checkNotNullParameter(zoom, "zoom");
-      return StringsKt.replace$default(StringsKt.replace$default(this.format, "{range}", range, false, 4, null), "{zoom}", zoom, false, 4, null);
+      return StringsKt.replace(StringsKt.replace$default(this.format, "{range}", range, false, 4, null), "{zoom}", zoom, false);
    }
 
    public final double component1() {

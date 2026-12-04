@@ -30,9 +30,9 @@ public class CustomSmokeParticle extends TextureSheetParticle {
       float gCol,
       float bCol
    ) {
+      super(level, x, y, z);
       Intrinsics.checkNotNullParameter(level, "level");
       Intrinsics.checkNotNullParameter(spriteSet, "spriteSet");
-      super(level, x, y, z);
       this.spriteSet = spriteSet;
       this.setSize(0.4F, 0.4F);
       super.quadSize *= 10.0F;
@@ -73,8 +73,8 @@ public class CustomSmokeParticle extends TextureSheetParticle {
       private final SpriteSet spriteSet;
 
       public Provider(@NotNull SpriteSet spriteSet) {
-         Intrinsics.checkNotNullParameter(spriteSet, "spriteSet");
          super();
+         Intrinsics.checkNotNullParameter(spriteSet, "spriteSet");
          this.spriteSet = spriteSet;
       }
 

@@ -284,9 +284,9 @@ public class ProjectileEntity
    public static final float DEFAULT_B = 0.15294118F;
 
    public ProjectileEntity(@NotNull EntityType<? extends ProjectileEntity> entityType, @NotNull Level level) {
+      super(entityType, level);
       Intrinsics.checkNotNullParameter(entityType, "entityType");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(entityType, level);
       Vec3 var10001 = Vec3.ZERO;
       Intrinsics.checkNotNullExpressionValue(Vec3.ZERO, "ZERO");
       this.ballisticStartVelocity = var10001;
@@ -545,7 +545,7 @@ public class ProjectileEntity
    }
 
    public final void setPenetrating(boolean var1) {
-      this.isPenetrating = value;
+      this.isPenetrating = var1;
    }
 
    @Nullable

@@ -197,8 +197,8 @@ public final class AircraftLoadoutScreen extends Screen {
    private static final int ZONE_AMBER = -1919379;
 
    public AircraftLoadoutScreen(@NotNull AircraftArmamentSnapshot state) {
-      Intrinsics.checkNotNullParameter(state, "state");
       super((Component)Component.literal("Aircraft loadout"));
+      Intrinsics.checkNotNullParameter(state, "state");
       this.state = state;
       this.hits = new ArrayList<>();
       this.sliderRegions = new ArrayList<>();
@@ -2994,8 +2994,8 @@ public final class AircraftLoadoutScreen extends Screen {
             private final int w;
 
             public SubPlace(AircraftTargetingSubTab st, int x, int row, int w) {
-               Intrinsics.checkNotNullParameter(st, "st");
                super();
+               Intrinsics.checkNotNullParameter(st, "st");
                this.st = st;
                this.x = x;
                this.row = row;
@@ -3097,8 +3097,8 @@ public final class AircraftLoadoutScreen extends Screen {
             private final int w;
 
             public TabPlace(AircraftLoadoutTab tab, int x, int row, int w) {
-               Intrinsics.checkNotNullParameter(tab, "tab");
                super();
+               Intrinsics.checkNotNullParameter(tab, "tab");
                this.tab = tab;
                this.x = x;
                this.row = row;
@@ -4753,9 +4753,9 @@ public final class AircraftLoadoutScreen extends Screen {
       private int copies;
 
       public ActiveBayDrag(@NotNull AircraftMountView mount, @NotNull AircraftStoreView store, int maxCopies, int trackX, int trackW, int copies) {
+         super();
          Intrinsics.checkNotNullParameter(mount, "mount");
          Intrinsics.checkNotNullParameter(store, "store");
-         super();
          this.mount = mount;
          this.store = store;
          this.maxCopies = maxCopies;
@@ -4791,7 +4791,7 @@ public final class AircraftLoadoutScreen extends Screen {
       }
 
       public final void setCopies(int var1) {
-         this.copies = value;
+         this.copies = var1;
       }
 
       @NotNull
@@ -4926,9 +4926,9 @@ public final class AircraftLoadoutScreen extends Screen {
       private int stepIndex;
 
       public ActiveZoneDrag(@NotNull String storeId, @NotNull AircraftLoadoutZonePlanner.SliderOption option, int trackX, int trackW, int stepIndex) {
+         super();
          Intrinsics.checkNotNullParameter(storeId, "storeId");
          Intrinsics.checkNotNullParameter(option, "option");
-         super();
          this.storeId = storeId;
          this.option = option;
          this.trackX = trackX;
@@ -4959,7 +4959,7 @@ public final class AircraftLoadoutScreen extends Screen {
       }
 
       public final void setStepIndex(int var1) {
-         this.stepIndex = value;
+         this.stepIndex = var1;
       }
 
       @NotNull
@@ -5082,9 +5082,9 @@ public final class AircraftLoadoutScreen extends Screen {
       private final int trackH;
 
       public BaySliderRegion(@NotNull AircraftMountView mount, @NotNull AircraftStoreView store, int maxCopies, int trackX, int trackY, int trackW, int trackH) {
+         super();
          Intrinsics.checkNotNullParameter(mount, "mount");
          Intrinsics.checkNotNullParameter(store, "store");
-         super();
          this.mount = mount;
          this.store = store;
          this.maxCopies = maxCopies;
@@ -5312,8 +5312,8 @@ public final class AircraftLoadoutScreen extends Screen {
       private final Function0<Unit> action;
 
       public Hit(int x, int y, int w, int h, @NotNull Function0<Unit> action) {
-         Intrinsics.checkNotNullParameter(action, "action");
          super();
+         Intrinsics.checkNotNullParameter(action, "action");
          this.x = x;
          this.y = y;
          this.w = w;
@@ -5441,8 +5441,8 @@ public final class AircraftLoadoutScreen extends Screen {
       private boolean clickedAfter;
 
       public Notice(@NotNull String text, boolean error, int expiresAtTick, boolean clickedAfter) {
-         Intrinsics.checkNotNullParameter(text, "text");
          super();
+         Intrinsics.checkNotNullParameter(text, "text");
          this.text = text;
          this.error = error;
          this.expiresAtTick = expiresAtTick;
@@ -5476,7 +5476,7 @@ public final class AircraftLoadoutScreen extends Screen {
       }
 
       public final void setClickedAfter(boolean var1) {
-         this.clickedAfter = value;
+         this.clickedAfter = var1;
       }
 
       @NotNull
@@ -5630,9 +5630,9 @@ public final class AircraftLoadoutScreen extends Screen {
       private final boolean exempt;
 
       public Quote(@NotNull AircraftLoadoutCost.Plan plan, @NotNull List<AircraftLoadoutCost.Shortfall> missing, boolean exempt) {
+         super();
          Intrinsics.checkNotNullParameter(plan, "plan");
          Intrinsics.checkNotNullParameter(missing, "missing");
-         super();
          this.plan = plan;
          this.missing = missing;
          this.exempt = exempt;
@@ -5736,9 +5736,9 @@ public final class AircraftLoadoutScreen extends Screen {
       private final int trackH;
 
       public SliderRegion(@NotNull String storeId, @NotNull AircraftLoadoutZonePlanner.SliderOption option, int trackX, int trackY, int trackW, int trackH) {
+         super();
          Intrinsics.checkNotNullParameter(storeId, "storeId");
          Intrinsics.checkNotNullParameter(option, "option");
-         super();
          this.storeId = storeId;
          this.option = option;
          this.trackX = trackX;

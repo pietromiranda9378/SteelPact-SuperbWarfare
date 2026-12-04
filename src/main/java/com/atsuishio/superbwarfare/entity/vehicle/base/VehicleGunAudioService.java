@@ -28,8 +28,8 @@ public final class VehicleGunAudioService {
    private final HashMap<ResourceLocation, Long> fireLoopFarCues;
 
    public VehicleGunAudioService(@NotNull VehicleEntity vehicle) {
-      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       super();
+      Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       this.vehicle = vehicle;
       this.fireLoopFarCues = new HashMap<>();
    }

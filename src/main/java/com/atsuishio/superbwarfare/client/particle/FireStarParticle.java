@@ -23,9 +23,9 @@ public class FireStarParticle extends TextureSheetParticle {
    private final SpriteSet spriteSet;
 
    protected FireStarParticle(@NotNull ClientLevel world, double x, double y, double z, double vx, double vy, double vz, @NotNull SpriteSet spriteSet) {
+      super(world, x, y, z);
       Intrinsics.checkNotNullParameter(world, "world");
       Intrinsics.checkNotNullParameter(spriteSet, "spriteSet");
-      super(world, x, y, z);
       this.spriteSet = spriteSet;
       this.setSize(0.35F, 0.35F);
       super.quadSize *= 0.75F;
@@ -77,8 +77,8 @@ public class FireStarParticle extends TextureSheetParticle {
       private final SpriteSet spriteSet;
 
       public FireStarParticleProvider(@NotNull SpriteSet spriteSet) {
-         Intrinsics.checkNotNullParameter(spriteSet, "spriteSet");
          super();
+         Intrinsics.checkNotNullParameter(spriteSet, "spriteSet");
          this.spriteSet = spriteSet;
       }
 

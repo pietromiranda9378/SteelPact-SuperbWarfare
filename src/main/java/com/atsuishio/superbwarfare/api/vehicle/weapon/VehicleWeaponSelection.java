@@ -22,11 +22,11 @@ public final class VehicleWeaponSelection {
    public VehicleWeaponSelection(
       @NotNull VehicleEntity vehicle, @NotNull LivingEntity controller, int seatIndex, int weaponIndex, @NotNull String weaponName, @NotNull GunData gunData
    ) {
+      super();
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       Intrinsics.checkNotNullParameter(controller, "controller");
       Intrinsics.checkNotNullParameter(weaponName, "weaponName");
       Intrinsics.checkNotNullParameter(gunData, "gunData");
-      super();
       this.vehicle = vehicle;
       this.controller = controller;
       this.seatIndex = seatIndex;

@@ -246,8 +246,8 @@ public final class MixedFleetDiagnostics {
       private boolean grantedAmmoBox;
 
       public Run(@NotNull ServerPlayer player) {
-         Intrinsics.checkNotNullParameter(player, "player");
          super();
+         Intrinsics.checkNotNullParameter(player, "player");
          this.player = player;
          this.level = this.player.serverLevel();
          this.saved = this.player.position();
@@ -294,7 +294,7 @@ public final class MixedFleetDiagnostics {
          EliteDiagnostics var10000 = EliteDiagnostics.INSTANCE;
          MinecraftServer var10001 = this.player.server;
          Intrinsics.checkNotNullExpressionValue(this.player.server, "server");
-         if (!StringsKt.startsWith$default(var10000.start(var10001), "Elite diagnostics enabled", false, 2, null)) {
+         if (!StringsKt.startsWith(var10000.start(var10001), "Elite diagnostics enabled", false)) {
             String var4 = "Check failed.";
             throw new IllegalStateException(var4.toString());
          } else {

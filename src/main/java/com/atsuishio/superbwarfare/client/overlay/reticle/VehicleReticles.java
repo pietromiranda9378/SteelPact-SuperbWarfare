@@ -128,7 +128,7 @@ public final class VehicleReticles {
       for (ResourceLocation location : all.keySet()) {
          String var22 = location.getPath();
          Intrinsics.checkNotNullExpressionValue(var22, "getPath(...)");
-         if (!StringsKt.startsWith$default(var22, "vehicle_reticles/families/", false, 2, null)
+         if (!StringsKt.startsWith(var22, "vehicle_reticles/families/", false)
             && !Intrinsics.areEqual(location.getPath(), "vehicle_reticles/assignments.json")) {
             throw new IllegalStateException(
                "Unknown vehicle reticle file "
@@ -145,7 +145,7 @@ public final class VehicleReticles {
          Resource resource = (Resource)var6.getValue();
          String var23 = locationx.getPath();
          Intrinsics.checkNotNullExpressionValue(var23, "getPath(...)");
-         if (StringsKt.startsWith$default(var23, "vehicle_reticles/families/", false, 2, null)) {
+         if (StringsKt.startsWith(var23, "vehicle_reticles/families/", false)) {
             Intrinsics.checkNotNull(locationx);
             VehicleReticleFamily family = this.parse(locationx, VehicleReticles::load$lambda$4);
             String var24 = locationx.getPath();
@@ -453,7 +453,7 @@ public final class VehicleReticles {
    private static final boolean load$lambda$3(ResourceLocation it) {
       String var10000 = it.getPath();
       Intrinsics.checkNotNullExpressionValue(var10000, "getPath(...)");
-      return StringsKt.endsWith$default(var10000, ".json", false, 2, null);
+      return StringsKt.endsWith(var10000, ".json", false);
    }
 
    private static final VehicleReticleFamily load$lambda$4(Resource $resource) {
@@ -529,10 +529,10 @@ public final class VehicleReticles {
       private final List<List<String>> seats;
 
       public ArmedVehicle(@NotNull String id, @NotNull VehicleType type, @NotNull List<? extends List<String>> seats) {
+         super();
          Intrinsics.checkNotNullParameter(id, "id");
          Intrinsics.checkNotNullParameter(type, "type");
          Intrinsics.checkNotNullParameter(seats, "seats");
-         super();
          this.id = id;
          this.type = type;
          this.seats = seats;
@@ -638,9 +638,9 @@ public final class VehicleReticles {
          private final ReticleSight sight;
 
          public Family(@NotNull VehicleReticleFamily family, @NotNull ReticleSight sight) {
+            super();
             Intrinsics.checkNotNullParameter(family, "family");
             Intrinsics.checkNotNullParameter(sight, "sight");
-            super();
             this.family = family;
             this.sight = sight;
          }
@@ -716,8 +716,8 @@ public final class VehicleReticles {
          private final String station;
 
          public Unassigned(@NotNull String station) {
-            Intrinsics.checkNotNullParameter(station, "station");
             super();
+            Intrinsics.checkNotNullParameter(station, "station");
             this.station = station;
          }
 
@@ -775,9 +775,9 @@ public final class VehicleReticles {
       private final Map<String, VehicleReticleAssignment> assignments;
 
       public Loaded(@NotNull Map<String, VehicleReticleFamily> families, @NotNull Map<String, VehicleReticleAssignment> assignments) {
+         super();
          Intrinsics.checkNotNullParameter(families, "families");
          Intrinsics.checkNotNullParameter(assignments, "assignments");
-         super();
          this.families = families;
          this.assignments = assignments;
       }

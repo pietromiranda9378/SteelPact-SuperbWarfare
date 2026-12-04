@@ -259,10 +259,10 @@ public final class AircraftLaserLaunchTestScenario {
       private final String mount;
 
       public Case(@NotNull String aircraft, @NotNull String store, @NotNull String mount) {
+         super();
          Intrinsics.checkNotNullParameter(aircraft, "aircraft");
          Intrinsics.checkNotNullParameter(store, "store");
          Intrinsics.checkNotNullParameter(mount, "mount");
-         super();
          this.aircraft = aircraft;
          this.store = store;
          this.mount = mount;
@@ -391,8 +391,8 @@ public final class AircraftLaserLaunchTestScenario {
       private Item caseAmmo;
 
       public Run(@NotNull ServerPlayer player, boolean trajectory, boolean kh29Only) {
-         Intrinsics.checkNotNullParameter(player, "player");
          super();
+         Intrinsics.checkNotNullParameter(player, "player");
          this.player = player;
          this.trajectory = trajectory;
          this.runCases = kh29Only

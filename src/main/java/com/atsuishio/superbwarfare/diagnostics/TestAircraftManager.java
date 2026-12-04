@@ -686,11 +686,11 @@ public final class TestAircraftManager {
          int distance,
          double stagger
       ) {
+         super();
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");
          Intrinsics.checkNotNullParameter(level, "level");
          Intrinsics.checkNotNullParameter(pilot, "pilot");
          Intrinsics.checkNotNullParameter(anchor, "anchor");
-         super();
          this.vehicle = vehicle;
          this.level = level;
          this.pilot = pilot;
@@ -729,7 +729,7 @@ public final class TestAircraftManager {
 
       public final void setAnchor(@NotNull Vec3 var1) {
          Intrinsics.checkNotNullParameter(value, "value");
-         this.anchor = value;
+         this.anchor = var1;
       }
 
       public final long getSpawnTick() {
@@ -755,7 +755,7 @@ public final class TestAircraftManager {
       }
 
       public final void setWreckedAt(@Nullable Long var1) {
-         this.wreckedAt = value;
+         this.wreckedAt = var1;
       }
 
       public final int getSlowTicks() {
@@ -763,7 +763,7 @@ public final class TestAircraftManager {
       }
 
       public final void setSlowTicks(int var1) {
-         this.slowTicks = value;
+         this.slowTicks = var1;
       }
    }
 }

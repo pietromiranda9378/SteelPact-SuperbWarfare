@@ -253,8 +253,8 @@ public final class ClientSyncedEntityHandler {
       private final long timeStamp;
 
       public ClientSyncedEntity(@NotNull Entity entity, long timeStamp) {
-         Intrinsics.checkNotNullParameter(entity, "entity");
          super();
+         Intrinsics.checkNotNullParameter(entity, "entity");
          this.entity = entity;
          this.timeStamp = timeStamp;
       }
@@ -334,10 +334,10 @@ public final class ClientSyncedEntityHandler {
       private final boolean isDriver;
 
       public ClientSyncedPlayer(long timeStamp, @NotNull UUID uuid, @NotNull Vec3 pos, @NotNull String name, boolean onVehicle, boolean isDriver) {
+         super();
          Intrinsics.checkNotNullParameter(uuid, "uuid");
          Intrinsics.checkNotNullParameter(pos, "pos");
          Intrinsics.checkNotNullParameter(name, "name");
-         super();
          this.timeStamp = timeStamp;
          this.uuid = uuid;
          this.pos = pos;
@@ -496,8 +496,8 @@ public final class ClientSyncedEntityHandler {
       private final boolean friendly;
 
       public SyncedKey(@NotNull ResourceLocation dim, int id, boolean friendly) {
-         Intrinsics.checkNotNullParameter(dim, "dim");
          super();
+         Intrinsics.checkNotNullParameter(dim, "dim");
          this.dim = dim;
          this.id = id;
          this.friendly = friendly;
@@ -588,9 +588,9 @@ public final class ClientSyncedEntityHandler {
       private final UUID uuid;
 
       public SyncedPlayerKey(@NotNull ResourceLocation dim, @NotNull UUID uuid) {
+         super();
          Intrinsics.checkNotNullParameter(dim, "dim");
          Intrinsics.checkNotNullParameter(uuid, "uuid");
-         super();
          this.dim = dim;
          this.uuid = uuid;
       }

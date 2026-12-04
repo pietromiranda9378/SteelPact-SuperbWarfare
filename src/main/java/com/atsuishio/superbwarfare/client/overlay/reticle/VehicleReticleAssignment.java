@@ -17,9 +17,9 @@ public final class VehicleReticleAssignment {
    private final Map<Integer, VehicleReticleSeat> seats;
 
    public VehicleReticleAssignment(@NotNull String vehicleId, @NotNull Map<Integer, VehicleReticleSeat> seats) {
+      super();
       Intrinsics.checkNotNullParameter(vehicleId, "vehicleId");
       Intrinsics.checkNotNullParameter(seats, "seats");
-      super();
       this.vehicleId = vehicleId;
       this.seats = seats;
    }

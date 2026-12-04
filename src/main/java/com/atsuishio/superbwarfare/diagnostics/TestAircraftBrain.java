@@ -42,8 +42,8 @@ public final class TestAircraftBrain {
    private TestAircraftPilotLogic.Controls previous;
 
    public TestAircraftBrain(boolean fighter, @NotNull Random random, int orbitDirection) {
-      Intrinsics.checkNotNullParameter(random, "random");
       super();
+      Intrinsics.checkNotNullParameter(random, "random");
       this.fighter = fighter;
       this.random = random;
       List var10001;

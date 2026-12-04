@@ -304,7 +304,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
    }
 
    public final void setLastTimeStack(@Nullable ItemStack var1) {
-      this.lastTimeStack = value;
+      this.lastTimeStack = var1;
    }
 
    private final CompoundTag getOrPut(String name) {
@@ -1792,7 +1792,7 @@ public final class GunData implements DefaultDataSupplier<DefaultGunData> {
          int var4 = StringsKt.indexOf$default(id, ".", 0, false, 6, null) + 1;
          String var10000 = id.substring(var4);
          Intrinsics.checkNotNullExpressionValue(var10000, "substring(...)");
-         return StringsKt.replace$default(var10000, '.', ':', false, 4, null);
+         return StringsKt.replace(var10000, '.', ':', false);
       }
 
       public final int getPerkPriority(@NotNull String s) {

@@ -63,9 +63,9 @@ public class FixedWingFlightStrategy extends VehicleFlightStrategy implements Pi
 
    @JvmOverloads
    public FixedWingFlightStrategy(@NotNull FixedWingFlightProfile profile, @NotNull FixedWingHandlingProfile handling) {
+      super();
       Intrinsics.checkNotNullParameter(profile, "profile");
       Intrinsics.checkNotNullParameter(handling, "handling");
-      super();
       this.profile = profile;
       this.handling = handling;
       this.strategyKind = VehicleFlightStrategyKind.FIXED_WING;
@@ -846,8 +846,8 @@ public class FixedWingFlightStrategy extends VehicleFlightStrategy implements Pi
 
    @JvmOverloads
    public FixedWingFlightStrategy(@NotNull FixedWingFlightProfile profile) {
-      Intrinsics.checkNotNullParameter(profile, "profile");
       this(profile, null, 2, null);
+      Intrinsics.checkNotNullParameter(profile, "profile");
    }
 
    @JvmOverloads

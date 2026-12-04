@@ -21,11 +21,11 @@ public final class ResolvedVehicleWeaponSchedule {
       @NotNull VehicleWeaponSelection selection,
       @NotNull VehicleWeaponScheduleProfile profile
    ) {
+      super();
       Intrinsics.checkNotNullParameter(providerId, "providerId");
       Intrinsics.checkNotNullParameter(provider, "provider");
       Intrinsics.checkNotNullParameter(selection, "selection");
       Intrinsics.checkNotNullParameter(profile, "profile");
-      super();
       this.providerId = providerId;
       this.provider = provider;
       this.selection = selection;

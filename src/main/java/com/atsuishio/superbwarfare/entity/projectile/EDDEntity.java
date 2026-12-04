@@ -80,14 +80,14 @@ public class EDDEntity extends HangingEntity implements OwnableEntity {
    }
 
    public final void setCorner(int var1) {
-      this.corner = value;
+      this.corner = var1;
    }
 
    @JvmOverloads
    public EDDEntity(@NotNull EntityType<? extends EDDEntity> type, @NotNull Level level, int corner) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
       this.corner = corner;
    }
 
@@ -106,9 +106,9 @@ public class EDDEntity extends HangingEntity implements OwnableEntity {
 
    @JvmOverloads
    public EDDEntity(@NotNull EntityType<? extends EDDEntity> type, @Nullable LivingEntity owner, @NotNull Level level, int corner) {
+      super(type, level);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      super(type, level);
       this.corner = corner;
       if (owner != null) {
          this.setOwnerUUID(owner.getUUID());
@@ -137,11 +137,11 @@ public class EDDEntity extends HangingEntity implements OwnableEntity {
       @NotNull Direction direction,
       int corner
    ) {
+      super(type, level, pos);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
       Intrinsics.checkNotNullParameter(pos, "pos");
       Intrinsics.checkNotNullParameter(direction, "direction");
-      super(type, level, pos);
       this.corner = corner;
       if (owner != null) {
          this.setOwnerUUID(owner.getUUID());
@@ -482,47 +482,47 @@ public class EDDEntity extends HangingEntity implements OwnableEntity {
 
    @JvmOverloads
    public EDDEntity(@NotNull EntityType<? extends EDDEntity> type, @NotNull Level level) {
+      this(type, level, 0, 4, null);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      this(type, level, 0, 4, null);
    }
 
    @JvmOverloads
    public EDDEntity(@NotNull Level level) {
-      Intrinsics.checkNotNullParameter(level, "level");
       this(null, level, 0, 5, null);
+      Intrinsics.checkNotNullParameter(level, "level");
    }
 
    @JvmOverloads
    public EDDEntity(@NotNull EntityType<? extends EDDEntity> type, @Nullable LivingEntity owner, @NotNull Level level) {
+      this(type, owner, level, 0, 8, null);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
-      this(type, owner, level, 0, 8, null);
    }
 
    @JvmOverloads
    public EDDEntity(@Nullable LivingEntity owner, @NotNull Level level) {
-      Intrinsics.checkNotNullParameter(level, "level");
       this(null, owner, level, 0, 9, null);
+      Intrinsics.checkNotNullParameter(level, "level");
    }
 
    @JvmOverloads
    public EDDEntity(
       @NotNull EntityType<? extends EDDEntity> type, @Nullable LivingEntity owner, @NotNull Level level, @NotNull BlockPos pos, @NotNull Direction direction
    ) {
+      this(type, owner, level, pos, direction, 0, 32, null);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(level, "level");
       Intrinsics.checkNotNullParameter(pos, "pos");
       Intrinsics.checkNotNullParameter(direction, "direction");
-      this(type, owner, level, pos, direction, 0, 32, null);
    }
 
    @JvmOverloads
    public EDDEntity(@Nullable LivingEntity owner, @NotNull Level level, @NotNull BlockPos pos, @NotNull Direction direction) {
+      this(null, owner, level, pos, direction, 0, 33, null);
       Intrinsics.checkNotNullParameter(level, "level");
       Intrinsics.checkNotNullParameter(pos, "pos");
       Intrinsics.checkNotNullParameter(direction, "direction");
-      this(null, owner, level, pos, direction, 0, 33, null);
    }
 
    private static final boolean tick$lambda$0(Entity it) {

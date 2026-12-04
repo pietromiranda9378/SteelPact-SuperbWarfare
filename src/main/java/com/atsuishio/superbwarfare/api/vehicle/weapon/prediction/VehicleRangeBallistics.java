@@ -420,8 +420,8 @@ public final class VehicleRangeBallistics {
       private final double flightTicks;
 
       public Solution(@NotNull Vec3 direction, double flightTicks) {
-         Intrinsics.checkNotNullParameter(direction, "direction");
          super();
+         Intrinsics.checkNotNullParameter(direction, "direction");
          this.direction = direction;
          this.flightTicks = flightTicks;
       }

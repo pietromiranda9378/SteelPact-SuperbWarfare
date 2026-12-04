@@ -101,9 +101,9 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
    public static final EntityDataAccessor<String> TARGET_UUID;
 
    public AutoAimableEntity(@NotNull EntityType<?> type, @NotNull Level world) {
+      super(type, world);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(world, "world");
-      super(type, world);
    }
 
    public int getChangeTargetTimer() {
@@ -111,7 +111,7 @@ public class AutoAimableEntity extends GeoVehicleEntity implements OwnableEntity
    }
 
    public void setChangeTargetTimer(int var1) {
-      this.changeTargetTimer = value;
+      this.changeTargetTimer = var1;
    }
 
    @NotNull

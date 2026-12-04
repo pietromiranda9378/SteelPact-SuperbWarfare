@@ -23,8 +23,8 @@ public final class VehicleEngineRuntime {
    private EngineInfo engine;
 
    public VehicleEngineRuntime(@NotNull Function1<? super Exception, Unit> onFailure) {
-      Intrinsics.checkNotNullParameter(onFailure, "onFailure");
       super();
+      Intrinsics.checkNotNullParameter(onFailure, "onFailure");
       this.onFailure = onFailure;
    }
 

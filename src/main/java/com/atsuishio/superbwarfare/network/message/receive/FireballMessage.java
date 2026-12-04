@@ -54,8 +54,8 @@ public final class FireballMessage extends ClientPacketPayload {
    public static final float MAX_RADIUS = 64.0F;
 
    public FireballMessage(@NotNull Vec3 position, float radius, long seed) {
-      Intrinsics.checkNotNullParameter(position, "position");
       super();
+      Intrinsics.checkNotNullParameter(position, "position");
       this.position = position;
       this.radius = radius;
       this.seed = seed;
@@ -273,17 +273,7 @@ public final class FireballMessage extends ClientPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (FireballMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

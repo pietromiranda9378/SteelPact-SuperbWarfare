@@ -61,6 +61,7 @@ public final class VehicleRenderBackendContext {
       int packedLight,
       int packedOverlay
    ) {
+      super();
       Intrinsics.checkNotNullParameter(backendId, "backendId");
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
       Intrinsics.checkNotNullParameter(chassisPresentation, "chassisPresentation");
@@ -70,7 +71,6 @@ public final class VehicleRenderBackendContext {
       Intrinsics.checkNotNullParameter(bufferSource, "bufferSource");
       Intrinsics.checkNotNullParameter(nativeModel, "nativeModel");
       Intrinsics.checkNotNullParameter(resolvedTexture, "resolvedTexture");
-      super();
       this.backendId = backendId;
       this.vehicle = vehicle;
       this.chassisPresentation = chassisPresentation;

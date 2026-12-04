@@ -106,7 +106,7 @@ public final class BaseHelicopterLevers {
       }
 
       public final void setPilot(@Nullable UUID var1) {
-         this.pilot = value;
+         this.pilot = var1;
       }
 
       public final long getLastTick() {
@@ -114,7 +114,7 @@ public final class BaseHelicopterLevers {
       }
 
       public final void setLastTick(long var1) {
-         this.lastTick = value;
+         this.lastTick = var1;
       }
    }
 }

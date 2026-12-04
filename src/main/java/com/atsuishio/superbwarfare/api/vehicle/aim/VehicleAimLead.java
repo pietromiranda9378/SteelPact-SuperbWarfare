@@ -227,8 +227,8 @@ public final class VehicleAimLead {
       private final double ticks;
 
       public Command(@NotNull VehicleSightConvergence.BoreAngles angles, double ticks) {
-         Intrinsics.checkNotNullParameter(angles, "angles");
          super();
+         Intrinsics.checkNotNullParameter(angles, "angles");
          this.angles = angles;
          this.ticks = ticks;
       }
@@ -252,9 +252,9 @@ public final class VehicleAimLead {
       private final double liveRangeBlocks;
 
       public Lead(@NotNull Vec3 muzzle, @NotNull Vec3 direction, double progress, double liveRangeBlocks) {
+         super();
          Intrinsics.checkNotNullParameter(muzzle, "muzzle");
          Intrinsics.checkNotNullParameter(direction, "direction");
-         super();
          this.muzzle = muzzle;
          this.direction = direction;
          this.progress = progress;
@@ -414,8 +414,8 @@ public final class VehicleAimLead {
       private final double progress;
 
       public Step(@NotNull VehicleSightConvergence.BoreAngles angles, double progress) {
-         Intrinsics.checkNotNullParameter(angles, "angles");
          super();
+         Intrinsics.checkNotNullParameter(angles, "angles");
          this.angles = angles;
          this.progress = progress;
       }

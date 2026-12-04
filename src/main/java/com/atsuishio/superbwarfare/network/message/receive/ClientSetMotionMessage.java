@@ -41,9 +41,9 @@ public final class ClientSetMotionMessage extends ClientPacketPayload {
    private final Vector3f position;
 
    public ClientSetMotionMessage(@NotNull Vector3f motion, @NotNull Vector3f position) {
+      super();
       Intrinsics.checkNotNullParameter(motion, "motion");
       Intrinsics.checkNotNullParameter(position, "position");
-      super();
       this.motion = motion;
       this.position = position;
    }
@@ -215,17 +215,7 @@ public final class ClientSetMotionMessage extends ClientPacketPayload {
          return DefaultImpls.typeParametersSerializers(this);
       }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public void serialize(Encoder encoder, Object value) {
-         this.serialize(encoder, (ClientSetMotionMessage)value);
-      }
 
-      // $VF: synthetic method
-      // $VF: bridge method
-      public Object deserialize(Decoder decoder) {
-         return this.deserialize(decoder);
-      }
 
       static {
          PluginGeneratedSerialDescriptor var0 = new PluginGeneratedSerialDescriptor(

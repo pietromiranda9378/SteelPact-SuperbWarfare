@@ -100,7 +100,7 @@ public final class VehicleMainWeaponHudOverlay extends CommonOverlay {
    }
 
    public final void setEntities(@Nullable List<? extends Entity> var1) {
-      entities = value;
+      entities = var1;
    }
 
    @Override

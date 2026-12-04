@@ -29,9 +29,9 @@ public final class A10Entity extends GeoVehicleEntity {
    public static final float FULL_TURN = (float) (Math.PI * 2);
 
    public A10Entity(@NotNull EntityType<A10Entity> type, @NotNull Level world) {
+      super(type, world);
       Intrinsics.checkNotNullParameter(type, "type");
       Intrinsics.checkNotNullParameter(world, "world");
-      super(type, world);
    }
 
    public final float getBarrelRoll() {
@@ -39,7 +39,7 @@ public final class A10Entity extends GeoVehicleEntity {
    }
 
    public final void setBarrelRoll(float var1) {
-      this.barrelRoll = value;
+      this.barrelRoll = var1;
    }
 
    public final float getPrevBarrelRoll() {
@@ -47,7 +47,7 @@ public final class A10Entity extends GeoVehicleEntity {
    }
 
    public final void setPrevBarrelRoll(float var1) {
-      this.prevBarrelRoll = value;
+      this.prevBarrelRoll = var1;
    }
 
    @Override
