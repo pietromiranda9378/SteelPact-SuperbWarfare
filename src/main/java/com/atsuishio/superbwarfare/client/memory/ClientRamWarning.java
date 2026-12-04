@@ -214,17 +214,18 @@ public final class ClientRamWarning {
          CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
       }
 
-      for (Class type : (List)destination$iv$iv) {
+      for (Object _typeObj : (List)destination$iv$iv) {
+         Class type = (Class)_typeObj;
          String var30 = type.getName();
          Intrinsics.checkNotNullExpressionValue(var30, "getName(...)");
          String entry = StringsKt.replace(var30, '.', '/', false) + ".class";
          Path destination = path.resolve(entry);
          Files.createDirectories(destination.getParent());
-         destination$iv$iv = type.getResourceAsStream("/" + entry);
+         InputStream _clsStream = type.getResourceAsStream("/" + entry);
          Throwable var23 = null;
 
          try {
-            InputStream input = (InputStream)destination$iv$iv;
+            InputStream input = _clsStream;
             int $i$a$_use_ClientRamWarning$helperClasspath$2 = 0;
             if (input == null) {
                int $i$a$_check_ClientRamWarning$helperClasspath$2$1 = 0;
@@ -237,7 +238,7 @@ public final class ClientRamWarning {
             var23 = var17;
             throw var17;
          } finally {
-            CloseableKt.closeFinally(destination$iv$iv, var23);
+            CloseableKt.closeFinally(_clsStream, var23);
          }
       }
 
@@ -452,10 +453,10 @@ public final class ClientRamWarning {
                   Set var77 = RamRestartPlan.JAVA_ENVIRONMENT;
                   Intrinsics.checkNotNullExpressionValue(RamRestartPlan.JAVA_ENVIRONMENT, "JAVA_ENVIRONMENT");
                   Iterable environment = var77;
-                  int helperClasses = false;
+                  int helperClasses = 0;
                   var java = new ArrayList();
-                  int helperCommand = false;
-                  int helper = false;
+                  int helperCommand = 0;
+                  int helper = 0;
 
                   for (Object element$iv$iv$iv : environment) {
                      int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
@@ -552,7 +553,7 @@ public final class ClientRamWarning {
                      CloseableKt.closeFinally(var52, var55);
                   }
 
-                  Integer acknowledgement = CompletableFuture.supplyAsync(() -> ClientRamWarning.restart$lambda$9$lambda$4(helper)).get(10L, TimeUnit.SECONDS);
+                  Integer acknowledgement = (Integer)CompletableFuture.supplyAsync(() -> ClientRamWarning.restart$lambda$9$lambda$4(helperx)).get(10L, TimeUnit.SECONDS);
                   $i$f$forEach = 1112952914;
                   if (acknowledgement == null || acknowledgement != $i$f$forEach) {
                      int $i$a$_check_ClientRamWarning$restart$1$4 = 0;

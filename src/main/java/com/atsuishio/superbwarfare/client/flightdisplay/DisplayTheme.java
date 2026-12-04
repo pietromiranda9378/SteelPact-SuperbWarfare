@@ -112,59 +112,22 @@ public enum DisplayTheme {
       int var17,
       DefaultConstructorMarker var18
    ) {
-      if ((var17 & 2) != 0) {
-         var4 = false;
-      }
-
-      if ((var17 & 4) != 0) {
-         var5 = false;
-      }
-
-      if ((var17 & 8) != 0) {
-         var6 = false;
-      }
-
-      if ((var17 & 16) != 0) {
-         var7 = false;
-      }
-
-      if ((var17 & 32) != 0) {
-         var8 = false;
-      }
-
-      if ((var17 & 64) != 0) {
-         var9 = false;
-      }
-
-      if ((var17 & 128) != 0) {
-         var10 = 2;
-      }
-
-      if ((var17 & 256) != 0) {
-         var11 = "CRM";
-      }
-
-      if ((var17 & 512) != 0) {
-         var12 = "SMS";
-      }
-
-      if ((var17 & 1024) != 0) {
-         var13 = "RWR";
-      }
-
-      if ((var17 & 2048) != 0) {
-         var14 = "KT";
-      }
-
-      if ((var17 & 4096) != 0) {
-         var15 = "FT";
-      }
-
-      if ((var17 & 8192) != 0) {
-         var16 = "NM";
-      }
-
-      this(var3, var4, var5, var6, var7, var8, var9, var10, var11, var12, var13, var14, var15, var16);
+      this(
+         var3,
+         (var17 & 2) != 0 ? false : var4,
+         (var17 & 4) != 0 ? false : var5,
+         (var17 & 8) != 0 ? false : var6,
+         (var17 & 16) != 0 ? false : var7,
+         (var17 & 32) != 0 ? false : var8,
+         (var17 & 64) != 0 ? false : var9,
+         (var17 & 128) != 0 ? 2 : var10,
+         (var17 & 256) != 0 ? "CRM" : var11,
+         (var17 & 512) != 0 ? "SMS" : var12,
+         (var17 & 1024) != 0 ? "RWR" : var13,
+         (var17 & 2048) != 0 ? "KT" : var14,
+         (var17 & 4096) != 0 ? "FT" : var15,
+         (var17 & 8192) != 0 ? "NM" : var16
+      );
    }
 
    public final boolean getMetric() {

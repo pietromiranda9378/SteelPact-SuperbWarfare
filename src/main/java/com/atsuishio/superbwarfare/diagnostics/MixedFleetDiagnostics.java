@@ -388,21 +388,21 @@ public final class MixedFleetDiagnostics {
       }
 
       private final void fit(boolean loaded) {
-         for (JsonElement var10000 : this.fleet.keySet()) {
-            Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-            VehicleEntity vehicle = (VehicleEntity)var10000;
-            var10000 = AircraftArmamentManager.definition(vehicle);
-            if (var10000 != null) {
-               JsonObject definition = (JsonObject)var10000;
+         for (Object _vehObj : this.fleet.keySet()) {
+            VehicleEntity vehicle = (VehicleEntity)_vehObj;
+            Intrinsics.checkNotNullExpressionValue(vehicle, "next(...)");
+            JsonObject _defObj = AircraftArmamentManager.definition(vehicle);
+            if (_defObj != null) {
+               JsonObject definition = _defObj;
                if (!AircraftArmamentRegistry.INSTANCE.mounts(definition).isEmpty()) {
                   JsonObject choices = new JsonObject();
                   LinkedHashMap selected = new LinkedHashMap();
                   if (loaded) {
                      for (JsonObject mount : AircraftArmamentRegistry.INSTANCE.mounts(definition)) {
                         String key = mount.get("Id").getAsString();
-                        var10000 = mount.getAsJsonArray("AllowedStores");
-                        Intrinsics.checkNotNullExpressionValue(var10000, "getAsJsonArray(...)");
-                        Iterable $this$mapNotNull$iv = (Iterable)var10000;
+                        JsonArray _allowedArr = mount.getAsJsonArray("AllowedStores");
+                        Intrinsics.checkNotNullExpressionValue(_allowedArr, "getAsJsonArray(...)");
+                        Iterable $this$mapNotNull$iv = (Iterable)_allowedArr;
                         int $i$f$mapNotNull = 0;
                         var destination$iv$iv = new ArrayList();
                         int $i$f$mapNotNullTo = 0;
@@ -413,17 +413,18 @@ public final class MixedFleetDiagnostics {
                            JsonElement value = (JsonElement)element$iv$iv$iv;
                            int $i$a$_mapNotNull_MixedFleetDiagnostics$Run$fit$candidates$1 = 0;
                            String id = value.getAsString();
-                           var10000 = AircraftArmamentRegistry.INSTANCE.getStores().get(new ResourceLocation(id));
-                           if (var10000 != null) {
-                              JsonObject it = (JsonObject)var10000;
+                           JsonObject _storeObj = AircraftArmamentRegistry.INSTANCE.getStores().get(new ResourceLocation(id));
+                           Pair _storePair;
+                           if (_storeObj != null) {
+                              JsonObject it = _storeObj;
                               int $i$a$_let_MixedFleetDiagnostics$Run$fit$candidates$1$1 = 0;
-                              var10000 = TuplesKt.to(id, it);
+                              _storePair = TuplesKt.to(id, it);
                            } else {
-                              var10000 = null;
+                              _storePair = null;
                            }
 
-                           if (var10000 != null) {
-                              Object it$iv$iv = var10000;
+                           if (_storePair != null) {
+                              Object it$iv$iv = _storePair;
                               int $i$a$_let_CollectionsKt___CollectionsKt$mapNotNullTo$1$1$iv$iv = 0;
                               destination$iv$iv.add(it$iv$iv);
                            }
@@ -445,14 +446,23 @@ public final class MixedFleetDiagnostics {
 
                         $this$mapNotNull$iv = (List)destination$iv$iv;
                         $i$f$mapNotNull = 0;
-                        List candidates = CollectionsKt.sortedWith($this$mapNotNull$iv, new MixedFleetDiagnostics$Run$fit$$inlined$sortedBy$1());
+                        List candidates = CollectionsKt.sortedWith(
+                           (Iterable<Pair<String, JsonObject>>)$this$mapNotNull$iv,
+                           java.util.Comparator.comparingDouble((Pair<String, JsonObject> _p) -> {
+                              JsonObject _s = (JsonObject)_p.getSecond();
+                              JsonElement _m = _s.get("MassKg");
+                              JsonElement _c = _s.get("Capacity");
+                              return (_m != null ? _m.getAsDouble() : 0.0) * (_c != null ? _c.getAsInt() : 1);
+                           })
+                        );
                         Iterable $this$firstOrNull$iv = candidates;
                         int $i$f$firstOrNull = 0;
                         Iterator var62 = $this$firstOrNull$iv.iterator();
+                        Pair var86 = null;
 
                         while (true) {
                            if (!var62.hasNext()) {
-                              var10000 = null;
+                              var86 = null;
                               break;
                            }
 
@@ -487,13 +497,12 @@ public final class MixedFleetDiagnostics {
                            if (mass > 0.0
                               && AircraftPylonRacks.INSTANCE.maxCopies(definition, mount, store) >= 1
                               && AircraftArmamentRegistry.INSTANCE.loadoutRules(definition).evaluate(nextChoices, MapsKt.emptyMap()).isEmpty()) {
-                              var10000 = ((JsonElement)element$iv);
+                              var86 = (Pair)element$iv;
                               break;
                            }
                         }
 
-                        Pair var86 = (Pair)var10000;
-                        if ((Pair)var10000 != null) {
+                        if (var86 != null) {
                            Pair chosen = var86;
                            choices.addProperty(key, (String)chosen.getFirst());
                            selected.put(key, chosen.getSecond());
@@ -654,9 +663,10 @@ public final class MixedFleetDiagnostics {
                int $i$f$firstOrNull = 0;
                Iterator var17 = $this$firstOrNull$iv.iterator();
 
+               Integer var13 = null;
                while (true) {
                   if (!var17.hasNext()) {
-                     var21 = null;
+                     var13 = null;
                      break;
                   }
 
@@ -664,12 +674,11 @@ public final class MixedFleetDiagnostics {
                   int it = ((Number)element$iv).intValue();
                   int $i$a$_firstOrNull_MixedFleetDiagnostics$Run$finish$2 = 0;
                   if (this.player.getInventory().getItem(it).is((Item)ModItems.CREATIVE_AMMO_BOX.get())) {
-                     var21 = (Set)element$iv;
+                     var13 = (Integer)element$iv;
                      break;
                   }
                }
 
-               Integer var13 = (Integer)var21;
                if (var13 != null) {
                   $i$f$firstOrNull = var13.intValue();
                   int $i$a$_let_MixedFleetDiagnostics$Run$finish$3 = 0;

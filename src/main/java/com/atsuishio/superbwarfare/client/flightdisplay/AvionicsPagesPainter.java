@@ -337,11 +337,11 @@ public final class AvionicsPagesPainter {
             .text(g, label, RadarDisplayPainter.INSTANCE.buttonX(var14), 18.0F, 1.55F, var14 == 0 ? p.getWhite() : p.getCyan(), DisplayDraw.Align.CENTER);
       }
 
-      String fStr = new String[]{"РЕЖ", "НП", "СПО", "РЛС", "ВООР"};
+      String[] fStr = new String[]{"РЕЖ", "НП", "СПО", "РЛС", "ВООР"};
       bottom = fStr;
       int var17 = 0;
 
-      for (int cStr = ((Object[])fStr).length; var17 < cStr; var17++) {
+      for (int cStr = fStr.length; var17 < cStr; var17++) {
          String label = bottom[var17];
          DisplayDraw.INSTANCE
             .text(g, label, RadarDisplayPainter.INSTANCE.buttonX(var17), 495.0F, 1.5F, var17 == 2 ? p.getWhite() : p.getCyan(), DisplayDraw.Align.CENTER);
@@ -420,11 +420,11 @@ public final class AvionicsPagesPainter {
          }
       }
 
-      String fStrx = new String[]{"SWAP", "HSI", theme.getEwHeader(), theme.getRadarHeader(), theme.getStoresHeader()};
+      String[] fStrx = new String[]{"SWAP", "HSI", theme.getEwHeader(), theme.getRadarHeader(), theme.getStoresHeader()};
       bottom = fStrx;
       int var34 = 0;
 
-      for (int cStr = ((Object[])fStrx).length; var34 < cStr; var34++) {
+      for (int cStr = fStrx.length; var34 < cStr; var34++) {
          String label = bottom[var34];
          DisplayDraw.INSTANCE
             .text(g, label, RadarDisplayPainter.INSTANCE.buttonX(var34), 495.0F, 1.5F, var34 == 2 ? p.getWhite() : p.getCyan(), DisplayDraw.Align.CENTER);
@@ -495,10 +495,10 @@ public final class AvionicsPagesPainter {
 
       for (RwrDisplayState.Threat tx : r.getThreats()) {
          if (tx.getType() != RwrDisplayState.Type.MISSILE || blink) {
-            double a = Math.toRadians(tx.getBearing());
+            double _brgRad = Math.toRadians(tx.getBearing());
             float rad = RangesKt.coerceIn((float)(outer * (0.9 - 0.58 * tx.getProximity())), outer * 0.32F, outer * 0.9F);
-            float x = cx + (float)Math.sin(a) * rad;
-            float y = cy - (float)Math.cos(a) * rad;
+            float x = cx + (float)Math.sin(_brgRad) * rad;
+            float y = cy - (float)Math.cos(_brgRad) * rad;
             color = tx.getType() == RwrDisplayState.Type.MISSILE ? p.getRed() : (tx.getTracking() ? p.getAmber() : p.getGreen());
 
             String tagx = switch (tx.getType()) {

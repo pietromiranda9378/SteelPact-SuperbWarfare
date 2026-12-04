@@ -75,15 +75,16 @@ public final class AircraftMobileRadar {
                }
             }
 
-            var10 = 0;
+            var10 = false;
          }
 
          boolean enabledByDef = var10 || groundRange != null;
+         int configuredRange;
          if (enabledByDef) {
             if (groundRange != null) {
-               var10 = groundRange;
+               configuredRange = groundRange;
             } else {
-               Object var12 = null;
+               Integer var12 = null;
                label45: {
                   if (radar != null) {
                      JsonElement var11 = radar.get("Range");
@@ -96,15 +97,13 @@ public final class AircraftMobileRadar {
                   var12 = null;
                }
 
-               var10 = var12 != null ? var12 : 1000;
+               configuredRange = var12 != null ? var12 : 1000;
             }
 
-            var10 = RangesKt.coerceAtMost(var10, this.getFfaMaxRange$superbwarfare());
+            configuredRange = RangesKt.coerceAtMost(configuredRange, this.getFfaMaxRange$superbwarfare());
          } else {
-            var10 = 0;
+            configuredRange = 0;
          }
-
-         int configuredRange = var10;
          state.setHasRadar(enabledByDef);
          state.setRange(configuredRange);
          state.setDefRevision(revision);
@@ -235,16 +234,15 @@ public final class AircraftMobileRadar {
             Map $this$getOrPut$iv = states;
             int $i$f$getOrPut = 0;
             Object value$iv = $this$getOrPut$iv.get(it);
+            AircraftMobileRadar.RadarState state;
             if (value$iv == null) {
                int $i$a$_getOrPut_AircraftMobileRadar$tracked$1$state$1 = 0;
-               Object answer$iv = new AircraftMobileRadar.RadarState(false, false, 0, 0L, false, 0, 63, null);
+               AircraftMobileRadar.RadarState answer$iv = new AircraftMobileRadar.RadarState(false, false, 0, 0L, false, 0, 63, null);
                $this$getOrPut$iv.put(it, answer$iv);
-               var10000 = (VehicleEntity)answer$iv;
+               state = answer$iv;
             } else {
-               var10000 = (VehicleEntity)value$iv;
+               state = (AircraftMobileRadar.RadarState)value$iv;
             }
-
-            AircraftMobileRadar.RadarState state = (AircraftMobileRadar.RadarState)var10000;
             INSTANCE.update(it, state, INSTANCE.currentRevision());
          }
       }
@@ -295,9 +293,8 @@ public final class AircraftMobileRadar {
             Iterator iterator = states.entrySet().iterator();
 
             while (iterator.hasNext()) {
-               Pair var10000 = (Pair)iterator.next();
-               Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-               Entry entry = (Entry)var10000;
+               Entry entry = (Entry)iterator.next();
+               Intrinsics.checkNotNullExpressionValue(entry, "next(...)");
                VehicleEntity vehicle = (VehicleEntity)entry.getKey();
                AircraftMobileRadar.RadarState state = (AircraftMobileRadar.RadarState)entry.getValue();
                if (vehicle.isRemoved()) {
@@ -305,23 +302,24 @@ public final class AircraftMobileRadar {
                      AircraftMobileRadar var8 = this;
 
                      try {
+                        Object _tickRes;
                         label51: {
                            AircraftMobileRadar $this$tick_u24lambda_u2410 = var8;
                            int $i$a$_runCatching_AircraftMobileRadar$tick$1 = 0;
-                           var10000 = $this$tick_u24lambda_u2410.getApi();
+                           Pair var10000 = $this$tick_u24lambda_u2410.getApi();
                            if (var10000 != null) {
                               Method var16 = (Method)var10000.getSecond();
                               if (var16 != null) {
                                  Object[] var11 = new Object[]{vehicle};
-                                 var10000 = var16.invoke(null, var11);
+                                 _tickRes = var16.invoke(null, var11);
                                  break label51;
                               }
                            }
 
-                           var10000 = null;
+                           _tickRes = null;
                         }
 
-                        Object var14 = ((Object)(var10000));
+                        Object var14 = _tickRes;
                      } catch (Throwable var12) {
                         Object $this$tick_u24lambda_u2410 = ((Object)(ResultKt.createFailure(var12)));
                      }

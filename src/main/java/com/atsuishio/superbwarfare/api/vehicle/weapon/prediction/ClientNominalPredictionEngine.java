@@ -314,15 +314,13 @@ public final class ClientNominalPredictionEngine {
 
                      int availableVoxels = budget.getMaxVoxelVisits() - voxelVisits.element;
                      if (availableVoxels <= 0) {
-                        return NominalPredictionSlice.copy$default(
-                           advance$pending(current, segments, voxelVisits),
-                           null,
+                        NominalPredictionSlice _pending = advance$pending(current, segments, voxelVisits);
+                        return _pending.copy(
+                           _pending.getStatus(),
                            ((NominalPredictionCursor)current.element).copy(((NominalPredictionCursor)current.element).getSnapshot(), ((NominalPredictionCursor)current.element).getLevel$superbwarfare(), ((NominalPredictionCursor)current.element).getTrajectory$superbwarfare(), ((NominalPredictionCursor)current.element).getSegmentIndex$superbwarfare(), ((NominalPredictionCursor)current.element).getPosition$superbwarfare(), ((NominalPredictionCursor)current.element).getTravelled$superbwarfare(), traceCursor, ((NominalPredictionCursor)current.element).getSourceVehicle$superbwarfare(), ((NominalPredictionCursor)current.element).getVehicleCandidates$superbwarfare(), ((NominalPredictionCursor)current.element).getVehicleQueryCursor$superbwarfare(), ((NominalPredictionCursor)current.element).getVehicleQueryDone$superbwarfare(), ((NominalPredictionCursor)current.element).getVehicleHit$superbwarfare()),
-                           null,
-                           0,
-                           0,
-                           29,
-                           null
+                           _pending.getResult(),
+                           _pending.getSegments(),
+                           _pending.getVoxelVisits()
                         );
                      }
 

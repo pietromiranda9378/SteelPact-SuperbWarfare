@@ -85,7 +85,7 @@ public final class AircraftTerrainCollisionService {
       this.wheelSupport.pivotOnMainGear();
       AircraftCollisionSnapshot var10000 = this.vehicle.getAircraftCollisionSnapshot(1.0F);
       if (var10000 != null) {
-         Object cells = null;
+         final IntRef cells = new IntRef();
          boolean var131 = false;
          AircraftCollisionSnapshot snapshot = var10000;
          Vec3 incoming = this.vehicle.getDeltaMovement();
@@ -113,17 +113,15 @@ public final class AircraftTerrainCollisionService {
             }
          }
 
-         boolean gearDown;
+         boolean gearDown = var127;
+         final List wheelObb = this.wheelSupport.prepare(snapshot, requested);
          label371: {
-            gearDown = var127;
-            $this$any$iv = this.wheelSupport.prepare(snapshot, requested);
-            cells = new IntRef();
             if (gearDown) {
                int var48 = this.vehicle.tickCount - 1;
                if (this.lastGearSupportTick != null && this.lastGearSupportTick == var48) {
                   boolean var130 = false;
                   label366: {
-                     OBBInfo var128 = (OBBInfo)CollectionsKt.lastOrNull($this$any$iv);
+                     OBBInfo var128 = (OBBInfo)CollectionsKt.lastOrNull(wheelObb);
                      if (var128 != null) {
                         OBB var129 = var128.getOBB();
                         if (var129 != null) {
@@ -155,8 +153,8 @@ public final class AircraftTerrainCollisionService {
          Vec3 var133;
          if (canFollowGear) {
             AircraftTerrainMotionSolver var132 = AircraftTerrainMotionSolver.INSTANCE;
-            OBB var10001 = ((OBBInfo)CollectionsKt.first($this$any$iv)).getOBB();
-            OBB var10002 = this.wheelSupport.getActive() ? this.wheelSupport.gearEnvelope() : ((OBBInfo)CollectionsKt.last($this$any$iv)).getOBB();
+            OBB var10001 = ((OBBInfo)CollectionsKt.first(wheelObb)).getOBB();
+            OBB var10002 = this.wheelSupport.getActive() ? this.wheelSupport.gearEnvelope() : ((OBBInfo)CollectionsKt.last(wheelObb)).getOBB();
             Vec3 var10003 = this.gearTravelDirection;
             Intrinsics.checkNotNullExpressionValue(this.gearTravelDirection, "gearTravelDirection");
             var133 = var132.gearSupportReach(var10001, var10002, var10003);
@@ -169,7 +167,7 @@ public final class AircraftTerrainCollisionService {
          Vec3 var157 = this.vehicle.getDeltaMovement();
          Intrinsics.checkNotNullExpressionValue(var157, "getDeltaMovement(...)");
          Intrinsics.checkNotNull(gearReach);
-         AircraftTerrainMotionSolver.Result motion = var134.resolve(requested, var157, canFollowGear, gearReach, (_a0, _a1) -> AircraftTerrainCollisionService.move$lambda$2(this, sources, cells, _a0, _a1));
+         AircraftTerrainMotionSolver.Result motion = var134.resolve(requested, var157, canFollowGear, gearReach, (_a0, _a1) -> AircraftTerrainCollisionService.move$lambda$2(this, wheelObb, cells, _a0, _a1));
          Vec3 admitted = motion.getMovement();
          boolean bodyContact = motion.getBodyContact();
          boolean gearContact = motion.getGearContact();
@@ -216,9 +214,10 @@ public final class AircraftTerrainCollisionService {
                   int $i$f$firstOrNull = 0;
                   Iterator var28 = $this$firstOrNull$iv.iterator();
 
+                  Integer var141 = null;
                   while (true) {
                      if (!var28.hasNext()) {
-                        var10000 = null;
+                        var141 = null;
                         break;
                      }
 
@@ -260,13 +259,12 @@ public final class AircraftTerrainCollisionService {
                      }
 
                      if (var136) {
-                        var10000 = (AircraftCollisionSnapshot)element$iv;
+                        var141 = (Integer)element$iv;
                         break;
                      }
                   }
 
-                  Integer var141 = (Integer)var10000;
-                  if ((Integer)var10000 != null) {
+                  if (var141 != null) {
                      int var98 = var141;
                      AircraftDamageSections.tear(this.vehicle, surface, var98);
                      Entity var142 = this.vehicle;
@@ -341,7 +339,7 @@ public final class AircraftTerrainCollisionService {
                      destination$iv$ivx.add(var123.toTerrainInfo$superbwarfare());
                   }
 
-                  Object _elem_344 = destination$iv$ivx;
+                  List _elem_344 = (List)destination$iv$ivx;
                   if (!_elem_344.isEmpty()) {
                      FixedWingWorldContactProbe var144 = this.probe;
                      var157 = Vec3.ZERO;
@@ -487,7 +485,7 @@ public final class AircraftTerrainCollisionService {
             int var44 = var151;
             var77[var43] = var44;
             var77[4] = "terrain_samples";
-            var77[5] = $this$any$iv.size();
+            var77[5] = this.wheelSupport.prepare(snapshot, requested).size();
             var77[6] = "gear_deployed";
             var77[7] = gearDown;
             var77[8] = "fuselage_contact";

@@ -83,14 +83,14 @@ public final class AircraftModuleHud {
             Object key$iv = source.toString();
             int $i$f$getOrPut = 0;
             Object value$iv = raster.get(key$iv);
+            AircraftModuleHud.Entry entry;
             if (value$iv == null) {
                int $i$a$_getOrPut_AircraftModuleHud$render$entry$1 = 0;
                if (cache.size() >= 8) {
                   Iterator it = cache.entrySet().iterator();
                   int $i$a$_let_AircraftModuleHud$render$entry$1$1 = 0;
-                  var10000 = (AircraftDamageLayout)it.next();
-                  Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-                  Map.Entry e = (Map.Entry)var10000;
+                  Map.Entry e = (Map.Entry)it.next();
+                  Intrinsics.checkNotNullExpressionValue(e, "next(...)");
                   AircraftModuleHud var62 = INSTANCE;
                   Object var10001 = e.getValue();
                   Intrinsics.checkNotNullExpressionValue(var10001, "<get-value>(...)");
@@ -101,14 +101,12 @@ public final class AircraftModuleHud {
                ResourceManager resources = Minecraft.getInstance().getResourceManager();
                CompletableFuture var10002 = CompletableFuture.supplyAsync(() -> AircraftModuleHud.render$lambda$3$lambda$2(resources, source, layout), Util.backgroundExecutor());
                Intrinsics.checkNotNullExpressionValue(var10002, "supplyAsync(...)");
-               Object answer$iv = new AircraftModuleHud.Entry(var10002);
+               AircraftModuleHud.Entry answer$iv = new AircraftModuleHud.Entry(var10002);
                raster.put(key$iv, answer$iv);
-               var10000 = (AircraftDamageLayout)answer$iv;
+               entry = answer$iv;
             } else {
-               var10000 = (AircraftDamageLayout)value$iv;
+               entry = (AircraftModuleHud.Entry)value$iv;
             }
-
-            AircraftModuleHud.Entry entry = (AircraftModuleHud.Entry)var10000;
             AircraftModuleHud.Raster var64 = entry.getFuture().getNow(null);
             if (var64 != null) {
                AircraftModuleHud.Raster rasterx = var64;
@@ -124,11 +122,11 @@ public final class AircraftModuleHud {
                }
 
                key$iv = (List)destination$iv$iv;
-               value$iv = (Iterable)CollectionsKt.getIndices(layout.getEngines());
+               Iterable _engIndices = (Iterable)CollectionsKt.getIndices(layout.getEngines());
                int $i$f$mapx = 0;
-               var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault((Iterable)value$iv, 10));
+               var destination$iv$ivx = new ArrayList(CollectionsKt.collectionSizeOrDefault(_engIndices, 10));
                int $i$f$mapTox = 0;
-               Iterator var47 = value$iv.iterator();
+               Iterator var47 = _engIndices.iterator();
 
                while (var47.hasNext()) {
                   int item$iv$iv = ((IntIterator)var47).nextInt();
@@ -601,7 +599,8 @@ public final class AircraftModuleHud {
          }
       }
 
-      for (JsonObject bone : destination$iv$ivx.values()) {
+      for (Object _boneObj : destination$iv$ivx.values()) {
+         JsonObject bone = (JsonObject)_boneObj;
          Object chain = null;
          Object var65 = "";
          JsonObject at = bone;
@@ -654,7 +653,7 @@ public final class AircraftModuleHud {
          if (!var129) {
             JsonObject var130 = bone.getAsJsonObject("poly_mesh");
             if (var130 != null) {
-               com.google.gson.JsonElement mesh = null;
+               JsonObject mesh = null;
                ResourceLocation var133 = null;
                label211: {
                   mesh = var130;
@@ -751,9 +750,8 @@ public final class AircraftModuleHud {
       Iterator var87 = var137;
 
       while (var87.hasNext()) {
-         var10000 = (JsonArray)var87.next();
-         Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-         Tri t = (Tri)var10000;
+         Tri t = (Tri)var87.next();
+         Intrinsics.checkNotNullExpressionValue(t, "next(...)");
 
          for (int i = 0; i < 3; i++) {
             minX = Math.min(minX, t.getXs()[i]);
@@ -780,7 +778,7 @@ public final class AircraftModuleHud {
       Iterable $this$sortedBy$iv = tris;
       int $i$f$sortedBy = 0;
 
-      for (Tri t : CollectionsKt.sortedWith($this$sortedBy$iv, new AircraftModuleHud$build$$inlined$sortedBy$1())) {
+      for (Tri t : CollectionsKt.sortedWith((Iterable<Tri>)$this$sortedBy$iv, java.util.Comparator.comparingDouble((Tri _t) -> _t.getHeight()))) {
          int var105 = 0;
 
          double[] var109;

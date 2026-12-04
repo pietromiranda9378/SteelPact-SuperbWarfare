@@ -39,10 +39,4 @@ public final class VehicleAssemblingTableBlockEntityRenderer extends GeoBlockRen
       Intrinsics.checkNotNullParameter(cameraPos, "cameraPos");
       return blockEntity.getBlockState().getValue((Property)VehicleAssemblingTableBlock.BLOCK_PART) == BlockPart.FLB;
    }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public boolean m_142756_(BlockEntity p0, Vec3 p1) {
-      return this.shouldRender((VehicleAssemblingTableBlockEntity)p0, p1);
-   }
 }

@@ -1482,7 +1482,10 @@ public final class ClientEventHandler {
 
          $this$filter$iv = (List)destination$iv$iv;
          $i$f$filter = 0;
-         List list = CollectionsKt.sortedWith($this$filter$iv, new ClientEventHandler$doGunMeleeAttack$$inlined$sortedBy$1(player));
+         List list = CollectionsKt.sortedWith(
+            (Iterable<Entity>)$this$filter$iv,
+            java.util.Comparator.comparingDouble((Entity it) -> com.atsuishio.superbwarfare.tools.VectorToolKt.angleTo(player.getLookAngle(), player.getEyePosition().vectorTo(it.getEyePosition())))
+         );
          CollectionsKt.addAll(attackList, list);
       }
 
@@ -1849,11 +1852,7 @@ public final class ClientEventHandler {
             );
          int delay$iv = (int)(1 + 1.5 * shooterHeight);
          int $i$f$queueClientWorkIfDelayed = 0;
-         if (delay$iv > 0) {
-            Mod.Companion
-               .queueClientWork(delay$iv, new ClientEventHandler$playGunClientSounds$$inlined$queueClientWorkIfDelayed$1(stack, data, player, shooterHeight));
-         } else {
-            int $i$a$_queueClientWorkIfDelayed_ClientEventHandler$playGunClientSounds$1 = 0;
+         Runnable playShellCasing = () -> {
             if (GunResource.compute(stack).ejectShell) {
                if (GunData.selectedAmmoConsumer$default(data, null, 1, null).getType() == AmmoConsumer.AmmoConsumeType.PLAYER_AMMO) {
                   Ammo var19 = GunData.selectedAmmoConsumer$default(data, null, 1, null).getPlayerAmmoType();
@@ -1890,6 +1889,11 @@ public final class ClientEventHandler {
                   );
                }
             }
+         };
+         if (delay$iv > 0) {
+            Mod.Companion.queueClientWork(delay$iv, playShellCasing);
+         } else {
+            playShellCasing.run();
          }
       }
    }
@@ -1966,16 +1970,16 @@ public final class ClientEventHandler {
       if (var10000 != null) {
          LocalPlayer player = var10000;
          ItemStack stack = player.getMainHandItem();
-         Item data = stack.getItem();
-         GunItem var16 = data instanceof GunItem ? (GunItem)data : null;
-         if ((data instanceof GunItem ? (GunItem)data : null) != null) {
+         Item _heldItemSway = stack.getItem();
+         GunItem var16 = _heldItemSway instanceof GunItem ? (GunItem)_heldItemSway : null;
+         if ((_heldItemSway instanceof GunItem ? (GunItem)_heldItemSway : null) != null) {
             GunItem item = var16;
             Entity vehicle = player.getVehicle();
             if (!(vehicle instanceof VehicleEntity)
                || !Intrinsics.areEqual(player, ((VehicleEntity)vehicle).getFirstPassenger())
                || !((VehicleEntity)vehicle).hidePassenger((Entity)player)) {
                Intrinsics.checkNotNull(stack);
-               GunData data = GunData.Companion.from$default(var10000, stack, null, 2, null);
+               GunData data = GunData.from(stack);
                float times = 2 * RangesKt.coerceAtMost(this.getDelta(), 0.8F);
                float pose = player.isCrouching() && player.getBbHeight() >= 1.0F && !isProne((Player)player)
                   ? 0.85F
@@ -2391,13 +2395,13 @@ public final class ClientEventHandler {
       if (var10000 != null) {
          LocalPlayer player = var10000;
          ItemStack stack = player.getMainHandItem();
-         Item barrelType = stack.getItem();
-         GunItem var24 = barrelType instanceof GunItem ? (GunItem)barrelType : null;
-         if ((barrelType instanceof GunItem ? (GunItem)barrelType : null) != null) {
+         Item _heldItemShoot = stack.getItem();
+         GunItem var24 = _heldItemShoot instanceof GunItem ? (GunItem)_heldItemShoot : null;
+         if ((_heldItemShoot instanceof GunItem ? (GunItem)_heldItemShoot : null) != null) {
             GunItem item = var24;
             customAnimSpeed = customSpeed;
             Intrinsics.checkNotNull(stack);
-            GunData data = GunData.Companion.from$default(var10000, stack, null, 2, null);
+            GunData data = GunData.from(stack);
             int barrelType = data.attachment.get(AttachmentType.BARREL);
             int gripType = data.attachment.get(AttachmentType.GRIP);
             int scopeType = data.attachment.get(AttachmentType.SCOPE);
@@ -2674,12 +2678,12 @@ public final class ClientEventHandler {
       if (var10000 != null) {
          LocalPlayer player = var10000;
          ItemStack stack = player.getMainHandItem();
-         Item times = stack.getItem();
-         GunItem var22 = times instanceof GunItem ? (GunItem)times : null;
-         if ((times instanceof GunItem ? (GunItem)times : null) != null) {
+         Item _heldItemRecoil = stack.getItem();
+         GunItem var22 = _heldItemRecoil instanceof GunItem ? (GunItem)_heldItemRecoil : null;
+         if ((_heldItemRecoil instanceof GunItem ? (GunItem)_heldItemRecoil : null) != null) {
             GunItem item = var22;
             Intrinsics.checkNotNull(stack);
-            GunData data = GunData.Companion.from$default(var10000, stack, null, 2, null);
+            GunData data = GunData.from(stack);
             float times = RangesKt.coerceAtMost(this.getDelta(), 1.6F);
             int barrelType = data.attachment.get(AttachmentType.BARREL);
             int gripType = data.attachment.get(AttachmentType.GRIP);
@@ -2948,7 +2952,7 @@ public final class ClientEventHandler {
                   double seekRange = 32.0 + 8.0 * (intelligentChipLevel - 1);
                   if (intelligentChipLevel > 0) {
                      label148: {
-                        Object var37 = null;
+                        Entity var37 = null;
                         if (lockedEntity != null) {
                            Entity var34 = lockedEntity;
                            Intrinsics.checkNotNull(lockedEntity);

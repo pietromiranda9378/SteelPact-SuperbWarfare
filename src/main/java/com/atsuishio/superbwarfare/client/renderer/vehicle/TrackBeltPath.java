@@ -176,23 +176,25 @@ public final class TrackBeltPath {
             }
          }
 
-         List var10000 = points;
-         Comparator var23 = new TrackBeltPath$Companion$hull$$inlined$compareBy$1();
-         CollectionsKt.sortWith(var10000, new TrackBeltPath$Companion$hull$$inlined$thenBy$1(var23));
+         CollectionsKt.<Triple<Double, Double, Integer>>sortWith(
+            points,
+            (a, b) -> {
+               int c = Double.compare(((Number)a.getFirst()).doubleValue(), ((Number)b.getFirst()).doubleValue());
+               return c != 0 ? c : Double.compare(((Number)a.getSecond()).doubleValue(), ((Number)b.getSecond()).doubleValue());
+            }
+         );
          ArrayList lowerx = new ArrayList();
          Iterator var44 = points.iterator();
          Intrinsics.checkNotNullExpressionValue(var44, "iterator(...)");
          Iterator var25 = var44;
 
          while (var25.hasNext()) {
-            var10000 = (List)var25.next();
-            Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-            Triple p = (Triple)var10000;
+            Triple p = (Triple)var25.next();
+            Intrinsics.checkNotNullExpressionValue(p, "next(...)");
 
             while (lowerx.size() >= 2) {
-               var10000 = (List)lowerx.get(lowerx.size() - 2);
-               Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
-               Triple var47 = (Triple)var10000;
+               Triple var47 = (Triple)lowerx.get(lowerx.size() - 2);
+               Intrinsics.checkNotNullExpressionValue(var47, "get(...)");
                Object var10001 = lowerx.get(lowerx.size() - 1);
                Intrinsics.checkNotNullExpressionValue(var10001, "get(...)");
                if (!(hull$cross(var47, (Triple<Double, Double, Integer>)var10001, p) <= 0.0)) {
@@ -207,11 +209,11 @@ public final class TrackBeltPath {
 
          ArrayList upper = new ArrayList();
 
-         for (Triple p : CollectionsKt.asReversedMutable(points)) {
+         for (Object _pObj : CollectionsKt.asReversedMutable(points)) {
+            Triple p = (Triple)_pObj;
             while (upper.size() >= 2) {
-               var10000 = (List)upper.get(upper.size() - 2);
-               Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
-               Triple var49 = (Triple)var10000;
+               Triple var49 = (Triple)upper.get(upper.size() - 2);
+               Intrinsics.checkNotNullExpressionValue(var49, "get(...)");
                Object var51 = upper.get(upper.size() - 1);
                Intrinsics.checkNotNullExpressionValue(var51, "get(...)");
                if (!(hull$cross(var49, (Triple<Double, Double, Integer>)var51, p) <= 0.0)) {
@@ -227,7 +229,8 @@ public final class TrackBeltPath {
          List ccw = CollectionsKt.plus(CollectionsKt.dropLast(lowerx, 1), CollectionsKt.dropLast(upper, 1));
          ArrayList order = new ArrayList();
 
-         for (Triple p : CollectionsKt.asReversed(ccw)) {
+         for (Object _pObj : CollectionsKt.asReversed(ccw)) {
+            Triple p = (Triple)_pObj;
             if (order.isEmpty() || ((Number)CollectionsKt.last(order)).intValue() != ((Number)p.getThird()).intValue()) {
                order.add(p.getThird());
             }
@@ -255,12 +258,13 @@ public final class TrackBeltPath {
          Iterable $this$minByOrNull$iv = (Iterable)CollectionsKt.getIndices(unique);
          int $i$f$minByOrNull = 0;
          Iterator iterator$iv = $this$minByOrNull$iv.iterator();
+         Integer _frontIdx;
          if (!iterator$iv.hasNext()) {
-            var10000 = null;
+            _frontIdx = null;
          } else {
             Object minElem$iv = iterator$iv.next();
             if (!iterator$iv.hasNext()) {
-               var10000 = (List)minElem$iv;
+               _frontIdx = (Integer)minElem$iv;
             } else {
                int it = ((Number)minElem$iv).intValue();
                int $i$a$_minByOrNull_TrackBeltPath$Companion$hull$front$1 = 0;
@@ -277,11 +281,11 @@ public final class TrackBeltPath {
                   }
                } while (iterator$iv.hasNext());
 
-               var10000 = (List)minElem$iv;
+               _frontIdx = (Integer)minElem$iv;
             }
          }
 
-         int front = (Integer)var10000 != null ? (Integer)var10000 : 0;
+         int front = _frontIdx != null ? _frontIdx : 0;
          return CollectionsKt.plus(CollectionsKt.drop(unique, front), CollectionsKt.take(unique, front));
       }
 

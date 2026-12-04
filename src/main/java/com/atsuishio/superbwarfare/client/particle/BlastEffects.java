@@ -318,9 +318,8 @@ public final class BlastEffects {
                            Iterator var12 = var19;
 
                            while (var12.hasNext()) {
-                              var10000 = (ClientLevel)var12.next();
-                              Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-                              BlastEffects.Blast blast = (BlastEffects.Blast)var10000;
+                              BlastEffects.Blast blast = (BlastEffects.Blast)var12.next();
+                              Intrinsics.checkNotNullExpressionValue(blast, "next(...)");
                               blast.emit(quads, sprites, level, time, cam.x, cam.y, cam.z);
                            }
 
@@ -329,9 +328,8 @@ public final class BlastEffects {
                            var12 = var21;
 
                            while (var12.hasNext()) {
-                              var10000 = (ClientLevel)var12.next();
-                              Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-                              BlastEffects.Shockwave wave = (BlastEffects.Shockwave)var10000;
+                              BlastEffects.Shockwave wave = (BlastEffects.Shockwave)var12.next();
+                              Intrinsics.checkNotNullExpressionValue(wave, "next(...)");
                               wave.emit(quads, sprites, time, cam.x, cam.y, cam.z);
                            }
 
@@ -438,9 +436,9 @@ public final class BlastEffects {
       }
 
       if (!var10000) {
-         $this$none$iv = mc.renderBuffers().bufferSource();
+         var _bufSrc = mc.renderBuffers().bufferSource();
          RenderType type = RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS);
-         VertexConsumer consumer = $this$none$iv.getBuffer(type);
+         VertexConsumer consumer = _bufSrc.getBuffer(type);
          Quaternionf rotation = new Quaternionf();
          Vector3f corner = new Vector3f();
          Vector3f normal = new Vector3f();
@@ -507,7 +505,7 @@ public final class BlastEffects {
             }
          }
 
-         $this$none$iv.endBatch(type);
+         _bufSrc.endBatch(type);
       }
    }
 
@@ -702,7 +700,7 @@ public final class BlastEffects {
             this.y = y;
             this.z = z;
             this.start = start;
-            this.kg = BlastVisuals.chargeFromFireballRadius(fireballRadius, com.atsuishio.superbwarfare.tools.blast.BlastParameters.Companion.getDEFAULT().getFireballK());
+            this.kg = BlastVisuals.chargeFromFireballRadius(fireballRadius, com.atsuishio.superbwarfare.tools.blast.BlastParameters.DEFAULT.getFireballK());
             this.radius = BlastVisuals.visualRadius(fireballRadius);
             this.scale = BlastVisuals.scale(this.kg);
             this.mushroom = BlastVisuals.producesMushroom(this.kg);
@@ -761,18 +759,16 @@ public final class BlastEffects {
             ? LevelRenderer.getLightColor((BlockAndTintGetter)level, lightAt)
             : LevelRenderer.getLightColor((BlockAndTintGetter)level, contact.getState(), lightAt);
          Minecraft mc = Minecraft.getInstance();
-         BlastEffects.Blast var68 = this;
          TextureAtlasSprite var10001;
          if (this.groundState != null) {
             BlockState var44 = this.groundState;
             int $i$a$_let_BlastEffects$Blast$1 = 0;
             var10001 = mc.getBlockRenderer().getBlockModelShaper().getParticleIcon(var44);
-            var68 = this;
          } else {
             var10001 = null;
          }
 
-         var68.chunkSprite = var10001;
+         this.chunkSprite = var10001;
          if (this.groundState != null) {
             BlockPos var70 = null;
             label136: {
@@ -1024,9 +1020,8 @@ public final class BlastEffects {
          Iterator var5 = var10000;
 
          while (var5.hasNext()) {
-            var10000 = (Iterator)var5.next();
-            Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-            BlastEffects.Chunk chunk = (BlastEffects.Chunk)var10000;
+            BlastEffects.Chunk chunk = (BlastEffects.Chunk)var5.next();
+            Intrinsics.checkNotNullExpressionValue(chunk, "next(...)");
             chunk.setPx(chunk.getX());
             chunk.setPy(chunk.getY());
             chunk.setPz(chunk.getZ());

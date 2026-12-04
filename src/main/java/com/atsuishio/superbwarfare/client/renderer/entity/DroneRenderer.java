@@ -49,7 +49,7 @@ public final class DroneRenderer extends GeoEntityRenderer<DroneEntity> {
       @NotNull DroneEntity animatable, @Nullable ResourceLocation texture, @Nullable MultiBufferSource bufferSource, float partialTick
    ) {
       Intrinsics.checkNotNullParameter(animatable, "animatable");
-      RenderType var10000 = RenderType.entityTranslucent(this.m_5478_(animatable));
+      RenderType var10000 = RenderType.entityTranslucent(this.getTextureLocation(animatable));
       Intrinsics.checkNotNullExpressionValue(var10000, "entityTranslucent(...)");
       return var10000;
    }
@@ -64,7 +64,7 @@ public final class DroneRenderer extends GeoEntityRenderer<DroneEntity> {
       poseStack.mulPose(Axis.YP.rotationDegrees(-entityIn.getYaw(partialTicks)));
       poseStack.mulPose(Axis.XP.rotationDegrees(entityIn.getBodyPitch(partialTicks)));
       poseStack.mulPose(Axis.ZP.rotationDegrees(entityIn.getRoll(partialTicks)));
-      super.m_7392_(entityIn, entityYaw, partialTicks, poseStack, bufferIn, packedLightIn);
+      super.render(entityIn, entityYaw, partialTicks, poseStack, bufferIn, packedLightIn);
       boolean flag = true;
       LocalPlayer player = MinecraftUtil.getLocalPlayer();
       if (player != null
@@ -161,7 +161,7 @@ public final class DroneRenderer extends GeoEntityRenderer<DroneEntity> {
             poseStack.mulPose(Axis.YP.rotationDegrees(rotation[2]));
             poseStack.mulPose(Axis.XP.rotationDegrees(rotation[0]));
             poseStack.mulPose(Axis.ZP.rotationDegrees(rotation[1]));
-            super.f_114476_.render(renderEntity, 0.0, 0.0, 0.0, entityYaw, partialTicks, poseStack, buffer, packedLight);
+            super.entityRenderDispatcher.render(renderEntity, 0.0, 0.0, 0.0, entityYaw, partialTicks, poseStack, buffer, packedLight);
             poseStack.popPose();
          }
       }
@@ -175,11 +175,5 @@ public final class DroneRenderer extends GeoEntityRenderer<DroneEntity> {
    private static final Entity renderAttachments$lambda$1(Function1 $tmp0, Object p0) {
       Intrinsics.checkNotNullParameter($tmp0, "$tmp0");
       return (Entity)$tmp0.invoke(p0);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void m_7392_(Entity p0, float p1, float p2, PoseStack p3, MultiBufferSource p4, int p5) {
-      this.render((DroneEntity)p0, p1, p2, p3, p4, p5);
    }
 }

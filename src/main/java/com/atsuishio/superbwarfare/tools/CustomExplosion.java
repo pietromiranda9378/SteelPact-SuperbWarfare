@@ -460,7 +460,7 @@ public class CustomExplosion extends Explosion {
                var64[19] = var100;
                var64[20] = "parser_message";
                if (policyFailure != null) {
-                  var100 = policyFailure.getMessage();
+                  var100 = ((Throwable)policyFailure).getMessage();
                   if (var100 != null) {
                      var100 = StringsKt.take(var100, 512);
                      break label382;
@@ -733,9 +733,9 @@ public class CustomExplosion extends Explosion {
          if (hit && !PairedGunImpact.isAdditional(this.pSource)) {
             Entity player = this.damageSource.getEntity();
             if (player instanceof ServerPlayer var95) {
-               var10001 = (Explosion)ModSounds.INDICATION.get();
-               Intrinsics.checkNotNullExpressionValue(var10001, "get(...)");
-               SoundTool.playLocalSound$default(var95, (SoundEvent)var10001, 0.0F, 0.0F, 12, null);
+               SoundEvent _indSnd = (SoundEvent)ModSounds.INDICATION.get();
+               Intrinsics.checkNotNullExpressionValue(_indSnd, "get(...)");
+               SoundTool.playLocalSound$default(var95, _indSnd, 0.0F, 0.0F, 12, null);
                MinecraftUtil.sendPacket((Player)player, new ClientIndicatorMessage(0, 5));
             }
          }
@@ -926,9 +926,9 @@ public class CustomExplosion extends Explosion {
       if (hit && !PairedGunImpact.isAdditional(this.pSource)) {
          Entity player = this.damageSource.getEntity();
          if (player instanceof ServerPlayer var59) {
-            var10001 = (Explosion)ModSounds.INDICATION.get();
-            Intrinsics.checkNotNullExpressionValue(var10001, "get(...)");
-            SoundTool.playLocalSound$default(var59, (SoundEvent)var10001, 0.0F, 0.0F, 12, null);
+            SoundEvent _indSnd = (SoundEvent)ModSounds.INDICATION.get();
+            Intrinsics.checkNotNullExpressionValue(_indSnd, "get(...)");
+            SoundTool.playLocalSound$default(var59, _indSnd, 0.0F, 0.0F, 12, null);
             MinecraftUtil.sendPacket((Player)player, new ClientIndicatorMessage(0, 5));
          }
       }
@@ -1440,7 +1440,8 @@ public class CustomExplosion extends Explosion {
                }
             }
 
-            for (BlockPos blockpos : (List)destination$iv$iv) {
+            for (Object _bpObj : (List)destination$iv$iv) {
+               BlockPos blockpos = (BlockPos)_bpObj;
                ProjectileExplosionEffects var31 = ProjectileExplosionEffects.INSTANCE;
                Level var36 = this.level;
                Intrinsics.checkNotNull(blockpos);
@@ -1893,7 +1894,7 @@ public class CustomExplosion extends Explosion {
             ItemStack itemstack = (ItemStack)pair.getFirst();
             if (ItemEntity.areMergable(itemstack, pStack)) {
                ItemStack itemstack1 = ItemEntity.merge(itemstack, pStack, 16);
-               pDropPositionArray.set(j, com.mojang.datafixers.util.Pair.of(itemstack1, pair.getSecond()));
+               pDropPositionArray.set(j, com.mojang.datafixers.util.Pair.of(itemstack1, (BlockPos)pair.getSecond()));
                if (pStack.isEmpty()) {
                   return;
                }

@@ -100,7 +100,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
       } else {
          Integer var10000 = VehicleLightSampling.INSTANCE
             .skyLightOverride(pos.getY(), level.getMinBuildHeight(), level.getMaxBuildHeight(), level.dimensionType().hasSkyLight());
-         int nativeVal = var10000 != null ? var10000 : super.m_114508_(vehicle, pos);
+         int nativeVal = var10000 != null ? var10000 : super.getSkyLightLevel(vehicle, pos);
          return nativeVal < 15
                && level.dimensionType().hasSkyLight()
                && level.hasChunk(pos.getX() >> 4, pos.getZ() >> 4)
@@ -125,7 +125,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
          } else {
             Integer var10000 = VehicleLightSampling.INSTANCE
                .blockLightOverride(pos.getY(), level.getMinBuildHeight(), level.getMaxBuildHeight(), vehicle.isOnFire());
-            return var10000 != null ? var10000 : super.m_6086_(vehicle, pos);
+            return var10000 != null ? var10000 : super.getBlockLightLevel(vehicle, pos);
          }
       }
    }
@@ -173,7 +173,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
          FriendlyVehicleMarker.INSTANCE.render(entityIn, poseStack, bufferIn);
          FarVehicleDiagnostics.lighting(entityIn, packedLightIn);
          this.vehicleAxis((T)entityIn, poseStack, resolvedEntityYaw, partialTicks);
-         super.m_7392_(entityIn, resolvedEntityYaw, partialTicks, poseStack, bufferIn, packedLightIn);
+         super.render(entityIn, resolvedEntityYaw, partialTicks, poseStack, bufferIn, packedLightIn);
       } finally {
          poseStack.popPose();
          this.currentRenderFrame = previousFrame;
@@ -351,18 +351,19 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
                   Object key$iv = backendPass.getContext().getNativeModel();
                   int $i$f$getOrPut = 0;
                   Object value$iv = name.get(key$iv);
+                  boolean _hasTag;
                   if (value$iv == null) {
                      int $i$a$_getOrPut_VehicleRenderer$renderRecursively$1 = 0;
                      List var10001 = backendPass.getContext().getNativeModel().topLevelBones();
                      Intrinsics.checkNotNullExpressionValue(var10001, "topLevelBones(...)");
-                     Object answer$iv = this.hasDogTag(var10001);
+                     Boolean answer$iv = this.hasDogTag(var10001);
                      name.put(key$iv, answer$iv);
-                     var10000 = (List)answer$iv;
+                     _hasTag = answer$iv;
                   } else {
-                     var10000 = (List)value$iv;
+                     _hasTag = (Boolean)value$iv;
                   }
 
-                  if (!(Boolean)var10000) {
+                  if (!_hasTag) {
                      break label32;
                   }
                }
@@ -466,7 +467,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
 
          RenderUtils.prepMatrixForBone(poseStack, (CoreGeoBone)bone);
          if (!isReRender) {
-            this.applyRenderLayersForBone(poseStack, (GeoAnimatable)animatable, bone, renderType, bufferSource, buffer, partialTick, packedLight, packedOverlay);
+            this.applyRenderLayersForBone(poseStack, (T)animatable, bone, renderType, bufferSource, buffer, partialTick, packedLight, packedOverlay);
          }
 
          if (!bone.isHidingChildren()) {
@@ -549,7 +550,7 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
       ResourceLocation explicitWreckTexture = darkWreck && !aircraft ? VehicleResource.getDefault(animatable).getModel().getWreckTexture() : null;
       ResourceLocation var10000 = explicitWreckTexture;
       if (explicitWreckTexture == null) {
-         var10000 = super.m_5478_(animatable);
+         var10000 = super.getTextureLocation(animatable);
       }
 
       ResourceLocation res = var10000;
@@ -575,32 +576,6 @@ public abstract class VehicleRenderer<T extends VehicleEntity & GeoAnimatable> e
          Intrinsics.checkNotNull(res);
          return res;
       }
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public int m_114508_(Entity p0, BlockPos p1) {
-      return this.getSkyLightLevel((T)p0, p1);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public int m_6086_(Entity p0, BlockPos p1) {
-      return this.getBlockLightLevel((T)p0, p1);
-   }
-
-   // $VF: synthetic method
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public boolean m_5523_(Entity p0, Frustum p1, double p2, double p3, double p4) {
-      return this.shouldRender((T)p0, p1, p2, p3, p4);
-   }
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public ResourceLocation m_5478_(Entity p0) {
-      return this.getTextureLocation((T)p0);
    }
 
       private static final class BackendPass {

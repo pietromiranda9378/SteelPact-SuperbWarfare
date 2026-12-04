@@ -64,20 +64,14 @@ public final class ClientProjectileTerrainImpacts {
    private static ClientLevel world;
    @NotNull
    private static final ClientVisualTerrainContacts<ClientProjectileTerrainImpacts.Step, ClientProjectileTerrainImpacts.Contact> contacts = new ClientVisualTerrainContacts<>(
-      (Function1<? super ClientProjectileTerrainImpacts.Step, ClientVisualTerrainContacts.Read<ClientProjectileTerrainImpacts.Contact>>)(
-         (p -> ((ClientProjectileTerrainImpacts)(INSTANCE)).read(p0))
-      ),
-      (Function2<? super UUID, ? super ClientProjectileTerrainImpacts.Contact, Unit>)(
-         new Function2<UUID, ClientProjectileTerrainImpacts.Contact, Unit>() {
-            public final void invoke(UUID p0, ClientProjectileTerrainImpacts.Contact p1) {
-               Intrinsics.checkNotNullParameter(p0, "p0");
-               Intrinsics.checkNotNullParameter(p1, "p1");
-               ((ClientProjectileTerrainImpacts)(INSTANCE)).emit(p0, p1);
-            }
-
-         }
-      ),
-      ClientTerrainImpact::new
+      p -> INSTANCE.read(p),
+      (p0, p1) -> {
+         Intrinsics.checkNotNullParameter(p0, "p0");
+         Intrinsics.checkNotNullParameter(p1, "p1");
+         INSTANCE.emit(p0, p1);
+         return Unit.INSTANCE;
+      },
+      ClientProjectileTerrainImpacts.Step::join
    );
    @Nullable
    private static Predicate<ClientTerrainImpact> impactPresenter;
@@ -326,11 +320,8 @@ public final class ClientProjectileTerrainImpacts {
                   var47 = null;
                }
 
-               Object var30 = null;
-               byte var31 = 2;
-               boolean var32 = false;
                ClientProjectileTerrainImpacts.Contact var33 = var47;
-               return new ClientVisualTerrainContacts.Read<>(var33, var32, var31, (DefaultConstructorMarker)var30);
+               return new ClientVisualTerrainContacts.Read<>(var33, false);
             } else {
                BlockHitResult voxelx = var45;
                if (!context.getVisualOnly()) {
@@ -344,9 +335,7 @@ public final class ClientProjectileTerrainImpacts {
                      local != null && !(context.getFrom().distanceToSqr(voxelx.getLocation()) < context.getFrom().distanceToSqr(local.getLocation()))
                         ? new ClientProjectileTerrainImpacts.Contact(local, null, context)
                         : new ClientProjectileTerrainImpacts.Contact(voxelx, resultx.getState(), context),
-                     false,
-                     2,
-                     null
+                     false
                   );
                }
             }

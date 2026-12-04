@@ -101,9 +101,8 @@ public final class TurretWreckRenderer extends EntityRenderer<TurretWreckEntity>
                   poseStack.translate(turretPos.x, -turretPos.y, turretPos.z);
                }
 
-               var10000 = (Entity)optionalBone.get();
-               Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
-               GeoBone tBone = (GeoBone)var10000;
+               GeoBone tBone = (GeoBone)optionalBone.get();
+               Intrinsics.checkNotNullExpressionValue(tBone, "get(...)");
                RenderType renderType = RenderType.entityTranslucent(textureResource);
                VertexConsumer source = bufferSource.getBuffer(renderType);
                ((GeoEntityRenderer)renderer).renderCubesOfBone(poseStack, tBone, source, packedLight, packedOverlay, 0.3F, 0.3F, 0.3F, 1.0F);

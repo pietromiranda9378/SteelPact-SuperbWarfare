@@ -504,7 +504,7 @@ public final class WarDiagnostics {
          Iterable $this$sortedByDescending$iv = var10003;
          int $i$f$sortedByDescending = 0;
          Iterable var18 = CollectionsKt.take(
-            CollectionsKt.sortedWith($this$sortedByDescending$iv, new WarDiagnostics$Phase$report$$inlined$sortedByDescending$1()), 30
+            CollectionsKt.sortedWith((Iterable<Entry<String, Long>>)$this$sortedByDescending$iv, (a, b) -> Long.compare(b.getValue(), a.getValue())), 30
          );
          String var15 = "entitiesByTypeMean";
          byte var14 = 9;
@@ -528,7 +528,7 @@ public final class WarDiagnostics {
          Intrinsics.checkNotNullExpressionValue(var10003, "<get-entries>(...)");
          Iterable $this$sortedByDescending$ivx = var10003;
          $i$f$sortedByDescending = 0;
-         Iterable var20 = CollectionsKt.sortedWith($this$sortedByDescending$ivx, new WarDiagnostics$Phase$report$$inlined$sortedByDescending$2());
+         Iterable var20 = CollectionsKt.sortedWith((Iterable<Entry<String, Integer>>)$this$sortedByDescending$ivx, (a, b) -> Integer.compare(b.getValue(), a.getValue()));
          var15 = "acceptedByWeapon";
          var14 = 13;
          $i$f$sortedByDescending = 0;
@@ -1359,12 +1359,13 @@ public final class WarDiagnostics {
          Iterable $this$minByOrNull$iv = preferred;
          int $i$f$minByOrNull = 0;
          Iterator iterator$iv = $this$minByOrNull$iv.iterator();
+         WarDiagnostics.Unit _bestUnit = null;
          if (!iterator$iv.hasNext()) {
-            var10000 = null;
+            _bestUnit = null;
          } else {
             Object minElem$iv = iterator$iv.next();
             if (!iterator$iv.hasNext()) {
-               var10000 = (List)minElem$iv;
+               _bestUnit = (WarDiagnostics.Unit)minElem$iv;
             } else {
                WarDiagnostics.Unit it = (WarDiagnostics.Unit)minElem$iv;
                int $i$a$_minByOrNull_WarDiagnostics$Run$retarget$best$1 = 0;
@@ -1385,11 +1386,11 @@ public final class WarDiagnostics {
                   }
                } while (iterator$iv.hasNext());
 
-               var10000 = (List)minElem$iv;
+               _bestUnit = (WarDiagnostics.Unit)minElem$iv;
             }
          }
 
-         VehicleEntity best = (WarDiagnostics.Unit)var10000 != null ? ((WarDiagnostics.Unit)var10000).getVehicle() : null;
+         VehicleEntity best = _bestUnit != null ? _bestUnit.getVehicle() : null;
          unit.setTarget(best);
          if (unit.getKind() == WarDiagnostics.Kind.GROUND && best != null) {
             vehicle.setAiTurretTargetUUID(best.getUUID().toString());
@@ -1642,12 +1643,13 @@ public final class WarDiagnostics {
                      $this$filter$ivx = (List)destination$iv$ivx;
                      $i$f$filterx = 0;
                      Iterator iterator$iv = $this$filter$ivx.iterator();
+                     WarDiagnostics.Unit var41 = null;
                      if (!iterator$iv.hasNext()) {
-                        var10000 = null;
+                        var41 = null;
                      } else {
                         Object _acc = iterator$iv.next();
                         if (!iterator$iv.hasNext()) {
-                           var10000 = ((VehicleEntity)_acc);
+                           var41 = (WarDiagnostics.Unit)_acc;
                         } else {
                            WarDiagnostics.Unit it = (WarDiagnostics.Unit)_acc;
                            int $i$a$_minByOrNull_WarDiagnostics$Run$fireAir$ffaTarget$2 = 0;
@@ -1668,11 +1670,10 @@ public final class WarDiagnostics {
                               }
                            } while (iterator$iv.hasNext());
 
-                           var10000 = ((VehicleEntity)_acc);
+                           var41 = (WarDiagnostics.Unit)_acc;
                         }
                      }
 
-                     WarDiagnostics.Unit var41 = (WarDiagnostics.Unit)var10000;
                      var10000 = var41 != null ? var41.getVehicle() : null;
                   }
 
@@ -1979,7 +1980,6 @@ public final class WarDiagnostics {
                if (this.age % 100 == 0) {
                   String var53;
                   label130: {
-                     var10000 = current.getEntitySamples();
                      ResourceLocation var10001 = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
                      if (var10001 != null) {
                         var53 = var10001.getPath();
@@ -1991,7 +1991,7 @@ public final class WarDiagnostics {
                      var53 = "?";
                   }
 
-                  var10000.merge(var53, 1L, Integer::sum);
+                  current.getEntitySamples().merge(var53, 1L, Long::sum);
                }
             }
 
@@ -2180,7 +2180,7 @@ public final class WarDiagnostics {
             $this$sortedByDescending$iv = var100;
             $i$f$map = 0;
             $this$sortedByDescending$iv = CollectionsKt.take(
-               CollectionsKt.sortedWith($this$sortedByDescending$iv, new WarDiagnostics$Run$finish$$inlined$sortedByDescending$1()), 60
+               CollectionsKt.sortedWith((Iterable<Entry<String, double[]>>)$this$sortedByDescending$iv, (a, b) -> Double.compare(b.getValue()[0], a.getValue()[0])), 60
             );
             var39 = "hits";
             var38 = 14;
@@ -2217,7 +2217,8 @@ public final class WarDiagnostics {
                Iterable var98 = this.level.getAllEntities();
                Intrinsics.checkNotNullExpressionValue(var98, "getAllEntities(...)");
 
-               for (Entity entity : CollectionsKt.toList(var98)) {
+               for (Object _entObj : CollectionsKt.toList(var98)) {
+                  Entity entity = (Entity)_entObj;
                   if (entity instanceof Projectile || entity.getTags().contains("bvp_war_fixture")) {
                      entity.discard();
                   }
@@ -2350,16 +2351,15 @@ public final class WarDiagnostics {
             Object key$iv = type + " <- " + cause;
             int $i$f$getOrPut = 0;
             Object value$iv = $this$getOrPut$iv.get(key$iv);
+            double[] row;
             if (value$iv == null) {
                int $i$a$_getOrPut_WarDiagnostics$Run$observeHits$1$row$1 = 0;
-               Object answer$iv = new double[3];
+               double[] answer$iv = new double[3];
                $this$getOrPut$iv.put(key$iv, answer$iv);
-               var16 = (String)answer$iv;
+               row = answer$iv;
             } else {
-               var16 = (String)value$iv;
+               row = (double[])value$iv;
             }
-
-            double[] row = (double[])var16;
             row[0]++;
             if (!(lost > 0.01F) && requested > 0.0F) {
                row[1]++;

@@ -538,7 +538,8 @@ public final class AirlinerDisplayPainter {
       var10000.text(g, var10002, compact ? 224.0F : 274.0F, 26.0F, 1.75F, p.getWhite(), DisplayDraw.Align.LEFT);
       ArrayList msgsx = new ArrayList();
       if (airlinerFailures && s != FlightDisplayState.STILL) {
-         for (AirlinerFailures.Message m : AirlinerFailures.shown$default(AirlinerFailures.INSTANCE, 0L, 1, null)) {
+         for (Object _mObj : AirlinerFailures.shown$default(AirlinerFailures.INSTANCE, 0L, 1, null)) {
+            AirlinerFailures.Message m = (AirlinerFailures.Message)_mObj;
             Collection var18 = msgsx;
 
             var18.add(TuplesKt.to(m.getText(), switch (m.getLevel()) {

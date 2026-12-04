@@ -1499,7 +1499,7 @@ public class ProjectileEntity
          ProjectileCollisionTarget.Hit hit = var16;
          hitPos = hit.point();
          hitPart = hit.part();
-      } else if (entity instanceof WireGuideMissileEntity && !(this instanceof WireGuideMissileEntity)) {
+      } else if (entity instanceof WireGuideMissileEntity && !(((Object)this) instanceof WireGuideMissileEntity)) {
          hitPos = ProjectileCollisionQueries.loadedPointHit((Entity)this, startVec, endVec, (_a0, _a1) -> ProjectileEntity.getHitResult$lambda$42(entity, _a0, _a1));
       } else if (entity instanceof OBBEntity && !((OBBEntity)entity).enableAABB()) {
          List boxes = ((OBBEntity)entity).getOBBs();
@@ -1741,7 +1741,7 @@ public class ProjectileEntity
                EliteDiagnostics.record(var44, "hitreg", "bullet_sweep", startPos);
             }
 
-            ProjectileSweepTraversal.visit(entityResults, _a0 -> ProjectileEntity.stepOnce$lambda$50(this, ((EntityResult)_a0)), () -> ProjectileEntity.stepOnce$lambda$51(this, blockResult));
+            ProjectileSweepTraversal.visit(entityResults, _a0 -> ProjectileEntity.stepOnce$lambda$50(this, ((EntityResult)_a0)), () -> ProjectileEntity.stepOnce$lambda$51(this, result));
             Vec3 var10001 = fluidResult.getLocation();
             Intrinsics.checkNotNullExpressionValue(var10001, "getLocation(...)");
             this.onHitWater(var10001, fluidResult);
@@ -2109,6 +2109,7 @@ public class ProjectileEntity
                      : null;
                }
 
+               ProjectileImpactResult var28;
                label297: {
                   ProjectileImpactContext context = var27;
                   if (context != null) {
@@ -2954,7 +2955,7 @@ public class ProjectileEntity
       return BallisticSync.INSTANCE.align($tick, k, $position, $velocity, (Function1<? super Vec3, ? extends Vec3>)(new Function1<Vec3, Vec3>() {
          public final Vec3 invoke(Vec3 p0) {
             Intrinsics.checkNotNullParameter(p0, "p0");
-            return ((ProjectileEntity)(this$0.receiver)).ballisticStep(p0);
+            return this$0.ballisticStep(p0);
          }
 
       }), $unstep);

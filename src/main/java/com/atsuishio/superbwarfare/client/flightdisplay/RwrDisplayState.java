@@ -447,14 +447,15 @@ public final class RwrDisplayState {
       @NotNull
       public final RwrDisplayState sample(@NotNull VehicleEntity vehicle, float partialTick) {
          Intrinsics.checkNotNullParameter(vehicle, "vehicle");
-         Level lockLevel = vehicle.level();
-         ClientLevel var10000 = lockLevel instanceof ClientLevel ? (ClientLevel)lockLevel : null;
-         if ((lockLevel instanceof ClientLevel ? (ClientLevel)lockLevel : null) == null) {
+         Level levelRef = vehicle.level();
+         ClientLevel var10000 = levelRef instanceof ClientLevel ? (ClientLevel)levelRef : null;
+         if (var10000 == null) {
             return RwrDisplayState.STILL;
          } else {
             Entity var102 = null;
             ClientLevel level;
             int flags;
+            int lockLevel;
             Vec3 self;
             label457: {
                level = var10000;
@@ -538,9 +539,9 @@ public final class RwrDisplayState {
                            break;
                         case 2088188644:
                            if (e$iv.equals("RADAR_LOCK")) {
-                              boolean isGround = st.getEntityId() == 0 || this.isGroundThreatBelow$superbwarfare(offset.y);
-                              double maxR = st.getRange() > 0.0 ? st.getRange() : (isGround ? 1500.0 : 3000.0);
-                              var106 = new Triple(isGround ? RwrDisplayState.Type.GROUND : RwrDisplayState.Type.AIR, maxR, true);
+                              boolean _isGroundLock = st.getEntityId() == 0 || this.isGroundThreatBelow$superbwarfare(offset.y);
+                              double _maxRLock = st.getRange() > 0.0 ? st.getRange() : (_isGroundLock ? 1500.0 : 3000.0);
+                              var106 = new Triple(_isGroundLock ? RwrDisplayState.Type.GROUND : RwrDisplayState.Type.AIR, _maxRLock, true);
                               break;
                            }
                         default:
@@ -745,13 +746,14 @@ public final class RwrDisplayState {
 
                   var var44 = (List)destination$iv$iv;
                   $i$f$filter = 0;
+                  RwrDisplayState.Companion.Candidate tracker = null;
                   Iterator iterator$iv = var44.iterator();
                   if (!iterator$iv.hasNext()) {
-                     var10000 = null;
+                     tracker = null;
                   } else {
                      Object _acc$iv = iterator$iv.next();
                      if (!iterator$iv.hasNext()) {
-                        var10000 = ((ClientLevel)_acc$iv);
+                        tracker = (RwrDisplayState.Companion.Candidate)_acc$iv;
                      } else {
                         RwrDisplayState.Companion.Candidate it = (RwrDisplayState.Companion.Candidate)_acc$iv;
                         int $i$a$_maxByOrNull_RwrDisplayState$Companion$sample$tracker$2 = 0;
@@ -768,11 +770,9 @@ public final class RwrDisplayState {
                            }
                         } while (iterator$iv.hasNext());
 
-                        var10000 = ((ClientLevel)_acc$iv);
+                        tracker = (RwrDisplayState.Companion.Candidate)_acc$iv;
                      }
                   }
-
-                  RwrDisplayState.Companion.Candidate tracker = (RwrDisplayState.Companion.Candidate)var10000;
                   if (tracker != null) {
                      tracker.setThreat(RwrDisplayState.Threat.copy$default(tracker.getThreat(), 0.0, 0.0, null, true, 7, null));
                   }
@@ -791,8 +791,8 @@ public final class RwrDisplayState {
             }
 
             var var113 = (List)destination$iv$iv;
-            Comparator var46 = new RwrDisplayState$Companion$sample$$inlined$compareByDescending$1();
-            List out = CollectionsKt.sortedWith(var113, new RwrDisplayState$Companion$sample$$inlined$thenByDescending$1(var46));
+            Comparator<RwrDisplayState.Threat> var46 = (a, b) -> Boolean.compare(b.getType() == RwrDisplayState.Type.MISSILE, a.getType() == RwrDisplayState.Type.MISSILE);
+            List out = CollectionsKt.sortedWith((Iterable<RwrDisplayState.Threat>)var113, var46.thenComparingDouble((RwrDisplayState.Threat t) -> -t.getProximity()));
             Pair cm = vehicle.getCountermeasureCartridges();
             String prog = vehicle.getCountermeasureProgram().getShortLabel();
             boolean ecmOn = vehicle.isChaffEmitting() || vehicle.getChaffLevel() > 0;

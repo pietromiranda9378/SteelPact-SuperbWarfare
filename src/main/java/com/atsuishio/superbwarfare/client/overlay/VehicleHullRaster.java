@@ -102,6 +102,7 @@ public final class VehicleHullRaster {
                      int $i$f$firstOrNull = 0;
                      Iterator var84 = $this$firstOrNull$iv.iterator();
 
+                     JsonObject var62 = null;
                      while (true) {
                         if (var84.hasNext()) {
                            Object element$iv = var84.next();
@@ -111,15 +112,14 @@ public final class VehicleHullRaster {
                               continue;
                            }
 
-                           var10000 = (JsonArray)element$iv;
+                           var62 = it;
                            break;
                         }
 
-                        var10000 = null;
+                        var62 = null;
                         break;
                      }
 
-                     JsonObject var62 = (JsonObject)var10000;
                      if (var62 != null) {
                         var193 = var62;
                         break;
@@ -130,21 +130,22 @@ public final class VehicleHullRaster {
                      Iterable $this$firstOrNull$iv = bones;
                      int $i$f$firstOrNull = 0;
 
+                     JsonObject _hullFirst = null;
                      label338: {
                         for (Object element$iv : $this$firstOrNull$iv) {
                            JsonObject it = (JsonObject)element$iv;
                            int $i$a$_firstOrNull_VehicleHullRaster$create$hull$2 = 0;
                            if (!it.has("parent")) {
-                              var10000 = (JsonArray)element$iv;
+                              _hullFirst = it;
                               break label338;
                            }
                         }
 
-                        var10000 = null;
+                        _hullFirst = null;
                      }
 
-                     var193 = (JsonObject)var10000;
-                     if ((JsonObject)var10000 == null) {
+                     var193 = _hullFirst;
+                     if (_hullFirst == null) {
                         return null;
                      }
                   }
@@ -170,7 +171,8 @@ public final class VehicleHullRaster {
                      }
                   }
 
-                  for (JsonObject bone : (List)destination$iv$ivxx) {
+                  for (Object _boneObj : (List)destination$iv$ivxx) {
+                     JsonObject bone = (JsonObject)_boneObj;
                      Intrinsics.checkNotNull(bone);
                      Matrix4d matrix = create$transform$default(transformsx, byName, bone, null, 8, null);
                      JsonObject mesh = bone.getAsJsonObject("poly_mesh");
@@ -280,7 +282,8 @@ public final class VehicleHullRaster {
                         var157 = new int[]{1, 5, 7, 3};
                         var154[5] = var157;
 
-                        for (int[] face : CollectionsKt.listOf((Object[])var154)) {
+                        for (Object _fObj : CollectionsKt.listOf((Object[])var154)) {
+                           int[] face = (int[])_fObj;
                            int $i$f$mapxx = 0;
                            int[] var170 = face;
                            var destination$iv$ivxxxxx = new ArrayList(face.length);
@@ -405,9 +408,8 @@ public final class VehicleHullRaster {
                         Iterator var174 = var201;
 
                         while (var174.hasNext()) {
-                           var10000 = (JsonArray)var174.next();
-                           Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-                           List polygon = (List)var10000;
+                           List polygon = (List)var174.next();
+                           Intrinsics.checkNotNullExpressionValue(polygon, "next(...)");
                            Iterable $this$map$ivx = polygon;
                            int $i$f$mapx = 0;
                            var destination$iv$ivxxx = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$ivx, 10));

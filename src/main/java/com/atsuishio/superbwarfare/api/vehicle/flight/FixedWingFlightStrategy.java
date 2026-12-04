@@ -296,11 +296,11 @@ public class FixedWingFlightStrategy extends VehicleFlightStrategy implements Pi
          double vy = input.getAirVelocity().y * 20.0;
          double vz = input.getAirVelocity().z * 20.0;
          this.mouseAim.update(this.model, this.pilotIntent.sample(input.getServerTick()), playerControls, input.getOnGround(), vx, vy, vz, density);
-         this.model.setGroundPitchLimitDegrees(this.groundPitchLimit(vehicle));
-         this.model.setAoaLimiterOverride(playerControls && (input.getRawInputBits() & 16384) != 0);
+         this.model.setGroundPitchLimitDegrees$superbwarfare(this.groundPitchLimit(vehicle));
+         this.model.setAoaLimiterOverride$superbwarfare(playerControls && (input.getRawInputBits() & 16384) != 0);
          FixedWingFlightModel var27 = this.model;
          long p0 = input.getServerTick();
-         int $i$a$_takeIf_FixedWingFlightStrategy$tickServer$2 = input.getOnGround();
+         boolean _onGroundFlag = input.getOnGround();
          boolean var31 = external == null && input.getFixedWingAirbrakeRequested();
          FixedWingSurfaceInput var32 = external != null ? external : this.mouseAim;
          FixedWingSurfaceDamage var33 = FixedWingSurfaceDamage.Companion.from(vehicle);
@@ -324,7 +324,7 @@ public class FixedWingFlightStrategy extends VehicleFlightStrategy implements Pi
             vx,
             vy,
             vz,
-            (boolean)$i$a$_takeIf_FixedWingFlightStrategy$tickServer$2,
+            _onGroundFlag,
             controlsEnabled,
             throttleAxis,
             0.0,
@@ -727,10 +727,9 @@ public class FixedWingFlightStrategy extends VehicleFlightStrategy implements Pi
 
       Object $this$storeLoad_u24lambda_u248;
       try {
-         $this$storeLoad_u24lambda_u248 = var6;
          int $i$a$_runCatching_FixedWingFlightStrategy$storeLoad$load$1 = 0;
-         AircraftLoadoutLoad.Effect effect = FixedWingArcade.storeEffect($this$storeLoad_u24lambda_u248.profile.getMassKg(), AircraftLoadoutLoad.of(vehicle));
-         double drag = effect.parasiteDragPerMetre($this$storeLoad_u24lambda_u248.handling.getSimulationLengthScale()) / 1.7057934061994329;
+         AircraftLoadoutLoad.Effect effect = FixedWingArcade.storeEffect(this.profile.getMassKg(), AircraftLoadoutLoad.of(vehicle));
+         double drag = effect.parasiteDragPerMetre(this.handling.getSimulationLengthScale()) / 1.7057934061994329;
          double var10000 = RangesKt.coerceIn(effect.getThrustScale(), 0.05, 1.0);
          double var10001 = RangesKt.coerceIn(effect.getRollScale(), 0.05, 1.0);
          Double var12 = drag;

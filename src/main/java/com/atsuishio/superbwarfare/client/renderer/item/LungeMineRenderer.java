@@ -81,7 +81,7 @@ public class LungeMineRenderer extends GeoItemRenderer<LungeMine> {
    }
 
    @Nullable
-   protected final LungeMine getAnimatable() {
+   public LungeMine getAnimatable() {
       return this.animatable;
    }
 
@@ -89,7 +89,8 @@ public class LungeMineRenderer extends GeoItemRenderer<LungeMine> {
       this.animatable = var1;
    }
 
-   public void m_108829_(
+   @Override
+   public void renderByItem(
       @NotNull ItemStack stack,
       @NotNull ItemDisplayContext transformType,
       @NotNull PoseStack matrixStack,
@@ -108,7 +109,7 @@ public class LungeMineRenderer extends GeoItemRenderer<LungeMine> {
          var10000.getTransformType(transformType);
       }
 
-      super.m_108829_(stack, transformType, matrixStack, bufferIn, combinedLightIn, packedOverlay);
+      super.renderByItem(stack, transformType, matrixStack, bufferIn, combinedLightIn, packedOverlay);
    }
 
    public void actuallyRender(

@@ -84,10 +84,17 @@ public final class AircraftLoadoutHotbar {
       }
 
       var var10000 = (List)destination$iv$iv;
-      Comparator var26 = new AircraftLoadoutHotbar$externalStations$$inlined$compareByDescending$1();
-      Comparator var27 = new AircraftLoadoutHotbar$externalStations$$inlined$thenByDescending$1(var26);
-      Comparator var28 = new AircraftLoadoutHotbar$externalStations$$inlined$thenBy$1(var27);
-      $this$filterNot$iv = CollectionsKt.sortedWith(var10000, new AircraftLoadoutHotbar$externalStations$$inlined$thenBy$2(var28));
+      $this$filterNot$iv = CollectionsKt.sortedWith(
+         (Iterable<Triple<AircraftMountView, Integer, Vec3>>)var10000,
+         (a, b) -> {
+            int c = Double.compare(((Vec3)b.getThird()).x, ((Vec3)a.getThird()).x);
+            if (c != 0) return c;
+            c = Double.compare(((Vec3)b.getThird()).z, ((Vec3)a.getThird()).z);
+            if (c != 0) return c;
+            c = ((AircraftMountView)a.getFirst()).getId().compareTo(((AircraftMountView)b.getFirst()).getId());
+            return c != 0 ? c : Integer.compare(((Number)a.getSecond()).intValue(), ((Number)b.getSecond()).intValue());
+         }
+      );
       $i$f$filterNot = 0;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$filterNot$iv, 10));
       $i$f$filterNotTo = 0;
@@ -156,10 +163,17 @@ public final class AircraftLoadoutHotbar {
       }
 
       var var10000 = (List)destination$iv$iv;
-      Comparator var26 = new AircraftLoadoutHotbar$internalStations$$inlined$compareByDescending$1();
-      Comparator var27 = new AircraftLoadoutHotbar$internalStations$$inlined$thenByDescending$1(var26);
-      Comparator var28 = new AircraftLoadoutHotbar$internalStations$$inlined$thenBy$1(var27);
-      $this$filter$iv = CollectionsKt.sortedWith(var10000, new AircraftLoadoutHotbar$internalStations$$inlined$thenBy$2(var28));
+      $this$filter$iv = CollectionsKt.sortedWith(
+         (Iterable<Triple<AircraftMountView, Integer, Vec3>>)var10000,
+         (a, b) -> {
+            int c = Double.compare(((Vec3)b.getThird()).x, ((Vec3)a.getThird()).x);
+            if (c != 0) return c;
+            c = Double.compare(((Vec3)b.getThird()).z, ((Vec3)a.getThird()).z);
+            if (c != 0) return c;
+            c = ((AircraftMountView)a.getFirst()).getId().compareTo(((AircraftMountView)b.getFirst()).getId());
+            return c != 0 ? c : Integer.compare(((Number)a.getSecond()).intValue(), ((Number)b.getSecond()).intValue());
+         }
+      );
       $i$f$filter = 0;
       destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$filter$iv, 10));
       $i$f$filterTo = 0;

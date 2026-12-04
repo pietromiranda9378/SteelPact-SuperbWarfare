@@ -31,7 +31,7 @@ public final class VehicleAssemblingTableVehicleRenderer extends GeoEntityRender
       @NotNull VehicleAssemblingTableVehicleEntity animatable, @Nullable ResourceLocation texture, @Nullable MultiBufferSource bufferSource, float partialTick
    ) {
       Intrinsics.checkNotNullParameter(animatable, "animatable");
-      RenderType var10000 = RenderType.entityTranslucent(this.m_5478_(animatable));
+      RenderType var10000 = RenderType.entityTranslucent(this.getTextureLocation(animatable));
       Intrinsics.checkNotNullExpressionValue(var10000, "entityTranslucent(...)");
       return var10000;
    }
@@ -79,15 +79,7 @@ public final class VehicleAssemblingTableVehicleRenderer extends GeoEntityRender
       poseStack.rotateAround(
          Axis.ZP.rotationDegrees(Mth.lerp(partialTicks, entityIn.getPrevRoll(), entityIn.getRoll())), (float)root.x, (float)root.y, (float)root.z
       );
-      super.m_7392_(entityIn, entityYaw, partialTicks, poseStack, bufferIn, packedLightIn);
+      super.render(entityIn, entityYaw, partialTicks, poseStack, bufferIn, packedLightIn);
       poseStack.popPose();
-   }
-
-
-
-   // $VF: synthetic method
-   // $VF: bridge method
-   public void m_7392_(Entity p0, float p1, float p2, PoseStack p3, MultiBufferSource p4, int p5) {
-      this.render((VehicleAssemblingTableVehicleEntity)p0, p1, p2, p3, p4, p5);
    }
 }

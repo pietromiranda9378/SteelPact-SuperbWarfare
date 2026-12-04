@@ -1299,6 +1299,7 @@ public final class ProjectileProfiles {
                      int var15 = 0;
                      int var16 = $this$firstOrNull$iv$iv.length;
 
+                     ProjectileHullDamageClass var85 = null;
                      while (true) {
                         if (var15 < var16) {
                            Object element$iv$iv = $this$firstOrNull$iv$iv[var15];
@@ -1309,18 +1310,16 @@ public final class ProjectileProfiles {
                               continue;
                            }
 
-                           var10000 = (ResourceLocation)element$iv$iv;
+                           var85 = (ProjectileHullDamageClass)element$iv$iv;
                         } else {
-                           var10000 = null;
+                           var85 = null;
                         }
 
-                        var83 = (Enum)var10000;
                         break;
                      }
                   }
 
-                  ProjectileHullDamageClass var85 = (ProjectileHullDamageClass)var83;
-                  if ((ProjectileHullDamageClass)var83 == null) {
+                  if (var85 == null) {
                      return null;
                   }
 
@@ -1460,7 +1459,7 @@ public final class ProjectileProfiles {
 
                   while (true) {
                      if (var70 >= var72) {
-                        var10000 = null;
+                        var95 = null;
                         break;
                      }
 
@@ -1468,15 +1467,14 @@ public final class ProjectileProfiles {
                      Enum it$iv = (Enum)element$iv$iv;
                      int $i$a$_firstOrNull_ProjectileProfiles$readEnum$1$iv = 0;
                      if (Intrinsics.areEqual(it$iv.name(), name$iv)) {
-                        var10000 = (ResourceLocation)element$iv$iv;
+                        var95 = it$iv;
                         break;
                      }
 
                      var70++;
                   }
 
-                  var95 = (Enum)var10000;
-                  if ((Enum)var10000 == null) {
+                  if (var95 == null) {
                      var95 = var55;
                   }
                }
@@ -1499,7 +1497,7 @@ public final class ProjectileProfiles {
 
                   while (true) {
                      if (var71 >= var73) {
-                        var10000 = null;
+                        var97 = null;
                         break;
                      }
 
@@ -1507,15 +1505,14 @@ public final class ProjectileProfiles {
                      Enum it$iv = (Enum)element$iv$iv;
                      int $i$a$_firstOrNull_ProjectileProfiles$readEnum$1$iv = 0;
                      if (Intrinsics.areEqual(it$iv.name(), name$iv)) {
-                        var10000 = (ResourceLocation)element$iv$iv;
+                        var97 = it$iv;
                         break;
                      }
 
                      var71++;
                   }
 
-                  var97 = (Enum)var10000;
-                  if ((Enum)var10000 == null) {
+                  if (var97 == null) {
                      var97 = var56;
                   }
                }
@@ -1766,9 +1763,9 @@ public final class ProjectileProfiles {
             int $i$a$_takeIf_ProjectileProfiles$readExtensions$2 = 0;
             JsonElement var8 = var2.isJsonObject() ? var2 : null;
             if (var8 != null) {
-               $this$readExtensions_u24lambda_u2464 = var8.getAsJsonObject();
-               if ($this$readExtensions_u24lambda_u2464 != null) {
-                  Object $this$readExtensions_u24lambda_u2464;
+               JsonObject _extObj = var8.getAsJsonObject();
+               if (_extObj != null) {
+                  return _extObj;
                }
             }
          }

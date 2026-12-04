@@ -1475,6 +1475,7 @@ public abstract class FastThrowableProjectile
                         Vec3 stopAt = this.clientImpact.nearer(stepStart, contact != null ? contact.getPoint() : null, predicted);
                         if (stopAt != null) {
                            boolean own;
+                           boolean var46;
                            label207: {
                               own = contact != null && stopAt == contact.getPoint();
                               if (own) {
@@ -1776,6 +1777,7 @@ public abstract class FastThrowableProjectile
                      : null;
                }
 
+               ProjectileImpactResult var17;
                label112: {
                   ProjectileImpactContext context = var16;
                   if (context != null) {

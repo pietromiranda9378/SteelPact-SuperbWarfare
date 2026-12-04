@@ -24,6 +24,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerPlayerConnection;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -42,17 +43,17 @@ public final class VehicleDeathEffects {
 
    public final void capture(@NotNull VehicleEntity vehicle) {
       Intrinsics.checkNotNullParameter(vehicle, "vehicle");
-      Set nativeVal = vehicle.level();
-      ServerLevel var10000 = nativeVal instanceof ServerLevel ? (ServerLevel)nativeVal : null;
-      if ((nativeVal instanceof ServerLevel ? (ServerLevel)nativeVal : null) != null) {
-         ServerLevel level;
+      Level _lvl = vehicle.level();
+      ServerLevel var10000 = _lvl instanceof ServerLevel ? (ServerLevel)_lvl : null;
+      if ((_lvl instanceof ServerLevel ? (ServerLevel)_lvl : null) != null) {
+         ServerLevel level = var10000;
+         Set nativeVal;
          label59: {
-            level = var10000;
             ChunkMap var32 = level.getChunkSource().chunkMap;
             Intrinsics.checkNotNull(var32, "null cannot be cast to non-null type com.atsuishio.superbwarfare.mixins.FarProjectileChunkMapAccessor");
-            nativeVal = (Set)((FarProjectileChunkMapAccessor)var32).sbw$trackedEntities().get(vehicle.getId());
-            FarProjectileTrackedEntityAccessor tracked = nativeVal instanceof FarProjectileTrackedEntityAccessor
-               ? (FarProjectileTrackedEntityAccessor)nativeVal
+            Object _trk = ((FarProjectileChunkMapAccessor)var32).sbw$trackedEntities().get(vehicle.getId());
+            FarProjectileTrackedEntityAccessor tracked = _trk instanceof FarProjectileTrackedEntityAccessor
+               ? (FarProjectileTrackedEntityAccessor)_trk
                : null;
             if (tracked != null) {
                Set var33 = tracked.sbw$seenBy();
@@ -67,15 +68,13 @@ public final class VehicleDeathEffects {
                      destination$ivx.add(var12.getPlayer().getUUID());
                   }
 
-                  var10000 = (HashSet & Set)destination$ivx;
+                  nativeVal = (Set)destination$ivx;
                   break label59;
                }
             }
 
-            var10000 = SetsKt.emptySet();
+            nativeVal = SetsKt.emptySet();
          }
-
-         nativeVal = var10000;
          List var35 = level.players();
          Intrinsics.checkNotNullExpressionValue(var35, "players(...)");
          Iterable $this$filter$iv = var35;

@@ -80,13 +80,11 @@ public final class HeadUpDisplay {
    private static final HudStillSlots<DefaultVehicleResource.HeadUpDisplayResource, Pair<RenderTarget, ResourceLocation>> stills = new HudStillSlots<>(
       16,
       HeadUpDisplay::stills$lambda$1,
-      (Function1<? super Pair<RenderTarget, ResourceLocation>, Unit>)(new Function1<Pair<? extends RenderTarget, ? extends ResourceLocation>, Unit>() {
-         public final void invoke(Pair<? extends RenderTarget, ? extends ResourceLocation> p0) {
-            Intrinsics.checkNotNullParameter(p0, "p0");
-            ((HeadUpDisplay)(INSTANCE)).disposeTarget(p0);
-         }
-
-      })
+      p0 -> {
+         Intrinsics.checkNotNullParameter(p0, "p0");
+         INSTANCE.disposeTarget(p0);
+         return Unit.INSTANCE;
+      }
    );
    @NotNull
    private static final LinkedHashSet<DefaultVehicleResource.HeadUpDisplayResource> stillRequested = new LinkedHashSet<>();
@@ -506,6 +504,7 @@ public final class HeadUpDisplay {
                            right = new Vector3d((Vector3dc)up).cross((Vector3dc)n).normalize();
                            $i$a$_takeIf_HeadUpDisplay$fit$n$1 = 0;
 
+                           Vector3d[][] var44;
                            for (var44 = new Vector3d[9][]; $i$a$_takeIf_HeadUpDisplay$fit$n$1 < 9; $i$a$_takeIf_HeadUpDisplay$fit$n$1++) {
                               int azMin = $i$a$_takeIf_HeadUpDisplay$fit$n$1;
                               int var13 = 0;
@@ -662,8 +661,8 @@ public final class HeadUpDisplay {
                                  var81[var79] = var83;
                               }
 
+                              String var92 = null;
                               label120: {
-                                 String var92 = null;
                                  if (r.style != null) {
                                     String var91 = StringsKt.trim(r.style).toString();
                                     if (var91 != null) {
