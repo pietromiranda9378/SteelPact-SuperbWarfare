@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.capability.living
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.capability.ModCapabilities
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.resources.ResourceLocation
@@ -25,7 +25,7 @@ class PhosphorusFireCapability : INBTSerializable<CompoundTag> {
     }
 
     companion object {
-        val ID: ResourceLocation = loc("phosphorus_fire_capability")
+        val ID: ResourceLocation = Mod.loc("phosphorus_fire_capability")
         const val TAG_PHOSPHORUS_FIRE: String = "SbwPhosphorusFire"
 
         @JvmStatic

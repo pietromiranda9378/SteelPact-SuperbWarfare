@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.compat.jei
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.client.screens.BlueprintResearchTableScreen
 import com.atsuishio.superbwarfare.init.ModItems
 import com.atsuishio.superbwarfare.init.ModRecipes
@@ -23,7 +23,7 @@ import java.util.*
 @JeiPlugin
 class SbwJEIPlugin : IModPlugin {
     override fun getPluginUid(): ResourceLocation {
-        return loc("jei_plugin")
+        return Mod.loc("jei_plugin")
     }
 
     override fun onRuntimeAvailable(jeiRuntime: IJeiRuntime) {

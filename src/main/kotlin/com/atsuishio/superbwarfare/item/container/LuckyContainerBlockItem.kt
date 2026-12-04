@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.item.container
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.client.renderer.item.LuckyContainerBlockItemRenderer
 import com.atsuishio.superbwarfare.init.ModBlockEntities
 import com.atsuishio.superbwarfare.init.ModBlocks
@@ -87,10 +87,10 @@ class LuckyContainerBlockItem :
     companion object {
         @JvmField
         val LUCKY_CONTAINERS: MutableList<() -> ItemStack> = mutableListOf(
-            { createInstance(loc("mobile_vehicles"), loc("textures/gui/vehicle/type/civilian.png")) },
-            { createInstance(loc("land_vehicles"), loc("textures/gui/vehicle/type/land.png")) },
-            { createInstance(loc("aircraft"), loc("textures/gui/vehicle/type/aircraft.png")) },
-            { createInstance(loc("controllable_turrets"), loc("textures/gui/vehicle/type/defense.png")) }
+            { createInstance(Mod.loc("mobile_vehicles"), Mod.loc("textures/gui/vehicle/type/civilian.png")) },
+            { createInstance(Mod.loc("land_vehicles"), Mod.loc("textures/gui/vehicle/type/land.png")) },
+            { createInstance(Mod.loc("aircraft"), Mod.loc("textures/gui/vehicle/type/aircraft.png")) },
+            { createInstance(Mod.loc("controllable_turrets"), Mod.loc("textures/gui/vehicle/type/defense.png")) }
         )
 
         @JvmOverloads

@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.screens
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.item.curio.DogTagItem.Companion.getColors
 import com.atsuishio.superbwarfare.network.message.send.DogTagFinishEditMessage
 import com.atsuishio.superbwarfare.tools.MinecraftUtil.localPlayer
@@ -258,7 +258,7 @@ open class DogTagEditorScreen(var stack: ItemStack, private val hand: Interactio
     }
 
     companion object {
-        private val TEXTURE = loc("textures/gui/dog_tag_editor.png")
+        private val TEXTURE = Mod.loc("textures/gui/dog_tag_editor.png")
 
         private fun validateName(pItemName: String): String? {
             val s = SharedConstants.filterText(pItemName)

@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.renderer.entity
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.entity.projectile.SuperStarProjectileEntity
 import com.atsuishio.superbwarfare.tools.MinecraftUtil.mc
 import com.mojang.blaze3d.vertex.PoseStack
@@ -69,6 +69,6 @@ class SuperStarProjectileRenderer(pContext: EntityRendererProvider.Context) :
                 .overlayCoords(OverlayTexture.NO_OVERLAY).uv2(pLightmapUV).normal(pNormal, 0f, 1f, 0f).endVertex()
         }
 
-        val TEXTURE = loc("textures/particle/white_star.png")
+        val TEXTURE = Mod.loc("textures/particle/white_star.png")
     }
 }

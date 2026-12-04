@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.compat.jade.providers
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.entity.living.DPSGeneratorEntity
 import net.minecraft.ChatFormatting
 import net.minecraft.network.chat.Component
@@ -12,7 +12,7 @@ import snownee.jade.api.config.IPluginConfig
 import kotlin.math.pow
 
 object DPSGeneratorProvider : IEntityComponentProvider {
-    private val ID = loc("dps_generator")
+    private val ID = Mod.loc("dps_generator")
 
     override fun appendTooltip(tooltip: ITooltip, accessor: EntityAccessor, config: IPluginConfig?) {
         val generator = accessor.entity as DPSGeneratorEntity

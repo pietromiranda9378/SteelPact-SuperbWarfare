@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.renderer.projectile
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.entity.projectile.ClaymoreEntity
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader
 import com.mojang.blaze3d.vertex.PoseStack
@@ -59,7 +59,7 @@ class ClaymoreRenderer(renderManager: EntityRendererProvider.Context) : EntityRe
     }
 
     companion object {
-        val TEXTURE = loc("textures/bedrock/projectile/claymore.png")
-        val TEXTURE_ALTER = loc("textures/bedrock/projectile/claymore_alter.png")
+        val TEXTURE = Mod.loc("textures/bedrock/projectile/claymore.png")
+        val TEXTURE_ALTER = Mod.loc("textures/bedrock/projectile/claymore_alter.png")
     }
 }

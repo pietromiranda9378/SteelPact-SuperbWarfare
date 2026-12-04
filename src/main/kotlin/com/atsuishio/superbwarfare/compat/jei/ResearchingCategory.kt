@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.compat.jei
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.init.ModItems
 import com.atsuishio.superbwarfare.init.ModTags
 import com.atsuishio.superbwarfare.recipe.ResearchingRecipe
@@ -113,8 +113,8 @@ class ResearchingCategory(helper: IGuiHelper) : IRecipeCategory<ResearchingRecip
     }
 
     companion object {
-        val TEXTURE: ResourceLocation = loc("textures/gui/jei_blueprint_research_table.png")
+        val TEXTURE: ResourceLocation = Mod.loc("textures/gui/jei_blueprint_research_table.png")
         val TYPE: RecipeType<ResearchingRecipe> =
-            RecipeType<ResearchingRecipe>(loc("researching"), ResearchingRecipe::class.java)
+            RecipeType<ResearchingRecipe>(Mod.loc("researching"), ResearchingRecipe::class.java)
     }
 }

@@ -1,7 +1,7 @@
 package com.atsuishio.superbwarfare.data.gun
 
 import com.atsuishio.superbwarfare.Mod
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.annotation.ServerOnly
 import com.atsuishio.superbwarfare.data.IDBasedData
 import com.atsuishio.superbwarfare.data.ModColor
@@ -497,7 +497,7 @@ class DefaultGunData : IDBasedData<DefaultGunData> {
     }
 
     companion object {
-        val DEFAULT_ICON: ResourceLocation = loc("textures/gun_icon/default_icon.png")
+        val DEFAULT_ICON: ResourceLocation = Mod.loc("textures/gun_icon/default_icon.png")
 
     }
 }

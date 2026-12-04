@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.renderer.entity
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.entity.living.DPSGeneratorEntity
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader.getModel
@@ -62,8 +62,8 @@ class DPSGeneratorRenderer(renderManager: EntityRendererProvider.Context) :
     }
 
     companion object {
-        val TEXTURES = ArrayList<ResourceLocation>((0..7).map { loc("textures/bedrock/entity/dps_generator_tier_${it}.png") })
-        val TEXTURE_E = loc("textures/bedrock/entity/dps_generator_e.png")
+        val TEXTURES = ArrayList<ResourceLocation>((0..7).map { Mod.loc("textures/bedrock/entity/dps_generator_tier_${it}.png") })
+        val TEXTURE_E = Mod.loc("textures/bedrock/entity/dps_generator_e.png")
         val BLENDER: EulerAdditiveBlender = SimpleEulerAdditiveBlender(ZYXBoneTransformFactory()) { ArrayPoseBuilder() }
     }
 }

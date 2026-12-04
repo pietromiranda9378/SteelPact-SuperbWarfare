@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.renderer.entity
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.config.server.ExplosionConfig
 import com.atsuishio.superbwarfare.entity.projectile.EDDEntity
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader
@@ -61,7 +61,7 @@ class EDDRenderer(renderManager: EntityRendererProvider.Context) : EntityRendere
     }
 
     companion object {
-        val TEXTURE = loc("textures/bedrock/projectile/edd.png")
-        val TEXTURE_ALTER = loc("textures/bedrock/projectile/edd_alter.png")
+        val TEXTURE = Mod.loc("textures/bedrock/projectile/edd.png")
+        val TEXTURE_ALTER = Mod.loc("textures/bedrock/projectile/edd_alter.png")
     }
 }

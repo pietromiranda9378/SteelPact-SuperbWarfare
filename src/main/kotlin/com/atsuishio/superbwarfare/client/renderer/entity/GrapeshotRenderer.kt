@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.renderer.entity
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.entity.projectile.GrapeshotEntity
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
@@ -57,6 +57,6 @@ class GrapeshotRenderer(pContext: EntityRendererProvider.Context) : EntityRender
                 .overlayCoords(OverlayTexture.NO_OVERLAY).uv2(pLightmapUV).normal(pNormal, 0f, 1f, 0f).endVertex()
         }
 
-        val TEXTURE = loc("textures/entity/grape_projectile.png")
+        val TEXTURE = Mod.loc("textures/entity/grape_projectile.png")
     }
 }

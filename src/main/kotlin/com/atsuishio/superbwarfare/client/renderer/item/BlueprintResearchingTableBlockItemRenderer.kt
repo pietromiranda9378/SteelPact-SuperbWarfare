@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.renderer.item
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.item.blockitem.BlueprintResearchTableBlockItem
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader
 import com.mojang.blaze3d.vertex.PoseStack
@@ -57,6 +57,6 @@ class BlueprintResearchingTableBlockItemRenderer(dispatcher: BlockEntityRenderDi
     }
 
     companion object {
-        val TEXTURE = loc("textures/bedrock/block/blueprint_research_table.png")
+        val TEXTURE = Mod.loc("textures/bedrock/block/blueprint_research_table.png")
     }
 }

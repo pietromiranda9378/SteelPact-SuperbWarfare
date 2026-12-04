@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.renderer.entity
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.entity.projectile.SmokeDecoyEntity
 import net.minecraft.client.renderer.entity.EntityRenderer
 import net.minecraft.client.renderer.entity.EntityRendererProvider
@@ -12,6 +12,6 @@ class SmokeDecoyEntityRenderer(pContext: EntityRendererProvider.Context) : Entit
     }
 
     companion object {
-        val TEXTURE = loc("textures/entity/empty.png")
+        val TEXTURE = Mod.loc("textures/entity/empty.png")
     }
 }

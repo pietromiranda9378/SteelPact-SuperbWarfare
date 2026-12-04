@@ -1,7 +1,7 @@
 package com.atsuishio.superbwarfare.datagen
 
 import com.atsuishio.superbwarfare.Mod
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import net.minecraft.advancements.*
 import net.minecraft.advancements.critereon.*
 import net.minecraft.network.chat.Component
@@ -54,7 +54,7 @@ class ModAdvancement(private val id: String, b: UnaryOperator<Builder>) {
         if (parent != null) {
             builder.parent(parent!!.result!!)
         }
-        result = builder.save(t, loc("main/$id").toString())
+        result = builder.save(t, Mod.loc("main/$id").toString())
     }
 
     enum class Type(
@@ -159,6 +159,6 @@ class ModAdvancement(private val id: String, b: UnaryOperator<Builder>) {
     }
 
     companion object {
-        val MAIN_BACKGROUND: ResourceLocation = loc("textures/block/sandbag.png")
+        val MAIN_BACKGROUND: ResourceLocation = Mod.loc("textures/block/sandbag.png")
     }
 }

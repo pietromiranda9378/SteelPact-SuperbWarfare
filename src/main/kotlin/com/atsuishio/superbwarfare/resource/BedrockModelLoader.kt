@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.resource
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.github.mcmodderanchor.simplebedrockmodel.v1.client.model.BedrockArmorModel
 import com.github.mcmodderanchor.simplebedrockmodel.v1.common.animation.BedrockAnimation
 import com.github.mcmodderanchor.simplebedrockmodel.v1.common.model.BedrockModel
@@ -90,20 +90,20 @@ object BedrockModelLoader {
     }
 
     fun registerCommonModel(path: String): ResourceLocation {
-        val rl = loc("$path.geo")
+        val rl = Mod.loc("$path.geo")
         COMMON_MODELS.add(rl)
         return rl
     }
 
     fun registerCommonModelAndAnimation(path: String): Pair<ResourceLocation, ResourceLocation> {
-        val modelRl = loc("$path.geo")
-        val aniRl = loc("$path.animation")
+        val modelRl = Mod.loc("$path.geo")
+        val aniRl = Mod.loc("$path.animation")
         COMMON_MODELS_AND_ANIMATIONS[modelRl] = aniRl
         return Pair(modelRl, aniRl)
     }
 
     fun registerArmorModel(path: String): ResourceLocation {
-        val rl = loc("$path.geo")
+        val rl = Mod.loc("$path.geo")
         ARMOR_MODELS.add(rl)
         return rl
     }

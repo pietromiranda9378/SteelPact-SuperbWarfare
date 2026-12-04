@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.screens
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.block.entity.FuMO25BlockEntity
 import com.atsuishio.superbwarfare.client.RenderHelper
 import com.atsuishio.superbwarfare.entity.vehicle.base.VehicleEntity
@@ -354,7 +354,7 @@ class FuMO25Screen(pMenu: FuMO25Menu, pPlayerInventory: Inventory, pTitle: Compo
     }
 
     companion object {
-        private val TEXTURE = loc("textures/gui/radar.png")
-        private val SCAN = loc("textures/gui/radar_scan.png")
+        private val TEXTURE = Mod.loc("textures/gui/radar.png")
+        private val SCAN = Mod.loc("textures/gui/radar_scan.png")
     }
 }

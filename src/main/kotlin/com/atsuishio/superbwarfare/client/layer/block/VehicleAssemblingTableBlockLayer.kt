@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.layer.block
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.block.entity.VehicleAssemblingTableBlockEntity
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
@@ -45,6 +45,6 @@ class VehicleAssemblingTableBlockLayer(entityRenderer: GeoRenderer<VehicleAssemb
     }
 
     companion object {
-        private val LAYER = loc("textures/block/vehicle_assembling_table_e.png")
+        private val LAYER = Mod.loc("textures/block/vehicle_assembling_table_e.png")
     }
 }

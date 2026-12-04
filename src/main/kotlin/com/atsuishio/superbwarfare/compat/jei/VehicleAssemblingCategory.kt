@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.compat.jei
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.init.ModItems
 import com.atsuishio.superbwarfare.recipe.vehicle.VehicleAssemblingRecipe
 import mezz.jei.api.constants.VanillaTypes
@@ -64,8 +64,8 @@ class VehicleAssemblingCategory(helper: IGuiHelper) : IRecipeCategory<VehicleAss
     }
 
     companion object {
-        val TEXTURE: ResourceLocation = loc("textures/gui/jei_vehicle_assembling_table.png")
+        val TEXTURE: ResourceLocation = Mod.loc("textures/gui/jei_vehicle_assembling_table.png")
         val TYPE: RecipeType<VehicleAssemblingRecipe> =
-            RecipeType<VehicleAssemblingRecipe>(loc("vehicle_assembling"), VehicleAssemblingRecipe::class.java)
+            RecipeType<VehicleAssemblingRecipe>(Mod.loc("vehicle_assembling"), VehicleAssemblingRecipe::class.java)
     }
 }

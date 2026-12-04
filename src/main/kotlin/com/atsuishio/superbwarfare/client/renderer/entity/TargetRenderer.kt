@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.renderer.entity
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.entity.living.TargetEntity
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader.getModel
@@ -61,8 +61,8 @@ class TargetRenderer(renderManager: EntityRendererProvider.Context) : EntityRend
     }
 
     companion object {
-        val TEXTURE = loc("textures/bedrock/entity/target.png")
-        val TEXTURE_E = loc("textures/bedrock/entity/target_e.png")
+        val TEXTURE = Mod.loc("textures/bedrock/entity/target.png")
+        val TEXTURE_E = Mod.loc("textures/bedrock/entity/target_e.png")
         val BLENDER: EulerAdditiveBlender = SimpleEulerAdditiveBlender(ZYXBoneTransformFactory()) { ArrayPoseBuilder() }
     }
 }

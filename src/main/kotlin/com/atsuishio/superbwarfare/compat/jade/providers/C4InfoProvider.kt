@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.compat.jade.providers
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.config.server.ExplosionConfig
 import com.atsuishio.superbwarfare.entity.projectile.C4Entity
 import net.minecraft.ChatFormatting
@@ -12,7 +12,7 @@ import snownee.jade.api.ITooltip
 import snownee.jade.api.config.IPluginConfig
 
 object C4InfoProvider : IEntityComponentProvider {
-    private val ID = loc("c4_info")
+    private val ID = Mod.loc("c4_info")
 
     override fun appendTooltip(tooltip: ITooltip, accessor: EntityAccessor, config: IPluginConfig?) {
         val c4 = accessor.entity as C4Entity

@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.renderer.block
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.block.entity.FuMO25BlockEntity
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader
 import com.mojang.blaze3d.vertex.PoseStack
@@ -41,7 +41,7 @@ class FuMO25BlockEntityRenderer : BlockEntityRenderer<FuMO25BlockEntity> {
     }
 
     companion object {
-        val TEXTURE = loc("textures/bedrock/block/fumo_25.png")
+        val TEXTURE = Mod.loc("textures/bedrock/block/fumo_25.png")
     }
 
     override fun getViewDistance(): Int {

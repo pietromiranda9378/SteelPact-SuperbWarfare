@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.renderer.entity
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.entity.projectile.C4Entity
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader
 import com.mojang.blaze3d.vertex.PoseStack
@@ -59,7 +59,7 @@ class C4Renderer(renderManager: EntityRendererProvider.Context) : EntityRenderer
     }
 
     companion object {
-        val TEXTURE = loc("textures/bedrock/projectile/c4.png")
-        val TEXTURE_ALTER = loc("textures/bedrock/projectile/c4_alter.png")
+        val TEXTURE = Mod.loc("textures/bedrock/projectile/c4.png")
+        val TEXTURE_ALTER = Mod.loc("textures/bedrock/projectile/c4_alter.png")
     }
 }

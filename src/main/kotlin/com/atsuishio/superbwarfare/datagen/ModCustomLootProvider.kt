@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.datagen
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.init.ModItems
 import net.minecraft.data.loot.LootTableSubProvider
 import net.minecraft.resources.ResourceLocation
@@ -22,15 +22,15 @@ import net.minecraftforge.registries.RegistryObject
 import java.util.function.BiConsumer
 
 private fun containers(name: String): ResourceLocation {
-    return loc("containers/$name")
+    return Mod.loc("containers/$name")
 }
 
 private fun chests(name: String): ResourceLocation {
-    return loc("chests/$name")
+    return Mod.loc("chests/$name")
 }
 
 private fun special(name: String): ResourceLocation {
-    return loc("special/$name")
+    return Mod.loc("special/$name")
 }
 
 private fun singleItem(item: ItemLike, weight: Int): LootPool.Builder {

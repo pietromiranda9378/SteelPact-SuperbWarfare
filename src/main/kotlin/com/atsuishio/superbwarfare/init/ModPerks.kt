@@ -1,7 +1,7 @@
 package com.atsuishio.superbwarfare.init
 
 import com.atsuishio.superbwarfare.Mod
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.perk.AmmoPerk
 import com.atsuishio.superbwarfare.perk.Perk
 import com.atsuishio.superbwarfare.perk.ammo.*
@@ -21,7 +21,7 @@ import net.minecraftforge.registries.RegistryObject
 @Suppress("unused")
 object ModPerks {
     @JvmField
-    val LOCATION = loc("perk")
+    val LOCATION = Mod.loc("perk")
 
     @JvmField
     val PERK_KEY: ResourceKey<Registry<Perk>> = ResourceKey.createRegistryKey(LOCATION)
@@ -29,7 +29,7 @@ object ModPerks {
     @SubscribeEvent
     fun registry(event: NewRegistryEvent) {
         event.create(
-            RegistryBuilder<Perk>().setName(LOCATION).setDefaultKey(loc("ap_bullet")).hasTags()
+            RegistryBuilder<Perk>().setName(LOCATION).setDefaultKey(Mod.loc("ap_bullet")).hasTags()
         )
     }
 

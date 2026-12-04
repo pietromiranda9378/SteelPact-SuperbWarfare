@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.screens
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.inventory.menu.ReforgingTableMenu
 import com.atsuishio.superbwarfare.network.message.send.GunReforgeMessage
 import com.atsuishio.superbwarfare.network.message.send.SetPerkLevelMessage
@@ -214,6 +214,6 @@ open class ReforgingTableScreen(pMenu: ReforgingTableMenu, pPlayerInventory: Inv
     }
 
     companion object {
-        private val TEXTURE = loc("textures/gui/reforging_table.png")
+        private val TEXTURE = Mod.loc("textures/gui/reforging_table.png")
     }
 }

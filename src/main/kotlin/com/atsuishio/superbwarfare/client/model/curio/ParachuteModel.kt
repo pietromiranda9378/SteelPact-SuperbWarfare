@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.model.curio
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
 import net.minecraft.client.model.HumanoidModel
@@ -41,7 +41,7 @@ class ParachuteModel(root: ModelPart) : HumanoidModel<LivingEntity>(root) {
 
     companion object {
         // This layer location should be baked with EntityRendererProvider.Context in the entity renderer and passed into this model's constructor
-        val LAYER_LOCATION: ModelLayerLocation = ModelLayerLocation(loc("parachute"), "main")
+        val LAYER_LOCATION: ModelLayerLocation = ModelLayerLocation(Mod.loc("parachute"), "main")
 
         fun createBodyLayer(): LayerDefinition {
             val meshdefinition = createMesh(CubeDeformation(0.0f), 0.0f)

@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.renderer.projectile
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.entity.projectile.MedicalKitEntity
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader
 import com.mojang.blaze3d.vertex.PoseStack
@@ -57,6 +57,6 @@ class MedicalKitEntityRenderer(renderManager: EntityRendererProvider.Context) :
     }
 
     companion object {
-        val TEXTURE = loc("textures/bedrock/projectile/medical_kit.png")
+        val TEXTURE = Mod.loc("textures/bedrock/projectile/medical_kit.png")
     }
 }

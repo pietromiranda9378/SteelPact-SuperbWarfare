@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.renderer.entity
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.entity.living.SteelCoilEntity
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader
 import com.mojang.blaze3d.vertex.PoseStack
@@ -50,7 +50,7 @@ class SteelCoilRenderer(renderManager: EntityRendererProvider.Context) :
     }
 
     companion object {
-        val TEXTURE = loc("textures/bedrock/entity/steel_coil.png")
-        val TEXTURE_ALTER = loc("textures/bedrock/entity/steel_coil_alter.png")
+        val TEXTURE = Mod.loc("textures/bedrock/entity/steel_coil.png")
+        val TEXTURE_ALTER = Mod.loc("textures/bedrock/entity/steel_coil_alter.png")
     }
 }

@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.renderer.entity
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.entity.projectile.Blu43Entity
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader
 import com.mojang.blaze3d.vertex.PoseStack
@@ -45,6 +45,6 @@ class Blu43Renderer(renderManager: EntityRendererProvider.Context) : EntityRende
     }
 
     companion object {
-        val TEXTURE = loc("textures/bedrock/projectile/blu_43.png")
+        val TEXTURE = Mod.loc("textures/bedrock/projectile/blu_43.png")
     }
 }

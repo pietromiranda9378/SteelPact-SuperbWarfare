@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.renderer.curio
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.client.model.curio.ParachuteModel
 import com.atsuishio.superbwarfare.item.curio.ParachuteItem
 import com.atsuishio.superbwarfare.tools.MinecraftUtil.localPlayer
@@ -68,7 +68,7 @@ class ParachuteRenderer : ICurioRenderer {
     @EventBusSubscriber(bus = EventBusSubscriber.Bus.FORGE, value = [Dist.CLIENT])
     companion object {
         private var parachuteModel: ParachuteModel? = null
-        private val TEXTURE = loc("textures/curio/parachute.png")
+        private val TEXTURE = Mod.loc("textures/curio/parachute.png")
 
         @SubscribeEvent
         fun onRenderLevelStage(event: RenderLevelStageEvent) {

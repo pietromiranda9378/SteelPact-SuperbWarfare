@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.renderer.entity
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.entity.projectile.Tm62Entity
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader
 import com.mojang.blaze3d.vertex.PoseStack
@@ -50,6 +50,6 @@ class Tm62Renderer(renderManager: EntityRendererProvider.Context) : EntityRender
     }
 
     companion object {
-        val TEXTURE = loc("textures/bedrock/projectile/tm_62.png")
+        val TEXTURE = Mod.loc("textures/bedrock/projectile/tm_62.png")
     }
 }

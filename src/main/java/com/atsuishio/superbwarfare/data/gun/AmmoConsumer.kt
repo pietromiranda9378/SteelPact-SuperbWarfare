@@ -1,7 +1,7 @@
 package com.atsuishio.superbwarfare.data.gun
 
 import com.atsuishio.superbwarfare.Mod
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.annotation.ServerOnly
 import com.atsuishio.superbwarfare.data.*
 import com.atsuishio.superbwarfare.serialization.kserializer.SerializedGsonObject
@@ -52,7 +52,7 @@ class AmmoConsumer : DeserializeFromString, PropertyModifier<GunData, DefaultGun
 
     @SerializedName("Icon")
     @SerialName("Icon")
-    var icon: String = loc("textures/overlay/vehicle/weapon/icons/empty.png").toString()
+    var icon: String = Mod.loc("textures/overlay/vehicle/weapon/icons/empty.png").toString()
 
     @SerializedName("ShouldUnload")
     @SerialName("ShouldUnload")

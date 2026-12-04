@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.shader
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.tools.MinecraftUtil.mc
 import com.mojang.blaze3d.pipeline.RenderTarget
 import com.mojang.blaze3d.systems.RenderSystem
@@ -24,7 +24,7 @@ class ThermalShaderHandler : ResourceManagerReloadListener {
 
     @EventBusSubscriber(value = [Dist.CLIENT], bus = EventBusSubscriber.Bus.FORGE)
     companion object {
-        private val THERMAL_EFFECT = loc("shaders/post/thermal.json")
+        private val THERMAL_EFFECT = Mod.loc("shaders/post/thermal.json")
         private var isActive = false
         private var thermalChain: PostChain? = null
         private var lastWidth = 0

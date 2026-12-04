@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.renderer.entity
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.entity.living.SenpaiEntity
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader
 import com.atsuishio.superbwarfare.resource.BedrockModelLoader.getModel
@@ -58,7 +58,7 @@ class SenpaiRenderer(renderManager: EntityRendererProvider.Context) : EntityRend
     }
 
     companion object {
-        var TEXTURE = loc("textures/bedrock/entity/senpai.png")
+        var TEXTURE = Mod.loc("textures/bedrock/entity/senpai.png")
         val BLENDER: EulerAdditiveBlender = SimpleEulerAdditiveBlender(ZYXBoneTransformFactory()) { ArrayPoseBuilder() }
     }
 }

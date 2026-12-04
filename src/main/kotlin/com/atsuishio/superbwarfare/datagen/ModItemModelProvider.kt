@@ -1,7 +1,7 @@
 package com.atsuishio.superbwarfare.datagen
 
 import com.atsuishio.superbwarfare.Mod
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.datagen.builder.CustomSeparateModelBuilder
 import com.atsuishio.superbwarfare.init.ModBlocks
 import com.atsuishio.superbwarfare.init.ModItems
@@ -287,12 +287,12 @@ class ModItemModelProvider(output: PackOutput, existingFileHelper: ExistingFileH
 
     private fun simpleItem(item: RegistryObject<Item>, location: String = ""): ItemModelBuilder {
         return withExistingParent(item.id.path, ResourceLocation("item/generated"))
-            .texture("layer0", loc("item/" + location + item.id.path))
+            .texture("layer0", Mod.loc("item/" + location + item.id.path))
     }
 
     private fun simpleItem(item: RegistryObject<Item>, location: String, renderType: String): ItemModelBuilder {
         return withExistingParent(item.id.path, ResourceLocation("item/generated"))
-            .texture("layer0", loc("item/" + location + item.id.path)).renderType(renderType)
+            .texture("layer0", Mod.loc("item/" + location + item.id.path)).renderType(renderType)
     }
 
     fun evenSimplerBlockItem(block: RegistryObject<Block>) {
@@ -304,28 +304,28 @@ class ModItemModelProvider(output: PackOutput, existingFileHelper: ExistingFileH
 
     private fun gunBlueprintItem(item: RegistryObject<Item>): ItemModelBuilder {
         return withExistingParent(item.id.path, ResourceLocation("item/generated"))
-            .texture("layer0", loc("item/gun_blueprint"))
+            .texture("layer0", Mod.loc("item/gun_blueprint"))
     }
 
     private fun cannonBlueprintItem(item: RegistryObject<Item>): ItemModelBuilder {
         return withExistingParent(item.id.path, ResourceLocation("item/generated"))
-            .texture("layer0", loc("item/cannon_blueprint"))
+            .texture("layer0", Mod.loc("item/cannon_blueprint"))
     }
 
     private fun handheldItem(item: RegistryObject<Item>): ItemModelBuilder {
         return withExistingParent(item.id.path, ResourceLocation("item/handheld"))
-            .texture("layer0", loc("item/" + item.id.path))
+            .texture("layer0", Mod.loc("item/" + item.id.path))
     }
 
     private fun gunIcon(item: RegistryObject<Item>, name: String): ItemModelBuilder {
         return withExistingParent(item.id.path + "_icon", ResourceLocation("item/generated"))
-            .texture("layer0", loc("item/" + name + "_icon"))
+            .texture("layer0", Mod.loc("item/" + name + "_icon"))
     }
 
     private fun gunBase(item: RegistryObject<Item>, name: String): ItemModelBuilder {
         return getBuilder(item.id.path + "_base")
             .parent(UncheckedModelFile(modLoc("displaysettings/$name.item")))
-            .texture("layer0", loc("item/$name"))
+            .texture("layer0", Mod.loc("item/$name"))
     }
 
     private fun customSeparatedGunModel(item: RegistryObject<Item>, name: String): ItemModelBuilder {

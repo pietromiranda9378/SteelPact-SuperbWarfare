@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.screens
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.block.ContainerBlock.Companion.getEntityTranslationKey
 import com.atsuishio.superbwarfare.client.RenderHelper
 import com.atsuishio.superbwarfare.client.animation.AnimationCurves
@@ -767,7 +767,7 @@ open class VehicleAssemblingScreen(menu: VehicleAssemblingMenu, inventory: Inven
     }
 
     companion object {
-        val TEXTURE: ResourceLocation = loc("textures/gui/vehicle_assembling_table.png")
+        val TEXTURE: ResourceLocation = Mod.loc("textures/gui/vehicle_assembling_table.png")
         const val IMAGE_SIZE: Int = 356
         const val PAGE_SIZE: Int = 9
 

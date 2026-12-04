@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.client.renderer.curio
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.client.model.curio.ThermalImagingGogglesModel
 import com.atsuishio.superbwarfare.tools.MinecraftUtil.mc
 import com.mojang.blaze3d.vertex.PoseStack
@@ -50,6 +50,6 @@ class ThermalImagingGogglesRenderer : ICurioRenderer {
     }
 
     companion object {
-        private val TEXTURE = loc("textures/curio/thermal_imaging_goggles.png")
+        private val TEXTURE = Mod.loc("textures/curio/thermal_imaging_goggles.png")
     }
 }

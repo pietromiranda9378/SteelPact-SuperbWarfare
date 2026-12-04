@@ -1,6 +1,6 @@
 package com.atsuishio.superbwarfare.compat.jade.providers
 
-import com.atsuishio.superbwarfare.Mod.Companion.loc
+import com.atsuishio.superbwarfare.Mod
 import com.atsuishio.superbwarfare.block.ContainerBlock.Companion.getEntityTranslationKey
 import com.atsuishio.superbwarfare.block.entity.VehicleDeployerBlockEntity
 import net.minecraft.ChatFormatting
@@ -15,7 +15,7 @@ import snownee.jade.api.ITooltip
 import snownee.jade.api.config.IPluginConfig
 
 object VehicleDeployerProvider : IBlockComponentProvider, IServerDataProvider<BlockAccessor> {
-    private val ID = loc("vehicle_deployer")
+    private val ID = Mod.loc("vehicle_deployer")
 
     override fun appendTooltip(iTooltip: ITooltip, blockAccessor: BlockAccessor, iPluginConfig: IPluginConfig?) {
         val entityType = EntityType.byString(blockAccessor.serverData.getString("EntityType"))
