@@ -44,7 +44,7 @@ object EntityTrackingIndex {
     private var epoch: Long = 0L
     private var levelTicks: Int = 0
     private var pass: Long = 0L
-    private val VERIFY: Boolean = Boolean.getBoolean("sbw.trackingIndexVerify")
+    private val VERIFY: Boolean = java.lang.Boolean.getBoolean("sbw.trackingIndexVerify")
 
     var verifiedSkips: Long = 0L
         private set
@@ -65,7 +65,7 @@ object EntityTrackingIndex {
         entity is Projectile &&
             entity.level() === player.level() &&
             player.isAlive &&
-            (entity as ProjectileTrackingState).`sbw$originalShooter`() == player.id
+            (entity as ProjectileTrackingState).`sbw$originalShooter`() == player.id.toLong()
 
     @SubscribeEvent
     fun onLevelTick(event: LevelTickEvent) {
@@ -160,8 +160,8 @@ object EntityTrackingIndex {
         val snap = snapshot(map)
         val reach = viewDistance * 16.0 + MARGIN
         val reachSquared = reach * reach
-        val far = FarTerrainServer.raisesProjectileRange(player)
-        val operators = AircraftTvGuidance.hasOperators()
+        val far = FarTerrainServer.INSTANCE.raisesProjectileRange(player)
+        val operators = AircraftTvGuidance.INSTANCE.hasOperators()
         val px = player.x
         val pz = player.z
         pass++
@@ -182,7 +182,7 @@ object EntityTrackingIndex {
             ) {
                 if (!operators || (kind and PROJECTILE) == 0) continue
                 val entity = snap.entities[i] ?: continue
-                if (AircraftTvGuidance.operatorOf(entity) != player.uuid) continue
+                if (AircraftTvGuidance.INSTANCE.operatorOf(entity) != player.uuid) continue
             }
             val tracked = snap.tracked[i] ?: continue
             (tracked as? TrackingStamp)?.`sbw$setStamp`(stamp)
@@ -221,7 +221,7 @@ object EntityTrackingIndex {
             if (tracked in kept) continue
             val accessor = tracked as FarProjectileTrackedEntityAccessor
             val entity = accessor.`sbw$entity`()
-            val range = FarTerrainServer.projectileTrackingRange(player, entity, viewDistance * 16)
+            val range = FarTerrainServer.INSTANCE.projectileTrackingRange(player, entity, viewDistance * 16)
             val dx = player.x - entity.x
             val dz = player.z - entity.z
             if (!accessor.`sbw$seenBy`().contains(player.connection) &&
