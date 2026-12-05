@@ -736,7 +736,7 @@ public final class GunsightPainter {
             int var105 = 0;
 
             for (int var153 = deg.length; var105 < var153; var105++) {
-               double m = r2[var105];
+               double m = _r2arr[var105];
                float w = paintCanvas$mil(k, m == 80.0 ? 10.0 : 6.0);
                c.line(bx - w, by + paintCanvas$mil(k, m), bx + w, by + paintCanvas$mil(k, m), wThin, color);
             }

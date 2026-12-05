@@ -363,8 +363,8 @@ public final class AvionicsPagesPainter {
          var22 = "--";
       }
 
+      String fStr = var22;
       label49: {
-         fStr = var22;
          Integer var23 = r.getChaff();
          if (var23 != null) {
             int it = var23.intValue();
@@ -540,8 +540,8 @@ public final class AvionicsPagesPainter {
          var59 = "--";
       }
 
+      String fStrx = var59;
       label142: {
-         fStrx = var59;
          Integer var60 = r.getChaff();
          if (var60 != null) {
             int itx = var60.intValue();

@@ -355,12 +355,10 @@ public final class AircraftCountermeasures {
                      level, now, definition, flaresEnabled, chaffEnabled, crewControlled, wantFlares, wantChaff, incoming, ecmPods, radarEmitting
                   );
                } else {
-                  var10000 = (ServerLevel)ModItems.FLARE_AMMUNITION.get();
-                  Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
-                  Item flareItem = (Item)var10000;
-                  var10000 = (ServerLevel)ModItems.CHAFF_AMMUNITION.get();
-                  Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
-                  Item chaffItem = (Item)var10000;
+                  Item flareItem = (Item)ModItems.FLARE_AMMUNITION.get();
+                  Intrinsics.checkNotNullExpressionValue(flareItem, "get(...)");
+                  Item chaffItem = (Item)ModItems.CHAFF_AMMUNITION.get();
+                  Intrinsics.checkNotNullExpressionValue(chaffItem, "get(...)");
                   AircraftCountermeasureState.Output output = this.state
                      .tick(
                         now,

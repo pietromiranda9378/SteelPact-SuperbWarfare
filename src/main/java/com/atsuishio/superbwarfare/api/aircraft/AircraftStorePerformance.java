@@ -718,13 +718,13 @@ public final class AircraftStorePerformance {
                GuidedPropulsionProfile var24 = profile.getGuidedPropulsion();
                if (var24 != null) {
                   int $i$a$_takeIf_AircraftStorePerformance$LoadedProfiles$propulsion$1 = 0;
-                  $this$propulsion_u24lambda_u241 = var24.isValid() ? var24 : null;
-                  if ($this$propulsion_u24lambda_u241 != null) {
+                  GuidedPropulsionProfile _gp = var24.isValid() ? var24 : null;
+                  if (_gp != null) {
                      $i$a$_takeIf_AircraftStorePerformance$LoadedProfiles$propulsion$1 = 0;
-                     double var10002 = $this$propulsion_u24lambda_u241.launchSpeed();
-                     double var10003 = $this$propulsion_u24lambda_u241.getMaxSpeed();
-                     int var10004 = $this$propulsion_u24lambda_u241.getThrustDurationTicks();
-                     double var10005 = $this$propulsion_u24lambda_u241.getMaxTurnRateDegreesPerSecond();
+                     double var10002 = _gp.launchSpeed();
+                     double var10003 = _gp.getMaxSpeed();
+                     int var10004 = _gp.getThrustDurationTicks();
+                     double var10005 = _gp.getMaxTurnRateDegreesPerSecond();
                      GuidedManeuverPolicy var10007 = GuidedManeuverPolicy.Companion.from(profile);
                      return new AircraftStorePerformance.PropulsionFigures(
                         var10002, var10003, var10004, var10005, null, var10007 != null ? var10007.getMaxLoadFactorG() : null, 16, null

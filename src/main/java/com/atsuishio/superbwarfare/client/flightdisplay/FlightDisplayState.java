@@ -1137,12 +1137,12 @@ public final class FlightDisplayState {
                            var292 = ((Number)var293).doubleValue();
                         }
 
-                        Double engineRunning = var292;
+                        Double _thrRaw = var292;
                         Double var294;
-                        if (engineRunning != null) {
-                           double itx = engineRunning.doubleValue();
+                        if (_thrRaw != null) {
+                           double itx = _thrRaw.doubleValue();
                            int $i$a$_takeIf_FlightDisplayState$Companion$sample$throttle$2 = 0;
-                           var294 = !Double.isInfinite(itx) && !Double.isNaN(itx) ? engineRunning : null;
+                           var294 = !Double.isInfinite(itx) && !Double.isNaN(itx) ? _thrRaw : null;
                         } else {
                            var294 = null;
                         }
@@ -1182,8 +1182,8 @@ public final class FlightDisplayState {
                         }
 
                         Vec3 var10001;
+                        boolean engineRunning = var295;
                         label742: {
-                           engineRunning = var295;
                            if (snapshot != null) {
                               Vec3 var154 = snapshot.getMotion();
                               var10001 = var154;

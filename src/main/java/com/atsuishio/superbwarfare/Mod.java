@@ -110,10 +110,10 @@ public final class Mod {
       ModVillagers.INSTANCE.register(bus);
       ModRecipes.INSTANCE.register(bus);
       ModCommandArguments.COMMAND_ARGUMENT_TYPES.register(bus);
-      bus.addListener(_a0 -> Mod._init_$lambda$1(this, _a0));
-      bus.addListener(_a0 -> Mod._init_$lambda$2(this, _a0));
+      bus.addListener((FMLCommonSetupEvent _a0) -> Mod._init_$lambda$1(this, _a0));
+      bus.addListener((FMLClientSetupEvent _a0) -> Mod._init_$lambda$2(this, _a0));
       bus.addListener(Mod::_init_$lambda$3);
-      bus.addListener(_a0 -> Mod._init_$lambda$4(this, _a0));
+      bus.addListener((AddPackFindersEvent _a0) -> Mod._init_$lambda$4(this, _a0));
       if (TACZGunEventHandler.INSTANCE.compatCondition()) {
          MinecraftForge.EVENT_BUS.addListener(TACZGunEventHandler.INSTANCE::entityHurtByTACZGun);
       }
@@ -215,7 +215,7 @@ public final class Mod {
          false,
          PackSource.BUILT_IN
       );
-      event.addRepositorySource(_a0 -> Mod.onRegisterBuiltInResourcePacks$lambda$12(pack, _a0));
+      event.addRepositorySource(_a0 -> Mod.onRegisterBuiltInResourcePacks$lambda$12(packx, _a0));
    }
 
    private static final void _init_$lambda$1(Mod this$0, FMLCommonSetupEvent it) {

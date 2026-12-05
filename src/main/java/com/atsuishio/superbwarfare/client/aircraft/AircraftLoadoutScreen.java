@@ -2424,6 +2424,7 @@ public final class AircraftLoadoutScreen extends Screen {
       Iterable $this$firstOrNull$iv = allOptions;
       int $i$f$firstOrNull = 0;
       Iterator var99 = $this$firstOrNull$iv.iterator();
+      AircraftLoadoutZonePlanner.SliderOption _optFound;
 
       while (true) {
          if (var99.hasNext()) {
@@ -2549,23 +2550,23 @@ public final class AircraftLoadoutScreen extends Screen {
       }
 
       var var161 = (List)destination$iv$ivxxx;
-      destination$iv$ivx = CollectionsKt.sortedWith((Iterable<AircraftLoadoutZonePlanner.SliderOption>)var161, ((Comparator<AircraftLoadoutZonePlanner.SliderOption>)(_a, _b) -> kotlin.comparisons.ComparisonsKt.compareValues(_b.getCurrentTotal() > 0, _a.getCurrentTotal() > 0)).thenComparing((_a, _b) -> kotlin.comparisons.ComparisonsKt.compareValues(_a.getStore().getName(), _b.getStore().getName())));
+      List _sortedOptList = CollectionsKt.sortedWith((Iterable<AircraftLoadoutZonePlanner.SliderOption>)var161, ((Comparator<AircraftLoadoutZonePlanner.SliderOption>)(_a, _b) -> kotlin.comparisons.ComparisonsKt.compareValues(_b.getCurrentTotal() > 0, _a.getCurrentTotal() > 0)).thenComparing((_a, _b) -> kotlin.comparisons.ComparisonsKt.compareValues(_a.getStore().getName(), _b.getStore().getName())));
       $i$f$filterTo = var70;
       $i$f$mapTox = drawerY + drawerH - 5;
       int listAvailH = RangesKt.coerceAtLeast($i$f$mapTox - var70, 34);
       int rowStride = 37;
       $i$f$filterTox = RangesKt.coerceAtLeast((listAvailH + 3) / rowStride, 1);
-      int maxScroll = RangesKt.coerceAtLeast(destination$iv$ivx.size() - $i$f$filterTox, 0);
+      int maxScroll = RangesKt.coerceAtLeast(_sortedOptList.size() - $i$f$filterTox, 0);
       this.zoneScroll = RangesKt.coerceIn(this.zoneScroll, 0, maxScroll);
       int[] var147 = new int[]{drawerX, var70, drawerW, listAvailH, maxScroll};
       this.zoneListBounds = var147;
       boolean needsScrollbar = maxScroll > 0;
       int cardW = drawerW - 12 - (needsScrollbar ? 8 : 0);
       int cardX = drawerX + 6;
-      if (destination$iv$ivx.isEmpty()) {
+      if (_sortedOptList.isEmpty()) {
          g.drawCenteredString(super.font, "No munitions in this filter", drawerX + drawerW / 2, var70 + 14, -7562584);
       } else {
-         List shown = CollectionsKt.take(CollectionsKt.drop(destination$iv$ivx, this.zoneScroll), $i$f$filterTox);
+         List shown = CollectionsKt.take(CollectionsKt.drop(_sortedOptList, this.zoneScroll), $i$f$filterTox);
          Iterable $this$forEachIndexed$iv = shown;
          int $i$f$forEachIndexed = 0;
          int index$iv = 0;

@@ -451,7 +451,7 @@ public final class MissileMotorTable {
       Map $this$forEach$iv = ALIASES;
       int $i$f$forEach = 0;
 
-      for (Map.Entry element$iv : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)$this$forEach$iv.entrySet()) {
+      for (Map.Entry element$iv : (java.util.Set<Map.Entry>)(java.util.Set)$this$forEach$iv.entrySet()) {
          int $i$a$_forEach_MissileMotorTable$parse$2 = 0;
          String from = (String)element$iv.getKey();
          String to = (String)element$iv.getValue();
@@ -470,7 +470,7 @@ public final class MissileMotorTable {
 
          double speedScale = file.has("SpeedScale") ? this.bounded(file, "SpeedScale", RangesKt.rangeTo(1.0, 4.0)) : 1.0;
 
-         for (Map.Entry var27 : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)file.getAsJsonObject("Missiles").entrySet()) {
+         for (Map.Entry var27 : (java.util.Set<Map.Entry>)(java.util.Set)file.getAsJsonObject("Missiles").entrySet()) {
             Intrinsics.checkNotNull(var27);
             String id = (String)var27.getKey();
             JsonElement value = (JsonElement)var27.getValue();
@@ -1314,7 +1314,7 @@ public final class MissileMotorTable {
          int $i$f$mapNotNullTo = 0;
          int $i$f$forEach = 0;
 
-         for (Map.Entry element$iv$iv$iv : (java.util.Set<Entry>)(java.util.Set)(java.util.Set<Entry>)(java.util.Set)input.entrySet()) {
+         for (Map.Entry element$iv$iv$iv : (java.util.Set<Map.Entry>)(java.util.Set)input.entrySet()) {
             int $i$a$_forEach_MapsKt___MapsKt$mapNotNullTo$1$iv$iv = 0;
             int $i$a$_mapNotNull_MissileMotorTable$Listener$apply$files$1 = 0;
             ResourceLocation id = (ResourceLocation)element$iv$iv$iv.getKey();
@@ -1828,9 +1828,10 @@ public final class MissileMotorTable {
                int $i$f$firstOrNull = 0;
                Iterator var7 = $this$firstOrNull$iv.iterator();
 
+               Map.Entry _mEnt = null;
                while (true) {
                   if (!var7.hasNext()) {
-                     var10000 = null;
+                     _mEnt = null;
                      break;
                   }
 
@@ -1838,12 +1839,12 @@ public final class MissileMotorTable {
                   Map.Entry it = (Map.Entry)element$iv;
                   int $i$a$_firstOrNull_MissileMotorTable$Table$lookup$target$1 = 0;
                   if (Intrinsics.areEqual(MissileMotorTable.INSTANCE.normalize((String)it.getKey()), key)) {
-                     var10000 = (String)element$iv;
+                     _mEnt = it;
                      break;
                   }
                }
 
-               var10000 = (Map.Entry)var10000 != null ? (String)((Map.Entry)var10000).getValue() : null;
+               var10000 = _mEnt != null ? (String)_mEnt.getValue() : null;
                if (var10000 == null) {
                   return null;
                }

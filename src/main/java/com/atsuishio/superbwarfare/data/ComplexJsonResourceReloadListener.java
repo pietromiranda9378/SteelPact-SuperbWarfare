@@ -122,8 +122,8 @@ public final class ComplexJsonResourceReloadListener extends SimplePreparableRel
                Map var39 = map;
                String var10003 = location.toString();
                Intrinsics.checkNotNullExpressionValue(var10003, "toString(...)");
-               var27 = (Throwable)load.invoke(value, id, var10003, var41);
-               var39.put(id, var27);
+               Object _loadedVal = ((Function4)load).invoke(value, id, var10003, var41);
+               var39.put(id, _loadedVal);
                meta.put(id, TuplesKt.to(location.toString(), ((Resource)entry.getValue()).sourcePackId()));
             } catch (Exception var37) {
                Mod.LOGGER.error("Couldn't parse data file {} from {}", pathLocation, location, var37);
@@ -169,7 +169,7 @@ public final class ComplexJsonResourceReloadListener extends SimplePreparableRel
    // $VF: synthetic method
    public static List prepareAll$superbwarfare$default(ComplexJsonResourceReloadListener var0, ResourceManager var1, Function4 var2, int var3, Object var4) {
       if ((var3 & 2) != 0) {
-         var2 = (Function4)(((p0, p1, p2, p3) -> ((ComplexJsonResourceReloadListener)(var0)).loadFile$superbwarfare(p0, p1, p2, p3)));
+         var2 = (Function4)(((p0, p1, p2, p3) -> ((ComplexJsonResourceReloadListener)(var0)).loadFile$superbwarfare((DataLoader.GeneralData<?>)p0, (String)p1, (String)p2, (String)p3)));
       }
 
       return var0.prepareAll$superbwarfare(var1, var2);
@@ -202,12 +202,11 @@ public final class ComplexJsonResourceReloadListener extends SimplePreparableRel
                Intrinsics.checkNotNullExpressionValue(var55, "next(...)");
                String vehicleId = (String)var55;
                if (StringsKt.startsWith(vehicleId, "berts_vehicle_pack:", false)) {
-                  Iterator var12 = (Iterator)vehiclesMap.get(vehicleId);
-                  DefaultVehicleData var56 = var12 instanceof DefaultVehicleData ? (DefaultVehicleData)var12 : null;
-                  if ((var12 instanceof DefaultVehicleData ? (DefaultVehicleData)var12 : null) != null) {
-                     DefaultVehicleData vehicle = var56;
+                  Object _vehObj = vehiclesMap.get(vehicleId);
+                  DefaultVehicleData vehicle = _vehObj instanceof DefaultVehicleData ? (DefaultVehicleData)_vehObj : null;
+                  if (vehicle != null) {
                      ArrayList problems = new ArrayList();
-                     var12 = vehicle.weaponJson().entrySet().iterator();
+                     Iterator var12 = vehicle.weaponJson().entrySet().iterator();
 
                      label194:
                      while (true) {

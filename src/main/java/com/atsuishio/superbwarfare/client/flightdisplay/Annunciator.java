@@ -732,9 +732,8 @@ public final class Annunciator {
             int $i$a$_forEach_CollectionsKt___CollectionsKt$mapNotNullTo$1$iv$iv = 0;
             DefaultVehicleResource.CockpitGaugesResource.Gauge g = (DefaultVehicleResource.CockpitGaugesResource.Gauge)element$iv$iv$iv;
             int $i$a$_mapNotNull_Annunciator$panelCache$1$list$2 = 0;
-            var41 = Annunciator.Panel.Companion;
             Intrinsics.checkNotNull(g);
-            Annunciator.Panel var43 = var41.of(g);
+            Annunciator.Panel var43 = Annunciator.Panel.Companion.of(g);
             Annunciator.Panel var44;
             if (var43 != null) {
                Annunciator.Panel var15 = var43;
@@ -1284,7 +1283,7 @@ public final class Annunciator {
                               if (w > 0.01 && w < 1.0 && h > 0.01 && h < 1.0) {
                                  DefaultVehicleResource.CockpitGaugesResource.Lamp[] lampArr = d.lamps != null ? d.lamps : new DefaultVehicleResource.CockpitGaugesResource.Lamp[0];
                                  List nonNullLamps = ArraysKt.filterNotNull(lampArr);
-                                 $i$f$orEmpty = 0;
+                                 int _orEmpty = 0;
                                  var destination$iv$iv = new ArrayList();
                                  int $i$f$filterTo = 0;
 
@@ -1299,8 +1298,6 @@ public final class Annunciator {
 
                                  List filteredLamps = (List)destination$iv$iv;
                                  destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault(filteredLamps, 10));
-                                 int $i$f$orEmpty = 0;
-                                 int $i$f$filterTo = 0;
                                  for (Object item$iv$iv : filteredLamps) {
                                     DefaultVehicleResource.CockpitGaugesResource.Lamp var33 = (DefaultVehicleResource.CockpitGaugesResource.Lamp)item$iv$iv;
                                     int $i$a$_map_Annunciator$Panel$Companion$of$lamps$2 = 0;

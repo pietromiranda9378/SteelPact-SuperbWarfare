@@ -876,10 +876,10 @@ public final class AircraftDetachedWings {
                         pose.mulPose(
                            new Quaternionf((Quaternionfc)motion.getPreviousOrientation()).slerp((Quaternionfc)motion.getOrientation(), event.getPartialTick())
                         );
-                        var10000 = part.getVisual();
+                        AircraftDetachedWings.Visual _vis = part.getVisual();
                         Intrinsics.checkNotNull(pose);
                         Intrinsics.checkNotNull(buffers);
-                        var10000.render(pose, (MultiBufferSource)buffers, motion.getImpacted());
+                        _vis.render(pose, (MultiBufferSource)buffers, motion.getImpacted());
                         drawn++;
                         double normalRange = mc.options.getEffectiveRenderDistance() * 16.0;
                         if (position.distanceToSqr(camera) > normalRange * normalRange) {

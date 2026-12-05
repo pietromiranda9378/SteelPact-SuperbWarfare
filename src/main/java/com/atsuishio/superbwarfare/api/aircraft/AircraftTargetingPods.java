@@ -641,6 +641,7 @@ public final class AircraftTargetingPods {
                int $i$f$firstOrNull = 0;
                Iterator var11 = $this$firstOrNull$iv.iterator();
 
+               JsonObject var18 = null;
                while (true) {
                   if (var11.hasNext()) {
                      Object element$iv = var11.next();
@@ -650,16 +651,15 @@ public final class AircraftTargetingPods {
                         continue;
                      }
 
-                     var10000 = (Vec3)element$iv;
+                     var18 = it;
                      break;
                   }
 
-                  var10000 = null;
+                  var18 = null;
                   break;
                }
 
-               JsonObject var18 = (JsonObject)var10000;
-               if ((JsonObject)var10000 == null) {
+               if (var18 == null) {
                   return base;
                }
 
@@ -700,6 +700,7 @@ public final class AircraftTargetingPods {
                int $i$f$firstOrNull = 0;
                Iterator var11 = $this$firstOrNull$iv.iterator();
 
+               JsonObject var18 = null;
                while (true) {
                   if (var11.hasNext()) {
                      Object element$iv = var11.next();
@@ -709,16 +710,15 @@ public final class AircraftTargetingPods {
                         continue;
                      }
 
-                     var10000 = (Vec3)element$iv;
+                     var18 = it;
                      break;
                   }
 
-                  var10000 = null;
+                  var18 = null;
                   break;
                }
 
-               JsonObject var18 = (JsonObject)var10000;
-               if ((JsonObject)var10000 == null) {
+               if (var18 == null) {
                   return base;
                }
 

@@ -154,9 +154,9 @@ public final class FarTerrainClient implements BlockAndTintGetter {
       if (mc.level != null) {
          ClientLevel level = mc.level;
          int nextView = (int)(ticks++);
-         SimpleChannel var10000 = (SimpleChannel)mc.options.renderDistance().get();
-         Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
-         nextView = RangesKt.coerceIn(((Number)var10000).intValue(), 2, 32);
+         Integer _rd = mc.options.renderDistance().get();
+         Intrinsics.checkNotNullExpressionValue(_rd, "get(...)");
+         nextView = RangesKt.coerceIn(_rd.intValue(), 2, 32);
          Boolean nextEnabled = (Boolean)FarVehicleRenderConfig.ENABLED.get();
          if (view != nextView || !Intrinsics.areEqual(enabled, nextEnabled) || ticks % 5L == 1L) {
             if (view != nextView || !Intrinsics.areEqual(enabled, nextEnabled)) {
@@ -170,7 +170,7 @@ public final class FarTerrainClient implements BlockAndTintGetter {
             double dx = camera.x - (mc.player != null ? mc.player.getX() : camera.x);
             double dz = camera.z - (mc.player != null ? mc.player.getZ() : camera.z);
             double scale = Math.min(1.0, 128.0 / RangesKt.coerceAtLeast(Math.hypot(dx, dz), 0.001));
-            var10000 = NetworkRegistry.PACKET_HANDLER;
+            SimpleChannel var10000 = NetworkRegistry.PACKET_HANDLER;
             String var10003 = token;
             String var10004 = level.dimension().location().toString();
             Intrinsics.checkNotNullExpressionValue(var10004, "toString(...)");
@@ -184,18 +184,18 @@ public final class FarTerrainClient implements BlockAndTintGetter {
             radius = 0;
          } else if (ticks % 5L == 0L) {
             Iterable var23 = terrain.keySet();
-            var destination$iv = (LongOpenHashSet)(new LongOpenHashSet());
+            LongOpenHashSet destination$iv = new LongOpenHashSet();
             int $i$f$filterTo = 0;
 
             for (Object element$iv : var23) {
                long it = ((Number)element$iv).longValue();
                int $i$a$_filterTo_FarTerrainClient$tick$complete$1 = 0;
                if (desired.contains(it) && !pendingUpdates.contains(it)) {
-                  destination$iv.add(element$iv);
+                  destination$iv.add(it);
                }
             }
 
-            var complete = (LongOpenHashSet & Collection)destination$iv;
+            LongOpenHashSet complete = destination$iv;
             if (ticks % 20L == 0L && EliteDiagnostics.isClientEnabled()) {
                long var34 = level.getGameTime();
                Object[] var24 = new Object[32];
@@ -264,7 +264,7 @@ public final class FarTerrainClient implements BlockAndTintGetter {
             if (this.getRevision() >= 0L && (this.getAcknowledged() != this.getRevision() || !Intrinsics.areEqual(complete, lastAcked)) && ticks % 5L == 0L) {
                gate.acknowledge();
                lastAcked = (Set<Long>)complete;
-               var10000 = NetworkRegistry.PACKET_HANDLER;
+               SimpleChannel var10000 = NetworkRegistry.PACKET_HANDLER;
                String var37 = token;
                String var38 = level.dimension().location().toString();
                Intrinsics.checkNotNullExpressionValue(var38, "toString(...)");

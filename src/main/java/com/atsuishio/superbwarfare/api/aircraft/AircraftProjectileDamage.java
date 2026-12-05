@@ -138,21 +138,16 @@ public final class AircraftProjectileDamage {
             } else {
                boolean externalMissile = ExternalMunitionBlasts.isExternal((Entity)projectile)
                   || source.typeHolder().unwrapKey().map(_a0 -> AircraftProjectileDamage.handleNativeDamage$lambda$0((ResourceKey)_a0)).orElse(false);
-               Object var10002;
+               CompoundTag var10002 = projectile.getPersistentData();
                Intrinsics.checkNotNullExpressionValue(var10002, "getPersistentData(...)");
-               Object var10003;
+               UUID var10003 = vehicle.getUUID();
                Intrinsics.checkNotNullExpressionValue(var10003, "getUUID(...)");
-               Object var6;
-               Object var10001;
-               AircraftProjectileDamageRoute route = var6.nativeRoute$superbwarfare(
-                  var10001.contains((CompoundTag)var10002, (UUID)var10003),
+               AircraftProjectileDamageRoute damageRoute = AircraftProjectileHitPolicy.INSTANCE.nativeRoute$superbwarfare(
+                  AircraftProjectileHitReceipts.INSTANCE.contains(var10002, var10003),
                   !externalMissile && (source.is(DamageTypeTags.IS_EXPLOSION) || source.is(ModDamageTypes.CUSTOM_EXPLOSION)),
                   externalMissile || source.is(DamageTypeTags.IS_PROJECTILE) || source.is(ModDamageTypes.PROJECTILE_HIT) || DamageTypeTool.isGunDamage(source)
                );
-
-               projectile.getPersistentData();
-               vehicle.getUUID();
-               return switch (route) {
+               return switch (damageRoute) {
                   case UNRELATED -> null;
                   case DUPLICATE -> true;
                   case PHYSICAL_HIT -> vehicle.level().isClientSide ? false : applyPhysicalHit$default(INSTANCE, vehicle, projectile, source, null, 8, null);
@@ -422,10 +417,10 @@ public final class AircraftProjectileDamage {
             if ((var32 != null ? var32.getRootVehicle() : null) != vehicle) {
                Object var38 = null;
                String var40 = null;
-               AircraftProjectileDamageOverride caliber = projectile instanceof AircraftProjectileDamageOverride
+               AircraftProjectileDamageOverride _dmgOverride = projectile instanceof AircraftProjectileDamageOverride
                   ? (AircraftProjectileDamageOverride)projectile
                   : null;
-               Float directOverride = caliber != null ? caliber.aircraftDirectHitDamage(vehicle.getMaxHealth()) : null;
+               Float directOverride = _dmgOverride != null ? _dmgOverride.aircraftDirectHitDamage(vehicle.getMaxHealth()) : null;
                Double caliber = directOverride == null ? ProjectileCalibers.resolveMillimetres(projectile) : null;
                AircraftHitRules.Kind kind = directOverride == null ? kindOf(projectile, caliber) : null;
                double maxHealth = vehicle.getMaxHealth();
@@ -491,7 +486,7 @@ public final class AircraftProjectileDamage {
                   var40 = "TACZ_POLICY";
                }
 
-               AircraftDamageLog.hit(vehicle, var38, var40, caliber, damage, healthBefore, result.getAccepted());
+               AircraftDamageLog.hit(vehicle, (Entity)var38, var40, caliber, damage, healthBefore, result.getAccepted());
                if (result.getAccepted()) {
                   NativeVehicleHitFeedback.accepted(projectile, vehicle);
                   if (context != null) {
