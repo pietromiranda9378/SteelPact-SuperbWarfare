@@ -86,9 +86,9 @@ public final class FixedWingSonicBoom {
                   String variant = distance < 40000.0 ? "close" : (distance <= 490000.0 ? "medium" : "far");
                   SoundEvent var27 = (SoundEvent)ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("supersonic", "sonic_boom_" + variant));
                   if (var27 == null) {
-                     var10000 = (ServerLevel)ModSounds.SONIC_BOOM.get();
-                     Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
-                     var27 = (SoundEvent)var10000;
+                     SoundEvent _sb = (SoundEvent)ModSounds.SONIC_BOOM.get();
+                     Intrinsics.checkNotNullExpressionValue(_sb, "get(...)");
+                     var27 = _sb;
                   }
 
                   SoundEvent sound = var27;

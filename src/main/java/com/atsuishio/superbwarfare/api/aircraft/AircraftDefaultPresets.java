@@ -237,11 +237,7 @@ public final class AircraftDefaultPresets {
          ResourceLocation loc = new ResourceLocation(ns, "aircraft_default_presets.json");
 
          for (Resource res : manager.getResourceStack(loc)) {
-            AircraftDefaultPresets var9 = this;
-
-            Object $this$reloadFromManager_u24lambda_u245;
             try {
-               $this$reloadFromManager_u24lambda_u245 = var9;
                int $i$a$_runCatching_AircraftDefaultPresets$reloadFromManager$1 = 0;
                var var12 = res.open();
                Throwable var13 = null;
@@ -251,7 +247,7 @@ public final class AircraftDefaultPresets {
                   int $i$a$_use_AircraftDefaultPresets$reloadFromManager$1$1 = 0;
                   JsonObject var10001 = JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
                   Intrinsics.checkNotNullExpressionValue(var10001, "getAsJsonObject(...)");
-                  $this$reloadFromManager_u24lambda_u245.parseInto$superbwarfare(var10001, merged);
+                  this.parseInto$superbwarfare(var10001, merged);
                   Unit var25 = Unit.INSTANCE;
                } catch (Throwable var19) {
                   var13 = var19;
@@ -259,17 +255,8 @@ public final class AircraftDefaultPresets {
                } finally {
                   CloseableKt.closeFinally(var12, var13);
                }
-
-               $this$reloadFromManager_u24lambda_u245 = (Object)(Unit.INSTANCE);
             } catch (Throwable var21) {
-               $this$reloadFromManager_u24lambda_u245 = (Object)(ResultKt.createFailure(var21));
-            }
-
-            Throwable var10000 = (($this$reloadFromManager_u24lambda_u245) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$reloadFromManager_u24lambda_u245)).exception : null);
-            if (var10000 != null) {
-               Throwable var23 = var10000;
-               int $i$a$_onFailure_AircraftDefaultPresets$reloadFromManager$2 = 0;
-               Mod.LOGGER.error("Failed to parse default aircraft presets from {}: {}", loc, var23.getMessage());
+               Mod.LOGGER.error("Failed to parse default aircraft presets from {}: {}", loc, var21.getMessage());
             }
          }
       }
@@ -293,11 +280,7 @@ public final class AircraftDefaultPresets {
             InputStream var10000 = AircraftDefaultPresets.class.getResourceAsStream(path);
             if (var10000 != null) {
                InputStream stream = var10000;
-               AircraftDefaultPresets var6 = this;
-
-               Object $this$loadFromClasspath_u24lambda_u248;
                try {
-                  $this$loadFromClasspath_u24lambda_u248 = var6;
                   int $i$a$_runCatching_AircraftDefaultPresets$loadFromClasspath$1 = 0;
                   var var9 = stream;
                   Throwable var10 = null;
@@ -307,7 +290,7 @@ public final class AircraftDefaultPresets {
                      int $i$a$_use_AircraftDefaultPresets$loadFromClasspath$1$1 = 0;
                      JsonObject var10001 = JsonParser.parseReader(new InputStreamReader(it, StandardCharsets.UTF_8)).getAsJsonObject();
                      Intrinsics.checkNotNullExpressionValue(var10001, "getAsJsonObject(...)");
-                     $this$loadFromClasspath_u24lambda_u248.parseInto$superbwarfare(var10001, merged);
+                     this.parseInto$superbwarfare(var10001, merged);
                      Unit var23 = Unit.INSTANCE;
                   } catch (Throwable var16) {
                      var10 = var16;
@@ -315,17 +298,8 @@ public final class AircraftDefaultPresets {
                   } finally {
                      CloseableKt.closeFinally(var9, var10);
                   }
-
-                  $this$loadFromClasspath_u24lambda_u248 = (Object)(Unit.INSTANCE);
                } catch (Throwable var18) {
-                  $this$loadFromClasspath_u24lambda_u248 = (Object)(ResultKt.createFailure(var18));
-               }
-
-               Throwable var24 = (($this$loadFromClasspath_u24lambda_u248) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$loadFromClasspath_u24lambda_u248)).exception : null);
-               if (var24 != null) {
-                  Throwable var21 = var24;
-                  int $i$a$_onFailure_AircraftDefaultPresets$loadFromClasspath$2 = 0;
-                  Mod.LOGGER.error("Failed to load classpath aircraft presets {}: {}", path, var21.getMessage());
+                  Mod.LOGGER.error("Failed to load classpath aircraft presets {}: {}", path, var18.getMessage());
                }
             }
          }

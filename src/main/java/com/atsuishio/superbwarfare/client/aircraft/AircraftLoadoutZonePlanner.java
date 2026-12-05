@@ -1490,8 +1490,7 @@ public final class AircraftLoadoutZonePlanner {
       boolean isTurret,
       Function3<? super Map<String, String>, ? super String, ? super String, ? extends Map<String, String>> planChange
    ) {
-      Object choices = null;
-      choices = currentChoices;
+      Map<String, String> choices = currentChoices;
 
       for (AircraftMountView m : mounts) {
          AircraftLoadoutZonePlanner.RuleChange res = this.invokePlanChange(state, (Map<String, String>)choices, m.getId(), store.getId(), planChange);

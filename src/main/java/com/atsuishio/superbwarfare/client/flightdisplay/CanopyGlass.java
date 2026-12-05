@@ -165,7 +165,7 @@ public final class CanopyGlass {
             if (!var19) {
                return null;
             } else {
-               Object var18 = null;
+               float[] var18 = null;
                $i$f$all = 0;
                var5 = local.length;
 

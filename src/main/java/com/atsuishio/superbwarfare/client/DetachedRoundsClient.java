@@ -33,9 +33,8 @@ public final class DetachedRoundsClient {
          FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.wrappedBuffer(records));
 
          while (buf.isReadable()) {
-            var10000 = (ClientLevel)BuiltInRegistries.ENTITY_TYPE.byId(buf.readVarInt());
-            Intrinsics.checkNotNullExpressionValue(var10000, "byId(...)");
-            EntityType type = (EntityType)var10000;
+            EntityType type = (EntityType)BuiltInRegistries.ENTITY_TYPE.byId(buf.readVarInt());
+            Intrinsics.checkNotNullExpressionValue(type, "byId(...)");
             int id = buf.readVarInt();
             UUID uuid = buf.readUUID();
             double x = buf.readDouble();

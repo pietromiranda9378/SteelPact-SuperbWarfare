@@ -838,7 +838,7 @@ public final class AircraftSurfaceModules {
                   var56 = var23;
                }
 
-               double surfaces = var56 != null ? var56 : 0.0;
+               double surfaces = var56 != null ? ((Number)var56).doubleValue() : 0.0;
                Iterator var41 = data.getObb().iterator();
                if (!var41.hasNext()) {
                   var56 = null;
@@ -857,7 +857,7 @@ public final class AircraftSurfaceModules {
                   var56 = var52;
                }
 
-               double var35 = var56 != null ? var56 : 0.0;
+               double var35 = var56 != null ? ((Number)var56).doubleValue() : 0.0;
                Object answer$iv = Math.max(surfaces, Math.max(mesh, var35));
                $this$getOrPut$iv.put(data, answer$iv);
                var56 = (Double)answer$iv;

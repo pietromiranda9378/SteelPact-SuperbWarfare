@@ -1825,9 +1825,10 @@ public final class AircraftArmamentClient {
          int $i$f$firstOrNull = 0;
          Iterator var13 = $this$firstOrNull$iv.iterator();
 
+         AircraftMountView _mntFound = null;
          while (true) {
             if (!var13.hasNext()) {
-               var10000 = null;
+               _mntFound = null;
                break;
             }
 
@@ -1835,13 +1836,13 @@ public final class AircraftArmamentClient {
             AircraftMountView it = (AircraftMountView)element$iv;
             int $i$a$_firstOrNull_AircraftArmamentClient$podPoint$mount$1$1 = 0;
             if (Intrinsics.areEqual(it.getId(), id)) {
-               var10000 = (String)element$iv;
+               _mntFound = it;
                break;
             }
          }
 
-         AircraftMountView var21 = (AircraftMountView)var10000;
-         if ((AircraftMountView)var10000 != null) {
+         AircraftMountView var21 = _mntFound;
+         if (var21 != null) {
             AircraftMountView mount = var21;
             if (!mount.getSweepFrames().isEmpty()) {
                int index = mount.getPositions().size();

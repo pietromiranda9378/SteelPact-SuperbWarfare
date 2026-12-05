@@ -213,15 +213,15 @@ public final class VehicleWeaponShotDiagnostics {
          ArrayList failures = new ArrayList(6);
          VehicleWeaponShotDiagnostics overHeat = INSTANCE;
 
-         Object heatPerShoot;
+         Object _projAmtRaw;
          try {
             int $i$a$_runCatching_VehicleWeaponShotDiagnostics$recordCanShootFailure$projectileAmount$1 = 0;
-            heatPerShoot = (Object)(data.get(GunProp.PROJECTILE_AMOUNT).intValue());
+            _projAmtRaw = (Object)(data.get(GunProp.PROJECTILE_AMOUNT).intValue());
          } catch (Throwable var22) {
-            heatPerShoot = (Object)(ResultKt.createFailure(var22));
+            _projAmtRaw = (Object)(ResultKt.createFailure(var22));
          }
 
-         Integer projectileAmount = (Integer)(((heatPerShoot) instanceof kotlin.Result.Failure) ? null : heatPerShoot);
+         Integer projectileAmount = (Integer)(((_projAmtRaw) instanceof kotlin.Result.Failure) ? null : _projAmtRaw);
          if (projectileAmount == null) {
             failures.add("PROJECTILE_COUNT_UNREADABLE");
          } else if (projectileAmount <= 0) {
@@ -245,15 +245,15 @@ public final class VehicleWeaponShotDiagnostics {
          }
 
          // runCatching receiver
-         Object ammoCost;
+         Object _hpsRaw;
          try {
             int $i$a$_runCatching_VehicleWeaponShotDiagnostics$recordCanShootFailure$heatPerShoot$1 = 0;
-            ammoCost = (Object)(data.get(GunProp.HEAT_PER_SHOOT).doubleValue());
+            _hpsRaw = (Object)(data.get(GunProp.HEAT_PER_SHOOT).doubleValue());
          } catch (Throwable var20) {
-            ammoCost = (Object)(ResultKt.createFailure(var20));
+            _hpsRaw = (Object)(ResultKt.createFailure(var20));
          }
 
-         heatPerShoot = (Double)(((ammoCost) instanceof kotlin.Result.Failure) ? null : ammoCost);
+         Double heatPerShoot = (Double)(((_hpsRaw) instanceof kotlin.Result.Failure) ? null : _hpsRaw);
          // runCatching receiver
          Object ammo;
          try {
@@ -263,9 +263,9 @@ public final class VehicleWeaponShotDiagnostics {
             ammo = (Object)(ResultKt.createFailure(var19));
          }
 
-         heat = (Double)(((ammo) instanceof kotlin.Result.Failure) ? null : ammo);
-         if (heatPerShoot != null && heat != null) {
-            if (!(heatPerShoot <= 100.0 + heatPerShoot - heat)) {
+         Double _heatVal = (Double)(((ammo) instanceof kotlin.Result.Failure) ? null : ammo);
+         if (heatPerShoot != null && _heatVal != null) {
+            if (!(heatPerShoot <= 100.0 + heatPerShoot - _heatVal)) {
                failures.add("HEAT");
             }
          } else {
@@ -338,7 +338,7 @@ public final class VehicleWeaponShotDiagnostics {
             var53 = ((Object)(ResultKt.createFailure(var15)));
          }
 
-         ammoCost = (Integer)(((var53) instanceof kotlin.Result.Failure) ? null : var53);
+         Integer ammoCost = (Integer)(((var53) instanceof kotlin.Result.Failure) ? null : var53);
          // runCatching receiver
          Object var55;
          try {
@@ -348,9 +348,9 @@ public final class VehicleWeaponShotDiagnostics {
             var55 = ((Object)(ResultKt.createFailure(var14)));
          }
 
-         ammo = (Integer)(((var55) instanceof kotlin.Result.Failure) ? null : var55);
-         if (ammoCost != null && ammo != null) {
-            if (ammo < ammoCost) {
+         Integer _ammoVal = (Integer)(((var55) instanceof kotlin.Result.Failure) ? null : var55);
+         if (ammoCost != null && _ammoVal != null) {
+            if (_ammoVal < ammoCost) {
                failures.add("AMMO");
             }
          } else {

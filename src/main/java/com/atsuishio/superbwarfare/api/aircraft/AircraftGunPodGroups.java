@@ -114,17 +114,12 @@ public final class AircraftGunPodGroups {
             GunData first = var27;
             Map $this$getOrPut$iv = aliases;
             int $i$f$getOrPut = 0;
-            it = (String)$this$getOrPut$iv.get(vehicle);
-            if (it == null) {
+            Map entries = (Map)$this$getOrPut$iv.get(vehicle);
+            if (entries == null) {
                $i$a$_let_AircraftGunPodGroups$data$first$1 = 0;
-               Object answer$iv = new LinkedHashMap();
-               $this$getOrPut$iv.put(vehicle, answer$iv);
-               var10000 = (String)answer$iv;
-            } else {
-               var10000 = it;
+               entries = new LinkedHashMap();
+               $this$getOrPut$iv.put(vehicle, entries);
             }
-
-            Map entries = (Map)var10000;
             AircraftGunPodGroups.Alias previous = (AircraftGunPodGroups.Alias)entries.get(identity);
             GunData var29;
             if ((previous != null ? previous.getSource() : null) == first && previous.getTick() == vehicle.tickCount) {
@@ -415,16 +410,17 @@ public final class AircraftGunPodGroups {
          Object key$iv = var22;
          int $i$f$getOrPut = 0;
          Object value$iv = $i$f$associateTo.get(key$iv);
+         Collection _listVal;
          if (value$iv == null) {
             int $i$a$_getOrPut_AircraftGunPodGroups$sameType$2 = 0;
-            Object answer$iv = new ArrayList();
+            ArrayList answer$iv = new ArrayList();
             $i$f$associateTo.put(key$iv, answer$iv);
-            var22 = (String)answer$iv;
+            _listVal = answer$iv;
          } else {
-            var22 = (String)value$iv;
+            _listVal = (Collection)value$iv;
          }
 
-         ((Collection)var22).add(name);
+         _listVal.add(name);
       }
 
       Collection var24 = byType.values();

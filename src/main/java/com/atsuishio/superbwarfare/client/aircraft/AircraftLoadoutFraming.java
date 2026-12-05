@@ -157,9 +157,8 @@ public final class AircraftLoadoutFraming {
          }
 
          List explicitWingBoxes = (List)destination$iv$ivxx;
-         destination$iv$iv = explicitWingBoxes;
          Object var10000;
-         if (destination$iv$iv.isEmpty()) {
+         if (explicitWingBoxes.isEmpty()) {
             $i$f$filterTo = 0;
             Iterable $this$filter$ivxxx = boxes;
             $i$f$filterToxx = 0;
@@ -176,7 +175,7 @@ public final class AircraftLoadoutFraming {
 
             var10000 = (List)destination$iv$ivxxx;
          } else {
-            var10000 = destination$iv$iv;
+            var10000 = explicitWingBoxes;
          }
 
          List sideBoxes = (List)var10000;
@@ -224,10 +223,10 @@ public final class AircraftLoadoutFraming {
             ? CollectionsKt.plus(wingMounts, wingBoxCorners)
             : (!wingMounts.isEmpty() ? wingMounts : (!wingBoxCorners.isEmpty() ? wingBoxCorners : CollectionsKt.emptyList()));
          Vec3 localCenter = !centerRef.isEmpty() ? this.boundingMidpoint(centerRef) : fuselageCenter.add(sideSign * 2.5, 0.0, 0.0);
-         destination$iv$ivxxx = CollectionsKt.createListBuilder();
-         List $this$wingTarget_u24lambda_u2410 = destination$iv$ivxxx;
+         List _builderList = CollectionsKt.createListBuilder();
+         List $this$wingTarget_u24lambda_u2410 = _builderList;
          int $i$a$_buildList_AircraftLoadoutFraming$wingTarget$framingPoints$1 = 0;
-         destination$iv$ivxxx.addAll(wingMounts);
+         _builderList.addAll(wingMounts);
 
          for (Vec3 m : (java.util.List<Vec3>)(wingMounts)) {
             $this$wingTarget_u24lambda_u2410.add(m.add(0.0, -0.65, 0.0));
@@ -244,7 +243,7 @@ public final class AircraftLoadoutFraming {
             $this$wingTarget_u24lambda_u2410.add(localCenter);
          }
 
-         List framingPoints = CollectionsKt.build(destination$iv$ivxxx);
+         List framingPoints = CollectionsKt.build(_builderList);
          Intrinsics.checkNotNull(localCenter);
          return new AircraftLoadoutFraming.WingTarget(localCenter, framingPoints);
       }

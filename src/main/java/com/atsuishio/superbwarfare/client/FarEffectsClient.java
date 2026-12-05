@@ -388,14 +388,14 @@ public final class FarEffectsClient {
                List found = var19;
                int $i$a$_let_FarEffectsClient$frame$drawn$1 = 0;
                if (found.size() > 512) {
-                  Iterable $this$sortedBy$iv = found;
+                  Iterable<Entity> $this$sortedBy$iv = found;
                   int $i$f$sortedBy = 0;
-                  var19 = CollectionsKt.take(CollectionsKt.sortedWith($this$sortedBy$iv, new FarEffectsClient$frame$lambda$10$$inlined$sortedBy$1(origin)), 512);
+                  var19 = CollectionsKt.take(CollectionsKt.sortedWith($this$sortedBy$iv, java.util.Comparator.comparingDouble(it -> it.distanceToSqr(origin))), 512);
                } else {
                   int $i$a$_also_FarEffectsClient$frame$drawn$1$2 = 0;
                   int $i$f$sortBy = 0;
                   if (found.size() > 1) {
-                     CollectionsKt.sortWith(found, new FarEffectsClient$frame$lambda$10$lambda$9$$inlined$sortBy$1(origin));
+                     CollectionsKt.sortWith((List<Entity>)found, java.util.Comparator.comparingDouble(it -> it.distanceToSqr(origin)));
                   }
 
                   var19 = found;
