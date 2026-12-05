@@ -34,10 +34,10 @@ public final class AircraftLoadoutLayout {
       int right = RangesKt.coerceAtLeast(width - 20 - 2, left);
       int bottom = RangesKt.coerceAtLeast(height - bottomClearance - 14 - bayRows * 23, 52);
       ArrayList assigned = new ArrayList();
-      Iterable $this$sortedBy$iv = anchors;
+      Iterable<AircraftLoadoutLayout.Anchor> $this$sortedBy$iv = anchors;
       int $i$f$sortedBy = 0;
 
-      for (AircraftLoadoutLayout.Anchor anchor : CollectionsKt.sortedWith($this$sortedBy$iv, new AircraftLoadoutLayout$place$$inlined$sortedBy$1())) {
+      for (AircraftLoadoutLayout.Anchor anchor : CollectionsKt.sortedWith($this$sortedBy$iv, java.util.Comparator.comparingInt(AircraftLoadoutLayout.Anchor::getX))) {
          Pair preferred = TuplesKt.to(RangesKt.coerceIn(anchor.getX() - 10, left, right), RangesKt.coerceIn(anchor.getY() + 12, 52, bottom));
          Collection var10000 = CollectionsKt.listOf(preferred);
          Iterable position = (Iterable)RangesKt.step((IntProgression)(new IntRange(52, bottom)), 18);
@@ -110,12 +110,13 @@ public final class AircraftLoadoutLayout {
          $this$filter$iv = (List)destination$iv$ivx;
          int $i$f$minByOrNull = 0;
          Iterator iterator$iv = $this$filter$iv.iterator();
+         Pair _minPair = null;
          if (!iterator$iv.hasNext()) {
-            var10000 = null;
+            _minPair = null;
          } else {
             Object _acc = iterator$iv.next();
             if (!iterator$iv.hasNext()) {
-               var10000 = ((Collection)_acc);
+               _minPair = (Pair)_acc;
             } else {
                Pair var47 = (Pair)_acc;
                int $i$a$_minByOrNull_AircraftLoadoutLayout$place$position$2 = 0;
@@ -136,12 +137,12 @@ public final class AircraftLoadoutLayout {
                   }
                } while (iterator$iv.hasNext());
 
-               var10000 = ((Collection)_acc);
+               _minPair = (Pair)_acc;
             }
          }
 
-         Pair var70 = (Pair)var10000;
-         if ((Pair)var10000 == null) {
+         Pair var70 = _minPair;
+         if (var70 == null) {
             var70 = preferred;
          }
 

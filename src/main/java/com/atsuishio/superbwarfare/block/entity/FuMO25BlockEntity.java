@@ -103,11 +103,11 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
          public long get(int index) {
             return switch (index) {
                case 0 -> {
-                  Object var2 = FuMO25BlockEntity.this.energyHandler.map(x -> get$lambda$1(x)).orElse(0L);
+                  Long var2 = FuMO25BlockEntity.this.energyHandler.map(x -> (long)x.getEnergyStored()).orElse(0L);
                   Intrinsics.checkNotNullExpressionValue(var2, "orElse(...)");
-                  yield ((Number)var2).longValue();
+                  yield var2.longValue();
                }
-               case 1 -> FuMO25BlockEntity.this.getType().ordinal();
+               case 1 -> FuMO25BlockEntity.this.getFuncType().ordinal();
                case 2 -> FuMO25BlockEntity.this.getPowered() ? 1L : 0L;
                case 3 -> FuMO25BlockEntity.this.getTick();
                case 4 -> FuMO25BlockEntity.this.getTickO();
@@ -119,10 +119,10 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
          public void set(int index, long value) {
             switch (index) {
                case 0:
-                  FuMO25BlockEntity.this.energyHandler.ifPresent(x -> set$lambda$3(x));
+                  FuMO25BlockEntity.this.energyHandler.ifPresent(x -> x.receiveEnergy((int)value, false));
                   break;
                case 1:
-                  FuMO25BlockEntity.this.setType((FuMO25BlockEntity.FuncType)FuMO25BlockEntity.FuncType.getEntries().get((int)value));
+                  FuMO25BlockEntity.this.setFuncType((FuMO25BlockEntity.FuncType)FuMO25BlockEntity.FuncType.getEntries().get((int)value));
                   break;
                case 2:
                   FuMO25BlockEntity.this.setPowered(value == 1L);
@@ -166,11 +166,11 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
    }
 
    @NotNull
-   public final FuMO25BlockEntity.FuncType getType() {
+   public final FuMO25BlockEntity.FuncType getFuncType() {
       return this.type;
    }
 
-   public final void setType(@NotNull FuMO25BlockEntity.FuncType var1) {
+   public final void setFuncType(@NotNull FuMO25BlockEntity.FuncType var1) {
       Intrinsics.checkNotNullParameter(var1, "value");
       this.type = var1;
    }
@@ -399,7 +399,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
             blockEntity.sync();
          }
 
-         FuMO25BlockEntity.FuncType funcType = blockEntity.getType();
+         FuMO25BlockEntity.FuncType funcType = blockEntity.getFuncType();
          int energyCost = funcType == FuMO25BlockEntity.FuncType.WIDER ? 1024 : 256;
          double f = Mth.sin(blockEntity.getTick() * (float) (Math.PI / 180.0));
          double f1 = -Mth.cos(blockEntity.getTick() * (float) (Math.PI / 180.0));
@@ -463,7 +463,7 @@ public class FuMO25BlockEntity extends BlockEntity implements MenuProvider {
             Object var10001 = MiscConfig.SYNC_ENTITY_INTERVAL.get();
             Intrinsics.checkNotNullExpressionValue(var10001, "get(...)");
             if (var10000 % ((Number)var10001).intValue() == 0) {
-               int range = blockEntity.getType() == FuMO25BlockEntity.FuncType.WIDER ? 2048 : 1024;
+               int range = blockEntity.getFuncType() == FuMO25BlockEntity.FuncType.WIDER ? 2048 : 1024;
                long scanStarted = NetworkTelemetry.INSTANCE.isEnabled() ? System.nanoTime() : 0L;
                IntRef candidates = new IntRef();
                IntRef losChecks = new IntRef();

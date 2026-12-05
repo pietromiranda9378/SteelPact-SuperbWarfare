@@ -401,15 +401,14 @@ public final class AircraftWheelSupportKernel {
                }
             }
 
-            var10000 = (List)destination$iv$ivxx;
-            Comparator var94 = new AircraftWheelSupportKernel$plan$$inlined$compareBy$1(targetGroup);
-            var10000 = (AircraftWheelGeometry.Wheel)CollectionsKt.minWithOrNull(
-               (Iterable)var10000, new AircraftWheelSupportKernel$plan$$inlined$thenBy$1(var94)
-            );
-            if (var10000 == null) {
+            List _rem = (List)destination$iv$ivxx;
+            Comparator<AircraftWheelGeometry.Wheel> var94 = Comparator.<AircraftWheelGeometry.Wheel>comparingInt(it -> it.getGroup() == targetGroup ? 0 : 1)
+               .thenComparingDouble(it -> it.getWorld().y);
+            AircraftWheelGeometry.Wheel _secWheel = CollectionsKt.minWithOrNull((Iterable<AircraftWheelGeometry.Wheel>)_rem, var94);
+            if (_secWheel == null) {
                return unchanged;
             } else {
-               AircraftWheelGeometry.Wheel secondary = (AircraftWheelGeometry.Wheel)var10000;
+               AircraftWheelGeometry.Wheel secondary = _secWheel;
                AircraftWheelSupportKernel.Floor target = this.floor(
                   secondary,
                   RangesKt.coerceAtMost(
@@ -576,7 +575,8 @@ public final class AircraftWheelSupportKernel {
 
       List bodies = (List)destination$iv$iv;
 
-      for (Pair var31 : CollectionsKt.zip(bodies, data.bodyVolumes())) {
+      for (Object _pairObj : CollectionsKt.zip(bodies, data.bodyVolumes())) {
+         Pair var31 = (Pair)_pairObj;
          OBBInfo body = (OBBInfo)var31.component1();
          AircraftTerrainBox volume = (AircraftTerrainBox)var31.component2();
          Vec3 localCenter = volume.getMinimum().add(volume.getMaximum()).scale(0.5);

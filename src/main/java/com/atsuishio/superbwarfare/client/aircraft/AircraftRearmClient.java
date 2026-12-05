@@ -156,17 +156,15 @@ public final class AircraftRearmClient {
 
                if (current.getPartialPending()) {
                   if (!StringsKt.isBlank(current.getMissing())) {
-                     var10000 = INSTANCE;
                      Intrinsics.checkNotNull(font);
-                     String missingClip = var10000.clipText(font, current.getMissing(), width - 32);
+                     String missingClip = INSTANCE.clipText(font, current.getMissing(), width - 32);
                      INSTANCE.drawNoticePill(graphics, font, missingClip, cx, nextYx, -20364);
                      nextYx += 15;
                   }
 
                   String partialMsg = "Partial re-arm possible. Press [" + keyLabel + "] again to partially load your munitions.";
-                  var10000 = INSTANCE;
                   Intrinsics.checkNotNull(font);
-                  var10000.drawNoticePill(graphics, font, INSTANCE.clipText(font, partialMsg, width - 24), cx, nextYx, -6785);
+                  INSTANCE.drawNoticePill(graphics, font, INSTANCE.clipText(font, partialMsg, width - 24), cx, nextYx, -6785);
                } else if (!StringsKt.isBlank(current.getNotice())) {
                   long ageMs = System.currentTimeMillis() - current.getReceivedMs();
                   if (ageMs < 7000L) {
@@ -174,9 +172,8 @@ public final class AircraftRearmClient {
                            && !StringsKt.startsWith(current.getNotice(), "Partial re-arm complete", false)
                         ? (StringsKt.startsWith(current.getNotice(), "Re-arm cancelled", false) ? -30080 : -13960)
                         : -8656756;
-                     var10000 = INSTANCE;
                      Intrinsics.checkNotNull(font);
-                     var10000.drawNoticePill(graphics, font, INSTANCE.clipText(font, current.getNotice(), width - 24), cx, nextYx, color);
+                     INSTANCE.drawNoticePill(graphics, font, INSTANCE.clipText(font, current.getNotice(), width - 24), cx, nextYx, color);
                   }
                }
             }

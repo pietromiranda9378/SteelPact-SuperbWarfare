@@ -104,7 +104,7 @@ public final class VehicleLaserRangefinder {
                   var17 = null;
                }
 
-               WeaponSystemKind kind = var15.resolve(var16, name, var17, VehicleLaserRangefinder::enabled$lambda$1);
+               WeaponSystemKind kind = WeaponSystemMetadata.Companion.resolve(var16, name, var17, VehicleLaserRangefinder::enabled$lambda$1);
                return vehicle.computed().getHasFCS() || this.isCannon$superbwarfare(kind, nominal != null ? nominal.getProjectileType() : null);
             }
          }
@@ -308,7 +308,7 @@ public final class VehicleLaserRangefinder {
       } else {
          CompletableFuture var27 = VehicleLaserSavedTerrain.INSTANCE
             .trace(level, start, end, missing, known)
-            .thenApply(_a0 -> VehicleLaserRangefinder.measureReturnAsync$lambda$12(tmp0, _a0));
+            .thenApply(_dist -> VehicleLaserRangefinder.measureReturnAsync$resolve(entityHit, terrain, entityDistance, (Double)_dist));
          Intrinsics.checkNotNullExpressionValue(var27, "thenApply(...)");
          return var27;
       }
@@ -528,20 +528,19 @@ public final class VehicleLaserRangefinder {
             Object key$iv = new ChunkPos(pos);
             int $i$f$getOrPut = 0;
             Object value$iv = $this$getOrPut$iv.get(key$iv);
-            Object var10000;
+            List<BlockPos> _missList;
             if (value$iv == null) {
                int $i$a$_getOrPut_VehicleLaserRangefinder$measureReturnAsync$terrain$1$1 = 0;
                Object answer$iv = new ArrayList();
                $this$getOrPut$iv.put(key$iv, answer$iv);
-               var10000 = (List)answer$iv;
+               _missList = (List<BlockPos>)answer$iv;
             } else {
-               var10000 = (List)value$iv;
+               _missList = (List<BlockPos>)value$iv;
             }
 
-            var10000 = var10000;
             BlockPos var10001 = pos.immutable();
             Intrinsics.checkNotNullExpressionValue(var10001, "immutable(...)");
-            var10000.add(var10001);
+            _missList.add(var10001);
          }
 
          var13 = new VehicleLaserRangefinder.TerrainProbe(true, null);

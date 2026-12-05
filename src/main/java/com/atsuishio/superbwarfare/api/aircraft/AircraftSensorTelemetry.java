@@ -126,9 +126,10 @@ public final class AircraftSensorTelemetry {
             int $i$f$firstOrNull = 0;
             Iterator var19 = $this$firstOrNull$iv.iterator();
 
+            Entity _foundM = null;
             while (true) {
                if (!var19.hasNext()) {
-                  var34 = null;
+                  _foundM = null;
                   break;
                }
 
@@ -136,13 +137,13 @@ public final class AircraftSensorTelemetry {
                Entity it = (Entity)element$iv;
                int $i$a$_firstOrNull_AircraftSensorTelemetry$launch$missile$1 = 0;
                if (it instanceof Projectile && ((Projectile)it).isAlive()) {
-                  var34 = (String)element$iv;
+                  _foundM = it;
                   break;
                }
             }
 
-            Entity var39 = (Entity)var34;
-            if ((Entity)var34 == null) {
+            Entity var39 = _foundM;
+            if (var39 == null) {
                $this$firstOrNull$iv = spawned;
                $i$f$firstOrNull = 0;
                var19 = $this$firstOrNull$iv.iterator();
@@ -156,15 +157,15 @@ public final class AircraftSensorTelemetry {
                         continue;
                      }
 
-                     var34 = (String)element$iv;
+                     _foundM = it;
                      break;
                   }
 
-                  var34 = null;
+                  _foundM = null;
                   break;
                }
 
-               var39 = (Entity)var34;
+               var39 = _foundM;
             }
 
             Entity missilex = var39;

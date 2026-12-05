@@ -424,17 +424,15 @@ public final class MissileSeekerClasses {
                         JsonObject o = value.getAsJsonObject();
                         Map var20 = classes;
                         JsonElement var49 = o.get("Class");
-                        MissileSeekerClasses var50 = (MissileSeekerClasses)var20.get(var49 != null ? var49.getAsString() : null);
-                        if (var50 == null) {
+                        Object _rawBase = var20.get(var49 != null ? var49.getAsString() : null);
+                        if (_rawBase == null) {
                            int $i$a$_requireNotNull_MissileSeekerClasses$parse$4$base$1 = 0;
                            String var40 = "Unknown seeker class " + o.get("Class");
                            throw new IllegalArgumentException(var40.toString());
                         }
 
-                        MissileSeekerClasses.SeekerClass base = (MissileSeekerClasses.SeekerClass)var50;
-                        var50 = INSTANCE;
-                        Intrinsics.checkNotNull(o);
-                        var48 = var50.parseClass$superbwarfare(id, o, base);
+                        MissileSeekerClasses.SeekerClass base = (MissileSeekerClasses.SeekerClass)_rawBase;
+                        var48 = INSTANCE.parseClass$superbwarfare(id, o, base);
                      }
 
                      MissileSeekerClasses.SeekerClass var39 = var48;
@@ -1221,15 +1219,15 @@ public final class MissileSeekerClasses {
                }
 
                List keys = CollectionsKt.build(var13);
-               $this$resolve_u24lambda_u240 = keys.iterator();
+               java.util.Iterator _keyIt = keys.iterator();
 
                while (true) {
-                  if (!$this$resolve_u24lambda_u240.hasNext()) {
+                  if (!_keyIt.hasNext()) {
                      var35 = null;
                      break;
                   }
 
-                  String key = (String)$this$resolve_u24lambda_u240.next();
+                  String key = (String)_keyIt.next();
                   int $i$a$_firstNotNullOfOrNull_MissileSeekerClasses$Table$resolve$1 = 0;
                   MissileSeekerClasses.SeekerClass var32 = this.missiles.get(key);
                   MissileSeekerClasses.SeekerClass var34;

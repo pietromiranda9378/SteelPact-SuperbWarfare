@@ -266,7 +266,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
       Object var10001 = Companion.getConfigOrDefault((ConfigValue)VehicleConfig.REPAIR_COOLDOWN);
       Intrinsics.checkNotNullExpressionValue(var10001, "access$getConfigOrDefault(...)");
       this.repairCooldown = ((Number)var10001).intValue();
-      this.repairAmount = (float)Companion.<Number>getConfigOrDefault((ConfigValue<Number>)VehicleConfig.REPAIR_AMOUNT).doubleValue();
+      this.repairAmount = (float)Companion.<Number>getConfigOrDefault((ConfigValue)VehicleConfig.REPAIR_AMOUNT).doubleValue();
       this.selfHurtPercent = 0.1F;
       this.selfHurtAmount = 0.1F;
       this.maxEnergy = Integer.MAX_VALUE;
@@ -1649,7 +1649,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
 
       if (output.shouldEncodeElementDefault(serialDesc, 3)
          ? true
-         : Float.compare(self.repairAmount, (float)Companion.<Number>getConfigOrDefault((ConfigValue<Number>)VehicleConfig.REPAIR_AMOUNT).doubleValue()) != 0) {
+         : Float.compare(self.repairAmount, (float)Companion.<Number>getConfigOrDefault((ConfigValue)VehicleConfig.REPAIR_AMOUNT).doubleValue()) != 0) {
          output.encodeFloatElement(serialDesc, 3, self.repairAmount);
       }
 
@@ -2149,7 +2149,7 @@ public final class DefaultVehicleData implements IDBasedData<DefaultVehicleData>
       }
 
       if ((seen0 & 8) == 0) {
-         this.repairAmount = (float)Companion.<Number>getConfigOrDefault((ConfigValue<Number>)VehicleConfig.REPAIR_AMOUNT).doubleValue();
+         this.repairAmount = (float)Companion.<Number>getConfigOrDefault((ConfigValue)VehicleConfig.REPAIR_AMOUNT).doubleValue();
       } else {
          this.repairAmount = repairAmount;
       }
