@@ -118,8 +118,8 @@ public final class FixedWingWorldContactProbe {
             int sectionVisits = 0;
             int shapeTests = 0;
             int sweepTests = 0;
-            Object partialShapes = null;
-            Object countedFull = null;
+            Long2ObjectOpenHashMap partialShapes = null;
+            LongOpenHashSet countedFull = null;
             boolean complete = true;
             FixedWingContactSweep.Contact best = null;
             boolean bestGear = false;
@@ -237,7 +237,7 @@ public final class FixedWingWorldContactProbe {
                                                                               );
                                                                            }
 
-                                                                           Object var104 = countedFull;
+                                                                           LongOpenHashSet var104 = countedFull;
                                                                            if (countedFull == null) {
                                                                               LongOpenHashSet var91 = new LongOpenHashSet();
                                                                               int $i$a$_also_FixedWingWorldContactProbe$sample$2 = 0;
@@ -263,15 +263,14 @@ public final class FixedWingWorldContactProbe {
                                                                            }
 
                                                                            if (!loaded.isEmpty()) {
-                                                                              var10000 = (ServerLevel)partialShapes;
+                                                                              Long2ObjectOpenHashMap var93 = partialShapes;
                                                                               if (partialShapes == null) {
                                                                                  Long2ObjectOpenHashMap var95 = new Long2ObjectOpenHashMap();
                                                                                  int $i$a$_also_FixedWingWorldContactProbe$sample$3 = 0;
                                                                                  partialShapes = var95;
-                                                                                 var10000 = var95;
+                                                                                 var93 = var95;
                                                                               }
 
-                                                                              Map var93 = (Map)var10000;
                                                                               Long var96 = key;
                                                                               var93.put(var96, loaded);
                                                                            }
@@ -281,9 +280,8 @@ public final class FixedWingWorldContactProbe {
                                                                            Iterator var94 = var102;
 
                                                                            while (var94.hasNext()) {
-                                                                              var10000 = (ServerLevel)var94.next();
-                                                                              Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-                                                                              AABB obstaclex = (AABB)var10000;
+                                                                              AABB obstaclex = (AABB)var94.next();
+                                                                              Intrinsics.checkNotNullExpressionValue(obstaclex, "next(...)");
                                                                               if (swept.intersects(obstaclex)) {
                                                                                  terrain.add(obstaclex);
                                                                               }

@@ -318,8 +318,7 @@ public class FixedWingFlightStrategy extends VehicleFlightStrategy implements Pi
 
          boolean var37 = var82;
          double var38 = vehicle.hasVariableWingSweep() ? vehicle.getSynchedWingSweep() : 0.0;
-         boolean validStep = FixedWingFlightModel.step$default(
-            var27,
+         boolean validStep = var27.step(
             p0,
             vx,
             vy,
@@ -342,9 +341,7 @@ public class FixedWingFlightStrategy extends VehicleFlightStrategy implements Pi
             var37,
             var33,
             var34,
-            var38,
-            21376,
-            null
+            var38
          );
          if (!validStep) {
             this.afterburnerControl.reset();
@@ -429,7 +426,7 @@ public class FixedWingFlightStrategy extends VehicleFlightStrategy implements Pi
             double var45 = var10002;
             double var43 = var10001;
             Vec3 var42 = var85;
-            $i$a$_takeIf_FixedWingFlightStrategy$tickServer$2 = 0;
+            boolean _takeIfDummy = false;
             boolean var55 = !Double.isInfinite(var76) && !Double.isNaN(var76);
             var85 = var42;
             var10001 = var43;

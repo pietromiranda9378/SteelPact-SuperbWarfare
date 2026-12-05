@@ -180,7 +180,8 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
          ClientLevel level = var10000;
          RecipeManager recipeManager = level.getRecipeManager();
 
-         for (VehicleAssemblingRecipe recipe : recipeManager.getAllRecipesFor((RecipeType)ModRecipes.VEHICLE_ASSEMBLING_TYPE.get())) {
+         for (Object _recObj : recipeManager.getAllRecipesFor((RecipeType)ModRecipes.VEHICLE_ASSEMBLING_TYPE.get())) {
+            VehicleAssemblingRecipe recipe = (VehicleAssemblingRecipe)_recObj;
             this.recipes.computeIfAbsent(recipe.category, _a0 -> VehicleAssemblingScreen.initRecipes$lambda$0((VehicleAssemblingRecipe.Category)_a0)).add(recipe.getId());
          }
 
@@ -511,10 +512,10 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
          int $i$f$firstOrNull = 0;
          Iterator var10 = $this$firstOrNull$iv.iterator();
 
-         Object var10000;
+         VehicleAssemblingScreen.IngredientArea ingredientArea = null;
          while (true) {
             if (!var10.hasNext()) {
-               var10000 = null;
+               ingredientArea = null;
                break;
             }
 
@@ -522,16 +523,14 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
             VehicleAssemblingScreen.IngredientArea it = (VehicleAssemblingScreen.IngredientArea)element$iv;
             int $i$a$_firstOrNull_VehicleAssemblingScreen$mouseClicked$ingredientArea$1 = 0;
             if (it.contains(pMouseX, pMouseY)) {
-               var10000 = (Ingredient)element$iv;
+               ingredientArea = it;
                break;
             }
          }
-
-         VehicleAssemblingScreen.IngredientArea ingredientArea = (VehicleAssemblingScreen.IngredientArea)var10000;
          if (ingredientArea != null) {
-            var10000 = ingredientArea.ingredient();
-            Intrinsics.checkNotNull(var10000);
-            ItemStack[] items = var10000.getItems();
+            Ingredient _ing = ingredientArea.ingredient();
+            Intrinsics.checkNotNull(_ing);
+            ItemStack[] items = _ing.getItems();
             $i$f$firstOrNull = (int)(System.currentTimeMillis() / 1000L) % items.length;
             SbwJEIPlugin.Companion var17 = SbwJEIPlugin.Companion;
             ItemStack var10001 = items[$i$f$firstOrNull];
@@ -774,10 +773,9 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
       PoseStack pose = guiGraphics.pose();
       String var10000 = ContainerBlock.Companion.getEntityTranslationKey(typeName);
       if (var10000 != null) {
-         String key;
+         String key = var10000;
+         List var44 = null;
          label95: {
-            Object var44 = null;
-            key = var10000;
             CharSequence info = typeName;
             Regex infoComponents = new Regex(":");
             byte hoverName = 0;
@@ -802,8 +800,8 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
          Collection $this$toTypedArray$iv = var44;
          int $i$f$toTypedArray = 0;
          if (((java.util.Collection<String>)$this$toTypedArray$iv).toArray(new String[0]).length >= 2) {
+            List var45 = null;
             label83: {
-               Object var45 = null;
                CharSequence var19 = typeName;
                Regex var27 = new Regex(":");
                byte var34 = 0;
@@ -826,8 +824,8 @@ public class VehicleAssemblingScreen extends AbstractContainerScreen<VehicleAsse
             }
 
             String var13;
+            List var47 = null;
             label72: {
-               Object var47 = null;
                Collection var21 = var45;
                int $i$f$toTypedArrayx = 0;
                var10000 = ((String[])var21.toArray(new String[0]))[0];

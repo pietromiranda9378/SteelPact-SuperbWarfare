@@ -134,11 +134,12 @@ public final class AircraftRearmPolicy {
       if (!AircraftCountermeasures.Companion.isAircraft(vehicle)) {
          return false;
       } else {
-         CharSequence def = weaponName;
-         if (def == null || StringsKt.isBlank(def)) {
+         CharSequence _wpnCs = weaponName;
+         if (_wpnCs == null || StringsKt.isBlank(_wpnCs)) {
             return false;
          } else if (AircraftStoreWeapons.INSTANCE.mountId(weaponName) == null && !AircraftGunPodGroups.INSTANCE.isAlias(weaponName)) {
             List var27;
+            JsonObject def;
             label84: {
                def = AircraftArmamentManager.definition(vehicle);
                if (def != null) {
@@ -514,7 +515,7 @@ public final class AircraftRearmPolicy {
    public static final String formatMissing(@NotNull List<AircraftRearmPolicy.Shortfall> shortfalls, @NotNull Function1<? super String, String> nameLookup) {
       Intrinsics.checkNotNullParameter(shortfalls, "shortfalls");
       Intrinsics.checkNotNullParameter(nameLookup, "nameLookup");
-      return CollectionsKt.joinToString((Iterable)shortfalls, ", ", "", "", -1, "...", _a0 -> AircraftRearmPolicy.formatMissing$lambda$9(nameLookup, _a0));
+      return CollectionsKt.joinToString((Iterable)shortfalls, ", ", "", "", -1, "...", _a0 -> AircraftRearmPolicy.formatMissing$lambda$9(nameLookup, (AircraftRearmPolicy.Shortfall)_a0));
    }
 
    @JvmStatic

@@ -166,17 +166,17 @@ public final class FixedWingGunSight {
          if (snapshot != null) {
             VehicleMuzzleFrame var21 = snapshot.getMuzzle();
             if (var21 != null) {
-               $this$pilotBallisticSight_u24lambda_u243 = var21.getDirection();
-               if ($this$pilotBallisticSight_u24lambda_u243 != null) {
+               Vec3 _dirVec = var21.getDirection();
+               if (_dirVec != null) {
                   boolean var38 = false;
                   label144: {
                      int $i$a$_takeIf_FixedWingGunSight$pilotBallisticSight$traceDirection$1 = 0;
-                     double var15 = $this$pilotBallisticSight_u24lambda_u243.x;
+                     double var15 = _dirVec.x;
                      if (!Double.isInfinite(var15) && !Double.isNaN(var15)) {
-                        var15 = $this$pilotBallisticSight_u24lambda_u243.y;
+                        var15 = _dirVec.y;
                         if (!Double.isInfinite(var15) && !Double.isNaN(var15)) {
-                           var15 = $this$pilotBallisticSight_u24lambda_u243.z;
-                           if (!Double.isInfinite(var15) && !Double.isNaN(var15) && $this$pilotBallisticSight_u24lambda_u243.lengthSqr() > 1.0E-12) {
+                           var15 = _dirVec.z;
+                           if (!Double.isInfinite(var15) && !Double.isNaN(var15) && _dirVec.lengthSqr() > 1.0E-12) {
                               var38 = true;
                               break label144;
                            }
@@ -186,7 +186,7 @@ public final class FixedWingGunSight {
                      var38 = false;
                   }
 
-                  Vec3 var26 = var38 ? $this$pilotBallisticSight_u24lambda_u243 : null;
+                  Vec3 var26 = var38 ? _dirVec : null;
                   if (var26 != null) {
                      Vec3 world = var26.normalize();
                      if (world != null) {

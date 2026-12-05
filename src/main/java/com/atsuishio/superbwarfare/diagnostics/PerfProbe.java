@@ -157,9 +157,9 @@ public final class PerfProbe {
                         var10000 = new Regex("[A-Za-z0-9_-]{1,60}").matches(var12) ? var23 : null;
                         if (var10000 != null) {
                            double var63 = 0.0;
-                           Object var69 = null;
+                           String _labelStr;
                            label187: {
-                              label = var10000;
+                              _labelStr = var10000;
                               var10000 = (String)CollectionsKt.getOrNull(parts, 1);
                               if (var10000 != null) {
                                  Double var62 = StringsKt.toDoubleOrNull(var10000);
@@ -308,8 +308,7 @@ public final class PerfProbe {
                            label124: {
                               ClientRenderPerformanceDiagnostics.setBatchingDisabled(!batch);
                               ClientRenderPerformanceDiagnostics.setProbeActive(true);
-                              capture = new PerfProbe.Capture(label, seconds, batch);
-                              var69 = NetProbe.INSTANCE;
+                              capture = new PerfProbe.Capture(_labelStr, seconds, batch);
                               ClientPacketListener var10001 = mc.getConnection();
                               if (var10001 != null) {
                                  Connection var71 = var10001.getConnection();
@@ -322,7 +321,7 @@ public final class PerfProbe {
                               var72 = null;
                            }
 
-                           var69.start(var72);
+                           NetProbe.INSTANCE.start(var72);
                            $this$none$iv = parts;
                            $i$a$_takeIf_PerfProbe$onClientTick$label$1 = 0;
                            boolean var70;
@@ -584,7 +583,7 @@ public final class PerfProbe {
       } else {
          Iterable $this$sortedBy$iv = (Iterable)RangesKt.until(0, n);
          int $i$f$sortedBy = 0;
-         List order = CollectionsKt.sortedWith($this$sortedBy$iv, new PerfProbe$frameBreakdown$$inlined$sortedBy$1(active));
+         List order = CollectionsKt.sortedWith((Iterable<Integer>)$this$sortedBy$iv, java.util.Comparator.comparingDouble((Integer _idx) -> active.getFrames()[_idx]));
          double uploads = 0.0;
          double uploadMs = 0.0;
 
@@ -695,7 +694,7 @@ public final class PerfProbe {
          Iterable $this$sortedByDescending$iv = var19;
          int $i$f$sortedByDescending = 0;
          $this$sortedByDescending$iv = CollectionsKt.take(
-            CollectionsKt.sortedWith($this$sortedByDescending$iv, new PerfProbe$entityTypes$$inlined$sortedByDescending$1()), 25
+            CollectionsKt.sortedWith((Iterable<Entry<String, Integer>>)$this$sortedByDescending$iv, (a, b) -> Integer.compare(b.getValue(), a.getValue())), 25
          );
          $i$f$sortedByDescending = 0;
          int capacity$iv = RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault($this$sortedByDescending$iv, 10)), 16);

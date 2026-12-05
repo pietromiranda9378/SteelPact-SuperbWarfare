@@ -447,9 +447,9 @@ public final class GunsightPainter {
             float cx = style.getGyro() ? px : bx;
             float cy = style.getGyro() ? py : by;
             if (style.getGyro()) {
-               float ch = paintCanvas$mil(k, 9.0);
-               c.line(bx - ch, by + ch * 0.6F, bx, by, wThin, dimColor);
-               c.line(bx + ch, by + ch * 0.6F, bx, by, wThin, dimColor);
+               float _ch9 = paintCanvas$mil(k, 9.0);
+               c.line(bx - _ch9, by + _ch9 * 0.6F, bx, by, wThin, dimColor);
+               c.line(bx + _ch9, by + _ch9 * 0.6F, bx, by, wThin, dimColor);
             }
 
             r = paintCanvas$mil(k, 52.0);
@@ -569,9 +569,9 @@ public final class GunsightPainter {
             c.line(px + r + paintCanvas$mil(k, 12.0), py, px + paintCanvas$mil(k, 78.0), py, wThin, color);
             break;
          case RU_ASP_PFD21:
-            float ch = paintCanvas$mil(k, 8.0);
-            c.line(bx - ch, by + ch * 0.6F, bx, by, wThin, dimColor);
-            c.line(bx + ch, by + ch * 0.6F, bx, by, wThin, dimColor);
+            float _ch8 = paintCanvas$mil(k, 8.0);
+            c.line(bx - _ch8, by + _ch8 * 0.6F, bx, by, wThin, dimColor);
+            c.line(bx + _ch8, by + _ch8 * 0.6F, bx, by, wThin, dimColor);
             r = paintCanvas$mil(k, 48.0);
             c.ring(px, py, r, baseStroke, color, paintCanvas$segs(targetSize, logicalSpan, r));
             c.arc(px, py, r - paintCanvas$mil(k, 4.0), RangesKt.coerceAtLeast(r - paintCanvas$mil(k, 4.0) - wBold, 0.0F), 0.0, 225.0, color, 40);
@@ -641,10 +641,10 @@ public final class GunsightPainter {
             }
             break;
          case HELI_M73:
-            float r1 = paintCanvas$mil(k, 40.0);
-            float r2 = paintCanvas$mil(k, 80.0);
-            c.ring(bx, by, r1, baseStroke, color, paintCanvas$segs(targetSize, logicalSpan, r1));
-            c.ring(bx, by, r2, wThin, color, paintCanvas$segs(targetSize, logicalSpan, r2));
+            float _r1m = paintCanvas$mil(k, 40.0);
+            float _r2m = paintCanvas$mil(k, 80.0);
+            c.ring(bx, by, _r1m, baseStroke, color, paintCanvas$segs(targetSize, logicalSpan, _r1m));
+            c.ring(bx, by, _r2m, wThin, color, paintCanvas$segs(targetSize, logicalSpan, _r2m));
             paintCanvas$hollowDot(c, dotOut, dotIn, color, bx, by);
             c.line(bx - paintCanvas$mil(k, 96.0), by, bx - paintCanvas$mil(k, 8.0), by, wThin, color);
             c.line(bx + paintCanvas$mil(k, 8.0), by, bx + paintCanvas$mil(k, 96.0), by, wThin, color);
@@ -722,17 +722,17 @@ public final class GunsightPainter {
             c.ring(bx, by, r, baseStroke, color, paintCanvas$segs(targetSize, logicalSpan, r));
             paintCanvas$hollowDot(c, dotOut, dotIn, color, bx, by);
             double[] deg = new double[]{0.0, 90.0, 180.0, 270.0};
-            double[] r2 = deg;
+            double[] _r2arr = deg;
             int var103 = 0;
 
             for (int a = deg.length; var103 < a; var103++) {
-               double degx = r2[var103];
+               double degx = _r2arr[var103];
                c.tick(bx, by, degx, r - paintCanvas$mil(k, 14.0), r + paintCanvas$mil(k, 10.0), wMain, color);
             }
 
             c.line(bx, by + r + paintCanvas$mil(k, 10.0), bx, by + paintCanvas$mil(k, 94.0), wThin, color);
             deg = new double[]{65.0, 80.0, 94.0};
-            r2 = deg;
+            _r2arr = deg;
             int var105 = 0;
 
             for (int var153 = deg.length; var105 < var153; var105++) {

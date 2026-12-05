@@ -335,12 +335,12 @@ public final class RunningGearProfiles {
                if (!Float.isInfinite(var42) && !Float.isNaN(var42)) {
                   float var43 = raw.getLinkHalfThickness();
                   if (0.0F <= var43 ? var43 <= 64.0F : false) {
-                     var91 = 1;
+                     var91 = true;
                      break label201;
                   }
                }
 
-               var91 = 0;
+               var91 = false;
             }
 
             if (!var91) {
@@ -391,8 +391,9 @@ public final class RunningGearProfiles {
                      Intrinsics.checkNotNullExpressionValue(var92, "<get-values>(...)");
                      var $this$count$iv = var92;
                      int $i$f$count = 0;
+                     int _explicitSideCount;
                      if (((Collection)$this$count$iv).isEmpty()) {
-                        var91 = 0;
+                        _explicitSideCount = 0;
                      } else {
                         int count$iv = 0;
 
@@ -406,10 +407,10 @@ public final class RunningGearProfiles {
                            }
                         }
 
-                        var91 = count$iv;
+                        _explicitSideCount = count$iv;
                      }
 
-                     $i$f$enumValue = var91;
+                     $i$f$enumValue = _explicitSideCount;
                      RunningGearResource.TrackPath var94 = raw.getPath();
                      TrackPathProfile var95;
                      if (var94 != null) {

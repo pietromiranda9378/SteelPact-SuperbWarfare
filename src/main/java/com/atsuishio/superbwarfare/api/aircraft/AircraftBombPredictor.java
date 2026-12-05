@@ -141,6 +141,7 @@ public final class AircraftBombPredictor {
             int $i$f$firstOrNull = 0;
             Iterator remaining = $this$firstOrNull$iv.iterator();
 
+            JsonObject var50 = null;
             while (true) {
                if (remaining.hasNext()) {
                   Object element$iv = remaining.next();
@@ -150,16 +151,15 @@ public final class AircraftBombPredictor {
                      continue;
                   }
 
-                  var10000 = (String)element$iv;
+                  var50 = it;
                   break;
                }
 
-               var10000 = null;
+               var50 = null;
                break;
             }
 
-            JsonObject var50 = (JsonObject)var10000;
-            if ((JsonObject)var10000 == null) {
+            if (var50 == null) {
                return null;
             } else {
                JsonObject mount = var50;
@@ -316,7 +316,7 @@ public final class AircraftBombPredictor {
       } else {
          Block var5 = Block.COLLIDER;
          Fluid var6 = Fluid.NONE;
-         BlockHitResult hit = level.clip(new ClipContext(from, to, source, var5, var6) {
+         BlockHitResult hit = level.clip(new ClipContext(from, to, var5, var6, source) {
             public VoxelShape getBlockShape(BlockState state, BlockGetter getter, BlockPos pos) {
                Intrinsics.checkNotNullParameter(state, "state");
                Intrinsics.checkNotNullParameter(getter, "getter");
@@ -429,13 +429,13 @@ public final class AircraftBombPredictor {
                         && !Double.isNaN(gravity)
                         && !Double.isInfinite(drag)
                         && !Double.isNaN(drag)) {
-                        point = origin;
+                        Vec3 _pt = origin;
                         Vec3 velocity = motion;
 
                         for (int tick = 0; tick < 600; tick++) {
-                           Vec3 next = point.add(velocity);
+                           Vec3 next = _pt.add(velocity);
                            Intrinsics.checkNotNull(next);
-                           AircraftBombPredictor.Hit hit = (AircraftBombPredictor.Hit)segment.invoke(point, next);
+                           AircraftBombPredictor.Hit hit = (AircraftBombPredictor.Hit)segment.invoke(_pt, next);
                            if (hit == AircraftBombPredictor.Hit.UNKNOWN) {
                               return null;
                            }
@@ -444,7 +444,7 @@ public final class AircraftBombPredictor {
                               return hit.getPoint();
                            }
 
-                           point = next;
+                           _pt = next;
                            velocity = AircraftBombFlight.afterPredictedAirStep(velocity, gravity, drag, retarder);
                         }
 

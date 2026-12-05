@@ -108,9 +108,8 @@ public final class PhysicalBoundsIndex<T> {
             Iterator var23 = var27;
 
             while (var23.hasNext()) {
-               var27 = (Iterator)var23.next();
-               Intrinsics.checkNotNullExpressionValue(var27, "next(...)");
-               PhysicalBoundsIndex.Entry entry = (PhysicalBoundsIndex.Entry)var27;
+               PhysicalBoundsIndex.Entry entry = (PhysicalBoundsIndex.Entry)var23.next();
+               Intrinsics.checkNotNullExpressionValue(entry, "next(...)");
                query$offer(bounds, seen, out, entry);
             }
 
@@ -160,7 +159,8 @@ public final class PhysicalBoundsIndex<T> {
             Collection var10000 = this.entries.values();
             Intrinsics.checkNotNullExpressionValue(var10000, "<get-values>(...)");
 
-            for (PhysicalBoundsIndex.Entry entry : CollectionsKt.toList(var10000)) {
+            for (Object _entryObj : CollectionsKt.toList(var10000)) {
+               PhysicalBoundsIndex.Entry entry = (PhysicalBoundsIndex.Entry)_entryObj;
                Intrinsics.checkNotNull(entry);
                query$offer(bounds, seen, out, entry);
             }
@@ -236,15 +236,13 @@ public final class PhysicalBoundsIndex<T> {
       if (var10000 != null) {
          Object owner = var10000;
          if (entry.getBounds().intersects($bounds)) {
-            var10000 = (HashSet)seen.element;
-            if ((HashSet)seen.element == null) {
+            HashSet unique = (HashSet)seen.element;
+            if (unique == null) {
                HashSet var6 = new HashSet();
                int $i$a$_also_PhysicalBoundsIndex$query$offer$unique$1 = 0;
                seen.element = var6;
-               var10000 = var6;
+               unique = var6;
             }
-
-            HashSet unique = (HashSet)var10000;
             if (unique.add(entry)) {
                var10000 = (ArrayList)out.element;
                if ((ArrayList)out.element == null) {

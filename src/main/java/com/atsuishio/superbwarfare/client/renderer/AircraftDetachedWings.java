@@ -740,14 +740,12 @@ public final class AircraftDetachedWings {
                   int i = 0;
 
                   for (int var71 = fragments.size(); i < var71; i++) {
-                     var104 = (Collection)fragments.get(i);
-                     Intrinsics.checkNotNullExpressionValue(var104, "get(...)");
-                     AircraftDetachedWings.Part a = (AircraftDetachedWings.Part)var104;
+                     AircraftDetachedWings.Part a = (AircraftDetachedWings.Part)fragments.get(i);
+                     Intrinsics.checkNotNullExpressionValue(a, "get(...)");
 
                      for (int j = 0; j < i; j++) {
-                        var104 = (Collection)fragments.get(j);
-                        Intrinsics.checkNotNullExpressionValue(var104, "get(...)");
-                        AircraftDetachedWings.Part b = (AircraftDetachedWings.Part)var104;
+                        AircraftDetachedWings.Part b = (AircraftDetachedWings.Part)fragments.get(j);
+                        Intrinsics.checkNotNullExpressionValue(b, "get(...)");
                         if (Intrinsics.areEqual(a.getOwner(), b.getOwner())) {
                            Vec3 var111 = AircraftDebrisContact.INSTANCE
                               .separation(
@@ -824,9 +822,8 @@ public final class AircraftDetachedWings {
                Iterator var38 = var116;
 
                while (var38.hasNext()) {
-                  var104 = (Collection)var38.next();
-                  Intrinsics.checkNotNullExpressionValue(var104, "next(...)");
-                  AircraftDetachedWings.Part partx = (AircraftDetachedWings.Part)var104;
+                  AircraftDetachedWings.Part partx = (AircraftDetachedWings.Part)var38.next();
+                  Intrinsics.checkNotNullExpressionValue(partx, "next(...)");
                   if (partx.getMotion().getImpacted()) {
                      AircraftDebrisMotion.depenetrate$default(partx.getMotion(), surface, 0, 2, null);
                   }
@@ -864,9 +861,9 @@ public final class AircraftDetachedWings {
             RenderSystem.setShaderFogStart(18000.0F);
             RenderSystem.setShaderFogEnd(far);
 
-            for (AircraftDetachedWings.Visual var10000 : pieces.values()) {
-               Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-               AircraftDetachedWings.Part part = (AircraftDetachedWings.Part)var10000;
+            for (Object _partObj : pieces.values()) {
+               AircraftDetachedWings.Part part = (AircraftDetachedWings.Part)_partObj;
+               Intrinsics.checkNotNullExpressionValue(part, "next(...)");
                AircraftDebrisMotion motion = part.getMotion();
                Vec3 position = motion.getPreviousPosition().lerp(motion.getPosition(), event.getPartialTick());
                if (!(position.distanceToSqr(camera) > 2.6843545E8F)) {

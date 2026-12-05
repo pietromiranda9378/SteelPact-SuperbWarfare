@@ -115,7 +115,8 @@ public final class VehicleReticles {
       Intrinsics.checkNotNullExpressionValue(var10000, "listResources(...)");
       SortedMap all = MapsKt.toSortedMap(var10000);
 
-      for (ResourceLocation location : all.keySet()) {
+      for (Object _locObj : all.keySet()) {
+         ResourceLocation location = (ResourceLocation)_locObj;
          String var22 = location.getPath();
          Intrinsics.checkNotNullExpressionValue(var22, "getPath(...)");
          if (!StringsKt.startsWith(var22, "vehicle_reticles/families/", false)
@@ -162,7 +163,8 @@ public final class VehicleReticles {
             if (Intrinsics.areEqual(locationx.getPath(), "vehicle_reticles/assignments.json")) {
                Intrinsics.checkNotNull(locationx);
 
-               for (VehicleReticleAssignment entry : (List)this.parse(locationx, () -> VehicleReticles.load$lambda$6(resource, families))) {
+               for (Object _entObj : (List)this.parse(locationx, () -> VehicleReticles.load$lambda$6(resource, families))) {
+                  VehicleReticleAssignment entry = (VehicleReticleAssignment)_entObj;
                   String namespace = StringsKt.substringBefore(entry.getVehicleId(), ':', entry.getVehicleId());
                   if (!Intrinsics.areEqual(namespace, locationx.getNamespace())) {
                      throw new IllegalStateException(locationx + " assigns " + entry.getVehicleId() + ": each mod lists only its own vehicles");
@@ -268,7 +270,7 @@ public final class VehicleReticles {
       Iterable $this$sortedBy$iv = destination$iv$ivx.values();
       capacity$iv = 0;
 
-      for (VehicleReticles.ArmedVehicle vehicle : CollectionsKt.sortedWith($this$sortedBy$iv, new VehicleReticles$coverageProblems$$inlined$sortedBy$1())) {
+      for (VehicleReticles.ArmedVehicle vehicle : CollectionsKt.sortedWith((Iterable<VehicleReticles.ArmedVehicle>)$this$sortedBy$iv, java.util.Comparator.comparing((VehicleReticles.ArmedVehicle _v) -> _v.getId()))) {
          Iterator var26 = vehicle.getSeats().iterator();
          int var29 = 0;
 
@@ -287,7 +289,7 @@ public final class VehicleReticles {
       Iterable $this$sortedBy$ivx = state.getAssignments().values();
       capacity$iv = 0;
 
-      for (VehicleReticleAssignment assignment : CollectionsKt.sortedWith($this$sortedBy$ivx, new VehicleReticles$coverageProblems$$inlined$sortedBy$2())) {
+      for (VehicleReticleAssignment assignment : CollectionsKt.sortedWith((Iterable<VehicleReticleAssignment>)$this$sortedBy$ivx, java.util.Comparator.comparing((VehicleReticleAssignment _a) -> _a.getVehicleId()))) {
          VehicleReticles.ArmedVehicle vehicle = (VehicleReticles.ArmedVehicle)inScope.get(assignment.getVehicleId());
          if (vehicle == null) {
             problems.add(assignment.getVehicleId() + " has a reticle assignment but no loaded vehicle data of a type that aims through the vehicle sight");
@@ -298,7 +300,8 @@ public final class VehicleReticles {
                if (var39 == null || var39.isEmpty()) {
                   problems.add(assignment.getVehicleId() + " assigns seat " + seat.getSeat() + ", which has no weapon");
                } else {
-                  for (String name : SetsKt.minus(seat.getWeapons().keySet(), CollectionsKt.toSet(weapons))) {
+                  for (Object _nObj : SetsKt.minus(seat.getWeapons().keySet(), CollectionsKt.toSet(weapons))) {
+                     String name = (String)_nObj;
                      problems.add(assignment.getVehicleId() + " seat " + seat.getSeat() + " assigns weapon '" + name + "', which that seat does not have");
                   }
                }

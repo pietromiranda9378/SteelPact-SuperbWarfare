@@ -337,11 +337,11 @@ public final class AvionicsPagesPainter {
             .text(g, label, RadarDisplayPainter.INSTANCE.buttonX(var14), 18.0F, 1.55F, var14 == 0 ? p.getWhite() : p.getCyan(), DisplayDraw.Align.CENTER);
       }
 
-      String[] fStr = new String[]{"РЕЖ", "НП", "СПО", "РЛС", "ВООР"};
-      bottom = fStr;
+      String[] bottomArr = new String[]{"РЕЖ", "НП", "СПО", "РЛС", "ВООР"};
+      bottom = bottomArr;
       int var17 = 0;
 
-      for (int cStr = fStr.length; var17 < cStr; var17++) {
+      for (int cStr = bottomArr.length; var17 < cStr; var17++) {
          String label = bottom[var17];
          DisplayDraw.INSTANCE
             .text(g, label, RadarDisplayPainter.INSTANCE.buttonX(var17), 495.0F, 1.5F, var17 == 2 ? p.getWhite() : p.getCyan(), DisplayDraw.Align.CENTER);
@@ -420,11 +420,11 @@ public final class AvionicsPagesPainter {
          }
       }
 
-      String[] fStrx = new String[]{"SWAP", "HSI", theme.getEwHeader(), theme.getRadarHeader(), theme.getStoresHeader()};
-      bottom = fStrx;
+      String[] bottomArr2 = new String[]{"SWAP", "HSI", theme.getEwHeader(), theme.getRadarHeader(), theme.getStoresHeader()};
+      bottom = bottomArr2;
       int var34 = 0;
 
-      for (int cStr = fStrx.length; var34 < cStr; var34++) {
+      for (int cStr = bottomArr2.length; var34 < cStr; var34++) {
          String label = bottom[var34];
          DisplayDraw.INSTANCE
             .text(g, label, RadarDisplayPainter.INSTANCE.buttonX(var34), 495.0F, 1.5F, var34 == 2 ? p.getWhite() : p.getCyan(), DisplayDraw.Align.CENTER);

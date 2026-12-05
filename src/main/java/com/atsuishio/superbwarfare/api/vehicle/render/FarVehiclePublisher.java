@@ -146,8 +146,11 @@ public final class FarVehiclePublisher {
                            SequencesKt.mapNotNull(CollectionsKt.asSequence(FarTerrainServer.INSTANCE.selectedIds(player)), _a0 -> FarVehiclePublisher.tick$lambda$5(byId$delegate, _a0)),
                            _a0 -> FarVehiclePublisher.tick$lambda$6(level, _a0)
                         );
-                        Comparator selected = new FarVehiclePublisher$tick$$inlined$compareBy$1(player);
-                        Sequence var34 = SequencesKt.sortedWith(var33, new FarVehiclePublisher$tick$$inlined$thenBy$1(selected));
+                        Comparator<VehicleEntity> selected = (a, b) -> {
+                           int c = Double.compare(a.distanceToSqr((Entity)player), b.distanceToSqr((Entity)player));
+                           return c != 0 ? c : Integer.compare(a.getId(), b.getId());
+                        };
+                        Sequence var34 = SequencesKt.sortedWith(var33, selected);
                         Intrinsics.checkNotNull(limit);
                         var32 = SequencesKt.toList(SequencesKt.mapNotNull(SequencesKt.take(var34, limit), _a0 -> FarVehiclePublisher.tick$lambda$10(player, captured, ((VehicleEntity)_a0))));
                      }
@@ -155,14 +158,13 @@ public final class FarVehiclePublisher {
                      List updates = var32;
                      List selected = FarTerrainServer.INSTANCE.frame(player, updates);
                      Collection $this$forEachIndexed$iv = CollectionsKt.chunked(selected, 16);
+                     List parts;
                      if ($this$forEachIndexed$iv.isEmpty()) {
                         int $i$a$_ifEmpty_FarVehiclePublisher$tick$parts$1 = 0;
-                        var10000 = CollectionsKt.listOf(CollectionsKt.emptyList());
+                        parts = CollectionsKt.listOf(CollectionsKt.emptyList());
                      } else {
-                        var10000 = $this$forEachIndexed$iv;
+                        parts = (List)$this$forEachIndexed$iv;
                      }
-
-                     List parts = (List)var10000;
                      Entity var36 = (Entity)player;
                      Object[] var27 = new Object[16];
                      var27[0] = "sequence";
@@ -344,7 +346,7 @@ public final class FarVehiclePublisher {
    private static final VehicleEntity tick$lambda$5(Lazy $byId$delegate, UUID it) {
       Intrinsics.checkNotNullParameter($byId$delegate, "$byId$delegate");
       Intrinsics.checkNotNullParameter(it, "it");
-      return tick$lambda$4($byId$delegate).get(it);
+      return (VehicleEntity)tick$lambda$4($byId$delegate).get(it);
    }
 
    private static final boolean tick$lambda$6(ServerLevel $level, VehicleEntity it) {

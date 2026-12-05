@@ -1289,9 +1289,9 @@ public final class ProjectileProfiles {
                   Intrinsics.checkNotNull(combatTag);
                   String key$iv = "HullDamageClass";
                   int $i$f$readRequiredEnum = 0;
-                  Enum var83;
+                  ProjectileHullDamageClass var85 = null;
                   if (!combatTag.contains(key$iv, 8)) {
-                     var83 = null;
+                     var85 = null;
                   } else {
                      String name$iv = combatTag.getString(key$iv);
                      Object[] $this$firstOrNull$iv$iv = ProjectileHullDamageClass.values();
@@ -1299,7 +1299,6 @@ public final class ProjectileProfiles {
                      int var15 = 0;
                      int var16 = $this$firstOrNull$iv$iv.length;
 
-                     ProjectileHullDamageClass var85 = null;
                      while (true) {
                         if (var15 < var16) {
                            Object element$iv$iv = $this$firstOrNull$iv$iv[var15];

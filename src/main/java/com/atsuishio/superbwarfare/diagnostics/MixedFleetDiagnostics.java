@@ -400,7 +400,7 @@ public final class MixedFleetDiagnostics {
                   if (loaded) {
                      for (JsonObject mount : AircraftArmamentRegistry.INSTANCE.mounts(definition)) {
                         String key = mount.get("Id").getAsString();
-                        JsonArray _allowedArr = mount.getAsJsonArray("AllowedStores");
+                        var _allowedArr = mount.getAsJsonArray("AllowedStores");
                         Intrinsics.checkNotNullExpressionValue(_allowedArr, "getAsJsonArray(...)");
                         Iterable $this$mapNotNull$iv = (Iterable)_allowedArr;
                         int $i$f$mapNotNull = 0;
@@ -471,8 +471,8 @@ public final class MixedFleetDiagnostics {
                            int $i$a$_firstOrNull_MixedFleetDiagnostics$Run$fit$chosen$1 = 0;
                            String idx = (String)var65.component1();
                            JsonObject store = (JsonObject)var65.component2();
-                           var10000 = store.get("MassKg");
-                           double var82 = var10000 != null ? var10000.getAsDouble() : 0.0;
+                           var _massEl = store.get("MassKg");
+                           double var82 = _massEl != null ? _massEl.getAsDouble() : 0.0;
                            JsonElement var10001 = store.get("Capacity");
                            double mass = var82 * (var10001 != null ? var10001.getAsInt() : 1);
                            Set var83 = choices.keySet();
