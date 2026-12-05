@@ -145,9 +145,8 @@ public final class AircraftSurfaceSmoke {
             if (tick % 4L == 0L) {
                remaining = 32;
 
-               for (ClientLevel var17 : seen.keySet()) {
-                  Intrinsics.checkNotNullExpressionValue(var17, "next(...)");
-                  VehicleEntity vehicle = (VehicleEntity)var17;
+               for (VehicleEntity vehicle : (java.util.Set<VehicleEntity>)seen.keySet()) {
+                  Intrinsics.checkNotNullExpressionValue(vehicle, "next(...)");
                   ResourceLocation[] id = new ResourceLocation[]{AircraftSurfaceModules.WING_LEFT, AircraftSurfaceModules.WING_RIGHT};
 
                   for (ResourceLocation idx : CollectionsKt.listOf(id)) {
@@ -157,24 +156,25 @@ public final class AircraftSurfaceSmoke {
 
                      if (this.damaged(vehicle, idx)) {
                         Vec3 point = AircraftSurfaceModules.INSTANCE.smokeEmissionPosition(vehicle, idx, 1.0F);
+                        Particle _p;
                         if (point != null) {
                            int $i$a$_let_AircraftSurfaceSmoke$tick$particle$1 = 0;
-                           var17 = mc.particleEngine.createParticle((ParticleOptions)ParticleTypes.LARGE_SMOKE, point.x, point.y, point.z, 0.0, 0.035, 0.0);
+                           _p = mc.particleEngine.createParticle((ParticleOptions)ParticleTypes.LARGE_SMOKE, point.x, point.y, point.z, 0.0, 0.035, 0.0);
                         } else {
-                           var17 = null;
+                           _p = null;
                         }
 
-                        Particle particle = (Particle)var17;
+                        Particle particle = _p;
                         if (EliteDiagnostics.isClientEnabled()) {
-                           var17 = mc.level;
+                           ClientLevel _lvl = mc.level;
                            Intrinsics.checkNotNull(mc.level);
-                           if (var17.getGameTime() >= nextEmitDiagnostic) {
-                              var17 = mc.level;
+                           if (_lvl.getGameTime() >= nextEmitDiagnostic) {
+                              _lvl = mc.level;
                               Intrinsics.checkNotNull(mc.level);
-                              nextEmitDiagnostic = var17.getGameTime() + 20;
-                              var17 = mc.level;
+                              nextEmitDiagnostic = _lvl.getGameTime() + 20;
+                              _lvl = mc.level;
                               Intrinsics.checkNotNull(mc.level);
-                              long var22 = var17.getGameTime();
+                              long var22 = _lvl.getGameTime();
                               Object[] var10 = new Object[]{"vehicle", vehicle.getUUID(), "surface", idx, "point", point, "created", particle != null};
                               EliteDiagnostics.recordClient(var22, "aircraft_surface_smoke", "EMIT", var10);
                            }

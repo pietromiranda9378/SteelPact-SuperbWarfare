@@ -124,7 +124,7 @@ public final class AircraftSurfaceTestScenario {
          LiteralArgumentBuilder branch = Commands.literal(verbx);
 
          for (ResourceLocation id : AircraftSurfaceModules.ids) {
-            branch.then(Commands.literal(id.getPath()).executes(_a0 -> AircraftSurfaceTestScenario.register$lambda$4(verb, id, _a0)));
+            branch.then(Commands.literal(id.getPath()).executes(_a0 -> AircraftSurfaceTestScenario.register$lambda$4(verbx, id, _a0)));
          }
 
          root.then((ArgumentBuilder)branch);
@@ -852,28 +852,31 @@ public final class AircraftSurfaceTestScenario {
 
             Vec3 var10001;
             Vec3 var10002;
+            Vec3 _pFound = null;
+            VehicleEntity _tgt = null;
             do {
-               Object var10000 = null;
+               _tgt = null;
                if (!direction.hasNext()) {
                   throw new NoSuchElementException("Collection contains no element matching the predicate.");
                }
 
                Object _elem_861 = direction.next();
                Vec3 p = (Vec3)_elem_861;
+               _pFound = p;
                int $i$a$_first_AircraftSurfaceTestScenario$Run$fire$center$2 = 0;
-               var10000 = this.target;
+               _tgt = this.target;
                if (this.target == null) {
                   Intrinsics.throwUninitializedPropertyAccessException("target");
-                  var10000 = null;
+                  _tgt = null;
                }
 
                var10001 = p.add(0.0, 0.0, -6.0);
                Intrinsics.checkNotNullExpressionValue(var10001, "add(...)");
                var10002 = p.add(0.0, 0.0, 6.0);
                Intrinsics.checkNotNullExpressionValue(var10002, "add(...)");
-            } while (AircraftSurfaceModules.clipProjectile(var10000, var10001, var10002) != null);
+            } while (AircraftSurfaceModules.clipProjectile(_tgt, var10001, var10002) != null);
 
-            var39 = (Vec3)destination$iv$iv;
+            var39 = _pFound;
          } else {
             VehicleEntity var40 = this.target;
             if (this.target == null) {
@@ -1042,7 +1045,7 @@ public final class AircraftSurfaceTestScenario {
       }
 
       private final String states() {
-         return CollectionsKt.joinToString((Iterable)AircraftSurfaceModules.ids, ";", "", "", -1, "...", _a0 -> AircraftSurfaceTestScenario.Run.states$lambda$12(this, _a0));
+         return CollectionsKt.joinToString((Iterable)AircraftSurfaceModules.ids, ";", "", "", -1, "...", _a0 -> AircraftSurfaceTestScenario.Run.states$lambda$12(this, (ResourceLocation)_a0));
       }
 
       private final void status() {

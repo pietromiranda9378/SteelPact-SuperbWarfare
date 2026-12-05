@@ -114,11 +114,11 @@ public final class FarProjectileTestScenario {
          String[] cover = new String[]{"clear", "wall", "denied"};
 
          for (String coverx : CollectionsKt.listOf(cover)) {
-            branch.then(Commands.literal(coverx).executes(_a0 -> FarProjectileTestScenario.register$lambda$1(kind, cover, _a0)));
+            branch.then(Commands.literal(coverx).executes(_a0 -> FarProjectileTestScenario.register$lambda$1(kindx, coverx, _a0)));
          }
 
          if (Intrinsics.areEqual(kindx, "bullet")) {
-            branch.then(Commands.literal("aircraft").executes(_a0 -> FarProjectileTestScenario.register$lambda$2(kind, _a0)));
+            branch.then(Commands.literal("aircraft").executes(_a0 -> FarProjectileTestScenario.register$lambda$2(kindx, _a0)));
          }
 
          command.then((ArgumentBuilder)branch);
@@ -1203,6 +1203,7 @@ public final class FarProjectileTestScenario {
             int $i$f$firstOrNull = 0;
             Iterator belt = $this$firstOrNull$iv.iterator();
 
+            OBB _bodyObb = null;
             while (true) {
                if (belt.hasNext()) {
                   Object element$iv = belt.next();
@@ -1212,16 +1213,16 @@ public final class FarProjectileTestScenario {
                      continue;
                   }
 
-                  var10000 = (VehicleEntity)element$iv;
+                  _bodyObb = it;
                   break;
                }
 
-               var10000 = null;
+               _bodyObb = null;
                break;
             }
 
-            OBB var47 = (OBB)var10000;
-            if ((OBB)var10000 == null) {
+            OBB var47 = _bodyObb;
+            if (var47 == null) {
                throw new IllegalStateException("No BODY OBB".toString());
             } else {
                OBB body = var47;

@@ -554,15 +554,15 @@ public final class BombImpactPredictorDiagnostics {
                   JsonObject definition = var70;
                   Iterable $this$firstOrNull$iv = AircraftArmamentRegistry.INSTANCE.mounts(definition);
                   int $i$f$firstOrNull = 0;
-                  Iterator offset = $this$firstOrNull$iv.iterator();
+                  Iterator _itMount = $this$firstOrNull$iv.iterator();
 
                   while (true) {
-                     if (!offset.hasNext()) {
+                     if (!_itMount.hasNext()) {
                         var74 = null;
                         break;
                      }
 
-                     Object element$iv = offset.next();
+                     Object element$iv = _itMount.next();
                      JsonObject pair = (JsonObject)element$iv;
                      int $i$a$_firstOrNull_BombImpactPredictorDiagnostics$Run$release$mount$1 = 0;
                      JsonArray var71 = pair.getAsJsonArray("AllowedStores");
@@ -608,7 +608,8 @@ public final class BombImpactPredictorDiagnostics {
                      throw new IllegalStateException("No su_25 mount carries berts_vehicle_pack:fab_250".toString());
                   } else {
                      net.minecraft.world.phys.Vec3 mountPoint = null;
-                     Object var77 = null;
+                     Vec3 var77 = null;
+                     Vec3 offset = null;
                      label193: {
                         JsonObject mountx = var75;
                         String key = mountx.get("Id").getAsString();

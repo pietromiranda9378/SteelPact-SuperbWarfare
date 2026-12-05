@@ -411,7 +411,7 @@ public final class TestAircraftManager {
    public final String terminate(@NotNull MinecraftServer server) {
       Intrinsics.checkNotNullParameter(server, "server");
       HashSet removed = new HashSet();
-      Collection var10000 = runs.values();
+      Collection<TestAircraftManager.Run> var10000 = runs.values();
       Intrinsics.checkNotNullExpressionValue(var10000, "<get-values>(...)");
 
       for (TestAircraftManager.Run run : CollectionsKt.toList(var10000)) {
@@ -424,7 +424,7 @@ public final class TestAircraftManager {
       }
 
       for (ServerLevel level : server.getAllLevels()) {
-         Iterable var9 = level.getAllEntities();
+         Iterable<Entity> var9 = level.getAllEntities();
          Intrinsics.checkNotNullExpressionValue(var9, "getAllEntities(...)");
 
          for (Entity entity : CollectionsKt.toList(var9)) {
@@ -464,7 +464,7 @@ public final class TestAircraftManager {
          var19 = (LinkedHashSet)destination$iv;
       }
 
-      LinkedHashSet needed = var19;
+      LinkedHashSet<ChunkPos> needed = var19;
 
       for (ChunkPos old : SetsKt.minus(run.getTickets(), needed)) {
          run.getLevel().getChunkSource().removeRegionTicket(ticket, old, 2, vehicle.getUUID());
@@ -521,7 +521,7 @@ public final class TestAircraftManager {
    public final void tick(@NotNull ServerTickEvent event) {
       Intrinsics.checkNotNullParameter(event, "event");
       if (event.phase == Phase.START && !runs.isEmpty()) {
-         Collection var10000 = runs.values();
+         Collection<TestAircraftManager.Run> var10000 = runs.values();
          Intrinsics.checkNotNullExpressionValue(var10000, "<get-values>(...)");
 
          for (TestAircraftManager.Run run : CollectionsKt.toList(var10000)) {

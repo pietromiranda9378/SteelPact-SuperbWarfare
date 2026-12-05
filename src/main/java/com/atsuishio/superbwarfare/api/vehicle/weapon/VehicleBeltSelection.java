@@ -171,7 +171,11 @@ public final class VehicleBeltSelection {
          List base = (List)destination$iv$iv;
          Iterable $this$groupingBy$iv = base;
          int $i$f$groupingBy = 0;
-         Map $this$filterValues$iv = GroupingKt.eachCount(new VehicleBeltSelection$singleShells$$inlined$groupingBy$1($this$groupingBy$iv));
+         LinkedHashMap<String, Integer> _counts = new LinkedHashMap<>();
+         for (Object _el : $this$groupingBy$iv) {
+            _counts.merge((String)_el, 1, Integer::sum);
+         }
+         Map $this$filterValues$iv = _counts;
          $i$f$groupingBy = 0;
          LinkedHashMap result$iv = new LinkedHashMap();
 
@@ -565,6 +569,7 @@ public final class VehicleBeltSelection {
                int $i$f$firstOrNull = 0;
                Iterator $i$f$firstOrNullx = $this$firstOrNull$iv.iterator();
 
+               VehicleBeltSelection.Belt _foundBelt = null;
                while (true) {
                   if ($i$f$firstOrNullx.hasNext()) {
                      Object element$iv = $i$f$firstOrNullx.next();
@@ -574,20 +579,21 @@ public final class VehicleBeltSelection {
                         continue;
                      }
 
-                     var10000 = (GunData)element$iv;
+                     _foundBelt = it;
                      break;
                   }
 
-                  var10000 = null;
+                  _foundBelt = null;
                   break;
                }
 
-               VehicleBeltSelection.Belt var25 = (VehicleBeltSelection.Belt)var10000;
-               if ((VehicleBeltSelection.Belt)var10000 != null) {
+               VehicleBeltSelection.Belt var25 = _foundBelt;
+               if (var25 != null) {
                   int primary = var25.getIndex();
                   Iterable var19 = belts;
                   boolean var20 = false;
                   Iterator var21 = var19.iterator();
+                  VehicleBeltSelection.Belt _secBelt = null;
 
                   while (true) {
                      if (var21.hasNext()) {
@@ -598,15 +604,15 @@ public final class VehicleBeltSelection {
                            continue;
                         }
 
-                        var10000 = (GunData)element$iv;
+                        _secBelt = it;
                         break;
                      }
 
-                     var10000 = null;
+                     _secBelt = null;
                      break;
                   }
 
-                  int secondary = (VehicleBeltSelection.Belt)var10000 != null ? ((VehicleBeltSelection.Belt)var10000).getIndex() : -1;
+                  int secondary = _secBelt != null ? _secBelt.getIndex() : -1;
                   if (primary != data.selectedAmmoType.get() || secondary != secondary(data) || !configured(data)) {
                      this.apply(vehicle, weapon, primary, secondary);
                   }

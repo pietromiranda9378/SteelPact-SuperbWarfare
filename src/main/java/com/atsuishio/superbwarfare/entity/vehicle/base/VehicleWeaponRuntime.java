@@ -202,7 +202,7 @@ public final class VehicleWeaponRuntime {
                      int $i$a$_execute_VehicleWeaponRuntime$fireInternal$3 = 0;
                      ObjectRef result = new ObjectRef();
                      result.element = ShotResult.Companion.rejected(ShotRejectionReason.CANNOT_SHOOT, ((VehicleMuzzleFrame)context$iv).getWeaponName());
-                     this.vehicle.modifyGunData(((VehicleMuzzleFrame)context$iv).getWeaponName(), _a0 -> VehicleWeaponRuntime.fireInternal$lambda$3$lambda$2(result, this, living, serverLevel, muzzle, targetEntityUuid, targetPos, _a0));
+                     this.vehicle.modifyGunData(((VehicleMuzzleFrame)context$iv).getWeaponName(), _a0 -> VehicleWeaponRuntime.fireInternal$lambda$3$lambda$2(result, this, living, serverLevel, (VehicleMuzzleFrame)context$iv, targetEntityUuid, targetPos, _a0));
                      ShotResult result$iv = (ShotResult)result.element;
                      if (result$iv.isAccepted()) {
                         int $i$a$_execute_VehicleWeaponRuntime$fireInternal$4 = 0;
@@ -787,23 +787,23 @@ public final class VehicleWeaponRuntime {
             return false;
          } else {
             int oldPrimary = oldx.getPrimary().get(seatIndex).intValue();
-            LinkedHashSet $this$forEach$iv = oldx.getSecondary().get(seatIndex);
-            int it = ((Number)$this$forEach$iv).intValue();
+            Integer _oldSecVal = oldx.getSecondary().get(seatIndex);
+            int it = _oldSecVal != null ? _oldSecVal.intValue() : -1;
             int $i$a$_takeIf_VehicleWeaponRuntime$applyWeaponSlotState$oldSecondary$1 = 0;
-            Integer oldSecondary = (Integer)(it >= 0 ? $this$forEach$iv : null);
+            Integer oldSecondary = it >= 0 ? _oldSecVal : null;
             this.vehicle.setSelectedWeapon(nextx.getPrimary());
             this.vehicle.setSecondaryWeapon(nextx.getSecondary());
-            $this$forEach$iv = new LinkedHashSet();
+            LinkedHashSet _withdraw = new LinkedHashSet();
             $i$a$_takeIf_VehicleWeaponRuntime$applyWeaponSlotState$oldSecondary$1 = 0;
             if (oldPrimary != primaryIndex) {
-               $this$forEach$iv.add(oldPrimary);
+               _withdraw.add(oldPrimary);
             }
 
             if (!Intrinsics.areEqual(oldSecondary, secondaryIndex) && oldSecondary != null) {
-               $this$forEach$iv.add(oldSecondary);
+               _withdraw.add(oldSecondary);
             }
 
-            Iterable var23 = $this$forEach$iv;
+            Iterable var23 = _withdraw;
             it = 0;
             var destination$iv$iv = new ArrayList();
             int $i$f$filterTo = 0;

@@ -358,6 +358,7 @@ public final class AircraftClusterBomb {
                   int $i$f$firstOrNull = 0;
                   Iterator aircraft = var21.iterator();
 
+                  VehicleEntity _targetFound = null;
                   while (true) {
                      if (aircraft.hasNext()) {
                         Object element$iv = aircraft.next();
@@ -371,16 +372,16 @@ public final class AircraftClusterBomb {
                            continue;
                         }
 
-                        var10000 = (ResolvedProjectileProfile)element$iv;
+                        _targetFound = vehicle;
                         break;
                      }
 
-                     var10000 = null;
+                     _targetFound = null;
                      break;
                   }
 
-                  VehicleEntity var32 = (VehicleEntity)var10000;
-                  if ((VehicleEntity)var10000 == null) {
+                  VehicleEntity var32 = _targetFound;
+                  if (var32 == null) {
                      return true;
                   }
 
@@ -428,7 +429,7 @@ public final class AircraftClusterBomb {
                   ProjectileProfiles.assign((Entity)child, profile);
                   if (level.addFreshEntity((Entity)child)) {
                      if (engagements != null) {
-                        Integer var36 = engagements.merge(target.getUUID(), 1, (_m0, _m1) -> ((Number)_m0).intValue() + ((Number)_m1).intValue());
+                        Integer var36 = (Integer)engagements.merge(target.getUUID(), 1, (_m0, _m1) -> ((Number)_m0).intValue() + ((Number)_m1).intValue());
                      }
 
                      tag.putInt("Shots", remaining - 1);
@@ -460,21 +461,11 @@ public final class AircraftClusterBomb {
    private final void burst(AerialBombEntity bomb, Vec3 at) {
       AircraftClusterBomb var3 = this;
 
-      Object $this$burst_u24lambda_u2416;
       try {
-         $this$burst_u24lambda_u2416 = var3;
          int $i$a$_runCatching_AircraftClusterBomb$burst$1 = 0;
          new CustomExplosion.Builder((Entity)bomb).attacker(bomb.getOwner()).damage(0.0F).radius(0.0F).position(at).tntEquivalent(1.0).keepBlock().explode();
-         $this$burst_u24lambda_u2416 = (AircraftClusterBomb)((Object)(Unit.INSTANCE));
       } catch (Throwable var7) {
-         $this$burst_u24lambda_u2416 = (AircraftClusterBomb)((Object)(ResultKt.createFailure(var7)));
-      }
-
-      Throwable var10000 = (($this$burst_u24lambda_u2416) instanceof kotlin.Result.Failure ? ((kotlin.Result.Failure)($this$burst_u24lambda_u2416)).exception : null);
-      if (var10000 != null) {
-         $this$burst_u24lambda_u2416 = var10000;
-         int $i$a$_onFailure_AircraftClusterBomb$burst$2 = 0;
-         AircraftMunitionDebug.log((Entity)bomb, "cluster opening burst failed: " + $this$burst_u24lambda_u2416.getMessage());
+         AircraftMunitionDebug.log((Entity)bomb, "cluster opening burst failed: " + var7.getMessage());
       }
    }
 

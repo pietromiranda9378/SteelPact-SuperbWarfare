@@ -561,29 +561,29 @@ public final class RoundParityScenario {
          Object[] var32 = new Object[]{field};
          Object base = var10000.invoke(unsafex, var32);
          Class[] seedField = new Class[]{Field.class};
-         var10000 = type.getMethod("staticFieldOffset", seedField);
+         Method _staticFieldOffset = type.getMethod("staticFieldOffset", seedField);
          Object[] var33 = new Object[]{field};
-         Method var39 = (Method)var10000.invoke(unsafex, var33);
-         Intrinsics.checkNotNull(var39, "null cannot be cast to non-null type kotlin.Long");
-         long offset = (Long)var39;
+         Object _offsetObj = _staticFieldOffset.invoke(unsafex, var33);
+         Intrinsics.checkNotNull(_offsetObj, "null cannot be cast to non-null type kotlin.Long");
+         long offset = ((Long)_offsetObj).longValue();
          Class[] var16 = new Class[]{Object.class, long.class};
-         var39 = type.getMethod("getObject", var16);
+         Method _getObjectM = type.getMethod("getObject", var16);
          Object[] var35 = new Object[]{base, offset};
-         var39 = (Method)var39.invoke(unsafex, var35);
-         Intrinsics.checkNotNull(var39, "null cannot be cast to non-null type java.util.Random");
-         Random random = (Random)var39;
+         Object _randomObj = _getObjectM.invoke(unsafex, var35);
+         Intrinsics.checkNotNull(_randomObj, "null cannot be cast to non-null type java.util.Random");
+         Random random = (Random)_randomObj;
          random.setSeed(101636897L + tick);
          Field seedFieldx = Thread.class.getDeclaredField("threadLocalRandomSeed");
          Class[] var18 = new Class[]{Field.class};
-         var39 = type.getMethod("objectFieldOffset", var18);
+         Method _objectFieldOffset = type.getMethod("objectFieldOffset", var18);
          Object[] var36 = new Object[]{seedFieldx};
-         var39 = (Method)var39.invoke(unsafex, var36);
-         Intrinsics.checkNotNull(var39, "null cannot be cast to non-null type kotlin.Long");
-         long seedOffset = (Long)var39;
+         Object _seedOffsetObj = _objectFieldOffset.invoke(unsafex, var36);
+         Intrinsics.checkNotNull(_seedOffsetObj, "null cannot be cast to non-null type kotlin.Long");
+         long seedOffset = ((Long)_seedOffsetObj).longValue();
          Class[] var21 = new Class[]{Object.class, long.class, long.class};
-         var39 = type.getMethod("putLong", var21);
+         Method _putLongM = type.getMethod("putLong", var21);
          Object[] var37 = new Object[]{Thread.currentThread(), seedOffset, 77722333L + tick};
-         var24 = ((Object)(var39.invoke(unsafex, var37)));
+         var24 = ((Object)(_putLongM.invoke(unsafex, var37)));
       } catch (Throwable var22) {
          var24 = ((Object)(ResultKt.createFailure(var22)));
       }
@@ -683,9 +683,13 @@ public final class RoundParityScenario {
       byte[] var12 = var11.digest(var10001);
       Intrinsics.checkNotNullExpressionValue(var12, "digest(...)");
       String hash = ArraysKt.joinToString(var12, "", "", "", -1, "...", RoundParityScenario::finish$lambda$14);
-      Iterable $this$groupingBy$iv = r.getLines();
-      int $i$f$groupingBy = 0;
-      Map counts = GroupingKt.eachCount(new RoundParityScenario$finish$$inlined$groupingBy$1($this$groupingBy$iv));
+      java.util.LinkedHashMap<String, Integer> counts = new java.util.LinkedHashMap<>();
+      for (Object _lineObj : r.getLines()) {
+         String _line = (String)_lineObj;
+         String[] _parts = _line.split(" ", -1);
+         String _key = 1 < _parts.length ? _parts[1] : "";
+         counts.merge(_key, 1, Integer::sum);
+      }
       Mod.LOGGER
          .info(
             "PARITY {} mode={} rounds={} peak_detached={} peak_in_level={} counts={} sha256={}",

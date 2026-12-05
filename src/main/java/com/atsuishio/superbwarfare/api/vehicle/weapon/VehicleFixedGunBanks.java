@@ -260,12 +260,13 @@ public final class VehicleFixedGunBanks {
 
                         VehicleWeaponScheduleProfile profile = resolved.getProfile();
                         Integer var41 = this.eventCapacity$superbwarfare(profile.getEventRpm());
+                        int _cap = 0;
                         if (var41 == null) {
                            return expand$refuse(reject, member.getWeaponName() + ": event rate " + profile.getEventRpm() + " out of range");
                         }
 
                         label163: {
-                           var30 = var41;
+                           _cap = var41;
                            $i$f$mapTo = member.getGunData().get(GunProp.RPM).intValue();
                            boolean var32 = this.allowsPodRocketChannel$superbwarfare(isPodChannelx, member.getGunData().get(GunProp.PROJECTILE).getItemId());
                            label126:
@@ -310,16 +311,15 @@ public final class VehicleFixedGunBanks {
                         Iterator var35 = var43;
 
                         while (var35.hasNext()) {
-                           var10000 = (SeatInfo)var35.next();
-                           Intrinsics.checkNotNullExpressionValue(var10000, "next(...)");
-                           String muzzle = (String)var10000;
+                           String muzzle = (String)var35.next();
+                           Intrinsics.checkNotNullExpressionValue(muzzle, "next(...)");
                            if (!muzzleOwners.add(muzzle)) {
                               return expand$refuse(reject, member.getWeaponName() + ": muzzle " + muzzle + " is shared");
                            }
                         }
 
                         if (podBank != null || primary || index == selection.getWeaponIndex()) {
-                           int var36 = Math.max(profile.getMaxCatchUpEvents(), var30);
+                           int var36 = Math.max(profile.getMaxCatchUpEvents(), _cap);
                            result.add(
                               ResolvedVehicleWeaponSchedule.copy$default(
                                  resolved,
@@ -494,9 +494,8 @@ public final class VehicleFixedGunBanks {
                }
 
                VehicleAttachmentInfo frame = var24;
-               var10000 = shootPos.getPositions().get(index);
-               Intrinsics.checkNotNullExpressionValue(var10000, "get(...)");
-               Vec3 position = (Vec3)var10000;
+               Vec3 position = (Vec3)shootPos.getPositions().get(index);
+               Intrinsics.checkNotNullExpressionValue(position, "get(...)");
                Vec3 direction = frame.getDirection();
                if (!Intrinsics.areEqual(frame.getParent(), parent) || !Intrinsics.areEqual(frame.getPosition(), position)) {
                   break;
